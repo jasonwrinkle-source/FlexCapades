@@ -260,6 +260,262 @@
         "rehearses-the-idea": 3
       },
       "candidates": 3
+    },
+    {
+      "id": "xtr0021",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Death",
+      "topic": "Ibogaine's life review",
+      "baselineBlocks": {
+        "genuine-reckoning": 3,
+        "pharmacological-replay": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xtr0022",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Death",
+      "topic": "Do psychedelics reduce fear of death?",
+      "baselineBlocks": {
+        "measured-effect": 3,
+        "thinner-evidence": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0023",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Revelation",
+      "topic": "Revelation or projection?",
+      "baselineBlocks": {
+        "revelation": 3,
+        "projection": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0024",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Revelation",
+      "topic": "Should a trip count as a religious experience?",
+      "baselineBlocks": {
+        "counts-as-religious": 3,
+        "not-religious": 3,
+        "classification-is-political": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0025",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Revelation",
+      "topic": "Why do atheists come back believers?",
+      "baselineBlocks": {
+        "met-something": 3,
+        "belief-machinery": 3,
+        "existential-need": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0026",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Healing",
+      "topic": "Where is the medicine: molecule, experience, or integration?",
+      "baselineBlocks": {
+        "the-molecule": 3,
+        "the-experience": 3,
+        "the-integration": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0027",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Healing",
+      "topic": "Addiction interruption: ibogaine",
+      "baselineBlocks": {
+        "genuine-interruption": 3,
+        "dangerous-promise": 3,
+        "a-window": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0028",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Healing",
+      "topic": "Psilocybin for depression: breakthrough or hype cycle?",
+      "baselineBlocks": {
+        "breakthrough": 3,
+        "hype-cycle": 3,
+        "real-effect-unknown-size": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0029",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Healing",
+      "topic": "Microdosing",
+      "baselineBlocks": {
+        "microdosing-genuine": 3,
+        "microdosing-placebo": 3,
+        "microdosing-ritual": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0030",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Harm",
+      "topic": "How dangerous are these substances, really?",
+      "baselineBlocks": {
+        "least-harmful": 3,
+        "danger-is-contextual": 3,
+        "compared-to-what": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0031",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Harm",
+      "topic": "Psychosis risk",
+      "baselineBlocks": {
+        "population-acquits": 3,
+        "individual-catastrophe": 3,
+        "concentrated-manageable": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0032",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Harm",
+      "topic": "HPPD: the trip that doesn't end",
+      "baselineBlocks": {
+        "real-injury": 3,
+        "rare-and-inflated": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0033",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Harm",
+      "topic": "Bad trips: harm or hard lesson?",
+      "baselineBlocks": {
+        "terror-not-tuition": 3,
+        "hard-lesson": 3,
+        "depends-on-support": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0034",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "category": "Authority",
+      "topic": "Who should guide?",
+      "baselineBlocks": {
+        "traditional-holder": 3,
+        "the-clinician": 3,
+        "peers-or-no-one": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xtr0035",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "category": "Authority",
+      "topic": "Whose tradition is it?",
+      "baselineBlocks": {
+        "traditions-own": 3,
+        "belongs-to-no-one": 3,
+        "reciprocity-without-ownership": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xtr0036",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Authority",
+      "topic": "The lab or the jungle: where is the real knowledge held?",
+      "baselineBlocks": {
+        "jungle-knows": 3,
+        "lab-knows": 3,
+        "different-knowledge": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0037",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Permission",
+      "topic": "Cognitive liberty",
+      "baselineBlocks": {
+        "fundamental-right": 3,
+        "no-such-right": 3,
+        "right-with-limits": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0038",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Permission",
+      "topic": "Why is alcohol legal and DMT not?",
+      "baselineBlocks": {
+        "politics-not-pharmacology": 3,
+        "difference-is-real": 3,
+        "unstable-asymmetry": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xtr0039",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Permission",
+      "topic": "The sacrament exception",
+      "baselineBlocks": {
+        "exception-is-principle": 3,
+        "anomaly-contained": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0040",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Permission",
+      "topic": "Decriminalize, medicalize, legalize — or keep the ban?",
+      "baselineBlocks": {
+        "keep-prohibition": 3,
+        "medicalize": 3,
+        "decriminalize": 3,
+        "legalize": 3
+      },
+      "candidates": 4
     }
   ],
   "additions": [
@@ -891,7 +1147,7 @@
       "id": "R:xtr0019:discovery-about-time#CWDEEP3",
       "topicId": "xtr0019",
       "blockKey": "discovery-about-time",
-      "text": "I am interested in whether the experience reveals something about how much of ordinary time depends on anticipation. That narrower question seems worth taking seriously.",
+      "text": "I think the sense that time flows may depend on our habit of anticipating the next moment. Its disappearance makes me question whether that flow is a feature of time itself.",
       "status": "hypothesis",
       "researchContext": [
         "https://plato.stanford.edu/entries/mysticism/"
@@ -934,29 +1190,740 @@
       ],
       "sources": [],
       "note": "Editorial inference from Confronting mortality: A meta-analysis and systematic review of psychedelic experiences and death anxiety.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0021:pharmacological-replay#CWDEEP1",
+      "topicId": "xtr0021",
+      "blockKey": "pharmacological-replay",
+      "text": "I would not take the order in which memories came back as a reliable ranking of the wrongs someone needs to repair.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36456173/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Underground ibogaine use for the treatment of substance use disorders: A qualitative analysis of subjective experiences.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0021:pharmacological-replay#CWDEEP2",
+      "topicId": "xtr0021",
+      "blockKey": "pharmacological-replay",
+      "text": "I want to leave room for another person’s account of a shared event even when the remembered scene feels complete.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0022:thinner-evidence#CWDEEP1",
+      "topicId": "xtr0022",
+      "blockKey": "thinner-evidence",
+      "text": "I want to separate fear of the process of dying from fear of no longer existing. An improvement in one could hide no change in the other.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41797724/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Confronting mortality: A meta-analysis and systematic review of psychedelic experiences and death anxiety.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0022:thinner-evidence#CWDEEP2",
+      "topicId": "xtr0022",
+      "blockKey": "thinner-evidence",
+      "text": "I would check which questions actually asked about death before interpreting a change in general anxiety as an answer about mortality.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/27909164"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Rapid and sustained symptom reduction following psilocybin treatment for anxiety and depression in patients with life-threate. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0022:thinner-evidence#CWDEEP3",
+      "topicId": "xtr0022",
+      "blockKey": "thinner-evidence",
+      "text": "I want to know how much of a remembered change was already underway when someone began looking for an experience that might address their fear.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36001643/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Comparison of psychedelic and near-death or other non-ordinary experiences in changing attitudes about death and dying.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0023:projection#CWDEEP1",
+      "topicId": "xtr0023",
+      "blockKey": "projection",
+      "text": "I notice that a person can be genuinely surprised by an idea that someone else introduced much earlier.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40720618/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Suggestion Effects in Psychedelics: Confounds and Opportunities.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0023:revelation#CWDEEP2",
+      "topicId": "xtr0023",
+      "blockKey": "revelation",
+      "text": "I take seriously an experience that challenges something I badly wanted to believe, even though surprise by itself cannot tell me where it came from.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mysticism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mysticism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0023:projection#CWDEEP3",
+      "topicId": "xtr0023",
+      "blockKey": "projection",
+      "text": "I want to know who supplied the language of the experience before I attribute that language to an outside source.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/35818775/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Modalities of the psychedelic experience: Microclimates of set and setting in hallucinogen research and culture.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0024:counts-as-religious#CWDEEP1",
+      "topicId": "xtr0024",
+      "blockKey": "counts-as-religious",
+      "text": "I would apply the same standard to an experience someone describes after prayer and one they describe after a drug. Otherwise the origin has decided the question in advance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mysticism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mysticism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0024:not-religious#CWDEEP2",
+      "topicId": "xtr0024",
+      "blockKey": "not-religious",
+      "text": "I reserve religious language for experiences that enter a continuing practice of worship or obligation. A powerful feeling alone does not meet that test for me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mysticism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mysticism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0024:classification-is-political#CWDEEP3",
+      "topicId": "xtr0024",
+      "blockKey": "classification-is-political",
+      "text": "I pay attention to who gets a hearing when a religious classification confers protections unavailable to someone with a different vocabulary.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.law.cornell.edu/supct/pdf/04-1084P.ZO#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Cite as: 546 U. S. ____ (2006)　　　　　　　　　　　　　　　　　1. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0025:belief-machinery#CWDEEP1",
+      "topicId": "xtr0025",
+      "blockKey": "belief-machinery",
+      "text": "I would check whether people changed what they mean by God before treating a new survey answer as proof that they adopted a whole theology.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36317643/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Belief changes associated with psychedelic use.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0025:belief-machinery#CWDEEP2",
+      "topicId": "xtr0025",
+      "blockKey": "belief-machinery",
+      "text": "I wonder how much a newly welcoming community influences which label a person chooses after the experience.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40720618/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Suggestion Effects in Psychedelics: Confounds and Opportunities.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0025:existential-need#CWDEEP3",
+      "topicId": "xtr0025",
+      "blockKey": "existential-need",
+      "text": "I can imagine a change in how someone faces mortality making a once-unappealing belief feel personally important.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36001643/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Comparison of psychedelic and near-death or other non-ordinary experiences in changing attitudes about death and dying.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0026:the-integration#CWDEEP1",
+      "topicId": "xtr0026",
+      "blockKey": "the-integration",
+      "text": "I care about what happens when a person returns to the same relationships and routines that made change difficult before.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42533988/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mechanisms of integration in psychedelic-assisted therapy.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0026:the-experience#CWDEEP2",
+      "topicId": "xtr0026",
+      "blockKey": "the-experience",
+      "text": "I want to know whether someone can identify a particular moment that gave them a different way to understand a recurring problem.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42533988/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mechanisms of integration in psychedelic-assisted therapy.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0026:the-integration#CWDEEP3",
+      "topicId": "xtr0026",
+      "blockKey": "the-integration",
+      "text": "I value a setting where a person can reconsider a vivid interpretation without feeling that questioning it means the whole experience was wasted.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0027:dangerous-promise#CWDEEP1",
+      "topicId": "xtr0027",
+      "blockKey": "dangerous-promise",
+      "text": "I worry that a promise of a sudden turning point may make a serious adverse event sound like an acceptable part of the story.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/34406452/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The adverse events of ibogaine in humans: an updated systematic review of the literature (2015-2020).. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0027:a-window#CWDEEP2",
+      "topicId": "xtr0027",
+      "blockKey": "a-window",
+      "text": "I would measure what support a person can actually reach in the period after an interruption before calling the interruption a durable change.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/43142405/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Ibogaine and noribogaine in addiction medicine: a quantitative appraisal of human clinical evidence, safety and proposed mini. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0027:dangerous-promise#CWDEEP3",
+      "topicId": "xtr0027",
+      "blockKey": "dangerous-promise",
+      "text": "I want to know what happened to people who left follow-up early. A story built only around those who returned could miss important harms.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/43142405/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Ibogaine and noribogaine in addiction medicine: a quantitative appraisal of human clinical evidence, safety and proposed mini. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0028:real-effect-unknown-size#CWDEEP1",
+      "topicId": "xtr0028",
+      "blockKey": "real-effect-unknown-size",
+      "text": "I want to know how the comparison group was supported before I decide how much of a difference can be attributed to one component of care.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/38692686/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Efficacy of psilocybin for treating symptoms of depression: systematic review and meta-analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0028:hype-cycle#CWDEEP2",
+      "topicId": "xtr0028",
+      "blockKey": "hype-cycle",
+      "text": "I worry about presenting results from a selected research setting as what an ordinary patient can expect in routine care.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/38692686/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Efficacy of psilocybin for treating symptoms of depression: systematic review and meta-analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0028:real-effect-unknown-size#CWDEEP3",
+      "topicId": "xtr0028",
+      "blockKey": "real-effect-unknown-size",
+      "text": "I want evidence about how consistently unwanted outcomes were collected alongside the improvement scores.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39230883/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Adverse Events in Studies of Classic Psychedelics: A Systematic Review and Meta-Analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0029:microdosing-placebo#CWDEEP1",
+      "topicId": "xtr0029",
+      "blockKey": "microdosing-placebo",
+      "text": "I give weight to whether people’s reports follow what they think they received when that belief and the assignment differ.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/33648632/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Self-blinding citizen science to explore psychedelic microdosing.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0029:microdosing-ritual#CWDEEP2",
+      "topicId": "xtr0029",
+      "blockKey": "microdosing-ritual",
+      "text": "The act of checking in with myself regularly might explain a change I would otherwise credit to the substance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/33648632/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Self-blinding citizen science to explore psychedelic microdosing.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0029:microdosing-placebo#CWDEEP3",
+      "topicId": "xtr0029",
+      "blockKey": "microdosing-placebo",
+      "text": "I worry that knowing which improvements a study is looking for can shape what participants notice in an ordinary week.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40720618/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Suggestion Effects in Psychedelics: Confounds and Opportunities.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0030:danger-is-contextual#CWDEEP1",
+      "topicId": "xtr0030",
+      "blockKey": "danger-is-contextual",
+      "text": "I care about whether anyone would notice and document a problem that emerges after the observation period.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39230883/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Adverse Events in Studies of Classic Psychedelics: A Systematic Review and Meta-Analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0030:compared-to-what#CWDEEP2",
+      "topicId": "xtr0030",
+      "blockKey": "compared-to-what",
+      "text": "I want studies to say whether they count the same person with several adverse experiences once or several times.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39230883/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Adverse Events in Studies of Classic Psychedelics: A Systematic Review and Meta-Analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0030:danger-is-contextual#CWDEEP3",
+      "topicId": "xtr0030",
+      "blockKey": "danger-is-contextual",
+      "text": "I give weight to whether someone can find help for an experience that others around them insist was beneficial.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/37874826/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Extended difficulties following the use of psychedelic drugs: A mixed methods study.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0031:individual-catastrophe#CWDEEP1",
+      "topicId": "xtr0031",
+      "blockKey": "individual-catastrophe",
+      "text": "If people with a particular history were excluded from the trial, I would not use the overall result to reassure someone with that history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39592825/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reconsidering evidence for psychedelic-induced psychosis: an overview of reviews, a systematic review, and meta-analysis of h. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0031:individual-catastrophe#CWDEEP2",
+      "topicId": "xtr0031",
+      "blockKey": "individual-catastrophe",
+      "text": "I worry about a rare outcome whose consequences could continue long after a short study ends.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39230883/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Adverse Events in Studies of Classic Psychedelics: A Systematic Review and Meta-Analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0031:individual-catastrophe#CWDEEP3",
+      "topicId": "xtr0031",
+      "blockKey": "individual-catastrophe",
+      "text": "I want to know whether studies counted only a formal diagnosis or also a serious episode that disrupted someone’s life without producing one.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39592825/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reconsidering evidence for psychedelic-induced psychosis: an overview of reviews, a systematic review, and meta-analysis of h. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0032:real-injury#CWDEEP1",
+      "topicId": "xtr0032",
+      "blockKey": "real-injury",
+      "text": "I take the loss of an ordinary activity like reading comfortably seriously even when a brief description makes the visual change sound minor.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/34456666/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from On Perception and Consciousness in HPPD: A Systematic Review.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0032:real-injury#CWDEEP2",
+      "topicId": "xtr0032",
+      "blockKey": "real-injury",
+      "text": "I want persistent disruption distinguished from an occasional harmless reminder. Combining them can make people who need help harder to identify.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/34456666/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from On Perception and Consciousness in HPPD: A Systematic Review.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0032:rare-and-inflated#CWDEEP3",
+      "topicId": "xtr0032",
+      "blockKey": "rare-and-inflated",
+      "text": "I hesitate to use the proportion of unusual cases in a specialist clinic as an estimate for everyone who has had an experience.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/34456666/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from On Perception and Consciousness in HPPD: A Systematic Review.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0033:terror-not-tuition#CWDEEP1",
+      "topicId": "xtr0033",
+      "blockKey": "terror-not-tuition",
+      "text": "I do not want someone to have to find a lesson in what happened before others take their distress seriously.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/37874826/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Extended difficulties following the use of psychedelic drugs: A mixed methods study.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0033:depends-on-support#CWDEEP2",
+      "topicId": "xtr0033",
+      "blockKey": "depends-on-support",
+      "text": "I care whether the people around someone can tolerate hearing a negative account without trying to turn it into a success story.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41366772/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Practitioner perspectives on extended difficulties and optimal support strategies following psychedelic experiences: a qualit. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0033:hard-lesson#CWDEEP3",
+      "topicId": "xtr0033",
+      "blockKey": "hard-lesson",
+      "text": "I would leave room for a person to name something valuable they learned later without requiring them to wish the experience repeated.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42533988/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mechanisms of integration in psychedelic-assisted therapy.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0034:the-clinician#CW-TRIP-1",
+      "topicId": "xtr0034",
+      "blockKey": "the-clinician",
+      "text": "I want to be able to raise a concern with someone outside the treatment room who has the authority to review what happened.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/psychedelic-drugs-considerations-clinical-investigations"
+      ],
+      "note": "FDA guidance treats independent oversight as a safeguard in investigations. This candidate extrapolates an accountability motive and does not assert that every clinical setting supplies such a channel."
+    },
+    {
+      "id": "R:xtr0034:traditional-holder#CWDEEP1",
+      "topicId": "xtr0034",
+      "blockKey": "traditional-holder",
+      "text": "I value someone who can explain what responsibilities a ritual creates toward the people who sustain it after visitors leave.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41618525/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indigenous Knowledge Systems & Psychedelic Science: Towards Ethical and Reciprocal Collaboration.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0034:the-clinician#CWDEEP2",
+      "topicId": "xtr0034",
+      "blockKey": "the-clinician",
+      "text": "I want clear responsibility for recognizing an adverse outcome that falls outside the guide’s own usual explanations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39230883/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Adverse Events in Studies of Classic Psychedelics: A Systematic Review and Meta-Analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0034:peers-or-no-one#CWDEEP3",
+      "topicId": "xtr0034",
+      "blockKey": "peers-or-no-one",
+      "text": "I want room for a person to question a guide’s interpretation without having to accept another authority in its place.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0035:traditions-own#CW-TRIP-2",
+      "topicId": "xtr0035",
+      "blockKey": "traditions-own",
+      "text": "A community should get to decide whether sacred knowledge is used in a commercial training program at all. Offering a share of the proceeds does not answer the permission question.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S2667193X22002277"
+      ],
+      "note": "The Indigenous consensus paper emphasizes Indigenous authority and leadership. This concrete commercialization case is a hypothesis."
+    },
+    {
+      "id": "R:xtr0035:reciprocity-without-ownership#CWDEEP1",
+      "topicId": "xtr0035",
+      "blockKey": "reciprocity-without-ownership",
+      "text": "I think duties can arise from benefiting from a community’s work even when no one holds a legal title to the material.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41618525/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indigenous Knowledge Systems & Psychedelic Science: Towards Ethical and Reciprocal Collaboration.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0035:traditions-own#CWDEEP2",
+      "topicId": "xtr0035",
+      "blockKey": "traditions-own",
+      "text": "I want a community to be able to distinguish knowledge it shares with visitors from knowledge it authorizes them to teach elsewhere.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41618525/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indigenous Knowledge Systems & Psychedelic Science: Towards Ethical and Reciprocal Collaboration.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0035:reciprocity-without-ownership#CWDEEP3",
+      "topicId": "xtr0035",
+      "blockKey": "reciprocity-without-ownership",
+      "text": "I would ask who gets credit when a practice becomes a publication and who can shape the next research question.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41618525/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indigenous Knowledge Systems & Psychedelic Science: Towards Ethical and Reciprocal Collaboration.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0036:jungle-knows#CWDEEP1",
+      "topicId": "xtr0036",
+      "blockKey": "jungle-knows",
+      "text": "I value accounts from people who have watched the same community live with the consequences across generations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41618525/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indigenous Knowledge Systems & Psychedelic Science: Towards Ethical and Reciprocal Collaboration.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0036:lab-knows#CWDEEP2",
+      "topicId": "xtr0036",
+      "blockKey": "lab-knows",
+      "text": "I want a record that includes people who had no striking experience and would never have been invited to tell a story about it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39230883/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Adverse Events in Studies of Classic Psychedelics: A Systematic Review and Meta-Analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0036:different-knowledge#CWDEEP3",
+      "topicId": "xtr0036",
+      "blockKey": "different-knowledge",
+      "text": "I would ask different people whether a practice belongs in a ceremony and whether a measured effect can be reproduced.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41618525/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Indigenous Knowledge Systems & Psychedelic Science: Towards Ethical and Reciprocal Collaboration.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0037:fundamental-right#CWDEEP1",
+      "topicId": "xtr0037",
+      "blockKey": "fundamental-right",
+      "text": "I worry about giving an authority power to decide which private experiences are legitimate ways for an adult to understand themselves.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/personal-autonomy/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Personal Autonomy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0037:right-with-limits#CWDEEP2",
+      "topicId": "xtr0037",
+      "blockKey": "right-with-limits",
+      "text": "I distinguish an individual’s freedom to hold an experience meaningful from a commercial provider’s freedom to promise an outcome.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/personal-autonomy/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Personal Autonomy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0037:right-with-limits#CWDEEP3",
+      "topicId": "xtr0037",
+      "blockKey": "right-with-limits",
+      "text": "I want to separate the case for individual liberty from questions about what duties an institution assumes when it serves the public.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36565855/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The varieties of psychedelic law.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0038:politics-not-pharmacology#CWDEEP1",
+      "topicId": "xtr0038",
+      "blockKey": "politics-not-pharmacology",
+      "text": "I think an industry that has spent generations securing a place in public life has political advantages a newer claimant cannot match.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.who.int/docs/librariesprovider2/default-document-library/who-alcohol_digitalsummaryen_final_05-11-2024.pdf?download=true#page=14"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # Alcohol marketing policies. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0038:unstable-asymmetry#CWDEEP2",
+      "topicId": "xtr0038",
+      "blockKey": "unstable-asymmetry",
+      "text": "I doubt one blanket distinction will survive as jurisdictions separate research, personal possession and commercial supply into different questions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36565855/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The varieties of psychedelic law.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0039:exception-is-principle#CWDEEP1",
+      "topicId": "xtr0039",
+      "blockKey": "exception-is-principle",
+      "text": "I think a small community deserves an individualized hearing even when its practice is unfamiliar to the majority.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.law.cornell.edu/supct/pdf/04-1084P.ZO#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Cite as: 546 U. S. ____ (2006)　　　　　　　　　　　　　　　　　1. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0039:anomaly-contained#CWDEEP2",
+      "topicId": "xtr0039",
+      "blockKey": "anomaly-contained",
+      "text": "I would be cautious about extending a decision reached on one specific record to groups whose circumstances the court never examined.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.law.cornell.edu/supct/pdf/04-1084P.ZO#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Cite as: 546 U. S. ____ (2006)　　　　　　　　　　　　　　　　　1. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0039:exception-is-principle#CWDEEP3",
+      "topicId": "xtr0039",
+      "blockKey": "exception-is-principle",
+      "text": "I value a rule that requires an authority to explain why a less restrictive accommodation would be inadequate in this particular case.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.law.cornell.edu/supct/pdf/04-1084P.ZO#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Cite as: 546 U. S. ____ (2006)　　　　　　　　　　　　　　　　　1. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0040:decriminalize#CWDEEP1",
+      "topicId": "xtr0040",
+      "blockKey": "decriminalize",
+      "text": "I want someone who needs help to be able to describe what happened without fearing a penalty for personal possession.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36565855/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The varieties of psychedelic law.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0040:medicalize#CWDEEP2",
+      "topicId": "xtr0040",
+      "blockKey": "medicalize",
+      "text": "I value a setting in which adverse events are documented and there is a named party responsible for follow-up.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39230883/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Adverse Events in Studies of Classic Psychedelics: A Systematic Review and Meta-Analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0040:legalize#CWDEEP3",
+      "topicId": "xtr0040",
+      "blockKey": "legalize",
+      "text": "I want consumer complaints to have an identifiable business to reach and a public authority capable of acting on them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36565855/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The varieties of psychedelic law.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0040:keep-prohibition#CWDEEP4",
+      "topicId": "xtr0040",
+      "blockKey": "keep-prohibition",
+      "text": "I worry about a commercial incentive to minimize evidence of serious harm before independent oversight is ready.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/34406452/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The adverse events of ibogaine in humans: an updated systematic review of the literature (2015-2020).. Context only. No claim of prevalence or direct testimony."
     }
   ],
-  "reviewedTopicCount": 20,
-  "remainingTopicIds": [
-    "xtr0021",
-    "xtr0022",
-    "xtr0023",
-    "xtr0024",
-    "xtr0025",
-    "xtr0026",
-    "xtr0027",
-    "xtr0028",
-    "xtr0029",
-    "xtr0030",
-    "xtr0031",
-    "xtr0032",
-    "xtr0033",
-    "xtr0034",
-    "xtr0035",
-    "xtr0036",
-    "xtr0037",
-    "xtr0038",
-    "xtr0039",
-    "xtr0040"
-  ]
+  "reviewedTopicCount": 40,
+  "remainingTopicIds": []
 }
