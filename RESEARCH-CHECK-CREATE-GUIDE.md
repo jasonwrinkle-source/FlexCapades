@@ -46,7 +46,20 @@ found.") — do not delete the section.
 - Grouped by the skin's categories, in the skin's category order.
 
 ### 1.3 §3 Reasons and statistics backing each position (the load-bearing section)
-- For **every** topic, for **each pole**: 2–4 plain reasons (steelmanned, in the
+
+**Research each pole first.** Ask separately for each pole, “Why might someone choose or value this position?” Look for distinct motivations, including less common ones. Put each reason under the pole it explains. When the same value leads people toward different poles, explain each connection in its own holder’s terms.
+
+**Use an optional “Whole topic” list** for a reason that explains why the question matters or the mood, concern or expectation someone brings to it, without favoring a particular pole. Record it once. Do not count it as coverage for any pole or assume everyone shares it. If the speaker’s perspective is unclear, flag it for review.
+
+Illustrative example for character voices (invented to show placement only)
+
+- **Perform them** — “Changing my voice helps me find the words my character would use.”
+- **Hear them** — “I can follow which character is speaking when several of them are arguing.”
+- **Whole topic** — “I come to the table hoping we can be silly together without anyone feeling judged.”
+
+Keep searching while sources reveal distinct motivations. Retain up to 32 reasons across the topic, including its poles and any shared entries. There is no quota. Document evidence gaps and flag overflow for review.
+
+- For **every** topic, for **each pole**: distinct, grounded reasons (steelmanned, in the
   holders' terms), plus any real statistics (number + source name + year), plus
   one sentence on what would move a holder.
 - If no reliable statistic exists for a pole, write `No reliable statistic found.`
@@ -102,7 +115,9 @@ verdict without evidence.
 - [ ] §5 exists and names gaps (or explicitly says "No gaps found.").
 
 ### 2.3 Reasons and statistics check (§3 — the load-bearing section)
-- [ ] Every pole has 2–4 reasons, written in the holders' terms (steelmanned, not
+
+- [ ] Each pole was researched separately. Any whole-topic reasons explain a shared context or mood and appear only once. Ambiguous cases are flagged for review.
+- [ ] Every pole has distinct, grounded reasons, written in the holders' terms (steelmanned, not
   caricatured). Flag any reason that is a straw man or a dismissal.
 - [ ] Every statistic has a number **and** a source (name + year). Flag any number
   with no source, or a source with no number.
@@ -162,7 +177,7 @@ the structure in §1. Write the research document for that skin.
 - **§2 next.** One short paragraph per topic, in the skin's category order. Keep each
   paragraph to 3–5 sentences. Do not write §2 as a list of definitions; say why the
   topic is on the map.
-- **§3 next (the bulk).** For each topic, for each pole: the reasons (2–4, in the
+- **§3 next (the bulk).** For each topic, for each pole: the reasons (in the
   holders' terms), the statistics (real numbers with sources, or an explicit "No
   reliable statistic found."), and what would move a holder. Work topic by topic,
   pole by pole. Do not skip a pole because it is unpopular.
@@ -210,10 +225,12 @@ Keep filenames exactly as shown — no dates, no version suffixes.
 
 ## 5. Validation checklist (for CREATE; for CHECK, use §2)
 
+- [ ] Each pole was researched separately. Any whole-topic reasons explain a shared context or mood and appear only once. Ambiguous cases are flagged for review.
+
 - [ ] The document has all six sections, in order (§1).
 - [ ] §2 covers every topic; §3 covers every topic and every pole; §4 covers every
   archetype.
-- [ ] Every pole has 2–4 steelmanned reasons and a "what would move a holder" sentence.
+- [ ] Every pole has distinct, grounded, steelmanned reasons and a "what would move a holder" sentence.
 - [ ] Every statistic has a number and a source; no statistic is invented; poles with
   no statistic say so explicitly.
 - [ ] §4 ties each archetype's "why" back to §3 and names receptivity and closedness.
