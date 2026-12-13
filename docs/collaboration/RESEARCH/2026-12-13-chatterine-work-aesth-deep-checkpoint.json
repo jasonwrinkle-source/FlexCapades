@@ -5,18 +5,8 @@
     "sha256": "5e9456ccb5247e9a19ac34d513fdc30ae3da31dad7a670b0d2aabb0738ce12da",
     "topics": 50
   },
-  "reviewedTopicCount": 41,
-  "remainingTopicIds": [
-    "xae0023",
-    "xae0024",
-    "xae0025",
-    "xae0026",
-    "xae0027",
-    "xae0028",
-    "xae0029",
-    "xae0030",
-    "xae0031"
-  ],
+  "reviewedTopicCount": 50,
+  "remainingTopicIds": [],
   "coverage": [
     {
       "id": "xae0001",
@@ -537,6 +527,126 @@
         "historical": 4
       },
       "candidates": 1
+    },
+    {
+      "id": "xae0023",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Food & Flavor",
+      "topic": "Eating",
+      "baselineBlocks": {
+        "adventurous": 4,
+        "cautiously-adventurous": 4,
+        "cautious": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xae0024",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Food & Flavor",
+      "topic": "Heat",
+      "baselineBlocks": {
+        "mild": 4,
+        "warm": 4,
+        "fiery": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0025",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Food & Flavor",
+      "topic": "Dining",
+      "baselineBlocks": {
+        "comfort": 4,
+        "casual": 5,
+        "fine": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0026",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Food & Flavor",
+      "topic": "Five Tastes",
+      "baselineBlocks": {
+        "sweet": 4,
+        "salty": 4,
+        "sour": 4,
+        "bitter": 4,
+        "umami": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xae0027",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Food & Flavor",
+      "topic": "Dietary Identity",
+      "baselineBlocks": {
+        "carnivore": 4,
+        "omnivore": 4,
+        "pescatarian": 4,
+        "ovo-vegetarian": 4,
+        "lacto-ovo-vegetarian": 3,
+        "vegan": 4,
+        "fruitarian": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xae0028",
+      "decision": "no-add",
+      "note": "Existing rationales already cover reported appetite and routine. The reviewed evidence did not establish a distinct food preference specific to ketogenic practice.",
+      "category": "Food & Flavor",
+      "topic": "Keto",
+      "baselineBlocks": {
+        "keto": 3
+      },
+      "candidates": 0
+    },
+    {
+      "id": "xae0029",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Food & Flavor",
+      "topic": "Meals",
+      "baselineBlocks": {
+        "cook": 4,
+        "eat-out": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0030",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Food & Flavor",
+      "topic": "Food",
+      "baselineBlocks": {
+        "fuel": 4,
+        "weekday-fuel-weekend-feast": 4,
+        "feast": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0031",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Food & Flavor",
+      "topic": "Culinary philosophy",
+      "baselineBlocks": {
+        "authentic-purism": 5,
+        "rooted-fusion": 4,
+        "experimental-fusion": 4
+      },
+      "candidates": 3
     }
   ],
   "additions": [
@@ -944,7 +1054,7 @@
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
-        "https://www.rogerebert.com/reviews/great-movie-spirited-away-2002"
+        "https://www.rogerebert.com/interviews/drawing-on-spirited-world"
       ],
       "note": "Ebert discusses Miyazaki's intervals and seemingly extraneous behavior. This specific viewer rationale is inferred."
     },
@@ -1132,13 +1242,13 @@
       "id": "R:xae0014:traditional#CWAED50",
       "topicId": "xae0014",
       "blockKey": "traditional",
-      "text": "I want a new building's forms to read as a continuation of the terrain around it. I value a locally legible relationship between how it is built and how its setting behaves.",
+      "text": "I value commissioning work in a traditional style when it keeps a local building skill in use. I want the knowledge of how to build there to have a next generation of practitioners.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
-        "https://franklloydwright.org/frank-lloyd-wright-desert-life/"
+        "https://www.pritzkerprize.com/announcement-diebedo-francis-kere"
       ],
-      "note": "Wright discusses desert forms read through their relationship to function and place. Ascription of a traditional rather than modern preference is inferred."
+      "note": "Kéré’s work documents retaining and transmitting local building knowledge. Preference for a visibly traditional building is inferred and does not classify all his architecture as traditional."
     },
     {
       "id": "R:xae0015:minimal#CWAED51",
@@ -1363,7 +1473,7 @@
       "text": "I can prefer uneven ornament when exact repetition would require each worker to follow somebody else's instructions. The irregularities tell me the workers were allowed to make decisions of their own.",
       "status": "documented",
       "sources": [
-        "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p215.html"
+        "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p204.html"
       ],
       "researchContext": [],
       "note": "Ruskin directly links acceptance of imperfection to avoiding exclusive mechanical obedience; this is an overlapping preference, not attribution of wabi-sabi as a doctrine to Ruskin."
@@ -1547,6 +1657,222 @@
       ],
       "researchContext": [],
       "note": "Morris explicitly articulates a home standard for usefulness and beauty. His political writing supports broad access."
+    },
+    {
+      "id": "R:xae0023:cautiously-adventurous#CWAED85",
+      "topicId": "xae0023",
+      "blockKey": "cautiously-adventurous",
+      "text": "I use a trusted recipe when a cuisine is new to me so the first experiment has a starting point I am not simply making up from my usual habits.",
+      "status": "documented",
+      "sources": [
+        "https://www.splendidtable.org/story/2017/05/05/samin-nosrat-on-mastering-salt-fat-acid-and-heat"
+      ],
+      "researchContext": [],
+      "note": "Nosrat explicitly uses recipes as a reference in cuisines new to her."
+    },
+    {
+      "id": "R:xae0023:adventurous#CWAED86",
+      "topicId": "xae0023",
+      "blockKey": "adventurous",
+      "text": "I order the unfamiliar dish because it gives me another way to understand a familiar one. Sometimes trying the form I did not grow up with tells me what my family's version had changed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://maximumfun.org/transcripts/bullseye-with-jesse-thorn/transcript-bullseye-with-jesse-thorn-food-writer-and-chef-j-kenji-lopez-alt/"
+      ],
+      "note": "López-Alt recounts recognizing a home dish's connection to a Sichuan dish later. The proactive eating motive is inferred."
+    },
+    {
+      "id": "R:xae0023:cautious#CWAED87",
+      "topicId": "xae0023",
+      "blockKey": "cautious",
+      "text": "I choose a familiar dish when I want to compare what two cooks do with it. Keeping the order fixed lets me pay attention to the judgment in each version.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.eater.com/2016/12/6/13787964/fuchsia-dunlop-interview-upsell"
+      ],
+      "note": "Dunlop discusses distinctions within seemingly familiar cuisines. The repeated-order comparison motive is inferred."
+    },
+    {
+      "id": "R:xae0024:fiery#CWAED88",
+      "topicId": "xae0024",
+      "blockKey": "fiery",
+      "text": "I like heat when it is part of an interplay with numbing spice. I want the sequence of sensations, not a score for how hot the dish was.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://conversationswithtyler.com/episodes/fuchsia-dunlop-2/"
+      ],
+      "note": "Dunlop discusses ma la as a distinctive heat-and-numbing combination. The diner preference is inferred."
+    },
+    {
+      "id": "R:xae0024:mild#CWAED89",
+      "topicId": "xae0024",
+      "blockKey": "mild",
+      "text": "I like ordering less fiery dishes in a cuisine known to outsiders for its peppers. I want to discover the range that disappears when everybody first asks for the restaurant's hottest thing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.eater.com/2016/12/6/13787964/fuchsia-dunlop-interview-upsell"
+      ],
+      "note": "Dunlop explicitly describes how a spicy stereotype obscures the range of Sichuan cookery. Ordering motive is inferred."
+    },
+    {
+      "id": "R:xae0025:fine#CWAED90",
+      "topicId": "xae0025",
+      "blockKey": "fine",
+      "text": "I want to dine somewhere where the structure of the meal gets me to reconsider what an ingredient I usually ignore can be worth. Fine service can give it the same attention usually reserved for expensive ingredients.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.finedininglovers.com/explore/videos/why-waste-cereals-massimo-bottura-and-francesco-vincenzi"
+      ],
+      "note": "Bottura and Vincenzi demonstrate transformative treatment of leftover food. Its role as a reason to seek fine dining is inferred."
+    },
+    {
+      "id": "R:xae0025:comfort#CWAED91",
+      "topicId": "xae0025",
+      "blockKey": "comfort",
+      "text": "I look for a restaurant that will bring the familiar seasonal food when it is ready. Knowing it comes only at certain times makes the meal feel connected to a place rather than assembled from a menu that never changes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.southernfoodways.org/interview/edna-lewis/"
+      ],
+      "note": "The oral-history project documents Lewis's connections among place, season and cooking. Diner motive is inferred."
+    },
+    {
+      "id": "R:xae0026:sour#CWAED92",
+      "topicId": "xae0026",
+      "blockKey": "sour",
+      "text": "I choose more tanginess because I grew up tasting it in my family's cooking. Even a dish I like can feel as if something is missing when that familiar note is absent.",
+      "status": "documented",
+      "sources": [
+        "https://www.splendidtable.org/story/2017/05/05/samin-nosrat-on-mastering-salt-fat-acid-and-heat"
+      ],
+      "researchContext": [],
+      "note": "Nosrat explicitly traces the preference to upbringing and describes missing acidity when absent."
+    },
+    {
+      "id": "R:xae0026:bitter#CWAED93",
+      "topicId": "xae0026",
+      "blockKey": "bitter",
+      "text": "I add bitter notes to rich dishes because the two make one another more interesting. The fat makes the bitterness usable, and the bitterness gives me a reason to keep tasting the rich food.",
+      "status": "documented",
+      "sources": [
+        "https://www.splendidtable.org/story/2015/01/16/dont-eliminate-bitterness-balance-it-with-fat-and-salt"
+      ],
+      "researchContext": [],
+      "note": "McLagan explicitly advocates pairing richness and bitterness for their interplay."
+    },
+    {
+      "id": "R:xae0026:umami#CWAED94",
+      "topicId": "xae0026",
+      "blockKey": "umami",
+      "text": "I look for a savory base because it lets a plant-centered dish have body without borrowing the taste of the animal broth it leaves out.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.umamiinfo.com/plant-based/2023/02/vol2.html"
+      ],
+      "note": "Nomura's interview describes different sources for savory plant-based cooking. The diner's comparative motive is inferred."
+    },
+    {
+      "id": "R:xae0027:vegan#CWAED95",
+      "topicId": "xae0027",
+      "blockKey": "vegan",
+      "text": "I choose food without animal products because cooking within a plant-centered cuisine lets me learn different ways to build savory flavor instead of starting every dish by replacing an item from my old menu.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.umamiinfo.com/plant-based/2023/02/vol2.html"
+      ],
+      "note": "The interview documents plant-based cuisine with an established flavor system. Adoption for learning is a hypothesis."
+    },
+    {
+      "id": "R:xae0029:cook#CWAED96",
+      "topicId": "xae0029",
+      "blockKey": "cook",
+      "text": "I cook someone else's recipe exactly once so for that afternoon I can get my kitchen to smell like another person's cooking. If I improvise immediately, habit pulls the food back to mine.",
+      "status": "documented",
+      "sources": [
+        "https://www.splendidtable.org/story/2017/05/05/samin-nosrat-on-mastering-salt-fat-acid-and-heat"
+      ],
+      "researchContext": [],
+      "note": "Lam recounts Kord's stated reason for following other recipes as written."
+    },
+    {
+      "id": "R:xae0029:eat-out#CWAED97",
+      "topicId": "xae0029",
+      "blockKey": "eat-out",
+      "text": "I eat out when I want to taste a method whose ingredients I may already know, so I can notice what I was missing without first buying equipment or committing to relearning it at home.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://maximumfun.org/transcripts/bullseye-with-jesse-thorn/transcript-bullseye-with-jesse-thorn-food-writer-and-chef-j-kenji-lopez-alt/"
+      ],
+      "note": "López-Alt explicitly recounts learning to identify unfamiliar cooking relationships through restaurants. The lower-commitment learner's motive is inferred."
+    },
+    {
+      "id": "R:xae0030:feast#CWAED98",
+      "topicId": "xae0030",
+      "blockKey": "feast",
+      "text": "I make time to sit down with people over surplus food because serving it as a real meal can give the guests and the food consideration neither would get from a quick handout.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://foodforsoul.it/the-project/"
+      ],
+      "note": "The founders explicitly connect rescued ingredients and hospitality with inclusion. Application to the feast pole is inferred."
+    },
+    {
+      "id": "R:xae0030:weekday-fuel-weekend-feast#CWAED99",
+      "topicId": "xae0030",
+      "blockKey": "weekday-fuel-weekend-feast",
+      "text": "I simplify food on the days I eat alone so a regular shared dinner can stay doable. What I want to protect is the invitation, so I don't make the ordinary nights compete with it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gpb.org/news/2025/10/17/how-chef-samin-nosrat-keeps-up-a-casual-weekly-dinner-friends"
+      ],
+      "note": "Nosrat describes a deliberately practical weekly dinner ritual. The split between solo and shared meals is inferred."
+    },
+    {
+      "id": "R:xae0031:authentic-purism#CWAED100",
+      "topicId": "xae0031",
+      "blockKey": "authentic-purism",
+      "text": "I build a menu without ingredients introduced by colonizers so diners can encounter the food knowledge and possibilities of Indigenous ingredients on their own terms.",
+      "status": "documented",
+      "sources": [
+        "https://the-talks.com/interview/sean-sherman/"
+      ],
+      "researchContext": [],
+      "note": "Sherman explicitly describes the Indigenous ingredient criterion and public purpose behind the menu."
+    },
+    {
+      "id": "R:xae0031:rooted-fusion#CWAED101",
+      "topicId": "xae0031",
+      "blockKey": "rooted-fusion",
+      "text": "I want to recognize why a borrowed technique works in its source cuisine before adapting it to ingredients I have here. That gives me a reason for the substitution beyond making it look new.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.splendidtable.org/story/2017/05/05/samin-nosrat-on-mastering-salt-fat-acid-and-heat"
+      ],
+      "note": "Nosrat discusses both transfer of principles and recipe guidance in unfamiliar cuisines; the fusion stance is inferred."
+    },
+    {
+      "id": "R:xae0031:experimental-fusion#CWAED102",
+      "topicId": "xae0031",
+      "blockKey": "experimental-fusion",
+      "text": "I welcome a new tool when it can make the familiar food surprise a diner in a way the older technique could not. The person's experience decides whether the tool was worth using.",
+      "status": "documented",
+      "sources": [
+        "https://www.theguardian.com/uk/2006/dec/10/foodanddrink.obsfoodmonthly"
+      ],
+      "researchContext": [],
+      "note": "The collectively written statement explicitly makes new tools means to culinary excellence, not style rules."
     }
   ]
 }
