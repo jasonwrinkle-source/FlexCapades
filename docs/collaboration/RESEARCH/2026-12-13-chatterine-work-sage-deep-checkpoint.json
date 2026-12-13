@@ -67,8 +67,8 @@
     {
       "id": "xsa0047",
       "decision": "add",
-      "note": "Screened source-derived motives against full baseline and prior candidates.",
-      "candidates": 3,
+      "note": "Screened source-derived motives against full baseline and prior candidates. Retained a distinct first-pass candidate.",
+      "candidates": 4,
       "category": "Which model for which job",
       "topic": "Best model for learning",
       "baselineBlocks": {
@@ -109,8 +109,8 @@
     {
       "id": "xsa0007",
       "decision": "add",
-      "note": "Screened source-derived motives against full baseline and prior candidates.",
-      "candidates": 3,
+      "note": "Screened source-derived motives against full baseline and prior candidates. Retained a distinct first-pass candidate.",
+      "candidates": 4,
       "category": "Which model for which job",
       "topic": "Best model for voice",
       "baselineBlocks": {
@@ -165,8 +165,8 @@
     {
       "id": "xsa0048",
       "decision": "add",
-      "note": "Screened source-derived motives against full baseline and prior candidates.",
-      "candidates": 3,
+      "note": "Screened source-derived motives against full baseline and prior candidates. Retained a distinct first-pass candidate.",
+      "candidates": 4,
       "category": "Which model for which job",
       "topic": "Best model for data and spreadsheets",
       "baselineBlocks": {
@@ -1276,7 +1276,7 @@
       "id": "R:xsa0039:never#CWSD1",
       "topicId": "xsa0039",
       "blockKey": "never",
-      "text": "If I have a choice between two high usage plans, I want to see what the last hundred dollars buys over the first hundred.",
+      "text": "I would never spend $200 on a personal plan. If I have another hundred dollars after buying the smaller plan, I would use it to give a colleague their own access.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
@@ -1448,7 +1448,7 @@
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
-        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+        "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
       ],
       "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
     },
@@ -1496,7 +1496,7 @@
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
-        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+        "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
       ],
       "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
     },
@@ -1642,7 +1642,7 @@
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
-        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+        "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
       ],
       "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
     },
@@ -1750,7 +1750,7 @@
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
-        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+        "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
       ],
       "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
     },
@@ -1798,7 +1798,7 @@
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
-        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+        "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
       ],
       "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
     },
@@ -1822,7 +1822,7 @@
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
-        "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+        "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
       ],
       "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
     },
@@ -2629,6 +2629,42 @@
         "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt"
       ],
       "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0007:chatgpt#CWSA1",
+      "topicId": "xsa0007",
+      "blockKey": "chatgpt",
+      "text": "I choose ChatGPT for a spoken conversation when I need to read the replies as they come in and review the gist of the conversation afterward.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/20001274-chatgpt-voice"
+      ],
+      "note": "Help documentation confirms display or captions for replies in supported modes and a transcript after voice. The transcript may differ from the speech. The chooser motive is inferred."
+    },
+    {
+      "id": "R:xsa0047:chatgpt#CWSA5",
+      "topicId": "xsa0047",
+      "blockKey": "chatgpt",
+      "text": "Once I have learned the material, I use ChatGPT to quiz me one question at a time so I can practice recalling it without seeing the answers up front.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt"
+      ],
+      "note": "Study mode documentation explicitly suggests one-question-at-a-time quizzes. The learner preference is inferred."
+    },
+    {
+      "id": "R:xsa0048:gemini#CWSA6",
+      "topicId": "xsa0048",
+      "blockKey": "gemini",
+      "text": "I like asking Gemini to change a shared spreadsheet when I can inspect the proposed edit first and decide whether to apply it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/docs/answer/14356410?co=GENIE.Platform%3DDesktop&hl=en"
+      ],
+      "note": "Sheets documentation describes action previews for supported edits. The preference is inferred and does not imply universal availability."
     }
   ]
 }
