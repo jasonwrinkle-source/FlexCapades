@@ -393,7 +393,6 @@
             }
             function openHover() {
                 if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
-                if (!get()) return; // unrated: nothing to expand
                 // One line, two pucks: opening one flank's arm closes
                 // the other's (the settled library form).
                 if (pairPeer && pairPeer.closeHover) pairPeer.closeHover();
@@ -418,11 +417,25 @@
                 openHover();
             }
             puck.addEventListener("pointerenter", hoverEnter);
-            // Paired on one line, the track is shared: hovering it
-            // must not open the first flank's arm — pucks only.
-            track.addEventListener("pointerenter", function (e) { if (!root.dataset.xsPaired) hoverEnter(e); });
+            // Hovering anywhere on the stage opens the arm
+            // (2026-12-12: puck-only hover was so hard to trigger
+            // the popup seemed gone). Paired on one line, the
+            // NEAREST puck's arm opens, so the shared line never
+            // opens the wrong flank.
+            stage.addEventListener("pointerenter", function (e) {
+                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden && pairPeer.openHover) {
+                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
+                    if (Math.abs(e.clientX - (theirs.left + theirs.width / 2)) < Math.abs(e.clientX - (mine.left + mine.width / 2))) { pairPeer.openHover(); return; }
+                }
+                openHover();
+            });
+            stage.addEventListener("pointermove", function (e) {
+                if (drag || (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen")) return;
+                if (!hoverOpen) stage.dispatchEvent(new PointerEvent("pointerenter", e));
+            });
             root.addEventListener("pointerenter", function (e) {
-                if (hoverOpen && (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen")) openHover();
+                if (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen") openHover();
             });
             root.addEventListener("pointerleave", function (e) {
                 if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
@@ -473,6 +486,7 @@
                 puck.style.left = pct + "%";
                 fill.style.width = pct + "%";
                 root.style.setProperty("--dir-color", sxCrossColor(app));
+                puck.style.setProperty("--dir-color", sxCrossColor(app));
                 var leanText = scaleIsPoles
                     ? (lean < 0 ? (Math.abs(Math.round(lean)) + " toward " + leftLabel) : lean > 0 ? (Math.round(lean) + " toward " + rightLabel) : ("Balanced between " + leftLabel + " and " + rightLabel))
                     : ("Leaning " + Math.round(lean) + " of 100");
@@ -517,6 +531,8 @@
                     startX: e.clientX,
                     startY: e.clientY,
                     startApp: cur ? cur.app : 0,
+                    startLean: cur ? cur.lean : 0,
+                    moved: false,
                     wasUnrated: !cur,
                     fromLine: !!fromLine,
                     offEnd: false,
@@ -537,13 +553,21 @@
                 window.addEventListener("pointermove", move, true);
                 window.addEventListener("pointerup", end, true);
                 window.addEventListener("pointercancel", end, true);
-                move(e);
+                // No move(e) here: a press must not jump the puck to
+                // the mouse (2026-12-12). Drags are offset-preserved
+                // (puck moves the mouse's delta, synced 1:1 from the
+                // grab point -- the browser cannot move the mouse to
+                // the puck, so the offset is preserved instead).
+                // Click-to-position happens on release of a
+                // deliberate, unmoved track/stage click (see end).
                 if (e.preventDefault) e.preventDefault();
             }
             function move(e) {
                 if (!drag || e.pointerId !== drag.id) return;
                 var rect = drag.rect;
-                var rawPct = ((e.clientX - rect.left) / rect.width) * 100;
+                if (Math.abs(e.clientX - drag.startX) >= 4 || Math.abs(e.clientY - drag.startY) >= 4) drag.moved = true;
+                // Offset-preserved: puck pct = start pct + mouse delta.
+                var rawPct = sxCrossLeanToPct(drag.startLean) + ((e.clientX - drag.startX) / rect.width) * 100;
                 // The appetite arm engages only on a DELIBERATE
                 // vertical drag (2026-11-26): 10px of vertical travel,
                 // the same threshold the outline slider's arm uses.
@@ -552,7 +576,9 @@
                 // a lean drag neither writes appetite nor lifts the
                 // puck off the line.
                 if (!drag.armEngaged && Math.abs(e.clientY - drag.startY) > 10) drag.armEngaged = true;
-                var app = drag.armEngaged ? sxCrossClamp(drag.startApp + (drag.startY - e.clientY) * (200 / armInner()), -100, 100) : drag.startApp;
+                var vTravel = drag.startY - e.clientY;
+                var vEff = Math.abs(vTravel) > 10 ? vTravel - Math.sign(vTravel) * 10 : 0;
+                var app = drag.armEngaged ? sxCrossClamp(drag.startApp + vEff * (200 / armInner()), -100, 100) : drag.startApp;
                 var rp = overPct(rect);
                 if (drag.wasUnrated) {
                     // The unrated puck rests ON the line at its centre, so
@@ -561,12 +587,7 @@
                     // it anywhere along the line rates it; past the end
                     // it stays unrated, following the finger so the drag
                     // can be felt the whole way.
-                    // A press on the line/stage itself is a deliberate
-                    // click-to-position: rate at the press point at once,
-                    // no travel threshold (2026-12-12, Jason could not
-                    // move the Hot List slider -- track clicks did
-                    // nothing and only the 8px line was live).
-                    if (!drag.fromLine && Math.abs(e.clientX - drag.startX) < 4 && Math.abs(e.clientY - drag.startY) < 4) return;
+                    if (!drag.moved) return;
                     if (rawPct >= 0 && rawPct <= 100) {
                         drag.wasUnrated = false;
                         onChange({ lean: sxCrossPctToLean(rawPct), app: Math.round(app) });
@@ -607,6 +628,13 @@
             function end(e) {
                 if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
                 var wasOffEnd = drag.offEnd;
+                // Deliberate track/stage click (press+release, no
+                // drag): position at the click point. A drag start
+                // never jumps the puck; only this unmoved click does.
+                if (!drag.moved && drag.fromLine && e && Number.isFinite(e.clientX)) {
+                    var clickPct = ((e.clientX - drag.rect.left) / drag.rect.width) * 100;
+                    if (clickPct >= 0 && clickPct <= 100) onChange({ lean: sxCrossPctToLean(clickPct), app: Math.round(drag.startApp) });
+                }
                 drag = null;
                 window.removeEventListener("pointermove", move, true);
                 window.removeEventListener("pointerup", end, true);
@@ -719,6 +747,7 @@
                 root: root,
                 puck: puck,
                 closeHover: closeHover,
+                openHover: openHover,
                 startDrag: start,
                 setPairPeer: function (peer) { pairPeer = peer; },
                 labelEl: labelEl,
