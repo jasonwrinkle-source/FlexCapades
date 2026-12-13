@@ -1,5 +1,9 @@
         function sxRefreshHotListStatus() {
             if (!Go || Go !== Et && !vt[Go]) return;
+            // First status refresh of the session (Hot List open) seeds
+            // the milestone baseline silently: already-achieved core /
+            // deeper / completion milestones never pop on load.
+            sxSeedMilestoneBaseline(Go);
             const e = sxOutlineRatedCounts(Go), t = e.total > 0 && e.rated === e.total, n = t && !Jo;
             const prog = "function" == typeof sxComputePhaseProgress ? sxComputePhaseProgress(Go) : null;
             const corePhase = prog && prog.phases.find(p => p.key === "core");

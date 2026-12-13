@@ -585,12 +585,50 @@
         function sxDismissCompletion() {
             t.clear(ns), ns = 0, sxStopConfettiFrame(), sxCloseModalDialog(Eg), milestoneProfileId = null, milestoneValue = 0;
         }
+        // Milestone dialogs (core map / deeper map / completion) show
+        // ONCE EVER per profile+skin, persisted in localStorage — not
+        // once per session. The in-memory Map alone forgot on reload,
+        // so Jason got both boxes every session (2026-12-13). A silent
+        // baseline is seeded on first observation each session:
+        // milestones already achieved before we looked are marked shown
+        // without popping; only a genuine crossing after that shows.
+        const MILESTONE_SHOWN_KEY = "sx_milestone_shown_v1", milestoneBaselineSeeded = new Set;
+        function milestoneKey(e) {
+            const skin = (typeof vt !== "undefined" && vt[e] && vt[e].skin) || window.SX.SX_ACTIVE_SKIN || window.SX.SX_SKIN_PREFIX || location.hostname;
+            return String(skin) + "|" + String(e);
+        }
+        function milestonePersisted() {
+            try {
+                const raw = localStorage.getItem(MILESTONE_SHOWN_KEY), parsed = raw && JSON.parse(raw);
+                return parsed && "object" == typeof parsed ? parsed : {};
+            } catch (err) { return {}; }
+        }
         function milestoneWasShown(e, t) {
-            return milestoneShownByProfile.get(e)?.has(t) || !1;
+            const key = milestoneKey(e);
+            if (milestoneShownByProfile.get(key)?.has(t)) return !0;
+            const shown = milestonePersisted()[key];
+            return Array.isArray(shown) && shown.includes(t);
         }
         function markMilestoneShown(e, t) {
-            milestoneShownByProfile.has(e) || milestoneShownByProfile.set(e, new Set), milestoneShownByProfile.get(e).add(t);
+            const key = milestoneKey(e);
+            milestoneShownByProfile.has(key) || milestoneShownByProfile.set(key, new Set), milestoneShownByProfile.get(key).add(t);
+            try {
+                const all = milestonePersisted(), shown = Array.isArray(all[key]) ? all[key] : [];
+                shown.includes(t) || shown.push(t), all[key] = shown, localStorage.setItem(MILESTONE_SHOWN_KEY, JSON.stringify(all));
+            } catch (err) { window.SX.sxErrLog && window.SX.sxErrLog("milestone-shown-save", err); }
         }
+        function sxSeedMilestoneBaseline(e) {
+            if (!e) return;
+            const key = milestoneKey(e);
+            if (milestoneBaselineSeeded.has(key)) return;
+            milestoneBaselineSeeded.add(key);
+            const prog = sxComputePhaseProgress(e);
+            prog.phases.forEach(p => {
+                (p.key === "core" || p.key === "deeper") && p.complete && markMilestoneShown(e, p.cumEnd);
+            });
+            prog.allComplete && prog.totalTopics > 0 && (markMilestoneShown(e, prog.totalTopics), markMilestoneShown(e, 403));
+        }
+        window.SX.sxSeedMilestoneBaseline = sxSeedMilestoneBaseline;
         function closeMilestoneCelebration() {
             sxCloseModalDialog(milestoneDialog), milestoneProfileId = null, milestoneValue = 0;
         }
@@ -619,6 +657,25 @@
             if (!e || !Number.isFinite(t)) return;
             const prog = sxComputePhaseProgress(e);
             if (prog.totalRated <= t) return;
+            if (!milestoneBaselineSeeded.has(milestoneKey(e))) {
+                // First observation is after a rating change (no Hot List
+                // baseline yet): only a count crossing the milestone
+                // threshold is a genuine new crossing. Anything already
+                // complete beyond the threshold is seeded silently.
+                milestoneBaselineSeeded.add(milestoneKey(e));
+                let genuine = null;
+                prog.phases.forEach(p => {
+                    if ((p.key === "core" || p.key === "deeper") && p.complete && !milestoneWasShown(e, p.cumEnd)) {
+                        if (t < p.cumEnd && prog.totalRated >= p.cumEnd && !genuine) genuine = p;
+                        else markMilestoneShown(e, p.cumEnd);
+                    }
+                });
+                if (prog.allComplete && prog.totalTopics > 0 && !milestoneWasShown(e, prog.totalTopics) && !(t < prog.totalTopics)) {
+                    markMilestoneShown(e, prog.totalTopics), markMilestoneShown(e, 403);
+                }
+                if (genuine) return void showMilestoneCelebration(e, genuine.cumEnd, genuine);
+                if (!(prog.allComplete && t < prog.totalTopics)) return;
+            }
             for (let i = 0; i < prog.phases.length; i++) {
                 const p = prog.phases[i];
                 if ((p.key === "core" || p.key === "deeper") && p.complete && !milestoneWasShown(e, p.cumEnd)) {
