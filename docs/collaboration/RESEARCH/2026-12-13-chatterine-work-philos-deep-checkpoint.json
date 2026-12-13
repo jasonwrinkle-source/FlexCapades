@@ -222,6 +222,114 @@
       },
       "category": "Metaphysics & Ontology",
       "candidates": 3
+    },
+    {
+      "id": "xph0008",
+      "topic": "The Grand Normative Ethical Quartet",
+      "decision": "add",
+      "note": "Added 4 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "deontology": 3,
+        "consequentialism": 3,
+        "virtue-ethics": 3,
+        "care-ethics": 3
+      },
+      "category": "Axiology & Normative Ethics",
+      "candidates": 4
+    },
+    {
+      "id": "xph0009",
+      "topic": "Meta-Ethics Compass",
+      "decision": "add",
+      "note": "Added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "moral-realism": 3,
+        "moral-relativism": 3,
+        "error-theory": 3,
+        "expressivism": 3
+      },
+      "category": "Axiology & Normative Ethics",
+      "candidates": 3
+    },
+    {
+      "id": "xph0010",
+      "topic": "Intrinsic Value",
+      "decision": "add",
+      "note": "Added 4 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "hedonism": 3,
+        "eudaimonism": 4,
+        "desire-satisfaction": 3,
+        "objective-list": 3
+      },
+      "category": "Axiology & Normative Ethics",
+      "candidates": 4
+    },
+    {
+      "id": "xph0016",
+      "topic": "Scope of Moral Circle",
+      "decision": "add",
+      "note": "Added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "partial-loyalties-first": 3,
+        "impartial-sentientism": 3,
+        "ecocentric-holism": 4
+      },
+      "category": "Axiology & Normative Ethics",
+      "candidates": 3
+    },
+    {
+      "id": "xph0017",
+      "topic": "Population & Future Ethics",
+      "decision": "add",
+      "note": "Added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "person-affecting-focus": 3,
+        "longtermist-aggregation": 3
+      },
+      "category": "Axiology & Normative Ethics",
+      "candidates": 3
+    },
+    {
+      "id": "xph0011",
+      "topic": "The Consciousness Spectrum",
+      "decision": "add",
+      "note": "Added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "illusionism": 3,
+        "computational-functionalism": 4,
+        "biological-emergence": 3,
+        "panpsychism": 3,
+        "cosmopsychism": 3
+      },
+      "category": "Philosophy of Mind & Consciousness",
+      "candidates": 3
+    },
+    {
+      "id": "xph0022",
+      "topic": "Leading Neural Theory",
+      "decision": "add",
+      "note": "Added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "global-workspace-broadcast": 3,
+        "integrated-information": 3,
+        "predictive-processing": 3,
+        "higher-order-thought": 3
+      },
+      "category": "Philosophy of Mind & Consciousness",
+      "candidates": 3
+    },
+    {
+      "id": "xph0023",
+      "topic": "Causal Power of Qualia",
+      "decision": "add",
+      "note": "Added 2 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "epiphenomenal-passenger": 3,
+        "downward-mental-causation": 3
+      },
+      "category": "Philosophy of Mind & Consciousness",
+      "candidates": 2
     }
   ],
   "additions": [
@@ -802,18 +910,310 @@
         "https://plato.stanford.edu/entries/possible-worlds/"
       ],
       "note": "Personal rationale inferred from the discussion in Possible Worlds. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0008:care-ethics#CWPD1",
+      "topicId": "xph0008",
+      "blockKey": "care-ethics",
+      "text": "I ask who gets the midnight call when a care plan fails. An arrangement can look fair on paper while quietly assuming one person will always be available.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/feminism-ethics/"
+      ],
+      "note": "Personal rationale inferred from Feminist Ethics (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0008:virtue-ethics#CWPD2",
+      "topicId": "xph0008",
+      "blockKey": "virtue-ethics",
+      "text": "I want to learn to notice when someone needs help before they have to ask. A rule about how to respond once asked starts too late.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/ethics-virtue/"
+      ],
+      "note": "Personal rationale inferred from Virtue Ethics. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0008:deontology#CWPD3",
+      "topicId": "xph0008",
+      "blockKey": "deontology",
+      "text": "I think a person I have promised something to has a special power to release me from it. A calculation of benefits alone misses why their permission matters.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/ethics-deontological/"
+      ],
+      "note": "Personal rationale inferred from Deontological Ethics. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0008:consequentialism#CWPD4",
+      "topicId": "xph0008",
+      "blockKey": "consequentialism",
+      "text": "I want to count the harm I could have prevented by acting. Keeping my own hands clean can leave someone else paying the price.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/ethics-deontological/"
+      ],
+      "note": "Personal rationale inferred from Deontological Ethics. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0009:expressivism#CWPD1",
+      "topicId": "xph0009",
+      "blockKey": "expressivism",
+      "text": "Two people can agree on every fact about a proposed rule and still struggle over which rule to live by. I hear that struggle in their moral language.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/moral-cognitivism/"
+      ],
+      "note": "Personal rationale inferred from Moral Cognitivism vs. Non-Cognitivism. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0009:moral-realism#CWPD2",
+      "topicId": "xph0009",
+      "blockKey": "moral-realism",
+      "text": "I can reason from a moral claim inside an ‘if’ without endorsing it. That makes me think the claim has a stable meaning even when nobody is expressing approval.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/moral-cognitivism/"
+      ],
+      "note": "Personal rationale inferred from Moral Cognitivism vs. Non-Cognitivism. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0009:error-theory#CWPD3",
+      "topicId": "xph0009",
+      "blockKey": "error-theory",
+      "text": "I can explain why a community would teach an obligation as binding on everyone without believing that the obligation exists independently of the people teaching it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/moral-cognitivism/"
+      ],
+      "note": "Personal rationale inferred from Moral Cognitivism vs. Non-Cognitivism. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0010:desire-satisfaction#CWPD1",
+      "topicId": "xph0010",
+      "blockKey": "desire-satisfaction",
+      "text": "A promise I cared about can be kept after I have lost the ability to find out. I still want that success to count toward how well my life went.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/well-being/"
+      ],
+      "note": "Personal rationale inferred from Well-Being. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0010:objective-list#CWPD2",
+      "topicId": "xph0010",
+      "blockKey": "objective-list",
+      "text": "If someone has learned to want very little because every avenue was closed, I hesitate to call their life good just because those wishes were met.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/well-being/"
+      ],
+      "note": "Personal rationale inferred from Well-Being. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0010:hedonism#CWPD3",
+      "topicId": "xph0010",
+      "blockKey": "hedonism",
+      "text": "When someone insists an achievement improved my life, I want to know where its benefit ever entered my experience.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/well-being/"
+      ],
+      "note": "Personal rationale inferred from Well-Being. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0010:eudaimonism#CWPD4",
+      "topicId": "xph0010",
+      "blockKey": "eudaimonism",
+      "text": "An excellent performance that happened by accident would give me less reason to call my life flourishing than a skill I could exercise again.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/well-being/"
+      ],
+      "note": "Personal rationale inferred from Well-Being. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0016:ecocentric-holism#CWPD1",
+      "topicId": "xph0016",
+      "blockKey": "ecocentric-holism",
+      "text": "Even if I were the last human alive, I would feel I had done something wrong by destroying the last forest for amusement.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/ethics-environmental/"
+      ],
+      "note": "Personal rationale inferred from Environmental Ethics (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0016:impartial-sentientism#CWPD2",
+      "topicId": "xph0016",
+      "blockKey": "impartial-sentientism",
+      "text": "I worry that making sophisticated reasoning a condition for protection would exclude some humans I am certain deserve care.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/moral-animal/"
+      ],
+      "note": "Personal rationale inferred from The Moral Status of Animals. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0016:partial-loyalties-first#CWPD3",
+      "topicId": "xph0016",
+      "blockKey": "partial-loyalties-first",
+      "text": "A child who relies on me has organized their life around my showing up. Sending the same amount of help elsewhere would leave a particular trust broken.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/feminism-ethics/"
+      ],
+      "note": "Personal rationale inferred from Feminist Ethics (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0017:person-affecting-focus#CWPD1",
+      "topicId": "xph0017",
+      "blockKey": "person-affecting-focus",
+      "text": "I resist calling a world better simply because enough extra lives barely worth living outweigh a smaller population living wonderfully well.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/repugnant-conclusion/"
+      ],
+      "note": "Personal rationale inferred from The Repugnant Conclusion. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0017:longtermist-aggregation#CWPD2",
+      "topicId": "xph0017",
+      "blockKey": "longtermist-aggregation",
+      "text": "If everyone already alive does just as well and additional people lead rewarding lives, I find it hard to call their arrival a loss because the average falls.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/repugnant-conclusion/"
+      ],
+      "note": "Personal rationale inferred from The Repugnant Conclusion. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0017:person-affecting-focus#CWPD3",
+      "topicId": "xph0017",
+      "blockKey": "person-affecting-focus",
+      "text": "I feel a strong obligation to avoid bringing a child into a life of misery, yet no matching duty to have every happy child I could have.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/parenthood/"
+      ],
+      "note": "Personal rationale inferred from Parenthood and Procreation. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0011:cosmopsychism#CWPD1",
+      "topicId": "xph0011",
+      "blockKey": "cosmopsychism",
+      "text": "I find it easier to start with one subject and ask how separate perspectives arise than to explain how many private viewpoints could ever add up to one observer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/panpsychism/index.html"
+      ],
+      "note": "Personal rationale inferred from Panpsychism. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0011:panpsychism#CWPD2",
+      "topicId": "xph0011",
+      "blockKey": "panpsychism",
+      "text": "I am uneasy about drawing a sharp line between two nearly identical organisms where one has an inner life and the other has none at all.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/panpsychism/index.html"
+      ],
+      "note": "Personal rationale inferred from Panpsychism. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0011:biological-emergence#CWPD3",
+      "topicId": "xph0011",
+      "blockKey": "biological-emergence",
+      "text": "I want to explain changes in awareness during sleep and waking within a single organism before deciding which features a simulation would have to reproduce.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/consciousness/"
+      ],
+      "note": "Personal rationale inferred from Consciousness. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0022:higher-order-thought#CWPD1",
+      "topicId": "xph0022",
+      "blockKey": "higher-order-thought",
+      "text": "I can be wrong about what I am feeling. A theory that distinguishes a state from my representation of it gives me somewhere to locate the mistake.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/consciousness-higher/"
+      ],
+      "note": "Personal rationale inferred from Higher-Order Theories of Consciousness (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0022:global-workspace-broadcast#CWPD2",
+      "topicId": "xph0022",
+      "blockKey": "global-workspace-broadcast",
+      "text": "I am struck by how one glimpse can guide a spoken answer, a change of plan and a later memory. I want a common explanation for that flexibility.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/consciousness/"
+      ],
+      "note": "Personal rationale inferred from Consciousness. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0022:higher-order-thought#CWPD3",
+      "topicId": "xph0022",
+      "blockKey": "higher-order-thought",
+      "text": "I want to explain why an unnoticed perception can guide my hand even when I would sincerely deny seeing anything.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/consciousness-higher/"
+      ],
+      "note": "Personal rationale inferred from Higher-Order Theories of Consciousness (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0023:epiphenomenal-passenger#CWPD1",
+      "topicId": "xph0023",
+      "blockKey": "epiphenomenal-passenger",
+      "text": "Two effects of the same brain event could track each other perfectly. That makes me cautious about taking my report of pain as evidence that the feeling produced the report.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/epiphenomenalism/"
+      ],
+      "note": "Personal rationale inferred from Epiphenomenalism (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0023:downward-mental-causation#CWPD2",
+      "topicId": "xph0023",
+      "blockKey": "downward-mental-causation",
+      "text": "If the feeling itself never affects anything I say, I struggle to explain how I can talk so specifically about the difference between two sensations.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/epiphenomenalism/"
+      ],
+      "note": "Personal rationale inferred from Epiphenomenalism (Stanford Encyclopedia of Philosophy). No claim about prevalence."
     }
   ],
-  "reviewedTopicCount": 16,
+  "reviewedTopicCount": 24,
   "remainingTopicIds": [
-    "xph0008",
-    "xph0009",
-    "xph0010",
-    "xph0016",
-    "xph0017",
-    "xph0011",
-    "xph0022",
-    "xph0023",
     "xph0012",
     "xph0020",
     "xph0028",
