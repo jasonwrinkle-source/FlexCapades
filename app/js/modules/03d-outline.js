@@ -173,7 +173,12 @@
             e.stopPropagation()));
         }), sxOutlineScroller().addEventListener("scroll", sxHideOutlineTooltip, {
             passive: !0
-        }), // The inline row's sliders write one direction at a time.
+        });
+        // The inline row's sliders write one direction at a time.
+        // (Semicolon, not comma: a comma here turned the four
+        // helpers below into named function expressions in a comma
+        // chain, unreachable from the input/drag handlers --
+        // sxOutlineWriteDir was not defined at drag time.)
         // For a 2-pole (pair-topic linear) slider on a stance skin the
         // direction is a pole of the primary (advocacy) placement: a
         // flat To() would be invisible to ca() (it reads the placement
@@ -236,6 +241,17 @@
             try { rec = sxDecodeTopicStance(topicId, profileId); } catch (err) { rec = null; }
             if (!rec) return false;
             if (!rec[dir + "Known"]) return false;
+            // Give/receive topics: the arm is that direction's own
+            // appetite (appetite@give / appetite@receive in the
+            // receipt), stored giveIntensity / receiveIntensity --
+            // never the shared advocacy placement intensity, which
+            // would couple the two independent sides.
+            var grShape = (typeof sxWidgetConfig === "function") ? sxWidgetConfig(topicId) : null;
+            if (grShape && grShape.keys && grShape.keys[0] === "give" && grShape.keys[1] === "receive" && (dir === "give" || dir === "receive")) {
+                if (typeof sxStoreFlankRating !== "function") return false;
+                sxStoreFlankRating(topicId, dir + "Intensity", Math.max(-100, Math.min(100, Math.round(Number(app) || 0))), !1, profileId);
+                return true;
+            }
             var isSingle = Boolean(rec.isMonopole) || ((typeof sxWidgetConfig === "function") && sxWidgetConfig(topicId) && sxWidgetConfig(topicId).single);
             app = Math.max(-100, Math.min(100, Math.round(Number(app) || 0)));
             if (rec[dir + "IntensityKnown"] && !isSingle) {

@@ -188,6 +188,17 @@
            writes receptivity intensity, poles untouched. */
         function sxWritePlacementIntensity(mode, v) {
             if (!Qr) return;
+            // Give/receive placard: intensity boxes are the
+            // per-direction appetites (giveIntensity /
+            // receiveIntensity), not advocacy/receptivity flank
+            // intensities -- the two sides are independent.
+            try {
+                const grShape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(Qr) : null;
+                if (grShape && grShape.keys && grShape.keys[0] === "give" && grShape.keys[1] === "receive" && !grShape.single) {
+                    if (typeof sxStoreFlankRating === "function") sxStoreFlankRating(Qr, mode === "receptivity" ? "receiveIntensity" : "giveIntensity", Math.max(-100, Math.min(100, Math.round(Number(v) || 0))), !1, sxActiveProfileId());
+                    return;
+                }
+            } catch (err) { window.SX.sxErrLog("03e1-mark-dialog:gr-intensity", err); }
             try {
                 const o = sxRatingsForProfile(sxActiveProfileId());
                 const raw = (o && o[Qr] && typeof o[Qr] === "object") ? o[Qr] : {};
@@ -211,16 +222,47 @@
                 return;
             }
             const w = (shape && shape.widget) || "";
-            const inLinear = w === "linear-sliders" || w === "trilinear-sliders" || w === "quad-sliders" || w === "monopole-slider" || w === "trilinear-line" || Boolean(shape && shape.single);
+            const isGiveReceive = Boolean(shape && shape.keys && shape.keys[0] === "give" && shape.keys[1] === "receive" && !shape.single);
+            const inLinear = w === "linear-sliders" || w === "trilinear-sliders" || w === "quad-sliders" || w === "monopole-slider" || w === "trilinear-line" || Boolean(shape && shape.single) || isGiveReceive;
             const inSwitch = w === "xy-switchbox";
             let dual = false;
             try { dual = typeof sxDualPlacements === "function" && sxDualPlacements(id); } catch (err) { dual = false; }
             // Flat-line records (scalar "line", no placements) keep today's
             // behavior; the box serves dual-placement records only.
 
-            if (linBox) linBox.hidden = !(inLinear && dual);
+            if (linBox) linBox.hidden = !(inLinear && (dual || isGiveReceive));
             if (swBox) swBox.hidden = !(inSwitch && dual);
-            if ((!inLinear && !inSwitch) || !dual) return;
+            if ((!inLinear && !inSwitch) || (!dual && !isGiveReceive)) return;
+            if (isGiveReceive && linBox) {
+                // Appetite boxes are per-direction here:
+                // appetite@give / appetite@receive, stored
+                // giveIntensity / receiveIntensity, labelled with
+                // the topic's own words.
+                const labels = (shape && shape.labels) || ["Give", "Receive"];
+                const cols = linBox.querySelectorAll(".mark-tri-slider-label");
+                if (cols[0]) { cols[0].textContent = "● " + (labels[0] || "Give") + " appetite"; cols[0].title = labels[0] || "Give"; }
+                if (cols[1]) { cols[1].textContent = "○ " + (labels[1] || "Receive") + " appetite"; cols[1].title = labels[1] || "Receive"; }
+                const seedGR = (known, v, fallback) => known && Number.isFinite(Number(v)) ? Math.round(Number(v)) : fallback;
+                const bindGR = (input, out, key, fallback) => {
+                    if (!input) return;
+                    const rec2 = sxDecodeTopicStance(id, sxActiveProfileId()) || {};
+                    const val = seedGR(rec2[key + "Known"], rec2[key], fallback);
+                    input.value = String(Math.max(-100, Math.min(100, val)));
+                    if (out) out.textContent = String(val);
+                    if (!input.dataset.sxBound) {
+                        input.dataset.sxBound = "1";
+                        input.addEventListener("input", () => {
+                            const v = Math.max(-100, Math.min(100, Math.round(Number(input.value) || 0)));
+                            const o2 = document.getElementById(input.id + "Out");
+                            if (o2) o2.textContent = String(v);
+                            sxWritePlacementIntensity(input.id.indexOf("Rec") >= 0 ? "receptivity" : "advocacy", v);
+                        });
+                    }
+                };
+                bindGR(e.byId("markLinearIntensity"), e.byId("markLinearIntensityOut"), "giveIntensity", rec && rec.giveKnown ? Math.round(rec.give) : 0);
+                bindGR(e.byId("markLinearRecIntensity"), e.byId("markLinearRecIntensityOut"), "receiveIntensity", rec && rec.receiveKnown ? Math.round(rec.receive) : 0);
+                return;
+            }
             const seed = (p) => {
                 if (!p) return 0;
                 if (Number.isFinite(Number(p.intensity))) return Math.round(Number(p.intensity));

@@ -1014,7 +1014,12 @@
                 sxSyncCrossSliderPlacard(shape);
             } else {
                 // 2-Pole Interactive Topic: Directly render designated rating widget (2D Switchbox vs Linear Sliders)
-                if (shape.widget === "linear-sliders") {
+                if (shape.widget === "linear-sliders" || (shape.keys && shape.keys[0] === "give" && shape.keys[1] === "receive")) {
+                    // Give/receive (granularity audit 2026-12-12):
+                    // two independent appetite sliders with the
+                    // topic's own labels, not a leaning gradient.
+                    // Values are the stored give/receive poles;
+                    // both can be 100.
                     setOnlyWrap(linearRatings);
                     recvRow && (recvRow.hidden = !1);
                     role3Row && (role3Row.hidden = !0);

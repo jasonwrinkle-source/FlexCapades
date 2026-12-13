@@ -141,7 +141,13 @@
                 n.__sxCrossPair = pair;
                 r.append(poleBar, host);
                 h.append(r);
-            } else if (!i.single && i.keys && i.keys.length === 2) {
+            } else if (!i.single && i.keys && i.keys.length === 2 && !(i.keys[0] === "give" && i.keys[1] === "receive")) {
+                // Give/receive topics (351, granularity audit
+                // 2026-12-12) are NOT pair gradients: run it and
+                // face it are independent appetites, both can be
+                // 100. They fall through to the two independent
+                // range sliders below, labelled with the topic's
+                // own words; no leaning, no tradeoff.
                 // Pair topic: the placard's cross slider, in the row
                 // (owner ruling, 2026-11-25 — one widget in three
                 // places: placard, hypermap, hotlist). The two fader
@@ -231,7 +237,7 @@
                 }
             } else (i.single ? [ "give" ] : i.keys).forEach((n, a) => {
                 const r = document.createElement("label"), o = !i.single && "give" === i.labels[0] && "receive" === i.labels[1];
-                r.className = "outline-rating" + (i.single ? " outline-rating-single" : "");
+                r.className = "outline-rating" + (i.single ? " outline-rating-single" : (i.keys && i.keys[0] === "give" && i.keys[1] === "receive" ? " outline-rating-give-receive" : ""));
                 const s = document.createElement("span");
                 if (i.single) {
                     // Single topic (2026-12-12, owner): one pole at the
@@ -252,6 +258,12 @@
                     s.append(less, more);
                 } else {
                     s.className = "outline-rating-label", s.textContent = o ? n : i.labels[a] || n;
+                    // Give/receive label wears its pole colour, the
+                    // same source the hovertip name paints.
+                    if (i.keys && i.keys[0] === "give" && typeof sxPoleColor === "function") {
+                        const pc = sxPoleColor(e.id, n);
+                        if (pc) s.style.color = pc;
+                    }
                 }
                 const l = o ? function(e, t, n = sxActiveProfileId()) {
                     const i = sxWidgetConfig(e, n);
@@ -266,9 +278,12 @@
                 // always names the whole pole. No native title here —
                 // the shared popup is this row's one tooltip, and a
                 // title would arrive late and overlap it.
+                const grTip = (i.keys && i.keys[0] === "give" && i.keys[1] === "receive" && !i.single)
+                    ? `${s.textContent} — Independent appetite: slide right for more, left for less or aversion. This side does not trade off against “${i.labels[1 - a] || ""}” — both can be 100. Pull up/down while dragging for its separate appetite arm.`
+                    : "";
                 const tip = i.single
                     ? `${s.lastChild.textContent} — Slide toward “${s.lastChild.textContent}” (right) to vote for more appeal; slide away toward “less appeal” (left) for less or none. The further right, the more this appeals to you.`
-                    : l || (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
+                    : grTip || l || (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
                 if (tip) {
                     r.dataset.ratingTooltip = tip;
                     r.setAttribute("data-tooltip-tap-first", "");

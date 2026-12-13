@@ -4149,3 +4149,11 @@ body.sx-no-importers [data-test-choice="checklist"] {
 /* Single-topic slider reserves the same legend column so its track
    is the same length/alignment as dual-pole cross sliders. */
 .outline-rating-single{grid-template-columns:128px minmax(0,1fr);grid-template-areas:". poles" ". slider" ". output";column-gap:6px}
+
+/* Give/receive independent sliders (2026-12-12): label column
+   matches the cross-slider Adv/Rec legend column and the track
+   keeps the 34px compact inset, so track length/alignment match
+   dual-pole rows while each side moves independently. */
+.outline-rating-give-receive{grid-template-columns:128px minmax(0,1fr) 38px;column-gap:6px}
+.outline-rating-give-receive input[type=range]{width:calc(100% - 68px);margin:0 34px}
+.outline-rating-give-receive .outline-rating-label{font-weight:800}

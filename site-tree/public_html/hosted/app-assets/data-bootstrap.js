@@ -28210,7 +28210,12 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 sxSyncCrossSliderPlacard(shape);
             } else {
                 // 2-Pole Interactive Topic: Directly render designated rating widget (2D Switchbox vs Linear Sliders)
-                if (shape.widget === "linear-sliders") {
+                if (shape.widget === "linear-sliders" || (shape.keys && shape.keys[0] === "give" && shape.keys[1] === "receive")) {
+                    // Give/receive (granularity audit 2026-12-12):
+                    // two independent appetite sliders with the
+                    // topic's own labels, not a leaning gradient.
+                    // Values are the stored give/receive poles;
+                    // both can be 100.
                     setOnlyWrap(linearRatings);
                     recvRow && (recvRow.hidden = !1);
                     role3Row && (role3Row.hidden = !0);
@@ -28475,6 +28480,17 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
            writes receptivity intensity, poles untouched. */
         function sxWritePlacementIntensity(mode, v) {
             if (!Qr) return;
+            // Give/receive placard: intensity boxes are the
+            // per-direction appetites (giveIntensity /
+            // receiveIntensity), not advocacy/receptivity flank
+            // intensities -- the two sides are independent.
+            try {
+                const grShape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(Qr) : null;
+                if (grShape && grShape.keys && grShape.keys[0] === "give" && grShape.keys[1] === "receive" && !grShape.single) {
+                    if (typeof sxStoreFlankRating === "function") sxStoreFlankRating(Qr, mode === "receptivity" ? "receiveIntensity" : "giveIntensity", Math.max(-100, Math.min(100, Math.round(Number(v) || 0))), !1, sxActiveProfileId());
+                    return;
+                }
+            } catch (err) { window.SX.sxErrLog("03e1-mark-dialog:gr-intensity", err); }
             try {
                 const o = sxRatingsForProfile(sxActiveProfileId());
                 const raw = (o && o[Qr] && typeof o[Qr] === "object") ? o[Qr] : {};
@@ -28498,16 +28514,47 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 return;
             }
             const w = (shape && shape.widget) || "";
-            const inLinear = w === "linear-sliders" || w === "trilinear-sliders" || w === "quad-sliders" || w === "monopole-slider" || w === "trilinear-line" || Boolean(shape && shape.single);
+            const isGiveReceive = Boolean(shape && shape.keys && shape.keys[0] === "give" && shape.keys[1] === "receive" && !shape.single);
+            const inLinear = w === "linear-sliders" || w === "trilinear-sliders" || w === "quad-sliders" || w === "monopole-slider" || w === "trilinear-line" || Boolean(shape && shape.single) || isGiveReceive;
             const inSwitch = w === "xy-switchbox";
             let dual = false;
             try { dual = typeof sxDualPlacements === "function" && sxDualPlacements(id); } catch (err) { dual = false; }
             // Flat-line records (scalar "line", no placements) keep today's
             // behavior; the box serves dual-placement records only.
 
-            if (linBox) linBox.hidden = !(inLinear && dual);
+            if (linBox) linBox.hidden = !(inLinear && (dual || isGiveReceive));
             if (swBox) swBox.hidden = !(inSwitch && dual);
-            if ((!inLinear && !inSwitch) || !dual) return;
+            if ((!inLinear && !inSwitch) || (!dual && !isGiveReceive)) return;
+            if (isGiveReceive && linBox) {
+                // Appetite boxes are per-direction here:
+                // appetite@give / appetite@receive, stored
+                // giveIntensity / receiveIntensity, labelled with
+                // the topic's own words.
+                const labels = (shape && shape.labels) || ["Give", "Receive"];
+                const cols = linBox.querySelectorAll(".mark-tri-slider-label");
+                if (cols[0]) { cols[0].textContent = "● " + (labels[0] || "Give") + " appetite"; cols[0].title = labels[0] || "Give"; }
+                if (cols[1]) { cols[1].textContent = "○ " + (labels[1] || "Receive") + " appetite"; cols[1].title = labels[1] || "Receive"; }
+                const seedGR = (known, v, fallback) => known && Number.isFinite(Number(v)) ? Math.round(Number(v)) : fallback;
+                const bindGR = (input, out, key, fallback) => {
+                    if (!input) return;
+                    const rec2 = sxDecodeTopicStance(id, sxActiveProfileId()) || {};
+                    const val = seedGR(rec2[key + "Known"], rec2[key], fallback);
+                    input.value = String(Math.max(-100, Math.min(100, val)));
+                    if (out) out.textContent = String(val);
+                    if (!input.dataset.sxBound) {
+                        input.dataset.sxBound = "1";
+                        input.addEventListener("input", () => {
+                            const v = Math.max(-100, Math.min(100, Math.round(Number(input.value) || 0)));
+                            const o2 = document.getElementById(input.id + "Out");
+                            if (o2) o2.textContent = String(v);
+                            sxWritePlacementIntensity(input.id.indexOf("Rec") >= 0 ? "receptivity" : "advocacy", v);
+                        });
+                    }
+                };
+                bindGR(e.byId("markLinearIntensity"), e.byId("markLinearIntensityOut"), "giveIntensity", rec && rec.giveKnown ? Math.round(rec.give) : 0);
+                bindGR(e.byId("markLinearRecIntensity"), e.byId("markLinearRecIntensityOut"), "receiveIntensity", rec && rec.receiveKnown ? Math.round(rec.receive) : 0);
+                return;
+            }
             const seed = (p) => {
                 if (!p) return 0;
                 if (Number.isFinite(Number(p.intensity))) return Math.round(Number(p.intensity));
@@ -30266,7 +30313,13 @@ var xs = 0;
                 n.__sxCrossPair = pair;
                 r.append(poleBar, host);
                 h.append(r);
-            } else if (!i.single && i.keys && i.keys.length === 2) {
+            } else if (!i.single && i.keys && i.keys.length === 2 && !(i.keys[0] === "give" && i.keys[1] === "receive")) {
+                // Give/receive topics (351, granularity audit
+                // 2026-12-12) are NOT pair gradients: run it and
+                // face it are independent appetites, both can be
+                // 100. They fall through to the two independent
+                // range sliders below, labelled with the topic's
+                // own words; no leaning, no tradeoff.
                 // Pair topic: the placard's cross slider, in the row
                 // (owner ruling, 2026-11-25 — one widget in three
                 // places: placard, hypermap, hotlist). The two fader
@@ -30356,7 +30409,7 @@ var xs = 0;
                 }
             } else (i.single ? [ "give" ] : i.keys).forEach((n, a) => {
                 const r = document.createElement("label"), o = !i.single && "give" === i.labels[0] && "receive" === i.labels[1];
-                r.className = "outline-rating" + (i.single ? " outline-rating-single" : "");
+                r.className = "outline-rating" + (i.single ? " outline-rating-single" : (i.keys && i.keys[0] === "give" && i.keys[1] === "receive" ? " outline-rating-give-receive" : ""));
                 const s = document.createElement("span");
                 if (i.single) {
                     // Single topic (2026-12-12, owner): one pole at the
@@ -30377,6 +30430,12 @@ var xs = 0;
                     s.append(less, more);
                 } else {
                     s.className = "outline-rating-label", s.textContent = o ? n : i.labels[a] || n;
+                    // Give/receive label wears its pole colour, the
+                    // same source the hovertip name paints.
+                    if (i.keys && i.keys[0] === "give" && typeof sxPoleColor === "function") {
+                        const pc = sxPoleColor(e.id, n);
+                        if (pc) s.style.color = pc;
+                    }
                 }
                 const l = o ? function(e, t, n = sxActiveProfileId()) {
                     const i = sxWidgetConfig(e, n);
@@ -30391,9 +30450,12 @@ var xs = 0;
                 // always names the whole pole. No native title here —
                 // the shared popup is this row's one tooltip, and a
                 // title would arrive late and overlap it.
+                const grTip = (i.keys && i.keys[0] === "give" && i.keys[1] === "receive" && !i.single)
+                    ? `${s.textContent} — Independent appetite: slide right for more, left for less or aversion. This side does not trade off against “${i.labels[1 - a] || ""}” — both can be 100. Pull up/down while dragging for its separate appetite arm.`
+                    : "";
                 const tip = i.single
                     ? `${s.lastChild.textContent} — Slide toward “${s.lastChild.textContent}” (right) to vote for more appeal; slide away toward “less appeal” (left) for less or none. The further right, the more this appeals to you.`
-                    : l || (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
+                    : grTip || l || (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
                 if (tip) {
                     r.dataset.ratingTooltip = tip;
                     r.setAttribute("data-tooltip-tap-first", "");
@@ -32286,7 +32348,12 @@ var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             e.stopPropagation()));
         }), sxOutlineScroller().addEventListener("scroll", sxHideOutlineTooltip, {
             passive: !0
-        }), // The inline row's sliders write one direction at a time.
+        });
+        // The inline row's sliders write one direction at a time.
+        // (Semicolon, not comma: a comma here turned the four
+        // helpers below into named function expressions in a comma
+        // chain, unreachable from the input/drag handlers --
+        // sxOutlineWriteDir was not defined at drag time.)
         // For a 2-pole (pair-topic linear) slider on a stance skin the
         // direction is a pole of the primary (advocacy) placement: a
         // flat To() would be invisible to ca() (it reads the placement
@@ -32349,6 +32416,17 @@ var Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             try { rec = sxDecodeTopicStance(topicId, profileId); } catch (err) { rec = null; }
             if (!rec) return false;
             if (!rec[dir + "Known"]) return false;
+            // Give/receive topics: the arm is that direction's own
+            // appetite (appetite@give / appetite@receive in the
+            // receipt), stored giveIntensity / receiveIntensity --
+            // never the shared advocacy placement intensity, which
+            // would couple the two independent sides.
+            var grShape = (typeof sxWidgetConfig === "function") ? sxWidgetConfig(topicId) : null;
+            if (grShape && grShape.keys && grShape.keys[0] === "give" && grShape.keys[1] === "receive" && (dir === "give" || dir === "receive")) {
+                if (typeof sxStoreFlankRating !== "function") return false;
+                sxStoreFlankRating(topicId, dir + "Intensity", Math.max(-100, Math.min(100, Math.round(Number(app) || 0))), !1, profileId);
+                return true;
+            }
             var isSingle = Boolean(rec.isMonopole) || ((typeof sxWidgetConfig === "function") && sxWidgetConfig(topicId) && sxWidgetConfig(topicId).single);
             app = Math.max(-100, Math.min(100, Math.round(Number(app) || 0)));
             if (rec[dir + "IntensityKnown"] && !isSingle) {

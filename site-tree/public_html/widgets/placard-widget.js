@@ -362,11 +362,18 @@ function render(container, topic, topicId, state, opts) {
     : isSingle
     ? "● <b>Advocacy</b> (filled) · ○ <b>Receptivity</b> (ring) — <b>along the line: appeal</b> (toward “this appeals” = more appeal, away = less) · <b>pull a puck up/down: appetite</b>, separate from appeal (up = appetite, down = aversion)"
     : isGiveReceive
-    ? "● <b>Give</b> = how much you want to give it · ○ <b>Receive</b> = how much you want to receive it — <b>along the line: leaning</b> · <b>pull a puck up/down: appetite</b>, separate from leaning (up = appetite, down = aversion)"
+    ? "Two <b>independent</b> appetites — <b>" + esc(poles[0].label || "Give") + "</b> and <b>" + esc(poles[1].label || "Receive") + "</b> do not trade off; both can be 100. <b>Along each line:</b> how much that side appeals (right = more, left = less or aversion) · <b>pull a puck up/down:</b> its separate appetite arm"
     : "● <b>Advocacy</b> (filled) = how much you advocate it · ○ <b>Receptivity</b> (ring) = how receptive you are to it — <b>along the line: leaning</b>, where you stand between the poles · <b>pull a puck up/down: appetite</b>, separate from leaning (up = appetite, down = aversion)";
   if (isGiveReceive) {
-    $("adv-name").textContent = "Give — leaning";
-    $("rec-name").textContent = "Receive — leaning";
+    // Independent sliders labelled with the topic's own words
+    // (granularity audit 2026-12-12): no leaning, no tradeoff.
+    // State seeds keep their homes -- adv seed is the give value,
+    // rec seed the receive value -- and the receipt grammar is
+    // unchanged (give=/receive=, appetite@give/appetite@receive).
+    $("adv-name").textContent = poles[0].label || "Give";
+    $("rec-name").textContent = poles[1].label || "Receive";
+    $("adv-name").style.color = poleColor(0);
+    $("rec-name").style.color = poleColor(1);
   } else {
     $("adv-name").textContent = "Advocacy — leaning";
     $("rec-name").textContent = "Receptivity — leaning";
@@ -382,6 +389,10 @@ function render(container, topic, topicId, state, opts) {
     $("poles").innerHTML =
       '<span class="pw-pole pw-pole-less" tabindex="0" data-tip-name="less appeal" data-tip-def="Slide a puck away from “this appeals” toward this end to vote for less appeal, or none. Filled disc = advocacy, ring = receptivity; pull a puck up/down for appetite, separate from appeal.">less appeal</span>' +
       '<span class="pw-pole" tabindex="0" style="color:' + COLORS[2] + '" data-tip-name="' + esc(endLabel) + '" data-tip-def="' + esc(endTip) + '" data-tip-color="' + COLORS[2] + '">' + esc(endLabel) + "</span>";
+  } else if (isGiveReceive) {
+    $("poles").innerHTML =
+      '<span class="pw-pole pw-pole-less" tabindex="0" data-tip-name="aversion" data-tip-def="Left end of each independent slider: aversion, or none. Each side is rated on its own — sliding one never moves the other.">aversion</span>' +
+      '<span class="pw-pole" tabindex="0" style="color:' + COLORS[2] + '" data-tip-name="appetite" data-tip-def="Right end of each independent slider: full appetite for that side. Both sides can sit at 100 at once.">appetite</span>';
   } else {
     $("poles").innerHTML = poles.map(function (p, i) {
       var tip = tipPoles[i] || {};
@@ -507,9 +518,13 @@ function render(container, topic, topicId, state, opts) {
       bubble.style.left = puckX + "px";
       bubble.style.top = (stageH / 2 + dy) + "px";
       bubble.style.transform = puckX > stageW - 130 ? "translate(calc(-100% - 26px),-50%)" : "translate(26px,-50%)";
-      vals.innerHTML = "Leaning <b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>";
+      vals.innerHTML = isGiveReceive
+        ? "<b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>"
+        : "Leaning <b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>";
       puck.setAttribute("aria-valuenow", String(Math.round(lean)));
-      puck.setAttribute("aria-valuetext", (isSingle
+      puck.setAttribute("aria-valuetext", (isGiveReceive
+        ? ((dir === "advocacy" ? (poles[0].label || "Give") : (poles[1].label || "Receive")) + " " + Math.round(lean) + ", independent of the other side")
+        : isSingle
         ? (lean > 0 ? "leaning toward this appeals" : lean < 0 ? "leaning away from this appeals (less appeal)" : "neutral on appeal")
         : "leaning toward " + poleAt(lean)) + "; appetite " + (app > 0 ? "+" : "") + Math.round(app) + " (separate up/down arm)");
     }
