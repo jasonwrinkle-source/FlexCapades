@@ -5,25 +5,8 @@
     "sha256": "ffa339160c2d95cf13b4446e047efbf229454cb71c89847591c0cfcfaf562dfc",
     "topics": 40
   },
-  "reviewedTopicCount": 24,
-  "remainingTopicIds": [
-    "xli0020",
-    "xli0021",
-    "xli0022",
-    "xli0023",
-    "xli0037",
-    "xli0024",
-    "xli0025",
-    "xli0026",
-    "xli0027",
-    "xli0028",
-    "xli0029",
-    "xli0030",
-    "xli0031",
-    "xli0032",
-    "xli0033",
-    "xli0034"
-  ],
+  "reviewedTopicCount": 40,
+  "remainingTopicIds": [],
   "coverage": [
     {
       "id": "xli0001",
@@ -321,6 +304,199 @@
         "ecological": 4
       },
       "candidates": 2
+    },
+    {
+      "id": "xli0020",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Writing & script",
+      "topic": "Scripts & identity",
+      "baselineBlocks": {
+        "script-is-identity": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0021",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Writing & script",
+      "topic": "Texting & writing",
+      "baselineBlocks": {
+        "ruining-writing": 5,
+        "a-new-register": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0022",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Writing & script",
+      "topic": "Emoji",
+      "baselineBlocks": {
+        "a-paralanguage": 4,
+        "decoration": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0023",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Writing & script",
+      "topic": "Prose style",
+      "baselineBlocks": {
+        "plain": 4,
+        "baroque": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0037",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Writing & script",
+      "topic": "Speech or writing?",
+      "baselineBlocks": {
+        "speech-primary": 5,
+        "writing-primary": 4,
+        "both-realisations": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0024",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Words in motion",
+      "topic": "Semantic drift",
+      "baselineBlocks": {
+        "trust-the-drift": 4,
+        "hold-the-line": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0025",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Words in motion",
+      "topic": "Neologisms",
+      "baselineBlocks": {
+        "adopt-early": 4,
+        "make-them-earn-it": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0026",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Words in motion",
+      "topic": "Taboo words",
+      "baselineBlocks": {
+        "context": 4,
+        "inherent": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0027",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Words in motion",
+      "topic": "Deliberate language reform",
+      "baselineBlocks": {
+        "organic": 4,
+        "reform": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0028",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Words in motion",
+      "topic": "Etymology",
+      "baselineBlocks": {
+        "the-true-meaning": 4,
+        "a-good-story": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0029",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Learning & machines",
+      "topic": "Immersion vs grammar-first",
+      "baselineBlocks": {
+        "immersion": 4,
+        "grammar-first": 4,
+        "both-in-turn": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xli0030",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Learning & machines",
+      "topic": "The critical period",
+      "baselineBlocks": {
+        "a-real-window": 4,
+        "a-soft-slope": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0031",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Learning & machines",
+      "topic": "Translation philosophy",
+      "baselineBlocks": {
+        "foreignizing": 4,
+        "domesticating": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0032",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Learning & machines",
+      "topic": "Machine translation",
+      "baselineBlocks": {
+        "good-enough": 5,
+        "a-flattening": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0033",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Learning & machines",
+      "topic": "Animal & AI language",
+      "baselineBlocks": {
+        "continuity": 5,
+        "llm": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xli0034",
+      "decision": "add",
+      "note": "Distinct reasoning reviewed against canonical poles and earlier experimental candidates. Source context does not constitute population prevalence.",
+      "category": "Learning & machines",
+      "topic": "Sign languages",
+      "baselineBlocks": {
+        "full-languages": 4,
+        "a-different-kind": 5
+      },
+      "candidates": 3
     }
   ],
   "additions": [
@@ -1055,6 +1231,426 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC3171212/"
       ],
       "note": "The paper studies developments in morphological convention under social conditions. The preference for explicit transmission history is inferred."
+    },
+    {
+      "id": "R:xli0020:script-is-identity#CWLD1",
+      "topicId": "xli0020",
+      "blockKey": "script-is-identity",
+      "text": "I want readers to encounter our writing in the script they know when they increase the size of a page on their phone, instead of losing access to it through a bad fallback.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/cher-lreq/"
+      ],
+      "note": "W3C documents Cherokee support requirements. Home-script accessibility as a reason for retaining the script is inferred."
+    },
+    {
+      "id": "R:xli0020:script-is-identity#CWLD2",
+      "topicId": "xli0020",
+      "blockKey": "script-is-identity",
+      "text": "I want schools to be able to exchange editable documents in the script used by the community instead of treating its writing as a picture no one can revise.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/osge-lreq/"
+      ],
+      "note": "W3C documents Osage implementation requirements. Collaboration is an inferred reason distinct from overt display."
+    },
+    {
+      "id": "R:xli0021:ruining-writing#CWLD1",
+      "topicId": "xli0021",
+      "blockKey": "ruining-writing",
+      "text": "I want students to practice writing messages long enough to establish their purpose without relying on a familiar recipient to fill in what they left unsaid.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0736585325000036"
+      ],
+      "note": "The experiment studies length and punctuation in text interpretation. A concern about writing habits is an inference, not a demonstrated decline."
+    },
+    {
+      "id": "R:xli0021:a-new-register#CWLD2",
+      "topicId": "xli0021",
+      "blockKey": "a-new-register",
+      "text": "I would teach people to adapt their texting when a recipient may read the same form differently because of the message around it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0736585325000036"
+      ],
+      "note": "The study tests message length together with punctuation. Register adaptation is a teaching inference, not evidence of one universal convention."
+    },
+    {
+      "id": "R:xli0022:a-paralanguage#CWLD1",
+      "topicId": "xli0022",
+      "blockKey": "a-paralanguage",
+      "text": "I read a familiar group's repeated emoji exchanges as local interaction norms that a new member may need to learn.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://brenthecht.com/publications/ICWSM2016_emoji.pdf#page=1"
+      ],
+      "note": "The research shows variation in interpretation. Local convention as the explanation is inferred."
+    },
+    {
+      "id": "R:xli0022:decoration#CWLD2",
+      "topicId": "xli0022",
+      "blockKey": "decoration",
+      "text": "I keep the main claim in text because I want it to remain usable if someone copies a message into a form that drops the visual symbols.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG21/Understanding/media-alternative-prerecorded"
+      ],
+      "note": "W3C supplies the accessibility principle for equivalent information across formats. The copying and emoji application is inferred."
+    },
+    {
+      "id": "R:xli0023:plain#CWLD1",
+      "topicId": "xli0023",
+      "blockKey": "plain",
+      "text": "I put the reader's likely question first so someone can act without working through an explanation designed around the writer's own process.",
+      "status": "documented",
+      "sources": [
+        "https://www.cpsc.gov/About-CPSC/Policies-Statements-and-Directives/plain-language-principles"
+      ],
+      "researchContext": [],
+      "note": "The federal plain-language guidance explicitly recommends organizing for reader needs."
+    },
+    {
+      "id": "R:xli0023:baroque#CWLD2",
+      "topicId": "xli0023",
+      "blockKey": "baroque",
+      "text": "I value keeping a difficult sentence when the way it postpones a resolution is part of how the work holds my attention.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.asymptotejournal.com/blog/2021/05/26/perpetuating-the-original-in-translation-an-interview-with-ross-benjamin/"
+      ],
+      "note": "Benjamin's account addresses preserving effects of the original. The reader-response motive is inferred."
+    },
+    {
+      "id": "R:xli0037:speech-primary#CWLD1",
+      "topicId": "xli0037",
+      "blockKey": "speech-primary",
+      "text": "I study talk as spoken interaction when the timing of a reply can tell me something a later transcript would omit.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/19553212/"
+      ],
+      "note": "The study analyzes timing in actual turn exchanges. Choosing it as a research priority is inferred."
+    },
+    {
+      "id": "R:xli0037:writing-primary#CWLD2",
+      "topicId": "xli0037",
+      "blockKey": "writing-primary",
+      "text": "I prefer a text I can search and return to when I need to locate the exact part of a long message that concerns me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG21/Understanding/media-alternative-prerecorded"
+      ],
+      "note": "W3C describes durable text alternatives. Search as a preference is inferred."
+    },
+    {
+      "id": "R:xli0037:both-realisations#CWLD3",
+      "topicId": "xli0037",
+      "blockKey": "both-realisations",
+      "text": "I value captions that work with recorded speech because words on the screen and information in the sound can jointly help someone follow what is happening.",
+      "status": "documented",
+      "sources": [
+        "https://www.w3.org/WAI/media/av/captions/"
+      ],
+      "researchContext": [],
+      "note": "W3C describes what captions add, including meaningful non-speech audio, when used with a recording."
+    },
+    {
+      "id": "R:xli0024:trust-the-drift#CWLD1",
+      "topicId": "xli0024",
+      "blockKey": "trust-the-drift",
+      "text": "I want a reference to record competing senses while the change is happening, so I can read work from before and after it without guessing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "The lexicography chapter explains evidence collection. Using parallel senses over time is inferred."
+    },
+    {
+      "id": "R:xli0024:hold-the-line#CWLD2",
+      "topicId": "xli0024",
+      "blockKey": "hold-the-line",
+      "text": "I would define a changed term explicitly in a document with binding consequences so the date a reader learned the word does not affect the outcome.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.gov.scot/publications/drafting-matters-2016-guidance/pages/2/"
+      ],
+      "note": "Drafting practice addresses consistent terms and definitions. Applying it to ongoing meaning change is inferred."
+    },
+    {
+      "id": "R:xli0025:adopt-early#CWLD1",
+      "topicId": "xli0025",
+      "blockKey": "adopt-early",
+      "text": "I value searchable records of young terms because they help me find early accounts of a new practice even if the term later changes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "Lexicography takes recorded uses as evidence. Historical discovery is an inferred value of early recording."
+    },
+    {
+      "id": "R:xli0025:make-them-earn-it#CWLD2",
+      "topicId": "xli0025",
+      "blockKey": "make-them-earn-it",
+      "text": "I would wait to add a term to a general dictionary until there is enough evidence to describe who uses it and what register it belongs in.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "The chapter addresses lexicographic selection and evidence. Rich context as a threshold is an inference."
+    },
+    {
+      "id": "R:xli0026:context#CWLD1",
+      "topicId": "xli0026",
+      "blockKey": "context",
+      "text": "If I am explaining how a harmful term has been used, I want readers who encounter it to see why the example is there and who chose it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.apa.org/about/apa/equity-diversity-inclusion/language-guidelines"
+      ],
+      "note": "APA describes inclusive language around sensitive naming. The pedagogical framing of a quotation is inferred."
+    },
+    {
+      "id": "R:xli0026:inherent#CWLD2",
+      "topicId": "xli0026",
+      "blockKey": "inherent",
+      "text": "I prefer not to repeat a harmful word when I can explain what occurred without making that word the part that follows people through each retelling.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://apastyle.apa.org/style-grammar-guidelines/bias-free-language/general-principles/"
+      ],
+      "note": "APA advises careful choices about group labels and bias. The repeat-exposure rationale is inferred."
+    },
+    {
+      "id": "R:xli0027:reform#CWLD1",
+      "topicId": "xli0027",
+      "blockKey": "reform",
+      "text": "I would revise a sentence to use the pronoun a person actually asks me to use, including in reference work intended to outlast our conversation.",
+      "status": "documented",
+      "sources": [
+        "https://style.mla.org/using-singular-they/"
+      ],
+      "researchContext": [],
+      "note": "MLA directly supports use of a person's own pronouns. The durable reference example is illustrative."
+    },
+    {
+      "id": "R:xli0027:organic#CWLD2",
+      "topicId": "xli0027",
+      "blockKey": "organic",
+      "text": "Before proposing a replacement term, I want to know what members of the affected group are already choosing in their own communications.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "The lexicography source documents actual-use evidence. Community-led adoption as the reform criterion is inferred."
+    },
+    {
+      "id": "R:xli0028:the-true-meaning#CWLD1",
+      "topicId": "xli0028",
+      "blockKey": "the-true-meaning",
+      "text": "I use word history to track when two definitions that look identical came from different uses, which can help untangle an old text.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "The chapter describes organizing historical evidence. Application to interpreting a specific archival ambiguity is inferred."
+    },
+    {
+      "id": "R:xli0028:a-good-story#CWLD2",
+      "topicId": "xli0028",
+      "blockKey": "a-good-story",
+      "text": "I would treat a word's origin as one clue and check uses from the period I am reading before deciding which sense was intended.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-english-dictionaries/how-a-word-gets-into-an-english-dictionary/139CC9DC36DB0D975862FA3202077A70"
+      ],
+      "note": "The lexicography chapter's emphasis on attestation supports checking contemporary-to-the-text evidence. The research preference is inferred."
+    },
+    {
+      "id": "R:xli0029:immersion#CWLD1",
+      "topicId": "xli0029",
+      "blockKey": "immersion",
+      "text": "I want a class where the immediate feedback on a phrase is whether another learner can use it to respond to me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://oro.open.ac.uk/48886/1/20170131%20Thesis%20MEL%20Living%20Latin.pdf#page=167"
+      ],
+      "note": "The study concerns communicative teaching. The response criterion is inferred."
+    },
+    {
+      "id": "R:xli0029:both-in-turn#CWLD2",
+      "topicId": "xli0029",
+      "blockKey": "both-in-turn",
+      "text": "I would introduce a rule after a first attempt so learners can use the first version to recognize exactly what changed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://eric.ed.gov/?id=EJ1038925"
+      ],
+      "note": "The study examines contextual grammar teaching in writing. Transfer to second-language instruction is hypothetical."
+    },
+    {
+      "id": "R:xli0029:grammar-first#CWLD3",
+      "topicId": "xli0029",
+      "blockKey": "grammar-first",
+      "text": "I like seeing a short explanation of what a form can accomplish before being asked to distinguish it from several forms in a conversation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://eric.ed.gov/?id=EJ1038925"
+      ],
+      "note": "The source studies contextual grammar and writer choice. Advancing the explanation ahead of a listening task is inferred."
+    },
+    {
+      "id": "R:xli0030:a-real-window#CWLD1",
+      "topicId": "xli0030",
+      "blockKey": "a-real-window",
+      "text": "I am more persuaded by an age effect when the analysis estimates learning ability separately from how many years a learner has had to use it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6559801/"
+      ],
+      "note": "The study distinguishes age of first exposure, age at testing and years of experience. Support for a developmental window is an interpretive judgment."
+    },
+    {
+      "id": "R:xli0030:a-soft-slope#CWLD2",
+      "topicId": "xli0030",
+      "blockKey": "a-soft-slope",
+      "text": "I would not write off an older learner because estimating average learning rates from age groups does not show that a given adult has no path to advanced competence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6559801/"
+      ],
+      "note": "The paper estimates population patterns. Applying the distinction to educational decisions is inferred."
+    },
+    {
+      "id": "R:xli0031:foreignizing#CWLD1",
+      "topicId": "xli0031",
+      "blockKey": "foreignizing",
+      "text": "I want multilingual characters to keep switching where the difference between their languages carries information about their relationships.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.asymptotejournal.com/blog/2022/07/21/translating-multilingualism-an-interview-with-ros-schwartz/"
+      ],
+      "note": "Schwartz directly discusses multilingual translation choices. This specific general rule is inferred."
+    },
+    {
+      "id": "R:xli0031:domesticating#CWLD2",
+      "topicId": "xli0031",
+      "blockKey": "domesticating",
+      "text": "When language is intended for performance, I favor a version the listener can understand in the moment without having to pause or look up a note.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://asymptotejournal.com/special-feature/an-interview-with-chantel-bilodeau/"
+      ],
+      "note": "The interview concerns translation and theatrical practice. This audience-timing criterion is inferred."
+    },
+    {
+      "id": "R:xli0032:good-enough#CWLD1",
+      "topicId": "xli0032",
+      "blockKey": "good-enough",
+      "text": "I would use an approximate translation when I am sorting many texts and only need to identify the small number worth professional attention.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.atanet.org/client-assistance/machine-translation/"
+      ],
+      "note": "ATA describes appropriate machine-translation use for some purposes. Triage is an inferred conditional rationale."
+    },
+    {
+      "id": "R:xli0032:a-flattening#CWLD2",
+      "topicId": "xli0032",
+      "blockKey": "a-flattening",
+      "text": "I am wary of translation systems that hide how much variation there was in the source, because a reader may need to know that there are several voices.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.atanet.org/client-assistance/ata-position-paper-machine-translation-a-clear-approach-to-a-complex-topic/"
+      ],
+      "note": "ATA discusses assessing purpose, context, and quality. The multiple-voices rationale is inferred."
+    },
+    {
+      "id": "R:xli0033:continuity#CWLD1",
+      "topicId": "xli0033",
+      "blockKey": "continuity",
+      "text": "I would study whether nonhuman communicators manage turn order as part of a shared interaction, alongside asking whether each signal corresponds to something.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/19553212/"
+      ],
+      "note": "Human conversation research provides an analytical comparison. This candidate proposes a question without assigning language status to animals."
+    },
+    {
+      "id": "R:xli0033:llm#CWLD2",
+      "topicId": "xli0033",
+      "blockKey": "llm",
+      "text": "I want a language-capability evaluation to ask how a system handles unfamiliar communicative purposes rather than judge verbal fluency alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.atanet.org/client-assistance/machine-translation/"
+      ],
+      "note": "ATA distinguishes context-dependent translation uses. Applying that distinction to model competence is inferred."
+    },
+    {
+      "id": "R:xli0034:full-languages#CWLD1",
+      "topicId": "xli0034",
+      "blockKey": "full-languages",
+      "text": "I value a native-sign lexical resource that lets a learner look up a sign by its own characteristics without first knowing the English label.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5116008/"
+      ],
+      "note": "ASL-LEX provides properties of ASL signs. The learner lookup motive is inferred."
+    },
+    {
+      "id": "R:xli0034:a-different-kind#CWLD2",
+      "topicId": "xli0034",
+      "blockKey": "a-different-kind",
+      "text": "I want descriptions of signed conversation to treat reaching someone's visual attention as part of participating in a conversation, not as background noise around the words.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/26166917/"
+      ],
+      "note": "The study directly analyzes deaf children's attention-getting skills. The general analytical stance is inferred."
+    },
+    {
+      "id": "R:xli0034:a-different-kind#CWLD3",
+      "topicId": "xli0034",
+      "blockKey": "a-different-kind",
+      "text": "I study how sign learners alternate attention between an object and the person naming it, because the visual demands are part of how the language is learned.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8818049/"
+      ],
+      "note": "The study directly examines gaze allocation in signed word learning. The broader methodological preference is inferred."
     }
   ]
 }
