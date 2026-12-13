@@ -1390,6 +1390,15 @@
                 "5. PRIVACY: Never ask participants to paste raw Veiled ratings or private notes into this chat. Work only from what is below and what participants choose to voice aloud.",
                 ""
             ];
+            // Live rating-widget surfacing (2026-12-12, owner
+            // order): every AI prompt that conducts a conversation
+            // about the map or profiles surfaces each topic's
+            // rating widget from the server library and collects
+            // confirmed values at the end — the Steward room
+            // included. Canonical wording in core (05b3).
+            if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") {
+                lines.push(window.SX.sxRatingWidgetInstructionText(), "");
+            }
             // ABOUT THIS MAP section (2026-12-07, reworked): frames
             // the whole room as a talk about the map itself. The
             // archetype voices are recorded positions, not people;

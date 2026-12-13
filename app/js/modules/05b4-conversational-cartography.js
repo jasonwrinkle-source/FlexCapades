@@ -888,8 +888,11 @@
         if (__sxCartographyWired) return;
         if (typeof document === "undefined") return;
         __sxCartographyWired = true;
-        var talkBtn = byId("cartographyTalkButton");
-        if (talkBtn) talkBtn.addEventListener("click", function () { sxCartographyChoosePathway(); });
+        // "Talk about this map" Hot List entry removed
+        // (2026-12-12, owner order): Interview Me covers the
+        // answer-questions path and Setter/Scribe zero-profile
+        // cover the conversation path. The cartography dialog
+        // and composers remain for those flows.
         var encBtn = byId("cartographyPathEncounter");
         if (encBtn) encBtn.addEventListener("click", function () { sxCartographyStartPathway("encounter"); });
         var intBtn = byId("cartographyPathInterview");

@@ -913,7 +913,9 @@ setterDetailsSection = function setterDetailsSection() {
                 seenNames[key] = true;
             });
             if (duplicate) return "";
-            var opts = participants.length > 1 ? { participants: participants } : null;
+            // Widget instruction already rides the discussion
+            // composer — opt out here so it appears once.
+            var opts = participants.length > 1 ? { participants: participants, widget: false } : { widget: false };
             var parts = [
                 "PREDICTED RATINGS FOR THIS TALK — after the finished talk, look back over everything each person said in the conversation and forecast their likely post-indaba positions in the block below: a genuine prediction, not a reproduction of the ratings they came in with. The block is separate from the talk: never interrupt the talk to ask for a rating, never end a section with a question owed to the listener, and never let the capture turn the talk into an interview.",
                 window.SX.sxPredictedRatingsInstruction(ids, opts)
@@ -1336,7 +1338,7 @@ sxPrepScribeDialog = function sxPrepScribeDialog(precomputed, resetDraft) {
                 var allIds = (ctx.topicIds || []).slice();
                 var knownBlock = (window.SX && typeof window.SX.sxMapTalkKnownPositionsBlock === "function") ? window.SX.sxMapTalkKnownPositionsBlock(allIds) : "";
                 if (knownBlock) parts.push(knownBlock);
-                if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") parts.push(window.SX.sxPredictedRatingsInstruction(allIds));
+                if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") parts.push(window.SX.sxPredictedRatingsInstruction(allIds, { widget: false }));
                 if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") parts.push(window.SX.sxPredictedReasonsInstruction(allIds));
                 if (window.SX && typeof window.SX.sxPredictedAnnotationsInstruction === "function") parts.push(window.SX.sxPredictedAnnotationsInstruction(allIds));
                 var coveredIds = {};
@@ -3976,6 +3978,15 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 "5. PRIVACY: Never ask participants to paste raw Veiled ratings or private notes into this chat. Work only from what is below and what participants choose to voice aloud.",
                 ""
             ];
+            // Live rating-widget surfacing (2026-12-12, owner
+            // order): every AI prompt that conducts a conversation
+            // about the map or profiles surfaces each topic's
+            // rating widget from the server library and collects
+            // confirmed values at the end — the Steward room
+            // included. Canonical wording in core (05b3).
+            if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") {
+                lines.push(window.SX.sxRatingWidgetInstructionText(), "");
+            }
             // ABOUT THIS MAP section (2026-12-07, reworked): frames
             // the whole room as a talk about the map itself. The
             // archetype voices are recorded positions, not people;

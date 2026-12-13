@@ -1040,11 +1040,14 @@
 <button aria-label="Close interview prompt" class="close-btn" id="interviewMeClose" type="button">×</button>
 </div>
 <div class="dialog-body">
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">A guided tour of this map's questions. Copy the prompt into your AI chat and it will walk the questions in Guided Ladder order — the order shown here in the Hot List — one at a time, listing each question's poles. Answer in your own words, ask for more information, or ask it to clarify anything. Purely a tour: no ratings are suggested and nothing is recorded. If you want a position kept, rate it by hand here in the app.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">A guided tour of this map's questions. Copy the prompt into your AI chat and it will walk the questions in Guided Ladder order — the order shown here in the Hot List — one at a time, listing each question's poles. Answer in your own words, ask for more information, or ask it to clarify anything. As each topic comes up, the AI surfaces its rating widget for you to confirm or adjust, and collects the ratings at the end — paste its reply back below and confirm them on the Hot List. Nothing is recorded until you confirm.</p>
 <textarea id="interviewMePrompt" rows="8" readonly aria-label="Interview me prompt" style="width: 100%; box-sizing: border-box; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 12px; line-height: 1.5; resize: vertical;"></textarea>
 <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
 <button type="button" class="action-btn primary" id="interviewMeCopy">Copy interview prompt</button>
 </div>
 <p id="interviewMeStatus" role="status" style="font-size: 12px; color: #94a3b8; margin: 6px 0 0 0;"></p>
+<textarea id="interviewMePaste" rows="4" aria-label="Paste back the AI's response" placeholder="Paste the AI's reply here — the collected ratings come back in its paste-back block." style="width: 100%; box-sizing: border-box; padding: 10px; margin-top: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
+<p id="interviewMePasteStatus" role="status" style="font-size: 12px; color: #94a3b8; margin: 6px 0 0 0;"></p>
+<div id="interviewMePasteActions" hidden style="margin-top: 8px;"></div>
 </div>
 </dialog>

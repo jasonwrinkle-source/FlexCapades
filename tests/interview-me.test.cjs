@@ -2,8 +2,9 @@
 // the Hot List — full map appendix, questions in Guided Ladder
 // order (the Hot List display order, phases in order), one at a
 // time with
-// poles listed, clarification welcome, purely a tour: no ratings
-// block, no predicted ratings, no paste-back. Node, vm-based like
+// poles listed, clarification welcome, collecting ratings via
+// surfaced widgets into the paste-back receipt (owner correction
+// 2026-12-12). Node, vm-based like
 // the other suites: the module runs against a stubbed window.SX.
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
@@ -40,7 +41,8 @@ function fixtureSx() {
             ],
             totalTopics: 4
         }),
-        sxFullMapAppendixText: () => "FULL MAP — EVERY TOPIC ON THIS MAP (stub appendix)"
+        sxFullMapAppendixText: () => "FULL MAP — EVERY TOPIC ON THIS MAP (stub appendix)",
+        sxPredictedRatingsInstruction: (ids, opts) => "PREDICTED RATINGS (stub) LIVE RATING WIDGET widgets/all.html " + ids.join(",") + (opts && opts.participants ? " PROFILE" : "")
     };
 }
 
@@ -75,14 +77,16 @@ test("prompt carries instructions, ordered questions, and the appendix", () => {
     assert.ok(prompt.indexOf("TOUR ORDER") < prompt.indexOf("FULL MAP"));
 });
 
-test("prompt is purely a tour: no ratings format anywhere", () => {
+test("prompt collects ratings: widget surfacing + paste-back instruction", () => {
     const SX = loadInterviewMe(fixtureSx());
     const prompt = SX.sxInterviewMePromptText();
-    assert.ok(prompt.includes("PURELY A TOUR — NO RATINGS"));
-    assert.ok(!prompt.includes("@advocacy="));
-    assert.ok(!prompt.includes("@receptivity="));
-    assert.ok(!prompt.includes("<<<"));
-    assert.ok(!/predicted ratings? (block|line)/i.test(prompt.replace("no ratings block", "")));
+    assert.ok(prompt.includes("COLLECTING RATINGS ON THE TOUR"));
+    assert.ok(prompt.includes("surface its rating widget"));
+    assert.ok(prompt.includes("LIVE RATING WIDGET"));
+    assert.ok(prompt.includes("widgets/all.html"));
+    assert.ok(prompt.includes("confirmed on widget by hand"));
+    assert.ok(!prompt.includes("PURELY A TOUR"));
+    assert.ok(prompt.indexOf("COLLECTING RATINGS") < prompt.indexOf("PREDICTED RATINGS"));
 });
 
 test("steelman wording comes from the canonical indaba copy when loaded", () => {

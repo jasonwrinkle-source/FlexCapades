@@ -240,10 +240,23 @@
         ? "Before your next question, offer a tentative synthesis beginning with the exact prefix 'SYNTHESIS (tentative, inferred):' grounded only in the participant's expressed answers below, then invite correction. It is an inference, not their discovery."
         : "Ask the next question only; do not offer a synthesis this turn."
     ].join("\n");
+    // Live rating-widget surfacing (2026-12-12, owner order):
+    // a map-led inquiry is a conversation about the map and the
+    // participant's profile, so it carries the canonical widget
+    // instruction like every other conversation prompt. Only
+    // authorized material topics may be surfaced — the closed
+    // authorized list below bounds it. Canonical wording in
+    // core (05b3); guarded so the engine stands alone in tests.
+    if (enc.inquirySource === "map-led" && enc.material.some(function (m) { return m.topicId; })
+        && typeof window !== "undefined" && window.SX
+        && typeof window.SX.sxRatingWidgetInstructionText === "function") {
+      system += "\n" + window.SX.sxRatingWidgetInstructionText()
+        + "\nSurface widgets only for the authorized topics listed below, by their topic ids; never surface or name a topic outside that list.";
+    }
     var lines = ["Inquiry source: " + enc.inquirySource + "."];
     if (enc.inquirySource === "map-led" && enc.material.length) {
       lines.push("Authorized material that may suggest a question (do not quote values back as a diagnosis):");
-      enc.material.forEach(function (m) { lines.push("- " + m.label + (m.value == null ? "" : " (" + m.value + ")")); });
+      enc.material.forEach(function (m) { lines.push("- " + m.label + (m.topicId ? " [" + m.topicId + "]" : "") + (m.value == null ? "" : " (" + m.value + ")")); });
     } else {
       lines.push("No map material is authorized for this encounter; inquire from the participant's own words only.");
     }
