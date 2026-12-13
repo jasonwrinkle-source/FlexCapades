@@ -501,6 +501,14 @@ function render(container, topic, topicId, state, opts) {
       el.style.setProperty("--dir-color", crossColor(app));
       var stageW = stage.clientWidth || 0, stageH = stage.clientHeight || 54;
       var puckX = INSET + (pct / 100) * Math.max(40, stageW - INSET * 2);
+      /* Anchor on the puck's live centre, viewport-clamped
+         (owner report 2026-12-13: popup opened far from the
+         puck when a stale stage width parked it). */
+      var sr = stage.getBoundingClientRect(), pr = puck.getBoundingClientRect();
+      if (sr.width && pr.width) {
+        var half = (arm.offsetWidth || 78) / 2 + 4;
+        puckX = Math.max(half, Math.min(window.innerWidth - half, pr.left + pr.width / 2)) - sr.left;
+      }
       arm.style.left = puckX + "px";
       var inner = armInner(), pad = 16;
       arm.querySelectorAll(".pw-xs-tick").forEach(function (tk) {

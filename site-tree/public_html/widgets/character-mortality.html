@@ -152,6 +152,8 @@ function makeSlider(dir,leanKey,appKey){
   el.style.setProperty('--dir-color',crossColor(app));
   var stageW=stage.clientWidth||0,stageH=stage.clientHeight||54;
   var puckX=INSET+(pct/100)*Math.max(40,stageW-INSET*2);
+  var sr=stage.getBoundingClientRect(),pr=puck.getBoundingClientRect();
+  if(sr.width&&pr.width){var half=(arm.offsetWidth||78)/2+4;puckX=Math.max(half,Math.min(window.innerWidth-half,pr.left+pr.width/2))-sr.left;}
   arm.style.left=puckX+'px';
   var inner=armInner(),pad=16;
   arm.querySelectorAll('.pw-xs-tick').forEach(function(tk){var t=parseInt(tk.dataset.tick,10);tk.style.top=(pad+(1-(t+100)/200)*inner)+'px';});

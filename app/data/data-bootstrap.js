@@ -23932,8 +23932,30 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 var cy = sr.top + sr.height / 2, armH = arm.clientHeight || 192;
                 return x >= armLeft && x <= armLeft + 90 && y >= cy - armH / 2 - 6 && y <= cy + armH / 2 + 6;
             }
+            // Anchor the appetite popup on the puck's LIVE centre
+            // (owner report 2026-12-13, Quest row 54: popup opened
+            // far left of the puck, not under the cursor). The old
+            // left was computed in render() from stage.clientWidth
+            // at render time -- a row rendered while its phase was
+            // collapsed measured ~0 width, parked the arm at the
+            // track's left end, and openHover never re-anchored.
+            // Reading the puck rect at open/drag time cannot go
+            // stale; the centre is clamped so the popup stays in
+            // the viewport at the track ends.
+            function anchorArm() {
+                var sr = stage.getBoundingClientRect(), pr = puck.getBoundingClientRect();
+                if (!sr.width || !pr.width) return null;
+                var half = (arm.offsetWidth || 78) / 2 + 4;
+                var cx = pr.left + pr.width / 2;
+                cx = Math.max(half, Math.min(window.innerWidth - half, cx));
+                var x = cx - sr.left;
+                arm.style.left = x + "px";
+                bubble.style.left = x + "px";
+                return x;
+            }
             function hoverWatch(e) {
                 if (drag) return;
+                if (hoverOpen) anchorArm();
                 if (hoverBoundsContains(e.clientX, e.clientY)) { if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; } }
                 else scheduleHoverClose();
             }
@@ -23947,6 +23969,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     root.classList.add("arm-open");
                     if (!hoverWatching) { hoverWatching = true; window.addEventListener("pointermove", hoverWatch, true); }
                 }
+                anchorArm();
             }
             function closeHover() {
                 if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
@@ -24012,8 +24035,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     puck.style.setProperty("--puck-dy", "0px");
                     fill.style.width = "0%";
                     var parkX = inset + Math.max(40, stageW - inset * 2) / 2;
-                    arm.style.left = parkX + "px";
-                    bubble.style.left = parkX + "px";
+                    if (anchorArm() == null) { arm.style.left = parkX + "px"; bubble.style.left = parkX + "px"; }
                     bubble.style.top = (stageH / 2) + "px";
                     // W1B-3 (usability Wave 1B, fix 2026-12-09): keep
                     // aria-valuenow present even when unrated. The puck
@@ -24039,7 +24061,8 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 puck.setAttribute("aria-valuenow", String(Math.round(lean)));
                 puck.setAttribute("aria-valuetext", leanText + ", appetite " + (app > 0 ? "+" : "") + Math.round(app));
                 var puckX = inset + (pct / 100) * Math.max(40, stageW - inset * 2);
-                arm.style.left = puckX + "px";
+                var anchoredX = anchorArm();
+                if (anchoredX != null) puckX = anchoredX; else arm.style.left = puckX + "px";
                 if (!root.classList.contains("off-end")) {
                     puck.style.filter = "";
                     puck.style.opacity = "";
@@ -24087,7 +24110,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 root.classList.add("dragging");
                 root.classList.remove("off-end");
                 if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
-                if (get() || drag.wasUnrated) { hoverOpen = true; root.classList.add("arm-open"); }
+                if (get() || drag.wasUnrated) { hoverOpen = true; root.classList.add("arm-open"); anchorArm(); }
                 // Pointer capture is a convenience, never a load-bearing
                 // wall: some engines throw or quietly drop it for touch.
                 // The drag ALSO listens on window (capture phase) for the
@@ -24157,7 +24180,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     puck.style.filter = "grayscale(" + t + ")";
                     puck.style.opacity = String(1 - 0.55 * t);
                     puck.style.setProperty("--puck-dy", (drag.armEngaged ? (-app * (armInner() / 200)) : 0) + "px");
-                    arm.style.left = (inset + (sxCrossClamp(rawPct, -rp, 100 + rp) / 100) * rect.width) + "px";
+                    if (anchorArm() == null) arm.style.left = (inset + (sxCrossClamp(rawPct, -rp, 100 + rp) / 100) * rect.width) + "px";
                     vals.textContent = "Release to unrate";
                     return;
                 }
