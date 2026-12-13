@@ -1,0 +1,775 @@
+{
+  "skin": "discoursecapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "40362054e53faaf8c9f2aa6a5b9aebdc1ecc54b9bcb4519b710344d5e78b0ae0",
+    "topics": 51
+  },
+  "reviewedTopicCount": 12,
+  "remainingTopicIds": [
+    "xdi0013",
+    "xdi0014",
+    "xdi0015",
+    "xdi0016",
+    "xdi0017",
+    "xdi0018",
+    "xdi0019",
+    "xdi0020",
+    "xdi0021",
+    "xdi0022",
+    "xdi0023",
+    "xdi0024",
+    "xdi0025",
+    "xdi0026",
+    "xdi0027",
+    "xdi0028",
+    "xdi0029",
+    "xdi0030",
+    "xdi0031",
+    "xdi0032",
+    "xdi0033",
+    "xdi0034",
+    "xdi0035",
+    "xdi0036",
+    "xdi0037",
+    "xdi0038",
+    "xdi0039",
+    "xdi0040",
+    "xdi0041",
+    "xdi0042",
+    "xdi0043",
+    "xdi0044",
+    "xdi0045",
+    "xdi0046",
+    "xdi0047",
+    "xdi0048",
+    "xdi0049",
+    "xdi0050",
+    "xdi0051"
+  ],
+  "coverage": [
+    {
+      "id": "xdi0001",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Purpose",
+      "topic": "Truth and understanding",
+      "baselineBlocks": {
+        "truth": 3,
+        "understanding": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0002",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Purpose",
+      "topic": "Agreement",
+      "baselineBlocks": {
+        "convergence": 3,
+        "coexistence": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0003",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Purpose",
+      "topic": "Persuasion",
+      "baselineBlocks": {
+        "advocacy": 3,
+        "exploration": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0004",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Purpose",
+      "topic": "Practical learning",
+      "baselineBlocks": {
+        "argument": 3,
+        "practice": 3,
+        "reflection": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0005",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Purpose",
+      "topic": "Negative critique",
+      "baselineBlocks": {
+        "constructive-burden": 4,
+        "independent-critique": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0006",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Purpose",
+      "topic": "Success criteria",
+      "baselineBlocks": {
+        "improved-justification": 3,
+        "relationship-improvement": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0007",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Knowledge",
+      "topic": "Peer disagreement",
+      "baselineBlocks": {
+        "conciliation": 3,
+        "steadfastness": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0008",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Knowledge",
+      "topic": "Testimony",
+      "baselineBlocks": {
+        "presumptive-trust": 3,
+        "positive-grounds": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0009",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Knowledge",
+      "topic": "Expertise",
+      "baselineBlocks": {
+        "technical-deference": 3,
+        "public-scrutiny": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0010",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Knowledge",
+      "topic": "Perspective",
+      "baselineBlocks": {
+        "contextual-insight": 3,
+        "common-adjudication": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0011",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Knowledge",
+      "topic": "Tradition",
+      "baselineBlocks": {
+        "presumption-of-continuity": 3,
+        "presumption-of-review": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xdi0012",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct distinct reasons with source or source context.",
+      "category": "Knowledge",
+      "topic": "Proof burden",
+      "baselineBlocks": {
+        "reformer": 4,
+        "defender": 4
+      },
+      "candidates": 4
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xdi0001:truth#CWDD1",
+      "topicId": "xdi0001",
+      "blockKey": "truth",
+      "text": "When a disputed statement has entered a permanent record, establishing whether it is accurate matters even if everyone now understands how it got there.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ori.hhs.gov/definition-research-misconduct"
+      ],
+      "note": "ORI defines practices that invalidate the integrity of research records. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0001:truth#CWDD2",
+      "topicId": "xdi0001",
+      "blockKey": "truth",
+      "text": "I give evidence-testing priority when the same conclusion will be relied on by people who could not participate in the discussion.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0001:understanding#CWDD3",
+      "topicId": "xdi0001",
+      "blockKey": "understanding",
+      "text": "I initially want to know what counts as evidence to the other person. That lets us find where the kinds of claims we are making actually diverge.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.coe.int/en/web/reference-framework-of-competences-for-democratic-culture/model"
+      ],
+      "note": "The Council of Europe framework specifies skills and attitudes for democratic participation. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0001:understanding#CWDD4",
+      "topicId": "xdi0001",
+      "blockKey": "understanding",
+      "text": "I want the account's subject to confirm how I understood their experience before I extract a claim to test.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://oralhistory.org/wp-content/uploads/2022/08/OHA-Principles-and-Best-Practice-Print-Version-Updated-2022.pdf#page=8"
+      ],
+      "note": "The Oral History Association discusses informed consent, expectation setting and narrator review. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0002:convergence#CWDD1",
+      "topicId": "xdi0002",
+      "blockKey": "convergence",
+      "text": "Before relying on a commitment that will take multiple parties to deliver, I want an explicit agreement on who will do what.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://peacemaker.un.org/en/documents/united-nations-guidance-effective-mediation"
+      ],
+      "note": "UN mediation guidance describes consent, impartiality, ownership, preparedness and agreements. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0002:convergence#CWDD2",
+      "topicId": "xdi0002",
+      "blockKey": "convergence",
+      "text": "Even where people have different forecasts of what will happen, I want them to converge on what counts as a signal to change the common plan.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0002:coexistence#CWDD3",
+      "topicId": "xdi0002",
+      "blockKey": "coexistence",
+      "text": "I can accept a rule that lets us express distinct commitments without making one member explain why the other is permitted to participate.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.coe.int/en/web/reference-framework-of-competences-for-democratic-culture/model"
+      ],
+      "note": "The Council of Europe framework specifies skills and attitudes for democratic participation. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0002:coexistence#CWDD4",
+      "topicId": "xdi0002",
+      "blockKey": "coexistence",
+      "text": "Our official representatives may agree to a provisional working arrangement while the affected communities still need time to form views of their own.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://peacemaker.un.org/en/documents/united-nations-guidance-effective-mediation"
+      ],
+      "note": "UN mediation guidance describes consent, impartiality, ownership, preparedness and agreements. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0003:advocacy#CWDD1",
+      "topicId": "xdi0003",
+      "blockKey": "advocacy",
+      "text": "Presenting a developed proposal gives participants something specific to ask an expert or evidence provider to test.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0003:advocacy#CWDD2",
+      "topicId": "xdi0003",
+      "blockKey": "advocacy",
+      "text": "A person who is repeatedly treated as an example can take control of the agenda by making an explicit case for what must change.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/interculturaldialogue/en/good-practices/cultural-diversity-lens-practical-tool-integrate-culture-development-pedagogical-guide?hub=130"
+      ],
+      "note": "The UNESCO cultural-diversity lens includes diversity of perspectives, heritage and participation. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0003:exploration#CWDD3",
+      "topicId": "xdi0003",
+      "blockKey": "exploration",
+      "text": "I want to elicit people's answers before circulating the organization's preferred answer, so I can hear anything the early framing might have crowded out.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0003:exploration#CWDD4",
+      "topicId": "xdi0003",
+      "blockKey": "exploration",
+      "text": "I want a moment when people can try to answer from another viewpoint without being taken to have joined that side.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.coe.int/en/web/reference-framework-of-competences-for-democratic-culture/model"
+      ],
+      "note": "The Council of Europe framework specifies skills and attitudes for democratic participation. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0004:argument#CWDD1",
+      "topicId": "xdi0004",
+      "blockKey": "argument",
+      "text": "Arguments let a team make the grounds for a proposed exception explicit before learners imitate it as if it were a general rule.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/mutual/tools/rule.html"
+      ],
+      "note": "AHRQ describes a recognized process for raising and acknowledging concerns about harms. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0004:practice#CWDD2",
+      "topicId": "xdi0004",
+      "blockKey": "practice",
+      "text": "I learn whether I can manage an awkward conversation by trying to facilitate one, when I can still ask for guidance and get feedback.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.coe.int/en/web/reference-framework-of-competences-for-democratic-culture/model"
+      ],
+      "note": "The Council of Europe framework specifies skills and attitudes for democratic participation. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0004:reflection#CWDD3",
+      "topicId": "xdi0004",
+      "blockKey": "reflection",
+      "text": "I want the group to revisit an unexpectedly successful meeting and identify which part was repeatable.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0004:reflection#CWDD4",
+      "topicId": "xdi0004",
+      "blockKey": "reflection",
+      "text": "An interval between meetings lets the people who needed extra time reconsider the material before live discussion resumes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0005:constructive-burden#CWDD1",
+      "topicId": "xdi0005",
+      "blockKey": "constructive-burden",
+      "text": "When choosing between changes under a single budget, I want objections to help identify which revision people would actually be willing to fund.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0005:constructive-burden#CWDD2",
+      "topicId": "xdi0005",
+      "blockKey": "constructive-burden",
+      "text": "If a proposal represents concessions by several parties, I want a critic to say which of those commitments their suggested change would place at risk.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://peacemaker.un.org/en/documents/united-nations-guidance-effective-mediation"
+      ],
+      "note": "UN mediation guidance describes consent, impartiality, ownership, preparedness and agreements. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0005:independent-critique#CWDD3",
+      "topicId": "xdi0005",
+      "blockKey": "independent-critique",
+      "text": "A team member needs a way to raise a concern about imminent harm even if they cannot yet replace the plan.",
+      "status": "documented",
+      "sources": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/mutual/tools/rule.html"
+      ],
+      "researchContext": [],
+      "note": "AHRQ describes a recognized process for raising and acknowledging concerns about harms."
+    },
+    {
+      "id": "R:xdi0005:independent-critique#CWDD4",
+      "topicId": "xdi0005",
+      "blockKey": "independent-critique",
+      "text": "I want a finding of falsification considered on its merits even if the reviewer has no new explanation for the result.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ori.hhs.gov/definition-research-misconduct"
+      ],
+      "note": "ORI defines practices that invalidate the integrity of research records. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0006:improved-justification#CWDD1",
+      "topicId": "xdi0006",
+      "blockKey": "improved-justification",
+      "text": "I would call it progress if the group left a readable path from the evidence to its recommendation that absent people can inspect.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0006:improved-justification#CWDD2",
+      "topicId": "xdi0006",
+      "blockKey": "improved-justification",
+      "text": "A discussion has helped if it identifies which meaning of a question drove people's initial answers, so the next round can actually compare like with like.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0006:relationship-improvement#CWDD3",
+      "topicId": "xdi0006",
+      "blockKey": "relationship-improvement",
+      "text": "Two people who can agree how to approach their next disagreement may have repaired part of the working relationship without resolving the old dispute.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.acas.org.uk/mediation"
+      ],
+      "note": "Acas describes voluntary, confidential workplace mediation and its uses. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0006:relationship-improvement#CWDD4",
+      "topicId": "xdi0006",
+      "blockKey": "relationship-improvement",
+      "text": "I value a participant learning that they can invite another person back into discussion after a tense exchange.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.coe.int/en/web/reference-framework-of-competences-for-democratic-culture/model"
+      ],
+      "note": "The Council of Europe framework specifies skills and attitudes for democratic participation. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0007:conciliation#CWDD1",
+      "topicId": "xdi0007",
+      "blockKey": "conciliation",
+      "text": "If people I took to be independent peers reach the same objection by different methods, I want to reconsider how much confidence I placed in my method.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "note": "The encyclopedia identifies alternative responses to disagreement, including higher-order evidence and first-order grounds. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0007:conciliation#CWDD2",
+      "topicId": "xdi0007",
+      "blockKey": "conciliation",
+      "text": "I may suspend my confidence about which side read the evidence correctly while continuing to act under a previously agreed provisional rule.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/epistemology-social/"
+      ],
+      "note": "The encyclopedia reviews testimonial warrant and the role of others in acquiring knowledge. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0007:steadfastness#CWDD3",
+      "topicId": "xdi0007",
+      "blockKey": "steadfastness",
+      "text": "After giving opposed peer judgments equal weight, I can still follow the shared first-order evidence when it independently supports my original view.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "researchContext": [],
+      "note": "The encyclopedia identifies alternative responses to disagreement, including higher-order evidence and first-order grounds."
+    },
+    {
+      "id": "R:xdi0007:steadfastness#CWDD4",
+      "topicId": "xdi0007",
+      "blockKey": "steadfastness",
+      "text": "I distinguish someone being my peer in a field from being equally situated to judge the exact piece of evidence we are debating.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/disagreement/"
+      ],
+      "note": "The encyclopedia identifies alternative responses to disagreement, including higher-order evidence and first-order grounds. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0008:presumptive-trust#CWDD1",
+      "topicId": "xdi0008",
+      "blockKey": "presumptive-trust",
+      "text": "I am willing to listen to a first account of an unexpected event without asking the speaker to produce supporting material on the spot.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/epistemology-social/"
+      ],
+      "note": "The encyclopedia reviews testimonial warrant and the role of others in acquiring knowledge. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0008:presumptive-trust#CWDD2",
+      "topicId": "xdi0008",
+      "blockKey": "presumptive-trust",
+      "text": "I can accept a narrator's report as testimony about how they understood their own decision, even while other people may recall the outward event differently.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://oralhistory.org/wp-content/uploads/2022/08/OHA-Principles-and-Best-Practice-Print-Version-Updated-2022.pdf#page=8"
+      ],
+      "note": "The Oral History Association discusses informed consent, expectation setting and narrator review. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0008:positive-grounds#CWDD3",
+      "topicId": "xdi0008",
+      "blockKey": "positive-grounds",
+      "text": "I want to know how a reported result was generated before it is used to assess someone else's conduct.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ori.hhs.gov/definition-research-misconduct"
+      ],
+      "note": "ORI defines practices that invalidate the integrity of research records. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0008:positive-grounds#CWDD4",
+      "topicId": "xdi0008",
+      "blockKey": "positive-grounds",
+      "text": "The fact that several people repeated the same story is stronger evidence if there is reason to think they heard it independently.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0009:technical-deference#CWDD1",
+      "topicId": "xdi0009",
+      "blockKey": "technical-deference",
+      "text": "I defer to someone trained to identify when a process needs specialist input, especially when a dispute crosses the boundary of our own competence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://peacemaker.un.org/en/documents/united-nations-guidance-effective-mediation"
+      ],
+      "note": "UN mediation guidance describes consent, impartiality, ownership, preparedness and agreements. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0009:technical-deference#CWDD2",
+      "topicId": "xdi0009",
+      "blockKey": "technical-deference",
+      "text": "A specialist can help a mixed group decide which anomaly deserves attention before it spends time trying to resolve every anomaly.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0009:public-scrutiny#CWDD3",
+      "topicId": "xdi0009",
+      "blockKey": "public-scrutiny",
+      "text": "Participants should be able to request other evidence or expertise when the experts originally presented leave an important question unanswered.",
+      "status": "documented",
+      "sources": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "researchContext": [],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence."
+    },
+    {
+      "id": "R:xdi0009:public-scrutiny#CWDD4",
+      "topicId": "xdi0009",
+      "blockKey": "public-scrutiny",
+      "text": "If an expert draws on data given for another purpose, the people who supplied it deserve a chance to question that transfer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0010:contextual-insight#CWDD1",
+      "topicId": "xdi0010",
+      "blockKey": "contextual-insight",
+      "text": "A term used as evidence in two communities can refer to different practices. I want people from each context to describe its ordinary use.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rpl.hds.harvard.edu/religion-context"
+      ],
+      "note": "Harvard Religious and Public Life stresses contextual, internally diverse accounts of religions. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0010:contextual-insight#CWDD2",
+      "topicId": "xdi0010",
+      "blockKey": "contextual-insight",
+      "text": "A witness may know which parts of a local situation were left out of the official record because everyone at the time took them for granted.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://oralhistory.org/wp-content/uploads/2022/08/OHA-Principles-and-Best-Practice-Print-Version-Updated-2022.pdf#page=8"
+      ],
+      "note": "The Oral History Association discusses informed consent, expectation setting and narrator review. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0010:common-adjudication#CWDD3",
+      "topicId": "xdi0010",
+      "blockKey": "common-adjudication",
+      "text": "Both parties should have access to the same evidence pack when decisions about a shared arrangement have to be justified to people outside either group.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0010:common-adjudication#CWDD4",
+      "topicId": "xdi0010",
+      "blockKey": "common-adjudication",
+      "text": "I want a proposed common question to be understood in the same way by people from different backgrounds before comparing their answers.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0011:presumption-of-continuity#CWDD1",
+      "topicId": "xdi0011",
+      "blockKey": "presumption-of-continuity",
+      "text": "People may have built practices around an inherited festival or meeting schedule. I would try to learn what those linked practices depend on before changing it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/interculturaldialogue/en/good-practices/cultural-diversity-lens-practical-tool-integrate-culture-development-pedagogical-guide?hub=130"
+      ],
+      "note": "The UNESCO cultural-diversity lens includes diversity of perspectives, heritage and participation. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0011:presumption-of-continuity#CWDD2",
+      "topicId": "xdi0011",
+      "blockKey": "presumption-of-continuity",
+      "text": "Keeping a familiar process gives a newly formed team one stable point while it adjusts to several other changes at once.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0011:presumption-of-review#CWDD3",
+      "topicId": "xdi0011",
+      "blockKey": "presumption-of-review",
+      "text": "Historical change and internal diversity are reasons to examine a particular religious practice in context before treating an inherited description as timeless.",
+      "status": "documented",
+      "sources": [
+        "https://rpl.hds.harvard.edu/religion-context"
+      ],
+      "researchContext": [],
+      "note": "Harvard Religious and Public Life stresses contextual, internally diverse accounts of religions."
+    },
+    {
+      "id": "R:xdi0011:presumption-of-review#CWDD4",
+      "topicId": "xdi0011",
+      "blockKey": "presumption-of-review",
+      "text": "I would review a long-standing meeting practice if the people it excludes never had a practical way to tell its organizers why they stopped coming.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/planning/involving-users/"
+      ],
+      "note": "W3C describes involving people who use assistive technologies in evaluation. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0012:reformer#CWDD1",
+      "topicId": "xdi0012",
+      "blockKey": "reformer",
+      "text": "When several parties rely on the same live workflow, I want the proposer to explain how they will keep those handoffs working through a change.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0012:reformer#CWDD2",
+      "topicId": "xdi0012",
+      "blockKey": "reformer",
+      "text": "I want to know exactly which existing safeguard the reform intends to replace before treating its old friction as unnecessary.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0012:defender#CWDD3",
+      "topicId": "xdi0012",
+      "blockKey": "defender",
+      "text": "A service retaining an old data field should be able to say what purpose it serves now, even if adding it once had a reason.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Discourse motive is inferred."
+    },
+    {
+      "id": "R:xdi0012:defender#CWDD4",
+      "topicId": "xdi0012",
+      "blockKey": "defender",
+      "text": "When the mandate has changed, defenders ought to show that the standing rule still advances the goal members actually delegated.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Discourse motive is inferred."
+    }
+  ]
+}
