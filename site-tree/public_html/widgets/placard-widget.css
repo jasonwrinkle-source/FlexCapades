@@ -53,7 +53,7 @@
 .pw-xs-track::before{left:0}
 .pw-xs-track::after{right:0}
 .pw-xs-mid{position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--muted);opacity:.35}
-.pw-xs-puck{position:absolute;top:50%;width:34px;height:34px;border-radius:50%;transform:translate(-50%,calc(-50% + var(--puck-dy,0px)));background:var(--dir-color);border:2px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:grab;touch-action:none;z-index:3;display:grid;place-items:center;outline-offset:3px}
+.pw-xs-puck{position:absolute;top:50%;width:34px;height:34px;border-radius:50%;transform:translate(-50%,calc(-50% + var(--puck-dy,0px)));background:var(--dir-color);border:2px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:grab;touch-action:none;z-index:42;display:grid;place-items:center;outline-offset:3px}
 .pw-xs[data-dir=receptivity] .pw-xs-puck{background:transparent;border:7px solid var(--dir-color);box-shadow:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 .pw-xs-puck:active{cursor:grabbing}
 .pw-xs-puck:focus-visible{outline:2px solid var(--focus)}
