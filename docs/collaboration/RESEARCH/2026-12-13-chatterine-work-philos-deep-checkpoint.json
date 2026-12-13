@@ -330,6 +330,76 @@
       },
       "category": "Philosophy of Mind & Consciousness",
       "candidates": 2
+    },
+    {
+      "id": "xph0012",
+      "topic": "Responses to the Absurd",
+      "decision": "add",
+      "note": "Added 4 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "camusian-revolt": 3,
+        "kierkegaardian-leap": 2,
+        "sartrean-freedom": 3,
+        "nietzschean-overcoming": 3,
+        "stoic-acceptance": 3,
+        "transhumanist-overcoming": 3,
+        "absurd-not-real": 3
+      },
+      "category": "Existentialism & The Human Condition",
+      "candidates": 4
+    },
+    {
+      "id": "xph0020",
+      "topic": "Death & Annihilation",
+      "decision": "add",
+      "note": "Added 3 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "epicurean-tranquility": 3,
+        "fierce-refusal-grief": 3
+      },
+      "category": "Existentialism & The Human Condition",
+      "candidates": 3
+    },
+    {
+      "id": "xph0028",
+      "topic": "Meaning of a life",
+      "decision": "add",
+      "note": "Added 4 hypotheses and retained 0 earlier candidates.",
+      "baselineBlocks": {
+        "objective": 3,
+        "created": 3,
+        "no-meaning": 3
+      },
+      "category": "Existentialism & The Human Condition",
+      "candidates": 4
+    },
+    {
+      "id": "xph0013",
+      "topic": "The Four Theories of Justice",
+      "decision": "add",
+      "note": "Added 3 hypotheses and retained 1 earlier candidates.",
+      "baselineBlocks": {
+        "distributive": 3,
+        "retributive": 3,
+        "restorative": 3,
+        "procedural": 3
+      },
+      "category": "Political Philosophy & Justice",
+      "candidates": 4
+    },
+    {
+      "id": "xph0029",
+      "topic": "Political legitimacy",
+      "decision": "add",
+      "note": "Added 4 hypotheses and retained 1 earlier candidates.",
+      "baselineBlocks": {
+        "consent": 3,
+        "outcomes": 4,
+        "procedures": 3,
+        "no-state": 3
+      },
+      "category": "Political Philosophy & Justice",
+      "candidates": 5
     }
   ],
   "additions": [
@@ -1210,14 +1280,248 @@
         "https://plato.stanford.edu/entries/epiphenomenalism/"
       ],
       "note": "Personal rationale inferred from Epiphenomenalism (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0012:camusian-revolt#CWPD1",
+      "topicId": "xph0012",
+      "blockKey": "camusian-revolt",
+      "text": "I can recognize the same limit being crossed in someone else’s life that I refuse to accept in my own. That gives me a reason to stand beside them even without a cosmic purpose.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2024/entries/camus/"
+      ],
+      "note": "Personal rationale inferred from Albert Camus. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0012:sartrean-freedom#CWPD2",
+      "topicId": "xph0012",
+      "blockKey": "sartrean-freedom",
+      "text": "Calling myself ‘just an employee’ can be a convenient way to pretend I had no choice. I want an outlook that makes me own the decisions hidden inside a role.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/existentialism/"
+      ],
+      "note": "Personal rationale inferred from Existentialism (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0012:camusian-revolt#CWPD3",
+      "topicId": "xph0012",
+      "blockKey": "camusian-revolt",
+      "text": "I distrust promises of a perfect future that ask us to excuse cruelty today. I would rather keep resisting an injustice than give myself permission to do anything in the name of ending it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2024/entries/camus/"
+      ],
+      "note": "Personal rationale inferred from Albert Camus. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0012:sartrean-freedom#CWPD4",
+      "topicId": "xph0012",
+      "blockKey": "sartrean-freedom",
+      "text": "A promise I made years ago still needs my decision to honor it today. I find something freeing in having to choose again.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/existentialism/"
+      ],
+      "note": "Personal rationale inferred from Existentialism (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0020:epicurean-tranquility#CWPD1",
+      "topicId": "xph0020",
+      "blockKey": "epicurean-tranquility",
+      "text": "I feel no dread about the centuries before I was born. When I imagine the years after my death, that symmetry helps quiet my fear.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/death/"
+      ],
+      "note": "Personal rationale inferred from Death (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0020:fierce-refusal-grief#CWPD2",
+      "topicId": "xph0020",
+      "blockKey": "fierce-refusal-grief",
+      "text": "I can lose something without ever learning of the loss. The years I might otherwise have had matter to me even if I will never feel their absence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/death/"
+      ],
+      "note": "Personal rationale inferred from Death (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0020:fierce-refusal-grief#CWPD3",
+      "topicId": "xph0020",
+      "blockKey": "fierce-refusal-grief",
+      "text": "I have plans that reach into next year in a way none could reach into the century before my birth. That makes the two stretches of nonexistence feel quite different to me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/death/"
+      ],
+      "note": "Personal rationale inferred from Death (Stanford Encyclopedia of Philosophy). No claim about prevalence."
+    },
+    {
+      "id": "R:xph0028:objective#CWPD1",
+      "topicId": "xph0028",
+      "blockKey": "objective",
+      "text": "A researcher could die convinced she had failed and still have made a discovery that changed countless lives. I think she could be mistaken about the significance of her own life.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "note": "Personal rationale inferred from The Meaning of Life. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0028:created#CWPD2",
+      "topicId": "xph0028",
+      "blockKey": "created",
+      "text": "Two people could spend their days doing identical work while only one has made it their own. I want a theory that can explain the difference from the inside.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "note": "Personal rationale inferred from The Meaning of Life. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0028:no-meaning#CWPD3",
+      "topicId": "xph0028",
+      "blockKey": "no-meaning",
+      "text": "I can explain why each person and project matters to me without seeing a further question that my life as a whole must answer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "note": "Personal rationale inferred from The Meaning of Life. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0028:objective#CWPD4",
+      "topicId": "xph0028",
+      "blockKey": "objective",
+      "text": "When someone devotes a lifetime to a project built on a deception, I think the discovery can change our assessment even if their dedication was entirely sincere.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life-meaning/"
+      ],
+      "note": "Personal rationale inferred from The Meaning of Life. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0013:restorative#CWPH2",
+      "topicId": "xph0013",
+      "blockKey": "restorative",
+      "text": "I favor giving the person harmed a choice about taking part in a restorative process and the power to leave it. A process about repairing harm should not require them to participate on someone else’s terms.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitallibrary.un.org/nanna/record/617572/files/HandbookRestorativeJusticeProgrammes.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=67"
+      ],
+      "note": "UN guidance treats freely given and revocable consent as a safeguard. The argument that this makes a restorative option preferable is inferred."
+    },
+    {
+      "id": "R:xph0013:procedural#CWPD1",
+      "topicId": "xph0013",
+      "blockKey": "procedural",
+      "text": "Two holdings can look identical today even though one came from theft and the other from a gift. I need their histories to know who owes restitution.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/justice/"
+      ],
+      "note": "Personal rationale inferred from Justice. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0013:retributive#CWPD2",
+      "topicId": "xph0013",
+      "blockKey": "retributive",
+      "text": "I want a ceiling on punishment even if making an example of someone would deter many others. What they deserve sets a limit on what we may impose.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/justice-retributive/"
+      ],
+      "note": "Personal rationale inferred from Retributive Justice. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0013:distributive#CWPD3",
+      "topicId": "xph0013",
+      "blockKey": "distributive",
+      "text": "An equal share of resources can buy very different levels of independence for people with different needs. I care about what each person can actually do with their share.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/justice/"
+      ],
+      "note": "Personal rationale inferred from Justice. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0029:procedures#CWPH3",
+      "topicId": "xph0029",
+      "blockKey": "procedures",
+      "text": "I find a public decision easier to accept when ordinary residents can take part in making it. Paying travel costs and arranging care can open participation to people who could not otherwise afford to be there.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD guidance recommends inclusive support including expenses and care as part of representative deliberation. The first-person legitimacy judgment is inferred."
+    },
+    {
+      "id": "R:xph0029:consent#CWPD1",
+      "topicId": "xph0029",
+      "blockKey": "consent",
+      "text": "I distinguish taking part in a shared decision from agreeing that the group may decide for me. I want to know when I actually granted that authority.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/legitimacy/"
+      ],
+      "note": "Personal rationale inferred from Political Legitimacy. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0029:procedures#CWPD2",
+      "topicId": "xph0029",
+      "blockKey": "procedures",
+      "text": "I want a way to settle a dispute among equals when we also disagree about what would count as a good outcome.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/legitimacy/"
+      ],
+      "note": "Personal rationale inferred from Political Legitimacy. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0029:no-state#CWPD3",
+      "topicId": "xph0029",
+      "blockKey": "no-state",
+      "text": "I can have excellent reasons to follow a particular law without accepting a general duty to obey whoever enacted it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/legitimacy/"
+      ],
+      "note": "Personal rationale inferred from Political Legitimacy. No claim about prevalence."
+    },
+    {
+      "id": "R:xph0029:outcomes#CWPD4",
+      "topicId": "xph0029",
+      "blockKey": "outcomes",
+      "text": "If following a common authority helps each of us meet obligations we already have to one another, I see a reason to grant it authority within that limited domain.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/legitimacy/"
+      ],
+      "note": "Personal rationale inferred from Political Legitimacy. No claim about prevalence."
     }
   ],
-  "reviewedTopicCount": 24,
-  "remainingTopicIds": [
-    "xph0012",
-    "xph0020",
-    "xph0028",
-    "xph0013",
-    "xph0029"
-  ]
+  "reviewedTopicCount": 29,
+  "remainingTopicIds": []
 }
