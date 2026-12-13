@@ -679,7 +679,7 @@
             if (el && "function" == typeof sxShowMapTooltip) return void sxShowMapTooltip(el, touch, point);
             const rec = id && (sxNodeRegistry[id] || ("function" == typeof sxNodeById ? sxNodeById(id) : null));
             const text = rec && "function" == typeof sxPlacardAboutText ? sxPlacardAboutText(rec) : "";
-            window.SX.SX_TIP_SHOW && window.SX.SX_TIP_SHOW(el || In, rec && rec.label || "Topic", text, x, y);
+            window.SX.SX_TIP_SHOW && window.SX.SX_TIP_SHOW(el || In, rec && rec.label || "Topic", text, x, y, null, id);
         }
         function sxWidgetNoteOnDown(e, topicId) {
             if (!topicId) return !1;

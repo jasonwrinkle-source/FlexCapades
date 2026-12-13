@@ -513,7 +513,7 @@
                     } catch (e) { rated = false; }
                     const line = rated ? sxPoleLine(tipTopic, hit.key) : null;
                     if (line) {
-                        window.SX.SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(tipTopic, hit.key) : null);
+                        window.SX.SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(tipTopic, hit.key) : null, tipTopic);
                         return;
                     }
                 }

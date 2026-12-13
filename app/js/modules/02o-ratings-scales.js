@@ -230,13 +230,13 @@
         }
         function sxTooltipAttrs(e, t, n = "", i = {}) {
             const a = [ t, n ].filter(Boolean).join(" "), r = i.tapFirst ? " data-tooltip-tap-first" : !1 === i.hoverOnly ? "" : " data-tooltip-hover-only";
-            return ` data-ui-tooltip="${sxEscapeHtmlText(a)}" data-tooltip-name="${sxEscapeHtmlText(e || "Details")}" data-tooltip-definition="${sxEscapeHtmlText(t || "")}" data-tooltip-value="${sxEscapeHtmlText(n || "")}"${r}`;
+            return ` data-ui-tooltip="${sxEscapeHtmlText(a)}"${i.topicId ? ` data-tooltip-topic-id="${sxEscapeHtmlText(i.topicId)}"` : ""} data-tooltip-name="${sxEscapeHtmlText(e || "Details")}" data-tooltip-definition="${sxEscapeHtmlText(t || "")}" data-tooltip-value="${sxEscapeHtmlText(n || "")}"${r}`;
         }
         function sxTrimRatingPrefixText(e, t = sxActiveProfileId()) {
             return sxRatingSummaryText(e, t).replace(/^(?:Category|Rating) values?:\s*/i, "").replace(/\.$/, "");
         }
         function sxTopicTooltipAttrs(e, t, n = sxActiveProfileId(), i = {}) {
-            return sxTooltipAttrs(t?.label || "Topic", sxPlacardAboutText(t), sxTrimRatingPrefixText(e, n), i);
+            return sxTooltipAttrs(t?.label || "Topic", sxPlacardAboutText(t), sxTrimRatingPrefixText(e, n), { ...i, topicId: i.topicId || e });
         }
         function sxFlankText(e, t, n = sxActiveProfileId()) {
             const a = sxRatingRecord(e, n);

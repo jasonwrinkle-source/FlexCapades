@@ -644,6 +644,79 @@
                 pointerType: e.pointerType || "mouse"
             } : null;
         }
+        /* Pole mentions in hovertip/about text wear their pole colour
+           (owner reports 2026-11-30, 2026-12-12): names come from the
+           widget labels themselves -- give/receive topics say "run it /
+           play in it" in the question while their pole lines read
+           "Give -- run it", so label mentions are the ones that occur.
+           Matching is case-insensitive, word-bounded, longest first;
+           colour is sxPoleColor, the single source the widget labels
+           use, so tip and widget always agree. */
+        function sxColorPoleMentionsIn(def, topicId) {
+            try {
+                if (!def || !topicId || "function" != typeof sxWidgetConfig || "function" != typeof sxPoleColor) return;
+                const shape = sxWidgetConfig(topicId);
+                const keys = shape?.poleKeys || shape?.keys || [];
+                if (!keys.length || !def.textContent) return;
+                const mentions = [];
+                const seen = new Set();
+                const add = (name, col) => {
+                    name = String(name || "").trim();
+                    if (!name || !col || name.length < 3) return;
+                    const id = name.toLowerCase() + "|" + col;
+                    if (seen.has(id)) return;
+                    seen.add(id);
+                    mentions.push({ name, col });
+                };
+                keys.forEach((k, idx) => {
+                    const col = sxPoleColor(topicId, k);
+                    if (!col) return;
+                    add(shape.labels && shape.labels[idx], col);
+                    if ("function" == typeof sxPoleLine) {
+                        const line = sxPoleLine(topicId, k);
+                        if (line) {
+                            const parts = line.split(" — ");
+                            add(parts[0], col);
+                            // "Give — run it": the verb after the dash is
+                            // the label the question actually uses.
+                            if (parts.length > 1 && /^(give|receive)$/i.test(parts[0].trim())) add(parts.slice(1).join(" — "), col);
+                        }
+                    }
+                });
+                if (!mentions.length) return;
+                mentions.sort((a, b) => b.name.length - a.name.length);
+                const text = def.textContent;
+                const lower = text.toLowerCase();
+                const wordChar = (ch) => /[\p{L}\p{N}]/u.test(ch || "");
+                const findHit = (from) => {
+                    let hit = null, hitAt = -1;
+                    mentions.forEach((m) => {
+                        const needle = m.name.toLowerCase();
+                        let at = lower.indexOf(needle, from);
+                        while (at !== -1 && (wordChar(text[at - 1]) || wordChar(text[at + needle.length]))) at = lower.indexOf(needle, at + 1);
+                        if (at !== -1 && (hitAt === -1 || at < hitAt || (at === hitAt && m.name.length > hit.name.length))) { hit = m; hitAt = at; }
+                    });
+                    return hit ? { hit, hitAt } : null;
+                };
+                if (!findHit(0)) return;
+                const frag = document.createDocumentFragment();
+                let pos = 0;
+                while (pos < text.length) {
+                    const found = findHit(pos);
+                    if (!found) { frag.appendChild(document.createTextNode(text.slice(pos))); break; }
+                    if (found.hitAt > pos) frag.appendChild(document.createTextNode(text.slice(pos, found.hitAt)));
+                    const span = document.createElement("span");
+                    span.style.color = found.hit.col;
+                    span.style.fontWeight = "600";
+                    span.textContent = text.slice(found.hitAt, found.hitAt + found.hit.name.length);
+                    frag.appendChild(span);
+                    pos = found.hitAt + found.hit.name.length;
+                }
+                def.textContent = "";
+                def.appendChild(frag);
+            } catch (err) { window.SX.sxErrLog("pole-mentions", err); }
+        }
+        window.SX.sxColorPoleMentionsIn = sxColorPoleMentionsIn;
         const Fs = (() => {
             const n = e.byId("uiTooltip"), i = e.byId("uiTooltipName"), a = e.byId("uiTooltipDefinition"), r = e.byId("uiTooltipValue");
             let o = null, s = null, l = 0;
@@ -691,7 +764,7 @@
                     }(e, u);
                     if (!p.name && !p.definition && !p.value) return void sxHideUiTooltip();
                     t.clear(l), o && o !== e && o.isConnected && "uiTooltip" === o.getAttribute("aria-describedby") && o.removeAttribute("aria-describedby"),
-                    o = e, s = u.point ?? null, n.classList.toggle("ui-tooltip--panel", Boolean(e.closest && e.closest(".layout-editor"))), i.textContent = p.name, i.style.color = p.nameColor || "", a.textContent = p.definition,
+                    o = e, s = u.point ?? null, n.classList.toggle("ui-tooltip--panel", Boolean(e.closest && e.closest(".layout-editor"))), i.textContent = p.name, i.style.color = p.nameColor || "", a.textContent = p.definition, sxColorPoleMentionsIn(a, u.topicId || e.dataset?.tooltipTopicId || e.closest?.("[data-outline-id]")?.dataset.outlineId || e.closest?.("[data-layout-key]")?.dataset.layoutKey || null),
                     a.hidden = !p.definition, r.textContent = p.value;
                     const h = (e.closest ? e.closest("dialog") : null) || document.body;
                     n.parentNode !== h && h.appendChild(n), n.hidden = !1, e.setAttribute("aria-describedby", "uiTooltip"),
@@ -722,7 +795,7 @@
            has no DOM node per pole, so the paint module calls this with
            the canvas as anchor, the pole's full label as name, and its
            "Label — text" line as the definition. */
-        window.SX.SX_TIP_SHOW = function (anchorEl, name, text, clientX, clientY, nameColor) {
+        window.SX.SX_TIP_SHOW = function (anchorEl, name, text, clientX, clientY, nameColor, topicId) {
             if (!anchorEl) return;
             let tipName = name || "Details";
             let tipDef = text || "";
@@ -740,6 +813,7 @@
                 definition: tipDef,
                 value: "",
                 nameColor: nameColor || "",
+                topicId: topicId || null,
                 point: (Number.isFinite(clientX) && Number.isFinite(clientY)) ? { x: clientX, y: clientY, pointerType: "mouse" } : null
             });
         };
@@ -777,46 +851,9 @@
            so this post-pass wraps the name occurrences in spans after
            the show. */
         function sxColorAboutPoleMentions(e) {
-            try {
-                if (!e || !Fs.visibleFor(e)) return;
-                const row = getOutlineRow(e), topicId = row?.dataset.outlineId;
-                if (!topicId || "function" != typeof sxWidgetConfig || "function" != typeof sxPoleLine || "function" != typeof sxPoleColor) return;
-                const shape = sxWidgetConfig(topicId);
-                const keys = shape?.poleKeys || shape?.keys || [];
-                if (!keys.length) return;
-                const mentions = [];
-                keys.forEach((k) => {
-                    const line = sxPoleLine(topicId, k);
-                    const name = line ? line.split(" — ")[0].trim() : "";
-                    const col = sxPoleColor(topicId, k);
-                    if (name && col && name.length >= 3) mentions.push({ name, col });
-                });
-                if (!mentions.length) return;
-                mentions.sort((a, b) => b.name.length - a.name.length);
-                const def = document.getElementById("uiTooltipDefinition");
-                if (!def || !def.textContent) return;
-                const text = def.textContent;
-                if (!mentions.some((m) => text.includes(m.name))) return;
-                const frag = document.createDocumentFragment();
-                let rest = text;
-                while (rest) {
-                    let hit = null, hitAt = -1;
-                    mentions.forEach((m) => {
-                        const at = rest.indexOf(m.name);
-                        if (at !== -1 && (hitAt === -1 || at < hitAt || (at === hitAt && m.name.length > hit.name.length))) { hit = m; hitAt = at; }
-                    });
-                    if (!hit) { frag.appendChild(document.createTextNode(rest)); break; }
-                    if (hitAt > 0) frag.appendChild(document.createTextNode(rest.slice(0, hitAt)));
-                    const span = document.createElement("span");
-                    span.style.color = hit.col;
-                    span.style.fontWeight = "600";
-                    span.textContent = hit.name;
-                    frag.appendChild(span);
-                    rest = rest.slice(hitAt + hit.name.length);
-                }
-                def.textContent = "";
-                def.appendChild(frag);
-            } catch (err) { window.SX.sxErrLog("about-pole-mentions", err); }
+            if (!e || !Fs.visibleFor(e)) return;
+            const row = getOutlineRow(e);
+            sxColorPoleMentionsIn(document.getElementById("uiTooltipDefinition"), row?.dataset.outlineId);
         }
         function sxOutlineTooltipHost(e) {
             return e instanceof Element ? __sxClosestAction(e, "outlineTooltipSource") : null;
