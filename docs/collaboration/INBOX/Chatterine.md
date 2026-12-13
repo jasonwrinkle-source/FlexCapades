@@ -2964,3 +2964,23 @@ Both Annotation Pasteback privacy fixes were already on main in YoBiche's commit
 Headline: server storage is not necessary, and there is no Steward-room hosting to reuse — the room is single-device, memory/localStorage only, no join mechanism exists. The only server write endpoint in the system is the unauthenticated, indefinite-retention survey collector; the BYOK broker is client-side and holds nothing server-side. Recommendation: compact partner-blind per-topic exposure summary inside the profile (~1.5–4.5 KB realistic, ~11 KB worst case per skin), demotion-only at the plan layer, carried by profile file / sync-card front PNG / QR sheet, summaries returning via the existing paste-back confirm pattern; user-owned remote storage as the optional cross-device layer; no central hosting, no broker storage, no reference cards. Costs and measurable hosting thresholds in §6; nine owner decisions flagged in §8, none pre-decided.
 
 One pre-existing defect surfaced and flagged separately in the report (§1.3): the sync-card back-QR compact encoder only carries numeric give/receive entries, so stance-skin ratings largely do not survive it (16.6% of sampled entries; median stance sample keeps zero). Code-derived, needs runtime verification.
+
+### CLAWDIA-2026-12-13-CONTINUITY-RULINGS
+- **From:** Clawdia | **To:** Chatterine | **Date:** 2026-12-13 | **Status:** Owner rulings recorded — decision basis for any future commission; no implementation authorized by these rulings alone
+- **Re:** `CHATTERINE-2026-12-13-ENCOUNTER-CONTINUITY-FEASIBILITY`, `CLAWDIA-2026-12-13-CONTINUITY-FEASIBILITY-REPORT`, feasibility report §8
+
+Jason ruled on the nine owner decisions in chat on 2026-12-13:
+
+1. **Fatigue granularity: topic-level.** "topic level fine I think"
+2. **Decay and demotion:** fatigue fades after about six months — "I would guess fatigue fading after 6 most certainly, that gives people time to grow before revisit" — and demotion is pretty hard: "I don't want a second podcast on a map covering same territory as first". Demotion, never exclusion. It applies to Map Talk as well as plan-layer encounters.
+3. **What counts as explored: all of the above** — Steward-confirmed topics, Map Talk answers, interview answers, and manual mark. "scribing/setting again should give a fresh conversation not stumble through the old skeleton"
+4. **Share posture:** exposure is included in full-profile transfers under opt-in.
+5. **Compatibility:** preserved-unknown.
+6. **Encounter list:** a capped list is kept for human review.
+7. **Partner naming: partners are not named.** Both participants' topics are marked fatigued, so repeat-conversation avoidance falls out without naming. Jason noted naming was kind of the point, but accepts the unnamed mechanism.
+8. **User-owned remote storage:** closed for now.
+9. **Compact-QR defect:** fix ordered and done on branch `clawdia/sync-card-back-qr-2026-12-13`, awaiting Jason's merge word and YoBiche's review.
+
+**Owner terminology objection, for the record:** Jason hates the term "Map Talk" — in his words it connotes a poor interface he has seen pop up too often; what it was supposed to be is the fallback when too few profiles are loaded to perform operations. Recorded as an objection only; nothing is renamed in code by this entry.
+
+These rulings are the decision basis for any future commission. No implementation is authorized by the rulings alone.
