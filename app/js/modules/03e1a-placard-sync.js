@@ -507,6 +507,7 @@
                     if (w) w.hidden = (w !== activeWrap);
                 }
                 linearRatings && linearRatings.classList.remove("is-trilinear");
+                linearRatings && linearRatings.classList.remove("is-single");
                 sxSetMeterLine(activeWrap, id);
             };
 
@@ -970,8 +971,13 @@
                 role3Out && (role3Out.textContent = rec[k2 + "Known"] ? String(Math.round(rec[k2])) : "Unrated");
                 role4Out && (role4Out.textContent = rec[k3 + "Known"] ? String(Math.round(rec[k3])) : "Unrated");
             } else if (widget === "monopole-slider" || single) {
-                // 1-Pole Monopole Slider
+                // 1-Pole Monopole Slider: pole at the end of the line
+                // labelled "this appeals" (named sole pole keeps its
+                // label), less appeal at the far end; puck toward
+                // "this appeals" = more appeal. Full-width slider,
+                // same track alignment as the cross sliders.
                 setOnlyWrap(linearRatings);
+                linearRatings && linearRatings.classList.add("is-single");
 
                 recvRow && (recvRow.hidden = !0);
                 role3Row && (role3Row.hidden = !0);
@@ -980,7 +986,21 @@
                 role6Row && (role6Row.hidden = !0);
                 role7Row && (role7Row.hidden = !0);
                 role8Row && (role8Row.hidden = !0);
-                giveLabel && (giveLabel.textContent = shape.labels[0] || "Rating");
+                if (giveLabel) {
+                    const endLabel = (shape.labels && shape.labels[0] && shape.labels[0] !== "everything") ? shape.labels[0] : "this appeals";
+                    giveLabel.innerHTML = "";
+                    const less = document.createElement("span");
+                    less.className = "mark-single-less", less.textContent = "less appeal";
+                    less.setAttribute("data-ui-tooltip", "less appeal — Slide away from “" + endLabel + "” toward this end to vote for less appeal, or none.");
+                    less.setAttribute("data-tooltip-name", "less appeal");
+                    less.setAttribute("data-tooltip-definition", "Slide away from “" + endLabel + "” toward this end to vote for less appeal, or none.");
+                    const more = document.createElement("span");
+                    more.className = "mark-single-more", more.textContent = endLabel;
+                    more.setAttribute("data-ui-tooltip", endLabel + " — Slide toward “" + endLabel + "” (right) to vote for more appeal. The further right, the more this appeals to you.");
+                    more.setAttribute("data-tooltip-name", endLabel);
+                    more.setAttribute("data-tooltip-definition", "Slide toward “" + endLabel + "” (right) to vote for more appeal. The further right, the more this appeals to you.");
+                    giveLabel.append(less, more);
+                }
                 give.value = rec.giveKnown ? rec.give : 0;
                 giveOut && (giveOut.textContent = rec.giveKnown ? String(Math.round(rec.give)) : "Unrated");
             } else if (widget === "trilinear-line") {

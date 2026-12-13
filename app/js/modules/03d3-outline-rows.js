@@ -231,9 +231,28 @@
                 }
             } else (i.single ? [ "give" ] : i.keys).forEach((n, a) => {
                 const r = document.createElement("label"), o = !i.single && "give" === i.labels[0] && "receive" === i.labels[1];
-                r.className = "outline-rating";
+                r.className = "outline-rating" + (i.single ? " outline-rating-single" : "");
                 const s = document.createElement("span");
-                s.className = "outline-rating-label", s.textContent = o ? n : i.labels[a] || n;
+                if (i.single) {
+                    // Single topic (2026-12-12, owner): one pole at the
+                    // end of the line, labelled "this appeals" (a named
+                    // sole pole keeps its label there); the far end is
+                    // less appeal. Puck toward "this appeals" = more
+                    // appeal -- never the legacy "everything" label at
+                    // the less end, which read backwards. Pole bar
+                    // spans the track; slider below is full row width,
+                    // same track length/alignment as dual-pole cross
+                    // sliders (34px compact inset each side).
+                    const endLabel = (i.labels && i.labels[0] && i.labels[0] !== "everything") ? i.labels[0] : "this appeals";
+                    s.className = "outline-single-poles";
+                    const less = document.createElement("span");
+                    less.className = "outline-single-less", less.textContent = "less appeal";
+                    const more = document.createElement("span");
+                    more.className = "outline-single-more", more.textContent = endLabel;
+                    s.append(less, more);
+                } else {
+                    s.className = "outline-rating-label", s.textContent = o ? n : i.labels[a] || n;
+                }
                 const l = o ? function(e, t, n = sxActiveProfileId()) {
                     const i = sxWidgetConfig(e, n);
                     if (i.single || "give" !== i.labels[0] || "receive" !== i.labels[1]) return "";
@@ -247,7 +266,9 @@
                 // always names the whole pole. No native title here —
                 // the shared popup is this row's one tooltip, and a
                 // title would arrive late and overlap it.
-                const tip = l || (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
+                const tip = i.single
+                    ? `${s.lastChild.textContent} — Slide toward “${s.lastChild.textContent}” (right) to vote for more appeal; slide away toward “less appeal” (left) for less or none. The further right, the more this appeals to you.`
+                    : l || (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
                 if (tip) {
                     r.dataset.ratingTooltip = tip;
                     r.setAttribute("data-tooltip-tap-first", "");
@@ -268,7 +289,7 @@
                 }
                 const c = document.createElement("input");
                 c.type = "range", c.min = "-100", c.max = "100", c.step = "1", c.value = "0", c.dataset.outlineDirection = n, 
-                c.setAttribute("aria-label", `${e.label}, ${s.textContent}${l ? `: ${l.replace(/^[^:]+:\s*/, "")}` : ""}`);
+                c.setAttribute("aria-label", i.single ? `${e.label}, less appeal to ${s.lastChild.textContent}` : `${e.label}, ${s.textContent}${l ? `: ${l.replace(/^[^:]+:\s*/, "")}` : ""}`);
                 const d = document.createElement("output");
                 r.append(s, c, d), h.append(r);
             });

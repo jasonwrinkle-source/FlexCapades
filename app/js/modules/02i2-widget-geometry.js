@@ -172,7 +172,7 @@
             }
             // The topic's own give/receive labels win. A parent id in the
             // single-slider set must not collapse Edge Play (or any other
-            // give/receive topic) to one "everything" slider.
+            // give/receive topic) to one single slider.
             if (We[e] && !Ue.has(e)) return {
                 single: !1,
                 widget: "xy-switchbox",
@@ -183,7 +183,7 @@
                 single: !0,
                 widget: "monopole-slider",
                 keys: [ "give" ],
-                labels: [ "everything" ]
+                labels: [ "this appeals" ]
             } : {
                 single: !1,
                 widget: "xy-switchbox",

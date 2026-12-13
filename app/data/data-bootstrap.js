@@ -4600,7 +4600,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             }
             // The topic's own give/receive labels win. A parent id in the
             // single-slider set must not collapse Edge Play (or any other
-            // give/receive topic) to one "everything" slider.
+            // give/receive topic) to one single slider.
             if (We[e] && !Ue.has(e)) return {
                 single: !1,
                 widget: "xy-switchbox",
@@ -4611,7 +4611,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
                 single: !0,
                 widget: "monopole-slider",
                 keys: [ "give" ],
-                labels: [ "everything" ]
+                labels: [ "this appeals" ]
             } : {
                 single: !1,
                 widget: "xy-switchbox",
@@ -23823,6 +23823,25 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             var bubble = root.querySelector(".xs-bubble");
             var vals = root.querySelector(".xs-vals");
             var labelEl = root.querySelector(".xs-label");
+            // Compact inline legend abbreviates Advocacy/Receptivity
+            // to Adv/Rec (owner, 2026-12-12 -- full words repeated
+            // everywhere); full words live in the hovertip and aria.
+            // Give/Receive are already short and stay whole.
+            function paintLabel() {
+                var short = compact ? ({ Advocacy: "Adv", Receptivity: "Rec" }[label] || label) : label;
+                labelEl.textContent = short;
+                if (short !== label) {
+                    var tip = label + (label === "Advocacy" ? " — the filled disc: how much you advocate this. Slide along the line to lean; pull up/down for appetite." : " — the ring: how receptive you are to this. Slide along the line to lean; pull up/down for appetite.");
+                    labelEl.setAttribute("data-ui-tooltip", tip);
+                    labelEl.setAttribute("data-tooltip-name", label);
+                    labelEl.setAttribute("data-tooltip-definition", tip.slice(label.length + 3));
+                    labelEl.tabIndex = 0;
+                } else {
+                    labelEl.removeAttribute("data-ui-tooltip");
+                    labelEl.removeAttribute("data-tooltip-name");
+                    labelEl.removeAttribute("data-tooltip-definition");
+                }
+            }
             var scaleEl = root.querySelector(".xs-scale");
             var leftScaleEl = root.querySelector(".xs-scale-left");
             var rightScaleEl = root.querySelector(".xs-scale-right");
@@ -23884,7 +23903,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 }
                 syncPuckAriaLabel();
             }
-            labelEl.textContent = label;
+            paintLabel();
             applyScale(leftLabel, rightLabel, { isPoles: scaleIsPoles, topicId: opts.topicId, keys: opts.poleKeys, centerLabel: opts.centerLabel, centerKey: opts.centerKey });
             [-100, -50, 0, 50, 100].forEach(function (t) {
                 var el = document.createElement("div");
@@ -24259,7 +24278,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 render: render,
                 setLabel: function (name) {
                     label = name || label;
-                    labelEl.textContent = label;
+                    paintLabel();
                     syncPuckAriaLabel();
                 },
                 setScale: function (left, right, scaleOpts) {
@@ -27684,6 +27703,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                     if (w) w.hidden = (w !== activeWrap);
                 }
                 linearRatings && linearRatings.classList.remove("is-trilinear");
+                linearRatings && linearRatings.classList.remove("is-single");
                 sxSetMeterLine(activeWrap, id);
             };
 
@@ -28147,8 +28167,13 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 role3Out && (role3Out.textContent = rec[k2 + "Known"] ? String(Math.round(rec[k2])) : "Unrated");
                 role4Out && (role4Out.textContent = rec[k3 + "Known"] ? String(Math.round(rec[k3])) : "Unrated");
             } else if (widget === "monopole-slider" || single) {
-                // 1-Pole Monopole Slider
+                // 1-Pole Monopole Slider: pole at the end of the line
+                // labelled "this appeals" (named sole pole keeps its
+                // label), less appeal at the far end; puck toward
+                // "this appeals" = more appeal. Full-width slider,
+                // same track alignment as the cross sliders.
                 setOnlyWrap(linearRatings);
+                linearRatings && linearRatings.classList.add("is-single");
 
                 recvRow && (recvRow.hidden = !0);
                 role3Row && (role3Row.hidden = !0);
@@ -28157,7 +28182,21 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 role6Row && (role6Row.hidden = !0);
                 role7Row && (role7Row.hidden = !0);
                 role8Row && (role8Row.hidden = !0);
-                giveLabel && (giveLabel.textContent = shape.labels[0] || "Rating");
+                if (giveLabel) {
+                    const endLabel = (shape.labels && shape.labels[0] && shape.labels[0] !== "everything") ? shape.labels[0] : "this appeals";
+                    giveLabel.innerHTML = "";
+                    const less = document.createElement("span");
+                    less.className = "mark-single-less", less.textContent = "less appeal";
+                    less.setAttribute("data-ui-tooltip", "less appeal — Slide away from “" + endLabel + "” toward this end to vote for less appeal, or none.");
+                    less.setAttribute("data-tooltip-name", "less appeal");
+                    less.setAttribute("data-tooltip-definition", "Slide away from “" + endLabel + "” toward this end to vote for less appeal, or none.");
+                    const more = document.createElement("span");
+                    more.className = "mark-single-more", more.textContent = endLabel;
+                    more.setAttribute("data-ui-tooltip", endLabel + " — Slide toward “" + endLabel + "” (right) to vote for more appeal. The further right, the more this appeals to you.");
+                    more.setAttribute("data-tooltip-name", endLabel);
+                    more.setAttribute("data-tooltip-definition", "Slide toward “" + endLabel + "” (right) to vote for more appeal. The further right, the more this appeals to you.");
+                    giveLabel.append(less, more);
+                }
                 give.value = rec.giveKnown ? rec.give : 0;
                 giveOut && (giveOut.textContent = rec.giveKnown ? String(Math.round(rec.give)) : "Unrated");
             } else if (widget === "trilinear-line") {
@@ -30317,9 +30356,28 @@ var xs = 0;
                 }
             } else (i.single ? [ "give" ] : i.keys).forEach((n, a) => {
                 const r = document.createElement("label"), o = !i.single && "give" === i.labels[0] && "receive" === i.labels[1];
-                r.className = "outline-rating";
+                r.className = "outline-rating" + (i.single ? " outline-rating-single" : "");
                 const s = document.createElement("span");
-                s.className = "outline-rating-label", s.textContent = o ? n : i.labels[a] || n;
+                if (i.single) {
+                    // Single topic (2026-12-12, owner): one pole at the
+                    // end of the line, labelled "this appeals" (a named
+                    // sole pole keeps its label there); the far end is
+                    // less appeal. Puck toward "this appeals" = more
+                    // appeal -- never the legacy "everything" label at
+                    // the less end, which read backwards. Pole bar
+                    // spans the track; slider below is full row width,
+                    // same track length/alignment as dual-pole cross
+                    // sliders (34px compact inset each side).
+                    const endLabel = (i.labels && i.labels[0] && i.labels[0] !== "everything") ? i.labels[0] : "this appeals";
+                    s.className = "outline-single-poles";
+                    const less = document.createElement("span");
+                    less.className = "outline-single-less", less.textContent = "less appeal";
+                    const more = document.createElement("span");
+                    more.className = "outline-single-more", more.textContent = endLabel;
+                    s.append(less, more);
+                } else {
+                    s.className = "outline-rating-label", s.textContent = o ? n : i.labels[a] || n;
+                }
                 const l = o ? function(e, t, n = sxActiveProfileId()) {
                     const i = sxWidgetConfig(e, n);
                     if (i.single || "give" !== i.labels[0] || "receive" !== i.labels[1]) return "";
@@ -30333,7 +30391,9 @@ var xs = 0;
                 // always names the whole pole. No native title here —
                 // the shared popup is this row's one tooltip, and a
                 // title would arrive late and overlap it.
-                const tip = l || (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
+                const tip = i.single
+                    ? `${s.lastChild.textContent} — Slide toward “${s.lastChild.textContent}” (right) to vote for more appeal; slide away toward “less appeal” (left) for less or none. The further right, the more this appeals to you.`
+                    : l || (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
                 if (tip) {
                     r.dataset.ratingTooltip = tip;
                     r.setAttribute("data-tooltip-tap-first", "");
@@ -30354,7 +30414,7 @@ var xs = 0;
                 }
                 const c = document.createElement("input");
                 c.type = "range", c.min = "-100", c.max = "100", c.step = "1", c.value = "0", c.dataset.outlineDirection = n, 
-                c.setAttribute("aria-label", `${e.label}, ${s.textContent}${l ? `: ${l.replace(/^[^:]+:\s*/, "")}` : ""}`);
+                c.setAttribute("aria-label", i.single ? `${e.label}, less appeal to ${s.lastChild.textContent}` : `${e.label}, ${s.textContent}${l ? `: ${l.replace(/^[^:]+:\s*/, "")}` : ""}`);
                 const d = document.createElement("output");
                 r.append(s, c, d), h.append(r);
             });

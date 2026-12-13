@@ -719,7 +719,7 @@ if (typeof window.SX.sxAttachTopicToString !== "function") {
     if (topic.widget === "monopole-slider") {
       cfg.poleKeys = keys;
       cfg.keys = ["give"];
-      cfg.labels = labels.length ? labels : ["everything"];
+      cfg.labels = labels.length ? labels : ["this appeals"];
     }
     if (topic.widget === "xy-switchbox") {
       if (!cfg.keys || !cfg.keys.length) cfg.keys = ["give", "receive"];

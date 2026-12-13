@@ -378,9 +378,9 @@ function render(container, topic, topicId, state, opts) {
        the same scale read the other way — less appeal — not a
        second pole and never give/receive. */
     var endLabel = poles[0].key === "self" ? "this appeals" : (poles[0].label || poles[0].key);
-    var endTip = (tipPoles[0] && tipPoles[0].text) || "Lean toward this end of the line = more appeal. Appetite is the separate up/down arm on each puck.";
+    var endTip = ((tipPoles[0] && tipPoles[0].text) ? tipPoles[0].text + " " : "") + "Slide a puck toward “" + endLabel + "” (right) to vote for more appeal; away (left) for less or none. Filled disc = advocacy, ring = receptivity; pull a puck up/down for appetite, separate from appeal.";
     $("poles").innerHTML =
-      '<span class="pw-pole pw-pole-less" tabindex="0" data-tip-name="less appeal" data-tip-def="Lean away from “this appeals” = less appeal. Appetite is the separate up/down arm on each puck.">less appeal</span>' +
+      '<span class="pw-pole pw-pole-less" tabindex="0" data-tip-name="less appeal" data-tip-def="Slide a puck away from “this appeals” toward this end to vote for less appeal, or none. Filled disc = advocacy, ring = receptivity; pull a puck up/down for appetite, separate from appeal.">less appeal</span>' +
       '<span class="pw-pole" tabindex="0" style="color:' + COLORS[2] + '" data-tip-name="' + esc(endLabel) + '" data-tip-def="' + esc(endTip) + '" data-tip-color="' + COLORS[2] + '">' + esc(endLabel) + "</span>";
   } else {
     $("poles").innerHTML = poles.map(function (p, i) {

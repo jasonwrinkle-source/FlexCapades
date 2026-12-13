@@ -2117,6 +2117,16 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 #profileTabs .profile-add-stack{display:flex;align-items:center;gap:6px;flex:0 0 auto;width:auto}
 #profileTabs .profile-add-stack.has-leniency{flex-basis:auto;width:auto}
 
+/* Single-topic slider (2026-12-12): pole bar less appeal -> this
+   appeals over a full-row-width track, same length/alignment as
+   dual-pole cross sliders (34px compact inset each side). */
+.outline-rating-single{grid-template-columns:minmax(0,1fr);grid-template-areas:"poles" "slider" "output";gap:2px 0}
+.outline-single-poles{grid-area:poles;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 34px;font-size:11px;font-weight:800;line-height:1.15}
+.outline-single-less{color:var(--muted)}
+.outline-single-more{color:var(--green);text-align:right}
+.outline-rating-single input[type=range]{grid-area:slider;width:calc(100% - 68px);margin:0 34px}
+.outline-rating-single output{grid-area:output;text-align:right;margin-right:34px}
+
 /* --- Component: 02-hypermap-boot-pill.css --- */
 /* Group 3b (Build 2026-10-20_0814): overscroll-behavior:contain on the
    editor's scroll containers — without it, wheel and touch scrolling
@@ -3848,6 +3858,17 @@ body[data-sx-view] main.shell>.workspace{display:none!important}
 
 
 
+/* Single-topic placard slider (2026-12-12): less appeal -> this
+   appeals pole bar over a full-width track aligned like the cross
+   sliders (38px inset each side). */
+#markRatings.is-single .mark-rating{display:grid!important;grid-template-areas:"poles poles poles" "slider output clear";grid-template-columns:1fr auto auto!important;align-items:center;gap:4px 12px;width:100%!important;max-width:100%!important;box-sizing:border-box}
+#markRatings.is-single #markGiveLabel{grid-area:poles;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 38px;overflow:visible!important;white-space:normal!important;font-size:12px;font-weight:800}
+#markRatings.is-single .mark-single-less{color:var(--muted)}
+#markRatings.is-single .mark-single-more{color:var(--green);text-align:right}
+#markRatings.is-single #markGive{grid-area:slider;width:calc(100% - 76px);margin:0 38px;min-width:140px}
+#markRatings.is-single #markGiveOut{grid-area:output}
+#markRatings.is-single #markGiveClear{grid-area:clear}
+
 /* --- Component: 07-polygon-cross-widgets.css --- */
 .mark-triangle-wrap, .mark-tetrad-wrap, .mark-compass-wrap, .mark-pentad-wrap, .mark-hexad-wrap, .mark-heptad-wrap, .mark-switchbox-wrap{margin:6px 0 4px 0;padding:6px 10px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.3);border-radius:8px;display:flex;flex-direction:column;gap:6px;width:fit-content;max-width:100%;align-self:center;}
 /* 2-pole cross slider (2026-11-25): the card is the pair-topic control, so it uses the full dialog content width instead of shrinking to its content (~360px on desktop). The other wraps keep fit-content for their canvases. */
@@ -4100,3 +4121,31 @@ body.sx-no-importers [data-test-choice="checklist"] {
 /* Trilinear-line cross sliders in Hot List rows (2026-12-12): pole bar above, advocacy/receptivity pair below at full row width. */
 .outline-rating-trilinear .outline-line-cross-host{width:100%;}
 .outline-line-cross-host .xs-scale{display:none;}
+
+/* Single-topic placard slider (2026-12-12): less appeal -> this
+   appeals pole bar over a full-width track aligned like the cross
+   sliders (38px inset each side). */
+#markRatings.is-single .mark-rating{display:grid!important;grid-template-areas:"poles poles poles" "slider output clear";grid-template-columns:1fr auto auto!important;align-items:center;gap:4px 12px;width:100%!important;max-width:100%!important;box-sizing:border-box}
+#markRatings.is-single #markGiveLabel{grid-area:poles;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 38px;overflow:visible!important;white-space:normal!important;font-size:12px;font-weight:800}
+#markRatings.is-single .mark-single-less{color:var(--muted)}
+#markRatings.is-single .mark-single-more{color:var(--green);text-align:right}
+#markRatings.is-single #markGive{grid-area:slider;width:calc(100% - 76px);margin:0 38px;min-width:140px}
+#markRatings.is-single #markGiveOut{grid-area:output}
+#markRatings.is-single #markGiveClear{grid-area:clear}
+/* Inline legend (owner ruling 2026-12-12): Hot List cross sliders --
+   advocacy/receptivity legend centred around the line their pucks
+   ride, not stacked above it. Compact pair only (placard keeps heads
+   above): legend column left, both heads stacked tight and vertically
+   centred on the track, stage right; track shortens by the legend.
+   Pole labels stay under the line (xs-scale). */
+.outline-cross-host .xs-pair{grid-template-columns:128px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:6px;align-items:center}
+.outline-cross-host .xs-pair>.xs:first-child .xs-head{grid-row:2;grid-column:1;justify-content:flex-start;gap:6px;line-height:1.1}
+.outline-cross-host .xs-pair>.xs:last-child .xs-head{grid-row:3;grid-column:1;border-top:0;margin-top:0;padding-top:0;justify-content:flex-start;gap:6px;line-height:1.1}
+.outline-cross-host .xs-pair .xs-stage{grid-row:1/span 4;grid-column:2}
+.outline-cross-host .xs-pair .xs-name{gap:5px;font-size:.88rem}
+.outline-cross-host .xs-pair .xs-vals{font-size:.78rem}
+/* Trilinear pole bar aligns to the shortened track. */
+.outline-trilinear-poles{margin:0 34px 2px 168px}
+/* Single-topic slider reserves the same legend column so its track
+   is the same length/alignment as dual-pole cross sliders. */
+.outline-rating-single{grid-template-columns:128px minmax(0,1fr);grid-template-areas:". poles" ". slider" ". output";column-gap:6px}

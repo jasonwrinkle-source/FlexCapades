@@ -272,6 +272,25 @@
             var bubble = root.querySelector(".xs-bubble");
             var vals = root.querySelector(".xs-vals");
             var labelEl = root.querySelector(".xs-label");
+            // Compact inline legend abbreviates Advocacy/Receptivity
+            // to Adv/Rec (owner, 2026-12-12 -- full words repeated
+            // everywhere); full words live in the hovertip and aria.
+            // Give/Receive are already short and stay whole.
+            function paintLabel() {
+                var short = compact ? ({ Advocacy: "Adv", Receptivity: "Rec" }[label] || label) : label;
+                labelEl.textContent = short;
+                if (short !== label) {
+                    var tip = label + (label === "Advocacy" ? " — the filled disc: how much you advocate this. Slide along the line to lean; pull up/down for appetite." : " — the ring: how receptive you are to this. Slide along the line to lean; pull up/down for appetite.");
+                    labelEl.setAttribute("data-ui-tooltip", tip);
+                    labelEl.setAttribute("data-tooltip-name", label);
+                    labelEl.setAttribute("data-tooltip-definition", tip.slice(label.length + 3));
+                    labelEl.tabIndex = 0;
+                } else {
+                    labelEl.removeAttribute("data-ui-tooltip");
+                    labelEl.removeAttribute("data-tooltip-name");
+                    labelEl.removeAttribute("data-tooltip-definition");
+                }
+            }
             var scaleEl = root.querySelector(".xs-scale");
             var leftScaleEl = root.querySelector(".xs-scale-left");
             var rightScaleEl = root.querySelector(".xs-scale-right");
@@ -333,7 +352,7 @@
                 }
                 syncPuckAriaLabel();
             }
-            labelEl.textContent = label;
+            paintLabel();
             applyScale(leftLabel, rightLabel, { isPoles: scaleIsPoles, topicId: opts.topicId, keys: opts.poleKeys, centerLabel: opts.centerLabel, centerKey: opts.centerKey });
             [-100, -50, 0, 50, 100].forEach(function (t) {
                 var el = document.createElement("div");
@@ -708,7 +727,7 @@
                 render: render,
                 setLabel: function (name) {
                     label = name || label;
-                    labelEl.textContent = label;
+                    paintLabel();
                     syncPuckAriaLabel();
                 },
                 setScale: function (left, right, scaleOpts) {

@@ -2115,3 +2115,13 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
    media-query rule). */
 #profileTabs .profile-add-stack{display:flex;align-items:center;gap:6px;flex:0 0 auto;width:auto}
 #profileTabs .profile-add-stack.has-leniency{flex-basis:auto;width:auto}
+
+/* Single-topic slider (2026-12-12): pole bar less appeal -> this
+   appeals over a full-row-width track, same length/alignment as
+   dual-pole cross sliders (34px compact inset each side). */
+.outline-rating-single{grid-template-columns:minmax(0,1fr);grid-template-areas:"poles" "slider" "output";gap:2px 0}
+.outline-single-poles{grid-area:poles;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 34px;font-size:11px;font-weight:800;line-height:1.15}
+.outline-single-less{color:var(--muted)}
+.outline-single-more{color:var(--green);text-align:right}
+.outline-rating-single input[type=range]{grid-area:slider;width:calc(100% - 68px);margin:0 34px}
+.outline-rating-single output{grid-area:output;text-align:right;margin-right:34px}

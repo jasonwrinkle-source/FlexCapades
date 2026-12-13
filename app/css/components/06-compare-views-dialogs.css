@@ -369,3 +369,14 @@ body[data-sx-view] main.shell>.workspace{display:none!important}
 }
 
 
+
+/* Single-topic placard slider (2026-12-12): less appeal -> this
+   appeals pole bar over a full-width track aligned like the cross
+   sliders (38px inset each side). */
+#markRatings.is-single .mark-rating{display:grid!important;grid-template-areas:"poles poles poles" "slider output clear";grid-template-columns:1fr auto auto!important;align-items:center;gap:4px 12px;width:100%!important;max-width:100%!important;box-sizing:border-box}
+#markRatings.is-single #markGiveLabel{grid-area:poles;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 38px;overflow:visible!important;white-space:normal!important;font-size:12px;font-weight:800}
+#markRatings.is-single .mark-single-less{color:var(--muted)}
+#markRatings.is-single .mark-single-more{color:var(--green);text-align:right}
+#markRatings.is-single #markGive{grid-area:slider;width:calc(100% - 76px);margin:0 38px;min-width:140px}
+#markRatings.is-single #markGiveOut{grid-area:output}
+#markRatings.is-single #markGiveClear{grid-area:clear}
