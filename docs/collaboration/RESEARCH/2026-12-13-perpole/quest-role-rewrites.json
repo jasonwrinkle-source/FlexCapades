@@ -1,0 +1,538 @@
+{
+  "stage": "Experimental only. Excluded from the 527 reviewed reasons. Review after conversion.",
+  "additions": [
+    {
+      "id": "R:xqu0010:give#CWRE1",
+      "topicId": "xqu0010",
+      "blockKey": "give",
+      "text": "I like running exploration in predictable turns so players can see when their plan will cost them another interval of light.",
+      "derivedFrom": "R:xqu0010:self#CWQD105",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://necroticgnome.com/products/old-school-essentials-reference-booklet"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0010:give#CWRE2",
+      "topicId": "xqu0010",
+      "blockKey": "give",
+      "text": "I can take the same expedition rules into unfamiliar terrain and let the players notice what is different about this place.",
+      "derivedFrom": "R:xqu0010:self#CWQD107",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://necroticgnome.com/products/old-school-essentials-reference-booklet"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0010:receive#CWRE3",
+      "topicId": "xqu0010",
+      "blockKey": "receive",
+      "text": "I like deciding what my character must leave behind when an injury takes up space in my inventory.",
+      "derivedFrom": "R:xqu0010:self#CWQD106",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/inventory/"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0011:receive#CWRE4",
+      "topicId": "xqu0011",
+      "blockKey": "receive",
+      "text": "I like knowing a plan can accomplish a great deal even when my character stands to lose just as much.",
+      "derivedFrom": "R:xqu0011:self#CWQD109",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/setting-position-effect"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0011:give#CWRE5",
+      "topicId": "xqu0011",
+      "blockKey": "give",
+      "text": "I enjoy checking how the crew has changed as a group after hearing what each player learned individually.",
+      "derivedFrom": "R:xqu0011:self#CWQD112",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/advancement"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0012:receive#CWRE6",
+      "topicId": "xqu0012",
+      "blockKey": "receive",
+      "text": "I want my character’s voice to make a different impression from their appearance when I try to win someone over.",
+      "derivedFrom": "R:xqu0012:self#CWQD114",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sjgames.com/transhuman/img/lite.pdf#page=4"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0012:give#CWRE7",
+      "topicId": "xqu0012",
+      "blockKey": "give",
+      "text": "I like being able to keep ordinary people consequential in a campaign long after the party has grown powerful.",
+      "derivedFrom": "R:xqu0012:self#CWQD115",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pf2orc.d20pfsrd.com/rules/home/gamemastering/variant-rules/"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0013:give#CWRE8",
+      "topicId": "xqu0013",
+      "blockKey": "give",
+      "text": "I can keep a single reference in everyone’s sight while I switch scenes and introduce new characters.",
+      "derivedFrom": "R:xqu0013:self#CWQD119",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0013:give#CWRE9",
+      "topicId": "xqu0013",
+      "blockKey": "give",
+      "text": "I like being able to publish the version I ran for friends when the license clearly allows it.",
+      "derivedFrom": "R:xqu0013:self#CWQD117",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings/devlog/229726/lasers-feelings-updated-license"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0014:give#CWRE10",
+      "topicId": "xqu0014",
+      "blockKey": "give",
+      "text": "I enjoy agreeing with my players about which versions of the source count before I build an adventure around a disputed event.",
+      "derivedFrom": "R:xqu0014:self#CWQD122",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://callofcthulhuwiki.chaosium.com/about/credits.html"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0016:give#CWRE11",
+      "topicId": "xqu0016",
+      "blockKey": "give",
+      "text": "I like making a magical creature so large that the party has to negotiate how a whole community will share its home with it.",
+      "derivedFrom": "R:xqu0016:self#CWQD201",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://daggerheartsrd.com/rules/campaign-frames/"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0017:receive#CWRE12",
+      "topicId": "xqu0017",
+      "blockKey": "receive",
+      "text": "I enjoy arriving as an outsider and choosing whether to respect an unfamiliar custom that powerful locals take seriously.",
+      "derivedFrom": "R:xqu0017:self#CWQD208",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/how-to-play/"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0024:give#CWRE13",
+      "topicId": "xqu0024",
+      "blockKey": "give",
+      "text": "I like moving a familiar magical premise to a different city and rebuilding the mystery around that city’s history.",
+      "derivedFrom": "R:xqu0024:self#CWQD234",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://magpiegames.com/blogs/news/gen-con-announcement-4-urban-shadows-second-edition-2"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0023:receive#CWRE14",
+      "topicId": "xqu0023",
+      "blockKey": "receive",
+      "text": "I want to figure out how to act as a team before any of us knows who should be in charge.",
+      "derivedFrom": "R:xqu0023:self#CWQD231",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://magpiegames.com/pages/play-masks"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0019:receive#CWRE15",
+      "topicId": "xqu0019",
+      "blockKey": "receive",
+      "text": "I enjoy choosing between chasing a discovery and taking the work that will keep our ship running.",
+      "derivedFrom": "R:xqu0019:self#CWQD213",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/Traveller/10%20-%20Traveller%202nd%20edition%20%28Mongoose%29/MgT%202E%20-%20Core%20Rulebook%20%28Printer%20Friendly%29.pdf#page=47"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0019:receive#CWRE16",
+      "topicId": "xqu0019",
+      "blockKey": "receive",
+      "text": "I like finding out what the ship I helped design for one job will let us do when our plans change.",
+      "derivedFrom": "R:xqu0019:self#CWQD215",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.mongoosepublishing.com/pages/downloads-htm"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0020:give#CWRE17",
+      "topicId": "xqu0020",
+      "blockKey": "give",
+      "text": "I like taking the captain out of the picture early and seeing which crew member the other players turn to.",
+      "derivedFrom": "R:xqu0020:self#CWQD219",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0020:receive#CWRE18",
+      "topicId": "xqu0020",
+      "blockKey": "receive",
+      "text": "I enjoy deciding when my duty to people we meet should take precedence over orders to explore and move on.",
+      "derivedFrom": "R:xqu0020:self#CWQD220",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://johnharper.itch.io/lasers-feelings"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0021:receive#CWRE19",
+      "topicId": "xqu0021",
+      "blockKey": "receive",
+      "text": "I like playing the person whose technical skills keep a traveling community together.",
+      "derivedFrom": "R:xqu0021:self#CWQD222",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rtalsoriangames.com/wp-content/uploads/2022/07/RTG-CPR-DLC-CollectingtheRandom.pdf#page=9"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0021:give#CWRE20",
+      "topicId": "xqu0021",
+      "blockKey": "give",
+      "text": "I like deciding whose name the city preserves in public and who the crew has to remember for themselves.",
+      "derivedFrom": "R:xqu0021:self#CWQD224",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rtalsoriangames.com/wp-content/uploads/2022/07/RTG-CPR-DLC-CollectingtheRandom.pdf#page=9"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0022:receive#CWRE21",
+      "topicId": "xqu0022",
+      "blockKey": "receive",
+      "text": "I want a choice I make in one settlement to affect people my character has never met through the goods they depend on.",
+      "derivedFrom": "R:xqu0022:self#CWQD226",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://apocalypse-world.com/AW-basicplaybooks-legal.pdf#page=25"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0022:receive#CWRE22",
+      "topicId": "xqu0022",
+      "blockKey": "receive",
+      "text": "I enjoy playing the person who keeps a market open between groups that would rather avoid each other.",
+      "derivedFrom": "R:xqu0022:self#CWQD228",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://apocalypse-world.com/AW-basicplaybooks-legal.pdf#page=25"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0022:give#CWRE23",
+      "topicId": "xqu0022",
+      "blockKey": "give",
+      "text": "I like deciding which formerly ordinary occupations have become prestigious in the new world.",
+      "derivedFrom": "R:xqu0022:self#CWQD227",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://apocalypse-world.com/AW-basicplaybooks-legal.pdf#page=25"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0018:receive#CWRE24",
+      "topicId": "xqu0018",
+      "blockKey": "receive",
+      "text": "I enjoy playing a character whose unremarkable day job gives me the one skill everyone suddenly needs.",
+      "derivedFrom": "R:xqu0018:self#CWQD212",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/content/FreePDFs/CoC/CHA23131%20Call%20of%20Cthulhu%207th%20Edition%20Quick-Start%20Rules.pdf#page=10"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0018:receive#CWRE25",
+      "topicId": "xqu0018",
+      "blockKey": "receive",
+      "text": "I like feeling the suspense in my own hands when I have to take a block from a visibly unsteady tower.",
+      "derivedFrom": "R:xqu0018:self#A5",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dreadtower.com/wp-content/uploads/2018/10/Press-Gang.pdf#page=2"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0025:give#CWRE26",
+      "topicId": "xqu0025",
+      "blockKey": "give",
+      "text": "I can use the price of a meal or a room to show my players what social position means in that period.",
+      "derivedFrom": "R:xqu0025:self#CWQD239",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/content/FreePDFs/CoC/CHA23131%20Call%20of%20Cthulhu%207th%20Edition%20Quick-Start%20Rules.pdf#page=10"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0027:receive#CWRE27",
+      "topicId": "xqu0027",
+      "blockKey": "receive",
+      "text": "I enjoy having to ask for help in a port where people have good reasons to distrust my flag.",
+      "derivedFrom": "R:xqu0027:self#CWQD244",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chaosium.com/7th-sea/"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0044:receive#CWRE28",
+      "topicId": "xqu0044",
+      "blockKey": "receive",
+      "text": "I want the person my character means to help to have a chance to tell me what my decision would cost them.",
+      "derivedFrom": "R:xqu0044:self#CWQD433",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/2014/05/19/how-documentaries-show-us-dramasystem-scene-structure-in-real-life/"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0050:receive#CWRE29",
+      "topicId": "xqu0050",
+      "blockKey": "receive",
+      "text": "I like figuring out what the final opponent values by noticing how the place around them has changed.",
+      "derivedFrom": "R:xqu0050:self#CWQD505",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0050:receive#CWRE30",
+      "topicId": "xqu0050",
+      "blockKey": "receive",
+      "text": "I enjoy comparing what each of us wants out of the last encounter before we commit to a shared plan.",
+      "derivedFrom": "R:xqu0050:self#CWQD508",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/score"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0051:receive#CWRE31",
+      "topicId": "xqu0051",
+      "blockKey": "receive",
+      "text": "I like meeting someone who has an ordinary reason to be underground and can tell me what the place looks like to them.",
+      "derivedFrom": "R:xqu0051:self#CWQD517",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://mausritter.com/srd/useful-tables/"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0051:give#CWRE32",
+      "topicId": "xqu0051",
+      "blockKey": "give",
+      "text": "I enjoy making a dungeon a route between destinations so the party can decide whether the shortcut is worthwhile.",
+      "derivedFrom": "R:xqu0051:self#CWQD518",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://necroticgnome.com/products/old-school-essentials-reference-booklet"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0049:give#CWRE33",
+      "topicId": "xqu0049",
+      "blockKey": "give",
+      "text": "I like setting an obstacle whose significance changes when the party returns through the same room with a different goal.",
+      "derivedFrom": "R:xqu0049:self#CWQD522",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://necroticgnome.com/products/old-school-essentials-reference-booklet"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0048:receive#CWRE34",
+      "topicId": "xqu0048",
+      "blockKey": "receive",
+      "text": "I like being able to follow a promising clue even when my first explanation turns out to be wrong.",
+      "derivedFrom": "R:xqu0048:self#CWQD523",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pelgranepress.com/srv/htdocs/wp-content/uploads/2025/03/Shattered_Veil_Edition_preview.pdf#page=10"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0052:receive#CWRE35",
+      "topicId": "xqu0052",
+      "blockKey": "receive",
+      "text": "I want to recognize when we have drifted off course and decide whether retracing our path is worth the time.",
+      "derivedFrom": "R:xqu0052:self#IRB1",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://thealexandrian.net/wordpress/46156/roleplaying-games/5e-hexcrawl-part-4-navigation"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0052:give#CWRE36",
+      "topicId": "xqu0052",
+      "blockKey": "give",
+      "text": "I like giving different players responsibilities during travel so each has a consequential decision before we arrive.",
+      "derivedFrom": "R:xqu0052:self#CWQD527",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.thealexandrian.net/creations/advanced-rules/hexcrawl-advanced-cheat-sheet.pdf#page=1"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0053:receive#CWRE37",
+      "topicId": "xqu0053",
+      "blockKey": "receive",
+      "text": "I like playing a trusted member of one group whose obligations to another group complicate every negotiation.",
+      "derivedFrom": "R:xqu0053:self#CWQD529",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://magpiegames.com/blogs/news/gen-con-announcement-4-urban-shadows-second-edition-2"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0053:receive#CWRE38",
+      "topicId": "xqu0053",
+      "blockKey": "receive",
+      "text": "I enjoy learning how a small concession to one faction advanced a rival’s plans elsewhere.",
+      "derivedFrom": "R:xqu0053:self#CWQD530",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/index.php/progress-clocks"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0054:receive#CWRE39",
+      "topicId": "xqu0054",
+      "blockKey": "receive",
+      "text": "I like choosing a useful item when its purpose becomes clear while staying inside the limit we agreed on beforehand.",
+      "derivedFrom": "R:xqu0054:self#CWQD533",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bladesinthedark.com/score"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0057:receive#CWRE40",
+      "topicId": "xqu0057",
+      "blockKey": "receive",
+      "text": "I like being welcomed at a regular public venue where I can get to know the group before visiting anyone’s home.",
+      "derivedFrom": "R:xqu0057:self#CWQD614",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dndbeyond.com/posts/711-how-to-find-a-dungeons-dragons-group-to-play-with"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    },
+    {
+      "id": "R:xqu0064:give#CWRE41",
+      "topicId": "xqu0064",
+      "blockKey": "give",
+      "text": "I like giving a newcomer a small but genuine responsibility in the scene before I explain the whole game.",
+      "derivedFrom": "R:xqu0064:self#CI1",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.sagepub.com/doi/10.1177/10468781221119829"
+      ],
+      "note": "Editorial role-specific rewrite. Prior evidence is contextual only. Recheck source fit and overlap after conversion."
+    }
+  ]
+}
