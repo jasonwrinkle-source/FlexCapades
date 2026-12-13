@@ -154,3 +154,15 @@
 .pw-one-line .pw-xs[data-dir=receptivity]{z-index:2}
 .pw-one-line .pw-xs.dragging,.pw-one-line .pw-xs.arm-open{z-index:40}
 .pw-pole-less{color:var(--muted);font-weight:600}
+
+/* Embed mode (host page owns the flow, e.g. the Indaba intro):
+   the widget is the rating form only — no marks, note, description
+   paragraph, close button or receipt row. Title, question hovertip,
+   pole labels/hovertips, hint and sliders stay. */
+.pw-embed .pw-toggle,
+.pw-embed .pw-flags,
+.pw-embed .pw-close,
+.pw-embed .pw-note-field,
+.pw-embed .pw-note-share,
+.pw-embed .pw-description,
+.pw-embed .pw-receipt-row { display: none !important; }

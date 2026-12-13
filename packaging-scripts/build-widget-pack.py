@@ -9,8 +9,10 @@ wrapped in one IIFE, and app/data/widget-pack.css from:
   - app/js/widget-pack-src/wp-pack.css     (pack-owned mount chrome)
   - the .xs rules extracted from app/css/components/07-polygon-cross-widgets.css
 
-Copies both outputs to site-tree/indaba.capades.io/ (the first consumer;
-the house synced-copies pattern). Generated files carry a header with
+The Indaba intro was the first consumer; it now embeds the shared
+placard-widget library from capades.io instead (owner order
+2026-12-12), so the pack's remaining output is app/data/ for future
+host pages. Generated files carry a header with
 the source md5s — do not edit them by hand; edit the sources and rebuild.
 """
 import hashlib
@@ -26,11 +28,9 @@ PACK_CSS = os.path.join(ROOT, "app/js/widget-pack-src/wp-pack.css")
 APP_CSS = os.path.join(ROOT, "app/css/components/07-polygon-cross-widgets.css")
 OUTS = [
     os.path.join(ROOT, "app/data/widget-pack.js"),
-    os.path.join(ROOT, "site-tree/indaba.capades.io/widget-pack.js"),
 ]
 OUTS_CSS = [
     os.path.join(ROOT, "app/data/widget-pack.css"),
-    os.path.join(ROOT, "site-tree/indaba.capades.io/widget-pack.css"),
 ]
 
 

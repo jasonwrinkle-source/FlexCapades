@@ -263,7 +263,14 @@ var TEMPLATE =
    opts: { skin, topicId, topic (pre-loaded record, optional),
            adv, rec, advApp, recApp (seeded leanings/appetites),
            advPoles, recPoles (seeded pole values, declared shapes),
-           onError(message), onReady(topic) }
+           embed (host page owns the flow: no marks/note/receipt row),
+           onChange(rawStance, detail), onError(message), onReady(topic) }
+   onChange fires on every user change (never for the seed) with the
+   raw stance in the app's house shape —
+   { advocacy: {poleKey: value, ..., intensity},
+     receptivity: {poleKey: value, ..., intensity} } —
+   so a host page (the Indaba intro) records exactly what the
+   widget shows. detail carries {adv, rec, advApp, recApp}.
    Returns a promise resolving to the topic record. */
 function mount(container, opts) {
   opts = opts || {};
@@ -294,7 +301,7 @@ function mount(container, opts) {
     : loadSkin(skin).then(function (data) { return findTopic(data, topicId); });
   return ready.then(function (topic) {
     if (!topic) return fail("Topic " + topicId + " was not found on the " + skin + " map.");
-    render(container, topic, topicId, state);
+    render(container, topic, topicId, state, opts);
     if (opts.onReady) opts.onReady(topic);
     return topic;
   }).catch(function () {
@@ -302,7 +309,8 @@ function mount(container, opts) {
   });
 }
 
-function render(container, topic, topicId, state) {
+function render(container, topic, topicId, state, opts) {
+  opts = opts || {};
   var shape = shapeOf(topic);
   var isCross = shape === "cross" || shape === "single";
   /* A single topic has no poles of its own; it is one appeal, not
@@ -331,7 +339,7 @@ function render(container, topic, topicId, state) {
   /* Settled form: line and single/self questions put both pucks
      on ONE line (advocacy filled disc, receptivity ring), each
      keeping its own appetite arm centred on its puck. */
-  root.className = "pw" + (topic.widget === "trilinear-line" || isSingle ? " pw-one-line" : "") + (isSingle ? " pw-single" : "");
+  root.className = "pw" + (topic.widget === "trilinear-line" || isSingle ? " pw-one-line" : "") + (isSingle ? " pw-single" : "") + (opts.embed ? " pw-embed" : "");
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-label", topic.name);
   root.innerHTML = TEMPLATE;
@@ -1148,6 +1156,30 @@ function render(container, topic, topicId, state) {
   }
 
   var shapeState = null;
+  var receiptSeeded = false;
+  function rawStance() {
+    function flank(lean, app, flankName, shapeSt) {
+      var out = { intensity: Math.round(app) };
+      if (isCross) {
+        poles.forEach(function (p, i) {
+          var at = poles.length === 1 ? 0 : -100 + 200 * i / (poles.length - 1);
+          var span = poles.length === 1 ? 200 : 200 / (poles.length - 1);
+          var w = Math.max(0, 1 - Math.abs(lean - at) / span);
+          out[p.key] = Math.round(app * w);
+        });
+      } else {
+        shapeFlankAssignments(shape, poles, flankName, shapeSt).forEach(function (a) {
+          var m = /^(.+)@(?:advocacy|receptivity)=(-?\d+)$/.exec(a);
+          if (m && m[1] !== "appetite") out[m[1]] = parseInt(m[2], 10);
+        });
+      }
+      return out;
+    }
+    return {
+      advocacy: flank(state.advocacy, state.advIntensity, "advocacy", shapeState && shapeState.advocacy),
+      receptivity: flank(state.receptivity, state.recIntensity, "receptivity", shapeState && shapeState.receptivity)
+    };
+  }
   function renderReceipt() {
     if (shape === "notice") {
       $("receipt").textContent = "No rating collected here — this widget shape is not rendered by the library yet.";
@@ -1164,9 +1196,18 @@ function render(container, topic, topicId, state) {
     }
     if (!parts.length) {
       $("receipt").textContent = "Unrated — drag a puck into the triangle to rate. (Dragging a puck off the triangle resets that flank.)";
+      if (receiptSeeded && typeof opts.onChange === "function") opts.onChange(null, null);
+      receiptSeeded = true;
       return;
     }
     $("receipt").textContent = "<<<PREDICTED_RATINGS_START>>>\n" + topicId + " | " + parts.join(", ") + " | confirmed on widget by hand\n<<<PREDICTED_RATINGS_END>>>";
+    if (receiptSeeded && typeof opts.onChange === "function") {
+      opts.onChange(rawStance(), {
+        adv: state.advocacy, rec: state.receptivity,
+        advApp: state.advIntensity, recApp: state.recIntensity
+      });
+    }
+    receiptSeeded = true;
   }
   if (isCross) {
     makeSlider("advocacy", "advocacy", "advIntensity");
