@@ -5,17 +5,8 @@
     "sha256": "4602ba4e42256b6fedfffe10e64543cc8b53eee35904316bac64d0af2c9bec85",
     "topics": 54
   },
-  "reviewedTopicCount": 33,
+  "reviewedTopicCount": 42,
   "remainingTopicIds": [
-    "xsa0022",
-    "xsa0023",
-    "xsa0024",
-    "xsa0025",
-    "xsa0041",
-    "xsa0049",
-    "xsa0026",
-    "xsa0027",
-    "xsa0028",
     "xsa0029",
     "xsa0030",
     "xsa0031",
@@ -472,6 +463,126 @@
       },
       "category": "Open and closed",
       "candidates": 2
+    },
+    {
+      "id": "xsa0022",
+      "topic": "Hallucinations",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "deal-breaker": 4,
+        "manageable": 4,
+        "overblown": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0023",
+      "topic": "Citations",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "always": 4,
+        "nice": 4,
+        "dont-need": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0024",
+      "topic": "Verification habit",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "verify-all": 4,
+        "spot-check": 4,
+        "trust": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0025",
+      "topic": "Most trusted model",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "claude": 4,
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0041",
+      "topic": "Most responsible company",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "anthropic": 4,
+        "openai": 4,
+        "google": 4,
+        "xai": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0049",
+      "topic": "Health questions",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "claude": 4,
+        "chatgpt": 4,
+        "gemini": 4,
+        "grok": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0026",
+      "topic": "Benchmarks",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 1 earlier candidates.",
+      "baselineBlocks": {
+        "decide": 4,
+        "guide": 4,
+        "ignore": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 4
+    },
+    {
+      "id": "xsa0027",
+      "topic": "Capability gap",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "one-best": 4,
+        "tied": 4,
+        "depends": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 3
+    },
+    {
+      "id": "xsa0028",
+      "topic": "Speed versus depth",
+      "decision": "add",
+      "note": "Includes 3 new hypotheses and 0 earlier candidates.",
+      "baselineBlocks": {
+        "speed": 4,
+        "depth": 4,
+        "let-model": 4
+      },
+      "category": "Trust and truth",
+      "candidates": 3
     }
   ],
   "additions": [
@@ -1566,6 +1677,342 @@
       "sources": [],
       "researchContext": [
         "https://help-lb.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0022:deal-breaker#CWSD1",
+      "topicId": "xsa0022",
+      "blockKey": "deal-breaker",
+      "text": "My archive has gaps on purpose. If the model fills one in, I can no longer tell what was actually preserved.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://cdn.openai.com/pdf/d04913be-3f6f-4d2b-b283-ff432ef4aaa5/why-language-models-hallucinate.pdf?_bhlid=08c6477db86638e53cdf71652ac0a441224963dc#page=1"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0022:manageable#CWSD2",
+      "topicId": "xsa0022",
+      "blockKey": "manageable",
+      "text": "I include questions with no answer in my tests. I am comfortable using a model that reliably leaves those entries blank.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://cdn.openai.com/pdf/d04913be-3f6f-4d2b-b283-ff432ef4aaa5/why-language-models-hallucinate.pdf?_bhlid=08c6477db86638e53cdf71652ac0a441224963dc#page=1"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0022:overblown#CWSD3",
+      "topicId": "xsa0022",
+      "blockKey": "overblown",
+      "text": "Most of my work is rearranging values from a fixed list. I can reject anything outside it automatically, so invented facts rarely enter my day.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/structured-outputs"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0023:always#CWSD1",
+      "topicId": "xsa0023",
+      "blockKey": "always",
+      "text": "I need to know which author deserves credit for an idea, even when I already know the claim is true.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://arxiv.org/abs/2305.14627"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0023:nice#CWSD2",
+      "topicId": "xsa0023",
+      "blockKey": "nice",
+      "text": "A reference is often my way into a subject. I follow the bibliography long after I stop caring about the original answer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://arxiv.org/abs/2305.14627"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0023:dont-need#CWSD3",
+      "topicId": "xsa0023",
+      "blockKey": "dont-need",
+      "text": "I am converting my own notes into records. The useful link is a row number in my file, and an outside authority would only confuse the trail.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/structured-outputs"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0024:verify-all#CWSD1",
+      "topicId": "xsa0024",
+      "blockKey": "verify-all",
+      "text": "Once an answer becomes part of our reference set, later tests treat it as truth. I check every entry before that happens.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://cdn.openai.com/pdf/d04913be-3f6f-4d2b-b283-ff432ef4aaa5/why-language-models-hallucinate.pdf?_bhlid=08c6477db86638e53cdf71652ac0a441224963dc#page=1"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0024:spot-check#CWSD2",
+      "topicId": "xsa0024",
+      "blockKey": "spot-check",
+      "text": "I sample a few answers from each language we support. A random handful from the whole pile would mostly test English.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0024:spot-check#CWSD3",
+      "topicId": "xsa0024",
+      "blockKey": "spot-check",
+      "text": "I concentrate my checks on the first few days after a model change because that is when my old expectations are least useful.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/20001053-what-to-expect-when-models-change"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0025:chatgpt#CWSD1",
+      "topicId": "xsa0025",
+      "blockKey": "chatgpt",
+      "text": "I give ChatGPT credit for a failure I could read about in public and a rollback I could see. How a service handles a mistake affects whether I return.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://openai.com/index/expanding-on-sycophancy/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0025:gemini#CWSD2",
+      "topicId": "xsa0025",
+      "blockKey": "gemini",
+      "text": "I lean toward Gemini when I can compare its wording with conflicting web results without starting my search from scratch.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.google.com/gemini/answer/16279220?hl=en-Gref"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0025:chatgpt#CWSD3",
+      "topicId": "xsa0025",
+      "blockKey": "chatgpt",
+      "text": "I trust ChatGPT most in a bounded project where I can limit which earlier conversations might influence the answer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/10169521"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0041:anthropic#CWSD1",
+      "topicId": "xsa0041",
+      "blockKey": "anthropic",
+      "text": "I look for a company willing to say in advance what evidence would trigger stronger safeguards. That gives me a standard to hold Anthropic to later.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.anthropic.com/responsible-scaling-policy"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0041:openai#CWSD2",
+      "topicId": "xsa0041",
+      "blockKey": "openai",
+      "text": "I give OpenAI credit for examining why its own testing missed behavior users disliked. I want to know how complaints can overturn a launch decision.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://openai.com/index/expanding-on-sycophancy/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0041:google#CWSD3",
+      "topicId": "xsa0041",
+      "blockKey": "google",
+      "text": "I lean toward Google when I can compare successive versions of its safety framework and see whether the tests change as models gain abilities.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://deepmind.google/blog/strengthening-our-frontier-safety-framework/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0049:chatgpt#CWSD1",
+      "topicId": "xsa0049",
+      "blockKey": "chatgpt",
+      "text": "I would use ChatGPT to turn a month of scattered observations into a short agenda for my appointment. I want to leave with my own questions answered.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://openai.com/index/introducing-chatgpt-health/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0049:claude#CWSD2",
+      "topicId": "xsa0049",
+      "blockKey": "claude",
+      "text": "I would choose Claude for a coverage question if it could help my care team locate the policy behind a denial. That is what I need to discuss before the next visit.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.anthropic.com/news/healthcare-life-sciences"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0049:chatgpt#CWSD3",
+      "topicId": "xsa0049",
+      "blockKey": "chatgpt",
+      "text": "I prefer a separate Health space because I do not want a question about a relative’s condition to color unrelated conversations.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://openai.com/index/introducing-chatgpt-health/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0026:guide#CWSA2",
+      "topicId": "xsa0026",
+      "blockKey": "guide",
+      "text": "I treat a leaderboard lead as tentative if the benchmark has too few examples to tell the scores apart.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf"
+      ],
+      "note": "The NIST draft provides benchmark statistical and sample-size guidance. This candidate focuses on measurement uncertainty and does not characterize a named leaderboard."
+    },
+    {
+      "id": "R:xsa0026:decide#CWSD1",
+      "topicId": "xsa0026",
+      "blockKey": "decide",
+      "text": "I need a selection rule the losing vendor can inspect. I would agree on a public test and its weights before looking at the scores.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://crfm.stanford.edu/helm/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0026:guide#CWSD2",
+      "topicId": "xsa0026",
+      "blockKey": "guide",
+      "text": "I use the weakest benchmark category to decide which examples to collect for our own trial.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0026:ignore#CWSD3",
+      "topicId": "xsa0026",
+      "blockKey": "ignore",
+      "text": "A leaderboard can reward the answer people like at first glance. I need a model that will challenge a flattering premise even when I enjoy hearing it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://openai.com/index/expanding-on-sycophancy/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0027:tied#CWSD1",
+      "topicId": "xsa0027",
+      "blockKey": "tied",
+      "text": "If my reviewers reverse their choice when I swap the order of the answers, I call it a tie.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0027:depends#CWSD2",
+      "topicId": "xsa0027",
+      "blockKey": "depends",
+      "text": "I get different winners depending on which errors I can tolerate. A model can be accurate overall and still do poorly for one group of users.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://crfm.stanford.edu/helm/"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0027:one-best#CWSD3",
+      "topicId": "xsa0027",
+      "blockKey": "one-best",
+      "text": "I would call one model the leader if it wins repeatedly with the names hidden and different people judging each round.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0028:speed#CWSD1",
+      "topicId": "xsa0028",
+      "blockKey": "speed",
+      "text": "I need the answer before the conversation moves on. A long pause makes people wonder whether they should start talking again.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://help.openai.com/en/articles/20001274-chatgpt-voice"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0028:depth#CWSD2",
+      "topicId": "xsa0028",
+      "blockKey": "depth",
+      "text": "I will wait for a second reading that checks the middle of a long record for an exception to the opening claim.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://arxiv.org/abs/2307.03172"
+      ],
+      "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
+    },
+    {
+      "id": "R:xsa0028:let-model#CWSD3",
+      "topicId": "xsa0028",
+      "blockKey": "let-model",
+      "text": "I am often least able to judge the difficulty of a question when I am new to the subject. I want the system to decide when to slow down.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://huggingface.co/Qwen/Qwen3-8B?local-app=vllm"
       ],
       "note": "Inferred personal motive. The linked material provides context, without establishing prevalence or comparative superiority."
     }
