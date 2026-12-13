@@ -300,6 +300,273 @@
         "a-systems-failure": 4
       },
       "candidates": 2
+    },
+    {
+      "id": "xbi0022",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "The cell, the body & aging",
+      "topic": "Stem cells & regeneration",
+      "baselineBlocks": {
+        "the-body-remembers": 4,
+        "locked-for-good-reason": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0023",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "The cell, the body & aging",
+      "topic": "Why sex exists",
+      "baselineBlocks": {
+        "sex-is-for-variation": 4,
+        "sex-is-for-repair": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0024",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "The cell, the body & aging",
+      "topic": "Microbiome & holobiont identity",
+      "baselineBlocks": {
+        "discrete-individual": 4,
+        "holobiont-ecosystem": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0025",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "The cell, the body & aging",
+      "topic": "Nature of aging",
+      "baselineBlocks": {
+        "entropy-accumulation": 4,
+        "plastic-pathway": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0026",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "The cell, the body & aging",
+      "topic": "Desirability of radical longevity",
+      "baselineBlocks": {
+        "conquer-senescence": 4,
+        "generational-turnover": 5
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0027",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Editing life",
+      "topic": "Germline gene editing",
+      "baselineBlocks": {
+        "strict-ban": 4,
+        "disease-prevention-only": 4,
+        "open-enhancement": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0028",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Editing life",
+      "topic": "Synthetic biology & mirror life",
+      "baselineBlocks": {
+        "bold-engineering": 4,
+        "strict-containment": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0029",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Editing life",
+      "topic": "Gene drives & wild vector control",
+      "baselineBlocks": {
+        "deploy-drives": 6,
+        "never-release": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0030",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Editing life",
+      "topic": "GMOs",
+      "baselineBlocks": {
+        "a-continuum-with-breeding": 4,
+        "a-difference-in-kind": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0031",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Editing life",
+      "topic": "Cloning",
+      "baselineBlocks": {
+        "a-reproductive-tool": 4,
+        "a-line": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0032",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "category": "Editing life",
+      "topic": "De-extinction",
+      "baselineBlocks": {
+        "bring-them-back": 4,
+        "let-the-dead-rest": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xbi0033",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Editing life",
+      "topic": "Directed panspermia",
+      "baselineBlocks": {
+        "seed-worlds": 4,
+        "planetary-protection": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0034",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Deep time & ecology",
+      "topic": "Mass extinctions",
+      "baselineBlocks": {
+        "the-great-filters": 4,
+        "the-great-opportunities": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0035",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Deep time & ecology",
+      "topic": "Invasive species",
+      "baselineBlocks": {
+        "ecological-harm": 4,
+        "xenophobia-in-green": 5
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0036",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Deep time & ecology",
+      "topic": "Keystone species",
+      "baselineBlocks": {
+        "keystones-are-real": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0037",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Deep time & ecology",
+      "topic": "The Gaia hypothesis",
+      "baselineBlocks": {
+        "blind-coincidence": 4,
+        "homeostatic-feedback": 4,
+        "teleological-organism": 5
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0042",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Deep time & ecology",
+      "topic": "Why biodiversity matters",
+      "baselineBlocks": {
+        "instrumental": 4,
+        "intrinsic": 4,
+        "material": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0045",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Deep time & ecology",
+      "topic": "What should conservation protect?",
+      "baselineBlocks": {
+        "genes": 4,
+        "ecosystems": 4,
+        "capacities": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0038",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Life elsewhere & everywhere",
+      "topic": "Life's probability",
+      "baselineBlocks": {
+        "inevitable": 4,
+        "a-fluke": 4,
+        "too-early-to-say": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0039",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Life elsewhere & everywhere",
+      "topic": "The Fermi question",
+      "baselineBlocks": {
+        "they-are-not-there": 4,
+        "we-are-not-looking-right": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xbi0040",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Life elsewhere & everywhere",
+      "topic": "Alternative biochemistries",
+      "baselineBlocks": {
+        "carbon-and-water-only": 4,
+        "many-chemistries": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xbi0041",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Life elsewhere & everywhere",
+      "topic": "Finding life changes us",
+      "baselineBlocks": {
+        "everything-changes": 4
+      },
+      "candidates": 3
     }
   ],
   "additions": [
@@ -1092,31 +1359,727 @@
       ],
       "sources": [],
       "note": "Editorial inference from What Is Cancer? - NCI. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0022:the-body-remembers#CWDEEP1",
+      "topicId": "xbi0022",
+      "blockKey": "the-body-remembers",
+      "text": "I find it striking that a mature body can still replace some of its parts in an organized way. I think the differences between tissues deserve as much attention as the differences between species.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.isscr.org/resources/guidelines-for-stem-cell-research"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Guidelines for Stem Cell Research and Clinical Translation — International Society for Stem Cell Research. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0022:locked-for-good-reason#CWDEEP2",
+      "topicId": "xbi0022",
+      "blockKey": "locked-for-good-reason",
+      "text": "I want an explanation that accounts for the value of keeping a mature tissue stable across decades as well as the cost of limited repair.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cancer.gov/about-cancer/understanding/what-is-cancer"
+      ],
+      "sources": [],
+      "note": "Editorial inference from What Is Cancer? - NCI. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0023:sex-is-for-variation#CWDEEP1",
+      "topicId": "xbi0023",
+      "blockKey": "sex-is-for-variation",
+      "text": "I am interested in the differences among siblings that let members of one family fare differently when surroundings change.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/3324702/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The molecular basis of the evolution of sex.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0023:sex-is-for-repair#CWDEEP2",
+      "topicId": "xbi0023",
+      "blockKey": "sex-is-for-repair",
+      "text": "I distinguish the advantage that might have mattered to the earliest organisms from the advantages we notice in present populations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/3324702/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The molecular basis of the evolution of sex.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0024:discrete-individual#CWDEEP1",
+      "topicId": "xbi0024",
+      "blockKey": "discrete-individual",
+      "text": "I give weight to the continuity of the host through substantial changes in the organisms living with it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/microbiology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Microbiology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0024:holobiont-ecosystem#CWDEEP2",
+      "topicId": "xbi0024",
+      "blockKey": "holobiont-ecosystem",
+      "text": "I would draw the boundary around the partners needed to explain a shared function even if I would draw it elsewhere for ancestry.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/microbiology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Microbiology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0024:discrete-individual#CWDEEP3",
+      "topicId": "xbi0024",
+      "blockKey": "discrete-individual",
+      "text": "I hesitate to call a partnership one evolutionary individual when its members can have conflicting interests.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/microbiology/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Microbiology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0025:entropy-accumulation#CWDEEP1",
+      "topicId": "xbi0025",
+      "blockKey": "entropy-accumulation",
+      "text": "I want a theory that accounts for why people of similar age can have very different histories of accumulated wear.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42604639/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Aging's competing paradigms: Another decade of investigation into damage-driven versus programmed theories.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0025:plastic-pathway#CWDEEP2",
+      "topicId": "xbi0025",
+      "blockKey": "plastic-pathway",
+      "text": "I find the different pace of aging across species hard to understand if the only important variable is elapsed time.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42604639/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Aging's competing paradigms: Another decade of investigation into damage-driven versus programmed theories.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0025:plastic-pathway#CWDEEP3",
+      "topicId": "xbi0025",
+      "blockKey": "plastic-pathway",
+      "text": "I want to know why different abilities can change at different rates within one person.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nia.nih.gov/sites/default/files/2026-10/ATARP-Executive-Summary-10162026.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NIA-DAB Advancing the Translational Aging Research Pipeline Workshop Executive Summary. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0026:conquer-senescence#CWDEEP1",
+      "topicId": "xbi0026",
+      "blockKey": "conquer-senescence",
+      "text": "I value the possibility of remaining able to care for people who will still need me much later in life.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/enhancement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Human Enhancement. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0026:generational-turnover#CWDEEP2",
+      "topicId": "xbi0026",
+      "blockKey": "generational-turnover",
+      "text": "I worry about what happens to a younger generation’s political voice when people who acquired power long ago can keep it indefinitely.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/enhancement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Human Enhancement. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0026:conquer-senescence#CWDEEP3",
+      "topicId": "xbi0026",
+      "blockKey": "conquer-senescence",
+      "text": "I would like long projects to include more years when the people who made the original decisions can answer for their consequences.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/enhancement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Human Enhancement. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0027:strict-ban#CWDEEP1",
+      "topicId": "xbi0027",
+      "blockKey": "strict-ban",
+      "text": "I worry about an irreversible choice being made under social pressure that a future generation may come to reject.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.who.int/publications/i/item/9789240030381"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Human genome editing: recommendations. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0027:disease-prevention-only#CWDEEP2",
+      "topicId": "xbi0027",
+      "blockKey": "disease-prevention-only",
+      "text": "I want a public distinction between addressing a serious inherited illness and making families feel responsible for meeting a competitive ideal.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.who.int/publications/i/item/9789240030381"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Human genome editing: recommendations. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0027:strict-ban#CWDEEP3",
+      "topicId": "xbi0027",
+      "blockKey": "strict-ban",
+      "text": "I worry that offering a choice to some families could change how everyone treats people already living with the trait.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/enhancement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Human Enhancement. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0028:strict-containment#CWDEEP1",
+      "topicId": "xbi0028",
+      "blockKey": "strict-containment",
+      "text": "I give extra weight to risks whose consequences would fall on people who never had a say in accepting them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/risk/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Risk (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0028:strict-containment#CWDEEP2",
+      "topicId": "xbi0028",
+      "blockKey": "strict-containment",
+      "text": "I want the burden of making a convincing public case to rest with those proposing an irreversible change.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2021/entries/systems-synthetic-biology/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Systems and Synthetic Biology. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0029:never-release#CWDEEP1",
+      "topicId": "xbi0029",
+      "blockKey": "never-release",
+      "text": "I am troubled by the absence of a meaningful way for a neighboring community to opt out of an ecological decision.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/risk/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Risk (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0029:deploy-drives#CWDEEP2",
+      "topicId": "xbi0029",
+      "blockKey": "deploy-drives",
+      "text": "I think communities facing existing losses deserve to have the consequences of inaction included in any public comparison.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cbd.int/gbf/targets/4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Target 4. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0029:never-release#CWDEEP3",
+      "topicId": "xbi0029",
+      "blockKey": "never-release",
+      "text": "I worry about whose definition of a desirable ecosystem would prevail when several communities value the same place differently.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://files.ipbes.net/ipbes-web-prod-public-files/ipbes_values_of_nature_en_0_0.pdf#page=8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The IPBES Preliminary Guide on Multiple Values of Nature. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0030:a-continuum-with-breeding#CWDEEP1",
+      "topicId": "xbi0030",
+      "blockKey": "a-continuum-with-breeding",
+      "text": "I prefer judging a crop by the evidence about its actual effects so two crops with similar consequences receive similar scrutiny.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nationalacademies.org/read/23395/chapter/4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Read \"Genetically Engineered Crops: Experiences and Prospects\" at NAP.edu. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0030:a-difference-in-kind#CWDEEP2",
+      "topicId": "xbi0030",
+      "blockKey": "a-difference-in-kind",
+      "text": "I want people to be able to ask who controls the resulting seed even when a comparison of the harvested food finds little difference.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nationalacademies.org/read/23395/chapter/4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Read \"Genetically Engineered Crops: Experiences and Prospects\" at NAP.edu. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0031:a-reproductive-tool#CWDEEP1",
+      "topicId": "xbi0031",
+      "blockKey": "a-reproductive-tool",
+      "text": "I distinguish sharing a genome from repeating a life. A person’s relationships and history would still be their own.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/about-genomics/fact-sheets/Cloning-Fact-Sheet"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Cloning Fact Sheet. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0031:a-line#CWDEEP2",
+      "topicId": "xbi0031",
+      "blockKey": "a-line",
+      "text": "I worry that a child would be asked to live up to a remembered person before anyone got to know them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.genome.gov/about-genomics/fact-sheets/Cloning-Fact-Sheet"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Cloning Fact Sheet. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0031:a-line#CWDEEP3",
+      "topicId": "xbi0031",
+      "blockKey": "a-line",
+      "text": "I want to protect the possibility of surprising one’s family when the reason for a reproductive choice was to preserve something familiar.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/enhancement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Human Enhancement. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0032:let-the-dead-rest#CW-BIO-CS-3",
+      "topicId": "xbi0032",
+      "blockKey": "let-the-dead-rest",
+      "text": "I give weight to what a de-extinction project asks of the animals it would create and the surrogates it would use. An ecological goal does not make those individual welfare costs disappear.",
+      "status": "documented",
+      "note": "IUCN explicitly lists individual and surrogate welfare. This differs from resource diversion and whether a proxy is the original species.",
+      "sources": [
+        "https://portals.iucn.org/library/efiles/documents/Rep-2016-009.pdf#page=12"
+      ]
+    },
+    {
+      "id": "R:xbi0032:bring-them-back#CWDEEP1",
+      "topicId": "xbi0032",
+      "blockKey": "bring-them-back",
+      "text": "I am interested in restoring an ecological relationship that surviving species once depended on, even if a perfect historical copy is impossible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iucn.org/resources/grey-literature/iucn-ssc-guiding-principles-creating-proxies-extinct-species-conservation"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IUCN SSC guiding principles on creating proxies of extinct species for conservation benefit - resource | IUCN. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0032:let-the-dead-rest#CWDEEP2",
+      "topicId": "xbi0032",
+      "blockKey": "let-the-dead-rest",
+      "text": "I worry about introducing a proxy into a landscape whose present inhabitants have adapted to a long absence.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iucn.org/resources/grey-literature/iucn-ssc-guiding-principles-creating-proxies-extinct-species-conservation"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IUCN SSC guiding principles on creating proxies of extinct species for conservation benefit - resource | IUCN. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0032:let-the-dead-rest#CWDEEP3",
+      "topicId": "xbi0032",
+      "blockKey": "let-the-dead-rest",
+      "text": "I do not want the promise of future restoration to make a preventable extinction today seem less final.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iucn.org/resources/grey-literature/iucn-ssc-guiding-principles-creating-proxies-extinct-species-conservation"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IUCN SSC guiding principles on creating proxies of extinct species for conservation benefit - resource | IUCN. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0033:planetary-protection#CWDEEP1",
+      "topicId": "xbi0033",
+      "blockKey": "planetary-protection",
+      "text": "I care about preserving the chance to recognize a second origin of life. A discovery with permanently ambiguous ancestry would leave that question open.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://sma.nasa.gov/sma-disciplines/planetary-protection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Planetary Protection. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0033:planetary-protection#CWDEEP2",
+      "topicId": "xbi0033",
+      "blockKey": "planetary-protection",
+      "text": "I hesitate to let one generation make a choice for an entire world when future generations cannot undo it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/risk/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Risk (Stanford Encyclopedia of Philosophy). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0034:the-great-filters#CWDEEP1",
+      "topicId": "xbi0034",
+      "blockKey": "the-great-filters",
+      "text": "I think a recovery in species counts can hide the permanent loss of whole ways of living.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nhm.ac.uk/discover/what-is-mass-extinction-and-are-we-facing-a-sixth-one.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from What is mass extinction and are we facing a sixth one? | Natural History Museum. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0034:the-great-opportunities#CWDEEP2",
+      "topicId": "xbi0034",
+      "blockKey": "the-great-opportunities",
+      "text": "I am interested in how a group that was previously marginal can come to occupy a much wider range of roles after a disruption.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nhm.ac.uk/discover/what-is-mass-extinction-and-are-we-facing-a-sixth-one.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from What is mass extinction and are we facing a sixth one? | Natural History Museum. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0034:the-great-filters#CWDEEP3",
+      "topicId": "xbi0034",
+      "blockKey": "the-great-filters",
+      "text": "I want to count the time before recovery as part of the loss. A later radiation cannot restore those missing generations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nhm.ac.uk/discover/what-is-mass-extinction-and-are-we-facing-a-sixth-one.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from What is mass extinction and are we facing a sixth one? | Natural History Museum. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0035:ecological-harm#CWDEEP1",
+      "topicId": "xbi0035",
+      "blockKey": "ecological-harm",
+      "text": "I care about the effects on people whose food or livelihoods depend on the species being displaced.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ibok.ipbes.net/en/report?chapter=http%3A%2F%2Fontology.ipbes.net%2Freport%2Fch%2FIAS23ch4&report=http%3A%2F%2Fontology.ipbes.net%2Freport%2FIAS23&subchapter=http%3A%2F%2Fontology.ipbes.net%2Freport%2Fsch%2FIAS23-4.3.1.3"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IPBES Report Navigator. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0035:xenophobia-in-green#CWDEEP2",
+      "topicId": "xbi0035",
+      "blockKey": "xenophobia-in-green",
+      "text": "I want to know why a particular historical date gets to decide what belongs when ranges have always changed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ibok.ipbes.net/en/report?chapter=http%3A%2F%2Fontology.ipbes.net%2Freport%2Fch%2FIAS23ch4&report=http%3A%2F%2Fontology.ipbes.net%2Freport%2FIAS23&subchapter=http%3A%2F%2Fontology.ipbes.net%2Freport%2Fsch%2FIAS23-4.3.1.3"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IPBES Report Navigator. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0035:ecological-harm#CWDEEP3",
+      "topicId": "xbi0035",
+      "blockKey": "ecological-harm",
+      "text": "I find evidence of damage more persuasive than a list of how many species arrived from elsewhere.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://ibok.ipbes.net/en/report?chapter=http%3A%2F%2Fontology.ipbes.net%2Freport%2Fch%2FIAS23ch4&report=http%3A%2F%2Fontology.ipbes.net%2Freport%2FIAS23&subchapter=http%3A%2F%2Fontology.ipbes.net%2Freport%2Fsch%2FIAS23-4.3.1.3"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IPBES Report Navigator. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0036:keystones-are-real#CWDEEP1",
+      "topicId": "xbi0036",
+      "blockKey": "keystones-are-real",
+      "text": "I want conservation priorities to take account of the other species that would lose shelter or food if one relatively uncommon species disappeared.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://education.nationalgeographic.org/resource/keystone-species/?stream=top"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Keystone Species. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0036:keystones-are-real#CWDEEP2",
+      "topicId": "xbi0036",
+      "blockKey": "keystones-are-real",
+      "text": "I am interested in cases where restoring one missing relationship could change the prospects of several other species at once.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://education.nationalgeographic.org/resource/keystone-species/?stream=top"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Keystone Species. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0037:blind-coincidence#CWDEEP1",
+      "topicId": "xbi0037",
+      "blockKey": "blind-coincidence",
+      "text": "I worry about noticing only the periods when conditions favored life and forgetting how often living things changed the world to their own disadvantage.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://seismo.berkeley.edu/~kirchner/reprints/2002_55_Kirchner_gaia.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from THE GAIA HYPOTHESIS: FACT, THEORY, AND WISHFUL THINKING. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0037:homeostatic-feedback#CWDEEP2",
+      "topicId": "xbi0037",
+      "blockKey": "homeostatic-feedback",
+      "text": "I can take stabilizing feedback seriously without assuming that a planet has a purpose.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://seismo.berkeley.edu/~kirchner/reprints/2002_55_Kirchner_gaia.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from THE GAIA HYPOTHESIS: FACT, THEORY, AND WISHFUL THINKING. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0037:homeostatic-feedback#CWDEEP3",
+      "topicId": "xbi0037",
+      "blockKey": "homeostatic-feedback",
+      "text": "I want to distinguish a process that buffers one environmental change from a claim that every change will be corrected.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://seismo.berkeley.edu/~kirchner/reprints/2002_55_Kirchner_gaia.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from THE GAIA HYPOTHESIS: FACT, THEORY, AND WISHFUL THINKING. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0042:instrumental#CWDEEP1",
+      "topicId": "xbi0042",
+      "blockKey": "instrumental",
+      "text": "I want the value of a landscape to include the people who depend on it without ever buying or selling its products.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://files.ipbes.net/ipbes-web-prod-public-files/ipbes_values_of_nature_en_0_0.pdf#page=8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The IPBES Preliminary Guide on Multiple Values of Nature. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0042:intrinsic#CWDEEP2",
+      "topicId": "xbi0042",
+      "blockKey": "intrinsic",
+      "text": "I think an obscure species matters even if nobody would notice its disappearance in their daily life.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://files.ipbes.net/ipbes-web-prod-public-files/ipbes_values_of_nature_en_0_0.pdf#page=8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The IPBES Preliminary Guide on Multiple Values of Nature. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0042:intrinsic#CWDEEP3",
+      "topicId": "xbi0042",
+      "blockKey": "intrinsic",
+      "text": "I worry that a price invites the conclusion that an irreplaceable loss can always be made good somewhere else.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://files.ipbes.net/ipbes-web-prod-public-files/ipbes_values_of_nature_en_0_0.pdf#page=8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The IPBES Preliminary Guide on Multiple Values of Nature. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0045:genes#CWDEEP1",
+      "topicId": "xbi0045",
+      "blockKey": "genes",
+      "text": "I want distant populations of the same species to count separately when a species total hides the loss of local differences.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cbd.int/gbf/targets/4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Target 4. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0045:ecosystems#CWDEEP2",
+      "topicId": "xbi0045",
+      "blockKey": "ecosystems",
+      "text": "I would rather protect the place where species continue to interact than keep separate records of everything that used to live there.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://files.ipbes.net/ipbes-web-prod-public-files/ipbes_values_of_nature_en_0_0.pdf#page=8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The IPBES Preliminary Guide on Multiple Values of Nature. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0045:capacities#CWDEEP3",
+      "topicId": "xbi0045",
+      "blockKey": "capacities",
+      "text": "I want future communities to have room to respond to conditions we cannot yet predict.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cbd.int/gbf/targets/4"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Target 4. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0038:inevitable#CWDEEP1",
+      "topicId": "xbi0038",
+      "blockKey": "inevitable",
+      "text": "I find it harder to think of life as unique as the number of places worth considering grows, even though that tells me little about the odds at any one site.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/exoplanets/search-for-life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Are We Alone? - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0038:a-fluke#CWDEEP2",
+      "topicId": "xbi0038",
+      "blockKey": "a-fluke",
+      "text": "I give some weight to how easily a promising sign can acquire a nonliving explanation on closer inspection.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrobiology/researchers/life-detection-resources/ladder-of-life-detection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Ladder of Life Detection - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0038:too-early-to-say#CWDEEP3",
+      "topicId": "xbi0038",
+      "blockKey": "too-early-to-say",
+      "text": "I want to separate the number of worlds that might support life from the number we have actually examined closely enough to find it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/exoplanets/search-for-life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Are We Alone? - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0039:we-are-not-looking-right#CWDEEP1",
+      "topicId": "xbi0039",
+      "blockKey": "we-are-not-looking-right",
+      "text": "I question how often a distant society would happen to be producing the particular sign we know how to recognize during the short time we are looking.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Searching for Signs of Intelligent Life: Technosignatures - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0039:they-are-not-there#CWDEEP2",
+      "topicId": "xbi0039",
+      "blockKey": "they-are-not-there",
+      "text": "I would take persistent silence more seriously for civilizations expected to leave conspicuous traces long after they stop communicating.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Searching for Signs of Intelligent Life: Technosignatures - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0039:we-are-not-looking-right#CWDEEP3",
+      "topicId": "xbi0039",
+      "blockKey": "we-are-not-looking-right",
+      "text": "I worry that our picture of an advanced society is shaped by a brief period in our own technological history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Searching for Signs of Intelligent Life: Technosignatures - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0040:carbon-and-water-only#CWDEEP1",
+      "topicId": "xbi0040",
+      "blockKey": "carbon-and-water-only",
+      "text": "I put weight on a chemistry we know can support an entire living system rather than one promising feature in isolation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://astrobiology.nasa.gov/nai/articles/2017/10/5/water-can-be-corrosive-to-life-so-what-about-alternative-solventsa/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Astrobiology Institute. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0040:many-chemistries#CWDEEP2",
+      "topicId": "xbi0040",
+      "blockKey": "many-chemistries",
+      "text": "I want a definition broad enough that an unfamiliar living system would not be excluded simply because it lacks a feature inherited by every known organism on Earth.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Life. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0041:everything-changes#CWDEEP1",
+      "topicId": "xbi0041",
+      "blockKey": "everything-changes",
+      "text": "I think even the argument over what would count as confirmation would change how we explain life to the public.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrobiology/researchers/life-detection-resources/ladder-of-life-detection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Ladder of Life Detection - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0041:everything-changes#CWDEEP2",
+      "topicId": "xbi0041",
+      "blockKey": "everything-changes",
+      "text": "I would see exploration differently if another world were somebody’s habitat, even if its inhabitants were microscopic.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://sma.nasa.gov/sma-disciplines/planetary-protection/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Planetary Protection. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xbi0041:everything-changes#CWDEEP3",
+      "topicId": "xbi0041",
+      "blockKey": "everything-changes",
+      "text": "A second example would let us ask which features of life on Earth are local history in a way we cannot do with one shared family tree.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/exoplanets/search-for-life/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Are We Alone? - NASA Science. Context only. No claim of prevalence or direct testimony."
     }
   ],
-  "reviewedTopicCount": 24,
-  "remainingTopicIds": [
-    "xbi0022",
-    "xbi0023",
-    "xbi0024",
-    "xbi0025",
-    "xbi0026",
-    "xbi0027",
-    "xbi0028",
-    "xbi0029",
-    "xbi0030",
-    "xbi0031",
-    "xbi0032",
-    "xbi0033",
-    "xbi0034",
-    "xbi0035",
-    "xbi0036",
-    "xbi0037",
-    "xbi0042",
-    "xbi0045",
-    "xbi0038",
-    "xbi0039",
-    "xbi0040",
-    "xbi0041"
-  ]
+  "reviewedTopicCount": 46,
+  "remainingTopicIds": []
 }
