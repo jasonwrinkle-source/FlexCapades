@@ -1,0 +1,28 @@
+// Hot List refresh restore (2026-12-13, Jason report): refreshing
+// #app/list "started someone over" — the list showed the empty
+// "New profile" preview at 0 rated until the view was re-entered,
+// even though the remembered profile restored fine. Two ordering
+// defects: (1) loadStoredProfiles treated importData's promise
+// (importers pack not yet loaded) as a finished import and activated
+// before the profile existed; (2) the pending outline boot captured
+// the empty preview before restore and rebuilt for it afterwards.
+// Behavioral proof is the headless probe; these pin the mechanism.
+const { readFileSync } = require("node:fs");
+const assert = require("node:assert/strict");
+const test = require("node:test");
+
+const storage = readFileSync("app/js/modules/09-profile-storage.js", "utf8");
+const render = readFileSync("app/js/modules/03d5-outline-render.js", "utf8");
+
+test("restore awaits each import before activating", () => {
+    assert.ok(storage.includes("async function loadStoredProfiles()"));
+    assert.ok(storage.includes("var imported = await api.importData(profileId, data);"));
+    // Activation happens after the awaited loop, never inside it.
+    const loopAt = storage.indexOf("for (const profileId of Object.keys(storedProfiles))");
+    const activateAt = storage.indexOf("api.activate(targetId);");
+    assert.ok(loopAt !== -1 && activateAt > loopAt);
+});
+
+test("pending outline boot yields empty preview to restored active profile", () => {
+    assert.ok(render.includes("if ((!pendingArg || pendingArg === Et) && Mt && vt[Mt]) pendingArg = Mt;"));
+});

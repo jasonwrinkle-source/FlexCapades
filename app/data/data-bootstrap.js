@@ -31809,8 +31809,16 @@ var __sxParkedSectionNames = {
         window.SX.SX_IS_BOOT_SKIN_PENDING = sxIsBootSkinPending;
         window.SX.SX_REBUILD_OUTLINE = function () {
             if (window.SX.SX_PENDING_OUTLINE_BOOT) {
-                const pendingArg = window.SX.SX_PENDING_OUTLINE_BOOT;
+                let pendingArg = window.SX.SX_PENDING_OUTLINE_BOOT;
                 window.SX.SX_PENDING_OUTLINE_BOOT = null;
+                /* Refresh ordering (2026-12-13): the pending arg was
+                   captured at boot, before remembered profiles were
+                   restored, so a #app/list refresh captured the empty
+                   preview and "started someone over" even though their
+                   profile was back and active by rebuild time. A
+                   pending empty preview yields to the now-active real
+                   profile; an explicit pending profile stands. */
+                if ((!pendingArg || pendingArg === Et) && Mt && vt[Mt]) pendingArg = Mt;
                 sxOpenHotList(pendingArg, !0);
                 document.documentElement.classList.remove("route-listview-pending");
                 return true;
@@ -54567,7 +54575,18 @@ window.SX.sxInit(function () {
     }
   };
 
-  function loadStoredProfiles() {
+  /* Restore ordering (2026-12-13, Hot List refresh defect):
+     importData is ASYNC until the importers pack has loaded — it
+     returns a promise for the imported id, not the id. The old
+     synchronous loop counted that promise as a finished import and
+     activated the remembered profile before it existed, so
+     activation silently no-oped; the profile landed a moment later
+     with nothing active, and a Hot List refreshed onto #app/list
+     stayed on the empty "New profile" preview (0 rated) until the
+     view was re-entered. Await every import, THEN activate: the
+     activation re-opens an already-open Hot List for the restored
+     profile, so ratings display without re-entering the view. */
+  async function loadStoredProfiles() {
     var api = profilesApi();
     if (!api || !api.importData) {
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profiles could not be restored: the profile store is unavailable."));
@@ -54590,16 +54609,16 @@ window.SX.sxInit(function () {
         if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
         failed++;
       }
-      Object.keys(storedProfiles).forEach(function (profileId) {
+      for (const profileId of Object.keys(storedProfiles)) {
         var entry = storedProfiles[profileId];
         var data = entry && typeof entry === "object" && "data" in entry ? entry.data : entry;
         if (!data) {
           failed++;
           if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profile " + profileId + " has no data to restore."));
-          return;
+          continue;
         }
         try {
-          var imported = api.importData(profileId, data);
+          var imported = await api.importData(profileId, data);
           if (imported) {
             loaded++;
             restoredIds.push(typeof imported === "string" ? imported : profileId);
@@ -54611,7 +54630,7 @@ window.SX.sxInit(function () {
           failed++;
           if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error);
         }
-      });
+      }
 
       storageEverLoaded = true;
 

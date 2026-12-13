@@ -464,8 +464,16 @@
         window.SX.SX_IS_BOOT_SKIN_PENDING = sxIsBootSkinPending;
         window.SX.SX_REBUILD_OUTLINE = function () {
             if (window.SX.SX_PENDING_OUTLINE_BOOT) {
-                const pendingArg = window.SX.SX_PENDING_OUTLINE_BOOT;
+                let pendingArg = window.SX.SX_PENDING_OUTLINE_BOOT;
                 window.SX.SX_PENDING_OUTLINE_BOOT = null;
+                /* Refresh ordering (2026-12-13): the pending arg was
+                   captured at boot, before remembered profiles were
+                   restored, so a #app/list refresh captured the empty
+                   preview and "started someone over" even though their
+                   profile was back and active by rebuild time. A
+                   pending empty preview yields to the now-active real
+                   profile; an explicit pending profile stands. */
+                if ((!pendingArg || pendingArg === Et) && Mt && vt[Mt]) pendingArg = Mt;
                 sxOpenHotList(pendingArg, !0);
                 document.documentElement.classList.remove("route-listview-pending");
                 return true;
