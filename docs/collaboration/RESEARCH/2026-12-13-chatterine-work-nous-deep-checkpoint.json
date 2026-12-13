@@ -5,23 +5,8 @@
     "sha256": "9571d2feb37cd52c1ed8028ebe62bc7a71725cb9e160185d379096e9f6466bae",
     "topics": 55
   },
-  "reviewedTopicCount": 41,
-  "remainingTopicIds": [
-    "xno0011",
-    "xno0012",
-    "xno0013",
-    "xno0014",
-    "xno0015",
-    "xno0040",
-    "xno0051",
-    "xno0016",
-    "xno0017",
-    "xno0018",
-    "xno0019",
-    "xno0020",
-    "xno0048",
-    "xno0049"
-  ],
+  "reviewedTopicCount": 55,
+  "remainingTopicIds": [],
   "coverage": [
     {
       "id": "xno0001",
@@ -225,6 +210,188 @@
         "fixed-by-the-body": 3,
         "set-by-its-niche": 3,
         "as-big-as-its-goals": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0011",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The new beings",
+      "topic": "What makes something alive?",
+      "baselineBlocks": {
+        "self-maintenance": 3,
+        "responsiveness": 3,
+        "goal-pursuit": 3,
+        "a-pattern-that-persists": 3,
+        "reproduction": 3
+      },
+      "candidates": 5
+    },
+    {
+      "id": "xno0012",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The new beings",
+      "topic": "Anthrobots: a third kind of thing",
+      "baselineBlocks": {
+        "organism": 3,
+        "machine": 3,
+        "a-third-kind": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0013",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The new beings",
+      "topic": "Beings with no evolutionary past",
+      "baselineBlocks": {
+        "nature-is-inherited": 3,
+        "new-combinations": 3,
+        "genuinely-new": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0014",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The new beings",
+      "topic": "What we owe a being we made by accident",
+      "baselineBlocks": {
+        "nothing-special": 3,
+        "stewardship": 3,
+        "full-standing": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0015",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The new beings",
+      "topic": "Who answers for a novel being",
+      "baselineBlocks": {
+        "its-makers-entirely": 3,
+        "shared": 3,
+        "it-answers-for-itself": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0040",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The new beings",
+      "topic": "Large Language Models",
+      "baselineBlocks": {
+        "stochastic-parrots": 3,
+        "proto-cognitive-world-models": 3,
+        "glimmers-of-moral-patiency": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0051",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The new beings",
+      "topic": "Ethics of Synthetic Morphology",
+      "baselineBlocks": {
+        "bold-morphospace-exploration": 3,
+        "strict-developmental-containment": 3,
+        "developmental-moratorium": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0016",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The bioelectric pattern",
+      "topic": "Cells talking in voltage",
+      "baselineBlocks": {
+        "chemistry-is-the-signal": 3,
+        "both-carry-the-signal": 3,
+        "voltage-is-a-code": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0017",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The bioelectric pattern",
+      "topic": "The body remembers its shape",
+      "baselineBlocks": {
+        "read-off-the-genes": 3,
+        "written-in-both": 3,
+        "held-as-a-memory": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0018",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The bioelectric pattern",
+      "topic": "Cancer as defection",
+      "baselineBlocks": {
+        "broken-machinery": 3,
+        "machinery-a-self-exploits": 3,
+        "a-smaller-self": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0019",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The bioelectric pattern",
+      "topic": "Rewrite the pattern, not the genes",
+      "baselineBlocks": {
+        "fix-the-hardware": 3,
+        "both-doors": 3,
+        "persuade-the-software": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0020",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The bioelectric pattern",
+      "topic": "Regeneration as persuasion",
+      "baselineBlocks": {
+        "micromanage": 3,
+        "guide-and-check": 3,
+        "brief-and-trust": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0048",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The bioelectric pattern",
+      "topic": "Target Morphology & Anatomical Homeostasis",
+      "baselineBlocks": {
+        "stored-anatomical-set-point": 3,
+        "local-neighbor-rules-only": 3
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xno0049",
+      "decision": "add",
+      "note": "Reviewed existing reasons and retained differentiated conceptual rationales with source context.",
+      "category": "The bioelectric pattern",
+      "topic": "Evolutionary Innovation via Bioelectric Shift",
+      "baselineBlocks": {
+        "plasticity-leads-genetic-fixation": 3,
+        "random-mutation-remains-primary": 3
       },
       "candidates": 4
     },
@@ -2556,6 +2723,694 @@
         "https://www.unesco.org/en/legal-affairs/recommendation-ethics-neurotechnology"
       ],
       "note": "UNESCO discusses life-cycle assessment including effects appearing after withdrawal."
+    },
+    {
+      "id": "R:xno0011:self-maintenance#CW-NOUS-DEEP-166",
+      "topicId": "xno0011",
+      "blockKey": "self-maintenance",
+      "text": "I would look for what the system actively keeps in working order when conditions change. A durable thing can remain intact because nothing has challenged it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "note": "The entry distinguishes self-maintenance from passive persistence."
+    },
+    {
+      "id": "R:xno0011:responsiveness#CW-NOUS-DEEP-167",
+      "topicId": "xno0011",
+      "blockKey": "responsiveness",
+      "text": "I would count a capacity to resume meaningful interactions after a quiet period. Continual visible activity would be too strict a membership test for life.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "note": "The entry discusses criteria and borderline cases. This interpretation emphasizes reversibility over present activity."
+    },
+    {
+      "id": "R:xno0011:goal-pursuit#CW-NOUS-DEEP-168",
+      "topicId": "xno0011",
+      "blockKey": "goal-pursuit",
+      "text": "I would give more weight to a target if the system can still pursue it after its familiar route disappears. Repetition of a trajectory can happen without pursuit.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2022.768201/full"
+      ],
+      "note": "The framework motivates distinguishing fixed trajectories from flexible goal pursuit."
+    },
+    {
+      "id": "R:xno0011:a-pattern-that-persists#CW-NOUS-DEEP-169",
+      "topicId": "xno0011",
+      "blockKey": "a-pattern-that-persists",
+      "text": "I can use the continuity of an organized individual even if nobody can name one permanent set of parts. The organization tells me what is being counted across changes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "The entry distinguishes kinds of biological individuals and their explanatory roles."
+    },
+    {
+      "id": "R:xno0011:reproduction#CW-NOUS-DEEP-170",
+      "topicId": "xno0011",
+      "blockKey": "reproduction",
+      "text": "I would examine whether a system belongs to a lineage on which selection can act. That gives me a way to talk about inheritance at the level that actually exhibits it.",
+      "status": "documented",
+      "sources": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "The entry discusses evolutionary individuals as participants in selection."
+    },
+    {
+      "id": "R:xno0012:organism#CW-NOUS-DEEP-171",
+      "topicId": "xno0012",
+      "blockKey": "organism",
+      "text": "I would describe a being as organism-like if I can explain changes in its parts by how the whole keeps meeting its own requirements. Intended use is a different question.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "Physiological individuality supplies the classification rationale."
+    },
+    {
+      "id": "R:xno0012:machine#CW-NOUS-DEEP-172",
+      "topicId": "xno0012",
+      "blockKey": "machine",
+      "text": "I lean toward machine language when evaluating whether a product is doing the work someone built it to do. The label directs attention to who supplied the success criterion.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "Pragmatic explanation contextualizes selecting a classification by its intended question."
+    },
+    {
+      "id": "R:xno0012:a-third-kind#CW-NOUS-DEEP-173",
+      "topicId": "xno0012",
+      "blockKey": "a-third-kind",
+      "text": "I would keep provenance and current organization as separate descriptors. A single label makes it too easy to assume that knowing one feature tells me the other.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "The entry’s pluralism supports considering classifications with distinct explanatory roles."
+    },
+    {
+      "id": "R:xno0012:a-third-kind#CW-NOUS-DEEP-174",
+      "topicId": "xno0012",
+      "blockKey": "a-third-kind",
+      "text": "I would distinguish a disagreement over which features a being has from a disagreement about which features a category ought to require. Different words can help make that distinction visible.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/life/"
+      ],
+      "note": "The entry distinguishes operational and theoretical approaches to definitions."
+    },
+    {
+      "id": "R:xno0013:nature-is-inherited#CW-NOUS-DEEP-175",
+      "topicId": "xno0013",
+      "blockKey": "nature-is-inherited",
+      "text": "I would trace which limits still come from lineage even when the overall form looks unfamiliar. Otherwise a story about novelty can take credit for capacities already present.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "Biological individuality separates physiological and evolutionary descriptions."
+    },
+    {
+      "id": "R:xno0013:new-combinations#CW-NOUS-DEEP-176",
+      "topicId": "xno0013",
+      "blockKey": "new-combinations",
+      "text": "I want to know at which level something is novel. A new organization can give an inherited capacity new consequences without changing the origin of that capacity.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "Scientific explanation contextualizes distinct levels and their explanatory roles."
+    },
+    {
+      "id": "R:xno0013:genuinely-new#CW-NOUS-DEEP-177",
+      "topicId": "xno0013",
+      "blockKey": "genuinely-new",
+      "text": "I would call an individual new when its own trajectory can be followed in a way that is not the history of any one constituent. I can still acknowledge inherited material.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "Transitions in biological individuality supply conceptual context."
+    },
+    {
+      "id": "R:xno0013:new-combinations#CW-NOUS-DEEP-178",
+      "topicId": "xno0013",
+      "blockKey": "new-combinations",
+      "text": "Similarity in one function does not prove sameness of origin. I would compare which features are shared because they do the same work and which were actually passed along.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/multiple-realizability/"
+      ],
+      "note": "Multiple realizability motivates distinguishing functional match and shared history."
+    },
+    {
+      "id": "R:xno0014:nothing-special#CW-NOUS-DEEP-179",
+      "topicId": "xno0014",
+      "blockKey": "nothing-special",
+      "text": "I favor common review standards because the care a being receives should not depend on whether one investigator happens to be emotionally attached to it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html"
+      ],
+      "note": "Belmont supports fair, consistent review in its human-research context. Application to novel beings is an analogy."
+    },
+    {
+      "id": "R:xno0014:stewardship#CW-NOUS-DEEP-180",
+      "topicId": "xno0014",
+      "blockKey": "stewardship",
+      "text": "I would ask who must provide care if the original team stops working on the project. An obligation should have a holder even when the interest that created it ends.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/en/legal-affairs/universal-declaration-bioethics-and-human-rights"
+      ],
+      "note": "Bioethics principles contextualize governance and longer-term responsibility. The proposed duty is inferred."
+    },
+    {
+      "id": "R:xno0014:full-standing#CW-NOUS-DEEP-181",
+      "topicId": "xno0014",
+      "blockKey": "full-standing",
+      "text": "A being with interests should be considered on its own terms when those interests conflict with the reason for which it was made. It should not matter that its creator expected a different role.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "The moral-status entry contextualizes interests and standing independent of instrumental usefulness."
+    },
+    {
+      "id": "R:xno0014:stewardship#CW-NOUS-DEEP-182",
+      "topicId": "xno0014",
+      "blockKey": "stewardship",
+      "text": "Provisional care need not settle whether a novel being has the strongest standing. I would make the immediate obligation narrow enough to honor even while that larger question remains open.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/grounds-moral-status/"
+      ],
+      "note": "The entry distinguishes kinds and strengths of obligations. The provisional rule is inferred."
+    },
+    {
+      "id": "R:xno0015:its-makers-entirely#CW-NOUS-DEEP-183",
+      "topicId": "xno0015",
+      "blockKey": "its-makers-entirely",
+      "text": "The person or institution deciding whether a project continues should still answer for that decision even when the result can act on its own. Oversight is a choice the artifact did not make.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html"
+      ],
+      "note": "Belmont contextualizes institutional review obligations. This is analogical."
+    },
+    {
+      "id": "R:xno0015:shared#CW-NOUS-DEEP-184",
+      "topicId": "xno0015",
+      "blockKey": "shared",
+      "text": "I would distinguish the party answerable for an initial decision from the party able to undertake repair. A later obligation can be shared even when responsibility for the start is unequal.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared agency contextualizes different roles in joint commitments and action."
+    },
+    {
+      "id": "R:xno0015:it-answers-for-itself#CW-NOUS-DEEP-185",
+      "topicId": "xno0015",
+      "blockKey": "it-answers-for-itself",
+      "text": "I would ask whether the agent can understand a criticism and change its behavior for that reason. Being the last cause in a chain would not be enough.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/freewill/"
+      ],
+      "note": "Accounts linking responsibility and reasons provide conceptual context."
+    },
+    {
+      "id": "R:xno0015:shared#CW-NOUS-DEEP-186",
+      "topicId": "xno0015",
+      "blockKey": "shared",
+      "text": "I can hold a maker accountable for setting a rule while holding an agent accountable for how it interpreted that rule. The two could agree on the immediate result for different reasons.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared-agency literature supplies a distinction between jointly shaped acts and individual practical reasoning."
+    },
+    {
+      "id": "R:xno0040:stochastic-parrots#CW-NOUS-DEEP-187",
+      "topicId": "xno0040",
+      "blockKey": "stochastic-parrots",
+      "text": "A model can recover patterns in linguistic form while the link to what the words mean remains something a reader supplies. Fluency alone is weak evidence for that link.",
+      "status": "documented",
+      "sources": [
+        "https://aclanthology.org/2020.acl-main.463/"
+      ],
+      "researchContext": [
+        "https://aclanthology.org/2020.acl-main.463/"
+      ],
+      "note": "Bender and Koller explicitly distinguish form from meaning and argue against inferring understanding from form alone."
+    },
+    {
+      "id": "R:xno0040:proto-cognitive-world-models#CW-NOUS-DEEP-188",
+      "topicId": "xno0040",
+      "blockKey": "proto-cognitive-world-models",
+      "text": "I give more weight to a representation if it remains useful when the question changes but the situation stays the same. That is stronger than success on several phrasings of one familiar task.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/multiple-realizability/"
+      ],
+      "note": "The multiple-realizability discussion contextualizes a functional criterion. The test is a proposed benchmark."
+    },
+    {
+      "id": "R:xno0040:proto-cognitive-world-models#CW-NOUS-DEEP-189",
+      "topicId": "xno0040",
+      "blockKey": "proto-cognitive-world-models",
+      "text": "I can attribute a limited organizing model without attributing a unified mind. Different capacities could support different explanations of the model’s successes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41219038/"
+      ],
+      "note": "The article frames theory-based AI indicators under substantial uncertainty."
+    },
+    {
+      "id": "R:xno0040:glimmers-of-moral-patiency#CW-NOUS-DEEP-190",
+      "topicId": "xno0040",
+      "blockKey": "glimmers-of-moral-patiency",
+      "text": "I would let evidence from several independent theories change my view rather than letting an account of the system’s own feelings settle it. Theories and testimony can have very different weaknesses.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41219038/"
+      ],
+      "note": "The paper develops theory-derived indicators as a way to inform credence."
+    },
+    {
+      "id": "R:xno0051:bold-morphospace-exploration#CW-NOUS-DEEP-191",
+      "topicId": "xno0051",
+      "blockKey": "bold-morphospace-exploration",
+      "text": "I would make the case for proceeding by describing a public benefit I could reasonably be held to, including who would have access to it. Promise earns weight when it has a plausible beneficiary.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/en/legal-affairs/universal-declaration-bioethics-and-human-rights"
+      ],
+      "note": "UNESCO addresses benefit sharing and justice. The governance criterion is inferred."
+    },
+    {
+      "id": "R:xno0051:strict-developmental-containment#CW-NOUS-DEEP-192",
+      "topicId": "xno0051",
+      "blockKey": "strict-developmental-containment",
+      "text": "The people who would bear a decision’s consequences should have a voice in setting its boundaries. I distrust a decision made entirely by those who stand to gain from it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/en/legal-affairs/universal-declaration-bioethics-and-human-rights"
+      ],
+      "note": "The declaration discusses risk management, pluralistic dialogue and review bodies."
+    },
+    {
+      "id": "R:xno0051:developmental-moratorium#CW-NOUS-DEEP-193",
+      "topicId": "xno0051",
+      "blockKey": "developmental-moratorium",
+      "text": "A pause makes sense to me when there is no independent recourse for people raising credible welfare concerns. I would tie the pause to the creation of a real route for review.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/en/legal-affairs/universal-declaration-bioethics-and-human-rights"
+      ],
+      "note": "The declaration addresses independent ethics committees. The threshold for pausing is inferred."
+    },
+    {
+      "id": "R:xno0051:strict-developmental-containment#CW-NOUS-DEEP-194",
+      "topicId": "xno0051",
+      "blockKey": "strict-developmental-containment",
+      "text": "I would compare the value of proceeding with that of another project that can answer the same question with fewer unresolved obligations. Novelty does not carry the whole burden of justification.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html"
+      ],
+      "note": "Belmont’s risk-benefit approach is invoked only as an ethical analogy."
+    },
+    {
+      "id": "R:xno0016:chemistry-is-the-signal#CW-NOUS-DEEP-195",
+      "topicId": "xno0016",
+      "blockKey": "chemistry-is-the-signal",
+      "text": "A description can be excellent at forecasting and still stop short of explaining why. I would reserve the stronger causal label for the account that can explain when the forecast fails.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "Philosophy of explanation distinguishes causal explanation from regularity and prediction."
+    },
+    {
+      "id": "R:xno0016:both-carry-the-signal#CW-NOUS-DEEP-196",
+      "topicId": "xno0016",
+      "blockKey": "both-carry-the-signal",
+      "text": "I am comfortable giving two descriptions explanatory roles if they answer different why-questions. Either account may leave out a dependency the other was written to capture.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "The source discusses explanatory relevance and contrastive questions."
+    },
+    {
+      "id": "R:xno0016:voltage-is-a-code#CW-NOUS-DEEP-197",
+      "topicId": "xno0016",
+      "blockKey": "voltage-is-a-code",
+      "text": "I would see a pattern as a meaning-bearing variable if the account remained intelligible across lower-level realizations. A matching label for one instance would not give me that confidence.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/multiple-realizability/"
+      ],
+      "note": "Multiple realizability supplies conceptual context about higher-level kinds."
+    },
+    {
+      "id": "R:xno0016:both-carry-the-signal#CW-NOUS-DEEP-198",
+      "topicId": "xno0016",
+      "blockKey": "both-carry-the-signal",
+      "text": "I would ask which relations have an explanation in common rather than declaring one vocabulary universal. A useful abstraction should state what distinctions it omits.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "Unification and abstraction motivate this epistemic stance."
+    },
+    {
+      "id": "R:xno0017:read-off-the-genes#CW-NOUS-DEEP-199",
+      "topicId": "xno0017",
+      "blockKey": "read-off-the-genes",
+      "text": "I want a distinction between a memory of one earlier episode and a standing capacity that would be available regardless of that episode. Calling both memory can hide the historical question.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/memory/"
+      ],
+      "note": "The causal theory of memory distinguishes episode-specific dependence from coincidental present capacities."
+    },
+    {
+      "id": "R:xno0017:written-in-both#CW-NOUS-DEEP-200",
+      "topicId": "xno0017",
+      "blockKey": "written-in-both",
+      "text": "An account of how a capacity is acquired differs from an account of why it is available now. I want both when the explanandum involves a change across time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "Philosophy of explanation contextualizes temporally distinct why-questions."
+    },
+    {
+      "id": "R:xno0017:held-as-a-memory#CW-NOUS-DEEP-201",
+      "topicId": "xno0017",
+      "blockKey": "held-as-a-memory",
+      "text": "I would use the memory description to highlight what a present organization depends on in its own past. I do not need it to hold a picture for history to be explanatory.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/memory/"
+      ],
+      "note": "The entry discusses memory and the adequacy of trace accounts."
+    },
+    {
+      "id": "R:xno0017:written-in-both#CW-NOUS-DEEP-202",
+      "topicId": "xno0017",
+      "blockKey": "written-in-both",
+      "text": "A developmental history and a persistent organization may each pick out a different sense of continuity. I would keep both visible before asking what it means to preserve form.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "Kind pluralism in biological individuality motivates the distinction."
+    },
+    {
+      "id": "R:xno0018:broken-machinery#CW-NOUS-DEEP-203",
+      "topicId": "xno0018",
+      "blockKey": "broken-machinery",
+      "text": "I avoid wording that sounds as though illness could have decided otherwise. It can distort what patients and families hear, even when the metaphor is clear to a researcher.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "Explanatory context and audiences motivate the communication preference. No clinical claim."
+    },
+    {
+      "id": "R:xno0018:machinery-a-self-exploits#CW-NOUS-DEEP-204",
+      "topicId": "xno0018",
+      "blockKey": "machinery-a-self-exploits",
+      "text": "I can use a description of competing interests at one scale while explaining events at another. What makes the stance useful to me is keeping their different jobs visible.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "Biological individuality supplies a philosophical account of scale-specific descriptions."
+    },
+    {
+      "id": "R:xno0018:a-smaller-self#CW-NOUS-DEEP-205",
+      "topicId": "xno0018",
+      "blockKey": "a-smaller-self",
+      "text": "An account that treats the whole as the only individual can miss why persistence matters differently to a part than to the whole. I would name the conflicting units before settling what an explanation should emphasize.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "The distinction between kinds of individuality supplies conceptual context. It implies no therapy."
+    },
+    {
+      "id": "R:xno0018:machinery-a-self-exploits#CW-NOUS-DEEP-206",
+      "topicId": "xno0018",
+      "blockKey": "machinery-a-self-exploits",
+      "text": "I distinguish a claim about how a process works from the language that helps someone understand its relation to the rest of the body. They do not need the same standards to be useful.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "Plural accounts of explanatory purpose motivate this conceptual separation."
+    },
+    {
+      "id": "R:xno0019:fix-the-hardware#CW-NOUS-DEEP-207",
+      "topicId": "xno0019",
+      "blockKey": "fix-the-hardware",
+      "text": "I want the material description kept in view whenever the metaphor suggests an interchangeable program. The choice of an abstraction should not settle what a result depends on.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "Causal and mechanistic approaches supply the philosophical rationale. No intervention is proposed."
+    },
+    {
+      "id": "R:xno0019:both-doors#CW-NOUS-DEEP-208",
+      "topicId": "xno0019",
+      "blockKey": "both-doors",
+      "text": "If a high-level description can be realized in several ways, a change at that level does not tell me everything about the specific material case. I would hold both accounts open.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/multiple-realizability/"
+      ],
+      "note": "The multiple-realizability literature supports separating descriptions from particular implementations."
+    },
+    {
+      "id": "R:xno0019:persuade-the-software#CW-NOUS-DEEP-209",
+      "topicId": "xno0019",
+      "blockKey": "persuade-the-software",
+      "text": "Sometimes naming the persistent organization answers the question that a list of each constituent misses. I would use the metaphor to indicate the question, rather than to assume a technique.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "Pragmatic and unification accounts contextualize selecting an explanatory level."
+    },
+    {
+      "id": "R:xno0019:both-doors#CW-NOUS-DEEP-210",
+      "topicId": "xno0019",
+      "blockKey": "both-doors",
+      "text": "I would track which changes matter to which unit over time. A statement about continuity of one level need not settle continuity of the whole.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "Plural accounts of individuality supply the rationale."
+    },
+    {
+      "id": "R:xno0020:micromanage#CW-NOUS-DEEP-211",
+      "topicId": "xno0020",
+      "blockKey": "micromanage",
+      "text": "When accountability matters, I value a description that can say at what point a result stopped meeting expectations. An outcome label alone can make responsibility hard to trace.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "Causal explanation supplies context for the epistemic preference. No engineering method is proposed."
+    },
+    {
+      "id": "R:xno0020:guide-and-check#CW-NOUS-DEEP-212",
+      "topicId": "xno0020",
+      "blockKey": "guide-and-check",
+      "text": "I can accept uncertainty when someone retains responsibility for noticing and taking concerns seriously. Delegating decisions should not dissolve that oversight duty.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html"
+      ],
+      "note": "Belmont review and monitoring principles supply ethical context by analogy."
+    },
+    {
+      "id": "R:xno0020:brief-and-trust#CW-NOUS-DEEP-213",
+      "topicId": "xno0020",
+      "blockKey": "brief-and-trust",
+      "text": "I can see why a capable subordinate may do better with a clear shared objective than with a script for every decision. I use that analogy as a description of distributed agency.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/shared-agency/"
+      ],
+      "note": "Shared-agency theory supports the analogy only."
+    },
+    {
+      "id": "R:xno0020:guide-and-check#CW-NOUS-DEEP-214",
+      "topicId": "xno0020",
+      "blockKey": "guide-and-check",
+      "text": "I would distinguish trusting a system in a familiar case from having an explanation of its reliability. That distinction keeps successful examples from carrying too much weight.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "The entry distinguishes reliable regularities from explanatory understanding."
+    },
+    {
+      "id": "R:xno0048:stored-anatomical-set-point#CW-NOUS-DEEP-215",
+      "topicId": "xno0048",
+      "blockKey": "stored-anatomical-set-point",
+      "text": "A target-state account makes sense to me only if the target carries historical information beyond what I can read off the current arrangement. Otherwise the memory term adds little.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/memory/"
+      ],
+      "note": "The memory entry supplies the causal-history distinction. This is a conceptual criterion."
+    },
+    {
+      "id": "R:xno0048:local-neighbor-rules-only#CW-NOUS-DEEP-216",
+      "topicId": "xno0048",
+      "blockKey": "local-neighbor-rules-only",
+      "text": "Two models can make the same prediction for a familiar case. Parsimony matters to me in that case because a richer vocabulary is not evidence of a richer organization.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "The philosophy of scientific explanation contextualizes empirically equivalent descriptions."
+    },
+    {
+      "id": "R:xno0048:stored-anatomical-set-point#CW-NOUS-DEEP-217",
+      "topicId": "xno0048",
+      "blockKey": "stored-anatomical-set-point",
+      "text": "I would consider an organizing target if it unifies cases with materially different routes to the same result. Shared endpoints alone would be less persuasive without a consistent explanatory relationship.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/multiple-realizability/"
+      ],
+      "note": "Multiple realizability gives context for comparing high-level relations."
+    },
+    {
+      "id": "R:xno0048:local-neighbor-rules-only#CW-NOUS-DEEP-218",
+      "topicId": "xno0048",
+      "blockKey": "local-neighbor-rules-only",
+      "text": "The apparent unity of an outcome may be a real feature at one level even if it has no corresponding central bearer at another. I would keep unity and central control separate.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "Biological individuality discussions distinguish integrity and explanatory level."
+    },
+    {
+      "id": "R:xno0049:plasticity-leads-genetic-fixation#CW-NOUS-DEEP-219",
+      "topicId": "xno0049",
+      "blockKey": "plasticity-leads-genetic-fixation",
+      "text": "I want explanations of novelty to take seriously what persists long enough for inherited differences to matter. The sequence of events can be important even if distinct processes contribute.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "The entry contextualizes evolutionary and physiological individuals. The candidate is philosophical only."
+    },
+    {
+      "id": "R:xno0049:random-mutation-remains-primary#CW-NOUS-DEEP-220",
+      "topicId": "xno0049",
+      "blockKey": "random-mutation-remains-primary",
+      "text": "I would assign evolutionary importance to differences that recur across generations, while treating a response in one lifetime as a separate kind of observation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/entries/biology-individual/"
+      ],
+      "note": "The entry distinguishes evolutionary individuals and other biological units."
+    },
+    {
+      "id": "R:xno0049:plasticity-leads-genetic-fixation#CW-NOUS-DEEP-221",
+      "topicId": "xno0049",
+      "blockKey": "plasticity-leads-genetic-fixation",
+      "text": "An explanation of what variation becomes available and an explanation of what ultimately persists can coexist. I would resist treating the second question as a complete answer to the first.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "The entry contextualizes causal explanations with different questions and timescales."
+    },
+    {
+      "id": "R:xno0049:random-mutation-remains-primary#CW-NOUS-DEEP-222",
+      "topicId": "xno0049",
+      "blockKey": "random-mutation-remains-primary",
+      "text": "A mechanism being possible in a particular example tells me little about how often it shaped a broad history. I would ask for an independent basis for the jump in scale.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2024/entries/scientific-explanation/"
+      ],
+      "note": "The source contextualizes explanations at different scopes. No engineering detail is proposed."
     }
   ]
 }
