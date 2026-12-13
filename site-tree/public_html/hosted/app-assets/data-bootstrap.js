@@ -24042,7 +24042,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 var h = arm.clientHeight || 192;
                 return Math.max(40, h - 32);
             }
-            function start(e) {
+            function start(e, fromLine) {
                 var rect = track.getBoundingClientRect();
                 var cur = get();
                 drag = {
@@ -24051,6 +24051,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     startY: e.clientY,
                     startApp: cur ? cur.app : 0,
                     wasUnrated: !cur,
+                    fromLine: !!fromLine,
                     offEnd: false,
                     armEngaged: false,
                     rect: rect
@@ -24093,7 +24094,12 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     // it anywhere along the line rates it; past the end
                     // it stays unrated, following the finger so the drag
                     // can be felt the whole way.
-                    if (Math.abs(e.clientX - drag.startX) < 4 && Math.abs(e.clientY - drag.startY) < 4) return;
+                    // A press on the line/stage itself is a deliberate
+                    // click-to-position: rate at the press point at once,
+                    // no travel threshold (2026-12-12, Jason could not
+                    // move the Hot List slider -- track clicks did
+                    // nothing and only the 8px line was live).
+                    if (!drag.fromLine && Math.abs(e.clientX - drag.startX) < 4 && Math.abs(e.clientY - drag.startY) < 4) return;
                     if (rawPct >= 0 && rawPct <= 100) {
                         drag.wasUnrated = false;
                         onChange({ lean: sxCrossPctToLean(rawPct), app: Math.round(app) });
@@ -24173,9 +24179,24 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
                     var dMine = Math.abs(e.clientX - (mine.left + mine.width / 2));
                     var dTheirs = Math.abs(e.clientX - (theirs.left + theirs.width / 2));
-                    if (dTheirs < dMine) { pairPeer.startDrag(e); return; }
+                    if (dTheirs < dMine) { pairPeer.startDrag(e, true); return; }
                 }
-                start(e);
+                start(e, true);
+            });
+            // The whole stage is the grab surface, not just the 8px
+            // line: a press anywhere in the stage row grabs the nearest
+            // puck and positions it there, then drags as usual.
+            stage.addEventListener("pointerdown", function (e) {
+                if (e.target === puck || e.target === track) return;
+                if (puck.contains && puck.contains(e.target)) return;
+                if (track.contains && track.contains(e.target)) return;
+                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden) {
+                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
+                    var dMine = Math.abs(e.clientX - (mine.left + mine.width / 2));
+                    var dTheirs = Math.abs(e.clientX - (theirs.left + theirs.width / 2));
+                    if (dTheirs < dMine || (dTheirs === dMine && root.dataset.xsPaired === "second")) { pairPeer.startDrag(e, true); return; }
+                }
+                start(e, true);
             });
             puck.addEventListener("pointermove", move);
             track.addEventListener("pointermove", move);
