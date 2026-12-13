@@ -57,10 +57,11 @@ egress) carry over.
 - **Advance control**: host advances (timer or manual, as today). Advance
   is the sync event: every client moves to the next question together.
   Host may also jump back to an earlier step; clients follow.
-- **Gathered ratings**: per person, per topic, shown as they confirm —
-  who has rated the current question, who has not, and the values where
-  sharing permits (see §5). Host sees completion state always; values
-  only as each person's Veil/sharing allows.
+- **Gathered ratings**: per person, per topic, shown as they confirm,
+  where sharing permits (see §5). Values only as each person's
+  Veil/sharing allows, and completion itself stays private when a Veil
+  withholds (ruled 2026-12-12, §9): the host does not see who has or
+  has not rated a withheld topic.
 - **Roster**: joined clients by display name, join/leave/rejoin state.
   Host can remove a client (their gathered ratings stay or are dropped —
   host chooses at removal, default keep).
@@ -118,9 +119,8 @@ egress) carry over.
 - **Tokens**: host token and per-client tokens are random, unguessable,
   sent as bearer values in request bodies (never in URLs except the room
   code itself, which only grants the right to *request* joining).
-  Joining may optionally require host approval (propose default: approval
-  required when the room already has a roster expectation, open join
-  otherwise — open question §8).
+  Holding the room code is enough to join (ruled 2026-12-12, §9);
+  host approval per person may become an option later, not a default.
 
 ## 4. Protocol (logical messages)
 
@@ -149,13 +149,16 @@ duplicates.
 
 - **Veil enforced at egress, per person, on the client device.** Before
   any rating leaves the phone, the client's own Veil level for that topic
-  decides what is sent: full values, completion-only ("rated, values
-  withheld"), or nothing beyond presence. The relay never receives what
+  decides what is sent: full values, or — when the Veil withholds —
+  nothing beyond presence, not even completion (ruled 2026-12-12, §9).
+  The relay never receives what
   the Veil withholds, so it cannot leak it. This matches the Dec 4
   research ruling (Veil at egress on every update) and the per-note
   annotation sharing ruling: sharing is the person's choice, per item.
-- **Host sees completion always, values only as shared.** The gathered
-  view must render withheld values as withheld, never as zero or absent.
+- **Completion stays private.** When a Veil withholds, the host sees
+  neither values nor that the person rated; no "rated, values withheld"
+  state exists. Shared values render as shared; absence is just absence,
+  never zero.
 - **Relay is a pipe, not a record.** No accounts, no IP logging, no
   analytics on room contents; room state deleted at expiry/end. Ratings
   in transit are visible to the relay process only as stored room state;
@@ -203,10 +206,11 @@ duplicates.
 1. **Phase 1 — two-person room.** Relay endpoints (create/join/publish/
    submit/poll/end, SQLite, expiry), host view in Sentinel (code + QR,
    question list from Setter plan or Hot List selection, advance, gathered
-   completion + shared values), client view (join, current question via
-   library embed, confirm, waiting state). Veil egress completion-only
-   option. End Room receipt. Verified with two real phones, one iOS.
-2. **Phase 2 — room polish.** Host approval on join, remove/merge
+   shared values), client view (join by code alone, current question via
+   library embed, confirm, waiting state). Veil-withheld topics send
+   nothing, completion included. End Room receipt. Verified with two
+   real phones, one iOS.
+2. **Phase 2 — room polish.** Optional host approval on join, remove/merge
    clients, revise-until-advance, host-away/rejoin hardening, progress
    list on client, roster presence.
 3. **Phase 3 — scale/drawer routes.** Larger rooms, hotspot/local relay
@@ -216,9 +220,10 @@ duplicates.
 
 Each phase is its own build order; this document authorizes none of them.
 
-## 9. Open questions for Jason
+## 9. Questions ruled by Jason (2026-12-12 20:27 CST)
 
-1. Should joining a room require the host to approve each person, or is
-   holding the room code enough?
-2. When a participant's Veil withholds values, should the host see
-   "rated, values withheld," or should even completion stay private?
+1. Joining: holding the room code is enough for now. Host approval per
+   person may become an option later.
+2. Veil completion stays private: when a participant's Veil withholds
+   values, the host does not see "rated, values withheld" or any
+   completion state for that topic.
