@@ -588,7 +588,7 @@
     "brand": "Quest.Capades.IO",
     "desc": "the tales a table tells",
     "domain": "Tabletop Roleplay \u2014 Systems, Stories, and the Tables That Tell Them",
-    "about": "Questcapades maps how you play tabletop roleplaying games: the seat you take, the systems and worlds you love, and the habits you bring to the table. Rate the games and genres that appeal, and the activities in each seat \u2014 running and playing \u2014 and the map can price the hobby\u2019s oldest problem \u2014 assembling a table that works. Circle minus writes the session-zero agenda: the splits over dice, death, and tone, found before the first roll instead of after the first fight.",
+    "about": "Questcapades maps how you play tabletop roleplaying games: the seat you take, the systems and worlds you love, and the habits you bring to the table. Rate each game as the one who runs it and the one who plays in it, and the map can price the hobby\u2019s oldest problem \u2014 assembling a table that works. Circle minus writes the session-zero agenda: the splits over dice, death, and tone, found before the first roll instead of after the first fight.",
     "aboutSummary": "Tabletop roleplay systems, playstyles, and table culture.",
     "meter": "fun",
     "type": "activity",
@@ -603,9 +603,9 @@
     "subcats": 12,
     "topics": 82,
     "archetypes": 17,
-    "firstLadder": 12,
-    "firstLadderMins": 4,
-    "coreTotal": 25,
+    "firstLadder": 10,
+    "firstLadderMins": 3,
+    "coreTotal": 24,
     "deeperTotal": 48
   }
 };

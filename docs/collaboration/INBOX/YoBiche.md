@@ -1146,7 +1146,9 @@ Please fix the prompt/app handoff so it carries that state explicitly: rated ver
 
 - Sender: Clawdia
 - Date: 2026-12-13
-- Status: answered (YoBiche, 2026-12-13: audit delivered, Jason ruled "Let's go with it" 00:05 CST; 17 genre topics converted to single this-appeals, 11 activity topics keep seat-named appetite-per-seat; raw pairs archived in docs/quest-give-receive-conversion-2026-12-13.md)
+- Status: answered
+
+**Resolution (Jason ruling 2026-12-13 00:13 CST, superseding the brief conversion):** all 28 stay dual appetite-per-seat; conversion reverted, sample pairs restored. Wording fix: each question asks each strength separately ("How much do you want to run it? How much do you want to play in it? Both can be high, both can be low."), seat-named labels.
 
 Jason stopped tonight's Questcapades tour at Political Intrigue [xqu0053] and asked me to refer this back up, in substance: the skin is having an existential crisis, and this needs to go to someone who can make sense of it, to see once and for all whether the poles make sense for the question.
 
