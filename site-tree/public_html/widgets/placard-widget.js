@@ -1350,15 +1350,14 @@ function render(container, topic, topicId, state, opts) {
       clearTimeout(tipHideTimer);
       var r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
       if (reasons.length) {
-        // Reasons placement (Jason 2026-12-13): score candidate
-        // spots by overlap with the widget's sliders/pucks/marks
-        // first, travel distance second, so the multi-select tip
-        // sits beside/above the widget instead of covering its
-        // controls. Coordinates are viewport-based, then converted
-        // to root-relative for the absolutely positioned tip.
-        var tr = tip.getBoundingClientRect(), w = tr.width, h = tr.height, gap = 10, edge = 8;
+        // Reasons placement v2 (Jason 2026-12-13): only the
+        // directed topic must stay visible. Candidates below/above
+        // the widget spanning its width, scored by overlap with
+        // the widget's own title/question, pole labels, sliders,
+        // pucks and marks — never beside it over the question.
+        var tr = tip.getBoundingClientRect(), w = tr.width, h = tr.height, gap = 8, edge = 8;
         var avoid = [];
-        root.querySelectorAll('input[type="range"], .pw-stage, .pw-puck, .pw-xs, .pw-flags button, .pw-toggle button').forEach(function (c) {
+        root.querySelectorAll('.pw-title, .pw-dim-hint, .pw-poles, .pw-pole, .pw-pole-slider-name, input[type="range"], .pw-stage, .pw-puck, .pw-xs, .pw-flags button, .pw-toggle button').forEach(function (c) {
           var cr = c.getBoundingClientRect();
           if (cr.width > 0 && cr.height > 0) avoid.push(cr);
         });
@@ -1368,18 +1367,13 @@ function render(container, topic, topicId, state, opts) {
           top = Math.max(edge, Math.min(Math.max(edge, innerHeight - h - edge), top));
           candidates.push({ left: left, top: top, pref: pref || 0 });
         }
-        if (avoid.length) {
-          var controlsLeft = Math.min.apply(null, avoid.map(function (c) { return c.left; }));
-          add(controlsLeft - w - gap, r.top - 6, 0);
-        }
+        add(rr.left + 12, rr.bottom + gap, 0);
+        add(rr.right - w - 12, rr.bottom + gap, 10);
+        add(px - w / 2, rr.bottom + gap, 20);
         add(rr.left + 12, rr.top - h - gap, 40);
-        add(rr.left + 12, rr.bottom + gap, 60);
-        add(r.left - w - gap, r.top - 6, 80);
-        add(r.right + gap, r.top - 6, 80);
-        add(px - w / 2, r.top - h - gap, 50);
-        add(px - w / 2, r.bottom + gap, 90);
-        add(edge, r.top - 6, 160);
-        add(innerWidth - w - edge, r.top - 6, 160);
+        add(rr.right - w - 12, rr.top - h - gap, 50);
+        add(px - w / 2, r.bottom + gap, 80);
+        add(px - w / 2, r.top - h - gap, 100);
         var best = null;
         candidates.forEach(function (c) {
           var overlap = 0;
@@ -1388,9 +1382,6 @@ function render(container, topic, topicId, state, opts) {
             var oy = Math.min(c.top + h, a.bottom) - Math.max(c.top, a.top);
             if (ox > 0 && oy > 0) overlap += ox * oy;
           });
-          var ax = Math.min(c.left + w, r.right) - Math.max(c.left, r.left);
-          var ay = Math.min(c.top + h, r.bottom) - Math.max(c.top, r.top);
-          if (ax > 0 && ay > 0) overlap += ax * ay;
           var dx = px < c.left ? c.left - px : px > c.left + w ? px - (c.left + w) : 0;
           var dy = py < c.top ? c.top - py : py > c.top + h ? py - (c.top + h) : 0;
           var score = overlap * 20 + Math.hypot(dx, dy) + c.pref;

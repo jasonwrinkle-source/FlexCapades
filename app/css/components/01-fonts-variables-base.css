@@ -2128,10 +2128,10 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .outline-rating-single input[type=range]{grid-area:slider;width:calc(100% - 68px);margin:0 34px}
 .outline-rating-single output{display:none}
 
-.ui-tooltip--reasons{pointer-events:auto;max-width:min(400px,calc(100vw - 24px))}
+.ui-tooltip--reasons{pointer-events:auto;width:min(480px,calc(100vw - 24px));max-width:min(480px,calc(100vw - 24px))}
 .ui-tooltip-reasons{margin-top:7px;border-top:1px solid var(--line-strong);padding-top:6px}
 .ui-tooltip-reasons-head{font-weight:800;font-size:11px;letter-spacing:.02em;margin-bottom:5px}
-.ui-tooltip-reasons-list{display:grid;gap:4px;max-height:min(38vh,300px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
+.ui-tooltip-reasons-list{display:grid;gap:4px;max-height:min(30vh,240px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
 .ui-tooltip-reason{display:block;width:100%;text-align:left;padding:5px 8px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.35;cursor:pointer}
 .ui-tooltip-reason:hover{border-color:var(--focus)}
 .ui-tooltip-reason.selected{background:var(--focus);color:#10131a;font-weight:650}
