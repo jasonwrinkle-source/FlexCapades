@@ -512,6 +512,448 @@
       },
       "category": "Detectors & Instruments",
       "candidates": 3
+    },
+    {
+      "id": "xex0013",
+      "topic": "Discovery standard",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "strict-5-sigma-dogma": 2,
+        "hybrid-standard": 2,
+        "bayesian-evidential-weight": 2,
+        "report-2-3-sigma-tensions-early": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 4
+    },
+    {
+      "id": "xex0014",
+      "topic": "Null Results",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "null-as-scientific-triumph": 2,
+        "null-as-information": 2,
+        "null-as-frustrating-stagnation": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xex0015",
+      "topic": "Blind Analysis",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "strict-double-blind-analysis": 2,
+        "partial-blinding": 2,
+        "interactive-visual-exploration": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xex0016",
+      "topic": "Error",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "maximize-raw-statistics-first": 2,
+        "matched-stat-syst-balance": 2,
+        "systematic-control-obsession": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xex0017",
+      "topic": "Anomaly status",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "signal": 2,
+        "undecided": 3,
+        "systematics": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xex0018",
+      "topic": "Anomaly reaction",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "assume-loose-cable-hidden-systematic": 2,
+        "disciplined-agnosticism": 2,
+        "treat-as-new-physics-lead": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xex0043",
+      "topic": "Statistical Inference Paradigm in Experimental Physics",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "frequentist-profile-likelihood-and-cls": 3,
+        "bayesian-posteriors-and-priors": 2,
+        "feldman-cousins-unified-intervals": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xex0044",
+      "topic": "Data-Driven Backgrounds vs. Full Detector Monte Carlo",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "pure-data-driven-sidebands": 2,
+        "control-region-tuned-mc": 3,
+        "full-first-principles-detector-mc": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xex0052",
+      "topic": "Independent Duplicate Analysis Pipelines",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "mandatory-two-team-independent-analysis": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 2
+    },
+    {
+      "id": "xex0069",
+      "topic": "Proving an Exotic Condensed-Matter Phase: Transport vs. Thermodynamics",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "electrical-and-thermal-transport-leads": 2,
+        "multi-probe-consilience-required": 2,
+        "bulk-thermodynamics-and-meissner-proof-only": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xex0073",
+      "topic": "Machine Learning in Triggers & Event Reconstruction",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "physics-explicit-cut-based": 2,
+        "interpretable-validated-bdts-ml": 2,
+        "end-to-end-deep-learning-on-raw-hits": 2
+      },
+      "category": "Data, Noise & Standards of Discovery",
+      "candidates": 3
+    },
+    {
+      "id": "xex0019",
+      "topic": "Laboratory Extremes",
+      "decision": "add",
+      "note": "Compared with prior pass. 6 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "ultra-low-temperatures": 2,
+        "ultra-high-vacuum-uhv": 2,
+        "ultra-high-magnetic-fields": 2,
+        "ultra-high-electric-fields": 2,
+        "ultra-deep-underground-cosmic-shielding": 2,
+        "seismic-and-vibration-isolation": 2
+      },
+      "category": "Environment & Extremes",
+      "candidates": 6
+    },
+    {
+      "id": "xex0020",
+      "topic": "Deployment",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "hermetic-cleanroom-isolation": 2,
+        "hardened-lab-kit": 2,
+        "harsh-field-deployability": 2
+      },
+      "category": "Environment & Extremes",
+      "candidates": 3
+    },
+    {
+      "id": "xex0071",
+      "topic": "Steady-State DC High Fields vs. Destructive Pulsed Mega-Fields",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "quiet-continuous-dc-magnets-45-t": 2,
+        "non-destructive-millisecond-pulses-60-100-t": 2,
+        "single-shot-destructive-flux-compression-100-t": 2
+      },
+      "category": "Environment & Extremes",
+      "candidates": 3
+    },
+    {
+      "id": "xex0072",
+      "topic": "High-Pressure Extreme Matter: Diamond Anvil Cells vs. Dynamic Shock Compression",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "static-equilibrium-diamond-anvil-cells": 2,
+        "laser-heated-and-ramp-compressed-bridge": 2,
+        "ultra-high-pressure-laser-z-pinch-shocks": 2
+      },
+      "category": "Environment & Extremes",
+      "candidates": 3
+    },
+    {
+      "id": "xex0021",
+      "topic": "Open Data",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "immediate-open-data-calibration-release": 2,
+        "embargoed-release": 2,
+        "protected-collaboration-priority": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 4
+    },
+    {
+      "id": "xex0022",
+      "topic": "Analysis",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "model-dependent": 2,
+        "blind-search-model-fit": 2,
+        "model-independent": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 3
+    },
+    {
+      "id": "xex0023",
+      "topic": "Machine learning",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "trust": 3,
+        "selective-verification": 2,
+        "verify": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 3
+    },
+    {
+      "id": "xex0024",
+      "topic": "Authorship",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "megacollaboration-authorship": 2,
+        "mid-size-collaboration": 2,
+        "small-team-authorship": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 3
+    },
+    {
+      "id": "xex0025",
+      "topic": "Collaboration",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "competition": 2,
+        "collaboration": 2,
+        "coopetition": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 3
+    },
+    {
+      "id": "xex0050",
+      "topic": "Authorship & Credit in Large Collaborations",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "strict-alphabetical-equal-credit": 2,
+        "granular-credit-and-role-attribution": 2,
+        "small-team-earned-lead-authorship": 2
+      },
+      "category": "Data, Analysis & Openness",
+      "candidates": 3
+    },
+    {
+      "id": "xex0026",
+      "topic": "Credit",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "first": 2,
+        "named-leads-team-credit": 2,
+        "team": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 3
+    },
+    {
+      "id": "xex0027",
+      "topic": "Lab role",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "hardware-artisan-hardware-monkey": 2,
+        "full-stack-experimentalist": 2,
+        "offline-data-wizard": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 3
+    },
+    {
+      "id": "xex0028",
+      "topic": "Theorist relationship",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "theorist-guided-symbiosis": 2,
+        "polite-independence": 2,
+        "theoretical-antagonism": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 3
+    },
+    {
+      "id": "xex0029",
+      "topic": "Workplace",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "lab": 2,
+        "split-appointment": 2,
+        "field": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 3
+    },
+    {
+      "id": "xex0030",
+      "topic": "Presence",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "hands-on": 2,
+        "hybrid-rotation": 2,
+        "remote": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 3
+    },
+    {
+      "id": "xex0031",
+      "topic": "Shift Work",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "love-it": 2,
+        "tolerate-it": 2,
+        "hate-it": 3
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 3
+    },
+    {
+      "id": "xex0045",
+      "topic": "Experimental Troubleshooting Ethos",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "first-principles-or-swap-and-isolate": 2,
+        "solo-or-collaborative-debugging": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 2
+    },
+    {
+      "id": "xex0046",
+      "topic": "Hands-On Alignment vs. Closed-Loop Automation",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "tactile-manual-mastery": 2,
+        "semi-automated-assist": 2,
+        "autonomous-feedback-control": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 3
+    },
+    {
+      "id": "xex0047",
+      "topic": "Laboratory Documentation & Reproducibility Discipline",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "ink-on-paper-lab-notebook": 2,
+        "hybrid-notebook-and-git-logs": 2,
+        "full-digital-eln-and-auto-metadata": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 3
+    },
+    {
+      "id": "xex0048",
+      "topic": "Sample & Target Preparation Ownership",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "acquire-from-dedicated-growers": 2,
+        "tight-co-design-partnership": 2,
+        "fabricate-every-sample-in-house": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 3
+    },
+    {
+      "id": "xex0049",
+      "topic": "Noise & Grounding Hygiene (\"Know Thy Ground Loops\")",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "obsessive-front-end-noise-and-grounding-discipline": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 2
+    },
+    {
+      "id": "xex0053",
+      "topic": "Experimental Aesthetic Ideal",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "elegant-null-test-simplicity": 2,
+        "monumental-engineering-triumph": 2,
+        "razor-sharp-spectral-peak": 2,
+        "serendipitous-first-light": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 4
+    },
+    {
+      "id": "xex0054",
+      "topic": "Generalist Experimentalist vs. Hyper-Specialist",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "full-stack-renaissance-experimentalist": 2,
+        "t-shaped-specialist": 2,
+        "dedicated-subsystem-master": 2
+      },
+      "category": "The Experimental Life & Lab Culture",
+      "candidates": 3
     }
   ],
   "additions": [
@@ -1954,43 +2396,1268 @@
       ],
       "sources": [],
       "note": "Editorial inference from 2017 NIST Center for Neutron Research Accomplishments and Opportunities. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0013:strict-5-sigma-dogma#CWDEEP1",
+      "topicId": "xex0013",
+      "blockKey": "strict-5-sigma-dogma",
+      "text": "I worry the public remembers a discovery announcement longer than its correction.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://home.cern/atlas-and-cms-observe-simultaneous-production-four-top-quarks/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ATLAS and CMS observe simultaneous production of four top quarks – Home | CERN. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0013:hybrid-standard#CWDEEP2",
+      "topicId": "xex0013",
+      "blockKey": "hybrid-standard",
+      "text": "I want a replication requirement that reflects how many places we searched.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0013:bayesian-evidential-weight#CWDEEP3",
+      "topicId": "xex0013",
+      "blockKey": "bayesian-evidential-weight",
+      "text": "I want the plausibility assigned before the experiment visible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0013:report-2-3-sigma-tensions-early#CWDEEP4",
+      "topicId": "xex0013",
+      "blockKey": "report-2-3-sigma-tensions-early",
+      "text": "I want other teams to know where a modest excess deserves a look.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0014:null-as-scientific-triumph#CWDEEP1",
+      "topicId": "xex0014",
+      "blockKey": "null-as-scientific-triumph",
+      "text": "I value putting a popular account out of contention.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf#page=10"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 10\n\n27. Dark Matter\n\nthe detector without interact. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0014:null-as-information#CWDEEP2",
+      "topicId": "xex0014",
+      "blockKey": "null-as-information",
+      "text": "I care how much uncertainty remains after a search comes up empty.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0014:null-as-frustrating-stagnation#CWDEEP3",
+      "topicId": "xex0014",
+      "blockKey": "null-as-frustrating-stagnation",
+      "text": "I worry another empty run leaves students with little they can claim as their own.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0015:strict-double-blind-analysis#CWDEEP1",
+      "topicId": "xex0015",
+      "blockKey": "strict-double-blind-analysis",
+      "text": "I want protection from small unconscious choices accumulating in one direction.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/2571-712X/7/3/37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Note on Blind Techniques for New Physics Searches in Particle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0015:partial-blinding#CWDEEP2",
+      "topicId": "xex0015",
+      "blockKey": "partial-blinding",
+      "text": "I want trainees to practice on realistic records without seeing the decisive region.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/2571-712X/7/3/37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Note on Blind Techniques for New Physics Searches in Particle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0015:interactive-visual-exploration#CWDEEP3",
+      "topicId": "xex0015",
+      "blockKey": "interactive-visual-exploration",
+      "text": "I worry a hidden region may conceal a failure of the apparatus.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/2571-712X/7/3/37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Note on Blind Techniques for New Physics Searches in Particle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0016:maximize-raw-statistics-first#CWDEEP1",
+      "topicId": "xex0016",
+      "blockKey": "maximize-raw-statistics-first",
+      "text": "I want enough observations to divide the sample several ways.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0016:matched-stat-syst-balance#CWDEEP2",
+      "topicId": "xex0016",
+      "blockKey": "matched-stat-syst-balance",
+      "text": "I want the next dollar spent where it reduces total uncertainty most.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0016:systematic-control-obsession#CWDEEP3",
+      "topicId": "xex0016",
+      "blockKey": "systematic-control-obsession",
+      "text": "I worry shared bias will survive a much larger run.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0017:signal#CWDEEP1",
+      "topicId": "xex0017",
+      "blockKey": "signal",
+      "text": "I give an anomaly weight when it follows the same physical variable across laboratories.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0017:undecided#CWDEEP2",
+      "topicId": "xex0017",
+      "blockKey": "undecided",
+      "text": "I want a prospective test before assigning a cause.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0017:systematics#CWDEEP3",
+      "topicId": "xex0017",
+      "blockKey": "systematics",
+      "text": "I grow skeptical when the effect follows one instrument between projects.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0018:assume-loose-cable-hidden-systematic#CWDEEP1",
+      "topicId": "xex0018",
+      "blockKey": "assume-loose-cable-hidden-systematic",
+      "text": "I would feel responsible if an overlooked routine fault sent other teams chasing a claim.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0018:disciplined-agnosticism#CWDEEP2",
+      "topicId": "xex0018",
+      "blockKey": "disciplined-agnosticism",
+      "text": "I want rival explanations written down before a senior voice anchors the group.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/2571-712X/7/3/37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Note on Blind Techniques for New Physics Searches in Particle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0018:treat-as-new-physics-lead#CWDEEP3",
+      "topicId": "xex0018",
+      "blockKey": "treat-as-new-physics-lead",
+      "text": "I want someone to develop the bold interpretation far enough to risk a prediction.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0043:frequentist-profile-likelihood-and-cls#CWDEEP1",
+      "topicId": "xex0043",
+      "blockKey": "frequentist-profile-likelihood-and-cls",
+      "text": "I want a procedure whose false alarms can be studied across many searches.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0043:bayesian-posteriors-and-priors#CWDEEP2",
+      "topicId": "xex0043",
+      "blockKey": "bayesian-posteriors-and-priors",
+      "text": "I want constraints from earlier runs to carry forward explicitly.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0043:feldman-cousins-unified-intervals#CWDEEP3",
+      "topicId": "xex0043",
+      "blockKey": "feldman-cousins-unified-intervals",
+      "text": "I want the choice between an upper limit and an interval settled before the count arrives.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0044:pure-data-driven-sidebands#CWDEEP1",
+      "topicId": "xex0044",
+      "blockKey": "pure-data-driven-sidebands",
+      "text": "I worry the simulation and our favored theory share assumptions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://scoap3-prod-backend.s3.cern.ch/media/files/76670/10.1140/epjc/s10052-023-11347-8_a.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Data driven background estimation in HEP using generative adversarial networks. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0044:control-region-tuned-mc#CWDEEP2",
+      "topicId": "xex0044",
+      "blockKey": "control-region-tuned-mc",
+      "text": "I want the extrapolation from a comparison sample visible to reviewers.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://scoap3-prod-backend.s3.cern.ch/media/files/76670/10.1140/epjc/s10052-023-11347-8_a.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Data driven background estimation in HEP using generative adversarial networks. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0044:full-first-principles-detector-mc#CWDEEP3",
+      "topicId": "xex0044",
+      "blockKey": "full-first-principles-detector-mc",
+      "text": "I want to trace a puzzling feature back through the instrument's physical history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0052:mandatory-two-team-independent-analysis#CWDEEP1",
+      "topicId": "xex0052",
+      "blockKey": "mandatory-two-team-independent-analysis",
+      "text": "I want a second team free to notice an ambiguity the original programmers resolved unconsciously.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0052:mandatory-two-team-independent-analysis#CWDEEP2",
+      "topicId": "xex0052",
+      "blockKey": "mandatory-two-team-independent-analysis",
+      "text": "I want disagreements preserved as teaching material after the numbers converge.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0069:electrical-and-thermal-transport-leads#CWDEEP1",
+      "topicId": "xex0069",
+      "blockKey": "electrical-and-thermal-transport-leads",
+      "text": "I care whether the claimed state can actually carry current.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://jzis.org/scwiki/open-questions/n8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How should claims like LK-99 be validated? | SCWiki | SCLib. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0069:multi-probe-consilience-required#CWDEEP2",
+      "topicId": "xex0069",
+      "blockKey": "multi-probe-consilience-required",
+      "text": "I worry a tiny minority phase could dominate one measurement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0069:bulk-thermodynamics-and-meissner-proof-only#CWDEEP3",
+      "topicId": "xex0069",
+      "blockKey": "bulk-thermodynamics-and-meissner-proof-only",
+      "text": "I want to know how much of the specimen participates.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://jzis.org/scwiki/open-questions/n8"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How should claims like LK-99 be validated? | SCWiki | SCLib. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0073:physics-explicit-cut-based#CWDEEP1",
+      "topicId": "xex0073",
+      "blockKey": "physics-explicit-cut-based",
+      "text": "I need a reconstruction I can explain through conserved quantities.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0167278926003684"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine learning for discovery of governing equations in physics: From sparse regression to neural operators and Koopman meth. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0073:interpretable-validated-bdts-ml#CWDEEP2",
+      "topicId": "xex0073",
+      "blockKey": "interpretable-validated-bdts-ml",
+      "text": "I want to see which inputs dominate when an unusual event changes classification.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0167278926003684"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine learning for discovery of governing equations in physics: From sparse regression to neural operators and Koopman meth. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0073:end-to-end-deep-learning-on-raw-hits#CWDEEP3",
+      "topicId": "xex0073",
+      "blockKey": "end-to-end-deep-learning-on-raw-hits",
+      "text": "I worry early hand-designed summaries throw away useful correlations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0167278926003684"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine learning for discovery of governing equations in physics: From sparse regression to neural operators and Koopman meth. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0019:ultra-low-temperatures#CWDEEP1",
+      "topicId": "xex0019",
+      "blockKey": "ultra-low-temperatures",
+      "text": "I want to see what motion remains as thermal agitation fades.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0019:ultra-high-vacuum-uhv#CWDEEP2",
+      "topicId": "xex0019",
+      "blockKey": "ultra-high-vacuum-uhv",
+      "text": "I want to follow an isolated system long enough to see slow changes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0019:ultra-high-magnetic-fields#CWDEEP3",
+      "topicId": "xex0019",
+      "blockKey": "ultra-high-magnetic-fields",
+      "text": "I am curious when an established phase gives way to a new one.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nationalmaglab.org/user-facilities/pulsed-field"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Pulsed Field Facility - MagLab. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0019:ultra-high-electric-fields#CWDEEP4",
+      "topicId": "xex0019",
+      "blockKey": "ultra-high-electric-fields",
+      "text": "I want to explore the limits of a simple proportional response.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0019:ultra-deep-underground-cosmic-shielding#CWDEEP5",
+      "topicId": "xex0019",
+      "blockKey": "ultra-deep-underground-cosmic-shielding",
+      "text": "I like sharing a site with other teams asking rare-event questions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-dark-matter.pdf#page=10"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 10\n\n27. Dark Matter\n\nthe detector without interact. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0019:seismic-and-vibration-isolation#CWDEEP6",
+      "topicId": "xex0019",
+      "blockKey": "seismic-and-vibration-isolation",
+      "text": "I want to disentangle the motion of an instrument from the motion it measures.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39298573/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Squeezing the quantum noise of a gravitational-wave detector below the standard quantum limit.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0020:hermetic-cleanroom-isolation#CWDEEP1",
+      "topicId": "xex0020",
+      "blockKey": "hermetic-cleanroom-isolation",
+      "text": "I need conditions stable enough for comparisons across successive student cohorts.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/calibrations/traceability"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NIST Policy on Metrological Traceability | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0020:hardened-lab-kit#CWDEEP2",
+      "topicId": "xex0020",
+      "blockKey": "hardened-lab-kit",
+      "text": "I want equipment that can travel between partner laboratories.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0020:harsh-field-deployability#CWDEEP3",
+      "topicId": "xex0020",
+      "blockKey": "harsh-field-deployability",
+      "text": "I want observations of places ordinarily left out of the record.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nasa.gov/blogs/scientific-balloons/2026/10/06/nasa-balloon-campaign-concludes-with-final-science-flight/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Balloon Campaign Concludes with Final Science Flight - NASA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0071:quiet-continuous-dc-magnets-45-t#CWDEEP1",
+      "topicId": "xex0071",
+      "blockKey": "quiet-continuous-dc-magnets-45-t",
+      "text": "I need time for several observers to inspect an unexpected feature together.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nationalmaglab.org/user-facilities/pulsed-field"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Pulsed Field Facility - MagLab. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0071:non-destructive-millisecond-pulses-60-100-t#CWDEEP2",
+      "topicId": "xex0071",
+      "blockKey": "non-destructive-millisecond-pulses-60-100-t",
+      "text": "I want a graduate student to get another chance after an ambiguous run.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nationalmaglab.org/user-facilities/pulsed-field"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Pulsed Field Facility - MagLab. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0071:single-shot-destructive-flux-compression-100-t#CWDEEP3",
+      "topicId": "xex0071",
+      "blockKey": "single-shot-destructive-flux-compression-100-t",
+      "text": "I am willing to devote a campaign to one decisive existence question.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nationalmaglab.org/user-facilities/pulsed-field"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Pulsed Field Facility - MagLab. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0072:static-equilibrium-diamond-anvil-cells#CWDEEP1",
+      "topicId": "xex0072",
+      "blockKey": "static-equilibrium-diamond-anvil-cells",
+      "text": "I want several measurements of the same state before moving on.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/topics/physics-and-astronomy/static-pressure"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Static Pressure - an overview | ScienceDirect Topics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0072:laser-heated-and-ramp-compressed-bridge#CWDEEP2",
+      "topicId": "xex0072",
+      "blockKey": "laser-heated-and-ramp-compressed-bridge",
+      "text": "I want to understand why two paths to similar pressure give different results.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/topics/physics-and-astronomy/static-pressure"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Static Pressure - an overview | ScienceDirect Topics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0072:ultra-high-pressure-laser-z-pinch-shocks#CWDEEP3",
+      "topicId": "xex0072",
+      "blockKey": "ultra-high-pressure-laser-z-pinch-shocks",
+      "text": "I am interested in fleeting conditions relevant to planetary collisions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/topics/physics-and-astronomy/static-pressure"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Static Pressure - an overview | ScienceDirect Topics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0021:immediate-open-data-calibration-release#CWEX3",
+      "topicId": "xex0021",
+      "blockKey": "immediate-open-data-calibration-release",
+      "text": "I want usable event data and calibration context released together as soon as they are ready so students without a detector or a collaboration membership can practice analysis on real observations.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://opendata.cern/docs/cms-guide-for-education"
+      ],
+      "note": "The CMS guide documents collision data and graded educational activities for public use. It demonstrates a training use of usable open data without claiming CERN follows the immediate-release timing of this pole."
+    },
+    {
+      "id": "R:xex0021:immediate-open-data-calibration-release#CWDEEP1",
+      "topicId": "xex0021",
+      "blockKey": "immediate-open-data-calibration-release",
+      "text": "I want outside teams to be able to challenge a claim while it still matters.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://openscience.cern/research-data-faq/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research Data FAQ – Open Science Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0021:embargoed-release#CWDEEP2",
+      "topicId": "xex0021",
+      "blockKey": "embargoed-release",
+      "text": "I want junior contributors to finish the analyses they spent years preparing.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://openscience.cern/research-data-faq/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research Data FAQ – Open Science Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0021:protected-collaboration-priority#CWDEEP3",
+      "topicId": "xex0021",
+      "blockKey": "protected-collaboration-priority",
+      "text": "I worry uncredited support requests will consume the collaboration's remaining staff time.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://openscience.cern/research-data-faq/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research Data FAQ – Open Science Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0022:model-dependent#CWDEEP1",
+      "topicId": "xex0022",
+      "blockKey": "model-dependent",
+      "text": "I want to give a precise theory its strongest possible test.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-statistics.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # 40. Statistics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0022:blind-search-model-fit#CWDEEP2",
+      "topicId": "xex0022",
+      "blockKey": "blind-search-model-fit",
+      "text": "I want to leave room for surprises without changing the discovery rule afterward.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/2571-712X/7/3/37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Note on Blind Techniques for New Physics Searches in Particle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0022:model-independent#CWDEEP3",
+      "topicId": "xex0022",
+      "blockKey": "model-independent",
+      "text": "I want future theorists able to reinterpret the measurement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://openscience.cern/research-data-faq/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research Data FAQ – Open Science Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0023:trust#CWDEEP1",
+      "topicId": "xex0023",
+      "blockKey": "trust",
+      "text": "I trust repeated success on unfamiliar cases more than my ability to visualize a fit.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0167278926003684"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine learning for discovery of governing equations in physics: From sparse regression to neural operators and Koopman meth. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0023:selective-verification#CWDEEP2",
+      "topicId": "xex0023",
+      "blockKey": "selective-verification",
+      "text": "I reserve independent checks for decisions that change the result.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0167278926003684"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine learning for discovery of governing equations in physics: From sparse regression to neural operators and Koopman meth. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0023:verify#CWDEEP3",
+      "topicId": "xex0023",
+      "blockKey": "verify",
+      "text": "I worry a model learns which run produced an event.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0167278926003684"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Machine learning for discovery of governing equations in physics: From sparse regression to neural operators and Koopman meth. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0024:megacollaboration-authorship#CWDEEP1",
+      "topicId": "xex0024",
+      "blockKey": "megacollaboration-authorship",
+      "text": "I value long institutional memory across generations of researchers.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0024:mid-size-collaboration#CWDEEP2",
+      "topicId": "xex0024",
+      "blockKey": "mid-size-collaboration",
+      "text": "I want enough specialists for internal critique while still recognizing each contribution.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://credit.niso.org/contributor-roles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Contributor Roles – CRediT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0024:small-team-authorship#CWDEEP3",
+      "topicId": "xex0024",
+      "blockKey": "small-team-authorship",
+      "text": "I want every author able to explain the central inference.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://credit.niso.org/contributor-roles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Contributor Roles – CRediT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0025:competition#CWDEEP1",
+      "topicId": "xex0025",
+      "blockKey": "competition",
+      "text": "I want an independent rival with an incentive to spot our mistakes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0025:collaboration#CWDEEP2",
+      "topicId": "xex0025",
+      "blockKey": "collaboration",
+      "text": "I want scarce observing time shared across complementary specialties.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0025:coopetition#CWDEEP3",
+      "topicId": "xex0025",
+      "blockKey": "coopetition",
+      "text": "I favor common calibration work followed by independent interpretations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0050:strict-alphabetical-equal-credit#CWDEEP1",
+      "topicId": "xex0050",
+      "blockKey": "strict-alphabetical-equal-credit",
+      "text": "I want to spare junior staff a negotiation they have little power to win.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://credit.niso.org/contributor-roles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Contributor Roles – CRediT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0050:granular-credit-and-role-attribution#CWDEEP2",
+      "topicId": "xex0050",
+      "blockKey": "granular-credit-and-role-attribution",
+      "text": "I want hiring committees to see who maintained the software.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://credit.niso.org/contributor-roles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Contributor Roles – CRediT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0050:small-team-earned-lead-authorship#CWDEEP3",
+      "topicId": "xex0050",
+      "blockKey": "small-team-earned-lead-authorship",
+      "text": "I want signature to imply direct responsibility for this particular result.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://credit.niso.org/contributor-roles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Contributor Roles – CRediT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0026:first#CWDEEP1",
+      "topicId": "xex0026",
+      "blockKey": "first",
+      "text": "I need visible evidence I can lead an investigation independently.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.aps.org/careers"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Careers and education | American Physical Society. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0026:named-leads-team-credit#CWDEEP2",
+      "topicId": "xex0026",
+      "blockKey": "named-leads-team-credit",
+      "text": "I want readers to know whom to contact about each part.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://credit.niso.org/contributor-roles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Contributor Roles – CRediT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0026:team#CWDEEP3",
+      "topicId": "xex0026",
+      "blockKey": "team",
+      "text": "I want people who kept the apparatus running recognized across papers.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0027:hardware-artisan-hardware-monkey#CWDEEP1",
+      "topicId": "xex0027",
+      "blockKey": "hardware-artisan-hardware-monkey",
+      "text": "I enjoy leaving a working instrument to the next generation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0027:full-stack-experimentalist#CWDEEP2",
+      "topicId": "xex0027",
+      "blockKey": "full-stack-experimentalist",
+      "text": "I like following a physical change all the way to a published number.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0027:offline-data-wizard#CWDEEP3",
+      "topicId": "xex0027",
+      "blockKey": "offline-data-wizard",
+      "text": "I enjoy finding new questions in records collected years ago.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://openscience.cern/research-data-faq/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Research Data FAQ – Open Science Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0028:theorist-guided-symbiosis#CWDEEP1",
+      "topicId": "xex0028",
+      "blockKey": "theorist-guided-symbiosis",
+      "text": "I want a theorist to tell me which extra decimal would matter.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.usparticlephysics.org/2023-p5-report/full-list-of-recommendations.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Full List of Recommendations | 2023 P5 Report: Exploring the Quantum Universe. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0028:polite-independence#CWDEEP2",
+      "topicId": "xex0028",
+      "blockKey": "polite-independence",
+      "text": "I like hearing predictions after our analysis choices are locked.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/2571-712X/7/3/37"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Note on Blind Techniques for New Physics Searches in Particle Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0028:theoretical-antagonism#CWDEEP3",
+      "topicId": "xex0028",
+      "blockKey": "theoretical-antagonism",
+      "text": "I enjoy finding the observation a popular explanation is least prepared to face.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0029:lab#CWDEEP1",
+      "topicId": "xex0029",
+      "blockKey": "lab",
+      "text": "I like returning to the same bench until subtle changes become familiar.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0029:split-appointment#CWDEEP2",
+      "topicId": "xex0029",
+      "blockKey": "split-appointment",
+      "text": "I want time near the apparatus and time away to interpret it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13344637/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Big Data Science Center at the Shanghai Synchrotron Radiation Facility: the architecture of the superfacility. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0029:field#CWDEEP3",
+      "topicId": "xex0029",
+      "blockKey": "field",
+      "text": "I enjoy adapting a research question to the realities of a place.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nasa.gov/blogs/scientific-balloons/2026/10/06/nasa-balloon-campaign-concludes-with-final-science-flight/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Balloon Campaign Concludes with Final Science Flight - NASA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0030:hands-on#CWDEEP1",
+      "topicId": "xex0030",
+      "blockKey": "hands-on",
+      "text": "I learn by watching experienced operators handle surprises.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0030:hybrid-rotation#CWDEEP2",
+      "topicId": "xex0030",
+      "blockKey": "hybrid-rotation",
+      "text": "I want occasional visits to sustain trust between remote shifts.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13344637/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Big Data Science Center at the Shanghai Synchrotron Radiation Facility: the architecture of the superfacility. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0030:remote#CWDEEP3",
+      "topicId": "xex0030",
+      "blockKey": "remote",
+      "text": "I want facility access compatible with caregiving at home.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13344637/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Big Data Science Center at the Shanghai Synchrotron Radiation Facility: the architecture of the superfacility. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0031:love-it#CWDEEP1",
+      "topicId": "xex0031",
+      "blockKey": "love-it",
+      "text": "I like the camaraderie of a small overnight crew.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://jobs.smartrecruiters.com/CERN/744000163499091"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CERN Applied Physicist - ATLAS Tier-0 Operations and Coordination (EP-ATL-CO-2026-226-LD) | SmartRecruiters. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0031:tolerate-it#CWDEEP2",
+      "topicId": "xex0031",
+      "blockKey": "tolerate-it",
+      "text": "I accept nights when the burden rotates predictably.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://jobs.smartrecruiters.com/CERN/744000163499091"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CERN Applied Physicist - ATLAS Tier-0 Operations and Coordination (EP-ATL-CO-2026-226-LD) | SmartRecruiters. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0031:hate-it#CWDEEP3",
+      "topicId": "xex0031",
+      "blockKey": "hate-it",
+      "text": "I dislike losing the following day with my family.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://jobs.smartrecruiters.com/CERN/744000163499091"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CERN Applied Physicist - ATLAS Tier-0 Operations and Coordination (EP-ATL-CO-2026-226-LD) | SmartRecruiters. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0045:first-principles-or-swap-and-isolate#CWDEEP1",
+      "topicId": "xex0045",
+      "blockKey": "first-principles-or-swap-and-isolate",
+      "text": "I prefer reasoning from a written account because it leaves a reusable explanation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://assets.ctfassets.net/kzeezny59h5p/5lKIYTrenIkguzir80TefE/ab5b8409b3339630212d5e66a28f3acb/E_Book___Taking_Your_Lab_Digital.pdf#page=10"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chapter 3\n\n# Electronic lab notebook best practice. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0045:solo-or-collaborative-debugging#CWDEEP2",
+      "topicId": "xex0045",
+      "blockKey": "solo-or-collaborative-debugging",
+      "text": "I want a second observer when fatigue starts shaping my judgment.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://credit.niso.org/contributor-roles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Contributor Roles – CRediT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0046:tactile-manual-mastery#CWDEEP1",
+      "topicId": "xex0046",
+      "blockKey": "tactile-manual-mastery",
+      "text": "I want newcomers to acquire a feel for the instrument before trusting automation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0046:semi-automated-assist#CWDEEP2",
+      "topicId": "xex0046",
+      "blockKey": "semi-automated-assist",
+      "text": "I want repetitive adjustments handled automatically with unusual cases returned to me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0046:autonomous-feedback-control#CWDEEP3",
+      "topicId": "xex0046",
+      "blockKey": "autonomous-feedback-control",
+      "text": "I want comparable operation across shifts with different levels of experience.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0047:ink-on-paper-lab-notebook#CWDEEP1",
+      "topicId": "xex0047",
+      "blockKey": "ink-on-paper-lab-notebook",
+      "text": "I like sketching a surprising arrangement before I know which details matter.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://assets.ctfassets.net/kzeezny59h5p/5lKIYTrenIkguzir80TefE/ab5b8409b3339630212d5e66a28f3acb/E_Book___Taking_Your_Lab_Digital.pdf#page=10"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chapter 3\n\n# Electronic lab notebook best practice. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0047:hybrid-notebook-and-git-logs#CWDEEP2",
+      "topicId": "xex0047",
+      "blockKey": "hybrid-notebook-and-git-logs",
+      "text": "I want handwritten observations linked to searchable run records.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://assets.ctfassets.net/kzeezny59h5p/5lKIYTrenIkguzir80TefE/ab5b8409b3339630212d5e66a28f3acb/E_Book___Taking_Your_Lab_Digital.pdf#page=10"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chapter 3\n\n# Electronic lab notebook best practice. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0047:full-digital-eln-and-auto-metadata#CWDEEP3",
+      "topicId": "xex0047",
+      "blockKey": "full-digital-eln-and-auto-metadata",
+      "text": "I need a distant collaborator to see what changed during my shift.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://assets.ctfassets.net/kzeezny59h5p/5lKIYTrenIkguzir80TefE/ab5b8409b3339630212d5e66a28f3acb/E_Book___Taking_Your_Lab_Digital.pdf#page=10"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chapter 3\n\n# Electronic lab notebook best practice. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0048:acquire-from-dedicated-growers#CWDEEP1",
+      "topicId": "xex0048",
+      "blockKey": "acquire-from-dedicated-growers",
+      "text": "I want comparable reference specimens distributed across laboratories.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-C13-486c2095f799888c37489f36493291d0/pdf/GOVPUB-C13-486c2095f799888c37489f36493291d0.pdf#page=60"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2017 NIST Center for Neutron Research Accomplishments and Opportunities. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0048:tight-co-design-partnership#CWDEEP2",
+      "topicId": "xex0048",
+      "blockKey": "tight-co-design-partnership",
+      "text": "I want the preparer involved when an unexpected feature appears.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-C13-486c2095f799888c37489f36493291d0/pdf/GOVPUB-C13-486c2095f799888c37489f36493291d0.pdf#page=60"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2017 NIST Center for Neutron Research Accomplishments and Opportunities. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0048:fabricate-every-sample-in-house#CWDEEP3",
+      "topicId": "xex0048",
+      "blockKey": "fabricate-every-sample-in-house",
+      "text": "I want firsthand knowledge of each sample's history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/publications/report-reproducibility-condensed-matter-physics"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Report on Reproducibility in Condensed Matter Physics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0049:obsessive-front-end-noise-and-grounding-discipline#CWDEEP1",
+      "topicId": "xex0049",
+      "blockKey": "obsessive-front-end-noise-and-grounding-discipline",
+      "text": "I want future students to inherit a trustworthy baseline for judging new disturbances.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39298573/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Squeezing the quantum noise of a gravitational-wave detector below the standard quantum limit.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0049:obsessive-front-end-noise-and-grounding-discipline#CWDEEP2",
+      "topicId": "xex0049",
+      "blockKey": "obsessive-front-end-noise-and-grounding-discipline",
+      "text": "I want uncertainty budgets to remain credible when the installation moves.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/calibrations/traceability"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NIST Policy on Metrological Traceability | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0053:elegant-null-test-simplicity#CWDEEP1",
+      "topicId": "xex0053",
+      "blockKey": "elegant-null-test-simplicity",
+      "text": "I love an experiment where a tiny departure from silence carries the answer.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41567-024-02499-9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Quantum sensing and metrology for fundamental physics with molecules. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0053:monumental-engineering-triumph#CWDEEP2",
+      "topicId": "xex0053",
+      "blockKey": "monumental-engineering-triumph",
+      "text": "I admire precision sustained across thousands of components.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0053:razor-sharp-spectral-peak#CWDEEP3",
+      "topicId": "xex0053",
+      "blockKey": "razor-sharp-spectral-peak",
+      "text": "I love seeing a broad ambiguity resolve into separate lines.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://home.cern/alpha-measures-tiny-energy-gap-in-antimatter-with-improved-precision/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ALPHA measures tiny energy gap in antimatter with improved precision – Home | CERN. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0053:serendipitous-first-light#CWDEEP4",
+      "topicId": "xex0053",
+      "blockKey": "serendipitous-first-light",
+      "text": "I enjoy an accidental observation becoming the purpose of a new mission.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://science.nasa.gov/astrophysics/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from NASA Astrophysics - NASA Science. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0054:full-stack-renaissance-experimentalist#CWDEEP1",
+      "topicId": "xex0054",
+      "blockKey": "full-stack-renaissance-experimentalist",
+      "text": "I want to follow a problem across disciplinary boundaries without waiting for a handoff.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iopscience.iop.org/article/10.1088/1748-0221/21/07/T07003"
+      ],
+      "sources": [],
+      "note": "Editorial inference from LabVIEW-based automation of I-V and spectral measurements using multi-instrument integration. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0054:t-shaped-specialist#CWDEEP2",
+      "topicId": "xex0054",
+      "blockKey": "t-shaped-specialist",
+      "text": "I want one specialty deep enough to serve the team and breadth enough to challenge it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://credit.niso.org/contributor-roles/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Contributor Roles – CRediT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xex0054:dedicated-subsystem-master#CWDEEP3",
+      "topicId": "xex0054",
+      "blockKey": "dedicated-subsystem-master",
+      "text": "I enjoy becoming the person several projects consult about one difficult component.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.atlas.cern/Discover/Detector/HiLumi-Upgrades"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Luminosity ATLAS. Context only. No claim of prevalence or direct testimony."
     }
   ],
-  "reviewedTopicCount": 39,
-  "remainingTopicIds": [
-    "xex0013",
-    "xex0014",
-    "xex0015",
-    "xex0016",
-    "xex0017",
-    "xex0018",
-    "xex0043",
-    "xex0044",
-    "xex0052",
-    "xex0069",
-    "xex0073",
-    "xex0019",
-    "xex0020",
-    "xex0071",
-    "xex0072",
-    "xex0021",
-    "xex0022",
-    "xex0023",
-    "xex0024",
-    "xex0025",
-    "xex0050",
-    "xex0026",
-    "xex0027",
-    "xex0028",
-    "xex0029",
-    "xex0030",
-    "xex0031",
-    "xex0045",
-    "xex0046",
-    "xex0047",
-    "xex0048",
-    "xex0049",
-    "xex0053",
-    "xex0054"
-  ]
+  "reviewedTopicCount": 73,
+  "remainingTopicIds": []
 }
