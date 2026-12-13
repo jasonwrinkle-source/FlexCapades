@@ -804,9 +804,92 @@
                 o = null, s = null, n.classList.remove("ui-tooltip--panel", "ui-tooltip--reasons"), n.hidden = !0, i.textContent = "", i.style.color = "", a.textContent = "", r.textContent = "",
                 n.parentNode !== document.body && document.body.appendChild(n);
             }
+            /* Reasons hovertip placement (Jason 2026-12-13): the
+               multi-select tip is large, and cursor-following placement
+               dropped it over the row's sliders/pucks/marks. Score
+               candidate spots (left of the row's controls, above/below
+               the row, beside the anchor/cursor, viewport edges) by
+               overlap area with visible widget controls first and
+               pointer-travel distance second, so it lands beside or
+               above the row with the controls still visible. The
+               450ms travel grace in hideSoon is unchanged. */
+            function sxPlaceReasonsTooltip(point, anchor) {
+                const tipRect = n.getBoundingClientRect();
+                const w = tipRect.width, h = tipRect.height, gap = 10, edge = 8;
+                if (!w || !h || !anchor || !anchor.isConnected) return false;
+                const a = anchor.getBoundingClientRect();
+                const row = anchor.closest ? anchor.closest(".outline-row, [data-outline-id]") : null;
+                const rowRect = row ? row.getBoundingClientRect() : null;
+                const avoid = [];
+                document.querySelectorAll('input[type="range"], .outline-mark, .xs-stage, .xs-puck').forEach(el => {
+                    if (n.contains(el)) return;
+                    const r = el.getBoundingClientRect();
+                    if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) avoid.push(r);
+                });
+                const px = point && Number.isFinite(point.x) ? point.x : a.left + a.width / 2;
+                const py = point && Number.isFinite(point.y) ? point.y : a.top + a.height / 2;
+                const candidates = [];
+                const add = (left, top, pref) => {
+                    if (!Number.isFinite(left) || !Number.isFinite(top)) return;
+                    left = Math.max(edge, Math.min(Math.max(edge, innerWidth - w - edge), left));
+                    top = Math.max(edge, Math.min(Math.max(edge, innerHeight - h - edge), top));
+                    candidates.push({ left, top, pref: pref || 0 });
+                };
+                if (rowRect) {
+                    const rowControls = avoid.filter(r => r.left >= rowRect.left - 2 && r.right <= rowRect.right + 2 && r.top >= rowRect.top - 2 && r.bottom <= rowRect.bottom + 2);
+                    if (rowControls.length) {
+                        const controlsLeft = Math.min(...rowControls.map(r => r.left));
+                        // Beside the widget, over the question column:
+                        // no slider, puck, or mark underneath.
+                        add(controlsLeft - w - gap, a.top - 6, 0);
+                        add(controlsLeft - w - gap, rowRect.top, 10);
+                    }
+                    add(rowRect.right + gap, a.top - 6, 20);
+                    add(a.left, rowRect.top - h - gap, 40);
+                    add(rowRect.left + 80, rowRect.top - h - gap, 45);
+                    add(a.left, rowRect.bottom + gap, 60);
+                    add(rowRect.left + 80, rowRect.bottom + gap, 65);
+                }
+                add(a.left - w - gap, a.top - 6, 80);
+                add(a.right + gap, a.top - 6, 80);
+                add(px - w - 16, py - 6, 30);
+                add(px + 16, py - 6, 30);
+                add(px - w / 2, py - h - 16, 50);
+                add(px - w / 2, py + 16, 70);
+                add(edge, a.top - 6, 160);
+                add(innerWidth - w - edge, a.top - 6, 160);
+                add(edge, edge, 220);
+                add(innerWidth - w - edge, edge, 220);
+                add(edge, innerHeight - h - edge, 220);
+                add(innerWidth - w - edge, innerHeight - h - edge, 220);
+                let best = null;
+                candidates.forEach(c => {
+                    let overlap = 0;
+                    avoid.forEach(r => {
+                        const ox = Math.min(c.left + w, r.right) - Math.max(c.left, r.left);
+                        const oy = Math.min(c.top + h, r.bottom) - Math.max(c.top, r.top);
+                        if (ox > 0 && oy > 0) overlap += ox * oy;
+                    });
+                    // Covering the anchor label itself hides what the
+                    // tip is about; penalize like a control.
+                    const ax = Math.min(c.left + w, a.right) - Math.max(c.left, a.left);
+                    const ay = Math.min(c.top + h, a.bottom) - Math.max(c.top, a.top);
+                    if (ax > 0 && ay > 0) overlap += ax * ay;
+                    const dx = px < c.left ? c.left - px : px > c.left + w ? px - (c.left + w) : 0;
+                    const dy = py < c.top ? c.top - py : py > c.top + h ? py - (c.top + h) : 0;
+                    const score = overlap * 20 + Math.hypot(dx, dy) + c.pref;
+                    if (!best || score < best.score) best = { left: c.left, top: c.top, score };
+                });
+                if (!best) return false;
+                n.style.left = `${best.left}px`, n.style.top = `${best.top}px`;
+                n.dataset.sxPlacedFor = (anchor.dataset?.tooltipPoleKey || "") + "|" + (anchor.dataset?.tooltipTopicId || "");
+                return true;
+            }
             function sxPlaceUiTooltip(e = s, t = o) {
                 if (n.classList.contains("ui-tooltip--reasons") && !n.hidden && o && n.dataset.sxPlacedFor === (o.dataset?.tooltipPoleKey || "") + "|" + (o.dataset?.tooltipTopicId || "")) return;
-                s = e, t && t.isConnected && !n.hidden && function(e, t, n) {
+                s = e;
+                if (n.classList.contains("ui-tooltip--reasons") && t && t.isConnected && !n.hidden && sxPlaceReasonsTooltip(s, t)) return;
+                t && t.isConnected && !n.hidden && function(e, t, n) {
                     if (!e || e.hidden) return;
                     const i = e.getBoundingClientRect(), a = 12, r = Math.max(8, innerWidth - i.width - 8), o = Math.max(8, innerHeight - i.height - 8);
                     let s, l;
@@ -848,6 +931,7 @@
                     a.hidden = !p.definition, r.textContent = p.value, sxRenderPoleReasons(n, a, e, u);
                     const h = (e.closest ? e.closest("dialog") : null) || document.body;
                     n.parentNode !== h && h.appendChild(n), n.hidden = !1, e.setAttribute("aria-describedby", "uiTooltip"),
+                    delete n.dataset.sxPlacedFor,
                     sxPlaceUiTooltip(s, e), u.autoHide && (l = t.setTimeout(() => {
                         o === e && sxHideUiTooltip();
                     }, Number(u.duration) || 3200));

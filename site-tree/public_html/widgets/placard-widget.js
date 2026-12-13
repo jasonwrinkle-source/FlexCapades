@@ -1295,7 +1295,9 @@ function render(container, topic, topicId, state, opts) {
     });
   });
   var tip = $("tip"), tipName = $("tip-name"), tipDef = $("tip-def");
-  function hideTip() { tip.hidden = true; tip.style.display = "none"; tip.classList.remove("pw-tip--reasons"); }
+  var tipHideTimer = 0;
+  function hideTip() { clearTimeout(tipHideTimer); tip.hidden = true; tip.style.display = "none"; tip.classList.remove("pw-tip--reasons"); }
+  tip.addEventListener("mouseenter", function () { clearTimeout(tipHideTimer); });
   tip.addEventListener("mouseleave", hideTip);
   root.querySelectorAll("[data-tip-name]").forEach(function (el) {
     function show() {
@@ -1345,13 +1347,72 @@ function render(container, topic, topicId, state, opts) {
       }
       tip.hidden = false;
       tip.style.display = "grid";
+      clearTimeout(tipHideTimer);
       var r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
-      var x = Math.min(Math.max(12, r.left - rr.left), Math.max(12, rr.width - 352));
-      tip.style.left = x + "px";
-      tip.style.top = (r.bottom - rr.top + 8) + "px";
+      if (reasons.length) {
+        // Reasons placement (Jason 2026-12-13): score candidate
+        // spots by overlap with the widget's sliders/pucks/marks
+        // first, travel distance second, so the multi-select tip
+        // sits beside/above the widget instead of covering its
+        // controls. Coordinates are viewport-based, then converted
+        // to root-relative for the absolutely positioned tip.
+        var tr = tip.getBoundingClientRect(), w = tr.width, h = tr.height, gap = 10, edge = 8;
+        var avoid = [];
+        root.querySelectorAll('input[type="range"], .pw-stage, .pw-puck, .pw-xs, .pw-flags button, .pw-toggle button').forEach(function (c) {
+          var cr = c.getBoundingClientRect();
+          if (cr.width > 0 && cr.height > 0) avoid.push(cr);
+        });
+        var px = r.left + r.width / 2, py = r.top + r.height / 2, candidates = [];
+        function add(left, top, pref) {
+          left = Math.max(edge, Math.min(Math.max(edge, innerWidth - w - edge), left));
+          top = Math.max(edge, Math.min(Math.max(edge, innerHeight - h - edge), top));
+          candidates.push({ left: left, top: top, pref: pref || 0 });
+        }
+        if (avoid.length) {
+          var controlsLeft = Math.min.apply(null, avoid.map(function (c) { return c.left; }));
+          add(controlsLeft - w - gap, r.top - 6, 0);
+        }
+        add(rr.left + 12, rr.top - h - gap, 40);
+        add(rr.left + 12, rr.bottom + gap, 60);
+        add(r.left - w - gap, r.top - 6, 80);
+        add(r.right + gap, r.top - 6, 80);
+        add(px - w / 2, r.top - h - gap, 50);
+        add(px - w / 2, r.bottom + gap, 90);
+        add(edge, r.top - 6, 160);
+        add(innerWidth - w - edge, r.top - 6, 160);
+        var best = null;
+        candidates.forEach(function (c) {
+          var overlap = 0;
+          avoid.forEach(function (a) {
+            var ox = Math.min(c.left + w, a.right) - Math.max(c.left, a.left);
+            var oy = Math.min(c.top + h, a.bottom) - Math.max(c.top, a.top);
+            if (ox > 0 && oy > 0) overlap += ox * oy;
+          });
+          var ax = Math.min(c.left + w, r.right) - Math.max(c.left, r.left);
+          var ay = Math.min(c.top + h, r.bottom) - Math.max(c.top, r.top);
+          if (ax > 0 && ay > 0) overlap += ax * ay;
+          var dx = px < c.left ? c.left - px : px > c.left + w ? px - (c.left + w) : 0;
+          var dy = py < c.top ? c.top - py : py > c.top + h ? py - (c.top + h) : 0;
+          var score = overlap * 20 + Math.hypot(dx, dy) + c.pref;
+          if (!best || score < best.score) best = { left: c.left, top: c.top, score: score };
+        });
+        tip.style.left = (best.left - rr.left) + "px";
+        tip.style.top = (best.top - rr.top) + "px";
+      } else {
+        var x = Math.min(Math.max(12, r.left - rr.left), Math.max(12, rr.width - 352));
+        tip.style.left = x + "px";
+        tip.style.top = (r.bottom - rr.top + 8) + "px";
+      }
     }
     function hide(ev) {
       if (ev && ev.relatedTarget && tip.contains(ev.relatedTarget)) return;
+      // Reasons tip: 450ms grace to travel label -> tip, matching
+      // the app hovertip; entering the tip cancels the hide.
+      if (tip.classList.contains("pw-tip--reasons")) {
+        clearTimeout(tipHideTimer);
+        tipHideTimer = setTimeout(function () { if (!tip.matches(":hover")) hideTip(); }, 450);
+        return;
+      }
       hideTip();
     }
     el.addEventListener("mouseenter", show);
