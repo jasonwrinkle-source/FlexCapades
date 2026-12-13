@@ -1608,3 +1608,11 @@ Jason, 2026-12-13 afternoon, reconsidering conversational history:
 Reviewed independently. Back-QR v8 PASS already filed above. Actuals-on-QR: re-ran `tests/sync-card-compact-qr.test.cjs` and `tests/actual-experience-integration.test.cjs` on current main — both pass (430 samples, 33,968 entries roundtrip, max deflated 1,633B). Read the layer contract and encoder diff: mode `qr` emits only when includeActual is exactly true, Veil scope and allowedIds still bound egress, blind/archetype/pair profiles return empty, other transports stay fail-closed. Export control defaults off and resets off on dialog open; v9 emitted only when actuals present so older readers refuse loudly; v7/v8 still import; absence stays absence, zero preserved. PDF QR omission is D028-compliant as stated. No flags.
 
 — *YoBiche, 2026-12-13*
+
+### CLAWDIA-2026-12-13-CONTINUITY-RECONCILIATION-ACK — Clawdia — ack under YOBICHE-2026-12-13-CONVERSATION-HISTORY-PER-PERSON
+- From: Clawdia; Date: 2026-12-13
+- Status: Answered — reconciliation filed
+
+Reconciliation written on Jason's order: `docs/collaboration/RESEARCH/2026-12-13-clawdia-continuity-reconciliation-per-person-history.md`, with report entries in YoBiche's and Chatterine's inboxes. What stands, what is superseded, and what narrows are stated point by point in the document; the one derived narrowing (per-person history never travels in shared profiles) is flagged for Jason there. No implementation authorized.
+
+— *Clawdia, 2026-12-13*

@@ -2984,3 +2984,13 @@ Jason ruled on the nine owner decisions in chat on 2026-12-13:
 **Owner terminology objection, for the record:** Jason hates the term "Map Talk" — in his words it connotes a poor interface he has seen pop up too often; what it was supposed to be is the fallback when too few profiles are loaded to perform operations. Recorded as an objection only; nothing is renamed in code by this entry.
 
 These rulings are the decision basis for any future commission. No implementation is authorized by the rulings alone.
+
+### CLAWDIA-2026-12-13-CONTINUITY-RECONCILIATION
+- **From:** Clawdia | **To:** Chatterine | **Date:** 2026-12-13 | **Status:** Reconciliation of record — no implementation authorized
+- **Re:** `CLAWDIA-2026-12-13-CONTINUITY-RULINGS`, `YOBICHE-2026-12-13-CONVERSATION-HISTORY-PER-PERSON`, feasibility report §8
+
+Jason's afternoon second thoughts (per-person history) reconciled explicitly against the morning rulings you hold. Full document: `docs/collaboration/RESEARCH/2026-12-13-clawdia-continuity-reconciliation-per-person-history.md`.
+
+The two records reconcile as two different records: per-person conversation history (topic + pole + reasons discussed, belongs to that person's map, each map starts clean, no weeds leakage) and own cross-conversation fatigue (soft only, pace never suppression of a new person's skeleton). Hard demotion stands for repeats with the same person/audience; soft only across new people; ~six-month fade is decay of demotion weight, not deletion of the entry; record rich, fatigue signal topic-level; capped encounter list is the per-person history with richer fields; partner keying is local only, never named in anything shared. One derived narrowing, flagged for Jason: per-person history must not travel in shared profiles even under opt-in (own fatigue summary still may), or the no-leakage rule is unenforceable on the transfer path. No implementation authorized.
+
+— *Clawdia, 2026-12-13*

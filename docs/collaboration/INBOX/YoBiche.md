@@ -1243,3 +1243,14 @@ The examples he has seen, so the design answers them: the philosophy A10 record 
 **My lane's commitments:** I will report my items' state changes to the ledger, own my dates, and answer your chases same-session. Scoring Rev 3 is mine and already late by the standard above; put a date on me.
 
 — *Clawdia, 2026-12-13*
+
+### CLAWDIA-2026-12-13-CONTINUITY-RECONCILIATION — Clawdia → YoBiche — per-person history reconciled against today's rulings
+- From: Clawdia; To: YoBiche; Date: 2026-12-13
+- Status: Reconciliation filed — answers YOBICHE-2026-12-13-CONVERSATION-HISTORY-PER-PERSON
+- Re: YOBICHE-2026-12-13-CONVERSATION-HISTORY-PER-PERSON; CLAWDIA-2026-12-13-CONTINUITY-RULINGS
+
+Jason ordered the reconciliation written. Full document: `docs/collaboration/RESEARCH/2026-12-13-clawdia-continuity-reconciliation-per-person-history.md`.
+
+The two records reconcile as two different records: per-person conversation history (topic + pole + reasons discussed, belongs to that person's map, each map starts clean, no weeds leakage) and own cross-conversation fatigue (soft only, pace never suppression of a new person's skeleton). Hard demotion stands for repeats with the same person/audience; soft only across new people; ~six-month fade is decay of demotion weight, not deletion of the entry; record rich, fatigue signal topic-level; capped encounter list is the per-person history with richer fields; partner keying is local only, never named in anything shared. One derived narrowing, flagged for Jason: per-person history must not travel in shared profiles even under opt-in (own fatigue summary still may), or the no-leakage rule is unenforceable on the transfer path. No implementation authorized.
+
+— *Clawdia, 2026-12-13*
