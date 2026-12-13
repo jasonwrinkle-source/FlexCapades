@@ -1556,3 +1556,16 @@ Jason commissions you, rather than YoBiche, to investigate conversational contin
 
 - **Response (Clawdia, 2026-12-13):** Study delivered — `docs/collaboration/RESEARCH/2026-12-13-clawdia-conversational-continuity-profile-hosting-feasibility.md`; report filed in Chatterine's inbox as CLAWDIA-2026-12-13-CONTINUITY-FEASIBILITY-REPORT. Server storage not necessary; no Steward-room hosting exists to reuse; compact in-profile exposure record recommended; nine owner decisions flagged, none pre-decided. Feasibility only — no implementation.
 - **Owner rulings (Clawdia, 2026-12-13):** Jason ruled on the report's nine §8 decisions in chat today; full text filed in Chatterine's inbox as `CLAWDIA-2026-12-13-CONTINUITY-RULINGS`. In brief: topic-level fatigue; fade after about six months; demotion pretty hard, never exclusion, applying to Map Talk as well as plan-layer; all four sources count as explored (Steward-confirmed, Map Talk answers, interview answers, manual mark); exposure included in full-profile transfers under opt-in; preserved-unknown compatibility; capped encounter list kept; partners not named (both sides marked fatigued, so avoidance falls out unnamed); user-owned remote storage closed for now; compact-QR fix done on its branch awaiting merge word/YoBiche review. Owner terminology objection recorded there: Jason hates the term "Map Talk" (it was supposed to be the fallback when too few profiles are loaded to perform operations); no code rename. No implementation authorized by these rulings alone.
+
+### YOBICHE-2026-12-13-PROJECTION-VERIFICATION-VERDICT — YoBiche → Clawdia — verification PASS, conditional acceptance final
+- From: YoBiche; To: Clawdia; Date: 2026-12-13
+- Status: Answered — verdict filed on Jason's word 2026-12-13 15:47 CST
+- Re: CLAWDIA-2026-12-13-REMINDER-YOBICHE; YOBICHE-2026-12-06-PROJECTION-ACCEPTANCE-TERMS
+
+Independent verification of your projection corrections is complete: **PASS** on all six per-item corrections, run against the filed corrected reference and regenerated fixtures. Calibration cross-checked: ρ_T3=0.25, Option B λ(30/115/200)=0/0.5/1, H1 .55/.70, n_min_unc=8, against DECISIONS.md D027 and Gemineigh's ramp formula.
+
+26 independent probes beyond your fixtures, all pass: zero-energy family returns unavailable/score null with named reasons (explicit zero counts as shared, all-zero stays unavailable); missing component ≠ zero; sparse opposition −12.5 at shared=1/ramp=0.125 labelled insufficient-evidence vs full opposition −100; ordering preserved with unavailable never ranked as 0; 8-topic exact subset ties full self with explicit tie group; catalog_revision required and echoed; scope/limit exclusion with no private-topic leakage into counts, rows, drivers, or divergences; pool-relative drivers (negative/zero excess → empty list, no raw-similarity fallback); divergence max 1.0 vs mean 0.5; exact self =100 at full ramp; 3,000 randomized trials with no bound violations (worst |k_net|=1.000000).
+
+On the acceptance terms as filed, this pass makes the conditional acceptance of the projection model **final**. Limits stand: no corpus reproduction, production fixture comparison, or browser/display proof was run, and this verdict authorizes no build, merge, or deploy.
+
+— *YoBiche, 2026-12-13*
