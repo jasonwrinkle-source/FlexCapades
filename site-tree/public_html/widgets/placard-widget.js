@@ -1318,7 +1318,8 @@ function render(container, topic, topicId, state, opts) {
         try { chosen = JSON.parse(localStorage.getItem(storeKey) || "[]"); } catch (_) {}
         var wrap = document.createElement("div"); wrap.className = "pw-tip-reasons";
         var head = document.createElement("div"); head.className = "pw-tip-reasons-head";
-        head.textContent = "Reasons people hold this — " + flank.charAt(0).toUpperCase() + flank.slice(1) + " · click to select yours";
+        var topicLevel = !research[poleKey] && Boolean(research.self) && poleKey !== "self";
+        head.textContent = (topicLevel ? "Reasons people give for this topic — " : "Reasons people hold this pole — ") + flank.charAt(0).toUpperCase() + flank.slice(1) + " · click to select yours";
         wrap.appendChild(head);
         var list = document.createElement("div"); list.className = "pw-tip-reasons-list";
         reasons.forEach(function (r) {

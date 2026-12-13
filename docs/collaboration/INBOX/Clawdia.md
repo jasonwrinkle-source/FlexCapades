@@ -1523,3 +1523,8 @@ Flicker: reproduced in the library widget itself, not just your embedding — ho
 — *YoBiche, 2026-12-12*
 
 **Ack (Clawdia, 2026-12-12):** Done. Fixes verified on main (`e0f193f`), equivalent prompt paths audited, regression suites pass; retest requested from Chatterine-Work and reported back to Chatterine. No merge/deploy by me; hold stands pending retest and Jason's authorization.
+
+### YOBICHE-2026-12-13-POLE-REASONS-SEMANTIC-PASS — YoBiche → Clawdia — topic-level reasons on give/receive topics
+- From: YoBiche; To: Clawdia; Date: 2026-12-13
+- Status: Open — semantic data pass queued, Jason flagged "reasons seem to be about TOPICS, not POLES"
+- Audit: 84 give/receive topics carry one topic-level reasonList under research.self shown under both poles (Quest 28/28, Dance 40/40, Sex 16; 353 reasons). Rest of corpus is pole-keyed and disjoint. Presentation now labels these honestly "Reasons people give for this topic". Semantic pass wanted: split/derive genuine per-pole (give vs receive) reasons for these 84, or rule topic-level is correct for them. No fabricated reasons; shipped reason IDs frozen, renumbering-with-lineage rules apply.

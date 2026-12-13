@@ -32078,7 +32078,13 @@ var sxOutlineScrollTop = 0, sxOutlineScrollLeft = 0, sxOutlinePausedByViewSwitch
                 if (!research || typeof research !== "object") return [];
                 const entry = research[poleKey] || research.self || null;
                 const list = entry && Array.isArray(entry.reasonList) ? entry.reasonList : [];
-                return list.filter(r => r && r.id && r.text);
+                const out = list.filter(r => r && r.id && r.text);
+                // Audit 2026-12-13: some topics (all Quest/Dance
+                // give-receive) carry ONE topic-level list under
+                // research.self, shown under both poles. Label it
+                // honestly as topic reasons, not pole reasons.
+                out.topicLevel = !research[poleKey] && Boolean(research.self) && poleKey !== "self";
+                return out;
             } catch (_) { return []; }
         }
         function sxRenderPoleReasons(tipEl, defEl, anchor, opts) {
@@ -32104,7 +32110,7 @@ var sxOutlineScrollTop = 0, sxOutlineScrollLeft = 0, sxOutlinePausedByViewSwitch
             wrap.className = "ui-tooltip-reasons";
             const head = document.createElement("div");
             head.className = "ui-tooltip-reasons-head";
-            head.textContent = "Reasons people hold this — " + flankLabel + (pid ? " · click to select yours" : " · load a profile to select yours");
+            head.textContent = (reasons.topicLevel ? "Reasons people give for this topic — " : "Reasons people hold this pole — ") + flankLabel + (pid ? " · click to select yours" : " · load a profile to select yours");
             wrap.appendChild(head);
             const list = document.createElement("div");
             list.className = "ui-tooltip-reasons-list";
