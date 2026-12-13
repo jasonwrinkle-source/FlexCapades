@@ -1804,37 +1804,37 @@
       "id": "R:xno0026:one-event#CW-NOUS-DEEP-90",
       "topicId": "xno0026",
       "blockKey": "one-event",
-      "text": "A common cutoff matters when different people must make coordinated decisions that cannot all remain open. They can share a standard without assuming every part changes simultaneously.",
+      "text": "I prefer a threshold that can distinguish whether death has occurred from whether the evidence is good enough to declare it. An uncertain observation need not make the event itself indefinite.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
         "https://plato.stanford.edu/entries/death-definition/"
       ],
-      "note": "The entry distinguishes definitions and the function of criteria."
+      "note": "The entry separates the definition of death from criteria and diagnostic tests."
     },
     {
       "id": "R:xno0026:a-main-death-and-stragglers#CW-NOUS-DEEP-91",
       "topicId": "xno0026",
       "blockKey": "a-main-death-and-stragglers",
-      "text": "There can be a settled answer for the individual and still be scope to track what remains locally active. I use those answers for different decisions.",
+      "text": "A retained function can matter to people deciding what they witnessed without reversing their account of the organism as a whole. I want room to validate both observations in the same account.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
         "https://plato.stanford.edu/entries/death-definition/"
       ],
-      "note": "The entry discusses organism-level status and retained functions."
+      "note": "The definition debate contextualizes the distinction. The interpersonal application is inferred."
     },
     {
       "id": "R:xno0026:many-deaths#CW-NOUS-DEEP-92",
       "topicId": "xno0026",
       "blockKey": "many-deaths",
-      "text": "If different capacities have different endings, I would record which one was lost each time. A single timestamp can be useful without representing every sort of loss.",
+      "text": "Before asking when death occurred, I would ask whether the question concerns a person, an organism, or a constituent process. A change in what we are tracking can make a family of answers appropriate.",
       "status": "hypothesis",
       "sources": [],
       "researchContext": [
         "https://plato.stanford.edu/entries/death-definition/"
       ],
-      "note": "The definition debate motivates tracking multiple thresholds."
+      "note": "The entry examines distinctions among death of the person and death of the organism."
     },
     {
       "id": "R:xno0026:one-event#CW-NOUS-DEEP-93",
@@ -2530,7 +2530,7 @@
       "id": "R:xno0039:a-mystery-that-survives#CW-NOUS-DEEP-150",
       "topicId": "xno0039",
       "blockKey": "a-mystery-that-survives",
-      "text": "Even if a theory tells me which mechanism will track the report, I still want to know why its operation is accompanied by this experience rather than another. Correlation cannot supply that on its own.",
+      "text": "I can grant that the physical and phenomenal descriptions refer to the same property and still find the identity hard to understand. The explanatory gap does not require me to settle whether that identity is false.",
       "status": "documented",
       "sources": [
         "https://plato.stanford.edu/archives/spr2024/entries/qualia/"
@@ -2538,7 +2538,7 @@
       "researchContext": [
         "https://plato.stanford.edu/archives/spr2024/entries/qualia/"
       ],
-      "note": "The explanatory-gap argument is documented in the entry."
+      "note": "The qualia entry discusses epistemic versions of the explanatory gap distinct from arguments against physical identity."
     },
     {
       "id": "R:xno0039:what-selfhood-feels-like-from-inside#CW-NOUS-DEEP-151",
@@ -2982,15 +2982,13 @@
       "id": "R:xno0040:stochastic-parrots#CW-NOUS-DEEP-187",
       "topicId": "xno0040",
       "blockKey": "stochastic-parrots",
-      "text": "A model can recover patterns in linguistic form while the link to what the words mean remains something a reader supplies. Fluency alone is weak evidence for that link.",
-      "status": "documented",
-      "sources": [
-        "https://aclanthology.org/2020.acl-main.463/"
-      ],
+      "text": "I would ask whether a model can tell when the same words are being used to warn, joke, or mislead in different situations. Recognizing the sentence structure would leave that question open.",
+      "status": "hypothesis",
+      "sources": [],
       "researchContext": [
         "https://aclanthology.org/2020.acl-main.463/"
       ],
-      "note": "Bender and Koller explicitly distinguish form from meaning and argue against inferring understanding from form alone."
+      "note": "Bender and Koller distinguish linguistic form from communicative intent. The warning and joke examples are applications."
     },
     {
       "id": "R:xno0040:proto-cognitive-world-models#CW-NOUS-DEEP-188",
