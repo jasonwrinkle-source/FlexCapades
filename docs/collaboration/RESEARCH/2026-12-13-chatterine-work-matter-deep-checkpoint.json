@@ -523,6 +523,424 @@
       },
       "category": "Energy, Power & Clean Technology",
       "candidates": 3
+    },
+    {
+      "id": "xma0052",
+      "topic": "Power Electronics & Wide-Bandgap Priority",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "wide-bandgap-power-priority": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 2
+    },
+    {
+      "id": "xma0053",
+      "topic": "Battery Chemistry Frontier",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "evolutionary-li-ion": 3,
+        "solid-state-lithium-metal": 3,
+        "earth-abundant-na-ion-flow": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 3
+    },
+    {
+      "id": "xma0054",
+      "topic": "Photovoltaics: Silicon Scaling vs. Perovskite Tandems",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "silicon-learning-curve-dominates": 3,
+        "perovskite-silicon-tandems": 3,
+        "radical-thin-film-multijunction": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 3
+    },
+    {
+      "id": "xma0055",
+      "topic": "Hydrogen & Electrofuels vs. Direct Electrification",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "direct-electrification-everywhere": 3,
+        "hydrogen-hard-to-abate-only": 3,
+        "broad-hydrogen-energy-carrier": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 3
+    },
+    {
+      "id": "xma0056",
+      "topic": "Extreme-Environment & Fusion First-Wall Materials",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "refractory-metals-ods-steels": 3,
+        "sic-ceramics-uhtcs": 3,
+        "liquid-metal-first-walls": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 3
+    },
+    {
+      "id": "xma0057",
+      "topic": "Solid-State Cooling & Waste-Heat Recovery (Thermoelectrics & Caloric Materials)",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "vapor-compression-unbeatable": 4,
+        "niche-thermoelectrics-spot-cooling": 3,
+        "breakthrough-caloric-cooling": 4
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 3
+    },
+    {
+      "id": "xma0058",
+      "topic": "Direct Air Capture & Separations Materials Realism",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "thermodynamics-favors-prevention": 3,
+        "point-source-industrial-separations": 3,
+        "scalable-sorbent-electrochemical-dac": 3
+      },
+      "category": "Energy, Power & Clean Technology",
+      "candidates": 3
+    },
+    {
+      "id": "xma0017",
+      "topic": "Materials",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "natural": 3,
+        "biomimicry": 3,
+        "engineered": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0018",
+      "topic": "2D materials",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "revolution": 3,
+        "useful-not-revolutionary": 3,
+        "hype": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0019",
+      "topic": "Superconductors",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "unconventional-cuprate-nickelate": 3,
+        "extreme-pressure-hydrides": 3,
+        "ambient-pressure-wire-magnet": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0020",
+      "topic": "Metamaterials",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "active-electronic-circuits": 3,
+        "hybrid-active-metasurfaces": 3,
+        "passive-geometric-metasurfaces": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0021",
+      "topic": "Nanofabrication",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "top-down-extreme-lithography": 3,
+        "combined-processes": 3,
+        "bottom-up-supramolecular-self-assembly": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0022",
+      "topic": "Semiconductors",
+      "decision": "add",
+      "note": "Compared with prior pass. 5 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "dimensional-silicon-scaling": 3,
+        "scale-silicon-integrate-beyond": 3,
+        "beyond-silicon-heterogeneous-integration": 3,
+        "domain-specific-neuromorphic": 3,
+        "advanced-3d-packaging-chiplets": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 5
+    },
+    {
+      "id": "xma0059",
+      "topic": "Strong Correlations vs. Topological Band Theory",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "strong-electron-correlations": 3,
+        "topological-band-symmetry": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 2
+    },
+    {
+      "id": "xma0060",
+      "topic": "Defects & Disorder: Enemy or Functional Lever?",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "chase-ballistic-purity": 3,
+        "precision-engineered-doping": 3,
+        "embrace-disorder-high-entropy": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0061",
+      "topic": "Electrical Interconnects vs. Integrated Silicon Photonics",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "optimize-copper-packaging": 4,
+        "optical-interconnects-electronic-logic": 3,
+        "all-optical-photonic-computing": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0062",
+      "topic": "Custom University Cleanroom Craft vs. Foundry PDKs",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "custom-cleanroom-craft": 3,
+        "prototype-local-scale-foundry": 3,
+        "foundry-pdks-mpw-first": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0063",
+      "topic": "Materials Synthesis vs. Operando Characterization",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "better-samples-drive-everything": 3,
+        "co-evolving-synthesis-operando": 3,
+        "in-situ-operando-diagnostics-lead": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0064",
+      "topic": "Additive Manufacturing (3D-Printed Alloys) vs. Traditional Forged Metallurgy",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "proven-wrought-forged-metallurgy": 3,
+        "hybrid-am-hip-qualification": 3,
+        "design-for-am-microstructure": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0065",
+      "topic": "Strength vs. Toughness & Fracture-Mechanics Realism",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "chase-ideal-strength-modulus": 3,
+        "ashby-multi-objective-tradeoffs": 3,
+        "damage-tolerance-fracture-first": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0066",
+      "topic": "Ultrafast Non-Equilibrium & Floquet Materials Engineering",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "equilibrium-ground-state-only": 4,
+        "metastable-quenched-strain-phases": 3,
+        "light-driven-floquet-quantum-matter": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0069",
+      "topic": "2D Twistronics vs. Bulk 3D Crystals",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "pristine-bulk-3d-crystals": 3,
+        "complementary-dimensionality": 3,
+        "2d-twistronics-moire": 3
+      },
+      "category": "Materials & Fabrication",
+      "candidates": 3
+    },
+    {
+      "id": "xma0023",
+      "topic": "Biophysics",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "universal-physical-laws": 3,
+        "mesoscale-bridge-models": 3,
+        "atomistic-biochemical-specificity": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 3
+    },
+    {
+      "id": "xma0024",
+      "topic": "Medical physics",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "therapy": 4,
+        "diagnostics": 3,
+        "bioelectronics-neural-interfaces": 3,
+        "frugal-point-of-care": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 4
+    },
+    {
+      "id": "xma0025",
+      "topic": "Imaging",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "resolution": 3,
+        "resolution-at-the-dose-limit": 3,
+        "dose": 4
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 3
+    },
+    {
+      "id": "xma0026",
+      "topic": "Sector",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "industry": 3,
+        "straddling-both": 3,
+        "academia": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 3
+    },
+    {
+      "id": "xma0027",
+      "topic": "Identity",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "proud-applied-physicist": 3,
+        "physicist-engineer": 3,
+        "pragmatic-specialized-engineer": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 3
+    },
+    {
+      "id": "xma0028",
+      "topic": "Intellectual property",
+      "decision": "add",
+      "note": "Compared with prior pass. 5 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "commercial-patents-spin-out-startups": 3,
+        "patent-then-publish": 3,
+        "open-academic-publishing": 3,
+        "public-national-lab-stewardship": 3,
+        "venture-capital-speed": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 5
+    },
+    {
+      "id": "xma0029",
+      "topic": "Triumph",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "product": 3,
+        "prototype": 3,
+        "paper": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 3
+    },
+    {
+      "id": "xma0067",
+      "topic": "Biomolecular Condensates & Liquid–Liquid Phase Separation (LLPS)",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "classical-specific-binding": 3,
+        "coequal-specific-phase-control": 3,
+        "soft-matter-llps-central": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 3
+    },
+    {
+      "id": "xma0068",
+      "topic": "Architected Metamaterials vs. Bio-Inspired Soft Matter",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "architected-metamaterials": 3,
+        "bio-inspired-soft-active-matter": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 2
+    },
+    {
+      "id": "xma0070",
+      "topic": "Applied Physics Aesthetic Ideal",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "exotic-quantum-phase": 3,
+        "room-temp-device-metric": 3,
+        "industrial-energy-scale": 3,
+        "bio-physical-integration": 3
+      },
+      "category": "Life, Medicine & the Applied Life",
+      "candidates": 4
     }
   ],
   "additions": [
@@ -2037,41 +2455,1196 @@
       ],
       "sources": [],
       "note": "Editorial inference from Nuclear Small Modular Reactors_Brief_EN_Rev10. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0052:wide-bandgap-power-priority#CWDEEP1",
+      "topicId": "xma0052",
+      "blockKey": "wide-bandgap-power-priority",
+      "text": "I like improvements that benefit every device downstream of a converter.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/sites/default/files/2025-01/AMMTO%20Draft%20WBG%20PE%20Strategic%20Framework_FINAL.pdf?trk=article-ssr-frontend-pulse_little-text-block#page=14"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Microsoft Word - AMMTO WBG PE Strategic Framework_DRAFT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0052:wide-bandgap-power-priority#CWDEEP2",
+      "topicId": "xma0052",
+      "blockKey": "wide-bandgap-power-priority",
+      "text": "I care how much space and weight power equipment adds to transport.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/sites/default/files/2025-01/AMMTO%20Draft%20WBG%20PE%20Strategic%20Framework_FINAL.pdf?trk=article-ssr-frontend-pulse_little-text-block#page=14"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Microsoft Word - AMMTO WBG PE Strategic Framework_DRAFT. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0053:evolutionary-li-ion#CWDEEP1",
+      "topicId": "xma0053",
+      "blockKey": "evolutionary-li-ion",
+      "text": "I want existing factories to participate in the next improvement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/commentaries/sodium-ion-battery-momentum-grows-but-challenges-remain/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Sodium-ion battery momentum grows, but challenges remain - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0053:solid-state-lithium-metal#CWDEEP2",
+      "topicId": "xma0053",
+      "blockKey": "solid-state-lithium-metal",
+      "text": "I want to know how much of a battery's bulk can serve its primary purpose.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/commentaries/sodium-ion-battery-momentum-grows-but-challenges-remain/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Sodium-ion battery momentum grows, but challenges remain - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0053:earth-abundant-na-ion-flow#CWDEEP3",
+      "topicId": "xma0053",
+      "blockKey": "earth-abundant-na-ion-flow",
+      "text": "I want stationary storage to compete less directly with vehicles for materials.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/commentaries/sodium-ion-battery-momentum-grows-but-challenges-remain/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Sodium-ion battery momentum grows, but challenges remain - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0054:silicon-learning-curve-dominates#CWDEEP1",
+      "topicId": "xma0054",
+      "blockKey": "silicon-learning-curve-dominates",
+      "text": "I value decades of outdoor performance records.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/nepa/articles/cx-271042-stacked-stability-and-characterization-hole-transporting-layers-key"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CX-271042: STACKED: Stability and Characterization of Hole-Transporting Layers Key to Enabling Outdoor Durability | Departmen. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0054:perovskite-silicon-tandems#CWDEEP2",
+      "topicId": "xma0054",
+      "blockKey": "perovskite-silicon-tandems",
+      "text": "I care about getting more electricity from roofs whose size is fixed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/nepa/articles/cx-271042-stacked-stability-and-characterization-hole-transporting-layers-key"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CX-271042: STACKED: Stability and Characterization of Hole-Transporting Layers Key to Enabling Outdoor Durability | Departmen. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0054:radical-thin-film-multijunction#CWDEEP3",
+      "topicId": "xma0054",
+      "blockKey": "radical-thin-film-multijunction",
+      "text": "I want options for surfaces unable to carry conventional panels.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/nepa/articles/cx-271042-stacked-stability-and-characterization-hole-transporting-layers-key"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CX-271042: STACKED: Stability and Characterization of Hole-Transporting Layers Key to Enabling Outdoor Durability | Departmen. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0055:direct-electrification-everywhere#CWDEEP1",
+      "topicId": "xma0055",
+      "blockKey": "direct-electrification-everywhere",
+      "text": "I want to avoid paying for multiple energy conversions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/global-hydrogen-review-2026/demand"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Demand - Global Hydrogen Review 2026 - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0055:hydrogen-hard-to-abate-only#CWDEEP2",
+      "topicId": "xma0055",
+      "blockKey": "hydrogen-hard-to-abate-only",
+      "text": "I want limited clean hydrogen available to industries with few alternatives.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/global-hydrogen-review-2026/demand"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Demand - Global Hydrogen Review 2026 - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0055:broad-hydrogen-energy-carrier#CWDEEP3",
+      "topicId": "xma0055",
+      "blockKey": "broad-hydrogen-energy-carrier",
+      "text": "I see value in a common carrier for regions separated by oceans.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/global-hydrogen-review-2026/demand"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Demand - Global Hydrogen Review 2026 - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0056:refractory-metals-ods-steels#CWDEEP1",
+      "topicId": "xma0056",
+      "blockKey": "refractory-metals-ods-steels",
+      "text": "I want material choices grounded in a long engineering record.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/documents/fusion-st-roadmap-060926pdf#page=6"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # Executive Summary. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0056:sic-ceramics-uhtcs#CWDEEP2",
+      "topicId": "xma0056",
+      "blockKey": "sic-ceramics-uhtcs",
+      "text": "I care about the burden retired components leave behind.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/documents/fusion-st-roadmap-060926pdf#page=6"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # Executive Summary. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0056:liquid-metal-first-walls#CWDEEP3",
+      "topicId": "xma0056",
+      "blockKey": "liquid-metal-first-walls",
+      "text": "I am interested in a surface that can renew itself.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/documents/fusion-st-roadmap-060926pdf#page=6"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # Executive Summary. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0057:vapor-compression-unbeatable#CWDEEP1",
+      "topicId": "xma0057",
+      "blockKey": "vapor-compression-unbeatable",
+      "text": "I want equipment local technicians already know how to maintain.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arpa-e.energy.gov/programs-and-initiatives/search-all-projects/high-efficiency-solid-state-cooling-technologies"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Efficiency Solid State Cooling Technologies | ARPA-E. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0057:niche-thermoelectrics-spot-cooling#CWDEEP2",
+      "topicId": "xma0057",
+      "blockKey": "niche-thermoelectrics-spot-cooling",
+      "text": "I want to cool one sensitive component without cooling the entire enclosure.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arpa-e.energy.gov/programs-and-initiatives/search-all-projects/high-efficiency-solid-state-cooling-technologies"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Efficiency Solid State Cooling Technologies | ARPA-E. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0057:breakthrough-caloric-cooling#CWDEEP3",
+      "topicId": "xma0057",
+      "blockKey": "breakthrough-caloric-cooling",
+      "text": "I want alternatives that change which refrigerants society needs.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://arpa-e.energy.gov/programs-and-initiatives/search-all-projects/high-efficiency-solid-state-cooling-technologies"
+      ],
+      "sources": [],
+      "note": "Editorial inference from High-Efficiency Solid State Cooling Technologies | ARPA-E. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0058:thermodynamics-favors-prevention#CWDEEP1",
+      "topicId": "xma0058",
+      "blockKey": "thermodynamics-favors-prevention",
+      "text": "I worry optimistic removal promises weaken incentives to avoid emissions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/data-and-statistics/charts/current-and-potential-removal-costs-through-dac-and-beccs"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Current and potential removal costs through DAC and BECCS - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0058:point-source-industrial-separations#CWDEEP2",
+      "topicId": "xma0058",
+      "blockKey": "point-source-industrial-separations",
+      "text": "I want investment directed where carbon is already concentrated.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/data-and-statistics/charts/current-and-potential-removal-costs-through-dac-and-beccs"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Current and potential removal costs through DAC and BECCS - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0058:scalable-sorbent-electrochemical-dac#CWDEEP3",
+      "topicId": "xma0058",
+      "blockKey": "scalable-sorbent-electrochemical-dac",
+      "text": "I care about addressing emissions whose original sources have disappeared.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/data-and-statistics/charts/current-and-potential-removal-costs-through-dac-and-beccs"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Current and potential removal costs through DAC and BECCS - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0017:natural#CWDEEP1",
+      "topicId": "xma0017",
+      "blockKey": "natural",
+      "text": "I admire the variation and texture already present in a natural material.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0263823126001795"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bionic design strategies and recent advances in lattice metamaterials: a comprehensive review - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0017:biomimicry#CWDEEP2",
+      "topicId": "xma0017",
+      "blockKey": "biomimicry",
+      "text": "I want to borrow a structural idea without depending on harvesting its source.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0263823126001795"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bionic design strategies and recent advances in lattice metamaterials: a comprehensive review - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0017:engineered#CWDEEP3",
+      "topicId": "xma0017",
+      "blockKey": "engineered",
+      "text": "I need properties specified independently of growing conditions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0263823126001795"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bionic design strategies and recent advances in lattice metamaterials: a comprehensive review - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0018:revolution#CWDEEP1",
+      "topicId": "xma0018",
+      "blockKey": "revolution",
+      "text": "I see stacking as a new way of organizing materials discovery.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0018:useful-not-revolutionary#CWDEEP2",
+      "topicId": "xma0018",
+      "blockKey": "useful-not-revolutionary",
+      "text": "I see specialized opportunities even if conventional electronics remain dominant.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0018:hype#CWDEEP3",
+      "topicId": "xma0018",
+      "blockKey": "hype",
+      "text": "I worry publicity treats a pristine flake as a production process.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0019:unconventional-cuprate-nickelate#CWDEEP1",
+      "topicId": "xma0019",
+      "blockKey": "unconventional-cuprate-nickelate",
+      "text": "I want an explanation that spans several families of puzzling materials.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://jzis.org/scwiki/open-questions/n1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Is room-temperature superconductivity at ambient pressure possible? | SCWiki | SCLib. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0019:extreme-pressure-hydrides#CWDEEP2",
+      "topicId": "xma0019",
+      "blockKey": "extreme-pressure-hydrides",
+      "text": "I want to know what temperatures are physically possible before asking about convenience.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://jzis.org/scwiki/open-questions/n1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Is room-temperature superconductivity at ambient pressure possible? | SCWiki | SCLib. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0019:ambient-pressure-wire-magnet#CWDEEP3",
+      "topicId": "xma0019",
+      "blockKey": "ambient-pressure-wire-magnet",
+      "text": "I care about a durable wire somebody can actually buy.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://jzis.org/scwiki/open-questions/n1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Is room-temperature superconductivity at ambient pressure possible? | SCWiki | SCLib. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0020:active-electronic-circuits#CWDEEP1",
+      "topicId": "xma0020",
+      "blockKey": "active-electronic-circuits",
+      "text": "I want one installation able to serve changing requirements.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s42254-026-00936-7"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reconfigurable and programmable integrated topological photonics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0020:hybrid-active-metasurfaces#CWDEEP2",
+      "topicId": "xma0020",
+      "blockKey": "hybrid-active-metasurfaces",
+      "text": "I want a passive baseline that remains useful when active control stops.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s42254-026-00936-7"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Reconfigurable and programmable integrated topological photonics. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0020:passive-geometric-metasurfaces#CWDEEP3",
+      "topicId": "xma0020",
+      "blockKey": "passive-geometric-metasurfaces",
+      "text": "I like getting a complicated optical response without a power connection.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0079642525000866"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Plasmonic metasurfaces: Light-matter interactions, fabrication, applications and future outlooks. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0021:top-down-extreme-lithography#CWDEEP1",
+      "topicId": "xma0021",
+      "blockKey": "top-down-extreme-lithography",
+      "text": "I want individual features placed where a circuit designer expects them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf#page=83"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2024 IRDS Beyond CMOS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0021:combined-processes#CWDEEP2",
+      "topicId": "xma0021",
+      "blockKey": "combined-processes",
+      "text": "I want precise boundaries around regions that organize themselves.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf#page=83"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2024 IRDS Beyond CMOS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0021:bottom-up-supramolecular-self-assembly#CWDEEP3",
+      "topicId": "xma0021",
+      "blockKey": "bottom-up-supramolecular-self-assembly",
+      "text": "I am fascinated by order that repeats without separately drawing each feature.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0263823126001795"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bionic design strategies and recent advances in lattice metamaterials: a comprehensive review - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0022:dimensional-silicon-scaling#CWDEEP1",
+      "topicId": "xma0022",
+      "blockKey": "dimensional-silicon-scaling",
+      "text": "I want to extend the value of existing production knowledge.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf#page=83"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2024 IRDS Beyond CMOS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0022:scale-silicon-integrate-beyond#CWDEEP2",
+      "topicId": "xma0022",
+      "blockKey": "scale-silicon-integrate-beyond",
+      "text": "I want new functions introduced without replacing the whole platform.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf#page=83"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2024 IRDS Beyond CMOS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0022:beyond-silicon-heterogeneous-integration#CWDEEP3",
+      "topicId": "xma0022",
+      "blockKey": "beyond-silicon-heterogeneous-integration",
+      "text": "I want each function assigned to a material suited to its job.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf#page=83"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2024 IRDS Beyond CMOS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0022:domain-specific-neuromorphic#CWDEEP4",
+      "topicId": "xma0022",
+      "blockKey": "domain-specific-neuromorphic",
+      "text": "I want the workload to determine the architecture.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/exsy.70385"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Review on Large-Scale Hardware and Software Platforms for Neuromorphic Computing. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0022:advanced-3d-packaging-chiplets#CWDEEP5",
+      "topicId": "xma0022",
+      "blockKey": "advanced-3d-packaging-chiplets",
+      "text": "I want a damaged component to cost less than a whole large chip.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf#page=83"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2024 IRDS Beyond CMOS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0059:strong-electron-correlations#CWDEEP1",
+      "topicId": "xma0059",
+      "blockKey": "strong-electron-correlations",
+      "text": "I am fascinated by behavior that disappears when electrons are treated independently.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0059:topological-band-symmetry#CWDEEP2",
+      "topicId": "xma0059",
+      "blockKey": "topological-band-symmetry",
+      "text": "I like predictions that survive substantial uncertainty about microscopic details.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0060:chase-ballistic-purity#CWDEEP1",
+      "topicId": "xma0060",
+      "blockKey": "chase-ballistic-purity",
+      "text": "I want to see the transport limit before defects intervene.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0060:precision-engineered-doping#CWDEEP2",
+      "topicId": "xma0060",
+      "blockKey": "precision-engineered-doping",
+      "text": "I like turning a deviation from perfection into a specified property.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf#page=83"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2024 IRDS Beyond CMOS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0060:embrace-disorder-high-entropy#CWDEEP3",
+      "topicId": "xma0060",
+      "blockKey": "embrace-disorder-high-entropy",
+      "text": "I wonder which properties depend on having many different local neighborhoods.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mgi.gov/about-materials-genome-initiative"
+      ],
+      "sources": [],
+      "note": "Editorial inference from About the Materials Genome Initiative | Materials Genome Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0061:optimize-copper-packaging#CWDEEP1",
+      "topicId": "xma0061",
+      "blockKey": "optimize-copper-packaging",
+      "text": "I value compatibility with existing test and repair equipment.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf#page=83"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2024 IRDS Beyond CMOS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0061:optical-interconnects-electronic-logic#CWDEEP2",
+      "topicId": "xma0061",
+      "blockKey": "optical-interconnects-electronic-logic",
+      "text": "I want to change how information travels without changing how it is represented in logic.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41586-026-11355-0"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Wafer-scale III–V-on-silicon nitride quantum photonic platform. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0061:all-optical-photonic-computing#CWDEEP3",
+      "topicId": "xma0061",
+      "blockKey": "all-optical-photonic-computing",
+      "text": "I want to know how far light can carry a calculation before conversion.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41586-026-11355-0"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Wafer-scale III–V-on-silicon nitride quantum photonic platform. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0062:custom-cleanroom-craft#CWDEEP1",
+      "topicId": "xma0062",
+      "blockKey": "custom-cleanroom-craft",
+      "text": "I want students free to depart from the standard process menu.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/chips/chips-rd-funding-opportunities?trk=article-ssr-frontend-pulse_little-text-block"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CHIPS R&D Funding Opportunities | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0062:prototype-local-scale-foundry#CWDEEP2",
+      "topicId": "xma0062",
+      "blockKey": "prototype-local-scale-foundry",
+      "text": "I want unexpected failures resolved nearby before paying for a production run.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/chips/chips-rd-funding-opportunities?trk=article-ssr-frontend-pulse_little-text-block"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CHIPS R&D Funding Opportunities | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0062:foundry-pdks-mpw-first#CWDEEP3",
+      "topicId": "xma0062",
+      "blockKey": "foundry-pdks-mpw-first",
+      "text": "I want small groups to share the cost of a fabrication run.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/chips/chips-rd-funding-opportunities?trk=article-ssr-frontend-pulse_little-text-block"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CHIPS R&D Funding Opportunities | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0063:better-samples-drive-everything#CWDEEP1",
+      "topicId": "xma0063",
+      "blockKey": "better-samples-drive-everything",
+      "text": "I worry a sophisticated instrument will give a precise account of an unrepresentative sample.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mgi.gov/about-materials-genome-initiative"
+      ],
+      "sources": [],
+      "note": "Editorial inference from About the Materials Genome Initiative | Materials Genome Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0063:co-evolving-synthesis-operando#CWDEEP2",
+      "topicId": "xma0063",
+      "blockKey": "co-evolving-synthesis-operando",
+      "text": "I want each surprising observation to inform the next specimen.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mgi.gov/about-materials-genome-initiative"
+      ],
+      "sources": [],
+      "note": "Editorial inference from About the Materials Genome Initiative | Materials Genome Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0063:in-situ-operando-diagnostics-lead#CWDEEP3",
+      "topicId": "xma0063",
+      "blockKey": "in-situ-operando-diagnostics-lead",
+      "text": "I care about changes that disappear when a device stops working.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mgi.gov/about-materials-genome-initiative"
+      ],
+      "sources": [],
+      "note": "Editorial inference from About the Materials Genome Initiative | Materials Genome Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0064:proven-wrought-forged-metallurgy#CWDEEP1",
+      "topicId": "xma0064",
+      "blockKey": "proven-wrought-forged-metallurgy",
+      "text": "I want a long record of service failures to inform qualification.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/programs-projects/additive-manufacturing-part-qualification"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Additive Manufacturing Part Qualification | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0064:hybrid-am-hip-qualification#CWDEEP2",
+      "topicId": "xma0064",
+      "blockKey": "hybrid-am-hip-qualification",
+      "text": "I want a path for inspectors to transfer existing expertise.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/programs-projects/additive-manufacturing-part-qualification"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Additive Manufacturing Part Qualification | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0064:design-for-am-microstructure#CWDEEP3",
+      "topicId": "xma0064",
+      "blockKey": "design-for-am-microstructure",
+      "text": "I like treating internal architecture as part of the design.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/programs-projects/additive-manufacturing-part-qualification"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Additive Manufacturing Part Qualification | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0065:chase-ideal-strength-modulus#CWDEEP1",
+      "topicId": "xma0065",
+      "blockKey": "chase-ideal-strength-modulus",
+      "text": "I want to know how far ordinary material falls below a theoretical ceiling.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/programs-projects/additive-manufacturing-part-qualification"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Additive Manufacturing Part Qualification | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0065:ashby-multi-objective-tradeoffs#CWDEEP2",
+      "topicId": "xma0065",
+      "blockKey": "ashby-multi-objective-tradeoffs",
+      "text": "I need a fair comparison when mass and cost pull in opposite directions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/programs-projects/additive-manufacturing-part-qualification"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Additive Manufacturing Part Qualification | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0065:damage-tolerance-fracture-first#CWDEEP3",
+      "topicId": "xma0065",
+      "blockKey": "damage-tolerance-fracture-first",
+      "text": "I want damage to become visible while there is still time to respond.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/programs-projects/additive-manufacturing-part-qualification"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Additive Manufacturing Part Qualification | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0066:equilibrium-ground-state-only#CWDEEP1",
+      "topicId": "xma0066",
+      "blockKey": "equilibrium-ground-state-only",
+      "text": "I need a stable reference for deciding whether a phase is unusual.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0066:metastable-quenched-strain-phases#CWDEEP2",
+      "topicId": "xma0066",
+      "blockKey": "metastable-quenched-strain-phases",
+      "text": "I am interested in states that remember their preparation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0066:light-driven-floquet-quantum-matter#CWDEEP3",
+      "topicId": "xma0066",
+      "blockKey": "light-driven-floquet-quantum-matter",
+      "text": "I like the possibility of a property that exists only during illumination.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0069:pristine-bulk-3d-crystals#CWDEEP1",
+      "topicId": "xma0069",
+      "blockKey": "pristine-bulk-3d-crystals",
+      "text": "I want results less dominated by the supporting substrate.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0069:complementary-dimensionality#CWDEEP2",
+      "topicId": "xma0069",
+      "blockKey": "complementary-dimensionality",
+      "text": "I want thickness itself available as a comparison.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0069:2d-twistronics-moire#CWDEEP3",
+      "topicId": "xma0069",
+      "blockKey": "2d-twistronics-moire",
+      "text": "I love the idea that relative orientation becomes a material property.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0023:universal-physical-laws#CWDEEP1",
+      "topicId": "xma0023",
+      "blockKey": "universal-physical-laws",
+      "text": "I look for common behavior across very different living systems.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36541191/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring the realm of soft matter biophysics: an early career perspective.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0023:mesoscale-bridge-models#CWDEEP2",
+      "topicId": "xma0023",
+      "blockKey": "mesoscale-bridge-models",
+      "text": "I want a language that connects molecular events to visible shape.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36541191/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring the realm of soft matter biophysics: an early career perspective.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0023:atomistic-biochemical-specificity#CWDEEP3",
+      "topicId": "xma0023",
+      "blockKey": "atomistic-biochemical-specificity",
+      "text": "I worry coarse averages lose the individuality that matters to living systems.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36541191/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring the realm of soft matter biophysics: an early career perspective.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0024:therapy#CWDEEP1",
+      "topicId": "xma0024",
+      "blockKey": "therapy",
+      "text": "I want my work tied to the experience of receiving treatment.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www-pub.iaea.org/MTCD/Publications/PDF/te_1641_web.pdf#page=95"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IAEA-TECDOC-1641Patient Dose Optimization in. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0024:diagnostics#CWDEEP2",
+      "topicId": "xma0024",
+      "blockKey": "diagnostics",
+      "text": "I care about reducing the time people spend waiting for an explanation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www-pub.iaea.org/MTCD/Publications/PDF/te_1641_web.pdf#page=95"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IAEA-TECDOC-1641Patient Dose Optimization in. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0024:bioelectronics-neural-interfaces#CWDEEP3",
+      "topicId": "xma0024",
+      "blockKey": "bioelectronics-neural-interfaces",
+      "text": "I am drawn to the boundary between a living signal and a manufactured device.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36541191/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring the realm of soft matter biophysics: an early career perspective.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0024:frugal-point-of-care#CWDEEP4",
+      "topicId": "xma0024",
+      "blockKey": "frugal-point-of-care",
+      "text": "I want distance from a specialist center to matter less.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www-pub.iaea.org/MTCD/Publications/PDF/te_1641_web.pdf#page=95"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IAEA-TECDOC-1641Patient Dose Optimization in. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0025:resolution#CWDEEP1",
+      "topicId": "xma0025",
+      "blockKey": "resolution",
+      "text": "I worry a missed detail could mean another visit.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www-pub.iaea.org/MTCD/Publications/PDF/te_1641_web.pdf#page=95"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IAEA-TECDOC-1641Patient Dose Optimization in. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0025:resolution-at-the-dose-limit#CWDEEP2",
+      "topicId": "xma0025",
+      "blockKey": "resolution-at-the-dose-limit",
+      "text": "I want the clinical question to determine how much detail is worth seeking.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www-pub.iaea.org/MTCD/Publications/PDF/te_1641_web.pdf#page=95"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IAEA-TECDOC-1641Patient Dose Optimization in. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0025:dose#CWDEEP3",
+      "topicId": "xma0025",
+      "blockKey": "dose",
+      "text": "I think about people who return for repeated imaging.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www-pub.iaea.org/MTCD/Publications/PDF/te_1641_web.pdf#page=95"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IAEA-TECDOC-1641Patient Dose Optimization in. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0026:industry#CWDEEP1",
+      "topicId": "xma0026",
+      "blockKey": "industry",
+      "text": "I like accountability to a delivery date.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/cmei/technology-readiness-levels-trls"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Technology Readiness Levels (TRLs) | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0026:straddling-both#CWDEEP2",
+      "topicId": "xma0026",
+      "blockKey": "straddling-both",
+      "text": "I want to carry manufacturing questions back to students.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/chips/chips-rd-funding-opportunities?trk=article-ssr-frontend-pulse_little-text-block"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CHIPS R&D Funding Opportunities | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0026:academia#CWDEEP3",
+      "topicId": "xma0026",
+      "blockKey": "academia",
+      "text": "I want time to publish an explanation for a failed product.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mgi.gov/about-materials-genome-initiative"
+      ],
+      "sources": [],
+      "note": "Editorial inference from About the Materials Genome Initiative | Materials Genome Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0027:proud-applied-physicist#CWDEEP1",
+      "topicId": "xma0027",
+      "blockKey": "proud-applied-physicist",
+      "text": "I want students to recognize device work as physics.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mgi.gov/about-materials-genome-initiative"
+      ],
+      "sources": [],
+      "note": "Editorial inference from About the Materials Genome Initiative | Materials Genome Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0027:physicist-engineer#CWDEEP2",
+      "topicId": "xma0027",
+      "blockKey": "physicist-engineer",
+      "text": "I enjoy translating between physical limits and performance specifications.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/cmei/technology-readiness-levels-trls"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Technology Readiness Levels (TRLs) | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0027:pragmatic-specialized-engineer#CWDEEP3",
+      "topicId": "xma0027",
+      "blockKey": "pragmatic-specialized-engineer",
+      "text": "I want colleagues to know which practical problem they can bring me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/programs-projects/additive-manufacturing-part-qualification"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Additive Manufacturing Part Qualification | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0028:commercial-patents-spin-out-startups#CWDEEP1",
+      "topicId": "xma0028",
+      "blockKey": "commercial-patents-spin-out-startups",
+      "text": "I want the original team to retain a say in development.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/cmei/technology-readiness-levels-trls"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Technology Readiness Levels (TRLs) | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0028:patent-then-publish#CWDEEP2",
+      "topicId": "xma0028",
+      "blockKey": "patent-then-publish",
+      "text": "I want a path to investment that leaves a publishable scientific record.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/cmei/technology-readiness-levels-trls"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Technology Readiness Levels (TRLs) | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0028:open-academic-publishing#CWDEEP3",
+      "topicId": "xma0028",
+      "blockKey": "open-academic-publishing",
+      "text": "I want small groups to build on a finding without negotiating licenses.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mgi.gov/about-materials-genome-initiative"
+      ],
+      "sources": [],
+      "note": "Editorial inference from About the Materials Genome Initiative | Materials Genome Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0028:public-national-lab-stewardship#CWDEEP4",
+      "topicId": "xma0028",
+      "blockKey": "public-national-lab-stewardship",
+      "text": "I want knowledge maintained beyond the lifetime of one company.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nist.gov/chips/chips-rd-funding-opportunities?trk=article-ssr-frontend-pulse_little-text-block"
+      ],
+      "sources": [],
+      "note": "Editorial inference from CHIPS R&D Funding Opportunities | NIST. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0028:venture-capital-speed#CWDEEP5",
+      "topicId": "xma0028",
+      "blockKey": "venture-capital-speed",
+      "text": "I want enough early capital to test market assumptions quickly.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/cmei/technology-readiness-levels-trls"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Technology Readiness Levels (TRLs) | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0029:product#CWDEEP1",
+      "topicId": "xma0029",
+      "blockKey": "product",
+      "text": "I want to meet someone who uses the result every day.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/cmei/technology-readiness-levels-trls"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Technology Readiness Levels (TRLs) | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0029:prototype#CWDEEP2",
+      "topicId": "xma0029",
+      "blockKey": "prototype",
+      "text": "I enjoy the moment a skeptical colleague can hold the idea.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/cmei/technology-readiness-levels-trls"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Technology Readiness Levels (TRLs) | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0029:paper#CWDEEP3",
+      "topicId": "xma0029",
+      "blockKey": "paper",
+      "text": "I want an explanation other groups can apply to unrelated materials.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mgi.gov/about-materials-genome-initiative"
+      ],
+      "sources": [],
+      "note": "Editorial inference from About the Materials Genome Initiative | Materials Genome Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0067:classical-specific-binding#CWDEEP1",
+      "topicId": "xma0067",
+      "blockKey": "classical-specific-binding",
+      "text": "I care about the identity of individual partners.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36541191/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring the realm of soft matter biophysics: an early career perspective.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0067:coequal-specific-phase-control#CWDEEP2",
+      "topicId": "xma0067",
+      "blockKey": "coequal-specific-phase-control",
+      "text": "I want molecular specificity and collective organization discussed together.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36541191/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring the realm of soft matter biophysics: an early career perspective.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0067:soft-matter-llps-central#CWDEEP3",
+      "topicId": "xma0067",
+      "blockKey": "soft-matter-llps-central",
+      "text": "I am fascinated by boundaries that appear without a solid wall.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36541191/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring the realm of soft matter biophysics: an early career perspective.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0068:architected-metamaterials#CWDEEP1",
+      "topicId": "xma0068",
+      "blockKey": "architected-metamaterials",
+      "text": "I love obtaining different behavior from the same substance by changing its shape.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0263823126001795"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Bionic design strategies and recent advances in lattice metamaterials: a comprehensive review - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0068:bio-inspired-soft-active-matter#CWDEEP2",
+      "topicId": "xma0068",
+      "blockKey": "bio-inspired-soft-active-matter",
+      "text": "I want a material whose response changes with its surroundings.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36541191/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring the realm of soft matter biophysics: an early career perspective.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0070:exotic-quantum-phase#CWDEEP1",
+      "topicId": "xma0070",
+      "blockKey": "exotic-quantum-phase",
+      "text": "I love finding an unexpected state in a familiar material.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://doi.org/10.1088%2F2053-1583%2Fae2b82"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 2D materials roadmap. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0070:room-temp-device-metric#CWDEEP2",
+      "topicId": "xma0070",
+      "blockKey": "room-temp-device-metric",
+      "text": "I admire a result that survives leaving specialized laboratory conditions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf#page=83"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2024 IRDS Beyond CMOS. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0070:industrial-energy-scale#CWDEEP3",
+      "topicId": "xma0070",
+      "blockKey": "industrial-energy-scale",
+      "text": "I like a modest saving that becomes enormous through repetition.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1007/s40544-017-0183-5"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Influence of tribology on global energy consumption, costs and emissions | Friction | Springer Nature Link. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xma0070:bio-physical-integration#CWDEEP4",
+      "topicId": "xma0070",
+      "blockKey": "bio-physical-integration",
+      "text": "I find elegance in making a rigid device coexist with moving tissue.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36541191/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring the realm of soft matter biophysics: an early career perspective.. Context only. No claim of prevalence or direct testimony."
     }
   ],
-  "reviewedTopicCount": 40,
-  "remainingTopicIds": [
-    "xma0052",
-    "xma0053",
-    "xma0054",
-    "xma0055",
-    "xma0056",
-    "xma0057",
-    "xma0058",
-    "xma0017",
-    "xma0018",
-    "xma0019",
-    "xma0020",
-    "xma0021",
-    "xma0022",
-    "xma0059",
-    "xma0060",
-    "xma0061",
-    "xma0062",
-    "xma0063",
-    "xma0064",
-    "xma0065",
-    "xma0066",
-    "xma0069",
-    "xma0023",
-    "xma0024",
-    "xma0025",
-    "xma0026",
-    "xma0027",
-    "xma0028",
-    "xma0029",
-    "xma0067",
-    "xma0068",
-    "xma0070"
-  ]
+  "reviewedTopicCount": 72,
+  "remainingTopicIds": []
 }
