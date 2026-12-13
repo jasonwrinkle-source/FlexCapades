@@ -19826,11 +19826,8 @@ var SX_POLE_LABEL_OFFSET = 13;
             // extra lines stack outward so they stay on their own slot.
             let lines = [text];
             if (maxWidth > 0 && ctx.measureText(text).width > maxWidth) lines = sxWrapPoleLines(ctx, text, maxWidth);
-            // Hot List only: the pole's number is the last line of the
-            // same rotated label, so it sits under the name. A canvas
-            // without the map (placard, popup) draws the name alone.
-            const sxNum = canvas.__sxPoleValMap && key != null ? canvas.__sxPoleValMap[key] : null;
-            if (sxNum) lines.push(String(sxNum));
+            // Numbers not reported on widgets (owner 2026-12-12):
+            // pole labels draw the name alone.
             const lineH = 11;
             const tw = Math.max.apply(null, lines.map(l => ctx.measureText(l).width).concat([1]));
             const th = lines.length * lineH;
@@ -20229,8 +20226,6 @@ var SX_POLE_LABEL_OFFSET = 13;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             const lines = sxWrapLabelLines(ctx, text, Math.max(30, maxWidth));
-            const sxNum = canvas.__sxPoleValMap && key != null ? canvas.__sxPoleValMap[key] : null;
-            if (sxNum) lines.push(String(sxNum));
             const lineH = 11;
             const blockW = Math.max.apply(null, lines.map(l => ctx.measureText(l).width).concat([1]));
             const half = blockW / 2;
@@ -23909,7 +23904,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 var el = document.createElement("div");
                 el.className = "xs-tick" + (t === 0 ? " zero" : "");
                 el.dataset.tick = t;
-                el.innerHTML = "<span>" + (t > 0 ? "+" + t : t) + "</span>";
+                el.innerHTML = ""; // tick marks only, no numbers (owner 2026-12-12)
                 arm.appendChild(el);
             });
             var labels = document.createElement("div");
@@ -24059,13 +24054,12 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 var dy = 0;
                 if (dragging) dy = drag ? (drag.armEngaged ? -app * (inner / 200) : 0) : -app * (inner / 200);
                 puck.style.setProperty("--puck-dy", dy + "px");
-                bubble.innerHTML = (app > 0 ? "+" : "") + Math.round(app) +
-                    " <small>" + (app > 25 ? "appetite" : app < -25 ? "aversion" : app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion") + "</small>";
+                bubble.textContent = app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion"; // word only, no number (owner 2026-12-12)
                 bubble.style.left = puckX + "px";
                 bubble.style.top = (stageH / 2 + dy) + "px";
                 bubble.style.transform = puckX > stageW - 130 ? "translate(calc(-100% - 26px), -50%)" : "translate(26px, -50%)";
                 if (root.classList.contains("off-end")) vals.textContent = "Release to unrate";
-                else vals.innerHTML = "Leaning <b>" + Math.round(lean) + "</b> · Appetite <b class=\"" + (app < 0 ? "neg" : "") + "\">" + (app > 0 ? "+" : "") + Math.round(app) + "</b>";
+                else vals.textContent = ""; // numbers not reported on widgets (owner 2026-12-12); aria/hovertip keep them
             }
 
             var drag = null;

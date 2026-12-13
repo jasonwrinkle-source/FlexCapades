@@ -514,7 +514,7 @@ function render(container, topic, topicId, state, opts) {
          appetite arm and bubble travel, the puck does not leave
          the track line during or after the drag. */
       puck.style.setProperty("--puck-dy", "0px");
-      bubble.innerHTML = (app > 0 ? "+" : "") + Math.round(app) + " <small>" + (app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion") + "</small>";
+      bubble.textContent = app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion"; // word only, no number (owner 2026-12-12)
       bubble.style.left = puckX + "px";
       bubble.style.top = (stageH / 2 + dy) + "px";
       bubble.style.transform = puckX > stageW - 130 ? "translate(calc(-100% - 26px),-50%)" : "translate(26px,-50%)";

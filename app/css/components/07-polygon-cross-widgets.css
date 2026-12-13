@@ -29,7 +29,7 @@ input[type=range].mark-thumb-disc::-moz-range-thumb{background:var(--adv-color,#
 input[type=range].mark-thumb-ring::-webkit-slider-thumb{background:#0f172a;border:3.5px solid var(--rec-color,#fff);border-radius:50%;}
 input[type=range].mark-thumb-ring::-moz-range-thumb{background:#0f172a;border:3.5px solid var(--rec-color,#fff);border-radius:50%;}
 .mark-tri-intensity:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
-.mark-tri-intensity-out{font-size:11px;font-weight:700;color:#38bdf8;}
+.mark-tri-intensity-out{display:none} /* numbers not reported on widgets (owner 2026-12-12) */
 /* Hot List widget popup: the one HORIZONTAL intensity slider (2026-11-19). The base .mark-tri-intensity design is the placard's tall vertical slider — 180deg gradient, direction rtl — so laid on its side the rainbow ran across the track's height instead of along its length, and rtl flipped the ends. Same stops, laid along this slider: red at the extreme low (left) end, green at the extreme positive (right) end. The placard's vertical sliders keep their design untouched. */
 input[type=range]#hotListWidgetIntensity,input[type=range]#hotListWidgetRecIntensity{direction:ltr}
 #hotListWidgetIntensity::-webkit-slider-runnable-track,#hotListWidgetRecIntensity::-webkit-slider-runnable-track{width:auto;height:10px;background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}
@@ -276,12 +276,15 @@ body.sx-no-importers [data-test-choice="checklist"] {
 .outline-trilinear-poles{margin:0 34px 2px 168px}
 /* Single-topic slider reserves the same legend column so its track
    is the same length/alignment as dual-pole cross sliders. */
-.outline-rating-single{grid-template-columns:128px minmax(0,1fr);grid-template-areas:". poles" ". slider" ". output";column-gap:6px}
+.outline-rating-single{grid-template-columns:128px minmax(0,1fr);grid-template-areas:". poles" ". slider";column-gap:6px}
 
 /* Give/receive independent sliders (2026-12-12): label column
    matches the cross-slider Adv/Rec legend column and the track
    keeps the 34px compact inset, so track length/alignment match
    dual-pole rows while each side moves independently. */
-.outline-rating-give-receive{grid-template-columns:128px minmax(0,1fr) 38px;column-gap:6px}
+.outline-rating-give-receive{grid-template-columns:128px minmax(0,1fr);column-gap:6px}
 .outline-rating-give-receive input[type=range]{width:calc(100% - 68px);margin:0 34px}
 .outline-rating-give-receive .outline-rating-label{font-weight:800}
+
+/* Numbers not reported on widgets (owner 2026-12-12) */
+.outline-inline-out,.outline-inline-rec-out{display:none}

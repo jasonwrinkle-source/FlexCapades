@@ -131,7 +131,7 @@
    from the user — the receipt is collected with the Copy receipt
    button, never shown. */
 .pw-title{cursor:help}
-.pw-xs-vals{display:none}
+.pw-xs-vals,.pw-pole-slider-val,.pw-intensity-val{display:none} /* numbers not reported on widgets (owner 2026-12-12) */
 .pw-description{display:none}
 .pw-receipt{display:none}
 .pw-sliders{display:grid;gap:2px}

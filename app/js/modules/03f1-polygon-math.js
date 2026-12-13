@@ -52,11 +52,8 @@
             // extra lines stack outward so they stay on their own slot.
             let lines = [text];
             if (maxWidth > 0 && ctx.measureText(text).width > maxWidth) lines = sxWrapPoleLines(ctx, text, maxWidth);
-            // Hot List only: the pole's number is the last line of the
-            // same rotated label, so it sits under the name. A canvas
-            // without the map (placard, popup) draws the name alone.
-            const sxNum = canvas.__sxPoleValMap && key != null ? canvas.__sxPoleValMap[key] : null;
-            if (sxNum) lines.push(String(sxNum));
+            // Numbers not reported on widgets (owner 2026-12-12):
+            // pole labels draw the name alone.
             const lineH = 11;
             const tw = Math.max.apply(null, lines.map(l => ctx.measureText(l).width).concat([1]));
             const th = lines.length * lineH;
@@ -455,8 +452,6 @@
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             const lines = sxWrapLabelLines(ctx, text, Math.max(30, maxWidth));
-            const sxNum = canvas.__sxPoleValMap && key != null ? canvas.__sxPoleValMap[key] : null;
-            if (sxNum) lines.push(String(sxNum));
             const lineH = 11;
             const blockW = Math.max.apply(null, lines.map(l => ctx.measureText(l).width).concat([1]));
             const half = blockW / 2;

@@ -37,7 +37,7 @@ test("settled form: dark, one line, hidden receipt/numbers, copy affordance, hov
     assert.ok(css.includes("background:var(--paper);color:var(--ink)"), "dark background, light text");
     assert.ok(css.includes(".pw-one-line .pw-sliders{position:relative;height:44px}"), "compact one-line stage");
     assert.ok(css.includes(".pw-one-line .pw-xs-track{pointer-events:none}"), "pucks are the handles on the shared line");
-    assert.ok(css.includes(".pw-xs-vals{display:none}"), "numbers row hidden");
+    assert.ok(css.includes(".pw-xs-vals,.pw-pole-slider-val,.pw-intensity-val{display:none}"), "numbers row hidden");
     assert.ok(css.includes(".pw-receipt{display:none}"), "receipt block hidden");
     assert.ok(js.includes('data-pw="receipt" hidden'), "receipt hidden in the template");
     assert.ok(js.includes("Copy receipt"), "copy affordance present");

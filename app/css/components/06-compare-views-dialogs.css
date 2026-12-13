@@ -90,7 +90,7 @@
 .outline-search-wrap{flex:1 1 180px;min-width:140px;max-width:320px}
 .outline-search-input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);color:var(--ink);font-size:16px}
 .mark-ratings{display:grid;gap:8px;margin:4px 0 12px}
-.mark-rating{display:grid;grid-template-columns:200px minmax(0,1fr) 64px auto;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.mark-rating{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;font-weight:700}
 .mark-rating[hidden]{display:none!important}
 .mark-rating>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .mark-rating input[type=range]{width:100%;height:28px;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
@@ -99,9 +99,9 @@
 .mark-rating input[type=range]::-moz-range-track{height:10px;border:1px solid var(--line-strong);border-radius:5px;background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}
 .mark-rating input[type=range]::-moz-range-thumb{width:15px;height:15px;border:3px solid var(--panel);border-radius:50%;background:#fff;box-shadow:0 1px 4px #00000073}
 .mark-rating input[type=range]:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
-.mark-rating output{width:64px;text-align:right;font-weight:650;color:var(--muted)}
+.mark-rating output{display:none} /* numbers not reported on widgets (owner 2026-12-12) */
 .mark-rating button{min-height:32px;padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper-2)}
-@media (max-width:760px){.mark-rating{grid-template-columns:120px minmax(0,1fr) 56px auto}.mark-rating output{width:56px}}
+@media (max-width:760px){.mark-rating{grid-template-columns:120px minmax(0,1fr) auto}}
 .branch-heat{pointer-events:none}
 /* Relation connectors are a focus affordance. At a search zoom their
    non-scaling dashes read as thick leftover lines, and they only
@@ -210,7 +210,7 @@ details.scene-phase ul {
 .outline-trilinear-slider-row{display:flex;align-items:center;gap:8px;width:100%;}
 .outline-trilinear-slider-row input[type=range]{flex:1 1 auto;width:100%;height:32px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:crosshair;touch-action:pan-y}.outline-trilinear-slider-row input[type=range]::-webkit-slider-runnable-track{height:10px;border:1px solid var(--line-strong);border-radius:5px;background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}.outline-trilinear-slider-row input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-6px;appearance:none;-webkit-appearance:none;border:3px solid var(--panel);border-radius:50%;background-color:var(--outline-thumb,var(--line-strong));box-shadow:0 1px 4px #00000073;cursor:grab}.outline-trilinear-slider-row input[type=range]::-moz-range-track{height:10px;border:1px solid var(--line-strong);border-radius:5px;background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}.outline-trilinear-slider-row input[type=range]::-moz-range-thumb{width:15px;height:15px;border:3px solid var(--panel);border-radius:50%;background-color:var(--outline-thumb,var(--line-strong));box-shadow:0 1px 4px #00000073;cursor:grab}.outline-trilinear-slider-row input[type=range].is-unrated::-webkit-slider-thumb{border-style:dashed;opacity:.55}.outline-trilinear-slider-row input[type=range].is-unrated::-moz-range-thumb{border-style:dashed;opacity:.55}.outline-trilinear-slider-row input[type=range].is-unrated::-webkit-slider-runnable-track{opacity:.6}.outline-trilinear-slider-row input[type=range].is-unrated::-moz-range-track{opacity:.6}
 .outline-trilinear-slider-row output{flex:0 0 3ch;min-width:3ch;text-align:right;font-size:11px;font-weight:600;}
-#markRatings.is-trilinear .mark-rating{display:grid!important;grid-template-areas:"poles poles poles" "slider output clear";grid-template-columns:1fr auto auto!important;align-items:center;gap:8px 12px;width:100%!important;max-width:100%!important;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);box-sizing:border-box;}
+#markRatings.is-trilinear .mark-rating{display:grid!important;grid-template-areas:"poles poles" "slider clear";grid-template-columns:1fr auto!important;align-items:center;gap:8px 12px;width:100%!important;max-width:100%!important;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);box-sizing:border-box;}
 #markRatings.is-trilinear .mark-rating[hidden]{display:none!important;}
 #markRatings.is-trilinear #markGiveLabel{grid-area:poles;width:100%;overflow:visible!important;white-space:normal!important;min-width:0;}
 #markRatings.is-trilinear #markGive{grid-area:slider;width:100%;min-width:140px;height:28px;}
@@ -373,7 +373,7 @@ body[data-sx-view] main.shell>.workspace{display:none!important}
 /* Single-topic placard slider (2026-12-12): less appeal -> this
    appeals pole bar over a full-width track aligned like the cross
    sliders (38px inset each side). */
-#markRatings.is-single .mark-rating{display:grid!important;grid-template-areas:"poles poles poles" "slider output clear";grid-template-columns:1fr auto auto!important;align-items:center;gap:4px 12px;width:100%!important;max-width:100%!important;box-sizing:border-box}
+#markRatings.is-single .mark-rating{display:grid!important;grid-template-areas:"poles poles" "slider clear";grid-template-columns:1fr auto!important;align-items:center;gap:4px 12px;width:100%!important;max-width:100%!important;box-sizing:border-box}
 #markRatings.is-single #markGiveLabel{grid-area:poles;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 38px;overflow:visible!important;white-space:normal!important;font-size:12px;font-weight:800}
 #markRatings.is-single .mark-single-less{color:var(--muted)}
 #markRatings.is-single .mark-single-more{color:var(--green);text-align:right}

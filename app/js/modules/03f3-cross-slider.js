@@ -358,7 +358,7 @@
                 var el = document.createElement("div");
                 el.className = "xs-tick" + (t === 0 ? " zero" : "");
                 el.dataset.tick = t;
-                el.innerHTML = "<span>" + (t > 0 ? "+" + t : t) + "</span>";
+                el.innerHTML = ""; // tick marks only, no numbers (owner 2026-12-12)
                 arm.appendChild(el);
             });
             var labels = document.createElement("div");
@@ -508,13 +508,12 @@
                 var dy = 0;
                 if (dragging) dy = drag ? (drag.armEngaged ? -app * (inner / 200) : 0) : -app * (inner / 200);
                 puck.style.setProperty("--puck-dy", dy + "px");
-                bubble.innerHTML = (app > 0 ? "+" : "") + Math.round(app) +
-                    " <small>" + (app > 25 ? "appetite" : app < -25 ? "aversion" : app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion") + "</small>";
+                bubble.textContent = app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion"; // word only, no number (owner 2026-12-12)
                 bubble.style.left = puckX + "px";
                 bubble.style.top = (stageH / 2 + dy) + "px";
                 bubble.style.transform = puckX > stageW - 130 ? "translate(calc(-100% - 26px), -50%)" : "translate(26px, -50%)";
                 if (root.classList.contains("off-end")) vals.textContent = "Release to unrate";
-                else vals.innerHTML = "Leaning <b>" + Math.round(lean) + "</b> · Appetite <b class=\"" + (app < 0 ? "neg" : "") + "\">" + (app > 0 ? "+" : "") + Math.round(app) + "</b>";
+                else vals.textContent = ""; // numbers not reported on widgets (owner 2026-12-12); aria/hovertip keep them
             }
 
             var drag = null;
