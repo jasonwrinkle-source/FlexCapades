@@ -1,0 +1,1964 @@
+{
+  "skin": "flexcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "f1c8a9566e9b4d3c2f8971226f5848a9c06c225363b73e341dc0f325d87cedae",
+    "topics": 32
+  },
+  "reviewedTopicCount": 32,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xfl0001",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Rating",
+      "topic": "Where you rate",
+      "baselineBlocks": {
+        "placard-first": 4,
+        "map-first": 4,
+        "hot-list-first": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0002",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Rating",
+      "topic": "Leaning and appetite",
+      "baselineBlocks": {
+        "leaning-is-the-rating": 4,
+        "both-every-time": 4,
+        "appetite-is-the-rating": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0003",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Rating",
+      "topic": "The cross slider",
+      "baselineBlocks": {
+        "two-lines-one-puck-each": 4,
+        "one-number-is-enough": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0004",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Rating",
+      "topic": "Intensity",
+      "baselineBlocks": {
+        "every-time": 4,
+        "when-it-matters": 4,
+        "never": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0030",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Rating",
+      "topic": "Branch ratings and limits",
+      "baselineBlocks": {
+        "branch-first": 4,
+        "leaf-by-leaf": 4,
+        "branch-limits-gate": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0005",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Comparing",
+      "topic": "The pair views",
+      "baselineBlocks": {
+        "cross-play": 4,
+        "straight-talk": 4,
+        "circle-minus-indaba": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0006",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Comparing",
+      "topic": "Groups of three or more",
+      "baselineBlocks": {
+        "whole-room": 4,
+        "pairs-only": 4,
+        "dont-compare": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0007",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Comparing",
+      "topic": "Shared appetite",
+      "baselineBlocks": {
+        "lower-wins": 4,
+        "higher-wins": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0008",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Comparing",
+      "topic": "What Minus is for",
+      "baselineBlocks": {
+        "finding-the-fight": 4,
+        "finding-the-talking-points": 4,
+        "dont-open-minus": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0009",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Planning the night",
+      "topic": "The hot list",
+      "baselineBlocks": {
+        "every-time": 4,
+        "special-nights": 4,
+        "dont-use": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0010",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Planning the night",
+      "topic": "Scene Setter",
+      "baselineBlocks": {
+        "whole-night": 4,
+        "loose-order": 4,
+        "just-go": 5
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0011",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Planning the night",
+      "topic": "Heat",
+      "baselineBlocks": {
+        "follows-the-night": 4,
+        "set-once": 4,
+        "dont-touch": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0012",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Planning the night",
+      "topic": "Scribe",
+      "baselineBlocks": {
+        "after": 4,
+        "before": 4,
+        "dont-write": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0031",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Planning the night",
+      "topic": "Scene Sentinel",
+      "baselineBlocks": {
+        "live-timer-and-guide": 4,
+        "signals-only": 4,
+        "off-screen": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0013",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Keeping it",
+      "topic": "Profiles",
+      "baselineBlocks": {
+        "one-current": 4,
+        "many-rooms": 4,
+        "dont-keep": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0014",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Keeping it",
+      "topic": "Palimpsest",
+      "baselineBlocks": {
+        "layers-over-time": 4,
+        "current-only": 4,
+        "dont-look-back": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0015",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Keeping it",
+      "topic": "Roster packs",
+      "baselineBlocks": {
+        "whole-room": 4,
+        "one-by-one": 4,
+        "dont-load": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0016",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Keeping it",
+      "topic": "Sync cards",
+      "baselineBlocks": {
+        "qr-at-door": 4,
+        "file-later": 4,
+        "dont-sync": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0017",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Guarding it",
+      "topic": "The veil",
+      "baselineBlocks": {
+        "by-topic": 4,
+        "by-person": 4,
+        "all-open": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0018",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Guarding it",
+      "topic": "Privacy",
+      "baselineBlocks": {
+        "private-by-default": 4,
+        "shared-with-room": 4,
+        "public-by-choice": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0019",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Guarding it",
+      "topic": "Analytics",
+      "baselineBlocks": {
+        "count-every-visit": 4,
+        "count-nothing": 4,
+        "no-opinion": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0020",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Learning it",
+      "topic": "The gate",
+      "baselineBlocks": {
+        "gate-first": 3,
+        "straight-to-map": 4,
+        "skip-gate": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0021",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Learning it",
+      "topic": "The quickstart",
+      "baselineBlocks": {
+        "three-steps": 4,
+        "guide-first": 4,
+        "figure-it-out": 5
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0022",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Learning it",
+      "topic": "The guide",
+      "baselineBlocks": {
+        "cover-to-cover": 4,
+        "look-it-up": 4,
+        "never-open": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0032",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Learning it",
+      "topic": "Sample archetypes",
+      "baselineBlocks": {
+        "compare-right-away": 4,
+        "browse-to-learn": 4,
+        "only-real-people": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0023",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Shaping it",
+      "topic": "Roster hosting",
+      "baselineBlocks": {
+        "hosted-here": 4,
+        "own-server": 4,
+        "dont-care": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0024",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Shaping it",
+      "topic": "The guide's version",
+      "baselineBlocks": {
+        "five-oh": 5,
+        "five-one": 4,
+        "versions-dont-matter": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0025",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Shaping it",
+      "topic": "The DJ view",
+      "baselineBlocks": {
+        "build-room-view": 4,
+        "straight-is-enough": 4,
+        "not-for-me": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0026",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Shaping it",
+      "topic": "Eastern stacks",
+      "baselineBlocks": {
+        "add-eastern": 4,
+        "keep-abrahamic": 4,
+        "not-my-question": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0027",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Shaping it",
+      "topic": "The civilizational octad",
+      "baselineBlocks": {
+        "home-it": 4,
+        "leave-it-out": 4,
+        "havent-followed": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0028",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Shaping it",
+      "topic": "Who sees what",
+      "baselineBlocks": {
+        "more-control": 4,
+        "as-it-is": 5,
+        "more-open": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xfl0029",
+      "decision": "add",
+      "note": "Compared baseline and prior additions. Retained 4 distinct source-context hypotheses.",
+      "category": "Shaping it",
+      "topic": "The next skin",
+      "baselineBlocks": {
+        "another-stance": 4,
+        "another-play": 4,
+        "enough-skins": 4
+      },
+      "candidates": 4
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xfl0001:map-first#CWDF1",
+      "topicId": "xfl0001",
+      "blockKey": "map-first",
+      "text": "I can find a branch again by its position after a break. I would rate in place if the same landmarks remain when I come back.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+      ],
+      "note": "W3C explains predictable sequential navigation. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0001:placard-first#CWDF2",
+      "topicId": "xfl0001",
+      "blockKey": "placard-first",
+      "text": "I want a separate place to check the new value before committing because my touch input sometimes changes a nearby control.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o4-minimize-mistakes/"
+      ],
+      "note": "W3C discusses correcting accidental input and reducing cognitive burden. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0001:hot-list-first#CWDF3",
+      "topicId": "xfl0001",
+      "blockKey": "hot-list-first",
+      "text": "I want a list route that does not require interpreting branch colors or moving around a canvas.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ],
+      "note": "GOV.UK describes distinguishing requested, optional and uncertain answers. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0001:map-first#CWDF4",
+      "topicId": "xfl0001",
+      "blockKey": "map-first",
+      "text": "I want to see the rating change without a change of screen so I can immediately reverse a misplaced adjustment.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o4-minimize-mistakes/"
+      ],
+      "note": "W3C discusses correcting accidental input and reducing cognitive burden. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0002:leaning-is-the-rating#CWDF1",
+      "topicId": "xfl0002",
+      "blockKey": "leaning-is-the-rating",
+      "text": "If I have an opinion but do not yet know what I would try, I want to record only the answer I can actually give.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ],
+      "note": "GOV.UK describes distinguishing requested, optional and uncertain answers. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0002:both-every-time#CWDF2",
+      "topicId": "xfl0002",
+      "blockKey": "both-every-time",
+      "text": "I can distinguish my agreement with a principle from my willingness to spend time acting on it. Combining those answers would bury the gap.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0002:both-every-time#CWDF3",
+      "topicId": "xfl0002",
+      "blockKey": "both-every-time",
+      "text": "Seeing both answers together lets me catch accidentally filling an appetite field with the strength of my conviction.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0002:appetite-is-the-rating#CWDF4",
+      "topicId": "xfl0002",
+      "blockKey": "appetite-is-the-rating",
+      "text": "For a person choosing a conversation tonight, the side I usually argue may be less useful than my readiness to engage either side now.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0003:two-lines-one-puck-each#CWDF1",
+      "topicId": "xfl0003",
+      "blockKey": "two-lines-one-puck-each",
+      "text": "When I am testing my own view, I may invite a challenge to a position I nevertheless want to defend. Keep the invitation from being mistaken for agreement.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0003:two-lines-one-puck-each#CWDF2",
+      "topicId": "xfl0003",
+      "blockKey": "two-lines-one-puck-each",
+      "text": "I want to leave a role I have never tried unanswered while giving a definite answer about the role I know.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ],
+      "note": "GOV.UK describes distinguishing requested, optional and uncertain answers. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0003:one-number-is-enough#CWDF3",
+      "topicId": "xfl0003",
+      "blockKey": "one-number-is-enough",
+      "text": "When the two labels distinguish roles I cannot grasp in unfamiliar topics, I would rather answer a single clear question than make up an asymmetry.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o1-understandable/"
+      ],
+      "note": "W3C describes understandable controls and effects. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0003:one-number-is-enough#CWDF4",
+      "topicId": "xfl0003",
+      "blockKey": "one-number-is-enough",
+      "text": "On topics modeled as a mutual practice with no meaningful transfer, the same pair of slider labels can make a distinction I do not recognize.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0004:every-time#CWDF1",
+      "topicId": "xfl0004",
+      "blockKey": "every-time",
+      "text": "If I have to look at intensity in every topic, I can explicitly mark a centered rating that I would still be upset to have misrepresented.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0004:every-time#CWDF2",
+      "topicId": "xfl0004",
+      "blockKey": "every-time",
+      "text": "Consistent prompting gives me a chance to notice intensity on unfamiliar topics where I would not think to volunteer it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0004:when-it-matters#CWDF3",
+      "topicId": "xfl0004",
+      "blockKey": "when-it-matters",
+      "text": "I want to record a strong rating immediately without pretending to know exactly how strongly I feel about neighboring items.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ],
+      "note": "GOV.UK describes distinguishing requested, optional and uncertain answers. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0004:never#CWDF4",
+      "topicId": "xfl0004",
+      "blockKey": "never",
+      "text": "I do not know whether the numbers people assign to emotional strength travel across people who use a scale differently.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0030:branch-first#CWDF1",
+      "topicId": "xfl0030",
+      "blockKey": "branch-first",
+      "text": "A reversible branch draft would let me try a rough profile and immediately see whether I misread the category.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o4-minimize-mistakes/"
+      ],
+      "note": "W3C discusses correcting accidental input and reducing cognitive burden. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0030:branch-first#CWDF2",
+      "topicId": "xfl0030",
+      "blockKey": "branch-first",
+      "text": "If the hub makes inherited ratings visibly distinct, someone can review my provisional profile without assuming I answered all its topics.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0030:leaf-by-leaf#CWDF3",
+      "topicId": "xfl0030",
+      "blockKey": "leaf-by-leaf",
+      "text": "An unrated leaf is useful to me because it shows a question I have not answered yet. A default would erase that cue.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ],
+      "note": "GOV.UK describes distinguishing requested, optional and uncertain answers. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0030:branch-limits-gate#CWDF4",
+      "topicId": "xfl0030",
+      "blockKey": "branch-limits-gate",
+      "text": "I can close a category without making an itemized record of the subjects I specifically want to exclude.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0005:cross-play#CWDF1",
+      "topicId": "xfl0005",
+      "blockKey": "cross-play",
+      "text": "For a time-limited session we can choose one already promising option first and use any time left for a wider comparison.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/"
+      ],
+      "note": "GOV.UK documents patterns for navigating and completing tasks. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0005:straight-talk#CWDF2",
+      "topicId": "xfl0005",
+      "blockKey": "straight-talk",
+      "text": "I want an opening activity where a newcomer can contribute before the room asks them to explain a disagreement.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0005:circle-minus-indaba#CWDF3",
+      "topicId": "xfl0005",
+      "blockKey": "circle-minus-indaba",
+      "text": "If a known incompatibility would make the initial plan impractical, I would rather find it before anyone takes on a role or commits resources.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0005:straight-talk#CWDF4",
+      "topicId": "xfl0005",
+      "blockKey": "straight-talk",
+      "text": "I want to learn the other person's vocabulary for a shared subject before reading numbers as if our scales mean the same thing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0006:whole-room#CWDF1",
+      "topicId": "xfl0006",
+      "blockKey": "whole-room",
+      "text": "I want the person who was invited late to count in the opening sort just as much as the people who drafted the evening.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0006:whole-room#CWDF2",
+      "topicId": "xfl0006",
+      "blockKey": "whole-room",
+      "text": "A room view can keep the most frequently mentioned pair from setting the agenda just because their exchange was most visible.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0006:pairs-only#CWDF3",
+      "topicId": "xfl0006",
+      "blockKey": "pairs-only",
+      "text": "If two people have shared more context with each other than with the group, I expect their comparison to respect that relation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0006:dont-compare#CWDF4",
+      "topicId": "xfl0006",
+      "blockKey": "dont-compare",
+      "text": "I may want to join a group's discussion without allowing a set of individual ratings to become a durable description of that group.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0007:lower-wins#CWDF1",
+      "topicId": "xfl0007",
+      "blockKey": "lower-wins",
+      "text": "I want a missing appetite to stay unknown and therefore unusable as evidence that a shared activity is ready.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ],
+      "note": "GOV.UK describes distinguishing requested, optional and uncertain answers. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0007:lower-wins#CWDF2",
+      "topicId": "xfl0007",
+      "blockKey": "lower-wins",
+      "text": "When several options look similarly attractive, I want the shared view to give priority to the options that require the fewest unresolved confirmations.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0007:higher-wins#CWDF3",
+      "topicId": "xfl0007",
+      "blockKey": "higher-wins",
+      "text": "An unusually strong interest can tell a facilitator whose perspective would be useful to invite, even if nobody has agreed to an activity.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0007:higher-wins#CWDF4",
+      "topicId": "xfl0007",
+      "blockKey": "higher-wins",
+      "text": "When I review why an option came up after the event, I want to know it was one person's enthusiasm rather than a shared average.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0008:finding-the-fight#CWDF1",
+      "topicId": "xfl0008",
+      "blockKey": "finding-the-fight",
+      "text": "If the display shows the subject where we are furthest apart, I can bring a source or invite a facilitator before the conversation starts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0008:finding-the-talking-points#CWDF2",
+      "topicId": "xfl0008",
+      "blockKey": "finding-the-talking-points",
+      "text": "I want to ask each person what evidence would move their position, using the difference as the starting question.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0008:finding-the-talking-points#CWDF3",
+      "topicId": "xfl0008",
+      "blockKey": "finding-the-talking-points",
+      "text": "Two opposing marks might reflect two readings of the same question. I want to use the list to check that before debating the answer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0008:dont-open-minus#CWDF4",
+      "topicId": "xfl0008",
+      "blockKey": "dont-open-minus",
+      "text": "Seeing a ranked conflict list first might anchor my account of a person even if the ratings are merely exploratory.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0009:every-time#CWDF1",
+      "topicId": "xfl0009",
+      "blockKey": "every-time",
+      "text": "A regular route lets me pick up near the same point after interruptions without relearning where I was.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o1-understandable/"
+      ],
+      "note": "W3C describes understandable controls and effects. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0009:every-time#CWDF2",
+      "topicId": "xfl0009",
+      "blockKey": "every-time",
+      "text": "If the list exposes unrated items by category, I can check omissions before an encounter instead of guessing from empty map regions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0009:special-nights#CWDF3",
+      "topicId": "xfl0009",
+      "blockKey": "special-nights",
+      "text": "I only want the popularity order for standardized comparisons. A personal self-inquiry is easily anchored by the topics it puts first.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0009:dont-use#CWDF4",
+      "topicId": "xfl0009",
+      "blockKey": "dont-use",
+      "text": "I do not want other participants' activity to determine which sensitive subjects the interface puts in front of me unsolicited.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0010:whole-night#CWDF1",
+      "topicId": "xfl0010",
+      "blockKey": "whole-night",
+      "text": "If a different person takes over midway, I want a readable plan that lets them know which roles and accommodations were agreed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0010:whole-night#CWDF2",
+      "topicId": "xfl0010",
+      "blockKey": "whole-night",
+      "text": "I like circulating a full draft before we meet so people who need more time can mark ambiguities without competing for airtime.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0010:loose-order#CWDF3",
+      "topicId": "xfl0010",
+      "blockKey": "loose-order",
+      "text": "I want the plan to identify when we regroup if a new person joins, with the actual activity decided after that check.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0010:just-go#CWDF4",
+      "topicId": "xfl0010",
+      "blockKey": "just-go",
+      "text": "For a low-stakes conversation where starting is reversible, I would rather pose one question than prepare answers we may never need.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ],
+      "note": "GOV.UK describes distinguishing requested, optional and uncertain answers. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0011:follows-the-night#CWDF1",
+      "topicId": "xfl0011",
+      "blockKey": "follows-the-night",
+      "text": "I want to see that an adjustment registered, so I do not need to repeat it or wonder whether the indicator changed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p10-status-feedback/"
+      ],
+      "note": "W3C discusses feedback about the effects and status of an action. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0011:follows-the-night#CWDF2",
+      "topicId": "xfl0011",
+      "blockKey": "follows-the-night",
+      "text": "I may notice the group's energy has changed well before its next scheduled check. I want a signal that can precede the request to regroup.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0011:set-once#CWDF3",
+      "topicId": "xfl0011",
+      "blockKey": "set-once",
+      "text": "An opening setting gives a facilitator a planning input without retaining a sequence of changes that someone might overinterpret later.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0011:dont-touch#CWDF4",
+      "topicId": "xfl0011",
+      "blockKey": "dont-touch",
+      "text": "A single scale is too coarse when what changed was noise, distraction or fatigue. I would rather name the constraint directly.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o1-understandable/"
+      ],
+      "note": "W3C describes understandable controls and effects. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0012:after#CWDF1",
+      "topicId": "xfl0012",
+      "blockKey": "after",
+      "text": "I want the people whose remarks gave rise to the account to have a practical opportunity to review how their meaning was carried forward.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://oralhistory.org/wp-content/uploads/2022/08/OHA-Principles-and-Best-Practice-Print-Version-Updated-2022.pdf#page=8"
+      ],
+      "note": "The Oral History Association discusses informed consent, expectation setting and narrator review. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0012:after#CWDF2",
+      "topicId": "xfl0012",
+      "blockKey": "after",
+      "text": "I want a draft that distinguishes the outcome we expected from what actually happened, so a future facilitator can see what to revise.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0012:before#CWDF3",
+      "topicId": "xfl0012",
+      "blockKey": "before",
+      "text": "I want an opening packet earlier if the group benefits from reading in advance and bringing its own questions instead of reacting on the spot.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0012:dont-write#CWDF4",
+      "topicId": "xfl0012",
+      "blockKey": "dont-write",
+      "text": "If a polished text could invent motives that nobody expressed, I would prefer to keep the original ratings and participant notes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf#page=10"
+      ],
+      "note": "NIST describes confabulation risks in generative systems. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0031:live-timer-and-guide#CWDF1",
+      "topicId": "xfl0031",
+      "blockKey": "live-timer-and-guide",
+      "text": "I would use time cues if the group can extend a section whose pace would otherwise exclude someone who needs more time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable"
+      ],
+      "note": "W3C discusses preserving time control for users. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0031:live-timer-and-guide#CWDF2",
+      "topicId": "xfl0031",
+      "blockKey": "live-timer-and-guide",
+      "text": "I want the guide to surface a pause at a planned handoff because that is when the new facilitator needs to verify what has changed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0031:signals-only#CWDF3",
+      "topicId": "xfl0031",
+      "blockKey": "signals-only",
+      "text": "A lightweight acknowledgement lets me know a request reached the other side without making me inspect the entire timeline.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p10-status-feedback/"
+      ],
+      "note": "W3C discusses feedback about the effects and status of an action. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0031:off-screen#CWDF4",
+      "topicId": "xfl0031",
+      "blockKey": "off-screen",
+      "text": "I prefer a direct check when the room includes people whose signals should not persist outside the interaction.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0013:one-current#CWDF1",
+      "topicId": "xfl0013",
+      "blockKey": "one-current",
+      "text": "A single profile gives me one place to review changes that were imported or handed back after a session.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0013:many-rooms#CWDF2",
+      "topicId": "xfl0013",
+      "blockKey": "many-rooms",
+      "text": "A profile tied to one circle helps me preserve the audience assumptions under which I chose my words.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0013:many-rooms#CWDF3",
+      "topicId": "xfl0013",
+      "blockKey": "many-rooms",
+      "text": "I would like to share a profile scoped to a particular event so comparison can work without sending irrelevant details.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0013:dont-keep#CWDF4",
+      "topicId": "xfl0013",
+      "blockKey": "dont-keep",
+      "text": "A scratch profile makes it easier to use a borrowed or shared device without leaving an identity-linked map on it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0014:layers-over-time#CWDF1",
+      "topicId": "xfl0014",
+      "blockKey": "layers-over-time",
+      "text": "I would preserve dated layers when an old agreement needs to be interpreted with the meaning its participants gave it at the time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://oralhistory.org/wp-content/uploads/2022/08/OHA-Principles-and-Best-Practice-Print-Version-Updated-2022.pdf#page=8"
+      ],
+      "note": "The Oral History Association discusses informed consent, expectation setting and narrator review. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0014:layers-over-time#CWDF2",
+      "topicId": "xfl0014",
+      "blockKey": "layers-over-time",
+      "text": "I want a previous layer available privately after an accidental bulk change so I can recover a valid state.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o4-minimize-mistakes/"
+      ],
+      "note": "W3C discusses correcting accidental input and reducing cognitive burden. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0014:current-only#CWDF3",
+      "topicId": "xfl0014",
+      "blockKey": "current-only",
+      "text": "I prefer short retention even locally if older layers would otherwise travel with every backup and increase the cost of a loss.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0014:dont-look-back#CWDF4",
+      "topicId": "xfl0014",
+      "blockKey": "dont-look-back",
+      "text": "Once the question wording changes, displaying successive answers as a trend can encourage a comparison that no longer measures the same thing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0015:whole-room#CWDF1",
+      "topicId": "xfl0015",
+      "blockKey": "whole-room",
+      "text": "I want the host and a second organizer to review the same roster manifest before opening the room.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0015:whole-room#CWDF2",
+      "topicId": "xfl0015",
+      "blockKey": "whole-room",
+      "text": "If an event needs a backup facilitator, an approved pack can let the new host resume without unnecessarily asking every participant to reenter data.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o4-minimize-mistakes/"
+      ],
+      "note": "W3C discusses correcting accidental input and reducing cognitive burden. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0015:one-by-one#CWDF3",
+      "topicId": "xfl0015",
+      "blockKey": "one-by-one",
+      "text": "I may recognize that one participant joined under a different identity in this room. Individual selection makes it easier to respect the name they chose here.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0015:dont-load#CWDF4",
+      "topicId": "xfl0015",
+      "blockKey": "dont-load",
+      "text": "When all I need to know is whether enough people arrived, I would rather use attendance information than collect their profile files.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0016:qr-at-door#CWDF1",
+      "topicId": "xfl0016",
+      "blockKey": "qr-at-door",
+      "text": "I prefer a code presented by the person I am speaking to if I have a chance to confirm the destination before completing the exchange.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information"
+      ],
+      "note": "FTC documents the need to verify unexpected QR destinations. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0016:qr-at-door#CWDF2",
+      "topicId": "xfl0016",
+      "blockKey": "qr-at-door",
+      "text": "I want the recipient to be able to confirm that the intended profile arrived while both people are still available to fix a mistake.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0016:file-later#CWDF3",
+      "topicId": "xfl0016",
+      "blockKey": "file-later",
+      "text": "I prefer a file when I need to review settings on a larger accessible device at my own pace.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable"
+      ],
+      "note": "W3C discusses preserving time control for users. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0016:dont-sync#CWDF4",
+      "topicId": "xfl0016",
+      "blockKey": "dont-sync",
+      "text": "A limited conversation is enough when the recipient only needs a yes, a no or a topic suggestion, with no reason to copy the underlying map.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0017:by-topic#CWDF1",
+      "topicId": "xfl0017",
+      "blockKey": "by-topic",
+      "text": "I want a subject-level exclusion that carries into later sharing formats, so a new export screen does not reopen the same disclosure decision.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0017:by-person#CWDF2",
+      "topicId": "xfl0017",
+      "blockKey": "by-person",
+      "text": "A member can be the right recipient for one subject in their role as facilitator and still be the wrong recipient in another capacity.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0017:by-person#CWDF3",
+      "topicId": "xfl0017",
+      "blockKey": "by-person",
+      "text": "If I previously agreed to share with someone but the purpose has changed, I want to revisit that specific relationship before sending more.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://oralhistory.org/wp-content/uploads/2022/08/OHA-Principles-and-Best-Practice-Print-Version-Updated-2022.pdf#page=8"
+      ],
+      "note": "The Oral History Association discusses informed consent, expectation setting and narrator review. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0017:all-open#CWDF4",
+      "topicId": "xfl0017",
+      "blockKey": "all-open",
+      "text": "I can share my map openly when what recipients will see is easy to preview and I can tell that the choice has taken effect.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p10-status-feedback/"
+      ],
+      "note": "W3C discusses feedback about the effects and status of an action. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0018:private-by-default#CWDF1",
+      "topicId": "xfl0018",
+      "blockKey": "private-by-default",
+      "text": "Someone may have created a draft without intending it to count as their public position. I want private composition available before publication.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0018:shared-with-room#CWDF2",
+      "topicId": "xfl0018",
+      "blockKey": "shared-with-room",
+      "text": "When people are working on a common task, they may need enough mutual visibility to understand where a suggestion came from.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0018:shared-with-room#CWDF3",
+      "topicId": "xfl0018",
+      "blockKey": "shared-with-room",
+      "text": "A room may be willing to exchange views only if the working discussion stays with its participants and publicity is a separate decision.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0018:public-by-choice#CWDF4",
+      "topicId": "xfl0018",
+      "blockKey": "public-by-choice",
+      "text": "I would publish a profile as an attributable self-description once I can check the language and reason for making it public.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://oralhistory.org/wp-content/uploads/2022/08/OHA-Principles-and-Best-Practice-Print-Version-Updated-2022.pdf#page=8"
+      ],
+      "note": "The Oral History Association discusses informed consent, expectation setting and narrator review. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0019:count-every-visit#CWDF1",
+      "topicId": "xfl0019",
+      "blockKey": "count-every-visit",
+      "text": "A rough count could help me decide which entry path needs usability testing, even when I cannot yet run a large study.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/"
+      ],
+      "note": "GOV.UK documents patterns for navigating and completing tasks. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0019:count-every-visit#CWDF2",
+      "topicId": "xfl0019",
+      "blockKey": "count-every-visit",
+      "text": "I can support visit counts if collection is narrowly specified and it cannot gradually become data about what individuals rated.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0019:count-nothing#CWDF3",
+      "topicId": "xfl0019",
+      "blockKey": "count-nothing",
+      "text": "Visitors who use the gate solely to reach a personal tool may reasonably expect that their arrival will not also feed a separate reporting process.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0019:no-opinion#CWDF4",
+      "topicId": "xfl0019",
+      "blockKey": "no-opinion",
+      "text": "I do not need to pick a telemetry position until the collector can explain which decision a count would change.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0020:gate-first#CWDF1",
+      "topicId": "xfl0020",
+      "blockKey": "gate-first",
+      "text": "I want to learn what will leave my device before following a shared link that opens a personalized map.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0020:gate-first#CWDF2",
+      "topicId": "xfl0020",
+      "blockKey": "gate-first",
+      "text": "An orientation page can tell me whether this is the right skin for the task before I invest in a profile.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/"
+      ],
+      "note": "GOV.UK documents patterns for navigating and completing tasks. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0020:straight-to-map#CWDF3",
+      "topicId": "xfl0020",
+      "blockKey": "straight-to-map",
+      "text": "A direct route should return me to the interrupted rating instead of making me rediscover my last topic after a reload.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o4-minimize-mistakes/"
+      ],
+      "note": "W3C discusses correcting accidental input and reducing cognitive burden. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0020:skip-gate#CWDF4",
+      "topicId": "xfl0020",
+      "blockKey": "skip-gate",
+      "text": "If I use a screen reader, I want to skip repeated front matter and reach the first useful control through an ordinary navigation shortcut.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+      ],
+      "note": "W3C explains predictable sequential navigation. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0021:three-steps#CWDF1",
+      "topicId": "xfl0021",
+      "blockKey": "three-steps",
+      "text": "I would learn from a short sequence that ends with a chance to verify which ratings actually took effect.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0021:three-steps#CWDF2",
+      "topicId": "xfl0021",
+      "blockKey": "three-steps",
+      "text": "An optional first example can build confidence without turning an unknown answer into required onboarding work.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ],
+      "note": "GOV.UK describes distinguishing requested, optional and uncertain answers. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0021:guide-first#CWDF3",
+      "topicId": "xfl0021",
+      "blockKey": "guide-first",
+      "text": "Before trying an export, I want to know who will receive the information and whether a rating can stay local.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0021:figure-it-out#CWDF4",
+      "topicId": "xfl0021",
+      "blockKey": "figure-it-out",
+      "text": "I am happy to explore on my own if I can reset or reverse a change that was only an experiment.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o4-minimize-mistakes/"
+      ],
+      "note": "W3C discusses correcting accidental input and reducing cognitive burden. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0022:cover-to-cover#CWDF1",
+      "topicId": "xfl0022",
+      "blockKey": "cover-to-cover",
+      "text": "I want to see the whole chain from recording a topic to sharing a room result, since separate help pages can obscure how the defaults interact.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0022:look-it-up#CWDF2",
+      "topicId": "xfl0022",
+      "blockKey": "look-it-up",
+      "text": "If an unfamiliar symbol occurs in the middle of rating, I want help close enough that I can read it without losing the selected topic.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o1-understandable/"
+      ],
+      "note": "W3C describes understandable controls and effects. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0022:look-it-up#CWDF3",
+      "topicId": "xfl0022",
+      "blockKey": "look-it-up",
+      "text": "A host needs a reference they can hand to a helper about a single responsibility, without asking that helper to learn all of the app.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ahrq.gov/sites/default/files/wysiwyg/teamstepps-program/video/module-2-team-leadership-facilitator-guide.pdf#page=24"
+      ],
+      "note": "AHRQ describes briefs, huddles and debriefs in coordinated teams. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0022:never-open#CWDF4",
+      "topicId": "xfl0022",
+      "blockKey": "never-open",
+      "text": "For a common action, visible status and ordinary labels should tell me what happened without requiring me to interpret a guide example.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p10-status-feedback/"
+      ],
+      "note": "W3C discusses feedback about the effects and status of an action. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0032:compare-right-away#CWDF1",
+      "topicId": "xfl0032",
+      "blockKey": "compare-right-away",
+      "text": "I want sample comparisons to let me experiment with unfamiliar controls without overwriting a real person's file.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o4-minimize-mistakes/"
+      ],
+      "note": "W3C discusses correcting accidental input and reducing cognitive burden. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0032:compare-right-away#CWDF2",
+      "topicId": "xfl0032",
+      "blockKey": "compare-right-away",
+      "text": "Matching against two deliberately different sample profiles could help me see what changes when a single input changes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0032:browse-to-learn#CWDF3",
+      "topicId": "xfl0032",
+      "blockKey": "browse-to-learn",
+      "text": "I want to inspect the structure of a completed profile with my usual navigation tools before committing to any choice.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+      ],
+      "note": "W3C explains predictable sequential navigation. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0032:only-real-people#CWDF4",
+      "topicId": "xfl0032",
+      "blockKey": "only-real-people",
+      "text": "The sample might anchor what I think a typical rating looks like, so I would rather make my own initial choices before comparing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/writing-survey-questions/"
+      ],
+      "note": "Pew documents question wording, answer distinctions and question-order effects in survey research. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0023:hosted-here#CWDF1",
+      "topicId": "xfl0023",
+      "blockKey": "hosted-here",
+      "text": "Small volunteer hosts might otherwise have to recruit a technical maintainer before their room can make its first roster available.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/"
+      ],
+      "note": "GOV.UK documents patterns for navigating and completing tasks. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0023:hosted-here#CWDF2",
+      "topicId": "xfl0023",
+      "blockKey": "hosted-here",
+      "text": "A common service could provide one familiar point of contact when a shared roster cannot be loaded.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p10-status-feedback/"
+      ],
+      "note": "W3C discusses feedback about the effects and status of an action. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0023:own-server#CWDF3",
+      "topicId": "xfl0023",
+      "blockKey": "own-server",
+      "text": "A community may want its own retention and moderator arrangements to follow the norms under which its members gave it their details.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0023:dont-care#CWDF4",
+      "topicId": "xfl0023",
+      "blockKey": "dont-care",
+      "text": "I care whether I can move the roster to another host without asking people to begin again. The location itself is secondary.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://datatracker.ietf.org/doc/html/rfc8890"
+      ],
+      "note": "IETF discusses user interests in internet design and tradeoffs involving reachability, privacy and flexibility. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0024:five-oh#CWDF1",
+      "topicId": "xfl0024",
+      "blockKey": "five-oh",
+      "text": "I would keep the existing guide version available while people still have the corresponding version of the app in service.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://docs.github.com/en/enterprise-cloud%40latest/contributing/writing-for-github-docs/versioning-documentation"
+      ],
+      "note": "GitHub documents using version-specific guidance when versions coexist. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0024:five-oh#CWDF2",
+      "topicId": "xfl0024",
+      "blockKey": "five-oh",
+      "text": "A familiar page structure lets me use the printed instructions I already rely on when taking a group through the interface.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o1-understandable/"
+      ],
+      "note": "W3C describes understandable controls and effects. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0024:five-one#CWDF3",
+      "topicId": "xfl0024",
+      "blockKey": "five-one",
+      "text": "If some screens behave differently across releases, a separate version lets me tell volunteers exactly which instructions match their installation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://docs.github.com/en/enterprise-cloud%40latest/contributing/writing-for-github-docs/versioning-documentation"
+      ],
+      "note": "GitHub documents using version-specific guidance when versions coexist. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0024:versions-dont-matter#CWDF4",
+      "topicId": "xfl0024",
+      "blockKey": "versions-dont-matter",
+      "text": "When a guide is embedded beside the live control, I look for an accurate description there and rarely need the release number.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p10-status-feedback/"
+      ],
+      "note": "W3C discusses feedback about the effects and status of an action. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0025:build-room-view#CWDF1",
+      "topicId": "xfl0025",
+      "blockKey": "build-room-view",
+      "text": "A group view can let people contribute a preference without having to manage playback themselves.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.spotify.com/us/article/jam/"
+      ],
+      "note": "Spotify documents group song suggestions and separately allocated playback control. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0025:build-room-view#CWDF2",
+      "topicId": "xfl0025",
+      "blockKey": "build-room-view",
+      "text": "I want to know whether only the first few people who spoke contributed to the aggregate before I use it to pick a set.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0025:straight-is-enough#CWDF3",
+      "topicId": "xfl0025",
+      "blockKey": "straight-is-enough",
+      "text": "I would use a common comparison for discovery and let the DJ manage the actual queue with an existing tool.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.spotify.com/us/article/jam/"
+      ],
+      "note": "Spotify documents group song suggestions and separately allocated playback control. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0025:not-for-me#CWDF4",
+      "topicId": "xfl0025",
+      "blockKey": "not-for-me",
+      "text": "My playlist preferences are shared with friends for listening, and I do not expect that information to follow me to every room I attend.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0026:add-eastern#CWDF1",
+      "topicId": "xfl0026",
+      "blockKey": "add-eastern",
+      "text": "I want the map to let neighbors distinguish several lived versions of a tradition they currently hear described under one umbrella.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rpl.hds.harvard.edu/religion-context"
+      ],
+      "note": "Harvard Religious and Public Life stresses contextual, internally diverse accounts of religions. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0026:add-eastern#CWDF2",
+      "topicId": "xfl0026",
+      "blockKey": "add-eastern",
+      "text": "More than one tradition could use the same shared ethical case without forcing everyone to begin with the same scripture.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/en/articles/measuring-intercultural-dialogue-conceptual-and-technical-framework"
+      ],
+      "note": "UNESCO describes encounters between multiple cultures and identities and expectations for dialogue. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0026:keep-abrahamic#CWDF3",
+      "topicId": "xfl0026",
+      "blockKey": "keep-abrahamic",
+      "text": "I would rather keep this scope and leave a separate team the power to choose how participants describe their traditions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/interculturaldialogue/en/good-practices/cultural-diversity-lens-practical-tool-integrate-culture-development-pedagogical-guide?hub=130"
+      ],
+      "note": "The UNESCO cultural-diversity lens includes diversity of perspectives, heritage and participation. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0026:not-my-question#CWDF4",
+      "topicId": "xfl0026",
+      "blockKey": "not-my-question",
+      "text": "I can be willing to try a preview without claiming enough familiarity to vote on its underlying classifications.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/question-pages/"
+      ],
+      "note": "GOV.UK describes distinguishing requested, optional and uncertain answers. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0027:home-it#CWDF1",
+      "topicId": "xfl0027",
+      "blockKey": "home-it",
+      "text": "I would consider inclusion if the map helps a historian ask how categories were used and by whom, with those labels open to dispute.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/interculturaldialogue/en/good-practices/cultural-diversity-lens-practical-tool-integrate-culture-development-pedagogical-guide?hub=130"
+      ],
+      "note": "The UNESCO cultural-diversity lens includes diversity of perspectives, heritage and participation. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0027:home-it#CWDF2",
+      "topicId": "xfl0027",
+      "blockKey": "home-it",
+      "text": "A civic conversation may benefit from identifying where participants can discuss common institutions without assuming a single inherited identity.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/en/articles/measuring-intercultural-dialogue-conceptual-and-technical-framework"
+      ],
+      "note": "UNESCO describes encounters between multiple cultures and identities and expectations for dialogue. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0027:leave-it-out#CWDF3",
+      "topicId": "xfl0027",
+      "blockKey": "leave-it-out",
+      "text": "Members of one family or diaspora may be shaped by several traditions. A single civilizational score can erase why their responses differ.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://rpl.hds.harvard.edu/religion-context"
+      ],
+      "note": "Harvard Religious and Public Life stresses contextual, internally diverse accounts of religions. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0027:havent-followed#CWDF4",
+      "topicId": "xfl0027",
+      "blockKey": "havent-followed",
+      "text": "I want a chance to review who developed the frame and hear accounts from people it classifies before taking a position.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0028:more-control#CWDF1",
+      "topicId": "xfl0028",
+      "blockKey": "more-control",
+      "text": "I want to give a facilitator enough detail to shape a session with a different view available to those attending it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/"
+      ],
+      "note": "Nissenbaum grounds appropriate information flows in social context. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0028:more-control#CWDF2",
+      "topicId": "xfl0028",
+      "blockKey": "more-control",
+      "text": "If a report has a later use, I want to distinguish something displayable for this session from something allowed to travel with its export.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/TR/privacy-principles/"
+      ],
+      "note": "W3C frames data minimization, purpose limitation and usable transparency. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0028:as-it-is#CWDF3",
+      "topicId": "xfl0028",
+      "blockKey": "as-it-is",
+      "text": "Before adding new settings, I want users to see the effect of the ones they already made on an actual preview.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://design-system.service.gov.uk/patterns/check-answers/"
+      ],
+      "note": "GOV.UK describes user review before submission. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0028:more-open#CWDF4",
+      "topicId": "xfl0028",
+      "blockKey": "more-open",
+      "text": "A broadly visible circle profile can invite an exchange with groups outside our usual network if members understand what it contains.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/en/articles/measuring-intercultural-dialogue-conceptual-and-technical-framework"
+      ],
+      "note": "UNESCO describes encounters between multiple cultures and identities and expectations for dialogue. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0029:another-stance#CWDF1",
+      "topicId": "xfl0029",
+      "blockKey": "another-stance",
+      "text": "I want a map for a real decision the group has to make, so people can see how disagreements bear on the same choices.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+      ],
+      "note": "OECD documents deliberation practices including participation, reflection and evidence. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0029:another-play#CWDF2",
+      "topicId": "xfl0029",
+      "blockKey": "another-play",
+      "text": "I would use a new play skin when it helps a host hand people a shared activity without deciding everyone’s contributions in advance.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://support.spotify.com/us/article/jam/"
+      ],
+      "note": "Spotify documents group song suggestions and separately allocated playback control. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0029:enough-skins#CWDF3",
+      "topicId": "xfl0029",
+      "blockKey": "enough-skins",
+      "text": "I would prioritize fixing the navigation and labels existing users encounter every week before adding a map that repeats the same confusion.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.w3.org/WAI/WCAG2/supplemental/objectives/o1-understandable/"
+      ],
+      "note": "W3C describes understandable controls and effects. The specific Flex motive is inferred."
+    },
+    {
+      "id": "R:xfl0029:enough-skins#CWDF4",
+      "topicId": "xfl0029",
+      "blockKey": "enough-skins",
+      "text": "I would use additional research time to bring missing local accounts into existing maps whose names already promise that coverage.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unesco.org/interculturaldialogue/en/good-practices/cultural-diversity-lens-practical-tool-integrate-culture-development-pedagogical-guide?hub=130"
+      ],
+      "note": "The UNESCO cultural-diversity lens includes diversity of perspectives, heritage and participation. The specific Flex motive is inferred."
+    }
+  ]
+}
