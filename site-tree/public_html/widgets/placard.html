@@ -17,6 +17,9 @@
    topic  topic id within that skin
    adv/rec        seeded leaning per flank, -100..100 (default 0)
    advApp/recApp  seeded appetite per flank, -100..100 (default: the leaning)
+   advPoles/recPoles  seeded pole values for declared-shape topics
+                  (triangle/radar/compass/sliders), "pole-key:value,..."
+                  each -100..100; advApp/recApp seed flank intensity
    Only topic identity + seeded values are supplied; the form
    populates poles, question and hovertips itself from the skin
    data (placard-widget.js, the one shared implementation). */
@@ -27,6 +30,7 @@ window.SXPlacardWidget.mount(document.getElementById("pwStage"), {
   topicId: q.get("topic") || "",
   adv: q.get("adv"), rec: q.get("rec"),
   advApp: q.get("advApp"), recApp: q.get("recApp"),
+  advPoles: q.get("advPoles"), recPoles: q.get("recPoles"),
   onReady: function (topic) { document.title = topic.name + " — FlexCapades placard widget"; }
 });
 })();

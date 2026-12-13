@@ -22596,7 +22596,16 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     paintRow();
                 } else if (isTriad) {
                     const { V0, V1, V2 } = sxGetTriVertices(canvas.width, canvas.height);
-                    const { w0, w1, w2 } = sxPointToBarycentric(px, py, V0, V1, V2);
+                    const bary = sxPointToBarycentric(px, py, V0, V1, V2);
+                    const { w0, w1, w2 } = bary;
+                    // Drag-off reset (owner ruling 2026-12-12, aligning
+                    // this popup with the placard triangle): while the
+                    // pointer is off the triangle nothing is stored —
+                    // the puck stays on its last in-triangle position,
+                    // never stranded outside — and releasing there
+                    // unrates the flank (see onUp).
+                    canvas.__sxTriOff = !!bary.outside;
+                    if (bary.outside) { redraw(); paintRow(); return; }
                     const triVals = [Math.round(w0 * 100), Math.round(w1 * 100), Math.round(w2 * 100)];
                     if (sxDualPlacements(topicId)) {
                         const mode = widgetMode === "receptivity" ? "receptivity" : "advocacy";
@@ -22655,6 +22664,19 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     isDragging = false;
                     activeIdx = null;
                     try { canvas.releasePointerCapture(evt.pointerId); } catch (e) { window.SX.sxErrLog("03f-polygon-widgets:440", e); }
+                    if (isTriad && canvas.__sxTriOff) {
+                        // Released off the triangle: reset that flank
+                        // to unrated, as the placard triangle does.
+                        canvas.__sxTriOff = false;
+                        if (sxDualPlacements(topicId)) {
+                            sxClearAdvocacyReceptivity(topicId, widgetMode === "receptivity" ? "receptivity" : "advocacy", freshPid());
+                        } else {
+                            sxClearTopicRating(topicId, "intensity", !1, freshPid());
+                            keys.forEach((k, idx) => sxClearTopicRating(topicId, k, idx === keys.length - 1, freshPid()));
+                        }
+                        redraw();
+                        paintRow();
+                    }
                     finishGesture();
                 }
             };

@@ -15,7 +15,30 @@
    line@advocacy/line@receptivity, give/receive topics write
    give=/receive=, named-pole topics write pole@advocacy/
    pole@receptivity per pole (appetite weighted by leaning
-   proximity to each pole). */
+   proximity to each pole).
+
+   Declared-shape rendering (owner order 2026-12-12, "Leave it how
+   it was in the damn skin"): the widget renders the shape the
+   topic declares, mirroring the app placard dispatch — triangle
+   (equilateral, centred; advocacy disc + receptivity ring pucks,
+   pole corners in the app's triad colours; dragging a puck off
+   the triangle and releasing resets that flank to unrated, the
+   puck itself never leaves the triangle while dragging), the
+   radar family (diamond/star/hexad/heptad/octad/decad), quad
+   compass, per-pole sliders (linear/trilinear/quad), monopole
+   and single sliders, and the cross-sliders for line and pair
+   topics. A declaration this library cannot render faithfully
+   shows an explicit notice instead of a wrong-shaped widget —
+   never a silent mis-render. Pole order is the skin's own,
+   unchanged.
+
+   Seeds: adv/rec + advApp/recApp as before for line/pair topics.
+   Polygon and per-pole shapes also accept advPoles/recPoles —
+   "pole-key:value,pole-key:value" with each value -100..100 in
+   the receipt's own assignment values (triangle: weights are
+   |value| shares, intensity the signed sum; radar/compass/
+   sliders: the pole values themselves). advApp/recApp then seed
+   that flank's intensity/appetite directly. */
 (function () {
 "use strict";
 
@@ -98,6 +121,97 @@ function esc(s) {
 }
 var COLORS = ["#f87171", "#fbbf24", "#4ade80", "#63c2c8", "#c9a8e8", "#f0a35e", "#7fd4c1", "#e06f6a", "#d7bd55", "#9db4b8"];
 
+/* Pole colours per declared shape, copied from the app widgets
+   (03f1a/03f1b colour arrays; triad red/green/blue by pole order:
+   pole 0 bottom-left, pole 1 apex, pole 2 bottom-right). */
+var SHAPE_COLORS = {
+  "triangle": ["#ef4444", "#22c55e", "#3b82f6"],
+  "diamond": ["#22c55e", "#eab308", "#ef4444", "#3b82f6"],
+  "quad-compass": ["#22c55e", "#eab308", "#ef4444", "#3b82f6"],
+  "star-radar": ["#a855f7", "#06b6d4", "#f59e0b", "#ef4444", "#22c55e"],
+  "hexad-radar": ["#22c55e", "#06b6d4", "#6366f1", "#ef4444", "#f97316", "#eab308"],
+  "heptad-radar": ["#22c55e", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"],
+  "octad-radar": ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"],
+  "decad-radar": ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316", "#f59e0b", "#14b8a6"]
+};
+var RADAR_SHAPES = ["diamond", "star-radar", "hexad-radar", "heptad-radar", "octad-radar", "decad-radar"];
+
+/* Which library rendering a topic gets, from its own declaration —
+   the same dispatch the app placard makes on topic.widget. */
+function shapeOf(topic) {
+  var w = (topic && topic.widget) || "";
+  var n = (topic && Array.isArray(topic.poles)) ? topic.poles.length : 0;
+  if (w === "triangle") return n === 3 ? "triangle" : "notice";
+  if (RADAR_SHAPES.indexOf(w) >= 0) return n >= 4 ? w : "notice";
+  if (w === "quad-compass") return n === 4 ? w : "notice";
+  if (w === "linear-sliders" || w === "trilinear-sliders" || w === "quad-sliders") {
+    return n >= 2 ? "sliders" : "notice";
+  }
+  if (w === "monopole-slider") return n >= 1 ? "monopole" : "notice";
+  if (w === "trilinear-line" || w === "xy-switchbox") return "cross";
+  if (!w && topic && topic.type === "single") return "single";
+  if (!w) return "cross";
+  return "notice";
+}
+
+function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+/* advPoles/recPoles seed: "pole-key:value,pole-key:value". */
+function parsePoleSeeds(s) {
+  if (!s) return null;
+  var out = {}, any = false;
+  String(s).split(",").forEach(function (part) {
+    var m = /^\s*([^:=]+)[:=](-?\d+(?:\.\d+)?)\s*$/.exec(part);
+    if (m) { out[m[1].trim()] = clampNum(parseFloat(m[2]), -100, 100); any = true; }
+  });
+  return any ? out : null;
+}
+
+/* Compass pole values from a point, the app's own derivation
+   (sxCompassValuesFromPoint): quadrant shares of the intensity,
+   residual folded into the largest so the four sum to it. */
+function compassValues(u, v, intensity) {
+  var I = clampNum(intensity, -100, 100);
+  var vals = [
+    Math.round((1 - u) * (1 - v) * I),
+    Math.round(u * (1 - v) * I),
+    Math.round(u * v * I),
+    Math.round((1 - u) * v * I)
+  ];
+  var residual = Math.round(I) - (vals[0] + vals[1] + vals[2] + vals[3]);
+  if (residual !== 0) {
+    var maxIdx = 0;
+    for (var k = 1; k < 4; k++) if (Math.abs(vals[k]) > Math.abs(vals[maxIdx])) maxIdx = k;
+    vals[maxIdx] = clampNum(vals[maxIdx] + residual, -100, 100);
+  }
+  return vals;
+}
+
+/* Receipt assignments for one flank of a declared-shape topic, in
+   the paste-back grammar (pole@advocacy / pole@receptivity, each
+   -100..100). An unrated flank (triangle puck dragged off and
+   reset) writes nothing. */
+function shapeFlankAssignments(shape, poles, flank, st) {
+  if (!st || st.rated === false) return [];
+  var vals;
+  if (shape === "triangle") {
+    vals = st.vals.map(function (w) { return clampNum(Math.round(w * st.intensity), -100, 100); });
+  } else if (RADAR_SHAPES.indexOf(shape) >= 0) {
+    vals = st.vals.map(function (v) { return clampNum(Math.round(v / 100 * st.intensity), -100, 100); });
+  } else if (shape === "quad-compass") {
+    vals = compassValues(st.u, st.v, st.intensity);
+  } else {
+    vals = st.vals.map(function (v) { return clampNum(Math.round(v), -100, 100); });
+  }
+  var out = poles.map(function (p, i) { return p.key + "@" + flank + "=" + vals[i]; });
+  /* The flank's intensity rides as its appetite assignment, the
+     same grammar line/single receipts use (2026-12-12). */
+  if (shape === "triangle" || shape === "quad-compass" || RADAR_SHAPES.indexOf(shape) >= 0) {
+    out.push("appetite@" + flank + "=" + clampNum(Math.round(st.intensity), -100, 100));
+  }
+  return out;
+}
+
 var TEMPLATE =
 '<div class="pw-head"><div class="pw-heading">' +
 '<div aria-label="Topic marker" class="pw-toggle" role="radiogroup">' +
@@ -116,6 +230,7 @@ var TEMPLATE =
 '</div>' +
 '<p class="pw-dim-hint" data-pw="hint"></p>' +
 '<div class="pw-poles" data-pw="poles"></div>' +
+'<div class="pw-shape" data-pw="shape" hidden></div>' +
 '<div class="pw-xs" data-dir="advocacy"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="adv-name">Advocacy</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Advocacy leaning and appetite"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
 '<div class="pw-xs" data-dir="receptivity"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="rec-name">Receptivity</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Receptivity leaning and appetite"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
 '<label class="pw-note-field"><span>Your note</span><textarea maxlength="255" title="Notes are limited to 255 characters" placeholder="Add a note for this topic…"></textarea></label>' +
@@ -127,6 +242,7 @@ var TEMPLATE =
 /* Mount one topic's widget into `container`.
    opts: { skin, topicId, topic (pre-loaded record, optional),
            adv, rec, advApp, recApp (seeded leanings/appetites),
+           advPoles, recPoles (seeded pole values, declared shapes),
            onError(message), onReady(topic) }
    Returns a promise resolving to the topic record. */
 function mount(container, opts) {
@@ -140,6 +256,10 @@ function mount(container, opts) {
   var state = { advocacy: num(opts.adv, 0), receptivity: num(opts.rec, 0) };
   state.advIntensity = num(opts.advApp, state.advocacy);
   state.recIntensity = num(opts.recApp, state.receptivity);
+  state.advAppSeed = opts.advApp == null || opts.advApp === "" ? null : num(opts.advApp, 0);
+  state.recAppSeed = opts.recApp == null || opts.recApp === "" ? null : num(opts.recApp, 0);
+  state.advPoles = parsePoleSeeds(opts.advPoles);
+  state.recPoles = parsePoleSeeds(opts.recPoles);
   container.innerHTML = "";
   function fail(msg) {
     container.innerHTML = '<p class="pw-error"></p>';
@@ -163,9 +283,19 @@ function mount(container, opts) {
 }
 
 function render(container, topic, topicId, state) {
-  var poles = topicPoles(topic);
+  var shape = shapeOf(topic);
+  var isCross = shape === "cross";
+  /* A single topic has no poles of its own; it is one appeal, not
+     an invented give/receive pair. Its one pole is self, labelled
+     "this appeals", and its receipt writes self@advocacy /
+     self@receptivity. */
+  var poles = shape === "single"
+    ? [{ key: "self", label: "this appeals" }]
+    : topicPoles(topic);
+  var poleColors = SHAPE_COLORS[shape] || COLORS;
+  function poleColor(i) { return poleColors[i % poleColors.length]; }
   var isLine = topic.widget === "trilinear-line" || topic.archetype === "line";
-  var isGiveReceive = !isLine && poles.length === 2 && poles[0].key === "give" && poles[1].key === "receive";
+  var isGiveReceive = isCross && !isLine && poles.length === 2 && poles[0].key === "give" && poles[1].key === "receive";
   var root = document.createElement("div");
   root.className = "pw";
   root.setAttribute("role", "dialog");
@@ -178,7 +308,11 @@ function render(container, topic, topicId, state) {
   if (topic.glyph) {
     $("glyph").innerHTML = '<svg class="pw-title-icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="icon-ring-outline" cx="24" cy="24" r="23.5"></circle><circle class="icon-disc" cx="24" cy="24" r="22"></circle><circle class="icon-ring-outline" cx="24" cy="24" r="20.5"></circle><svg viewBox="0 0 24 24" width="29.76" height="29.76" x="9.12" y="9.12" overflow="visible"><path class="icon-glyph" d="' + esc(topic.glyph) + '"></path></svg></svg>';
   }
-  $("hint").innerHTML = isGiveReceive
+  $("hint").innerHTML = shape === "triangle"
+    ? "● <b>Advocacy</b> disc · ○ <b>Receptivity</b> ring — drag each puck toward the poles it leans to; drag a puck off the triangle and let go to reset it"
+    : shape === "notice"
+    ? "This topic declares a <b>" + esc(topic.widget || "unknown") + "</b> widget."
+    : isGiveReceive
     ? "● <b>Give</b> = how much you want to give it · ○ <b>Receive</b> = how much you want to receive it"
     : "● <b>Adv</b> = how much you advocate it · ○ <b>Rec</b> = how receptive you are to it";
   if (isGiveReceive) {
@@ -188,7 +322,7 @@ function render(container, topic, topicId, state) {
   var tipPoles = (topic.hovertip && topic.hovertip.poles) || [];
   $("poles").innerHTML = poles.map(function (p, i) {
     var tip = tipPoles[i] || {};
-    return '<span class="pw-pole" tabindex="0" style="color:' + COLORS[i % COLORS.length] + '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") + '" data-tip-color="' + COLORS[i % COLORS.length] + '">' + esc(p.label || p.key) + "</span>";
+    return '<span class="pw-pole" tabindex="0" style="color:' + poleColor(i) + '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") + '" data-tip-color="' + poleColor(i) + '">' + esc(p.label || p.key) + "</span>";
   }).join("");
   var question = topic.question || (topic.hovertip && topic.hovertip.issue) || "";
   var desc = [question].concat(poles.map(function (p, i) {
@@ -243,7 +377,10 @@ function render(container, topic, topicId, state) {
       var dragging = el.classList.contains("dragging");
       var dy = dragging ? (drag && drag.armEngaged ? -app * (inner / 200) : 0)
         : (el.classList.contains("arm-open") ? -app * (inner / 200) : 0);
-      puck.style.setProperty("--puck-dy", dy + "px");
+      /* The puck stays on its track (owner order 2026-12-12): the
+         appetite arm and bubble travel, the puck does not leave
+         the track line during or after the drag. */
+      puck.style.setProperty("--puck-dy", "0px");
       bubble.innerHTML = (app > 0 ? "+" : "") + Math.round(app) + " <small>" + (app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion") + "</small>";
       bubble.style.left = puckX + "px";
       bubble.style.top = (stageH / 2 + dy) + "px";
@@ -327,13 +464,594 @@ function render(container, topic, topicId, state) {
       return p.key + "@" + flank + "=" + Math.round(app * w);
     });
   }
+  /* Declared-shape rendering: triangle, radar family, quad
+     compass, per-pole sliders, monopole/single, and the explicit
+     notice for anything else. Returns the per-flank shape state
+     the receipt reads. */
+  function renderShapeWidget() {
+    var host = $("shape");
+    host.hidden = false;
+    if (shape === "notice") {
+      host.innerHTML = '<p class="pw-shape-notice">This topic declares a <b>' +
+        esc(topic.widget || "unknown") + "</b> widget, which the widget library does not " +
+        "render yet. It is shown as this notice rather than as a wrong-shaped widget; " +
+        "rate it in the app, where its declared shape renders.</p>";
+      return { advocacy: { vals: [], rated: false }, receptivity: { vals: [], rated: false } };
+    }
+    var isRadar = RADAR_SHAPES.indexOf(shape) >= 0;
+    var isPolygon = shape === "triangle" || isRadar || shape === "quad-compass";
+
+    function seedFlank(seedPoles, appSeed, fallbackIntensity) {
+      var vals = poles.map(function (p) {
+        return seedPoles && seedPoles[p.key] != null ? seedPoles[p.key] : null;
+      });
+      if (shape === "triangle") {
+        var sumAbs = 0, sum = 0;
+        vals.forEach(function (v) { if (v != null) { sumAbs += Math.abs(v); sum += v; } });
+        return {
+          vals: sumAbs > 0
+            ? vals.map(function (v) { return Math.abs(v || 0) / sumAbs; })
+            : [1 / 3, 1 / 3, 1 / 3],
+          intensity: appSeed != null ? appSeed
+            : sumAbs > 0 ? (sum < 0 ? -sumAbs : sumAbs) : fallbackIntensity,
+          rated: true
+        };
+      }
+      if (shape === "quad-compass") {
+        var cv = vals.map(function (v) { return v || 0; });
+        var total = cv[0] + cv[1] + cv[2] + cv[3];
+        return {
+          u: total !== 0 ? clamp((cv[1] + cv[2]) / total, 0, 1) : 0.5,
+          v: total !== 0 ? clamp((cv[2] + cv[3]) / total, 0, 1) : 0.5,
+          intensity: appSeed != null ? appSeed : total !== 0 ? clamp(total, -100, 100) : fallbackIntensity,
+          rated: true
+        };
+      }
+      if (isRadar) {
+        var seeded = vals.some(function (v) { return v != null; });
+        var rv = vals.map(function (v) { return clamp(Math.abs(v || 0), 0, 100); });
+        var strongest = rv.reduce(function (a, b) { return Math.max(a, b); }, 0);
+        return {
+          vals: rv,
+          intensity: appSeed != null ? appSeed : seeded ? strongest : fallbackIntensity,
+          rated: true
+        };
+      }
+      /* sliders / monopole / single: pole values are the rating. */
+      return {
+        vals: vals.map(function (v, i) {
+          if (v != null) return v;
+          if (shape === "single") return i === 0 ? state.advocacy : state.receptivity;
+          return 0;
+        }),
+        intensity: appSeed != null ? appSeed : fallbackIntensity,
+        rated: true
+      };
+    }
+    shapeState = {
+      advocacy: seedFlank(state.advPoles, state.advAppSeed, shape === "triangle" || shape === "quad-compass" ? 70 : 100),
+      receptivity: seedFlank(state.recPoles, state.recAppSeed, shape === "triangle" || shape === "quad-compass" ? 70 : 100)
+    };
+    if (shape === "single") {
+      /* One appeal, two flanks: advocacy and receptivity sliders. */
+      shapeState.advocacy.vals = [state.advPoles && state.advPoles.self != null ? state.advPoles.self : state.advocacy];
+      shapeState.receptivity.vals = [state.recPoles && state.recPoles.self != null ? state.recPoles.self : state.receptivity];
+    }
+
+    if (!isPolygon) {
+      /* Per-pole sliders (linear/trilinear/quad), monopole, single:
+         one slider per pole per flank, pole-coloured, hovertipped. */
+      var groups = [["advocacy", "● Advocacy"], ["receptivity", "○ Receptivity"]];
+      host.innerHTML = groups.map(function (g) {
+        var rows = poles.map(function (p, i) {
+          var tip = tipPoles[i] || {};
+          var label = p.label || p.key;
+          return '<div class="pw-pole-slider"><span class="pw-pole-slider-name" tabindex="0" style="color:' +
+            poleColor(i) + '" data-tip-name="' + esc(label) + '" data-tip-def="' + esc(tip.text || "") +
+            '" data-tip-color="' + poleColor(i) + '">' + esc(label) + '</span>' +
+            '<input type="range" min="-100" max="100" step="1" data-flank="' + g[0] + '" data-pole="' + i +
+            '" aria-label="' + esc(g[1].slice(2) + " — " + label) + '">' +
+            '<span class="pw-pole-slider-val"></span></div>';
+        }).join("");
+        return '<div class="pw-shape-group"><div class="pw-shape-group-name">' + g[1] + "</div>" + rows + "</div>";
+      }).join("");
+      host.querySelectorAll('input[type="range"]').forEach(function (input) {
+        var flank = input.getAttribute("data-flank"), idx = parseInt(input.getAttribute("data-pole"), 10);
+        var valEl = input.parentNode.querySelector(".pw-pole-slider-val");
+        function sync() {
+          input.value = String(Math.round(shapeState[flank].vals[idx]));
+          valEl.textContent = String(Math.round(shapeState[flank].vals[idx]));
+          input.style.setProperty("--pole-color", poleColor(idx));
+        }
+        input.addEventListener("input", function () {
+          shapeState[flank].vals[idx] = parseInt(input.value, 10);
+          sync();
+          renderReceipt();
+        });
+        sync();
+      });
+      return shapeState;
+    }
+
+    /* Polygon stage: equilateral triangle / regular radar polygon /
+       compass square, centred — never stretched full-width. */
+    var W = 540, H = shape === "triangle" ? 380 : 400;
+    host.innerHTML =
+      (isRadar
+        ? '<div class="pw-shape-mode" role="radiogroup" aria-label="Flank being edited">' +
+          '<button type="button" role="radio" data-mode="advocacy" aria-checked="true">● Advocacy</button>' +
+          '<button type="button" role="radio" data-mode="receptivity" aria-checked="false">○ Receptivity</button></div>'
+        : "") +
+      '<div class="pw-stage"><canvas width="' + W + '" height="' + H + '"></canvas>' +
+      poles.map(function (p, i) {
+        var tip = tipPoles[i] || {};
+        return '<span class="pw-corner" tabindex="0" data-corner="' + i + '" style="color:' + poleColor(i) +
+          '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") +
+          '" data-tip-color="' + poleColor(i) + '">' + esc(p.label || p.key) + "</span>";
+      }).join("") +
+      '<button type="button" class="pw-puck pw-puck-adv" data-flank="advocacy" aria-label="Advocacy puck"></button>' +
+      '<button type="button" class="pw-puck pw-puck-rec" data-flank="receptivity" aria-label="Receptivity puck"></button>' +
+      "</div>" +
+      '<div class="pw-shape-readout" data-pw="shape-readout"></div>' +
+      ["advocacy", "receptivity"].map(function (flank) {
+        var lim = shape === "triangle" ? 300 : 100;
+        return '<label class="pw-intensity"><span>' + (flank === "advocacy" ? "● Advocacy" : "○ Receptivity") +
+          ' intensity</span><input type="range" min="' + (-lim) + '" max="' + lim + '" step="1" data-intensity="' +
+          flank + '"><span class="pw-intensity-val"></span></label>';
+      }).join("");
+
+    var stage = host.querySelector(".pw-stage");
+    var canvas = host.querySelector("canvas");
+    var ctx = canvas.getContext("2d");
+    var puckEls = {
+      advocacy: host.querySelector(".pw-puck-adv"),
+      receptivity: host.querySelector(".pw-puck-rec")
+    };
+    var cornerEls = host.querySelectorAll(".pw-corner");
+    var readout = host.querySelector('[data-pw="shape-readout"]');
+    var mode = "advocacy";
+    if (isRadar) {
+      puckEls.advocacy.hidden = true;
+      puckEls.receptivity.hidden = true;
+      host.querySelectorAll("[data-mode]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          mode = b.getAttribute("data-mode");
+          host.querySelectorAll("[data-mode]").forEach(function (x) {
+            x.setAttribute("aria-checked", x === b ? "true" : "false");
+          });
+          draw();
+        });
+      });
+    }
+
+    /* Geometry, mirroring the app: triangle vertices from
+       sxGetTriVertices (equilateral, label bands top/bottom),
+       radar vertices on a circle from the top, compass square
+       with label room. */
+    function triVertices() {
+      var top = 44, bottom = 52, sidePad = 24;
+      var availH = Math.max(0, H - top - bottom);
+      var side = availH * 2 / Math.sqrt(3);
+      var maxSide = Math.max(0, W - 2 * sidePad);
+      if (side > maxSide) side = maxSide;
+      var triH = side * Math.sqrt(3) / 2;
+      var apexY = top + (availH - triH) / 2;
+      var baseY = apexY + triH;
+      var cx = W / 2, half = side / 2;
+      return [{ x: cx - half, y: baseY }, { x: cx, y: apexY }, { x: cx + half, y: baseY }];
+    }
+    function radarVertices() {
+      var cx = W / 2, cy = H / 2, r = Math.min(W, H) / 2 - 56;
+      return poles.map(function (p, k) {
+        var angle = -Math.PI / 2 + k * (2 * Math.PI / poles.length);
+        return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), angle: angle, cx: cx, cy: cy, r: r };
+      });
+    }
+    function compassSquare() {
+      var s = Math.max(40, Math.min(W - 150, H - 110));
+      return { cx: W / 2, cy: H / 2, s: s, x0: W / 2 - s / 2, y0: H / 2 - s / 2 };
+    }
+    function barycentric(px, py, V) {
+      var det = (V[1].y - V[2].y) * (V[0].x - V[2].x) + (V[2].x - V[1].x) * (V[0].y - V[2].y);
+      var w0 = ((V[1].y - V[2].y) * (px - V[2].x) + (V[2].x - V[1].x) * (py - V[2].y)) / det;
+      var w1 = ((V[2].y - V[0].y) * (px - V[2].x) + (V[0].x - V[2].x) * (py - V[2].y)) / det;
+      var w2 = 1 - w0 - w1;
+      return { raw: [w0, w1, w2], outside: w0 < -0.05 || w1 < -0.05 || w2 < -0.05 };
+    }
+    function clampedWeights(raw) {
+      var w = raw.map(function (v) { return Math.max(0, v); });
+      var sum = w[0] + w[1] + w[2];
+      return sum > 0 ? w.map(function (v) { return v / sum; }) : [1 / 3, 1 / 3, 1 / 3];
+    }
+    function flankPoint(flank) {
+      var st = shapeState[flank];
+      if (shape === "triangle") {
+        var V = triVertices(), w = st.rated === false ? [1 / 3, 1 / 3, 1 / 3] : st.vals;
+        return {
+          x: w[0] * V[0].x + w[1] * V[1].x + w[2] * V[2].x,
+          y: w[0] * V[0].y + w[1] * V[1].y + w[2] * V[2].y
+        };
+      }
+      var sq = compassSquare();
+      return { x: sq.x0 + st.u * sq.s, y: sq.y0 + st.v * sq.s };
+    }
+
+    var gradCache = null;
+    function drawTriangle() {
+      var V = triVertices();
+      var intensity = shapeState.advocacy.rated === false ? 0 : shapeState.advocacy.intensity;
+      var key = W + "x" + H + "x" + Math.round(intensity);
+      if (!gradCache || gradCache.key !== key) {
+        var minX = Math.floor(Math.min(V[0].x, V[1].x, V[2].x));
+        var maxX = Math.ceil(Math.max(V[0].x, V[1].x, V[2].x));
+        var minY = Math.floor(Math.min(V[0].y, V[1].y, V[2].y));
+        var maxY = Math.ceil(Math.max(V[0].y, V[1].y, V[2].y));
+        var bw = maxX - minX, bh = maxY - minY;
+        var off = document.createElement("canvas");
+        off.width = bw; off.height = bh;
+        var offCtx = off.getContext("2d");
+        var img = offCtx.createImageData(bw, bh);
+        var br = 0.28 + 0.72 * Math.min(1, Math.abs(intensity) / 100);
+        var rgb = [[240, 35, 45], [25, 225, 70], [35, 70, 245]].map(function (c) {
+          return intensity < 0 ? c.map(function (ch) { return 255 - ch; }) : c;
+        });
+        var det = (V[1].y - V[2].y) * (V[0].x - V[2].x) + (V[2].x - V[1].x) * (V[0].y - V[2].y);
+        for (var y = minY; y < maxY; y++) {
+          for (var x = minX; x < maxX; x++) {
+            var w0 = ((V[1].y - V[2].y) * (x - V[2].x) + (V[2].x - V[1].x) * (y - V[2].y)) / det;
+            var w1 = ((V[2].y - V[0].y) * (x - V[2].x) + (V[0].x - V[2].x) * (y - V[2].y)) / det;
+            var w2 = 1 - w0 - w1;
+            if (w0 >= -0.01 && w1 >= -0.01 && w2 >= -0.01) {
+              var w = clampedWeights([w0, w1, w2]);
+              var idx = ((y - minY) * bw + (x - minX)) * 4;
+              img.data[idx] = Math.round((w[0] * rgb[0][0] + w[1] * rgb[1][0] + w[2] * rgb[2][0]) * br);
+              img.data[idx + 1] = Math.round((w[0] * rgb[0][1] + w[1] * rgb[1][1] + w[2] * rgb[2][1]) * br);
+              img.data[idx + 2] = Math.round((w[0] * rgb[0][2] + w[1] * rgb[1][2] + w[2] * rgb[2][2]) * br);
+              img.data[idx + 3] = 230;
+            }
+          }
+        }
+        offCtx.putImageData(img, 0, 0);
+        gradCache = { key: key, img: off, minX: minX, minY: minY };
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(V[0].x, V[0].y); ctx.lineTo(V[1].x, V[1].y); ctx.lineTo(V[2].x, V[2].y);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(gradCache.img, gradCache.minX, gradCache.minY);
+      ctx.restore();
+      ctx.beginPath();
+      ctx.moveTo(V[0].x, V[0].y); ctx.lineTo(V[1].x, V[1].y); ctx.lineTo(V[2].x, V[2].y);
+      ctx.closePath();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "rgba(21,24,22,0.55)";
+      ctx.stroke();
+      var cx = (V[0].x + V[1].x + V[2].x) / 3, cy = (V[0].y + V[1].y + V[2].y) / 3;
+      ctx.beginPath();
+      V.forEach(function (v) { ctx.moveTo(v.x, v.y); ctx.lineTo(cx, cy); });
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.stroke();
+      ctx.setLineDash([]);
+      V.forEach(function (v, i) {
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, 4.5, 0, 2 * Math.PI);
+        ctx.fillStyle = poleColor(i);
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+      });
+      return V;
+    }
+    function drawRadar() {
+      var V = radarVertices(), cx = V[0].cx, cy = V[0].cy, r = V[0].r;
+      [0.25, 0.5, 0.75, 1].forEach(function (frac) {
+        ctx.beginPath();
+        V.forEach(function (v, k) {
+          var x = cx + r * frac * Math.cos(v.angle), y = cy + r * frac * Math.sin(v.angle);
+          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.lineWidth = frac === 1 ? 1.5 : 0.8;
+        ctx.strokeStyle = frac === 1 ? "rgba(21,24,22,0.5)" : "rgba(21,24,22,0.18)";
+        ctx.stroke();
+      });
+      ctx.beginPath();
+      V.forEach(function (v) { ctx.moveTo(cx, cy); ctx.lineTo(v.x, v.y); });
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = "rgba(21,24,22,0.3)";
+      ctx.stroke();
+      ctx.setLineDash([]);
+      [["advocacy", "rgba(61,168,116,0.35)", "#3da874"], ["receptivity", null, "#38bdf8"]].forEach(function (f) {
+        var st = shapeState[f[0]];
+        ctx.beginPath();
+        V.forEach(function (v, k) {
+          var s = clamp(st.vals[k], 0, 100) / 100;
+          var x = cx + (v.x - cx) * s, y = cy + (v.y - cy) * s;
+          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        if (f[1]) { ctx.fillStyle = f[1]; ctx.fill(); }
+        ctx.lineWidth = mode === f[0] ? 2.4 : 1.4;
+        ctx.strokeStyle = f[2];
+        ctx.stroke();
+        if (mode === f[0]) {
+          V.forEach(function (v, k) {
+            var s = clamp(st.vals[k], 0, 100) / 100;
+            ctx.beginPath();
+            ctx.arc(cx + (v.x - cx) * s, cy + (v.y - cy) * s, 7, 0, 2 * Math.PI);
+            ctx.fillStyle = poleColor(k);
+            ctx.fill();
+            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+          });
+        }
+      });
+      V.forEach(function (v, i) {
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, 4, 0, 2 * Math.PI);
+        ctx.fillStyle = poleColor(i);
+        ctx.fill();
+      });
+      return V;
+    }
+    function drawCompass() {
+      var sq = compassSquare();
+      var quads = [
+        [sq.x0, sq.y0], [sq.cx, sq.y0], [sq.cx, sq.cy], [sq.x0, sq.cy]
+      ];
+      quads.forEach(function (q, i) {
+        ctx.globalAlpha = 0.16;
+        ctx.fillStyle = poleColor(i);
+        ctx.fillRect(q[0], q[1], sq.s / 2, sq.s / 2);
+        ctx.globalAlpha = 1;
+      });
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "rgba(21,24,22,0.55)";
+      ctx.strokeRect(sq.x0, sq.y0, sq.s, sq.s);
+      ctx.beginPath();
+      ctx.moveTo(sq.cx, sq.y0); ctx.lineTo(sq.cx, sq.y0 + sq.s);
+      ctx.moveTo(sq.x0, sq.cy); ctx.lineTo(sq.x0 + sq.s, sq.cy);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = "rgba(21,24,22,0.3)";
+      ctx.stroke();
+      ctx.setLineDash([]);
+      return [
+        { x: sq.x0, y: sq.y0 }, { x: sq.x0 + sq.s, y: sq.y0 },
+        { x: sq.x0 + sq.s, y: sq.y0 + sq.s }, { x: sq.x0, y: sq.y0 + sq.s }
+      ];
+    }
+
+    function placeCorners(V) {
+      var rect = stage.getBoundingClientRect();
+      var sx = rect.width / W, sy = rect.height / H;
+      cornerEls.forEach(function (el, i) {
+        var v = V[i];
+        if (!v) { el.hidden = true; return; }
+        var dx = v.x - W / 2, dy = v.y - H / 2;
+        var len = Math.hypot(dx, dy) || 1;
+        var lx = (v.x + dx / len * 14) * sx, ly = (v.y + dy / len * 14) * sy;
+        el.style.left = lx + "px";
+        el.style.top = ly + "px";
+        el.style.transform = "translate(" + (dx < -20 ? "-100%" : dx > 20 ? "0" : "-50%") + "," +
+          (dy < -20 ? "-100%" : dy > 20 ? "0" : "-50%") + ")";
+      });
+    }
+    function placePucks(dragPoint) {
+      if (isRadar) return;
+      var rect = stage.getBoundingClientRect();
+      var sx = rect.width / W, sy = rect.height / H;
+      ["advocacy", "receptivity"].forEach(function (flank) {
+        var pt = dragPoint && dragPoint.flank === flank ? dragPoint : flankPoint(flank);
+        var el = puckEls[flank];
+        el.style.left = pt.x * sx + "px";
+        el.style.top = pt.y * sy + "px";
+        el.classList.toggle("pw-puck-unrated", shapeState[flank].rated === false);
+        el.classList.toggle("pw-puck-off", !!(dragPoint && dragPoint.flank === flank && dragPoint.outside));
+      });
+    }
+    function syncIntensity() {
+      host.querySelectorAll("[data-intensity]").forEach(function (input) {
+        var flank = input.getAttribute("data-intensity");
+        input.value = String(Math.round(shapeState[flank].intensity));
+        input.parentNode.querySelector(".pw-intensity-val").textContent =
+          shapeState[flank].rated === false ? "unrated" : String(Math.round(shapeState[flank].intensity));
+      });
+    }
+    function draw(dragPoint) {
+      ctx.clearRect(0, 0, W, H);
+      var V = shape === "triangle" ? drawTriangle() : isRadar ? drawRadar() : drawCompass();
+      placeCorners(V);
+      placePucks(dragPoint);
+      syncIntensity();
+      readout.innerHTML = ["advocacy", "receptivity"].map(function (flank) {
+        var parts = shapeFlankAssignments(shape, poles, flank, shapeState[flank])
+          .filter(function (a) { return a.indexOf("appetite@") !== 0; });
+        return "<span>" + (flank === "advocacy" ? "●" : "○") + " " +
+          (parts.length ? parts.map(function (a) {
+            var kv = a.split("=");
+            var idx = poles.findIndex(function (p) { return p.key + "@" + flank === kv[0]; });
+            return '<b style="color:' + poleColor(idx) + '">' + esc(poles[idx].label || poles[idx].key) +
+              " " + kv[1] + "</b>";
+          }).join(" · ") : "unrated") + "</span>";
+      }).join("");
+    }
+
+    host.querySelectorAll("[data-intensity]").forEach(function (input) {
+      input.addEventListener("input", function () {
+        var flank = input.getAttribute("data-intensity");
+        shapeState[flank].intensity = parseInt(input.value, 10);
+        if (shapeState[flank].rated === false && shapeState[flank].intensity !== 0) {
+          shapeState[flank].rated = true;
+        }
+        draw();
+        renderReceipt();
+      });
+    });
+
+    /* Dragging. The puck/handle is constrained to its track
+       geometry throughout the drag — triangle edge, radar axis,
+       compass square — so it can never strand off-track. For the
+       triangle, releasing while the pointer is off the triangle
+       (beyond the app's -0.05 barycentric margin) resets that
+       flank to unrated, per the owner's ruling. */
+    var drag = null;
+    function stagePoint(e) {
+      var rect = stage.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (W / rect.width),
+        y: (e.clientY - rect.top) * (H / rect.height)
+      };
+    }
+    function applyDrag(e) {
+      var pt = stagePoint(e);
+      if (shape === "triangle") {
+        var V = triVertices();
+        var bary = barycentric(pt.x, pt.y, V);
+        drag.outside = bary.outside;
+        var w = clampedWeights(bary.raw);
+        if (!bary.outside) {
+          shapeState[drag.flank].vals = w;
+          if (shapeState[drag.flank].rated === false) {
+            shapeState[drag.flank].rated = true;
+            if (!shapeState[drag.flank].intensity) shapeState[drag.flank].intensity = 70;
+          }
+        }
+        draw({
+          flank: drag.flank, outside: bary.outside,
+          x: w[0] * V[0].x + w[1] * V[1].x + w[2] * V[2].x,
+          y: w[0] * V[0].y + w[1] * V[1].y + w[2] * V[2].y
+        });
+      } else if (isRadar) {
+        var RV = radarVertices(), v = RV[drag.vertex];
+        var dot = (pt.x - v.cx) * Math.cos(v.angle) + (pt.y - v.cy) * Math.sin(v.angle);
+        shapeState[mode].vals[drag.vertex] = clamp(Math.round(dot / v.r * 100), 0, 100);
+        draw();
+      } else {
+        var sq = compassSquare();
+        shapeState[drag.flank].u = clamp((pt.x - sq.x0) / sq.s, 0, 1);
+        shapeState[drag.flank].v = clamp((pt.y - sq.y0) / sq.s, 0, 1);
+        draw();
+      }
+      renderReceipt();
+    }
+    function startDrag(e) {
+      var pt = stagePoint(e);
+      var flank = e.target && e.target.getAttribute && e.target.getAttribute("data-flank");
+      if (isRadar) {
+        var V = radarVertices();
+        var best = 0, bestD = Infinity;
+        V.forEach(function (v, k) {
+          var s = clamp(shapeState[mode].vals[k], 0, 100) / 100;
+          var d = Math.hypot(pt.x - (v.cx + (v.x - v.cx) * s), pt.y - (v.cy + (v.y - v.cy) * s));
+          if (d < bestD) { bestD = d; best = k; }
+        });
+        drag = { id: e.pointerId, vertex: best, outside: false };
+      } else {
+        if (!flank) {
+          var da = flankPoint("advocacy"), dr = flankPoint("receptivity");
+          flank = Math.hypot(pt.x - dr.x, pt.y - dr.y) < Math.hypot(pt.x - da.x, pt.y - da.y)
+            ? "receptivity" : "advocacy";
+        }
+        drag = { id: e.pointerId, flank: flank, outside: false };
+      }
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      applyDrag(e);
+      if (e.preventDefault) e.preventDefault();
+    }
+    function moveDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      applyDrag(e);
+    }
+    function endDrag(e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      if (shape === "triangle" && drag.outside) {
+        /* Dragged off and released: reset that flank to unrated. */
+        shapeState[drag.flank].vals = [1 / 3, 1 / 3, 1 / 3];
+        shapeState[drag.flank].intensity = 0;
+        shapeState[drag.flank].rated = false;
+      }
+      drag = null;
+      draw();
+      renderReceipt();
+    }
+    stage.addEventListener("pointerdown", startDrag);
+    stage.addEventListener("pointermove", moveDrag);
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+    stage.addEventListener("touchmove", function (e) {
+      if (drag && e.preventDefault) e.preventDefault();
+    }, { passive: false });
+    ["advocacy", "receptivity"].forEach(function (flank) {
+      puckEls[flank].addEventListener("keydown", function (e) {
+        var step = e.shiftKey ? 0.02 : 0.06, handled = true;
+        var pt = flankPoint(flank);
+        if (e.key === "ArrowRight") pt.x += step * W;
+        else if (e.key === "ArrowLeft") pt.x -= step * W;
+        else if (e.key === "ArrowDown") pt.y += step * H;
+        else if (e.key === "ArrowUp") pt.y -= step * H;
+        else handled = false;
+        if (!handled) return;
+        e.preventDefault();
+        drag = { id: -1, flank: flank, outside: false };
+        var rect = stage.getBoundingClientRect();
+        applyDrag({
+          clientX: rect.left + pt.x * (rect.width / W),
+          clientY: rect.top + pt.y * (rect.height / H)
+        });
+        drag = null;
+        draw();
+        renderReceipt();
+      });
+    });
+    window.addEventListener("resize", function () { draw(); });
+    draw();
+    return shapeState;
+  }
+
+  var shapeState = null;
   function renderReceipt() {
-    var parts = flankAssignments(state.advocacy, state.advIntensity, "advocacy")
-      .concat(flankAssignments(state.receptivity, state.recIntensity, "receptivity"));
+    if (shape === "notice") {
+      $("receipt").textContent = "No rating collected here — this widget shape is not rendered by the library yet.";
+      return;
+    }
+    var parts;
+    if (isCross) {
+      parts = flankAssignments(state.advocacy, state.advIntensity, "advocacy")
+        .concat(flankAssignments(state.receptivity, state.recIntensity, "receptivity"));
+    } else if (shape === "single") {
+      parts = ["self@advocacy=" + Math.round(shapeState.advocacy.vals[0]),
+               "self@receptivity=" + Math.round(shapeState.receptivity.vals[0])];
+      if (state.advAppSeed != null) parts.push("appetite@advocacy=" + Math.round(state.advAppSeed));
+      if (state.recAppSeed != null) parts.push("appetite@receptivity=" + Math.round(state.recAppSeed));
+    } else {
+      parts = shapeFlankAssignments(shape, poles, "advocacy", shapeState.advocacy)
+        .concat(shapeFlankAssignments(shape, poles, "receptivity", shapeState.receptivity));
+    }
+    if (!parts.length) {
+      $("receipt").textContent = "Unrated — drag a puck into the triangle to rate. (Dragging a puck off the triangle resets that flank.)";
+      return;
+    }
     $("receipt").textContent = "<<<PREDICTED_RATINGS_START>>>\n" + topicId + " | " + parts.join(", ") + " | confirmed on widget by hand\n<<<PREDICTED_RATINGS_END>>>";
   }
-  makeSlider("advocacy", "advocacy", "advIntensity");
-  makeSlider("receptivity", "receptivity", "recIntensity");
+  if (isCross) {
+    makeSlider("advocacy", "advocacy", "advIntensity");
+    makeSlider("receptivity", "receptivity", "recIntensity");
+  } else {
+    root.querySelectorAll(".pw-xs").forEach(function (el) { el.hidden = true; });
+    /* Polygon shapes label their own corners (with hovertips);
+       the flat pole row would only duplicate them. */
+    if (shape === "triangle" || RADAR_SHAPES.indexOf(shape) >= 0 || shape === "quad-compass") {
+      $("poles").hidden = true;
+    }
+    shapeState = renderShapeWidget();
+  }
   renderReceipt();
   window.addEventListener("resize", function () {
     Object.keys(sliders).forEach(function (k) { sliders[k].render(); });
@@ -375,6 +1093,10 @@ window.SXPlacardWidget = {
   loadSkin: loadSkin,
   collectTopics: collectTopics,
   findTopic: findTopic,
-  mount: mount
+  mount: mount,
+  /* Pure helpers, exposed for the Node census/receipt suite. */
+  shapeOf: shapeOf,
+  parsePoleSeeds: parsePoleSeeds,
+  shapeFlankAssignments: shapeFlankAssignments
 };
 })();

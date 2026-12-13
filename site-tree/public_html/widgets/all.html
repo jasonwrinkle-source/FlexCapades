@@ -37,7 +37,7 @@ body.serve-up main{max-width:760px}
 <h1>FlexCapades Widget Library</h1>
 <p>One copy of every rating widget on every hypermap. Pick a map, find a topic, and its widget renders below — or serve one up by reference:
 <code>all.html?adv=-60&amp;rec=5#questcapades/xqu0076</code>.
-The reference names only the skin, the topic, and the seeded values (<code>adv</code>/<code>rec</code> leanings, <code>advApp</code>/<code>recApp</code> appetites); the form populates itself — poles, question, and hovertips load from the map data, in the app's exact wording.</p>
+The reference names only the skin, the topic, and the seeded values (<code>adv</code>/<code>rec</code> leanings, <code>advApp</code>/<code>recApp</code> appetites; for triangle and other declared-shape topics, <code>advPoles</code>/<code>recPoles</code> as <code>pole-key:value,pole-key:value</code>); the form populates itself — poles, question, and hovertips load from the map data, in the app's exact wording, and the widget renders the shape the topic declares (a triangle topic renders its triangle).</p>
 <div class="controls">
 <select id="wlSkin" aria-label="Map"></select>
 <input id="wlSearch" type="search" placeholder="Search topics on this map…" aria-label="Search topics">
@@ -56,7 +56,9 @@ The reference names only the skin, the topic, and the seeded values (<code>adv</
    Anchor scheme:  all.html?<seeds>#<skin>/<topic-id>
      e.g. all.html?adv=-60&rec=5&advApp=-60&recApp=5#questcapades/xqu0076
    Seeds ride in the query (adv/rec leanings, advApp/recApp
-   appetites, each -100..100, default 0 / the leaning); the anchor
+   appetites, each -100..100, default 0 / the leaning; declared
+   shapes also take advPoles/recPoles "pole-key:value,..." pole
+   values, with advApp/recApp as that flank's intensity); the anchor
    names the topic. With an anchor, only that topic's widget shows
    (the serve-up form, for frames). Without one, this page is the
    browsable catalogue: skin picker, topic search/list, and
@@ -87,7 +89,7 @@ W.SKINS.forEach(function (s) {
 
 function seeds() {
   var q = new URLSearchParams(location.search);
-  return { adv: q.get("adv"), rec: q.get("rec"), advApp: q.get("advApp"), recApp: q.get("recApp") };
+  return { adv: q.get("adv"), rec: q.get("rec"), advApp: q.get("advApp"), recApp: q.get("recApp"), advPoles: q.get("advPoles"), recPoles: q.get("recPoles") };
 }
 function anchor() {
   var m = /^#([a-z]+capades)\/([A-Za-z0-9_-]+)$/.exec(location.hash || "");
@@ -95,7 +97,7 @@ function anchor() {
 }
 function serveUrl(skin, topicId) {
   var s = seeds(), parts = [];
-  ["adv", "rec", "advApp", "recApp"].forEach(function (k) {
+  ["adv", "rec", "advApp", "recApp", "advPoles", "recPoles"].forEach(function (k) {
     if (s[k] != null && s[k] !== "") parts.push(k + "=" + encodeURIComponent(s[k]));
   });
   return location.pathname + (parts.length ? "?" + parts.join("&") : "") + "#" + skin + "/" + topicId;
@@ -138,7 +140,7 @@ function select(entry) {
   var s = seeds();
   W.mount(stage, {
     skin: currentSkin, topicId: entry.topic.id, topic: entry.topic,
-    adv: s.adv, rec: s.rec, advApp: s.advApp, recApp: s.recApp,
+    adv: s.adv, rec: s.rec, advApp: s.advApp, recApp: s.recApp, advPoles: s.advPoles, recPoles: s.recPoles,
     onReady: function (topic) { document.title = topic.name + " — FlexCapades Widget Library"; }
   });
   /* Record the reference in the address bar without switching to
@@ -180,7 +182,7 @@ function route() {
     var s = seeds();
     W.mount(stage, {
       skin: a.skin, topicId: a.topicId,
-      adv: s.adv, rec: s.rec, advApp: s.advApp, recApp: s.recApp,
+      adv: s.adv, rec: s.rec, advApp: s.advApp, recApp: s.recApp, advPoles: s.advPoles, recPoles: s.recPoles,
       onReady: function (topic) { document.title = topic.name + " — FlexCapades placard widget"; }
     });
   } else {
