@@ -132,7 +132,12 @@
                     // (sxDecodeTopicStance keys those off give/receive
                     // only), so the branch test alone would wrongly
                     // queue an already-rated stance topic.
-                    if (pending && Array.isArray(pending.scope) && pending.scope.indexOf(s) >= 0) {
+                    // Only the explicit MENTIONED block counts
+                    // (2026-12-12): pending.scope is the prompt's
+                    // topic list — with the full map in the prompt
+                    // that claimed nearly every unrated topic was
+                    // discussed. No explicit mention, no queue row.
+                    if (pending && Array.isArray(pending.mentioned) && pending.mentioned.indexOf(s) >= 0) {
                         let hasRating = false;
                         if (typeof window !== "undefined" && window.SX && typeof window.SX.sxMapTalkRecordedPoles === "function") {
                             try { hasRating = !!window.SX.sxMapTalkRecordedPoles(e, s); } catch (_) { hasRating = false; }
@@ -485,7 +490,7 @@
             if (!a) return;
             const r = Ro.querySelector(`.ondeck-branch[data-ondeck-tier="${t}"]`) || __sxOnDeckMakeSection(t);
             if (!r) return;
-            const o = r.querySelector(".outline-rows"), s = sxBuildOutlineRow(a, Go), l = n[t], c = l.indexOf(e);
+            const o = r.querySelector(".outline-rows"), s = sxBuildOutlineRow(Object.assign({}, a, { showBreadcrumb: true }), Go), l = n[t], c = l.indexOf(e);
             if ("inferred" === t) { __sxOnDeckAttachPrediction(s, Go, e); __sxOnDeckAttachReasons(s, Go, e); __sxOnDeckAttachAnnotations(s, Go, e); }
             let d = null;
             o.querySelectorAll(".outline-row[data-outline-id]").forEach(e => {
@@ -571,7 +576,7 @@
                 p.className = "outline-rows", o.forEach(e => {
                     const t = n.get(e);
                     if (!t) return;
-                    const rowEl = sxBuildOutlineRow(t, Go);
+                    const rowEl = sxBuildOutlineRow(Object.assign({}, t, { showBreadcrumb: true }), Go);
                     if (rowEl && "inferred" === tierKey) { __sxOnDeckAttachPrediction(rowEl, Go, e); __sxOnDeckAttachReasons(rowEl, Go, e); __sxOnDeckAttachAnnotations(rowEl, Go, e); }
                     p.append(rowEl);
                 }), s.append(p), s.addEventListener("toggle", () => __sxOnDeckPrune(s, e)), Ro.append(s);

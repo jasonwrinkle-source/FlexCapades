@@ -73,8 +73,7 @@
             var fl = sxCrossPlacardFlanks();
             var first = sxCreateCrossSlider({ dir: fl[0], get: () => sxCrossPlacardState(fl[0]), onChange: v => sxCrossPlacardWrite(fl[0], v), onRelease: () => sxCrossPlacardRelease() });
             var second = sxCreateCrossSlider({ dir: fl[1], get: () => sxCrossPlacardState(fl[1]), onChange: v => sxCrossPlacardWrite(fl[1], v), onRelease: () => sxCrossPlacardRelease() });
-            host.appendChild(first.root);
-            host.appendChild(second.root);
+            sxMountCrossPair(host, first, second);
             sxCrossPlacard = { first: first, second: second };
         }
         function sxSyncCrossSliderPlacard(shape) {

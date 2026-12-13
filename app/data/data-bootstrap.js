@@ -22594,8 +22594,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     first: sxCreateCrossSlider({ dir: fl[0], compact: true, get: () => getFlank(fl[0]), onChange: v => writeFlank(fl[0], v), onRelease: () => finishGesture() }),
                     second: sxCreateCrossSlider({ dir: fl[1], compact: true, get: () => getFlank(fl[1]), onChange: v => writeFlank(fl[1], v), onRelease: () => finishGesture() })
                 };
-                host.appendChild(crossPair.first.root);
-                host.appendChild(crossPair.second.root);
+                sxMountCrossPair(host, crossPair.first, crossPair.second);
                 return crossPair;
             };
             const redraw = () => {
@@ -23553,7 +23552,10 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
 /* --- Module: 03f3-cross-slider.js --- */
         // --- Cross Slider: the pair-topic control (2026-11-24) ---
         // Ported from the ruled mockup (ts-spaces/cross-slider-mockup).
-        // Two close-spaced lines, one puck per flank: the giving flank
+        // One long line, two pucks on it (owner ruling 2026-12-12,
+        // superseding the two close-spaced lines): sxMountCrossPair
+        // overlays the two flank instances on a single shared line,
+        // the settled widget-library form. The giving flank
         // (give on the classic skin, advocacy on stance skins) is a
         // filled disc, the receiving flank (receive / receptivity) an
         // open ring with a hollow transparent centre.
@@ -23855,6 +23857,23 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     } else clearTipAttrs(centerScaleEl);
                 }
                 scaleEl.classList.toggle("is-poles", scaleIsPoles);
+                // Pole colours: sxPoleColor is the single source of
+                // truth (03f1) — the end/centre labels take the same
+                // colour the hovertip name paints, never a CSS
+                // position palette (owner report 2026-12-12: Tactical
+                // Grid was green in the hovertip, red under the
+                // slider). The widget pack ships this module without
+                // 03f1; its mount is pair topics only, so the fallback
+                // mirrors sxPoleColor's two-pole default.
+                var paintPoleLabel = function (el, key, fallback) {
+                    var col = null;
+                    if (scaleIsPoles && scaleOpts.topicId && key && typeof sxPoleColor === "function") col = sxPoleColor(scaleOpts.topicId, key);
+                    if (!col && scaleIsPoles) col = fallback;
+                    el.style.color = col || "";
+                };
+                paintPoleLabel(leftScaleEl, scaleOpts.keys && scaleOpts.keys[0], "#22c55e");
+                paintPoleLabel(rightScaleEl, scaleOpts.keys && scaleOpts.keys[1], "#3b82f6");
+                if (centerScaleEl) paintPoleLabel(centerScaleEl, scaleOpts.centerKey, "#fbbf24");
                 if (scaleIsPoles && scaleOpts.topicId && scaleOpts.keys && scaleOpts.keys.length >= 2 && typeof sxSetPoleTip === "function") {
                     sxSetPoleTip(leftScaleEl, scaleOpts.topicId, scaleOpts.keys[0]);
                     sxSetPoleTip(rightScaleEl, scaleOpts.topicId, scaleOpts.keys[1]);
@@ -23892,6 +23911,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             // anywhere on puck/track/arm, closes cleanly on leave,
             // and a live drag pins it open regardless of pointer.
             var hoverOpen = false, hoverCloseT = null, hoverWatching = false;
+            var pairPeer = null; // set by sxMountCrossPair: the other flank on the shared line
             function hoverBoundsContains(x, y) {
                 var sr = stage.getBoundingClientRect();
                 if (x >= sr.left - 6 && x <= sr.right + 6 && y >= sr.top - 6 && y <= sr.bottom + 6) return true;
@@ -23907,6 +23927,9 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             function openHover() {
                 if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
                 if (!get()) return; // unrated: nothing to expand
+                // One line, two pucks: opening one flank's arm closes
+                // the other's (the settled library form).
+                if (pairPeer && pairPeer.closeHover) pairPeer.closeHover();
                 if (!hoverOpen) {
                     hoverOpen = true;
                     root.classList.add("arm-open");
@@ -23928,7 +23951,9 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 openHover();
             }
             puck.addEventListener("pointerenter", hoverEnter);
-            track.addEventListener("pointerenter", hoverEnter);
+            // Paired on one line, the track is shared: hovering it
+            // must not open the first flank's arm — pucks only.
+            track.addEventListener("pointerenter", function (e) { if (!root.dataset.xsPaired) hoverEnter(e); });
             root.addEventListener("pointerenter", function (e) {
                 if (hoverOpen && (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen")) openHover();
             });
@@ -24125,9 +24150,31 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 render();
                 onRelease(get());
             }
-            puck.addEventListener("pointerdown", start);
+            puck.addEventListener("pointerdown", function (e) {
+                // Coincident pucks on the shared line: the ring rides
+                // on top, so its hollow centre would swallow the
+                // disc's grab. A press in the ring's centre while
+                // the pucks coincide grabs the disc; the ring band
+                // itself still grabs the ring.
+                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden && root.dataset.xsPaired === "second") {
+                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
+                    var cx = mine.left + mine.width / 2, cy = mine.top + mine.height / 2;
+                    var coincident = Math.abs(cx - (theirs.left + theirs.width / 2)) <= 6 && Math.abs(cy - (theirs.top + theirs.height / 2)) <= 6;
+                    if (coincident && Math.hypot(e.clientX - cx, e.clientY - cy) <= mine.width * 0.28) { pairPeer.startDrag(e); return; }
+                }
+                start(e);
+            });
             track.addEventListener("pointerdown", function (e) {
                 if (e.target === puck || (puck.contains && puck.contains(e.target))) return;
+                // Shared line: a press on the line grabs the NEAREST
+                // puck (ties to the filled disc, so coincident pucks
+                // stay reachable even though the ring rides on top).
+                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden) {
+                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
+                    var dMine = Math.abs(e.clientX - (mine.left + mine.width / 2));
+                    var dTheirs = Math.abs(e.clientX - (theirs.left + theirs.width / 2));
+                    if (dTheirs < dMine) { pairPeer.startDrag(e); return; }
+                }
                 start(e);
             });
             puck.addEventListener("pointermove", move);
@@ -24182,6 +24229,10 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             render();
             return {
                 root: root,
+                puck: puck,
+                closeHover: closeHover,
+                startDrag: start,
+                setPairPeer: function (peer) { pairPeer = peer; },
                 labelEl: labelEl,
                 leftScaleEl: leftScaleEl,
                 rightScaleEl: rightScaleEl,
@@ -24231,6 +24282,30 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     render();
                 }
             };
+        }
+
+        // Mount a cross-slider pair on ONE long line with two pucks
+        // (owner ruling 2026-12-12): the two flank instances keep
+        // their own heads (label + values), appetite arms centred on
+        // their pucks, drag/keyboard/wheel handling and write paths;
+        // only the stages overlay, so the filled disc and the ring
+        // ride the same line and the pole labels show once, under
+        // it. The second instance's track line and scale are hidden
+        // by the .xs-pair rules; its track takes no pointer events,
+        // so the ring puck is the handle and the shared line itself
+        // grabs the nearest puck. A hidden second root (single-flank
+        // topics) collapses to the one head and line.
+        function sxMountCrossPair(host, first, second) {
+            var pair = document.createElement("div");
+            pair.className = "xs-pair";
+            first.root.dataset.xsPaired = "first";
+            second.root.dataset.xsPaired = "second";
+            if (first.setPairPeer) first.setPairPeer(second);
+            if (second.setPairPeer) second.setPairPeer(first);
+            pair.appendChild(first.root);
+            pair.appendChild(second.root);
+            if (host) host.appendChild(pair);
+            return pair;
         }
 
 /* --- Module: 03f4-polespace-switchbox.js --- */
@@ -25200,12 +25275,16 @@ var LabelRenderer = {
                     return null;
                 })();
                 const sxArc = v => null == v || !Number.isFinite(v) ? 0 : Math.max(0, Math.min(100, v)),
-                    sxOuterEl = e.byId("headerHorizonValue"), sxInnerEl = e.byId("headerPersonalValue"), sxCapEl = e.byId("headerRingCaption"), sxCtl = e.byId("headerHorizonControl"), sxInnerCtl = e.byId("headerPersonalControl") || (sxCtl && sxCtl.nextElementSibling);
+                    sxOuterEl = e.byId("headerHorizonValue"), sxInnerEl = e.byId("headerPersonalValue"), sxCtl = e.byId("headerHorizonControl"), sxInnerCtl = e.byId("headerPersonalControl") || (sxCtl && sxCtl.nextElementSibling);
                 if (sxOuterEl) { const a = sxArc(sxHdrVals && sxHdrVals.outer); sxOuterEl.style.strokeDasharray = `${a} ${100 - a}`; sxOuterEl.style.opacity = sxHdrVals && null != sxHdrVals.outer ? "1" : "0"; }
                 if (sxInnerEl) { const a = sxArc(sxHdrVals && sxHdrVals.inner); sxInnerEl.style.strokeDasharray = `${a} ${100 - a}`; sxInnerEl.style.opacity = sxHdrVals && null != sxHdrVals.inner ? "1" : "0"; }
-                if (sxCapEl) sxCapEl.textContent = sxHdrVals ? `${sxHdrVals.outerLabel} ${sxPctText(sxHdrVals.outer)} · ${sxHdrVals.innerLabel} ${sxPctText(sxHdrVals.inner)}` : "";
+                /* Header stats are hovertip-only (owner ruling 2026-12-12):
+                   no inline caption text beside the avatar/Share. Both
+                   figures ride in each ring's data-ui-tooltip (hover and
+                   focus) and in its aria-label. */
+                const sxHdrTip = sxHdrVals ? `${sxHdrVals.outerLabel} ${sxPctText(sxHdrVals.outer)} · ${sxHdrVals.innerLabel} ${sxPctText(sxHdrVals.inner)}. Tap for details.` : "";
                 if (sxCtl && sxHdrVals) {
-                    const outerTip = `${sxHdrVals.outerLabel}: ${sxPctText(sxHdrVals.outer)}. The share of the whole map attended to — rated or marked. Tap for details.`;
+                    const outerTip = sxHdrTip;
                     sxCtl.setAttribute("aria-label", outerTip);
                     sxCtl.dataset.uiTooltip = outerTip;
                     sxCtl.setAttribute("data-tooltip-name", sxHdrVals.outerLabel);
@@ -25214,7 +25293,7 @@ var LabelRenderer = {
                     delete sxCtl.dataset.uiTooltip;
                 }
                 if (sxInnerCtl && sxHdrVals) {
-                    const innerTip = `${sxHdrVals.innerLabel}: ${sxPctText(sxHdrVals.inner)}. How far into the map your strongest direction reaches. Tap for details.`;
+                    const innerTip = sxHdrTip;
                     sxInnerCtl.setAttribute("aria-label", innerTip);
                     sxInnerCtl.dataset.uiTooltip = innerTip;
                     sxInnerCtl.setAttribute("data-tooltip-name", sxHdrVals.innerLabel);
@@ -25259,12 +25338,11 @@ var LabelRenderer = {
                                 sxHugSvg.setAttribute("viewBox", `${sxR2(54 - sxSide / 2)} ${sxR2(54 - sxSide / 2)} ${sxR2(sxSide)} ${sxR2(sxSide)}`);
                                 const sxSeatPx = `${sxR2(sxSide * sxScale)}px`;
                                 sxHugWrap.style.width = sxSeatPx, sxHugWrap.style.height = sxSeatPx, sxHugWrap.style.flexBasis = sxSeatPx;
-                                /* The seat's 15px bottom margin is the numbers
-                                   caption's home inside the pill; when the
-                                   caption is empty (no values yet) it is dead
-                                   space inside the pill, so collapse it and the
+                                /* No inline numbers caption (hovertip-only,
+                                   2026-12-12), so the seat's 15px bottom
+                                   margin is dead space: collapse it and the
                                    pill closes fully around the assembly. */
-                                sxHugWrap.style.marginBottom = sxCapEl && sxCapEl.textContent && sxCapEl.textContent.trim() ? "" : "0px";
+                                sxHugWrap.style.marginBottom = "0px";
                             }
                         }
                     }
@@ -28223,8 +28301,7 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             var fl = sxCrossPlacardFlanks();
             var first = sxCreateCrossSlider({ dir: fl[0], get: () => sxCrossPlacardState(fl[0]), onChange: v => sxCrossPlacardWrite(fl[0], v), onRelease: () => sxCrossPlacardRelease() });
             var second = sxCreateCrossSlider({ dir: fl[1], get: () => sxCrossPlacardState(fl[1]), onChange: v => sxCrossPlacardWrite(fl[1], v), onRelease: () => sxCrossPlacardRelease() });
-            host.appendChild(first.root);
-            host.appendChild(second.root);
+            sxMountCrossPair(host, first, second);
             sxCrossPlacard = { first: first, second: second };
         }
         function sxSyncCrossSliderPlacard(shape) {
@@ -30005,11 +30082,36 @@ var xs = 0;
             d.tabIndex = 0, d.setAttribute("role", "button"), d.setAttribute("aria-label", `${e.label}. ${a ? "Expand or collapse nested topics. " : ""}Press and hold for description.`), 
             d.dataset.outlineDescription = sxPlacardAboutText(e), a && (d.dataset.outlineExpandable = "true", 
             d.setAttribute("aria-expanded", String(Boolean(e.expanded)))), c.append(d), e.showBreadcrumb && e.branch) {
+                // The grey subtitle is the topic's question (owner
+                // order 2026-12-12), not the branch breadcrumb —
+                // the breadcrumb rides as the subtitle's hovertip.
                 const crumb = document.createElement("small");
-                crumb.className = "outline-topic-crumb";
-                crumb.textContent = e.subName ? `${e.branch} › ${e.subName}` : e.branch;
+                crumb.className = "outline-topic-crumb outline-topic-question";
+                const catalog = (typeof window !== "undefined" && window.SX && window.SX.SX_SKIN_TOPICS) || null;
+                const entry = Array.isArray(catalog) ? catalog.find(x => x && x.id === e.id) : null;
+                const question = entry && entry.question ? String(entry.question).replace(/\s+/g, " ").trim() : "";
+                crumb.textContent = question || (e.subName ? `${e.branch} › ${e.subName}` : e.branch);
+                if (question) {
+                    crumb.setAttribute("data-ui-tooltip", e.subName ? `${e.branch} › ${e.subName}` : e.branch);
+                    crumb.setAttribute("data-tooltip-name", e.label);
+                }
                 c.append(crumb);
             }
+            // Mentioned status is a compact marker, not a grey
+            // paragraph (2026-12-12): only topics the paste-back
+            // explicitly listed as mentioned carry it.
+            try {
+                const pending = (typeof window !== "undefined" && window.SX && typeof window.SX.sxMapTalkPending === "function") ? window.SX.sxMapTalkPending(t) : null;
+                if (pending && Array.isArray(pending.mentioned) && pending.mentioned.indexOf(e.id) >= 0) {
+                    const chip = document.createElement("span");
+                    chip.className = "outline-mentioned-chip";
+                    chip.textContent = "Mentioned";
+                    chip.setAttribute("data-ui-tooltip", "Mentioned in the talk, not yet rated — it came up, but no position was expressed, so it waits for a hand rating.");
+                    chip.setAttribute("data-tooltip-name", e.label);
+                    chip.tabIndex = 0;
+                    c.append(chip);
+                }
+            } catch (err) { /* marker only; never break the row */ }
             if ("Imported" === e.kind) {
                 const e = document.createElement("small");
                 e.className = "outline-imported-note", e.textContent = "added topic", c.append(e);
@@ -30070,6 +30172,13 @@ var xs = 0;
                         sp.setAttribute("data-tooltip-tap-first", "");
                         sp.dataset.ratingTooltip = fallbackTip;
                     }
+                    // Pole colour from sxPoleColor, the single source
+                    // the hovertip name uses — not the CSS position
+                    // palette (kept only as a no-JS-colour fallback).
+                    if (poleKey && typeof sxPoleColor === "function") {
+                        const poleCol = sxPoleColor(e.id, poleKey);
+                        if (poleCol) sp.style.color = poleCol;
+                    }
                     sp.tabIndex = 0;
                     poleBar.appendChild(sp);
                 });
@@ -30094,8 +30203,7 @@ var xs = 0;
                 const mk = (dir, label) => sxCreateCrossSlider({ dir: dir, label: label, leftLabel: cfg.leftLabel, rightLabel: cfg.rightLabel, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey, isPoles: true, topicId: e.id, poleKeys: cfg.keys, compact: true, get: () => getFlank(dir), onChange: v => writeFlank(dir, v), onRelease: () => finishGesture() });
                 pair = { first: mk(fl[0], cfg.firstLabel), second: mk(fl[1], cfg.secondLabel) };
                 if (cfg.single) pair.second.root.hidden = true;
-                host.appendChild(pair.first.root);
-                host.appendChild(pair.second.root);
+                sxMountCrossPair(host, pair.first, pair.second);
                 n.__sxCrossPair = pair;
                 r.append(poleBar, host);
                 h.append(r);
@@ -30184,8 +30292,7 @@ var xs = 0;
                     if (cfg.firstTipKey) sxSetPoleTip(pair.first.labelEl, e.id, cfg.firstTipKey);
                     if (cfg.secondTipKey) sxSetPoleTip(pair.second.labelEl, e.id, cfg.secondTipKey);
                 }
-                host.appendChild(pair.first.root);
-                host.appendChild(pair.second.root);
+                sxMountCrossPair(host, pair.first, pair.second);
                 n.__sxCrossPair = pair;
                 }
             } else (i.single ? [ "give" ] : i.keys).forEach((n, a) => {
@@ -30388,7 +30495,12 @@ var __sxSeedValues = {
                     // (sxDecodeTopicStance keys those off give/receive
                     // only), so the branch test alone would wrongly
                     // queue an already-rated stance topic.
-                    if (pending && Array.isArray(pending.scope) && pending.scope.indexOf(s) >= 0) {
+                    // Only the explicit MENTIONED block counts
+                    // (2026-12-12): pending.scope is the prompt's
+                    // topic list — with the full map in the prompt
+                    // that claimed nearly every unrated topic was
+                    // discussed. No explicit mention, no queue row.
+                    if (pending && Array.isArray(pending.mentioned) && pending.mentioned.indexOf(s) >= 0) {
                         let hasRating = false;
                         if (typeof window !== "undefined" && window.SX && typeof window.SX.sxMapTalkRecordedPoles === "function") {
                             try { hasRating = !!window.SX.sxMapTalkRecordedPoles(e, s); } catch (_) { hasRating = false; }
@@ -30741,7 +30853,7 @@ var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate 
             if (!a) return;
             const r = Ro.querySelector(`.ondeck-branch[data-ondeck-tier="${t}"]`) || __sxOnDeckMakeSection(t);
             if (!r) return;
-            const o = r.querySelector(".outline-rows"), s = sxBuildOutlineRow(a, Go), l = n[t], c = l.indexOf(e);
+            const o = r.querySelector(".outline-rows"), s = sxBuildOutlineRow(Object.assign({}, a, { showBreadcrumb: true }), Go), l = n[t], c = l.indexOf(e);
             if ("inferred" === t) { __sxOnDeckAttachPrediction(s, Go, e); __sxOnDeckAttachReasons(s, Go, e); __sxOnDeckAttachAnnotations(s, Go, e); }
             let d = null;
             o.querySelectorAll(".outline-row[data-outline-id]").forEach(e => {
@@ -30827,7 +30939,7 @@ var __sxParkedSectionNames = {
                 p.className = "outline-rows", o.forEach(e => {
                     const t = n.get(e);
                     if (!t) return;
-                    const rowEl = sxBuildOutlineRow(t, Go);
+                    const rowEl = sxBuildOutlineRow(Object.assign({}, t, { showBreadcrumb: true }), Go);
                     if (rowEl && "inferred" === tierKey) { __sxOnDeckAttachPrediction(rowEl, Go, e); __sxOnDeckAttachReasons(rowEl, Go, e); __sxOnDeckAttachAnnotations(rowEl, Go, e); }
                     p.append(rowEl);
                 }), s.append(p), s.addEventListener("toggle", () => __sxOnDeckPrune(s, e)), Ro.append(s);
@@ -37413,6 +37525,18 @@ var sxShareCache = null;
         ];
     }
 
+    // Mentioned-but-unrated (owner report 2026-12-12): the talk's
+    // scope (the prompt's topic list — with the full map in the
+    // prompt, effectively every topic) must never imply a topic was
+    // mentioned. Only topics the paste-back explicitly lists as
+    // discussed-but-no-opinion count as mentioned; everything else
+    // was simply never reached.
+    function sxMentionedInstructionLines(multi) {
+        return [
+            "MENTIONED BUT NOT RATED — after the predicted-ratings block, add a second block delimited by <<<MENTIONED_START>>> and <<<MENTIONED_END>>> on their own lines, listing ONLY topics the discussion actually covered where " + (multi ? "that person" : "this person") + " expressed no opinion (merely listened, or the topic came up without a position): one topic-id per line" + (multi ? ", under a PROFILE: <name> line for the person who heard it without a position" : "") + ".",
+            "- A topic that was never reached, or only sat in the prompt's topic list or the FULL MAP appendix, is NOT mentioned — do not list it. A topic with a predicted-ratings line is not listed here either. If nothing qualifies, write the two delimiter lines with nothing between them."
+        ];
+    }
     function sxPredictedRatingsInstruction(topicIds, opts) {
         var ids = sxMapTalkLadderRatingOrder(topicIds || []);
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
@@ -37441,6 +37565,7 @@ var sxShareCache = null;
                 "- Every question the person expressed an opinion on gets a line, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics that were not discussed. Nothing else goes inside the block.",
                 "- Every prediction is provisional — a suggestion only, subject to the person's confirmation before anything is recorded.",
                 widgetLine,
+                ...sxMentionedInstructionLines(false),
                 "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
             ].filter(Boolean).join("\n");
         }
@@ -37473,6 +37598,7 @@ var sxShareCache = null;
             "- Every question a person expressed an opinion on gets a line under their PROFILE section, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics that were not discussed. Nothing else goes inside the block.",
             "- Every prediction is provisional — a suggestion only, subject to that person's confirmation before anything is recorded.",
             widgetLine,
+            ...sxMentionedInstructionLines(true),
             "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
         ].filter(Boolean).join("\n");
     }
@@ -38093,6 +38219,56 @@ var sxShareCache = null;
         return { delimited: true, invalid: false, weights: weights, error: null };
     }
 
+    // Mentioned-topics parser — the <<<MENTIONED_START>>> /
+    // <<<MENTIONED_END>>> block: one topic-id per line, the topics
+    // the discussion actually covered where the person expressed
+    // no opinion. This explicit list is the ONLY source of
+    // "mentioned" — the prompt's topic list never implies it
+    // (owner report 2026-12-12: with the full map in the prompt,
+    // scope-as-mentioned claimed nearly every unrated topic was
+    // discussed). Partial acceptance like the ratings block: a
+    // bad line rejects that line only, named in rejections; an
+    // empty block is valid and means nothing was merely mentioned.
+    // Multi-person form carries PROFILE: <name> sections.
+    // Returns { delimited, invalid, mentioned, rejections, error };
+    // mentioned: [{ topicId, label, profileName }], deduped.
+    function sxParseMentionedTopics(rawText, validTopics, validProfiles) {
+        var src = String(rawText || "");
+        var openTag = "<<<MENTIONED_START>>>";
+        var closeTag = "<<<MENTIONED_END>>>";
+        var starts = src.split(openTag).length - 1, ends = src.split(closeTag).length - 1;
+        if (!starts && !ends) return { delimited: false, invalid: false, mentioned: [], rejections: [], error: null };
+        if (starts !== 1 || ends !== 1) return { delimited: true, invalid: true, mentioned: [], rejections: [], error: "The mentioned-topics block must appear exactly once." };
+        var sIdx = src.indexOf(openTag), eIdx = src.indexOf(closeTag);
+        if (sIdx < 0 || eIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, mentioned: [], rejections: [], error: "The mentioned-topics block is not properly closed." };
+        var body = src.slice(sIdx + openTag.length, eIdx).trim();
+        var multi = !!(validProfiles && validProfiles.length > 1);
+        var mentioned = [], rejections = [], seen = {};
+        var currentProfile = null, profileBroken = false;
+        if (body) body.split(/\r?\n/).forEach(function (rawLine) {
+            var line = rawLine.trim();
+            if (!line) return;
+            var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
+            if (pm) {
+                if (!multi) { rejections.push({ line: line, error: "A PROFILE line appears in a one-person talk — there is only one person here." }); profileBroken = true; currentProfile = null; return; }
+                var pname = pm[1].trim();
+                var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === pname.toLowerCase(); });
+                if (hits.length !== 1) { rejections.push({ line: line, error: "Unknown person in the mentioned topics: " + pname + "." }); profileBroken = true; currentProfile = null; return; }
+                currentProfile = hits[0]; profileBroken = false;
+                return;
+            }
+            if (multi && !currentProfile) { rejections.push({ line: line, error: profileBroken ? "Mentioned topic under an unknown PROFILE section: " + line + "." : "Mentioned topic before any PROFILE line: " + line + "." }); return; }
+            var tid = line.split("|")[0].trim();
+            var info = validTopics && validTopics[tid];
+            if (!info) { rejections.push({ line: line, error: "Unknown topic in the mentioned topics: " + tid + "." }); return; }
+            var key = (currentProfile || "") + "\0" + tid;
+            if (seen[key]) return;
+            seen[key] = true;
+            mentioned.push({ topicId: tid, label: info.label || tid, profileName: currentProfile });
+        });
+        return { delimited: true, invalid: false, mentioned: mentioned, rejections: rejections, error: null };
+    }
+
     // The profile confirmed ratings record onto: the persistent
     // "You" profile (by stored id), or a fresh one created on first
     // confirm. Returns { profileId, isNew }. isNew means the profile
@@ -38156,14 +38332,20 @@ var sxShareCache = null;
     // the talk's topic list; the ratings and reasons are the valid
     // parsed blocks only. A paste with no valid block clears the
     // entry (the paste-back is gone). Returns the entry or null.
-    function sxMapTalkPendingSet(profileId, topicIds, ratingsRes, reasonsRes, annotationsRes) {
+    function sxMapTalkPendingSet(profileId, topicIds, ratingsRes, reasonsRes, annotationsRes, mentionedRes) {
         if (!profileId) return null;
         var hasRatings = !!(ratingsRes && ratingsRes.delimited && !ratingsRes.invalid && ratingsRes.predictions && ratingsRes.predictions.length);
         var hasReasons = !!(reasonsRes && reasonsRes.delimited && !reasonsRes.invalid && reasonsRes.weights && reasonsRes.weights.length);
         var hasAnnotations = !!(annotationsRes && annotationsRes.delimited && !annotationsRes.invalid && annotationsRes.annotations && annotationsRes.annotations.length);
-        if (!hasRatings && !hasReasons && !hasAnnotations) { delete __sxMapTalkPending[profileId]; return null; }
-        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {} };
+        var hasMentioned = !!(mentionedRes && mentionedRes.delimited && !mentionedRes.invalid && mentionedRes.mentioned && mentionedRes.mentioned.length);
+        if (!hasRatings && !hasReasons && !hasAnnotations && !hasMentioned) { delete __sxMapTalkPending[profileId]; return null; }
+        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {}, mentioned: [] };
+        // scope is the prompt's topic list, kept as a record of the
+        // talk's range only — it never implies a topic was
+        // mentioned (2026-12-12). entry.mentioned, from the
+        // explicit MENTIONED block, is the only mentioned source.
         entry.scope = (topicIds || []).filter(Boolean).slice();
+        entry.mentioned = hasMentioned ? mentionedRes.mentioned.map(function (m) { return m.topicId; }) : [];
         entry.ratings = {};
         entry.reasons = {};
         entry.annotations = {};
@@ -38200,8 +38382,9 @@ var sxShareCache = null;
         var parked = __sxMapTalkPending[__sxMapTalkPendingNew];
         if (!parked) return;
         delete __sxMapTalkPending[__sxMapTalkPendingNew];
-        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {} };
+        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {}, mentioned: [] };
         if (parked.scope && parked.scope.length) entry.scope = parked.scope.slice();
+        if (parked.mentioned && parked.mentioned.length) entry.mentioned = parked.mentioned.slice();
         Object.keys(parked.ratings || {}).forEach(function (k) { entry.ratings[k] = parked.ratings[k]; });
         Object.keys(parked.reasons || {}).forEach(function (k) { entry.reasons[k] = parked.reasons[k]; });
         Object.keys(parked.annotations || {}).forEach(function (k) { entry.annotations[k] = parked.annotations[k]; });
@@ -38615,6 +38798,7 @@ var sxShareCache = null;
         var lookup = sxMapTalkReasonLookup(validIds);
         var res2 = sxParsePredictedReasons(rawText, lookup, validNames);
         var res3 = sxParsePredictedAnnotations(rawText, valid, lookup, validNames);
+        var res4 = sxParseMentionedTopics(rawText, valid, validNames);
         // The paste-back's predictions become the On Deck pending
         // state: the talk's scope (topicIds — the prompt's topic
         // list) plus the valid parsed blocks. Confirming or
@@ -38626,15 +38810,16 @@ var sxShareCache = null;
             // 2026-12-11): the block keeps the one-person form, but
             // the predictions belong to that profile — never to the
             // zero-profile "You" key.
-            sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3);
+            sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3, res4);
             byProfile[people[0].id] = {
                 id: people[0].id, name: people[0].name,
                 ratings: (!res.invalid && res.predictions) || [],
                 weights: (!res2.invalid && res2.weights) || [],
-                annotations: (!res3.invalid && res3.annotations) || []
+                annotations: (!res3.invalid && res3.annotations) || [],
+                mentioned: (!res4.invalid && res4.mentioned) || []
             };
         } else if (!multi) {
-            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3);
+            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3, res4);
         } else {
             // File each prediction under its own profile id.
             var bucketFor = function (profileName) {
@@ -38646,33 +38831,40 @@ var sxShareCache = null;
             (res.predictions || []).forEach(function (p) {
                 var person = bucketFor(p.profileName);
                 if (!person) return;
-                var bk = byProfile[person.id] || (byProfile[person.id] = { id: person.id, name: person.name, ratings: [], weights: [], annotations: [] });
+                var bk = byProfile[person.id] || (byProfile[person.id] = { id: person.id, name: person.name, ratings: [], weights: [], annotations: [], mentioned: [] });
                 bk.ratings.push(p);
             });
             (res2.weights || []).forEach(function (w) {
                 var person2 = bucketFor(w.name);
                 if (!person2) return;
-                var bk2 = byProfile[person2.id] || (byProfile[person2.id] = { id: person2.id, name: person2.name, ratings: [], weights: [], annotations: [] });
+                var bk2 = byProfile[person2.id] || (byProfile[person2.id] = { id: person2.id, name: person2.name, ratings: [], weights: [], annotations: [], mentioned: [] });
                 bk2.weights.push(w);
             });
             (res3.annotations || []).forEach(function (a) {
                 var person3 = bucketFor(a.profileName);
                 if (!person3) return;
-                var bk3a = byProfile[person3.id] || (byProfile[person3.id] = { id: person3.id, name: person3.name, ratings: [], weights: [], annotations: [] });
+                var bk3a = byProfile[person3.id] || (byProfile[person3.id] = { id: person3.id, name: person3.name, ratings: [], weights: [], annotations: [], mentioned: [] });
                 bk3a.annotations.push(a);
+            });
+            (res4.mentioned || []).forEach(function (m) {
+                var person4 = bucketFor(m.profileName);
+                if (!person4) return;
+                var bk4 = byProfile[person4.id] || (byProfile[person4.id] = { id: person4.id, name: person4.name, ratings: [], weights: [], annotations: [], mentioned: [] });
+                (bk4.mentioned = bk4.mentioned || []).push(m);
             });
             var ids = Object.keys(byProfile);
             if (!ids.length) {
                 // Nothing valid for anyone: the old clear behavior on
                 // the default key, participant entries untouched.
-                sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3);
+                sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3, res4);
             } else {
                 ids.forEach(function (pid) {
                     var bk = byProfile[pid];
                     sxMapTalkPendingSet(pid, topicIds || [],
                         { delimited: true, invalid: false, predictions: bk.ratings },
                         { delimited: true, invalid: false, weights: bk.weights },
-                        { delimited: true, invalid: false, annotations: bk.annotations });
+                        { delimited: true, invalid: false, annotations: bk.annotations },
+                        { delimited: true, invalid: false, mentioned: bk.mentioned || [] });
                 });
             }
         }
@@ -38682,7 +38874,7 @@ var sxShareCache = null;
             else if (res.delimited && res.rejections && res.rejections.length) msgs.push("Some predicted-rating lines were not used: " + res.rejections.map(function (r) { return r.error; }).join(" "));
             if (res2.delimited && res2.invalid) msgs.push("Predicted reasons not used: " + (res2.error || "the block could not be read."));
             if (res3.delimited && res3.invalid) msgs.push("Annotations not used: " + (res3.error || "the block could not be read."));
-            var hasWaiting = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length);
+            var hasWaiting = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length) || (!res4.invalid && res4.mentioned.length);
             if (msgs.length && !hasWaiting) statusEl.textContent = msgs.join(" ");
             else if (!res.delimited && !res2.delimited && !res3.delimited) statusEl.textContent = "";
             else {
@@ -38704,7 +38896,7 @@ var sxShareCache = null;
         }
         if (container) {
             container.replaceChildren();
-            var hasValid = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length);
+            var hasValid = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length) || (!res4.invalid && res4.mentioned.length);
             if (!hasValid) {
                 container.hidden = true;
             } else {
@@ -38731,7 +38923,7 @@ var sxShareCache = null;
                 container.appendChild(btn);
             }
         }
-        return { ratings: res, reasons: res2, annotations: res3, profiles: byProfile };
+        return { ratings: res, reasons: res2, annotations: res3, mentioned: res4, profiles: byProfile };
     }
 
     SX.sxMapTalkReference = null;
@@ -38768,6 +38960,7 @@ var sxShareCache = null;
     SX.sxAnnotationStoredText = sxAnnotationStoredText;
     SX.sxWritePendingAnnotation = sxWritePendingAnnotation;
     SX.sxParsePredictedReasons = sxParsePredictedReasons;
+    SX.sxParseMentionedTopics = sxParseMentionedTopics;
     SX.sxMapTalkRecordedPoles = sxMapTalkRecordedPoles;
     SX.sxMapTalkRecordedReceptivity = sxMapTalkRecordedReceptivity;
     SX.sxMapTalkRatingChanges = sxMapTalkRatingChanges;
@@ -51963,8 +52156,9 @@ var yS = Boolean(sxListRouteHash()), bS = Boolean(sxMapRouteHash()), vS = Boolea
             svg.setAttribute("viewBox", r2(54 - side / 2) + " " + r2(54 - side / 2) + " " + r2(side) + " " + r2(side));
             var px = r2(side * scale) + "px";
             wrap.style.width = px, wrap.style.height = px, wrap.style.flexBasis = px;
-            var cap = document.getElementById("headerRingCaption");
-            wrap.style.marginBottom = cap && cap.textContent && cap.textContent.trim() ? "" : "0px";
+            /* Header stats are hovertip-only (2026-12-12): no inline
+               caption, so no bottom margin is reserved for one. */
+            wrap.style.marginBottom = "0px";
         } catch (err) { /* geometry only; a failure leaves the stylesheet seat untouched */ window.SX.sxErrLog("07-header-hug:34", err); }
     }
     if ("loading" === document.readyState) document.addEventListener("DOMContentLoaded", hug); else hug();

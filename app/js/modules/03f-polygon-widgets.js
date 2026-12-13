@@ -232,8 +232,7 @@
                     first: sxCreateCrossSlider({ dir: fl[0], compact: true, get: () => getFlank(fl[0]), onChange: v => writeFlank(fl[0], v), onRelease: () => finishGesture() }),
                     second: sxCreateCrossSlider({ dir: fl[1], compact: true, get: () => getFlank(fl[1]), onChange: v => writeFlank(fl[1], v), onRelease: () => finishGesture() })
                 };
-                host.appendChild(crossPair.first.root);
-                host.appendChild(crossPair.second.root);
+                sxMountCrossPair(host, crossPair.first, crossPair.second);
                 return crossPair;
             };
             const redraw = () => {

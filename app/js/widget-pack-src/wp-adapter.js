@@ -284,8 +284,8 @@ function wpMountPair(el, opts) {
             onRelease: function () {}
         });
         WP.sliders.push(slider);
-        el.appendChild(slider.root);
     });
+    sxMountCrossPair(el, WP.sliders[0], WP.sliders[1]);
     return {
         getValue: function () { return wpDeepCopy(WP.raw); },
         setValue: function (raw) {

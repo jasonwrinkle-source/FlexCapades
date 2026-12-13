@@ -640,6 +640,18 @@
         ];
     }
 
+    // Mentioned-but-unrated (owner report 2026-12-12): the talk's
+    // scope (the prompt's topic list — with the full map in the
+    // prompt, effectively every topic) must never imply a topic was
+    // mentioned. Only topics the paste-back explicitly lists as
+    // discussed-but-no-opinion count as mentioned; everything else
+    // was simply never reached.
+    function sxMentionedInstructionLines(multi) {
+        return [
+            "MENTIONED BUT NOT RATED — after the predicted-ratings block, add a second block delimited by <<<MENTIONED_START>>> and <<<MENTIONED_END>>> on their own lines, listing ONLY topics the discussion actually covered where " + (multi ? "that person" : "this person") + " expressed no opinion (merely listened, or the topic came up without a position): one topic-id per line" + (multi ? ", under a PROFILE: <name> line for the person who heard it without a position" : "") + ".",
+            "- A topic that was never reached, or only sat in the prompt's topic list or the FULL MAP appendix, is NOT mentioned — do not list it. A topic with a predicted-ratings line is not listed here either. If nothing qualifies, write the two delimiter lines with nothing between them."
+        ];
+    }
     function sxPredictedRatingsInstruction(topicIds, opts) {
         var ids = sxMapTalkLadderRatingOrder(topicIds || []);
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
@@ -668,6 +680,7 @@
                 "- Every question the person expressed an opinion on gets a line, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics that were not discussed. Nothing else goes inside the block.",
                 "- Every prediction is provisional — a suggestion only, subject to the person's confirmation before anything is recorded.",
                 widgetLine,
+                ...sxMentionedInstructionLines(false),
                 "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
             ].filter(Boolean).join("\n");
         }
@@ -700,6 +713,7 @@
             "- Every question a person expressed an opinion on gets a line under their PROFILE section, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics that were not discussed. Nothing else goes inside the block.",
             "- Every prediction is provisional — a suggestion only, subject to that person's confirmation before anything is recorded.",
             widgetLine,
+            ...sxMentionedInstructionLines(true),
             "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
         ].filter(Boolean).join("\n");
     }
@@ -1320,6 +1334,56 @@
         return { delimited: true, invalid: false, weights: weights, error: null };
     }
 
+    // Mentioned-topics parser — the <<<MENTIONED_START>>> /
+    // <<<MENTIONED_END>>> block: one topic-id per line, the topics
+    // the discussion actually covered where the person expressed
+    // no opinion. This explicit list is the ONLY source of
+    // "mentioned" — the prompt's topic list never implies it
+    // (owner report 2026-12-12: with the full map in the prompt,
+    // scope-as-mentioned claimed nearly every unrated topic was
+    // discussed). Partial acceptance like the ratings block: a
+    // bad line rejects that line only, named in rejections; an
+    // empty block is valid and means nothing was merely mentioned.
+    // Multi-person form carries PROFILE: <name> sections.
+    // Returns { delimited, invalid, mentioned, rejections, error };
+    // mentioned: [{ topicId, label, profileName }], deduped.
+    function sxParseMentionedTopics(rawText, validTopics, validProfiles) {
+        var src = String(rawText || "");
+        var openTag = "<<<MENTIONED_START>>>";
+        var closeTag = "<<<MENTIONED_END>>>";
+        var starts = src.split(openTag).length - 1, ends = src.split(closeTag).length - 1;
+        if (!starts && !ends) return { delimited: false, invalid: false, mentioned: [], rejections: [], error: null };
+        if (starts !== 1 || ends !== 1) return { delimited: true, invalid: true, mentioned: [], rejections: [], error: "The mentioned-topics block must appear exactly once." };
+        var sIdx = src.indexOf(openTag), eIdx = src.indexOf(closeTag);
+        if (sIdx < 0 || eIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, mentioned: [], rejections: [], error: "The mentioned-topics block is not properly closed." };
+        var body = src.slice(sIdx + openTag.length, eIdx).trim();
+        var multi = !!(validProfiles && validProfiles.length > 1);
+        var mentioned = [], rejections = [], seen = {};
+        var currentProfile = null, profileBroken = false;
+        if (body) body.split(/\r?\n/).forEach(function (rawLine) {
+            var line = rawLine.trim();
+            if (!line) return;
+            var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
+            if (pm) {
+                if (!multi) { rejections.push({ line: line, error: "A PROFILE line appears in a one-person talk — there is only one person here." }); profileBroken = true; currentProfile = null; return; }
+                var pname = pm[1].trim();
+                var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === pname.toLowerCase(); });
+                if (hits.length !== 1) { rejections.push({ line: line, error: "Unknown person in the mentioned topics: " + pname + "." }); profileBroken = true; currentProfile = null; return; }
+                currentProfile = hits[0]; profileBroken = false;
+                return;
+            }
+            if (multi && !currentProfile) { rejections.push({ line: line, error: profileBroken ? "Mentioned topic under an unknown PROFILE section: " + line + "." : "Mentioned topic before any PROFILE line: " + line + "." }); return; }
+            var tid = line.split("|")[0].trim();
+            var info = validTopics && validTopics[tid];
+            if (!info) { rejections.push({ line: line, error: "Unknown topic in the mentioned topics: " + tid + "." }); return; }
+            var key = (currentProfile || "") + "\0" + tid;
+            if (seen[key]) return;
+            seen[key] = true;
+            mentioned.push({ topicId: tid, label: info.label || tid, profileName: currentProfile });
+        });
+        return { delimited: true, invalid: false, mentioned: mentioned, rejections: rejections, error: null };
+    }
+
     // The profile confirmed ratings record onto: the persistent
     // "You" profile (by stored id), or a fresh one created on first
     // confirm. Returns { profileId, isNew }. isNew means the profile
@@ -1383,14 +1447,20 @@
     // the talk's topic list; the ratings and reasons are the valid
     // parsed blocks only. A paste with no valid block clears the
     // entry (the paste-back is gone). Returns the entry or null.
-    function sxMapTalkPendingSet(profileId, topicIds, ratingsRes, reasonsRes, annotationsRes) {
+    function sxMapTalkPendingSet(profileId, topicIds, ratingsRes, reasonsRes, annotationsRes, mentionedRes) {
         if (!profileId) return null;
         var hasRatings = !!(ratingsRes && ratingsRes.delimited && !ratingsRes.invalid && ratingsRes.predictions && ratingsRes.predictions.length);
         var hasReasons = !!(reasonsRes && reasonsRes.delimited && !reasonsRes.invalid && reasonsRes.weights && reasonsRes.weights.length);
         var hasAnnotations = !!(annotationsRes && annotationsRes.delimited && !annotationsRes.invalid && annotationsRes.annotations && annotationsRes.annotations.length);
-        if (!hasRatings && !hasReasons && !hasAnnotations) { delete __sxMapTalkPending[profileId]; return null; }
-        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {} };
+        var hasMentioned = !!(mentionedRes && mentionedRes.delimited && !mentionedRes.invalid && mentionedRes.mentioned && mentionedRes.mentioned.length);
+        if (!hasRatings && !hasReasons && !hasAnnotations && !hasMentioned) { delete __sxMapTalkPending[profileId]; return null; }
+        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {}, mentioned: [] };
+        // scope is the prompt's topic list, kept as a record of the
+        // talk's range only — it never implies a topic was
+        // mentioned (2026-12-12). entry.mentioned, from the
+        // explicit MENTIONED block, is the only mentioned source.
         entry.scope = (topicIds || []).filter(Boolean).slice();
+        entry.mentioned = hasMentioned ? mentionedRes.mentioned.map(function (m) { return m.topicId; }) : [];
         entry.ratings = {};
         entry.reasons = {};
         entry.annotations = {};
@@ -1427,8 +1497,9 @@
         var parked = __sxMapTalkPending[__sxMapTalkPendingNew];
         if (!parked) return;
         delete __sxMapTalkPending[__sxMapTalkPendingNew];
-        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {} };
+        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {}, mentioned: [] };
         if (parked.scope && parked.scope.length) entry.scope = parked.scope.slice();
+        if (parked.mentioned && parked.mentioned.length) entry.mentioned = parked.mentioned.slice();
         Object.keys(parked.ratings || {}).forEach(function (k) { entry.ratings[k] = parked.ratings[k]; });
         Object.keys(parked.reasons || {}).forEach(function (k) { entry.reasons[k] = parked.reasons[k]; });
         Object.keys(parked.annotations || {}).forEach(function (k) { entry.annotations[k] = parked.annotations[k]; });
@@ -1842,6 +1913,7 @@
         var lookup = sxMapTalkReasonLookup(validIds);
         var res2 = sxParsePredictedReasons(rawText, lookup, validNames);
         var res3 = sxParsePredictedAnnotations(rawText, valid, lookup, validNames);
+        var res4 = sxParseMentionedTopics(rawText, valid, validNames);
         // The paste-back's predictions become the On Deck pending
         // state: the talk's scope (topicIds — the prompt's topic
         // list) plus the valid parsed blocks. Confirming or
@@ -1853,15 +1925,16 @@
             // 2026-12-11): the block keeps the one-person form, but
             // the predictions belong to that profile — never to the
             // zero-profile "You" key.
-            sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3);
+            sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3, res4);
             byProfile[people[0].id] = {
                 id: people[0].id, name: people[0].name,
                 ratings: (!res.invalid && res.predictions) || [],
                 weights: (!res2.invalid && res2.weights) || [],
-                annotations: (!res3.invalid && res3.annotations) || []
+                annotations: (!res3.invalid && res3.annotations) || [],
+                mentioned: (!res4.invalid && res4.mentioned) || []
             };
         } else if (!multi) {
-            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3);
+            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3, res4);
         } else {
             // File each prediction under its own profile id.
             var bucketFor = function (profileName) {
@@ -1873,33 +1946,40 @@
             (res.predictions || []).forEach(function (p) {
                 var person = bucketFor(p.profileName);
                 if (!person) return;
-                var bk = byProfile[person.id] || (byProfile[person.id] = { id: person.id, name: person.name, ratings: [], weights: [], annotations: [] });
+                var bk = byProfile[person.id] || (byProfile[person.id] = { id: person.id, name: person.name, ratings: [], weights: [], annotations: [], mentioned: [] });
                 bk.ratings.push(p);
             });
             (res2.weights || []).forEach(function (w) {
                 var person2 = bucketFor(w.name);
                 if (!person2) return;
-                var bk2 = byProfile[person2.id] || (byProfile[person2.id] = { id: person2.id, name: person2.name, ratings: [], weights: [], annotations: [] });
+                var bk2 = byProfile[person2.id] || (byProfile[person2.id] = { id: person2.id, name: person2.name, ratings: [], weights: [], annotations: [], mentioned: [] });
                 bk2.weights.push(w);
             });
             (res3.annotations || []).forEach(function (a) {
                 var person3 = bucketFor(a.profileName);
                 if (!person3) return;
-                var bk3a = byProfile[person3.id] || (byProfile[person3.id] = { id: person3.id, name: person3.name, ratings: [], weights: [], annotations: [] });
+                var bk3a = byProfile[person3.id] || (byProfile[person3.id] = { id: person3.id, name: person3.name, ratings: [], weights: [], annotations: [], mentioned: [] });
                 bk3a.annotations.push(a);
+            });
+            (res4.mentioned || []).forEach(function (m) {
+                var person4 = bucketFor(m.profileName);
+                if (!person4) return;
+                var bk4 = byProfile[person4.id] || (byProfile[person4.id] = { id: person4.id, name: person4.name, ratings: [], weights: [], annotations: [], mentioned: [] });
+                (bk4.mentioned = bk4.mentioned || []).push(m);
             });
             var ids = Object.keys(byProfile);
             if (!ids.length) {
                 // Nothing valid for anyone: the old clear behavior on
                 // the default key, participant entries untouched.
-                sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3);
+                sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3, res4);
             } else {
                 ids.forEach(function (pid) {
                     var bk = byProfile[pid];
                     sxMapTalkPendingSet(pid, topicIds || [],
                         { delimited: true, invalid: false, predictions: bk.ratings },
                         { delimited: true, invalid: false, weights: bk.weights },
-                        { delimited: true, invalid: false, annotations: bk.annotations });
+                        { delimited: true, invalid: false, annotations: bk.annotations },
+                        { delimited: true, invalid: false, mentioned: bk.mentioned || [] });
                 });
             }
         }
@@ -1909,7 +1989,7 @@
             else if (res.delimited && res.rejections && res.rejections.length) msgs.push("Some predicted-rating lines were not used: " + res.rejections.map(function (r) { return r.error; }).join(" "));
             if (res2.delimited && res2.invalid) msgs.push("Predicted reasons not used: " + (res2.error || "the block could not be read."));
             if (res3.delimited && res3.invalid) msgs.push("Annotations not used: " + (res3.error || "the block could not be read."));
-            var hasWaiting = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length);
+            var hasWaiting = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length) || (!res4.invalid && res4.mentioned.length);
             if (msgs.length && !hasWaiting) statusEl.textContent = msgs.join(" ");
             else if (!res.delimited && !res2.delimited && !res3.delimited) statusEl.textContent = "";
             else {
@@ -1931,7 +2011,7 @@
         }
         if (container) {
             container.replaceChildren();
-            var hasValid = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length);
+            var hasValid = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length) || (!res4.invalid && res4.mentioned.length);
             if (!hasValid) {
                 container.hidden = true;
             } else {
@@ -1958,7 +2038,7 @@
                 container.appendChild(btn);
             }
         }
-        return { ratings: res, reasons: res2, annotations: res3, profiles: byProfile };
+        return { ratings: res, reasons: res2, annotations: res3, mentioned: res4, profiles: byProfile };
     }
 
     SX.sxMapTalkReference = null;
@@ -1995,6 +2075,7 @@
     SX.sxAnnotationStoredText = sxAnnotationStoredText;
     SX.sxWritePendingAnnotation = sxWritePendingAnnotation;
     SX.sxParsePredictedReasons = sxParsePredictedReasons;
+    SX.sxParseMentionedTopics = sxParseMentionedTopics;
     SX.sxMapTalkRecordedPoles = sxMapTalkRecordedPoles;
     SX.sxMapTalkRecordedReceptivity = sxMapTalkRecordedReceptivity;
     SX.sxMapTalkRatingChanges = sxMapTalkRatingChanges;

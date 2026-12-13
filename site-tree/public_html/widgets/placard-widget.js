@@ -313,11 +313,20 @@ function render(container, topic, topicId, state) {
   var poles = shape === "single"
     ? [{ key: "self", label: "this appeals" }]
     : topicPoles(topic);
-  var poleColors = SHAPE_COLORS[shape] || COLORS;
-  function poleColor(i) { return poleColors[i % poleColors.length]; }
   var isLine = topic.widget === "trilinear-line" || topic.archetype === "line";
   var isSingle = shape === "single";
   var isGiveReceive = isCross && !isLine && !isSingle && poles.length === 2 && poles[0].key === "give" && poles[1].key === "receive";
+  /* Pole colours mirror the app's sxPoleColor (03f1), the single
+     source of truth: line topics wear the spectrum (red/amber/
+     green, red/green for two poles); pair topics (xy-switchbox and
+     give/receive) wear green/blue. Colouring cross topics by the
+     generic COLORS position palette made Tactical Grid red here
+     and green in the app hovertip (owner report 2026-12-12). */
+  var poleColors = SHAPE_COLORS[shape] || (isLine
+    ? (poles.length === 2 ? ["#f87171", "#4ade80"] : COLORS)
+    : isSingle ? COLORS
+    : ["#22c55e", "#3b82f6"]);
+  function poleColor(i) { return poleColors[i % poleColors.length]; }
   var root = document.createElement("div");
   /* Settled form: line and single/self questions put both pucks
      on ONE line (advocacy filled disc, receptivity ring), each

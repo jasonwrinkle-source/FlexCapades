@@ -133,7 +133,6 @@ main.shell>header.intro{position:relative;z-index:95;flex:0 0 auto;grid-template
 main.shell>header.intro h1{font-size:clamp(20px,1.9vw,26px);line-height:1}
 main.shell>header.intro>.guide-cluster{position:relative;z-index:96;height:100%;align-items:center;gap:6px;overflow:visible}
 main.shell>header.intro .guide-avatar-wrap{align-self:flex-start;margin-top:2px;margin-bottom:0!important;border-radius:50%;background:var(--paper);box-shadow:0 3px 10px rgba(0,0,0,.48)}
-main.shell>header.intro .header-ring-numbers{left:auto;right:-36px;top:calc(100% + 1px);transform:none;margin-top:0;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--paper) 90%,transparent);font-size:10px;line-height:1.2;text-align:right}
 main.shell>header.intro #reviewLink{min-height:36px;padding:4px 10px}
 main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;font-size:18px;line-height:1}
 .sx-titlebar{display:flex;align-items:center;gap:10px;min-height:var(--sx-view-header-height);height:var(--sx-view-header-height);max-height:var(--sx-view-header-height);padding:0 14px;box-sizing:border-box;border-bottom:1px solid var(--line);background:var(--paper-2)}
@@ -150,7 +149,7 @@ main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;
 .outline-shell{grid-template-rows:auto auto minmax(0,1fr)!important;background:var(--paper)}
 .safety-shell{grid-template-rows:auto minmax(0,1fr)!important;background:var(--paper)}
 #negotiationDialog[open],#scribeDialog[open],#scribeChoiceDialog[open]{grid-template-rows:auto auto minmax(0,1fr)}
-@media(max-width:620px){main.shell{padding:6px 8px 8px}main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center";height:auto;min-height:0;padding:4px 2px}main.shell>header.intro>.guide-cluster{height:auto}main.shell>header.intro .guide-avatar-wrap{align-self:center;margin-top:0;box-shadow:none}main.shell>header.intro .header-ring-numbers{right:0}.sx-titlebar{min-height:40px;height:auto;max-height:none;padding:6px 10px;gap:8px}.sx-brand{font-size:20px}.sx-brand-full{display:none}.sx-brand-compact{display:inline}}
+@media(max-width:620px){main.shell{padding:6px 8px 8px}main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center";height:auto;min-height:0;padding:4px 2px}main.shell>header.intro>.guide-cluster{height:auto}main.shell>header.intro .guide-avatar-wrap{align-self:center;margin-top:0;box-shadow:none}.sx-titlebar{min-height:40px;height:auto;max-height:none;padding:6px 10px;gap:8px}.sx-brand{font-size:20px}.sx-brand-full{display:none}.sx-brand-compact{display:inline}}
 @media(max-width:430px){main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center"}}
 
 
@@ -180,9 +179,8 @@ main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;
    desktop seat, ~12.4px -> ~3.1px on the 84px phone seat) — and stays
    fixed there at every map font setting and zoom. NOT shrunk: the seat
    (6.75em / 5.25em — header layout; a header redesign is a separate
-   tentative job), the ring radii (46 / 29 — geometry, not width), the
-   caption text (.header-ring-numbers, 11px — at one-quarter it would be
-   2.75px and unreadable), and the invisible tap band
+   tentative job), the ring radii (46 / 29 — geometry, not width), and
+   the invisible tap band
    (#companionCluster .horizon-ring-hit, 11 units — a touch target, not a
    visible width; shrinking it would defeat the owner's tappability
    requirement). */
@@ -191,7 +189,6 @@ main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;
 #headerHorizonRing .horizon-ring-value{fill:none;stroke-width:4;vector-effect:none}
 #headerHorizonRing .horizon-ring-value-inner{stroke:var(--green)}
 #companionCluster .horizon-ring-hit{fill:none;stroke:transparent;stroke-width:16}
-.header-ring-numbers{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font-size:11px;line-height:1.25;color:var(--muted);text-align:center;pointer-events:none}
 @media (max-width:640px){.guide-avatar-wrap{width:5.25em;height:5.25em;flex-basis:5.25em}}
 .sx-score-rings{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
 .sx-score-rings svg{flex:0 0 auto}

@@ -29,8 +29,9 @@
             svg.setAttribute("viewBox", r2(54 - side / 2) + " " + r2(54 - side / 2) + " " + r2(side) + " " + r2(side));
             var px = r2(side * scale) + "px";
             wrap.style.width = px, wrap.style.height = px, wrap.style.flexBasis = px;
-            var cap = document.getElementById("headerRingCaption");
-            wrap.style.marginBottom = cap && cap.textContent && cap.textContent.trim() ? "" : "0px";
+            /* Header stats are hovertip-only (2026-12-12): no inline
+               caption, so no bottom margin is reserved for one. */
+            wrap.style.marginBottom = "0px";
         } catch (err) { /* geometry only; a failure leaves the stylesheet seat untouched */ window.SX.sxErrLog("07-header-hug:34", err); }
     }
     if ("loading" === document.readyState) document.addEventListener("DOMContentLoaded", hug); else hug();

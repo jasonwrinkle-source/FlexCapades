@@ -54,7 +54,7 @@ input[type=range]#hotListWidgetIntensity,input[type=range]#hotListWidgetRecInten
 .mark-switchbox-readout{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.3);padding:4px 8px;border-radius:4px;font-size:11px;color:#cbd5e1;flex-wrap:wrap;gap:6px;}
 .mark-switchbox-stat b{color:#38bdf8;}
 .mark-switchbox-role b{color:#4ade80;}
-/* Cross slider (2026-11-24): two lines, one puck per flank. Ported from the ruled mockup; colours from the app's own vars. */
+/* Cross slider (2026-11-24; one long line, two pucks since the owner ruling 2026-12-12): ported from the ruled mockup; colours from the app's own vars. */
 .xs{padding:2px 0 4px;position:relative;--track-inset:38px;}
 .xs.dragging,.xs.arm-open{z-index:40;}
 .xs+.xs{border-top:1px dashed var(--line);margin-top:2px;padding-top:4px;}
@@ -92,11 +92,11 @@ input[type=range]#hotListWidgetIntensity,input[type=range]#hotListWidgetRecInten
 .xs-scale.is-poles{font-size:.74rem;font-weight:600;}
 .xs-scale.is-poles>span{pointer-events:auto;cursor:help;}
 .xs-scale.is-poles>span:hover{text-decoration:underline;}
-.xs-scale.is-poles .xs-scale-left{color:#f87171;}
-.xs-scale.is-poles .xs-scale-right{color:#4ade80;}
+/* Pole label colours are painted inline from sxPoleColor (03f3
+   applyScale) — no position palette here, so the label always
+   matches its hovertip name colour. */
 .xs.dragging .xs-scale>span,.xs.arm-open .xs-scale>span{pointer-events:none;}
 .xs-scale-center{position:absolute;left:50%;transform:translateX(-50%);text-align:center;}
-.xs-scale.is-poles .xs-scale-center{color:#fbbf24;}
 .xs-arm{position:absolute;top:50%;width:78px;height:192px;z-index:2;opacity:0;transform:translate(-50%,-50%) scaleY(.28);transform-origin:center;transition:opacity .16s ease,transform .2s ease;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.32),0 2px 8px rgba(0,0,0,.18);}
 .xs.dragging .xs-arm,.xs.arm-open .xs-arm{opacity:1;transform:translate(-50%,-50%) scaleY(1);}
 .xs-arm .rail{position:absolute;left:50%;margin-left:-3px;top:16px;bottom:16px;width:6px;background:linear-gradient(180deg,var(--green-deep),var(--curious),var(--red-deep));border-radius:3px;}
@@ -117,6 +117,27 @@ input[type=range]#hotListWidgetIntensity,input[type=range]#hotListWidgetRecInten
 .xs.compact .xs-name{font-size:.95rem;}
 .xs.compact .xs-vals{font-size:.82rem;}
 .xs.compact .xs-arm{height:184px;}
+/* One long line, two pucks (owner ruling 2026-12-12, the settled
+   widget-library form): sxMountCrossPair overlays the two flank
+   instances — both heads (label + values) stack above, the two
+   stages share one grid cell so the filled disc and the ring ride
+   the same line, each keeping its appetite arm centred on its
+   puck, and the pole labels show once under the line. The second
+   track's line/scale are hidden and its track takes no pointer
+   events (the ring puck is the handle; the shared line grabs the
+   nearest puck). Opening one arm closes the other (03f3). */
+.xs-pair{display:grid;grid-template-columns:minmax(0,1fr);}
+.xs-pair>.xs{display:contents;}
+.xs-pair>.xs[hidden]{display:none;}
+.xs-pair>.xs:first-child .xs-head{grid-row:1;grid-column:1;}
+.xs-pair>.xs:last-child .xs-head{grid-row:2;grid-column:1;border-top:1px dashed var(--line);margin-top:2px;padding-top:4px;}
+.xs-pair .xs-stage{grid-row:3;grid-column:1;}
+.xs-pair>.xs:last-child .xs-track{background:transparent;pointer-events:none;}
+.xs-pair>.xs:last-child .xs-track::before,.xs-pair>.xs:last-child .xs-track::after{display:none;}
+.xs-pair>.xs:last-child .xs-fill,.xs-pair>.xs:last-child .xs-mid,.xs-pair>.xs:last-child .xs-scale{display:none;}
+.xs-pair .xs-puck{pointer-events:auto;}
+.xs-pair>.xs.arm-open .xs-arm,.xs-pair>.xs.dragging .xs-arm{z-index:39;}
+.xs-pair>.xs.arm-open .xs-bubble,.xs-pair>.xs.dragging .xs-bubble{z-index:41;}
 /* Cross-slider fine tune (placard exact numbers): four plain horizontal sliders, same four numbers as the pucks. */
 .xs-fine{display:grid;gap:4px;margin-top:6px;}
 .xs-fine-row{display:grid;grid-template-columns:128px 1fr 52px;align-items:center;gap:12px;padding:7px 0;}

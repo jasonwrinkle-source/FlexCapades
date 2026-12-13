@@ -1,6 +1,9 @@
         // --- Cross Slider: the pair-topic control (2026-11-24) ---
         // Ported from the ruled mockup (ts-spaces/cross-slider-mockup).
-        // Two close-spaced lines, one puck per flank: the giving flank
+        // One long line, two pucks on it (owner ruling 2026-12-12,
+        // superseding the two close-spaced lines): sxMountCrossPair
+        // overlays the two flank instances on a single shared line,
+        // the settled widget-library form. The giving flank
         // (give on the classic skin, advocacy on stance skins) is a
         // filled disc, the receiving flank (receive / receptivity) an
         // open ring with a hollow transparent centre.
@@ -302,6 +305,23 @@
                     } else clearTipAttrs(centerScaleEl);
                 }
                 scaleEl.classList.toggle("is-poles", scaleIsPoles);
+                // Pole colours: sxPoleColor is the single source of
+                // truth (03f1) — the end/centre labels take the same
+                // colour the hovertip name paints, never a CSS
+                // position palette (owner report 2026-12-12: Tactical
+                // Grid was green in the hovertip, red under the
+                // slider). The widget pack ships this module without
+                // 03f1; its mount is pair topics only, so the fallback
+                // mirrors sxPoleColor's two-pole default.
+                var paintPoleLabel = function (el, key, fallback) {
+                    var col = null;
+                    if (scaleIsPoles && scaleOpts.topicId && key && typeof sxPoleColor === "function") col = sxPoleColor(scaleOpts.topicId, key);
+                    if (!col && scaleIsPoles) col = fallback;
+                    el.style.color = col || "";
+                };
+                paintPoleLabel(leftScaleEl, scaleOpts.keys && scaleOpts.keys[0], "#22c55e");
+                paintPoleLabel(rightScaleEl, scaleOpts.keys && scaleOpts.keys[1], "#3b82f6");
+                if (centerScaleEl) paintPoleLabel(centerScaleEl, scaleOpts.centerKey, "#fbbf24");
                 if (scaleIsPoles && scaleOpts.topicId && scaleOpts.keys && scaleOpts.keys.length >= 2 && typeof sxSetPoleTip === "function") {
                     sxSetPoleTip(leftScaleEl, scaleOpts.topicId, scaleOpts.keys[0]);
                     sxSetPoleTip(rightScaleEl, scaleOpts.topicId, scaleOpts.keys[1]);
@@ -339,6 +359,7 @@
             // anywhere on puck/track/arm, closes cleanly on leave,
             // and a live drag pins it open regardless of pointer.
             var hoverOpen = false, hoverCloseT = null, hoverWatching = false;
+            var pairPeer = null; // set by sxMountCrossPair: the other flank on the shared line
             function hoverBoundsContains(x, y) {
                 var sr = stage.getBoundingClientRect();
                 if (x >= sr.left - 6 && x <= sr.right + 6 && y >= sr.top - 6 && y <= sr.bottom + 6) return true;
@@ -354,6 +375,9 @@
             function openHover() {
                 if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
                 if (!get()) return; // unrated: nothing to expand
+                // One line, two pucks: opening one flank's arm closes
+                // the other's (the settled library form).
+                if (pairPeer && pairPeer.closeHover) pairPeer.closeHover();
                 if (!hoverOpen) {
                     hoverOpen = true;
                     root.classList.add("arm-open");
@@ -375,7 +399,9 @@
                 openHover();
             }
             puck.addEventListener("pointerenter", hoverEnter);
-            track.addEventListener("pointerenter", hoverEnter);
+            // Paired on one line, the track is shared: hovering it
+            // must not open the first flank's arm — pucks only.
+            track.addEventListener("pointerenter", function (e) { if (!root.dataset.xsPaired) hoverEnter(e); });
             root.addEventListener("pointerenter", function (e) {
                 if (hoverOpen && (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen")) openHover();
             });
@@ -572,9 +598,31 @@
                 render();
                 onRelease(get());
             }
-            puck.addEventListener("pointerdown", start);
+            puck.addEventListener("pointerdown", function (e) {
+                // Coincident pucks on the shared line: the ring rides
+                // on top, so its hollow centre would swallow the
+                // disc's grab. A press in the ring's centre while
+                // the pucks coincide grabs the disc; the ring band
+                // itself still grabs the ring.
+                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden && root.dataset.xsPaired === "second") {
+                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
+                    var cx = mine.left + mine.width / 2, cy = mine.top + mine.height / 2;
+                    var coincident = Math.abs(cx - (theirs.left + theirs.width / 2)) <= 6 && Math.abs(cy - (theirs.top + theirs.height / 2)) <= 6;
+                    if (coincident && Math.hypot(e.clientX - cx, e.clientY - cy) <= mine.width * 0.28) { pairPeer.startDrag(e); return; }
+                }
+                start(e);
+            });
             track.addEventListener("pointerdown", function (e) {
                 if (e.target === puck || (puck.contains && puck.contains(e.target))) return;
+                // Shared line: a press on the line grabs the NEAREST
+                // puck (ties to the filled disc, so coincident pucks
+                // stay reachable even though the ring rides on top).
+                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden) {
+                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
+                    var dMine = Math.abs(e.clientX - (mine.left + mine.width / 2));
+                    var dTheirs = Math.abs(e.clientX - (theirs.left + theirs.width / 2));
+                    if (dTheirs < dMine) { pairPeer.startDrag(e); return; }
+                }
                 start(e);
             });
             puck.addEventListener("pointermove", move);
@@ -629,6 +677,10 @@
             render();
             return {
                 root: root,
+                puck: puck,
+                closeHover: closeHover,
+                startDrag: start,
+                setPairPeer: function (peer) { pairPeer = peer; },
                 labelEl: labelEl,
                 leftScaleEl: leftScaleEl,
                 rightScaleEl: rightScaleEl,
@@ -678,4 +730,28 @@
                     render();
                 }
             };
+        }
+
+        // Mount a cross-slider pair on ONE long line with two pucks
+        // (owner ruling 2026-12-12): the two flank instances keep
+        // their own heads (label + values), appetite arms centred on
+        // their pucks, drag/keyboard/wheel handling and write paths;
+        // only the stages overlay, so the filled disc and the ring
+        // ride the same line and the pole labels show once, under
+        // it. The second instance's track line and scale are hidden
+        // by the .xs-pair rules; its track takes no pointer events,
+        // so the ring puck is the handle and the shared line itself
+        // grabs the nearest puck. A hidden second root (single-flank
+        // topics) collapses to the one head and line.
+        function sxMountCrossPair(host, first, second) {
+            var pair = document.createElement("div");
+            pair.className = "xs-pair";
+            first.root.dataset.xsPaired = "first";
+            second.root.dataset.xsPaired = "second";
+            if (first.setPairPeer) first.setPairPeer(second);
+            if (second.setPairPeer) second.setPairPeer(first);
+            pair.appendChild(first.root);
+            pair.appendChild(second.root);
+            if (host) host.appendChild(pair);
+            return pair;
         }

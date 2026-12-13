@@ -313,7 +313,7 @@ sandbox.SX = {
 vm.createContext(sandbox);
 // Extracted helpers, run into the context so they become globals
 // the other extracted functions can call.
-["sxMapTalkLadderRankMap", "sxMapTalkLadderRatingOrder", "sxPredictionPrincipleLines", "sxPredictedRatingsInstruction"].forEach(function (name) {
+["sxMapTalkLadderRankMap", "sxMapTalkLadderRatingOrder", "sxPredictionPrincipleLines", "sxMentionedInstructionLines", "sxPredictedRatingsInstruction"].forEach(function (name) {
     vm.runInContext(extractFunction(mapTalkSrc, name), sandbox);
 });
 sandbox.SX.sxPredictedRatingsInstruction = sandbox.sxPredictedRatingsInstruction;

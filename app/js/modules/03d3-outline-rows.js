@@ -16,11 +16,36 @@
             d.tabIndex = 0, d.setAttribute("role", "button"), d.setAttribute("aria-label", `${e.label}. ${a ? "Expand or collapse nested topics. " : ""}Press and hold for description.`), 
             d.dataset.outlineDescription = sxPlacardAboutText(e), a && (d.dataset.outlineExpandable = "true", 
             d.setAttribute("aria-expanded", String(Boolean(e.expanded)))), c.append(d), e.showBreadcrumb && e.branch) {
+                // The grey subtitle is the topic's question (owner
+                // order 2026-12-12), not the branch breadcrumb —
+                // the breadcrumb rides as the subtitle's hovertip.
                 const crumb = document.createElement("small");
-                crumb.className = "outline-topic-crumb";
-                crumb.textContent = e.subName ? `${e.branch} › ${e.subName}` : e.branch;
+                crumb.className = "outline-topic-crumb outline-topic-question";
+                const catalog = (typeof window !== "undefined" && window.SX && window.SX.SX_SKIN_TOPICS) || null;
+                const entry = Array.isArray(catalog) ? catalog.find(x => x && x.id === e.id) : null;
+                const question = entry && entry.question ? String(entry.question).replace(/\s+/g, " ").trim() : "";
+                crumb.textContent = question || (e.subName ? `${e.branch} › ${e.subName}` : e.branch);
+                if (question) {
+                    crumb.setAttribute("data-ui-tooltip", e.subName ? `${e.branch} › ${e.subName}` : e.branch);
+                    crumb.setAttribute("data-tooltip-name", e.label);
+                }
                 c.append(crumb);
             }
+            // Mentioned status is a compact marker, not a grey
+            // paragraph (2026-12-12): only topics the paste-back
+            // explicitly listed as mentioned carry it.
+            try {
+                const pending = (typeof window !== "undefined" && window.SX && typeof window.SX.sxMapTalkPending === "function") ? window.SX.sxMapTalkPending(t) : null;
+                if (pending && Array.isArray(pending.mentioned) && pending.mentioned.indexOf(e.id) >= 0) {
+                    const chip = document.createElement("span");
+                    chip.className = "outline-mentioned-chip";
+                    chip.textContent = "Mentioned";
+                    chip.setAttribute("data-ui-tooltip", "Mentioned in the talk, not yet rated — it came up, but no position was expressed, so it waits for a hand rating.");
+                    chip.setAttribute("data-tooltip-name", e.label);
+                    chip.tabIndex = 0;
+                    c.append(chip);
+                }
+            } catch (err) { /* marker only; never break the row */ }
             if ("Imported" === e.kind) {
                 const e = document.createElement("small");
                 e.className = "outline-imported-note", e.textContent = "added topic", c.append(e);
@@ -81,6 +106,13 @@
                         sp.setAttribute("data-tooltip-tap-first", "");
                         sp.dataset.ratingTooltip = fallbackTip;
                     }
+                    // Pole colour from sxPoleColor, the single source
+                    // the hovertip name uses — not the CSS position
+                    // palette (kept only as a no-JS-colour fallback).
+                    if (poleKey && typeof sxPoleColor === "function") {
+                        const poleCol = sxPoleColor(e.id, poleKey);
+                        if (poleCol) sp.style.color = poleCol;
+                    }
                     sp.tabIndex = 0;
                     poleBar.appendChild(sp);
                 });
@@ -105,8 +137,7 @@
                 const mk = (dir, label) => sxCreateCrossSlider({ dir: dir, label: label, leftLabel: cfg.leftLabel, rightLabel: cfg.rightLabel, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey, isPoles: true, topicId: e.id, poleKeys: cfg.keys, compact: true, get: () => getFlank(dir), onChange: v => writeFlank(dir, v), onRelease: () => finishGesture() });
                 pair = { first: mk(fl[0], cfg.firstLabel), second: mk(fl[1], cfg.secondLabel) };
                 if (cfg.single) pair.second.root.hidden = true;
-                host.appendChild(pair.first.root);
-                host.appendChild(pair.second.root);
+                sxMountCrossPair(host, pair.first, pair.second);
                 n.__sxCrossPair = pair;
                 r.append(poleBar, host);
                 h.append(r);
@@ -195,8 +226,7 @@
                     if (cfg.firstTipKey) sxSetPoleTip(pair.first.labelEl, e.id, cfg.firstTipKey);
                     if (cfg.secondTipKey) sxSetPoleTip(pair.second.labelEl, e.id, cfg.secondTipKey);
                 }
-                host.appendChild(pair.first.root);
-                host.appendChild(pair.second.root);
+                sxMountCrossPair(host, pair.first, pair.second);
                 n.__sxCrossPair = pair;
                 }
             } else (i.single ? [ "give" ] : i.keys).forEach((n, a) => {

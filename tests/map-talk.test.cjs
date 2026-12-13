@@ -855,6 +855,27 @@ assert.equal(SX.sxMapTalkPending("you-test"), null, "no pending state before any
 assert.equal(SX.sxMapTalkPendingKey(), "you-test", "the pending key is the stored You id when there is one");
 const pend = SX.sxMapTalkPendingSet("you-test", ["xpo0001", "xpo0002", "t0001"], pendRatings, pendReasons);
 assert.deepEqual(h(pend.scope), ["xpo0001", "xpo0002", "t0001"], "the scope is the talk's topic list");
+// Mentioned-but-unrated accuracy (owner report 2026-12-12): scope
+// (the prompt's topic list, effectively the full map) never implies
+// mentioned. Only the explicit MENTIONED block does.
+assert.deepEqual(h(pend.mentioned), [], "no MENTIONED block means nothing was merely mentioned, whatever the scope");
+const mentionedParsed = SX.sxParseMentionedTopics([
+    "<<<MENTIONED_START>>>",
+    "t0001",
+    "xpo0002",
+    "t0001",
+    "xunknown9",
+    "<<<MENTIONED_END>>>"
+].join("\n"), { t0001: { label: "Topic One" }, xpo0002: { label: "Electoral Systems" } });
+assert.deepEqual(h(mentionedParsed.mentioned.map(m => m.topicId)), ["t0001", "xpo0002"], "mentioned parses explicit topic ids, deduped");
+assert.equal(mentionedParsed.rejections.length, 1, "an unknown mentioned id rejects that line only");
+assert.deepEqual(h(SX.sxParseMentionedTopics("<<<MENTIONED_START>>>\n<<<MENTIONED_END>>>", {}).mentioned), [], "an empty MENTIONED block is valid and mentions nothing");
+assert.equal(SX.sxParseMentionedTopics("no block here", {}).delimited, false, "no MENTIONED block is not delimited");
+const pendMentioned = SX.sxMapTalkPendingSet("you-mentioned", ["xpo0001", "xpo0002", "t0001", "xpo9999"], pendRatings, { delimited: false }, { delimited: false }, mentionedParsed);
+assert.deepEqual(h(pendMentioned.mentioned), ["t0001", "xpo0002"], "pending mentioned is the explicit list, not the scope");
+const mentionedOnly = SX.sxMapTalkPendingSet("you-mentioned", ["xpo0001"], { delimited: false }, { delimited: false }, { delimited: false }, mentionedParsed);
+assert.ok(mentionedOnly && mentionedOnly.mentioned.length === 2, "a mentioned-only paste-back still lands on deck");
+assert.ok(SX.sxPredictedRatingsInstruction(["xpo0001"]).includes("<<<MENTIONED_START>>>"), "the prompt asks for the explicit MENTIONED block");
 assert.deepEqual(h(pend.ratings["xpo0001"].poles), { support: 80, oppose: -70 }, "the pending rating carries the predicted poles");
 assert.equal(pend.reasons["R:xpo0001:climate-urgent#1"].weight, 75, "the pending reason carries its weight");
 assert.deepEqual(h(Object.keys(SX.sxMapTalkPending("you-test").ratings)), ["xpo0001", "xpo0002"], "both predicted topics are pending");

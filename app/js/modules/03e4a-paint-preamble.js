@@ -295,12 +295,16 @@
                     return null;
                 })();
                 const sxArc = v => null == v || !Number.isFinite(v) ? 0 : Math.max(0, Math.min(100, v)),
-                    sxOuterEl = e.byId("headerHorizonValue"), sxInnerEl = e.byId("headerPersonalValue"), sxCapEl = e.byId("headerRingCaption"), sxCtl = e.byId("headerHorizonControl"), sxInnerCtl = e.byId("headerPersonalControl") || (sxCtl && sxCtl.nextElementSibling);
+                    sxOuterEl = e.byId("headerHorizonValue"), sxInnerEl = e.byId("headerPersonalValue"), sxCtl = e.byId("headerHorizonControl"), sxInnerCtl = e.byId("headerPersonalControl") || (sxCtl && sxCtl.nextElementSibling);
                 if (sxOuterEl) { const a = sxArc(sxHdrVals && sxHdrVals.outer); sxOuterEl.style.strokeDasharray = `${a} ${100 - a}`; sxOuterEl.style.opacity = sxHdrVals && null != sxHdrVals.outer ? "1" : "0"; }
                 if (sxInnerEl) { const a = sxArc(sxHdrVals && sxHdrVals.inner); sxInnerEl.style.strokeDasharray = `${a} ${100 - a}`; sxInnerEl.style.opacity = sxHdrVals && null != sxHdrVals.inner ? "1" : "0"; }
-                if (sxCapEl) sxCapEl.textContent = sxHdrVals ? `${sxHdrVals.outerLabel} ${sxPctText(sxHdrVals.outer)} · ${sxHdrVals.innerLabel} ${sxPctText(sxHdrVals.inner)}` : "";
+                /* Header stats are hovertip-only (owner ruling 2026-12-12):
+                   no inline caption text beside the avatar/Share. Both
+                   figures ride in each ring's data-ui-tooltip (hover and
+                   focus) and in its aria-label. */
+                const sxHdrTip = sxHdrVals ? `${sxHdrVals.outerLabel} ${sxPctText(sxHdrVals.outer)} · ${sxHdrVals.innerLabel} ${sxPctText(sxHdrVals.inner)}. Tap for details.` : "";
                 if (sxCtl && sxHdrVals) {
-                    const outerTip = `${sxHdrVals.outerLabel}: ${sxPctText(sxHdrVals.outer)}. The share of the whole map attended to — rated or marked. Tap for details.`;
+                    const outerTip = sxHdrTip;
                     sxCtl.setAttribute("aria-label", outerTip);
                     sxCtl.dataset.uiTooltip = outerTip;
                     sxCtl.setAttribute("data-tooltip-name", sxHdrVals.outerLabel);
@@ -309,7 +313,7 @@
                     delete sxCtl.dataset.uiTooltip;
                 }
                 if (sxInnerCtl && sxHdrVals) {
-                    const innerTip = `${sxHdrVals.innerLabel}: ${sxPctText(sxHdrVals.inner)}. How far into the map your strongest direction reaches. Tap for details.`;
+                    const innerTip = sxHdrTip;
                     sxInnerCtl.setAttribute("aria-label", innerTip);
                     sxInnerCtl.dataset.uiTooltip = innerTip;
                     sxInnerCtl.setAttribute("data-tooltip-name", sxHdrVals.innerLabel);
@@ -354,12 +358,11 @@
                                 sxHugSvg.setAttribute("viewBox", `${sxR2(54 - sxSide / 2)} ${sxR2(54 - sxSide / 2)} ${sxR2(sxSide)} ${sxR2(sxSide)}`);
                                 const sxSeatPx = `${sxR2(sxSide * sxScale)}px`;
                                 sxHugWrap.style.width = sxSeatPx, sxHugWrap.style.height = sxSeatPx, sxHugWrap.style.flexBasis = sxSeatPx;
-                                /* The seat's 15px bottom margin is the numbers
-                                   caption's home inside the pill; when the
-                                   caption is empty (no values yet) it is dead
-                                   space inside the pill, so collapse it and the
+                                /* No inline numbers caption (hovertip-only,
+                                   2026-12-12), so the seat's 15px bottom
+                                   margin is dead space: collapse it and the
                                    pill closes fully around the assembly. */
-                                sxHugWrap.style.marginBottom = sxCapEl && sxCapEl.textContent && sxCapEl.textContent.trim() ? "" : "0px";
+                                sxHugWrap.style.marginBottom = "0px";
                             }
                         }
                     }
