@@ -198,8 +198,10 @@ details.scene-phase ul {
 .outline-inline-readout .mark-tri-stat{display:inline-flex;align-items:center;gap:3px;cursor:help;}
 .outline-inline-readout .mark-tri-stat span{cursor:help;font-weight:600;}
 .outline-inline-readout .mark-tri-stat span:hover{text-decoration:underline;}
-.outline-rating-trilinear{display:flex!important;flex-direction:column!important;width:100%!important;min-width:260px;max-width:480px;gap:3px!important;padding:2px 0;}
-.outline-trilinear-poles{display:flex;justify-content:space-between;align-items:flex-end;position:relative;width:calc(100% - 3.8ch);margin:0 0 2px 0;padding:0 2px;font-size:11px;line-height:1.2;}
+/* Full available row width (owner ruling 2026-12-12): no 480px cap — that legacy gradient-row limit left the cross-slider track short and centred under full-width pole labels. */
+.outline-rating-trilinear{display:flex!important;flex-direction:column!important;width:100%!important;min-width:260px;max-width:none;align-items:stretch;gap:3px!important;padding:2px 0;}
+/* Pole labels align to the track: compact cross-slider inset is 34px, so the bar spans track-left to track-right and the centre pole sits at track centre. */
+.outline-trilinear-poles{display:flex;justify-content:space-between;align-items:flex-end;position:relative;width:auto;margin:0 34px 2px;padding:0;font-size:11px;line-height:1.2;}
 .outline-trilinear-pole{cursor:help;transition:opacity 0.15s ease;}
 .outline-trilinear-pole:hover{text-decoration:underline;opacity:1;}
 .outline-trilinear-pole.tri-pole-left{text-align:left;max-width:33%;color:#f87171;font-weight:600;}
