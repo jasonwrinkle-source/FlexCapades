@@ -18,7 +18,7 @@
         "own": 2,
         "rent": 2
       },
-      "candidates": 3
+      "candidates": 4
     },
     {
       "id": "xoi0002",
@@ -78,7 +78,7 @@
         "private": 2,
         "shared": 2
       },
-      "candidates": 3
+      "candidates": 6
     },
     {
       "id": "xoi0007",
@@ -90,7 +90,7 @@
         "separate": 2,
         "together": 2
       },
-      "candidates": 3
+      "candidates": 4
     },
     {
       "id": "xoi0008",
@@ -102,7 +102,7 @@
         "raise-children": 2,
         "childfree": 2
       },
-      "candidates": 3
+      "candidates": 7
     },
     {
       "id": "xoi0009",
@@ -126,7 +126,7 @@
         "animals": 2,
         "animal-free": 2
       },
-      "candidates": 3
+      "candidates": 6
     },
     {
       "id": "xoi0011",
@@ -174,7 +174,7 @@
         "dedicated": 2,
         "shared": 2
       },
-      "candidates": 3
+      "candidates": 4
     },
     {
       "id": "xoi0015",
@@ -198,7 +198,7 @@
         "more-paid-work": 2,
         "protected-free-time": 2
       },
-      "candidates": 3
+      "candidates": 4
     },
     {
       "id": "xoi0017",
@@ -462,7 +462,7 @@
         "convenience": 2,
         "recovery": 2
       },
-      "candidates": 3
+      "candidates": 5
     },
     {
       "id": "xoi0039",
@@ -486,7 +486,7 @@
         "stock": 2,
         "just-in-time": 2
       },
-      "candidates": 3
+      "candidates": 5
     }
   ],
   "additions": [
@@ -1965,6 +1965,222 @@
         "https://www.unitedway.org/news/over-half-of-adults-worry-about-a-disaster-but-cost-keeps-them-from-preparing"
       ],
       "note": "The survey directly reports cost as a barrier. Allocating the funds to immediate expenses is inferred."
+    },
+    {
+      "id": "R:xoi0001:rent#CWOD4",
+      "topicId": "xoi0001",
+      "blockKey": "rent",
+      "text": "I prefer renting when I want less of my household's finances exposed to a purchase I am not ready to take on.",
+      "status": "documented",
+      "sources": [
+        "https://www.federalreserve.gov/publications/2025-supplemental-appendixes-report-economic-well-being-us-households-2024-appendix-b.htm"
+      ],
+      "researchContext": [],
+      "note": "SHED renters directly cite perceiving renting as less financially risky."
+    },
+    {
+      "id": "R:xoi0006:shared#CWOD4",
+      "topicId": "xoi0006",
+      "blockKey": "shared",
+      "text": "I would share a home or common spaces to make daily life less resource-intensive.",
+      "status": "documented",
+      "sources": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "researchContext": [],
+      "note": "Interviewees identified ecological living and sharing resources as reasons to seek cohousing. The motive applies to shared spaces as well as a single dwelling."
+    },
+    {
+      "id": "R:xoi0006:shared#CWOD5",
+      "topicId": "xoi0006",
+      "blockKey": "shared",
+      "text": "I like living around people I can meet in the course of the day without arranging every visit in advance.",
+      "status": "documented",
+      "sources": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "researchContext": [],
+      "note": "One cohousing participant connects seeking the arrangement to wanting spontaneous encounters that are harder to organize while working full time."
+    },
+    {
+      "id": "R:xoi0006:shared#CWOD6",
+      "topicId": "xoi0006",
+      "blockKey": "shared",
+      "text": "I want a household arrangement that gives me the chance to take part in a wider kind of family as children leave home or grow up.",
+      "status": "documented",
+      "sources": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "researchContext": [],
+      "note": "Participants described finding nontraditional family in cohousing and spoke of their own transition after children left home."
+    },
+    {
+      "id": "R:xoi0007:together#CWOD4",
+      "topicId": "xoi0007",
+      "blockKey": "together",
+      "text": "I would consider living with another generation during a transition after losing a partner or ending a relationship.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/social-trends/2022/03/24/the-experiences-of-adults-in-multigenerational-households/"
+      ],
+      "researchContext": [],
+      "note": "The survey records a change in relationship status as a distinct motive."
+    },
+    {
+      "id": "R:xoi0008:childfree#CWOD4",
+      "topicId": "xoi0008",
+      "blockKey": "childfree",
+      "text": "I am inclined to remain childfree because I worry about the environmental conditions a child would face.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/social-trends/2024/07/25/reasons-adults-give-for-not-having-children/"
+      ],
+      "note": "The survey explicitly includes environmental concerns as reported reasons. The wording interprets this as concern about life conditions rather than a footprint claim."
+    },
+    {
+      "id": "R:xoi0008:childfree#CWOD5",
+      "topicId": "xoi0008",
+      "blockKey": "childfree",
+      "text": "I would prefer to remain childfree if I could not give a child the material support I think parenting requires.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/social-trends/2024/07/25/reasons-adults-give-for-not-having-children/"
+      ],
+      "researchContext": [],
+      "note": "Survey respondents cite affordability of raising a child. This is stated as a conditional preference."
+    },
+    {
+      "id": "R:xoi0008:raise-children#CWOD6",
+      "topicId": "xoi0008",
+      "blockKey": "raise-children",
+      "text": "Part of what draws me to parenting is sharing laughter and getting to watch someone change through everyday moments.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.zerotothree.org/parentsurvey/"
+      ],
+      "note": "Parents describe these as experienced rewards. Inference translates a reward into a prospective desired motive."
+    },
+    {
+      "id": "R:xoi0008:raise-children#CWOD7",
+      "topicId": "xoi0008",
+      "blockKey": "raise-children",
+      "text": "I want a relationship where small acts of reassurance and affection can matter to someone over a long time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.zerotothree.org/parentsurvey/"
+      ],
+      "note": "Parents directly describe affection and everyday rewards. Wanting that long-term relationship prospectively is inferred."
+    },
+    {
+      "id": "R:xoi0010:animals#CWOD4",
+      "topicId": "xoi0010",
+      "blockKey": "animals",
+      "text": "I value the sense of purpose I get from having an animal to care for.",
+      "status": "documented",
+      "sources": [
+        "https://ihpi.umich.edu/national-poll-healthy-aging/national-findings/how-pets-contribute-healthy-aging-benefits-challenges"
+      ],
+      "researchContext": [],
+      "note": "Pet owners report purpose as a benefit. The candidate states its value rather than prescribing pet ownership."
+    },
+    {
+      "id": "R:xoi0010:animal-free#CWOD5",
+      "topicId": "xoi0010",
+      "blockKey": "animal-free",
+      "text": "I would rather wait before bringing another animal into my home when I am still grieving the one I lost.",
+      "status": "documented",
+      "sources": [
+        "https://animalmedicinesaustralia.org.au/wp-content/uploads/2025/03/AMAU008-Pet-Ownership22-Report_v1.6_WEB-1.pdf#page=30"
+      ],
+      "researchContext": [],
+      "note": "Respondents identify not feeling ready after a loss as a barrier."
+    },
+    {
+      "id": "R:xoi0010:animal-free#CWOD6",
+      "topicId": "xoi0010",
+      "blockKey": "animal-free",
+      "text": "I want everyone in the household to be willing to live with an animal before I choose to bring one home.",
+      "status": "documented",
+      "sources": [
+        "https://animalmedicinesaustralia.org.au/wp-content/uploads/2025/03/AMAU008-Pet-Ownership22-Report_v1.6_WEB-1.pdf#page=30"
+      ],
+      "researchContext": [],
+      "note": "Respondents directly cite resistance from other household members. The emphasis on shared agreement paraphrases that reason."
+    },
+    {
+      "id": "R:xoi0014:shared#CWOD4",
+      "topicId": "xoi0014",
+      "blockKey": "shared",
+      "text": "I choose shared bikes or similar equipment sometimes because the ride itself is fun.",
+      "status": "documented",
+      "sources": [
+        "https://rosap.ntl.bts.gov/view/dot/54013/dot_54013_DS1.pdf#page=9"
+      ],
+      "researchContext": [],
+      "note": "Enjoyment was one of the study's strongest reported motivations for shared micromobility."
+    },
+    {
+      "id": "R:xoi0016:more-paid-work#CWOD4",
+      "topicId": "xoi0016",
+      "blockKey": "more-paid-work",
+      "text": "I would take paid hours in response to rising prices if that lets me keep buying things I have already decided matter to me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.federalreserve.gov/publications/2025-supplemental-appendixes-report-economic-well-being-us-households-2024-appendix-b.htm"
+      ],
+      "note": "Survey respondents directly report taking on more work in response to inflation. The consumption-priority framing is inferred."
+    },
+    {
+      "id": "R:xoi0038:convenience#CWOD4",
+      "topicId": "xoi0038",
+      "blockKey": "convenience",
+      "text": "I prefer a simpler disposal stream when I cannot tell which of the packages I buy will actually be accepted for recycling.",
+      "status": "documented",
+      "sources": [
+        "https://www.nationalacademies.org/read/27978/chapter/8"
+      ],
+      "researchContext": [],
+      "note": "The National Academies review reports uncertainty about acceptance as a prominent household barrier."
+    },
+    {
+      "id": "R:xoi0038:convenience#CWOD5",
+      "topicId": "xoi0038",
+      "blockKey": "convenience",
+      "text": "I would lean toward a simpler disposal setup if I am unconvinced the extra sorting in my area leads to material being recovered.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nationalacademies.org/read/27978/chapter/8"
+      ],
+      "note": "Recycling surveys report doubts that the process makes a difference. The focus on local outcomes is inferred."
+    },
+    {
+      "id": "R:xoi0040:stock#CWOD4",
+      "topicId": "xoi0040",
+      "blockKey": "stock",
+      "text": "I want a reserve because caring for the people who depend on me still matters when our usual services cannot reach us.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.fema.gov/sites/default/files/documents/fema_icpd_2024-national-household-survey-on-disaster-preparedness-findings_05072025.pdf#page=23"
+      ],
+      "note": "FEMA documents family responsibility as a preparedness motive. The specific use of a stock is inferred."
+    },
+    {
+      "id": "R:xoi0040:stock#CWOD5",
+      "topicId": "xoi0040",
+      "blockKey": "stock",
+      "text": "Seeing a disruption happen to people elsewhere is a reason for me to gather supplies before my own household sees the same kind of problem.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.fema.gov/sites/default/files/documents/fema_icpd_2024-national-household-survey-on-disaster-preparedness-findings_05072025.pdf#page=23"
+      ],
+      "note": "FEMA documents learning from disasters elsewhere as a motivation for preparedness. Preferring a supply reserve is inferred."
     }
   ]
 }
