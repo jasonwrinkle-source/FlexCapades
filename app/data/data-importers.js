@@ -3047,7 +3047,7 @@ yx = Object.freeze({
                         } catch (e) {
                             throw new Error("That QR code does not contain readable Capades profile data.");
                         }
-                        if (t && ("sexcapades" === t.a || "capades" === t.a) && (7 === t.v || 8 === t.v)) return sxDecodeQrProfile(t, cu);
+                        if (t && ("sexcapades" === t.a || "capades" === t.a) && (7 === t.v || 8 === t.v || 9 === t.v)) return sxDecodeQrProfile(t, cu);
                         if (t && ("sexcapades" === t.a || "capades" === t.a) && 6 === t.v) return sxDecodeQrProfile(t, uu);
                         if (t && ("sexcapades" === t.a || "capades" === t.a) && (5 === t.v || 4 === t.v)) return sxRewriteLegacySlugs(sxDecodeQrProfile(t, pu));
                         if (sxIsProfilePayload(t)) return t;
@@ -3104,7 +3104,7 @@ yx = Object.freeze({
                     }), t;
                 }
                 if ("compact" === e) {
-                    if (!t || ("sexcapades" !== t.a && "capades" !== t.a) || (7 !== t.v && 8 !== t.v) || !Array.isArray(t.r)) throw new Error("The compact profile data is not valid.");
+                    if (!t || ("sexcapades" !== t.a && "capades" !== t.a) || (7 !== t.v && 8 !== t.v && 9 !== t.v) || !Array.isArray(t.r)) throw new Error("The compact profile data is not valid.");
                     return t;
                 }
                 if ("shared" === e && t && ("sexcapades-share" === t.app || "capades-share" === t.app)) {
@@ -3273,7 +3273,7 @@ yx = Object.freeze({
                 let n;
                 const personId = t.person || Mt || (window.Sexcapades2xProfiles ? window.Sexcapades2xProfiles.getIds()[0] : null);
                 if ("profile" === e) n = sxBuildProfileRecord(personId); else if ("viewport" === e) n = sxSerializeProfileOut(personId, t.visibleIds, t.displayName || ""); else if ("export" === e) n = sxShareProfileSubset(personId, t.visibleIds, Boolean(t.includeProfileInfo), t.displayName || "", Boolean(t.blind)); else if ("sync-card" === e) n = serializeSyncCard(personId, t.visibleIds, t.displayName || "", Boolean(t.includeProfileInfo), Boolean(t.blind)); else {
-                    if ("compact" === e) return this.validate("compact", function(e, t = sxRatedNodeSet(e), n = !0, i = !1, strip = !1) {
+                    if ("compact" === e) return this.validate("compact", function(e, t = sxRatedNodeSet(e), n = !0, i = !1, strip = !1, includeActual = !1) {
                         const keepId = n && !strip;
                         // Gap 2 (2026-11-30) + Package B Phase 1 (2026-12-04): the compact record is a share
                         // (QR / share-link data), so Veiled topics are stripped at egress and its notes are
@@ -3379,8 +3379,28 @@ yx = Object.freeze({
                         keepId && x && (S.u = x), strip && !i && k && (S.b = k.slice(0, 975)), strip && !i && x && (S.u = x.slice(0, 325)), keepId && (S.e = sxClampVeilLevel(vpt[e]), vht[e] && (S.f = 1), S.j = sxClampVeilLevel(vpt[e]), vht[e] && (S.z = 1)), m.length && (S.d = m), 
                         sxX.length && (S.x = sxX), u.length && (S.m = u), p.length && (S.h = p), h.length && (S.i = h), g.length && (S.t = g);
                         const $ = keepId ? sxNormalizeTimers(mt[e]) : {};
-                        return Object.keys($).length && (S.q = $), S;
-                    }(t.person, t.allowedIds, !1 !== t.includeProfileInfo, Boolean(t.blind), Boolean(t.stripIdentity)));
+                        Object.keys($).length && (S.q = $);
+                        // Compact v9 (2026-12-13): actual-experience
+                        // placements ride only under the explicit D028
+                        // sharing control (owner-authorized for QR);
+                        // omitted unless included, Veil-scoped, never
+                        // on a blind card. `ac` rows are
+                        // [index, anchorVersion, position] - lossless,
+                        // absence stays absence. v9 is emitted only
+                        // when actuals are present, so older readers
+                        // refuse loudly instead of silently dropping
+                        // the layer; without actuals the payload stays
+                        // v8 exactly as before.
+                        if (includeActual && !i && "function" == typeof sxActualAttach) {
+                            const sxHolder = {};
+                            sxActualAttach(sxHolder, pid, {mode:"qr", includeActual:true, allowedIds:(veilAllowed instanceof Set ? veilAllowed : t), passesVeil:id=>sxTopicPassesVeil(id,pid)});
+                            const sxAc = Object.entries(sxHolder.actualRatings || {})
+                                .filter(([id]) => a(id) && Number.isInteger(l(id)))
+                                .map(([id, v]) => [ l(id), v.anchorVersion, v.position ]);
+                            if (sxAc.length) { S.ac = sxAc; S.v = 9; }
+                        }
+                        return S;
+                    }(t.person, t.allowedIds, !1 !== t.includeProfileInfo, Boolean(t.blind), Boolean(t.stripIdentity), Boolean(t.includeActual)));
                     if ("bundle" === e) n = function(e, t, n = {}) {
                         return sxShareEnvelope(e, t.map(e => sxBuildProfileRecord(e)), n);
                     }(t.bundleKind, t.ids || [], t.extra || {}); else {
