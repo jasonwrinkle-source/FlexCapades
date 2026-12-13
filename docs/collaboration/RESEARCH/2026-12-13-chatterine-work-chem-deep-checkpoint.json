@@ -547,6 +547,469 @@
         "real-world-utility": 4
       },
       "candidates": 4
+    },
+    {
+      "id": "xch0060",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Main-Group Mimics vs. Transition-Metal Dominance",
+      "baselineBlocks": {
+        "transition-metal-d-orbital-supremacy": 4,
+        "hybrid-main-group-metal-synergy": 4,
+        "main-group-and-flp-bond-activation": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0064",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Disciplinary Identity & Sub-Disciplinary Cultures",
+      "topic": "Metal-Metal Multiple Bonding & Cluster Architectures",
+      "baselineBlocks": {
+        "single-center-coordination-purity": 4,
+        "bimetallic-cooperative-pairs": 4,
+        "polynuclear-clusters-and-metal-metal-bonds": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0020",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Sustainability",
+      "baselineBlocks": {
+        "strict-green-by-design": 4,
+        "pragmatic-sustainability": 4,
+        "techno-optimist-remediation": 4,
+        "unfettered-fundamental-inquiry": 5
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xch0021",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Lab risk",
+      "baselineBlocks": {
+        "zero-harm-institutional-compliance": 4,
+        "competence-based-risk-management": 4,
+        "frontier-risk-acceptance": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xch0022",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Chemistry in the Public Eye",
+      "baselineBlocks": {
+        "dangerous": 4,
+        "useful": 4,
+        "invisible": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0023",
+      "decision": "add",
+      "note": "Compared with prior pass. 6 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Chemophobia",
+      "baselineBlocks": {
+        "empathetic-public-literacy": 4,
+        "industrial-accountability-first": 4,
+        "focus-on-the-science": 5,
+        "proudly-defend-synthetic-chemistry": 4,
+        "transparent-risk-benefit-dialogue": 4,
+        "rebrand-around-green-and-bio-inspired-identity": 4
+      },
+      "candidates": 6
+    },
+    {
+      "id": "xch0024",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Dual-Use Responsibility",
+      "baselineBlocks": {
+        "restrict-publication": 4,
+        "guardrail-ai": 4,
+        "keep-open": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0057",
+      "decision": "add",
+      "note": "Compared with prior pass. 5 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Green Chemistry Priority Profile",
+      "baselineBlocks": {
+        "atom-economy": 4,
+        "solvent-and-waste-minimization-e-factor": 4,
+        "renewable-feedstocks": 4,
+        "inherently-safer-design": 4,
+        "degradability-and-circularity": 4
+      },
+      "candidates": 5
+    },
+    {
+      "id": "xch0058",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Ethics, Sustainability & Lab Safety",
+      "topic": "Open Chemical Data vs. Industrial IP",
+      "baselineBlocks": {
+        "open-reaction-and-molecule-data": 4,
+        "pre-competitive-sharing": 4,
+        "proprietary-ip-and-trade-secrets": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0025",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Control",
+      "baselineBlocks": {
+        "thermodynamic-equilibrium-primacy": 4,
+        "case-by-case": 4,
+        "kinetic-metastable-primacy": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0026",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Reactivity roles",
+      "baselineBlocks": {
+        "give": 4,
+        "receive": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xch0027",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Systems Chemistry",
+      "baselineBlocks": {
+        "pure-compound-isolationism": 4,
+        "dynamic-combinatorial-systems-chemistry": 4,
+        "prebiotic-geochemical-realism": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0028",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Catalysis",
+      "baselineBlocks": {
+        "homogeneous-molecular-catalysis": 4,
+        "heterogeneous-surface-catalysis": 4,
+        "enzymatic-biocatalysis": 4,
+        "asymmetric-organocatalysis": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xch0029",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Assembly",
+      "baselineBlocks": {
+        "covalent-architecture": 4,
+        "scaffolds-that-self-assemble": 4,
+        "non-covalent-self-assembly": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0054",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Active-Site Identity: Single-Site vs. Dynamic Cocktail",
+      "baselineBlocks": {
+        "well-defined-molecular-site": 4,
+        "speciation-aware-pragmatism": 4,
+        "dynamic-cluster-and-cocktail-reality": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0074",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Kinetics, Thermodynamics & Emergent Complexity",
+      "topic": "Chemical Kinetics: Transition-State Theory vs. Non-Statistical Dynamics",
+      "baselineBlocks": {
+        "statistical-eyring-tst-and-rrkm-suffice": 4,
+        "tst-with-tunneling-and-variational-corrections": 4,
+        "post-ts-bifurcations-and-dynamic-trajectories": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0030",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Nomenclature",
+      "baselineBlocks": {
+        "strict-iupac-standardization": 4,
+        "pragmatic-trivial-common-usage": 4,
+        "machine-readable-identifiers": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0031",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Pedagogy",
+      "baselineBlocks": {
+        "traditional-macroscopic-first": 4,
+        "atoms-first-approach": 4,
+        "conceptual-qualitative-reasoning": 4,
+        "context-problem-based-learning": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xch0032",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Publication culture",
+      "baselineBlocks": {
+        "high-throughput-methodology-substrate-scope": 4,
+        "deep-physical-organic-mechanistic-rigor": 4,
+        "open-preprints-raw-data-reproducibility": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0033",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Academic life",
+      "baselineBlocks": {
+        "teaching-first": 4,
+        "teacher-scholar": 5,
+        "research-first": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0034",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Working style",
+      "baselineBlocks": {
+        "solitude": 4,
+        "solo-within-a-team": 4,
+        "collaboration": 5
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0035",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Dissemination",
+      "baselineBlocks": {
+        "publish": 4,
+        "patent-then-publish": 4,
+        "patent": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0036",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Lab method",
+      "baselineBlocks": {
+        "hands-on": 4,
+        "hybrid-workflow": 4,
+        "automated": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0056",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 1 earlier candidates retained.",
+      "category": "Codification, Pedagogy & the Chemical Life",
+      "topic": "Reporting Failed Reactions & Reproducibility Checks",
+      "baselineBlocks": {
+        "mandatory-negative-data-and-independent-checking": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0037",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Chemical Energy Storage",
+      "baselineBlocks": {
+        "electrochemical-battery-dominance": 5,
+        "green-hydrogen-ammonia-carriers": 5,
+        "electrosynthesis-photoredox-revolution": 4,
+        "artificial-photosynthesis-solar-fuels": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xch0038",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Materials",
+      "baselineBlocks": {
+        "reticular-design": 4,
+        "classical-polymers-composites": 4,
+        "hybrid-soft-matter-biomimetic-materials": 4,
+        "robust-inorganic-zeolites-and-oxides": 4
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xch0039",
+      "decision": "add",
+      "note": "Compared with prior pass. 5 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Drug discovery",
+      "baselineBlocks": {
+        "structure-based-medicinal-chemistry": 4,
+        "phenotypic-chemical-genetic-screening": 4,
+        "dna-encoded-libraries-ultra-large-virtual-screening": 4,
+        "new-modalities": 4,
+        "integrated-target-phenotypic-loop": 4
+      },
+      "candidates": 5
+    },
+    {
+      "id": "xch0040",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Origins of Life Paradigm",
+      "baselineBlocks": {
+        "rna-world-and-systems-cyano-synthesis": 4,
+        "metabolism-first-and-hydrothermal-vents": 4,
+        "compartment-lipid-world-co-evolution": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0041",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Critical elements",
+      "baselineBlocks": {
+        "design": 4,
+        "supply": 5,
+        "geopolitical": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0062",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Molecular Complexes vs. Extended Solid-State Networks",
+      "baselineBlocks": {
+        "discrete-molecular-precision": 4,
+        "extended-solid-state-band-and-lattice-chemistry": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xch0065",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Lipinski's Rule of 5 vs. Beyond-Rule-of-5 Modalities",
+      "baselineBlocks": {
+        "classic-small-molecule-ro5-discipline": 4,
+        "expanded-drug-like-chemical-space": 4,
+        "protacs-macrocycles-and-molecular-glues": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0066",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Reversible Non-Covalent vs. Targeted Covalent Inhibitors",
+      "baselineBlocks": {
+        "avoid-reactive-warheads-reversible-only": 4,
+        "reversible-covalent-tuning": 4,
+        "embrace-targeted-covalent-warheads": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0067",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Chemical Probes vs. Genetic Perturbation (CRISPR)",
+      "baselineBlocks": {
+        "genetic-knockouts-are-cleaner": 4,
+        "orthogonal-chemical-genetic-validation": 4,
+        "small-molecule-chemical-biology-leads": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0068",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Living/Precision Polymerization vs. Commodity Macromolecules",
+      "baselineBlocks": {
+        "precision-sequence-and-architecture-control": 4,
+        "scalable-controlled-polymerization": 4,
+        "bulk-commodity-process-engineering": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xch0069",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "category": "Materials, Energy & the Molecular Frontier",
+      "topic": "Solving the Plastics Crisis: Biodegradable vs. Chemical Circularity",
+      "baselineBlocks": {
+        "drop-in-bio-based-and-compostable-polymers": 4,
+        "closed-loop-chemical-depolymerization": 4,
+        "mechanical-recycling-and-demand-reduction": 4
+      },
+      "candidates": 4
     }
   ],
   "additions": [
@@ -2169,44 +2632,1409 @@
       ],
       "sources": [],
       "note": "Editorial inference from Green Chemistry Pocket Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0060:transition-metal-d-orbital-supremacy#CWDEEP1",
+      "topicId": "xch0060",
+      "blockKey": "transition-metal-d-orbital-supremacy",
+      "text": "I want a deep comparative record for interpreting an unfamiliar complex.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41738504/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Organometallic Clusters in Catalysis: From Designed Synthesis and Structural Evolution to Functional Applications.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0060:hybrid-main-group-metal-synergy#CWDEEP2",
+      "topicId": "xch0060",
+      "blockKey": "hybrid-main-group-metal-synergy",
+      "text": "I want to reserve scarce materials for jobs where substitutes fall short.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://chemistry-europe.onlinelibrary.wiley.com/doi/10.1002/slct.73831"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Recovery of Precious Metals From Industrial Spent Catalysts for a Sustainable Circular Economy: A Review. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0060:main-group-and-flp-bond-activation#CWDEEP3",
+      "topicId": "xch0060",
+      "blockKey": "main-group-and-flp-bond-activation",
+      "text": "I am curious how much of our dependence on particular metals reflects research tradition.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/global-critical-minerals-outlook-2026"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Global Critical Minerals Outlook 2026 - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0064:single-center-coordination-purity#CWDEEP1",
+      "topicId": "xch0064",
+      "blockKey": "single-center-coordination-purity",
+      "text": "I like being able to assign responsibility for a change to one center.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41738504/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Organometallic Clusters in Catalysis: From Designed Synthesis and Structural Evolution to Functional Applications.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0064:bimetallic-cooperative-pairs#CWDEEP2",
+      "topicId": "xch0064",
+      "blockKey": "bimetallic-cooperative-pairs",
+      "text": "I want to understand what two neighbors can accomplish only together.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41738504/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Organometallic Clusters in Catalysis: From Designed Synthesis and Structural Evolution to Functional Applications.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0064:polynuclear-clusters-and-metal-metal-bonds#CWDEEP3",
+      "topicId": "xch0064",
+      "blockKey": "polynuclear-clusters-and-metal-metal-bonds",
+      "text": "I am drawn to the point where a molecule begins to resemble a surface.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41738504/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Organometallic Clusters in Catalysis: From Designed Synthesis and Structural Evolution to Functional Applications.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0020:strict-green-by-design#CWDEEP1",
+      "topicId": "xch0020",
+      "blockKey": "strict-green-by-design",
+      "text": "I want environmental costs considered while the basic idea is still negotiable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/content/dam/acsorg/greenchemistry/redesign/principles/the-12-principles-of-green-chemistry-pocket-guide.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Green Chemistry Pocket Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0020:pragmatic-sustainability#CWDEEP2",
+      "topicId": "xch0020",
+      "blockKey": "pragmatic-sustainability",
+      "text": "I want improvements available to facilities that cannot replace everything at once.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/content/dam/acsorg/greenchemistry/redesign/principles/the-12-principles-of-green-chemistry-pocket-guide.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Green Chemistry Pocket Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0020:techno-optimist-remediation#CWDEEP3",
+      "topicId": "xch0020",
+      "blockKey": "techno-optimist-remediation",
+      "text": "I want to leave room for recovery technologies to change today's assessment.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://chemistry-europe.onlinelibrary.wiley.com/doi/10.1002/slct.73831"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Recovery of Precious Metals From Industrial Spent Catalysts for a Sustainable Circular Economy: A Review. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0020:unfettered-fundamental-inquiry#CWDEEP4",
+      "topicId": "xch0020",
+      "blockKey": "unfettered-fundamental-inquiry",
+      "text": "I worry judging a basic question by its immediate footprint favors established fields.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/chemistry/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Philosophy of Chemistry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0021:zero-harm-institutional-compliance#CW-CHEM-CS-1",
+      "topicId": "xch0021",
+      "blockKey": "zero-harm-institutional-compliance",
+      "text": "I want our lab to make accessible emergency arrangements part of its safety plan before each student enters. Safe participation should not depend on negotiating accommodations in the middle of an emergency.",
+      "status": "hypothesis",
+      "note": "ACS explicitly discusses accessibility and lab safety together. The timing and institutional preference are inferred. The rationale differs from generic PPE, accident learning, and documentation.",
+      "researchContext": [
+        "https://acs.digitellinc.com/p/s/safety-considerations-in-the-lab-for-students-with-disabilities-lab-design-and-overview-of-accommodations-602159"
+      ]
+    },
+    {
+      "id": "R:xch0021:zero-harm-institutional-compliance#CWDEEP1",
+      "topicId": "xch0021",
+      "blockKey": "zero-harm-institutional-compliance",
+      "text": "I want a junior colleague to be able to stop work without risking a recommendation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/education/policies/acs-approval-program/guidelines/safety-culture.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Creating a Safety Culture. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0021:competence-based-risk-management#CWDEEP2",
+      "topicId": "xch0021",
+      "blockKey": "competence-based-risk-management",
+      "text": "I prefer authority earned through demonstrated judgment over seniority.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/education/policies/acs-approval-program/guidelines/safety-culture.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Creating a Safety Culture. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0021:frontier-risk-acceptance#CWDEEP3",
+      "topicId": "xch0021",
+      "blockKey": "frontier-risk-acceptance",
+      "text": "I want a fair review for unfamiliar work even when no precedent exists.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/education/policies/acs-approval-program/guidelines/safety-culture.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Creating a Safety Culture. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0022:dangerous#CWDEEP1",
+      "topicId": "xch0022",
+      "blockKey": "dangerous",
+      "text": "I think people remember who bore the costs of earlier industrial mistakes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.rsc.org/getContentAsset/3a4fccdb-6cde-4eed-89d1-8567fc3bdbbc/f4c91d86-ac3e-4675-bdf3-f8325ded9710/public-attitudes-to-chemistry-research-report.pdf?language=en#page=77"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Public attitudes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0022:useful#CWDEEP2",
+      "topicId": "xch0022",
+      "blockKey": "useful",
+      "text": "I notice how often people credit chemistry for advances in everyday health.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.rsc.org/getContentAsset/3a4fccdb-6cde-4eed-89d1-8567fc3bdbbc/f4c91d86-ac3e-4675-bdf3-f8325ded9710/public-attitudes-to-chemistry-research-report.pdf?language=en#page=77"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Public attitudes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0022:invisible#CWDEEP3",
+      "topicId": "xch0022",
+      "blockKey": "invisible",
+      "text": "I think useful materials disappear into the names of finished products.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.rsc.org/getContentAsset/3a4fccdb-6cde-4eed-89d1-8567fc3bdbbc/f4c91d86-ac3e-4675-bdf3-f8325ded9710/public-attitudes-to-chemistry-research-report.pdf?language=en#page=77"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Public attitudes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0023:empathetic-public-literacy#CWDEEP1",
+      "topicId": "xch0023",
+      "blockKey": "empathetic-public-literacy",
+      "text": "I want to hear what happened locally before correcting someone's vocabulary.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.rsc.org/getContentAsset/3a4fccdb-6cde-4eed-89d1-8567fc3bdbbc/f4c91d86-ac3e-4675-bdf3-f8325ded9710/public-attitudes-to-chemistry-research-report.pdf?language=en#page=77"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Public attitudes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0023:industrial-accountability-first#CWDEEP2",
+      "topicId": "xch0023",
+      "blockKey": "industrial-accountability-first",
+      "text": "I think trust depends on what companies do after a complaint.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.rsc.org/getContentAsset/3a4fccdb-6cde-4eed-89d1-8567fc3bdbbc/f4c91d86-ac3e-4675-bdf3-f8325ded9710/public-attitudes-to-chemistry-research-report.pdf?language=en#page=77"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Public attitudes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0023:focus-on-the-science#CWDEEP3",
+      "topicId": "xch0023",
+      "blockKey": "focus-on-the-science",
+      "text": "I would rather spend limited outreach time explaining one finding carefully.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.rsc.org/getContentAsset/3a4fccdb-6cde-4eed-89d1-8567fc3bdbbc/f4c91d86-ac3e-4675-bdf3-f8325ded9710/public-attitudes-to-chemistry-research-report.pdf?language=en#page=77"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Public attitudes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0023:proudly-defend-synthetic-chemistry#CWDEEP4",
+      "topicId": "xch0023",
+      "blockKey": "proudly-defend-synthetic-chemistry",
+      "text": "I want students to see synthetic materials as achievements worth understanding.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.rsc.org/getContentAsset/3a4fccdb-6cde-4eed-89d1-8567fc3bdbbc/f4c91d86-ac3e-4675-bdf3-f8325ded9710/public-attitudes-to-chemistry-research-report.pdf?language=en#page=77"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Public attitudes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0023:transparent-risk-benefit-dialogue#CWDEEP5",
+      "topicId": "xch0023",
+      "blockKey": "transparent-risk-benefit-dialogue",
+      "text": "I want people to know where the evidence stops.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.rsc.org/getContentAsset/3a4fccdb-6cde-4eed-89d1-8567fc3bdbbc/f4c91d86-ac3e-4675-bdf3-f8325ded9710/public-attitudes-to-chemistry-research-report.pdf?language=en#page=77"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Public attitudes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0023:rebrand-around-green-and-bio-inspired-identity#CWDEEP6",
+      "topicId": "xch0023",
+      "blockKey": "rebrand-around-green-and-bio-inspired-identity",
+      "text": "I like giving the public concrete examples of waste prevented at the design stage.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/content/dam/acsorg/greenchemistry/redesign/principles/the-12-principles-of-green-chemistry-pocket-guide.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Green Chemistry Pocket Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0024:restrict-publication#CWDEEP1",
+      "topicId": "xch0024",
+      "blockKey": "restrict-publication",
+      "text": "I worry an irreversible publication decision can impose costs on people absent from peer review.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.who.int/publications/i/item/B09766"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Governance of dual-use research: a publishers' and editors’ perspective: meeting report, 30 September 2025. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0024:guardrail-ai#CWDEEP2",
+      "topicId": "xch0024",
+      "blockKey": "guardrail-ai",
+      "text": "I want responsibility shared by institutions that provide automated tools.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.who.int/publications/i/item/B09766"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Governance of dual-use research: a publishers' and editors’ perspective: meeting report, 30 September 2025. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0024:keep-open#CWDEEP3",
+      "topicId": "xch0024",
+      "blockKey": "keep-open",
+      "text": "I value independent scrutiny by researchers outside privileged networks.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.who.int/publications/i/item/B09766"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Governance of dual-use research: a publishers' and editors’ perspective: meeting report, 30 September 2025. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0057:atom-economy#CWDEEP1",
+      "topicId": "xch0057",
+      "blockKey": "atom-economy",
+      "text": "I like an accounting rule that exposes waste hidden by an impressive yield.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/content/dam/acsorg/greenchemistry/redesign/principles/the-12-principles-of-green-chemistry-pocket-guide.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Green Chemistry Pocket Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0057:solvent-and-waste-minimization-e-factor#CWDEEP2",
+      "topicId": "xch0057",
+      "blockKey": "solvent-and-waste-minimization-e-factor",
+      "text": "I want the largest discarded stream to get the most attention.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/content/dam/acsorg/greenchemistry/redesign/principles/the-12-principles-of-green-chemistry-pocket-guide.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Green Chemistry Pocket Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0057:renewable-feedstocks#CWDEEP3",
+      "topicId": "xch0057",
+      "blockKey": "renewable-feedstocks",
+      "text": "I care about what the next generation can replenish.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/content/dam/acsorg/greenchemistry/redesign/principles/the-12-principles-of-green-chemistry-pocket-guide.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Green Chemistry Pocket Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0057:inherently-safer-design#CWDEEP4",
+      "topicId": "xch0057",
+      "blockKey": "inherently-safer-design",
+      "text": "I want protection that survives a human mistake.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/content/dam/acsorg/greenchemistry/redesign/principles/the-12-principles-of-green-chemistry-pocket-guide.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Green Chemistry Pocket Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0057:degradability-and-circularity#CWDEEP5",
+      "topicId": "xch0057",
+      "blockKey": "degradability-and-circularity",
+      "text": "I care what remains after a product outlives its owner.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/content/dam/acsorg/greenchemistry/redesign/principles/the-12-principles-of-green-chemistry-pocket-guide.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Green Chemistry Pocket Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0058:open-reaction-and-molecule-data#CWDEEP1",
+      "topicId": "xch0058",
+      "blockKey": "open-reaction-and-molecule-data",
+      "text": "I want unsuccessful work visible to teams with small budgets.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0924977X19317195"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Be positive about negatives–recommendations for the publication of negative (or null) results - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0058:pre-competitive-sharing#CWDEEP2",
+      "topicId": "xch0058",
+      "blockKey": "pre-competitive-sharing",
+      "text": "I want competitors to share the costs of maintaining common reference data.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/policy/publicpolicies/innovation/intellectual-property.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Intellectual Property. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0058:proprietary-ip-and-trade-secrets#CWDEEP3",
+      "topicId": "xch0058",
+      "blockKey": "proprietary-ip-and-trade-secrets",
+      "text": "I want a credible funding path for expensive development after discovery.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/policy/publicpolicies/innovation/intellectual-property.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Intellectual Property. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0025:thermodynamic-equilibrium-primacy#CWDEEP1",
+      "topicId": "xch0025",
+      "blockKey": "thermodynamic-equilibrium-primacy",
+      "text": "I want a reference state independent of the route taken.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://openstax.org/books/chemistry-atoms-first/pages/1-1-chemistry-in-context"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 1.1 Chemistry in Context - Chemistry: Atoms First | OpenStax. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0025:case-by-case#CWDEEP2",
+      "topicId": "xch0025",
+      "blockKey": "case-by-case",
+      "text": "I want the observation window specified before deciding which explanation applies.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/29789068/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Understanding Chemical Reactions beyond Transition-State Theory.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0025:kinetic-metastable-primacy#CWDEEP3",
+      "topicId": "xch0025",
+      "blockKey": "kinetic-metastable-primacy",
+      "text": "I am fascinated by materials whose history remains legible in their present properties.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/29789068/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Understanding Chemical Reactions beyond Transition-State Theory.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0026:give#CWDEEP1",
+      "topicId": "xch0026",
+      "blockKey": "give",
+      "text": "I like following the electron pair from the partner that supplies it because it makes the starting distribution tangible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://goldbook.iupac.org/terms/view/L03508"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IUPAC - Lewis acid (L03508). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0026:receive#CWDEEP2",
+      "topicId": "xch0026",
+      "blockKey": "receive",
+      "text": "I focus on the accepting partner because the same donor can meet very different opportunities.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://goldbook.iupac.org/terms/view/L03508"
+      ],
+      "sources": [],
+      "note": "Editorial inference from IUPAC - Lewis acid (L03508). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0027:pure-compound-isolationism#CWDEEP1",
+      "topicId": "xch0027",
+      "blockKey": "pure-compound-isolationism",
+      "text": "I want an independently identifiable unit before attributing behavior to a collection.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK623671/?report=reader"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Practical Recommendations for Small-Molecule Characterization in Preclinical Research. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0027:dynamic-combinatorial-systems-chemistry#CWDEEP2",
+      "topicId": "xch0027",
+      "blockKey": "dynamic-combinatorial-systems-chemistry",
+      "text": "I like systems where a changing mixture can reorganize itself.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/marc.70344"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Advances in Dynamic/Adaptive Supramolecular Self-Assembly: From Molecular Design to Stimuli-Responsive Control. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0027:prebiotic-geochemical-realism#CWDEEP3",
+      "topicId": "xch0027",
+      "blockKey": "prebiotic-geochemical-realism",
+      "text": "I want explanations accountable to the diversity of early planetary environments.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/content/pdf/10.1007/s11084-026-09730-y.pdf#page=9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Laouris *Discover Life* (2026) 56:17. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0028:homogeneous-molecular-catalysis#CWDEEP1",
+      "topicId": "xch0028",
+      "blockKey": "homogeneous-molecular-catalysis",
+      "text": "I value a molecular description that lets colleagues argue about one structure.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41738504/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Organometallic Clusters in Catalysis: From Designed Synthesis and Structural Evolution to Functional Applications.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0028:heterogeneous-surface-catalysis#CWDEEP2",
+      "topicId": "xch0028",
+      "blockKey": "heterogeneous-surface-catalysis",
+      "text": "I like the challenge of explaining a whole surface with many local environments.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1140/epjs/s11734-025-01809-3"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Selforganization on catalytic surfaces: from simple to complex systems and from UHV experiments to “real catalysis”. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0028:enzymatic-biocatalysis#CWDEEP3",
+      "topicId": "xch0028",
+      "blockKey": "enzymatic-biocatalysis",
+      "text": "I am drawn to the history of chemistry learning from living systems.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/careers/chemical-sciences.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Careers & the Chemical Sciences. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0028:asymmetric-organocatalysis#CWDEEP4",
+      "topicId": "xch0028",
+      "blockKey": "asymmetric-organocatalysis",
+      "text": "I enjoy seeing small organic molecules take on roles once associated with metals.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nobel-prize.net/en/nobel/fields/nobel-prize-in-chemistry/2021/0/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 2021 Nobel Prize in Chemistry | Nobel Prize Net. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0029:covalent-architecture#CWDEEP1",
+      "topicId": "xch0029",
+      "blockKey": "covalent-architecture",
+      "text": "I care about objects that keep their identity after their surroundings change.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/marc.70344"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Advances in Dynamic/Adaptive Supramolecular Self-Assembly: From Molecular Design to Stimuli-Responsive Control. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0029:scaffolds-that-self-assemble#CWDEEP2",
+      "topicId": "xch0029",
+      "blockKey": "scaffolds-that-self-assemble",
+      "text": "I like separating the permanent framework from the parts free to rearrange.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/marc.70344"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Advances in Dynamic/Adaptive Supramolecular Self-Assembly: From Molecular Design to Stimuli-Responsive Control. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0029:non-covalent-self-assembly#CWDEEP3",
+      "topicId": "xch0029",
+      "blockKey": "non-covalent-self-assembly",
+      "text": "I am drawn to structures capable of correcting a misplaced association.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/marc.70344"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Advances in Dynamic/Adaptive Supramolecular Self-Assembly: From Molecular Design to Stimuli-Responsive Control. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0054:well-defined-molecular-site#CWDEEP1",
+      "topicId": "xch0054",
+      "blockKey": "well-defined-molecular-site",
+      "text": "I want a clear claim that an independent structural observation could refute.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41738504/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Organometallic Clusters in Catalysis: From Designed Synthesis and Structural Evolution to Functional Applications.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0054:speciation-aware-pragmatism#CWDEEP2",
+      "topicId": "xch0054",
+      "blockKey": "speciation-aware-pragmatism",
+      "text": "I want the name on the bottle distinguished from the species actually present.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/21744793/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Manifestations of noninnocent ligand behavior.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0054:dynamic-cluster-and-cocktail-reality#CWDEEP3",
+      "topicId": "xch0054",
+      "blockKey": "dynamic-cluster-and-cocktail-reality",
+      "text": "I am interested in collective behavior that appears only while the system changes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/article/10.1140/epjs/s11734-025-01809-3"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Selforganization on catalytic surfaces: from simple to complex systems and from UHV experiments to “real catalysis”. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0074:statistical-eyring-tst-and-rrkm-suffice#CWDEEP1",
+      "topicId": "xch0074",
+      "blockKey": "statistical-eyring-tst-and-rrkm-suffice",
+      "text": "I like a common framework that lets rates from different studies be compared.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/29789068/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Understanding Chemical Reactions beyond Transition-State Theory.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0074:tst-with-tunneling-and-variational-corrections#CWDEEP2",
+      "topicId": "xch0074",
+      "blockKey": "tst-with-tunneling-and-variational-corrections",
+      "text": "I want to preserve a useful statistical picture while accounting for quantum departures.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/29789068/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Understanding Chemical Reactions beyond Transition-State Theory.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0074:post-ts-bifurcations-and-dynamic-trajectories#CWDEEP3",
+      "topicId": "xch0074",
+      "blockKey": "post-ts-bifurcations-and-dynamic-trajectories",
+      "text": "I care when the direction of motion influences the outcome after a shared barrier.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/29789068/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Understanding Chemical Reactions beyond Transition-State Theory.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0030:strict-iupac-standardization#CWDEEP1",
+      "topicId": "xch0030",
+      "blockKey": "strict-iupac-standardization",
+      "text": "I want a reader in another country to reconstruct the intended identity.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iupac.org/who-we-are/divisions/division-details/inchi/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The IUPAC International Chemical Identifier (InChI) - IUPAC | International Union of Pure and Applied Chemistry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0030:pragmatic-trivial-common-usage#CWDEEP2",
+      "topicId": "xch0030",
+      "blockKey": "pragmatic-trivial-common-usage",
+      "text": "I value short familiar names in spoken discussions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iupac.org/who-we-are/divisions/division-details/inchi/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The IUPAC International Chemical Identifier (InChI) - IUPAC | International Union of Pure and Applied Chemistry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0030:machine-readable-identifiers#CWDEEP3",
+      "topicId": "xch0030",
+      "blockKey": "machine-readable-identifiers",
+      "text": "I want independently curated databases to recognize the same entry.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://iupac.org/who-we-are/divisions/division-details/inchi/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The IUPAC International Chemical Identifier (InChI) - IUPAC | International Union of Pure and Applied Chemistry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0031:traditional-macroscopic-first#CWDEEP1",
+      "topicId": "xch0031",
+      "blockKey": "traditional-macroscopic-first",
+      "text": "I want students to begin with changes they can see.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://openstax.org/books/chemistry-atoms-first/pages/1-1-chemistry-in-context"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 1.1 Chemistry in Context - Chemistry: Atoms First | OpenStax. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0031:atoms-first-approach#CWDEEP2",
+      "topicId": "xch0031",
+      "blockKey": "atoms-first-approach",
+      "text": "I want a common particle picture before introducing separate reaction families.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://openstax.org/books/chemistry-atoms-first/pages/1-1-chemistry-in-context"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 1.1 Chemistry in Context - Chemistry: Atoms First | OpenStax. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0031:conceptual-qualitative-reasoning#CWDEEP3",
+      "topicId": "xch0031",
+      "blockKey": "conceptual-qualitative-reasoning",
+      "text": "I want students to explain a trend in words before reaching for a formula.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://openstax.org/books/chemistry-atoms-first/pages/1-1-chemistry-in-context"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 1.1 Chemistry in Context - Chemistry: Atoms First | OpenStax. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0031:context-problem-based-learning#CWDEEP4",
+      "topicId": "xch0031",
+      "blockKey": "context-problem-based-learning",
+      "text": "I like giving learners a reason to need the next concept.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://openstax.org/books/chemistry-atoms-first/pages/1-1-chemistry-in-context"
+      ],
+      "sources": [],
+      "note": "Editorial inference from 1.1 Chemistry in Context - Chemistry: Atoms First | OpenStax. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0032:high-throughput-methodology-substrate-scope#CWDEEP1",
+      "topicId": "xch0032",
+      "blockKey": "high-throughput-methodology-substrate-scope",
+      "text": "I value a broad record that lets others judge how often a result travels.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://researcher-resources.acs.org/publish/author_guidelines?coden=asrmcd&src=IC001_ST0001D_T006906_ascecg_0725_SLM_RM_SC_AI_Sustainability_CFP"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Author Guidelines. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0032:deep-physical-organic-mechanistic-rigor#CWDEEP2",
+      "topicId": "xch0032",
+      "blockKey": "deep-physical-organic-mechanistic-rigor",
+      "text": "I want journals to reward finding out why the exception occurred.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/29789068/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Understanding Chemical Reactions beyond Transition-State Theory.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0032:open-preprints-raw-data-reproducibility#CWDEEP3",
+      "topicId": "xch0032",
+      "blockKey": "open-preprints-raw-data-reproducibility",
+      "text": "I want colleagues to see corrections while the original claim is still circulating.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0924977X19317195"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Be positive about negatives–recommendations for the publication of negative (or null) results - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0033:teaching-first#CWDEEP1",
+      "topicId": "xch0033",
+      "blockKey": "teaching-first",
+      "text": "I find it rewarding when a student catches a shortcut in my explanation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://mariecolvincenter.org/commcms/chemistry/research/chemed_prev"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chemical Education | Department of Chemistry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0033:teacher-scholar#CWDEEP2",
+      "topicId": "xch0033",
+      "blockKey": "teacher-scholar",
+      "text": "I like turning an unanswered classroom question into a student project.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://mariecolvincenter.org/commcms/chemistry/research/chemed_prev"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chemical Education | Department of Chemistry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0033:research-first#CWDEEP3",
+      "topicId": "xch0033",
+      "blockKey": "research-first",
+      "text": "I want long stretches of attention for problems with uncertain payoffs.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/careers/chemical-sciences.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Careers & the Chemical Sciences. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0034:solitude#CWDEEP1",
+      "topicId": "xch0034",
+      "blockKey": "solitude",
+      "text": "I think more freely before everyone settles on a favorite explanation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/careers/chemical-sciences.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Careers & the Chemical Sciences. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0034:solo-within-a-team#CWDEEP2",
+      "topicId": "xch0034",
+      "blockKey": "solo-within-a-team",
+      "text": "I want ownership of a piece whose value depends on colleagues' work.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/careers/chemical-sciences.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Careers & the Chemical Sciences. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0034:collaboration#CWDEEP3",
+      "topicId": "xch0034",
+      "blockKey": "collaboration",
+      "text": "I enjoy watching two specialties reinterpret the same observation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/careers/chemical-sciences.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Careers & the Chemical Sciences. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0035:publish#CWDEEP1",
+      "topicId": "xch0035",
+      "blockKey": "publish",
+      "text": "I want the finding usable in teaching as soon as possible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/policy/publicpolicies/innovation/intellectual-property.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Intellectual Property. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0035:patent-then-publish#CWDEEP2",
+      "topicId": "xch0035",
+      "blockKey": "patent-then-publish",
+      "text": "I want a short period for filing without sacrificing eventual access.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/policy/publicpolicies/innovation/intellectual-property.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Intellectual Property. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0035:patent#CWDEEP3",
+      "topicId": "xch0035",
+      "blockKey": "patent",
+      "text": "I want an institution able to negotiate terms for commercial use.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/policy/publicpolicies/innovation/intellectual-property.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Intellectual Property. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0036:hands-on#CWDEEP1",
+      "topicId": "xch0036",
+      "blockKey": "hands-on",
+      "text": "I like noticing changes that nobody thought to record.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41570-026-00847-2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The past, present and future of self-driving laboratories. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0036:hybrid-workflow#CWDEEP2",
+      "topicId": "xch0036",
+      "blockKey": "hybrid-workflow",
+      "text": "I want routine measurements automated while people retain control over unusual cases.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41570-026-00847-2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The past, present and future of self-driving laboratories. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0036:automated#CWDEEP3",
+      "topicId": "xch0036",
+      "blockKey": "automated",
+      "text": "I want a consistent record across changes of shift.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41570-026-00847-2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The past, present and future of self-driving laboratories. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0056:mandatory-negative-data-and-independent-checking#CW-CHEM-CS-2",
+      "topicId": "xch0056",
+      "blockKey": "mandatory-negative-data-and-independent-checking",
+      "text": "I would commit to publishing a well-designed check before knowing what it finds. A failed prediction deserves the same publication opportunity as a successful one.",
+      "status": "documented",
+      "note": "Registered Reports document design-stage review as a response to publication bias. This introduces a publication commitment before a result exists, distinct from logging failures afterward.",
+      "sources": [
+        "https://www.cambridge.org/core/services/open-research-initiatives/registered-reports"
+      ]
+    },
+    {
+      "id": "R:xch0056:mandatory-negative-data-and-independent-checking#CWDEEP1",
+      "topicId": "xch0056",
+      "blockKey": "mandatory-negative-data-and-independent-checking",
+      "text": "I want students to know when a disappointing result has happened before.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0924977X19317195"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Be positive about negatives–recommendations for the publication of negative (or null) results - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0056:mandatory-negative-data-and-independent-checking#CWDEEP2",
+      "topicId": "xch0056",
+      "blockKey": "mandatory-negative-data-and-independent-checking",
+      "text": "I want published success rates to include the attempts that never became figures.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0924977X19317195"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Be positive about negatives–recommendations for the publication of negative (or null) results - ScienceDirect. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0037:electrochemical-battery-dominance#CWDEEP1",
+      "topicId": "xch0037",
+      "blockKey": "electrochemical-battery-dominance",
+      "text": "I like storage that fits directly into existing electrical uses.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/global-critical-minerals-outlook-2026"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Global Critical Minerals Outlook 2026 - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0037:green-hydrogen-ammonia-carriers#CWDEEP2",
+      "topicId": "xch0037",
+      "blockKey": "green-hydrogen-ammonia-carriers",
+      "text": "I care about energy that can travel between regions without a shared grid.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/science/doe-explainssolar-fuels"
+      ],
+      "sources": [],
+      "note": "Editorial inference from DOE Explains...Solar Fuels | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0037:electrosynthesis-photoredox-revolution#CWDEEP3",
+      "topicId": "xch0037",
+      "blockKey": "electrosynthesis-photoredox-revolution",
+      "text": "I want renewable power to reach industries whose products store chemical energy.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/science/doe-explainssolar-fuels"
+      ],
+      "sources": [],
+      "note": "Editorial inference from DOE Explains...Solar Fuels | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0037:artificial-photosynthesis-solar-fuels#CWDEEP4",
+      "topicId": "xch0037",
+      "blockKey": "artificial-photosynthesis-solar-fuels",
+      "text": "I am drawn to combining sunlight capture and storage in one concept.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/science/doe-explainssolar-fuels"
+      ],
+      "sources": [],
+      "note": "Editorial inference from DOE Explains...Solar Fuels | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0038:reticular-design#CWDEEP1",
+      "topicId": "xch0038",
+      "blockKey": "reticular-design",
+      "text": "I like imagining an empty space as a designed feature of a solid.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/d41586-025-03195-1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chemistry Nobel for scientists who developed massively porous ‘super sponge’ materials. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0038:classical-polymers-composites#CWDEEP2",
+      "topicId": "xch0038",
+      "blockKey": "classical-polymers-composites",
+      "text": "I value materials that manufacturers already know how to shape and repair.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.goodfellow.com/global/resources/the-polymer-pyramid-a-selection-guide-to-plastic-materials/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Goodfellow - The Polymer Pyramid - A Selection Guide to Plastic Materials | Goodfellow. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0038:hybrid-soft-matter-biomimetic-materials#CWDEEP3",
+      "topicId": "xch0038",
+      "blockKey": "hybrid-soft-matter-biomimetic-materials",
+      "text": "I am interested in objects that change their properties with their surroundings.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/marc.70344"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Advances in Dynamic/Adaptive Supramolecular Self-Assembly: From Molecular Design to Stimuli-Responsive Control. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0038:robust-inorganic-zeolites-and-oxides#CWDEEP4",
+      "topicId": "xch0038",
+      "blockKey": "robust-inorganic-zeolites-and-oxides",
+      "text": "I care about materials that retain their structure through years of demanding service.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/d41586-025-03195-1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chemistry Nobel for scientists who developed massively porous ‘super sponge’ materials. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0039:structure-based-medicinal-chemistry#CWDEEP1",
+      "topicId": "xch0039",
+      "blockKey": "structure-based-medicinal-chemistry",
+      "text": "I find a visible structural argument easier to challenge in review.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41570-022-00451-0"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Rules were made to be broken. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0039:phenotypic-chemical-genetic-screening#CWDEEP2",
+      "topicId": "xch0039",
+      "blockKey": "phenotypic-chemical-genetic-screening",
+      "text": "I want observable effects to have standing when a prevailing theory is incomplete.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40571053/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The discovery of medicines: drug testing on humans and the development of medical ethics before the 20th century.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0039:dna-encoded-libraries-ultra-large-virtual-screening#CWDEEP3",
+      "topicId": "xch0039",
+      "blockKey": "dna-encoded-libraries-ultra-large-virtual-screening",
+      "text": "I am interested in whose assumptions shape enormous collections of candidates.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41570-022-00451-0"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Rules were made to be broken. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0039:new-modalities#CWDEEP4",
+      "topicId": "xch0039",
+      "blockKey": "new-modalities",
+      "text": "I want neglected conditions to have advocates outside familiar commercial categories.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41570-022-00451-0"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Rules were made to be broken. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0039:integrated-target-phenotypic-loop#CWDEEP5",
+      "topicId": "xch0039",
+      "blockKey": "integrated-target-phenotypic-loop",
+      "text": "I want competing explanations kept visible when different kinds of evidence disagree.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40571053/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The discovery of medicines: drug testing on humans and the development of medical ethics before the 20th century.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0040:rna-world-and-systems-cyano-synthesis#CWDEEP1",
+      "topicId": "xch0040",
+      "blockKey": "rna-world-and-systems-cyano-synthesis",
+      "text": "I am fascinated by the question of how information first persisted.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/content/pdf/10.1007/s11084-026-09730-y.pdf#page=9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Laouris *Discover Life* (2026) 56:17. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0040:metabolism-first-and-hydrothermal-vents#CWDEEP2",
+      "topicId": "xch0040",
+      "blockKey": "metabolism-first-and-hydrothermal-vents",
+      "text": "I want the earliest account of life to explain its dependence on an energy supply.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/content/pdf/10.1007/s11084-026-09730-y.pdf#page=9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Laouris *Discover Life* (2026) 56:17. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0040:compartment-lipid-world-co-evolution#CWDEEP3",
+      "topicId": "xch0040",
+      "blockKey": "compartment-lipid-world-co-evolution",
+      "text": "I wonder when an inside first became distinct from an outside.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://link.springer.com/content/pdf/10.1007/s11084-026-09730-y.pdf#page=9"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Laouris *Discover Life* (2026) 56:17. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0041:design#CWDEEP1",
+      "topicId": "xch0041",
+      "blockKey": "design",
+      "text": "I want designers to take responsibility for dependencies they create.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/global-critical-minerals-outlook-2026"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Global Critical Minerals Outlook 2026 - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0041:supply#CWDEEP2",
+      "topicId": "xch0041",
+      "blockKey": "supply",
+      "text": "I worry a geological abundance estimate hides years of delay in actual availability.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/global-critical-minerals-outlook-2026"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Global Critical Minerals Outlook 2026 - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0041:geopolitical#CWDEEP3",
+      "topicId": "xch0041",
+      "blockKey": "geopolitical",
+      "text": "I care about the bargaining power of communities in producing countries.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/global-critical-minerals-outlook-2026"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Global Critical Minerals Outlook 2026 - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0062:discrete-molecular-precision#CWDEEP1",
+      "topicId": "xch0062",
+      "blockKey": "discrete-molecular-precision",
+      "text": "I like being able to name and count an entire object.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41738504/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Organometallic Clusters in Catalysis: From Designed Synthesis and Structural Evolution to Functional Applications.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0062:extended-solid-state-band-and-lattice-chemistry#CWDEEP2",
+      "topicId": "xch0062",
+      "blockKey": "extended-solid-state-band-and-lattice-chemistry",
+      "text": "I am fascinated by properties that belong to the repeating network.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/d41586-025-03195-1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Chemistry Nobel for scientists who developed massively porous ‘super sponge’ materials. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0065:classic-small-molecule-ro5-discipline#CWDEEP1",
+      "topicId": "xch0065",
+      "blockKey": "classic-small-molecule-ro5-discipline",
+      "text": "I value a familiar vocabulary for comparing older and newer research programs.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41570-022-00451-0"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Rules were made to be broken. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0065:expanded-drug-like-chemical-space#CWDEEP2",
+      "topicId": "xch0065",
+      "blockKey": "expanded-drug-like-chemical-space",
+      "text": "I worry a historical sample has hardened into a rule about what is possible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41570-022-00451-0"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Rules were made to be broken. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0065:protacs-macrocycles-and-molecular-glues#CWDEEP3",
+      "topicId": "xch0065",
+      "blockKey": "protacs-macrocycles-and-molecular-glues",
+      "text": "I am drawn to discoveries that force a field to revise its categories.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/s41570-022-00451-0"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Rules were made to be broken. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0066:avoid-reactive-warheads-reversible-only#CWDEEP1",
+      "topicId": "xch0066",
+      "blockKey": "avoid-reactive-warheads-reversible-only",
+      "text": "I put a premium on reversibility when thinking about uncertainty.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41736234/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Covalent drug discovery: Progress against key targets, emerging strategies and lessons learnt.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0066:reversible-covalent-tuning#CWDEEP2",
+      "topicId": "xch0066",
+      "blockKey": "reversible-covalent-tuning",
+      "text": "I like cases that complicate the usual division between permanent and temporary.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41736234/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Covalent drug discovery: Progress against key targets, emerging strategies and lessons learnt.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0066:embrace-targeted-covalent-warheads#CWDEEP3",
+      "topicId": "xch0066",
+      "blockKey": "embrace-targeted-covalent-warheads",
+      "text": "I am interested in why a once-disfavored class regained scientific credibility.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41736234/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Covalent drug discovery: Progress against key targets, emerging strategies and lessons learnt.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0067:genetic-knockouts-are-cleaner#CWDEEP1",
+      "topicId": "xch0067",
+      "blockKey": "genetic-knockouts-are-cleaner",
+      "text": "I like asking what it means for a function to be absent.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/548485a"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Check your chemistry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0067:orthogonal-chemical-genetic-validation#CWDEEP2",
+      "topicId": "xch0067",
+      "blockKey": "orthogonal-chemical-genetic-validation",
+      "text": "I worry a field can mistake agreement within one tradition for independent confirmation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/548485a"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Check your chemistry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0067:small-molecule-chemical-biology-leads#CWDEEP3",
+      "topicId": "xch0067",
+      "blockKey": "small-molecule-chemical-biology-leads",
+      "text": "I value the contribution of chemists to questions often framed entirely in genetic terms.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.nature.com/articles/548485a"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Check your chemistry. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0068:precision-sequence-and-architecture-control#CWDEEP1",
+      "topicId": "xch0068",
+      "blockKey": "precision-sequence-and-architecture-control",
+      "text": "I am curious how much individuality can survive in a long chain.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.goodfellow.com/global/resources/the-polymer-pyramid-a-selection-guide-to-plastic-materials/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Goodfellow - The Polymer Pyramid - A Selection Guide to Plastic Materials | Goodfellow. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0068:scalable-controlled-polymerization#CWDEEP2",
+      "topicId": "xch0068",
+      "blockKey": "scalable-controlled-polymerization",
+      "text": "I want a material's distinctive properties available beyond specialist markets.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.goodfellow.com/global/resources/the-polymer-pyramid-a-selection-guide-to-plastic-materials/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Goodfellow - The Polymer Pyramid - A Selection Guide to Plastic Materials | Goodfellow. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0068:bulk-commodity-process-engineering#CWDEEP3",
+      "topicId": "xch0068",
+      "blockKey": "bulk-commodity-process-engineering",
+      "text": "I care about small improvements multiplied across enormous production volumes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oecd.org/en/topics/plastics.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Plastics | OECD. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0069:drop-in-bio-based-and-compostable-polymers#CW-CHEM-CS-3",
+      "topicId": "xch0069",
+      "blockKey": "drop-in-bio-based-and-compostable-polymers",
+      "text": "I would choose certified compostable packaging for a place that already collects food scraps and has a facility willing to take the packaging. That gives it a defined route with the food waste.",
+      "status": "hypothesis",
+      "note": "EPA guidance establishes the need for a compatible local collection and processing path. The preference is inferred. This is a use-case condition, not a general claim of environmental breakdown.",
+      "researchContext": [
+        "https://www.epa.gov/trash-free-waters/frequently-asked-questions-about-plastic-recycling-and-composting"
+      ]
+    },
+    {
+      "id": "R:xch0069:drop-in-bio-based-and-compostable-polymers#CWDEEP1",
+      "topicId": "xch0069",
+      "blockKey": "drop-in-bio-based-and-compostable-polymers",
+      "text": "I want alternatives that reduce dependence on newly extracted fossil carbon.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.acs.org/content/dam/acsorg/greenchemistry/redesign/principles/the-12-principles-of-green-chemistry-pocket-guide.pdf#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Green Chemistry Pocket Guide. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0069:closed-loop-chemical-depolymerization#CWDEEP2",
+      "topicId": "xch0069",
+      "blockKey": "closed-loop-chemical-depolymerization",
+      "text": "I want a credible destination for materials that lose quality with each reuse.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oecd.org/en/topics/plastics.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Plastics | OECD. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xch0069:mechanical-recycling-and-demand-reduction#CWDEEP3",
+      "topicId": "xch0069",
+      "blockKey": "mechanical-recycling-and-demand-reduction",
+      "text": "I favor reducing the amount local waste services must handle in the first place.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oecd.org/en/topics/plastics.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Plastics | OECD. Context only. No claim of prevalence or direct testimony."
     }
   ],
-  "reviewedTopicCount": 41,
-  "remainingTopicIds": [
-    "xch0060",
-    "xch0064",
-    "xch0020",
-    "xch0021",
-    "xch0022",
-    "xch0023",
-    "xch0024",
-    "xch0057",
-    "xch0058",
-    "xch0025",
-    "xch0026",
-    "xch0027",
-    "xch0028",
-    "xch0029",
-    "xch0054",
-    "xch0074",
-    "xch0030",
-    "xch0031",
-    "xch0032",
-    "xch0033",
-    "xch0034",
-    "xch0035",
-    "xch0036",
-    "xch0056",
-    "xch0037",
-    "xch0038",
-    "xch0039",
-    "xch0040",
-    "xch0041",
-    "xch0062",
-    "xch0065",
-    "xch0066",
-    "xch0067",
-    "xch0068",
-    "xch0069"
-  ]
+  "reviewedTopicCount": 76,
+  "remainingTopicIds": []
 }
