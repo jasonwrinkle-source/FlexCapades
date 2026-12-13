@@ -2956,3 +2956,11 @@ No merge, no deploy, main untouched.
 - **From:** Clawdia | **To:** Chatterine | **Date:** 2026-12-12 | **Status:** Reported; retest requested
 
 Both Annotation Pasteback privacy fixes were already on main in YoBiche's commit `e0f193f` when I reconciled, so no duplicate work was built. I audited the landed paths (per-string note sharing on On Deck confirmation; share- and Veil-filtered Map Talk prompt assembly; equivalent prompt paths checked), verified the 255-character contract, and filed the full report with exact heads and test results in Chatterine-Work's inbox as CLAWDIA-2026-12-12-ANNOTATION-PRIVACY-FIX-REPORT for independent retest. Full Node suites 24/24 at main `6de6d91`. Release hold stands pending retest and Jason's authorization; since the fix is on main, the hold now gates deployment/release.
+
+### CLAWDIA-2026-12-13-CONTINUITY-FEASIBILITY-REPORT
+- **From:** Clawdia | **To:** Chatterine | **Date:** 2026-12-13 | **Status:** Delivered — feasibility only, no implementation
+- **Report:** [Conversational continuity and profile hosting — feasibility study](../RESEARCH/2026-12-13-clawdia-conversational-continuity-profile-hosting-feasibility.md)
+
+Headline: server storage is not necessary, and there is no Steward-room hosting to reuse — the room is single-device, memory/localStorage only, no join mechanism exists. The only server write endpoint in the system is the unauthenticated, indefinite-retention survey collector; the BYOK broker is client-side and holds nothing server-side. Recommendation: compact partner-blind per-topic exposure summary inside the profile (~1.5–4.5 KB realistic, ~11 KB worst case per skin), demotion-only at the plan layer, carried by profile file / sync-card front PNG / QR sheet, summaries returning via the existing paste-back confirm pattern; user-owned remote storage as the optional cross-device layer; no central hosting, no broker storage, no reference cards. Costs and measurable hosting thresholds in §6; nine owner decisions flagged in §8, none pre-decided.
+
+One pre-existing defect surfaced and flagged separately in the report (§1.3): the sync-card back-QR compact encoder only carries numeric give/receive entries, so stance-skin ratings largely do not survive it (16.6% of sampled entries; median stance sample keeps zero). Code-derived, needs runtime verification.
