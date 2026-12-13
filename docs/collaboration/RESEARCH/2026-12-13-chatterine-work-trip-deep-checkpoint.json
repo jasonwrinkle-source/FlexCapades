@@ -1,0 +1,962 @@
+{
+  "skin": "tripcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "33bff5b4a4f78969b97ab93244dc0625f4b4cd6366d941fad5cf62d49acb8ce3",
+    "topics": 40
+  },
+  "coverage": [
+    {
+      "id": "xtr0001",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Self",
+      "topic": "Do I exist?",
+      "baselineBlocks": {
+        "a-witness-remains": 4,
+        "nothing-remains": 4,
+        "self-not-as-thought": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0002",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Self",
+      "topic": "Ego dissolution: loss or liberation?",
+      "baselineBlocks": {
+        "liberation": 4,
+        "loss": 4,
+        "depends-on-the-self": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0003",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Self",
+      "topic": "Who comes back?",
+      "baselineBlocks": {
+        "same-person-changed": 3,
+        "someone-new": 3,
+        "persons-are-processes": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0004",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Self",
+      "topic": "The observing self under DMTx",
+      "baselineBlocks": {
+        "stable-traveler": 3,
+        "observer-dissolves": 3,
+        "intermittent-observer": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0005",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Entities",
+      "topic": "Encountered beings: discovered or generated?",
+      "baselineBlocks": {
+        "really-there": 4,
+        "brain-generated": 4,
+        "question-premature": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0006",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Entities",
+      "topic": "Why do strangers meet the same beings?",
+      "baselineBlocks": {
+        "shared-place": 3,
+        "shared-brain": 3,
+        "cultural-priming": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0007",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Entities",
+      "topic": "The laser code",
+      "baselineBlocks": {
+        "real-structure": 3,
+        "pattern-hunger": 3,
+        "unverified-claim": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xtr0008",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Entities",
+      "topic": "Do they remember you?",
+      "baselineBlocks": {
+        "they-remember": 4,
+        "generated-fresh": 3,
+        "soon-testable": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xtr0009",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Reality",
+      "topic": "\"Realer than real\": what does the feeling certify?",
+      "baselineBlocks": {
+        "certifies-contact": 3,
+        "certifies-nothing": 3,
+        "certifies-significance": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0010",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Reality",
+      "topic": "Hyperspace: place or state?",
+      "baselineBlocks": {
+        "a-place": 3,
+        "a-state": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0011",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Reality",
+      "topic": "The filter model: is the brain a receiver?",
+      "baselineBlocks": {
+        "filter-model": 3,
+        "generator-model": 3,
+        "live-metaphor": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0012",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Knowledge",
+      "topic": "Can an experience be evidence?",
+      "baselineBlocks": {
+        "experience-is-evidence": 3,
+        "compromised-witness": 3,
+        "evidence-about-self": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0013",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Knowledge",
+      "topic": "The noetic feeling",
+      "baselineBlocks": {
+        "noetic-perception": 3,
+        "noetic-symptom": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0014",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Knowledge",
+      "topic": "What the entities tell you",
+      "baselineBlocks": {
+        "messages-matter": 3,
+        "mind-in-costume": 3,
+        "judge-by-fruits": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0015",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Consciousness",
+      "topic": "Expanded or degraded signal?",
+      "baselineBlocks": {
+        "expanded": 3,
+        "degraded": 3,
+        "different-regime": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0016",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Consciousness",
+      "topic": "Endogenous DMT: relevant, or trace irrelevance?",
+      "baselineBlocks": {
+        "endogenous-relevant": 3,
+        "trace-irrelevance": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xtr0017",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Consciousness",
+      "topic": "The neural story: explains, correlates, or answers a different question?",
+      "baselineBlocks": {
+        "neural-explains": 3,
+        "neural-correlates": 3,
+        "different-question": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0018",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Time",
+      "topic": "Why does five minutes hold an eternity?",
+      "baselineBlocks": {
+        "constructed-clock": 3,
+        "outside-time": 3
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xtr0019",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Time",
+      "topic": "The eternal now",
+      "baselineBlocks": {
+        "discovery-about-time": 3,
+        "symptom-of-clock": 3
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xtr0020",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "category": "Death",
+      "topic": "Is ego death a rehearsal for dying?",
+      "baselineBlocks": {
+        "rehearsal": 3,
+        "not-death": 3,
+        "rehearses-the-idea": 3
+      },
+      "candidates": 3
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xtr0001:a-witness-remains#CWDEEP1",
+      "topicId": "xtr0001",
+      "blockKey": "a-witness-remains",
+      "text": "I can imagine losing every fact I use to introduce myself while still having a point of view from which something seems surprising.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/43007826/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Psychedelic ego-dissolution: a philosophical and qualitative critique.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0001:self-not-as-thought#CWDEEP2",
+      "topicId": "xtr0001",
+      "blockKey": "self-not-as-thought",
+      "text": "I want to separate having an experience from recognizing it as mine. I usually take those two things for granted together.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/43007826/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Psychedelic ego-dissolution: a philosophical and qualitative critique.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0001:nothing-remains#CWDEEP3",
+      "topicId": "xtr0001",
+      "blockKey": "nothing-remains",
+      "text": "I hesitate to put an observer back into an account just because English makes me use a subject when I describe it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/43007826/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Psychedelic ego-dissolution: a philosophical and qualitative critique.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0002:liberation#CWDEEP1",
+      "topicId": "xtr0002",
+      "blockKey": "liberation",
+      "text": "I find the possibility of a break from constant self-evaluation appealing even if the ordinary sense of self returns unchanged.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/43007826/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Psychedelic ego-dissolution: a philosophical and qualitative critique.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0002:loss#CWDEEP2",
+      "topicId": "xtr0002",
+      "blockKey": "loss",
+      "text": "I value the ability to tell which responsibilities belong to me. Losing that boundary sounds disorienting even in a pleasant experience.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/37874826/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Extended difficulties following the use of psychedelic drugs: A mixed methods study.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0002:depends-on-the-self#CWDEEP3",
+      "topicId": "xtr0002",
+      "blockKey": "depends-on-the-self",
+      "text": "I would distinguish relief from a harsh inner narrative from losing the ability to recognize my own intentions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/43007826/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Psychedelic ego-dissolution: a philosophical and qualitative critique.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0003:same-person-changed#CWDEEP1",
+      "topicId": "xtr0003",
+      "blockKey": "same-person-changed",
+      "text": "I want the person who made a promise to remain answerable for it even after a profound change in outlook.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/Identity-personal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Personal Identity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0003:someone-new#CWDEEP2",
+      "topicId": "xtr0003",
+      "blockKey": "someone-new",
+      "text": "I can imagine a change so deep that the projects organizing a person’s future no longer make sense to them even though their memories remain.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/Identity-personal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Personal Identity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0003:persons-are-processes#CWDEEP3",
+      "topicId": "xtr0003",
+      "blockKey": "persons-are-processes",
+      "text": "I want a way to describe a transformation that unfolds in the months afterward without having to name a single moment when one person replaced another.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/Identity-personal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Personal Identity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0004:intermittent-observer#CWDEEP1",
+      "topicId": "xtr0004",
+      "blockKey": "intermittent-observer",
+      "text": "I want to leave room for an observer who comes into focus at some points and fades at others. A single verdict about the whole interval could miss both.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41468116/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Time-resolved Neural and Experience Dynamics of Medium- and High-dose N,N-Dimethyltryptamine (DMT).. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0004:observer-dissolves#CWDEEP2",
+      "topicId": "xtr0004",
+      "blockKey": "observer-dissolves",
+      "text": "A sequence of experiences might have an order without anyone inside it keeping track of the sequence.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/43007826/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Psychedelic ego-dissolution: a philosophical and qualitative critique.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0004:stable-traveler#CWDEEP3",
+      "topicId": "xtr0004",
+      "blockKey": "stable-traveler",
+      "text": "I would count continuity of perspective as significant even if the observer could no longer recall a name or a biography.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/Identity-personal/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Personal Identity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0005:brain-generated#CWDEEP1",
+      "topicId": "xtr0005",
+      "blockKey": "brain-generated",
+      "text": "I know my mind can supply a convincing sense of another person in a dream. Surprise alone gives me little reason to change explanations here.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42011872/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Modeling the hallucinatory effects of classical psychedelics in terms of replay-dependent plasticity mechanisms.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0005:question-premature#CWDEEP2",
+      "topicId": "xtr0005",
+      "blockKey": "question-premature",
+      "text": "I want a separate answer to what the encounter felt like and what would establish an independent source for it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32345112/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Survey of entity encounter experiences occasioned by inhaled N,N-dimethyltryptamine: Phenomenology, interpretation, and endur. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0005:question-premature#CWDEEP3",
+      "topicId": "xtr0005",
+      "blockKey": "question-premature",
+      "text": "I would rather leave the origin open than make agreement about it the price of listening to someone’s account.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0006:shared-brain#CWDEEP1",
+      "topicId": "xtr0006",
+      "blockKey": "shared-brain",
+      "text": "I find similarities in basic visual forms less puzzling than agreement on a detailed conversation. Shared perception could constrain the shapes people report.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42011872/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Modeling the hallucinatory effects of classical psychedelics in terms of replay-dependent plasticity mechanisms.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0006:cultural-priming#CWDEEP2",
+      "topicId": "xtr0006",
+      "blockKey": "cultural-priming",
+      "text": "I wonder how often an interviewer supplies the category that later makes two accounts seem alike.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40720618/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Suggestion Effects in Psychedelics: Confounds and Opportunities.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0006:cultural-priming#CWDEEP3",
+      "topicId": "xtr0006",
+      "blockKey": "cultural-priming",
+      "text": "I would give more weight to similarities recorded before people heard the vocabulary a community uses for these encounters.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/35818775/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Modalities of the psychedelic experience: Microclimates of set and setting in hallucinogen research and culture.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0007:unverified-claim#CWDEEP1",
+      "topicId": "xtr0007",
+      "blockKey": "unverified-claim",
+      "text": "I want to know whether people agree on the identity and order of particular symbols before I take agreement that something looked like writing as evidence of a code.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0007:pattern-hunger#CWDEEP2",
+      "topicId": "xtr0007",
+      "blockKey": "pattern-hunger",
+      "text": "I can see the same ambiguous mark as a letter or a face depending on what I expect. A sense of readability does not settle which pattern is present.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42011872/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Modeling the hallucinatory effects of classical psychedelics in terms of replay-dependent plasticity mechanisms.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0008:generated-fresh#CWDEEP1",
+      "topicId": "xtr0008",
+      "blockKey": "generated-fresh",
+      "text": "A strong feeling of recognition can arrive before I remember any details. I hesitate to attribute that familiarity to a second mind.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0008:soon-testable#CWDEEP2",
+      "topicId": "xtr0008",
+      "blockKey": "soon-testable",
+      "text": "I would distinguish a recurring personality from a report of specific information carried over from an earlier encounter. Those are different claims to evaluate.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/32345112/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Survey of entity encounter experiences occasioned by inhaled N,N-dimethyltryptamine: Phenomenology, interpretation, and endur. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0009:certifies-significance#CWDEEP1",
+      "topicId": "xtr0009",
+      "blockKey": "certifies-significance",
+      "text": "I would take the feeling as a reason to ask what matters to the person long before treating it as a description of the world.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mysticism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mysticism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0009:certifies-nothing#CWDEEP2",
+      "topicId": "xtr0009",
+      "blockKey": "certifies-nothing",
+      "text": "I want confidence to rise when a claim survives a check that could have gone against it. Intensity gives me no such check.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0009:certifies-significance#CWDEEP3",
+      "topicId": "xtr0009",
+      "blockKey": "certifies-significance",
+      "text": "I can respect the importance of a memory without asking someone else to accept the conclusion I drew from it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0010:a-state#CWDEEP1",
+      "topicId": "xtr0010",
+      "blockKey": "a-state",
+      "text": "I can imagine a consistent sense of distance and direction emerging from how perception organizes a scene.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42011872/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Modeling the hallucinatory effects of classical psychedelics in terms of replay-dependent plasticity mechanisms.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0010:a-state#CWDEEP2",
+      "topicId": "xtr0010",
+      "blockKey": "a-state",
+      "text": "I give weight to how much the apparent surroundings of an experience can depend on expectations brought into it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/35818775/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Modalities of the psychedelic experience: Microclimates of set and setting in hallucinogen research and culture.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0010:a-place#CWDEEP3",
+      "topicId": "xtr0010",
+      "blockKey": "a-place",
+      "text": "What makes the place interpretation interesting to me is the possibility of a stable layout that constrains where an observer could go next. I would want independent evidence of that layout.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mysticism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mysticism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0011:live-metaphor#CWDEEP1",
+      "topicId": "xtr0011",
+      "blockKey": "live-metaphor",
+      "text": "I find the receiver image helpful for asking what attention excludes, but I do not know what observation would establish a signal originating elsewhere.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/win2023/entries/consciousness-neuroscience/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Neuroscience of Consciousness. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0011:generator-model#CWDEEP2",
+      "topicId": "xtr0011",
+      "blockKey": "generator-model",
+      "text": "I favor an account that can explain why particular changes in perception take particular forms instead of simply saying more information got through.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42011872/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Modeling the hallucinatory effects of classical psychedelics in terms of replay-dependent plasticity mechanisms.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0011:live-metaphor#CWDEEP3",
+      "topicId": "xtr0011",
+      "blockKey": "live-metaphor",
+      "text": "A description of a signal as more diverse does not tell me where its content originated. That keeps me from reading the metaphor literally.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/28422113/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Increased spontaneous MEG signal diversity for psychoactive doses of ketamine, LSD and psilocybin.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0012:experience-is-evidence#CWDEEP1",
+      "topicId": "xtr0012",
+      "blockKey": "experience-is-evidence",
+      "text": "I want first-person reports in the record because an outside observer cannot tell from behavior alone what a change felt like.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mysticism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mysticism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0012:compromised-witness#CWDEEP2",
+      "topicId": "xtr0012",
+      "blockKey": "compromised-witness",
+      "text": "I lower my confidence when the person collecting the evidence also supplied the interpretation in advance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40720618/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Suggestion Effects in Psychedelics: Confounds and Opportunities.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0012:evidence-about-self#CWDEEP3",
+      "topicId": "xtr0012",
+      "blockKey": "evidence-about-self",
+      "text": "I can learn that I have been avoiding a grief even if the story that brought it to mind is inaccurate.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0013:noetic-symptom#CWDEEP1",
+      "topicId": "xtr0013",
+      "blockKey": "noetic-symptom",
+      "text": "I am wary when the satisfaction of finally having an answer arrives before I can put the answer into words.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0013:noetic-symptom#CWDEEP2",
+      "topicId": "xtr0013",
+      "blockKey": "noetic-symptom",
+      "text": "I want to know whether a suggestion felt familiar because I heard it earlier from someone I trusted.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40720618/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Suggestion Effects in Psychedelics: Confounds and Opportunities.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0013:noetic-perception#CWDEEP3",
+      "topicId": "xtr0013",
+      "blockKey": "noetic-perception",
+      "text": "I take immediate understanding seriously because I sometimes recognize a relationship before I can explain the steps that led me there. I still want to check the result.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mysticism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mysticism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0014:mind-in-costume#CWDEEP1",
+      "topicId": "xtr0014",
+      "blockKey": "mind-in-costume",
+      "text": "I would ask which of my own concerns became easier to hear when the words seemed to come from somebody else.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0014:judge-by-fruits#CWDEEP2",
+      "topicId": "xtr0014",
+      "blockKey": "judge-by-fruits",
+      "text": "I care about whether an interpretation helps someone repair an ordinary relationship months later.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42533988/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mechanisms of integration in psychedelic-assisted therapy.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0014:judge-by-fruits#CWDEEP3",
+      "topicId": "xtr0014",
+      "blockKey": "judge-by-fruits",
+      "text": "I would set aside even a comforting message if accepting it required ignoring evidence or another person’s boundaries.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0015:different-regime#CWDEEP1",
+      "topicId": "xtr0015",
+      "blockKey": "different-regime",
+      "text": "I want to distinguish a wider variety of internal states from improved accuracy about the outside world.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/28422113/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Increased spontaneous MEG signal diversity for psychoactive doses of ketamine, LSD and psilocybin.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0015:degraded#CWDEEP2",
+      "topicId": "xtr0015",
+      "blockKey": "degraded",
+      "text": "I worry that if everything feels important I lose the ability to distinguish a useful clue from a coincidence.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/40440773/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Therapeutic benefit versus epistemic risk: Need for empirical research in psychedelic epistemology.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0015:different-regime#CWDEEP3",
+      "topicId": "xtr0015",
+      "blockKey": "different-regime",
+      "text": "I can imagine an experience becoming richer in imagery and less reliable for identifying what is actually in front of me at the same time.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42011872/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Modeling the hallucinatory effects of classical psychedelics in terms of replay-dependent plasticity mechanisms.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0016:endogenous-relevant#CWDEEP1",
+      "topicId": "xtr0016",
+      "blockKey": "endogenous-relevant",
+      "text": "I think a possible biological role is worth investigating even if it turns out to have nothing to do with dramatic conscious experiences.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39832530/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring DMT: Endogenous role and therapeutic potential.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0016:trace-irrelevance#CWDEEP2",
+      "topicId": "xtr0016",
+      "blockKey": "trace-irrelevance",
+      "text": "I would need evidence about the substance at the relevant place and time before linking its presence somewhere in the body to a particular mental event.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39832530/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Exploring DMT: Endogenous role and therapeutic potential.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0017:neural-explains#CWDEEP1",
+      "topicId": "xtr0017",
+      "blockKey": "neural-explains",
+      "text": "I count a model as explanatory when it tells me why a particular kind of image should recur rather than simply identifying when a person reports it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/42011872/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Modeling the hallucinatory effects of classical psychedelics in terms of replay-dependent plasticity mechanisms.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0017:neural-correlates#CWDEEP2",
+      "topicId": "xtr0017",
+      "blockKey": "neural-correlates",
+      "text": "I want to know whether the same neural pattern also appears during experiences with very different meanings before calling it a complete explanation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/28422113/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Increased spontaneous MEG signal diversity for psychoactive doses of ketamine, LSD and psilocybin.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0017:different-question#CWDEEP3",
+      "topicId": "xtr0017",
+      "blockKey": "different-question",
+      "text": "I can ask what produced an experience and whether the conclusion I drew from it was justified. Answering the first would still leave the second.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/win2023/entries/consciousness-neuroscience/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Neuroscience of Consciousness. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0018:constructed-clock#CWDEEP1",
+      "topicId": "xtr0018",
+      "blockKey": "constructed-clock",
+      "text": "I can lose track of a stretch of time while it happens and later remember it as crowded with events. I think those judgments draw on different cues.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2023/entries/time-experience/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Experience and Perception of Time. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0018:constructed-clock#CWDEEP2",
+      "topicId": "xtr0018",
+      "blockKey": "constructed-clock",
+      "text": "I would distinguish being unable to compare two intervals from having an unusually rich memory of one of them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41479142/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The effects of psilocybin on time perception in humans: A comparative analysis of subjective and objective measures.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0019:symptom-of-clock#CWDEEP1",
+      "topicId": "xtr0019",
+      "blockKey": "symptom-of-clock",
+      "text": "I can imagine losing the ability to locate the present between a remembered past and an anticipated future without time itself changing.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/fall2023/entries/time-experience/index.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Experience and Perception of Time. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0019:symptom-of-clock#CWDEEP2",
+      "topicId": "xtr0019",
+      "blockKey": "symptom-of-clock",
+      "text": "I hesitate to infer a property of the universe from a change in the ability to estimate duration.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41479142/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The effects of psilocybin on time perception in humans: A comparative analysis of subjective and objective measures.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0019:discovery-about-time#CWDEEP3",
+      "topicId": "xtr0019",
+      "blockKey": "discovery-about-time",
+      "text": "I am interested in whether the experience reveals something about how much of ordinary time depends on anticipation. That narrower question seems worth taking seriously.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/mysticism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Mysticism. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0020:rehearses-the-idea#CWDEEP1",
+      "topicId": "xtr0020",
+      "blockKey": "rehearses-the-idea",
+      "text": "I can imagine learning something about my fear of losing control even if I learned nothing about what dying actually feels like.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36001643/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Comparison of psychedelic and near-death or other non-ordinary experiences in changing attitudes about death and dying.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0020:not-death#CWDEEP2",
+      "topicId": "xtr0020",
+      "blockKey": "not-death",
+      "text": "A comparison built from people who came back can tell me about remembered experiences. It cannot settle what happens when a person does not return.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/36001643/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Comparison of psychedelic and near-death or other non-ordinary experiences in changing attitudes about death and dying.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xtr0020:rehearses-the-idea#CWDEEP3",
+      "topicId": "xtr0020",
+      "blockKey": "rehearses-the-idea",
+      "text": "I care about whether someone can speak more openly about the end of life afterward without claiming to have seen it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/41797724/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Confronting mortality: A meta-analysis and systematic review of psychedelic experiences and death anxiety.. Context only. No claim of prevalence or direct testimony."
+    }
+  ],
+  "reviewedTopicCount": 20,
+  "remainingTopicIds": [
+    "xtr0021",
+    "xtr0022",
+    "xtr0023",
+    "xtr0024",
+    "xtr0025",
+    "xtr0026",
+    "xtr0027",
+    "xtr0028",
+    "xtr0029",
+    "xtr0030",
+    "xtr0031",
+    "xtr0032",
+    "xtr0033",
+    "xtr0034",
+    "xtr0035",
+    "xtr0036",
+    "xtr0037",
+    "xtr0038",
+    "xtr0039",
+    "xtr0040"
+  ]
+}
