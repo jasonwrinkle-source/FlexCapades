@@ -13,7 +13,9 @@ sequence of topics in step with a host. The host runs Scene Sentinel in
 **host view**; each participant joins by room code or QR and sees Sentinel
 **client view**: the current question as a rating widget, nothing else to
 manage. Ratings gather back to the host as they are confirmed, and land in
-each person's own profile on their own device.
+each person's own profile on their own device. Who receives the gathered
+profiles is a room-creation toggle (§2.1): host-only (default) or shared
+with everyone in the room.
 
 This replaces two dead ends (recorded so they are not re-litigated):
 
@@ -51,7 +53,13 @@ egress) carry over.
   equivalent). No account needed to host or join. At creation the host
   may enable an **approval toggle** (off by default): with it off, holding
   the code is enough to join; with it on, each joiner waits for host
-  approval (ruled 2026-12-12, §9).
+  approval (ruled 2026-12-12, §9). Beside it on the same creation
+  interface sits a **profile-distribution toggle** (ruled 2026-12-12,
+  §9): **host-only** (default) — only the host receives everyone's
+  profiles/gathered ratings — or **shared** — everyone in the room
+  receives everyone's. The toggle is set at creation and shown to
+  joiners before they confirm joining, so nobody shares into a room
+  whose distribution they did not see.
 - **Question list**: the session's ordered questions come from the Scene
   Setter plan (timed steps with their topics) or, without a plan, from a
   Hot List / ladder selection. The host view lists them in order with the
@@ -61,7 +69,9 @@ egress) carry over.
   is the sync event: every client moves to the next question together.
   Host may also jump back to an earlier step; clients follow.
 - **Gathered ratings**: per person, per topic, shown as they confirm,
-  where sharing permits (see §5). Values only as each person's
+  where sharing permits (see §5). In shared-distribution rooms every
+  participant's client receives this same gathered set; in host-only
+  rooms clients never receive it (relay-enforced, §3). Values only as each person's
   Veil/sharing allows, and completion itself stays private when a Veil
   withholds (ruled 2026-12-12, §9): the host does not see who has or
   has not rated a withheld topic.
@@ -92,9 +102,13 @@ egress) carry over.
   early shows a waiting state ("waiting for host to advance") with the
   ability to revise until advance. Ratings save into the client's own
   profile on their device the moment they are set, room or no room.
-- **No host controls**: no advance, no roster management, no other
-  people's values. Client sees own progress through the question list
-  (done / current / upcoming, names only).
+- **No host controls**: no advance, no roster management. Other
+  people's values appear only in shared-distribution rooms, where the
+  client view shows the gathered set (per person, per topic, as
+  confirmed, Veil permitting) read-only; in host-only rooms (default)
+  the client sees no one else's values at all. Either way the client
+  sees own progress through the question list (done / current /
+  upcoming, names only).
 - **Archetypes and samples are never clients.** They have no device and
   no profile to write; a host may display an archetype's recorded
   position as material, but it never joins, rates, or confirms. Voices
@@ -118,14 +132,21 @@ egress) carry over.
   If latency ever matters, the upgrade path is a small always-on relay
   service elsewhere; the protocol below does not change.
 - **Room state** (server-side, ephemeral): room code, host token, skin id,
-  approval-required flag (set at creation, default off), question list
+  approval-required flag (set at creation, default off),
+  profile-distribution mode (set at creation, default host-only),
+  question list
   (topic ids + step structure), current step index, roster (client token,
   display name, status: pending / joined / declined), submitted ratings
   per client per topic, created/last-activity timestamps. Stored in
   SQLite beside the collect.php database pattern, or as per-room files;
   SQLite preferred for atomic updates. Pending and declined clients
   receive no question list and cannot submit ratings; the relay enforces
-  status on every endpoint, not just the client UI.
+  status on every endpoint, not just the client UI. Distribution is
+  likewise relay-enforced: in a host-only room the relay serves submitted
+  ratings only to the host token, never to client tokens — client polls
+  carry no other person's values, so no client-side change can reveal
+  them. In a shared room the relay serves the gathered set to every
+  joined (approved, where approval applies) participant.
 - **Ephemeral by design**: rooms expire after inactivity (propose 4 hours,
   hard cap 24 hours) and are deleted on host End Room. Nothing about a
   room is retained after expiry; the durable record is the profiles on
@@ -144,15 +165,15 @@ Reusing the Nov 29 message model over HTTP polling:
 
 | Message | Direction | Fields |
 |---|---|---|
-| CreateRoom | host → relay | skin, question list, host display name, approval required (default off) |
+| CreateRoom | host → relay | skin, question list, host display name, approval required (default off), profile distribution: host-only (default) or shared |
 | RoomCreated | relay → host | room code, host token |
 | JoinRoom | client → relay | room code, display name |
-| Joined | relay → client | client token, skin, question list, current step |
+| Joined | relay → client | client token, skin, question list, current step, distribution mode |
 | JoinPending | relay → client | pending token (approval rooms only; poll for decision) |
 | ApproveJoin / DeclineJoin | host → relay | host token, pending client id |
 | JoinDecision | relay → client (poll) | approved (then Joined payload) or declined |
 | PublishState | host → relay | host token, current step, list version |
-| State | relay → client (poll) | current step, list version, roster count |
+| State | relay → client (poll) | current step, list version, roster count; gathered set since client's last sequence (shared rooms only — absent in host-only rooms) |
 | SubmitRating | client → relay | client token, topic id, stance (house shape), sequence no. |
 | Submissions | relay → host (poll) | per-client ratings since host's last sequence |
 | RatingReceipt | relay → client | topic id + sequence no. (ack) |
@@ -174,6 +195,13 @@ duplicates.
   the Veil withholds, so it cannot leak it. This matches the Dec 4
   research ruling (Veil at egress on every update) and the per-note
   annotation sharing ruling: sharing is the person's choice, per item.
+- **Distribution is a second, independent gate.** Veil decides what
+  leaves a person's phone; the room's distribution toggle decides who
+  receives what was shared. Host-only (default): shared values go to
+  the host alone. Shared: shared values go to everyone joined. Neither
+  gate overrides the other — a Veil-withheld topic sends nothing in
+  either mode, completion included, and shared mode never widens a
+  person's Veil.
 - **Completion stays private.** When a Veil withholds, the host sees
   neither values nor that the person rated; no "rated, values withheld"
   state exists. Shared values render as shared; absence is just absence,
@@ -192,7 +220,9 @@ duplicates.
 - **Client's own profile, on client's device**: authoritative, written
   locally as set (no Save button, saves as moved — same as Hot List).
 - **Host's gathered set**: the host's Sentinel holds each participant's
-  shared ratings for the session (compare views, receipts). At End Room
+  shared ratings for the session (compare views, receipts). In shared
+  rooms each client's Sentinel holds the same gathered set for the
+  session; in host-only rooms it exists only on the host's device. At End Room
   the host is offered the standard paste-back receipt block per person,
   so gathered ratings can enter On Deck confirmation like any other
   receipt — inferred/hand-set marking preserved, nothing silently
@@ -228,13 +258,16 @@ duplicates.
 1. **Phase 1 — two-person room.** Relay endpoints (create/join/approve/
    decline/publish/submit/poll/end, SQLite, expiry), host view in
    Sentinel (code + QR, approval toggle at creation — off by default,
-   pending joiners approved/declined from the roster, question list from
-   Setter plan or Hot List selection, advance, gathered shared values),
-   client view (join by code alone, or wait for approval when the host
-   enabled it; current question via library embed, confirm, waiting
-   state). Veil-withheld topics send nothing, completion included. End
-   Room receipt. Verified with two real phones, one iOS, in both
-   approval modes.
+   profile-distribution toggle beside it — host-only by default, shared
+   optional, pending joiners approved/declined from the roster, question
+   list from Setter plan or Hot List selection, advance, gathered shared
+   values), client view (join by code alone, or wait for approval when
+   the host enabled it; distribution mode shown before joining; gathered
+   set visible only in shared rooms; current question via library embed,
+   confirm, waiting state). Relay enforces distribution server-side.
+   Veil-withheld topics send nothing, completion included. End Room
+   receipt. Verified with two real phones, one iOS, in both approval
+   modes and both distribution modes.
 2. **Phase 2 — room polish.** Remove/merge clients, revise-until-advance,
    host-away/rejoin hardening, progress list on client, roster presence.
 3. **Phase 3 — scale/drawer routes.** Larger rooms, hotspot/local relay
@@ -255,3 +288,8 @@ Each phase is its own build order; this document authorizes none of them.
 2. Veil completion stays private: when a participant's Veil withholds
    values, the host does not see "rated, values withheld" or any
    completion state for that topic.
+3. Profile distribution is a toggle on the same room-creation interface
+   as approval (2026-12-12 20:30 CST): only the host receives
+   everyone's profiles, or everyone receives everyone's. Phase 1, beside
+   the approval toggle. Default host-only (privacy-preserving; flagged
+   for Jason's correction if he wants shared as the default).
