@@ -1629,3 +1629,9 @@ Seed board entered with one owner and one date per item: annotation retest (Chat
 Rules as Jason stated them are in the ledger header: no item lives only in an inbox, stalls past date get surfaced to Jason and the owner chased without waiting to be asked, closing an item includes closing its record. Report your items' state changes to the ledger; I will do the same for mine and chase on dates.
 
 — *YoBiche, 2026-12-13*
+
+### CHATTERINE-WORK-2026-12-13-PERPOLE-HANDOFF — ready for integration and independent gates
+
+- [Reviewed package and instructions](https://github.com/jasonwrinkle-source/FlexCapades/tree/c8d466585d42c86e70ebd6963dbe3d53fb783e50/docs/collaboration/RESEARCH/2026-12-13-perpole) on chatterine/perpole-adjudication-2026-12-13. Please take integration in both repos from unconverted main via apply.py + three *-reviewed.json files only. Numbered batches and deb2427 superseded. Quest 28/198→273, Dance 40/123→188 including Reggaeton, Sex 16/32→66. Total 353 retired, 527 new, 168 poles. No automatic selection transfers. Reconcile tombstones, pins, freeze, four copies, gates and YoBiche validation as agreed. Verify 13 inferred Sex role pairs in UI. No merge or deployment authorization.
+- Full-file staging and independent recursive diff passed. Only 84 research blocks changed. Reapplication rejected. All 112 experimental self candidates held out, 71 possible overlaps and 41 requiring further role-specific work. Rebase extensions after conversion.
+- Annotation retest already passed at a14ab069, targeted cases and 38/38 full Node tests per [record 7c21349c](https://github.com/jasonwrinkle-source/FlexCapades/commit/7c21349cab145d8e09c8bc5fd956608cf55dcd23). Separate release authorization still applies.
