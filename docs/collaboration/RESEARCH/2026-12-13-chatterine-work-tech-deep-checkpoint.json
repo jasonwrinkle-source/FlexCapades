@@ -1,0 +1,1013 @@
+{
+  "skin": "techcapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "f9d3060b279628604f26b6a01b674f36f924a422d10ce638cb30a20bb6020a41",
+    "topics": 40
+  },
+  "coverage": [
+    {
+      "id": "xte0001",
+      "topic": "AI Impact",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "post-scarcity-flourishing": 4,
+        "corporate-algorithmic-feudalism": 4,
+        "labor-cognitive-atrophy": 4,
+        "existential-misalignment": 4,
+        "epistemic-fragmentation": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 4
+    },
+    {
+      "id": "xte0002",
+      "topic": "AI autonomy",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "tool": 4,
+        "supervised-agent": 4,
+        "agent": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 3
+    },
+    {
+      "id": "xte0003",
+      "topic": "Model access",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "open-source-decentralized": 4,
+        "structured-access": 4,
+        "guarded-moats-frontier-containment": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 3
+    },
+    {
+      "id": "xte0023",
+      "topic": "AI Capability Horizon",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "narrow-statistical-tools": 4,
+        "transformative-general-partners": 4,
+        "recursive-superintelligence": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 3
+    },
+    {
+      "id": "xte0024",
+      "topic": "AI Governance & Safety",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "open-weight-proliferation": 4,
+        "compute-lab-licensing": 4,
+        "international-containment": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 3
+    },
+    {
+      "id": "xte0025",
+      "topic": "Creative & Intellectual Labor",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "human-provenance-copyright": 4,
+        "open-training-synthesis": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 3
+    },
+    {
+      "id": "xte0034",
+      "topic": "Energy and climate cost of compute",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "safety-issue": 4,
+        "justice-issue": 4,
+        "price-worth-paying": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 3
+    },
+    {
+      "id": "xte0038",
+      "topic": "AI weapons and military use",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "ban": 4,
+        "commons-problem": 4,
+        "inevitable": 4
+      },
+      "category": "AI & Intelligence",
+      "candidates": 2
+    },
+    {
+      "id": "xte0004",
+      "topic": "Data tradeoff",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "privacy": 4,
+        "selective-sharing": 4,
+        "convenience": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 3
+    },
+    {
+      "id": "xte0005",
+      "topic": "Big Tech trust",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "trust": 4,
+        "company-by-company": 4,
+        "distrust": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 3
+    },
+    {
+      "id": "xte0006",
+      "topic": "Safety vs. Freedom",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "safety": 4,
+        "proportionality": 4,
+        "freedom": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 3
+    },
+    {
+      "id": "xte0007",
+      "topic": "Computing Sovereignty",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "sovereign-computing": 4,
+        "self-host-the-critical-parts": 4,
+        "managed-cloud": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 3
+    },
+    {
+      "id": "xte0026",
+      "topic": "Software & Protocol Architecture",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "free-open-source": 4,
+        "federated-open-protocols": 4,
+        "integrated-proprietary-suites": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 3
+    },
+    {
+      "id": "xte0027",
+      "topic": "Right to Repair & Hackability",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "user-serviceable-rootable": 4,
+        "sealed-appliance-security": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 3
+    },
+    {
+      "id": "xte0037",
+      "topic": "Government backdoors",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "commons-threat": 4,
+        "safety-tool": 4,
+        "technically-impossible": 4
+      },
+      "category": "Privacy & Surveillance",
+      "candidates": 2
+    },
+    {
+      "id": "xte0008",
+      "topic": "Screen time",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "screen-light": 4,
+        "screen-deliberate": 4,
+        "screen-heavy": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 3
+    },
+    {
+      "id": "xte0009",
+      "topic": "Notifications",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "all-on": 4,
+        "digest": 4,
+        "all-off": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 4
+    },
+    {
+      "id": "xte0010",
+      "topic": "Digital Detox",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "detox-regularly": 4,
+        "detox-occasionally": 4,
+        "never-detox": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 3
+    },
+    {
+      "id": "xte0029",
+      "topic": "Smartphones & Childhood",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "age-gated-delay-bans": 4,
+        "guided-early-digital-literacy": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 3
+    },
+    {
+      "id": "xte0030",
+      "topic": "Quantified Self & Biometrics",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "continuous-sensor-tracking": 4,
+        "unmeasured-somatic-intuition": 4
+      },
+      "category": "Screens & Attention",
+      "candidates": 3
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xte0001:labor-cognitive-atrophy#CWDEEP1",
+      "topicId": "xte0001",
+      "blockKey": "labor-cognitive-atrophy",
+      "text": "I worry about who becomes a senior practitioner when the entry-level assignments people used to learn on disappear.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ilo.org/publications/workers%E2%80%99-exposure-ai-what-indicators-tell-us-%E2%80%93-and-what-they-don%E2%80%99t"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Workers’ exposure to AI: What indicators tell us – and what they don’t | International Labour Organization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0001:corporate-algorithmic-feudalism#CWDEEP2",
+      "topicId": "xte0001",
+      "blockKey": "corporate-algorithmic-feudalism",
+      "text": "A firm could leave my job title and salary intact yet transfer every decision about how I spend the day to a system I cannot question.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oecd.org/en/publications/how-widespread-is-algorithmic-management-in-workplaces_cda7a114-en.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How widespread is algorithmic management in workplaces?. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0001:epistemic-fragmentation#CWDEEP3",
+      "topicId": "xte0001",
+      "blockKey": "epistemic-fragmentation",
+      "text": "I worry that people will dismiss authentic evidence as synthetic whenever it becomes inconvenient.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf#page=51"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0001:post-scarcity-flourishing#CWDEEP4",
+      "topicId": "xte0001",
+      "blockKey": "post-scarcity-flourishing",
+      "text": "I want the gains from automating routine work to make skilled help available in communities too small to sustain a full-time specialist.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ilo.org/publications/workers%E2%80%99-exposure-ai-what-indicators-tell-us-%E2%80%93-and-what-they-don%E2%80%99t"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Workers’ exposure to AI: What indicators tell us – and what they don’t | International Labour Organization. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0002:tool#CWDEEP1",
+      "topicId": "xte0002",
+      "blockKey": "tool",
+      "text": "I often find out what I want by doing the work. An agent that finishes the original request too quickly can take that discovery away.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf#page=51"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0002:supervised-agent#CWDEEP2",
+      "topicId": "xte0002",
+      "blockKey": "supervised-agent",
+      "text": "I want a chance to catch a mistaken assumption before it gets repeated across hundreds of otherwise correct actions.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf#page=51"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0002:agent#CWDEEP3",
+      "topicId": "xte0002",
+      "blockKey": "agent",
+      "text": "I would delegate a reversible job when waiting for me across time zones would cost the team an entire day.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf#page=51"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0003:open-source-decentralized#CWDEEP1",
+      "topicId": "xte0003",
+      "blockKey": "open-source-decentralized",
+      "text": "I want a minority-language community to be able to keep adapting a model when the original sponsor loses interest.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf#page=5"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dual-Use Foundation Models with Widely Available Model Weights. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0003:structured-access#CWDEEP2",
+      "topicId": "xte0003",
+      "blockKey": "structured-access",
+      "text": "I want independent researchers to have a way to examine a system under agreed conditions even when public distribution would be premature.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf#page=5"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dual-Use Foundation Models with Widely Available Model Weights. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0003:guarded-moats-frontier-containment#CWDEEP3",
+      "topicId": "xte0003",
+      "blockKey": "guarded-moats-frontier-containment",
+      "text": "I worry about downstream copies that nobody can recall when the original developer discovers a serious defect.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf#page=5"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dual-Use Foundation Models with Widely Available Model Weights. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0023:narrow-statistical-tools#CWDEEP1",
+      "topicId": "xte0023",
+      "blockKey": "narrow-statistical-tools",
+      "text": "A system that can answer each question separately can still lose track of an undertaking that takes weeks. Sustained work is my test of generality.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf#page=147"
+      ],
+      "sources": [],
+      "note": "Editorial inference from International AI Safety Report 2026. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0023:transformative-general-partners#CWDEEP2",
+      "topicId": "xte0023",
+      "blockKey": "transformative-general-partners",
+      "text": "I would take a system seriously as a partner if it could notice that the research question itself needed changing.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf#page=147"
+      ],
+      "sources": [],
+      "note": "Editorial inference from International AI Safety Report 2026. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0023:recursive-superintelligence#CWDEEP3",
+      "topicId": "xte0023",
+      "blockKey": "recursive-superintelligence",
+      "text": "I think the decisive change could come when improvements shorten the time needed to produce the next improvement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf#page=147"
+      ],
+      "sources": [],
+      "note": "Editorial inference from International AI Safety Report 2026. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0024:open-weight-proliferation#CWDEEP1",
+      "topicId": "xte0024",
+      "blockKey": "open-weight-proliferation",
+      "text": "Public institutions need an alternative they can build on if a private supplier decides to withdraw from their country.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf#page=5"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Dual-Use Foundation Models with Widely Available Model Weights. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0024:compute-lab-licensing#CWDEEP2",
+      "topicId": "xte0024",
+      "blockKey": "compute-lab-licensing",
+      "text": "I want a named institution responsible for demonstrating readiness before a project commits resources on an exceptional scale.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf#page=147"
+      ],
+      "sources": [],
+      "note": "Editorial inference from International AI Safety Report 2026. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0024:international-containment#CWDEEP3",
+      "topicId": "xte0024",
+      "blockKey": "international-containment",
+      "text": "I want countries that bear the consequences of a deployment to have a voice even if none of the developers are based there.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf#page=147"
+      ],
+      "sources": [],
+      "note": "Editorial inference from International AI Safety Report 2026. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0025:human-provenance-copyright#CWDEEP1",
+      "topicId": "xte0025",
+      "blockKey": "human-provenance-copyright",
+      "text": "I want a creator to be able to authorize a research use without silently licensing a competing commercial service.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.copyright.gov/ai/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Copyright and Artificial Intelligence | U.S. Copyright Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0025:open-training-synthesis#CWDEEP2",
+      "topicId": "xte0025",
+      "blockKey": "open-training-synthesis",
+      "text": "I worry that a permission system negotiated catalog by catalog would leave only firms with large legal departments able to train a model.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.copyright.gov/ai/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Copyright and Artificial Intelligence | U.S. Copyright Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0025:human-provenance-copyright#CWDEEP3",
+      "topicId": "xte0025",
+      "blockKey": "human-provenance-copyright",
+      "text": "A collective license appeals to me because an individual illustrator cannot realistically negotiate with every developer.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.copyright.gov/ai/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Copyright and Artificial Intelligence | U.S. Copyright Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0034:safety-issue#CWDEEP1",
+      "topicId": "xte0034",
+      "blockKey": "safety-issue",
+      "text": "I care about the hours when computing demand competes with other essential uses. An annual energy total hides those peaks.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Executive summary - Key Questions on Energy and AI - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0034:justice-issue#CWDEEP2",
+      "topicId": "xte0034",
+      "blockKey": "justice-issue",
+      "text": "I want to know who will pay for an upgraded grid if a large customer moves away before its share is paid off.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Executive summary - Key Questions on Energy and AI - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0034:price-worth-paying#CWDEEP3",
+      "topicId": "xte0034",
+      "blockKey": "price-worth-paying",
+      "text": "I would accept the added demand where the resulting tools demonstrably reduce waste elsewhere and those savings are measured.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Executive summary - Key Questions on Energy and AI - IEA. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0038:ban#CWDEEP1",
+      "topicId": "xte0038",
+      "blockKey": "ban",
+      "text": "I want a public rule that still protects people when the institution making a decision has every incentive to lower its own standards.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.icrc.org/en/article/faq-autonomous-weapon-systems"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Frequently asked questions: Autonomous weapon systems | International Committee of the Red Cross. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0038:commons-problem#CWDEEP2",
+      "topicId": "xte0038",
+      "blockKey": "commons-problem",
+      "text": "I worry that a country willing to accept limits will abandon them if it thinks its neighbors can ignore the same agreement.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.icrc.org/en/article/faq-autonomous-weapon-systems"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Frequently asked questions: Autonomous weapon systems | International Committee of the Red Cross. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0004:privacy#CWDEEP1",
+      "topicId": "xte0004",
+      "blockKey": "privacy",
+      "text": "Information about my household often describes other people. I cannot make that bargain on their behalf.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ftc.gov/system/files/ftc_gov/pdf/Social-Media-6b-Report-9-11-2024.pdf?_bhlid=879420f696fccd4805ede733cb28b8ffc42de707#page=42"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Look Behind the Screens: Examining the Data Practices of Social Media and Video Streaming Services. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0004:selective-sharing#CWDEEP2",
+      "topicId": "xte0004",
+      "blockKey": "selective-sharing",
+      "text": "I would share information to resolve a current problem if I could set an end date for its use.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ftc.gov/system/files/ftc_gov/pdf/Social-Media-6b-Report-9-11-2024.pdf?_bhlid=879420f696fccd4805ede733cb28b8ffc42de707#page=42"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Look Behind the Screens: Examining the Data Practices of Social Media and Video Streaming Services. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0004:convenience#CWDEEP3",
+      "topicId": "xte0004",
+      "blockKey": "convenience",
+      "text": "I value a service that remembers accessibility preferences so I do not have to explain the same need at every visit.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ftc.gov/system/files/ftc_gov/pdf/Social-Media-6b-Report-9-11-2024.pdf?_bhlid=879420f696fccd4805ede733cb28b8ffc42de707#page=42"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Look Behind the Screens: Examining the Data Practices of Social Media and Video Streaming Services. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0005:company-by-company#CWDEEP1",
+      "topicId": "xte0005",
+      "blockKey": "company-by-company",
+      "text": "I look at how a company treats people who never signed up but whose information reaches it through a customer.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ftc.gov/system/files/ftc_gov/pdf/Social-Media-6b-Report-9-11-2024.pdf?_bhlid=879420f696fccd4805ede733cb28b8ffc42de707#page=42"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Look Behind the Screens: Examining the Data Practices of Social Media and Video Streaming Services. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0005:distrust#CWDEEP2",
+      "topicId": "xte0005",
+      "blockKey": "distrust",
+      "text": "I distrust bargains where the company can revise the uses of stored data years after I supplied it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ftc.gov/system/files/ftc_gov/pdf/Social-Media-6b-Report-9-11-2024.pdf?_bhlid=879420f696fccd4805ede733cb28b8ffc42de707#page=42"
+      ],
+      "sources": [],
+      "note": "Editorial inference from A Look Behind the Screens: Examining the Data Practices of Social Media and Video Streaming Services. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0005:trust#CWDEEP3",
+      "topicId": "xte0005",
+      "blockKey": "trust",
+      "text": "I am more willing to rely on a large platform when outside services can test whether it honors commitments to work with them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://digital-markets-act.ec.europa.eu/businesses-portal/interoperability_en?prefLang=nl"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Interoperability. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0006:proportionality#CWDEEP1",
+      "topicId": "xte0006",
+      "blockKey": "proportionality",
+      "text": "I want restrictions to have an expiry date so an emergency measure has to earn its renewal.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://eur-lex.europa.eu/eli/reg/2022/2065"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Regulation - 2022/2065 - EN - DSA - EUR-Lex. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0006:freedom#CWDEEP2",
+      "topicId": "xte0006",
+      "blockKey": "freedom",
+      "text": "I worry about people who never appeal because identifying themselves would expose the very thing they need to discuss.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://eur-lex.europa.eu/eli/reg/2022/2065"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Regulation - 2022/2065 - EN - DSA - EUR-Lex. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0006:safety#CWDEEP3",
+      "topicId": "xte0006",
+      "blockKey": "safety",
+      "text": "If abuse drives someone out before a complaint is heard, a later appeal cannot restore the conversation they missed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://eur-lex.europa.eu/eli/reg/2022/2065"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Regulation - 2022/2065 - EN - DSA - EUR-Lex. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0007:sovereign-computing#CWDEEP1",
+      "topicId": "xte0007",
+      "blockKey": "sovereign-computing",
+      "text": "I want to be able to hire a different maintainer without asking the original vendor for permission.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://opensource.org/osd"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Open Source Definition – Open Source Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0007:self-host-the-critical-parts#CWDEEP2",
+      "topicId": "xte0007",
+      "blockKey": "self-host-the-critical-parts",
+      "text": "I would keep the minimum functions needed during an outage under local control and let everything else wait.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.energy.gov/cmei/femp/articles/islanding-microgrid"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Islanding a Microgrid | Department of Energy. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0007:managed-cloud#CWDEEP3",
+      "topicId": "xte0007",
+      "blockKey": "managed-cloud",
+      "text": "I do not want a family member to inherit an undocumented maintenance job if I become unavailable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf#page=51"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0026:free-open-source#CWDEEP1",
+      "topicId": "xte0026",
+      "blockKey": "free-open-source",
+      "text": "I need the right to distribute a corrected version to everyone who helped find the problem.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://opensource.org/osd"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Open Source Definition – Open Source Initiative. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0026:federated-open-protocols#CWDEEP2",
+      "topicId": "xte0026",
+      "blockKey": "federated-open-protocols",
+      "text": "I want two communities to exchange messages while choosing different membership rules.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.w3.org/TR/2026/WD-activitypub11-20261210/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from ActivityPub. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0026:integrated-proprietary-suites#CWDEEP3",
+      "topicId": "xte0026",
+      "blockKey": "integrated-proprietary-suites",
+      "text": "I value a coordinated change across applications when a staggered upgrade would leave my colleagues unable to work together.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://digital-markets-act.ec.europa.eu/businesses-portal/interoperability_en?prefLang=nl"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Interoperability. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0027:user-serviceable-rootable#CWTE3",
+      "topicId": "xte0027",
+      "blockKey": "user-serviceable-rootable",
+      "text": "I want repair parts available to independent shops long enough that the manufacturer is not the only realistic place to get an older phone fixed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1670"
+      ],
+      "note": "The EU rule establishes availability requirements for specified professional-repair parts. The user preference for long-term competition is inferred."
+    },
+    {
+      "id": "R:xte0027:user-serviceable-rootable#CWDEEP1",
+      "topicId": "xte0027",
+      "blockKey": "user-serviceable-rootable",
+      "text": "I want to repair a device without mailing away the only copy of information stored on it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf?os=..#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Nixing the Fix: An FTC Report to Congress on Repair Restrictions. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0027:sealed-appliance-security#CWDEEP2",
+      "topicId": "xte0027",
+      "blockKey": "sealed-appliance-security",
+      "text": "I value knowing exactly who stands behind the finished assembly when a failure involves several components.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf?os=..#page=1"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Nixing the Fix: An FTC Report to Congress on Repair Restrictions. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0037:commons-threat#CWDEEP1",
+      "topicId": "xte0037",
+      "blockKey": "commons-threat",
+      "text": "I worry about the precedent set for people living under governments that treat ordinary dissent as a crime.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nap.nationalacademies.org/resource/25010/encryption-pres.pdf#page=13"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Decrypting the Encryption Debate:  A Framework for Decision Makers. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0037:safety-tool#CWDEEP2",
+      "topicId": "xte0037",
+      "blockKey": "safety-tool",
+      "text": "I give weight to victims whose case may depend on records nobody else can supply.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://nap.nationalacademies.org/resource/25010/encryption-pres.pdf#page=13"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Decrypting the Encryption Debate:  A Framework for Decision Makers. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0008:screen-light#CWDEEP1",
+      "topicId": "xte0008",
+      "blockKey": "screen-light",
+      "text": "I want some ordinary waiting time left in the day so I can notice what is happening around me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/5cs-of-media-use"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 5 Cs of Media Use. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0008:screen-deliberate#CWDEEP2",
+      "topicId": "xte0008",
+      "blockKey": "screen-deliberate",
+      "text": "I ask what an hour displaced. A call that replaced isolation and a feed that replaced sleep deserve different judgments.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/5cs-of-media-use"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 5 Cs of Media Use. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0008:screen-heavy#CWDEEP3",
+      "topicId": "xte0008",
+      "blockKey": "screen-heavy",
+      "text": "Screens give me access to captions and adjustable text that I often lose in the room itself.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.w3.org/TR/xaur/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from XR Accessibility User Requirements. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0009:digest#CWTE1",
+      "topicId": "xte0009",
+      "blockKey": "digest",
+      "text": "I want routine notifications to arrive in a batch. I still need the ability to make a deliberate exception when an immediate response is genuinely part of my job.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://developer.apple.com/design/human-interface-guidelines/managing-notifications"
+      ],
+      "note": "Apple explains scheduled delivery and time-sensitive interruptions. Whether a specific worker chooses that balance is inferred."
+    },
+    {
+      "id": "R:xte0009:all-on#CWDEEP1",
+      "topicId": "xte0009",
+      "blockKey": "all-on",
+      "text": "I coordinate handoffs where a missed message can leave several people waiting without knowing who is responsible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0747563219302596"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Batching smartphone notifications can improve well-being. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0009:all-off#CWDEEP2",
+      "topicId": "xte0009",
+      "blockKey": "all-off",
+      "text": "I want checking messages to be a decision I initiate, even if a digest would interrupt me only once.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0747563219302596"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Batching smartphone notifications can improve well-being. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0009:digest#CWDEEP3",
+      "topicId": "xte0009",
+      "blockKey": "digest",
+      "text": "I can answer related messages together when I see how the conversation developed before I join in.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0747563219302596"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Batching smartphone notifications can improve well-being. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0010:detox-regularly#CWDEEP1",
+      "topicId": "xte0010",
+      "blockKey": "detox-regularly",
+      "text": "A recurring break gives my friends a predictable time when they know to reach me another way.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39348315/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Improving Well-Being Through Digital Detoxification Among Social Media Users: A Systematic Review and Meta-Analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0010:detox-occasionally#CWDEEP2",
+      "topicId": "xte0010",
+      "blockKey": "detox-occasionally",
+      "text": "I want a break after an unusually intense stretch online without turning it into another obligation to track.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39348315/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Improving Well-Being Through Digital Detoxification Among Social Media Users: A Systematic Review and Meta-Analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0010:never-detox#CWDEEP3",
+      "topicId": "xte0010",
+      "blockKey": "never-detox",
+      "text": "I would rather change my ordinary routine than count on an occasional reset whose effects may fade.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/39348315/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Improving Well-Being Through Digital Detoxification Among Social Media Users: A Systematic Review and Meta-Analysis.. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0029:age-gated-delay-bans#CWDEEP1",
+      "topicId": "xte0029",
+      "blockKey": "age-gated-delay-bans",
+      "text": "A common start date would spare each family from having to be the only one keeping a child out of a class group chat.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/5cs-of-media-use"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 5 Cs of Media Use. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0029:guided-early-digital-literacy#CWDEEP2",
+      "topicId": "xte0029",
+      "blockKey": "guided-early-digital-literacy",
+      "text": "I want the first awkward online encounter to happen while a child still expects to ask me for help.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/5cs-of-media-use"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 5 Cs of Media Use. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0029:guided-early-digital-literacy#CWDEEP3",
+      "topicId": "xte0029",
+      "blockKey": "guided-early-digital-literacy",
+      "text": "Practicing together gives me a chance to see which features actually frustrate my child before assuming age explains everything.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/5cs-of-media-use"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The 5 Cs of Media Use. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0030:continuous-sensor-tracking#CWDEEP1",
+      "topicId": "xte0030",
+      "blockKey": "continuous-sensor-tracking",
+      "text": "A long record lets me revisit a pattern I had no reason to look for when I first collected it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0747563219303127"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Abandonment of personal quantification: A review and empirical study investigating reasons for wearable activity tracking att. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0030:unmeasured-somatic-intuition#CWDEEP2",
+      "topicId": "xte0030",
+      "blockKey": "unmeasured-somatic-intuition",
+      "text": "I dislike choosing an activity because the device happens to recognize it well.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0747563219303127"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Abandonment of personal quantification: A review and empirical study investigating reasons for wearable activity tracking att. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xte0030:unmeasured-somatic-intuition#CWDEEP3",
+      "topicId": "xte0030",
+      "blockKey": "unmeasured-somatic-intuition",
+      "text": "When I miss a week of measurements, I want to remember what I did that week instead of seeing a blank stretch.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.sciencedirect.com/science/article/pii/S0747563219303127"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Abandonment of personal quantification: A review and empirical study investigating reasons for wearable activity tracking att. Context only. No claim of prevalence or direct testimony."
+    }
+  ],
+  "reviewedTopicCount": 20,
+  "remainingTopicIds": [
+    "xte0031",
+    "xte0011",
+    "xte0012",
+    "xte0013",
+    "xte0014",
+    "xte0028",
+    "xte0036",
+    "xte0040",
+    "xte0015",
+    "xte0016",
+    "xte0017",
+    "xte0018",
+    "xte0019",
+    "xte0020",
+    "xte0021",
+    "xte0022",
+    "xte0032",
+    "xte0033",
+    "xte0035",
+    "xte0039"
+  ]
+}
