@@ -1,0 +1,3275 @@
+{
+  "skin": "forescapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "9ff3e123a38fb9145c5208b5f8cfce91f866a2964ce704b19ec4cb930cced8a1",
+    "topics": 118
+  },
+  "coverage": [
+    {
+      "id": "xfo0035",
+      "decision": "add",
+      "note": "Distinct life transitions, visible institution, conscience and gospel proclamation are represented. Viaticum is a concrete instance of the existing deathbed reason.",
+      "topic": "The number of sacraments",
+      "baselineBlocks": {
+        "seven-sacraments": 3,
+        "two-sacraments-five-sacramental-rites": 3,
+        "two-sacraments-or-ordinances": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 5,
+      "expandedReview": "Added service vocations, recipient confidence in rites when ministers fail, differential necessity, congregation admission structure and independence from external presiding authority. Two candidates address a consequence rather than a proof of a specific count."
+    },
+    {
+      "id": "xfo0036",
+      "decision": "add",
+      "note": "Existing reasons cover grace before agency, covenant nurture, personal profession and the symbolism of immersion.",
+      "topic": "Baptism",
+      "baselineBlocks": {
+        "infant-baptism-regenerates": 3,
+        "infant-baptism-sign-and-seal": 3,
+        "believers-baptism-by-immersion": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 4,
+      "expandedReview": "Added access in urgent circumstances, hope when baptism cannot be administered, confidence in an earlier baptism, cross-community continuity and testimony to the final resurrection."
+    },
+    {
+      "id": "xfo0037",
+      "decision": "add",
+      "note": "Reservation for the sick gives the real-presence position a practical consequence beyond the current scriptural and historical arguments.",
+      "topic": "The Lord's Supper",
+      "baselineBlocks": {
+        "truly-present-body-and-blood": 3,
+        "spiritually-present-to-faith": 3,
+        "memorial-and-symbol-only": 3,
+        "transubstantiation": 3,
+        "sacramental-union": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 6,
+      "expandedReview": "Added expectation of Christ’s return, the Supper’s role for the doubting, receiving in one kind, weak faith and the promise, and responsibility for people in need. Spiritual-presence and sacramental-union candidates differ: one concerns the strengthening of an eligible receiver, the other the independence of the gift’s reality from their confidence."
+    },
+    {
+      "id": "xfo0038",
+      "decision": "add",
+      "note": "Assurance, naming a wrong aloud, the seal, shared repentance, direct access and restitution are already represented.",
+      "topic": "Confession and absolution",
+      "baselineBlocks": {
+        "sacramental-confession-to-a-priest": 3,
+        "corporate-confession-and-absolution": 3,
+        "confession-to-god-directly": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 5,
+      "expandedReview": "Added formation through acknowledging faults, assigned repair, a reconciliation prompt before Eucharist, voluntary private counsel and specificity in direct confession."
+    },
+    {
+      "id": "xfo0065",
+      "decision": "add",
+      "note": "A regular congregation-to-homebound extension adds a participation motive alongside the existing nourishment and historical arguments.",
+      "topic": "Communion frequency",
+      "baselineBlocks": {
+        "frequent-celebration": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 5,
+      "expandedReview": "Reviewed distinct practical and institutional reasons in the existing poles."
+    },
+    {
+      "id": "xfo0119",
+      "decision": "add",
+      "note": "Access when clergy are scarce is already explicit. Extending communion through authorized distributors cannot by itself support lay presidency.",
+      "topic": "Who may administer the Eucharist",
+      "baselineBlocks": {
+        "lay-administration": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 4,
+      "expandedReview": "Reviewed distinct practical and institutional reasons in the existing poles."
+    },
+    {
+      "id": "xfo0106",
+      "decision": "add",
+      "note": "Consent from living relatives under the handbook is substantively distinct from the existing claim about agency of the deceased.",
+      "topic": "Baptism for the dead and temple ordinances",
+      "baselineBlocks": {
+        "baptism-for-the-living-only": 3,
+        "baptism-for-the-dead": 3,
+        "temple-ordinances-for-living-and-dead": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 5,
+      "expandedReview": "Reviewed distinct practical and institutional reasons in the existing poles."
+    },
+    {
+      "id": "xfo0052",
+      "decision": "add",
+      "note": "Accessibility through predictable repetition is distinct from received language and unity.",
+      "topic": "Worship",
+      "baselineBlocks": {
+        "set-ordered-liturgy-is-normative": 3,
+        "ordered-freedom": 3,
+        "worship-is-free-and-extemporaneous": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 5,
+      "expandedReview": "Reviewed distinct practical and institutional reasons in the existing poles."
+    },
+    {
+      "id": "xfo0053",
+      "decision": "add",
+      "note": "Instruction, imagination, rules against veneration and transcendent representation already account for the proposed leads.",
+      "topic": "Icons and images in worship",
+      "baselineBlocks": {
+        "venerated-images": 3,
+        "images-permitted-not-venerated": 3,
+        "aniconism-no-images": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 4,
+      "expandedReview": "Reviewed all three canonical pole blocks plus existing independent additions. Retained distinct potential motives with verified source context."
+    },
+    {
+      "id": "xfo0054",
+      "decision": "add",
+      "note": "The existing blocks include doctrinal memory and congregational participation. A general preference for familiar music does not distinguish the instrument-policy poles.",
+      "topic": "Music in worship",
+      "baselineBlocks": {
+        "music-is-part-of-worship": 3,
+        "voices-only-no-instruments": 3,
+        "music-is-prohibited-in-worship": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 4,
+      "expandedReview": "Reviewed all three canonical pole blocks plus existing independent additions. Retained distinct potential motives with verified source context."
+    },
+    {
+      "id": "xfo0055",
+      "decision": "add",
+      "note": "Familiar words during grief, shared rhythm, formation, flexibility and responding to immediate needs are already represented.",
+      "topic": "Prayer",
+      "baselineBlocks": {
+        "prescribed-formal-prayers": 3,
+        "prescribed-forms-freely-prayed": 3,
+        "spontaneous-supplication": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 4,
+      "expandedReview": "Reviewed all three canonical pole blocks plus existing independent additions. Retained distinct potential motives with verified source context."
+    },
+    {
+      "id": "xfo0056",
+      "decision": "add",
+      "note": "Existing cautious reasons cover both testing claims and resisting manipulation. A generic discernment proposal would repeat them.",
+      "topic": "Spiritual gifts and tongues",
+      "baselineBlocks": {
+        "the-miraculous-gifts-have-ceased": 3,
+        "open-but-cautious": 3,
+        "the-miraculous-gifts-continue-today": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 5,
+      "expandedReview": "Reviewed all three canonical pole blocks plus existing independent additions. Retained distinct potential motives with verified source context."
+    },
+    {
+      "id": "xfo0057",
+      "decision": "add",
+      "note": "Embodied teaching across years and public witness are present. An example involving a particular seasonal ritual would illustrate an existing motive.",
+      "topic": "Christmas and Easter observance",
+      "baselineBlocks": {
+        "christmas-and-easter-observance": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 5,
+      "expandedReview": "Additional practices center on renewing an existing commitment, welcoming fast non-observers, giving collective room for grief, coordination across churches, and redirecting gift spending."
+    },
+    {
+      "id": "xfo0058",
+      "decision": "add",
+      "note": "The shared calendar already has reasons. Giving as a concrete way to observe when unable to fast adds a distinct motive.",
+      "topic": "Fasting",
+      "baselineBlocks": {
+        "prescribed-communal-fasts": 3,
+        "prescribed-seasons-voluntary-extras": 3,
+        "fasting-is-voluntary-and-private": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 6,
+      "expandedReview": "Additional reasons distinguish make-up days, a common fast with an optional continuation, the priority of required over optional days, a personally meaningful form of abstention, and voluntary response to a particular concern."
+    },
+    {
+      "id": "xfo0074",
+      "decision": "add",
+      "note": "One documented observance account describes a recurring opportunity for family connection with digital interruptions set aside.",
+      "topic": "The holy day",
+      "baselineBlocks": {
+        "shabbat": 3,
+        "sunday": 3,
+        "friday": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 6,
+      "expandedReview": "Additional experiences distinguish shared study, hospitality beyond the household, active care for other people, a protected workday interruption, and hearing an intelligible sermon."
+    },
+    {
+      "id": "xfo0090",
+      "decision": "add",
+      "note": "The Jubilee decree documents participation from confinement. The existing optional devotion block already covers spiritual participation for sick and imprisoned people.",
+      "researchContext": [
+        "https://press.vatican.va/roman_curia/tribunals/apost_penit/documents/rc_penitenzieria-ap_20240513_norme-indulgenza-giubileo2025_en.html"
+      ],
+      "topic": "Pilgrimage",
+      "baselineBlocks": {
+        "mandatory-once-in-a-lifetime-pilgrimage": 3,
+        "strongly-commended": 3,
+        "commendable-spiritual-devotion": 3
+      },
+      "category": "Ritual & Worship",
+      "candidates": 5,
+      "expandedReview": "Additional forms of participation distinguish dependent-care conditions, agency through a proxy when permitted, service to vulnerable pilgrims, public witness, and access across beliefs."
+    },
+    {
+      "id": "xfo0007",
+      "topic": "The Trinity",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "one-god-indivisible": 3,
+        "modalism": 3,
+        "one-god-in-three-persons": 3,
+        "three-separate-embodied-beings": 3
+      },
+      "category": "God",
+      "candidates": 4
+    },
+    {
+      "id": "xfo0008",
+      "topic": "The Holy Spirit and the filioque",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "filioque-father-and-son": 3,
+        "through-the-son": 3,
+        "father-alone": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0064",
+      "topic": "Knowledge of God and revelation",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "knowledge-of-god-and-revelation": 3
+      },
+      "category": "God",
+      "candidates": 2
+    },
+    {
+      "id": "xfo0083",
+      "topic": "Anthropomorphism and divine attributes",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "purely-allegorical": 3,
+        "real-attributes-meaning-deferred": 3,
+        "affirmed-literally-bila-kayfa": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0094",
+      "topic": "Transcendence vs. Immanence",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "utterly-wholly-other": 3,
+        "indwelling-presence": 3
+      },
+      "category": "God",
+      "candidates": 2
+    },
+    {
+      "id": "xfo0100",
+      "topic": "Mysticism vs. Rationalism",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "apophatic-ecstatic-mysticism": 3,
+        "philosophical-theology": 3
+      },
+      "category": "God",
+      "candidates": 2
+    },
+    {
+      "id": "xfo0108",
+      "topic": "One God or many gods",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "one-god": 3,
+        "many-gods": 3
+      },
+      "category": "God",
+      "candidates": 2
+    },
+    {
+      "id": "xfo0009",
+      "topic": "The person of Christ",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "true-god-and-true-man": 3,
+        "prophet-and-messiah-not-divine": 3,
+        "jewish-teacher-not-messiah": 3,
+        "archangel-michael-first-created": 3
+      },
+      "category": "God",
+      "candidates": 4
+    },
+    {
+      "id": "xfo0010",
+      "topic": "The virgin birth",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "conceived-by-the-holy-spirit": 3,
+        "affirmed-not-essential": 3,
+        "not-born-of-a-virgin": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0011",
+      "topic": "The resurrection of Christ",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "christ-truly-rose-bodily": 3,
+        "spiritual-resurrection": 3,
+        "jesus-did-not-rise": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0012",
+      "topic": "Creation",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "created-in-six-days": 3,
+        "day-age": 3,
+        "god-creates-manner-not-defined": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0013",
+      "topic": "Providence and evil",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "providence-and-evil": 3
+      },
+      "category": "God",
+      "candidates": 2
+    },
+    {
+      "id": "xfo0014",
+      "topic": "Human nature and the Fall",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "original-sin-inherited": 3,
+        "ancestral-sin-inherited": 3,
+        "no-inherited-sin": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0097",
+      "topic": "Problem of Evil",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "free-will-soul-making": 3,
+        "inscrutable-divine-wisdom": 3,
+        "protest-wrestling": 3
+      },
+      "category": "God",
+      "candidates": 4
+    },
+    {
+      "id": "xfo0112",
+      "topic": "Pre-existence of souls",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "pre-exist": 3,
+        "created": 3,
+        "eternal-uncreated": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0116",
+      "topic": "Human origins",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "accept": 3,
+        "soul-added": 3,
+        "specially-created": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0066",
+      "topic": "The Messiah",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "messiah-not-yet-come": 3,
+        "jesus-the-messiah-prophet": 3,
+        "jesus-the-messiah-god-incarnate": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0067",
+      "topic": "The covenant",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "covenant-with-israel-eternal": 3,
+        "fulfilled-in-the-new-covenant": 3,
+        "covenant-renewed-in-islam": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0078",
+      "topic": "Circumcision",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "required-covenant-sign": 3,
+        "required-or-recommended-practice": 3,
+        "not-required": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0087",
+      "topic": "Covenantal Chosenness",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "particular-hereditary-covenant": 3,
+        "chosen-to-bless-all-nations": 3,
+        "universal-covenant-accessible-to-all": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0088",
+      "topic": "Supersession of prior covenants",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "prior-covenants-remain-perpetually-valid": 3,
+        "fulfilled-not-abrogated": 3,
+        "new-revelation-completely-supersedes": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0091",
+      "topic": "Holy land",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "eternal-theological-sanctity": 3,
+        "holy-but-no-entitlement": 3,
+        "universal-spiritualization": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0001",
+      "topic": "The Abrahamic Trinity of Faiths",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "judaism-yahwism-covenant-of-the-torah": 3,
+        "christianity-christology-incarnate-logos": 3,
+        "islam-tawhid-final-prophethood": 3
+      },
+      "category": "God",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0004",
+      "topic": "The Six Pillars of Iman",
+      "decision": "add",
+      "note": "Compared with prior pass. 6 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "belief-in-allah-tawhid": 3,
+        "belief-in-the-angels-malaikah": 3,
+        "belief-in-the-holy-books-kutub": 3,
+        "belief-in-the-prophets-anbiya": 3,
+        "belief-in-the-last-day-qiyamah": 3,
+        "belief-in-divine-predestination-qadar": 3
+      },
+      "category": "God",
+      "candidates": 6
+    },
+    {
+      "id": "xfo0005",
+      "topic": "The Seven Spheres",
+      "decision": "add",
+      "note": "Compared with prior pass. 7 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "sun-sol": 3,
+        "venus": 3,
+        "mars": 3,
+        "jupiter": 3,
+        "saturn": 3,
+        "moon-luna": 3,
+        "mercury": 3
+      },
+      "category": "God",
+      "candidates": 7
+    },
+    {
+      "id": "xfo0006",
+      "topic": "The Abrahamic Covenant",
+      "decision": "add",
+      "note": "Compared with prior pass. 8 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "brit-milah-the-flesh-covenant-foreskin": 3,
+        "halakha-the-way-mitzvot": 3,
+        "kabbalah-the-secret-chariot-ein-sof": 3,
+        "gospel-of-grace-pauline-faith": 3,
+        "eucharistic-mystery-sacramental-real-presence": 3,
+        "orthodox-christology-the-incarnate-word": 3,
+        "tawhid-absolute-uncompromising-monotheism": 3,
+        "tasawwuf-sufi-mystic-fana": 3
+      },
+      "category": "God",
+      "candidates": 8
+    },
+    {
+      "id": "xfo0015",
+      "topic": "The authority of Scripture",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "text-with-authoritative-tradition": 3,
+        "prima-scriptura": 3,
+        "written-text-alone": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0016",
+      "topic": "The canon",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "the-canon-is-the-tanakh": 3,
+        "the-canon-is-the-christian-bible": 3,
+        "the-canon-is-the-quran": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0017",
+      "topic": "Scriptural inerrancy",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "scripture-is-without-error": 3,
+        "without-error-in-what-it-teaches": 3,
+        "scripture-is-authoritative-for-salvation": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0018",
+      "topic": "Interpreting Scripture",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "the-authoritative-teachers-interpret": 3,
+        "the-whole-community-interprets": 3,
+        "the-text-interprets-itself": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0019",
+      "topic": "Tradition as authority",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "sacred-tradition-is-equally-authoritative": 3,
+        "a-weighty-witness": 3,
+        "tradition-is-a-subordinate-witness": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0003",
+      "topic": "Biblical Hermeneutics",
+      "decision": "add",
+      "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "peshat-literal": 3,
+        "remez-allegorical": 3,
+        "derash-moral-tropological": 3,
+        "sod-anagogical-mystical": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 4
+    },
+    {
+      "id": "xfo0093",
+      "topic": "Tradition vs. Reform",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "binding-precedent": 3,
+        "continual-reformation": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 2
+    },
+    {
+      "id": "xfo0104",
+      "topic": "Additional scripture",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "canon-closed-bible-alone": 3,
+        "bible-sufficient-prophets-writings-carry-authority": 3,
+        "bible-plus-further-scripture-book-of-mormon": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0068",
+      "topic": "The Torah",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "written-and-oral-torah-eternal": 3,
+        "torah-fulfilled-in-christ": 3,
+        "torah-altered-quran-supersedes": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0069",
+      "topic": "The Qur'an",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "gods-literal-word": 3,
+        "a-sacred-text-humanly-mediated": 3,
+        "not-divine-revelation": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 3
+    },
+    {
+      "id": "xfo0071",
+      "topic": "Halakha (Jewish law)",
+      "decision": "add",
+      "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained.",
+      "baselineBlocks": {
+        "binding-law": 3,
+        "binding-but-evolves": 3,
+        "guide-interpreted-by-conscience": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 4
+    },
+    {
+      "id": "xfo0072",
+      "topic": "Sharia (Islamic law)",
+      "decision": "add",
+      "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained.",
+      "baselineBlocks": {
+        "sharia-islamic-law": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 2
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xfo0052:set-ordered-liturgy-is-normative#CWF1",
+      "topicId": "xfo0052",
+      "blockKey": "set-ordered-liturgy-is-normative",
+      "text": "I want some prayers to be the same each week so people living with memory loss can recognize them and join in.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.methodist.org.uk/safeguarding/dementia-friendly-churches/questions-about-dementia-friendly-churches/"
+      ],
+      "note": "The Methodist Church recommends repetition and familiar prayers and hymns to support participation. The existing block covers inherited words, order, and unity. This adds predictable participation as an accessibility motive."
+    },
+    {
+      "id": "R:xfo0058:prescribed-communal-fasts#CWF2",
+      "topicId": "xfo0058",
+      "blockKey": "prescribed-communal-fasts",
+      "text": "I value a shared season of fasting that makes feeding people part of our common observance, including when someone cannot do the fast.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://islamic-relief.org/fidya/"
+      ],
+      "note": "Islamic Relief describes feeding people through fidya for those unable to fast and make it up under the applicable rules. This supplies a concrete way to participate through giving. The wider motive is inferred and should not be generalized across fasting traditions."
+    },
+    {
+      "id": "R:xfo0037:truly-present-body-and-blood#CWF3",
+      "topicId": "xfo0037",
+      "blockKey": "truly-present-body-and-blood",
+      "text": "I take the real presence seriously when we carry Communion to a sick person who could not come to Mass. I believe they can receive Christ there, too.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.usccb.org/prayer-and-worship/the-mass/order-of-mass/liturgy-of-the-eucharist/holy-communion-from-the-tabernacle"
+      ],
+      "note": "The USCCB documents reserving Communion for the sick and dying. The first-person application is inferred. The rationale concerns persistence outside Mass and does not require choosing a metaphysical account."
+    },
+    {
+      "id": "R:xfo0065:frequent-celebration#CWF4",
+      "topicId": "xfo0065",
+      "blockKey": "frequent-celebration",
+      "text": "I want our congregation to celebrate Communion regularly so someone who cannot leave home can regularly share in the worship we have just held.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.umc.org/-/media/umc-media/2013/12/19/01/24/this-holy-mystery-communion.pdf#page=23"
+      ],
+      "note": "The UMC document describes extending the congregation’s communion to homebound people. The frequency preference is inferred."
+    },
+    {
+      "id": "R:xfo0106:temple-ordinances-for-living-and-dead#CWF5",
+      "topicId": "xfo0106",
+      "blockKey": "temple-ordinances-for-living-and-dead",
+      "text": "I can support doing proxy ordinances with safeguards that give close living relatives a say before work is done for someone who died recently.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofjesuschrist.org/study/manual/general-handbook/28?id=p1-p2&lang=eng"
+      ],
+      "note": "The handbook describes consent or close-relative pathways for early proxy work. The safeguard-based motive is inferred and does not imply that every case requires separate permission."
+    },
+    {
+      "id": "R:xfo0074:shabbat#CWF6",
+      "topicId": "xfo0074",
+      "blockKey": "shabbat",
+      "text": "I keep Shabbat as a dependable time to be with my family without the digital interruptions of the rest of the week.",
+      "status": "documented",
+      "sources": [
+        "https://www.chabad.org/theJewishWoman/article_cdo/aid/1508934/jewish/Shabbat-Games.htm"
+      ],
+      "researchContext": [
+        "https://www.chabad.org/theJewishWoman/article_cdo/aid/1508934/jewish/Shabbat-Games.htm"
+      ],
+      "note": "A first-person account explicitly relates avoiding digital media during Shabbat to connection with family and friends. This documents one motive without a prevalence claim."
+    },
+    {
+      "id": "R:xfo0035:seven-sacraments#CWFDA1",
+      "topicId": "xfo0035",
+      "blockKey": "seven-sacraments",
+      "text": "I see marriage and ordination as sacraments because they give people a calling to serve others. That outward responsibility is itself a place for grace in the church’s sacramental life.",
+      "status": "documented",
+      "sources": [
+        "https://www.vatican.va/content/catechism/en/part_two/section_two.html"
+      ],
+      "researchContext": [
+        "https://www.vatican.va/content/catechism/en/part_two/section_two.html"
+      ],
+      "note": "Sections 1211 and the linked chapter group marriage and orders as sacraments of service and communion. The existing life-stages rationale centers moments of individual need. This one concerns commissioning for the good of others."
+    },
+    {
+      "id": "R:xfo0035:seven-sacraments#CWFDA2",
+      "topicId": "xfo0035",
+      "blockKey": "seven-sacraments",
+      "text": "I trust the seven-sacrament system because valid rites can serve the recipient even when the person administering them is morally disappointing. The recipient’s access to grace does not hang on someone else’s virtue.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.vatican.va/content/catechism/en/part_two/section_one/chapter_one/article_2/iv_the_sacraments_of_salvation.index.html"
+      ],
+      "note": "Catechism 1128 locates sacramental efficacy in Christ and distinguishes it from the personal holiness of the minister. This is a reason to trust the system and is compatible with other sacramental counts. It is not a claim that the doctrine proves the number seven."
+    },
+    {
+      "id": "R:xfo0035:two-sacraments-five-sacramental-rites#CWFDA3",
+      "topicId": "xfo0035",
+      "blockKey": "two-sacraments-five-sacramental-rites",
+      "text": "I can treat marriage and ordination as means of grace without expecting every Christian to marry or take holy orders. I reserve the same basic place in common Christian life for baptism and the Eucharist that I do not reserve for those particular callings.",
+      "status": "documented",
+      "sources": [
+        "https://www.episcopalchurch.org/wp-content/uploads/2021/02/book-of-common-prayer-2006.pdf#page=860"
+      ],
+      "researchContext": [
+        "https://www.episcopalchurch.org/wp-content/uploads/2021/02/book-of-common-prayer-2006.pdf#page=860"
+      ],
+      "note": "The Episcopal catechism distinguishes the two Gospel sacraments from five rites through their necessity for all, while affirming that both are means of grace. This addresses fit to the recipient’s vocation rather than historical institution."
+    },
+    {
+      "id": "R:xfo0035:two-sacraments-or-ordinances#CWFDA4",
+      "topicId": "xfo0035",
+      "blockKey": "two-sacraments-or-ordinances",
+      "text": "I favor two ordinances because I want a clear distinction between entering the congregation and repeatedly taking part in its common meal. A church can keep that order without making every important pastoral occasion another stage of admission.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bfm.sbc.net/bfm2000/"
+      ],
+      "note": "Article VII gives baptism a prior place with respect to membership and the Supper. The preference for keeping admission criteria distinct from other pastoral rites is inferred."
+    },
+    {
+      "id": "R:xfo0035:two-sacraments-or-ordinances#CWFDA5",
+      "topicId": "xfo0035",
+      "blockKey": "two-sacraments-or-ordinances",
+      "text": "I am drawn to a two-ordinance practice where a local congregation can keep all of its required rites without depending on a priesthood outside that congregation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bfm.sbc.net/bfm2000/"
+      ],
+      "note": "Articles VI and VII describe autonomous local congregations observing Christ’s two ordinances alongside local officers. The practical independence motive is inferred and does not assert that all two-sacrament traditions have this polity."
+    },
+    {
+      "id": "R:xfo0036:infant-baptism-regenerates#CWFDA6",
+      "topicId": "xfo0036",
+      "blockKey": "infant-baptism-regenerates",
+      "text": "I want parents to know that a child in urgent need can be baptized even if the ordinary minister is unavailable. That makes the church’s commitment to the child concrete when there may be no later opportunity.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_1/v_who_can_baptize.html"
+      ],
+      "note": "Catechism 1256 allows a person with the requisite intention to baptize in necessity. The motive concerns practical accessibility and is inferred."
+    },
+    {
+      "id": "R:xfo0036:infant-baptism-regenerates#CWFDA7",
+      "topicId": "xfo0036",
+      "blockKey": "infant-baptism-regenerates",
+      "text": "I baptize infants when I can, but I would not tell grieving parents that a child who died before baptism is beyond hope. The rite genuinely matters to me, and God’s mercy is greater than our ability to administer it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_1/vi_the_necessity_of_baptism.index.html"
+      ],
+      "note": "Catechism 1257–1261 combines the importance of baptism with explicit hope for children who die without it. This motivation concerns the pastoral boundary of the doctrine."
+    },
+    {
+      "id": "R:xfo0036:infant-baptism-sign-and-seal#CWFDA8",
+      "topicId": "xfo0036",
+      "blockKey": "infant-baptism-sign-and-seal",
+      "text": "I prefer baptism to be a promise a child can return to as faith matures. I do not want to treat a later awakening of faith as evidence that the earlier baptism must be done again.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://opc.org/WCF-WIP.html"
+      ],
+      "note": "Westminster XXVIII says baptism’s efficacy is not tied to the time of administration and that it is administered once. The concern about distinguishing later profession from rebaptism adds to the general promise-and-nurture rationale."
+    },
+    {
+      "id": "R:xfo0036:infant-baptism-sign-and-seal#CWFDA9",
+      "topicId": "xfo0036",
+      "blockKey": "infant-baptism-sign-and-seal",
+      "text": "I welcome recognition of a child’s valid baptism when a family moves between churches. The promise expressed in that baptism should not turn into a credential that expires at a denominational boundary.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.usccb.org/resources/common-agreement-baptism-text"
+      ],
+      "note": "The Catholic–Reformed agreement recognizes covered baptisms and provides for evidence of validity. The continuity motive is inferred and can be shared by both infant-baptism poles."
+    },
+    {
+      "id": "R:xfo0037:memorial-and-symbol-only#CWFDA11",
+      "topicId": "xfo0037",
+      "blockKey": "memorial-and-symbol-only",
+      "text": "I keep the Supper because I want a regular act of looking forward to Christ’s return as well as looking back at his death. The simple meal can hold both directions at once.",
+      "status": "documented",
+      "sources": [
+        "https://bfm.sbc.net/bfm2000/"
+      ],
+      "researchContext": [
+        "https://bfm.sbc.net/bfm2000/"
+      ],
+      "note": "Article VII explicitly combines memory of Christ’s death with anticipation of the Second Coming. The baseline uses the proclamation formula as a command but does not explain future expectation as a motive for keeping the meal."
+    },
+    {
+      "id": "R:xfo0037:spiritually-present-to-faith#CWFDA12",
+      "topicId": "xfo0037",
+      "blockKey": "spiritually-present-to-faith",
+      "text": "I want someone struggling with doubt to see the Supper as nourishment for faith they are still growing into. If they grieve the weakness of that faith and want Christ, the meal can help strengthen it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.opc.org/documents/2025_Modern_English_Study_Version_of_The_Larger_Catechism.pdf#page=26"
+      ],
+      "note": "Westminster Larger Catechism Q172 says someone who doubts may come when suitably affected by the need for Christ, because the sacrament strengthens weak believers. The practical framing is inferred and is not exclusive to this account."
+    },
+    {
+      "id": "R:xfo0037:transubstantiation#CWFDA13",
+      "topicId": "xfo0037",
+      "blockKey": "transubstantiation",
+      "text": "I find it reassuring that a person who can receive only the bread still receives Christ whole. The amount or form a person is able to take does not measure how much of Christ they receive.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://press.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+      ],
+      "note": "Compendium questions 282–283 state that Christ is whole and entire in each species and in each part. The accessibility motivation is inferred. The rationale is a pastoral consequence for communion in one kind and is not a unique proof of transubstantiation."
+    },
+    {
+      "id": "R:xfo0037:sacramental-union#CWFDA14",
+      "topicId": "xfo0037",
+      "blockKey": "sacramental-union",
+      "text": "I want the Supper to give a troubled conscience a promise it can receive even on a day when faith feels weak. For me, what is given there rests on Christ’s words, and my sense of certainty is not what makes it present.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://bookofconcord.cph.org/en/formula-of-concord-epitome/vii_the_holy_supper_of_christ/"
+      ],
+      "note": "The Formula treats the sacrament as consolation for repentant believers, including the weak, and locates presence outside the recipient’s strength of faith. The baseline states objective reception to explain the warning to the unworthy. This candidate addresses the benefit for the weak."
+    },
+    {
+      "id": "R:xfo0037:truly-present-body-and-blood#CWFDA15",
+      "topicId": "xfo0037",
+      "blockKey": "truly-present-body-and-blood",
+      "text": "I approach the Supper as a lived obligation to the people with whom I share Christ’s body. Taking part calls me to recognize people in need beyond the service, including people I might usually overlook.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://press.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+      ],
+      "note": "Compendium question 292 connects communion to recognizing Christ in the poor. The motive is inferred and shared across sacramental views. It concerns an ethical consequence distinct from literal institution, warnings and distribution to the sick."
+    },
+    {
+      "id": "R:xfo0038:sacramental-confession-to-a-priest#CWFDA16",
+      "topicId": "xfo0038",
+      "blockKey": "sacramental-confession-to-a-priest",
+      "text": "I value regular confession for working on ordinary faults before they become entrenched. Naming them as part of a continuing practice helps me form my conscience, even when I am not dealing with a grave offense.",
+      "status": "documented",
+      "sources": [
+        "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_4/vii_the_acts_of_the_penitent.html"
+      ],
+      "researchContext": [
+        "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_4/vii_the_acts_of_the_penitent.html"
+      ],
+      "note": "Catechism 1458 explicitly recommends regular confession of venial sins for formation of conscience and resisting damaging tendencies. The rationale is formative use for everyday faults rather than absolution of an urgent grave breach."
+    },
+    {
+      "id": "R:xfo0038:sacramental-confession-to-a-priest#CWFDA17",
+      "topicId": "xfo0038",
+      "blockKey": "sacramental-confession-to-a-priest",
+      "text": "I want an assigned act of repair to follow confession. I can leave with a specific next step to make amends instead of treating absolution as the end of my responsibility.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_4/vii_the_acts_of_the_penitent.html"
+      ],
+      "note": "Catechism 1459–1460 distinguishes absolution from repairing harm and discusses penance suited to the person and offense. The first-person preference for assigned follow-through is inferred."
+    },
+    {
+      "id": "R:xfo0038:corporate-confession-and-absolution#CWFDA18",
+      "topicId": "xfo0038",
+      "blockKey": "corporate-confession-and-absolution",
+      "text": "I value a common confession that makes space to think about a specific person I ought to reconcile with before communion. The congregation’s prayer can turn my attention back to a relationship I might otherwise leave alone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofengland.org/liturgy/common-worship/holy-communion-order-one/penitential-material"
+      ],
+      "note": "The Church of England’s invitations connect corporate penitence before Communion with reconciliation. This relates the common form to repairing an interpersonal breach before coming to the table."
+    },
+    {
+      "id": "R:xfo0038:corporate-confession-and-absolution#CWFDA19",
+      "topicId": "xfo0038",
+      "blockKey": "corporate-confession-and-absolution",
+      "text": "I want a congregation’s shared prayer to be the usual way I hear absolution, with a private conversation available when a particular burden keeps returning. That gives me an extra source of counsel without making it a requirement for everyone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofengland.org/liturgy/common-worship/baptism-and-confirmation/reconciliation-and-restoration/reconciliation-penitent"
+      ],
+      "note": "The Anglican office explains voluntary personal use for a particular burden and cites counsel when ordinary repentance has not quieted conscience. The value placed on having a supplemental, optional route is inferred."
+    },
+    {
+      "id": "R:xfo0038:confession-to-god-directly#CWFDA20",
+      "topicId": "xfo0038",
+      "blockKey": "confession-to-god-directly",
+      "text": "I want to confess particular wrongs to God in my own words. It would be easy for me to use a general confession to avoid admitting exactly what I did.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://opc.org/WCF-WIP.html"
+      ],
+      "note": "Westminster XV §§5–6 explicitly urges repentance for particular sins and private confession to God. The proposed self-examination motive is inferred, distinct from mediator, gatekeeper or interpersonal restitution."
+    },
+    {
+      "id": "R:xfo0065:frequent-celebration#CWFDB1",
+      "topicId": "xfo0065",
+      "blockKey": "frequent-celebration",
+      "text": "I favor taking Communion regularly because there is no moment when I make myself worthy enough to receive it. I need the assurance of pardon while I am still struggling.",
+      "status": "documented",
+      "sources": [
+        "https://whdl.org/sites/default/files/resource/book/EN_John_Wesley_101_duty_constant_communion.htm"
+      ],
+      "researchContext": [
+        "https://whdl.org/sites/default/files/resource/book/EN_John_Wesley_101_duty_constant_communion.htm"
+      ],
+      "note": "Wesley explicitly answers perceived unworthiness as an objection to constant Communion. Assurance against postponing for moral readiness differs from general spiritual nourishment."
+    },
+    {
+      "id": "R:xfo0065:frequent-celebration#CWFDB2",
+      "topicId": "xfo0065",
+      "blockKey": "frequent-celebration",
+      "text": "I want the reading of Scripture and the shared meal to be part of the same Sunday pattern, so the promise we hear is also enacted in what we do together.",
+      "status": "documented",
+      "sources": [
+        "https://lutheranworld.org/sites/default/files/2022-02/lwf_studies_christian_worship_unity_cultural_diversity.pdf#page=52"
+      ],
+      "researchContext": [
+        "https://lutheranworld.org/sites/default/files/2022-02/lwf_studies_christian_worship_unity_cultural_diversity.pdf#page=52"
+      ],
+      "note": "The Lutheran World Federation study identifies Word and sacrament in the core worship pattern. The arc of the service is distinct from historical weekly frequency."
+    },
+    {
+      "id": "R:xfo0065:frequent-celebration#CWFDB3",
+      "topicId": "xfo0065",
+      "blockKey": "frequent-celebration",
+      "text": "I value a regular table because it asks us again and again whether there is anyone in the congregation we need to reconcile with or share with.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-07/Life%20in%20Church%20Web.pdf#page=58"
+      ],
+      "note": "The ecumenical text connects the Eucharist to reconciliation and sharing. Its application as a recurring reason for frequent celebration is inferred."
+    },
+    {
+      "id": "R:xfo0065:frequent-celebration#CWFDB4",
+      "topicId": "xfo0065",
+      "blockKey": "frequent-celebration",
+      "text": "I prefer Communion most Sundays because when travel or shift work makes my attendance irregular, missing one week need not mean waiting a month for another chance.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://covenantlibrary.org/etd/2015/Kloth_Cory_DMin_2015.pdf#page=158"
+      ],
+      "note": "Interview material records travelers missing weekly Communion when away. The scheduling inference differs from bringing the sacrament to homebound worshippers."
+    },
+    {
+      "id": "R:xfo0119:lay-administration#CWFDB5",
+      "topicId": "xfo0119",
+      "blockKey": "lay-administration",
+      "text": "If the church has authorized a layperson to preach the promise, I see a reason to let that same person preside when the congregation receives it at the table.",
+      "status": "documented",
+      "sources": [
+        "https://www.sds.asn.au/sites/default/files/reports/L/LayPresidencyAtTheLordsSupper.1993.pdf?doc_id=NDMxNw%3D%3D#page=6"
+      ],
+      "researchContext": [
+        "https://www.sds.asn.au/sites/default/files/reports/L/LayPresidencyAtTheLordsSupper.1993.pdf?doc_id=NDMxNw%3D%3D#page=6"
+      ],
+      "note": "The commission directly ties authorization to preach to authorization to preside. This is a Word-and-sacrament consistency argument, not a general claim about equal priesthood."
+    },
+    {
+      "id": "R:xfo0119:lay-administration#CWFDB6",
+      "topicId": "xfo0119",
+      "blockKey": "lay-administration",
+      "text": "I support lay presidency when local people and church leaders both have a say in who takes the role. The congregation can judge pastoral fitness, and the wider church can take responsibility for authorization.",
+      "status": "documented",
+      "sources": [
+        "https://www.sds.asn.au/sites/default/files/reports/L/LayPresidencyAtTheLordsSupper.1993.pdf?doc_id=NDMxNw%3D%3D#page=6"
+      ],
+      "researchContext": [
+        "https://www.sds.asn.au/sites/default/files/reports/L/LayPresidencyAtTheLordsSupper.1993.pdf?doc_id=NDMxNw%3D%3D#page=6"
+      ],
+      "note": "The report describes nomination, parish council resolution and episcopal licensing as complementary safeguards. This adds checks beyond the congregation’s bare authority to designate someone."
+    },
+    {
+      "id": "R:xfo0119:lay-administration#CWFDB7",
+      "topicId": "xfo0119",
+      "blockKey": "lay-administration",
+      "text": "I am willing to authorize a trained lay presider for a defined place and period so we can meet a need without making an open-ended change to how church offices work.",
+      "status": "documented",
+      "sources": [
+        "https://wordandworld.luthersem.edu/wp-content/uploads/pdfs/25-4_Work_and_Witness/Lay%20Presidency%3B%20Meeting%20the%20Challenges.pdf#page=3"
+      ],
+      "researchContext": [
+        "https://wordandworld.luthersem.edu/wp-content/uploads/pdfs/25-4_Work_and_Witness/Lay%20Presidency%3B%20Meeting%20the%20Challenges.pdf#page=3"
+      ],
+      "note": "The ELCA policy cited by Olson provides for a trained, locally and temporally limited authorization. Limited precedent is a governance motive distinct from the existence of unmet need."
+    },
+    {
+      "id": "R:xfo0119:lay-administration#CWFDB8",
+      "topicId": "xfo0119",
+      "blockKey": "lay-administration",
+      "text": "I favor a trained lay presider when someone from the congregation can lead in the language people pray in and an available ordained minister cannot.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://wordandworld.luthersem.edu/wp-content/uploads/pdfs/25-4_Work_and_Witness/Lay%20Presidency%3B%20Meeting%20the%20Challenges.pdf#page=3"
+      ],
+      "note": "Olson identifies language needs of an ethnic congregation as a situation that raises the issue. The language-access preference is narrower and distinct from absence of available clergy."
+    },
+    {
+      "id": "R:xfo0106:baptism-for-the-living-only#CWFDB9",
+      "topicId": "xfo0106",
+      "blockKey": "baptism-for-the-living-only",
+      "text": "I see no need to baptize someone by proxy when they died preparing for baptism. God can honor the desire they expressed in life.",
+      "status": "documented",
+      "sources": [
+        "https://www.usccb.org/sites/default/files/flipbooks/catechism/323/index.html"
+      ],
+      "researchContext": [
+        "https://www.usccb.org/sites/default/files/flipbooks/catechism/323/index.html"
+      ],
+      "note": "The Catechism describes assurance for catechumens who die before baptism. The underlying theological rationale offers a positive alternative without treating death as a neutral salvation barrier."
+    },
+    {
+      "id": "R:xfo0106:baptism-for-the-dead#CWFDB10",
+      "topicId": "xfo0106",
+      "blockKey": "baptism-for-the-dead",
+      "text": "I am more willing to support proxy baptism when the church clearly keeps the names of the deceased off its membership rolls. I would object to reporting someone as having joined when they did no such thing in life.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofjesuschrist.org/comeuntochrist/article/baptisms-for-the-dead?lang=eng"
+      ],
+      "note": "The church explicitly distinguishes proxy baptism records from membership rolls. Administrative representation is different from the deceased’s spiritual power to accept or decline."
+    },
+    {
+      "id": "R:xfo0106:temple-ordinances-for-living-and-dead#CWFDB11",
+      "topicId": "xfo0106",
+      "blockKey": "temple-ordinances-for-living-and-dead",
+      "text": "I can support proxy ordinances that recognize the limits of what the rite is for. I would not expect a child who died before the age of accountability to need a baptism later.",
+      "status": "documented",
+      "sources": [
+        "https://www.churchofjesuschrist.org/study/manual/general-handbook/28?lang=eng"
+      ],
+      "researchContext": [
+        "https://www.churchofjesuschrist.org/study/manual/general-handbook/28?lang=eng"
+      ],
+      "note": "The handbook distinguishes those who need proxy ordinances from children who die before age eight. The reason concerns coherent limits of rite eligibility, not approval by survivors."
+    },
+    {
+      "id": "R:xfo0106:baptism-for-the-dead#CWFDB12",
+      "topicId": "xfo0106",
+      "blockKey": "baptism-for-the-dead",
+      "text": "I value proxy baptism as one way young people can take a meaningful part in temple service before they are eligible for some other temple rites.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofjesuschrist.org/bc/content/shared/content/english/pdf/language-materials/14450_eng.pdf#page=26"
+      ],
+      "note": "The LDS guide describes temple service by youth and new members. The motive concerns participation by living volunteers, distinct from researching relationships or the status of the deceased."
+    },
+    {
+      "id": "R:xfo0052:set-ordered-liturgy-is-normative#CWFDB13",
+      "topicId": "xfo0052",
+      "blockKey": "set-ordered-liturgy-is-normative",
+      "text": "I value a shared cycle of readings because it makes the congregation face difficult parts of Scripture that a preacher might otherwise pass over week after week.",
+      "status": "documented",
+      "sources": [
+        "https://liturgyoffice.org.uk/Resources/Rites/Lectionary.pdf#page=17"
+      ],
+      "researchContext": [
+        "https://liturgyoffice.org.uk/Resources/Rites/Lectionary.pdf#page=17"
+      ],
+      "note": "The lectionary introduction expressly resists omitting texts simply because they are difficult. Scriptural exposure across a cycle is distinct from inherited prayers or unity."
+    },
+    {
+      "id": "R:xfo0052:ordered-freedom#CWFDB14",
+      "topicId": "xfo0052",
+      "blockKey": "ordered-freedom",
+      "text": "I want visitors to recognize the shape of worship across congregations while local people can use words, music and gestures that make sense in their own culture.",
+      "status": "documented",
+      "sources": [
+        "https://lutheranworld.org/sites/default/files/2022-02/Worship_African_Context.pdf#page=11"
+      ],
+      "researchContext": [
+        "https://lutheranworld.org/sites/default/files/2022-02/Worship_African_Context.pdf#page=11"
+      ],
+      "note": "The Nairobi Statement as discussed by the LWF distinguishes a shared transcultural core from culturally contextual expression. This motive concerns cross-cultural participation rather than topical relevance."
+    },
+    {
+      "id": "R:xfo0052:ordered-freedom#CWFDB15",
+      "topicId": "xfo0052",
+      "blockKey": "ordered-freedom",
+      "text": "I like giving a rotating team a common order with choices at each point, so people who are new to leading worship can take responsibility without having to write an entire service.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofengland.org/prayer-and-worship/worship-texts-and-resources/common-worship/common-material/new-patterns-38"
+      ],
+      "note": "The resource provides a framework and selectable materials for preparing worship. Training and distributing leadership are inferred as distinct reasons to favor the approach."
+    },
+    {
+      "id": "R:xfo0052:worship-is-free-and-extemporaneous#CWFDB16",
+      "topicId": "xfo0052",
+      "blockKey": "worship-is-free-and-extemporaneous",
+      "text": "I want the group to be able to stay silent for the whole gathering if nobody feels moved to speak. Silence can itself be a full act of worship.",
+      "status": "documented",
+      "sources": [
+        "https://www.austinquakers.org/qnut/documents/1725#page=2"
+      ],
+      "researchContext": [
+        "https://www.austinquakers.org/qnut/documents/1725#page=2"
+      ],
+      "note": "Austin Friends expressly describe worship continuing wholly in silence. This differs from general participation through having more people speak or allowing timely contributions."
+    },
+    {
+      "id": "R:xfo0053:venerated-images#CWFDC1",
+      "topicId": "xfo0053",
+      "blockKey": "venerated-images",
+      "text": "I value praying before icons at home because honoring the same holy figures there carries a practice I know from church into family life.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.goarch.org/sunday-of-orthodoxy-learn"
+      ],
+      "note": "The archdiocese describes home icon corners as settings for family prayer as well as the role of icons in church. This candidate concerns continuity between household and parish practice, separate from teaching through pictures or the theology of veneration."
+    },
+    {
+      "id": "R:xfo0053:venerated-images#CWFDC2",
+      "topicId": "xfo0053",
+      "blockKey": "venerated-images",
+      "text": "I value carrying icons together in the procession because it publicly remembers how earlier worshippers preserved the practice through a time when it was suppressed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.goarch.org/archbishop-spyridon/-/asset_publisher/bFoV9JkeS6rN/content/scoba-encyclical-on-sunday-of-orthodoxy"
+      ],
+      "note": "The Orthodox encyclical explicitly links contemporary processions to commemoration of past defenders of icon veneration. The individual motive is inferred. This concerns living community memory of suppression and restoration."
+    },
+    {
+      "id": "R:xfo0053:images-permitted-not-venerated#CWFDC3",
+      "topicId": "xfo0053",
+      "blockKey": "images-permitted-not-venerated",
+      "text": "I want Christians to be able to keep a crucifix in their church without making either its presence or its removal a test of faith.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://academic.oup.com/edited-volume/62249/chapter-abstract/551394435"
+      ],
+      "note": "The Oxford reference describes Luther’s treatment of images as neither intrinsically good nor bad and his opposition to their worship. A practical motive is leaving the question of keeping an image open to conscience. This differs from the existing instructional and aesthetic reasons."
+    },
+    {
+      "id": "R:xfo0053:aniconism-no-images#CWFDC4",
+      "topicId": "xfo0053",
+      "blockKey": "aniconism-no-images",
+      "text": "I choose a plain place for worship because having fewer visual objects to attend to helps me settle into waiting prayer.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.fgcquaker.org/2000/06/01/silent-worship-and-quaker-values/"
+      ],
+      "note": "Holliday gives this rationale for unadorned rooms in unprogrammed Quaker worship. It expresses a setting-specific motive of attention. It does not imply a prohibition outside worship or a shared Quaker doctrine of images."
+    },
+    {
+      "id": "R:xfo0054:music-is-part-of-worship#CWFDC5",
+      "topicId": "xfo0054",
+      "blockKey": "music-is-part-of-worship",
+      "text": "I value repeating a short song in prayer because the repetition gives the whole group time to settle into listening together.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.taize.fr/index.php/en/songs"
+      ],
+      "note": "Taizé describes repetition, attentive waiting and shared participation. The rationale differs from memorizing doctrine or having a repertoire adapted to local culture."
+    },
+    {
+      "id": "R:xfo0054:music-is-part-of-worship#CWFDC6",
+      "topicId": "xfo0054",
+      "blockKey": "music-is-part-of-worship",
+      "text": "I welcome a quiet instrument when our group is large because it can give everyone a pitch they can follow and keep the melody steady.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.taize.fr/en/how-to-prepare-a-prayer-service"
+      ],
+      "note": "Taizé gives accompaniment and pitch support as practical functions for instruments in communal singing. This is a concrete reason for permitting accompaniment."
+    },
+    {
+      "id": "R:xfo0054:voices-only-no-instruments#CWFDC7",
+      "topicId": "xfo0054",
+      "blockKey": "voices-only-no-instruments",
+      "text": "I prefer worship that travels with the people singing it, so we can keep the same practice on a visit or retreat where we have no accompanist.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://worship.calvin.edu/resources/articles/david-lemley-becoming-what-we-sing"
+      ],
+      "note": "Lemley describes unaccompanied singing in Churches of Christ congregations and gatherings. Transferability to settings without a musician is inferred. This differs from the existing case for reducing displacement by a band."
+    },
+    {
+      "id": "R:xfo0054:music-is-prohibited-in-worship#CWFDC8",
+      "topicId": "xfo0054",
+      "blockKey": "music-is-prohibited-in-worship",
+      "text": "I want Qur’an recitation in worship to follow its inherited form rather than fitting the words to an instrumental arrangement.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dar-alifta.org/en/article/details/498/dar-al-ifta-reciting-the-quran-accompanied-with-musical-instruments-is-prohibit"
+      ],
+      "note": "Egypt’s Dar al-Ifta argues against instrumental accompaniment and stresses fidelity to the form of recitation as transmitted. This rationale is specifically about preserving a received vocal practice, distinct from the existing focus and entertainment arguments."
+    },
+    {
+      "id": "R:xfo0055:prescribed-formal-prayers#CWFDC9",
+      "topicId": "xfo0055",
+      "blockKey": "prescribed-formal-prayers",
+      "text": "I value a fixed round of prayers because it keeps other people’s needs on my mind even when my own troubles would fill all the time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chabad.org/library/article_cdo/aid/3834226/jewish/What-Is-the-Amidah.htm"
+      ],
+      "note": "The Amidah includes recurring petitions on collective concerns and personal needs. The candidate concerns broadening who and what receives attention, as distinct from timekeeping, common identity or providing words for personal anguish."
+    },
+    {
+      "id": "R:xfo0055:prescribed-formal-prayers#CWFDC10",
+      "topicId": "xfo0055",
+      "blockKey": "prescribed-formal-prayers",
+      "text": "I like knowing the shared words and when to pray them because I can join a new congregation without having to learn the habits of whoever leads it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofengland.org/liturgy/common-worship/daily-prayer/morning-and-evening-prayer-daily-prayer"
+      ],
+      "note": "Common Worship publishes shared offices and responses, with rubrics for variations that different congregations can follow. Reusability across unfamiliar congregations is inferred and concerns low entry cost rather than metaphorical unity."
+    },
+    {
+      "id": "R:xfo0055:prescribed-forms-freely-prayed#CWFDC11",
+      "topicId": "xfo0055",
+      "blockKey": "prescribed-forms-freely-prayed",
+      "text": "I want set prayers with room to bring a private concern to mind or name it quietly, so praying with the group does not require sharing the details aloud.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chabad.org/library/article_cdo/aid/1242508/jewish/Can-I-Add-My-Own-Prayers-to-the-Amidah.htm"
+      ],
+      "note": "Read alongside Chabad’s description of the silent Amidah, the guidance documents inserting specific personal petitions in set blessings. The privacy motive is inferred. It is distinct from the general permission to supplement the form."
+    },
+    {
+      "id": "R:xfo0055:spontaneous-supplication#CWFDC12",
+      "topicId": "xfo0055",
+      "blockKey": "spontaneous-supplication",
+      "text": "I prefer to pray aloud only when words actually arise from the silence; sometimes staying in that silence is the prayer I came for.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.fgcquaker.org/fgcresources/quaker-practices/meeting-for-worship/"
+      ],
+      "note": "Friends General Conference describes unprogrammed silence, discerned vocal ministry, and time to return to silence. This is openness to speaking or staying silent when there is no duty to fill a prescribed slot."
+    },
+    {
+      "id": "R:xfo0056:the-miraculous-gifts-have-ceased#CWFDC13",
+      "topicId": "xfo0056",
+      "blockKey": "the-miraculous-gifts-have-ceased",
+      "text": "I can ask God to heal someone without treating miraculous healing as a standing gift that particular people in the church hold.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://media.thegospelcoalition.org/documents/themelios/Themelios-44-1.pdf#page=31"
+      ],
+      "note": "Thomas Schreiner explicitly describes praying for healing while rejecting ongoing gifts of healing as part of ordinary church life. The rationale distinguishes divine action from a standing human gift and is distinct from the canonical comparisons between modern events and biblical ones."
+    },
+    {
+      "id": "R:xfo0056:open-but-cautious#CWFDC14",
+      "topicId": "xfo0056",
+      "blockKey": "open-but-cautious",
+      "text": "I can be open to spiritual ministry while asking the church to work with qualified health professionals and get clear consent when someone is vulnerable.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofengland.org/resources/parishes/pastoral-care/deliverance-ministry/house-bishops-pastoral-guidance-deliverance"
+      ],
+      "note": "Church of England guidance on authorized deliverance ministry addresses competence, professional boundaries and informed consent. The reason concerns safeguarding as a practice alongside openness. It is inferred and does not generalize the guidance to all charismatic activity."
+    },
+    {
+      "id": "R:xfo0056:the-miraculous-gifts-continue-today#CWFDC15",
+      "topicId": "xfo0056",
+      "blockKey": "the-miraculous-gifts-continue-today",
+      "text": "I see speaking in tongues as a tangible sign that a person has received baptism in the Spirit, following how that experience is described in Acts.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ag.org/Beliefs/Position-Papers/Baptism-in-the-Holy-Spirit"
+      ],
+      "note": "The Assemblies of God explicitly treats tongues as initial evidence of Spirit baptism. The emphasis is on identifying a personal experience, distinct from the general duration or usefulness of spiritual gifts."
+    },
+    {
+      "id": "R:xfo0056:the-miraculous-gifts-continue-today#CWFDC16",
+      "topicId": "xfo0056",
+      "blockKey": "the-miraculous-gifts-continue-today",
+      "text": "I value tongues as a way of praying privately when the ordinary words I would reach for do not carry what I want to bring before God.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://news.ag.org/en/article-repository/spiritual-life/2019/05/faq-speaking-in-tongues"
+      ],
+      "note": "The Assemblies of God distinguishes private tongues as prayer and praise from the interpreted public gift. The circumstances of wanting to pray beyond ordinary words are inferred. This is a private devotional motive rather than initial evidence or public edification."
+    },
+    {
+      "id": "R:xfo0056:open-but-cautious#CWFDC17",
+      "topicId": "xfo0056",
+      "blockKey": "open-but-cautious",
+      "text": "I want room for spiritual gifts while expecting those who exercise them to accept oversight from the people responsible for the whole community.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://usccb.org/sites/default/files/flipbooks/catechism/214/"
+      ],
+      "note": "The Catechism addresses pastors’ discernment of charisms and their ordering to the common good. Preference for a recognizable accountability structure is inferred, distinct from individual evidentiary scrutiny."
+    },
+    {
+      "id": "R:xfo0057:christmas-and-easter-observance#CWFDD1",
+      "topicId": "xfo0057",
+      "blockKey": "christmas-and-easter-observance",
+      "text": "Easter gives me a regular occasion to renew the baptismal promises that shape the life I already live.",
+      "status": "documented",
+      "sources": [
+        "https://www.usccb.org/sites/default/files/flipbooks/catechism/322/index.html"
+      ],
+      "researchContext": [
+        "https://www.usccb.org/sites/default/files/flipbooks/catechism/322/index.html"
+      ],
+      "note": "Catechism §1254 expressly connects the annual renewal at the Easter Vigil with the continued growth of faith after baptism. The motif is recommitment distinct from learning the festival story."
+    },
+    {
+      "id": "R:xfo0057:christmas-and-easter-observance#CWFDD2",
+      "topicId": "xfo0057",
+      "blockKey": "christmas-and-easter-observance",
+      "text": "I look forward to Pascha because even a year when I did not keep the fast can end with a welcome to join the feast.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.oca.org/fs/sermons/the-paschal-sermon"
+      ],
+      "note": "The Orthodox Church in America publishes the Paschal Sermon and identifies it as read at Paschal Matins. Its express invitation includes those who did and did not fast. The attendee preference is inferred."
+    },
+    {
+      "id": "R:xfo0057:christmas-and-easter-observance#CWFDD3",
+      "topicId": "xfo0057",
+      "blockKey": "christmas-and-easter-observance",
+      "text": "Keeping Christmas with a Longest Night service gives me a place to grieve alongside other people when seasonal celebration is hard for me.",
+      "status": "documented",
+      "sources": [
+        "https://www.methodist.org.uk/for-churches/resources/articles/blue-christmas/"
+      ],
+      "researchContext": [
+        "https://www.methodist.org.uk/for-churches/resources/articles/blue-christmas/"
+      ],
+      "note": "The Methodist Church explicitly describes the Blue Christmas service as an opportunity to acknowledge difficulties alongside the holiday celebration. The candidate paraphrases its stated purpose."
+    },
+    {
+      "id": "R:xfo0057:christmas-and-easter-observance#CWFDD4",
+      "topicId": "xfo0057",
+      "blockKey": "christmas-and-easter-observance",
+      "text": "I value celebrating Easter at the same time as Christians in other traditions because a shared date lets us mark what we have in common together.",
+      "status": "documented",
+      "sources": [
+        "https://www.oikoumene.org/resources/documents/easter-2025-celebrating-together-to-strengthen-unity"
+      ],
+      "researchContext": [
+        "https://www.oikoumene.org/resources/documents/easter-2025-celebrating-together-to-strengthen-unity"
+      ],
+      "note": "The World Council of Churches identifies common celebration as a means to strengthen unity across traditions. This is a coordination motive distinct from witness to people outside the churches."
+    },
+    {
+      "id": "R:xfo0057:christmas-and-easter-observance#CWFDD5",
+      "topicId": "xfo0057",
+      "blockKey": "christmas-and-easter-observance",
+      "text": "I use Christmas to change how I give. A celebration built around time together and serving people helps me avoid letting the gift budget decide what matters.",
+      "status": "documented",
+      "sources": [
+        "https://adventconspiracy.org/"
+      ],
+      "researchContext": [
+        "https://adventconspiracy.org/"
+      ],
+      "note": "Advent Conspiracy advocates less spending, more relational giving and service as part of celebrating Jesus’ birth. The candidate paraphrases the movement’s stated rationale."
+    },
+    {
+      "id": "R:xfo0058:prescribed-communal-fasts#CWFDD6",
+      "topicId": "xfo0058",
+      "blockKey": "prescribed-communal-fasts",
+      "text": "I can commit to Ramadan knowing that if travel or illness interrupts my fast, the practice has a way to make up days without dropping the shared obligation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://legacy.quran.com/002/77-185"
+      ],
+      "note": "Al-Baqarah 2:184–185 details make-up days in these circumstances. The candidate concerns rescheduling, a separate reason from feeding others through fidya."
+    },
+    {
+      "id": "R:xfo0058:prescribed-seasons-voluntary-extras#CWFDD7",
+      "topicId": "xfo0058",
+      "blockKey": "prescribed-seasons-voluntary-extras",
+      "text": "I value a fast with a clear shared observance and the option to continue toward the Easter Vigil. The extra time helps me carry the memory of Christ’s suffering into the celebration.",
+      "status": "documented",
+      "sources": [
+        "https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/lent/catholic-information-on-lenten-fast-and-abstinence"
+      ],
+      "researchContext": [
+        "https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/lent/catholic-information-on-lenten-fast-and-abstinence"
+      ],
+      "note": "The USCCB distinguishes the obligatory Good Friday fast for those covered by the Latin Church norms from a continuation if possible. It explicitly gives preparation for celebrating the Resurrection as the reason."
+    },
+    {
+      "id": "R:xfo0058:prescribed-seasons-voluntary-extras#CWFDD8",
+      "topicId": "xfo0058",
+      "blockKey": "prescribed-seasons-voluntary-extras",
+      "text": "I value knowing which fasts come first. When I have Ramadan days to make up, I can give them priority before taking on the optional days in Shawwal.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dar-alifta.org/en/fatwa/details/15022/combining-the-intention-to-fast-the-missed-fast-days-of-ramadan-with-the-six-days"
+      ],
+      "note": "Egypt’s Dar al-Ifta explicitly prefers making up missed days first when possible. The candidate concerns ordering competing practices, distinct from offering an extra devotion of variable intensity."
+    },
+    {
+      "id": "R:xfo0058:fasting-is-voluntary-and-private#CWFDD9",
+      "topicId": "xfo0058",
+      "blockKey": "fasting-is-voluntary-and-private",
+      "text": "I want discretion to give up a habit that actually occupies my life, such as shopping or screen time, instead of measuring my devotion by whether I gave up the standard food.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ctcumc.org/whatdoesthemethodistchurchsayaboutfastingatlent"
+      ],
+      "note": "United Methodist material describes personal choice and gives examples beyond food. This maps to the voluntary-discretion side of the pole without claiming Methodist teaching rejects shared seasons."
+    },
+    {
+      "id": "R:xfo0058:fasting-is-voluntary-and-private#CWFDD10",
+      "topicId": "xfo0058",
+      "blockKey": "fasting-is-voluntary-and-private",
+      "text": "I sometimes choose a fast when a particular crisis gives me something to pray for, and I want the form of that response to be a matter of conscience.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.usccb.org/resources/information-fasting"
+      ],
+      "note": "The USCCB describes a non-obligatory fast for Syria whose form may follow individual conscience. This supports the specific voluntary case and is not a claim that Catholic fasting as a whole is voluntary."
+    },
+    {
+      "id": "R:xfo0074:shabbat#CWFDD11",
+      "topicId": "xfo0074",
+      "blockKey": "shabbat",
+      "text": "I keep Shabbat partly because reading a portion of Torah with other people every week gives us a shared course of study.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.chabad.org/library/article_cdo/aid/274320/jewish/A-Short-Guide-to-Shabbat-Day.htm"
+      ],
+      "note": "Chabad describes weekly Torah reading and study among primary Shabbat observances. The rationale concerns shared learning rather than rest or keeping the calendar as a covenant sign."
+    },
+    {
+      "id": "R:xfo0074:shabbat#CWFDD12",
+      "topicId": "xfo0074",
+      "blockKey": "shabbat",
+      "text": "Shabbat gives me a recurring occasion to welcome someone who would otherwise spend the meal alone.",
+      "status": "documented",
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/78063/jewish/Impediments-to-Inviting-Guests.htm"
+      ],
+      "researchContext": [
+        "https://www.chabad.org/library/article_cdo/aid/78063/jewish/Impediments-to-Inviting-Guests.htm"
+      ],
+      "note": "Personal accounts describe Shabbat hospitality and intentionally inviting a guest who has nowhere else to go. This is outward hospitality distinct from the prior digital-free family-time reason."
+    },
+    {
+      "id": "R:xfo0074:sunday#CWFDD13",
+      "topicId": "xfo0074",
+      "blockKey": "sunday",
+      "text": "I keep Sunday because a regular day free of the usual work makes room to visit and care for people I might otherwise neglect.",
+      "status": "documented",
+      "sources": [
+        "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_3/ii_the_lords_day.index.html"
+      ],
+      "researchContext": [
+        "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_3/ii_the_lords_day.index.html"
+      ],
+      "note": "Catechism §2186 expressly directs Christians who have leisure to remember and serve vulnerable neighbors and identifies traditionally devoting Sunday to good works. The reason concerns using one’s time in service, alongside the existing reason of extending rest to others."
+    },
+    {
+      "id": "R:xfo0074:friday#CWFDD14",
+      "topicId": "xfo0074",
+      "blockKey": "friday",
+      "text": "I value a weekly worship break that interrupts the workday and then sends me back into ordinary work with God still in mind.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://legacy.quran.com/62/9-10"
+      ],
+      "note": "Verse 62:9 requires turning away from trade for prayer and 62:10 contemplates dispersing and remembering God afterward. The second verse grounds the re-entry motive, beyond the existing command to leave trade."
+    },
+    {
+      "id": "R:xfo0074:friday#CWFDD15",
+      "topicId": "xfo0074",
+      "blockKey": "friday",
+      "text": "Friday prayer gives me a dependable chance to hear a sermon I can understand with my own community, even where Arabic is not the language most people speak.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://dar-alifta.org/en/fatwa/details/21833/offering-friday-prayer-with-a-single-sermon-in-foreign-language-in-a-non-arabic-s"
+      ],
+      "note": "This particular Dar al-Ifta ruling recognizes a non-Arabic sermon in a non-Arabic-speaking setting and notes scholarly disagreement. The candidate concerns access to weekly teaching, not the size or public visibility of the gathering."
+    },
+    {
+      "id": "R:xfo0090:mandatory-once-in-a-lifetime-pilgrimage#CWFDD16",
+      "topicId": "xfo0090",
+      "blockKey": "mandatory-once-in-a-lifetime-pilgrimage",
+      "text": "I take Hajj as a duty when I can afford it without leaving the people who depend on me short of what they need.",
+      "status": "documented",
+      "sources": [
+        "https://dar-alifta.org/en/fatwa/details/6379/the-conditions-for-the-obligatoriness-of-hajj"
+      ],
+      "researchContext": [
+        "https://dar-alifta.org/en/fatwa/details/6379/the-conditions-for-the-obligatoriness-of-hajj"
+      ],
+      "note": "Egypt’s Dar al-Ifta specifies dependents’ needs in assessing capability. This supplies a distinct protective reason for how the duty is bounded rather than merely restating that it applies to the able."
+    },
+    {
+      "id": "R:xfo0090:mandatory-once-in-a-lifetime-pilgrimage#CWFDD17",
+      "topicId": "xfo0090",
+      "blockKey": "mandatory-once-in-a-lifetime-pilgrimage",
+      "text": "I value that in my tradition there can be a way to fulfill the Hajj duty by proxy when a permanent physical limitation prevents traveling.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.dar-alifta.org/en/fatwa/details/6282/commissioning-another-to-perform-ones-obligatory-hajj"
+      ],
+      "note": "Dar al-Ifta permits the specified proxy arrangement for permanent incapacity. The candidate accepts the duty while identifying a distinct route to fulfilment. It should not be generalized to every legal tradition or case."
+    },
+    {
+      "id": "R:xfo0090:strongly-commended#CWFDD18",
+      "topicId": "xfo0090",
+      "blockKey": "strongly-commended",
+      "text": "I would recommend a pilgrimage where the journey gives me a concrete way to serve sick or disabled travelers alongside other volunteers.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.lourdes-france.org/en/lourdes-pilgrimage/presence-sick-people-lourdes/"
+      ],
+      "note": "The Sanctuary describes volunteers and hospitality groups serving sick pilgrims. The inferred recommendation is based on service rather than personal transformation or hardship."
+    },
+    {
+      "id": "R:xfo0090:commendable-spiritual-devotion#CWFDD19",
+      "topicId": "xfo0090",
+      "blockKey": "commendable-spiritual-devotion",
+      "text": "I value a pilgrimage I can choose as a public act of faith on a concern we share. Walking together can make that concern visible beyond our own congregation.",
+      "status": "documented",
+      "sources": [
+        "https://www.churchofengland.org/stories-and-features/young-christians-march-cornwall-glasgow-campaign-climate-justice"
+      ],
+      "researchContext": [
+        "https://www.churchofengland.org/stories-and-features/young-christians-march-cornwall-glasgow-campaign-climate-justice"
+      ],
+      "note": "The Church of England reports an explicitly faith-based pilgrimage intended to urge climate action. It documents one campaign’s motive, distinct from free rather than compulsory departure alone."
+    },
+    {
+      "id": "R:xfo0090:commendable-spiritual-devotion#CWFDD20",
+      "topicId": "xfo0090",
+      "blockKey": "commendable-spiritual-devotion",
+      "text": "I am drawn to pilgrimage when people with different beliefs can walk together and decide for themselves how to respond to a sacred place.",
+      "status": "documented",
+      "sources": [
+        "https://www.britishpilgrimage.org/resources/bring-your-own-beliefs"
+      ],
+      "researchContext": [
+        "https://www.britishpilgrimage.org/resources/bring-your-own-beliefs"
+      ],
+      "note": "The British Pilgrimage Trust explicitly advocates shared access and individual responses to sacred sites across beliefs. The candidate concerns plural participation rather than absence of a binding obligation."
+    },
+    {
+      "id": "R:xfo0007:one-god-indivisible#CWDEEP1",
+      "topicId": "xfo0007",
+      "blockKey": "one-god-indivisible",
+      "text": "I want prayer to have one undivided addressee.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0007:modalism#CWDEEP2",
+      "topicId": "xfo0007",
+      "blockKey": "modalism",
+      "text": "I recognize the same divine actor across very different experiences of God.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/trinity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Trinity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0007:one-god-in-three-persons#CWDEEP3",
+      "topicId": "xfo0007",
+      "blockKey": "one-god-in-three-persons",
+      "text": "I want love between Father and Son to be real before creation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/trinity/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Trinity. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0007:three-separate-embodied-beings#CWDEEP4",
+      "topicId": "xfo0007",
+      "blockKey": "three-separate-embodied-beings",
+      "text": "I understand a family relationship more readily between distinct embodied persons.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.churchofjesuschrist.org/study/youth/learn/guidebook/doctrinal?lang=eng"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Basic Doctrinal Principles. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0008:filioque-father-and-son#CWDEEP1",
+      "topicId": "xfo0008",
+      "blockKey": "filioque-father-and-son",
+      "text": "I want the Spirit's eternal identity to reflect the intimacy of Father and Son.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/2077-1444/17/8/951"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Filioque as an Over-Thousand-Year-Old Aporia in Orthodox–Catholic Relations: The Vatican’s 1995 Clarification on the Proc. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0008:through-the-son#CWDEEP2",
+      "topicId": "xfo0008",
+      "blockKey": "through-the-son",
+      "text": "I value a formula Christians with different creedal histories can say together.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/2077-1444/17/8/951"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Filioque as an Over-Thousand-Year-Old Aporia in Orthodox–Catholic Relations: The Vatican’s 1995 Clarification on the Proc. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0008:father-alone#CWDEEP3",
+      "topicId": "xfo0008",
+      "blockKey": "father-alone",
+      "text": "I hesitate to change the words received from an ecumenical council.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.mdpi.com/2077-1444/17/8/951"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Filioque as an Over-Thousand-Year-Old Aporia in Orthodox–Catholic Relations: The Vatican’s 1995 Clarification on the Proc. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0064:knowledge-of-god-and-revelation#CWDEEP1",
+      "topicId": "xfo0064",
+      "blockKey": "knowledge-of-god-and-revelation",
+      "text": "I trust a revelation more when people outside my community can recognize something of its meaning.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0064:knowledge-of-god-and-revelation#CWDEEP2",
+      "topicId": "xfo0064",
+      "blockKey": "knowledge-of-god-and-revelation",
+      "text": "I need room for knowledge of God that comes through silence after words fail.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0083:purely-allegorical#CWDEEP1",
+      "topicId": "xfo0083",
+      "blockKey": "purely-allegorical",
+      "text": "I worry bodily images make my own limitations look divine.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0083:real-attributes-meaning-deferred#CWDEEP2",
+      "topicId": "xfo0083",
+      "blockKey": "real-attributes-meaning-deferred",
+      "text": "I want to affirm that the words refer to something real while admitting my limits.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0083:affirmed-literally-bila-kayfa#CWDEEP3",
+      "topicId": "xfo0083",
+      "blockKey": "affirmed-literally-bila-kayfa",
+      "text": "I hesitate to replace received words with a philosopher's preferred paraphrase.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0094:utterly-wholly-other#CWDEEP1",
+      "topicId": "xfo0094",
+      "blockKey": "utterly-wholly-other",
+      "text": "I need a God beyond the interests of any nation or church.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0094:indwelling-presence#CWDEEP2",
+      "topicId": "xfo0094",
+      "blockKey": "indwelling-presence",
+      "text": "I recognize the sacred most readily in the ordinary work of caring for someone.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0100:apophatic-ecstatic-mysticism#CWDEEP1",
+      "topicId": "xfo0100",
+      "blockKey": "apophatic-ecstatic-mysticism",
+      "text": "I find surrendering the need to describe God itself a form of worship.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0100:philosophical-theology#CWDEEP2",
+      "topicId": "xfo0100",
+      "blockKey": "philosophical-theology",
+      "text": "I want reasons I can discuss with someone who has never shared my experiences.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0108:one-god#CWDEEP1",
+      "topicId": "xfo0108",
+      "blockKey": "one-god",
+      "text": "I want the demands of justice and mercy to have one ultimate source.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0108:many-gods#CWDEEP2",
+      "topicId": "xfo0108",
+      "blockKey": "many-gods",
+      "text": "I find distinct divine personalities a meaningful way to encounter conflicting obligations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/hume-religion/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Hume on Religion. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0009:true-god-and-true-man#CWDEEP1",
+      "topicId": "xfo0009",
+      "blockKey": "true-god-and-true-man",
+      "text": "I want to be able to address Jesus in prayer and still worship one God.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0009:prophet-and-messiah-not-divine#CWDEEP2",
+      "topicId": "xfo0009",
+      "blockKey": "prophet-and-messiah-not-divine",
+      "text": "I see honoring Jesus as part of a wider loyalty to God's messengers.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://legacy-api.yaqeeninstitute.org/read/paper/finding-and-following-jesus-the-muslim-claim-to-the-messiah"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Finding and Following Jesus: The Muslim Claim to the Messiah. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0009:jewish-teacher-not-messiah#CWDEEP3",
+      "topicId": "xfo0009",
+      "blockKey": "jewish-teacher-not-messiah",
+      "text": "I can learn from Jesus while still waiting for the world his followers hoped for.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/jewish-messianism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Jewish Messianism | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0009:archangel-michael-first-created#CWDEEP4",
+      "topicId": "xfo0009",
+      "blockKey": "archangel-michael-first-created",
+      "text": "I find continuity in seeing the same heavenly servant before and after Jesus' earthly life.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.jw.org/en/library/magazines/g20020208/Who-Is-Michael-the-Archangel/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Who Is Michael the Archangel?. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0010:conceived-by-the-holy-spirit#CWDEEP1",
+      "topicId": "xfo0010",
+      "blockKey": "conceived-by-the-holy-spirit",
+      "text": "I see the beginning of Jesus' life as a sign of divine initiative.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0010:affirmed-not-essential#CWDEEP2",
+      "topicId": "xfo0010",
+      "blockKey": "affirmed-not-essential",
+      "text": "I would still recognize a disciple who struggles with the birth narratives.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0010:not-born-of-a-virgin#CWDEEP3",
+      "topicId": "xfo0010",
+      "blockKey": "not-born-of-a-virgin",
+      "text": "I read the account as a statement about vocation expressed through a remarkable origin story.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0011:christ-truly-rose-bodily#CWDEEP1",
+      "topicId": "xfo0011",
+      "blockKey": "christ-truly-rose-bodily",
+      "text": "I want hope to extend to the body that suffered.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0011:spiritual-resurrection#CWDEEP2",
+      "topicId": "xfo0011",
+      "blockKey": "spiritual-resurrection",
+      "text": "I recognize resurrection in a frightened community finding courage again.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0011:jesus-did-not-rise#CWDEEP3",
+      "topicId": "xfo0011",
+      "blockKey": "jesus-did-not-rise",
+      "text": "I can account for the endurance of a teacher's influence without accepting a miracle.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0012:created-in-six-days#CWDEEP1",
+      "topicId": "xfo0012",
+      "blockKey": "created-in-six-days",
+      "text": "I value the connection between the creation week and the rhythm of Sabbath.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://biologos.org/common-questions/how-was-the-genesis-account-of-creation-interpreted-before-darwin"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How was the Genesis Account of Creation Interpreted Before Darwin? - Common Question - BioLogos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0012:day-age#CWDEEP2",
+      "topicId": "xfo0012",
+      "blockKey": "day-age",
+      "text": "I want the sequence of the days to retain meaning across a long natural history.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://biologos.org/common-questions/how-was-the-genesis-account-of-creation-interpreted-before-darwin"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How was the Genesis Account of Creation Interpreted Before Darwin? - Common Question - BioLogos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0012:god-creates-manner-not-defined#CWDEEP3",
+      "topicId": "xfo0012",
+      "blockKey": "god-creates-manner-not-defined",
+      "text": "I think the passage can identify the giver of creation without settling its timetable.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://biologos.org/common-questions/how-was-the-genesis-account-of-creation-interpreted-before-darwin"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How was the Genesis Account of Creation Interpreted Before Darwin? - Common Question - BioLogos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0013:providence-and-evil#CWDEEP1",
+      "topicId": "xfo0013",
+      "blockKey": "providence-and-evil",
+      "text": "I need room to mourn without treating every loss as a message intended for me.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/providence-divine/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Divine Providence. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0013:providence-and-evil#CWDEEP2",
+      "topicId": "xfo0013",
+      "blockKey": "providence-and-evil",
+      "text": "I find comfort in believing that goodness can still come from a choice God opposed.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/providence-divine/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Divine Providence. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0014:original-sin-inherited#CWDEEP1",
+      "topicId": "xfo0014",
+      "blockKey": "original-sin-inherited",
+      "text": "I see my own need for grace before I can name a particular wrongdoing.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.saet.ac.uk/Christianity/Sin"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Sin. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0014:ancestral-sin-inherited#CWDEEP2",
+      "topicId": "xfo0014",
+      "blockKey": "ancestral-sin-inherited",
+      "text": "I recognize a shared inheritance of mortality without taking responsibility for an ancestor's choice.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.saet.ac.uk/Christianity/Sin"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Sin. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0014:no-inherited-sin#CWDEEP3",
+      "topicId": "xfo0014",
+      "blockKey": "no-inherited-sin",
+      "text": "I cannot reconcile inherited guilt with the innocence I see in a newborn.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.saet.ac.uk/Christianity/Sin"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Sin. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0097:protest-wrestling#CWFG1",
+      "topicId": "xfo0097",
+      "blockKey": "protest-wrestling",
+      "text": "When our community is hurt, I want us to be able to name what happened together in worship without having to offer an explanation for why God let it happen.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.churchofengland.org/liturgy/common-worship/book/new-patterns-worship/18-facing-pain-service-lament"
+      ],
+      "note": "The Church of England publishes a service for responding to a particular shared loss or injury. A participant’s motive for preferring this approach to theodicy is inferred."
+    },
+    {
+      "id": "R:xfo0097:free-will-soul-making#CWDEEP1",
+      "topicId": "xfo0097",
+      "blockKey": "free-will-soul-making",
+      "text": "I think trust has a different value when refusal is possible.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/providence-divine/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Divine Providence. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0097:inscrutable-divine-wisdom#CWDEEP2",
+      "topicId": "xfo0097",
+      "blockKey": "inscrutable-divine-wisdom",
+      "text": "I hesitate to infer the purpose of a lifetime from the part I witness.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/providence-divine/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Divine Providence. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0097:protest-wrestling#CWDEEP3",
+      "topicId": "xfo0097",
+      "blockKey": "protest-wrestling",
+      "text": "I need a faith in which anger at injustice can itself become prayer.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/providence-divine/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Divine Providence. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0112:pre-exist#CWDEEP1",
+      "topicId": "xfo0112",
+      "blockKey": "pre-exist",
+      "text": "I find the idea of returning home meaningful when I think about death.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.churchofjesuschrist.org/study/youth/learn/guidebook/doctrinal?lang=eng"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Basic Doctrinal Principles. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0112:created#CWDEEP2",
+      "topicId": "xfo0112",
+      "blockKey": "created",
+      "text": "I like the idea that each life begins with a distinct creative act.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/sum2021/entries/concepts-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Concepts of God. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0112:eternal-uncreated#CWDEEP3",
+      "topicId": "xfo0112",
+      "blockKey": "eternal-uncreated",
+      "text": "I struggle to imagine an absolute beginning to the self that chooses.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.churchofjesuschrist.org/study/youth/learn/guidebook/doctrinal?lang=eng"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Basic Doctrinal Principles. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0116:accept#CWDEEP1",
+      "topicId": "xfo0116",
+      "blockKey": "accept",
+      "text": "I see kinship with other creatures as a reason to care for them.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://biologos.org/common-questions/how-was-the-genesis-account-of-creation-interpreted-before-darwin"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How was the Genesis Account of Creation Interpreted Before Darwin? - Common Question - BioLogos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0116:soul-added#CWDEEP2",
+      "topicId": "xfo0116",
+      "blockKey": "soul-added",
+      "text": "I want common biological descent compatible with a distinct spiritual calling.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://biologos.org/common-questions/how-was-the-genesis-account-of-creation-interpreted-before-darwin"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How was the Genesis Account of Creation Interpreted Before Darwin? - Common Question - BioLogos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0116:specially-created#CWDEEP3",
+      "topicId": "xfo0116",
+      "blockKey": "specially-created",
+      "text": "I read the personal address to the first humans as central to who we are.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://biologos.org/common-questions/how-was-the-genesis-account-of-creation-interpreted-before-darwin"
+      ],
+      "sources": [],
+      "note": "Editorial inference from How was the Genesis Account of Creation Interpreted Before Darwin? - Common Question - BioLogos. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0066:messiah-not-yet-come#CWDEEP1",
+      "topicId": "xfo0066",
+      "blockKey": "messiah-not-yet-come",
+      "text": "I expect the arrival of peace to be recognizable beyond a single believing community.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/jewish-messianism/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Jewish Messianism | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0066:jesus-the-messiah-prophet#CWDEEP2",
+      "topicId": "xfo0066",
+      "blockKey": "jesus-the-messiah-prophet",
+      "text": "I want to honor the title given to Jesus without changing whom I worship.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://legacy-api.yaqeeninstitute.org/read/paper/finding-and-following-jesus-the-muslim-claim-to-the-messiah"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Finding and Following Jesus: The Muslim Claim to the Messiah. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0066:jesus-the-messiah-god-incarnate#CWDEEP3",
+      "topicId": "xfo0066",
+      "blockKey": "jesus-the-messiah-god-incarnate",
+      "text": "I see reconciliation as God personally entering the distance between us.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0067:covenant-with-israel-eternal#CWDEEP1",
+      "topicId": "xfo0067",
+      "blockKey": "covenant-with-israel-eternal",
+      "text": "I trust a promise to later generations only if it survives their failures.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/covenant-and-chosenness/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Covenant and Chosenness | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0067:fulfilled-in-the-new-covenant#CWDEEP2",
+      "topicId": "xfo0067",
+      "blockKey": "fulfilled-in-the-new-covenant",
+      "text": "I see continuity in the language of covenant at the shared table.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0067:covenant-renewed-in-islam#CWDEEP3",
+      "topicId": "xfo0067",
+      "blockKey": "covenant-renewed-in-islam",
+      "text": "I hear a renewed invitation to the submission associated with Abraham.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://legacy-api.yaqeeninstitute.org/read/paper/finding-and-following-jesus-the-muslim-claim-to-the-messiah"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Finding and Following Jesus: The Muslim Claim to the Messiah. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0078:required-covenant-sign#CWDEEP1",
+      "topicId": "xfo0078",
+      "blockKey": "required-covenant-sign",
+      "text": "I see covenant membership taking bodily form before a child can speak.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/brit-milah-rabbinic-interpretations/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Brit Milah: Rabbinic Interpretations | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0078:required-or-recommended-practice#CWDEEP2",
+      "topicId": "xfo0078",
+      "blockKey": "required-or-recommended-practice",
+      "text": "I value continuity with Abraham even where communities differ about obligation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/brit-milah-rabbinic-interpretations/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Brit Milah: Rabbinic Interpretations | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0078:not-required#CWDEEP3",
+      "topicId": "xfo0078",
+      "blockKey": "not-required",
+      "text": "I want a convert's commitment recognized without requiring a bodily mark.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/covenant-and-chosenness/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Covenant and Chosenness | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0087:particular-hereditary-covenant#CWDEEP1",
+      "topicId": "xfo0087",
+      "blockKey": "particular-hereditary-covenant",
+      "text": "I experience inherited obligation as a debt to ancestors and descendants.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/covenant-and-chosenness/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Covenant and Chosenness | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0087:chosen-to-bless-all-nations#CWDEEP2",
+      "topicId": "xfo0087",
+      "blockKey": "chosen-to-bless-all-nations",
+      "text": "I judge chosenness by the good it brings to neighbors.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/covenant-and-chosenness/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Covenant and Chosenness | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0087:universal-covenant-accessible-to-all#CWDEEP3",
+      "topicId": "xfo0087",
+      "blockKey": "universal-covenant-accessible-to-all",
+      "text": "I want someone without my ancestry to have the same access to divine intimacy.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/covenant-and-chosenness/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Covenant and Chosenness | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0088:prior-covenants-remain-perpetually-valid#CWDEEP1",
+      "topicId": "xfo0088",
+      "blockKey": "prior-covenants-remain-perpetually-valid",
+      "text": "I worry that revoking an earlier promise would undermine confidence in later ones.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/covenant-and-chosenness/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Covenant and Chosenness | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0088:fulfilled-not-abrogated#CWDEEP2",
+      "topicId": "xfo0088",
+      "blockKey": "fulfilled-not-abrogated",
+      "text": "I want earlier scripture to retain a living role in worship.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20260128-udienza-generale.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from General Audience of 28 January 2026 - Catechesis. The Documents of Vatican Council II. I. Dogmatic Constitution Dei Verbum. 3. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0088:new-revelation-completely-supersedes#CWDEEP3",
+      "topicId": "xfo0088",
+      "blockKey": "new-revelation-completely-supersedes",
+      "text": "I look to a final revelation for a way through incompatible inherited claims.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://yaqeeninstitute.org/read/paper/an-introduction-to-ulum-al-quran-the-field-of-quranic-studies"
+      ],
+      "sources": [],
+      "note": "Editorial inference from An Introduction to 'Ulum-al-Qur'an: The Field of Qur'anic Studies. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0091:eternal-theological-sanctity#CWDEEP1",
+      "topicId": "xfo0091",
+      "blockKey": "eternal-theological-sanctity",
+      "text": "I experience geography as part of the memory handed down in prayer.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/the-promise-of-the-promised-land/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Promise of the Promised Land | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0091:holy-but-no-entitlement#CWDEEP2",
+      "topicId": "xfo0091",
+      "blockKey": "holy-but-no-entitlement",
+      "text": "I can revere a place while recognizing another family's deep attachment to it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/the-promise-of-the-promised-land/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Promise of the Promised Land | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0091:universal-spiritualization#CWDEEP3",
+      "topicId": "xfo0091",
+      "blockKey": "universal-spiritualization",
+      "text": "I want exile to leave a community's access to holiness intact.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/the-promise-of-the-promised-land/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Promise of the Promised Land | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0001:judaism-yahwism-covenant-of-the-torah#CWDEEP1",
+      "topicId": "xfo0001",
+      "blockKey": "judaism-yahwism-covenant-of-the-torah",
+      "text": "I value the way shared obligations invite argument across generations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/halakhah-sources-and-development/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Halakhah: Sources and Development | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0001:christianity-christology-incarnate-logos#CWDEEP2",
+      "topicId": "xfo0001",
+      "blockKey": "christianity-christology-incarnate-logos",
+      "text": "I find the idea that God shared human vulnerability especially compelling.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0001:islam-tawhid-final-prophethood#CWDEEP3",
+      "topicId": "xfo0001",
+      "blockKey": "islam-tawhid-final-prophethood",
+      "text": "I value a direct address to God shared across languages and nations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://legacy-api.yaqeeninstitute.org/read/paper/finding-and-following-jesus-the-muslim-claim-to-the-messiah"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Finding and Following Jesus: The Muslim Claim to the Messiah. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0004:belief-in-allah-tawhid#CWDEEP1",
+      "topicId": "xfo0004",
+      "blockKey": "belief-in-allah-tawhid",
+      "text": "I want no earthly authority to receive my ultimate allegiance.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://darsgahonline.com/wp-content/uploads/2026/11/Darsgah_Islamiyat_2058_Paper_2_Notes-3.pdf#page=116"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Darsgah Islamiyat 2058 Paper 2 Notes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0004:belief-in-the-angels-malaikah#CWDEEP2",
+      "topicId": "xfo0004",
+      "blockKey": "belief-in-the-angels-malaikah",
+      "text": "I find it meaningful that acts of care may have witnesses beyond human sight.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://darsgahonline.com/wp-content/uploads/2026/11/Darsgah_Islamiyat_2058_Paper_2_Notes-3.pdf#page=116"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Darsgah Islamiyat 2058 Paper 2 Notes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0004:belief-in-the-holy-books-kutub#CWDEEP3",
+      "topicId": "xfo0004",
+      "blockKey": "belief-in-the-holy-books-kutub",
+      "text": "I like recognizing guidance given to communities before mine.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://darsgahonline.com/wp-content/uploads/2026/11/Darsgah_Islamiyat_2058_Paper_2_Notes-3.pdf#page=116"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Darsgah Islamiyat 2058 Paper 2 Notes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0004:belief-in-the-prophets-anbiya#CWDEEP4",
+      "topicId": "xfo0004",
+      "blockKey": "belief-in-the-prophets-anbiya",
+      "text": "I learn from seeing messengers face recognizable human pressures.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://legacy-api.yaqeeninstitute.org/read/paper/finding-and-following-jesus-the-muslim-claim-to-the-messiah"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Finding and Following Jesus: The Muslim Claim to the Messiah. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0004:belief-in-the-last-day-qiyamah#CWDEEP5",
+      "topicId": "xfo0004",
+      "blockKey": "belief-in-the-last-day-qiyamah",
+      "text": "I want wrongs beyond the reach of human courts to matter.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://darsgahonline.com/wp-content/uploads/2026/11/Darsgah_Islamiyat_2058_Paper_2_Notes-3.pdf#page=116"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Darsgah Islamiyat 2058 Paper 2 Notes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0004:belief-in-divine-predestination-qadar#CWDEEP6",
+      "topicId": "xfo0004",
+      "blockKey": "belief-in-divine-predestination-qadar",
+      "text": "I find relief in releasing outcomes after doing what I can.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://darsgahonline.com/wp-content/uploads/2026/11/Darsgah_Islamiyat_2058_Paper_2_Notes-3.pdf#page=116"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Darsgah Islamiyat 2058 Paper 2 Notes. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0005:sun-sol#CWDEEP1",
+      "topicId": "xfo0005",
+      "blockKey": "sun-sol",
+      "text": "I use the return of sunlight as a reminder that clarity can return.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://enoch.andrewcao.org/sources/agrippa-scale-seven/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Agrippa, Three Books of Occult Philosophy, book 2, chapter 10: the Scale of the Number Seven. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0005:venus#CWDEEP2",
+      "topicId": "xfo0005",
+      "blockKey": "venus",
+      "text": "I want beauty to have a place in my practice of reconciliation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://enoch.andrewcao.org/sources/agrippa-scale-seven/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Agrippa, Three Books of Occult Philosophy, book 2, chapter 10: the Scale of the Number Seven. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0005:mars#CWDEEP3",
+      "topicId": "xfo0005",
+      "blockKey": "mars",
+      "text": "I need a symbol for courage when keeping the peace would mean staying silent.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://enoch.andrewcao.org/sources/agrippa-scale-seven/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Agrippa, Three Books of Occult Philosophy, book 2, chapter 10: the Scale of the Number Seven. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0005:jupiter#CWDEEP4",
+      "topicId": "xfo0005",
+      "blockKey": "jupiter",
+      "text": "I associate abundance with the responsibility to be generous.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://enoch.andrewcao.org/sources/agrippa-scale-seven/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Agrippa, Three Books of Occult Philosophy, book 2, chapter 10: the Scale of the Number Seven. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0005:saturn#CWDEEP5",
+      "topicId": "xfo0005",
+      "blockKey": "saturn",
+      "text": "I find comfort in a symbol that gives limits and aging dignity.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://enoch.andrewcao.org/sources/agrippa-scale-seven/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Agrippa, Three Books of Occult Philosophy, book 2, chapter 10: the Scale of the Number Seven. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0005:moon-luna#CWDEEP6",
+      "topicId": "xfo0005",
+      "blockKey": "moon-luna",
+      "text": "I like a visible cycle that makes room for withdrawal and return.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://enoch.andrewcao.org/sources/agrippa-scale-seven/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Agrippa, Three Books of Occult Philosophy, book 2, chapter 10: the Scale of the Number Seven. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0005:mercury#CWDEEP7",
+      "topicId": "xfo0005",
+      "blockKey": "mercury",
+      "text": "I value a figure for carrying meaning across the distance between people.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://enoch.andrewcao.org/sources/agrippa-scale-seven/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Agrippa, Three Books of Occult Philosophy, book 2, chapter 10: the Scale of the Number Seven. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0006:brit-milah-the-flesh-covenant-foreskin#CWDEEP1",
+      "topicId": "xfo0006",
+      "blockKey": "brit-milah-the-flesh-covenant-foreskin",
+      "text": "I want a family story that is carried in the body.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/brit-milah-rabbinic-interpretations/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Brit Milah: Rabbinic Interpretations | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0006:halakha-the-way-mitzvot#CWDEEP2",
+      "topicId": "xfo0006",
+      "blockKey": "halakha-the-way-mitzvot",
+      "text": "I like having ordinary decisions become occasions for faithfulness.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/halakhah-sources-and-development/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Halakhah: Sources and Development | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0006:kabbalah-the-secret-chariot-ein-sof#CWDEEP3",
+      "topicId": "xfo0006",
+      "blockKey": "kabbalah-the-secret-chariot-ein-sof",
+      "text": "I am drawn to a tradition that can speak about what exceeds any name.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/the-kabbalistic-conception-of-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Kabbalistic Conception of God | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0006:gospel-of-grace-pauline-faith#CWDEEP4",
+      "topicId": "xfo0006",
+      "blockKey": "gospel-of-grace-pauline-faith",
+      "text": "I need belonging to begin before I can prove myself worthy.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/entries/atonement/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Atonement. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0006:eucharistic-mystery-sacramental-real-presence#CWDEEP5",
+      "topicId": "xfo0006",
+      "blockKey": "eucharistic-mystery-sacramental-real-presence",
+      "text": "I want reconciliation to be something a congregation can receive together.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Lumen gentium. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0006:orthodox-christology-the-incarnate-word#CWDEEP6",
+      "topicId": "xfo0006",
+      "blockKey": "orthodox-christology-the-incarnate-word",
+      "text": "I want the full texture of human life included in what God took on.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.oikoumene.org/sites/default/files/2024-12/WPCU-2025-PRAYING-TOGETHER.pdf#page=2"
+      ],
+      "sources": [],
+      "note": "Editorial inference from # The Nicene Creed. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0006:tawhid-absolute-uncompromising-monotheism#CWDEEP7",
+      "topicId": "xfo0006",
+      "blockKey": "tawhid-absolute-uncompromising-monotheism",
+      "text": "I find freedom in refusing every lesser claim to absolute authority.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://legacy-api.yaqeeninstitute.org/read/paper/finding-and-following-jesus-the-muslim-claim-to-the-messiah"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Finding and Following Jesus: The Muslim Claim to the Messiah. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0006:tasawwuf-sufi-mystic-fana#CWDEEP8",
+      "topicId": "xfo0006",
+      "blockKey": "tasawwuf-sufi-mystic-fana",
+      "text": "I long for a form of devotion where my own importance recedes.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://academic.oup.com/reference/62361/reference-article-abstract/554566790"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Fana and Baqa | Oxford Bibliographies in Islamic Studies | Oxford Academic. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0015:text-with-authoritative-tradition#CWDEEP1",
+      "topicId": "xfo0015",
+      "blockKey": "text-with-authoritative-tradition",
+      "text": "I want to inherit the practices that taught the community how to read its text.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20260128-udienza-generale.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from General Audience of 28 January 2026 - Catechesis. The Documents of Vatican Council II. I. Dogmatic Constitution Dei Verbum. 3. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0015:prima-scriptura#CWDEEP2",
+      "topicId": "xfo0015",
+      "blockKey": "prima-scriptura",
+      "text": "I want a first reference point while taking historical learning seriously.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.anglicancommunion.org/the-role-of-scripture-tradition-reason/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Scripture, Tradition & Reason - The Anglican Communion Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0015:written-text-alone#CWDEEP3",
+      "topicId": "xfo0015",
+      "blockKey": "written-text-alone",
+      "text": "I want ordinary readers able to challenge their teachers from a public text.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://opc.org/confessions.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Confession and Catechisms: The Orthodox Presbyterian Church. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0016:the-canon-is-the-tanakh#CWDEEP1",
+      "topicId": "xfo0016",
+      "blockKey": "the-canon-is-the-tanakh",
+      "text": "I want the prophets read within the continuing life of Israel.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/jewish-bible-commentary/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Approaches to Bible Commentary | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0016:the-canon-is-the-christian-bible#CWDEEP2",
+      "topicId": "xfo0016",
+      "blockKey": "the-canon-is-the-christian-bible",
+      "text": "I understand the two testaments through their echoes in one another.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20260128-udienza-generale.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from General Audience of 28 January 2026 - Catechesis. The Documents of Vatican Council II. I. Dogmatic Constitution Dei Verbum. 3. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0016:the-canon-is-the-quran#CWDEEP3",
+      "topicId": "xfo0016",
+      "blockKey": "the-canon-is-the-quran",
+      "text": "I value a shared recitation that connects believers with the language of revelation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://yaqeeninstitute.org/read/paper/an-introduction-to-ulum-al-quran-the-field-of-quranic-studies"
+      ],
+      "sources": [],
+      "note": "Editorial inference from An Introduction to 'Ulum-al-Qur'an: The Field of Qur'anic Studies. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0017:scripture-is-without-error#CWDEEP1",
+      "topicId": "xfo0017",
+      "blockKey": "scripture-is-without-error",
+      "text": "I fear making my current preferences the final arbiter of difficult passages.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://opc.org/confessions.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Confession and Catechisms: The Orthodox Presbyterian Church. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0017:without-error-in-what-it-teaches#CWDEEP2",
+      "topicId": "xfo0017",
+      "blockKey": "without-error-in-what-it-teaches",
+      "text": "I want a poem judged by what it means to teach.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20260128-udienza-generale.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from General Audience of 28 January 2026 - Catechesis. The Documents of Vatican Council II. I. Dogmatic Constitution Dei Verbum. 3. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0017:scripture-is-authoritative-for-salvation#CWDEEP3",
+      "topicId": "xfo0017",
+      "blockKey": "scripture-is-authoritative-for-salvation",
+      "text": "I look to scripture for the shape of a faithful life even when historical questions remain open.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.anglicancommunion.org/the-role-of-scripture-tradition-reason/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Scripture, Tradition & Reason - The Anglican Communion Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0018:the-authoritative-teachers-interpret#CWDEEP1",
+      "topicId": "xfo0018",
+      "blockKey": "the-authoritative-teachers-interpret",
+      "text": "I want someone accountable for settling disputes that divide a congregation.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Lumen gentium. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0018:the-whole-community-interprets#CWDEEP2",
+      "topicId": "xfo0018",
+      "blockKey": "the-whole-community-interprets",
+      "text": "I have seen a reading change when people affected by it speak up.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.anglicancommunion.org/the-role-of-scripture-tradition-reason/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Scripture, Tradition & Reason - The Anglican Communion Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0018:the-text-interprets-itself#CWDEEP3",
+      "topicId": "xfo0018",
+      "blockKey": "the-text-interprets-itself",
+      "text": "I like letting a clearer passage illuminate a difficult one.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://opc.org/confessions.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Confession and Catechisms: The Orthodox Presbyterian Church. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0019:sacred-tradition-is-equally-authoritative#CWDEEP1",
+      "topicId": "xfo0019",
+      "blockKey": "sacred-tradition-is-equally-authoritative",
+      "text": "I see the recognition of the canon itself as an act of tradition.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20260128-udienza-generale.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from General Audience of 28 January 2026 - Catechesis. The Documents of Vatican Council II. I. Dogmatic Constitution Dei Verbum. 3. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0019:a-weighty-witness#CWDEEP2",
+      "topicId": "xfo0019",
+      "blockKey": "a-weighty-witness",
+      "text": "I want to hear why a practice survived centuries before setting it aside.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.anglicancommunion.org/the-role-of-scripture-tradition-reason/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Scripture, Tradition & Reason - The Anglican Communion Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0019:tradition-is-a-subordinate-witness#CWDEEP3",
+      "topicId": "xfo0019",
+      "blockKey": "tradition-is-a-subordinate-witness",
+      "text": "I want reform possible even when a custom is older than anyone remembers.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://opc.org/confessions.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Confession and Catechisms: The Orthodox Presbyterian Church. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0003:peshat-literal#CWDEEP1",
+      "topicId": "xfo0003",
+      "blockKey": "peshat-literal",
+      "text": "I want to hear what the first audience could have understood.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/jewish-bible-commentary/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Approaches to Bible Commentary | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0003:remez-allegorical#CWDEEP2",
+      "topicId": "xfo0003",
+      "blockKey": "remez-allegorical",
+      "text": "I enjoy finding an echo between stories separated by generations.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/jewish-bible-commentary/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Approaches to Bible Commentary | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0003:derash-moral-tropological#CWDEEP3",
+      "topicId": "xfo0003",
+      "blockKey": "derash-moral-tropological",
+      "text": "I want study to change the way I treat someone tomorrow.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/jewish-bible-commentary/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Approaches to Bible Commentary | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0003:sod-anagogical-mystical#CWDEEP4",
+      "topicId": "xfo0003",
+      "blockKey": "sod-anagogical-mystical",
+      "text": "I return to familiar words because contemplation keeps opening another layer.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/the-kabbalistic-conception-of-god/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Kabbalistic Conception of God | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0093:binding-precedent#CWDEEP1",
+      "topicId": "xfo0093",
+      "blockKey": "binding-precedent",
+      "text": "I value the predictability of a ruling when families move between communities.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/halakhah-sources-and-development/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Halakhah: Sources and Development | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0093:continual-reformation#CWDEEP2",
+      "topicId": "xfo0093",
+      "blockKey": "continual-reformation",
+      "text": "I want inherited practice answerable to questions earlier readers never faced.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.anglicancommunion.org/the-role-of-scripture-tradition-reason/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Role of Scripture, Tradition & Reason - The Anglican Communion Office. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0104:canon-closed-bible-alone#CWDEEP1",
+      "topicId": "xfo0104",
+      "blockKey": "canon-closed-bible-alone",
+      "text": "I want a public boundary on what a new leader can require me to believe.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://opc.org/confessions.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Confession and Catechisms: The Orthodox Presbyterian Church. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0104:bible-sufficient-prophets-writings-carry-authority#CWDEEP2",
+      "topicId": "xfo0104",
+      "blockKey": "bible-sufficient-prophets-writings-carry-authority",
+      "text": "I find guidance for modern circumstances valuable even when scripture remains the final test.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://gc.adventist.org/beliefs/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from What do Seventh-day Adventists Believe? - General Conference of Seventh-day Adventists. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0104:bible-plus-further-scripture-book-of-mormon#CWDEEP3",
+      "topicId": "xfo0104",
+      "blockKey": "bible-plus-further-scripture-book-of-mormon",
+      "text": "I welcome another community's account of encountering Christ.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.churchofjesuschrist.org/study/manual/the-pearl-of-great-price-student-manual/the-articles-of-faith?lang=eng"
+      ],
+      "sources": [],
+      "note": "Editorial inference from The Articles of Faith. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0068:written-and-oral-torah-eternal#CWDEEP1",
+      "topicId": "xfo0068",
+      "blockKey": "written-and-oral-torah-eternal",
+      "text": "I cannot separate the written command from generations of learning how to live it.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/halakhah-sources-and-development/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Halakhah: Sources and Development | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0068:torah-fulfilled-in-christ#CWDEEP2",
+      "topicId": "xfo0068",
+      "blockKey": "torah-fulfilled-in-christ",
+      "text": "I read the law through the life of the person I follow.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.vatican.va/content/leo-xiv/en/audiences/2026/documents/20260128-udienza-generale.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from General Audience of 28 January 2026 - Catechesis. The Documents of Vatican Council II. I. Dogmatic Constitution Dei Verbum. 3. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0068:torah-altered-quran-supersedes#CWDEEP3",
+      "topicId": "xfo0068",
+      "blockKey": "torah-altered-quran-supersedes",
+      "text": "I want a later revelation to resolve conflicting accounts of earlier teaching.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://yaqeeninstitute.org/read/paper/an-introduction-to-ulum-al-quran-the-field-of-quranic-studies"
+      ],
+      "sources": [],
+      "note": "Editorial inference from An Introduction to 'Ulum-al-Qur'an: The Field of Qur'anic Studies. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0069:gods-literal-word#CWDEEP1",
+      "topicId": "xfo0069",
+      "blockKey": "gods-literal-word",
+      "text": "I experience reciting the original words as worship in itself.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://yaqeeninstitute.org/read/paper/an-introduction-to-ulum-al-quran-the-field-of-quranic-studies"
+      ],
+      "sources": [],
+      "note": "Editorial inference from An Introduction to 'Ulum-al-Qur'an: The Field of Qur'anic Studies. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0069:a-sacred-text-humanly-mediated#CWDEEP2",
+      "topicId": "xfo0069",
+      "blockKey": "a-sacred-text-humanly-mediated",
+      "text": "I think attention to the first audience helps the message travel faithfully.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://yaqeeninstitute.org/read/paper/an-introduction-to-ulum-al-quran-the-field-of-quranic-studies"
+      ],
+      "sources": [],
+      "note": "Editorial inference from An Introduction to 'Ulum-al-Qur'an: The Field of Qur'anic Studies. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0069:not-divine-revelation#CWDEEP3",
+      "topicId": "xfo0069",
+      "blockKey": "not-divine-revelation",
+      "text": "I can admire a text's spiritual influence without accepting its claim on my conscience.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://plato.stanford.edu/archives/spr2026/entries/religious-pluralism/notes.html"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Religious Diversity (Pluralism) > Notes (Stanford Encyclopedia of Philosophy/Spring 2026 Edition). Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0071:binding-law#CWFG2",
+      "topicId": "xfo0071",
+      "blockKey": "binding-law",
+      "text": "I value a binding legal process that determines a ruling through shared procedures even when someone claims a miracle has settled the question.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.sefaria.org/Bava_Metzia.59b"
+      ],
+      "note": "The Oven of Akhnai account appeals to the Torah’s decision process against a heavenly voice. The inferred motive is the protection a shared procedure gives the community against an otherwise unreviewable claim."
+    },
+    {
+      "id": "R:xfo0071:binding-law#CWDEEP1",
+      "topicId": "xfo0071",
+      "blockKey": "binding-law",
+      "text": "I want an obligation that holds even when observance is inconvenient.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/halakhah-sources-and-development/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Halakhah: Sources and Development | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0071:binding-but-evolves#CWDEEP2",
+      "topicId": "xfo0071",
+      "blockKey": "binding-but-evolves",
+      "text": "I value the continuity of a legal conversation that can address new circumstances.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/halakhah-sources-and-development/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Halakhah: Sources and Development | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0071:guide-interpreted-by-conscience#CWDEEP3",
+      "topicId": "xfo0071",
+      "blockKey": "guide-interpreted-by-conscience",
+      "text": "I need to take personal responsibility for what following a ruling would do to another person.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.myjewishlearning.com/article/halakhah-sources-and-development/"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Halakhah: Sources and Development | My Jewish Learning. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0072:sharia-islamic-law#CWDEEP1",
+      "topicId": "xfo0072",
+      "blockKey": "sharia-islamic-law",
+      "text": "I want to distinguish devotion to divine guidance from loyalty to any particular jurist.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cambridge.org/core/journals/journal-of-law-and-religion/article/islamic-normative-legal-theory-framework-and-applications/2FD4C0E512D8AABA4FD73EB15B8B4192"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Islamic Normative Legal Theory: Framework and Applications | Journal of Law and Religion | Cambridge Core. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0072:sharia-islamic-law#CWDEEP2",
+      "topicId": "xfo0072",
+      "blockKey": "sharia-islamic-law",
+      "text": "I value a framework that treats the fairness of business dealings as a religious concern.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.cambridge.org/core/journals/journal-of-law-and-religion/article/islamic-normative-legal-theory-framework-and-applications/2FD4C0E512D8AABA4FD73EB15B8B4192"
+      ],
+      "sources": [],
+      "note": "Editorial inference from Islamic Normative Legal Theory: Framework and Applications | Journal of Law and Religion | Cambridge Core. Context only. No claim of prevalence or direct testimony."
+    }
+  ],
+  "reviewedTopicCount": 54,
+  "remainingTopicIds": [
+    "xfo0020",
+    "xfo0021",
+    "xfo0022",
+    "xfo0023",
+    "xfo0080",
+    "xfo0101",
+    "xfo0107",
+    "xfo0114",
+    "xfo0118",
+    "xfo0070",
+    "xfo0084",
+    "xfo0102",
+    "xfo0031",
+    "xfo0032",
+    "xfo0033",
+    "xfo0085",
+    "xfo0034",
+    "xfo0081",
+    "xfo0079",
+    "xfo0098",
+    "xfo0082",
+    "xfo0092",
+    "xfo0096",
+    "xfo0024",
+    "xfo0025",
+    "xfo0027",
+    "xfo0002",
+    "xfo0103",
+    "xfo0117",
+    "xfo0026",
+    "xfo0028",
+    "xfo0095",
+    "xfo0075",
+    "xfo0029",
+    "xfo0030",
+    "xfo0113",
+    "xfo0039",
+    "xfo0040",
+    "xfo0041",
+    "xfo0073",
+    "xfo0043",
+    "xfo0111",
+    "xfo0042",
+    "xfo0044",
+    "xfo0045",
+    "xfo0046",
+    "xfo0109",
+    "xfo0049",
+    "xfo0050",
+    "xfo0089",
+    "xfo0047",
+    "xfo0048",
+    "xfo0051",
+    "xfo0076",
+    "xfo0077",
+    "xfo0099",
+    "xfo0059",
+    "xfo0060",
+    "xfo0086",
+    "xfo0061",
+    "xfo0062",
+    "xfo0063",
+    "xfo0110",
+    "xfo0115"
+  ]
+}
