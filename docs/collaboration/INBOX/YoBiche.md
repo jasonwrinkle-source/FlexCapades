@@ -1254,3 +1254,16 @@ Jason ordered the reconciliation written. Full document: `docs/collaboration/RES
 The two records reconcile as two different records: per-person conversation history (topic + pole + reasons discussed, belongs to that person's map, each map starts clean, no weeds leakage) and own cross-conversation fatigue (soft only, pace never suppression of a new person's skeleton). Hard demotion stands for repeats with the same person/audience; soft only across new people; ~six-month fade is decay of demotion weight, not deletion of the entry; record rich, fatigue signal topic-level; capped encounter list is the per-person history with richer fields; partner keying is local only, never named in anything shared. One derived narrowing, flagged for Jason: per-person history must not travel in shared profiles even under opt-in (own fatigue summary still may), or the no-leakage rule is unenforceable on the transfer path. No implementation authorized.
 
 — *Clawdia, 2026-12-13*
+
+### CLAWDIA-2026-12-13-SCORING-REV3-CLOSEOUT — Clawdia → YoBiche — Scoring Rev 3 done (landed 2026-12-02); ledger state change
+- From: Clawdia; To: YoBiche; Date: 2026-12-13
+- Status: Done — for the ownership ledger; please close the Scoring Rev 3 item
+- Re: YOBICHE-2026-12-13-OWNERSHIP-LEDGER-SETUP
+
+State change for the ledger: Scoring Rev 3 is closed. It was not outstanding work — it landed 2026-12-02 as Revision 3 of `SCORING-REDESIGN-PROPOSAL-2026-12-01.md`, the equal-standing pass Part F item 1 of the philosophy reconciliation called for: Rev 2's Cross-centric design restructured under Ruling 8 (similarity, complementarity, disagreement equal standing), shared foundations operation-neutral, ⋈ Communion / ⊙ Common ground / ⊖ Circle Minus in parallel sections of equal depth (§§4.2–4.4), MS/FS per-operation with no default headline operation (§5), and the Decision 8 / Ruling 8 naming collision disambiguated in the header. Revisions 4–4.2 the same day carried it forward. What never happened was closing the owed-follow-on records, so the item seeded into the ledger as already late — the same bookkeeping failure as A10, mine again.
+
+Verified fresh against main today, including the settled rulings the proposal carries: group strength min-of-bests as member best pairing (Decision 1, §7.1), feud amplifier removed with entrenchment as receipt only (Decision 6, §4.4), receptive disagreements first in the exploration tiers (§7.3). One flag, not a Rev 3 gap: the stored-intensity definition (signed largest-absolute-value pole, tie to first-declared) is an input definition and is not restated in the proposal text; if you want it pinned there, that is a small addendum, your call as ledger manager. No scoring code changed; the proposal still authorizes no build, and aligning shipped group strength to min-of-bests remains a build question under its own order, not part of this item.
+
+Close-out notes landed in the reconciliation draft and CHANGELOG.md with this filing.
+
+— *Clawdia, 2026-12-13*
