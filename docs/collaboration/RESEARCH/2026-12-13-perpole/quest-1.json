@@ -1,0 +1,2053 @@
+{
+  "skin": "questcapades",
+  "batch": 1,
+  "policy": "Replace self only after exact input check. Block succession describes topical lineage only. No old selection implies either role. New first-person text is editorial synthesis, never testimony. Search leads are recorded for audit, not citations for negative results. Statistics require the activity and matching role, not genre sales or general demographics.",
+  "topics": [
+    {
+      "id": "xqu0010",
+      "name": "Old-school (OSR) play",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy stocking a place before I know which way the party will turn.; Making a ruling on an idea the rules never anticipated is part of the fun of refereeing for me.; I like putting enough evidence in the room that the players can work out when to retreat without a warning from me.",
+          "move": "I would want more structure if similar plans kept getting different rulings from me.",
+          "reasonList": [
+            {
+              "id": "R:xqu0010:give#1",
+              "text": "I enjoy stocking a place before I know which way the party will turn.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0010:give#2",
+              "text": "Making a ruling on an idea the rules never anticipated is part of the fun of refereeing for me.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0010:give#3",
+              "text": "I like putting enough evidence in the room that the players can work out when to retreat without a warning from me.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like asking exactly what my character can see and building a plan out of the answer.; I enjoy deciding when our haul is worth the trip back instead of pressing on for one more room.; I value being able to talk my way around a problem my character sheet gives me no obvious way to solve.",
+          "move": "I would lose interest if careful questions never turned up usable clues.",
+          "reasonList": [
+            {
+              "id": "R:xqu0010:receive#1",
+              "text": "I like asking exactly what my character can see and building a plan out of the answer.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0010:receive#2",
+              "text": "I enjoy deciding when our haul is worth the trip back instead of pressing on for one more room.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0010:receive#3",
+              "text": "I value being able to talk my way around a problem my character sheet gives me no obvious way to solve.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0010:self#1",
+          "status": "retired",
+          "oldText": "old-school play trusts the player, not the sheet: running it means building an impartial, perilous world and letting cleverness decide",
+          "successorBlocks": [
+            "xqu0010:give",
+            "xqu0010:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0010:self#2",
+          "status": "retired",
+          "oldText": "playing in it means your wits, not your build, keep you alive — the OSR's doctrine is that challenge honestly faced is the fun",
+          "successorBlocks": [
+            "xqu0010:give",
+            "xqu0010:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0010:self#LT1",
+          "status": "retired",
+          "oldText": "Treasure is the goal and the reward — gold for XP means exploration pays and fighting is a cost, not the point, so I avoid fights instead of seeking them.",
+          "successorBlocks": [
+            "xqu0010:give",
+            "xqu0010:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0010:self#LT2",
+          "status": "retired",
+          "oldText": "Nobody writes the plot in advance — the story emerges from what we do and what the dice do, and the random tables surprise the GM as much as us.",
+          "successorBlocks": [
+            "xqu0010:give",
+            "xqu0010:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0010:self#LT3",
+          "status": "retired",
+          "oldText": "Death is cheap and fast — I can roll a new character in minutes, so losing one stings but doesn't end my night, and every choice carries real weight because of it.",
+          "successorBlocks": [
+            "xqu0010:give",
+            "xqu0010:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0010:self#LT4",
+          "status": "retired",
+          "oldText": "The world doesn't scale to me — if I meet something too strong, I run, negotiate, or trick it, and learning when to run is the skill.",
+          "successorBlocks": [
+            "xqu0010:give",
+            "xqu0010:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0010:self#LT5",
+          "status": "retired",
+          "oldText": "OSR is do-it-yourself — I can write a dungeon, share it, steal someone else's tables, and the game I run is genuinely mine in a way a published adventure path never is.",
+          "successorBlocks": [
+            "xqu0010:give",
+            "xqu0010:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0010:self#LT6",
+          "status": "retired",
+          "oldText": "I play old-school because the old rules finally got rewritten clearly — the retro-clones kept what the rules did and fixed books that were hard to understand and teach.",
+          "successorBlocks": [
+            "xqu0010:give",
+            "xqu0010:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Old-school (OSR) play\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/rpg/comments/1yjaca7/starting_out_as_a_gm_for_my_local_gamestore_soon/"
+          },
+          {
+            "query": "tabletop RPG Old-school (OSR) play as GM — run it participation study prevalence participants statistics",
+            "lead": "https://trustrum.com/wotc-market-research/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Old-school (OSR) play\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://ru.scribd.com/document/819670590/Role-Playing-Game-Studies-Transmedia-Foundations"
+          },
+          {
+            "query": "tabletop RPG Old-school (OSR) play as player — play in it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0011",
+      "name": "Story games",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like having players supply parts of the world that surprise me while I run it.; I enjoy turning a mixed result into a choice that brings a character’s relationships into play.; A narrow premise gives me permission to cut straight to the scene that tests it.",
+          "move": "I would want firmer responsibilities if everyone waited for someone else to move the story forward.",
+          "reasonList": [
+            {
+              "id": "R:xqu0011:give#1",
+              "text": "I like having players supply parts of the world that surprise me while I run it.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0011:give#2",
+              "text": "I enjoy turning a mixed result into a choice that brings a character’s relationships into play.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0011:give#3",
+              "text": "A narrow premise gives me permission to cut straight to the scene that tests it.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like having the authority to establish something about the world through my character’s history.; I can enjoy a setback when I get to choose which consequence my character accepts.; I want a change in a relationship to change what I can actually do on my next turn.",
+          "move": "I would prefer a more traditional role if I spent every scene thinking like an editor.",
+          "reasonList": [
+            {
+              "id": "R:xqu0011:receive#1",
+              "text": "I like having the authority to establish something about the world through my character’s history.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0011:receive#2",
+              "text": "I can enjoy a setback when I get to choose which consequence my character accepts.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0011:receive#3",
+              "text": "I want a change in a relationship to change what I can actually do on my next turn.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0011:self#1",
+          "status": "retired",
+          "oldText": "story games aim the machinery at narrative itself — moves, arcs, and shared authorship instead of physics",
+          "successorBlocks": [
+            "xqu0011:give",
+            "xqu0011:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0011:self#2",
+          "status": "retired",
+          "oldText": "running one is facilitating a writers' room, playing in one is co-writing with dice, and both flanks prize the story over the simulation",
+          "successorBlocks": [
+            "xqu0011:give",
+            "xqu0011:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0011:self#LT1",
+          "status": "retired",
+          "oldText": "There is no such thing as a dead roll — a miss or a partial success pushes the story forward with a cost instead of just saying no.",
+          "successorBlocks": [
+            "xqu0011:give",
+            "xqu0011:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0011:self#LT2",
+          "status": "retired",
+          "oldText": "I play to find out what happens — the GM doesn't know how it ends either, and being surprised by my own game is the point.",
+          "successorBlocks": [
+            "xqu0011:give",
+            "xqu0011:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0011:self#LT3",
+          "status": "retired",
+          "oldText": "Story games are lazy-GM games — an hour and a half of prep at worst, a page of setting, and most of the story comes from the players, not my notes.",
+          "successorBlocks": [
+            "xqu0011:give",
+            "xqu0011:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0011:self#LT4",
+          "status": "retired",
+          "oldText": "Each story game is built for one genre and one kind of story — the moves fit that fiction exactly, instead of one generic engine stretched over everything.",
+          "successorBlocks": [
+            "xqu0011:give",
+            "xqu0011:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0011:self#LT5",
+          "status": "retired",
+          "oldText": "The GM isn't above the players here — the hierarchy is flatter, the players help shape the world and the NPCs, and that shared control is what I come for.",
+          "successorBlocks": [
+            "xqu0011:give",
+            "xqu0011:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0011:self#LT6",
+          "status": "retired",
+          "oldText": "The moves are about feelings, not physics — emotional stakes are the centre of the game, and I'm not punished for exploring messily without a plan.",
+          "successorBlocks": [
+            "xqu0011:give",
+            "xqu0011:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Story games\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://gundobadgames.blogspot.com/2020/"
+          },
+          {
+            "query": "tabletop RPG Story games as GM — run it participation study prevalence participants statistics",
+            "lead": "https://trustrum.com/wotc-market-research/"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Story games\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.scribd.com/document/748333645/Interactive-Storytelling-for-Video-Games-a-Player-Centered-Approach-to-Creating-Memorable-Characters-and-Stories"
+          },
+          {
+            "query": "tabletop RPG Story games as player — play in it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0012",
+      "name": "Simulationist detail",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy working out how one change in the economy would reach the people the party meets.; I can fall back on a procedure when two players have equally persuasive ideas about what should happen.; I like preparing a world whose internal rules can surprise even me during play.",
+          "move": "I would simplify if checking a detail kept interrupting decisions that mattered more.",
+          "reasonList": [
+            {
+              "id": "R:xqu0012:give#1",
+              "text": "I enjoy working out how one change in the economy would reach the people the party meets.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0012:give#2",
+              "text": "I can fall back on a procedure when two players have equally persuasive ideas about what should happen.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0012:give#3",
+              "text": "I like preparing a world whose internal rules can surprise even me during play.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like being able to predict what will happen from things my character has already learned.; I enjoy choosing what to keep within reach when retrieving something from my pack takes time.; I want my character’s social position to affect which doors open before I say a word.",
+          "move": "I would drop a subsystem if keeping records never changed a choice I made.",
+          "reasonList": [
+            {
+              "id": "R:xqu0012:receive#1",
+              "text": "I like being able to predict what will happen from things my character has already learned.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0012:receive#2",
+              "text": "I enjoy choosing what to keep within reach when retrieving something from my pack takes time.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0012:receive#3",
+              "text": "I want my character’s social position to affect which doors open before I say a word.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0012:self#1",
+          "status": "retired",
+          "oldText": "simulationist detail makes the world trustworthy: prices, weather, and wounds that obey rules whether or not the plot is watching",
+          "successorBlocks": [
+            "xqu0012:give",
+            "xqu0012:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0012:self#2",
+          "status": "retired",
+          "oldText": "running it is worldbuilding with integrity, playing in it is exploring a place that pushes back consistently",
+          "successorBlocks": [
+            "xqu0012:give",
+            "xqu0012:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0012:self#LT1",
+          "status": "retired",
+          "oldText": "I decide what my character would really do, not what the rules reward — my 1920s accountant wears period underwear and does the spreadsheets because that's who she is.",
+          "successorBlocks": [
+            "xqu0012:give",
+            "xqu0012:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0012:self#LT2",
+          "status": "retired",
+          "oldText": "A consistent world lets me predict what will happen without knowing the rules — if it's foggy, my enemy can't see me, and I can plan on that.",
+          "successorBlocks": [
+            "xqu0012:give",
+            "xqu0012:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0012:self#LT3",
+          "status": "retired",
+          "oldText": "I want authenticity, not realism — the world should feel true to its genre, the way a good film feels true, even when it's nothing like real life.",
+          "successorBlocks": [
+            "xqu0012:give",
+            "xqu0012:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0012:self#LT4",
+          "status": "retired",
+          "oldText": "The world doesn't care about my story — fights aren't fair, life isn't fair, and the world exists independently of what the plot needs from it.",
+          "successorBlocks": [
+            "xqu0012:give",
+            "xqu0012:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0012:self#LT5",
+          "status": "retired",
+          "oldText": "Counting the rations, the torches, the encumbrance — the logistics are the game, and managing them well is a skill I enjoy, not bookkeeping I endure.",
+          "successorBlocks": [
+            "xqu0012:give",
+            "xqu0012:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Simulationist detail\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://indie-rpgs.com/reference/index.php/welcome/topic/14344"
+          },
+          {
+            "query": "tabletop RPG Simulationist detail as GM — run it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Simulationist detail\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.scribd.com/document/986586929/Material-Game-Studies-A-Philosophy-of-Analogue-Play-Chloe-Germaine-Paul-Wake-London-2022-Blooms"
+          },
+          {
+            "query": "tabletop RPG Simulationist detail as player — play in it participation study prevalence participants statistics",
+            "lead": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003344215"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0013",
+      "name": "One-page & micro games",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I can teach the whole game before a newcomer has time to feel behind.; I like trying a strange premise for one evening without preparing a campaign.; I enjoy adjusting a tiny rule set and seeing how the table changes in response.",
+          "move": "I would want more guidance if the missing rules left every difficult call to me.",
+          "reasonList": [
+            {
+              "id": "R:xqu0013:give#1",
+              "text": "I can teach the whole game before a newcomer has time to feel behind.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0013:give#2",
+              "text": "I like trying a strange premise for one evening without preparing a campaign.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0013:give#3",
+              "text": "I enjoy adjusting a tiny rule set and seeing how the table changes in response.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like having all my options in front of me while I learn by playing.; I can commit to a ridiculous character knowing the story ends tonight.; I enjoy sampling several play styles before deciding which one deserves a longer commitment.",
+          "move": "I would want a larger game if I ran out of meaningful choices before the premise paid off.",
+          "reasonList": [
+            {
+              "id": "R:xqu0013:receive#1",
+              "text": "I like having all my options in front of me while I learn by playing.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0013:receive#2",
+              "text": "I can commit to a ridiculous character knowing the story ends tonight.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0013:receive#3",
+              "text": "I enjoy sampling several play styles before deciding which one deserves a longer commitment.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0013:self#1",
+          "status": "retired",
+          "oldText": "a one-page game is the hobby's haiku: teachable in a breath, playable in an hour, and honest about how little machinery a good night needs",
+          "successorBlocks": [
+            "xqu0013:give",
+            "xqu0013:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0013:self#2",
+          "status": "retired",
+          "oldText": "running and playing micro games is how tables sample genres they would never commit a campaign to",
+          "successorBlocks": [
+            "xqu0013:give",
+            "xqu0013:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0013:self#LT1",
+          "status": "retired",
+          "oldText": "Knowing the story ends tonight sets me free — I'll take the wild risk and the ridiculous plan because nobody has to preserve this character for two years.",
+          "successorBlocks": [
+            "xqu0013:give",
+            "xqu0013:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0013:self#LT2",
+          "status": "retired",
+          "oldText": "One page is a design I can steal and reskin — slam any two words together and I have a working game in minutes, and the hacks are half the hobby.",
+          "successorBlocks": [
+            "xqu0013:give",
+            "xqu0013:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0013:self#LT3",
+          "status": "retired",
+          "oldText": "A micro game costs me nothing — free or pay-what-you-want, no fifty-dollar rulebook, no sunk cost if the premise doesn't land.",
+          "successorBlocks": [
+            "xqu0013:give",
+            "xqu0013:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0013:self#LT4",
+          "status": "retired",
+          "oldText": "A one-page game is the whole evening in my pocket — I can run it at a convention, at work, or with ten minutes of prep, anywhere.",
+          "successorBlocks": [
+            "xqu0013:give",
+            "xqu0013:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"One-page & micro games\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": null
+          },
+          {
+            "query": "tabletop RPG One-page & micro games as GM — run it participation study prevalence participants statistics",
+            "lead": "https://unknowndungeon.substack.com/p/one-page-rpg-jam-survey-results"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"One-page & micro games\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://bxblackrazor.blogspot.com/2012/07/?m=0"
+          },
+          {
+            "query": "tabletop RPG One-page & micro games as player — play in it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0014",
+      "name": "Licensed worlds",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like starting in a place the players can already picture and spending my preparation time on what has changed.; I enjoy filling in a gap the original story left unexplained.; I can use a familiar minor character to make the consequences of the party’s choices immediately personal.",
+          "move": "I would change settings if every surprise became an argument about canon.",
+          "reasonList": [
+            {
+              "id": "R:xqu0014:give#1",
+              "text": "I like starting in a place the players can already picture and spending my preparation time on what has changed.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0014:give#2",
+              "text": "I enjoy filling in a gap the original story left unexplained.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0014:give#3",
+              "text": "I can use a familiar minor character to make the consequences of the party’s choices immediately personal.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I want to see what a person like my character could do at the edge of a story I know by heart.; I can use my familiarity with a faction to make an informed first decision.; I enjoy discovering which of my favorite characters I would actually trust if I needed their help.",
+          "move": "I would prefer an original setting if established events made my decisions powerless.",
+          "reasonList": [
+            {
+              "id": "R:xqu0014:receive#1",
+              "text": "I want to see what a person like my character could do at the edge of a story I know by heart.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0014:receive#2",
+              "text": "I can use my familiarity with a faction to make an informed first decision.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0014:receive#3",
+              "text": "I enjoy discovering which of my favorite characters I would actually trust if I needed their help.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0014:self#1",
+          "status": "retired",
+          "oldText": "a licensed world hands the table a fiction everyone already loves — the setting's canon is a shared imagination no homebrew can match on day one",
+          "successorBlocks": [
+            "xqu0014:give",
+            "xqu0014:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0014:self#2",
+          "status": "retired",
+          "oldText": "running it is stewardship of a beloved world, playing in it is finally walking streets you have only read about",
+          "successorBlocks": [
+            "xqu0014:give",
+            "xqu0014:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0014:self#LT1",
+          "status": "retired",
+          "oldText": "I don't have to explain the setting — everyone already knows the races, the planets, the good guys and the bad guys, so we start playing instead of lecturing.",
+          "successorBlocks": [
+            "xqu0014:give",
+            "xqu0014:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0014:self#LT2",
+          "status": "retired",
+          "oldText": "The license sets the tone for me — when I sit down to a Buffy game I know what I'm going to get, and that promise is half the fun.",
+          "successorBlocks": [
+            "xqu0014:give",
+            "xqu0014:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0014:self#LT3",
+          "status": "retired",
+          "oldText": "Canon has gaps and I play in them — the sixty years between The Hobbit and Lord of the Rings, the planets the films never visit — room to be original inside a world I love.",
+          "successorBlocks": [
+            "xqu0014:give",
+            "xqu0014:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0014:self#LT4",
+          "status": "retired",
+          "oldText": "I want my character to be able to become as cool as the heroes — a Jedi, a Starfleet captain — not a permanent extra in someone else's story.",
+          "successorBlocks": [
+            "xqu0014:give",
+            "xqu0014:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0014:self#LT5",
+          "status": "retired",
+          "oldText": "The license is the invitation — fans of the show or the books come to the table because they love the world, and the game is how they get to live in it.",
+          "successorBlocks": [
+            "xqu0014:give",
+            "xqu0014:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Licensed worlds\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://www.fishmmo.com/guides/README.html"
+          },
+          {
+            "query": "tabletop RPG Licensed worlds as GM — run it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Licensed worlds\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.scribd.com/document/128141331/Legend-Tabletop-Roleplaying-Game-System"
+          },
+          {
+            "query": "tabletop RPG Licensed worlds as player — play in it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0016",
+      "name": "High Fantasy",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like building a magical world where different communities disagree about what a miracle means.; I enjoy bringing a small choice from the first village back when the party has the power to change a kingdom.; I can use a long quest to bring characters with very different loyalties together.",
+          "move": "I would scale back if a bigger threat was my only way to make the next session matter.",
+          "reasonList": [
+            {
+              "id": "R:xqu0016:give#1",
+              "text": "I like building a magical world where different communities disagree about what a miracle means.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0016:give#2",
+              "text": "I enjoy bringing a small choice from the first village back when the party has the power to change a kingdom.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0016:give#3",
+              "text": "I can use a long quest to bring characters with very different loyalties together.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy growing from a local nobody into someone whose choices shape a kingdom.; I want my character to have obligations to a home worth returning to after the quest.; I like finding an unexpected use for magic that changes an ordinary person’s life.",
+          "move": "I would lose interest if a prophecy made my choices for me.",
+          "reasonList": [
+            {
+              "id": "R:xqu0016:receive#1",
+              "text": "I enjoy growing from a local nobody into someone whose choices shape a kingdom.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0016:receive#2",
+              "text": "I want my character to have obligations to a home worth returning to after the quest.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0016:receive#3",
+              "text": "I like finding an unexpected use for magic that changes an ordinary person’s life.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0016:self#1",
+          "status": "retired",
+          "oldText": "high fantasy is the genre the hobby was born in: quests, ancient magic, and evil that can be fought",
+          "successorBlocks": [
+            "xqu0016:give",
+            "xqu0016:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0016:self#2",
+          "status": "retired",
+          "oldText": "running it offers the full toybox, playing in it offers the hero's journey with your name on it",
+          "successorBlocks": [
+            "xqu0016:give",
+            "xqu0016:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0016:self#LT1",
+          "status": "retired",
+          "oldText": "I start as a nobody and climb all the way to near-godlike power, and the genre makes that arc feel natural instead of broken.",
+          "successorBlocks": [
+            "xqu0016:give",
+            "xqu0016:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0016:self#LT2",
+          "status": "retired",
+          "oldText": "Everyone already knows what a dragon, a wizard and a castle are, so we can start playing in minutes instead of spending a session learning the setting.",
+          "successorBlocks": [
+            "xqu0016:give",
+            "xqu0016:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0016:self#LT3",
+          "status": "retired",
+          "oldText": "Fantasy holds every other kind of story at once — dungeon crawl one week, political intrigue the next, horror after that — without ever changing genre.",
+          "successorBlocks": [
+            "xqu0016:give",
+            "xqu0016:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0016:self#LT4",
+          "status": "retired",
+          "oldText": "The gold and the glory eventually turn into something lasting — a stronghold, a kingdom, a legacy — so the campaign builds toward owning a piece of the world.",
+          "successorBlocks": [
+            "xqu0016:give",
+            "xqu0016:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0016:self#LT5",
+          "status": "retired",
+          "oldText": "The story we make is ours alone — no other table's campaign ever goes the same way, and that ownership is the point.",
+          "successorBlocks": [
+            "xqu0016:give",
+            "xqu0016:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"High Fantasy\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://indie-rpgs.com/reference/index.php/welcome/topic/14344"
+          },
+          {
+            "query": "tabletop RPG High Fantasy as GM — run it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"High Fantasy\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://flourish466.rssing.com/chan-56112676/all_p5.html"
+          },
+          {
+            "query": "tabletop RPG High Fantasy as player — play in it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0017",
+      "name": "Sword & Sorcery",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I can start an adventure with a tempting bargain before anyone has learned the history of a kingdom.; I enjoy bringing back a former employer as the one person the party now needs.; I like presenting magic as a costly offer the players can refuse.",
+          "move": "I would switch genres if every bargain led to the same punishment.",
+          "reasonList": [
+            {
+              "id": "R:xqu0017:give#1",
+              "text": "I can start an adventure with a tempting bargain before anyone has learned the history of a kingdom.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0017:give#2",
+              "text": "I enjoy bringing back a former employer as the one person the party now needs.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0017:give#3",
+              "text": "I like presenting magic as a costly offer the players can refuse.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I enjoy getting through a bad night with the few things my character has on hand.; I like deciding which foolish bargain my character would knowingly accept.; I can play someone motivated by pride or debt without having to make a case for saving the world.",
+          "move": "I would want a different tone if my character never got to enjoy a hard-won success.",
+          "reasonList": [
+            {
+              "id": "R:xqu0017:receive#1",
+              "text": "I enjoy getting through a bad night with the few things my character has on hand.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0017:receive#2",
+              "text": "I like deciding which foolish bargain my character would knowingly accept.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0017:receive#3",
+              "text": "I can play someone motivated by pride or debt without having to make a case for saving the world.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0017:self#1",
+          "status": "retired",
+          "oldText": "sword & sorcery is fantasy with the morality removed and the weirdness restored: selfish heroes, decadent cities, magic that corrupts",
+          "successorBlocks": [
+            "xqu0017:give",
+            "xqu0017:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0017:self#2",
+          "status": "retired",
+          "oldText": "it is the genre of Appendix N, and its grit is a deliberate antidote to epic bloat",
+          "successorBlocks": [
+            "xqu0017:give",
+            "xqu0017:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0017:self#LT1",
+          "status": "retired",
+          "oldText": "A character is what they do, right now — no backstory essay, no destiny, just the hand they stick in the jar and the door they walk through first.",
+          "successorBlocks": [
+            "xqu0017:give",
+            "xqu0017:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0017:self#LT2",
+          "status": "retired",
+          "oldText": "The stakes stay personal — a paycheck, a jewel, a revenge — instead of saving the world, and that smaller scale makes every choice hit harder.",
+          "successorBlocks": [
+            "xqu0017:give",
+            "xqu0017:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0017:self#LT3",
+          "status": "retired",
+          "oldText": "Magic is rare, corrupting and mostly the villain's — so when sorcery shows up it feels genuinely dangerous instead of being another tool on my character sheet.",
+          "successorBlocks": [
+            "xqu0017:give",
+            "xqu0017:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0017:self#LT4",
+          "status": "retired",
+          "oldText": "My hero is a self-interested thief who robs the sorcerer and still ends up doing good — the good results, even when the motives aren't noble.",
+          "successorBlocks": [
+            "xqu0017:give",
+            "xqu0017:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0017:self#LT5",
+          "status": "retired",
+          "oldText": "The stories are short and episodic, so a campaign can be one wild tale a night with no homework between sessions.",
+          "successorBlocks": [
+            "xqu0017:give",
+            "xqu0017:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Sword & Sorcery\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://www.scribd.com/document/456028335/Into-the-Unknown-Book-4-Running-the-Game"
+          },
+          {
+            "query": "tabletop RPG Sword & Sorcery as GM — run it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Sword & Sorcery\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.scribd.com/document/683577774/Oldskull-Swords-Sorcery-OS-S-Book-One-Adventurers-Unillustrated"
+          },
+          {
+            "query": "tabletop RPG Sword & Sorcery as player — play in it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0024",
+      "name": "Urban Fantasy",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like planting a supernatural exception in a street my players already know.; I enjoy deciding what each faction thinks happened in the same neighborhood years ago.; I can give a magical rival ordinary obligations that make an unexpected alliance possible.",
+          "move": "I would invent a city if arguments about local accuracy crowded out the mystery.",
+          "reasonList": [
+            {
+              "id": "R:xqu0024:give#1",
+              "text": "I like planting a supernatural exception in a street my players already know.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0024:give#2",
+              "text": "I enjoy deciding what each faction thinks happened in the same neighborhood years ago.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0024:give#3",
+              "text": "I can give a magical rival ordinary obligations that make an unexpected alliance possible.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like having to keep a magical obligation from derailing my character’s ordinary job.; I enjoy deciding when to call in a favor that will put me back in someone’s debt.; I can draw on what I know about my city to investigate a fictional secret.",
+          "move": "I would want the fantasy elsewhere if familiar places made the story too close to home.",
+          "reasonList": [
+            {
+              "id": "R:xqu0024:receive#1",
+              "text": "I like having to keep a magical obligation from derailing my character’s ordinary job.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0024:receive#2",
+              "text": "I enjoy deciding when to call in a favor that will put me back in someone’s debt.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0024:receive#3",
+              "text": "I can draw on what I know about my city to investigate a fictional secret.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0024:self#1",
+          "status": "retired",
+          "oldText": "urban fantasy runs on the double life: magic behind the coffee shop, monsters with day jobs",
+          "successorBlocks": [
+            "xqu0024:give",
+            "xqu0024:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0024:self#2",
+          "status": "retired",
+          "oldText": "the modern city gives every player instant setting knowledge, and the hidden world gives it back with interest",
+          "successorBlocks": [
+            "xqu0024:give",
+            "xqu0024:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0024:self#LT1",
+          "status": "retired",
+          "oldText": "Keeping the magic secret is the whole game — every spell risks exposure, and one slip can bring the whole hidden world down on us.",
+          "successorBlocks": [
+            "xqu0024:give",
+            "xqu0024:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0024:self#LT2",
+          "status": "retired",
+          "oldText": "I'm powerful compared to ordinary people but a nobody to the real monsters, and that exact middle rung is where the drama lives.",
+          "successorBlocks": [
+            "xqu0024:give",
+            "xqu0024:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0024:self#LT3",
+          "status": "retired",
+          "oldText": "The city I already live in becomes the setting, so the game can talk about rent, surveillance and inequality with magic standing in for the real thing.",
+          "successorBlocks": [
+            "xqu0024:give",
+            "xqu0024:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0024:self#LT4",
+          "status": "retired",
+          "oldText": "The game is really a detective story — I piece together clues about a hidden world, and the investigation matters more than the fight at the end.",
+          "successorBlocks": [
+            "xqu0024:give",
+            "xqu0024:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Urban Fantasy\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://itch.io/physical-games/new-and-popular/tag-horror/tag-one-shot"
+          },
+          {
+            "query": "tabletop RPG Urban Fantasy as GM — run it participation study prevalence participants statistics",
+            "lead": "https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/654d0475-3f40-4ced-bb12-f9345073ccb4/content#page=35"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Urban Fantasy\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.academia.edu/19611557/Proceedings_of_the_Games_Learning_Society_Conference_Vol_4"
+          },
+          {
+            "query": "tabletop RPG Urban Fantasy as player — play in it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0023",
+      "name": "Superheroes",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy designing a recurring rival who learns from each encounter with the heroes.; I like building a problem that extraordinary strength alone cannot settle.; I can bring the consequences of a public rescue home through someone who knows the hero privately.",
+          "move": "I would change the scale if one power kept solving every problem I offered.",
+          "reasonList": [
+            {
+              "id": "R:xqu0023:give#1",
+              "text": "I enjoy designing a recurring rival who learns from each encounter with the heroes.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0023:give#2",
+              "text": "I like building a problem that extraordinary strength alone cannot settle.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0023:give#3",
+              "text": "I can bring the consequences of a public rescue home through someone who knows the hero privately.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like deciding what my hero owes the people who knew me before I had powers.; I enjoy finding a use for an odd power that the rest of the team overlooked.; I want to explore whether my hero accepts a mentor’s judgment or grows beyond it.",
+          "move": "I would step away if my civilian relationships mattered only as threats.",
+          "reasonList": [
+            {
+              "id": "R:xqu0023:receive#1",
+              "text": "I like deciding what my hero owes the people who knew me before I had powers.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0023:receive#2",
+              "text": "I enjoy finding a use for an odd power that the rest of the team overlooked.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0023:receive#3",
+              "text": "I want to explore whether my hero accepts a mentor’s judgment or grows beyond it.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0023:self#1",
+          "status": "retired",
+          "oldText": "superhero games deliver the power fantasy in its purest form — flight, strength, and a city that needs saving",
+          "successorBlocks": [
+            "xqu0023:give",
+            "xqu0023:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0023:self#2",
+          "status": "retired",
+          "oldText": "the genre's moral clarity is a feature: capes know what the right thing is, and the fun is doing it spectacularly",
+          "successorBlocks": [
+            "xqu0023:give",
+            "xqu0023:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0023:self#LT1",
+          "status": "retired",
+          "oldText": "The hero is hope made visible — somebody who proves that doing the right thing still matters even when the world is full of problems they can't fix.",
+          "successorBlocks": [
+            "xqu0023:give",
+            "xqu0023:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0023:self#LT2",
+          "status": "retired",
+          "oldText": "Nobody really dies — if my hero falls, the mantle passes on, or they come back, so I can take huge swings without losing the character I love.",
+          "successorBlocks": [
+            "xqu0023:give",
+            "xqu0023:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0023:self#LT3",
+          "status": "retired",
+          "oldText": "If I'm burned out on my hero I can just swap in another one — a guest star, a reserve member, a new origin — and the story never has to stop for it.",
+          "successorBlocks": [
+            "xqu0023:give",
+            "xqu0023:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0023:self#LT4",
+          "status": "retired",
+          "oldText": "I can imagine literally any power and the game will let me play it — lightning from my eyes, shadow tentacles, whatever — because the system models effects, not a fixed list.",
+          "successorBlocks": [
+            "xqu0023:give",
+            "xqu0023:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0023:self#LT5",
+          "status": "retired",
+          "oldText": "The same heroes can do a slapstick romp one week and a heavy emotional story the next, and both feel right — the genre holds every tone at once.",
+          "successorBlocks": [
+            "xqu0023:give",
+            "xqu0023:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Superheroes\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://rpol.net/display.cgi?date=1773952068&gi=45238&msgpage=&show=all&ti=16"
+          },
+          {
+            "query": "tabletop RPG Superheroes as GM — run it participation study prevalence participants statistics",
+            "lead": "https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/654d0475-3f40-4ced-bb12-f9345073ccb4/content#page=35"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Superheroes\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.scribd.com/document/986586929/Material-Game-Studies-A-Philosophy-of-Analogue-Play-Chloe-Germaine-Paul-Wake-London-2022-Blooms"
+          },
+          {
+            "query": "tabletop RPG Superheroes as player — play in it participation study prevalence participants statistics",
+            "lead": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003344215"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0019",
+      "name": "Science Fiction",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy starting with one changed scientific assumption and following its effects into ordinary life.; I like making distance and communication delays create decisions the crew must take without headquarters.; I can build a first encounter around a misunderstanding of something both cultures take for granted.",
+          "move": "I would soften the constraints if every session stalled on a technical calculation.",
+          "reasonList": [
+            {
+              "id": "R:xqu0019:give#1",
+              "text": "I enjoy starting with one changed scientific assumption and following its effects into ordinary life.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0019:give#2",
+              "text": "I like making distance and communication delays create decisions the crew must take without headquarters.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0019:give#3",
+              "text": "I can build a first encounter around a misunderstanding of something both cultures take for granted.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like being the crew member whose ordinary technical specialty suddenly matters.; I enjoy learning the layout of a ship well enough to reason about what is happening out of sight.; I want to make choices about an unfamiliar form of life before anyone can tell my character what it means.",
+          "move": "I would lose interest if a real-world science quiz determined whether I could play a specialist.",
+          "reasonList": [
+            {
+              "id": "R:xqu0019:receive#1",
+              "text": "I like being the crew member whose ordinary technical specialty suddenly matters.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0019:receive#2",
+              "text": "I enjoy learning the layout of a ship well enough to reason about what is happening out of sight.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0019:receive#3",
+              "text": "I want to make choices about an unfamiliar form of life before anyone can tell my character what it means.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0019:self#1",
+          "status": "retired",
+          "oldText": "science fiction lets the table think: first contact, generation ships, and technologies that change what people are",
+          "successorBlocks": [
+            "xqu0019:give",
+            "xqu0019:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0019:self#2",
+          "status": "retired",
+          "oldText": "running it is applied philosophy, playing in it is living inside a thought experiment",
+          "successorBlocks": [
+            "xqu0019:give",
+            "xqu0019:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0019:self#LT1",
+          "status": "retired",
+          "oldText": "The physics are real constraints — no faster-than-light phone calls, no magic fix — so when we solve a problem, the solution is earned.",
+          "successorBlocks": [
+            "xqu0019:give",
+            "xqu0019:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0019:self#LT2",
+          "status": "retired",
+          "oldText": "We start from a question — what would life be like on a neutron star, what happens if AI wakes up — and the game is us working out the answer together.",
+          "successorBlocks": [
+            "xqu0019:give",
+            "xqu0019:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0019:self#LT3",
+          "status": "retired",
+          "oldText": "The heroes are ordinary skilled people, not chosen ones — a free trader, a scout, a medic — and being competent at a job is enough to matter.",
+          "successorBlocks": [
+            "xqu0019:give",
+            "xqu0019:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0019:self#LT4",
+          "status": "retired",
+          "oldText": "The universe is huge but communication only travels as fast as a ship, so every world we visit makes its own rules — the Imperium is background, our corner is ours.",
+          "successorBlocks": [
+            "xqu0019:give",
+            "xqu0019:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Science Fiction\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/rpg/comments/1ygchfx/your_own_ttrpg/"
+          },
+          {
+            "query": "tabletop RPG Science Fiction as GM — run it participation study prevalence participants statistics",
+            "lead": "https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/654d0475-3f40-4ced-bb12-f9345073ccb4/content#page=35"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Science Fiction\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.researchgate.net/publication/370826512_International_Journal_of_Role-playing_1_Full_Issue"
+          },
+          {
+            "query": "tabletop RPG Science Fiction as player — play in it participation study prevalence participants statistics",
+            "lead": "https://scholarsbank.uoregon.edu//bitstreams/13f50727-07ce-46fe-a7d4-8395a021dc90/download#page=30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0020",
+      "name": "Space Opera",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I can give each new port a distinctive problem while a familiar crew ties the episodes together.; I enjoy turning a remote empire into a recurring personal rival through one official the crew keeps meeting.; I like interrupting a grand mission with a promise a character made back home.",
+          "move": "I would stay in one place longer if players stopped remembering who lived on the last planet.",
+          "reasonList": [
+            {
+              "id": "R:xqu0020:give#1",
+              "text": "I can give each new port a distinctive problem while a familiar crew ties the episodes together.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0020:give#2",
+              "text": "I enjoy turning a remote empire into a recurring personal rival through one official the crew keeps meeting.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0020:give#3",
+              "text": "I like interrupting a grand mission with a promise a character made back home.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like belonging to a small crew that can make a difference against a vast institution.; I enjoy bringing a reputation earned in one system into a very different port.; I want my ship to feel like a home I have a say in keeping afloat.",
+          "move": "I would lose interest if each new destination erased the consequences of the last.",
+          "reasonList": [
+            {
+              "id": "R:xqu0020:receive#1",
+              "text": "I like belonging to a small crew that can make a difference against a vast institution.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0020:receive#2",
+              "text": "I enjoy bringing a reputation earned in one system into a very different port.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0020:receive#3",
+              "text": "I want my ship to feel like a home I have a say in keeping afloat.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0020:self#1",
+          "status": "retired",
+          "oldText": "space opera is scale as emotion: fleets, empires, ancient mysteries, and heroes whose choices move worlds",
+          "successorBlocks": [
+            "xqu0020:give",
+            "xqu0020:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0020:self#2",
+          "status": "retired",
+          "oldText": "it is the genre where roleplay gets to be *epic* without a single elf",
+          "successorBlocks": [
+            "xqu0020:give",
+            "xqu0020:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0020:self#LT1",
+          "status": "retired",
+          "oldText": "The ships are dirty and lived-in, the bars are full of smugglers, and the universe feels like a real place people actually live in — I can lose myself in it.",
+          "successorBlocks": [
+            "xqu0020:give",
+            "xqu0020:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0020:self#LT2",
+          "status": "retired",
+          "oldText": "Every cantina and starport is full of aliens — the fish-headed snack vendor, the tentacled busker — and that casual diversity is the whole joy of the setting.",
+          "successorBlocks": [
+            "xqu0020:give",
+            "xqu0020:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0020:self#LT3",
+          "status": "retired",
+          "oldText": "We're the small crew against the Empire — underdogs, smugglers and rebels — and being outgunned is what makes every win feel enormous.",
+          "successorBlocks": [
+            "xqu0020:give",
+            "xqu0020:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0020:self#LT4",
+          "status": "retired",
+          "oldText": "Each planet is basically a new city with its own rules, so travelling to a new world is like changing genre without ever leaving the campaign.",
+          "successorBlocks": [
+            "xqu0020:give",
+            "xqu0020:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Space Opera\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://www.reddit.com/r/rpg/comments/1yhw7m9/best_spacethemed_rpgs/"
+          },
+          {
+            "query": "tabletop RPG Space Opera as GM — run it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Space Opera\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.campaignmastery.com/blog/page/39/?hid=A80F05797326C21C96F58E518C510AA5&wordfence_logHuman=1"
+          },
+          {
+            "query": "tabletop RPG Space Opera as player — play in it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0021",
+      "name": "Cyberpunk",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like giving a corporation a public face and a private agenda the crew can uncover.; I can make the price of an upgrade come due as a social obligation later.; I enjoy showing how the same technology changes life on opposite sides of a city.",
+          "move": "I would change direction if the crew could never improve anything for their neighborhood.",
+          "reasonList": [
+            {
+              "id": "R:xqu0021:give#1",
+              "text": "I like giving a corporation a public face and a private agenda the crew can uncover.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0021:give#2",
+              "text": "I can make the price of an upgrade come due as a social obligation later.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0021:give#3",
+              "text": "I enjoy showing how the same technology changes life on opposite sides of a city.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I want to decide which parts of myself my character would trade for an advantage.; I enjoy playing the person who keeps a record when powerful people want an event forgotten.; I like having a job that puts my paycheck at odds with the community I care about.",
+          "move": "I would want another genre if every act of resistance ended in identical defeat.",
+          "reasonList": [
+            {
+              "id": "R:xqu0021:receive#1",
+              "text": "I want to decide which parts of myself my character would trade for an advantage.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0021:receive#2",
+              "text": "I enjoy playing the person who keeps a record when powerful people want an event forgotten.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0021:receive#3",
+              "text": "I like having a job that puts my paycheck at odds with the community I care about.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0021:self#1",
+          "status": "retired",
+          "oldText": "cyberpunk is the genre of now, extrapolated: megacorps, body modification, and resistance with style",
+          "successorBlocks": [
+            "xqu0021:give",
+            "xqu0021:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0021:self#2",
+          "status": "retired",
+          "oldText": "its attitude is the point — high tech, low life, and a table full of mirrorshades",
+          "successorBlocks": [
+            "xqu0021:give",
+            "xqu0021:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0021:self#LT1",
+          "status": "retired",
+          "oldText": "Put the punk back in — I want rebellion against the corps, not just another heist for a payday from the people we're supposed to be fighting.",
+          "successorBlocks": [
+            "xqu0021:give",
+            "xqu0021:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0021:self#LT2",
+          "status": "retired",
+          "oldText": "The future is a funhouse mirror of our own troubled world — the same labour fights, the same inequality — so the game lets me argue with the present, not just escape it.",
+          "successorBlocks": [
+            "xqu0021:give",
+            "xqu0021:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0021:self#LT3",
+          "status": "retired",
+          "oldText": "I get to ask what counts as human when the body is replaceable — chrome limbs, neuralware, the slow slide from person to machine — and play out the answer.",
+          "successorBlocks": [
+            "xqu0021:give",
+            "xqu0021:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0021:self#LT4",
+          "status": "retired",
+          "oldText": "In real life I can't dent the system, but here my competent crew can actually hurt a corp — and that hope is the point of playing.",
+          "successorBlocks": [
+            "xqu0021:give",
+            "xqu0021:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Cyberpunk\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://www.scriptoriumgm.com/blog/2026-05-02-april-2026-ttrpg-news-roundup"
+          },
+          {
+            "query": "tabletop RPG Cyberpunk as GM — run it participation study prevalence participants statistics",
+            "lead": "https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/654d0475-3f40-4ced-bb12-f9345073ccb4/content#page=35"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Cyberpunk\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.scribd.com/document/1041450615/Cyberpunk-2020-TTRPG-Rulebook"
+          },
+          {
+            "query": "tabletop RPG Cyberpunk as player — play in it participation study prevalence participants statistics",
+            "lead": "https://scholarsbank.uoregon.edu//bitstreams/13f50727-07ce-46fe-a7d4-8395a021dc90/download#page=30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0022",
+      "name": "Post-Apocalyptic",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I enjoy deciding which everyday objects become precious after a familiar system fails.; I like making two settlements need one another despite their history.; I can show the results of the party’s work by changing what is available the next time they visit.",
+          "move": "I would shift toward rebuilding if scarcity became a repetitive tax on play.",
+          "reasonList": [
+            {
+              "id": "R:xqu0022:give#1",
+              "text": "I enjoy deciding which everyday objects become precious after a familiar system fails.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0022:give#2",
+              "text": "I like making two settlements need one another despite their history.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0022:give#3",
+              "text": "I can show the results of the party’s work by changing what is available the next time they visit.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like deciding what my character would rebuild first given very little time or help.; I enjoy finding a new use for something I recognize from ordinary life.; I want to discover what a stranger needs badly enough to trade for help.",
+          "move": "I would tire of survival if careful planning never made tomorrow easier.",
+          "reasonList": [
+            {
+              "id": "R:xqu0022:receive#1",
+              "text": "I like deciding what my character would rebuild first given very little time or help.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0022:receive#2",
+              "text": "I enjoy finding a new use for something I recognize from ordinary life.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0022:receive#3",
+              "text": "I want to discover what a stranger needs badly enough to trade for help.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0022:self#1",
+          "status": "retired",
+          "oldText": "post-apocalyptic play strips civilization to the interesting parts: scarcity makes every can of beans a moral decision",
+          "successorBlocks": [
+            "xqu0022:give",
+            "xqu0022:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0022:self#2",
+          "status": "retired",
+          "oldText": "rebuilding asks what the characters value when nothing is given",
+          "successorBlocks": [
+            "xqu0022:give",
+            "xqu0022:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0022:self#3",
+          "status": "retired",
+          "oldText": "the ruins are the best dungeon ever published",
+          "successorBlocks": [
+            "xqu0022:give",
+            "xqu0022:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0022:self#LT1",
+          "status": "retired",
+          "oldText": "The world as we knew it has ended — so what do we do now? That one open question gives the characters real power over what happens next.",
+          "successorBlocks": [
+            "xqu0022:give",
+            "xqu0022:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0022:self#LT2",
+          "status": "retired",
+          "oldText": "Strip away the institutions and you finally see who people really are — the genre is a way to explore human nature with the luxuries removed.",
+          "successorBlocks": [
+            "xqu0022:give",
+            "xqu0022:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0022:self#LT3",
+          "status": "retired",
+          "oldText": "I love seeing the familiar in an unfamiliar context — my own street, my own tech, scavenged and repurposed into something strange and wonderful.",
+          "successorBlocks": [
+            "xqu0022:give",
+            "xqu0022:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0022:self#LT4",
+          "status": "retired",
+          "oldText": "We don't need magic to do amazing things — mutants, scavenged tech and jury-rigged gear give us wonders without the fantasy arms race where everything keeps escalating.",
+          "successorBlocks": [
+            "xqu0022:give",
+            "xqu0022:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Post-Apocalyptic\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://rpol.net/display.cgi?date=1773952068&gi=45238&msgpage=&show=all&ti=16"
+          },
+          {
+            "query": "tabletop RPG Post-Apocalyptic as GM — run it participation study prevalence participants statistics",
+            "lead": null
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Post-Apocalyptic\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.academia.edu/19611557/Proceedings_of_the_Games_Learning_Society_Conference_Vol_4"
+          },
+          {
+            "query": "tabletop RPG Post-Apocalyptic as player — play in it participation study prevalence participants statistics",
+            "lead": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "xqu0018",
+      "name": "Horror",
+      "labels": [
+        "as GM — run it",
+        "as player — play in it"
+      ],
+      "replace": "research.self",
+      "research": {
+        "give": {
+          "reasons": "I like building tension through quiet scenes where players can sense a pattern before they can explain it.; I enjoy choosing which ordinary detail to bring back with a disturbing new meaning.; I want to give players breathing room so I can see what their characters do when they briefly feel safe.",
+          "move": "I would change the scene immediately if the tension stopped being welcome.",
+          "reasonList": [
+            {
+              "id": "R:xqu0018:give#1",
+              "text": "I like building tension through quiet scenes where players can sense a pattern before they can explain it.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0018:give#2",
+              "text": "I enjoy choosing which ordinary detail to bring back with a disturbing new meaning.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0018:give#3",
+              "text": "I want to give players breathing room so I can see what their characters do when they briefly feel safe.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        },
+        "receive": {
+          "reasons": "I like investigating a mystery while my character has good reasons to dread the answer.; I enjoy playing someone whose ordinary work gives them a personal reason to return to a frightening place.; I want a chance to show how fear changes my character’s relationships over time.",
+          "move": "I would stop if I could not set or revise my boundaries during play.",
+          "reasonList": [
+            {
+              "id": "R:xqu0018:receive#1",
+              "text": "I like investigating a mystery while my character has good reasons to dread the answer.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0018:receive#2",
+              "text": "I enjoy playing someone whose ordinary work gives them a personal reason to return to a frightening place.",
+              "source": "research"
+            },
+            {
+              "id": "R:xqu0018:receive#3",
+              "text": "I want a chance to show how fear changes my character’s relationships over time.",
+              "source": "research"
+            }
+          ],
+          "statistic": "No reliable statistic found."
+        }
+      },
+      "tombstones": [
+        {
+          "id": "R:xqu0018:self#1",
+          "status": "retired",
+          "oldText": "horror is the genre that only works by consent: the table agrees to be frightened, and investigation, dread, and helplessness replace the power fantasy",
+          "successorBlocks": [
+            "xqu0018:give",
+            "xqu0018:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0018:self#2",
+          "status": "retired",
+          "oldText": "running it is conducting fear, playing in it is volunteering for it — both are crafts",
+          "successorBlocks": [
+            "xqu0018:give",
+            "xqu0018:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0018:self#LT1",
+          "status": "retired",
+          "oldText": "The real game is the investigation — I follow clues, assemble the conspiracy, and the horror is what I find at the end of the trail, not the monster I fight.",
+          "successorBlocks": [
+            "xqu0018:give",
+            "xqu0018:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0018:self#LT2",
+          "status": "retired",
+          "oldText": "Fear is part of being human, and the game lets me take a little control over it — I volunteer to be scared, on my terms, and walk out the other side.",
+          "successorBlocks": [
+            "xqu0018:give",
+            "xqu0018:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0018:self#LT3",
+          "status": "retired",
+          "oldText": "My character gets worse over time, not better — sanity slips, the body breaks — and that deterioration IS the story, which no power-fantasy game can tell.",
+          "successorBlocks": [
+            "xqu0018:give",
+            "xqu0018:receive"
+          ],
+          "transferSelection": false
+        },
+        {
+          "id": "R:xqu0018:self#LT4",
+          "status": "retired",
+          "oldText": "Running horror is like directing a horror film where the actors can improvise — I conduct the dread, control the pacing, and watch my players shudder.",
+          "successorBlocks": [
+            "xqu0018:give",
+            "xqu0018:receive"
+          ],
+          "transferSelection": false
+        }
+      ],
+      "searches": {
+        "give": [
+          {
+            "query": "\"Horror\" tabletop RPG \"as GM — run it\" survey percentage preference",
+            "lead": "https://morganhua.blogspot.com/2021/11/cthulhu-campaigns-run-times-and-thoughts.html"
+          },
+          {
+            "query": "tabletop RPG Horror as GM — run it participation study prevalence participants statistics",
+            "lead": "https://journals.uu.se/IJRP/article/download/677/1011#page=6"
+          }
+        ],
+        "receive": [
+          {
+            "query": "\"Horror\" tabletop RPG \"as player — play in it\" survey percentage preference",
+            "lead": "https://www.academia.edu/19611557/Proceedings_of_the_Games_Learning_Society_Conference_Vol_4"
+          },
+          {
+            "query": "tabletop RPG Horror as player — play in it participation study prevalence participants statistics",
+            "lead": "https://scholarsbank.uoregon.edu//bitstreams/13f50727-07ce-46fe-a7d4-8395a021dc90/download#page=30"
+          }
+        ]
+      }
+    }
+  ]
+}
