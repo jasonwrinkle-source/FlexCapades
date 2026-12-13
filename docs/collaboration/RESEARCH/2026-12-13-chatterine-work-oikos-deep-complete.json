@@ -1,0 +1,1970 @@
+{
+  "skin": "oikoscapades",
+  "control": {
+    "commit": "f358896",
+    "sha256": "50b04465d7fc070aa6af4f808fcc85b6fafc7002ec5ebf91767b53f155ff1867",
+    "topics": 40
+  },
+  "reviewedTopicCount": 40,
+  "remainingTopicIds": [],
+  "coverage": [
+    {
+      "id": "xoi0001",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Shelter and place",
+      "topic": "Tenure",
+      "baselineBlocks": {
+        "own": 2,
+        "rent": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0002",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Shelter and place",
+      "topic": "Building form",
+      "baselineBlocks": {
+        "detached": 2,
+        "attached": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0003",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Shelter and place",
+      "topic": "Settlement",
+      "baselineBlocks": {
+        "compact": 2,
+        "dispersed": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0004",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Shelter and place",
+      "topic": "Home size",
+      "baselineBlocks": {
+        "small": 2,
+        "large": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0005",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Shelter and place",
+      "topic": "Rootedness",
+      "baselineBlocks": {
+        "stay": 2,
+        "move": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0006",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Household and care",
+      "topic": "Household sharing",
+      "baselineBlocks": {
+        "private": 2,
+        "shared": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0007",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Household and care",
+      "topic": "Generations",
+      "baselineBlocks": {
+        "separate": 2,
+        "together": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0008",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Household and care",
+      "topic": "Parenthood",
+      "baselineBlocks": {
+        "raise-children": 2,
+        "childfree": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0009",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Household and care",
+      "topic": "Care provision",
+      "baselineBlocks": {
+        "family-care": 2,
+        "professional-care": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0010",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Household and care",
+      "topic": "Household animals",
+      "baselineBlocks": {
+        "animals": 2,
+        "animal-free": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0011",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Mobility and access",
+      "topic": "Daily transport",
+      "baselineBlocks": {
+        "car": 2,
+        "car-light": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0012",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Mobility and access",
+      "topic": "Travel range",
+      "baselineBlocks": {
+        "nearby": 2,
+        "farther": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0013",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Mobility and access",
+      "topic": "Work location",
+      "baselineBlocks": {
+        "on-site": 2,
+        "flexible-location": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0014",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Mobility and access",
+      "topic": "Mobility equipment",
+      "baselineBlocks": {
+        "dedicated": 2,
+        "shared": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0015",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Mobility and access",
+      "topic": "Access planning",
+      "baselineBlocks": {
+        "predictable": 2,
+        "spontaneous": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0016",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Time and livelihood",
+      "topic": "Work time",
+      "baselineBlocks": {
+        "more-paid-work": 2,
+        "protected-free-time": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0017",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Time and livelihood",
+      "topic": "Daily rhythm",
+      "baselineBlocks": {
+        "routine": 2,
+        "flexible": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0018",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Time and livelihood",
+      "topic": "Household labor",
+      "baselineBlocks": {
+        "specialize": 2,
+        "rotate": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0019",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Time and livelihood",
+      "topic": "Provisioning",
+      "baselineBlocks": {
+        "make": 2,
+        "buy": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0020",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Time and livelihood",
+      "topic": "Rest",
+      "baselineBlocks": {
+        "solitary": 2,
+        "social": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0021",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Material life",
+      "topic": "Possessions",
+      "baselineBlocks": {
+        "few": 2,
+        "many": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0022",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Material life",
+      "topic": "Product lifetime",
+      "baselineBlocks": {
+        "repair": 2,
+        "replace": 2
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xoi0023",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Material life",
+      "topic": "Acquisition",
+      "baselineBlocks": {
+        "new": 2,
+        "used": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0024",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Material life",
+      "topic": "Financial margin",
+      "baselineBlocks": {
+        "save": 2,
+        "spend": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0025",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Material life",
+      "topic": "Household finance",
+      "baselineBlocks": {
+        "pool": 2,
+        "separate": 2
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xoi0026",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Food and land",
+      "topic": "Food preparation",
+      "baselineBlocks": {
+        "cook": 2,
+        "convenience": 2
+      },
+      "candidates": 4
+    },
+    {
+      "id": "xoi0027",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Food and land",
+      "topic": "Food sourcing",
+      "baselineBlocks": {
+        "grow": 2,
+        "purchase": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0028",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Food and land",
+      "topic": "Food pattern",
+      "baselineBlocks": {
+        "plant-centered": 2,
+        "mixed": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0029",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Food and land",
+      "topic": "Outdoor space",
+      "baselineBlocks": {
+        "cultivated": 2,
+        "habitat-led": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0030",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Food and land",
+      "topic": "Water use",
+      "baselineBlocks": {
+        "conserve": 2,
+        "ample": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0031",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Community and belonging",
+      "topic": "Neighbor ties",
+      "baselineBlocks": {
+        "close": 2,
+        "reserved": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0032",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Community and belonging",
+      "topic": "Mutual aid",
+      "baselineBlocks": {
+        "reciprocity": 2,
+        "formal-services": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0033",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Community and belonging",
+      "topic": "Decision making",
+      "baselineBlocks": {
+        "household-autonomy": 2,
+        "collective-input": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0034",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Community and belonging",
+      "topic": "Social venue",
+      "baselineBlocks": {
+        "home": 2,
+        "public": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0035",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Community and belonging",
+      "topic": "Belonging",
+      "baselineBlocks": {
+        "local": 2,
+        "distributed": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0036",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Infrastructure and ecology",
+      "topic": "Energy supply",
+      "baselineBlocks": {
+        "grid": 2,
+        "independent": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0037",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Infrastructure and ecology",
+      "topic": "Thermal comfort",
+      "baselineBlocks": {
+        "active": 2,
+        "passive-first": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0038",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Infrastructure and ecology",
+      "topic": "Waste handling",
+      "baselineBlocks": {
+        "convenience": 2,
+        "recovery": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0039",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Infrastructure and ecology",
+      "topic": "Digital presence",
+      "baselineBlocks": {
+        "connected": 2,
+        "limited": 2
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xoi0040",
+      "decision": "add",
+      "note": "Distinct desired preferences examined against canonical and earlier experimental reasons.",
+      "category": "Infrastructure and ecology",
+      "topic": "Household resilience",
+      "baselineBlocks": {
+        "stock": 2,
+        "just-in-time": 2
+      },
+      "candidates": 3
+    }
+  ],
+  "additions": [
+    {
+      "id": "R:xoi0001:rent#CWOD1",
+      "topicId": "xoi0001",
+      "blockKey": "rent",
+      "text": "I would rent to preserve cash for another priority instead of putting it into a down payment.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.federalreserve.gov/publications/2025-supplemental-appendixes-report-economic-well-being-us-households-2024-appendix-b.htm"
+      ],
+      "note": "The survey documents upfront cost as a reason for current tenure. The allocation preference is inferred."
+    },
+    {
+      "id": "R:xoi0001:own#CWOD2",
+      "topicId": "xoi0001",
+      "blockKey": "own",
+      "text": "I want a home I can keep through retirement without needing someone else to renew a lease.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "note": "The survey documents interest in staying in one's home. The tenure mechanism is inferred."
+    },
+    {
+      "id": "R:xoi0001:rent#CWOD3",
+      "topicId": "xoi0001",
+      "blockKey": "rent",
+      "text": "I would rent in a neighborhood where buying would leave me with too few suitable homes to choose from.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.federalreserve.gov/publications/2025-supplemental-appendixes-report-economic-well-being-us-households-2024-appendix-b.htm"
+      ],
+      "note": "The survey discusses barriers to buying. The location-specific tradeoff is inferred."
+    },
+    {
+      "id": "R:xoi0002:attached#CWOD1",
+      "topicId": "xoi0002",
+      "blockKey": "attached",
+      "text": "I would choose a townhome to keep a private entrance and spend less on the building itself.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nahb.org/news-and-economics/press-releases/2025/02/affordability-headwinds-driving-home-buyers-interest-in-smaller-more-personalized-homes-in-2025"
+      ],
+      "note": "The builder survey documents townhome affordability. The combined appeal is inferred."
+    },
+    {
+      "id": "R:xoi0002:attached#CWOD2",
+      "topicId": "xoi0002",
+      "blockKey": "attached",
+      "text": "An attached home appeals to me if it allows an indoor route to a shared room when the weather is bad.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The cohousing research documents shared space and community. The connected-route motive is inferred."
+    },
+    {
+      "id": "R:xoi0002:detached#CWOD3",
+      "topicId": "xoi0002",
+      "blockKey": "detached",
+      "text": "I want daylight from more than the front and back of my home, including in the rooms in the middle.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nahb.org/news-and-economics/press-releases/2025/02/affordability-headwinds-driving-home-buyers-interest-in-smaller-more-personalized-homes-in-2025"
+      ],
+      "note": "The builder survey compares home forms. The daylight tradeoff is inferred."
+    },
+    {
+      "id": "R:xoi0003:compact#CWOD1",
+      "topicId": "xoi0003",
+      "blockKey": "compact",
+      "text": "I would choose a home where I can walk routinely rather than plan every outing around a vehicle.",
+      "status": "documented",
+      "sources": [
+        "https://www.nar.realtor/sites/default/files/documents/2023-community-and-transportation-preferences-survey-slides-06-20-2023.pdf#page=5"
+      ],
+      "researchContext": [],
+      "note": "The community-preference survey directly asks about walkable neighborhoods."
+    },
+    {
+      "id": "R:xoi0003:dispersed#CWOD2",
+      "topicId": "xoi0003",
+      "blockKey": "dispersed",
+      "text": "I would trade a longer trip to the store for a road where there is less traffic immediately outside my door.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nar.realtor/sites/default/files/documents/2023-community-and-transportation-preferences-survey-slides-06-20-2023.pdf#page=5"
+      ],
+      "note": "The survey contrasts home form and accessibility. The traffic rationale is inferred."
+    },
+    {
+      "id": "R:xoi0003:compact#CWOD3",
+      "topicId": "xoi0003",
+      "blockKey": "compact",
+      "text": "I would choose a place where I can remain independent even if I someday stop driving.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "note": "The study documents transportation and aging-in-place priorities. The compact settlement preference is inferred."
+    },
+    {
+      "id": "R:xoi0004:small#CWOD1",
+      "topicId": "xoi0004",
+      "blockKey": "small",
+      "text": "I would trade some floor area for better features at the same purchase price.",
+      "status": "documented",
+      "sources": [
+        "https://www.nahb.org/news-and-economics/press-releases/2025/04/millennial-buyers-prefer-better-not-bigger-homes"
+      ],
+      "researchContext": [],
+      "note": "The survey directly compares a smaller feature-rich home at the same price."
+    },
+    {
+      "id": "R:xoi0004:large#CWOD2",
+      "topicId": "xoi0004",
+      "blockKey": "large",
+      "text": "I want enough floor area for familiar furniture I intend to keep through the move.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nahb.org/news-and-economics/press-releases/2025/04/millennial-buyers-prefer-better-not-bigger-homes"
+      ],
+      "note": "The report documents choices over size and features. Bringing existing furniture is inferred."
+    },
+    {
+      "id": "R:xoi0004:small#CWOD3",
+      "topicId": "xoi0004",
+      "blockKey": "small",
+      "text": "I would use a compact floor plan to fit fewer stairs and keep the rooms I use within easy reach.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nahb.org/news-and-economics/press-releases/2025/04/millennial-buyers-prefer-better-not-bigger-homes"
+      ],
+      "note": "The report documents interest in feature-rich compact homes. The accessible layout motive is inferred."
+    },
+    {
+      "id": "R:xoi0005:move#CWOD1",
+      "topicId": "xoi0005",
+      "blockKey": "move",
+      "text": "I would move if my present housing costs were likely to crowd out other things I need in retirement.",
+      "status": "documented",
+      "sources": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "researchContext": [],
+      "note": "Respondents cite housing cost, maintenance, and taxes as reasons to consider moving."
+    },
+    {
+      "id": "R:xoi0005:stay#CWOD2",
+      "topicId": "xoi0005",
+      "blockKey": "stay",
+      "text": "I want to keep using the shops, bus stops, and services I already know how to reach.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "note": "The survey documents community and aging in place. Retaining established routes is inferred."
+    },
+    {
+      "id": "R:xoi0005:move#CWOD3",
+      "topicId": "xoi0005",
+      "blockKey": "move",
+      "text": "I would move before I needed help in order to choose a home better suited to my future needs myself.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "note": "The survey documents possible relocation and home modifications. Choosing the timing is inferred."
+    },
+    {
+      "id": "R:xoi0006:shared#CWOD1",
+      "topicId": "xoi0006",
+      "blockKey": "shared",
+      "text": "I would share a household where we can keep a well-equipped common room that none of us would maintain on our own.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The cohousing research examines shared settings. The equipment and maintenance decision is inferred."
+    },
+    {
+      "id": "R:xoi0006:private#CWOD2",
+      "topicId": "xoi0006",
+      "blockKey": "private",
+      "text": "I would rather invite people over intentionally than have guests arrive under house rules I did not help set.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The study discusses communal living and social support. Visitor authority is inferred."
+    },
+    {
+      "id": "R:xoi0006:shared#CWOD3",
+      "topicId": "xoi0006",
+      "blockKey": "shared",
+      "text": "I like sharing a home where everyday work gets noticed and acknowledged by the people it helps.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The source examines social support in cohousing. Recognition of work is inferred."
+    },
+    {
+      "id": "R:xoi0007:together#CWOD1",
+      "topicId": "xoi0007",
+      "blockKey": "together",
+      "text": "I would consider living with another generation to reduce what family members need to spend on separate homes.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/social-trends/2022/03/24/the-experiences-of-adults-in-multigenerational-households/"
+      ],
+      "researchContext": [],
+      "note": "The Pew survey documents financial reasons."
+    },
+    {
+      "id": "R:xoi0007:together#CWOD2",
+      "topicId": "xoi0007",
+      "blockKey": "together",
+      "text": "I would live with another generation for their company, even if nobody in the household needed daily care.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/social-trends/2022/03/24/the-experiences-of-adults-in-multigenerational-households/"
+      ],
+      "researchContext": [],
+      "note": "The Pew survey identifies companionship separately from caregiving."
+    },
+    {
+      "id": "R:xoi0007:separate#CWOD3",
+      "topicId": "xoi0007",
+      "blockKey": "separate",
+      "text": "I would keep a separate home so I can stay close as a relative without becoming the default person on call.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/social-trends/2022/03/24/the-experiences-of-adults-in-multigenerational-households/"
+      ],
+      "note": "The report distinguishes co-residence from caregiving. The boundary preference is inferred."
+    },
+    {
+      "id": "R:xoi0008:childfree#CWOD1",
+      "topicId": "xoi0008",
+      "blockKey": "childfree",
+      "text": "I do not feel a desire to become a parent, even if I can make room for children in other parts of my life.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/social-trends/2024/07/25/reasons-adults-give-for-not-having-children/"
+      ],
+      "researchContext": [],
+      "note": "The survey records lack of desire as a reason. The wording does not claim respondents had the same relationships with children."
+    },
+    {
+      "id": "R:xoi0008:childfree#CWOD2",
+      "topicId": "xoi0008",
+      "blockKey": "childfree",
+      "text": "I would rather devote more of my working life to developing the career I care about.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/social-trends/2024/07/25/reasons-adults-give-for-not-having-children/"
+      ],
+      "researchContext": [],
+      "note": "The survey reports focusing on other things such as career among reasons."
+    },
+    {
+      "id": "R:xoi0008:childfree#CWOD3",
+      "topicId": "xoi0008",
+      "blockKey": "childfree",
+      "text": "I would prefer to remain childfree if my partner and I did not both want to take on parenting.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/social-trends/2024/07/25/reasons-adults-give-for-not-having-children/"
+      ],
+      "note": "The source documents relationship and partner factors. The shared-intention preference is inferred."
+    },
+    {
+      "id": "R:xoi0009:professional-care#CWOD1",
+      "topicId": "xoi0009",
+      "blockKey": "professional-care",
+      "text": "I would use trained relief care so I can plan a dependable block of time for appointments or other responsibilities.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/ltss/family-caregiving/caregivers-respite-care/"
+      ],
+      "note": "The survey covers caregiver experience of respite. The scheduling example is inferred."
+    },
+    {
+      "id": "R:xoi0009:family-care#CWOD2",
+      "topicId": "xoi0009",
+      "blockKey": "family-care",
+      "text": "I would take on personal care myself when an important part of what I can offer is speaking the same home language.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/social-trends/2022/03/24/the-experiences-of-adults-in-multigenerational-households/"
+      ],
+      "note": "The survey documents family care. The shared-language motive is inferred."
+    },
+    {
+      "id": "R:xoi0009:professional-care#CWOD3",
+      "topicId": "xoi0009",
+      "blockKey": "professional-care",
+      "text": "I want some of the care to come from outside the family so the person receiving it can talk to someone outside our usual dynamics.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/ltss/family-caregiving/caregivers-respite-care/"
+      ],
+      "note": "Respite research documents outside support. The relationship motive is inferred."
+    },
+    {
+      "id": "R:xoi0010:animals#CWOD1",
+      "topicId": "xoi0010",
+      "blockKey": "animals",
+      "text": "I value having an animal in my household as a member of the family.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/short-reads/2023/07/07/about-half-us-of-pet-owners-say-their-pets-are-as-much-a-part-of-their-family-as-a-human-member/"
+      ],
+      "researchContext": [],
+      "note": "The survey directly measures pet owners' family-membership view."
+    },
+    {
+      "id": "R:xoi0010:animals#CWOD2",
+      "topicId": "xoi0010",
+      "blockKey": "animals",
+      "text": "I would choose a household with an animal in part because the care gives people something concrete to do together.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/short-reads/2023/07/07/about-half-us-of-pet-owners-say-their-pets-are-as-much-a-part-of-their-family-as-a-human-member/"
+      ],
+      "note": "The survey documents household attachment. The shared task motive is inferred."
+    },
+    {
+      "id": "R:xoi0010:animal-free#CWOD3",
+      "topicId": "xoi0010",
+      "blockKey": "animal-free",
+      "text": "I prefer an animal-free home so my decision about where to live does not also have to work for an animal.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/short-reads/2023/07/07/about-half-us-of-pet-owners-say-their-pets-are-as-much-a-part-of-their-family-as-a-human-member/"
+      ],
+      "note": "The source describes the family responsibilities people attribute to pets. The housing constraint is inferred."
+    },
+    {
+      "id": "R:xoi0011:car-light#CWOD1",
+      "topicId": "xoi0011",
+      "blockKey": "car-light",
+      "text": "I prefer trips that include movement I can do as part of the day without making separate time for exercise.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.tandfonline.com/doi/full/10.1080/17450101.2021.1897236"
+      ],
+      "note": "The e-bike study discusses extending cycling practice. Substituting routine travel for a separate exercise session is inferred."
+    },
+    {
+      "id": "R:xoi0011:car#CWOD2",
+      "topicId": "xoi0011",
+      "blockKey": "car",
+      "text": "I would choose a car when a regular chain of school, errands, and work has tight deadlines I need to meet in all weather.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ncst.ucdavis.edu/research-product/electric-bicycles-and-cargo-bikes-tools-parents-keep-biking-auto-centric"
+      ],
+      "note": "Family mobility research examines cycling and driving transitions. This time-and-weather preference is inferred."
+    },
+    {
+      "id": "R:xoi0011:car-light#CWOD3",
+      "topicId": "xoi0011",
+      "blockKey": "car-light",
+      "text": "I like being able to stop along a route without coordinating where a vehicle will be left for hours afterward.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nhtsa.gov/sites/nhtsa.gov/files/810972.pdf#page=43"
+      ],
+      "note": "The survey examines walking and cycling behaviors. Unplanned intermediary stops are an inferred preference."
+    },
+    {
+      "id": "R:xoi0012:nearby#CWOD1",
+      "topicId": "xoi0012",
+      "blockKey": "nearby",
+      "text": "I would keep trips close so I can take more regular breaks instead of using all of my annual time away on one journey.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.failteireland.ie/en/research-and-insights/travel-motivations-framework"
+      ],
+      "note": "The framework records travel motives. The frequency tradeoff is inferred."
+    },
+    {
+      "id": "R:xoi0012:farther#CWOD2",
+      "topicId": "xoi0012",
+      "blockKey": "farther",
+      "text": "I want enough distance from my daily surroundings to feel genuinely off duty.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.failteireland.ie/en/research-and-insights/travel-motivations-framework"
+      ],
+      "note": "The framework considers escape and relaxation. Their dependence on distance is inferred."
+    },
+    {
+      "id": "R:xoi0012:farther#CWOD3",
+      "topicId": "xoi0012",
+      "blockKey": "farther",
+      "text": "I would travel farther to return to a landscape or activity that I look forward to throughout the year.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.phocuswright.com/Travel-Research/Research-Updates/2022/travelers-know-where-they-want-to-go-and-many-have-been-there-before"
+      ],
+      "note": "The survey covers repeat destinations. Their distance and recurring personal meaning are inferred."
+    },
+    {
+      "id": "R:xoi0013:flexible-location#CWOD1",
+      "topicId": "xoi0013",
+      "blockKey": "flexible-location",
+      "text": "I favor working from home when it helps me concentrate and meet deadlines.",
+      "status": "documented",
+      "sources": [
+        "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PRC_2025.02.12_Covid-5-Year_REPORT.pdf#page=39"
+      ],
+      "researchContext": [],
+      "note": "Workers directly identify a benefit for productivity and deadlines."
+    },
+    {
+      "id": "R:xoi0013:on-site#CWOD2",
+      "topicId": "xoi0013",
+      "blockKey": "on-site",
+      "text": "I would choose on-site work to maintain relationships across teams I would rarely contact on purpose.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PRC_2025.02.12_Covid-5-Year_REPORT.pdf#page=39"
+      ],
+      "note": "The survey addresses workplace connection. Cross-team spontaneous ties are inferred."
+    },
+    {
+      "id": "R:xoi0013:on-site#CWOD3",
+      "topicId": "xoi0013",
+      "blockKey": "on-site",
+      "text": "I favor an on-site room when I need an ergonomic workstation or tools that I cannot keep where I live.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PRC_2025.02.12_Covid-5-Year_REPORT.pdf#page=39"
+      ],
+      "note": "The survey compares work locations. Equipment as a decision criterion is inferred."
+    },
+    {
+      "id": "R:xoi0014:shared#CWOD1",
+      "topicId": "xoi0014",
+      "blockKey": "shared",
+      "text": "I like being able to start a trip near one transit stop and leave the bike near a different stop.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.portland.gov/transportation/bike-share/documents/better-biketown-appendix-public-input-survey/download#page=6"
+      ],
+      "note": "The survey covers local bike-share benefits. One-way routing as an individual preference is inferred."
+    },
+    {
+      "id": "R:xoi0014:shared#CWOD2",
+      "topicId": "xoi0014",
+      "blockKey": "shared",
+      "text": "I would try shared equipment so I can find out whether I like a kind of trip before committing to owning the equipment.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ppms.trec.pdx.edu/media/project_files/NITC-RR-884b_Breaking_Barriers_Resident_Survey.pdf#page=147"
+      ],
+      "note": "The study captures reasons for trying bike share. Trying before purchase is inferred."
+    },
+    {
+      "id": "R:xoi0014:dedicated#CWOD3",
+      "topicId": "xoi0014",
+      "blockKey": "dedicated",
+      "text": "I prefer equipment I can leave set up for my usual cargo or child-carrying routine between trips.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.tandfonline.com/doi/full/10.1080/17450101.2021.1897236"
+      ],
+      "note": "The research describes e-bike use and how it fits daily practices. Persisting a setup is inferred."
+    },
+    {
+      "id": "R:xoi0015:predictable#CWOD1",
+      "topicId": "xoi0015",
+      "blockKey": "predictable",
+      "text": "I like to know that an accessible trip home is possible before I decide how late I can stay out.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+      ],
+      "note": "The report addresses mobility in community. The return-trip criterion is inferred."
+    },
+    {
+      "id": "R:xoi0015:predictable#CWOD2",
+      "topicId": "xoi0015",
+      "blockKey": "predictable",
+      "text": "I prefer a route I can plan around a dependable payment or access method so I do not need to solve that at the point of use.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.portland.gov/transportation/bike-share/documents/better-biketown-appendix-public-input-survey/download#page=3"
+      ],
+      "note": "The input survey covers access to shared mobility. The decision about predictability is inferred."
+    },
+    {
+      "id": "R:xoi0015:spontaneous#CWOD3",
+      "topicId": "xoi0015",
+      "blockKey": "spontaneous",
+      "text": "I want an outing short on reservations so I can change where I go when another place appeals to me more.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.failteireland.ie/en/research-and-insights/travel-motivations-framework"
+      ],
+      "note": "The framework organizes visitor objectives. Allowing discovery to redirect plans is inferred."
+    },
+    {
+      "id": "R:xoi0016:protected-free-time#CWOD1",
+      "topicId": "xoi0016",
+      "blockKey": "protected-free-time",
+      "text": "I value a block of free time long enough to rest before starting the activities I care about.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://autonomy.work/wp-content/uploads/2024/02/making-it-stick_-1.pdf#page=42"
+      ],
+      "note": "The pilot follow-up reports experiences with reduced work time. This use of a contiguous block is inferred."
+    },
+    {
+      "id": "R:xoi0016:protected-free-time#CWOD2",
+      "topicId": "xoi0016",
+      "blockKey": "protected-free-time",
+      "text": "I would protect some weekday hours so appointments and public services do not all have to compete for my evenings.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://autonomy.work/wp-content/uploads/2023/02/The-results-are-in-The-UKs-four-day-week-pilot.pdf#page=59"
+      ],
+      "note": "The pilot documents changes to work-life organization. Weekday access as a motive is inferred."
+    },
+    {
+      "id": "R:xoi0016:more-paid-work#CWOD3",
+      "topicId": "xoi0016",
+      "blockKey": "more-paid-work",
+      "text": "I would choose additional hours during a period when the extra work qualifies me for benefits I could not otherwise get.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.federalreserve.gov/consumerscommunities/shed.htm"
+      ],
+      "note": "The SHED covers household economic circumstances. The threshold preference is inferred."
+    },
+    {
+      "id": "R:xoi0017:routine#CWOD1",
+      "topicId": "xoi0017",
+      "blockKey": "routine",
+      "text": "I like starting and ending work at familiar times so I can be off duty mentally once I stop.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/PRC_2025.02.12_Covid-5-Year_REPORT.pdf#page=39"
+      ],
+      "note": "The report covers work-life balance. A repeatable transition is inferred."
+    },
+    {
+      "id": "R:xoi0017:routine#CWOD2",
+      "topicId": "xoi0017",
+      "blockKey": "routine",
+      "text": "I prefer a regular rhythm because it lets me reserve recurring time with someone outside my household.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.bls.gov/news.release/atus.nr0.htm"
+      ],
+      "note": "The time-use survey documents time spent socializing. Synchronizing visits is inferred."
+    },
+    {
+      "id": "R:xoi0017:flexible#CWOD3",
+      "topicId": "xoi0017",
+      "blockKey": "flexible",
+      "text": "I want to rearrange the week when necessary so I can use facilities when they are quieter.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://autonomy.work/wp-content/uploads/2024/02/making-it-stick_-1.pdf#page=42"
+      ],
+      "note": "The report documents rearranged time. Avoiding crowded hours is inferred."
+    },
+    {
+      "id": "R:xoi0018:specialize#CWOD1",
+      "topicId": "xoi0018",
+      "blockKey": "specialize",
+      "text": "I favor having a known lead for a task so there is someone responsible for noticing when supplies or recurring appointments are due.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.iza.org/index.php/publications/dp/16097/marriage-versus-cohabitation-how-specialization-and-time-use-differ-by-relationship-type"
+      ],
+      "note": "The study examines specialization and time use. Responsibility for anticipatory work is inferred."
+    },
+    {
+      "id": "R:xoi0018:rotate#CWOD2",
+      "topicId": "xoi0018",
+      "blockKey": "rotate",
+      "text": "I would rotate cooking so each person gets to shape what the household eats.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9630964/"
+      ],
+      "note": "The diary study examines cooking by couples. Influence over meal choices is inferred."
+    },
+    {
+      "id": "R:xoi0018:rotate#CWOD3",
+      "topicId": "xoi0018",
+      "blockKey": "rotate",
+      "text": "I like rotating tasks because it helps us see the parts of a job we might overlook from the outside.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://journals.sagepub.com/doi/10.1177/019251391012001007"
+      ],
+      "note": "The study examines measuring the division of labor. Personal visibility gained from rotation is inferred."
+    },
+    {
+      "id": "R:xoi0019:make#CWOD1",
+      "topicId": "xoi0019",
+      "blockKey": "make",
+      "text": "I like making something when I can produce a version that fits an awkward space or a particular person.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repaircafesf.org/2026/06/21/meet-our-most-dedicated-repairer-volunteers-to-date/"
+      ],
+      "note": "The repair volunteers discuss making and adaptive skill. Item fit as a provisioning motive is inferred."
+    },
+    {
+      "id": "R:xoi0019:buy#CWOD2",
+      "topicId": "xoi0019",
+      "blockKey": "buy",
+      "text": "I prefer a finished item when a seller can stand behind whether the whole thing works.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://commission.europa.eu/system/files/2018-10/ec_circular_economy_final_report_0.pdf#page=149"
+      ],
+      "note": "The consumer study examines product guarantees and replacement. Choosing a finished item for accountability is inferred."
+    },
+    {
+      "id": "R:xoi0019:buy#CWOD3",
+      "topicId": "xoi0019",
+      "blockKey": "buy",
+      "text": "I would buy from others so I can use my own making time on a smaller number of things I care about.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.bls.gov/news.release/atus.nr0.htm"
+      ],
+      "note": "The survey documents time allocations. Deliberate specialization of leisure is inferred."
+    },
+    {
+      "id": "R:xoi0020:solitary#CWOD1",
+      "topicId": "xoi0020",
+      "blockKey": "solitary",
+      "text": "I like solitary rest because I can read or daydream for an uncertain length of time without needing to match anyone else's plans.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.bls.gov/ted/2026/americans-age-15-and-over-read-for-an-average-of-16-minutes-per-day-in-2025.htm"
+      ],
+      "note": "Time-use data document reading for personal interest. The pacing motive is inferred."
+    },
+    {
+      "id": "R:xoi0020:social#CWOD2",
+      "topicId": "xoi0020",
+      "blockKey": "social",
+      "text": "I unwind with other people whose company makes it easier for me to put my own worries in perspective.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://academic.oup.com/pnasnexus/article/5/3/pgag014/8519258"
+      ],
+      "note": "The time-use study examines associations with reported well-being. The mechanism is inferred."
+    },
+    {
+      "id": "R:xoi0020:social#CWOD3",
+      "topicId": "xoi0020",
+      "blockKey": "social",
+      "text": "I prefer a social form of rest because having someone to meet helps me keep the time protected.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.bls.gov/news.release/atus.nr0.htm"
+      ],
+      "note": "The survey documents socializing time. Accountability for keeping the break is inferred."
+    },
+    {
+      "id": "R:xoi0021:few#CWOD1",
+      "topicId": "xoi0021",
+      "blockKey": "few",
+      "text": "I would keep a short list of familiar possessions so I know which parts and supplies I need to maintain them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://commission.europa.eu/system/files/2018-10/ec_circular_economy_final_report_0.pdf#page=149"
+      ],
+      "note": "The consumer study documents repair barriers and available parts. Standardizing a household inventory is inferred."
+    },
+    {
+      "id": "R:xoi0021:many#CWOD2",
+      "topicId": "xoi0021",
+      "blockKey": "many",
+      "text": "I like keeping tools and materials I can lend or use to fix something for someone else.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repaircafesf.org/2026/06/21/meet-our-most-dedicated-repairer-volunteers-to-date/"
+      ],
+      "note": "The repair organization describes volunteers lending their resources and skills. Choosing a larger home inventory is inferred."
+    },
+    {
+      "id": "R:xoi0021:many#CWOD3",
+      "topicId": "xoi0021",
+      "blockKey": "many",
+      "text": "I like having one or two substitutes for items I use constantly so a broken or borrowed one does not have to interrupt the activity.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://commission.europa.eu/system/files/2018-10/ec_circular_economy_final_report_0.pdf#page=149"
+      ],
+      "note": "The study covers replacement decisions after failure. Having substitutes as a motive is inferred."
+    },
+    {
+      "id": "R:xoi0022:replace#CWOD1",
+      "topicId": "xoi0022",
+      "blockKey": "replace",
+      "text": "I would replace something when a repair costs nearly as much as an acceptable new version.",
+      "status": "documented",
+      "sources": [
+        "https://commission.europa.eu/system/files/2018-10/ec_circular_economy_final_report_0.pdf#page=149"
+      ],
+      "researchContext": [],
+      "note": "The study records high relative repair cost as a reason consumers decline repair."
+    },
+    {
+      "id": "R:xoi0022:replace#CWOD2",
+      "topicId": "xoi0022",
+      "blockKey": "replace",
+      "text": "I would replace an item if I cannot get the part it needs.",
+      "status": "documented",
+      "sources": [
+        "https://commission.europa.eu/system/files/2018-10/ec_circular_economy_final_report_0.pdf#page=149"
+      ],
+      "researchContext": [],
+      "note": "The study records unavailable parts as a barrier to repair. The item is understood to require the part."
+    },
+    {
+      "id": "R:xoi0022:repair#CWOD3",
+      "topicId": "xoi0022",
+      "blockKey": "repair",
+      "text": "I like a repair that keeps an item I know how to use without having to relearn its controls.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repaircafesf.org/2026/06/21/meet-our-most-dedicated-repairer-volunteers-to-date/"
+      ],
+      "note": "The organization documents preservation through repair. Familiar operation is inferred."
+    },
+    {
+      "id": "R:xoi0022:repair#CWOD4",
+      "topicId": "xoi0022",
+      "blockKey": "repair",
+      "text": "I like repairing an item with another person because it gives us a useful project to work through together.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repaircafesf.org/2026/06/21/meet-our-most-dedicated-repairer-volunteers-to-date/"
+      ],
+      "note": "Volunteer accounts document social repair. The household decision is inferred."
+    },
+    {
+      "id": "R:xoi0023:used#CWOD1",
+      "topicId": "xoi0023",
+      "blockKey": "used",
+      "text": "I look secondhand when I want designs that regular shops no longer carry.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://cf-assets-tup.thredup.com/resale_report/2024/ThredUp_2024_Resale%20Report.pdf#page=6"
+      ],
+      "note": "The industry report documents resale shopping motives. Searching discontinued designs is inferred."
+    },
+    {
+      "id": "R:xoi0023:new#CWOD2",
+      "topicId": "xoi0023",
+      "blockKey": "new",
+      "text": "I prefer buying something new if I want to know I can get compatible parts and accessories for it over time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://commission.europa.eu/system/files/2018-10/ec_circular_economy_final_report_0.pdf#page=149"
+      ],
+      "note": "The study documents parts availability as an issue. Newness as a cue is conditional and inferred."
+    },
+    {
+      "id": "R:xoi0023:used#CWOD3",
+      "topicId": "xoi0023",
+      "blockKey": "used",
+      "text": "I use resale to try an unfamiliar brand without making it my only option at a full retail price.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://cf-assets-tup.thredup.com/resale_report/2024/ThredUp_2024_Resale%20Report.pdf#page=10"
+      ],
+      "note": "The report describes consumers reaching brands through resale. The commitment motive is inferred."
+    },
+    {
+      "id": "R:xoi0024:save#CWOD1",
+      "topicId": "xoi0024",
+      "blockKey": "save",
+      "text": "I save toward a named expense so I can tell which priorities are already funded and which still need time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.federalreserve.gov/consumerscommunities/shed.htm"
+      ],
+      "note": "SHED measures savings and household financial well-being. Purpose-specific clarity is inferred."
+    },
+    {
+      "id": "R:xoi0024:spend#CWOD2",
+      "topicId": "xoi0024",
+      "blockKey": "spend",
+      "text": "I would spend now on a durable improvement that lowers the work or bills I face every month.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.federalreserve.gov/consumerscommunities/shed.htm"
+      ],
+      "note": "SHED documents recurring expenses and financial strain. This tradeoff is inferred."
+    },
+    {
+      "id": "R:xoi0024:spend#CWOD3",
+      "topicId": "xoi0024",
+      "blockKey": "spend",
+      "text": "I would rather use some of my margin to meet a need someone close to me has now, even if that delays my own savings target.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.federalreserve.gov/consumerscommunities/shed.htm"
+      ],
+      "note": "The survey covers household finances. Helping before the need passes is inferred."
+    },
+    {
+      "id": "R:xoi0025:pool#CWOD1",
+      "topicId": "xoi0025",
+      "blockKey": "pool",
+      "text": "I prefer one shared pot because it lets us see where we stand together without comparing two balances every time we plan something.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.bankrate.com/credit-cards/news/couples-finances/"
+      ],
+      "note": "The survey examines combined and separate accounts. Planning clarity is inferred."
+    },
+    {
+      "id": "R:xoi0025:pool#CWOD2",
+      "topicId": "xoi0025",
+      "blockKey": "pool",
+      "text": "I want the household's unpaid work to count the same as paid income when we decide who gets to use money.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.bankrate.com/credit-cards/news/couples-finances/"
+      ],
+      "note": "The survey documents pooling choices. Valuing unpaid work through pooling is inferred."
+    },
+    {
+      "id": "R:xoi0025:separate#CWOD3",
+      "topicId": "xoi0025",
+      "blockKey": "separate",
+      "text": "I would use separate accounts if it lets each person buy a gift for the other without giving away the surprise.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.bankrate.com/credit-cards/news/couples-finances/"
+      ],
+      "note": "The survey documents separate accounts. Surprise gifts are inferred."
+    },
+    {
+      "id": "R:xoi0025:separate#CWOD4",
+      "topicId": "xoi0025",
+      "blockKey": "separate",
+      "text": "I like having a distinct account when records will need to distinguish money for another household from our own shared spending.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.bankrate.com/credit-cards/news/couples-finances/"
+      ],
+      "note": "The survey documents separate accounts. Complex-household accounting is inferred."
+    },
+    {
+      "id": "R:xoi0026:cook#CWOD1",
+      "topicId": "xoi0026",
+      "blockKey": "cook",
+      "text": "I like making a meal in a batch when I can turn what is left into several different lunches.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ers.usda.gov/publications/89343"
+      ],
+      "note": "The USDA study compares time and spending on meals. Transforming leftovers is inferred."
+    },
+    {
+      "id": "R:xoi0026:cook#CWOD2",
+      "topicId": "xoi0026",
+      "blockKey": "cook",
+      "text": "I want to cook because preparing a family dish with someone is a way we can spend time together.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9630964/"
+      ],
+      "note": "The study observes cooking in households. Joint preparation as valued shared time is inferred."
+    },
+    {
+      "id": "R:xoi0026:convenience#CWOD3",
+      "topicId": "xoi0026",
+      "blockKey": "convenience",
+      "text": "I prefer prepared food when people eat at different times and each needs a meal they can manage independently.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://ers.usda.gov/publications/89343"
+      ],
+      "note": "The USDA study documents convenience-food consumption. Staggered household meals are an inferred motive."
+    },
+    {
+      "id": "R:xoi0026:convenience#CWOD4",
+      "topicId": "xoi0026",
+      "blockKey": "convenience",
+      "text": "I would choose a prepared portion when cooking in quantities my household can finish would be harder to manage.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ers.usda.gov/amber-waves/2018/june/higher-incomes-and-greater-time-constraints-lead-to-purchasing-more-convenience-foods"
+      ],
+      "note": "USDA distinguishes convenience foods and household patterns. Portion sizing is inferred."
+    },
+    {
+      "id": "R:xoi0027:grow#CWOD1",
+      "topicId": "xoi0027",
+      "blockKey": "grow",
+      "text": "I would grow a crop tied to dishes I value when I cannot find that variety reliably in local shops.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://research.fs.usda.gov/treesearch/58248"
+      ],
+      "note": "The community-gardening study examines participant motives. Local availability of a particular variety is inferred."
+    },
+    {
+      "id": "R:xoi0027:grow#CWOD2",
+      "topicId": "xoi0027",
+      "blockKey": "grow",
+      "text": "I value growing food with neighbors because the garden gives us something we can keep working on together.",
+      "status": "documented",
+      "sources": [
+        "https://research.fs.usda.gov/treesearch/58248"
+      ],
+      "researchContext": [],
+      "note": "The qualitative study documents social dimensions of participant motivation."
+    },
+    {
+      "id": "R:xoi0027:purchase#CWOD3",
+      "topicId": "xoi0027",
+      "blockKey": "purchase",
+      "text": "I prefer buying from nearby growers because I want to support people who already know how to grow well in this area.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://research.fs.usda.gov/treesearch/58248"
+      ],
+      "note": "The source examines urban growing. Supporting an established grower through purchase is inferred."
+    },
+    {
+      "id": "R:xoi0028:plant-centered#CWOD1",
+      "topicId": "xoi0028",
+      "blockKey": "plant-centered",
+      "text": "I choose a plant-centered pattern partly because I want the way I eat to reflect how I think humans should treat animals.",
+      "status": "documented",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7042611/"
+      ],
+      "researchContext": [],
+      "note": "The evidence map reports animal ethics among self-reported motivations."
+    },
+    {
+      "id": "R:xoi0028:plant-centered#CWOD2",
+      "topicId": "xoi0028",
+      "blockKey": "plant-centered",
+      "text": "I favor plant-centered meals because I want my diet to reflect concern about environmental effects.",
+      "status": "documented",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7042611/"
+      ],
+      "researchContext": [],
+      "note": "The evidence map distinguishes environmental motivations among reported reasons."
+    },
+    {
+      "id": "R:xoi0028:mixed#CWOD3",
+      "topicId": "xoi0028",
+      "blockKey": "mixed",
+      "text": "I keep a mixed pattern because I want room to eat what is served at a shared table while choosing differently when I plan the meal.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://climatecommunication.yale.edu/publications/climate-change-and-the-american-diet/toc/4/"
+      ],
+      "note": "The survey examines barriers to dietary changes. The social flexibility preference is inferred."
+    },
+    {
+      "id": "R:xoi0029:cultivated#CWOD1",
+      "topicId": "xoi0029",
+      "blockKey": "cultivated",
+      "text": "I want a deliberately arranged route so I can get around the yard with the people who visit me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/watersense/best-management-practices"
+      ],
+      "note": "The best practices cover planned landscape use and maintenance. Broadly accessible routes are inferred."
+    },
+    {
+      "id": "R:xoi0029:cultivated#CWOD2",
+      "topicId": "xoi0029",
+      "blockKey": "cultivated",
+      "text": "I prefer visible beds and paths because they make it easier to share a set of responsibilities for tending the yard.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://research.fs.usda.gov/treesearch/58248"
+      ],
+      "note": "The community garden study documents shared spaces. Assigned maintenance made legible by layout is inferred."
+    },
+    {
+      "id": "R:xoi0029:habitat-led#CWOD3",
+      "topicId": "xoi0029",
+      "blockKey": "habitat-led",
+      "text": "I would choose planting that changes visibly over the year because noticing those changes is part of why I spend time outside.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/watersense/best-management-practices"
+      ],
+      "note": "The resource discusses choices suited to conditions. The seasonal attention motive is inferred."
+    },
+    {
+      "id": "R:xoi0030:conserve#CWOD1",
+      "topicId": "xoi0030",
+      "blockKey": "conserve",
+      "text": "I would conserve water so I can keep using some for the part of my landscape I care most about.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/watersense/best-management-practices"
+      ],
+      "note": "The resource recognizes prioritization and water management. The within-household tradeoff is inferred."
+    },
+    {
+      "id": "R:xoi0030:conserve#CWOD2",
+      "topicId": "xoi0030",
+      "blockKey": "conserve",
+      "text": "I prefer habits that reduce the amount of drinking-quality water used for tasks without that requirement.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/watersense/best-management-practices"
+      ],
+      "note": "The resource considers alternative water sources and efficient end use. The preference is inferred."
+    },
+    {
+      "id": "R:xoi0030:ample#CWOD3",
+      "topicId": "xoi0030",
+      "blockKey": "ample",
+      "text": "I want enough water available for household work that needs to happen on demand, even if that means conserving more in other uses.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/watersense/best-management-practices"
+      ],
+      "note": "The resource distinguishes end uses and management choices. Prioritization of on-demand household uses is inferred."
+    },
+    {
+      "id": "R:xoi0031:close#CWOD1",
+      "topicId": "xoi0031",
+      "blockKey": "close",
+      "text": "I want neighbors who would notice if something unusual happened to my home while I was away.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.americorps.gov/sites/default/files/document/CEV_EngagingNeighbors_01222024_final_508.pdf#page=2"
+      ],
+      "note": "The report documents forms of neighbor engagement. Mutual observation is inferred."
+    },
+    {
+      "id": "R:xoi0031:close#CWOD2",
+      "topicId": "xoi0031",
+      "blockKey": "close",
+      "text": "I prefer getting to know nearby people well enough to talk through a shared problem before the only option feels like making a complaint.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.americorps.gov/sites/default/files/document/CEV_EngagingNeighbors_01222024_final_508.pdf#page=2"
+      ],
+      "note": "The source records neighbor interaction. Early informal dispute resolution is inferred."
+    },
+    {
+      "id": "R:xoi0031:reserved#CWOD3",
+      "topicId": "xoi0031",
+      "blockKey": "reserved",
+      "text": "I prefer cordial distance so I can decide when to disclose changes in my household on my own terms.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/livable-communities/communities-safety-connection/"
+      ],
+      "note": "The survey describes community ties. Managing disclosure by keeping ties reserved is inferred."
+    },
+    {
+      "id": "R:xoi0032:reciprocity#CWOD1",
+      "topicId": "xoi0032",
+      "blockKey": "reciprocity",
+      "text": "I like a network where I can trade different kinds of help at different times without pricing each favor.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.americorps.gov/about/our-impact/volunteering-civic-life"
+      ],
+      "note": "AmeriCorps documents informal helping. The non-monetary exchange preference is inferred."
+    },
+    {
+      "id": "R:xoi0032:formal-services#CWOD2",
+      "topicId": "xoi0032",
+      "blockKey": "formal-services",
+      "text": "I prefer a service when I want to ask for help without making my need known to the people I live near.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://stacks.cdc.gov/view/cdc/208309"
+      ],
+      "note": "The survey studies community resource use. Confidentiality as a reason for preferring formal services is inferred."
+    },
+    {
+      "id": "R:xoi0032:formal-services#CWOD3",
+      "topicId": "xoi0032",
+      "blockKey": "formal-services",
+      "text": "I prefer a service with a second person who can step in if the one I usually call is away.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.aarp.org/pri/topics/ltss/family-caregiving/caregivers-respite-care/"
+      ],
+      "note": "The survey covers respite care arrangements. Organized substitution is inferred."
+    },
+    {
+      "id": "R:xoi0033:collective-input#CWOD1",
+      "topicId": "xoi0033",
+      "blockKey": "collective-input",
+      "text": "I want neighbors to help set the rules we will all be expected to explain to new residents.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The cohousing research addresses participatory living. Legitimate onboarding rules as a motive are inferred."
+    },
+    {
+      "id": "R:xoi0033:collective-input#CWOD2",
+      "topicId": "xoi0033",
+      "blockKey": "collective-input",
+      "text": "I favor deciding together when shared costs will be distributed unevenly and that burden deserves a public explanation.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The source examines communal governance. Transparent distribution is inferred."
+    },
+    {
+      "id": "R:xoi0033:household-autonomy#CWOD3",
+      "topicId": "xoi0033",
+      "blockKey": "household-autonomy",
+      "text": "I prefer to test a change privately first so I can learn what works before asking anyone else to commit.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The research on shared living gives context for household-level and group-level choice. Reversible experimentation is inferred."
+    },
+    {
+      "id": "R:xoi0034:public#CWOD1",
+      "topicId": "xoi0034",
+      "blockKey": "public",
+      "text": "I like public venues with a quieter corner, accessible seating, or other facilities my home cannot offer everyone.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/internet/2013/12/11/section-2-public-libraries-importance-and-impact/"
+      ],
+      "note": "The library survey documents valued resources and space. Hosting to meet access needs is inferred."
+    },
+    {
+      "id": "R:xoi0034:public#CWOD2",
+      "topicId": "xoi0034",
+      "blockKey": "public",
+      "text": "I prefer a venue where a participant can leave when needed without the etiquette of leaving someone's private gathering.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://knightfoundation.org/articles/research/knight-foundationnorc-survey-on-public-libraries-2026/"
+      ],
+      "note": "The survey concerns public space and community use. Flexible departure is inferred."
+    },
+    {
+      "id": "R:xoi0034:home#CWOD3",
+      "topicId": "xoi0034",
+      "blockKey": "home",
+      "text": "I like meeting at home when I want to use things we already keep there, such as a family object or our regular game supplies.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://repository.library.northeastern.edu/files/neu%3A979/fulltext.pdf#page=69"
+      ],
+      "note": "The cohousing study documents residential meeting spaces. Using personal objects in a gathering is inferred."
+    },
+    {
+      "id": "R:xoi0035:local#CWOD1",
+      "topicId": "xoi0035",
+      "blockKey": "local",
+      "text": "I want to belong somewhere where I can see the outcome of work I do with other people over a period of years.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.americorps.gov/about/our-impact/volunteering-civic-life"
+      ],
+      "note": "The engagement survey discusses informal and formal civic involvement. Witnessing long-term results is inferred."
+    },
+    {
+      "id": "R:xoi0035:distributed#CWOD2",
+      "topicId": "xoi0035",
+      "blockKey": "distributed",
+      "text": "I value belonging to a group I can take part in asynchronously when my schedule would keep me out of most local meetings.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://pubmed.ncbi.nlm.nih.gov/20086265/"
+      ],
+      "note": "The study examines why people start online support groups. Schedule-based participation is inferred."
+    },
+    {
+      "id": "R:xoi0035:distributed#CWOD3",
+      "topicId": "xoi0035",
+      "blockKey": "distributed",
+      "text": "I like being part of a group that includes people with different local assumptions, because it helps me see the customs I take for granted.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/internet/2026/10/14/online-community-and-connection-in-america/"
+      ],
+      "note": "The survey documents online community participation. Comparative self-understanding is inferred."
+    },
+    {
+      "id": "R:xoi0036:independent#CWOD1",
+      "topicId": "xoi0036",
+      "blockKey": "independent",
+      "text": "I would like local generation where it lets me align how I get electricity with my environmental priorities.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/short-reads/2022/10/14/home-solar-panel-adoption-continues-to-rise-in-the-u-s/"
+      ],
+      "note": "Home solar respondents cited environmental reasons. Preferring independent supply over grid-connected solar is inferred."
+    },
+    {
+      "id": "R:xoi0036:independent#CWOD2",
+      "topicId": "xoi0036",
+      "blockKey": "independent",
+      "text": "I would consider producing my own power when I want more control over how exposed my budget is to future utility prices.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/short-reads/2022/10/14/home-solar-panel-adoption-continues-to-rise-in-the-u-s/"
+      ],
+      "note": "Respondents cite saving on bills. Price exposure as a motive for independent supply is inferred."
+    },
+    {
+      "id": "R:xoi0036:grid#CWOD3",
+      "topicId": "xoi0036",
+      "blockKey": "grid",
+      "text": "I prefer staying connected when I can send electricity I do not use to other people through the same system.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/short-reads/2022/10/14/home-solar-panel-adoption-continues-to-rise-in-the-u-s/"
+      ],
+      "note": "The report discusses adoption of household solar. Sharing surplus as a grid-connection motive is inferred."
+    },
+    {
+      "id": "R:xoi0037:passive-first#CWOD1",
+      "topicId": "xoi0037",
+      "blockKey": "passive-first",
+      "text": "I like using window placement and shade so a room can feel more comfortable without a fan running nearby.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.energy.gov/sites/prod/files/guide_to_passive_solar_home_design.pdf#page=1"
+      ],
+      "note": "The guide documents design and shading principles. Low noise as a comfort preference is inferred."
+    },
+    {
+      "id": "R:xoi0037:passive-first#CWOD2",
+      "topicId": "xoi0037",
+      "blockKey": "passive-first",
+      "text": "I favor rooms that use winter sunlight in ways that make me want to spend time in them during daylight.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.energy.gov/sites/prod/files/guide_to_passive_solar_home_design.pdf#page=1"
+      ],
+      "note": "The guide describes collecting daylight and solar heat. Enjoying the room at particular hours is inferred."
+    },
+    {
+      "id": "R:xoi0037:active#CWOD3",
+      "topicId": "xoi0037",
+      "blockKey": "active",
+      "text": "I want a thermostat-controlled space I can precondition before I arrive, without waiting for the building to respond to outdoor conditions.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.energy.gov/sites/prod/files/guide_to_passive_solar_home_design.pdf#page=1"
+      ],
+      "note": "The design guide describes weather-dependent thermal effects. Advance control as an active-system motive is inferred."
+    },
+    {
+      "id": "R:xoi0038:recovery#CWOD1",
+      "topicId": "xoi0038",
+      "blockKey": "recovery",
+      "text": "I prefer composting because I can return some of what came through my kitchen to the soil I use.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/sustainable-management-food/benefits-using-compost"
+      ],
+      "note": "EPA describes soil benefits from compost. The household-scale closed loop is an inferred preference distinct from general recovery of resources."
+    },
+    {
+      "id": "R:xoi0038:recovery#CWOD2",
+      "topicId": "xoi0038",
+      "blockKey": "recovery",
+      "text": "I value taking responsibility for sorting household waste because seeing how much we produce changes what I choose to bring home.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/recycle/composting-home"
+      ],
+      "note": "EPA describes collecting and sorting inputs. Using that visibility to change purchases is inferred."
+    },
+    {
+      "id": "R:xoi0038:convenience#CWOD3",
+      "topicId": "xoi0038",
+      "blockKey": "convenience",
+      "text": "I prefer disposal arrangements that do not require storing some forms of waste at home until I can process them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.epa.gov/recycle/composting-home"
+      ],
+      "note": "EPA discusses collecting and managing scraps. Avoiding on-site storage is inferred."
+    },
+    {
+      "id": "R:xoi0039:connected#CWOD1",
+      "topicId": "xoi0039",
+      "blockKey": "connected",
+      "text": "I like staying connected because I can contribute to groups at hours that would be inconvenient for any live meeting.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/internet/2026/10/14/online-community-and-connection-in-america/"
+      ],
+      "note": "The survey documents online connection. Asynchronous contribution is inferred."
+    },
+    {
+      "id": "R:xoi0039:connected#CWOD2",
+      "topicId": "xoi0039",
+      "blockKey": "connected",
+      "text": "I prefer to stay digitally reachable so I can share a creative project with people outside the institutions I have access to locally.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/internet/2026/10/14/online-community-and-connection-in-america/"
+      ],
+      "note": "The survey concerns online communities. Reaching collaborators outside existing institutions is inferred."
+    },
+    {
+      "id": "R:xoi0039:limited#CWOD3",
+      "topicId": "xoi0039",
+      "blockKey": "limited",
+      "text": "I prefer fewer online services I have to learn, monitor, and update when the way they work changes.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pewresearch.org/internet/2023/10/18/how-americans-protect-their-online-data/"
+      ],
+      "note": "The survey documents protective behavior. Reducing maintenance of digital accounts is inferred."
+    },
+    {
+      "id": "R:xoi0040:stock#CWOD1",
+      "topicId": "xoi0040",
+      "blockKey": "stock",
+      "text": "I like putting supplies aside while my household can test which items we actually use and replace what proves unsuitable.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.fema.gov/sites/default/files/documents/fema_icpd_2024-national-household-survey-on-disaster-preparedness-findings_05072025.pdf#page=8"
+      ],
+      "note": "The survey documents household preparations. Testing and replacement as reasons to keep stock are inferred."
+    },
+    {
+      "id": "R:xoi0040:stock#CWOD2",
+      "topicId": "xoi0040",
+      "blockKey": "stock",
+      "text": "I keep extra supplies partly so I can offer something useful to nearby people if they run short.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unitedway.org/preparedness-survey-2026-snapshot"
+      ],
+      "note": "The survey examines household preparedness. Sharing a reserve is inferred."
+    },
+    {
+      "id": "R:xoi0040:just-in-time#CWOD3",
+      "topicId": "xoi0040",
+      "blockKey": "just-in-time",
+      "text": "I prefer buying some supplies as needed so my money stays available for unavoidable expenses now.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.unitedway.org/news/over-half-of-adults-worry-about-a-disaster-but-cost-keeps-them-from-preparing"
+      ],
+      "note": "The survey directly reports cost as a barrier. Allocating the funds to immediate expenses is inferred."
+    }
+  ]
+}
