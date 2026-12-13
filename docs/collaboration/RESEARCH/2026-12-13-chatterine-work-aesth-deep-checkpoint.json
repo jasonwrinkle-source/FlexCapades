@@ -5,43 +5,8 @@
     "sha256": "5e9456ccb5247e9a19ac34d513fdc30ae3da31dad7a670b0d2aabb0738ce12da",
     "topics": 50
   },
-  "reviewedTopicCount": 6,
+  "reviewedTopicCount": 41,
   "remainingTopicIds": [
-    "xae0005",
-    "xae0006",
-    "xae0007",
-    "xae0037",
-    "xae0008",
-    "xae0009",
-    "xae0010",
-    "xae0040",
-    "xae0041",
-    "xae0042",
-    "xae0049",
-    "xae0050",
-    "xae0011",
-    "xae0012",
-    "xae0013",
-    "xae0014",
-    "xae0015",
-    "xae0016",
-    "xae0017",
-    "xae0018",
-    "xae0019",
-    "xae0020",
-    "xae0021",
-    "xae0045",
-    "xae0048",
-    "xae0022",
-    "xae0032",
-    "xae0036",
-    "xae0043",
-    "xae0046",
-    "xae0033",
-    "xae0034",
-    "xae0035",
-    "xae0044",
-    "xae0047",
     "xae0023",
     "xae0024",
     "xae0025",
@@ -128,6 +93,450 @@
         "generative-co-creation": 4
       },
       "candidates": 3
+    },
+    {
+      "id": "xae0005",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Music & Sound",
+      "topic": "Song focus",
+      "baselineBlocks": {
+        "words": 4,
+        "both-carry-it": 4,
+        "music": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xae0006",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Music & Sound",
+      "topic": "Performance",
+      "baselineBlocks": {
+        "live": 4,
+        "recorded": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xae0007",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Music & Sound",
+      "topic": "Music taste",
+      "baselineBlocks": {
+        "popular": 4,
+        "art": 4,
+        "classical": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xae0037",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Music & Sound",
+      "topic": "Virtuosity vs. Rawness",
+      "baselineBlocks": {
+        "disciplined-mastery": 4,
+        "outsider-raw-authenticity": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0008",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Story & Word",
+      "topic": "Fiction",
+      "baselineBlocks": {
+        "genre": 4,
+        "literary-genre": 4,
+        "literary": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xae0009",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Story & Word",
+      "topic": "Story focus",
+      "baselineBlocks": {
+        "plot": 4,
+        "plot-through-character": 4,
+        "character": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0010",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Story & Word",
+      "topic": "Story medium",
+      "baselineBlocks": {
+        "film": 4,
+        "literature": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0040",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Story & Word",
+      "topic": "Plot vs. Atmosphere",
+      "baselineBlocks": {
+        "tight-narrative-engine": 4,
+        "lingering-mood-drift": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0041",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Story & Word",
+      "topic": "Ambiguity vs. Closure",
+      "baselineBlocks": {
+        "haunting-open-ending": 4,
+        "earned-cathartic-closure": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0042",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Story & Word",
+      "topic": "Realism vs. Speculation",
+      "baselineBlocks": {
+        "psychological-realism": 4,
+        "mythic-speculative-worlds": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0049",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Story & Word",
+      "topic": "Tragedy",
+      "baselineBlocks": {
+        "catharsis": 4,
+        "affirmation": 4,
+        "impossible-now": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xae0050",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Story & Word",
+      "topic": "Comedy and the comic",
+      "baselineBlocks": {
+        "superiority": 4,
+        "incongruity": 4,
+        "relief": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xae0011",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Beauty & Adornment",
+      "topic": "Enhancement",
+      "baselineBlocks": {
+        "natural": 4,
+        "subtly-enhanced": 4,
+        "enhanced": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0012",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Beauty & Adornment",
+      "topic": "Style",
+      "baselineBlocks": {
+        "minimal": 4,
+        "edited-boldness": 4,
+        "maximal": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xae0013",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Beauty & Adornment",
+      "topic": "Fashion",
+      "baselineBlocks": {
+        "self-expression": 4,
+        "coded-expression": 4,
+        "conformity": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0014",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Space & Place",
+      "topic": "Architecture",
+      "baselineBlocks": {
+        "modern": 4,
+        "transitional": 4,
+        "traditional": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xae0015",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Space & Place",
+      "topic": "Interiors",
+      "baselineBlocks": {
+        "minimal": 4,
+        "warm-minimal": 4,
+        "cozy": 4
+      },
+      "candidates": 3
+    },
+    {
+      "id": "xae0016",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Space & Place",
+      "topic": "Landscape",
+      "baselineBlocks": {
+        "urban": 4,
+        "natural": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0017",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Culture",
+      "baselineBlocks": {
+        "high": 4,
+        "popular": 4,
+        "low": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0018",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Taste authority",
+      "baselineBlocks": {
+        "trust-the-canon": 4,
+        "canon-as-counsel": 4,
+        "trust-your-own-taste": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0019",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Amount",
+      "baselineBlocks": {
+        "minimalism": 4,
+        "curated-plenty": 5,
+        "maximalism": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0020",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Kitsch & Camp",
+      "baselineBlocks": {
+        "sincere-enjoyment": 4,
+        "ironic-appreciation": 4,
+        "rejection": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xae0021",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Theories of Beauty",
+      "baselineBlocks": {
+        "classical-harmony": 4,
+        "sublime": 4,
+        "picturesque": 4,
+        "grotesque": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0045",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "What counts as art?",
+      "baselineBlocks": {
+        "institutional": 4,
+        "aesthetic": 4,
+        "intentional": 4,
+        "functional": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0048",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Can taste be learned?",
+      "baselineBlocks": {
+        "innate": 4,
+        "learned": 4,
+        "constructed": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0022",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Imperfection",
+      "baselineBlocks": {
+        "wabi-sabi": 4,
+        "lived-in-polish": 4,
+        "pristine": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xae0032",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Objectivity of Beauty",
+      "baselineBlocks": {
+        "realist-standards": 4,
+        "intersubjective-sensus": 4,
+        "pure-subjective-preference": 5
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xae0036",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Surface vs. Depth",
+      "baselineBlocks": {
+        "visceral-sensory-surface": 4,
+        "conceptual-symbolic-depth": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0043",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Difficulty & Effort",
+      "baselineBlocks": {
+        "demanding-slow-burn": 4,
+        "immediate-generous-delight": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0046",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "What art knows",
+      "baselineBlocks": {
+        "gives-knowledge": 4,
+        "emotional-knowledge": 3,
+        "no-knowledge": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0033",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Autonomy vs. Engagement",
+      "baselineBlocks": {
+        "art-for-arts-sake": 4,
+        "moral-political-duty": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0034",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Artist vs. Text",
+      "baselineBlocks": {
+        "authorial-intent": 4,
+        "death-of-the-author": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0035",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Separating Art from Artist",
+      "baselineBlocks": {
+        "autonomous-work": 5,
+        "moral-taint": 4
+      },
+      "candidates": 1
+    },
+    {
+      "id": "xae0044",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Solitary Absorption vs. Communal Ritual",
+      "baselineBlocks": {
+        "private-contemplation": 4,
+        "live-collective-effervescence": 4
+      },
+      "candidates": 2
+    },
+    {
+      "id": "xae0047",
+      "decision": "add",
+      "note": "Reviewed source-grounded additions against existing reasons, retaining differentiated motives.",
+      "category": "Taste & Judgment",
+      "topic": "Craft and the useful arts",
+      "baselineBlocks": {
+        "separate": 4,
+        "art-is-craft": 4,
+        "historical": 4
+      },
+      "candidates": 1
     }
   ],
   "additions": [
@@ -298,6 +707,846 @@
         "https://art21.org/artist/el-anatsui/"
       ],
       "note": "Art21 documents flexibility of installation. Attraction to revisiting the same physical object is inferred."
+    },
+    {
+      "id": "R:xae0005:words#CWAED15",
+      "topicId": "xae0005",
+      "blockKey": "words",
+      "text": "I need the words when a particular injustice is what brought the song into being. I want the listener to know what I'm calling attention to, including what people around me are being prevented from saying plainly.",
+      "status": "documented",
+      "sources": [
+        "https://www.ninasimone.com/press/"
+      ],
+      "researchContext": [],
+      "note": "Simone explicitly articulates the obligation to say in art what others cannot. Her recording provides a concrete lyrical application."
+    },
+    {
+      "id": "R:xae0005:both-carry-it#CWAED16",
+      "topicId": "xae0005",
+      "blockKey": "both-carry-it",
+      "text": "I like songs whose music puts my guard down before the words make me notice what is being said. The cheerful sound can be the reason a difficult line reaches me.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.loc.gov/programs/national-recording-preservation-board/recording-registry/descriptions-and-essays/african-americans-on-the-recording-registry/"
+      ],
+      "note": "The registry contrasts the upbeat tune of Mississippi Goddam with its unambiguous message. Listener motive is inferred."
+    },
+    {
+      "id": "R:xae0005:music#CWAED17",
+      "topicId": "xae0005",
+      "blockKey": "music",
+      "text": "I listen to the pitch and timing in the singer's voice as a melody in its own right. Sometimes the shift from ordinary speech into something musical is the part I most want to follow.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nwpb.org/npr-top-stories/2025-03-14/steve-reich-has-always-been-able-to-hear-the-pulse"
+      ],
+      "note": "Reich explicitly discusses the melodic character of recorded speech. The listener motive generalizes it."
+    },
+    {
+      "id": "R:xae0006:live#CWAED18",
+      "topicId": "xae0006",
+      "blockKey": "live",
+      "text": "I go for a room where the audience can become part of the performance. I want to leave with a song I actually sang with other people.",
+      "status": "documented",
+      "sources": [
+        "https://folkways-media.si.edu/docs/folkways/artwork/SFW40225.pdf#page=43"
+      ],
+      "researchContext": [],
+      "note": "Seeger's stated musical purpose was to get people singing themselves; this paraphrases that documented rationale."
+    },
+    {
+      "id": "R:xae0006:recorded#CWAED19",
+      "topicId": "xae0006",
+      "blockKey": "recorded",
+      "text": "I turn to recording because it gives the listener decisions a concert doesn't, including how to adjust what they hear once it is in their own room.",
+      "status": "documented",
+      "sources": [
+        "https://www.sfu.ca/sonic-studio-webdav/AudioMedia/Readings/Alphabetical/Gould-Prospects_of_Recording.pdf#page=1"
+      ],
+      "researchContext": [],
+      "note": "Gould's essay explicitly imagines the participant listener with playback control."
+    },
+    {
+      "id": "R:xae0006:recorded#CWAED20",
+      "topicId": "xae0006",
+      "blockKey": "recorded",
+      "text": "I prefer a record when I can hear a voice from the audience brought forward at the moment the song belongs to them. That balance can be the point of the recording.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://omeka.binghamton.edu/omeka/items/show/943"
+      ],
+      "note": "Seeger recounts specifically cutting between the performer and the audience's singing in the mix."
+    },
+    {
+      "id": "R:xae0007:classical#CWAED21",
+      "topicId": "xae0007",
+      "blockKey": "classical",
+      "text": "I return to a classical piece when it gives people who disagree a common thing to attend to before they try to talk to each other.",
+      "status": "documented",
+      "sources": [
+        "https://bach.yo-yoma.com/about/"
+      ],
+      "researchContext": [],
+      "note": "Yo-Yo Ma's project statement explicitly names shared humanity and civic division."
+    },
+    {
+      "id": "R:xae0007:art#CWAED22",
+      "topicId": "xae0007",
+      "blockKey": "art",
+      "text": "I seek music that trains me to shift between an individual sound and the whole room. I notice more of the environment afterward than I did before I listened.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://musicmavericks.publicradio.org/features/interview_oliveros.html"
+      ],
+      "note": "Oliveros explicitly describes the alternation. The genre preference is inferred."
+    },
+    {
+      "id": "R:xae0007:art#CWAED23",
+      "topicId": "xae0007",
+      "blockKey": "art",
+      "text": "I look for experimental pieces that let an audible rule unfold until I can track where a rhythm I thought I knew came from.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://stevereich.com/jonathan-cott/"
+      ],
+      "note": "Reich describes intentionally listening to his phasing process unfold into unexpected patterns."
+    },
+    {
+      "id": "R:xae0037:outsider-raw-authenticity#CWAED24",
+      "topicId": "xae0037",
+      "blockKey": "outsider-raw-authenticity",
+      "text": "I want people with a reason to make music to form the band now. Playing in public can be part of how they learn, even while they have a small repertoire.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://nrl.northumbria.ac.uk/8431/1/harvey.paul_phd.pdf#page=63"
+      ],
+      "note": "A participant and researcher documents forming a punk band early and the surrounding DIY norm."
+    },
+    {
+      "id": "R:xae0037:disciplined-mastery#CWAED25",
+      "topicId": "xae0037",
+      "blockKey": "disciplined-mastery",
+      "text": "I value the control that lets a player nudge a pattern ahead of another so slowly that the group can hear intermediate rhythms rather than one abrupt transition.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.redbullmusicacademy.com/lectures/steve-reich-the-music-maker/"
+      ],
+      "note": "Reich describes the incremental performance problem. The listener preference is inferred."
+    },
+    {
+      "id": "R:xae0008:genre#CWAED26",
+      "topicId": "xae0008",
+      "blockKey": "genre",
+      "text": "I choose romance when I want to let a relationship story put me through uncertainty without having to guess what kind of emotional promise the book made.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.rwa.org/about-the-romance-genre"
+      ],
+      "note": "The professional association documents emotional resolution as an explicit genre contract. The reader motive is inferred."
+    },
+    {
+      "id": "R:xae0008:literary-genre#CWAED27",
+      "topicId": "xae0008",
+      "blockKey": "literary-genre",
+      "text": "I want to use invented ghosts and documentary fragments together because the ghosts need some solid history underneath them before the voices can carry a book.",
+      "status": "documented",
+      "sources": [
+        "https://www.commonwealmagazine.org/interview-george-saunders"
+      ],
+      "researchContext": [],
+      "note": "Saunders explicitly explains why a ghost novel needed a historical spine."
+    },
+    {
+      "id": "R:xae0008:literary#CWAED28",
+      "topicId": "xae0008",
+      "blockKey": "literary",
+      "text": "I want to write characters whose way of talking gives them away to a reader, even when a list of what they did could lead you to understand them very differently.",
+      "status": "documented",
+      "sources": [
+        "https://www.penguinrandomhouse.com/books/720813/never-let-me-go-by-kazuo-ishiguro-introduction-by-david-sexton/"
+      ],
+      "researchContext": [],
+      "note": "Ishiguro explicitly identifies what voice can reveal beyond a character's actions."
+    },
+    {
+      "id": "R:xae0009:character#CWAED29",
+      "topicId": "xae0009",
+      "blockKey": "character",
+      "text": "I want finding something or bearing a loss to change a person on the page without always having to invent an adversary to force the change.",
+      "status": "documented",
+      "sources": [
+        "https://www.ursulakleguin.com/bvc-navigating-the-ocean-of-story-session-2-round-1"
+      ],
+      "researchContext": [],
+      "note": "Le Guin explicitly identifies relating, finding, bearing and loss as possible engines of change besides conflict."
+    },
+    {
+      "id": "R:xae0009:plot-through-character#CWAED30",
+      "topicId": "xae0009",
+      "blockKey": "plot-through-character",
+      "text": "I value a scene whose order changes what I feel about the character’s situation. First I want to see what they believe they've gained and then find out what it was going to cost them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.filmcomment.com/article/lifes-work/"
+      ],
+      "note": "Gerwig discusses organizing Little Women across different periods of the sisters' lives. The stated viewer motive is inferred."
+    },
+    {
+      "id": "R:xae0010:film#CWAED31",
+      "topicId": "xae0010",
+      "blockKey": "film",
+      "text": "I want to see the book being printed and bound at the ending. Seeing someone hold a physical object can make an achievement I had only heard about feel real.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.boxofficepro.com/greta-gerwig-little-women-interview/"
+      ],
+      "note": "Gerwig explicitly describes wanting viewers to feel the ending through Jo and her book. The medium preference is inferred."
+    },
+    {
+      "id": "R:xae0010:literature#CWAED32",
+      "topicId": "xae0010",
+      "blockKey": "literature",
+      "text": "I like being able to leave a character’s voice halfway through a passage and return to the exact phrase. That is how I catch what seemed ordinary on the first reading.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.penguinrandomhouse.com/books/720813/never-let-me-go-by-kazuo-ishiguro-introduction-by-david-sexton/"
+      ],
+      "note": "Ishiguro describes responding through voice. The repeat-reading reason is inferred."
+    },
+    {
+      "id": "R:xae0040:tight-narrative-engine#CWAED33",
+      "topicId": "xae0040",
+      "blockKey": "tight-narrative-engine",
+      "text": "I want viewers to know a danger is approaching before the characters do, so they can spend an otherwise ordinary moment anticipating what its end will bring.",
+      "status": "documented",
+      "sources": [
+        "https://www.cinemasparalleles.qc.ca/uploads/B_L_OEIL_CINEMA/PDF/Pouvoir_intime_CAHIER.pdf#page=28"
+      ],
+      "researchContext": [],
+      "note": "Truffaut's interview documents Hitchcock’s audience-information distinction between suspense and surprise."
+    },
+    {
+      "id": "R:xae0040:lingering-mood-drift#CWAED34",
+      "topicId": "xae0040",
+      "blockKey": "lingering-mood-drift",
+      "text": "I value a moment when a character stops doing the next thing and just sits somewhere. The pause can make me care about what will be lost when the story starts moving again.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.rogerebert.com/reviews/great-movie-spirited-away-2002"
+      ],
+      "note": "Ebert discusses Miyazaki's intervals and seemingly extraneous behavior. This specific viewer rationale is inferred."
+    },
+    {
+      "id": "R:xae0041:haunting-open-ending#CWAED35",
+      "topicId": "xae0041",
+      "blockKey": "haunting-open-ending",
+      "text": "I want to show two endings when the expected ending of the story and what the writer might have wanted from her own life cannot honestly occupy just one outcome.",
+      "status": "documented",
+      "sources": [
+        "https://maximumfun.org/transcripts/bullseye-with-jesse-thorn/transcript-bullseye-with-jesse-thorn-director-greta-gerwig-on-academy-award-nominated-film-little-women/"
+      ],
+      "researchContext": [],
+      "note": "Gerwig explicitly discusses ending Little Women with multiple frames and leaving the marriage distinction open."
+    },
+    {
+      "id": "R:xae0041:earned-cathartic-closure#CWAED36",
+      "topicId": "xae0041",
+      "blockKey": "earned-cathartic-closure",
+      "text": "I like a resolved ending that tells me the work and negotiations a character endured actually earned them the chance to hold something of their own.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.boxofficepro.com/greta-gerwig-little-women-interview/"
+      ],
+      "note": "Gerwig explicitly discusses building the emotional ending around a woman seeing her book made. This audience motivation is inferred."
+    },
+    {
+      "id": "R:xae0042:mythic-speculative-worlds#CWAED37",
+      "topicId": "xae0042",
+      "blockKey": "mythic-speculative-worlds",
+      "text": "I like inventing a world that lets me ask what would follow from changing one assumption. I can watch a possibility play out without having to maintain that it will happen.",
+      "status": "documented",
+      "sources": [
+        "https://files.eportfolios.macaulay.cuny.edu/wp-content/uploads/sites/5917/2016/08/16154157/The-Left-Hand-of-Darkness.pdf#page=6"
+      ],
+      "researchContext": [],
+      "note": "Le Guin explicitly presents speculative work as a thought experiment, distinct from prediction."
+    },
+    {
+      "id": "R:xae0042:psychological-realism#CWAED38",
+      "topicId": "xae0042",
+      "blockKey": "psychological-realism",
+      "text": "I choose a small social setting because it gives me a scale on which an ordinary gesture can be examined until the difference between two people becomes legible.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://searcharchives.bl.uk/catalog/032-003673364"
+      ],
+      "note": "Austen analogizes her fiction to a close-scale miniature. The gesture-specific motive is inferred."
+    },
+    {
+      "id": "R:xae0049:affirmation#CWAED39",
+      "topicId": "xae0049",
+      "blockKey": "affirmation",
+      "text": "I turn to tragedy because even a struggle that ends badly can hold open the possibility that we could have treated the person better. The loss can be a judgment on the conditions that brought it about.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.wlwv.k12.or.us/cms/lib8/OR01001812/Centricity/Domain/1309/Tragedy%20and%20the%20Common%20Man.pdf#page=1"
+      ],
+      "note": "Miller explicitly sees tragic struggle as revealing possible changes for the better. The connection to affirming tragedy is inferred; this is not a claim Miller held the Nietzschean view."
+    },
+    {
+      "id": "R:xae0050:superiority#CWAED40",
+      "topicId": "xae0050",
+      "blockKey": "superiority",
+      "text": "I make a tyrant ridiculous because the audience can take away the admiration he depends on by laughing at him together.",
+      "status": "documented",
+      "sources": [
+        "https://www.kzyx.org/2026-01-23/mel-brooks-delights-in-mixing-horrible-taste-with-lavish-production-numbers"
+      ],
+      "researchContext": [],
+      "note": "Brooks explicitly names taking away a despot's favorable legacy through ridicule. The focus is disabling admiration, beyond generic norm policing."
+    },
+    {
+      "id": "R:xae0011:natural#CWAED41",
+      "topicId": "xae0011",
+      "blockKey": "natural",
+      "text": "I let people see my face without makeup when a public image has started to feel like a role I have to report for. I want to find out what showing up without performing that role feels like.",
+      "status": "documented",
+      "sources": [
+        "https://www.allure.com/story/pamela-anderson-no-makeup-interview"
+      ],
+      "researchContext": [],
+      "note": "Anderson discusses the difference between dropping the public mask and her actual motives for appearing."
+    },
+    {
+      "id": "R:xae0011:subtly-enhanced#CWAED42",
+      "topicId": "xae0011",
+      "blockKey": "subtly-enhanced",
+      "text": "I use a little makeup when I can make a separate choice about what to enhance that day. I want to be able to wear it without feeling too uncomfortable to be seen without it.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.allure.com/story/alicia-keys-on-makeup-no-makeup"
+      ],
+      "note": "Keys distinguishes her own choice from a general ban on makeup. The light-application practice is inferred."
+    },
+    {
+      "id": "R:xae0012:maximal#CWAED43",
+      "topicId": "xae0012",
+      "blockKey": "maximal",
+      "text": "I like having enough different accessories to rearrange the impression of the same clothes. I get to keep wearing the clothes while making their combinations feel new.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.1stdibs.com/introspective-magazine/iris-apfel/"
+      ],
+      "note": "Apfel discusses accessories as the initial focus of her exhibition and the personal role of her collection. Wardrobe reuse is an inference."
+    },
+    {
+      "id": "R:xae0012:minimal#CWAED44",
+      "topicId": "xae0012",
+      "blockKey": "minimal",
+      "text": "I often dress in one color because then the construction carries the outfit. I want to see folds, cut, and an altered silhouette before a print tells me where to look.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.metmuseum.org/art/collection/search/681174"
+      ],
+      "note": "The Met describes Kawakubo’s prioritization of form and frequent use of black. The wearer’s reason is inferred."
+    },
+    {
+      "id": "R:xae0012:edited-boldness#CWAED45",
+      "topicId": "xae0012",
+      "blockKey": "edited-boldness",
+      "text": "I use one conspicuous color when I want people to notice a deliberate departure from my usual clothes. That interruption can speak because the rest of the outfit stayed familiar.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.metmuseum.org/art/collection/search/681174"
+      ],
+      "note": "The Met describes the significance of an unexpected red collection against Kawakubo’s usual use of black. Transfer to one outfit is inferred."
+    },
+    {
+      "id": "R:xae0013:self-expression#CWAED46",
+      "topicId": "xae0013",
+      "blockKey": "self-expression",
+      "text": "I dress to make a body look unfamiliar on purpose. I like being able to challenge what people expect a skirt, jacket, or familiar silhouette to make a person look like.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.metmuseum.org/exhibitions/listings/2017/rei-kawakubo/exhibition-galleries"
+      ],
+      "note": "The exhibition documents deliberate disruption of dress and body binaries. Wearer motive is inferred."
+    },
+    {
+      "id": "R:xae0013:coded-expression#CWAED47",
+      "topicId": "xae0013",
+      "blockKey": "coded-expression",
+      "text": "I keep enough of a familiar dress code that people can notice a small change in proportion or material as my own decision. Without the shared starting point the difference might be invisible.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.metmuseum.org/art/collection/search/768884"
+      ],
+      "note": "The Met discusses how a design collection reworks recognizable garments and fabric expectations. This wearer's reason is inferred."
+    },
+    {
+      "id": "R:xae0014:modern#CWAED48",
+      "topicId": "xae0014",
+      "blockKey": "modern",
+      "text": "I prefer a modern intervention that gives residents space they can use in several seasons and adapt themselves. The new room matters because everyday uses don't need to be prescribed to them.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pritzkerprize.com/laureates/anne-lacaton-and-jean-philippe-vassal"
+      ],
+      "note": "The architects' work documents adaptable winter gardens and user freedom; the style preference is inferred."
+    },
+    {
+      "id": "R:xae0014:transitional#CWAED49",
+      "topicId": "xae0014",
+      "blockKey": "transitional",
+      "text": "I want to be able to improve the space a building offers and still leave the people who live there in place. I prefer an extension if replacement would make them leave.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.pritzkerprize.com/laureates/anne-lacaton-and-jean-philippe-vassal"
+      ],
+      "note": "Lacaton and Vassal document upgrading occupied housing without displacement. This addresses tenancy continuity rather than general adaptive reuse."
+    },
+    {
+      "id": "R:xae0014:traditional#CWAED50",
+      "topicId": "xae0014",
+      "blockKey": "traditional",
+      "text": "I want a new building's forms to read as a continuation of the terrain around it. I value a locally legible relationship between how it is built and how its setting behaves.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://franklloydwright.org/frank-lloyd-wright-desert-life/"
+      ],
+      "note": "Wright discusses desert forms read through their relationship to function and place. Ascription of a traditional rather than modern preference is inferred."
+    },
+    {
+      "id": "R:xae0015:minimal#CWAED51",
+      "topicId": "xae0015",
+      "blockKey": "minimal",
+      "text": "I keep surrounding furnishings quiet so the people using a room can furnish its character for themselves. I don't want everything they bring to have to compete with someone else's statement.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.philamuseum.org/exhibitions/dieter-rams-principled-design"
+      ],
+      "note": "Rams explicitly values unobtrusiveness that leaves space for the user’s self-expression. Extension from objects to rooms is inferred."
+    },
+    {
+      "id": "R:xae0015:warm-minimal#CWAED52",
+      "topicId": "xae0015",
+      "blockKey": "warm-minimal",
+      "text": "I choose a few soft, substantial pieces so the same small room can be somewhere to welcome a guest and somewhere to feel sheltered after they go.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.apieceapart.com/woman/Ilse-Crawford"
+      ],
+      "note": "Crawford explicitly discusses home as safety and daily ritual; the chosen interior compromise is inferred."
+    },
+    {
+      "id": "R:xae0015:cozy#CWAED53",
+      "topicId": "xae0015",
+      "blockKey": "cozy",
+      "text": "I want to be able to change where I sit or how I light the room as the night goes on. Having a few different places to settle lets people stay together without all doing the same thing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.apieceapart.com/woman/Ilse-Crawford"
+      ],
+      "note": "Crawford discusses rhythms of use and practical comfort. The implied preference for a layered interior is inferred."
+    },
+    {
+      "id": "R:xae0016:urban#CWAED54",
+      "topicId": "xae0016",
+      "blockKey": "urban",
+      "text": "I return to the same street at different hours because what is beautiful there depends on the people arranging their lives in it. The street gives me something new to notice without changing its shape.",
+      "status": "documented",
+      "sources": [
+        "https://www.janeswalkmke.org/the-sidewalk-ballet"
+      ],
+      "researchContext": [],
+      "note": "Jacobs's first-person account describes the changing daily street ballet and her enjoyment of it."
+    },
+    {
+      "id": "R:xae0016:natural#CWAED55",
+      "topicId": "xae0016",
+      "blockKey": "natural",
+      "text": "I keep coming back to a place with moss and small plants because it trains me to look below the scale I usually notice. I can find more complexity within a step than I used to see on a whole walk.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.kunm.org/local-news/2023-05-12/indigenous-author-offers-guidance-on-being-native-to-place"
+      ],
+      "note": "Kimmerer's interview discusses paying attention and becoming acquainted with particular places. This landscape preference is inferred."
+    },
+    {
+      "id": "R:xae0017:popular#CWAED56",
+      "topicId": "xae0017",
+      "blockKey": "popular",
+      "text": "I value songs that can be picked up and carried into a public event by people who have never met the person who wrote them. The songwriter’s audience can become the people who circulate the song.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.arts.gov/stories/podcast/pete-seeger"
+      ],
+      "note": "The interview documents Seeger's participation-centered culture and circulation of folk songs. Generalizing to this culture preference is inferred."
+    },
+    {
+      "id": "R:xae0017:low#CWAED57",
+      "topicId": "xae0017",
+      "blockKey": "low",
+      "text": "I like making films in forms people already call trash because the disapproval gives me room to turn their rules into a joke.",
+      "status": "documented",
+      "sources": [
+        "https://www.rogerebert.com/interviews/john-waters-criterion-hairspray-desperate-living-interview"
+      ],
+      "researchContext": [],
+      "note": "Waters directly discusses using humor and disreputable forms to challenge norms."
+    },
+    {
+      "id": "R:xae0018:canon-as-counsel#CWAED58",
+      "topicId": "xae0018",
+      "blockKey": "canon-as-counsel",
+      "text": "I take a trusted critic's recommendation as a reason to compare the unfamiliar work with work from its own time and tradition, before treating my first reaction as a verdict.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://davidhume.org/texts/empl1/st"
+      ],
+      "note": "Hume discusses comparison and adjusting one's perspective for a different time or community. The hybrid counsel preference is inferred."
+    },
+    {
+      "id": "R:xae0018:trust-your-own-taste#CWAED59",
+      "topicId": "xae0018",
+      "blockKey": "trust-your-own-taste",
+      "text": "I want to keep my preference for writers who actually gave me a way to recognize my own life, even when my early reading lists gave those writers little room.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story?rid=HqjF09tVyWI6&view=transcript"
+      ],
+      "note": "Adichie's account describes how finding African writers changed which lives belonged in fiction for her. Choice of taste authority is inferred."
+    },
+    {
+      "id": "R:xae0019:minimalism#CWAED60",
+      "topicId": "xae0019",
+      "blockKey": "minimalism",
+      "text": "I prefer fewer commands on a product or fewer objects around a task because I want the purpose to be visible at a glance.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.philamuseum.org/exhibitions/dieter-rams-principled-design"
+      ],
+      "note": "Rams explicitly values understandable design and concentrating on essentials. Application across arrangements is inferred."
+    },
+    {
+      "id": "R:xae0019:curated-plenty#CWAED61",
+      "topicId": "xae0019",
+      "blockKey": "curated-plenty",
+      "text": "I collect a mix of accessories because each piece can work in more than one combination. A collection can give me greater range without requiring an entirely new outfit each time.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.1stdibs.com/introspective-magazine/iris-apfel/"
+      ],
+      "note": "The interview directly discusses distinct accessories. The general motive of combination range extends to curated plenty."
+    },
+    {
+      "id": "R:xae0020:ironic-appreciation#CWAED62",
+      "topicId": "xae0020",
+      "blockKey": "ironic-appreciation",
+      "text": "I love camp when exaggeration makes an apparently natural pose look like a performance anyone can learn. The pose becomes something I can try on or laugh at.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.metmuseum.org/exhibitions/listings/2019/camp-notes-on-fashion/exhibition-galleries"
+      ],
+      "note": "The exhibition describes artifice and performativity. The motive about seeing a pose as learnable is inferred."
+    },
+    {
+      "id": "R:xae0021:classical-harmony#CWAED63",
+      "topicId": "xae0021",
+      "blockKey": "classical-harmony",
+      "text": "I like taking time to recognize a proportion small enough to recur in several parts of a work. I take pleasure in seeing the same relationship at more than one scale.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.nga.gov/educational-resources/art-tales-pre-k/art-tales-alma-thomas"
+      ],
+      "note": "The NGA describes components organized in concentric scales. The formal-harmony motive is inferred."
+    },
+    {
+      "id": "R:xae0021:grotesque#CWAED64",
+      "topicId": "xae0021",
+      "blockKey": "grotesque",
+      "text": "I find value in style that lets me notice how close laughter and repulsion can be. I like a work that exposes my moving threshold for deciding when a joke is too much.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.rogerebert.com/interviews/john-waters-criterion-hairspray-desperate-living-interview"
+      ],
+      "note": "Waters discusses humor and transgression. This specific self-observation motive is inferred."
+    },
+    {
+      "id": "R:xae0045:functional#CWAED65",
+      "topicId": "xae0045",
+      "blockKey": "functional",
+      "text": "I call the transformation of a vacant building art when it creates a place where a community can use its history and build further work from it. That activity is the part I would miss if the building were treated only as scenery.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://art21.org/watch/art-in-the-twenty-first-century/s8/theaster-gates-in-chicago-segment/"
+      ],
+      "note": "Art21 documents Gates integrating artmaking and neighborhood opportunities. The definitional criterion is inferred."
+    },
+    {
+      "id": "R:xae0045:aesthetic#CWAED66",
+      "topicId": "xae0045",
+      "blockKey": "aesthetic",
+      "text": "I count a field of light as art when it makes the way I perceive color and boundaries available for my own attention, even though there is little object to point to afterward.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.guggenheim.org/wp-content/uploads/2021/08/turrell_transcript.pdf#page=1"
+      ],
+      "note": "Turrell explicitly describes noticing one's own seeing. The definitional motive is mapped as a hypothesis."
+    },
+    {
+      "id": "R:xae0048:learned#CWAED67",
+      "topicId": "xae0048",
+      "blockKey": "learned",
+      "text": "I have learned to listen more widely by practicing the move from following one sound to hearing the whole field. The choice of what to listen for can itself improve.",
+      "status": "documented",
+      "sources": [
+        "https://musicmavericks.publicradio.org/features/interview_oliveros.html"
+      ],
+      "researchContext": [],
+      "note": "Oliveros directly describes this as a listening practice; extension from taste formation is limited to learned discrimination."
+    },
+    {
+      "id": "R:xae0048:constructed#CWAED68",
+      "topicId": "xae0048",
+      "blockKey": "constructed",
+      "text": "I distrust claims that my earliest literary tastes arose entirely on their own because the books I had access to set limits on what I could imagine liking in the first place.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story?rid=HqjF09tVyWI6&view=transcript"
+      ],
+      "note": "Adichie describes one collecting and publishing environment shaping her early reading. Generalization to taste is inferred."
+    },
+    {
+      "id": "R:xae0022:wabi-sabi#CWAED69",
+      "topicId": "xae0022",
+      "blockKey": "wabi-sabi",
+      "text": "I can prefer uneven ornament when exact repetition would require each worker to follow somebody else's instructions. The irregularities tell me the workers were allowed to make decisions of their own.",
+      "status": "documented",
+      "sources": [
+        "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p215.html"
+      ],
+      "researchContext": [],
+      "note": "Ruskin directly links acceptance of imperfection to avoiding exclusive mechanical obedience; this is an overlapping preference, not attribution of wabi-sabi as a doctrine to Ruskin."
+    },
+    {
+      "id": "R:xae0032:intersubjective-sensus#CWAED70",
+      "topicId": "xae0032",
+      "blockKey": "intersubjective-sensus",
+      "text": "I can recognize a standard and still expect two qualified judges to lean toward different works when their stages of life or temperaments differ. It matters whether they encountered the work attentively before I ask them to converge.",
+      "status": "documented",
+      "sources": [
+        "https://davidhume.org/texts/empl1/st"
+      ],
+      "researchContext": [],
+      "note": "Hume expressly preserves irreproachable variations of taste amid his standard."
+    },
+    {
+      "id": "R:xae0036:visceral-sensory-surface#CWAED71",
+      "topicId": "xae0036",
+      "blockKey": "visceral-sensory-surface",
+      "text": "I want a description to bring my attention back to the color or sound itself. If it only tells me what the details stand for, I can come away with the interpretation and miss the experience.",
+      "status": "documented",
+      "sources": [
+        "https://employees.csbsju.edu/dbeach/beautytruth/Sontag-Against%20Interpretation.pdf#page=5"
+      ],
+      "researchContext": [],
+      "note": "Sontag expressly advocates criticism that recovers sensory attention."
+    },
+    {
+      "id": "R:xae0036:conceptual-symbolic-depth#CWAED72",
+      "topicId": "xae0036",
+      "blockKey": "conceptual-symbolic-depth",
+      "text": "I like revisiting a seemingly plain scene after I discover how it was made. My first impression of the photograph becomes part of what the work is asking me to understand.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.moma.org/collection/works/57201"
+      ],
+      "note": "The label documents the contrast between photographic appearance and construction; the viewer's preference for depth is inferred."
+    },
+    {
+      "id": "R:xae0043:demanding-slow-burn#CWAED73",
+      "topicId": "xae0043",
+      "blockKey": "demanding-slow-burn",
+      "text": "I set aside more time for a work when I want to become aware of what my first scan left out. Difficulty can give me something specific to practice observing.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.moma.org/visit/itineraries/slow-looking"
+      ],
+      "note": "MoMA documents an approach aimed at refining observation. The preference for harder work is inferred."
+    },
+    {
+      "id": "R:xae0043:immediate-generous-delight#CWAED74",
+      "topicId": "xae0043",
+      "blockKey": "immediate-generous-delight",
+      "text": "I want the first encounter with a tune to give someone enough to join in, even if they cannot yet follow every harmony or verse.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://omeka.binghamton.edu/omeka/items/show/943"
+      ],
+      "note": "Seeger discusses audiences joining in at choruses. The attitude to difficulty is inferred."
+    },
+    {
+      "id": "R:xae0046:gives-knowledge#CWAED75",
+      "topicId": "xae0046",
+      "blockKey": "gives-knowledge",
+      "text": "I value fiction for showing me a second account of people I thought I understood. It lets me see that the story I took to be exhaustive was a selection.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story?rid=HqjF09tVyWI6&view=transcript"
+      ],
+      "note": "Adichie explicitly articulates the danger of one story. Classification as artistic knowledge is inferred."
+    },
+    {
+      "id": "R:xae0046:emotional-knowledge#CWAED76",
+      "topicId": "xae0046",
+      "blockKey": "emotional-knowledge",
+      "text": "I paint feelings like innocence as something I can recognize through a concrete arrangement of marks, even when I cannot point to an object that contains the feeling.",
+      "status": "documented",
+      "sources": [
+        "https://www.guggenheim.org/audio/track/agnes-martin-in-her-own-words-between-the-lines"
+      ],
+      "researchContext": [],
+      "note": "Martin directly describes concrete representations of abstract emotions."
+    },
+    {
+      "id": "R:xae0033:moral-political-duty#CWAED77",
+      "topicId": "xae0033",
+      "blockKey": "moral-political-duty",
+      "text": "I want people doing the ordinary work of making things to have a share in art themselves. An art available mainly to owners and patrons leaves their capacity unused.",
+      "status": "documented",
+      "sources": [
+        "https://www.marxists.org/archive/morris/works/1883/art_people.htm"
+      ],
+      "researchContext": [],
+      "note": "Morris explicitly grounds the availability of art in who gets to make and share it."
+    },
+    {
+      "id": "R:xae0033:art-for-arts-sake#CWAED78",
+      "topicId": "xae0033",
+      "blockKey": "art-for-arts-sake",
+      "text": "I value keeping a poem when it cannot pass a test of whether it brought about a policy or event. The language can survive and remain available to people for meanings its first public never needed.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.poetryfoundation.org/poems/161870/in-memory-of-w-b-yeats"
+      ],
+      "note": "Auden's poem describes poetry’s survival while questioning its direct power over history. The preference regarding evaluation is inferred."
+    },
+    {
+      "id": "R:xae0034:authorial-intent#CWAED79",
+      "topicId": "xae0034",
+      "blockKey": "authorial-intent",
+      "text": "I want the artist’s account when it explains why an apparent oversight was deliberate. Then I can judge whether the subtraction did the work the artist hoped it would.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/thomas-demand-room-zimmer/"
+      ],
+      "note": "Demand names the problem of images of places, while the work contains deliberately absent details. The criterion for seeking artist context is inferred."
+    },
+    {
+      "id": "R:xae0034:death-of-the-author#CWAED80",
+      "topicId": "xae0034",
+      "blockKey": "death-of-the-author",
+      "text": "I can care about what a poem has become in someone else's home or language even if the author could not have anticipated that use. Those readers' lives are part of how the poem now exists.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.poetryfoundation.org/poems/161870/in-memory-of-w-b-yeats"
+      ],
+      "note": "The poem directly describes readers changing the work through their experience. The stance on interpretive authority is inferred."
+    },
+    {
+      "id": "R:xae0035:moral-taint#CWAED81",
+      "topicId": "xae0035",
+      "blockKey": "moral-taint",
+      "text": "I distinguish making a work available in a study collection from building an exhibition that celebrates its maker. A feature show puts limited attention and institutional authority behind that person's present prestige.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://torch.si.edu/wp-content/uploads/2018/01/The-National-Gallery-of-Art-Cancels-a-Chuck-Close-Show-After-Misconduct-Accusations-The-New-York-Times-1-28-18.pdf#page=2"
+      ],
+      "note": "The reporting describes differing exhibition decisions and quotes institutions. The investment-and-study distinction is inferred from their choices."
+    },
+    {
+      "id": "R:xae0044:private-contemplation#CWAED82",
+      "topicId": "xae0044",
+      "blockKey": "private-contemplation",
+      "text": "I like a quiet encounter where I can take enough time to notice a change in my own visual perception without having to respond to the reactions of a group.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.guggenheim.org/wp-content/uploads/2021/08/turrell_transcript.pdf#page=1"
+      ],
+      "note": "Turrell explicitly describes paying attention to one's own seeing. A preference for privacy is inferred."
+    },
+    {
+      "id": "R:xae0044:live-collective-effervescence#CWAED83",
+      "topicId": "xae0044",
+      "blockKey": "live-collective-effervescence",
+      "text": "I value looking in a group after each person has taken some time with the work. I get to see the details someone else chose without giving up the things I saw first.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://production-gcp.moma.org/calendar/programs/207"
+      ],
+      "note": "The program explicitly documents collective slow looking. Its individual participant motivation is inferred."
+    },
+    {
+      "id": "R:xae0047:art-is-craft#CWAED84",
+      "topicId": "xae0047",
+      "blockKey": "art-is-craft",
+      "text": "I want ordinary people to have beauty in the things they use from day to day. A useful object can put art into hours and households that don't have a gallery.",
+      "status": "documented",
+      "sources": [
+        "https://www.vam.ac.uk/articles/introducing-william-morris"
+      ],
+      "researchContext": [],
+      "note": "Morris explicitly articulates a home standard for usefulness and beauty. His political writing supports broad access."
     }
   ]
 }
