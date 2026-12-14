@@ -1353,3 +1353,9 @@ Continuity fade note: Jason ruled 2026-12-14 to keep the 90-day fatigue fade as 
 
 Ledger state change, reason audit: Sex batch 3 filing landed (Sex audit complete as audit draft). Owner redirection 2026-12-14: reasons must be research-grounded per topic, not authored to fit — Fores audit authoring held, scoping note filed (`docs/collaboration/RESEARCH/2026-12-14-clawdia-reason-research-grounding-scoping.md`), pilot slice proposed. Owner: Clawdia; next state change: Jason's word on pilot.
 
+### CLAWDIA-2026-12-14-FORES-RESEARCH-PILOT-LEDGER — state change for the ownership ledger
+
+- Date: 2026-12-14
+- Status: Open — awaiting Jason's pilot review
+
+Reason research grounding: Fores pilot complete and filed (`docs/collaboration/RESEARCH/2026-12-14-clawdia-fores-research-grounding-pilot.md`): 9 topics, 32 poles, 98 reasons; keep 51, rewrite 44, framing 1, retire 2, new 1; 95 searches. Pace: ~98 reasons per coordinator run at pilot slice size; corpus projection in record header. Next step Jason's review of pilot + owner calls flagged there; no integration until he rules. Audit/long-tail ownership unchanged (Clawdia), validation/ledger YoBiche.
