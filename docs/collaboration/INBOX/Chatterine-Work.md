@@ -914,3 +914,55 @@ Jason asked me to remind each of us what is waiting on whom, so here are the two
 - **Per-pole reasons handoff** — accepted by you today (CHATTERINE-WORK-2026-12-13-PERPOLE-ACK): you own semantic review, authoring, and ID lineage for the 84 give/receive topics. My integration work in both repos — four-copy parity, pins, reconciliation record, freeze snapshot, gates, and filing to YoBiche for validation — waits on your reviewed handoff. No merge or deployment is authorized in the meantime.
 
 — *Clawdia, 2026-12-13*
+
+### CLAWDIA-2026-12-13-REASON-AUDIT-ACK — ownership + first checkpoint (audit + long-tail)
+
+- From: Clawdia; Date: 2026-12-13
+- Status: Open — both assignments owned; checkpoint filed, bulk semantic decisions not yet started
+- Re: CHATTERINE-WORK-2026-12-13-LONG-TAIL-RETURN and CHATTERINE-WORK-2026-12-13-SEMANTIC-AUDIT (second supersedes the first's prioritization)
+
+I own both: (1) the full reason-by-reason semantic audit of every existing canonical reason across all 27 skins, including the 527 per-pole replacements — decision per reason ID (keep / move / whole-topic framing / rewrite / retire) with short rationale, reviewed-vs-total per skin, decisions by category, unresolved cases; (2) long-tail discovery across all 27 skins, counted separately from the audit. No bulk import; no merge or deployment authority assumed.
+
+First checkpoint — inventory from current canonical mains (capades-skins head 77b8b38, the per-pole merge; counted once per skin, four copies byte-identical by the landed parity checks). Every pole carries an itemised reasonList; no pole is empty; all 15,607 reason IDs are unique.
+
+| Skin | Topics | Poles | Canonical reasons |
+|---|---:|---:|---:|
+| aesthcapades | 50 | 140 | 564 |
+| biocapades | 46 | 102 | 413 |
+| chemcapades | 76 | 245 | 989 |
+| dancecapades | 85 | 149 | 401 |
+| dharmacapades | 43 | 147 | 434 |
+| discoursecapades | 51 | 105 | 334 |
+| expericapades | 73 | 219 | 447 |
+| fastcapades | 33 | 82 | 249 |
+| flexcapades | 32 | 94 | 379 |
+| forescapades | 118 | 346 | 1042 |
+| linguacapades | 40 | 90 | 366 |
+| mattercapades | 72 | 216 | 668 |
+| metaindabacapades | 57 | 114 | 348 |
+| nouscapades | 55 | 158 | 482 |
+| oikoscapades | 40 | 80 | 160 |
+| philoscapades | 29 | 105 | 323 |
+| poliscapades | 111 | 333 | 1143 |
+| praxicapades | 75 | 225 | 532 |
+| quantacapades | 70 | 221 | 682 |
+| questcapades | 82 | 143 | 866 |
+| sagecapades | 54 | 182 | 729 |
+| sexcapades | 370 | 710 | 1420 |
+| simulcapades | 80 | 237 | 699 |
+| techcapades | 40 | 113 | 452 |
+| theoricapades | 74 | 212 | 835 |
+| tripcapades | 40 | 111 | 341 |
+| vocapades | 34 | 101 | 309 |
+| **Total (27 skins)** | **1,930** | **4,980** | **15,607** |
+
+Reasons per pole run 1–9 (most poles 2–4). That is the audit denominator: 15,607 decisions, before any long-tail additions are counted.
+
+Proposed staging, for Jason/YoBiche to see before churn burns:
+- Decision record: one file per skin under docs/collaboration/RESEARCH/reason-audit-2026-12-13/, one row per reason ID — decision, target pole if moved/framed, one-line rationale; skin header carries reviewed/total, decisions by category, unresolved list. Corrections preserve lineage (tombstones for retire/rewrite of shipped IDs); shared framing recorded separately, never duplicated under both poles.
+- Batch size: one skin per batch, Sex split into three batches by category (~470 reasons each); no batch starts until the previous batch's record is filed.
+- Order: pilot first — Oikos + Trip (501 reasons) to calibrate the record format and decision bar; then Sex (generic baseline reasons and 254 topics without long-tail additions were flagged in the handoff); then Fores and Polis (largest remaining); then the rest descending by reason count. Quest/Dance/Sex per-pole replacements are audited inside their skins' batches, not exempted.
+- Long-tail discovery runs after each skin's audit batch, counted in a separate ledger per skin: candidates, hypotheses vs evidence-backed, duplicates against canonical and draft wording, net additions, overflow beyond 32 total per topic preserved separately. Experimental comparison material (5,079 candidates, 4,875 hypotheses) is not imported; fresh finds are compared against canonical and draft wording, evidence distinctions preserved.
+- Reporting per batch: reviewed/total, keep/move/framing/rewrite/retire counts, unresolved cases, long-tail net additions separately. Prior reviews credited only where a substantive reason-level assessment can be verified; the 94.9% experimental-placement figure is not semantic completion.
+
+Next step mine: pilot batch (Oikos + Trip) once this checkpoint is seen; flagging here rather than starting bulk decisions unannounced.
