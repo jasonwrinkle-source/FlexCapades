@@ -24418,7 +24418,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 var h = arm.clientHeight || 192;
                 return Math.max(40, h - 32);
             }
-            function start(e, fromLine) {
+            function start(e, fromLine, source) {
                 var rect = track.getBoundingClientRect();
                 var cur = get();
                 drag = {
@@ -24431,8 +24431,16 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                     moved: false,
                     wasUnrated: !cur,
                     fromLine: !!fromLine,
+                    // Drag-source axis lock (owner report 2026-12-13
+                    // 19:47: dragging the main-line puck grabbed the
+                    // little appetite marker instead). A line grab is
+                    // lean-only; a marker grab is appetite-only; a
+                    // main-puck grab stays undecided until the hand
+                    // declares an axis (see move()).
+                    source: source || (fromLine ? "line" : "puck"),
+                    axisMode: source === "marker" ? "appetite" : (fromLine ? "lean" : "undecided"),
                     offEnd: false,
-                    armEngaged: false,
+                    armEngaged: source === "marker",
                     rect: rect
                 };
                 root.classList.add("dragging");
@@ -24464,16 +24472,32 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 if (Math.abs(e.clientX - drag.startX) >= 4 || Math.abs(e.clientY - drag.startY) >= 4) drag.moved = true;
                 // Offset-preserved: puck pct = start pct + mouse delta.
                 var rawPct = sxCrossLeanToPct(drag.startLean) + ((e.clientX - drag.startX) / rect.width) * 100;
-                // The appetite arm engages only on a DELIBERATE
-                // vertical drag (2026-11-26): 10px of vertical travel,
-                // the same threshold the outline slider's arm uses.
-                // Until it engages, the appetite stays at the drag's
-                // start value, so incidental vertical movement during
-                // a lean drag neither writes appetite nor lifts the
-                // puck off the line.
-                if (!drag.armEngaged && Math.abs(e.clientY - drag.startY) > 10) drag.armEngaged = true;
+                // Axis lock (2026-12-13): the old rule engaged the
+                // appetite arm on ANY >10px vertical drift, so a
+                // main-line drag with incidental vertical wander
+                // started moving the little arm marker and the hand
+                // felt it had grabbed that instead of the puck.
+                // Now the first declared axis wins the gesture:
+                // horizontal-first locks lean-only (marker cannot
+                // hijack), vertical-dominant-first engages appetite
+                // deliberately. A marker grab is appetite-only and
+                // a line grab lean-only from the press.
+                var dxTravel = e.clientX - drag.startX;
+                var dyTravel = e.clientY - drag.startY;
+                if (drag.axisMode === "undecided") {
+                    if (Math.abs(dyTravel) >= 14 && Math.abs(dyTravel) > Math.abs(dxTravel) * 1.25) {
+                        drag.axisMode = "appetite";
+                        drag.armEngaged = true;
+                    } else if ((Math.abs(dxTravel) >= 10 && Math.abs(dxTravel) >= Math.abs(dyTravel)) ||
+                               Math.max(Math.abs(dxTravel), Math.abs(dyTravel)) >= 28) {
+                        drag.axisMode = "lean";
+                    }
+                }
+                if (drag.axisMode === "appetite" && drag.source === "puck") drag.armEngaged = true;
                 var vTravel = drag.startY - e.clientY;
-                var vEff = Math.abs(vTravel) > 10 ? vTravel - Math.sign(vTravel) * 10 : 0;
+                var vEff = drag.source === "marker" ? vTravel :
+                    (Math.abs(vTravel) > 10 ? vTravel - Math.sign(vTravel) * 10 : 0);
+                if (drag.axisMode === "appetite" && drag.source === "marker") rawPct = sxCrossLeanToPct(drag.startLean);
                 var leanNow = sxCrossPctToLean(sxCrossClamp(rawPct, 0, 100));
                 // No deliberate appetite yet: appetite derives from
                 // the leaning, so the puck colours by the value
@@ -24565,7 +24589,21 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 }
                 start(e);
             });
+            if (armMarker) armMarker.addEventListener("pointerdown", function (e) {
+                // Deliberate arm interaction only: grabbing the marker
+                // away from the line adjusts appetite alone. Where it
+                // overlaps a main puck (appetite near neutral, pucks
+                // coincident), the MAIN puck wins the press.
+                var mine = puck.getBoundingClientRect();
+                var inRect = function (r) { return e.clientX >= r.left - 4 && e.clientX <= r.right + 4 && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4; };
+                if (inRect(mine)) { start(e, false, "puck"); return; }
+                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden && inRect(pairPeer.puck.getBoundingClientRect())) { pairPeer.startDrag(e, false, "puck"); return; }
+                if (!get()) { start(e, false, "puck"); return; }
+                if (e.stopPropagation) e.stopPropagation();
+                start(e, false, "marker");
+            });
             track.addEventListener("pointerdown", function (e) {
+                if (e.target && e.target.closest && e.target.closest(".xs-arm")) return;
                 if (e.target === puck || (puck.contains && puck.contains(e.target))) return;
                 // Shared line: a press on the line grabs the NEAREST
                 // puck (ties to the filled disc, so coincident pucks
@@ -24582,6 +24620,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
             // line: a press anywhere in the stage row grabs the nearest
             // puck and positions it there, then drags as usual.
             stage.addEventListener("pointerdown", function (e) {
+                if (e.target && e.target.closest && e.target.closest(".xs-arm")) return;
                 if (e.target === puck || e.target === track) return;
                 if (puck.contains && puck.contains(e.target)) return;
                 if (track.contains && track.contains(e.target)) return;
@@ -24649,7 +24688,7 @@ var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#
                 puck: puck,
                 closeHover: closeHover,
                 openHover: openHover,
-                startDrag: start,
+                startDrag: function (e, fromLine, source) { start(e, fromLine, source); },
                 setPairPeer: function (peer) { pairPeer = peer; },
                 labelEl: labelEl,
                 leftScaleEl: leftScaleEl,
