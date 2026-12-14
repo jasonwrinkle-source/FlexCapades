@@ -1617,6 +1617,14 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .outline-branch-title .outline-risk{margin-left:5px;color:var(--amber)}
 .outline-branch-count{grid-column:3;grid-row:1;color:var(--muted);font-size:11px;white-space:nowrap}
 .ondeck-empty{padding:18px 12px;text-align:center;opacity:.75}
+/* On Deck paste-back panel (2026-12-14): the receipt door lives on On
+   Deck itself, at the top of the queue, not only in the view menu. */
+.sx-ondeck-pasteback{margin:12px;padding:14px;border:1px solid var(--line-strong,var(--line));border-radius:10px;background:var(--paper-2);display:grid;gap:8px}
+.sx-ondeck-pasteback h3{margin:0;font-size:17px}
+.sx-ondeck-pasteback p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.sx-ondeck-pasteback textarea{width:100%;box-sizing:border-box;min-height:96px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px}
+.sx-ondeck-pasteback [role=status]{color:var(--ink)}
+.sx-ondeck-pasteback .action-btn{min-height:44px;padding:6px 16px;font-weight:700}
 .ondeck-unresolved-intro{margin:0;padding:10px 14px 2px;color:var(--muted);font-size:13px;line-height:1.45}
 .ondeck-unresolved-rows{display:grid;gap:10px;padding:10px 14px 14px}
 .ondeck-unresolved-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) auto;gap:10px;align-items:center}

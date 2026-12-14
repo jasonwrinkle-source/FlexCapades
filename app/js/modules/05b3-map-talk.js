@@ -310,6 +310,20 @@
         if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
     }
     function sxInstallUniversalPastebackDoor() {
+        // Visible header door (2026-12-14, owner: the view-menu item
+        // alone was too buried to find). The static "Paste back"
+        // buttons in the app header and the Hot List titlebar carry
+        // class sx-pasteback-open; one delegated listener wires them
+        // all, present and future, to the same universal dialog.
+        var doorRoot = document.documentElement || document;
+        if (typeof document.addEventListener === "function" && !(doorRoot.dataset && doorRoot.dataset.sxPastebackDoorWired) && !document.__sxPastebackDoorWired) {
+            document.__sxPastebackDoorWired = true;
+            if (doorRoot.dataset) doorRoot.dataset.sxPastebackDoorWired = "1";
+            document.addEventListener("click", function (e) {
+                var t = e.target && e.target.closest ? e.target.closest(".sx-pasteback-open") : null;
+                if (t) sxOpenUniversalPasteback();
+            });
+        }
         var menu = document.getElementById("viewNavMenu");
         if (!menu || document.getElementById("sxUniversalPastebackItem")) return;
         var btn = document.createElement("button");
