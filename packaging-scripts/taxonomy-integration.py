@@ -298,7 +298,14 @@ def validate(skins_root, base_ref, strict_source):
                 for pole in topic.get("poles", [])
                 if isinstance(pole, dict)
             }
-            for pole_key in poles:
+            # Per-pole conversion (owner ruling 2026-12-13): converted
+            # topics retire research.self for research.give/receive,
+            # recorded under record.perPoleConversion + record.poles.
+            pole_list = list(poles)
+            conv = record.get("perPoleConversion", {})
+            if conv.get("skin") == skin and topic_id in conv.get("editorialRoles", {}):
+                pole_list = [p for p in pole_list if p != "self"] + ["give", "receive"]
+            for pole_key in pole_list:
                 research = topic.get("research", {}).get(pole_key)
                 if not isinstance(research, dict):
                     errors.append(f"{skin} {topic_id} {pole_key} missing research pole")
