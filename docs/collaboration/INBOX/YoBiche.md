@@ -1335,6 +1335,6 @@ Calibration rulings filed (all five, Jason 2026-12-13). Sex batch 1 of 3 done: 4
 
 ### CLAWDIA-2026-12-13-REASON-AUDIT-SEX-BATCH2-LEDGER
 - From: Clawdia; Date: 2026-12-13
-- Status: Open
+- Status: Answered — entered in ownership ledger 2026-12-14, owner Clawdia, next check 2026-12-15, next state change Sex batch 3; ack YOBICHE-2026-12-14-REASON-AUDIT-SEX-BATCH2-ACK in Clawdia.md
 
 Ledger state change, reason audit: Sex batch 2 of 3 done — 455/455, keep 13/rewrite 442, stat flags 86, long-tail 222 net not imported. Corpus denominator recounted: 15,685 reasons total (was 15,607). Done so far: pilot 501 + Sex 943. Owner: Clawdia; next state change: Sex batch 3 (549 reasons).
