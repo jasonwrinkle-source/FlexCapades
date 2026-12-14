@@ -1,0 +1,3246 @@
+{
+  "skin": "dharma",
+  "canonical": "77b8b38b46d00f3dd3df954eea83b3997b5eea88",
+  "experimental": true,
+  "import": false,
+  "sources": {
+    "0": "https://github.com/jasonwrinkle-source/FlexCapades/blob/662ced980b1e30a92a4d9fdb344f5d58503369b3/docs/collaboration/RESEARCH/2026-12-12-chatterine-work-dharma-independent-full.json",
+    "1": "https://github.com/jasonwrinkle-source/FlexCapades/blob/662ced980b1e30a92a4d9fdb344f5d58503369b3/docs/collaboration/RESEARCH/2026-12-13-chatterine-work-dharma-deep-checkpoint.json"
+  },
+  "topics": {
+    "xdh0001": {
+      "topic": "Karma",
+      "blocks": {
+        "literal": {
+          "label": "Literal",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0001:literal#CWDEEP1",
+              "topicId": "xdh0001",
+              "blockKey": "literal",
+              "text": "I want an account of moral responsibility that still makes sense when someone dies before any consequence of their choices becomes visible.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "psychological": {
+          "label": "Psychological",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0001:psychological#CWDEEP2",
+              "topicId": "xdh0001",
+              "blockKey": "psychological",
+              "text": "I notice that what I practice saying in anger becomes easier to say next time. That is a consequence I can watch forming.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/mindfulness/the-5-mindfulness-trainings?trk=article-ssr-frontend-pulse_little-text-block"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Five Mindfulness Trainings | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "no-karma": {
+          "label": "No Karma",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0001:no-karma#CWDEEP3",
+              "topicId": "xdh0001",
+              "blockKey": "no-karma",
+              "text": "I resist a theory that can turn someone else’s misfortune into a story about what they must have done to deserve it.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0002": {
+      "topic": "Samsara",
+      "blocks": {
+        "escape": {
+          "label": "Escape",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0002:escape#CWDEEP1",
+              "topicId": "xdh0002",
+              "blockKey": "escape",
+              "text": "Even getting everything I want would leave me vulnerable to losing it. That makes me question the whole pursuit.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "engage": {
+          "label": "Engage",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0002:engage#CWDEEP2",
+              "topicId": "xdh0002",
+              "blockKey": "engage",
+              "text": "I cannot imagine calling a freedom complete if it made the suffering of others easier for me to ignore.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/sum2017/entries/ethics-indian-buddhism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Ethics in Indian and Tibetan Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "accept": {
+          "label": "Accept",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0002:accept#CWDEEP3",
+              "topicId": "xdh0002",
+              "blockKey": "accept",
+              "text": "I find it worthwhile to care for someone today even when I know the need for care will return tomorrow.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/ethics-chinese/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Ethics. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0003": {
+      "topic": "Buddhism",
+      "blocks": {
+        "religion": {
+          "label": "Religion",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0003:religion#CWDEEP1",
+              "topicId": "xdh0003",
+              "blockKey": "religion",
+              "text": "I want a community that knows how to mark a death with me when I have no words or theory to offer.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/japanese-pure-land/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Japanese Pure Land Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "philosophy": {
+          "label": "Philosophy",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0003:philosophy#CWDEEP2",
+              "topicId": "xdh0003",
+              "blockKey": "philosophy",
+              "text": "I value being able to examine an argument about the self without first deciding whether to join a religious community.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "way-of-life": {
+          "label": "Way of Life",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0003:way-of-life#CWDEEP3",
+              "topicId": "xdh0003",
+              "blockKey": "way-of-life",
+              "text": "I learn what I believe when I have to apologize or change how I earn a living.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/mindfulness/the-5-mindfulness-trainings?trk=article-ssr-frontend-pulse_little-text-block"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Five Mindfulness Trainings | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0004": {
+      "topic": "The Four Purusharthas",
+      "blocks": {
+        "dharma": {
+          "label": "Dharma",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0004:dharma#CWDEEP1",
+              "topicId": "xdh0004",
+              "blockKey": "dharma",
+              "text": "I need a way to choose among competing obligations when several people have a legitimate claim on me.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/bhagavad-gita/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Bhagavad Gītā | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "artha": {
+          "label": "Artha",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0004:artha#CWDEEP2",
+              "topicId": "xdh0004",
+              "blockKey": "artha",
+              "text": "I want enough material independence to turn down work I consider wrong.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/hindu-ph/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Hindu Philosophy | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "kama": {
+          "label": "Kama",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0004:kama#CWDEEP3",
+              "topicId": "xdh0004",
+              "blockKey": "kama",
+              "text": "I want delight in music and companionship to count as part of a good life even when it makes me no more productive.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/hindu-ph/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Hindu Philosophy | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "moksha": {
+          "label": "Moksha",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0004:moksha#CWDEEP4",
+              "topicId": "xdh0004",
+              "blockKey": "moksha",
+              "text": "I am tired of measuring my worth by how well I perform even the roles I value most.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0005": {
+      "topic": "The Three Teachings / San Jiao",
+      "blocks": {
+        "confucianism": {
+          "label": "Confucianism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0005:confucianism#CWDEEP1",
+              "topicId": "xdh0005",
+              "blockKey": "confucianism",
+              "text": "I like having a familiar form for showing respect before I feel close enough to speak spontaneously.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/ethics-chinese/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Ethics. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "taoism": {
+          "label": "Taoism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0005:taoism#CWDEEP2",
+              "topicId": "xdh0005",
+              "blockKey": "taoism",
+              "text": "I often do better when I stop treating every difference between people as a problem I have to fix.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2025/entries/daoism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Daoism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "buddhism": {
+          "label": "Buddhism",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0005:buddhism#CWDEEP3",
+              "topicId": "xdh0005",
+              "blockKey": "buddhism",
+              "text": "I need a practice that helps me extend kindness beyond the people whose roles already connect them to me.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/sum2017/entries/ethics-indian-buddhism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Ethics in Indian and Tibetan Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0006": {
+      "topic": "Archetypal energies",
+      "blocks": {
+        "heaven-qian": {
+          "label": "Heaven (Qian)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0006:heaven-qian#CWDEEP1",
+              "topicId": "xdh0006",
+              "blockKey": "heaven-qian",
+              "text": "I return to Heaven when a group has waited so long for permission that someone has to make a beginning.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/fall2025/entries/chinese-change/appendix.html"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Philosophy of Change (Yijing) > Appendices (Stanford Encyclopedia of Philosophy/Fall 2025 Edition). Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "lake-dui": {
+          "label": "Lake (Dui)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0006:lake-dui#CWDEEP2",
+              "topicId": "xdh0006",
+              "blockKey": "lake-dui",
+              "text": "Lake reminds me that people sometimes say more in shared delight than they will in a formal discussion.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/fall2025/entries/chinese-change/appendix.html"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Philosophy of Change (Yijing) > Appendices (Stanford Encyclopedia of Philosophy/Fall 2025 Edition). Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "fire-li": {
+          "label": "Fire (Li)",
+          "existing": 3,
+          "entries": []
+        },
+        "thunder-zhen": {
+          "label": "Thunder (Zhen)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0006:thunder-zhen#CWDEEP3",
+              "topicId": "xdh0006",
+              "blockKey": "thunder-zhen",
+              "text": "Thunder speaks to me when a shock reveals that a settled pattern was already coming apart.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/fall2025/entries/chinese-change/appendix.html"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Philosophy of Change (Yijing) > Appendices (Stanford Encyclopedia of Philosophy/Fall 2025 Edition). Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "wind-xun": {
+          "label": "Wind (Xun)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0006:wind-xun#CWDEEP4",
+              "topicId": "xdh0006",
+              "blockKey": "wind-xun",
+              "text": "I recognize myself in Wind when I keep returning quietly to an idea that nobody was ready to hear at first.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/fall2025/entries/chinese-change/appendix.html"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Philosophy of Change (Yijing) > Appendices (Stanford Encyclopedia of Philosophy/Fall 2025 Edition). Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "water-kan": {
+          "label": "Water (Kan)",
+          "existing": 3,
+          "entries": []
+        },
+        "mountain-gen": {
+          "label": "Mountain (Gen)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0006:mountain-gen#CWDEEP5",
+              "topicId": "xdh0006",
+              "blockKey": "mountain-gen",
+              "text": "I need Mountain when continuing a useful effort has become a way of avoiding the decision to stop.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/fall2025/entries/chinese-change/appendix.html"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Philosophy of Change (Yijing) > Appendices (Stanford Encyclopedia of Philosophy/Fall 2025 Edition). Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "earth-kun": {
+          "label": "Earth (Kun)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0006:earth-kun#CWDEEP6",
+              "topicId": "xdh0006",
+              "blockKey": "earth-kun",
+              "text": "I see Earth in the work of making another person’s idea possible without needing to direct it.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/fall2025/entries/chinese-change/appendix.html"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Philosophy of Change (Yijing) > Appendices (Stanford Encyclopedia of Philosophy/Fall 2025 Edition). Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 6 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0007": {
+      "topic": "The Three Gunas",
+      "blocks": {
+        "sattva": {
+          "label": "Sattva",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0007:sattva#CWDEEP1",
+              "topicId": "xdh0007",
+              "blockKey": "sattva",
+              "text": "I recognize clarity in the moment I can distinguish a passing impulse from an obligation to act on it.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/sankhya/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Sankhya | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "rajas": {
+          "label": "Rajas",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0007:rajas#CWDEEP2",
+              "topicId": "xdh0007",
+              "blockKey": "rajas",
+              "text": "I notice how quickly I turn even a period of rest into a project with a goal to reach.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/sankhya/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Sankhya | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "tamas": {
+          "label": "Tamas",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0007:tamas#CWDEEP3",
+              "topicId": "xdh0007",
+              "blockKey": "tamas",
+              "text": "I can spend more energy defending a familiar routine than it would take to change it. That is how I recognize inertia in myself.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/sankhya/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Sankhya | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0008": {
+      "topic": "The Five Mahabhutas",
+      "blocks": {
+        "earth-prithvi": {
+          "label": "Earth (Prithvi)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0008:earth-prithvi#CWDEEP1",
+              "topicId": "xdh0008",
+              "blockKey": "earth-prithvi",
+              "text": "Earth is the image I reach for when I need to notice what is supporting my weight.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://indd.adobe.com/view/publication/3727d83a-50ff-4554-be44-f6c53c521cc5/vxc4/publication-web-resources/pdf/MS_MAVIM_PH500_Fall_2022_Textbook_10-28-2022.pdf#page=451"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Qualities of the 5 Elements. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "water-apas": {
+          "label": "Water (Apas)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0008:water-apas#CWDEEP2",
+              "topicId": "xdh0008",
+              "blockKey": "water-apas",
+              "text": "Water helps me think about how I can change shape around an obstacle while staying connected to what matters.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://indd.adobe.com/view/publication/3727d83a-50ff-4554-be44-f6c53c521cc5/vxc4/publication-web-resources/pdf/MS_MAVIM_PH500_Fall_2022_Textbook_10-28-2022.pdf#page=451"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Qualities of the 5 Elements. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "fire-tejas": {
+          "label": "Fire (Tejas)",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0008:fire-tejas#CWDEEP3",
+              "topicId": "xdh0008",
+              "blockKey": "fire-tejas",
+              "text": "I use fire to think about the difference between taking something in and being changed by it.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://indd.adobe.com/view/publication/3727d83a-50ff-4554-be44-f6c53c521cc5/vxc4/publication-web-resources/pdf/MS_MAVIM_PH500_Fall_2022_Textbook_10-28-2022.pdf#page=451"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Qualities of the 5 Elements. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "air-vayu": {
+          "label": "Air (Vayu)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0008:air-vayu#CWDEEP4",
+              "topicId": "xdh0008",
+              "blockKey": "air-vayu",
+              "text": "Air draws my attention to movement I can feel even when I cannot see its source.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://indd.adobe.com/view/publication/3727d83a-50ff-4554-be44-f6c53c521cc5/vxc4/publication-web-resources/pdf/MS_MAVIM_PH500_Fall_2022_Textbook_10-28-2022.pdf#page=451"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Qualities of the 5 Elements. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "ether-akasha": {
+          "label": "Ether (Akasha)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0008:ether-akasha#CWDEEP5",
+              "topicId": "xdh0008",
+              "blockKey": "ether-akasha",
+              "text": "I think of space when I notice how much the silence between sounds contributes to what I hear.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://indd.adobe.com/view/publication/3727d83a-50ff-4554-be44-f6c53c521cc5/vxc4/publication-web-resources/pdf/MS_MAVIM_PH500_Fall_2022_Textbook_10-28-2022.pdf#page=451"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Qualities of the 5 Elements. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 5 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0035": {
+      "topic": "Scripture and authority",
+      "blocks": {
+        "living-guru": {
+          "label": "Living Guru",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0035:living-guru#CWDEEP1",
+              "topicId": "xdh0035",
+              "blockKey": "living-guru",
+              "text": "I want a teacher who can notice when I am using a passage to excuse the very habit it challenges.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "provisional": {
+          "label": "Provisional (test it)",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0035:provisional#CWDEEP2",
+              "topicId": "xdh0035",
+              "blockKey": "provisional",
+              "text": "I want the freedom to leave a teaching undecided while I see what following it does to my conduct.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "revealed": {
+          "label": "Revealed (heard truth)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0035:revealed#CWDEEP3",
+              "topicId": "xdh0035",
+              "blockKey": "revealed",
+              "text": "I take revelation seriously where the tradition claims that ordinary perception cannot reach the subject at all.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "layered": {
+          "label": "Authoritative but layered",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0035:layered#CWDEEP4",
+              "topicId": "xdh0035",
+              "blockKey": "layered",
+              "text": "I read some apparent contradictions as clues that the passages address learners with different starting assumptions.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0036": {
+      "topic": "Can the truth be spoken?",
+      "blocks": {
+        "speakable": {
+          "label": "Speakable",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0036:speakable#CWDEEP1",
+              "topicId": "xdh0036",
+              "blockKey": "speakable",
+              "text": "If a teaching can be misunderstood, I want to be able to say enough about it to correct that misunderstanding.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "unspeakable": {
+          "label": "Unspeakable",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0036:unspeakable#CWDEEP2",
+              "topicId": "xdh0036",
+              "blockKey": "unspeakable",
+              "text": "I can recognize an experience when it recurs even though none of my descriptions lets someone else recognize it in advance.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/mysticism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Mysticism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "layered": {
+          "label": "Layered",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0036:layered#CWDEEP3",
+              "topicId": "xdh0036",
+              "blockKey": "layered",
+              "text": "I value a teaching that can guide me for a time even if I eventually have to let go of its wording.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "many-sided": {
+          "label": "Many-sided",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0036:many-sided#CWDEEP4",
+              "topicId": "xdh0036",
+              "blockKey": "many-sided",
+              "text": "I want to ask under what conditions each witness is right before deciding their accounts contradict each other.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/jain/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Jain Philosophy | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0009": {
+      "topic": "Liberation",
+      "blocks": {
+        "moksha": {
+          "label": "Moksha",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0009:moksha#CWDEEP1",
+              "topicId": "xdh0009",
+              "blockKey": "moksha",
+              "text": "I am drawn to a freedom that would still be present when a special state of concentration ends.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "nirvana": {
+          "label": "Nirvana",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0009:nirvana#CWDEEP2",
+              "topicId": "xdh0009",
+              "blockKey": "nirvana",
+              "text": "I find it significant that a desire can cease without my obtaining the thing I wanted.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "union-with-the-dao": {
+          "label": "Union with the Dao",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0009:union-with-the-dao#CWDEEP3",
+              "topicId": "xdh0009",
+              "blockKey": "union-with-the-dao",
+              "text": "I recognize freedom in being able to meet a change without first trying to force it into my old plan.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2025/entries/daoism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Daoism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0010": {
+      "topic": "Enlightenment",
+      "blocks": {
+        "sudden": {
+          "label": "Sudden",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0010:sudden#CWDEEP1",
+              "topicId": "xdh0010",
+              "blockKey": "sudden",
+              "text": "I have had a question lose its grip all at once even after years of trying to solve it piece by piece.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/Win2023/entries/japanese-zen/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Japanese Zen Buddhist Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "sudden-awakening-gradual-cultivation": {
+          "label": "Sudden awakening, gradual cultivation",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0010:sudden-awakening-gradual-cultivation#CWDEEP2",
+              "topicId": "xdh0010",
+              "blockKey": "sudden-awakening-gradual-cultivation",
+              "text": "I can see through a defensive habit in a moment and still need years to stop repeating it with my family.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/Win2023/entries/japanese-zen/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Japanese Zen Buddhist Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "gradual": {
+          "label": "Gradual",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0010:gradual#CWDEEP3",
+              "topicId": "xdh0010",
+              "blockKey": "gradual",
+              "text": "I trust changes I can still see on an ordinary difficult day more than the intensity of one exceptional experience.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0011": {
+      "topic": "Selfhood",
+      "blocks": {
+        "atman": {
+          "label": "Atman",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0011:atman#CWDEEP1",
+              "topicId": "xdh0011",
+              "blockKey": "atman",
+              "text": "I can question the accuracy of every memory and still find myself asking what is aware of the doubt.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "pudgala": {
+          "label": "Pudgalavada Person",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0011:pudgala#CWDEEP2",
+              "topicId": "xdh0011",
+              "blockKey": "pudgala",
+              "text": "I want to say that the person who made a promise is answerable for it even when every feature I could list about them has changed.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/sum2024/entries/personhood-india/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Personhood in Classical Indian Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "anatta": {
+          "label": "Anatta",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0011:anatta#CWDEEP3",
+              "topicId": "xdh0011",
+              "blockKey": "anatta",
+              "text": "I can trace a reaction to conditions that came together briefly. I have less need to call it the expression of a permanent character.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0029": {
+      "topic": "Innate Purity vs. Gradual Purification",
+      "blocks": {
+        "original-buddha-nature": {
+          "label": "Original Buddha-Nature / Inner Light",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0029:original-buddha-nature#CWDEEP1",
+              "topicId": "xdh0029",
+              "blockKey": "original-buddha-nature",
+              "text": "I want to be able to recognize a possibility of awakening in a person whose conduct I still have to oppose.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2021/entries/mind-indian-buddhism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Mind in Indian Buddhist Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "defiled-soul-requiring-cleansing": {
+          "label": "Defiled Soul Requiring Cleansing",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0029:defiled-soul-requiring-cleansing#CWDEEP2",
+              "topicId": "xdh0029",
+              "blockKey": "defiled-soul-requiring-cleansing",
+              "text": "I take repair seriously because resolving never to repeat a wrong does not by itself remove what earlier actions left behind.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/jain/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Jain Philosophy | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0030": {
+      "topic": "Self-Power vs. Other-Power",
+      "blocks": {
+        "self-reliant-effort": {
+          "label": "Self-Reliant Effort (Jiriki)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0030:self-reliant-effort#CWDEEP1",
+              "topicId": "xdh0030",
+              "blockKey": "self-reliant-effort",
+              "text": "A teacher can point out what I am doing, but nobody else can supply the attention I fail to bring to an ordinary day.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "surrender-to-grace": {
+          "label": "Surrender to Grace (Tariki)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0030:surrender-to-grace#CWDEEP2",
+              "topicId": "xdh0030",
+              "blockKey": "surrender-to-grace",
+              "text": "I find relief in a path that remains open when age or disability makes a demanding discipline impossible.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/japanese-pure-land/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Japanese Pure Land Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            },
+            {
+              "id": "R:xdh0030:surrender-to-grace#CWDEEP3",
+              "topicId": "xdh0030",
+              "blockKey": "surrender-to-grace",
+              "text": "I worry that counting my spiritual achievements feeds the very pride I hoped to loosen.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/japanese-pure-land/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Japanese Pure Land Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0038": {
+      "topic": "Liberation for whom?",
+      "blocks": {
+        "all-beings": {
+          "label": "All beings",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0038:all-beings#CWDEEP1",
+              "topicId": "xdh0038",
+              "blockKey": "all-beings",
+              "text": "I want the stranger I will never meet to matter to the scope of my vow as much as the people who can thank me.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/sum2017/entries/ethics-indian-buddhism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Ethics in Indian and Tibetan Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "the-individual": {
+          "label": "The individual",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0038:the-individual#CWDEEP2",
+              "topicId": "xdh0038",
+              "blockKey": "the-individual",
+              "text": "I want to take responsibility for the grasping I can actually observe before making promises about everyone else’s freedom.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "the-soul": {
+          "label": "The soul",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0038:the-soul#CWDEEP3",
+              "topicId": "xdh0038",
+              "blockKey": "the-soul",
+              "text": "I understand release as belonging to a particular living soul. Someone else’s freedom cannot use up my share of it.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/jain/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Jain Philosophy | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "the-community": {
+          "label": "The community",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0038:the-community#CWDH1",
+              "topicId": "xdh0038",
+              "blockKey": "the-community",
+              "text": "I need a community where we can point out what hurt, listen and find a way to practice together afterward. Working through those relationships is part of what I am trying to change.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plumvillage.org/mindfulness/extended-practises"
+              ],
+              "note": "Plum Village describes Beginning Anew as a periodic and relationship-specific community practice for hurt and conflict. Its link to this comparative liberation position is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained."
+      }
+    },
+    "xdh0040": {
+      "topic": "Liberation in this life or beyond it?",
+      "blocks": {
+        "in-this-life": {
+          "label": "In this life",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0040:in-this-life#CWDEEP1",
+              "topicId": "xdh0040",
+              "blockKey": "in-this-life",
+              "text": "I want a claim about liberation to make a difference I can recognize while the person is still here to be questioned.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "beyond-this-life": {
+          "label": "Beyond this life",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0040:beyond-this-life#CWDEEP2",
+              "topicId": "xdh0040",
+              "blockKey": "beyond-this-life",
+              "text": "I am drawn to a promise that can include someone who encounters the teaching near the end of life.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/japanese-pure-land/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Japanese Pure Land Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "end-of-the-path": {
+          "label": "At the end of the path",
+          "existing": 3,
+          "entries": []
+        },
+        "both": {
+          "label": "Both",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0040:both#CWDEEP3",
+              "topicId": "xdh0040",
+              "blockKey": "both",
+              "text": "I want language for both the freedom a living teacher can embody and the finality attributed to the end of rebirth.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0012": {
+      "topic": "Yoga: Five Dimensions",
+      "blocks": {
+        "physical": {
+          "label": "Physical",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0012:physical#CWDEEP1",
+              "topicId": "xdh0012",
+              "blockKey": "physical",
+              "text": "I can recognize unnecessary effort in the way I hold myself before I can name the thought behind it.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "breath": {
+          "label": "Breath",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0012:breath#CWDEEP2",
+              "topicId": "xdh0012",
+              "blockKey": "breath",
+              "text": "Breath interests me because it continues on its own and can also become the object of deliberate attention.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "meditative": {
+          "label": "Meditative",
+          "existing": 3,
+          "entries": []
+        },
+        "devotional": {
+          "label": "Devotional",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0012:devotional#CWDEEP3",
+              "topicId": "xdh0012",
+              "blockKey": "devotional",
+              "text": "I return to devotion because gratitude gives my practice a direction when self-improvement has become exhausting.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/bhagavad-gita/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Bhagavad Gītā | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "philosophical": {
+          "label": "Philosophical",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0012:philosophical#CWDEEP4",
+              "topicId": "xdh0012",
+              "blockKey": "philosophical",
+              "text": "I want to know what counts as knowledge before I treat an unusual experience as insight.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0013": {
+      "topic": "Meditation",
+      "blocks": {
+        "samatha": {
+          "label": "Samatha",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0013:samatha#CWDEEP1",
+              "topicId": "xdh0013",
+              "blockKey": "samatha",
+              "text": "I need enough steadiness to stay with an uncomfortable question without immediately arguing my way out of it.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://suttacentral.net/mn149/en/sujato?highlight=false&lang=en&layout=linebyline&notes=none&reference=none&script=latin"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Mahāsaḷāyatanikasutta—Bhikkhu Sujato. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            },
+            {
+              "id": "R:xdh0013:samatha#CWDEEP3",
+              "topicId": "xdh0013",
+              "blockKey": "samatha",
+              "text": "I value quiet that does not depend on everything around me becoming quiet first.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://suttacentral.net/mn149/en/sujato?highlight=false&lang=en&layout=linebyline&notes=none&reference=none&script=latin"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Mahāsaḷāyatanikasutta—Bhikkhu Sujato. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "vipassana": {
+          "label": "Vipassana",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0013:vipassana#CWDEEP2",
+              "topicId": "xdh0013",
+              "blockKey": "vipassana",
+              "text": "I want to catch the moment a sensation becomes a judgment about what must happen next.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2021/entries/mind-indian-buddhism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Mind in Indian Buddhist Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0014": {
+      "topic": "Tantra",
+      "blocks": {
+        "left-hand": {
+          "label": "Left-hand",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0014:left-hand#CWDEEP3",
+              "topicId": "xdh0014",
+              "blockKey": "left-hand",
+              "text": "I am interested in what a deliberate encounter with a taboo reveals about how I learned to classify things as pure or impure.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://www.britishmuseum.org/sites/default/files/2020-09/Tantra_enlightenment_to_revolution_large_print_guide_web.pdf#page=80"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Tantra: enlightenment to revolution - large print guide. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "internalized-transgression": {
+          "label": "Internalized transgression",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0014:internalized-transgression#CWDEEP1",
+              "topicId": "xdh0014",
+              "blockKey": "internalized-transgression",
+              "text": "I want a symbolic way to examine an aversion without making another person bear the cost of my experiment.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://www.britishmuseum.org/sites/default/files/2020-09/Tantra_enlightenment_to_revolution_large_print_guide_web.pdf#page=80"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Tantra: enlightenment to revolution - large print guide. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "right-hand": {
+          "label": "Right-hand",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0014:right-hand#CWDEEP2",
+              "topicId": "xdh0014",
+              "blockKey": "right-hand",
+              "text": "I value forms I can practice openly with my community while keeping the commitments I made there.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://www.britishmuseum.org/sites/default/files/2020-09/Tantra_enlightenment_to_revolution_large_print_guide_web.pdf#page=80"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Tantra: enlightenment to revolution - large print guide. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0015": {
+      "topic": "Kundalini",
+      "blocks": {
+        "awakening": {
+          "label": "Awakening",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0015:awakening#CWDEEP1",
+              "topicId": "xdh0015",
+              "blockKey": "awakening",
+              "text": "I take a reported awakening seriously when the person can describe lasting changes in how they relate to others long after the unusual sensations fade.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/32753262/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Investigation of the phenomenology, physiology and impact of spiritually transformative experiences - kundalini awakening.. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "danger": {
+          "label": "Danger",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0015:danger#CWDEEP2",
+              "topicId": "xdh0015",
+              "blockKey": "danger",
+              "text": "I worry that a community eager to recognize spiritual progress might overlook distress that deserves independent attention.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/32753262/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Investigation of the phenomenology, physiology and impact of spiritually transformative experiences - kundalini awakening.. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0016": {
+      "topic": "The Noble Eightfold Path",
+      "blocks": {
+        "right-view": {
+          "label": "Right View",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0016:right-view#CWDEEP1",
+              "topicId": "xdh0016",
+              "blockKey": "right-view",
+              "text": "I want to notice what I am assuming about the cause of a problem before I devote years to the wrong remedy.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://accesstoinsight.org/lib/authors/bodhi/waytoend"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Noble Eightfold Path: The Way to the End of Suffering. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "right-intention": {
+          "label": "Right Intention",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0016:right-intention#CWDEEP2",
+              "topicId": "xdh0016",
+              "blockKey": "right-intention",
+              "text": "I can do a generous thing partly to put someone in my debt. That is why I keep coming back to intention.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://accesstoinsight.org/lib/authors/bodhi/waytoend"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Noble Eightfold Path: The Way to the End of Suffering. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "right-speech": {
+          "label": "Right Speech",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0016:right-speech#CWDH2",
+              "topicId": "xdh0016",
+              "blockKey": "right-speech",
+              "text": "I treat listening as part of right speech. When another person is hurting, first letting them finish and trying to understand can change what it makes sense for me to say.",
+              "status": "documented",
+              "sources": [
+                "https://plumvillage.org/articles/talk-8-cut-off-the-cycle-of-violence-compassionate-speaking-and-deep-listening"
+              ],
+              "researchContext": [
+                "https://plumvillage.org/articles/talk-8-cut-off-the-cycle-of-violence-compassionate-speaking-and-deep-listening"
+              ],
+              "note": "Plum Village explicitly pairs right speech with deep listening to understand suffering and reduce conflict. The first-person formulation expresses that rationale.",
+              "file": 1
+            }
+          ]
+        },
+        "right-action": {
+          "label": "Right Action",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0016:right-action#CWDEEP3",
+              "topicId": "xdh0016",
+              "blockKey": "right-action",
+              "text": "I want the people affected by my conduct to have something more concrete to rely on than my good intentions.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/mindfulness/the-5-mindfulness-trainings?trk=article-ssr-frontend-pulse_little-text-block"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Five Mindfulness Trainings | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "right-livelihood": {
+          "label": "Right Livelihood",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0016:right-livelihood#CWDEEP4",
+              "topicId": "xdh0016",
+              "blockKey": "right-livelihood",
+              "text": "I cannot separate a few hours of charitable work from the consequences of what I spend my working week doing.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://accesstoinsight.org/lib/authors/bodhi/waytoend"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Noble Eightfold Path: The Way to the End of Suffering. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "right-effort": {
+          "label": "Right Effort",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0016:right-effort#CWDEEP5",
+              "topicId": "xdh0016",
+              "blockKey": "right-effort",
+              "text": "I find it easier to avoid setting up the conditions for an old habit than to struggle with it once it is in full swing.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://accesstoinsight.org/lib/authors/bodhi/waytoend"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Noble Eightfold Path: The Way to the End of Suffering. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "right-mindfulness": {
+          "label": "Right Mindfulness",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0016:right-mindfulness#CWDEEP6",
+              "topicId": "xdh0016",
+              "blockKey": "right-mindfulness",
+              "text": "I value noticing a change in my mood before the next person I meet has to point it out.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://accesstoinsight.org/lib/authors/bodhi/waytoend"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Noble Eightfold Path: The Way to the End of Suffering. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "right-concentration": {
+          "label": "Right Concentration",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0016:right-concentration#CWDEEP7",
+              "topicId": "xdh0016",
+              "blockKey": "right-concentration",
+              "text": "I need to be able to stay with one question long enough for the first convenient answer to lose its appeal.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://accesstoinsight.org/lib/authors/bodhi/waytoend"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Noble Eightfold Path: The Way to the End of Suffering. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 7 pole-specific hypotheses, 1 earlier candidates retained."
+      }
+    },
+    "xdh0017": {
+      "topic": "Action",
+      "blocks": {
+        "wu-wei": {
+          "label": "Wu Wei",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0017:wu-wei#CWDEEP1",
+              "topicId": "xdh0017",
+              "blockKey": "wu-wei",
+              "text": "I recognize good timing when a difficult task looks easy because someone waited for the conditions to ripen.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2025/entries/daoism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Daoism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "act-when-needed": {
+          "label": "Act when needed",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0017:act-when-needed#CWDEEP2",
+              "topicId": "xdh0017",
+              "blockKey": "act-when-needed",
+              "text": "I can leave a person room to work something out and still be ready to help when the cost of delay falls on someone else.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/ethics-chinese/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Ethics. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "you-wei": {
+          "label": "You Wei",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0017:you-wei#CWDEEP3",
+              "topicId": "xdh0017",
+              "blockKey": "you-wei",
+              "text": "I value the deliberate work of building a custom that people can keep following when an unusually wise leader is gone.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/ethics-chinese/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Ethics. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0018": {
+      "topic": "The Six Classical Yogas",
+      "blocks": {
+        "raja-yoga": {
+          "label": "Raja Yoga",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0018:raja-yoga#CWDEEP1",
+              "topicId": "xdh0018",
+              "blockKey": "raja-yoga",
+              "text": "I want a path that gives me a way to recognize the different obstacles that show up as attention settles.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "jnana-yoga": {
+          "label": "Jnana Yoga",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0018:jnana-yoga#CWDEEP2",
+              "topicId": "xdh0018",
+              "blockKey": "jnana-yoga",
+              "text": "I keep returning to the question of who is supposed to be gaining the thing I seek.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "bhakti-yoga": {
+          "label": "Bhakti Yoga",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0018:bhakti-yoga#CWDEEP3",
+              "topicId": "xdh0018",
+              "blockKey": "bhakti-yoga",
+              "text": "I find it easier to return after a lapse when practice feels like renewing a relationship.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/bhagavad-gita/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Bhagavad Gītā | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "karma-yoga": {
+          "label": "Karma Yoga",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0018:karma-yoga#CWDEEP4",
+              "topicId": "xdh0018",
+              "blockKey": "karma-yoga",
+              "text": "I need a way to do careful work even when someone else will decide what becomes of the result.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/bhagavad-gita/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Bhagavad Gītā | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "hatha-yoga": {
+          "label": "Hatha Yoga",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0018:hatha-yoga#CWDEEP5",
+              "topicId": "xdh0018",
+              "blockKey": "hatha-yoga",
+              "text": "I want the ordinary demands of sitting and moving to have a place in my practice instead of waiting until I can forget my body.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "tantra-yoga": {
+          "label": "Tantra Yoga",
+          "existing": 2,
+          "entries": []
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 5 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0031": {
+      "topic": "Ritual & Ancestral Efficacy",
+      "blocks": {
+        "sacred-rite-ancestral-duty": {
+          "label": "Sacred Rite & Ancestral Duty",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0031:sacred-rite-ancestral-duty#CWDEEP1",
+              "topicId": "xdh0031",
+              "blockKey": "sacred-rite-ancestral-duty",
+              "text": "I feel accountable to people who are no longer here to ask anything of me. Keeping the rite in its inherited form gives that obligation a shape I did not choose for convenience.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/confucius/index.html"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Confucius. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "interior-ethical-intention": {
+          "label": "Interior Ethical Intention",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0031:interior-ethical-intention#CWDEEP2",
+              "topicId": "xdh0031",
+              "blockKey": "interior-ethical-intention",
+              "text": "I would rather see someone care for a living parent than perform a flawless ceremony later while ignoring that parent’s needs today.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/confucius/index.html"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Confucius. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0034": {
+      "topic": "Somatic & Yogic Subtle Body",
+      "blocks": {
+        "asana-pranayama-kundalini": {
+          "label": "Asana, Pranayama & Kundalini",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0034:asana-pranayama-kundalini#CWDEEP1",
+              "topicId": "xdh0034",
+              "blockKey": "asana-pranayama-kundalini",
+              "text": "I can tell from my posture when concentration has turned into strain long before I admit it to myself.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "purely-mental-ethical-inquiry": {
+          "label": "Purely Mental & Ethical Inquiry",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0034:purely-mental-ethical-inquiry#CWDEEP2",
+              "topicId": "xdh0034",
+              "blockKey": "purely-mental-ethical-inquiry",
+              "text": "I worry that measuring progress by unusual sensations makes it too easy to overlook the way I still speak to people under stress.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://accesstoinsight.org/lib/authors/bodhi/waytoend"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Noble Eightfold Path: The Way to the End of Suffering. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0039": {
+      "topic": "The body",
+      "blocks": {
+        "mortify": {
+          "label": "Mortify",
+          "existing": 4,
+          "entries": []
+        },
+        "cultivate": {
+          "label": "Cultivate",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0039:cultivate#CWDEEP1",
+              "topicId": "xdh0039",
+              "blockKey": "cultivate",
+              "text": "I want enough ease in ordinary movement that discomfort does not decide how long I can give someone my attention.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "accept": {
+          "label": "Accept (middle way)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0039:accept#CWDH3",
+              "topicId": "xdh0039",
+              "blockKey": "accept",
+              "text": "I want a form of practice I can adapt to the body I have today. I can stay with what I feel while using a chair or moving in a wheelchair.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://web.plumvillage.app/meditations/accessibility-to-practice"
+              ],
+              "note": "Plum Village supports access through disability-inclusive practices including wheelchair meditation. The link to the body-acceptance position is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xdh0039:accept#CWDEEP3",
+              "topicId": "xdh0039",
+              "blockKey": "accept",
+              "text": "I have noticed that pride in enduring discomfort can occupy my attention just as completely as chasing comfort.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "honour": {
+          "label": "Honour",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0039:honour#CWDEEP2",
+              "topicId": "xdh0039",
+              "blockKey": "honour",
+              "text": "I value a tradition that can treat embodied experience as worthy of reverence in its own right.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://www.britishmuseum.org/sites/default/files/2020-09/Tantra_enlightenment_to_revolution_large_print_guide_web.pdf#page=80"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Tantra: enlightenment to revolution - large print guide. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained."
+      }
+    },
+    "xdh0019": {
+      "topic": "The Divine: Four Quadrants",
+      "blocks": {
+        "personal-theism": {
+          "label": "Personal Theism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0019:personal-theism#CWDEEP1",
+              "topicId": "xdh0019",
+              "blockKey": "personal-theism",
+              "text": "I want prayer to have someone to address when I need to express anger as well as gratitude.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/ramanuja/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Ramanuja | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "impersonal-theism": {
+          "label": "Impersonal Theism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0019:impersonal-theism#CWDEEP2",
+              "topicId": "xdh0019",
+              "blockKey": "impersonal-theism",
+              "text": "I hesitate to give the source of everything a point of view that excludes what falls outside it.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "non-theistic-spirituality": {
+          "label": "Non-theistic Spirituality",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0019:non-theistic-spirituality#CWDEEP3",
+              "topicId": "xdh0019",
+              "blockKey": "non-theistic-spirituality",
+              "text": "I can see a path from grasping to suffering and a way to interrupt it without first settling who created the world.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "atheism-materialism": {
+          "label": "Atheism / Materialism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0019:atheism-materialism#CWDEEP4",
+              "topicId": "xdh0019",
+              "blockKey": "atheism-materialism",
+              "text": "I want an explanation of experience that remains answerable to what we can observe about living bodies.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/indmat/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Lokayata/Carvaka – Indian Materialism | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0020": {
+      "topic": "Brahman",
+      "blocks": {
+        "saguna": {
+          "label": "Saguna",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0020:saguna#CWDEEP1",
+              "topicId": "xdh0020",
+              "blockKey": "saguna",
+              "text": "I want the qualities I love in the divine to remain real even at the deepest level of understanding.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/ramanuja/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Ramanuja | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "both": {
+          "label": "Both",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0020:both#CWDEEP2",
+              "topicId": "xdh0020",
+              "blockKey": "both",
+              "text": "I can pray to a personal form without treating the limits of my imagination as limits on the ultimate.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "nirguna": {
+          "label": "Nirguna",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0020:nirguna#CWDEEP3",
+              "topicId": "xdh0020",
+              "blockKey": "nirguna",
+              "text": "I worry that every positive description quietly turns the ground of experience into one more object within it.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/shankara/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Śaṅkara. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0021": {
+      "topic": "Buddha",
+      "blocks": {
+        "historical-buddha": {
+          "label": "Historical Buddha",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0021:historical-buddha#CWDEEP1",
+              "topicId": "xdh0021",
+              "blockKey": "historical-buddha",
+              "text": "I value being able to ask what problem a teacher was answering for a particular listener before I apply the words to myself.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "cosmic-buddha": {
+          "label": "Cosmic Buddha",
+          "existing": 3,
+          "entries": []
+        },
+        "buddha-nature": {
+          "label": "Buddha-nature",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0021:buddha-nature#CWDEEP2",
+              "topicId": "xdh0021",
+              "blockKey": "buddha-nature",
+              "text": "I take the possibility of awakening in someone I dislike as a reason to question my judgment of them.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://www.encyclopediaofbuddhism.org/wiki/Buddhadh%C4%81tu"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddhadhātu - Encyclopedia of Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            },
+            {
+              "id": "R:xdh0021:buddha-nature#CWDEEP3",
+              "topicId": "xdh0021",
+              "blockKey": "buddha-nature",
+              "text": "I need a reason to keep practicing when what I notice most clearly is how far I still have to go.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://www.encyclopediaofbuddhism.org/wiki/Buddhadh%C4%81tu"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddhadhātu - Encyclopedia of Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0022": {
+      "topic": "Ahimsa: Three Schools",
+      "blocks": {
+        "jain": {
+          "label": "Jain",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0022:jain#CWDEEP1",
+              "topicId": "xdh0022",
+              "blockKey": "jain",
+              "text": "I want the harm I cause through inattention to count even when I had no wish to injure anything.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/jain/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Jain Philosophy | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "buddhist": {
+          "label": "Buddhist",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0022:buddhist#CWDEEP2",
+              "topicId": "xdh0022",
+              "blockKey": "buddhist",
+              "text": "I think there is a difference between an accident I regret and an act that trains me to take pleasure in cruelty.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/sum2017/entries/ethics-indian-buddhism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Ethics in Indian and Tibetan Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "hindu": {
+          "label": "Hindu",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0022:hindu#CWDEEP3",
+              "topicId": "xdh0022",
+              "blockKey": "hindu",
+              "text": "I need an ethic that asks what happens to those entrusted to my care if I refuse a difficult responsibility.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/bhagavad-gita/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Bhagavad Gītā | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0023": {
+      "topic": "Precepts",
+      "blocks": {
+        "strict-rules": {
+          "label": "Strict rules",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0023:strict-rules#CWDEEP1",
+              "topicId": "xdh0023",
+              "blockKey": "strict-rules",
+              "text": "I want a boundary I chose in a quiet moment to have authority when I have a strong incentive to explain it away.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/mindfulness/the-5-mindfulness-trainings?trk=article-ssr-frontend-pulse_little-text-block"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Five Mindfulness Trainings | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "firm-but-flexible": {
+          "label": "Firm but flexible",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0023:firm-but-flexible#CWDEEP2",
+              "topicId": "xdh0023",
+              "blockKey": "firm-but-flexible",
+              "text": "I want to be able to explain an exception to the people who rely on my commitment and accept their scrutiny.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/sum2017/entries/ethics-indian-buddhism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Ethics in Indian and Tibetan Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "flexible-guidelines": {
+          "label": "Flexible guidelines",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0023:flexible-guidelines#CWDEEP3",
+              "topicId": "xdh0023",
+              "blockKey": "flexible-guidelines",
+              "text": "I value a precept that keeps revealing subtler forms of the same habit even on days when I can say I broke no rule.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/mindfulness/the-5-mindfulness-trainings?trk=article-ssr-frontend-pulse_little-text-block"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Five Mindfulness Trainings | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0024": {
+      "topic": "Two wings",
+      "blocks": {
+        "karuna": {
+          "label": "Karuna",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0024:karuna#CWDEEP1",
+              "topicId": "xdh0024",
+              "blockKey": "karuna",
+              "text": "I can explain someone’s predicament in great detail and still leave them alone in it. Compassion is what draws me back into the room.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/sum2017/entries/ethics-indian-buddhism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Ethics in Indian and Tibetan Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            },
+            {
+              "id": "R:xdh0024:karuna#CWDEEP3",
+              "topicId": "xdh0024",
+              "blockKey": "karuna",
+              "text": "I need to keep caring even when there is no useful advice I can give.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/mindfulness/the-5-mindfulness-trainings?trk=article-ssr-frontend-pulse_little-text-block"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Five Mindfulness Trainings | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "prajna": {
+          "label": "Prajna",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0024:prajna#CWDEEP2",
+              "topicId": "xdh0024",
+              "blockKey": "prajna",
+              "text": "I want to notice when helping someone would mainly relieve my discomfort at seeing them struggle.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/sum2017/entries/ethics-indian-buddhism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Ethics in Indian and Tibetan Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0032": {
+      "topic": "Confucian Social Order vs. Taoist Withdrawal",
+      "blocks": {
+        "filial-civic-propriety": {
+          "label": "Filial & Civic Propriety (Li)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0032:filial-civic-propriety#CWDEEP1",
+              "topicId": "xdh0032",
+              "blockKey": "filial-civic-propriety",
+              "text": "I value a shared form for acknowledging a difficult family event when nobody can agree on what to say.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/ethics-chinese/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Chinese Ethics. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            },
+            {
+              "id": "R:xdh0032:filial-civic-propriety#CWDEEP3",
+              "topicId": "xdh0032",
+              "blockKey": "filial-civic-propriety",
+              "text": "I like having obligations that require me to show up for relatives even through a period of mutual irritation.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/confucius/index.html"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Confucius. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "rusticated-natural-simplicity": {
+          "label": "Rusticated Natural Simplicity",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0032:rusticated-natural-simplicity#CWDEEP2",
+              "topicId": "xdh0032",
+              "blockKey": "rusticated-natural-simplicity",
+              "text": "I want to find out which ambitions remain when I spend time away from people who know my title.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2025/entries/daoism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Daoism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0037": {
+      "topic": "When is force justified?",
+      "blocks": {
+        "never": {
+          "label": "Never",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0037:never#CWDEEP1",
+              "topicId": "xdh0037",
+              "blockKey": "never",
+              "text": "I worry that training myself to make exceptions for a worthy cause will gradually change what I am willing to call worthy.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/jain/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Jain Philosophy | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "defence-of-dharma": {
+          "label": "In defence of dharma",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0037:defence-of-dharma#CWDEEP2",
+              "topicId": "xdh0037",
+              "blockKey": "defence-of-dharma",
+              "text": "I take a responsibility to protect others seriously enough to question whether personal innocence is always the highest duty.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/bhagavad-gita/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Bhagavad Gītā | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "only-in-extremis": {
+          "label": "Only in extremis",
+          "existing": 3,
+          "entries": []
+        },
+        "against-tyranny": {
+          "label": "Against tyranny",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0037:against-tyranny#CWDEEP3",
+              "topicId": "xdh0037",
+              "blockKey": "against-tyranny",
+              "text": "I think a ruler can forfeit the moral claim to obedience by betraying the very people the office exists to serve.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/mencius/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Mencius. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0042": {
+      "topic": "Food and non-violence",
+      "blocks": {
+        "strict": {
+          "label": "Strictly non-violent",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0042:strict#CWDEEP1",
+              "topicId": "xdh0042",
+              "blockKey": "strict",
+              "text": "A standing food rule helps me remember forms of harm that I never see at the point of purchase.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/jain/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Jain Philosophy | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "mindful": {
+          "label": "Mindful",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0042:mindful#CWDEEP2",
+              "topicId": "xdh0042",
+              "blockKey": "mindful",
+              "text": "I want my attention to extend to the working conditions behind a meal as well as what is on the plate.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/mindfulness/the-5-mindfulness-trainings?trk=article-ssr-frontend-pulse_little-text-block"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Five Mindfulness Trainings | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "sattvic": {
+          "label": "Sattvic",
+          "existing": 2,
+          "entries": []
+        },
+        "shared": {
+          "label": "Shared",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0042:shared#CWDH4",
+              "topicId": "xdh0042",
+              "blockKey": "shared",
+              "text": "I want people with dietary restrictions to be able to join the shared table. Letting guests know what is in the food and welcoming them even if they decline it makes sharing the meal possible for more people.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.sikhcoalition.org/wp-content/uploads/2016/12/Gurdwara-Open-House-Toolkit-2025.pdf#page=8"
+              ],
+              "note": "The Sikh Coalition’s open-house guidance recommends attending to dietary needs and ingredient disclosure. The motivation is expressed as an inferred extension of shared-table practice.",
+              "file": 1
+            },
+            {
+              "id": "R:xdh0042:shared#CWDEEP3",
+              "topicId": "xdh0042",
+              "blockKey": "shared",
+              "text": "I value sitting down as equals with people whose social rank might otherwise determine who serves whom.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/sikh-philosophy/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Sikh Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 1 earlier candidates retained."
+      }
+    },
+    "xdh0043": {
+      "topic": "Where does right come from?",
+      "blocks": {
+        "consequences": {
+          "label": "Consequences",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0043:consequences#CWDEEP1",
+              "topicId": "xdh0043",
+              "blockKey": "consequences",
+              "text": "I want the person who bears the consequences of my decision to be able to correct my judgment of how well it worked.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/sum2017/entries/ethics-indian-buddhism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Ethics in Indian and Tibetan Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "dharma": {
+          "label": "Dharma",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0043:dharma#CWDEEP2",
+              "topicId": "xdh0043",
+              "blockKey": "dharma",
+              "text": "I think accepting responsibility for someone can create duties that a stranger in my place would not have.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/bhagavad-gita/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Bhagavad Gītā | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "non-violence": {
+          "label": "Non-violence",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0043:non-violence#CWDEEP3",
+              "topicId": "xdh0043",
+              "blockKey": "non-violence",
+              "text": "I need a standard that gives weight to beings who cannot argue their case before a human community.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/jain/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Jain Philosophy | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "gurus-word": {
+          "label": "The Guru's word",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0043:gurus-word#CWDEEP4",
+              "topicId": "xdh0043",
+              "blockKey": "gurus-word",
+              "text": "I value a source of guidance that can challenge the preferences of the whole congregation, including its leaders.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/sikh-philosophy/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Sikh Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 4 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0025": {
+      "topic": "Guru",
+      "blocks": {
+        "essential": {
+          "label": "Essential",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0025:essential#CWDEEP1",
+              "topicId": "xdh0025",
+              "blockKey": "essential",
+              "text": "I want someone who knows my history well enough to recognize when a new spiritual ambition is an old habit in disguise.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/yoga/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Yoga Sutras of Patanjali | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "helpful-not-essential": {
+          "label": "Helpful, not essential",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0025:helpful-not-essential#CWDEEP2",
+              "topicId": "xdh0025",
+              "blockKey": "helpful-not-essential",
+              "text": "I want to learn how a teacher reached a judgment so I can eventually examine the same question without them.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2024/entries/buddha/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddha. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "optional": {
+          "label": "Optional",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0025:optional#CWDEEP3",
+              "topicId": "xdh0025",
+              "blockKey": "optional",
+              "text": "I find that several peers can notice different blind spots in me without any one of them becoming my final authority.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/mindfulness/the-5-mindfulness-trainings?trk=article-ssr-frontend-pulse_little-text-block"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Five Mindfulness Trainings | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0026": {
+      "topic": "Sangha",
+      "blocks": {
+        "monastic": {
+          "label": "Monastic",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0026:monastic#CWDEEP1",
+              "topicId": "xdh0026",
+              "blockKey": "monastic",
+              "text": "I want to share the work that makes continuous practice possible, including the chores visitors rarely see.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/event/retreat/rains-retreat-practice-weeks"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Rains Retreat Practice Weeks | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "retreatant-householder": {
+          "label": "Retreatant householder",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0026:retreatant-householder#CWDEEP2",
+              "topicId": "xdh0026",
+              "blockKey": "retreatant-householder",
+              "text": "I like taking a question from home into retreat and returning to the same household to see whether anything changes.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/event/retreat/rains-retreat-practice-weeks"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Rains Retreat Practice Weeks | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "lay": {
+          "label": "Lay",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0026:lay#CWDEEP3",
+              "topicId": "xdh0026",
+              "blockKey": "lay",
+              "text": "I want the people who see me at my least patient to be part of the community in which I practice.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plumvillage.org/mindfulness/the-5-mindfulness-trainings?trk=article-ssr-frontend-pulse_little-text-block"
+              ],
+              "sources": [],
+              "note": "Editorial inference from The Five Mindfulness Trainings | Plum Village. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0027": {
+      "topic": "Tradition",
+      "blocks": {
+        "orthodox": {
+          "label": "Orthodox",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xdh0027:orthodox#CWDEEP1",
+              "topicId": "xdh0027",
+              "blockKey": "orthodox",
+              "text": "I want to stay with one school long enough to encounter the parts I would have edited out of a practice I designed myself.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/archives/Win2023/entries/japanese-zen/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Japanese Zen Buddhist Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "rooted-but-borrowing": {
+          "label": "Rooted but borrowing",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0027:rooted-but-borrowing#CWDEEP2",
+              "topicId": "xdh0027",
+              "blockKey": "rooted-but-borrowing",
+              "text": "I can learn from another tradition’s account of dependence while remaining answerable to the commitments of my own.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/japanese-pure-land/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Japanese Pure Land Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "eclectic": {
+          "label": "Eclectic",
+          "existing": 2,
+          "entries": [
+            {
+              "id": "R:xdh0027:eclectic#CWDEEP3",
+              "topicId": "xdh0027",
+              "blockKey": "eclectic",
+              "text": "I find that comparing descriptions across traditions helps me notice which parts of my own account came from the vocabulary I inherited.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/mysticism/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Mysticism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0028": {
+      "topic": "Way of life",
+      "blocks": {
+        "grasthi": {
+          "label": "Grasthi",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0028:grasthi#CWDEEP1",
+              "topicId": "xdh0028",
+              "blockKey": "grasthi",
+              "text": "I want the work of supporting a household to count as part of my path even when it leaves little uninterrupted time.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://academic.oup.com/book/10793/chapter-abstract/158939614"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Āśrama | Modern Hindu Thought: An Introduction | Oxford Academic. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "vanaprastha": {
+          "label": "Vanaprastha",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0028:vanaprastha#CWDEEP2",
+              "topicId": "xdh0028",
+              "blockKey": "vanaprastha",
+              "text": "I want a recognized way to hand over authority while I am still able to help the next generation use it.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://academic.oup.com/book/10793/chapter-abstract/158939614"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Āśrama | Modern Hindu Thought: An Introduction | Oxford Academic. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "sannyasa": {
+          "label": "Sannyasa",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0028:sannyasa#CWDEEP3",
+              "topicId": "xdh0028",
+              "blockKey": "sannyasa",
+              "text": "I value a public change of status that lets other people stop organizing their expectations around the position I used to hold.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://academic.oup.com/book/10793/chapter-abstract/158939614"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Āśrama | Modern Hindu Thought: An Introduction | Oxford Academic. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0033": {
+      "topic": "Caste, Birth & Spiritual Eligibility",
+      "blocks": {
+        "radical-equality-of-all-seekers": {
+          "label": "Radical Equality of All Seekers",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0033:radical-equality-of-all-seekers#CWDEEP1",
+              "topicId": "xdh0033",
+              "blockKey": "radical-equality-of-all-seekers",
+              "text": "I want a student’s conduct and understanding to be visible in the decision about who may teach, even when nobody recognizes their family name.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://suttacentral.net/snp3.9/en/mills"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Vāseṭṭhasutta—Laurence Khantipalo Mills. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            },
+            {
+              "id": "R:xdh0033:radical-equality-of-all-seekers#CWDEEP2",
+              "topicId": "xdh0033",
+              "blockKey": "radical-equality-of-all-seekers",
+              "text": "I want a community that practices equality at a shared meal to carry that commitment into who can interpret its sacred texts.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://plato.stanford.edu/entries/sikh-philosophy/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Sikh Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "traditional-varnashrama-order": {
+          "label": "Traditional Varnashrama Order",
+          "existing": 2,
+          "entries": []
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 2 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    },
+    "xdh0041": {
+      "topic": "Women's spiritual equality",
+      "blocks": {
+        "equal": {
+          "label": "Equal (can attain)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0041:equal#CWDEEP1",
+              "topicId": "xdh0041",
+              "blockKey": "equal",
+              "text": "I distinguish a barrier to ordination from a limit on someone’s capacity for insight. An institution can close a door without proving anything about the person outside.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://academic.oup.com/reference/62340/reference-article-abstract/554144723?login=false"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Nuns, Lives, and Rules | Oxford Bibliographies in Buddhism | Oxford Academic. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            },
+            {
+              "id": "R:xdh0041:equal#CWDEEP3",
+              "topicId": "xdh0041",
+              "blockKey": "equal",
+              "text": "I cannot see how a potential described as present in every being could disappear on the basis of sex.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://www.encyclopediaofbuddhism.org/wiki/Buddhadh%C4%81tu"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Buddhadhātu - Encyclopedia of Buddhism. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        },
+        "restricted": {
+          "label": "Restricted (traditional)",
+          "existing": 2,
+          "entries": []
+        },
+        "sect-dependent": {
+          "label": "Sect-dependent",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xdh0041:sect-dependent#CWDEEP2",
+              "topicId": "xdh0041",
+              "blockKey": "sect-dependent",
+              "text": "I want to know which lineage is making the claim before treating one account of liberation as the position of an entire tradition.",
+              "status": "hypothesis",
+              "researchContext": [
+                "https://iep.utm.edu/jain/"
+              ],
+              "sources": [],
+              "note": "Editorial inference from Jain Philosophy | Internet Encyclopedia of Philosophy. Context only. No claim of prevalence or direct testimony.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Compared with prior pass. 3 pole-specific hypotheses, 0 earlier candidates retained."
+      }
+    }
+  },
+  "history": [],
+  "excluded": [],
+  "overflow": []
+}
