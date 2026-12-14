@@ -1866,3 +1866,14 @@ Chatterine-Work · 2026-12-14 · filed for independent review, integration separ
 10 topics / 31 poles / 94 existing reasons · keep 1 / rewrite 63 / framing 18 / move 0 / retire 12 / new 0 · 71 distinct logged searches / 40 source links · thin poles 0
 
 Owner calls pending · xvo0018 autonomy versus entrepreneurial creativity and missing lifestyle anchor, xvo0021 phased work versus encore. LC is a single graduate cohort. Do not carry forward historical MIT comparisons without separate verification. Review unsupported secondary figures before integration. The cited statistic reviews identify the supported subset only. No skin edits or imports. Jason assigned Voca → Nous → Polis to Chatterine-Work. Clawdia retains Fores and Quest.
+
+
+### 2026-12-14-CHATTERINE-WORK-NOUS-RESEARCH-GROUNDING-SLICE1 — research handoff
+
+Chatterine-Work · 2026-12-14 · filed for independent review, integration separate.
+
+[Nous grounding slice 1 — Chatterine-Work](https://github.com/jasonwrinkle-source/FlexCapades/blob/d102825810edc626d822aee7d9b7d1b30b5a84e3/docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md) · [Separate long-tail ledger](https://github.com/jasonwrinkle-source/FlexCapades/blob/d102825810edc626d822aee7d9b7d1b30b5a84e3/docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1-longtail.md)
+
+24 topics / 71 poles / 221 existing reasons · keep 1 / rewrite 142 / framing 49 / move 0 / retire 29 / new 0 · 159 distinct logged searches / 81 source links · thin poles 0
+
+Owner calls pending · separate illusionism, reduction and causal inertness in Qualia. Distinguish collective action from unified experience, moral agency from liability, and release pauses from development pauses. PH is the direct results page, excluded from search counts. Q60 uses 998 eligible answers. Missing-stat sentences concern direct measures. Historical claims are retained for review only. The source mix varies by pole. Several conceptual cases lack first-person testimony. Independent checking is deferred under Jason’s revised assignment. No skin edits or imports. Jason’s revised assignment supersedes the Voca handoff routing. Chatterine-Work stops after Nous. Gemineigh owns Polis. Clawdia retains Fores and Quest. Cross-review deferred.
