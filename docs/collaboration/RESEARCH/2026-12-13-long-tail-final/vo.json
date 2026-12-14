@@ -1,0 +1,2515 @@
+{
+  "skin": "vo",
+  "canonical": "77b8b38b46d00f3dd3df954eea83b3997b5eea88",
+  "experimental": true,
+  "import": false,
+  "sources": {
+    "0": "https://github.com/jasonwrinkle-source/FlexCapades/blob/c47b53b8e3013fd1217ebb71956ffc1a3c8568cb/docs/collaboration/RESEARCH/2026-12-12-chatterine-work-vo-independent-full.json",
+    "1": "https://github.com/jasonwrinkle-source/FlexCapades/blob/c47b53b8e3013fd1217ebb71956ffc1a3c8568cb/docs/collaboration/RESEARCH/2026-12-13-chatterine-work-vo-deep-checkpoint.json"
+  },
+  "topics": {
+    "xvo0001": {
+      "topic": "Vocation",
+      "blocks": {
+        "calling": {
+          "label": "Calling",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xvo0001:calling#CWVD1",
+              "topicId": "xvo0001",
+              "blockKey": "calling",
+              "text": "I can take a calling seriously without waiting for a formal promotion. Another person doing the same job may be here for advancement, but the reason I remain can show up in how I do the work today.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=1"
+              ],
+              "note": "The study identifies differences in how workers doing similar work frame their relationships to work. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "career": {
+          "label": "Career",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0001:career#CWVD2",
+              "topicId": "xvo0001",
+              "blockKey": "career",
+              "text": "I want a career with intermediate qualifications I can show another employer. If a role disappears before I reach the top, I can still demonstrate what I learned in it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.apprenticeship.gov/sites/default/files/bulletins/2026-01%20Registered%20Apprenticeship%20Training%20Approaches.pdf#page=2"
+              ],
+              "note": "Federal guidance documents structured, supervised on-the-job work and related instruction as separate elements. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "job": {
+          "label": "Job",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0001:job#CWVD3",
+              "topicId": "xvo0001",
+              "blockKey": "job",
+              "text": "I choose a job where I can see the hours and likely paycheck together. A headline rate tells me less about whether the job can make room for the rest of my life than the variation I would have to handle.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nber.org/papers/w34227"
+              ],
+              "note": "The paper reports meaningful intra-job pay instability and heterogeneity across groups of workers. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0002": {
+      "topic": "Service",
+      "blocks": {
+        "serve-others": {
+          "label": "Serve Others",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0002:serve-others#CWVD1",
+              "topicId": "xvo0002",
+              "blockKey": "serve-others",
+              "text": "I prefer entering a role where I can hear from the people who actually use the work. If it helps a different person than I imagined, that is a reason to change how I approach it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/18211139/"
+              ],
+              "note": "Field experiments examine effects of task significance, contact with beneficiaries, and boundary conditions. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "serve-yourself": {
+          "label": "Serve Yourself",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0002:serve-yourself#CWVD2",
+              "topicId": "xvo0002",
+              "blockKey": "serve-yourself",
+              "text": "I want work I can reshape by changing which relationships I invest in, not just by taking on more tasks. That gives me something I can improve without having to change occupations every time the job stops fitting.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.cipd.org/globalassets/media/comms/get-involved/events/submissions-2023_tcm18-113620.pdf#page=53"
+              ],
+              "note": "The scholarly conference material reviews task, relationship and cognitive job crafting and workplace factors that shape it. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "serve-the-work": {
+          "label": "Serve The Work",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0002:serve-the-work#CWVD3",
+              "topicId": "xvo0002",
+              "blockKey": "serve-the-work",
+              "text": "I want work judged against a process another trained person can inspect. Serving the craft means I can explain why a tempting shortcut makes the product worse even if neither I nor the customer sees an immediate cost.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.apprenticeship.gov/sites/default/files/bulletins/2026-01%20Registered%20Apprenticeship%20Training%20Approaches.pdf#page=2"
+              ],
+              "note": "Federal guidance documents structured, supervised on-the-job work and related instruction as separate elements. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0022": {
+      "topic": "Passion vs. Market Demand",
+      "blocks": {
+        "follow-intrinsic-curiosity": {
+          "label": "Follow Intrinsic Curiosity",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0022:follow-intrinsic-curiosity#CWVD1",
+              "topicId": "xvo0022",
+              "blockKey": "follow-intrinsic-curiosity",
+              "text": "I follow the questions I keep returning to in several different jobs. They give me evidence about what I am genuinely curious about even when no occupation has been named for the interest.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.cipd.org/globalassets/media/comms/get-involved/events/submissions-2023_tcm18-113620.pdf#page=53"
+              ],
+              "note": "The scholarly conference material reviews task, relationship and cognitive job crafting and workplace factors that shape it. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0022:follow-intrinsic-curiosity#CWVD2",
+              "topicId": "xvo0022",
+              "blockKey": "follow-intrinsic-curiosity",
+              "text": "I like testing an interest through a small real project before reorganizing my life around it. Sustained curiosity through ordinary constraints means more to me than how much I enjoy imagining an entirely new role.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://doi.org/10.5465/amj.2012.0522"
+              ],
+              "note": "The study discusses starting a business while still employed and examines implications for survival and learning. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "solve-scarce-market-needs": {
+          "label": "Solve Scarce Market Needs",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0022:solve-scarce-market-needs#CWVD3",
+              "topicId": "xvo0022",
+              "blockKey": "solve-scarce-market-needs",
+              "text": "I look at hiring that comes from replacing people as well as hiring from projected growth. A slow-growing occupation can still have a genuine need for someone who can take over skills that are leaving.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.bls.gov/emp/"
+              ],
+              "note": "BLS publishes projected employment growth and separately estimates openings resulting from occupational separations. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0022:solve-scarce-market-needs#CWVD4",
+              "topicId": "xvo0022",
+              "blockKey": "solve-scarce-market-needs",
+              "text": "I prefer reading demand by geography and qualification instead of choosing from a national list of fashionable jobs. A shortage I can realistically serve may be different from the field with the largest overall headline number.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.bls.gov/emp/"
+              ],
+              "note": "BLS publishes projected employment growth and separately estimates openings resulting from occupational separations. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0031": {
+      "topic": "Mentoring the next generation",
+      "blocks": {
+        "duty": {
+          "label": "Duty",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0031:duty#CWVD1",
+              "topicId": "xvo0031",
+              "blockKey": "duty",
+              "text": "I feel an obligation to explain the informal parts of the job that are easiest to leave out of a formal course. A newcomer should not need my exact social connections to learn how the institution makes decisions.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://nap.nationalacademies.org/resource/25568/interactive/mentorship-defined.html"
+              ],
+              "note": "The National Academies guide distinguishes career and psychosocial mentoring and describes an intentional working alliance. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "cost": {
+          "label": "Cost",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0031:cost#CWVD2",
+              "topicId": "xvo0031",
+              "blockKey": "cost",
+              "text": "I want a mentoring assignment to have time and scope attached. Even a worthwhile relationship can become a hidden second job if the institution never asks what the mentor can take off their plate.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://nap.nationalacademies.org/resource/25568/interactive/mentorship-defined.html"
+              ],
+              "note": "The National Academies guide distinguishes career and psychosocial mentoring and describes an intentional working alliance. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "part-of-mission": {
+          "label": "Part of the mission",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0031:part-of-mission#CWVD3",
+              "topicId": "xvo0031",
+              "blockKey": "part-of-mission",
+              "text": "I count guiding a novice through a task as part of producing good work. A process another person can learn and perform competently is a result I want alongside today’s output.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.apprenticeship.gov/sites/default/files/bulletins/2026-01%20Registered%20Apprenticeship%20Training%20Approaches.pdf#page=2"
+              ],
+              "note": "Federal guidance documents structured, supervised on-the-job work and related instruction as separate elements. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0031:part-of-mission#CWVD4",
+              "topicId": "xvo0031",
+              "blockKey": "part-of-mission",
+              "text": "I want to judge mentoring partly by whether the relationship gives a newcomer somewhere to talk about fitting in. Technical instruction can be excellent while leaving that part of entering the field unattended.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://nap.nationalacademies.org/resource/25568/interactive/mentorship-defined.html"
+              ],
+              "note": "The National Academies guide distinguishes career and psychosocial mentoring and describes an intentional working alliance. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0003": {
+      "topic": "Effort: push or pace",
+      "blocks": {
+        "hustle-grind": {
+          "label": "Hustle / Grind",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0003:hustle-grind#CWVD1",
+              "topicId": "xvo0003",
+              "blockKey": "hustle-grind",
+              "text": "I am willing to concentrate serious practice early when it is the only time a supervisor can demonstrate the full task. I would rather stretch for that scarce opportunity than spread the same hours over work I can already do.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.apprenticeship.gov/sites/default/files/bulletins/2026-01%20Registered%20Apprenticeship%20Training%20Approaches.pdf#page=2"
+              ],
+              "note": "Federal guidance documents structured, supervised on-the-job work and related instruction as separate elements. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "bursts-recovery": {
+          "label": "Bursts & Recovery",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0003:bursts-recovery#CWVD2",
+              "topicId": "xvo0003",
+              "blockKey": "bursts-recovery",
+              "text": "I would shorten the next work period once a deadline has passed and compare what we produce. A high-hours week can solve a particular problem without establishing the right pace for the next task.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://doi.org/10.1111/ecoj.12166"
+              ],
+              "note": "The historical factory study reports a nonlinear relation between hours and output in its sample. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "balance-rest": {
+          "label": "Balance / Rest",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0003:balance-rest#CWVD3",
+              "topicId": "xvo0003",
+              "blockKey": "balance-rest",
+              "text": "I choose a maintainable schedule before my health gives me a reason to stop. I take the evidence on sustained long hours as a reason to set the limit collectively rather than treating it as private stamina.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/34011457/"
+              ],
+              "note": "The WHO/ILO systematic analysis estimates cardiovascular burden attributable to long hours. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0004": {
+      "topic": "Drive: contentment or ambition",
+      "blocks": {
+        "contentment": {
+          "label": "Contentment",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0004:contentment#CWVD1",
+              "topicId": "xvo0004",
+              "blockKey": "contentment",
+              "text": "I can be content with a role that leaves me available for commitments outside work. If a promotion would end access to that time, it is possible I already have the better fit.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=1"
+              ],
+              "note": "The study identifies differences in how workers doing similar work frame their relationships to work. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "balanced": {
+          "label": "Balanced",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0004:balanced#CWVD2",
+              "topicId": "xvo0004",
+              "blockKey": "balanced",
+              "text": "I want room to take on a new work relationship or responsibility without calling every change a promotion. I can still reach for things when my current title and income are enough.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.cipd.org/globalassets/media/comms/get-involved/events/submissions-2023_tcm18-113620.pdf#page=53"
+              ],
+              "note": "The scholarly conference material reviews task, relationship and cognitive job crafting and workplace factors that shape it. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "ambition": {
+          "label": "Ambition",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0004:ambition#CWVD3",
+              "topicId": "xvo0004",
+              "blockKey": "ambition",
+              "text": "I reach for larger projects when doing so would improve whose needs we can notice. I want the ambition measured by a larger circle of beneficiaries, not just by whether my title moves.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/18211139/"
+              ],
+              "note": "Field experiments examine effects of task significance, contact with beneficiaries, and boundary conditions. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0005": {
+      "topic": "Career Risk",
+      "blocks": {
+        "safe-stable": {
+          "label": "Safe / Stable",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xvo0005:safe-stable#CWVD1",
+              "topicId": "xvo0005",
+              "blockKey": "safe-stable",
+              "text": "When comparing steady jobs, I ask whether pay varies within the role and how early I learn about changes. Being technically employed is less reassuring if I cannot tell what I will earn next month.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nber.org/papers/w34227"
+              ],
+              "note": "The paper reports meaningful intra-job pay instability and heterogeneity across groups of workers. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "calculated": {
+          "label": "Calculated",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0005:calculated#CWVD2",
+              "topicId": "xvo0005",
+              "blockKey": "calculated",
+              "text": "I value learning which parts of a venture work while still employed. Trying both roles gives me information I can use before deciding whether the business is ready to stand alone.",
+              "status": "documented",
+              "sources": [
+                "https://doi.org/10.5465/amj.2012.0522"
+              ],
+              "researchContext": [
+                "https://doi.org/10.5465/amj.2012.0522"
+              ],
+              "note": "The study discusses starting a business while still employed and examines implications for survival and learning. The source makes this argument or reports this motive directly.",
+              "file": 1
+            }
+          ]
+        },
+        "risky-entrepreneurial": {
+          "label": "Risky / Entrepreneurial",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xvo0005:risky-entrepreneurial#CWVD3",
+              "topicId": "xvo0005",
+              "blockKey": "risky-entrepreneurial",
+              "text": "I would take the full-time leap if my existing job and the new venture compete for the same critical hours. Sometimes the experiment only tells me what a part-time version can do.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://doi.org/10.5465/amj.2012.0522"
+              ],
+              "note": "The study discusses starting a business while still employed and examines implications for survival and learning. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0006": {
+      "topic": "Breadth",
+      "blocks": {
+        "polymath-generalist": {
+          "label": "Polymath / Generalist",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0006:polymath-generalist#CWVD1",
+              "topicId": "xvo0006",
+              "blockKey": "polymath-generalist",
+              "text": "I want enough knowledge of a neighboring trade to understand which details they need from mine. Handoffs get easier when someone can translate what each group treats as obvious.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.apprenticeship.gov/sites/default/files/bulletins/2026-01%20Registered%20Apprenticeship%20Training%20Approaches.pdf#page=2"
+              ],
+              "note": "Federal guidance documents structured, supervised on-the-job work and related instruction as separate elements. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "unformed": {
+          "label": "Unformed",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0006:unformed#CWVD2",
+              "topicId": "xvo0006",
+              "blockKey": "unformed",
+              "text": "I like beginning with work that exposes me to more than one occupation while I learn where people actually spend their time. It gives me a basis for commitment beyond job titles and forecasts.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.bls.gov/emp/"
+              ],
+              "note": "BLS publishes projected employment growth and separately estimates openings resulting from occupational separations. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "deep-specialist": {
+          "label": "Deep Specialist",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0006:deep-specialist#CWVD3",
+              "topicId": "xvo0006",
+              "blockKey": "deep-specialist",
+              "text": "I want a specialty where I can learn to recognize an unusual case before it looks unusual to anyone else. That kind of judgment takes seeing a large range of variations in the same work.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.apprenticeship.gov/sites/default/files/bulletins/2026-01%20Registered%20Apprenticeship%20Training%20Approaches.pdf#page=2"
+              ],
+              "note": "Federal guidance documents structured, supervised on-the-job work and related instruction as separate elements. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0030": {
+      "topic": "Sacrifice for the mission",
+      "blocks": {
+        "required": {
+          "label": "Required",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0030:required#CWVD1",
+              "topicId": "xvo0030",
+              "blockKey": "required",
+              "text": "I will carry an unusual burden when the people it helps cannot wait for the organization to fix its staffing. Hearing how the delay would affect them is the reason I would make the exception.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/18211139/"
+              ],
+              "note": "Field experiments examine effects of task significance, contact with beneficiaries, and boundary conditions. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "bounded": {
+          "label": "Bounded",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0030:bounded#CWVD2",
+              "topicId": "xvo0030",
+              "blockKey": "bounded",
+              "text": "I accept sacrifice for a clearly named stretch of work if we also specify when we return to normal hours. Without an end point, a one-time commitment can quietly become the next standard.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://doi.org/10.1111/ecoj.12166"
+              ],
+              "note": "The historical factory study reports a nonlinear relation between hours and output in its sample. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "wasteful": {
+          "label": "Not worth it",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0030:wasteful#CWVD3",
+              "topicId": "xvo0030",
+              "blockKey": "wasteful",
+              "text": "I do not want an organization to absorb uncertainty by repeatedly transferring it to the workers whose pay or hours change first. Rebuilding its staffing plan can serve the mission better than asking the same people to be flexible again.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nber.org/papers/w34227"
+              ],
+              "note": "The paper reports meaningful intra-job pay instability and heterogeneity across groups of workers. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0007": {
+      "topic": "Workplace",
+      "blocks": {
+        "remote": {
+          "label": "Remote",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0007:remote#CWVD1",
+              "topicId": "xvo0007",
+              "blockKey": "remote",
+              "text": "I want a workplace designed for everyone to find decisions outside the meeting where they happened. Making all work remote can force the institution to build that shared record rather than treating it as a favor for people at home.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nature.com/articles/s41562-021-01196-4"
+              ],
+              "note": "The Microsoft study reports increased siloing and a shift from synchronous to asynchronous communication in its observed setting. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "hybrid": {
+          "label": "Hybrid",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0007:hybrid#CWVD2",
+              "topicId": "xvo0007",
+              "blockKey": "hybrid",
+              "text": "I support a schedule with some home days if our own trial can track resignations, reviews and output. I can value retention without assuming it has to come at the expense of performance.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/38867040/"
+              ],
+              "note": "A randomized hybrid trial in a Chinese technology firm found improved retention alongside unchanged performance measures. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "office": {
+          "label": "Office",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xvo0007:office#CWVD3",
+              "topicId": "xvo0007",
+              "blockKey": "office",
+              "text": "I choose the office when work routinely stalls across departments whose members have no natural reason to message each other. Being in the same place gives me a practical way to arrange those cross-team conversations.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nature.com/articles/s41562-021-01196-4"
+              ],
+              "note": "The Microsoft study reports increased siloing and a shift from synchronous to asynchronous communication in its observed setting. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0008": {
+      "topic": "Working style",
+      "blocks": {
+        "solo-independent": {
+          "label": "Solo / Independent",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0008:solo-independent#CWVD1",
+              "topicId": "xvo0008",
+              "blockKey": "solo-independent",
+              "text": "I like working independently when I am building a first version whose choices need to be traceable to one person. After I show what I did, colleagues can critique a definite approach without trying to reconstruct several unrecorded compromises.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/"
+              ],
+              "note": "OPM describes work samples, simulations and considerations for matching assessment to a role. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "mixed": {
+          "label": "Mixed",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0008:mixed#CWVD2",
+              "topicId": "xvo0008",
+              "blockKey": "mixed",
+              "text": "I prefer a short check-back at the handoff before each person returns to their independent work. It catches a misunderstood instruction without turning the whole task into a shared meeting.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/checkback.html"
+              ],
+              "note": "AHRQ documents verifying shared understanding with a check-back procedure. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "team-collaborative": {
+          "label": "Team / Collaborative",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0008:team-collaborative#CWVD3",
+              "topicId": "xvo0008",
+              "blockKey": "team-collaborative",
+              "text": "I like collaborative work where a colleague can repeat my understanding back and ask a question before either of us acts. The error I most need help finding is the one we think we already agree about.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/checkback.html"
+              ],
+              "note": "AHRQ documents verifying shared understanding with a check-back procedure. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0009": {
+      "topic": "Hours",
+      "blocks": {
+        "fixed-schedule": {
+          "label": "Fixed schedule",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0009:fixed-schedule#CWVD1",
+              "topicId": "xvo0009",
+              "blockKey": "fixed-schedule",
+              "text": "I choose fixed hours when the organization cannot reliably show whether requests have exceeded the work week. A shared schedule gives me a concrete place to start when making that excess visible.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/pay-leave/work-schedules/fact-sheets/maxiflex-work-schedules/"
+              ],
+              "note": "OPM describes flexible schedules constrained by service and core-time considerations. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "core-hours": {
+          "label": "Core Hours",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0009:core-hours#CWVD2",
+              "topicId": "xvo0009",
+              "blockKey": "core-hours",
+              "text": "I want enough shared time to serve people who have to reach us, with the rest determined by what the team must deliver. The coverage responsibility belongs in the schedule design.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/pay-leave/work-schedules/fact-sheets/maxiflex-work-schedules/"
+              ],
+              "note": "OPM describes flexible schedules constrained by service and core-time considerations. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "flexible-async": {
+          "label": "Flexible / Async",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xvo0009:flexible-async#CWVD3",
+              "topicId": "xvo0009",
+              "blockKey": "flexible-async",
+              "text": "I favor flexible hours when people can move short appointments without having to move a full day of work. A shared accounting period can preserve the commitment while giving people somewhere to put errands.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/pay-leave/work-schedules/fact-sheets/maxiflex-work-schedules/"
+              ],
+              "note": "OPM describes flexible schedules constrained by service and core-time considerations. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0027": {
+      "topic": "Hands vs. Screens",
+      "blocks": {
+        "physical-trades-craft": {
+          "label": "Physical & Trades Craft",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0027:physical-trades-craft#CWVD1",
+              "topicId": "xvo0027",
+              "blockKey": "physical-trades-craft",
+              "text": "I like practicing on objects with a mentor able to see the sequence of my actions. The useful feedback may concern where I hesitated, which never shows up in a perfectly serviceable final product.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.apprenticeship.gov/sites/default/files/bulletins/2026-01%20Registered%20Apprenticeship%20Training%20Approaches.pdf#page=2"
+              ],
+              "note": "Federal guidance documents structured, supervised on-the-job work and related instruction as separate elements. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0027:physical-trades-craft#CWVD2",
+              "topicId": "xvo0027",
+              "blockKey": "physical-trades-craft",
+              "text": "I choose a trade where two superficially similar pieces of work reveal differences when put to use. I want a real object to help me and the assessor name which part of my technique I need to change.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/"
+              ],
+              "note": "OPM describes work samples, simulations and considerations for matching assessment to a role. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "abstract-knowledge-work": {
+          "label": "Abstract Knowledge Work",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0027:abstract-knowledge-work#CWVD3",
+              "topicId": "xvo0027",
+              "blockKey": "abstract-knowledge-work",
+              "text": "I prefer work where another person can review a draft even when we are never in the same room. I can invite critique earlier when the work can travel without a special setup.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nature.com/articles/s41562-021-01196-4"
+              ],
+              "note": "The Microsoft study reports increased siloing and a shift from synchronous to asynchronous communication in its observed setting. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0028": {
+      "topic": "AI & Automation Posture",
+      "blocks": {
+        "human-craft-protection": {
+          "label": "Human-Craft Protection",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0028:human-craft-protection#CWVD1",
+              "topicId": "xvo0028",
+              "blockKey": "human-craft-protection",
+              "text": "I want a person to be able to explain an evaluation of my work before it changes my schedule or pay. I do not want the institution to stop treating that explanation as a professional task because a system produced a score.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.ilo.org/sites/default/files/2025-09/wp149.pdf#page=14"
+              ],
+              "note": "The ILO report distinguishes workplace functions that algorithmic management can automate or augment and examines worker data rights. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "centaur-augmentation": {
+          "label": "Centaur Augmentation",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0028:centaur-augmentation#CWVD2",
+              "topicId": "xvo0028",
+              "blockKey": "centaur-augmentation",
+              "text": "I am willing to use AI in the workflow if someone owns the choice to reject its suggestion and can show why. Assigning that responsibility deliberately makes augmentation acceptable to me.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=28"
+              ],
+              "note": "NIST's AI framework distinguishes system accountability, oversight, and the roles of individuals and teams. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0028:centaur-augmentation#CWVO4",
+              "topicId": "xvo0028",
+              "blockKey": "centaur-augmentation",
+              "text": "I want junior workers to get useful examples from the way experienced colleagues handle difficult cases, even when the experts are unavailable, while keeping the junior worker responsible for the response.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nber.org/papers/w31161"
+              ],
+              "note": "The working paper reports larger observed benefits for newer and less-skilled customer-support workers and suggestive evidence of sharing effective practices. Application beyond that setting and preference for retained judgment are inferred.",
+              "file": 0
+            }
+          ]
+        },
+        "full-workflow-automation": {
+          "label": "Full Workflow Automation",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0028:full-workflow-automation#CWVD3",
+              "topicId": "xvo0028",
+              "blockKey": "full-workflow-automation",
+              "text": "I favor automating a routine workflow when people can monitor it at agreed points and focus their attention on exceptions. They need not approve every successful repeat to hold responsibility for the process.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=28"
+              ],
+              "note": "NIST's AI framework distinguishes system accountability, oversight, and the roles of individuals and teams. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0033": {
+      "topic": "Peers: rivals or allies",
+      "blocks": {
+        "rivals": {
+          "label": "Rivals",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0033:rivals#CWVD1",
+              "topicId": "xvo0033",
+              "blockKey": "rivals",
+              "text": "I value competing in a process where everyone can see what kind of work is being assessed. I can respect a peer who earns an opening if I can see what the competition was actually for.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/"
+              ],
+              "note": "OPM describes work samples, simulations and considerations for matching assessment to a role. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "allies": {
+          "label": "Allies",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0033:allies#CWVD2",
+              "topicId": "xvo0033",
+              "blockKey": "allies",
+              "text": "I want relationships in which peers can exchange candid advice without becoming each other’s supervisors. An ally may be willing to say why a particular opening does not fit before a formal evaluation ever begins.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://nap.nationalacademies.org/resource/25568/interactive/mentorship-defined.html"
+              ],
+              "note": "The National Academies guide distinguishes career and psychosocial mentoring and describes an intentional working alliance. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "fellow-travellers": {
+          "label": "Fellow travellers",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0033:fellow-travellers#CWVD3",
+              "topicId": "xvo0033",
+              "blockKey": "fellow-travellers",
+              "text": "I want colleagues in the same field to build training and professional standards that survive any one employer. That kind of shared work lets me recognize people on the same path even when we compete for some opportunities.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://coopidentity.ica.coop/assets/resources/congress_discussion_paper_final_en_2021-10-09.pdf#page=15"
+              ],
+              "note": "ICA distinguishes member control, education, autonomy and concern for community. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0010": {
+      "topic": "Structure",
+      "blocks": {
+        "hierarchical": {
+          "label": "Hierarchical",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0010:hierarchical#CWVD1",
+              "topicId": "xvo0010",
+              "blockKey": "hierarchical",
+              "text": "I prefer an assigned lead who has to acknowledge that a warning was heard. A clear hierarchy can make an instruction or objection harder to silently pass over.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/checkback.html"
+              ],
+              "note": "AHRQ documents verifying shared understanding with a check-back procedure. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "hybrid": {
+          "label": "Hybrid",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0010:hybrid#CWVD2",
+              "topicId": "xvo0010",
+              "blockKey": "hybrid",
+              "text": "I want specialist teams to shape the work while a named owner must take responsibility for the consequences of an institution-wide choice. Expertise and ownership can be assigned separately.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=28"
+              ],
+              "note": "NIST's AI framework distinguishes system accountability, oversight, and the roles of individuals and teams. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "flat": {
+          "label": "Flat",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0010:flat#CWVD3",
+              "topicId": "xvo0010",
+              "blockKey": "flat",
+              "text": "I want members to retain the power to replace or revise the roles they delegate. Temporary coordination is easier to accept when the people doing the work can actually change who does it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://coopidentity.ica.coop/assets/resources/congress_discussion_paper_final_en_2021-10-09.pdf#page=15"
+              ],
+              "note": "ICA distinguishes member control, education, autonomy and concern for community. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0011": {
+      "topic": "Freedom",
+      "blocks": {
+        "autonomy": {
+          "label": "Autonomy",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0011:autonomy#CWVD1",
+              "topicId": "xvo0011",
+              "blockKey": "autonomy",
+              "text": "I want the discretion to change which people I work most closely with if I discover that better information lives outside my assigned circle.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.cipd.org/globalassets/media/comms/get-involved/events/submissions-2023_tcm18-113620.pdf#page=53"
+              ],
+              "note": "The scholarly conference material reviews task, relationship and cognitive job crafting and workplace factors that shape it. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "guardrails": {
+          "label": "Guardrails",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0011:guardrails#CWVD2",
+              "topicId": "xvo0011",
+              "blockKey": "guardrails",
+              "text": "I prefer to agree in advance on which unusual cases I must escalate. Within those limits I can solve most problems on my own without making a guess about whether an exception creates institutional risk.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=28"
+              ],
+              "note": "NIST's AI framework distinguishes system accountability, oversight, and the roles of individuals and teams. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "direction": {
+          "label": "Direction",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0011:direction#CWVD3",
+              "topicId": "xvo0011",
+              "blockKey": "direction",
+              "text": "I want concrete instructions with a chance to repeat back what I heard. An explicit plan can reveal a mistaken assumption more quickly than asking me to infer what a request was meant to cover.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/checkback.html"
+              ],
+              "note": "AHRQ documents verifying shared understanding with a check-back procedure. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0012": {
+      "topic": "Management Philosophy",
+      "blocks": {
+        "command": {
+          "label": "Command",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0012:command#CWVD1",
+              "topicId": "xvo0012",
+              "blockKey": "command",
+              "text": "I favor command when two units need an answer at once. A designated lead can make the common decision and verify that both parties received the same instruction.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/checkback.html"
+              ],
+              "note": "AHRQ documents verifying shared understanding with a check-back procedure. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "coach": {
+          "label": "Coach",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0012:coach#CWVD2",
+              "topicId": "xvo0012",
+              "blockKey": "coach",
+              "text": "I value a manager who treats development as an agreed practice rather than surprise advice. We can decide what would count as progress and revisit whether the support is working.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://nap.nationalacademies.org/resource/25568/interactive/mentorship-defined.html"
+              ],
+              "note": "The National Academies guide distinguishes career and psychosocial mentoring and describes an intentional working alliance. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "laissez-faire": {
+          "label": "Laissez-faire",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0012:laissez-faire#CWVD3",
+              "topicId": "xvo0012",
+              "blockKey": "laissez-faire",
+              "text": "I prefer a manager who lets work relationships develop independently. If a peer and I find a better way to hand something off, I do not want success to depend on whether we could describe it in a prior approval request.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.cipd.org/globalassets/media/comms/get-involved/events/submissions-2023_tcm18-113620.pdf#page=53"
+              ],
+              "note": "The scholarly conference material reviews task, relationship and cognitive job crafting and workplace factors that shape it. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0013": {
+      "topic": "Workplace Ownership",
+      "blocks": {
+        "corporate-capital-hierarchy": {
+          "label": "Corporate / Capital Hierarchy",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0013:corporate-capital-hierarchy#CWVD1",
+              "topicId": "xvo0013",
+              "blockKey": "corporate-capital-hierarchy",
+              "text": "I value a business that can fund an expansion through investors without requiring the people who work there to increase their retirement exposure to the same employer.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nceo.org/hubfs/Introduction-to-ESOPs-22nd-excerpts.pdf#page=8"
+              ],
+              "note": "The National Center for Employee Ownership describes ESOP structures and multiple routes to employee ownership. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "shared-ownership": {
+          "label": "Shared Ownership (ESOP)",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0013:shared-ownership#CWVD2",
+              "topicId": "xvo0013",
+              "blockKey": "shared-ownership",
+              "text": "I favor shared ownership when the transfer happens gradually. It lets workers acquire an economic stake without expecting everyone to take a large individual risk at the same time.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nceo.org/hubfs/Introduction-to-ESOPs-22nd-excerpts.pdf#page=8"
+              ],
+              "note": "The National Center for Employee Ownership describes ESOP structures and multiple routes to employee ownership. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "worker-cooperative-collective": {
+          "label": "Worker Cooperative / Collective",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0013:worker-cooperative-collective#CWVD3",
+              "topicId": "xvo0013",
+              "blockKey": "worker-cooperative-collective",
+              "text": "I want the people who use and deliver a service to put its purpose into the membership rules. They can hold representatives accountable for how the organization serves the community, beyond how it distributes a surplus.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://coopidentity.ica.coop/assets/resources/congress_discussion_paper_final_en_2021-10-09.pdf#page=15"
+              ],
+              "note": "ICA distinguishes member control, education, autonomy and concern for community. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "founder-private": {
+          "label": "Founder / private ownership",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0013:founder-private#CWVD4",
+              "topicId": "xvo0013",
+              "blockKey": "founder-private",
+              "text": "I prefer private founder control when the founder can choose a durable commitment and downstream supporters can judge that decision before joining. I would rather know which person can change it than assume an ownership label settles it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://coopidentity.ica.coop/assets/resources/congress_discussion_paper_final_en_2021-10-09.pdf#page=15"
+              ],
+              "note": "ICA distinguishes member control, education, autonomy and concern for community. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0014": {
+      "topic": "Work Models",
+      "blocks": {
+        "full-time-employee": {
+          "label": "Full-time Employee",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0014:full-time-employee#CWVD1",
+              "topicId": "xvo0014",
+              "blockKey": "full-time-employee",
+              "text": "I choose employment when instruction and repeated supervised practice have to be available together. The ordinary work setting is part of the training I need.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.apprenticeship.gov/sites/default/files/bulletins/2026-01%20Registered%20Apprenticeship%20Training%20Approaches.pdf#page=2"
+              ],
+              "note": "Federal guidance documents structured, supervised on-the-job work and related instruction as separate elements. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "freelancer-independent": {
+          "label": "Freelancer / Independent",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0014:freelancer-independent#CWVD2",
+              "topicId": "xvo0014",
+              "blockKey": "freelancer-independent",
+              "text": "I prefer independent work when I genuinely control how I deliver the result. I care about whether a client can dictate daily methods more than which label appears on their invoice.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.irs.gov/faqs/small-business-self-employed-other-business"
+              ],
+              "note": "IRS classification guidance distinguishes control over how work is done, control over the business aspects, and the parties' relationship. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "founder-entrepreneur": {
+          "label": "Founder / Entrepreneur",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0014:founder-entrepreneur#CWVD3",
+              "topicId": "xvo0014",
+              "blockKey": "founder-entrepreneur",
+              "text": "I choose founding when learning about the opportunity needs to happen inside the business. I want to be able to change what we sell while we are discovering what people will actually buy.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://doi.org/10.5465/amj.2012.0522"
+              ],
+              "note": "The study discusses starting a business while still employed and examines implications for survival and learning. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "part-time-portfolio": {
+          "label": "Part-time / Portfolio",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0014:part-time-portfolio#CWVD4",
+              "topicId": "xvo0014",
+              "blockKey": "part-time-portfolio",
+              "text": "I prefer a portfolio when one role has limited coverage hours and the other fits into focused blocks. I can meet both commitments without claiming to be constantly available to either.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/pay-leave/work-schedules/fact-sheets/maxiflex-work-schedules/"
+              ],
+              "note": "OPM describes flexible schedules constrained by service and core-time considerations. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "public-service-nonprofit": {
+          "label": "Public Service / Nonprofit",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0014:public-service-nonprofit#CWVD5",
+              "topicId": "xvo0014",
+              "blockKey": "public-service-nonprofit",
+              "text": "I want a public-service role when serving the beneficiary needs to take priority even if they cannot easily switch providers or communicate a preference in the market.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/18211139/"
+              ],
+              "note": "Field experiments examine effects of task significance, contact with beneficiaries, and boundary conditions. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0024": {
+      "topic": "Bargaining Power",
+      "blocks": {
+        "individual-merit-negotiation": {
+          "label": "Individual Merit Negotiation",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0024:individual-merit-negotiation#CWVD1",
+              "topicId": "xvo0024",
+              "blockKey": "individual-merit-negotiation",
+              "text": "I prefer negotiating for a defined contribution I can demonstrate rather than treating the length of my service as evidence of what I should be paid.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/"
+              ],
+              "note": "OPM describes work samples, simulations and considerations for matching assessment to a role. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "collective-union-solidarity": {
+          "label": "Collective Union Solidarity",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0024:collective-union-solidarity#CWVD2",
+              "topicId": "xvo0024",
+              "blockKey": "collective-union-solidarity",
+              "text": "I favor acting with coworkers when better hours or safer conditions require agreeing on a change for everyone who shares them.",
+              "status": "documented",
+              "sources": [
+                "https://www.nlrb.gov/about-nlrb/rights-we-protect/the-law/employees/concerted-activity-0"
+              ],
+              "researchContext": [
+                "https://www.nlrb.gov/about-nlrb/rights-we-protect/the-law/employees/concerted-activity-0"
+              ],
+              "note": "NLRB identifies employee discussions, joint requests and campaigns about workplace conditions as examples of protected concerted activity. The source makes this argument or reports this motive directly.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0024:collective-union-solidarity#CWVD3",
+              "topicId": "xvo0024",
+              "blockKey": "collective-union-solidarity",
+              "text": "I want the option of comparing wages with coworkers before asking whether a pay difference is justified. A shared comparison can reveal a pattern that none of our private negotiations would show us.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nlrb.gov/about-nlrb/rights-we-protect/the-law/employees/concerted-activity-0"
+              ],
+              "note": "NLRB identifies employee discussions, joint requests and campaigns about workplace conditions as examples of protected concerted activity. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0026": {
+      "topic": "Credentials vs. Proof of Work",
+      "blocks": {
+        "formal-degrees-licenses": {
+          "label": "Formal Degrees & Licenses",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0026:formal-degrees-licenses#CWVD1",
+              "topicId": "xvo0026",
+              "blockKey": "formal-degrees-licenses",
+              "text": "I value a formal credential when another jurisdiction recognizes it. I want an assessment I have already passed to remain usable when family or work takes me elsewhere.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.dol.gov/node/161262"
+              ],
+              "note": "Labor Department guidance discusses interstate licensing compacts and relocation issues affecting military spouses, veterans and dislocated workers. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0026:formal-degrees-licenses#CWVD2",
+              "topicId": "xvo0026",
+              "blockKey": "formal-degrees-licenses",
+              "text": "I value credentials that require supervised performance as well as reading. They tell an employer that someone assessed what I can do in the setting where it matters.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.apprenticeship.gov/sites/default/files/bulletins/2026-01%20Registered%20Apprenticeship%20Training%20Approaches.pdf#page=2"
+              ],
+              "note": "Federal guidance documents structured, supervised on-the-job work and related instruction as separate elements. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "portfolios-practical-tests": {
+          "label": "Portfolios & Practical Tests",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0026:portfolios-practical-tests#CWVD3",
+              "topicId": "xvo0026",
+              "blockKey": "portfolios-practical-tests",
+              "text": "I prefer a hiring test that resembles the tasks people will perform in the actual role. It makes the evidence of ability easier to interpret for both an employer and a candidate.",
+              "status": "documented",
+              "sources": [
+                "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/"
+              ],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/"
+              ],
+              "note": "OPM describes work samples, simulations and considerations for matching assessment to a role. The source makes this argument or reports this motive directly.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0026:portfolios-practical-tests#CWVD4",
+              "topicId": "xvo0026",
+              "blockKey": "portfolios-practical-tests",
+              "text": "I want an assessment to show the employer what I can already do separately from what their training will have to teach. That is more informative than treating every missing skill as failure.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/"
+              ],
+              "note": "OPM describes work samples, simulations and considerations for matching assessment to a role. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0026:portfolios-practical-tests#CWVO3",
+              "topicId": "xvo0026",
+              "blockKey": "portfolios-practical-tests",
+              "text": "I prefer practical tests that can be adapted so a person can demonstrate the work they will actually do without being screened out by an irrelevant test format.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.eeoc.gov/laws/guidance/job-applicants-and-ada?_sp=b58b8981-2c21-48ce-a7ed-10709752b604"
+              ],
+              "note": "EEOC guidance describes modifying application-test formats when the format measures an impaired skill that is not what the test is intended to measure. The preference for practical tests of this kind is inferred.",
+              "file": 0
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0015": {
+      "topic": "Compensation",
+      "blocks": {
+        "high-pay": {
+          "label": "High pay",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0015:high-pay#CWVD1",
+              "topicId": "xvo0015",
+              "blockKey": "high-pay",
+              "text": "I prefer compensation I can use right away over a perk I can only access after meeting a tenure or eligibility requirement. A generous headline package matters less if I probably will not qualify when I need it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://blsmon1.bls.gov/ebs/"
+              ],
+              "note": "The National Compensation Survey distinguishes worker access to a benefit, participation, and the type of plan or leave. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "good-perks-benefits": {
+          "label": "Good perks / benefits",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0015:good-perks-benefits#CWVD2",
+              "topicId": "xvo0015",
+              "blockKey": "good-perks-benefits",
+              "text": "I compare how many people can use the benefit with the number who actually do. A benefit that works for employees in my circumstances can matter more than an attractive plan name.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://blsmon1.bls.gov/ebs/"
+              ],
+              "note": "The National Compensation Survey distinguishes worker access to a benefit, participation, and the type of plan or leave. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0015:good-perks-benefits#CWVD3",
+              "topicId": "xvo0015",
+              "blockKey": "good-perks-benefits",
+              "text": "I value having leave I can actually take while keeping my job. Higher pay would help me cover expenses but would not by itself preserve my place during a family interruption.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.dol.gov/agencies/whd/fmla/family-caregiver"
+              ],
+              "note": "DOL explains job-protected unpaid family caregiver leave for eligible workers and distinguishes caregiver situations. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0016": {
+      "topic": "Compensation Risk",
+      "blocks": {
+        "security": {
+          "label": "Security",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0016:security#CWVD1",
+              "topicId": "xvo0016",
+              "blockKey": "security",
+              "text": "I prefer a pay arrangement where a missed month of assignments does not remove most of that month’s income. Being able to anticipate the bad month is a different thing from being willing to work harder after it occurs.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nber.org/papers/w34227"
+              ],
+              "note": "The paper reports meaningful intra-job pay instability and heterogeneity across groups of workers. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "balanced-package": {
+          "label": "Balanced",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0016:balanced-package#CWVD2",
+              "topicId": "xvo0016",
+              "blockKey": "balanced-package",
+              "text": "I want the parts of the package I rely on regularly to be explicit before I count any variable reward. That lets me decide how much risk I really accepted in exchange for a possible gain.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://blsmon1.bls.gov/ebs/"
+              ],
+              "note": "The National Compensation Survey distinguishes worker access to a benefit, participation, and the type of plan or leave. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "upside": {
+          "label": "Upside",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0016:upside#CWVD3",
+              "topicId": "xvo0016",
+              "blockKey": "upside",
+              "text": "I accept more uncertainty when the upside gives me a defined share in an asset the company is building. I want to know what I acquire, rather than depending entirely on whether a manager later votes for a bonus.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nceo.org/hubfs/Introduction-to-ESOPs-22nd-excerpts.pdf#page=8"
+              ],
+              "note": "The National Center for Employee Ownership describes ESOP structures and multiple routes to employee ownership. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0017": {
+      "topic": "Recognition",
+      "blocks": {
+        "quiet-contribution": {
+          "label": "Quiet contribution",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0017:quiet-contribution#CWVD1",
+              "topicId": "xvo0017",
+              "blockKey": "quiet-contribution",
+              "text": "I am comfortable keeping my name out of an announcement if the work can still be evaluated on what it does. I care that a result or tool is usable more than whether my participation is memorable.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC3701204/"
+              ],
+              "note": "The signed declaration urges assessing the merits of research outputs and multiple forms of impact rather than venue metrics. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "selective": {
+          "label": "Selective",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0017:selective#CWVD2",
+              "topicId": "xvo0017",
+              "blockKey": "selective",
+              "text": "I want the review panel to know which role I actually performed. Recognition is useful when the person evaluating my next project can distinguish my contribution from other people's work on the same team.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://casrai.org/credit/standardization"
+              ],
+              "note": "The CRediT contributor role standard documents a taxonomy to make contributions legible. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "public-recognition": {
+          "label": "Public recognition",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0017:public-recognition#CWVD3",
+              "topicId": "xvo0017",
+              "blockKey": "public-recognition",
+              "text": "I want my public record to point to a usable tool or dataset whose adoption I helped support. I can use evidence of that impact when a future evaluator would otherwise only see the article and its first author.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC3701204/"
+              ],
+              "note": "The signed declaration urges assessing the merits of research outputs and multiple forms of impact rather than venue metrics. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0017:public-recognition#CWVO1",
+              "topicId": "xvo0017",
+              "blockKey": "public-recognition",
+              "text": "I want our credits to name the people who clean the data, write the software, or verify the results, so the work the project relies on stays visible alongside the final product.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://jats.nlm.nih.gov/articleauthoring/tag-library/1.4/element/role.html"
+              ],
+              "note": "The NISO JATS documentation describes recording contributor roles, including data acquisition and visualization, and supports the CRediT taxonomy. The first-person reason about making enabling work visible is inferred.",
+              "file": 0
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0018": {
+      "topic": "Career Anchors",
+      "blocks": {
+        "technical-craft-mastery": {
+          "label": "Technical / Craft Mastery",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0018:technical-craft-mastery#CWVD1",
+              "topicId": "xvo0018",
+              "blockKey": "technical-craft-mastery",
+              "text": "I want to remain close enough to the recurring task to see the difficult exceptions firsthand. Being moved away from that work would mean giving up the very part of judgment I wanted to build.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.apprenticeship.gov/sites/default/files/bulletins/2026-01%20Registered%20Apprenticeship%20Training%20Approaches.pdf#page=2"
+              ],
+              "note": "Federal guidance documents structured, supervised on-the-job work and related instruction as separate elements. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "executive-managerial-authority": {
+          "label": "Executive / Managerial Authority",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0018:executive-managerial-authority#CWVD2",
+              "topicId": "xvo0018",
+              "blockKey": "executive-managerial-authority",
+              "text": "I choose a leadership role when a consequential decision falls between several teams and nobody is equipped to respond for the whole institution. I want authority that comes with the obligation to explain that decision.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=28"
+              ],
+              "note": "NIST's AI framework distinguishes system accountability, oversight, and the roles of individuals and teams. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "autonomy-creative-freedom": {
+          "label": "Autonomy / Creative Freedom",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0018:autonomy-creative-freedom#CWVD3",
+              "topicId": "xvo0018",
+              "blockKey": "autonomy-creative-freedom",
+              "text": "I look for work where I have discretion to alter relationships around a problem. A self-directed role lets me go to the people whose questions ought to shape the work before my assignment becomes fixed.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.cipd.org/globalassets/media/comms/get-involved/events/submissions-2023_tcm18-113620.pdf#page=53"
+              ],
+              "note": "The scholarly conference material reviews task, relationship and cognitive job crafting and workplace factors that shape it. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "security-institutional-stability": {
+          "label": "Security / Institutional Stability",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0018:security-institutional-stability#CWVD4",
+              "topicId": "xvo0018",
+              "blockKey": "security-institutional-stability",
+              "text": "I look for a role with benefits that remain comprehensible when my household changes. Security means knowing how the institution would respond to a plausible disruption, even when the job market looks good today.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://blsmon1.bls.gov/ebs/"
+              ],
+              "note": "The National Compensation Survey distinguishes worker access to a benefit, participation, and the type of plan or leave. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "service-dedication": {
+          "label": "Service / Dedication",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0018:service-dedication#CWVD5",
+              "topicId": "xvo0018",
+              "blockKey": "service-dedication",
+              "text": "I choose roles with a short feedback path from the people affected. Hearing that the work failed them gives me a reason to change it that private satisfaction or management praise would not.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/18211139/"
+              ],
+              "note": "Field experiments examine effects of task significance, contact with beneficiaries, and boundary conditions. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "pure-challenge": {
+          "label": "Pure Challenge",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0018:pure-challenge#CWVD6",
+              "topicId": "xvo0018",
+              "blockKey": "pure-challenge",
+              "text": "I accept work where there is a clear performance problem I can try to solve. I want a demanding task whose difficulty is observable, so succeeding means more than being told my role is prestigious.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/"
+              ],
+              "note": "OPM describes work samples, simulations and considerations for matching assessment to a role. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0023": {
+      "topic": "Frugality vs. Lifestyle Enjoyment",
+      "blocks": {
+        "high-savings-minimalism": {
+          "label": "High-Savings Minimalism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0023:high-savings-minimalism#CWVD1",
+              "topicId": "xvo0023",
+              "blockKey": "high-savings-minimalism",
+              "text": "I separate money for an unexpected expense from the savings I hope to leave invested for a long time. Having the first amount accessible can keep a short disruption from changing every later plan.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm"
+              ],
+              "note": "The household survey separates near-term emergency expense measures and longer retirement preparation. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "present-tense-generosity": {
+          "label": "Present-Tense Generosity",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0023:present-tense-generosity#CWVD2",
+              "topicId": "xvo0023",
+              "blockKey": "present-tense-generosity",
+              "text": "I value using some resources on help at a point when someone else can use it. Assistance that arrives during a family interruption can mean something a larger gift years later would not.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.dol.gov/agencies/whd/fmla/family-caregiver"
+              ],
+              "note": "DOL explains job-protected unpaid family caregiver leave for eligible workers and distinguishes caregiver situations. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0023:present-tense-generosity#CWVD3",
+              "topicId": "xvo0023",
+              "blockKey": "present-tense-generosity",
+              "text": "I want to decide in advance what I can spend on relationships while maintaining a reserve. Setting aside both purposes keeps each dinner or visit from feeling like a negotiation with my future self.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm"
+              ],
+              "note": "The household survey separates near-term emergency expense measures and longer retirement preparation. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0025": {
+      "topic": "Pay Transparency & Spread",
+      "blocks": {
+        "compressed-egalitarian-pay": {
+          "label": "Compressed Egalitarian Pay",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0025:compressed-egalitarian-pay#CWVD1",
+              "topicId": "xvo0025",
+              "blockKey": "compressed-egalitarian-pay",
+              "text": "I support narrower bands when transparency would otherwise mostly give each worker a separate bargaining problem. A common scale can let us discuss the value of a role without first discovering who got which side agreement.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nber.org/system/files/working_papers/w28903/w28903.pdf#page=2"
+              ],
+              "note": "The working paper models how pay transparency can change employers' bargaining strategy, wage levels and pay dispersion. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0025:compressed-egalitarian-pay#CWVD2",
+              "topicId": "xvo0025",
+              "blockKey": "compressed-egalitarian-pay",
+              "text": "I expect an employer to bargain differently if matching one worker’s raise creates pressure to match others. That changes what disclosure can accomplish even when everyone can see the numbers.",
+              "status": "documented",
+              "sources": [
+                "https://www.nber.org/system/files/working_papers/w28903/w28903.pdf#page=2"
+              ],
+              "researchContext": [
+                "https://www.nber.org/system/files/working_papers/w28903/w28903.pdf#page=2"
+              ],
+              "note": "The working paper models how pay transparency can change employers' bargaining strategy, wage levels and pay dispersion. The source makes this argument or reports this motive directly.",
+              "file": 1
+            }
+          ]
+        },
+        "steep-performance-differentiation": {
+          "label": "Steep Performance Differentiation",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0025:steep-performance-differentiation#CWVD3",
+              "topicId": "xvo0025",
+              "blockKey": "steep-performance-differentiation",
+              "text": "I would accept wider pay differences if the organization could state which observed contributions earn them and review cases where the difference is hard to justify. I want rewards to depend on more than someone's last negotiation.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.nber.org/system/files/working_papers/w28903/w28903.pdf#page=2"
+              ],
+              "note": "The working paper models how pay transparency can change employers' bargaining strategy, wage levels and pay dispersion. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0029": {
+      "topic": "Tenure and mobility",
+      "blocks": {
+        "trap": {
+          "label": "Trap",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0029:trap#CWVD1",
+              "topicId": "xvo0029",
+              "blockKey": "trap",
+              "text": "I experience tenure as a trap when moving would make me repeat an assessment I already passed. The longer I work under one jurisdiction’s credential, the less a new opening means if it will not travel with me.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.dol.gov/node/161262"
+              ],
+              "note": "Labor Department guidance discusses interstate licensing compacts and relocation issues affecting military spouses, veterans and dislocated workers. The proposed first-person motive is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0029:trap#CWVO5",
+              "topicId": "xvo0029",
+              "blockKey": "trap",
+              "text": "I see staying as a trap when I would otherwise change jobs but cannot risk losing the health coverage my household relies on.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.gao.gov/products/gao-12-166r"
+              ],
+              "note": "The GAO summarizes evidence of employer health-benefit dependence affecting job mobility. This is historical evidence about a mechanism, not a current incidence figure or claim about a particular worker’s options.",
+              "file": 0
+            }
+          ]
+        },
+        "security": {
+          "label": "Security",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0029:security#CWVD2",
+              "topicId": "xvo0029",
+              "blockKey": "security",
+              "text": "I value continued appointment because a difficult inquiry can require disagreeing with people who control next year’s opportunities. A safeguard for that dispute is a particular reason to stay.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.aaup.org/sites/default/files/1940_Statement_of_Principles.pdf#page=2"
+              ],
+              "note": "The joint statement ties tenure to academic freedom, economic security, and responsibilities of teaching and research. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "responsibility": {
+          "label": "Responsibility",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0029:responsibility#CWVD3",
+              "topicId": "xvo0029",
+              "blockKey": "responsibility",
+              "text": "I see longer service as creating knowledge that needs a handoff. If I know why an apparently odd procedure still exists, part of staying long enough is making that explanation available to the people who follow me.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/support/retirement/faq/phased-retirement"
+              ],
+              "note": "OPM describes phased retirement and a mentorship time allocation in the federal program. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0019": {
+      "topic": "Work as Identity",
+      "blocks": {
+        "job-is-who-i-am": {
+          "label": "Job is who I am",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0019:job-is-who-i-am#CWVD1",
+              "topicId": "xvo0019",
+              "blockKey": "job-is-who-i-am",
+              "text": "I keep taking on work partly because its community recognizes something I have become over many years. Losing the role would change how I am known, even if I could replace the income.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/40673715/"
+              ],
+              "note": "The qualitative article studies identity and reasons for working after retirement age among highly educated women. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "part-of-me": {
+          "label": "Part of Me",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0019:part-of-me#CWVD2",
+              "topicId": "xvo0019",
+              "blockKey": "part-of-me",
+              "text": "I want to be able to change how my work expresses my values when the institution changes. Keeping work as one part of my identity gives me permission to revise what that part means.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.cipd.org/globalassets/media/comms/get-involved/events/submissions-2023_tcm18-113620.pdf#page=53"
+              ],
+              "note": "The scholarly conference material reviews task, relationship and cognitive job crafting and workplace factors that shape it. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "job-is-what-i-do": {
+          "label": "Job is what I do",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0019:job-is-what-i-do#CWVD3",
+              "topicId": "xvo0019",
+              "blockKey": "job-is-what-i-do",
+              "text": "I choose a job whose requirements can end when the agreed hours end. That gives me a way to contribute seriously without treating my availability as the test of whether I am committed as a person.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.eurofound.europa.eu/en/publications/all/right-disconnect-implementation-and-impact-company-level"
+              ],
+              "note": "Eurofound examines how employers implement disconnection and assesses effects across different working hours and working conditions. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0020": {
+      "topic": "Boundaries",
+      "blocks": {
+        "permeable": {
+          "label": "Permeable",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0020:permeable#CWVD1",
+              "topicId": "xvo0020",
+              "blockKey": "permeable",
+              "text": "I like a role where an insight from a community I belong to can change my work without having to disguise where it came from. The boundary can be open by my choice and still serve both parts of my life.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.cipd.org/globalassets/media/comms/get-involved/events/submissions-2023_tcm18-113620.pdf#page=53"
+              ],
+              "note": "The scholarly conference material reviews task, relationship and cognitive job crafting and workplace factors that shape it. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "flexible": {
+          "label": "Flexible",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0020:flexible#CWVD2",
+              "topicId": "xvo0020",
+              "blockKey": "flexible",
+              "text": "I prefer naming one channel for the rare issue that actually needs attention outside hours. If everything uses the same channel, every message becomes someone else’s decision about which part of my evening they can take.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.eurofound.europa.eu/en/publications/all/right-disconnect-implementation-and-impact-company-level"
+              ],
+              "note": "Eurofound examines how employers implement disconnection and assesses effects across different working hours and working conditions. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "firm": {
+          "label": "Firm",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0020:firm#CWVD3",
+              "topicId": "xvo0020",
+              "blockKey": "firm",
+              "text": "I want shared expectations about response time when I am off. A boundary that depends on who feels confident enough to ignore a request gives different workers very different evenings.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.eurofound.europa.eu/en/publications/all/right-disconnect-implementation-and-impact-company-level"
+              ],
+              "note": "Eurofound examines how employers implement disconnection and assesses effects across different working hours and working conditions. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0021": {
+      "topic": "Retirement",
+      "blocks": {
+        "retire": {
+          "label": "Retire",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0021:retire#CWVD1",
+              "topicId": "xvo0021",
+              "blockKey": "retire",
+              "text": "I would retire once I can shift a valued part of my life to a community outside the workplace. The change interests me when leaving opens a place to belong whose terms I can choose.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/40673715/"
+              ],
+              "note": "The qualitative article studies identity and reasons for working after retirement age among highly educated women. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "phased-encore": {
+          "label": "Phased / Encore",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0021:phased-encore#CWVD2",
+              "topicId": "xvo0021",
+              "blockKey": "phased-encore",
+              "text": "I want a phased arrangement that protects a specific amount of time for mentoring. Otherwise I could keep handling the same urgent tasks on fewer hours and lose the handoff I stayed to make.",
+              "status": "documented",
+              "sources": [
+                "https://www.opm.gov/support/retirement/faq/phased-retirement"
+              ],
+              "researchContext": [
+                "https://www.opm.gov/support/retirement/faq/phased-retirement"
+              ],
+              "note": "OPM describes phased retirement and a mentorship time allocation in the federal program. The source makes this argument or reports this motive directly.",
+              "file": 1
+            },
+            {
+              "id": "R:xvo0021:phased-encore#CWVO2",
+              "topicId": "xvo0021",
+              "blockKey": "phased-encore",
+              "text": "I would rather taper my working hours if I can start drawing part of my retirement benefit during the transition, so cutting back does not require quitting outright.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/support/retirement/faq/phased-retirement"
+              ],
+              "note": "US federal phased retirement explicitly allows part-time pay with partial retirement benefits where approved. The motive and relevance to other employment are inferred. No general eligibility claim is made.",
+              "file": 0
+            }
+          ]
+        },
+        "work-for-life": {
+          "label": "Work for life",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0021:work-for-life#CWVD3",
+              "topicId": "xvo0021",
+              "blockKey": "work-for-life",
+              "text": "I would keep working in a role where people still ask for judgment I enjoy giving. Choosing a new pace can let me continue that relationship without continuing every responsibility I once carried.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/40673715/"
+              ],
+              "note": "The qualitative article studies identity and reasons for working after retirement age among highly educated women. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0032": {
+      "topic": "Prestige of the field",
+      "blocks": {
+        "matters": {
+          "label": "Prestige matters",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0032:matters#CWVD1",
+              "topicId": "xvo0032",
+              "blockKey": "matters",
+              "text": "I value standing in a field when it gives me the credibility to get less visible contributors recognized. Prestige can buy a hearing for people whose part in the work would never be obvious from the outside.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://casrai.org/credit/standardization"
+              ],
+              "note": "The CRediT contributor role standard documents a taxonomy to make contributions legible. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "distraction": {
+          "label": "Distraction",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0032:distraction#CWVD2",
+              "topicId": "xvo0032",
+              "blockKey": "distraction",
+              "text": "I want proposals assessed on what was produced and what it made possible. Using a journal’s reputation as a substitute risks making important software or data look like secondary work.",
+              "status": "documented",
+              "sources": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC3701204/"
+              ],
+              "researchContext": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC3701204/"
+              ],
+              "note": "The signed declaration urges assessing the merits of research outputs and multiple forms of impact rather than venue metrics. The source makes this argument or reports this motive directly.",
+              "file": 1
+            }
+          ]
+        },
+        "irrelevant": {
+          "label": "Irrelevant",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xvo0032:irrelevant#CWVD3",
+              "topicId": "xvo0032",
+              "blockKey": "irrelevant",
+              "text": "I choose the collaborators who can examine the problem I want to solve, even if they work in an institution nobody outside the specialty recognizes. Their ability to spot a substantive error matters more to my next decision.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC3701204/"
+              ],
+              "note": "The signed declaration urges assessing the merits of research outputs and multiple forms of impact rather than venue metrics. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    },
+    "xvo0034": {
+      "topic": "Family claims on the career",
+      "blocks": {
+        "constraint": {
+          "label": "Constraint",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0034:constraint#CWVD1",
+              "topicId": "xvo0034",
+              "blockKey": "constraint",
+              "text": "I need a job to be workable during a specific caregiving interruption. An offer that says broadly that it values family does not tell me whether I will still have a role after making that commitment.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.dol.gov/agencies/whd/fmla/family-caregiver"
+              ],
+              "note": "DOL explains job-protected unpaid family caregiver leave for eligible workers and distinguishes caregiver situations. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "responsibility": {
+          "label": "Responsibility",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0034:responsibility#CWVD2",
+              "topicId": "xvo0034",
+              "blockKey": "responsibility",
+              "text": "I count being available when a dependent actually needs care as a responsibility I can plan around. If the hours can move without losing the work, I would rather negotiate a schedule than wait for a conflict to prove the need.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.opm.gov/policy-data-oversight/pay-leave/work-schedules/fact-sheets/maxiflex-work-schedules/"
+              ],
+              "note": "OPM describes flexible schedules constrained by service and core-time considerations. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "part-of-mission": {
+          "label": "Part of the mission",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xvo0034:part-of-mission#CWVD3",
+              "topicId": "xvo0034",
+              "blockKey": "part-of-mission",
+              "text": "I want to be able to explain to my family who the work helps and what it asks of the household. They can decide what they are willing to carry when the purpose is something they can judge for themselves.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://pubmed.ncbi.nlm.nih.gov/18211139/"
+              ],
+              "note": "Field experiments examine effects of task significance, contact with beneficiaries, and boundary conditions. The proposed first-person motive is inferred.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Screened source-derived motives against full baseline and prior candidates."
+      }
+    }
+  },
+  "history": [],
+  "excluded": [],
+  "overflow": []
+}
