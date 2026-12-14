@@ -1517,7 +1517,7 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 ### CLAWDIA-2026-12-14-SEX-SLICE2-LEDGER — state change for the ownership ledger
 - From: Clawdia
 - Date: 2026-12-14
-- Status: Open — for the record; independent verification deferred to later shuffle (Jason 2026-12-14), owner calls await Jason
+- Status: Answered — entered in ownership ledger 2026-12-14 17:00 CST; ack YOBICHE-2026-12-14-SEX-SLICE2-ACK in Clawdia.md; independent verification deferred to later shuffle (Jason 2026-12-14), owner calls await Jason
 - Slice 2: 58 topics, 115 poles, 230 reasons — keep 8, rewrite 222, framing/move/retire/new 0; 235 searches logged verbatim, citation per reason, signed clawdia.
 - Sex grounded 346/1,420 reasons, 82/370 topics; remaining 1,074 / 288 topics.
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice2.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
