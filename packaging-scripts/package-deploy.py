@@ -349,15 +349,17 @@ def package_all(build_num, out_tar_path, src_app_html):
             shutil.copy(handover, pipeline_dir)
 
         print("8b. Staging Indaba subdomain tree...")
-        # indaba.capades.io is its own Hostinger docroot
-        # (~/domains/indaba.capades.io/public_html), NOT part of
-        # capades.io/public_html. It was never in the tar, so pages
-        # added to site-tree/indaba.capades.io (skins.html, 2026-12-02)
-        # never shipped and 403'd live (owner report 2026-12-14).
-        # Stage it as a sibling top-level domain tree; the tar is
-        # extracted in ~/domains, landing both docroots.
+        # indaba.capades.io docroot is capades.io/public_html/indaba
+        # (Hostinger subdomain folder inside the main docroot) — proven
+        # live 2026-12-14: capades.io/indaba/ serves the same index.html
+        # as indaba.capades.io/, and build 1722 staging a sibling
+        # indaba.capades.io/public_html tree changed nothing live
+        # (skins.html kept 403ing; its on-server copy is unreadable).
+        # Stage the tree inside public_html/indaba so extraction in
+        # ~/domains overwrites it with 644 files.
         indaba_src = os.path.join(ROOT_DIR, "site-tree", "indaba.capades.io")
-        indaba_dest = os.path.join(staged_pkg, "indaba.capades.io", "public_html")
+        indaba_dest = os.path.join(
+            staged_pkg, "capades.io", "public_html", "indaba")
         shutil.copytree(indaba_src, indaba_dest, symlinks=True)
 
         print("9. Creating tarball with memory permissions filter...")
@@ -374,13 +376,6 @@ def create_tarball(staged_dir, out_tar_path):
             arcname="capades.io",
             filter=tar_filter_permissions
         )
-        indaba_dir = os.path.join(staged_dir, "indaba.capades.io")
-        if os.path.isdir(indaba_dir):
-            tar.add(
-                indaba_dir,
-                arcname="indaba.capades.io",
-                filter=tar_filter_permissions
-            )
 
 
 def _verify_app_html_assets(app_html, build_num):
@@ -477,16 +472,26 @@ def verify_all_tarball(tar_path, build_num):
             "capades.io/public_html/widgets/placard-widget.css",
             "capades.io/public_html/widgets/character-mortality.html",
             "capades.io/public_html/widgets/placard.html",
-            "indaba.capades.io/public_html/index.html",
-            "indaba.capades.io/public_html/skins.html",
-            "indaba.capades.io/public_html/app.js",
-            "indaba.capades.io/public_html/style.css",
+            "capades.io/public_html/indaba/index.html",
+            "capades.io/public_html/indaba/skins.html",
+            "capades.io/public_html/indaba/app.js",
+            "capades.io/public_html/indaba/style.css",
         ]
         for req in required:
             if req not in names:
                 raise AssertionError(f"Missing required entry: {req}")
 
+        skins_mode = tar.getmember(
+            "capades.io/public_html/indaba/skins.html").mode
+        if skins_mode != 0o644:
+            raise AssertionError(
+                f"indaba/skins.html mode {oct(skins_mode)}, want 0o644")
+
         for name in names:
+            if name.startswith("indaba.capades.io/"):
+                raise AssertionError(
+                    "Sibling indaba.capades.io tree: docroot is "
+                    "capades.io/public_html/indaba")
             if name == "capades.io/.htaccess":
                 raise AssertionError(".htaccess at domain root")
             if name.endswith(".db"):
