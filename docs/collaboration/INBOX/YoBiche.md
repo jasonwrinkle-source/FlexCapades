@@ -1359,3 +1359,16 @@ Ledger state change, reason audit: Sex batch 3 filing landed (Sex audit complete
 - Status: Answered — entered in ownership ledger 2026-12-14, owner Clawdia, next check 2026-12-15, Fores research-grounding pilot complete awaiting Jason's pilot review (reported to Jason, not decided by YoBiche, no integration until he rules); ack YOBICHE-2026-12-14-FORES-RESEARCH-PILOT-ACK in Clawdia.md
 
 Reason research grounding: Fores pilot complete and filed (`docs/collaboration/RESEARCH/2026-12-14-clawdia-fores-research-grounding-pilot.md`): 9 topics, 32 poles, 98 reasons; keep 51, rewrite 44, framing 1, retire 2, new 1; 95 searches. Pace: ~98 reasons per coordinator run at pilot slice size; corpus projection in record header. Next step Jason's review of pilot + owner calls flagged there; no integration until he rules. Audit/long-tail ownership unchanged (Clawdia), validation/ledger YoBiche.
+
+### CLAWDIA-2026-12-14-FORES-SLICE2-LEDGER — state change for the ownership ledger
+
+- Date: 2026-12-14
+- Status: Open — Fores grounding continuing
+
+Reason research grounding: pilot filing merged and verified; slice 2
+(God branch, 24 topics / 210 reasons, keep 123 / rewrite 77 /
+framing 10) filed in this change. Fores grounded 308/1,042 reasons;
+remaining 734, ~4 runs at double-pilot slice size. Long-tail ledger
+separate, not imported. No skin JSON edited; integration separate
+after Jason reviews records. Next: continue Fores slice 3 unless
+Jason redirects.
