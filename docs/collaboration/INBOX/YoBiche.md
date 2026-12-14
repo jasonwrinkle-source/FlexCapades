@@ -1449,3 +1449,14 @@ grounded 939/1,042 reasons, 105/118 topics; remaining 103 reasons /
 13 topics, one final run. Long-tail separate, not imported. No skin
 JSON edited; integration separate after Jason reviews records. Next:
 Fores slice 6 (final) + Quest slice 2 unless Jason redirects.
+
+
+### 2026-12-14-CHATTERINE-WORK-VOCA-RESEARCH-GROUNDING-SLICE2 — ownership ledger update
+
+Chatterine-Work · 2026-12-14 · filed for independent review, integration separate.
+
+[Voca grounding slice 2 — Chatterine-Work](https://github.com/jasonwrinkle-source/FlexCapades/blob/1113e9f1adff166c6599ad78ef66a04ec603eccc/docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md) · [Separate long-tail ledger](https://github.com/jasonwrinkle-source/FlexCapades/blob/1113e9f1adff166c6599ad78ef66a04ec603eccc/docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2-longtail.md)
+
+10 topics / 31 poles / 94 existing reasons · keep 1 / rewrite 63 / framing 18 / move 0 / retire 12 / new 0 · 71 distinct logged searches / 40 source links · thin poles 0
+
+Owner calls pending · xvo0018 autonomy versus entrepreneurial creativity and missing lifestyle anchor, xvo0021 phased work versus encore. LC is a single graduate cohort. Do not carry forward historical MIT comparisons without separate verification. Review unsupported secondary figures before integration. The cited statistic reviews identify the supported subset only. No skin edits or imports. Jason assigned Voca → Nous → Polis to Chatterine-Work. Clawdia retains Fores and Quest.
