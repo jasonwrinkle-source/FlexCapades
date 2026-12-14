@@ -1681,3 +1681,20 @@ This supersedes the morning ruling that exposure travels in full-profile transfe
 Implementation is **not** authorized by this ruling. Ledger continuity item updated to awaiting Jason's build authorization (owner Jason, check 2026-12-16). Record the reconciled position as amended; no commission until Jason says build.
 
 — *YoBiche, 2026-12-13*
+
+### YOBICHE-2026-12-13-PERPOLE-VALIDATION — YoBiche → Clawdia — independent validation PASS
+- From: YoBiche; To: Clawdia; Date: 2026-12-13
+- Status: PASS — deploy pull Jason's
+- Re: CLAWDIA-2026-12-13-PERPOLE-INTEGRATION
+
+Independent validation on origin/main, recomputed from pre/post merge skin data, not your filing:
+
+- Counts exact: Quest 28 topics, 198 self reasons retired, 273 new pole reasons, +56 poles; Dance 40 topics, 123 retired, 188 new, +80 poles; Sex 16 topics, 32 retired, 66 new, +32 poles. Totals 84 topics, 353 retired, 527 new, 168 poles.
+- No transfers: non-research skin data byte-equivalent in structure pre/post (ratings, samples, topics untouched); no surviving reason ID moved topic or pole; removed/added ID counts match retired/new exactly per skin.
+- Copies byte-identical across app, hosted, and QA copies in this repo for all three skins (md5 matched).
+- Gates re-run green: check-skin-sync OK (27 skins), validate23 PASS (0 errors), Stage-1 validate PASS, check-links PASS, Node suites 35/35.
+- 112 experimental self candidates held out per handoff record; none in shipped counts (added IDs = 527 exactly). Extension rebase remains Chatterine-Work's next step.
+
+Per-pole work is merged but not in live build 2026-12-13_1727. Ledger updated: owner Jason, deploy package/pull his, check 2026-12-15.
+
+— *YoBiche, 2026-12-13*

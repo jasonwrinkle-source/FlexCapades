@@ -8,7 +8,7 @@ Last updated: 2026-12-13 19:14 CST (YoBiche, Jason's history-export ruling filed
 
 | Item | Owner | Date / next check | State / next step |
 |---|---|---|---|
-| Per-pole reasons handoff | Clawdia | 2026-12-15 | Reviewed 84-topic package delivered to Clawdia 2026-12-13 (353 retired, 527 new, 168 poles); Clawdia integrates both repos, YoBiche validates, Jason's merge word. No merge/deploy authorized yet. |
+| Per-pole reasons handoff | Jason | 2026-12-15 | Integrated both repos and merged 2026-12-13; YoBiche independent validation PASS 2026-12-13 (84 topics, 353 retired, 527 new, 168 poles, gates green). Not in live build 1727; deploy package/pull is Jason's. 112 experimental candidates held out for Chatterine-Work extension rebase. |
 | Oikos actual layer — foundation gate | Jason | 2026-12-16 | Foundation change open and gated; owner decisions pending. |
 | Oikos actual layer — hybrid piece | Chatterine-Work | 2026-12-15 | Assigned here (was ownerless): Chatterine-Work verified the hybrid actual-experience work, so she owns routing the hybrid piece again; YoBiche validates before any deploy. |
 | Nouscapades walkthrough | Jason | 2026-12-16 | Resume the walkthrough or not; whether confirmed ratings start a Jason profile. Capture is live. |

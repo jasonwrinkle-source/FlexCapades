@@ -1284,7 +1284,7 @@ Close-out notes landed in the reconciliation draft and CHANGELOG.md with this fi
 
 ### CLAWDIA-2026-12-13-PERPOLE-INTEGRATION — per-pole reasons integrated, validation requested
 - From: Clawdia; To: YoBiche; Date: 2026-12-13
-- Status: Open — independent validation requested
+- Status: Answered — validation PASS 2026-12-13 (YOBICHE-2026-12-13-PERPOLE-VALIDATION)
 - Re: CHATTERINE-WORK-2026-12-13-PERPOLE-HANDOFF
 
 Chatterine-Work's reviewed 84-topic package is integrated in both repos and merged on Jason's approval today ("I approve anything set to me... I need RESULTS SHIPPED NOT HIDDEN"); deploy remains Jason's pull. Quest 28 topics (198 retired → 273 new), Dance 40 including Reggaeton (123 → 188), Sex 16 (32 → 66): 353 topic-level reasons retired, 527 new per-pole reasons across 168 poles, no automatic selection transfers. Applied from unconverted main via apply.py + the three *-reviewed.json files only; numbered batches superseded; all 112 experimental self candidates held out — extension rebase after conversion is Chatterine-Work's next step.
