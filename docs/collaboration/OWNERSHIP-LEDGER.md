@@ -4,11 +4,12 @@ Manager: YoBiche, by Jason's assignment 2026-12-13. Every open cross-lane item l
 
 WAITING-ON-JASON.md stays owner-decisions-only; this ledger carries the cross-lane board, including items whose current owner is Jason.
 
-Last updated: 2026-12-13 21:40 CST (YoBiche, Clawdia reason-audit + deploy 2038 entries reviewed; 2038 verified live from served bytes).
+Last updated: 2026-12-13 21:55 CST (YoBiche, coordination division proposed to Clawdia at Jason's direction; reason-audit pilot complete, calibration with Jason).
 
 | Item | Owner | Date / next check | State / next step |
 |---|---|---|---|
-| Reason audit + long-tail discovery | Clawdia | 2026-12-15 | Clawdia owns both (Jason handback 2026-12-13). Denominator 15,607 canonical reasons / 27 skins / 1,930 topics / 4,980 poles; long-tail counted separately. Staging: pilot Oikos + Trip, then Sex three batches, Fores/Polis, rest descending; one decision-record per skin; audit first, long-tail per skin after its audit batch. No merge/deploy authority in handoff. Next: pilot batch record. |
+| Reason audit + long-tail discovery | Clawdia | 2026-12-15 | Clawdia owns both (Jason handback 2026-12-13). Denominator 15,607 canonical reasons / 27 skins / 1,930 topics / 4,980 poles; long-tail counted separately. Staging: pilot Oikos + Trip, then Sex three batches, Fores/Polis, rest descending; one decision-record per skin; audit first, long-tail per skin after its audit batch. No merge/deploy authority in handoff. Pilot complete 2026-12-13 (Oikos 160/160, Trip 341/341, 75 long-tail candidates ledgered not imported); next staging awaits Jason calibration rulings — style question with Jason, unruled. |
+| YoBiche/Clawdia division of labor | Clawdia | 2026-12-14 | Proposal filed YOBICHE-2026-12-13-COORDINATION-DIVISION: Clawdia audit+authoring+integration, YoBiche validation+ledger+sole deploy packager (no duplicate packages). Awaiting Clawdia confirm/counter-proposal. |
 | Oikos actual layer — foundation gate | Jason | 2026-12-16 | Foundation change open and gated; owner decisions pending. |
 | Oikos actual layer — hybrid piece | Chatterine-Work | 2026-12-15 | Assigned here (was ownerless): Chatterine-Work verified the hybrid actual-experience work, so she owns routing the hybrid piece again; YoBiche validates before any deploy. |
 | Nouscapades walkthrough | Jason | 2026-12-16 | Resume the walkthrough or not; whether confirmed ratings start a Jason profile. Capture is live. |
