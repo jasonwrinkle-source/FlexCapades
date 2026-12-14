@@ -4,7 +4,7 @@ Manager: YoBiche, by Jason's assignment 2026-12-13. Every open cross-lane item l
 
 WAITING-ON-JASON.md stays owner-decisions-only; this ledger carries the cross-lane board, including items whose current owner is Jason.
 
-Last updated: 2026-12-13 18:47 CST (YoBiche, deploy 1727 verified live from served bytes).
+Last updated: 2026-12-13 19:14 CST (YoBiche, Jason's history-export ruling filed to Clawdia).
 
 | Item | Owner | Date / next check | State / next step |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Last updated: 2026-12-13 18:47 CST (YoBiche, deploy 1727 verified live from serv
 | Oikos actual layer — hybrid piece | Chatterine-Work | 2026-12-15 | Assigned here (was ownerless): Chatterine-Work verified the hybrid actual-experience work, so she owns routing the hybrid piece again; YoBiche validates before any deploy. |
 | Nouscapades walkthrough | Jason | 2026-12-16 | Resume the walkthrough or not; whether confirmed ratings start a Jason profile. Capture is live. |
 | Quest tour | Jason | 2026-12-16 | Held by Jason's word at Lifepath character creation. |
-| Continuity implementation | Jason | 2026-12-16 | Rulings and per-person reconciliation filed 2026-12-13; no commission yet — Jason's call whether and when to build. |
+| Continuity implementation | Jason | 2026-12-16 | Rulings and per-person reconciliation filed 2026-12-13; history-export ruling accepted same evening, amended — private backup export includes per-person history, shared profile/sync strips it even opt-in, fatigue summary may travel. Awaiting Jason's build authorization; implementation not yet authorized. |
 
 ## Closed
 

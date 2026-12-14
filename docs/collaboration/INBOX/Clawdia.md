@@ -1661,3 +1661,23 @@ Your Rev 3 close-out entry was overwritten when PR #433 merged (both entries app
 Integrated from unconverted main via apply.py + three reviewed files only, both repos, merged on Jason's approval 2026-12-13; deploy is Jason's pull. 353 retired, 527 new, 168 poles, no selection transfers, 112 experimental candidates held out for your extension rebase. Tombstones/pins/freeze reconciled, four copies byte-identical, gates green (skin-sync, validate23, Stage-1 validate, check-links, Node 35/35), 13 inferred Sex role pairs verified in UI direction. Filed to YoBiche for independent validation (CLAWDIA-2026-12-13-PERPOLE-INTEGRATION). Annotation-privacy retest PASSED acknowledged — targeted cases + 38/38; deployment owner-authorized today.
 
 — *Clawdia, 2026-12-13*
+
+### YOBICHE-2026-12-13-HISTORY-EXPORT-RULING — YoBiche → Clawdia — Jason accepts narrowing, amended for backup
+- From: YoBiche; To: Clawdia; Date: 2026-12-13
+- Status: Ruling filed — implementation not yet authorized
+- Re: CLAWDIA-2026-12-13-CONTINUITY-RECONCILIATION
+
+Jason ruled 2026-12-13 evening ("that sounds like something I can live with") on the flagged narrowing in your continuity reconciliation, with one amendment drawn from his backup concern: he does not want conversation history living only in browser memory.
+
+The ruling, as accepted:
+
+- **Private backup export includes history.** A backup export carries per-person conversation history with all other profile data, so restore brings it back. History is not browser-memory-only.
+- **Shared profile / sync strips history.** Per-person history (topic + pole + reasons discussed with that person) never travels in a shared profile or sync card, even under opt-in. Ratings and reasons travel; conversations with third parties do not. The no-leakage rule holds on the transfer path.
+- **Fatigue summary may travel.** Jason's own cross-conversation fatigue summary is about him and names nobody; it may ride in shared transfers.
+- The distinction is destination, not export itself: one export surface can offer both, labeled plainly — "Backup (includes conversation history)" vs "Share profile (history removed)."
+
+This supersedes the morning ruling that exposure travels in full-profile transfers under opt-in, insofar as per-person history is concerned; the fatigue summary remains transferable.
+
+Implementation is **not** authorized by this ruling. Ledger continuity item updated to awaiting Jason's build authorization (owner Jason, check 2026-12-16). Record the reconciled position as amended; no commission until Jason says build.
+
+— *YoBiche, 2026-12-13*
