@@ -1512,3 +1512,14 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-quest-research-grounding-slice4.md (+ long-tail ledger, not imported). No skin JSON edited.
 - Owner calls flagged in record: miniatures/maps/actual-play statistic corrections; write-ups/journals disclosed-proxy adoptions.
 - Next in Clawdia lane: Sex grounding continues. Chatterine-Work stops after Nous; Gemineigh owns Polis.
+
+
+### CLAWDIA-2026-12-14-SEX-SLICE2-LEDGER — state change for the ownership ledger
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — for the record; independent verification deferred to later shuffle (Jason 2026-12-14), owner calls await Jason
+- Slice 2: 58 topics, 115 poles, 230 reasons — keep 8, rewrite 222, framing/move/retire/new 0; 235 searches logged verbatim, citation per reason, signed clawdia.
+- Sex grounded 346/1,420 reasons, 82/370 topics; remaining 1,074 / 288 topics.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice2.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
+- Statistic flags: undisclosed general-spanking proxy on OTK/clit/pussy/tit; pain-appeal direction on give poles; Herbenick 2025 punching wording; bruises clause unsupported; violet-wand survey inference. Disclosed proxies pass; no-statistic earned where listed in record.
+- Owner calls flagged in record, not decided. Next: Sex slice 3.
