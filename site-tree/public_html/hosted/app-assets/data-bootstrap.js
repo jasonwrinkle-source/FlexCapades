@@ -31401,6 +31401,42 @@ var __sxOnDeckTouched = new Map;
         // header drops the moment a topic completes while its row
         // stays pinned in view.
 var __sxOnDeckCollapsed = new Set;
+        // On Deck paste-back panel (2026-12-14, owner: paste-back was
+        // too buried to find): a clear paste section at the top of On
+        // Deck itself, wired to the same whole-map handler as the
+        // universal dialog. The pasted text is stashed here so a
+        // re-render (confirming a row, switching tabs) never eats it;
+        // nothing is recorded before On Deck confirmation.
+var __sxOnDeckPasteText = "";
+        function __sxOnDeckPastebackPanel() {
+            const panel = document.createElement("section");
+            panel.className = "sx-ondeck-pasteback";
+            panel.id = "sxOnDeckPasteback";
+            panel.setAttribute("aria-label", "Paste back a receipt");
+            const head = document.createElement("h3");
+            head.textContent = "Paste back a receipt";
+            const lead = document.createElement("p");
+            lead.textContent = "Paste any Flexcapades receipt here — from Scene Setter, Scene Scribe, Scene Sentinel, Interview Me, cartography, or map talk. Its predictions land below on On Deck for your confirmation; nothing is recorded until you confirm each one, and your pasted text stays here untouched.";
+            const text = document.createElement("textarea");
+            text.id = "sxOnDeckPastebackText";
+            text.rows = 6;
+            text.placeholder = "Paste the whole reply, receipt blocks included";
+            text.value = __sxOnDeckPasteText;
+            const status = document.createElement("p");
+            status.id = "sxOnDeckPastebackStatus";
+            status.setAttribute("role", "status");
+            const go = document.createElement("div");
+            go.id = "sxOnDeckPastebackGo";
+            text.addEventListener("input", function () {
+                __sxOnDeckPasteText = text.value;
+                const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
+                if (typeof SX.sxHandleRatingPaste === "function") {
+                    SX.sxHandleRatingPaste(text.value, [], go, status, null);
+                }
+            });
+            panel.append(head, lead, text, status, go);
+            return panel;
+        }
 var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate these first" ], [ "tier2", "Marked, but not rated yet" ], [ "mentioned", "Mentioned in the talk, not yet rated" ], [ "direction", "One direction missing" ], [ "tier3", "Coarse import ratings — refine when ready" ], [ "inferred", "Predicted ratings from the talk — confirm them" ], [ "unreviewed", "Unreviewed ratings from your tests — confirm them as your own" ] ];
         window.SX.sxOnDeckClear = function() {
             window.SX.sxOnDeck = !1, __sxOnDeckTouched.clear(), __sxOnDeckCollapsed.clear();
@@ -31788,6 +31824,7 @@ var __sxParkedSectionNames = {
         function __sxRenderOnDeck(e) {
             const t = window.SX.sxOnDeckMembers(e), n = window.SX.sxOnDeckIndex(e), i = document.getElementById("outlineShowOnDeck");
             i && (i.checked = !0), sxRenderOutlineProfileTabs(e), Ro.replaceChildren();
+            Ro.append(__sxOnDeckPastebackPanel());
             __sxOnDeckCollapsed.clear();
             let r = 0;
             __sxOnDeckTierOrder.forEach(([e, i]) => {
@@ -31861,7 +31898,7 @@ var __sxParkedSectionNames = {
             }
             if (!r && !parkedEntries.length) {
                 const e = document.createElement("p");
-                e.className = "ondeck-empty", e.textContent = "Nothing on deck — every imported topic in this profile is fully rated.", 
+                e.className = "ondeck-empty", e.textContent = "Nothing on deck yet — paste a receipt above and its predictions will wait here for your confirmation.", 
                 Ro.append(e);
             }
         }
@@ -38221,6 +38258,20 @@ var sxShareCache = null;
         if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
     }
     function sxInstallUniversalPastebackDoor() {
+        // Visible header door (2026-12-14, owner: the view-menu item
+        // alone was too buried to find). The static "Paste back"
+        // buttons in the app header and the Hot List titlebar carry
+        // class sx-pasteback-open; one delegated listener wires them
+        // all, present and future, to the same universal dialog.
+        var doorRoot = document.documentElement || document;
+        if (typeof document.addEventListener === "function" && !(doorRoot.dataset && doorRoot.dataset.sxPastebackDoorWired) && !document.__sxPastebackDoorWired) {
+            document.__sxPastebackDoorWired = true;
+            if (doorRoot.dataset) doorRoot.dataset.sxPastebackDoorWired = "1";
+            document.addEventListener("click", function (e) {
+                var t = e.target && e.target.closest ? e.target.closest(".sx-pasteback-open") : null;
+                if (t) sxOpenUniversalPasteback();
+            });
+        }
         var menu = document.getElementById("viewNavMenu");
         if (!menu || document.getElementById("sxUniversalPastebackItem")) return;
         var btn = document.createElement("button");
