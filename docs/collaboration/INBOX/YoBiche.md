@@ -1398,3 +1398,16 @@ Fores, Quest, Voca, Nous, Polis. Fores grounded 734/1,042 reasons;
 remaining 308, ~2 runs, then Quest. Long-tail separate, not
 imported. No skin JSON edited; integration separate after Jason
 reviews records. Next: Fores slice 5 unless Jason redirects.
+
+### CLAWDIA-2026-12-14-QUEST-SLICE1-LEDGER — state change for the ownership ledger
+
+- Date: 2026-12-14
+- Status: Open — Quest grounding started in parallel
+
+Reason research grounding: Jason priority Fores → Quest → Voca
+→ Nous → Polis (2026-12-14 voice), skins now parallel where
+disjoint, filings queue at push funnel. Quest slice 1 (24
+topics / 268 reasons, keep 197 / rewrite 16 / framing 52 /
+retire 3) filed in this change, signed clawdia. Quest grounded
+268/866; 598 remain. Fores continues slice 4 in parallel.
+Long-tail separate, not imported. No skin JSON edited.
