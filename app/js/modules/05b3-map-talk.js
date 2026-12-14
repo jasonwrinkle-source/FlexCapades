@@ -603,12 +603,36 @@
     // Talk order: First Ladder rank, with settled topics moved after
     // the live ones (ladder order inside each group). Unranked topics
     // go after ranked ones. Input order is the stable tie-break.
+    // Topics already discussed with this person (per-person
+    // conversation history, 2026-12-13): ordering only, Veil-
+    // filtered fail-closed, never prompt content and never a
+    // rating — a discussed topic with no rating is still no
+    // position. A new person has no entries, so their skeleton
+    // order is untouched.
+    function sxMapTalkDiscussedTopicIds() {
+        var discussed = new Set();
+        try {
+            var rec = sxMapTalkPersonRecord();
+            if (!rec.profileId) return discussed;
+            var passesVeil = (typeof window !== "undefined") ? window.__sxTopicPassesVeil : null;
+            if (typeof passesVeil !== "function") return discussed;
+            var store = (typeof window !== "undefined") ? window.__sxConversationHistory : null;
+            var hist = store && store[rec.profileId];
+            (hist && Array.isArray(hist.entries) ? hist.entries : []).forEach(function (en) {
+                if (en && en.topic && passesVeil(en.topic, rec.profileId)) discussed.add(en.topic);
+            });
+        } catch (e) {}
+        return discussed;
+    }
     function sxMapTalkOrderItems(items) {
         var rank = sxMapTalkLadderRankMap();
         var settled = sxMapTalkSettledTopicIds();
+        var discussed = sxMapTalkDiscussedTopicIds();
         return (items || []).map(function (it, i) { return { it: it, i: i }; }).sort(function (a, b) {
             var sa = settled.has(a.it.id) ? 1 : 0, sb = settled.has(b.it.id) ? 1 : 0;
             if (sa !== sb) return sa - sb;
+            var da = discussed.has(a.it.id) ? 1 : 0, db = discussed.has(b.it.id) ? 1 : 0;
+            if (da !== db) return da - db;
             var ra = rank ? (rank.has(a.it.id) ? rank.get(a.it.id) : Infinity) : a.i;
             var rb = rank ? (rank.has(b.it.id) ? rank.get(b.it.id) : Infinity) : b.i;
             if (ra !== rb) return ra - rb;
@@ -1774,6 +1798,10 @@
                 }
             }
             store.setRating(profileId, topicId, valObj);
+            // Confirmed paste-back = explored (2026-12-13): record
+            // per-person history only now, on confirm — never on
+            // generation or parse. Poles discussed ride the entry.
+            try { if (window.SX && typeof window.SX.sxRecordConversationHistory === "function") window.SX.sxRecordConversationHistory(profileId, { topic: topicId, poles: Object.keys(poles).concat(Object.keys(receptivity)), source: "paste-back" }); } catch (e) {}
             // Hand-confirmed: no flank of this topic still carries a
             // seed/test source. A confirmed prediction must leave the
             // On Deck seed/unreviewed queue — the converter's sources
@@ -1916,7 +1944,9 @@
         try {
             var setFn = (typeof window !== "undefined") ? window.__sxSetReasonWeight : null;
             if (typeof setFn !== "function") return false;
-            return !!setFn(profileId, entry.topicId, entry.reasonId, entry.weight, "steward-" + (entry.basis === "stated" ? "stated" : "inferred"), entry.flank || null, { confirmed: true });
+            var ok = !!setFn(profileId, entry.topicId, entry.reasonId, entry.weight, "steward-" + (entry.basis === "stated" ? "stated" : "inferred"), entry.flank || null, { confirmed: true });
+            if (ok) { try { if (window.SX && typeof window.SX.sxRecordConversationHistory === "function") window.SX.sxRecordConversationHistory(profileId, { topic: entry.topicId, reasons: [ entry.reasonId ], source: "paste-back" }); } catch (e) {} }
+            return ok;
         } catch (e) { return false; }
     }
 

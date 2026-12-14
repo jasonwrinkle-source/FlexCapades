@@ -272,6 +272,29 @@
             wrap.hidden = !1;
         }
         if (typeof window !== "undefined") { window.SX = window.SX || {}; window.SX.sxRenderPlacardReasons = sxRenderPlacardReasons; }
+        // Conversation history on the placard (2026-12-13): human
+        // review of what was discussed with this person on this
+        // topic, a manual mark (a ruled source), and clear. Local
+        // only; the entry names nobody.
+        function sxRenderPlacardHistory(id) {
+            const wrap = document.getElementById("markHistory");
+            if (!wrap) return;
+            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
+            const eligible = pid && id && typeof sxHistoryEligible === "function" && sxHistoryEligible(pid);
+            wrap.hidden = !eligible;
+            if (!eligible) return;
+            const rec = (typeof sxConversationHistory !== "undefined" && sxConversationHistory[pid]) || { entries: [] };
+            const entries = (rec.entries || []).filter(en => en.topic === id);
+            const text = document.getElementById("markHistoryText");
+            const clear = document.getElementById("markHistoryClear");
+            const add = document.getElementById("markHistoryAdd");
+            if (text) text.textContent = entries.length
+                ? entries.map(en => en.at.slice(0, 10) + " · " + en.source + (en.poles.length ? " · poles: " + en.poles.join(", ") : "") + (en.reasons.length ? " · reasons: " + en.reasons.join(", ") : "")).join("\n")
+                : "Not discussed with this person yet.";
+            if (clear) { clear.hidden = !entries.length; clear.onclick = () => { sxClearConversationHistory(pid, id); sxRenderPlacardHistory(id); }; }
+            if (add) add.onclick = () => { sxRecordConversationHistory(pid, { topic: id, source: "manual" }); sxRenderPlacardHistory(id); };
+        }
+        if (typeof window !== "undefined") { window.SX = window.SX || {}; window.SX.sxRenderPlacardHistory = sxRenderPlacardHistory; }
         function sxTopPrevalenceRow(e) {
             const t = [ e, ...I[e] || [] ].map(e => w[e]).filter(e => e && Number.isFinite(Number(e.pct)) && String(e.label || "").trim() && String(e.source || "").trim()).sort((e, t) => Number(t.pct) - Number(e.pct))[0];
             return t ? {
@@ -452,6 +475,7 @@
 
         function sxSyncMarkRatings(id) {
             sxRenderPlacardReasons(id);
+            sxRenderPlacardHistory(id);
             sxSeedProfileIntensities(sxActiveProfileId());
             const give = e.byId("markGive"), recv = e.byId("markReceive"), giveOut = e.byId("markGiveOut"), recvOut = e.byId("markReceiveOut"), giveLabel = e.byId("markGiveLabel"), recvLabel = e.byId("markReceiveLabel"), recvRow = e.byId("markReceiveRow");
             const role3 = e.byId("markRole3"), role3Out = e.byId("markRole3Out"), role3Label = e.byId("markRole3Label"), role3Row = e.byId("markRole3Row");

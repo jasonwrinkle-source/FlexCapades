@@ -176,7 +176,17 @@
             const amount = Number(String(options.length || "5").match(/\d+(?:\.\d+)?/)?.[0]) || 5;
             const words = amount * ({words:1, paragraphs:150, pages:450, minutes:140, chapters:900}[unit] || 150);
             const capacity = Math.max(1, Math.floor(words / (options.detail === "detailed" ? 240 : 180)));
-            const ranked = est.concat(cur).sort((a,b) => b.score-a.score);
+            // Conversation-history demotion (2026-12-13 rulings):
+            // plan-layer score adjustment only — the pair engine
+            // never sees history. Hard demotion on repeats with
+            // the same person/audience, soft pace only when own
+            // fatigue meets a new person (skeleton never
+            // suppressed, prior depth never imported), never
+            // exclusion, explicit selection below always wins.
+            const historyNow = options.historyNow || Date.now();
+            const demote = x => ("function" == typeof sxHistoryDemotion ? sxHistoryDemotion(ids, x.id, historyNow) : 1);
+            const ranked = est.concat(cur).map(x => ({ x, adjusted: (Number(x.score) || 0) * demote(x) }))
+                .sort((a,b) => b.adjusted-a.adjusted).map(r => r.x);
             const chosen = new Set(options.selectedIds || []);
             const selected = new Set(ranked.filter(x => chosen.has(x.id)).map(x => x.id));
             // An opaque customized brief cannot safely be parsed into IDs;

@@ -755,11 +755,25 @@
             // source snapshots this payload does not carry).
             const sxPairRec = ft[e];
             sxPairRec && "group" === sxPairRec.kind && (out.pairKind = "group", out.pairOp = sxNormalizePairOp(sxPairRec.pairOp));
+            // Conversation history (2026-12-13 ruling): local save /
+            // private Backup (includePrivate) carries per-person
+            // history with all other profile data; every share /
+            // sync path strips the entries even under opt-in and
+            // carries only the partner-blind fatigue summary,
+            // Veil-filtered. Parked dropped-key records naming
+            // history are stripped on every egress so preserved-
+            // unknown can never become a re-export back door.
+            if (Array.isArray(out.droppedKeys)) out.droppedKeys = out.droppedKeys.filter(rec => !rec || (rec.section !== "conversationHistory" && rec.section !== "conversationFatigue" && rec.key !== "conversationHistory" && rec.key !== "conversationFatigue"));
+            if ("function" == typeof sxHistoryAttach) sxHistoryAttach(out, e, { mode: includePrivate ? "local-backup" : "share", allowedIds: effAllowed });
             return out;
         }
         function sxShareProfileSubset(e, t, n = !1, i = "", a = !1) {
             const r = sxSerializeProfileOut(e, t, n ? i || wt[e] || "Profile" : "Shared profile");
-            if (a && (r.blind = !0), n) return r;
+            // Blind/reveal shares carry no fatigue summary either:
+            // topic coverage is inference-sensitive and reveal is
+            // fail-closed. History entries never ride any share.
+            if (a) { r.blind = !0; delete r.conversationFatigue; delete r.conversationHistory; }
+            if (n) return r;
             // E4a: the share subset is self-describing too, with
             // topicNames restricted to the topics this subset carries.
             const names = {};

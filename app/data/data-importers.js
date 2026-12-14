@@ -1288,6 +1288,10 @@ var importTopicNames = null;
             const parked = [], retired = [];
             Array.isArray(e.droppedKeys) && e.droppedKeys.forEach(rec => {
                 if (!rec || "string" != typeof rec.key || !rec.key || "string" != typeof rec.section) return;
+                // Preserved-unknown must not re-export per-person
+                // history (2026-12-13): parked history records are
+                // dropped, never restored.
+                if (rec.section === "conversationHistory" || rec.section === "conversationFatigue" || rec.key === "conversationHistory" || rec.key === "conversationFatigue") return;
                 // E4b: a carried-in parked record whose key is a buried
                 // canonical id is retired by ruling, not restored -
                 // buried ids are never parked, even from an old file.
@@ -2357,6 +2361,11 @@ var importTopicNames = null;
                 r.has(k) || noteDropped(k, "ratingSources", e.ratingSources[k]);
             });
             sxActualRestore(c, e, reveal);
+            // Conversation history restore (2026-12-13 ruling): a
+            // private Backup brings history back; a shared profile
+            // brings fatigue only; reveal/blind and sample imports
+            // receive neither (sxHistoryRestore fails closed).
+            if ("function" == typeof sxHistoryRestore) sxHistoryRestore(c, e, reveal);
             const u = reveal ? sxBlindFilter(c, revealIds, revealOp) : null;
             if (reveal) { gt[c] = {}; mt[c] = {}; delete ft[c]; importTopicNames = null; }
             sxCloseModalDialog(Sg);

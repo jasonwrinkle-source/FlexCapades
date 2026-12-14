@@ -27,6 +27,7 @@ parts = [
     "../actual-experience/anchors.js",
     "02j-profile-state.js",
     "02j1-actual-experience.js",
+    "02j2-conversation-history.js",
     "02k-compare-dials.js",
     "02o1-node-engine.js",
     "02o2-stance-scales.js",

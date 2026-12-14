@@ -838,8 +838,13 @@
             });
             try {
                 if (await sxFlushExportProgress(job, 25, "Serializing profile", "Writing visible ratings and profile data to JSON…"), job !== vf) return;
-                const payload = sxSerializeExportPayload(e, allowedIds, includeInfo, "", blind);
-                if (!blind && t.includeActual === true) sxActualAttach(payload,e,{mode:"ordinary-profile",allowedIds,passesVeil:id=>sxTopicPassesVeil(id,e)});
+                // Backup vs Share (2026-12-13 ruling), plainly
+                // labeled in the dialog: Backup is the private
+                // full record (history included, for own devices);
+                // Share profile has history removed by the
+                // serializer even under opt-in.
+                const payload = t.backup === true ? sxBuildProfileRecord(e, true) : sxSerializeExportPayload(e, allowedIds, includeInfo, "", blind);
+                if (t.backup !== true && !blind && t.includeActual === true) sxActualAttach(payload,e,{mode:"ordinary-profile",allowedIds,passesVeil:id=>sxTopicPassesVeil(id,e)});
                 const blob = new Blob([ JSON.stringify(payload, null, 2) + "\n" ], {
                     type: "application/json;charset=utf-8"
                 });
@@ -847,7 +852,7 @@
                 if (job !== vf) return;
                 sxOfferReadyDownload(blob, filename, {
                     title: `Hypermap profile · ${label}`,
-                    subtitle: "Compact JSON profile file (.CapadesIO). Pure data with no scripts — safe to share, wave, or back up, and ready to re-import.",
+                    subtitle: t.backup === true ? "Backup (includes conversation history) — private, for your own devices. Restore brings history back with all other profile data." : "Share profile (history removed). Compact JSON profile file (.CapadesIO), ready to re-import.",
                     downloadLabel: "Download .CapadesIO",
                     downloadTitle: "Downloads the .CapadesIO profile file.",
                     readyDetail: "Profile file ready. Choose Download .CapadesIO to save it.",

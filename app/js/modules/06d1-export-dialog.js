@@ -238,6 +238,8 @@
             }
         };
         function sxSyncExportFormatUi() {
+            const backupRow=document.getElementById("backupExportRow");
+            if(backupRow)backupRow.hidden=exportFormatSelect?.value!=="hypermap";
             const actualRow=document.getElementById("actualExportRow");
             const sxActualInScope=Boolean(kf && !$f && Object.keys(sxActualRatings[kf]||{}).some(id=>xf.has(id) && sxTopicPassesVeil(id,kf)));
             if(actualRow)actualRow.hidden=!(sxActualInScope && exportFormatSelect?.value==="hypermap");
@@ -331,9 +333,11 @@
         function sxRunSelectedProfileExport(a) {
             const n = kf, i = new Set(xf), r = Boolean(Sf), o = Boolean($f), s = (km.querySelector("input[name=exportBackground]:checked") || {}).value || "black", l = "a4" === (e.byId("syncCardPaperSize") || {}).value ? "a4" : "letter", c = selectedExportPhotos();
             const includeActual=document.getElementById("includeActualExperience")?.checked===true;
+            const backupExport=document.getElementById("backupProfileExport")?.checked===true;
             const includeActualQr=document.getElementById("includeActualExperienceQr")?.checked===true;
             sxCloseExportChooser(), n && sxProfileRatings[n] && (r && (nt[n] = String(Mm.value || "").trim().slice(0, 975)),
             "hypermap" === a ? sxExportProfileHypermap(n, {
+                backup: backupExport,
                 includeActual,
                 includeProfileInfo: r,
                 blind: o,

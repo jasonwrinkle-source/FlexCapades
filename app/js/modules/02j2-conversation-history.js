@@ -1,0 +1,234 @@
+        // Conversation history (Jason's rulings 2026-12-13, Clawdia
+        // continuity reconciliation + history-export amendment):
+        // per-person history entries (topic + pole + reasons
+        // discussed, source, date) belong to that person's profile;
+        // each new person's map starts clean and depth reached with
+        // one person never leaks into conversation with another.
+        // Own cross-conversation fatigue is a separate topic-level
+        // summary: soft pace only with a new person, hard demotion
+        // only on repeats with the same person/audience, never
+        // exclusion, explicit selection always wins, and the
+        // ~six-month fade decays demotion weight, never the entry.
+        // Partner keying is local only: an entry lives on the
+        // profile of the person it belongs to and names nobody.
+        // Private Backup export carries history with all other
+        // profile data; Share profile/sync strips it even under
+        // opt-in; the fatigue summary (names nobody) may travel.
+        // Archetypes/samples are source material, never people:
+        // they hold no history and record none.
+        const sxConversationHistory = Ve.conversationHistory || (Ve.conversationHistory = Object.create(null));
+        const SX_HISTORY_CAP = 500;
+        const SX_HISTORY_SOURCES = [ "steward-confirmed", "map-talk", "interview", "manual", "paste-back" ];
+        function sxHistoryEligible(pid) {
+            return Boolean(pid && pid !== Et && vt[pid] && !sampleProfileFlags[pid] && !ft[pid]);
+        }
+        function sxHistoryCleanList(value, max) {
+            if (!Array.isArray(value)) return [];
+            const out = [];
+            value.forEach(v => {
+                const s = String(v == null ? "" : v).trim().slice(0, 160);
+                if (s && !out.includes(s)) out.push(s);
+            });
+            return out.slice(0, max || 24);
+        }
+        // Fail-closed normalization: only the ruled fields survive.
+        // Any partner/counterpart/name field in an incoming record
+        // is dropped, never stored or re-exported.
+        function sxNormalizeConversationHistory(raw) {
+            const out = { v: 1, entries: [], fatigue: {} };
+            if (!raw || "object" != typeof raw) return out;
+            const entries = Array.isArray(raw.entries) ? raw.entries : [];
+            entries.forEach(en => {
+                if (!en || "object" != typeof en) return;
+                const topic = String(en.topic || "").trim().slice(0, 160);
+                if (!topic) return;
+                const at = Number.isNaN(Date.parse(en.at)) ? null : new Date(en.at).toISOString();
+                if (!at) return;
+                out.entries.push({
+                    topic: topic,
+                    poles: sxHistoryCleanList(en.poles),
+                    reasons: sxHistoryCleanList(en.reasons),
+                    source: SX_HISTORY_SOURCES.includes(en.source) ? en.source : "manual",
+                    at: at
+                });
+            });
+            out.entries.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
+            if (out.entries.length > SX_HISTORY_CAP) out.entries = out.entries.slice(-SX_HISTORY_CAP);
+            const fatigue = raw.fatigue && "object" == typeof raw.fatigue ? raw.fatigue : {};
+            Object.keys(fatigue).forEach(topic => {
+                const f = fatigue[topic];
+                if (!f || "object" != typeof f) return;
+                const n = Math.max(0, Math.min(9999, Math.floor(Number(f.n) || 0)));
+                const last = Number.isNaN(Date.parse(f.last)) ? null : new Date(f.last).toISOString();
+                if (n > 0 && last) out.fatigue[String(topic).slice(0, 160)] = { n: n, last: last };
+            });
+            // Fatigue is derived from entries when entries exist, so
+            // the summary can never disagree with the record; a
+            // fatigue-only import (shared profile) keeps its summary.
+            if (out.entries.length) {
+                const derived = {};
+                out.entries.forEach(en => {
+                    const d = derived[en.topic] || (derived[en.topic] = { n: 0, last: en.at });
+                    d.n += 1;
+                    if (en.at > d.last) d.last = en.at;
+                });
+                Object.keys(out.fatigue).forEach(topic => {
+                    if (!derived[topic]) derived[topic] = out.fatigue[topic];
+                });
+                out.fatigue = derived;
+            }
+            return out;
+        }
+        function sxHistoryRecord(pid) {
+            if (!pid) return { v: 1, entries: [], fatigue: {} };
+            const rec = sxConversationHistory[pid];
+            if (!rec || !Array.isArray(rec.entries) || !rec.fatigue || "object" != typeof rec.fatigue) {
+                sxConversationHistory[pid] = sxNormalizeConversationHistory(rec);
+            }
+            return sxConversationHistory[pid];
+        }
+        // Record one explored topic for this person. Generated
+        // mentions never call this: only confirmed/answered/manual
+        // events do (design: generated-vs-explored). Same topic +
+        // source on the same day merges poles/reasons instead of
+        // duplicating, so confirming a rating and its reasons in
+        // one sitting is one entry.
+        function sxRecordConversationHistory(pid, entry) {
+            if (!sxHistoryEligible(pid) || !entry || !entry.topic) return false;
+            const rec = sxHistoryRecord(pid);
+            const at = entry.at && !Number.isNaN(Date.parse(entry.at)) ? new Date(entry.at).toISOString() : new Date().toISOString();
+            const source = SX_HISTORY_SOURCES.includes(entry.source) ? entry.source : "manual";
+            const topic = String(entry.topic).trim().slice(0, 160);
+            if (!topic) return false;
+            const day = at.slice(0, 10);
+            let existing = rec.entries.find(en => en.topic === topic && en.source === source && en.at.slice(0, 10) === day);
+            if (!existing) {
+                existing = { topic: topic, poles: [], reasons: [], source: source, at: at };
+                rec.entries.push(existing);
+                const f = rec.fatigue[topic] || (rec.fatigue[topic] = { n: 0, last: at });
+                f.n += 1;
+                if (at > f.last) f.last = at;
+            }
+            existing.poles = sxHistoryCleanList([ ...existing.poles, ...sxHistoryCleanList(entry.poles) ]);
+            existing.reasons = sxHistoryCleanList([ ...existing.reasons, ...sxHistoryCleanList(entry.reasons) ]);
+            if (rec.entries.length > SX_HISTORY_CAP) rec.entries = rec.entries.slice(-SX_HISTORY_CAP);
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
+        function sxClearConversationHistory(pid, topic) {
+            if (!pid || !sxConversationHistory[pid]) return false;
+            if (topic) {
+                const rec = sxConversationHistory[pid];
+                rec.entries = rec.entries.filter(en => en.topic !== topic);
+                delete rec.fatigue[topic];
+            } else {
+                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {} };
+            }
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
+        // Demotion weight in [0,1]: count saturates, age fades with
+        // a ~90-day half-life so by ~six months the push is small
+        // (people grow before revisit) while the entry remains.
+        function sxHistoryDecay(last, now) {
+            const t = Date.parse(last);
+            if (Number.isNaN(t)) return 0;
+            const ageDays = Math.max(0, ((now || Date.now()) - t) / 86400000);
+            return Math.pow(0.5, ageDays / 90);
+        }
+        function sxFatigueWeight(pid, topic, now) {
+            const rec = pid && sxConversationHistory[pid];
+            const f = rec && rec.fatigue && rec.fatigue[topic];
+            if (!f) return 0;
+            return Math.min(1, f.n / 3) * sxHistoryDecay(f.last, now);
+        }
+        function sxHistoryHasEntry(pid, topic) {
+            const rec = pid && sxConversationHistory[pid];
+            return Boolean(rec && Array.isArray(rec.entries) && rec.entries.some(en => en.topic === topic));
+        }
+        // Plan-layer demotion for one topic across the encounter's
+        // participants. Hard only when the topic is in every
+        // participant's own history (the same people/audience have
+        // covered it together — both sides marked), or a solo
+        // repeat. When only some participants carry it, that is
+        // own cross-conversation fatigue meeting a new person:
+        // soft pace only, never suppressing the skeleton and never
+        // importing the depth. Returns a score multiplier in
+        // (0,1]; never exclusion.
+        function sxHistoryDemotion(ids, topic, now) {
+            const list = (ids || []).filter(id => sxHistoryEligible(id));
+            if (!list.length || !topic) return 1;
+            const weights = list.map(id => sxFatigueWeight(id, topic, now));
+            const maxW = Math.max(...weights);
+            if (maxW <= 0) return 1;
+            const allCovered = list.every(id => sxHistoryHasEntry(id, topic));
+            if (allCovered) return 1 - 0.65 * Math.min(...weights.map(w => Math.max(w, 0.34)));
+            return 1 - 0.2 * maxW;
+        }
+        // Serializer attach, mirroring sxActualAttach. mode
+        // "backup"/"local-backup": full history + fatigue.
+        // mode "share": fatigue summary only, entries stripped —
+        // even under opt-in, even Veiled-but-present. Veil: on a
+        // share, fatigue for Veiled topics is stripped too
+        // (fail-closed egress); backup keeps everything.
+        function sxHistoryAttach(payload, pid, options) {
+            if (!payload || !sxHistoryEligible(pid)) return payload;
+            const rec = sxNormalizeConversationHistory(sxConversationHistory[pid]);
+            const mode = options && options.mode;
+            if (mode === "backup" || mode === "local-backup") {
+                if (rec.entries.length || Object.keys(rec.fatigue).length) payload.conversationHistory = rec;
+                return payload;
+            }
+            const allowed = options && options.allowedIds instanceof Set ? options.allowedIds : null;
+            const passesVeil = options && typeof options.passesVeil === "function" ? options.passesVeil : null;
+            const fatigue = {};
+            Object.keys(rec.fatigue).forEach(topic => {
+                if (allowed && !allowed.has(topic)) return;
+                if (passesVeil && !passesVeil(topic)) return;
+                if (!passesVeil && typeof sxTopicPassesVeil === "function" && !sxTopicPassesVeil(topic, pid)) return;
+                fatigue[topic] = rec.fatigue[topic];
+            });
+            if (Object.keys(fatigue).length) payload.conversationFatigue = { v: 1, topics: fatigue };
+            delete payload.conversationHistory;
+            return payload;
+        }
+        // Import restore. Reveal/blind and sample/archetype imports
+        // never receive history (fail-closed); a shared profile's
+        // fatigue summary restores as fatigue only, entries empty,
+        // so export-after-import cannot re-export what was never
+        // shared. Merge never rewinds: entries union, fatigue
+        // max-count/latest-date per topic.
+        function sxHistoryRestore(pid, payload, reveal) {
+            if (!pid || reveal || !payload || "object" != typeof payload) return false;
+            if (payload.sampleProfile || payload.archetype || sampleProfileFlags[pid]) return false;
+            const incoming = payload.conversationHistory
+                ? sxNormalizeConversationHistory(payload.conversationHistory)
+                : payload.conversationFatigue
+                    ? sxNormalizeConversationHistory({ entries: [], fatigue: payload.conversationFatigue.topics || {} })
+                    : null;
+            if (!incoming) return false;
+            const current = sxNormalizeConversationHistory(sxConversationHistory[pid]);
+            const seen = new Set(current.entries.map(en => [ en.topic, en.source, en.at ].join("|")));
+            incoming.entries.forEach(en => {
+                const key = [ en.topic, en.source, en.at ].join("|");
+                if (!seen.has(key)) { current.entries.push(en); seen.add(key); }
+            });
+            current.entries.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
+            if (current.entries.length > SX_HISTORY_CAP) current.entries = current.entries.slice(-SX_HISTORY_CAP);
+            const merged = sxNormalizeConversationHistory(current);
+            Object.keys(incoming.fatigue).forEach(topic => {
+                const inc = incoming.fatigue[topic], cur = merged.fatigue[topic];
+                if (!cur || inc.n > cur.n || (inc.n === cur.n && inc.last > cur.last)) merged.fatigue[topic] = inc;
+            });
+            sxConversationHistory[pid] = merged;
+            return true;
+        }
+        if (typeof window !== "undefined") {
+            window.SX = window.SX || {};
+            window.SX.sxRecordConversationHistory = sxRecordConversationHistory;
+            window.SX.sxClearConversationHistory = sxClearConversationHistory;
+            window.SX.sxHistoryDemotion = sxHistoryDemotion;
+            window.SX.sxFatigueWeight = sxFatigueWeight;
+            window.SX.sxNormalizeConversationHistory = sxNormalizeConversationHistory;
+            window.__sxConversationHistory = sxConversationHistory;
+        }

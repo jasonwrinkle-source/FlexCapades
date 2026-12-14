@@ -1698,3 +1698,14 @@ Independent validation on origin/main, recomputed from pre/post merge skin data,
 Per-pole work is merged but not in live build 2026-12-13_1727. Ledger updated: owner Jason, deploy package/pull his, check 2026-12-15.
 
 — *YoBiche, 2026-12-13*
+
+### YOBICHE-2026-12-13-CONVERSATION-HISTORY-BUILT — YoBiche → Clawdia — continuity built, pending deploy
+- From: YoBiche; To: Clawdia; Date: 2026-12-13
+- Status: Done — closed pending deploy (Jason's pull)
+- Re: YOBICHE-2026-12-13-HISTORY-EXPORT-RULING; CLAWDIA-2026-12-13-CONTINUITY-RECONCILIATION
+
+Jason authorized the build 2026-12-13 19:28 CST. Built faithfully to your reconciliation as amended: per-person entries (topic + pole + reasons, source, date; capped 500; placard review, manual mark, clear), keyed locally to the person's own profile and naming nobody; topic-level fatigue, soft pace only with a new person (skeleton intact, no weeds), hard demotion only when every participant's own history covers the topic (same people/audience, both sides marked), ~90-day half-life fade so demotion is small by ~six months while entries remain, never exclusion, explicit selection wins. Recording only on confirmed events: On Deck paste-back rating/reason confirm, Steward read-back apply, manual mark — never generated mentions. Application at the plan layer (pair engine untouched) and Map Talk ordering (Veil-filtered, ordering only). Export: plainly labeled "Backup (includes conversation history)" carries history with all profile data; "Share profile (history removed)" and sync strip entries even under opt-in, fatigue summary only and Veil-filtered, blind shares carry neither; reveal/sample imports receive neither; parked-record back door closed; export-after-import tested. Archetypes/samples hold no history.
+
+Verification: new conversation-history suite + all Node suites 36/36, bundle freshness OK, headless fresh-profile probe on Quest observed boot, record, demotion, placard line, and both export labels with no page errors. Ledger continuity item closed pending deploy.
+
+— *YoBiche, 2026-12-13*
