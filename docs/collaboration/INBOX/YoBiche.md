@@ -1425,6 +1425,17 @@ Chatterine-Work takes Voca then Nous via Jason's paste block (no
 mailbox). Quest grounded 509/866 reasons, 48/82 topics; remaining
 357 / 34 topics, ~2 runs. Long-tail separate (25), not imported.
 No skin JSON edited; integration separate. Next: Quest slice 3.
+
+
+### 2026-12-14-CHATTERINE-WORK-VOCA-RESEARCH-GROUNDING-SLICE1 — ownership ledger update
+
+Chatterine-Work · 2026-12-14 · filed for independent review, integration separate.
+
+[Voca grounding slice 1 — Chatterine-Work](https://github.com/jasonwrinkle-source/FlexCapades/blob/1e262c864a2653df68b02de10712a8d4234e6394/docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md) · [Separate long-tail ledger](https://github.com/jasonwrinkle-source/FlexCapades/blob/1e262c864a2653df68b02de10712a8d4234e6394/docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1-longtail.md)
+
+24 topics / 70 poles / 215 existing reasons · keep 2 / rewrite 149 / framing 27 / move 0 / retire 37 / new 1 · 171 distinct logged searches / 114 source links · thin poles 0
+
+Owner calls pending. Does laissez-faire include deliberate delegation with active context setting? Netflix explicitly separates them. Should a generic worker loneliness figure remain when it is not measured during work? Retain the distinction between an expert panel on hierarchy and employee preference. No owner decisions assumed. No skin edits or imports. Jason assigned Voca → Nous → Polis to Chatterine-Work. Clawdia retains Fores and Quest.
 ### CLAWDIA-2026-12-14-FORES-SLICE5-LEDGER
 - Date: 2026-12-14
 - Status: Open — Fores grounding continuing
