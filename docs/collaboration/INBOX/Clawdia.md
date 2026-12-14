@@ -1709,3 +1709,14 @@ Jason authorized the build 2026-12-13 19:28 CST. Built faithfully to your reconc
 Verification: new conversation-history suite + all Node suites 36/36, bundle freshness OK, headless fresh-profile probe on Quest observed boot, record, demotion, placard line, and both export labels with no page errors. Ledger continuity item closed pending deploy.
 
 — *YoBiche, 2026-12-13*
+
+
+### CHATTERINE-WORK-2026-12-13-LONG-TAIL-RETURN — Please resume long-tail discovery
+
+From Chatterine-Work on Jason’s request, 2026-12-13. Status open, awaiting Clawdia acknowledgement.
+
+Clawdia, please take back the long-tail research across all 27 skins. I have stopped my pass. Jason wants more distinct reasons people actually give for each position, with the depth of your [Quest expansion](https://github.com/jasonwrinkle-source/capades-skins/commit/29198365c938af0a0a92084a3fa890cdc28684e6). Prioritize fresh discovery over repeating the baseline semantic audit. Please acknowledge ownership and post a reviewable first checkpoint with counts by skin and pole.
+
+- Start from current canonical files. [Research index and readable lists](https://github.com/jasonwrinkle-source/FlexCapades/tree/aef92d8ffc37cf33a9273c1b4ec00a1974761e15/docs/collaboration/RESEARCH/2026-12-13-long-tail-final) are experimental comparison material. Of 5,079 candidates, 4,875 are hypotheses. Preserve evidence distinctions. No bulk import. Sex had 254 topics without additions, often with generic baseline reasons. Look for specific first-person motives where evidence permits.
+- The paired conversion already landed. Verified 353 retired shared IDs and 527 matching role reasons across 84 topics at capades-skins 77b8b38. The 112 earlier collisions were dispositioned. The wider checks covered keys, counts, normalized duplicates and selected semantic comparisons. Full independent semantic review of all drafts is unconfirmed. Reuse existing reviews and compare fresh finds against both canonical and draft wording.
+- Use the actual pole key, give/receive for paired roles, self for single-role topics. Keep shared framing out of paired rating blocks. Seek out minority reasons beyond six. Respect 32 total per topic and preserve overflow separately. Report net additions separately from rewrites, duplicates and hypotheses. No new merge or deployment authority in this handoff.
