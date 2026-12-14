@@ -336,10 +336,15 @@ function render(container, topic, topicId, state, opts) {
     : ["#22c55e", "#3b82f6"]);
   function poleColor(i) { return poleColors[i % poleColors.length]; }
   var root = document.createElement("div");
-  /* Settled form: line and single/self questions put both pucks
+  /* Settled form: every cross question except give/receive --
+     line, pair (xy-switchbox) and single/self -- puts both pucks
      on ONE line (advocacy filled disc, receptivity ring), each
-     keeping its own appetite arm centred on its puck. */
-  root.className = "pw" + (topic.widget === "trilinear-line" || isSingle ? " pw-one-line" : "") + (isSingle ? " pw-single" : "") + (opts.embed ? " pw-embed" : "");
+     keeping its own appetite arm centred on its puck, exactly as
+     the app cross-slider renders it. Give/receive alone keeps two
+     independent lines (no leaning, no tradeoff). Pair topics were
+     missing here, so the library showed two stacked lines while
+     the app showed one (owner report 2026-12-14, Indaba page). */
+  root.className = "pw" + (isCross && !isGiveReceive ? " pw-one-line" : "") + (isSingle ? " pw-single" : "") + (opts.embed ? " pw-embed" : "");
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-label", topic.name);
   root.innerHTML = TEMPLATE;
@@ -549,26 +554,49 @@ function render(container, topic, topicId, state, opts) {
       renderSlider();
       renderReceipt();
     }
-    function start(e) {
-      drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startApp: state[appKey], armEngaged: false, rect: track.getBoundingClientRect() };
+    function start(e, fromLine) {
+      drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startApp: state[appKey], startLean: state[leanKey], moved: false, fromLine: !!fromLine, axisMode: fromLine ? "lean" : "undecided", armEngaged: false, rect: track.getBoundingClientRect() };
       el.classList.add("dragging");
       openHover();
       try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) {}
       window.addEventListener("pointermove", move, true);
       window.addEventListener("pointerup", end, true);
       window.addEventListener("pointercancel", end, true);
-      move(e);
+      /* No move(e): a press must not jump the puck to the pointer
+         (app cross-slider, 2026-12-12). Drags are offset-preserved;
+         click-to-position happens on release of a deliberate,
+         unmoved track click (see end). */
       if (e.preventDefault) e.preventDefault();
     }
     function move(e) {
       if (!drag || e.pointerId !== drag.id) return;
-      if (!drag.armEngaged && Math.abs(e.clientY - drag.startY) > 10) drag.armEngaged = true;
-      var app = drag.armEngaged ? clamp(drag.startApp + (drag.startY - e.clientY) * (200 / armInner()), -100, 100) : drag.startApp;
-      var pct = clamp(((e.clientX - drag.rect.left) / drag.rect.width) * 100, 0, 100);
+      var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
+      if (Math.abs(dx) >= 4 || Math.abs(dy) >= 4) drag.moved = true;
+      /* Axis lock (app cross-slider, owner report 2026-12-13): the
+         first declared axis wins. Horizontal-first locks lean-only
+         so incidental vertical drift cannot hijack the gesture into
+         the appetite marker; vertical-dominant-first engages
+         appetite deliberately. A line grab is lean-only. */
+      if (drag.axisMode === "undecided") {
+        if (Math.abs(dy) >= 14 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+          drag.axisMode = "appetite"; drag.armEngaged = true;
+        } else if ((Math.abs(dx) >= 10 && Math.abs(dx) >= Math.abs(dy)) ||
+                   Math.max(Math.abs(dx), Math.abs(dy)) >= 28) {
+          drag.axisMode = "lean";
+        }
+      }
+      var vTravel = drag.startY - e.clientY;
+      var vEff = Math.abs(vTravel) > 10 ? vTravel - Math.sign(vTravel) * 10 : 0;
+      var app = drag.armEngaged ? clamp(drag.startApp + vEff * (200 / armInner()), -100, 100) : drag.startApp;
+      var pct = clamp((drag.startLean + 100) / 2 + (dx / drag.rect.width) * 100, 0, 100);
       commit(pct * 2 - 100, app);
     }
     function end(e) {
       if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      if (!drag.moved && drag.fromLine && e && Number.isFinite(e.clientX)) {
+        var clickPct = clamp(((e.clientX - drag.rect.left) / drag.rect.width) * 100, 0, 100);
+        commit(clickPct * 2 - 100, drag.startApp);
+      }
       drag = null;
       window.removeEventListener("pointermove", move, true);
       window.removeEventListener("pointerup", end, true);
@@ -578,7 +606,7 @@ function render(container, topic, topicId, state, opts) {
       if (e && Number.isFinite(e.clientX) && !hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
     }
     puck.addEventListener("pointerdown", start);
-    track.addEventListener("pointerdown", function (e) { if (e.target === puck) return; start(e); });
+    track.addEventListener("pointerdown", function (e) { if (e.target === puck) return; start(e, true); });
     puck.addEventListener("lostpointercapture", function () { if (drag) end({ pointerId: drag.id }); });
     el.addEventListener("touchmove", function (e) { if (drag && e.preventDefault) e.preventDefault(); }, { passive: false });
     puck.addEventListener("pointerenter", hoverEnter);

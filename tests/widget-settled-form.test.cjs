@@ -44,6 +44,9 @@ test("settled form: dark, one line, hidden receipt/numbers, copy affordance, hov
     assert.ok(js.includes("navigator.clipboard.writeText"), "copy writes the receipt to the clipboard");
     assert.ok(js.includes('titleWrap.setAttribute("data-tip-def", question)'), "question rides in the title hovertip");
     assert.ok(js.includes("pw-one-line"), "one-line form class applied");
+    assert.ok(js.includes('isCross && !isGiveReceive ? " pw-one-line"'), "pair/line/single share one line; give/receive keeps two independent lines");
+    assert.ok(js.includes('axisMode: fromLine ? "lean" : "undecided"'), "drag axis lock ported from app cross-slider");
+    assert.ok(!js.includes("move(e);\n      if (e.preventDefault)"), "press does not jump puck to pointer");
 });
 
 test("appetite arm hover is stable (no flicker loop)", () => {

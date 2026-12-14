@@ -348,6 +348,18 @@ def package_all(build_num, out_tar_path, src_app_html):
         if os.path.isfile(handover):
             shutil.copy(handover, pipeline_dir)
 
+        print("8b. Staging Indaba subdomain tree...")
+        # indaba.capades.io is its own Hostinger docroot
+        # (~/domains/indaba.capades.io/public_html), NOT part of
+        # capades.io/public_html. It was never in the tar, so pages
+        # added to site-tree/indaba.capades.io (skins.html, 2026-12-02)
+        # never shipped and 403'd live (owner report 2026-12-14).
+        # Stage it as a sibling top-level domain tree; the tar is
+        # extracted in ~/domains, landing both docroots.
+        indaba_src = os.path.join(ROOT_DIR, "site-tree", "indaba.capades.io")
+        indaba_dest = os.path.join(staged_pkg, "indaba.capades.io", "public_html")
+        shutil.copytree(indaba_src, indaba_dest, symlinks=True)
+
         print("9. Creating tarball with memory permissions filter...")
         create_tarball(staged_pkg, out_tar_path)
 
@@ -362,6 +374,13 @@ def create_tarball(staged_dir, out_tar_path):
             arcname="capades.io",
             filter=tar_filter_permissions
         )
+        indaba_dir = os.path.join(staged_dir, "indaba.capades.io")
+        if os.path.isdir(indaba_dir):
+            tar.add(
+                indaba_dir,
+                arcname="indaba.capades.io",
+                filter=tar_filter_permissions
+            )
 
 
 def _verify_app_html_assets(app_html, build_num):
@@ -458,6 +477,10 @@ def verify_all_tarball(tar_path, build_num):
             "capades.io/public_html/widgets/placard-widget.css",
             "capades.io/public_html/widgets/character-mortality.html",
             "capades.io/public_html/widgets/placard.html",
+            "indaba.capades.io/public_html/index.html",
+            "indaba.capades.io/public_html/skins.html",
+            "indaba.capades.io/public_html/app.js",
+            "indaba.capades.io/public_html/style.css",
         ]
         for req in required:
             if req not in names:

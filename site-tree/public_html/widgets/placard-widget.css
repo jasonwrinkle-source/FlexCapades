@@ -138,7 +138,8 @@
 .pw-receipt-row{display:flex;align-items:center;gap:10px}
 .pw button.pw-copy-receipt{min-height:32px;padding:5px 12px;font-size:13px}
 .pw-copy-status{font-size:12px;color:var(--muted)}
-/* Line and single/self questions: two pucks on ONE line —
+/* Cross questions except give/receive (line, pair, single):
+   two pucks on ONE line —
    advocacy filled disc, receptivity ring — each retaining its
    cross-slider appetite arm centred on its puck. The two slider
    stages overlay exactly; tracks take no pointer events (the
