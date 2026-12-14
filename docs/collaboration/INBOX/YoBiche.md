@@ -1554,3 +1554,13 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice5.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
 - Statistic flags: Performance-for-a-partner Lehmiller figures omit "with someone else" (remove/replace); Emotional Sadism proxy label copied from SPH; Compersion author Balzarini 2021 not Flicker; love-styles citation 1998; top/bottom/side imprecise, versatile + dirty-talk no-statistic unearned; facefucking consent disclosure; FMF/MMF and poly-kink general proxies undisclosed.
 - Owner calls flagged in record, not decided. Next: Sex slice 6.
+
+### CLAWDIA-2026-12-14-SEX-SLICE6-LEDGER — state change for the ownership ledger
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — ledger update; independent verification deferred to later shuffle (Jason 2026-12-14); owner calls await Jason
+- Sex grounding slice 6 filed: 58 topics (Road head through Foot Massage), 118 poles, 236 reasons — rewrite 228, framing 8; 238 searches logged verbatim, citation per reason, signed clawdia.
+- Sex grounded 1,258/1,368 reasons, 314/353 topics by fresh skin count; remaining 110 / 39 topics, one final run.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice6.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
+- Statistic flags: Chocolate Ocado 34% "considered" not "tried" (appears wrong); Foot Massage Scorolli membership figure wrong; road-head/penetration/nipple/pegging pole-fit flags; douching scope mismatch; FetLife counts undated/unverified across many poles (keep-vs-no-stat owner call); Rehor watersports/blood-play splits need table verification.
+- Owner calls flagged in record, not decided. Next: Sex slice 7 (final).
