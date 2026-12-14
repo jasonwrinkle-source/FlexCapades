@@ -1386,3 +1386,15 @@ Fores grounded 530/1,042 reasons; remaining 512, ~3 runs at this
 slice size, then Quest. Long-tail ledger separate, not imported.
 No skin JSON edited; integration separate after Jason reviews
 records. Next: continue Fores slice 4 unless Jason redirects.
+
+### CLAWDIA-2026-12-14-FORES-SLICE4-LEDGER
+- Date: 2026-12-14
+- Status: Open — Fores grounding continuing
+
+Reason research grounding: slice 4 (Community & Leadership +
+Salvation & Grace, 24 topics / 204 reasons, keep 119 / rewrite 57 /
+framing 28) filed in this change. Priority order Jason 2026-12-14:
+Fores, Quest, Voca, Nous, Polis. Fores grounded 734/1,042 reasons;
+remaining 308, ~2 runs, then Quest. Long-tail separate, not
+imported. No skin JSON edited; integration separate after Jason
+reviews records. Next: Fores slice 5 unless Jason redirects.
