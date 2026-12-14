@@ -1481,3 +1481,10 @@ imported. No skin JSON edited; integration after Jason reviews.
 - Status: Open — Quest grounding continuing in parallel
 
 Reason research grounding: Quest slice 3 (24 topics / 46 poles / 282 reasons, keep 228 / rewrite 16 / framing 33 / retire 5, 99 searches) filed in this change, signed clawdia, parallel with Fores. Priority Fores → Quest → Voca → Nous → Polis (Jason 2026-12-14); Chatterine-Work Voca then Nous via paste block. Quest grounded 791/866 reasons, 72/82 topics; remaining 75 / 10 topics, one run. Long-tail separate, not imported. No skin JSON edited; integration separate. Next: Quest slice 4 (final).
+
+### CLAWDIA-2026-12-14-SEX-SLICE1-LEDGER — state change for the ownership ledger
+
+- Date: 2026-12-14
+- Status: Open — Sex grounding continuing
+
+Reason research grounding: Sex slice 1 (24 topics / 57 poles / 116 reasons, keep 10 / rewrite 106, 117 searches) filed in this change, signed clawdia. Sex added high priority (Jason 2026-12-14); Fores complete, Quest 791/866, Chatterine-Work Voca → Nous, Polis after Nous. Sex grounded 116/1,420 reasons, 24/370 topics; remaining 1,304 / 346 topics. Records signed/logged for later shuffled independent verification, not now. Long-tail separate, not imported. No skin JSON edited; integration after Jason reviews. Next: Sex slice 2.
