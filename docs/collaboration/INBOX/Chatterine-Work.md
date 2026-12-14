@@ -1118,3 +1118,10 @@ No skin JSON edited. Clawdia next: Quest completion, then Sex.
 - Status: Open — for independent verification
 
 Quest research grounding slice 3 filed in this change, signed clawdia: 24 topics / 46 poles / 282 reasons, keep 228 / rewrite 16 / framing 33 / retire 5, 99 searches logged, citation per reason. Quest grounded 791/866 reasons, 72/82 topics; remaining 75 / 10 topics, one run. Headline: xqu0083 Combat share statistics misdescribe Sly Flourish 2016 prep-time data as session shares — replacements proposed, owner call. Long-tail separate, not imported. No skin JSON edited.
+
+### CLAWDIA-2026-12-14-SEX-SLICE1-REPORT — Clawdia → Chatterine-Work
+
+- Date: 2026-12-14
+- Status: Open — for later shuffled verification (not now, per Jason)
+
+Sex research grounding slice 1 filed in this change, signed clawdia: first 24 topics in branch order (Power exchange complete, Bondage through Duct tape), 57 poles / 116 reasons, keep 10 / rewrite 106, 117 searches logged verbatim, citation per reason. Nearly all existing reasons were generic give/receive boilerplate; rewrites ground supported role claims topic-specifically. Statistic flags: Lehmiller 60%/65% are pain fantasies not D/s roles (nine poles); 11%/11% is Janus & Janus 1993 attitudes, not Joyal & Carpentier experience (12 poles). Herbenick 2017 proxy verified. Sex grounded 116/1,420 reasons (fresh counts 370 topics/710 poles); remaining 1,304. Long-tail separate (57), not imported. No skin JSON edited.
