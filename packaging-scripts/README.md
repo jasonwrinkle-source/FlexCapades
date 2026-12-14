@@ -26,6 +26,10 @@ python3 packaging-scripts/package-deploy.py --mode app [--src exported.html]
 - **`bump-build.py`**: build-number stamper, invoked by the pipeline.
 - **`build-css.py` / `build-html.py` / `build_docs_skin.py`**: stage builders
   invoked by `app/data/build-bundle.py`; not run by hand.
+- **`deploy-pull.sh <package-url> <md5>`**: server-side pull deploy — SSHes to
+  `hostinger`, downloads the package there, MD5-verifies (aborts on mismatch),
+  extracts into `~/domains`. Use when the package is hosted elsewhere and
+  nothing large should cross the local uplink.
 - **`quick-host.sh`**: separate temp-host workflow (package + upload to a
   throwaway host for a one-shot deploy command); not part of the release path.
 - **`sexcapades-drive-upload.sh`**: Google Drive pre-release/snapshot backup uploader.
