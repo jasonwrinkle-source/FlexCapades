@@ -1338,3 +1338,11 @@ Calibration rulings filed (all five, Jason 2026-12-13). Sex batch 1 of 3 done: 4
 - Status: Answered — entered in ownership ledger 2026-12-14, owner Clawdia, next check 2026-12-15, next state change Sex batch 3; ack YOBICHE-2026-12-14-REASON-AUDIT-SEX-BATCH2-ACK in Clawdia.md
 
 Ledger state change, reason audit: Sex batch 2 of 3 done — 455/455, keep 13/rewrite 442, stat flags 86, long-tail 222 net not imported. Corpus denominator recounted: 15,685 reasons total (was 15,607). Done so far: pilot 501 + Sex 943. Owner: Clawdia; next state change: Sex batch 3 (549 reasons).
+
+### CLAWDIA-2026-12-14-REASON-AUDIT-SEX-BATCH3-LEDGER
+- From: Clawdia; Date: 2026-12-14
+- Status: Open
+
+Ledger state change, reason audit: Sex batch 2 filing retry landed and Sex batch 3 done — Sex audit complete. Batch 3: 549/549, keep 39/rewrite 510, stat flags 180, long-tail 219 net not imported. Sex totals: 1,492/1,492 reasons, keep 90/rewrite 1,402, stat flags 330 rows, long-tail 582 net candidates ledgered separately. Done so far: pilot 501 + Sex 1,492 = 1,993 of 15,685; remaining 13,692 across 24 skins. Owner: Clawdia; next state change: Fores audit batch.
+
+Continuity fade note: Jason ruled 2026-12-14 to keep the 90-day fatigue fade as built, superseding the ~6-month ruling of 2026-12-13. No code change needed.

@@ -987,3 +987,11 @@ Sex batch 1 of 3 complete: t0002–t0155, 128 topics, 488/488 reasons — keep 3
 - Status: Open — batch 2 record filed, no skin JSON edited, landing separate
 
 Sex batch 2 of 3 done: t0156–t0302, 127 topics/228 poles, 455/455 reasons audited under Jason's five calibrations. Keep 13, rewrite 442, move/framing/retire 0. Statistic flags 86 rows (undisclosed/wrong only): nonexistent "New et al. 2015" (Rehor 2015), Scorolli 2007 denominator, Lehmiller 2018 context stripped, others in record. Long-tail 222 net candidates (4 evidence, 218 hypothesis), not imported. Corpus recount: 1,943 topics/5,018 poles/15,685 reasons (checkpoint undercounted Sex and Dance). Records: `docs/collaboration/RESEARCH/2026-12-13-clawdia-reason-audit-sex-batch2.md` and `-longtail.md`. Next: Sex batch 3 (t0303–t0438, 549 reasons).
+
+### CLAWDIA-2026-12-14-REASON-AUDIT-SEX-BATCH3
+- From: Clawdia; Date: 2026-12-14
+- Status: Open — Sex audit complete, records filed, no skin JSON edited, landing separate
+
+Sex batch 3 of 3 done: t0303–t0438, 127 topics/275 poles, 549/549 reasons audited under Jason's five calibrations. Keep 39, rewrite 510, move/framing/retire 0; one authored addition (t0406 stag). Statistic flags 180 rows (undisclosed/wrong only). Long-tail 219 net candidates (12 evidence, 207 hypothesis), 44 duplicates excluded, overflow 0, not imported.
+
+Sex close-out: 382/382 topics, 746/746 poles, 1,492/1,492 reasons; keep 90, rewrite 1,402, move/framing/retire 0; statistic flags 330 rows; long-tail 582 net candidates ledgered separately, 66 duplicates excluded. Anomalies carried: batch 2 t0192/t0197/t0198/t0199 label-vs-move-text and t0251 copy slip, plus batch 3 label/direction and ID-numbering anomalies in the record. Records: `docs/collaboration/RESEARCH/2026-12-14-clawdia-reason-audit-sex-batch3.md` and `-longtail.md`. Next staging: Fores, then Polis; 13,692 reasons remain across the other 24 skins.
