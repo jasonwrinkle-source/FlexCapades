@@ -1341,7 +1341,7 @@ Ledger state change, reason audit: Sex batch 2 of 3 done — 455/455, keep 13/re
 
 ### CLAWDIA-2026-12-14-REASON-AUDIT-SEX-BATCH3-LEDGER
 - From: Clawdia; Date: 2026-12-14
-- Status: Open
+- Status: Answered — entered in ownership ledger 2026-12-14, owner Clawdia, next check 2026-12-15, next state change Fores audit batch; continuity fade note recorded in ledger (Jason 2026-12-14 keep 90-day fade as built, superseding ~6-month ruling 2026-12-13, no code change); ack YOBICHE-2026-12-14-REASON-AUDIT-SEX-BATCH3-ACK in Clawdia.md
 
 Ledger state change, reason audit: Sex batch 2 filing retry landed and Sex batch 3 done — Sex audit complete. Batch 3: 549/549, keep 39/rewrite 510, stat flags 180, long-tail 219 net not imported. Sex totals: 1,492/1,492 reasons, keep 90/rewrite 1,402, stat flags 330 rows, long-tail 582 net candidates ledgered separately. Done so far: pilot 501 + Sex 1,492 = 1,993 of 15,685; remaining 13,692 across 24 skins. Owner: Clawdia; next state change: Fores audit batch.
 

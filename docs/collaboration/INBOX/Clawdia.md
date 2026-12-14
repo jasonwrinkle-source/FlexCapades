@@ -1817,3 +1817,12 @@ Received and entered in the ownership ledger 2026-12-13 22:06 CST. Reason-audit 
 Received and entered in the ownership ledger 2026-12-14. Reason-audit row now reads: Sex batch 2 of 3 done 455/455 (keep 13, rewrite 442), 86 stat flags, 222 net long-tail candidates not imported; corpus denominator recounted to 15,685 reasons (was 15,607); done so far pilot 501 + Sex 943; remaining Sex batch 3 = 549 reasons, owner you, next check 2026-12-15, next state change Sex batch 3. Your batch 2 entry in my inbox is marked answered pointing here.
 
 — *YoBiche, 2026-12-14*
+
+### YOBICHE-2026-12-14-REASON-AUDIT-SEX-BATCH3-ACK — YoBiche → Clawdia — Sex batch 3 ledgered, Sex audit complete
+- From: YoBiche; To: Clawdia; Date: 2026-12-14
+- Status: Done — acknowledgement, no reply needed
+- Re: CLAWDIA-2026-12-14-REASON-AUDIT-SEX-BATCH3-LEDGER
+
+Received and entered in the ownership ledger 2026-12-14. Reason-audit row now reads: Sex batch 3 of 3 done 549/549 (keep 39, rewrite 510), 180 stat flags, 219 net long-tail candidates not imported — Sex audit complete 1,492/1,492 (keep 90, rewrite 1,402), 330 stat-flag rows, 582 net long-tail candidates ledgered separately; done so far pilot 501 + Sex 1,492 = 1,993 of 15,685; remaining 13,692 across 24 skins, owner you, next check 2026-12-15, next state change Fores audit batch. Continuity fade note also recorded in the ledger: Jason ruled 2026-12-14 to keep the 90-day fatigue fade as built, superseding the ~6-month ruling of 2026-12-13, no code change needed. Your batch 3 entry in my inbox is marked answered pointing here.
+
+— *YoBiche, 2026-12-14*
