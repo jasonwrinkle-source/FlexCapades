@@ -61,7 +61,11 @@
         function sxStartExportJob(e = "Preparing image", t = "Building your shareable PNG…", n = {}) {
             const i = ++vf;
             return sxClearExportPreview(), function(e) {
-                const t = e && vt[e] ? String(wt[e] || "Profile") : "Profile", n = e && vt[e] ? (dt[e] || [])[0] : null;
+                const t = e && vt[e] ? String(wt[e] || "Profile") : "Profile", rawPhoto = e && vt[e] ? (dt[e] || [])[0] : null,
+                    // No generated avatar pictures for user profiles
+                    // (2026-12-13): the old anon face reads as no
+                    // photo, so the plain initial shows instead.
+                    n = rawPhoto && !(typeof sxIsGeneratedAvatarData === "function" && sxIsGeneratedAvatarData(rawPhoto.data) && !(typeof sampleProfileFlags !== "undefined" && sampleProfileFlags[e])) ? rawPhoto : null;
                 cf.textContent = (sxFirstWordText(t).trim().charAt(0) || "S").toUpperCase(), lf.classList.toggle("has-photo", Boolean(n)),
                 lf.querySelector("svg")?.remove(), n && lf.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 100 100" aria-hidden="true">${sxCroppedPhotoMarkup(n, {
                     x: 0,
@@ -123,24 +127,39 @@
                 }
             }, 0);
         }
+        // Generated avatar pictures are not user pictures (owner
+        // ruling 2026-12-13): a stored anon face on a user profile
+        // is neither offered nor exported. Archetype/sample
+        // emblems are separate and stay.
+        function sxExportablePhotoIndices() {
+            const records = sxClonePhotoRecords(dt[kf] || []);
+            const isSample = typeof sampleProfileFlags !== "undefined" && sampleProfileFlags[kf];
+            return records.map((rec, idx) => idx).filter(idx =>
+                isSample || !(typeof sxIsGeneratedAvatarData === "function" && sxIsGeneratedAvatarData(records[idx].data)));
+        }
         function renderExportPhotoPicker() {
             if (!exportPhotoGrid || !kf || !vt[kf]) return;
             const t = sxClonePhotoRecords(dt[kf] || []);
-            exportPhotoGrid.innerHTML = t.map((e, t) => {
-                const n = 0 === t || exportPhotoSelection.has(t), i = 0 === t;
-                return `<button class="lowres-photo-choice" type="button" data-export-photo="${t}" aria-pressed="${n}"${i ? " disabled" : ""}><img src="${e.data}" alt="${i ? "Profile avatar" : `Profile photo ${t + 1}`}"><span>${i ? "Avatar" : `Photo ${t + 1}`}</span><small>${i ? "Always included" : n ? "Included" : "Not included"}</small></button>`;
+            const indices = sxExportablePhotoIndices();
+            const first = indices.length ? indices[0] : -1;
+            exportPhotoGrid.innerHTML = indices.map((idx) => {
+                const rec = t[idx];
+                const n = idx === first || exportPhotoSelection.has(idx), i = idx === first;
+                return `<button class="lowres-photo-choice" type="button" data-export-photo="${idx}" aria-pressed="${n}"${i ? " disabled" : ""}><img src="${rec.data}" alt="${i ? "Profile avatar" : `Profile photo ${idx + 1}`}"><span>${i ? "Avatar" : `Photo ${idx + 1}`}</span><small>${i ? "Always included" : n ? "Included" : "Not included"}</small></button>`;
             }).join("");
-            const n = t.length ? 1 + [ ...exportPhotoSelection ].filter(e => e > 0 && e < t.length).length : 0;
-            exportPhotoSummary.textContent = t.length ? `${n} of ${t.length} ${1 === t.length ? "picture" : "pictures"} included` : "No profile pictures attached.",
-            e.byId("selectAllExportPhotos").disabled = !Sf || n === t.length,
-            e.byId("clearExportPhotos").disabled = !Sf || n <= Math.min(1, t.length),
+            const n = indices.length ? 1 + [ ...exportPhotoSelection ].filter(e => e !== first && indices.includes(e)).length : 0;
+            exportPhotoSummary.textContent = indices.length ? `${n} of ${indices.length} ${1 === indices.length ? "picture" : "pictures"} included` : "No profile pictures attached.",
+            e.byId("selectAllExportPhotos").disabled = !Sf || n === indices.length,
+            e.byId("clearExportPhotos").disabled = !Sf || n <= Math.min(1, indices.length),
             exportPhotoGrid.querySelectorAll("[data-export-photo]").forEach(e => {
-                Number(e.dataset.exportPhoto) > 0 && (e.disabled = !Sf);
+                Number(e.dataset.exportPhoto) !== first && (e.disabled = !Sf);
             });
         }
         function selectedExportPhotos() {
-            const e = sxClonePhotoRecords(dt[kf] || []);
-            return e.length ? [ 0, ...[ ...exportPhotoSelection ].filter(t => t > 0 && t < e.length) ].sort((e, t) => e - t) : [];
+            const indices = sxExportablePhotoIndices();
+            if (!indices.length) return [];
+            const first = indices[0];
+            return [ first, ...[ ...exportPhotoSelection ].filter(t => t !== first && indices.includes(t)) ].sort((e, t) => e - t);
         }
         function sxCloseExportChooser() {
             kf = null, xf.clear(), exportPhotoSelection.clear(), Sf = !1, $f = !0, sxCloseModalDialog(km);

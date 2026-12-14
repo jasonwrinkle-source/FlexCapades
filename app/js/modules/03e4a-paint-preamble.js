@@ -483,12 +483,10 @@
                     const e = sxScoringProfileIds();
                     return sxComparisonActive() && e.length >= 2 ? e : Mt && vt[Mt] ? [ Mt ] : [];
                 }(), e = sxCenterIds.slice(0, 8).map(e => {
-                    const photo = (dt[e] || [])[0];
-                    if (photo && photo.data && !photo.data.includes("avatar-anon.webp")) return photo;
-                    if (sampleProfileFlags && sampleProfileFlags[e]) {
-                        return (typeof sxMakeArchetypePhoto === "function" ? sxMakeArchetypePhoto((Xe && Xe[e]) || e, profileSkins && profileSkins[e]) : sxAnonAvatarPhoto(e));
-                    }
-                    return photo || sxAnonAvatarPhoto(e);
+                    // Owner ruling 2026-12-13: no generated avatar
+                    // pictures for user profiles — supplied image or
+                    // plain initial; archetype/sample emblems keep.
+                    return sxProfileAvatarPhoto(e);
                 });
                 if (!e.length) return "";
                 const t = 2 * ea.photoRadius, n = 900 - t / 2, i = 620 - t / 2, a = e.length, r = [];

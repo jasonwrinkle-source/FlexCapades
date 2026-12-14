@@ -696,7 +696,7 @@ lsStore.delete("sx_you_profile_id");
 assert.deepEqual(h(SX.sxRatingSuggestionsTarget()), { profileId: null, isNew: true });
 capturedWrites = [];
 const freshId = SX.sxEnsureRatingProfile();
-assert.ok(freshId && freshId.startsWith("you-"), "a fresh profile id is minted");
+assert.ok(freshId, "a fresh profile id is minted (2026-12-13: through the shared blank-profile creator)");
 assert.equal(capturedWrites[0].saveProfile, freshId, "the fresh profile is saved");
 assert.equal(capturedWrites[0].data.name, "You", "the fresh profile is named You");
 assert.equal(lsStore.get("sx_you_profile_id"), freshId, "the created id is stored for the next round");
@@ -898,7 +898,7 @@ assert.equal(SX.sxMapTalkPendingKey(), "__new__", "with no stored id the pending
 SX.sxMapTalkPendingSet("__new__", ["xpo0001", "xpo0002"], pendRatings, { delimited: false });
 capturedWrites = [];
 const minted = SX.sxEnsureRatingProfile();
-assert.ok(minted && minted.startsWith("you-"), "a fresh profile id is minted");
+assert.ok(minted, "a fresh profile id is minted");
 assert.equal(SX.sxMapTalkPending("__new__"), null, "the placeholder entry is gone after minting");
 assert.ok(SX.sxMapTalkPending(minted), "the parked predictions moved onto the minted profile");
 assert.deepEqual(h(SX.sxMapTalkPending(minted).ratings["xpo0002"].poles), { support: 75, oppose: -60 }, "the parked prediction survives the move");

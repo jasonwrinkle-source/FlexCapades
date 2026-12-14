@@ -903,3 +903,26 @@
         function sxActivateProfile(e, t = {}) {
             Xw = null, sxLoadProfileMap(e, t);
         }
+        // Blank-profile creation for paste-back (owner order
+        // 2026-12-13): the same registration the profile-details
+        // dialog's Create performs — every per-profile record list,
+        // name, veil default off at 50, uuid, not a sample, dirty
+        // (so remember-profiles autosave persists it) — minus the
+        // dialog's identity fields, which stay editable later.
+        // Untagged for skin, like a dialog-created profile, so its
+        // tab shows on this map (and every map). Does not activate;
+        // the caller decides the landing. Returns the new id.
+        window.SX.sxCreateBlankProfile = function (name) {
+            const clean = String(name || "").trim().replace(/\s+/g, " ").slice(0, 80) || "New profile";
+            const id = sxAllocateProfileId(clean);
+            SX_PROFILE_RECORD_LISTS.forEach(list => list[id] = {});
+            wt[id] = clean;
+            rt[id] = [], ot[id] = [], st[id] = [], pz[id] = "", lt[id] = "", ct[id] = "";
+            dt[id] = [], ut[id] = null, nt[id] = "", it[id] = "";
+            vpt[id] = 50, vht[id] = !1;
+            profileUuids[id] = makeProfileUuid(), sampleProfileFlags[id] = !1;
+            delete profileSkins[id];
+            sxTouchProfile(id);
+            sxRenderProfileTabs();
+            return id;
+        };

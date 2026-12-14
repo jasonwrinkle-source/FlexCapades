@@ -54,6 +54,15 @@
             }
             sxSel(id), sxProfileColor(id), sxRenderProfileTabs();
         }
+        // Paste-back profile creation (2026-12-13): a profile created
+        // for a receipt joins the selection/scoring order like any
+        // loaded profile, without popping the comparison overlay.
+        // Display (tab) order is separate and untouched here.
+        window.SX.sxJoinSelection = function (id) {
+            if (!id || !vt[id]) return false;
+            sxSel(id), sxSel(null, "dismiss"), sxProfileColor(id), sxRenderProfileTabs();
+            return true;
+        };
         // Load landing (load-target stage, 2026-10-27): a load ends
         // on the loaded profile's own tab - ACTIVATED and SELECTED -
         // and never opens the comparison overlay or a group map.

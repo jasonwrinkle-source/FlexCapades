@@ -454,6 +454,23 @@
         window.SX.sxSharedNoteStrings = sxSharedNoteStrings;
         window.SX.sxPrivateNoteStrings = sxPrivateNoteStrings;
         window.SX.sxNoteSharedState = sxNoteSharedState;
+        // Profile skin tag (paste-back fix 2026-12-13): the tab
+        // strips show a profile only on its tagged skin (untagged
+        // shows everywhere). The paste-back resolver needs the tag
+        // to tell a profile that can receive a receipt on THIS map
+        // (tab visible here) from one tagged to another map, whose
+        // tab would never appear here — filing a receipt under the
+        // latter is how confirmed ratings "disappeared" with no tab.
+        // Clearing the tag makes a cross-map identity (the "You"
+        // profile) visible on every map, like a blank-created one.
+        window.SX.sxProfileSkinTag = function (id) { return (id && profileSkins[id]) || null; };
+        window.SX.sxClearProfileSkinTag = function (id) {
+            if (!id || !profileSkins[id]) return false;
+            delete profileSkins[id];
+            if (vt[id]) sxTouchProfile(id);
+            return true;
+        };
+        window.SX.sxProfileIsSample = function (id) { return Boolean(id && sampleProfileFlags[id]); };
         function sxDirtyProfileId() {
             return Mt && yt[Mt] ? Mt : Object.keys(yt).find(e => vt[e] && yt[e]) || null;
         }

@@ -277,7 +277,9 @@
     }
 
     function sxMapTalkClearReference() {
-    
+        SX.sxMapTalkReference = null;
+    }
+
     // Universal paste-back door (owner addition 2026-12-13): one
     // destination regardless of which prompt generated the receipt.
     // View-nav button opens a dialog; any receipt pasted there goes
@@ -297,23 +299,12 @@
             document.body.appendChild(dlg);
             dlg.querySelector(".close-btn").addEventListener("click", function () { dlg.close(); });
             dlg.querySelector("#sxUniversalPastebackText").addEventListener("input", function () {
-                var text = this.value;
-                var names = [];
-                text.replace(/^PROFILE\s*:\s*(.+)$/gim, function (m, n) { if (names.indexOf(n.trim()) < 0) names.push(n.trim()); return m; });
-                var participants = null;
-                try {
-                    var store = window.FlexcapadesStore;
-                    var all = store && store.getAllProfiles ? store.getAllProfiles() : {};
-                    var matched = names.map(function (n) {
-                        var hit = Object.keys(all).filter(function (id) { return String(store.getProfileName(id) || "").toLowerCase() === n.toLowerCase(); });
-                        return hit.length === 1 ? { id: hit[0], name: store.getProfileName(hit[0]) } : null;
-                    }).filter(Boolean);
-                    if (matched.length > 1) participants = matched;
-                    else if (matched.length === 1 && names.length <= 1) participants = matched;
-                } catch (e) {}
-                sxHandleRatingPaste(text, [], dlg.querySelector("#sxUniversalPastebackGo"),
-                    dlg.querySelector("#sxUniversalPastebackStatus"),
-                    participants ? { participants: participants } : null);
+                // Name resolution lives in sxHandleRatingPaste
+                // (2026-12-13): a receipt PROFILE name matching no
+                // loaded profile becomes a new profile at the Hot
+                // List door instead of silently filing under "You".
+                sxHandleRatingPaste(this.value, [], dlg.querySelector("#sxUniversalPastebackGo"),
+                    dlg.querySelector("#sxUniversalPastebackStatus"), null);
             });
         }
         if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
@@ -330,9 +321,6 @@
     if (typeof document !== "undefined") {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sxInstallUniversalPastebackDoor);
         else sxInstallUniversalPastebackDoor();
-    }
-
-    SX.sxMapTalkReference = null;
     }
 
     function sxMapTalkHasContext() {
@@ -1114,7 +1102,12 @@
         if (sIdx < 0 || eIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, annotations: [], error: "The annotations block is not properly closed." };
         var body = src.slice(sIdx + openTag.length, eIdx).trim();
         if (!body) return { delimited: true, invalid: true, annotations: [], error: "The annotations block is empty." };
+        // Named form (2026-12-13): one named person may carry a
+        // PROFILE section too (a receipt naming someone with no
+        // loaded profile) — the section must name that person.
+        // Unnamed lines still belong to the sole named person.
         var multi = !!(validProfiles && validProfiles.length > 1);
+        var named = !!(validProfiles && validProfiles.length);
         var annotations = [], invalid = null, seen = {};
         var currentProfile = null;
         body.split(/\r?\n/).forEach(function (line) {
@@ -1123,7 +1116,7 @@
             if (!line) return;
             var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
             if (pm) {
-                if (!multi) { invalid = "A PROFILE line appears in a one-person talk — there is only one person here."; return; }
+                if (!named) { invalid = "A PROFILE line appears in a one-person talk — there is only one person here."; return; }
                 var pname = pm[1].trim();
                 var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === pname.toLowerCase(); });
                 if (hits.length !== 1) { invalid = "Unknown person in the annotations: " + pname + "."; return; }
@@ -1159,8 +1152,8 @@
             if (!text) { invalid = "An annotation is missing its text (" + tid + ")."; return; }
             var stored = (scope === "topic") ? text : ("[" + scope + ":" + target + "] " + text);
             if (stored.length > 255) { invalid = "An annotation for " + tid + " is " + stored.length + " characters — the limit is 255. Shorten it and paste again."; return; }
-            var entry = { topicId: tid, label: info.label || tid, scope: scope, target: target, basis: basis, text: text, stored: stored, profileName: currentProfile };
-            var dupKey = (currentProfile || "") + "\0" + tid + "\0" + scope + "\0" + (target || "");
+            var entry = { topicId: tid, label: info.label || tid, scope: scope, target: target, basis: basis, text: text, stored: stored, profileName: currentProfile || (named && !multi ? validProfiles[0] : null) };
+            var dupKey = (entry.profileName || "") + "\0" + tid + "\0" + scope + "\0" + (target || "");
             if (seen[dupKey] !== undefined) annotations[seen[dupKey]] = entry; else { seen[dupKey] = annotations.length; annotations.push(entry); }
         });
         if (invalid) return { delimited: true, invalid: true, annotations: [], error: invalid };
@@ -1318,7 +1311,14 @@
         // still land on deck. invalid means nothing usable
         // survived (or the block structure itself is broken).
         var predictions = [], rejections = [], seen = {};
+        // Named form (2026-12-13): validProfiles with one name is a
+        // receipt that names its one person (matched, or new — a
+        // profile is created for them at the Hot List door). Their
+        // PROFILE section is accepted; unnamed lines are theirs.
+        // Lines under an unknown/archetype PROFILE section reject
+        // by name, never file under someone else.
         var multi = !!(validProfiles && validProfiles.length > 1);
+        var named = !!(validProfiles && validProfiles.length);
         var currentProfile = null, profileBroken = false;
         body.split(/\r?\n/).forEach(function (rawLine) {
             var line = rawLine.trim();
@@ -1334,14 +1334,14 @@
             // PROFILE: <name> — starts that person's predictions.
             var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
             if (pm) {
-                if (!multi) { reject("A PROFILE line appears in a one-person talk — there is only one person here."); profileBroken = true; currentProfile = null; return; }
+                if (!named) { reject("A PROFILE line appears in a one-person talk — there is only one person here."); profileBroken = true; currentProfile = null; return; }
                 var pname = pm[1].trim();
                 var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === pname.toLowerCase(); });
                 if (hits.length !== 1) { reject("Unknown person in the predicted ratings: " + pname + "."); profileBroken = true; currentProfile = null; return; }
                 currentProfile = hits[0]; profileBroken = false;
                 return;
             }
-            if (multi && !currentProfile) { reject(profileBroken
+            if ((multi || profileBroken) && !currentProfile) { reject(profileBroken
                 ? "A predicted rating sits under an unknown PROFILE line — it belongs to no one here."
                 : "A predicted rating appears before any PROFILE line — each rating must sit under the person who said it."); return; }
             var parts = line.split("|").map(function (p) { return p.trim(); });
@@ -1431,9 +1431,9 @@
                 reject("A predicted rating has no pole values (" + tid + ")."); return;
             }
             var basisM = reason.match(/^(explicit|inferred|uncertain)\s*:/i);
-            var entry = { topicId: tid, label: info.label || tid, poles: poles, receptivity: receptivity, appetites: appetites, reason: reason, basis: basisM ? basisM[1].toLowerCase() : (/set by hand/i.test(reason) ? "set-by-hand" : null), profileName: currentProfile };
+            var entry = { topicId: tid, label: info.label || tid, poles: poles, receptivity: receptivity, appetites: appetites, reason: reason, basis: basisM ? basisM[1].toLowerCase() : (/set by hand/i.test(reason) ? "set-by-hand" : null), profileName: currentProfile || (named && !multi ? validProfiles[0] : null) };
             // A repeated topic keeps the last line, per person.
-            var dupKey = (currentProfile || "") + "\0" + tid;
+            var dupKey = (entry.profileName || "") + "\0" + tid;
             if (seen[dupKey] !== undefined) predictions[seen[dupKey]] = entry; else { seen[dupKey] = predictions.length; predictions.push(entry); }
         });
         if (!predictions.length) {
@@ -1475,6 +1475,7 @@
         var body = src.slice(sIdx + openTag.length, eIdx).trim();
         if (!body) return { delimited: true, invalid: true, weights: [], error: "The predicted-reasons block is empty." };
         var multi = !!(validProfiles && validProfiles.length > 1);
+        var named = !!(validProfiles && validProfiles.length);
         var weights = [], invalid = null, seen = {};
         body.split(/\r?\n/).forEach(function (line) {
             if (invalid) return;
@@ -1483,10 +1484,17 @@
             var parts = line.split("|").map(function (p) { return p.trim(); });
             if (parts.length !== 4) { invalid = "Each predicted-reason line must have four parts: name | reason-id | weight | basis."; return; }
             var name = parts[0], rid = parts[1], wStr = parts[2], basis = parts[3];
-            if (multi) {
-                var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === name.toLowerCase(); });
-                if (hits.length !== 1) { invalid = "A predicted reason names someone who is not in this conversation: " + name + "."; return; }
-                name = hits[0];
+            if (named) {
+                // One named person: their name, or the one-person
+                // form's "You", both file under them. Anyone else
+                // (an archetype voice included) rejects the block
+                // by name — never silently reattributed.
+                if (!multi && name === "You") name = validProfiles[0];
+                else {
+                    var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === name.toLowerCase(); });
+                    if (hits.length !== 1) { invalid = "A predicted reason names someone who is not in this conversation: " + name + "."; return; }
+                    name = hits[0];
+                }
             } else if (name !== "You") { invalid = "A predicted reason names someone other than You: " + name + "."; return; }
             var info = reasonLookup && reasonLookup[rid];
             if (!info) { invalid = "Unknown reason in the predicted reasons: " + rid + "."; return; }
@@ -1528,6 +1536,7 @@
         if (sIdx < 0 || eIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, mentioned: [], rejections: [], error: "The mentioned-topics block is not properly closed." };
         var body = src.slice(sIdx + openTag.length, eIdx).trim();
         var multi = !!(validProfiles && validProfiles.length > 1);
+        var named = !!(validProfiles && validProfiles.length);
         var mentioned = [], rejections = [], seen = {};
         var currentProfile = null, profileBroken = false;
         if (body) body.split(/\r?\n/).forEach(function (rawLine) {
@@ -1535,21 +1544,22 @@
             if (!line) return;
             var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
             if (pm) {
-                if (!multi) { rejections.push({ line: line, error: "A PROFILE line appears in a one-person talk — there is only one person here." }); profileBroken = true; currentProfile = null; return; }
+                if (!named) { rejections.push({ line: line, error: "A PROFILE line appears in a one-person talk — there is only one person here." }); profileBroken = true; currentProfile = null; return; }
                 var pname = pm[1].trim();
                 var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === pname.toLowerCase(); });
                 if (hits.length !== 1) { rejections.push({ line: line, error: "Unknown person in the mentioned topics: " + pname + "." }); profileBroken = true; currentProfile = null; return; }
                 currentProfile = hits[0]; profileBroken = false;
                 return;
             }
-            if (multi && !currentProfile) { rejections.push({ line: line, error: profileBroken ? "Mentioned topic under an unknown PROFILE section: " + line + "." : "Mentioned topic before any PROFILE line: " + line + "." }); return; }
+            if ((multi || profileBroken) && !currentProfile) { rejections.push({ line: line, error: profileBroken ? "Mentioned topic under an unknown PROFILE section: " + line + "." : "Mentioned topic before any PROFILE line: " + line + "." }); return; }
             var tid = line.split("|")[0].trim();
             var info = validTopics && validTopics[tid];
             if (!info) { rejections.push({ line: line, error: "Unknown topic in the mentioned topics: " + tid + "." }); return; }
-            var key = (currentProfile || "") + "\0" + tid;
+            var who = currentProfile || (named && !multi ? validProfiles[0] : null);
+            var key = (who || "") + "\0" + tid;
             if (seen[key]) return;
             seen[key] = true;
-            mentioned.push({ topicId: tid, label: info.label || tid, profileName: currentProfile });
+            mentioned.push({ topicId: tid, label: info.label || tid, profileName: who });
         });
         return { delimited: true, invalid: false, mentioned: mentioned, rejections: rejections, error: null };
     }
@@ -1570,14 +1580,38 @@
         return { profileId: null, isNew: true };
     }
 
-    function sxEnsureRatingProfile() {
-        var target = sxRatingSuggestionsTarget();
-        if (target && target.profileId) return target.profileId;
+    // Create a real, persisted profile with this name — the same
+    // registration as the profile-details dialog (record lists,
+    // uuid, dirty for remember-autosave, tab rendered), editable
+    // later like any profile. Falls back to the store's
+    // saveProfile where the dialog module is absent (bare tests).
+    function sxCreateNamedProfile(name) {
+        var clean = String(name || "").trim().replace(/\s+/g, " ").slice(0, 80) || "New profile";
         try {
+            if (typeof SX.sxCreateBlankProfile === "function") return SX.sxCreateBlankProfile(clean);
             var store = window.FlexcapadesStore;
             if (!store || typeof store.saveProfile !== "function") return null;
-            var id = "you-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1296).toString(36);
-            store.saveProfile(id, { ratings: {}, name: "You" });
+            var id = "profile-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1296).toString(36);
+            store.saveProfile(id, { ratings: {}, name: clean });
+            return id;
+        } catch (e) { return null; }
+    }
+
+    function sxEnsureRatingProfile() {
+        var target = sxRatingSuggestionsTarget();
+        if (target && target.profileId) {
+            // "You" is one cross-map identity (its stored id is
+            // global), so it must never carry a skin tag: tagged to
+            // another map, its tab is filtered out here and
+            // confirmed ratings land with no tab to show them
+            // (owner report 2026-12-13). Untagging shows it
+            // everywhere, like a dialog-created profile.
+            try { if (typeof SX.sxClearProfileSkinTag === "function") SX.sxClearProfileSkinTag(target.profileId); } catch (e) {}
+            return target.profileId;
+        }
+        try {
+            var id = sxCreateNamedProfile("You");
+            if (!id) return null;
             sxRatingYouProfileIdSet(id);
             // Any predictions parked while "You" had no id move onto
             // the new profile, so they still show on deck.
@@ -1587,6 +1621,140 @@
             // state the talk runs in.
             return id;
         } catch (e) { return null; }
+    }
+
+    // ---- Receipt PROFILE resolution (owner order 2026-12-13) ----
+    // A receipt may name its person ("PROFILE: YoBiche") when no
+    // loaded profile carries that name — a straight-to-Scribe talk
+    // about the map, one question, paste back. Before this, the
+    // PROFILE line was rejected as one-person malformed and the
+    // ratings filed under "You" (or an invisible other-map
+    // profile): confirmed on deck, then gone, no tab created.
+    // Now every name a receipt carries resolves explicitly:
+    //   - a loaded profile with that name whose tab shows on this
+    //     map (untagged or tagged to this skin) receives it;
+    //   - an archetype/sample voice name receives nothing and
+    //     becomes no one — its lines reject by name with a warning
+    //     (voices are source material, never people);
+    //   - any other name is a new person: predictions park under a
+    //     placeholder key, and the Go to Hot List door creates a
+    //     real profile with that name (editable later), adopts the
+    //     parked predictions onto it, and opens On Deck for it.
+    //     Nothing is created or recorded at paste time; not
+    //     clicking through loses nothing — the predictions stay
+    //     parked and the pasted text stays in its box.
+    function sxReceiptProfileNames(rawText) {
+        var names = [], seen = {};
+        var add = function (n) {
+            var clean = String(n || "").trim().replace(/\s+/g, " ");
+            if (!clean) return;
+            var key = clean.toLowerCase();
+            if (seen[key]) return;
+            seen[key] = true;
+            names.push(clean);
+        };
+        String(rawText || "").replace(/^PROFILE\s*:\s*(.+)$/gim, function (m, n) { add(n); return m; });
+        // Reason-weight lines carry the name first; "You" is the
+        // one-person form, not a named person.
+        var src = String(rawText || "");
+        var sIdx = src.indexOf("<<<REASON_WEIGHTS_START>>>"), eIdx = src.indexOf("<<<REASON_WEIGHTS_END>>>");
+        if (sIdx >= 0 && eIdx > sIdx) {
+            src.slice(sIdx, eIdx).split(/\r?\n/).forEach(function (line) {
+                var parts = line.split("|");
+                if (parts.length === 4 && /^R:/.test(parts[1].trim())) {
+                    var n = parts[0].trim();
+                    if (n && n !== "You") add(n);
+                }
+            });
+        }
+        return names;
+    }
+    function sxVoiceNames() {
+        var out = {};
+        try {
+            sxMapTalkArchetypes().forEach(function (a) { out[String(a.name).toLowerCase()] = a.name; });
+            var samples = samplesMap();
+            Object.keys(samples).forEach(function (id) {
+                var s = samples[id] || {};
+                if (s.name) out[String(s.name).toLowerCase()] = s.name;
+            });
+        } catch (e) {}
+        return out;
+    }
+    function sxNewProfilePendingKey(name) {
+        return "__new__:" + String(name || "").trim().toLowerCase();
+    }
+    // basePeople: participants the caller already knows (a personal
+    // cast) — they stay, and receipt names beyond them resolve the
+    // same way instead of rejecting or filing under the cast.
+    // Returns { people, voices, otherMap } — people entries
+    // { id, name, isNew? }; a new person's id is its placeholder
+    // pending key until the door creates the profile.
+    function sxResolveReceiptPeople(names, basePeople) {
+        var people = (basePeople || []).slice();
+        var voices = [], otherMap = [];
+        var have = {};
+        people.forEach(function (p) { have[String(p.name).toLowerCase()] = true; });
+        var voiceNames = sxVoiceNames();
+        var store = null, all = {};
+        try {
+            store = window.FlexcapadesStore;
+            all = (store && typeof store.getAllProfiles === "function" && store.getAllProfiles()) || {};
+        } catch (e) { all = {}; }
+        var curSkin = null;
+        try { curSkin = SX.SX_ACTIVE_SKIN || null; } catch (e) {}
+        (names || []).forEach(function (name) {
+            var key = String(name).toLowerCase();
+            if (have[key]) return;
+            if (key === "you") {
+                people.push({ id: sxMapTalkPendingKey(), name: "You", isYou: true });
+                have[key] = true;
+                return;
+            }
+            var hits = Object.keys(all).filter(function (id) {
+                return store && typeof store.getProfileName === "function"
+                    && String(store.getProfileName(id) || "").toLowerCase() === key;
+            });
+            var isSample = function (id) {
+                try { return typeof SX.sxProfileIsSample === "function" && SX.sxProfileIsSample(id); } catch (e) { return false; }
+            };
+            var visible = hits.filter(function (id) {
+                if (isSample(id)) return false;
+                var tag = null;
+                try { tag = typeof SX.sxProfileSkinTag === "function" ? SX.sxProfileSkinTag(id) : null; } catch (e) {}
+                return !tag || !curSkin || tag === curSkin;
+            });
+            if (visible.length === 1) {
+                people.push({ id: visible[0], name: store.getProfileName(visible[0]) });
+                have[key] = true;
+                return;
+            }
+            if (hits.length && hits.every(isSample)) { voices.push(name); return; }
+            if (voiceNames[key]) { voices.push(name); return; }
+            // No profile here with that name (or only one tagged to
+            // another map, whose tab would never show here): a new
+            // profile for this person, created at the door.
+            if (hits.length) otherMap.push(name);
+            people.push({ id: sxNewProfilePendingKey(name), name: name, isNew: true });
+            have[key] = true;
+        });
+        return { people: people, voices: voices, otherMap: otherMap };
+    }
+    // Create the profile a new receipt person waits for, adopt
+    // their parked predictions onto it, and join it to the
+    // selection/scoring order. Returns the real id or null (the
+    // predictions stay parked — nothing is lost on failure).
+    function sxCreateReceiptProfile(person) {
+        if (!person) return null;
+        if (person.isYou) return sxEnsureRatingProfile();
+        if (!person.isNew) return person.id || null;
+        var id = sxCreateNamedProfile(person.name);
+        if (!id) return null;
+        sxMapTalkPendingAdoptFrom(person.id, id);
+        try { if (typeof SX.sxJoinSelection === "function") SX.sxJoinSelection(id); } catch (e) {}
+        person.id = id;
+        person.isNew = false;
+        return id;
     }
 
     // ---- On Deck pending predictions (owner ruling 2026-12-09) ----
@@ -1658,15 +1826,16 @@
         var e = profileId && __sxMapTalkPending[profileId];
         if (e && e.annotations) delete e.annotations[scopeKey];
     }
-    // Move predictions parked under the "__new__" key onto a real
-    // profile id (when the first confirm mints "You"). The scope
+    // Move predictions parked under a placeholder key onto a real
+    // profile id (when the Hot List door creates the profile a
+    // receipt named, or the first confirm mints "You"). The scope
     // from the parked entry is the latest talk; predictions merge
     // with any already stored under the id, parked ones winning.
-    function sxMapTalkPendingAdopt(profileId) {
-        if (!profileId || profileId === __sxMapTalkPendingNew) return;
-        var parked = __sxMapTalkPending[__sxMapTalkPendingNew];
+    function sxMapTalkPendingAdoptFrom(fromKey, profileId) {
+        if (!profileId || !fromKey || profileId === fromKey) return;
+        var parked = __sxMapTalkPending[fromKey];
         if (!parked) return;
-        delete __sxMapTalkPending[__sxMapTalkPendingNew];
+        delete __sxMapTalkPending[fromKey];
         var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {}, mentioned: [] };
         if (parked.scope && parked.scope.length) entry.scope = parked.scope.slice();
         if (parked.mentioned && parked.mentioned.length) entry.mentioned = parked.mentioned.slice();
@@ -1674,6 +1843,9 @@
         Object.keys(parked.reasons || {}).forEach(function (k) { entry.reasons[k] = parked.reasons[k]; });
         Object.keys(parked.annotations || {}).forEach(function (k) { entry.annotations[k] = parked.annotations[k]; });
         __sxMapTalkPending[profileId] = entry;
+    }
+    function sxMapTalkPendingAdopt(profileId) {
+        sxMapTalkPendingAdoptFrom(__sxMapTalkPendingNew, profileId);
     }
     // The profile id a paste-back's pending state is stored under:
     // the stored "You" id when there is one, else the "__new__"
@@ -2014,7 +2186,22 @@
     // store — instead of creating a "You" profile. The other
     // participants are reached by switching profile tabs; the same
     // paste-back's predictions wait under each profile's id.
-    function sxGoToHotListOnDeck(targetProfileId) {
+    function sxGoToHotListOnDeck(targetProfileId, receiptPeople) {
+        // Receipt-named new people (2026-12-13): this door is the
+        // explicit act that creates their profiles — real tabs,
+        // parked predictions adopted, joined to the selection —
+        // before On Deck opens, so confirming there always has a
+        // profile to record into. Creation failure leaves the
+        // predictions parked under their placeholder keys.
+        if (Array.isArray(receiptPeople)) {
+            receiptPeople.forEach(function (person) {
+                if (person && (person.isNew || person.isYou)) {
+                    var wasTarget = targetProfileId && person.id === targetProfileId;
+                    var created = sxCreateReceiptProfile(person);
+                    if (wasTarget && created) targetProfileId = created;
+                }
+            });
+        }
         var targetOk = false;
         try {
             if (targetProfileId) {
@@ -2053,6 +2240,7 @@
                 ? function (id) { window.SX.sxDialog.closeById(id); }
                 : function (id) { var d = document.getElementById(id); if (d && d.open && typeof d.close === "function") d.close(); };
             closeDlg("cartographyDialog");
+            closeDlg("sxUniversalPastebackDialog");
             closeDlg("outlineDialog");
         } catch (e) {}
         try {
@@ -2089,129 +2277,122 @@
     // state and shows the button; an invalid block shows the error
     // and records nothing; no valid block shows no button. There is
     // no confirm list in the dialog — confirming happens on deck.
-    // opts.participants (optional): [{ id, name }] for a multi-person
-    // conversation. The parser then attributes each prediction to a
-    // person, and each person's predictions are filed under their
-    // own profile id in the pending store — one paste-back covers
-    // every participant; switching profile tabs shows that person's
-    // pending predictions from the same paste-back. Without
-    // participants the behavior is exactly as before (the pending
-    // key, "You").
+    // opts.participants (optional): [{ id, name }] for a personal
+    // conversation's cast. Each person's predictions file under
+    // their own profile id in the pending store — one paste-back
+    // covers everyone; switching profile tabs shows that person's
+    // pending predictions. Names the receipt carries beyond the
+    // cast resolve the same way (loaded profile, new profile at
+    // the door, or a warned-off archetype voice); a receipt naming
+    // no one files under the "You" key, as before.
     function sxHandleRatingPaste(rawText, topicIds, container, statusEl, opts) {
-        var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
-        var multi = !!(people && people.length > 1);
-        var validNames = multi ? people.map(function (p) { return p.name; }) : null;
+        var basePeople = (opts && Array.isArray(opts.participants)) ? opts.participants : [];
+        // Receipt PROFILE resolution (2026-12-13): names the receipt
+        // itself carries resolve against loaded profiles here, in
+        // the one shared handler, so every door (Scribe, Setter,
+        // universal paste-back, cartography, Interview Me) behaves
+        // the same. A name with no visible loaded profile becomes a
+        // new person whose profile the Hot List door creates; an
+        // archetype/sample voice name becomes no one, with a warning.
+        var receiptNames = sxReceiptProfileNames(rawText);
+        var resolution = sxResolveReceiptPeople(receiptNames, basePeople);
+        var people = resolution.people;
+        var validNames = people.length ? people.map(function (p) { return p.name; }) : null;
         // Full map (2026-12-12): the discussion may range over any
         // topic on the map, so a predicted line for a discussed
         // topic outside the talk's opening list is valid — the
         // valid set is the whole map, not only the listed topics.
         var allTopicIds = sxMapTalkTopics().map(function (t) { return t.id; });
         var validIds = (topicIds || []).concat(allTopicIds.filter(function (id) { return (topicIds || []).indexOf(id) < 0; }));
-        var valid = sxMapTalkValidTopics(validIds, people ? people.map(function (p) { return p.id; }) : null);
+        var realIds = people.filter(function (p) { return p.id && String(p.id).indexOf("__new__") !== 0; }).map(function (p) { return p.id; });
+        var valid = sxMapTalkValidTopics(validIds, realIds.length ? realIds : null);
         var res = sxParsePredictedRatings(rawText, valid, validNames);
         var lookup = sxMapTalkReasonLookup(validIds);
         var res2 = sxParsePredictedReasons(rawText, lookup, validNames);
         var res3 = sxParsePredictedAnnotations(rawText, valid, lookup, validNames);
         var res4 = sxParseMentionedTopics(rawText, valid, validNames);
         // The paste-back's predictions become the On Deck pending
-        // state: the talk's scope (topicIds — the prompt's topic
-        // list) plus the valid parsed blocks. Confirming or
-        // skipping a row on deck clears that row's pending entry.
+        // state, filed per person: a loaded profile's id, a new
+        // person's placeholder key (adopted onto the created
+        // profile at the door), or the "You" key when the receipt
+        // names no one. Confirming or skipping a row on deck clears
+        // that row's pending entry; nothing records before confirm.
         var pendingKey = sxMapTalkPendingKey();
         var byProfile = {};
-        if (!multi && people && people.length === 1 && people[0] && people[0].id) {
-            // One named person (personal Scribe, owner order
-            // 2026-12-11): the block keeps the one-person form, but
-            // the predictions belong to that profile — never to the
-            // zero-profile "You" key.
-            sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3, res4);
-            byProfile[people[0].id] = {
-                id: people[0].id, name: people[0].name,
-                ratings: (!res.invalid && res.predictions) || [],
-                weights: (!res2.invalid && res2.weights) || [],
-                annotations: (!res3.invalid && res3.annotations) || [],
-                mentioned: (!res4.invalid && res4.mentioned) || []
-            };
-        } else if (!multi) {
+        var bucketFor = function (profileName) {
+            if (!profileName) return null;
+            var hit = null;
+            people.forEach(function (p) { if (String(p.name).toLowerCase() === String(profileName).toLowerCase()) hit = p; });
+            return hit;
+        };
+        var bucket = function (person) {
+            var id = person ? person.id : pendingKey;
+            return byProfile[id] || (byProfile[id] = {
+                id: id, name: person ? person.name : "You",
+                isNew: !!(person && person.isNew), isYou: !!(person && person.isYou),
+                ratings: [], weights: [], annotations: [], mentioned: []
+            });
+        };
+        (res.predictions || []).forEach(function (p) { bucket(bucketFor(p.profileName)).ratings.push(p); });
+        (res2.weights || []).forEach(function (w) { bucket(bucketFor(w.name)).weights.push(w); });
+        (res3.annotations || []).forEach(function (a) { bucket(bucketFor(a.profileName)).annotations.push(a); });
+        (res4.mentioned || []).forEach(function (m) { bucket(bucketFor(m.profileName)).mentioned.push(m); });
+        var bucketIds = Object.keys(byProfile);
+        if (!bucketIds.length) {
+            // Nothing valid for anyone: clear the default key; a
+            // single known person's stale pending clears too (the
+            // paste-back that fed it is gone), others untouched.
             sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3, res4);
+            if (people.length === 1) sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3, res4);
         } else {
-            // File each prediction under its own profile id.
-            var bucketFor = function (profileName) {
-                if (!profileName) return null;
-                var hit = null;
-                people.forEach(function (p) { if (String(p.name).toLowerCase() === String(profileName).toLowerCase()) hit = p; });
-                return hit;
-            };
-            (res.predictions || []).forEach(function (p) {
-                var person = bucketFor(p.profileName);
-                if (!person) return;
-                var bk = byProfile[person.id] || (byProfile[person.id] = { id: person.id, name: person.name, ratings: [], weights: [], annotations: [], mentioned: [] });
-                bk.ratings.push(p);
+            bucketIds.forEach(function (pid) {
+                var bk = byProfile[pid];
+                sxMapTalkPendingSet(pid, topicIds || [],
+                    { delimited: true, invalid: false, predictions: bk.ratings },
+                    { delimited: true, invalid: false, weights: bk.weights },
+                    { delimited: true, invalid: false, annotations: bk.annotations },
+                    { delimited: true, invalid: false, mentioned: bk.mentioned || [] });
             });
-            (res2.weights || []).forEach(function (w) {
-                var person2 = bucketFor(w.name);
-                if (!person2) return;
-                var bk2 = byProfile[person2.id] || (byProfile[person2.id] = { id: person2.id, name: person2.name, ratings: [], weights: [], annotations: [], mentioned: [] });
-                bk2.weights.push(w);
-            });
-            (res3.annotations || []).forEach(function (a) {
-                var person3 = bucketFor(a.profileName);
-                if (!person3) return;
-                var bk3a = byProfile[person3.id] || (byProfile[person3.id] = { id: person3.id, name: person3.name, ratings: [], weights: [], annotations: [], mentioned: [] });
-                bk3a.annotations.push(a);
-            });
-            (res4.mentioned || []).forEach(function (m) {
-                var person4 = bucketFor(m.profileName);
-                if (!person4) return;
-                var bk4 = byProfile[person4.id] || (byProfile[person4.id] = { id: person4.id, name: person4.name, ratings: [], weights: [], annotations: [], mentioned: [] });
-                (bk4.mentioned = bk4.mentioned || []).push(m);
-            });
-            var ids = Object.keys(byProfile);
-            if (!ids.length) {
-                // Nothing valid for anyone: the old clear behavior on
-                // the default key, participant entries untouched.
-                sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3, res4);
-            } else {
-                ids.forEach(function (pid) {
-                    var bk = byProfile[pid];
-                    sxMapTalkPendingSet(pid, topicIds || [],
-                        { delimited: true, invalid: false, predictions: bk.ratings },
-                        { delimited: true, invalid: false, weights: bk.weights },
-                        { delimited: true, invalid: false, annotations: bk.annotations },
-                        { delimited: true, invalid: false, mentioned: bk.mentioned || [] });
-                });
-            }
         }
+        var waitingCount = bucketIds.reduce(function (n, pid) {
+            var bk = byProfile[pid];
+            return n + bk.ratings.length + bk.weights.length + bk.annotations.length + bk.mentioned.length;
+        }, 0);
+        var newPeople = people.filter(function (p) { return p.isNew && byProfile[p.id]; });
         if (statusEl) {
             var msgs = [];
+            resolution.voices.forEach(function (name) {
+                msgs.push(name + " is an archetype/sample voice, not a person — nothing was filed under that name and no profile was created for it.");
+            });
             if (res.delimited && res.invalid) msgs.push("Predicted ratings not used: " + (res.error || "the block could not be read."));
             else if (res.delimited && res.rejections && res.rejections.length) msgs.push("Some predicted-rating lines were not used: " + res.rejections.map(function (r) { return r.error; }).join(" "));
             if (res2.delimited && res2.invalid) msgs.push("Predicted reasons not used: " + (res2.error || "the block could not be read."));
             if (res3.delimited && res3.invalid) msgs.push("Annotations not used: " + (res3.error || "the block could not be read."));
-            var hasWaiting = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length) || (!res4.invalid && res4.mentioned.length);
-            if (msgs.length && !hasWaiting) statusEl.textContent = msgs.join(" ");
-            else if (!res.delimited && !res2.delimited && !res3.delimited) statusEl.textContent = "";
-            else {
+            if (!waitingCount) {
+                statusEl.textContent = msgs.join(" ");
+            } else {
                 var bits = [];
-                if (!multi && !(people && people.length === 1)) {
-                    if (res.delimited && !res.invalid) bits.push(res.predictions.length + " predicted rating" + (res.predictions.length === 1 ? "" : "s"));
-                    if (res2.delimited && !res2.invalid) bits.push(res2.weights.length + " predicted reason" + (res2.weights.length === 1 ? "" : "s"));
-                    if (res3.delimited && !res3.invalid) bits.push(res3.annotations.length + " annotation" + (res3.annotations.length === 1 ? "" : "s"));
-                } else {
-                    Object.keys(byProfile).forEach(function (pid) {
-                        var bk = byProfile[pid];
-                        if (bk.ratings.length) bits.push(bk.ratings.length + " predicted rating" + (bk.ratings.length === 1 ? "" : "s") + " for " + bk.name);
-                        if (bk.weights.length) bits.push(bk.weights.length + " predicted reason" + (bk.weights.length === 1 ? "" : "s") + " for " + bk.name);
-                        if (bk.annotations.length) bits.push(bk.annotations.length + " annotation" + (bk.annotations.length === 1 ? "" : "s") + " for " + bk.name);
-                    });
+                bucketIds.forEach(function (pid) {
+                    var bk = byProfile[pid];
+                    var who = people.length ? " for " + bk.name : "";
+                    if (bk.ratings.length) bits.push(bk.ratings.length + " predicted rating" + (bk.ratings.length === 1 ? "" : "s") + who);
+                    if (bk.weights.length) bits.push(bk.weights.length + " predicted reason" + (bk.weights.length === 1 ? "" : "s") + who);
+                    if (bk.annotations.length) bits.push(bk.annotations.length + " annotation" + (bk.annotations.length === 1 ? "" : "s") + who);
+                });
+                var notice = "";
+                if (newPeople.length) {
+                    notice = " No profile named " + newPeople.map(function (p) { return p.name; }).join(" or ")
+                        + " is loaded on this map yet — going to the Hot List creates "
+                        + (newPeople.length === 1 ? "one with that name" : "profiles with those names")
+                        + " (rename or fill in details anytime). Until then nothing is recorded and nothing is lost: the predictions wait here.";
                 }
-                statusEl.textContent = (msgs.length ? msgs.join(" ") + " " : "") + bits.join(" and ") + " are waiting on the Hot List — go there to confirm them.";
+                statusEl.textContent = (msgs.length ? msgs.join(" ") + " " : "")
+                    + bits.join(" and ") + " are waiting on the Hot List — go there to confirm them." + notice;
             }
         }
         if (container) {
             container.replaceChildren();
-            var hasValid = (!res.invalid && res.predictions.length) || (!res2.invalid && res2.weights.length) || (!res3.invalid && res3.annotations.length) || (!res4.invalid && res4.mentioned.length);
-            if (!hasValid) {
+            if (!waitingCount) {
                 container.hidden = true;
             } else {
                 container.hidden = false;
@@ -2219,25 +2400,23 @@
                 btn.type = "button";
                 btn.className = "action-btn";
                 btn.setAttribute("data-sx-goto-hotlist", "1");
-                btn.textContent = "Go to Hot List";
-                // Multi-person: open the Hot List for the first
-                // participant (in rotation order) who has anything
-                // to confirm. The others are reached by switching
-                // profile tabs — the same paste-back's predictions
-                // wait under each profile's id.
+                btn.textContent = newPeople.length === 1
+                    ? "Create profile " + newPeople[0].name + " and go to Hot List"
+                    : newPeople.length > 1 ? "Create profiles and go to Hot List" : "Go to Hot List";
+                // Open the Hot List for the first person (in receipt
+                // order) who has anything to confirm. The others are
+                // reached by switching profile tabs — the same
+                // paste-back's predictions wait under each profile.
                 var targetId = null;
-                if (!multi && people && people.length === 1 && people[0] && people[0].id) targetId = people[0].id;
-                if (multi) {
-                    for (var i = 0; i < people.length; i++) {
-                        var bk3 = byProfile[people[i].id];
-                        if (bk3 && ((bk3.ratings.length + bk3.weights.length + bk3.annotations.length) > 0)) { targetId = people[i].id; break; }
-                    }
+                for (var i = 0; i < people.length; i++) {
+                    var bk3 = byProfile[people[i].id];
+                    if (bk3 && ((bk3.ratings.length + bk3.weights.length + bk3.annotations.length + bk3.mentioned.length) > 0)) { targetId = people[i].id; break; }
                 }
-                btn.addEventListener("click", function () { sxGoToHotListOnDeck(targetId); });
+                btn.addEventListener("click", function () { sxGoToHotListOnDeck(targetId, people); });
                 container.appendChild(btn);
             }
         }
-        return { ratings: res, reasons: res2, annotations: res3, mentioned: res4, profiles: byProfile };
+        return { ratings: res, reasons: res2, annotations: res3, mentioned: res4, profiles: byProfile, people: people, voices: resolution.voices };
     }
 
     SX.sxMapTalkReference = null;
@@ -2295,6 +2474,10 @@
     SX.sxMapTalkClearPendingReason = sxMapTalkClearPendingReason;
     SX.sxMapTalkClearPendingAnnotation = sxMapTalkClearPendingAnnotation;
     SX.sxMapTalkPendingAdopt = sxMapTalkPendingAdopt;
+    SX.sxMapTalkPendingAdoptFrom = sxMapTalkPendingAdoptFrom;
+    SX.sxReceiptProfileNames = sxReceiptProfileNames;
+    SX.sxResolveReceiptPeople = sxResolveReceiptPeople;
+    SX.sxCreateReceiptProfile = sxCreateReceiptProfile;
     SX.sxHandleRatingPaste = sxHandleRatingPaste;
     if (typeof sxOpenUniversalPasteback === "function") SX.sxOpenUniversalPasteback = sxOpenUniversalPasteback;
     SX.sxGoToHotListOnDeck = sxGoToHotListOnDeck;

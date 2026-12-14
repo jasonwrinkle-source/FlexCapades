@@ -100,26 +100,62 @@
         }
         if (typeof window !== "undefined") window.SX.sxMakeArchetypePhoto = sxMakeArchetypePhoto;
 
-        // Anonymous center avatar for a profile with no stored photo:
-        // For archetype and sample profiles with no stored human portrait,
-        // render an archetype symbol/picture rather than a generic human face.
-        function sxAnonAvatarPhoto(e) {
-            if ((sampleProfileFlags && sampleProfileFlags[e]) || (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES && window.SEXCAPADES_SAMPLE_PROFILES[e] && window.SEXCAPADES_SAMPLE_PROFILES[e].kind !== "sample")) {
+        // Avatar pictures (owner ruling 2026-12-13): the program
+        // does not generate avatar pictures for user profiles. A
+        // user profile shows its own supplied image, or a plain
+        // initial placeholder — never the generated anon face
+        // (assets/avatar-anon.webp), including one stored on the
+        // profile by an older build. Archetype/sample emblems are
+        // separate source material and keep their generated emblem.
+        function sxIsGeneratedAvatarData(data) {
+            return typeof data === "string" && data.includes("avatar-anon.webp");
+        }
+        function sxInitialPlaceholderPhoto(name) {
+            var clean = String(name || "Profile").trim() || "Profile";
+            var parts = clean.split(/\s+/).filter(Boolean);
+            var initials = (parts.length >= 2 ? parts[0][0] + parts[1][0] : clean.slice(0, 2)).toUpperCase()
+                .replace(/[<>&"']/g, "");
+            var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">'
+                + '<rect width="512" height="512" fill="#1e293b"/>'
+                + '<circle cx="256" cy="256" r="218" fill="none" stroke="#64748b" stroke-width="6"/>'
+                + '<text x="256" y="262" font-family="system-ui, -apple-system, sans-serif" font-size="150" font-weight="700" fill="#e2e8f0" text-anchor="middle" dominant-baseline="middle">'
+                + initials + '</text></svg>';
+            return {
+                data: "data:image/svg+xml;utf8," + encodeURIComponent(svg),
+                width: 512,
+                height: 512,
+                cropX: .5,
+                cropY: .5,
+                cropZoom: 1,
+                cropReady: !0,
+                initialPlaceholder: !0
+            };
+        }
+        function sxIsSampleProfileId(e) {
+            return Boolean((sampleProfileFlags && sampleProfileFlags[e])
+                || (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES && window.SEXCAPADES_SAMPLE_PROFILES[e] && window.SEXCAPADES_SAMPLE_PROFILES[e].kind !== "sample"));
+        }
+        // The picture a profile presents: user-supplied image first;
+        // archetype/sample emblem for voices; plain initial for a
+        // user profile with no supplied image (or only the old
+        // generated anon face stored).
+        function sxProfileAvatarPhoto(e) {
+            var photo = (typeof dt !== "undefined" && dt[e] || [])[0];
+            if (photo && photo.data && !sxIsGeneratedAvatarData(photo.data)) return photo;
+            if (sxIsSampleProfileId(e)) {
                 const name = (Xe && Xe[e]) || (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES && window.SEXCAPADES_SAMPLE_PROFILES[e] && window.SEXCAPADES_SAMPLE_PROFILES[e].name) || e;
                 const skin = (profileSkins && profileSkins[e]) || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades";
                 return sxMakeArchetypePhoto(name, skin);
             }
-            const n = sxNormalizeGenders(rt[e]), a = "assets/avatar-anon.webp";
-            const src = n.length && n.every(e => [ "man", "trans-man", "intersex-man" ].includes(e)) ? a : n.length && n.every(e => [ "woman", "trans-woman", "intersex-woman" ].includes(e)) ? a : a;
-            return {
-                data: src,
-                width: 1600,
-                height: 1600,
-                cropX: .5,
-                cropY: .5,
-                cropZoom: 1,
-                cropReady: !0
-            };
+            return sxInitialPlaceholderPhoto((Xe && Xe[e]) || e);
+        }
+        function sxAnonAvatarPhoto(e) {
+            return sxProfileAvatarPhoto(e);
+        }
+        if (typeof window !== "undefined") {
+            window.SX.sxIsGeneratedAvatarData = sxIsGeneratedAvatarData;
+            window.SX.sxInitialPlaceholderPhoto = sxInitialPlaceholderPhoto;
+            window.SX.sxProfileAvatarPhoto = sxProfileAvatarPhoto;
         }
         function sxMissingDetailKeys(e) {
             // Gender/orientation NO LONGER REQUIRED (owner ruling,
