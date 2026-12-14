@@ -274,7 +274,7 @@
             var lines = [
                 "INTERVIEW ME — A GUIDED TOUR OF " + (skinName ? "THE " + skinName.toUpperCase() + " MAP" : "THIS MAP"),
                 "",
-                "You are the interviewer. I want a guided tour of this map's questions — walk me through them, one at a time, and help me understand what each question is asking and what its poles mean. This is a tour, not a test: there is no score and no right answer. As we take up each topic, name it exactly as the Hot List names it: I keep the Hot List open in a second tab and set or confirm my rating there (it saves itself as I move it; there is no Save button), and at the end you will return the collected ratings in the paste-back block below — nothing is recorded until I confirm them in the app.",
+                "You are the interviewer. I want a guided tour of this map's questions — walk me through them, one at a time, and help me understand what each question is asking and what its poles mean. This is a tour, not a test: there is no score and no right answer. As we take up each topic, name it exactly as the Hot List names it. I just talk — you direct the tour, take the initiative into neighbouring topics, and do not cut it short or wrap up on your own; I draw it to a close. Rating is your job: infer my positions and reasons from what I say, match my reasoning to the recorded pole reasons where they fit, and at the close offer questions for pondering and return everything in the paste-back receipt below, which applies automatically under a movement log with undo.",
                 "",
                 "HOW THE TOUR WORKS",
                 "- Ask one question at a time, in the tour order below (Guided Ladder order, the order the Hot List displays them). For each question: ask the question, then list its poles by their labels, so I can see the shape of the answer before I give one.",
@@ -286,7 +286,7 @@
                 "- Keep each step short: the question, its poles, and room for me to talk. Do not lecture, do not summarise my answers back at length, and do not move to the next question until I have answered, skipped, or asked to move on.",
                 "",
                 "COLLECTING RATINGS ON THE TOUR",
-                "For each topic we take up, follow the DUAL TAB instruction below: name the topic exactly as the Hot List names it, state any position you infer from what I said in plain text, and wait for me to set or confirm my rating in the Hot List tab before we move to the next question. A topic I skip or merely listen to gets no rating line and waits for me to rate it manually. At the end, return every collected rating in the paste-back block in the PREDICTED RATINGS instruction below, values I set by hand marked as set by hand in the Hot List, attributed per person. Nothing is recorded until I confirm it in the app.",
+                "For each topic we take up, name it exactly as the Hot List names it and keep the conversation moving — never pause for me to rate or confirm by hand. Infer my position and match my reasoning to existing pole reasons (structured reason ids and weights; a note only where nothing matches). A topic I skip or merely listen to gets no rating line and becomes a future question, never manual homework. When I draw the tour to a close, offer questions for pondering, then return the receipt in the blocks below, attributed per person; explicit and inferred lines apply automatically under a movement log with undo, and only uncertain lines wait for my decision.",
                 "",
                 "TOUR ORDER — " + order.length + " QUESTIONS, IN HOT LIST PAGE ORDER (the number is the Hot List row number — you need not speak the number every question, but know it and reference it when helpful or when I ask; poles and reasons are in the FULL MAP appendix below, by topic id). Walk this list in order; the appendix is a reference, not the tour order."
             ];
@@ -417,7 +417,7 @@
         if (promptEl) promptEl.value = text;
         if (statusEl) {
             statusEl.textContent = text
-                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time, naming each topic for you to rate in this Hot List tab — keep both tabs open; paste the reply back below and confirm the collected ratings On Deck."
+                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time, naming each topic as you just talk — the AI rates from the conversation; paste the receipt back below and it applies, with a movement log and undo On Deck."
                 : "The map is still loading — try again in a moment.";
         }
         if (dialog && typeof dialog.showModal === "function" && !dialog.open) {

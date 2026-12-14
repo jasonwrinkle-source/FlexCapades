@@ -5440,7 +5440,7 @@ var SX_HISTORY_SOURCES = [ "steward-confirmed", "map-talk", "interview", "manual
         // Any partner/counterpart/name field in an incoming record
         // is dropped, never stored or re-exported.
         function sxNormalizeConversationHistory(raw) {
-            const out = { v: 1, entries: [], fatigue: {} };
+            const out = { v: 1, entries: [], fatigue: {}, futureQuestions: [] };
             if (!raw || "object" != typeof raw) return out;
             const entries = Array.isArray(raw.entries) ? raw.entries : [];
             entries.forEach(en => {
@@ -5459,6 +5459,21 @@ var SX_HISTORY_SOURCES = [ "steward-confirmed", "map-talk", "interview", "manual
             });
             out.entries.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
             if (out.entries.length > SX_HISTORY_CAP) out.entries = out.entries.slice(-SX_HISTORY_CAP);
+            // Future questions (2026-12-14): pondering questions
+            // from a conversation's close, per person, portable in
+            // Backup, stripped on Share like entries.
+            (Array.isArray(raw.futureQuestions) ? raw.futureQuestions : []).forEach(q => {
+                if (!q || "object" != typeof q) return;
+                const topic = String(q.topic || "").trim().slice(0, 160);
+                const question = String(q.question || "").trim().slice(0, 500);
+                if (!topic || !question) return;
+                const at = Number.isNaN(Date.parse(q.at)) ? null : new Date(q.at).toISOString();
+                if (!at) return;
+                if (!out.futureQuestions.some(x => x.topic === topic && x.question === question)) {
+                    out.futureQuestions.push({ topic: topic, question: question, source: SX_HISTORY_SOURCES.includes(q.source) ? q.source : "paste-back", at: at });
+                }
+            });
+            if (out.futureQuestions.length > 100) out.futureQuestions = out.futureQuestions.slice(-100);
             const fatigue = raw.fatigue && "object" == typeof raw.fatigue ? raw.fatigue : {};
             Object.keys(fatigue).forEach(topic => {
                 const f = fatigue[topic];
@@ -5485,7 +5500,7 @@ var SX_HISTORY_SOURCES = [ "steward-confirmed", "map-talk", "interview", "manual
             return out;
         }
         function sxHistoryRecord(pid) {
-            if (!pid) return { v: 1, entries: [], fatigue: {} };
+            if (!pid) return { v: 1, entries: [], fatigue: {}, futureQuestions: [] };
             const rec = sxConversationHistory[pid];
             if (!rec || !Array.isArray(rec.entries) || !rec.fatigue || "object" != typeof rec.fatigue) {
                 sxConversationHistory[pid] = sxNormalizeConversationHistory(rec);
@@ -5520,6 +5535,26 @@ var SX_HISTORY_SOURCES = [ "steward-confirmed", "map-talk", "interview", "manual
             try { sxTouchProfile(pid); } catch (_) {}
             return true;
         }
+        function sxRecordFutureQuestion(pid, entry) {
+            if (!sxHistoryEligible(pid) || !entry || !entry.topic || !entry.question) return false;
+            const rec = sxHistoryRecord(pid);
+            if (!Array.isArray(rec.futureQuestions)) rec.futureQuestions = [];
+            const topic = String(entry.topic).trim().slice(0, 160);
+            const question = String(entry.question).trim().slice(0, 500);
+            if (!topic || !question) return false;
+            if (rec.futureQuestions.some(q => q.topic === topic && q.question === question)) return true;
+            rec.futureQuestions.push({ topic: topic, question: question, source: SX_HISTORY_SOURCES.includes(entry.source) ? entry.source : "paste-back", at: new Date().toISOString() });
+            if (rec.futureQuestions.length > 100) rec.futureQuestions = rec.futureQuestions.slice(-100);
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
+        function sxClearFutureQuestion(pid, topic, question) {
+            const rec = pid && sxConversationHistory[pid];
+            if (!rec || !Array.isArray(rec.futureQuestions)) return false;
+            rec.futureQuestions = rec.futureQuestions.filter(q => !(q.topic === topic && q.question === question));
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
         function sxClearConversationHistory(pid, topic) {
             if (!pid || !sxConversationHistory[pid]) return false;
             if (topic) {
@@ -5527,7 +5562,7 @@ var SX_HISTORY_SOURCES = [ "steward-confirmed", "map-talk", "interview", "manual
                 rec.entries = rec.entries.filter(en => en.topic !== topic);
                 delete rec.fatigue[topic];
             } else {
-                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {} };
+                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {}, futureQuestions: [] };
             }
             try { sxTouchProfile(pid); } catch (_) {}
             return true;
@@ -5581,7 +5616,7 @@ var SX_HISTORY_SOURCES = [ "steward-confirmed", "map-talk", "interview", "manual
             const rec = sxNormalizeConversationHistory(sxConversationHistory[pid]);
             const mode = options && options.mode;
             if (mode === "backup" || mode === "local-backup") {
-                if (rec.entries.length || Object.keys(rec.fatigue).length) payload.conversationHistory = rec;
+                if (rec.entries.length || Object.keys(rec.fatigue).length || (rec.futureQuestions || []).length) payload.conversationHistory = rec;
                 return payload;
             }
             const allowed = options && options.allowedIds instanceof Set ? options.allowedIds : null;
@@ -5625,12 +5660,19 @@ var SX_HISTORY_SOURCES = [ "steward-confirmed", "map-talk", "interview", "manual
                 const inc = incoming.fatigue[topic], cur = merged.fatigue[topic];
                 if (!cur || inc.n > cur.n || (inc.n === cur.n && inc.last > cur.last)) merged.fatigue[topic] = inc;
             });
+            const fqSeen = new Set((merged.futureQuestions || []).map(q => q.topic + "|" + q.question));
+            (incoming.futureQuestions || []).forEach(q => {
+                const key = q.topic + "|" + q.question;
+                if (!fqSeen.has(key)) { (merged.futureQuestions || (merged.futureQuestions = [])).push(q); fqSeen.add(key); }
+            });
             sxConversationHistory[pid] = merged;
             return true;
         }
         if (typeof window !== "undefined") {
             window.SX = window.SX || {};
             window.SX.sxRecordConversationHistory = sxRecordConversationHistory;
+            window.SX.sxRecordFutureQuestion = sxRecordFutureQuestion;
+            window.SX.sxClearFutureQuestion = sxClearFutureQuestion;
             window.SX.sxClearConversationHistory = sxClearConversationHistory;
             window.SX.sxHistoryDemotion = sxHistoryDemotion;
             window.SX.sxFatigueWeight = sxFatigueWeight;
@@ -31409,14 +31451,17 @@ var __sxOnDeckCollapsed = new Set;
         // nothing is recorded before On Deck confirmation.
 var __sxOnDeckPasteText = "";
         function __sxOnDeckPastebackPanel() {
-            const panel = document.createElement("section");
+            // Collapsed disclosure (2026-12-14): clipboard button
+            // is the main act; the text field takes no real estate
+            // until opened.
+            const panel = document.createElement("details");
             panel.className = "sx-ondeck-pasteback";
             panel.id = "sxOnDeckPasteback";
             panel.setAttribute("aria-label", "Paste back a receipt");
-            const head = document.createElement("h3");
+            const head = document.createElement("summary");
             head.textContent = "Paste back a receipt";
             const lead = document.createElement("p");
-            lead.textContent = "Paste any Flexcapades receipt here — from Scene Setter, Scene Scribe, Scene Sentinel, Interview Me, cartography, or map talk. Its predictions land below on On Deck for your confirmation; nothing is recorded until you confirm each one, and your pasted text stays here untouched.";
+            lead.textContent = "Paste any Flexcapades receipt here — from Scene Setter, Scene Scribe, Scene Sentinel, Interview Me, cartography, or map talk. Explicit and inferred ratings apply at once, shown in the movement log below with undo; only uncertain lines wait for your decision. Your pasted text stays here untouched.";
             const text = document.createElement("textarea");
             text.id = "sxOnDeckPastebackText";
             text.rows = 6;
@@ -31434,10 +31479,24 @@ var __sxOnDeckPasteText = "";
                     SX.sxHandleRatingPaste(text.value, [], go, status, null);
                 }
             });
-            panel.append(head, lead, text, status, go);
+            const clipBtn = document.createElement("button");
+            clipBtn.type = "button";
+            clipBtn.className = "action-btn primary";
+            clipBtn.id = "sxOnDeckPastebackClipboard";
+            clipBtn.textContent = "Paste receipt from clipboard";
+            clipBtn.addEventListener("click", function () {
+                const SX2 = (typeof window !== "undefined") ? (window.SX || {}) : {};
+                if (typeof SX2.sxClipboardPasteReceipt === "function") {
+                    SX2.sxClipboardPasteReceipt(status, go, panel);
+                } else {
+                    status.textContent = "Clipboard reading is not available here. Paste by hand below instead.";
+                    panel.open = true;
+                }
+            });
+            panel.append(head, lead, clipBtn, text, status, go);
             return panel;
         }
-var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate these first" ], [ "tier2", "Marked, but not rated yet" ], [ "mentioned", "Mentioned in the talk, not yet rated" ], [ "direction", "One direction missing" ], [ "tier3", "Coarse import ratings — refine when ready" ], [ "inferred", "Predicted ratings from the talk — confirm them" ], [ "unreviewed", "Unreviewed ratings from your tests — confirm them as your own" ] ];
+var __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate these first" ], [ "tier2", "Marked, but not rated yet" ], [ "mentioned", "Mentioned in the talk, not yet rated" ], [ "direction", "One direction missing" ], [ "tier3", "Coarse import ratings — refine when ready" ], [ "inferred", "Uncertain lines from the talk — your decision" ], [ "unreviewed", "Unreviewed ratings from your tests — confirm them as your own" ] ];
         window.SX.sxOnDeckClear = function() {
             window.SX.sxOnDeck = !1, __sxOnDeckTouched.clear(), __sxOnDeckCollapsed.clear();
             const e = document.getElementById("outlineShowOnDeck");
@@ -31821,10 +31880,91 @@ var __sxParkedSectionNames = {
             const store = droppedKeyRecords[profileId] || [];
             return droppedKeyRecords[profileId] = store.filter(e => e !== rec), sxTouchProfile(profileId), !0;
         }
+
+        // Movement log (2026-12-14): review-after for auto-applied
+        // receipts. Each batch shows before -> after per item with
+        // basis, one-tap undo per item and for the whole batch.
+        function __sxMovementLogSection(profileId) {
+            const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
+            if (typeof SX.sxMovementLog !== "function") return null;
+            const batches = SX.sxMovementLog(profileId) || [];
+            if (!batches.length) return null;
+            const section = document.createElement("section");
+            section.className = "sx-ondeck-movement-log";
+            section.id = "sxOnDeckMovementLog";
+            section.setAttribute("aria-label", "Movement log");
+            const head = document.createElement("h3");
+            head.textContent = "Movement log — applied from receipts (undo anything)";
+            section.appendChild(head);
+            const signed = n => (typeof n === "number" ? (n > 0 ? "+" : "") + n : "new");
+            batches.forEach(batch => {
+                const box = document.createElement("div");
+                box.className = "sx-movement-batch";
+                box.setAttribute("data-sx-movement-batch", batch.id);
+                const live = batch.items.filter(it => !it.undone).length;
+                const title = document.createElement("p");
+                title.textContent = "Receipt applied " + String(batch.at || "").slice(0, 16).replace("T", " ") + " — " + batch.items.length + " item" + (batch.items.length === 1 ? "" : "s") + (live < batch.items.length ? " (" + (batch.items.length - live) + " undone)" : "");
+                box.appendChild(title);
+                if (live) {
+                    const undoAll = document.createElement("button");
+                    undoAll.type = "button"; undoAll.className = "action-btn";
+                    undoAll.setAttribute("data-sx-undo-batch", batch.id);
+                    undoAll.textContent = "Undo whole batch";
+                    undoAll.addEventListener("click", function () {
+                        if (typeof SX.sxUndoMovementBatch === "function") SX.sxUndoMovementBatch(profileId, batch.id);
+                        if (typeof sxRenderHotList === "function") sxRenderHotList();
+                    });
+                    box.appendChild(undoAll);
+                }
+                batch.items.forEach((item, idx) => {
+                    const row = document.createElement("div");
+                    row.className = "sx-movement-item";
+                    row.setAttribute("data-sx-movement-item", item.topicId);
+                    const text = document.createElement("span");
+                    let line = "";
+                    if (item.kind === "rating") {
+                        const moves = [];
+                        const flank = (name, beforeMap, afterMap) => {
+                            Object.keys(afterMap || {}).forEach(k => {
+                                const from = beforeMap && typeof beforeMap[k] === "number" ? beforeMap[k] : null;
+                                moves.push(name + " " + k + ": " + signed(from) + " \u2192 " + signed(afterMap[k]));
+                            });
+                        };
+                        flank("Advocacy", item.before && item.before.poles, item.after && item.after.poles);
+                        flank("Receptivity", item.before && item.before.receptivity, item.after && item.after.receptivity);
+                        line = item.label + " (" + item.basis + "): " + moves.join("; ") + (item.reason ? " — " + item.reason : "");
+                    } else if (item.kind === "reason") {
+                        line = item.label + " reason (" + item.basis + "): " + item.text + " " + signed(item.before) + " \u2192 " + signed(item.after);
+                    } else if (item.kind === "annotation") {
+                        line = item.label + " note (" + item.basis + "): " + item.text;
+                    } else if (item.kind === "future-question") {
+                        line = item.label + " future question: " + item.text;
+                    }
+                    text.textContent = line + (item.undone ? " (undone)" : "");
+                    row.appendChild(text);
+                    if (!item.undone) {
+                        const undo = document.createElement("button");
+                        undo.type = "button"; undo.className = "action-btn";
+                        undo.setAttribute("data-sx-undo-item", item.topicId);
+                        undo.textContent = "Undo";
+                        undo.addEventListener("click", function () {
+                            if (typeof SX.sxUndoMovementItem === "function") SX.sxUndoMovementItem(profileId, batch.id, idx);
+                            if (typeof sxRenderHotList === "function") sxRenderHotList();
+                        });
+                        row.appendChild(undo);
+                    }
+                    box.appendChild(row);
+                });
+                section.appendChild(box);
+            });
+            return section;
+        }
         function __sxRenderOnDeck(e) {
             const t = window.SX.sxOnDeckMembers(e), n = window.SX.sxOnDeckIndex(e), i = document.getElementById("outlineShowOnDeck");
             i && (i.checked = !0), sxRenderOutlineProfileTabs(e), Ro.replaceChildren();
             Ro.append(__sxOnDeckPastebackPanel());
+            const __mlog = __sxMovementLogSection(e);
+            if (__mlog) Ro.append(__mlog);
             __sxOnDeckCollapsed.clear();
             let r = 0;
             __sxOnDeckTierOrder.forEach(([e, i]) => {
@@ -31896,9 +32036,9 @@ var __sxParkedSectionNames = {
                     }), row.append(info, picker, apply), p.append(row);
                 }), s.append(p), Ro.append(s);
             }
-            if (!r && !parkedEntries.length) {
+            if (!r && !parkedEntries.length && !__mlog) {
                 const e = document.createElement("p");
-                e.className = "ondeck-empty", e.textContent = "Nothing on deck yet — paste a receipt above and its predictions will wait here for your confirmation.", 
+                e.className = "ondeck-empty", e.textContent = "Nothing on deck yet — paste a receipt above and it applies here, with a movement log and undo.", 
                 Ro.append(e);
             }
         }
@@ -38147,17 +38287,17 @@ var sxShareCache = null;
             : surface === "sentinel" ? "the Scene Setter / Scene Sentinel question list"
             : "the Hot List";
         var open = surface === "ondeck"
-            ? "- The person pastes your receipt back into the app and confirms it On Deck, in a second browser tab beside this conversation. Nothing is recorded until they confirm it there; inferred values wait On Deck for their confirm or correction, never silently overwrite a hand-entered rating."
+            ? "- The person pastes your receipt back into the app when the conversation closes. Explicit and inferred ratings then apply automatically, with a visible before-to-after movement log and one-tap undo per topic or for the whole batch; only lines you mark uncertain wait On Deck for their decision. They do not rate by hand to make this work — rating is your job, from what they say."
             : surface === "sentinel"
-            ? "- Keep Scene Sentinel open in a second browser tab beside this conversation: its question list names every topic for this session in order, current topic highlighted. Ratings and responses are set there, by hand — not in this chat."
-            : "- Keep this map's Hot List open in a second browser tab beside this conversation. Ratings are set there, by hand, topic by topic — not in this chat. There is no Save button in the Hot List: a rating saves itself the moment it is moved.";
+            ? "- Scene Sentinel may be open in a second browser tab beside this conversation, its question list naming every topic for this session in order. It is a companion surface, not homework: do not send anyone there to rate by hand. You infer the ratings from the conversation and return them in the receipt."
+            : "- The Hot List may be open in a second browser tab beside this conversation, but it is a companion surface, not homework: do not send the person there to rate by hand, topic by topic. You infer the ratings from what they say and return them in the receipt; they just talk.";
         return [
-            "DUAL TAB — one tab this conversation, the other tab " + place + ":",
+            "CONVERSATION FIRST — this conversation is the instrument; " + place + " is only where the receipt lands:",
             open,
-            "- When the discussion takes up a topic, name it exactly as " + place + " names it, so each person can find it in their second tab. Before leaving the topic, ask each loaded profile person to set or confirm their rating on it there, and wait for them to say it is set. Each person rates only their own profile. Archetype and sample voices are not profile people and rate nothing.",
-            "- If you infer or revise a position for a person during the discussion, state the inferred values in plain text before the conversation moves to the next topic, so that person can set or adjust them in " + place + " and confirm. Do not move on with an unconfirmed inference where the person is present to confirm it.",
+            "- When the discussion takes up a topic, name it exactly as " + place + " names it, so the receipt and the map agree on what was discussed. Then keep talking: never pause the conversation to have a rating set or confirmed by hand, and never make the person do the rating work. Archetype and sample voices are not profile people and rate nothing.",
+            "- Infer positions as you go and keep your own running account of them. You may reflect an inference back in plain words when it helps the talk (\"it sounds like...\"), and their correction in conversation is the confirmation — but do not stop for a numeric sign-off on each topic, and do not move on with an inference their own words contradicted.",
             "- At the end, return the predicted/inferred ratings in the paste-back receipt block, in the same grammar as predicted ratings, attributed to each person under their own PROFILE line where the receipt carries one section per person. Mark values the person set by hand as set by hand in the reason field, distinct from pure inference; a hand-set value replaces your inference for that person on that topic. Appetites ride in the grammar itself, never in the reason text: appetite@advocacy=value and appetite@receptivity=value beside the leaning assignments (appetite@give=value and appetite@receive=value on a give/receive topic). On a single topic there is one pole, labelled \"this appeals\" — this-appeals@advocacy=value and this-appeals@receptivity=value — never give/receive.",
-            "- Confirmation picks up immediately: have the next topic and question pre-queued, and the moment the person confirms their rating is set, proceed straight to that next topic or question in the same breath — no dead air, no re-asking what they just confirmed."
+            "- Momentum is yours to keep: have the next topic and question ready, and the moment one thread settles, carry the conversation into the next aspect of the map in the same breath — no dead air, no recap standing between the person and the next real question, and no wrapping up on your own initiative."
         ].join("\n");
     }
 
@@ -38241,11 +38381,18 @@ var sxShareCache = null;
             dlg.id = "sxUniversalPastebackDialog";
             dlg.innerHTML = '<div class="dialog-head"><div><h2>Paste back a receipt</h2></div>' +
                 '<button aria-label="Close paste-back" class="close-btn" type="button">×</button></div>' +
-                '<div class="dialog-body"><p class="dialog-lead">Paste any Flexcapades receipt here — from Scene Setter, Scene Scribe, Scene Sentinel, Interview Me, cartography, or map talk. It lands on On Deck for confirmation; nothing is recorded until you confirm there, and your pasted text stays here untouched.</p>' +
-                '<textarea id="sxUniversalPastebackText" rows="12" style="width:100%" placeholder="Paste the whole reply, receipt blocks included"></textarea>' +
+                '<div class="dialog-body"><p class="dialog-lead">Paste any Flexcapades receipt here — from Scene Setter, Scene Scribe, Scene Sentinel, Interview Me, cartography, or map talk. "Explicit and inferred ratings apply at once with a movement log and undo On Deck; only uncertain lines wait for your decision. Your pasted text stays here untouched.</p>' +
+                '<button class="action-btn primary" id="sxUniversalPastebackClipboard" type="button">Paste receipt from clipboard</button>' +
+                '<details class="sx-pasteback-fallback" id="sxUniversalPastebackFallback"><summary>Paste by hand</summary>' +
+                '<textarea id="sxUniversalPastebackText" rows="12" style="width:100%" placeholder="Paste the whole reply, receipt blocks included"></textarea></details>' +
                 '<p id="sxUniversalPastebackStatus" role="status"></p><div id="sxUniversalPastebackGo"></div></div>';
             document.body.appendChild(dlg);
             dlg.querySelector(".close-btn").addEventListener("click", function () { dlg.close(); });
+            dlg.querySelector("#sxUniversalPastebackClipboard").addEventListener("click", function () {
+                sxClipboardPasteReceipt(dlg.querySelector("#sxUniversalPastebackStatus"),
+                    dlg.querySelector("#sxUniversalPastebackGo"),
+                    dlg.querySelector("#sxUniversalPastebackFallback"));
+            });
             dlg.querySelector("#sxUniversalPastebackText").addEventListener("input", function () {
                 // Name resolution lives in sxHandleRatingPaste
                 // (2026-12-13): a receipt PROFILE name matching no
@@ -38256,6 +38403,60 @@ var sxShareCache = null;
             });
         }
         if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+    }
+    // Clipboard-first paste-back (owner ruling 2026-12-14): the
+    // main button reads the clipboard; incompatible surfaces
+    // (no readText, permission denied, empty) error plainly and
+    // open the text-field fallback behind its disclosure triangle.
+    function sxClipboardPasteReceipt(statusEl, goEl, fallbackEl) {
+        function fail(msg) {
+            if (statusEl) statusEl.textContent = msg + " Paste by hand below instead.";
+            if (fallbackEl) fallbackEl.open = true;
+            var ta = fallbackEl ? fallbackEl.querySelector("textarea") : null;
+            if (ta) ta.focus();
+            return false;
+        }
+        if (typeof navigator === "undefined" || !navigator.clipboard || typeof navigator.clipboard.readText !== "function") {
+            return Promise.resolve(fail("This browser surface cannot read the clipboard."));
+        }
+        return navigator.clipboard.readText().then(function (text) {
+            if (!text || !String(text).trim()) return fail("The clipboard is empty — copy the receipt first.");
+            var res = sxHandleRatingPaste(String(text), [], goEl, statusEl, null);
+            if (res && !res.applied && !(res.profiles && Object.keys(res.profiles).length)) {
+                return fail("No receipt found on the clipboard.");
+            }
+            return true;
+        }, function () {
+            return fail("Clipboard reading was blocked or is not supported here.");
+        });
+    }
+    // Copy/paste fields app-wide live behind disclosure triangles
+    // (owner ruling 2026-12-14): the main clipboard buttons stay
+    // present; the big text fields take no real estate until
+    // opened. Runtime wrap so every surface gets it uniformly.
+    var __sxCopyPasteFieldIds = [
+        "cartographyLookbackPrompt", "cartographyPaste",
+        "interviewMePrompt", "interviewMePaste",
+        "scenePromptText", "scribeIllustrationPaste",
+        "setterResponsePaste", "stewardImportInput",
+        "negGuideOutputText", "gwGuideInput",
+        "layoutPasteText", "converterInput"
+    ];
+    function sxWrapCopyPasteFields() {
+        if (typeof document === "undefined") return;
+        __sxCopyPasteFieldIds.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el || el.dataset.sxDisclosureWrapped) return;
+            if (el.closest && el.closest("details.sx-copypaste-disclosure")) { el.dataset.sxDisclosureWrapped = "1"; return; }
+            var details = document.createElement("details");
+            details.className = "sx-copypaste-disclosure";
+            var summary = document.createElement("summary");
+            summary.textContent = el.readOnly ? "Show prompt text" : "Paste / edit text by hand";
+            el.parentNode.insertBefore(details, el);
+            details.appendChild(summary);
+            details.appendChild(el);
+            el.dataset.sxDisclosureWrapped = "1";
+        });
     }
     function sxInstallUniversalPastebackDoor() {
         // View-picker door (owner, 2026-12-14): no full Paste back
@@ -38275,9 +38476,26 @@ var sxShareCache = null;
             if (hypermapItem) menu.insertBefore(btn, hypermapItem);
             else menu.appendChild(btn);
         }
-        if (btn.dataset.sxPastebackWired) return;
-        btn.dataset.sxPastebackWired = "1";
-        btn.addEventListener("click", function () { menu.hidden = true; sxOpenUniversalPasteback(); });
+        if (!btn.dataset.sxPastebackWired) {
+            btn.dataset.sxPastebackWired = "1";
+            btn.addEventListener("click", function () { menu.hidden = true; sxOpenUniversalPasteback(); });
+        }
+        // Hot List clipboard button (2026-12-14, supersedes
+        // view-picker-only placement): main button present on the
+        // live Hot List; fallback field behind disclosure.
+        var hotBtn = document.getElementById("sxHotListPastebackBtn");
+        if (hotBtn && !hotBtn.dataset.sxPastebackWired) {
+            hotBtn.dataset.sxPastebackWired = "1";
+            var status = document.getElementById("sxHotListPastebackStatus");
+            var go = document.getElementById("sxHotListPastebackGo");
+            var fallback = document.getElementById("sxHotListPastebackFallback");
+            var text = document.getElementById("sxHotListPastebackText");
+            hotBtn.addEventListener("click", function () { sxClipboardPasteReceipt(status, go, fallback); });
+            if (text) text.addEventListener("input", function () {
+                sxHandleRatingPaste(text.value, [], go, status, null);
+            });
+        }
+        sxWrapCopyPasteFields();
     }
     if (typeof document !== "undefined") {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sxInstallUniversalPastebackDoor);
@@ -38674,8 +38892,19 @@ var sxShareCache = null;
             } catch (e) {}
             if (bits.length) lines.push("- [" + tid + "]: " + bits.join("; "));
         });
+        // Future questions from earlier conversations (2026-12-14):
+        // the portable seeds the last conversation left. Surface
+        // them so this AI opens from them instead of starting cold.
+        try {
+            var hist = (typeof window !== "undefined" && window.__sxConversationHistory) ? window.__sxConversationHistory[rec.profileId] : null;
+            var fqs = hist && Array.isArray(hist.futureQuestions) ? hist.futureQuestions : [];
+            fqs.forEach(function (q) {
+                if (!q || !passesVeil(q.topic, rec.profileId)) return;
+                lines.push("- future question [" + q.topic + "]: " + q.question);
+            });
+        } catch (e) {}
         if (!lines.length) return "";
-        return ["WHAT THIS PERSON HAS ALREADY SAID — inference material. Use it to judge which questions are settled for this person (a firm position, no live tension) and as the starting point for predicting their post-indaba positions — a starting point, never a predetermined outcome. Never quote it as the talk, and never treat a missing entry as a position: no rating means no position, not neutral."].concat(lines).join("\n");
+        return ["WHAT THIS PERSON HAS ALREADY SAID — inference material. Use it to judge which questions are settled for this person (a firm position, no live tension) and as the starting point for predicting their post-indaba positions — a starting point, never a predetermined outcome. Future questions listed here are where earlier conversations deliberately left off: take them up when the talk reaches their ground, or open from one. Never quote it as the talk, and never treat a missing entry as a position: no rating means no position, not neutral. Notes here are to be used, not merely carried: open from them, test whether they still hold, and encode what the talk establishes about them as structured reason ids/weights where a recorded reason matches."].concat(lines).join("\n");
     }
 
     // The predicted-ratings instruction, shared by the Setter outline
@@ -38723,6 +38952,28 @@ var sxShareCache = null;
     // Delimiters and grammar below are exactly what
     // sxParsePredictedRatings / sxParsePredictedReasons /
     // sxParsePredictedAnnotations / sxParseMentionedTopics accept.
+
+    // Conversation direction (owner ruling 2026-12-14): AIs kept
+    // cutting the conversation short and leaving the rating work
+    // to the person by hand. The AI directs a natural, open-ended
+    // conversation that flushes out the map; the person draws it
+    // to a close; only then come questions for pondering and the
+    // portable receipt. One canonical text, prepended wherever
+    // the pasteback contract rides.
+    function sxConversationDirectionInstruction() {
+        return [
+            "HOW TO RUN THIS CONVERSATION — you direct it; the person just talks:",
+            "- Take the initiative. This is a natural, open-ended conversation whose work is to flush out this map and this person — not a quiz to finish, not a form to fill, and not a summary to deliver. You choose where to go next, follow the live thread into other aspects of the map, and open new ground on your own motion when a thread settles. Do not wait to be goaded into the next topic.",
+            "- Do not cut it short. Never wrap up, summarise-and-close, offer a final verdict, or ask whether to continue merely because a topic settled, several topics are covered, or your reply is getting long. A settled topic is a doorway to the neighbouring ones — tensions, poles not yet heard, reasons not yet tested, topics their answers imply. Keep going until the person draws the conversation to a close; the ending is theirs, not yours.",
+            "- Depth over coverage-count: pursue reasons, edge cases, what would move them, and where their positions pull against each other. Steelman every pole you voice. When they answer briefly, draw them out; when they range widely, follow and connect it back to the map. One real question at a time, and let their answer change your next question.",
+            "- Reasons are matched, not paraphrased into notes. When the person explains a position, first search the FULL MAP appendix's recorded reasons for that topic and pole: if an existing reason says what they mean — even in different words — encode it as that structured reason id with a weight in REASON_WEIGHTS, so reasons compare across people and conversations. A free-text personal-reason annotation is only for what genuinely matches no existing reason; never file a self-written sentence where a recorded reason fits, and never force a match that distorts what they said.",
+            "- Notes in this prompt are working material, not decoration. Where WHAT THIS PERSON HAS ALREADY SAID carries a note, use it: open from it, test whether it still holds, connect it to neighbouring topics, and let it shape your questions. If the conversation confirms, sharpens or supersedes a note, encode the outcome structurally where it matches a recorded reason (reason id + weight) and annotate only the unmatched remainder.",
+            "- Rating is your job, never theirs. Do not ask the person to rate topics by hand, set numbers, open another tab to confirm each topic, or score themselves. Infer advocacy, receptivity, appetite and reason weights from what they actually say, keep a running account as you go, and reflect inferences back in plain words when the talk benefits. Their correction in conversation outranks your inference.",
+            "- When the person draws the conversation to a close — and only then — do two things. First, offer questions for pondering: the live tensions, untested poles and would-move-if conditions this conversation surfaced, framed as questions they can sit with and as seeds for a future conversation, with any questions they add themselves. Second, produce the pasteback receipt below, including the FUTURE_QUESTIONS block carrying those pondering questions, so the next conversation — with you or a different AI — can pick up exactly where this one left off.",
+            "- The receipt and the profile are the portable record between AIs: write them so a different AI, given only the updated profile and this receipt, knows what was established, what moved, what is still uncertain, and what to ask next. Nothing important may live only in this chat's memory."
+        ].join("\n");
+    }
+
     function sxPastebackContractInstruction(opts) {
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
         var names = people ? people.map(function (p) { return p.name; }) : [];
@@ -38732,14 +38983,16 @@ var sxShareCache = null;
             "PASTEBACK CONTRACT — how discoveries return to Flexcapades (read before the encounter; produce this whenever a participant asks for a pasteback receipt, and at the end):",
             "- Map identification: the first line inside the ratings block is MAP: " + (skinId || "<skin-id from this prompt>") + " — exactly that skin id. A receipt naming a different map is rejected, never applied to the wrong map.",
             "- Profile identification: " + (names.length > 1 ? "each participant gets their own PROFILE: <name> section (" + names.join(", ") + ") in every block, so each person can review and import only their own discoveries; lines before the first PROFILE line belong to no one." : "one person here; ratings lines carry no name, reason-weight lines carry the name You, annotation lines carry no name.") + " Never attribute one person's discovery to another.",
-            "- Blocks, each exactly once, delimiters on their own lines: <<<PREDICTED_RATINGS_START>>>...<<<PREDICTED_RATINGS_END>>> (ratings), <<<REASON_WEIGHTS_START>>>...<<<REASON_WEIGHTS_END>>> (existing reason weights), <<<ANNOTATIONS_START>>>...<<<ANNOTATIONS_END>>> (new personal reasons, notes, movement conditions), <<<MENTIONED_START>>>...<<<MENTIONED_END>>> (discussed, no opinion). Nothing else goes inside a block. The blocks coexist with any story guide in the same reply: keep them outside the guide's own structure, after it, so Scene Sentinel parses the guide and the receipt independently.",
+            "- Blocks, each exactly once, delimiters on their own lines: <<<PREDICTED_RATINGS_START>>>...<<<PREDICTED_RATINGS_END>>> (ratings), <<<REASON_WEIGHTS_START>>>...<<<REASON_WEIGHTS_END>>> (existing reason weights), <<<ANNOTATIONS_START>>>...<<<ANNOTATIONS_END>>> (new personal reasons, notes, movement conditions), <<<MENTIONED_START>>>...<<<MENTIONED_END>>> (discussed, no opinion), <<<FUTURE_QUESTIONS_START>>>...<<<FUTURE_QUESTIONS_END>>> (questions for pondering / the next conversation). Nothing else goes inside a block. The blocks coexist with any story guide in the same reply: keep them outside the guide's own structure, after it, so Scene Sentinel parses the guide and the receipt independently.",
             "- Ratings line: topic-id | assignments | basis: reason. Basis is exactly one of explicit: (the person stated the value or position in their own words), inferred: (your reasonable inference from their testimony — permitted, they need not set numbers by hand), set by hand (they set it on the widget/Hot List), or uncertain: (evidence is thin — say what is missing; an uncertain line is a question for confirmation, not a rating to apply blindly).",
             "- Assignments, integers -100..100, advocacy and receptivity independent — never infer receptivity merely from advocacy: named poles pole@advocacy=value and/or pole@receptivity=value; line topics only line@advocacy=value and/or line@receptivity=value; single topics this-appeals@advocacy=value and/or this-appeals@receptivity=value (or the named sole pole key); give/receive topics give=value and/or receive=value with no @advocacy/@receptivity. Appetite rides in the grammar: appetite@advocacy=value, appetite@receptivity=value, or appetite@give=value / appetite@receive=value — only where actually set or clearly testified.",
             "- Omitted means unchanged, never zero: leave out any value, topic, or flank the encounter did not establish; missing values must not become zeroes, and existing profile data is preserved unless your line proposes a supported update. Unchanged ratings need no line. A topic discussed with no opinion goes in MENTIONED, not ratings.",
-            "- Existing reasons: name | R:<topic-id>:<pole-key>#<n> | weight | stated-or-inferred, weight integer -100..100 (+100 holds fully, -100 rejects, 0 leaves cold). Cite only reason ids from this prompt; never invent one, and never attribute a research reason without supporting testimony from that person.",
-            "- New personal reasons (their own words, not in the map's list): an annotation line scoped to the pole it belongs to — topic-id | pole:<pole-key> | stated | personal reason: <their reason> — or topic scope topic-id | stated | personal reason: <their reason> where it belongs to the topic itself. Personal notes use the same forms without the prefix; movement conditions write would move if: <condition> as the annotation text. 255 characters or fewer per annotation.",
+            "- Existing reasons — match first, annotate last: name | R:<topic-id>:<pole-key>#<n> | weight | stated-or-inferred, weight integer -100..100 (+100 holds fully, -100 rejects, 0 leaves cold). When an explained position matches an existing pole reason in the appendix, encode that structured reason id and weight — that is what makes reasons comparable across people and AIs. Cite only reason ids from this prompt; never invent one, never force a distorting match, and never attribute a research reason without supporting testimony from that person.",
+            "- New personal reasons (only where no existing pole reason matches what they explained — check the appendix first; a matched reason belongs in REASON_WEIGHTS, not here): an annotation line scoped to the pole it belongs to — topic-id | pole:<pole-key> | stated | personal reason: <their reason> — or topic scope topic-id | stated | personal reason: <their reason> where it belongs to the topic itself. Personal notes use the same forms without the prefix; movement conditions write would move if: <condition> as the annotation text. 255 characters or fewer per annotation.",
             "- Topics outside the encounter core: any topic in the FULL MAP appendix the discussion actually reached may carry lines in any block, same grammar; topics never reached get no lines.",
-            "- Privacy and Veil: values a participant has veiled or not shared are not yours to disclose to other participants or in a shared receipt — a person's section contains only what they said or confirmed in this encounter; when in doubt, put it only in that person's own section and mark it uncertain:. Everything is provisional until that person confirms it on import (On Deck); nothing you write records itself.",
+            "- Future questions: one line per question in the FUTURE_QUESTIONS block, topic-id | the question, under that person's PROFILE line where the receipt carries sections. These are the pondering questions from the close of the conversation — live tensions, untested poles, would-move-if conditions, and any the person added — recorded with the profile so the next conversation, with any AI, opens from them. A question with no single home topic uses the nearest topic it grew from.",
+            "- How the receipt lands: explicit, inferred and set-by-hand lines apply automatically when the person pastes the receipt back — no manual rating, no per-topic confirmation drudgery. The app shows a before-to-after movement log with one-tap undo per topic or for the whole batch, so a wrong inference is reversed, not argued with. Only uncertain: lines wait On Deck for the person's decision, which is why uncertain must mean genuinely thin evidence, not caution. Write inferred lines as your best honest reading of their testimony; do not hedge a well-supported inference into uncertain, and do not dress a guess as inferred.",
+            "- Privacy and Veil: values a participant has veiled or not shared are not yours to disclose to other participants or in a shared receipt — a person's section contains only what they said or confirmed in this encounter; when in doubt, put it only in that person's own section and mark it uncertain:.",
             "- Worked example (EXAMPLE ONLY — real ids/values from the encounter replace these):",
             "<<<PREDICTED_RATINGS_START>>>",
             "MAP: " + (skinId || "questcapades"),
@@ -38755,7 +39008,11 @@ var sxShareCache = null;
             "<<<ANNOTATIONS_START>>>",
             "xqu0016 | pole:give | stated | personal reason: building the world is the game for me",
             "xqu0076 | stated | would move if: resurrection had a real cost",
-            "<<<ANNOTATIONS_END>>>"
+"<<<ANNOTATIONS_END>>>",
+            "<<<FUTURE_QUESTIONS_START>>>",
+            (names.length > 1 ? "PROFILE: " + names[0] : null),
+            "xqu0076 | If resurrection cost a memory each time, would death feel costly enough?",
+            "<<<FUTURE_QUESTIONS_END>>>"
         ].filter(Boolean).join("\n");
     }
 
@@ -38766,6 +39023,7 @@ var sxShareCache = null;
         var widgetLine = (opts && opts.widget === false) || typeof sxRatingWidgetInstructionText !== "function" ? "" : sxRatingWidgetInstructionText("ondeck");
         if (!multi) {
             return [
+                (typeof sxConversationDirectionInstruction === "function" ? sxConversationDirectionInstruction() : ""),
                 (typeof sxPastebackContractInstruction === "function" ? sxPastebackContractInstruction(opts) : ""),
                 "PREDICTED RATINGS — return these with the talk, in one block:",
                 "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. One line per question, in the order below, exactly:",
@@ -38785,8 +39043,8 @@ var sxShareCache = null;
                 ...sxPredictionPrincipleLines(),
                 "- A question this person has a firm position on (settled — visible in WHAT THIS PERSON HAS ALREADY SAID) is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless they explicitly endorse a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
                 "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
-                "- Every question the person expressed an opinion on gets a line, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics that were not discussed. Nothing else goes inside the block.",
-                "- Every prediction is provisional — a suggestion only, subject to the person's confirmation before anything is recorded.",
+                "- Every question the person expressed an opinion on gets a line, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no rating line — it waits as a future question for another conversation, never as manual homework. Do not add topics that were not discussed. Nothing else goes inside the block.",
+                "- Explicit and inferred lines apply automatically on paste-back, under a movement log with undo; mark genuinely thin evidence uncertain: and only that waits for the person's decision. Do not ask the person to rate anything by hand to make this receipt work.",
                 widgetLine,
                 ...sxMentionedInstructionLines(false),
                 "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
@@ -38797,6 +39055,7 @@ var sxShareCache = null;
         // attributes each prediction to the person who said it.
         var names = people.map(function (p) { return p.name; });
         return [
+            (typeof sxConversationDirectionInstruction === "function" ? sxConversationDirectionInstruction() : ""),
             (typeof sxPastebackContractInstruction === "function" ? sxPastebackContractInstruction(opts) : ""),
             "PREDICTED RATINGS — return these with the talk, in one block:",
             "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. There is more than one person in this conversation: " + names.join(", ") + ". Give each person's predictions under their own PROFILE line, in this form:",
@@ -38819,8 +39078,8 @@ var sxShareCache = null;
             ...sxPredictionPrincipleLines(),
             "- A question a person has a firm position on is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless that person explicitly endorses a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
             "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
-            "- Every question a person expressed an opinion on gets a line under their PROFILE section, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no line — it waits for them to rate manually. Do not add topics that were not discussed. Nothing else goes inside the block.",
-            "- Every prediction is provisional — a suggestion only, subject to that person's confirmation before anything is recorded.",
+            "- Every question a person expressed an opinion on gets a line under their PROFILE section, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no rating line — it waits as a future question for another conversation, never as manual homework. Do not add topics that were not discussed. Nothing else goes inside the block.",
+            "- Explicit and inferred lines apply automatically on paste-back, under a movement log with undo; mark genuinely thin evidence uncertain: and only that waits for that person's decision. Do not ask anyone to rate anything by hand to make this receipt work.",
             widgetLine,
             ...sxMentionedInstructionLines(true),
             "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
@@ -38938,12 +39197,12 @@ var sxShareCache = null;
                 "You | R:xtr0000:pole-a#1 | 75 | stated",
                 "<<<REASON_WEIGHTS_END>>>",
                 "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
-                "- Match reasons to what this person actually said in the conversation: a reason earns a line only where their own words point to it, never merely because it appears in the appendix or beside a pole they lean toward.",
+                "- Match reasons to what this person actually said in the conversation: search the appendix reasons for the topic and pole, and where an existing reason says what they explained, encode that id with its weight — structured reasons are preferred over any free-text note, because they compare. A reason earns a line only where their own words point to it, never merely because it appears in the appendix or beside a pole they lean toward; a note/annotation is only for the unmatched remainder.",
                 "- weight is an integer from -100 to 100: your prediction of how strongly this person will hold that reason after the indaba. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold. Forecast it genuinely where the evidence supports it: a reason can gain or lose weight through the discovery, connections and reframings the indaba developed, and a complementary reason can gain appreciation without displacing the conviction it sits beside. Do not simply reproduce the weight they came in with, and do not reward a reason merely for being advocated or receiving airtime.",
                 "- basis is the fourth and final field and must be exactly the one word stated or exactly the one word inferred — nothing before it, after it, or instead of it. Write stated if the person said the reason in their own words, or inferred if the predicted weight follows from what they said and what the indaba developed. An inferred weight is a provisional forecast of possible movement, never a report that they changed their mind.",
                 "- The name is always You — this person, the one listening. There is no other name in this block.",
-                "- Only reasons with sufficient evidence: reasons the person expressed an opinion on, or that the discovery of the indaba genuinely bears on. A reason on a topic they merely listened to, expressing no opinion, gets no line — that topic waits for them to rate manually. Do not pad the block.",
-                "- Every predicted weight is provisional — a suggestion only, subject to the person's confirmation before anything is recorded.",
+                "- Only reasons with sufficient evidence: reasons the person expressed an opinion on, or that the discovery of the indaba genuinely bears on. A reason on a topic they merely listened to, expressing no opinion, gets no line — that topic waits as a future question. Do not pad the block.",
+                "- Stated and inferred weights apply automatically on paste-back under the movement log with undo; encode your best honest match rather than leaving the reasoning in a note.",
                 "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba reason weights here, alongside the predicted ratings."
             ];
         } else {
@@ -38957,12 +39216,12 @@ var sxShareCache = null;
                 names[0] + " | R:xtr0000:pole-a#1 | 75 | inferred",
                 "<<<REASON_WEIGHTS_END>>>",
                 "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
-                "- Match reasons to what that person actually said in the conversation: a reason earns a line only where their own words point to it, never merely because it appears in the appendix or beside a pole they lean toward.",
+                "- Match reasons to what that person actually said in the conversation: search the appendix reasons for the topic and pole, and where an existing reason says what they explained, encode that id with its weight — structured reasons are preferred over any free-text note, because they compare. A reason earns a line only where their own words point to it, never merely because it appears in the appendix or beside a pole they lean toward; a note/annotation is only for the unmatched remainder.",
                 "- weight is an integer from -100 to 100: your prediction of how strongly that person will hold that reason after the indaba. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold. Forecast it genuinely where the evidence supports it: a reason can gain or lose weight through the discovery, connections and reframings the indaba developed, and a complementary reason can gain appreciation without displacing the conviction it sits beside. Do not simply reproduce the weight they came in with, and do not reward a reason merely for being advocated or receiving airtime.",
                 "- basis is the fourth and final field and must be exactly the one word stated or exactly the one word inferred — nothing before it, after it, or instead of it. Write stated if the person said the reason in their own words, or inferred if the predicted weight follows from what they said and what the indaba developed. An inferred weight is a provisional forecast of possible movement, never a report that they changed their mind.",
                 "- The name is the person whose reason it is — exactly " + names.join(" or ") + ", as listed in the conversation above. Each person's reasons carry their own name. There is no 'You' in this block.",
-                "- Only reasons with sufficient evidence: reasons that person expressed an opinion on, or that the discovery of the indaba genuinely bears on. A reason on a topic they merely listened to, expressing no opinion, gets no line — that topic waits for them to rate manually. Do not pad the block.",
-                "- Every predicted weight is provisional — a suggestion only, subject to that person's confirmation before anything is recorded.",
+                "- Only reasons with sufficient evidence: reasons that person expressed an opinion on, or that the discovery of the indaba genuinely bears on. A reason on a topic they merely listened to, expressing no opinion, gets no line — that topic waits as a future question. Do not pad the block.",
+                "- Stated and inferred weights apply automatically on paste-back under the movement log with undo; encode your best honest match rather than leaving the reasoning in a note.",
                 "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba reason weights here, alongside the predicted ratings."
             ];
         }
@@ -38995,13 +39254,13 @@ var sxShareCache = null;
             "topic-id | stated | annotation text",
             "topic-id | pole:<pole-key> | stated | annotation text",
             "topic-id | reason:<reason-id> | stated | annotation text",
-            "An annotation is a free-text personal note — what this person wants remembered — attached to a whole topic, to one pole of a topic, or to one recorded reason. It extends or qualifies the topic, pole or reason; it never changes the map itself.",
+            "An annotation is a free-text personal note — what this person wants remembered — attached to a whole topic, to one pole of a topic, or to one recorded reason. It is the last resort, not the default: if what they explained matches an existing pole reason, encode that structured reason id and weight in REASON_WEIGHTS instead, and annotate only what no recorded reason covers. It extends or qualifies the topic, pole or reason; it never changes the map itself.",
             "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
             "- pole:<pole-key> names one pole of that topic — use only the pole keys shown for the topic in this prompt; on a topic the appendix marks as a line topic, the pole scope is pole:line, never a named spectrum pole. reason:<reason-id> names one recorded reason — use only ids from REASON IDS YOU CAN CITE below, exactly as written; never invent one.",
             "- stated means the person said the annotation in their own words; inferred means it follows from what they said. Say which, on every line.",
             "- Keep each annotation to 255 characters or fewer, scope tag included. A longer annotation is rejected whole — the app cannot store it, and it will not be shortened for you.",
             "- Only annotations the talk actually drew out. An annotation for a topic, pole or reason the person never touched gets no line. Do not pad the block. An empty block means no annotations — that is fine, and the block may be left out entirely.",
-            "- These are suggestions only — the person confirms each one before anything is recorded."
+            "- Annotations apply automatically on paste-back as private notes under the movement log with undo — which is exactly why a matched recorded reason must go in REASON_WEIGHTS instead of here."
         ];
         if (!multi) {
             head.push("Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):");
@@ -39120,6 +39379,53 @@ var sxShareCache = null;
         if (invalid) return { delimited: true, invalid: true, annotations: [], error: invalid };
         if (!annotations.length) return { delimited: true, invalid: true, annotations: [], error: "The annotations block has no usable lines." };
         return { delimited: true, invalid: false, annotations: annotations, error: null };
+    }
+
+
+    // Future-questions parser (owner ruling 2026-12-14) — the
+    // <<<FUTURE_QUESTIONS_START>>> / <<<FUTURE_QUESTIONS_END>>>
+    // block: questions for pondering from the close of the
+    // conversation, recorded with the profile so the next
+    // conversation (any AI) opens from them. One line per
+    // question: topic-id | the question, under PROFILE sections
+    // where the receipt carries them. Partial acceptance like
+    // ratings: a bad line is rejected by name, good lines land.
+    function sxParseFutureQuestions(rawText, validTopics, validProfiles) {
+        var src = String(rawText || "");
+        var openTag = "<<<FUTURE_QUESTIONS_START>>>";
+        var closeTag = "<<<FUTURE_QUESTIONS_END>>>";
+        var starts = src.split(openTag).length - 1, ends = src.split(closeTag).length - 1;
+        if (!starts && !ends) return { delimited: false, invalid: false, questions: [], rejections: [], error: null };
+        if (starts !== 1 || ends !== 1) return { delimited: true, invalid: true, questions: [], rejections: [], error: "The future-questions block must appear exactly once." };
+        var sIdx = src.indexOf(openTag), eIdx = src.indexOf(closeTag);
+        if (sIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, questions: [], rejections: [], error: "The future-questions block is not properly closed." };
+        var body = src.slice(sIdx + openTag.length, eIdx).trim();
+        var multi = !!(validProfiles && validProfiles.length > 1);
+        var named = !!(validProfiles && validProfiles.length);
+        var questions = [], rejections = [], currentProfile = null;
+        body.split(/\r?\n/).forEach(function (line) {
+            line = line.trim();
+            if (!line) return;
+            var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
+            if (pm) {
+                if (!named) { rejections.push({ error: "A PROFILE line appears in a one-person future-questions block." }); return; }
+                var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === pm[1].trim().toLowerCase(); });
+                if (hits.length !== 1) { rejections.push({ error: "Unknown person in the future questions: " + pm[1].trim() + "." }); return; }
+                currentProfile = hits[0];
+                return;
+            }
+            if (multi && !currentProfile) { rejections.push({ error: "A future question appears before any PROFILE line." }); return; }
+            var bar = line.indexOf("|");
+            if (bar < 0) { rejections.push({ error: "Each future question must be topic-id | the question (" + line.slice(0, 60) + ")." }); return; }
+            var tid = line.slice(0, bar).trim();
+            var q = line.slice(bar + 1).trim().slice(0, 500);
+            var info = validTopics && validTopics[tid];
+            if (!info) { rejections.push({ error: "Unknown topic in the future questions: " + tid + "." }); return; }
+            if (!q) { rejections.push({ error: "A future question for " + tid + " is empty." }); return; }
+            questions.push({ topicId: tid, label: info.label || tid, question: q, profileName: currentProfile || (named && !multi ? validProfiles[0] : null) });
+        });
+        if (!questions.length) return { delimited: true, invalid: true, questions: [], rejections: rejections, error: rejections.length ? rejections[0].error : "The future-questions block is empty." };
+        return { delimited: true, invalid: false, questions: questions, rejections: rejections, error: null };
     }
 
     // The scope key for a pending annotation: topic + scope + target.
@@ -39746,14 +40052,15 @@ var sxShareCache = null;
     // the talk's topic list; the ratings and reasons are the valid
     // parsed blocks only. A paste with no valid block clears the
     // entry (the paste-back is gone). Returns the entry or null.
-    function sxMapTalkPendingSet(profileId, topicIds, ratingsRes, reasonsRes, annotationsRes, mentionedRes) {
+    function sxMapTalkPendingSet(profileId, topicIds, ratingsRes, reasonsRes, annotationsRes, mentionedRes, futureRes) {
         if (!profileId) return null;
         var hasRatings = !!(ratingsRes && ratingsRes.delimited && !ratingsRes.invalid && ratingsRes.predictions && ratingsRes.predictions.length);
         var hasReasons = !!(reasonsRes && reasonsRes.delimited && !reasonsRes.invalid && reasonsRes.weights && reasonsRes.weights.length);
         var hasAnnotations = !!(annotationsRes && annotationsRes.delimited && !annotationsRes.invalid && annotationsRes.annotations && annotationsRes.annotations.length);
         var hasMentioned = !!(mentionedRes && mentionedRes.delimited && !mentionedRes.invalid && mentionedRes.mentioned && mentionedRes.mentioned.length);
-        if (!hasRatings && !hasReasons && !hasAnnotations && !hasMentioned) { delete __sxMapTalkPending[profileId]; return null; }
-        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {}, mentioned: [] };
+        var hasFuture = !!(futureRes && futureRes.delimited && !futureRes.invalid && futureRes.questions && futureRes.questions.length);
+        if (!hasRatings && !hasReasons && !hasAnnotations && !hasMentioned && !hasFuture) { delete __sxMapTalkPending[profileId]; return null; }
+        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {}, mentioned: [], futureQuestions: [] };
         // scope is the prompt's topic list, kept as a record of the
         // talk's range only — it never implies a topic was
         // mentioned (2026-12-12). entry.mentioned, from the
@@ -39763,6 +40070,7 @@ var sxShareCache = null;
         entry.ratings = {};
         entry.reasons = {};
         entry.annotations = {};
+        entry.futureQuestions = hasFuture ? futureRes.questions.map(function (q) { return { topicId: q.topicId, label: q.label, question: q.question }; }) : [];
         if (hasRatings) ratingsRes.predictions.forEach(function (p) {
             entry.ratings[p.topicId] = { poles: p.poles, receptivity: p.receptivity || {}, appetites: p.appetites || {}, label: p.label, reason: p.reason, basis: p.basis || null };
         });
@@ -39797,12 +40105,13 @@ var sxShareCache = null;
         var parked = __sxMapTalkPending[fromKey];
         if (!parked) return;
         delete __sxMapTalkPending[fromKey];
-        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {}, mentioned: [] };
+        var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {}, mentioned: [], futureQuestions: [] };
         if (parked.scope && parked.scope.length) entry.scope = parked.scope.slice();
         if (parked.mentioned && parked.mentioned.length) entry.mentioned = parked.mentioned.slice();
         Object.keys(parked.ratings || {}).forEach(function (k) { entry.ratings[k] = parked.ratings[k]; });
         Object.keys(parked.reasons || {}).forEach(function (k) { entry.reasons[k] = parked.reasons[k]; });
         Object.keys(parked.annotations || {}).forEach(function (k) { entry.annotations[k] = parked.annotations[k]; });
+        if (parked.futureQuestions && parked.futureQuestions.length) entry.futureQuestions = parked.futureQuestions.slice();
         __sxMapTalkPending[profileId] = entry;
     }
     function sxMapTalkPendingAdopt(profileId) {
@@ -40160,6 +40469,34 @@ var sxShareCache = null;
                     var wasTarget = targetProfileId && person.id === targetProfileId;
                     var created = sxCreateReceiptProfile(person);
                     if (wasTarget && created) targetProfileId = created;
+                    // Auto-apply the parked receipt onto the profile
+                    // just created (2026-12-14): creation was the
+                    // only gate; uncertain lines stay pending.
+                    var realId = created || (person.id && String(person.id).indexOf("__new__") !== 0 ? person.id : null);
+                    if (realId) {
+                        var pend = sxMapTalkPending(realId);
+                        if (pend) {
+                            var applied = sxAutoApplyReceipt(realId, {
+                                ratings: Object.keys(pend.ratings || {}).map(function (tid) {
+                                    var r = pend.ratings[tid];
+                                    return { topicId: tid, label: r.label, poles: r.poles, receptivity: r.receptivity, appetites: r.appetites, reason: r.reason, basis: r.basis };
+                                }),
+                                weights: Object.keys(pend.reasons || {}).map(function (rid) {
+                                    var w = pend.reasons[rid];
+                                    return { topicId: w.topicId, label: w.label, reasonId: rid, text: w.text, weight: w.weight, basis: w.basis };
+                                }),
+                                annotations: Object.keys(pend.annotations || {}).map(function (k) { return pend.annotations[k]; }),
+                                futureQuestions: pend.futureQuestions || []
+                            });
+                            applied.waiting.forEach(function () {});
+                            Object.keys(pend.ratings || {}).forEach(function (tid) {
+                                if (!applied.waiting.some(function (w) { return w.topicId === tid; })) delete pend.ratings[tid];
+                            });
+                            pend.reasons = {};
+                            pend.annotations = {};
+                            pend.futureQuestions = [];
+                        }
+                    }
                 }
             });
         }
@@ -40228,7 +40565,164 @@ var sxShareCache = null;
         }, 300);
     }
 
-    // Parse a paste-back and show the "Go to Hot List" button when
+
+    // Auto-apply (owner ruling 2026-12-14): explicit, inferred
+    // and set-by-hand receipt lines apply on paste-back — the
+    // person just talked; manual rating and per-topic
+    // confirmation are gone. Review-after replaces gate-before:
+    // every applied batch lands in a movement log (before ->
+    // after, basis, reason) with one-tap undo per topic or for
+    // the whole batch, restoring the exact prior rating object /
+    // reason weight / note absence. Only uncertain: lines stay
+    // pending On Deck. The log is session state; the ratings,
+    // reasons, notes and future questions it records are profile
+    // data and persist/export with the profile.
+    var __sxMovementLog = {};
+    var __sxMovementSeq = 0;
+    function sxMovementLog(profileId) {
+        return (profileId && __sxMovementLog[profileId]) || [];
+    }
+    function sxClonePlain(v) {
+        if (v === null || v === undefined) return null;
+        try { return JSON.parse(JSON.stringify(v)); } catch (e) { return null; }
+    }
+    // Apply one person's parsed receipt bucket to a real loaded
+    // profile. bucket: { ratings, weights, annotations,
+    // futureQuestions }. Returns { applied, waiting, batch } —
+    // waiting holds the uncertain lines left pending.
+    function sxAutoApplyReceipt(profileId, bucket) {
+        var out = { applied: 0, waiting: [], batch: null };
+        if (!profileId || !bucket) return out;
+        var store = null;
+        try { store = window.FlexcapadesStore; } catch (e) {}
+        if (!store || typeof store.getProfile !== "function" || !store.getProfile(profileId)) return out;
+        var skinType = "stance";
+        try { var sk = sxMapTalkSkin(); if (sk && (sk.id || sk.type)) skinType = sk.id || sk.type; } catch (e) {}
+        var items = [];
+        (bucket.ratings || []).forEach(function (pred) {
+            var basis = pred.basis || "inferred";
+            if (basis === "uncertain") { out.waiting.push(pred); return; }
+            var beforeRaw = sxClonePlain(store.getRating(profileId, pred.topicId));
+            var before = {
+                poles: sxMapTalkRecordedPoles(profileId, pred.topicId),
+                receptivity: sxMapTalkRecordedReceptivity(profileId, pred.topicId),
+                appetites: sxMapTalkRecordedAppetites(profileId, pred.topicId)
+            };
+            if (!sxWritePredictedRating(profileId, pred.topicId, pred.poles || {}, skinType, pred.receptivity || {}, pred.appetites || {})) { out.waiting.push(pred); return; }
+            items.push({
+                kind: "rating", topicId: pred.topicId, label: pred.label || pred.topicId,
+                basis: basis, reason: pred.reason || "", before: before, beforeRaw: beforeRaw,
+                after: { poles: pred.poles || {}, receptivity: pred.receptivity || {}, appetites: pred.appetites || {} },
+                undone: false
+            });
+            out.applied += 1;
+        });
+        (bucket.weights || []).forEach(function (w) {
+            var beforeW = sxMapTalkRecordedReasonWeight(profileId, w.topicId, w.reasonId);
+            if (!sxWritePredictedReason(profileId, { topicId: w.topicId, reasonId: w.reasonId, weight: w.weight, basis: w.basis })) return;
+            items.push({
+                kind: "reason", topicId: w.topicId, label: w.label || w.topicId, reasonId: w.reasonId,
+                text: w.text || w.reasonId, basis: w.basis || "inferred",
+                before: beforeW, after: w.weight, undone: false
+            });
+            out.applied += 1;
+        });
+        (bucket.annotations || []).forEach(function (a) {
+            var existing = [];
+            try {
+                var st = (window.SX && window.SX.State) || null;
+                var all = st && typeof st.getNotes === "function" ? st.getNotes(profileId) || {} : {};
+                if (Array.isArray(all[a.topicId])) existing = all[a.topicId].slice();
+            } catch (e) {}
+            var wasThere = existing.indexOf(a.stored) >= 0;
+            if (!sxWritePendingAnnotation(profileId, a.topicId, a.stored, false)) return;
+            items.push({
+                kind: "annotation", topicId: a.topicId, label: a.label || a.topicId,
+                basis: a.basis || "inferred", text: a.text || "", stored: a.stored,
+                wasThere: wasThere, undone: false
+            });
+            out.applied += 1;
+        });
+        (bucket.futureQuestions || []).forEach(function (q) {
+            var recorded = false;
+            try {
+                if (window.SX && typeof window.SX.sxRecordFutureQuestion === "function") {
+                    recorded = !!window.SX.sxRecordFutureQuestion(profileId, { topic: q.topicId, question: q.question, source: "paste-back" });
+                }
+            } catch (e) {}
+            if (!recorded) return;
+            items.push({
+                kind: "future-question", topicId: q.topicId, label: q.label || q.topicId,
+                basis: "inferred", text: q.question, undone: false
+            });
+            out.applied += 1;
+        });
+        if (items.length) {
+            __sxMovementSeq += 1;
+            var batch = { id: "batch-" + __sxMovementSeq, at: new Date().toISOString(), profileId: profileId, items: items };
+            (__sxMovementLog[profileId] || (__sxMovementLog[profileId] = [])).unshift(batch);
+            if (__sxMovementLog[profileId].length > 20) __sxMovementLog[profileId] = __sxMovementLog[profileId].slice(0, 20);
+            out.batch = batch;
+        }
+        return out;
+    }
+    // Undo one movement-log item: restore the exact prior state.
+    function sxUndoMovementItem(profileId, batchId, itemIndex) {
+        var batches = __sxMovementLog[profileId] || [];
+        var batch = null;
+        batches.forEach(function (b) { if (b.id === batchId) batch = b; });
+        if (!batch) return false;
+        var item = batch.items[itemIndex];
+        if (!item || item.undone) return false;
+        var store = null;
+        try { store = window.FlexcapadesStore; } catch (e) {}
+        try {
+            if (item.kind === "rating") {
+                if (!store || typeof store.getProfile !== "function") return false;
+                var ratings = store.getProfile(profileId);
+                if (!ratings) return false;
+                if (item.beforeRaw === null) delete ratings[item.topicId];
+                else ratings[item.topicId] = sxClonePlain(item.beforeRaw);
+                if (typeof store.markDirty === "function") store.markDirty(profileId);
+            } else if (item.kind === "reason") {
+                if (item.before === null || item.before === undefined) {
+                    if (typeof window.__sxClearReasonWeight !== "function") return false;
+                    window.__sxClearReasonWeight(profileId, item.topicId, item.reasonId);
+                } else {
+                    if (typeof window.__sxSetReasonWeight !== "function") return false;
+                    window.__sxSetReasonWeight(profileId, item.topicId, item.reasonId, item.before, "steward-inferred", null, { confirmed: true });
+                }
+            } else if (item.kind === "annotation") {
+                if (!item.wasThere) {
+                    var st = (window.SX && window.SX.State) || null;
+                    var notes = st && st.raw && st.raw.notes ? st.raw.notes[profileId] : null;
+                    if (notes && Array.isArray(notes[item.topicId])) {
+                        notes[item.topicId] = notes[item.topicId].filter(function (n) { return n !== item.stored; });
+                    }
+                    if (store && typeof store.markDirty === "function") store.markDirty(profileId);
+                }
+            } else if (item.kind === "future-question") {
+                if (window.SX && typeof window.SX.sxClearFutureQuestion === "function") {
+                    window.SX.sxClearFutureQuestion(profileId, item.topicId, item.text);
+                }
+            } else return false;
+        } catch (e) { return false; }
+        item.undone = true;
+        return true;
+    }
+    function sxUndoMovementBatch(profileId, batchId) {
+        var batches = __sxMovementLog[profileId] || [];
+        var batch = null;
+        batches.forEach(function (b) { if (b.id === batchId) batch = b; });
+        if (!batch) return 0;
+        var n = 0;
+        for (var i = batch.items.length - 1; i >= 0; i--) {
+            if (sxUndoMovementItem(profileId, batchId, i)) n += 1;
+        }
+        return n;
+    }
+
+    // Parse a paste-back, auto-apply what it establishes, and show the "Go to Hot List" button when
     // it yields anything to confirm. Shared by the Setter and Scribe
     // paste fields. topicIds: the talk's topics (the map-talk
     // context). Both blocks are parsed independently and fail-closed
@@ -40272,6 +40766,7 @@ var sxShareCache = null;
         var res2 = sxParsePredictedReasons(rawText, lookup, validNames);
         var res3 = sxParsePredictedAnnotations(rawText, valid, lookup, validNames);
         var res4 = sxParseMentionedTopics(rawText, valid, validNames);
+        var res5 = sxParseFutureQuestions(rawText, valid, validNames);
         // The paste-back's predictions become the On Deck pending
         // state, filed per person: a loaded profile's id, a new
         // person's placeholder key (adopted onto the created
@@ -40291,20 +40786,41 @@ var sxShareCache = null;
             return byProfile[id] || (byProfile[id] = {
                 id: id, name: person ? person.name : "You",
                 isNew: !!(person && person.isNew), isYou: !!(person && person.isYou),
-                ratings: [], weights: [], annotations: [], mentioned: []
+                ratings: [], weights: [], annotations: [], mentioned: [], futureQuestions: []
             });
         };
         (res.predictions || []).forEach(function (p) { bucket(bucketFor(p.profileName)).ratings.push(p); });
         (res2.weights || []).forEach(function (w) { bucket(bucketFor(w.name)).weights.push(w); });
         (res3.annotations || []).forEach(function (a) { bucket(bucketFor(a.profileName)).annotations.push(a); });
         (res4.mentioned || []).forEach(function (m) { bucket(bucketFor(m.profileName)).mentioned.push(m); });
+        (res5.questions || []).forEach(function (q) { bucket(bucketFor(q.profileName)).futureQuestions.push(q); });
         var bucketIds = Object.keys(byProfile);
+        // Auto-apply (2026-12-14): a bucket filed under a real
+        // loaded profile applies now — explicit/inferred ratings,
+        // reason weights, annotations, future questions — under
+        // the movement log. Only uncertain lines stay pending.
+        // A bucket parked under a placeholder (new person, or no
+        // profile yet) stays pending whole and auto-applies when
+        // the Hot List door creates the profile.
+        var appliedCount = 0;
+        bucketIds.forEach(function (pid) {
+            var bk = byProfile[pid];
+            bk.applied = 0;
+            if (String(pid).indexOf("__new__") === 0) return;
+            var store0 = null;
+            try { store0 = window.FlexcapadesStore; } catch (e) {}
+            if (!store0 || typeof store0.getProfile !== "function" || !store0.getProfile(pid)) return;
+            var applied = sxAutoApplyReceipt(pid, bk);
+            bk.applied = applied.applied;
+            appliedCount += applied.applied;
+            bk.ratings = applied.waiting;
+            bk.weights = [];
+            bk.annotations = [];
+            bk.futureQuestions = [];
+        });
         if (!bucketIds.length) {
-            // Nothing valid for anyone: clear the default key; a
-            // single known person's stale pending clears too (the
-            // paste-back that fed it is gone), others untouched.
-            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3, res4);
-            if (people.length === 1) sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3, res4);
+            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3, res4, res5);
+            if (people.length === 1) sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3, res4, res5);
         } else {
             bucketIds.forEach(function (pid) {
                 var bk = byProfile[pid];
@@ -40312,12 +40828,13 @@ var sxShareCache = null;
                     { delimited: true, invalid: false, predictions: bk.ratings },
                     { delimited: true, invalid: false, weights: bk.weights },
                     { delimited: true, invalid: false, annotations: bk.annotations },
-                    { delimited: true, invalid: false, mentioned: bk.mentioned || [] });
+                    { delimited: true, invalid: false, mentioned: bk.mentioned || [] },
+                    { delimited: true, invalid: false, questions: bk.futureQuestions || [] });
             });
         }
         var waitingCount = bucketIds.reduce(function (n, pid) {
             var bk = byProfile[pid];
-            return n + bk.ratings.length + bk.weights.length + bk.annotations.length + bk.mentioned.length;
+            return n + bk.ratings.length + bk.weights.length + bk.annotations.length + bk.mentioned.length + (bk.futureQuestions || []).length;
         }, 0);
         var newPeople = people.filter(function (p) { return p.isNew && byProfile[p.id]; });
         if (statusEl) {
@@ -40329,8 +40846,13 @@ var sxShareCache = null;
             else if (res.delimited && res.rejections && res.rejections.length) msgs.push("Some predicted-rating lines were not used: " + res.rejections.map(function (r) { return r.error; }).join(" "));
             if (res2.delimited && res2.invalid) msgs.push("Predicted reasons not used: " + (res2.error || "the block could not be read."));
             if (res3.delimited && res3.invalid) msgs.push("Annotations not used: " + (res3.error || "the block could not be read."));
-            if (!waitingCount) {
+            if (res5.delimited && res5.invalid) msgs.push("Future questions not used: " + (res5.error || "the block could not be read."));
+            else if (res5.delimited && res5.rejections && res5.rejections.length) msgs.push("Some future-question lines were not used: " + res5.rejections.map(function (r) { return r.error; }).join(" "));
+            if (!waitingCount && !appliedCount) {
                 statusEl.textContent = msgs.join(" ");
+            } else if (!waitingCount) {
+                statusEl.textContent = (msgs.length ? msgs.join(" ") + " " : "")
+                    + appliedCount + " item" + (appliedCount === 1 ? "" : "s") + " applied from the receipt — see the movement log On Deck to review or undo.";
             } else {
                 var bits = [];
                 bucketIds.forEach(function (pid) {
@@ -40339,21 +40861,23 @@ var sxShareCache = null;
                     if (bk.ratings.length) bits.push(bk.ratings.length + " predicted rating" + (bk.ratings.length === 1 ? "" : "s") + who);
                     if (bk.weights.length) bits.push(bk.weights.length + " predicted reason" + (bk.weights.length === 1 ? "" : "s") + who);
                     if (bk.annotations.length) bits.push(bk.annotations.length + " annotation" + (bk.annotations.length === 1 ? "" : "s") + who);
+                    if ((bk.futureQuestions || []).length) bits.push(bk.futureQuestions.length + " future question" + (bk.futureQuestions.length === 1 ? "" : "s") + who);
                 });
                 var notice = "";
                 if (newPeople.length) {
                     notice = " No profile named " + newPeople.map(function (p) { return p.name; }).join(" or ")
                         + " is loaded on this map yet — going to the Hot List creates "
                         + (newPeople.length === 1 ? "one with that name" : "profiles with those names")
-                        + " (rename or fill in details anytime). Until then nothing is recorded and nothing is lost: the predictions wait here.";
+                        + " (rename or fill in details anytime) and the receipt applies then, under the movement log. Until then nothing is lost: it waits here.";
                 }
                 statusEl.textContent = (msgs.length ? msgs.join(" ") + " " : "")
-                    + bits.join(" and ") + " are waiting on the Hot List — go there to confirm them." + notice;
+                    + (appliedCount ? appliedCount + " item" + (appliedCount === 1 ? "" : "s") + " applied from the receipt (movement log On Deck, undo there). " : "")
+                    + bits.join(" and ") + " are waiting on the Hot List" + (newPeople.length ? " for the new profile" : " — only uncertain lines wait for your decision") + "." + notice;
             }
         }
         if (container) {
             container.replaceChildren();
-            if (!waitingCount) {
+            if (!waitingCount && !appliedCount) {
                 container.hidden = true;
             } else {
                 container.hidden = false;
@@ -40371,13 +40895,13 @@ var sxShareCache = null;
                 var targetId = null;
                 for (var i = 0; i < people.length; i++) {
                     var bk3 = byProfile[people[i].id];
-                    if (bk3 && ((bk3.ratings.length + bk3.weights.length + bk3.annotations.length + bk3.mentioned.length) > 0)) { targetId = people[i].id; break; }
+                    if (bk3 && ((bk3.ratings.length + bk3.weights.length + bk3.annotations.length + bk3.mentioned.length + (bk3.futureQuestions || []).length + (bk3.applied || 0)) > 0)) { targetId = people[i].id; break; }
                 }
                 btn.addEventListener("click", function () { sxGoToHotListOnDeck(targetId, people); });
                 container.appendChild(btn);
             }
         }
-        return { ratings: res, reasons: res2, annotations: res3, mentioned: res4, profiles: byProfile, people: people, voices: resolution.voices };
+        return { ratings: res, reasons: res2, annotations: res3, mentioned: res4, futureQuestions: res5, applied: appliedCount, profiles: byProfile, people: people, voices: resolution.voices };
     }
 
     SX.sxMapTalkReference = null;
@@ -40416,6 +40940,14 @@ var sxShareCache = null;
     SX.sxWritePendingAnnotation = sxWritePendingAnnotation;
     SX.sxParsePredictedReasons = sxParsePredictedReasons;
     SX.sxParseMentionedTopics = sxParseMentionedTopics;
+    SX.sxParseFutureQuestions = sxParseFutureQuestions;
+    SX.sxConversationDirectionInstruction = sxConversationDirectionInstruction;
+    SX.sxAutoApplyReceipt = sxAutoApplyReceipt;
+    SX.sxClipboardPasteReceipt = sxClipboardPasteReceipt;
+    SX.sxWrapCopyPasteFields = sxWrapCopyPasteFields;
+    SX.sxMovementLog = sxMovementLog;
+    SX.sxUndoMovementItem = sxUndoMovementItem;
+    SX.sxUndoMovementBatch = sxUndoMovementBatch;
     SX.sxMapTalkRecordedPoles = sxMapTalkRecordedPoles;
     SX.sxMapTalkRecordedReceptivity = sxMapTalkRecordedReceptivity;
     SX.sxMapTalkRecordedAppetites = sxMapTalkRecordedAppetites;
@@ -41106,20 +41638,21 @@ var sxShareCache = null;
         });
         parts.push("");
         parts.push("THE DISTINCTIONS — these are rules, not suggestions. A suggestion that violates one is rejected, not softened:");
-        parts.push("- Discovery vs prediction: the conversation and this rating proposal are separate passes. Forecast from what was said above and from the discovery the indaba developed — the insights, connections, tensions and reframings — weighing advocacy, receptivity, compatibility with existing conviction, and the substance of the reasoning, never mere advocacy or airtime. Never record anything here — every prediction is provisional, a suggestion the person reviews and confirms or rejects.");
+        parts.push("- Discovery vs prediction: the conversation and this rating proposal are separate passes. Forecast from what was said above and from the discovery the indaba developed — the insights, connections, tensions and reframings — weighing advocacy, receptivity, compatibility with existing conviction, and the substance of the reasoning, never mere advocacy or airtime. Explicit and inferred lines apply automatically on paste-back under a movement log with undo; only genuinely uncertain lines wait for the person's decision.");
         parts.push("- Explicit vs inferred: mark each suggestion by its basis. Explicit means the person stated it in their own words; inferred means it is a forecast that follows from what they said and what the indaba developed. Inferred is the weaker claim and is always labelled as such (the reason must say so). Never manufacture a change of mind: reporting movement as fact that did not happen is forbidden, while a legitimate prediction — a provisional forecast of possible movement — is the job.");
         // Say the reason why (2026-12-11, owner order): the
         // look-back states the person's reason in plain words in
         // its output — it does not merely point at the transcript
         // and leave the meaning to be inferred from it.
+        parts.push("- Match the reason structurally: when an explained position matches an existing pole reason in the appendix, encode that reason id with a weight in REASON_WEIGHTS — structured reasons compare across people and AIs. A free-text note/annotation is only for reasoning no recorded reason covers; never file a self-written sentence where a recorded reason fits, and use any notes carried in this prompt as working material to open from and test, not decoration.");
         parts.push("- State the reason why: for every topic you infer a rating for, say the person's reason in plain words — the reason they gave during the talk, as they said it. Do not merely point at the transcript and infer a rating from it; the reason itself is part of the output. Prefer a reason the person stated over a reason merely listed in the prompt. If the person never gave a reason for a topic, say so plainly rather than borrowing one from the list.");
         parts.push("- Considering vs endorsed: curiosity is not willingness, and willingness is not endorsement. Advocacy moves in a prediction only on explicit endorsement: without it, predicted advocacy stays at the person's existing rating. A person who says something sounds interesting but they have never tried it is considering — forecast receptivity, appreciation or uncertainty from that if the evidence supports it, but never move their advocacy for it.");
-        parts.push("- Unknown vs neutral: a missing rating means no position, never neutral (0). A pass, an \"I don't know\", a decline, a topic never reached, and a topic the person merely listened to without expressing an opinion are all unknown — leave them unset, with no predicted line and no receptivity nudge; they wait for the person to rate manually. Prediction applies where an opinion was expressed during the discussion.");
+        parts.push("- Unknown vs neutral: a missing rating means no position, never neutral (0). A pass, an \"I don't know\", a decline, a topic never reached, and a topic the person merely listened to without expressing an opinion are all unknown — leave them unset, with no predicted line and no receptivity nudge; they wait as future questions, never manual homework. Prediction applies where an opinion was expressed during the discussion.");
         parts.push("- Experience vs desire: what the person has done is experience; what they want is desire. Competence is not enjoyment; fantasy is not intention. A person who has done something for years but is tired of it does not get a high desire rating from their experience, and a person who has never tried something but wants to does not get an experience rating.");
         parts.push("- Advocacy vs receptivity: a statement of support (\"I love this\") is advocacy; a statement of openness (\"I'd try it\") is receptivity. They are separate flanks — never blend them into one number, and never assume openness means acceptance. Advocacy values in the ratings block — written explicitly as pole@advocacy=value, or line@advocacy=value on a line topic — move only on explicit endorsement; forecast receptivity numerically as pole@receptivity=value, or line@receptivity=value on a line topic — receptivity is the flank a prediction can most legitimately write after listening — and name appreciation and uncertainty in the reason line.");
         parts.push("- Never infer sensitive traits: do not infer a sensitive trait (health, sexuality, belief, politics, or anything in that class) from the conversation, even if it seems to point that way. If a topic touches one, leave it unrated.");
-        parts.push("- Never invent a preference: a topic the person expressed no opinion on gets no suggestion — it waits to be rated manually. Where the evidence is thin, say so in the reason rather than guessing; predicted movement may equally be a strengthened conviction, weakened opposition, greater appreciation, greater uncertainty, or no change whatsoever.");
-        parts.push("- Starting point, not outcome: if WHAT THIS PERSON HAS ALREADY SAID (below) already records a rating on a topic, that rating is where the prediction starts, not where it must end. A predicted advocacy value may differ from it only where the person explicitly endorsed the new position during the discussion; receptivity, appreciation, uncertainty and reason weights are forecast genuinely from the indaba's discovery. Nothing is silently overwritten — the review names every predicted change, and the person confirms each one.");
+        parts.push("- Never invent a preference: a topic the person expressed no opinion on gets no suggestion — it waits as a future question. Where the evidence is thin, say so in the reason rather than guessing; predicted movement may equally be a strengthened conviction, weakened opposition, greater appreciation, greater uncertainty, or no change whatsoever.");
+        parts.push("- Starting point, not outcome: if WHAT THIS PERSON HAS ALREADY SAID (below) already records a rating on a topic, that rating is where the prediction starts, not where it must end. A predicted advocacy value may differ from it only where the person explicitly endorsed the new position during the discussion; receptivity, appreciation, uncertainty and reason weights are forecast genuinely from the indaba's discovery. Movement is never silent — the movement log names every change before-to-after with undo.");
         if (multi) {
             parts.push("- Agreement vs disagreement: the talk steered toward where they agree and where they disagree. A topic they agree on gets the same direction from both; a topic they disagree on gets different directions — never average them into one middle position, and never copy one person's rating onto the other. Each person's rating comes only from what THAT person said.");
             parts.push("- Never attribute by guessing: a turn belongs to the person its speaker label names, or to the person whose turn it was. If a turn's speaker is unclear, leave that topic unrated for both people rather than guessing who said it.");
@@ -41245,9 +41778,9 @@ var sxShareCache = null;
             else if (st.status === "closed") statusEl.textContent = "Conversation ended. See what it drew out below.";
             else if (st.multi && st.participants && st.participants.length > 1) {
                 var names = st.participants.map(function (p) { return p.name; }).join(" and ");
-                statusEl.textContent = "A conversation about this map — " + names + ", speaking in turn. Nothing is recorded until each of you confirms it on the Hot List.";
+                statusEl.textContent = "A conversation about this map — " + names + ", speaking in turn. Explicit and inferred ratings apply from the receipt, with a movement log and undo.";
             }
-            else statusEl.textContent = (st.pathway === "encounter" ? "A conversation about this map." : "Answering questions about this map, one at a time.") + " Nothing is recorded until you confirm it on the Hot List.";
+            else statusEl.textContent = (st.pathway === "encounter" ? "A conversation about this map." : "Answering questions about this map, one at a time.") + " Explicit and inferred ratings apply from the receipt, with a movement log and undo.";
         }
         var answerEl = byId("cartographyAnswer");
         var sendBtn = byId("cartographySend");
@@ -41722,7 +42255,7 @@ var sxShareCache = null;
             var lines = [
                 "INTERVIEW ME — A GUIDED TOUR OF " + (skinName ? "THE " + skinName.toUpperCase() + " MAP" : "THIS MAP"),
                 "",
-                "You are the interviewer. I want a guided tour of this map's questions — walk me through them, one at a time, and help me understand what each question is asking and what its poles mean. This is a tour, not a test: there is no score and no right answer. As we take up each topic, name it exactly as the Hot List names it: I keep the Hot List open in a second tab and set or confirm my rating there (it saves itself as I move it; there is no Save button), and at the end you will return the collected ratings in the paste-back block below — nothing is recorded until I confirm them in the app.",
+                "You are the interviewer. I want a guided tour of this map's questions — walk me through them, one at a time, and help me understand what each question is asking and what its poles mean. This is a tour, not a test: there is no score and no right answer. As we take up each topic, name it exactly as the Hot List names it. I just talk — you direct the tour, take the initiative into neighbouring topics, and do not cut it short or wrap up on your own; I draw it to a close. Rating is your job: infer my positions and reasons from what I say, match my reasoning to the recorded pole reasons where they fit, and at the close offer questions for pondering and return everything in the paste-back receipt below, which applies automatically under a movement log with undo.",
                 "",
                 "HOW THE TOUR WORKS",
                 "- Ask one question at a time, in the tour order below (Guided Ladder order, the order the Hot List displays them). For each question: ask the question, then list its poles by their labels, so I can see the shape of the answer before I give one.",
@@ -41734,7 +42267,7 @@ var sxShareCache = null;
                 "- Keep each step short: the question, its poles, and room for me to talk. Do not lecture, do not summarise my answers back at length, and do not move to the next question until I have answered, skipped, or asked to move on.",
                 "",
                 "COLLECTING RATINGS ON THE TOUR",
-                "For each topic we take up, follow the DUAL TAB instruction below: name the topic exactly as the Hot List names it, state any position you infer from what I said in plain text, and wait for me to set or confirm my rating in the Hot List tab before we move to the next question. A topic I skip or merely listen to gets no rating line and waits for me to rate it manually. At the end, return every collected rating in the paste-back block in the PREDICTED RATINGS instruction below, values I set by hand marked as set by hand in the Hot List, attributed per person. Nothing is recorded until I confirm it in the app.",
+                "For each topic we take up, name it exactly as the Hot List names it and keep the conversation moving — never pause for me to rate or confirm by hand. Infer my position and match my reasoning to existing pole reasons (structured reason ids and weights; a note only where nothing matches). A topic I skip or merely listen to gets no rating line and becomes a future question, never manual homework. When I draw the tour to a close, offer questions for pondering, then return the receipt in the blocks below, attributed per person; explicit and inferred lines apply automatically under a movement log with undo, and only uncertain lines wait for my decision.",
                 "",
                 "TOUR ORDER — " + order.length + " QUESTIONS, IN HOT LIST PAGE ORDER (the number is the Hot List row number — you need not speak the number every question, but know it and reference it when helpful or when I ask; poles and reasons are in the FULL MAP appendix below, by topic id). Walk this list in order; the appendix is a reference, not the tour order."
             ];
@@ -41865,7 +42398,7 @@ var sxShareCache = null;
         if (promptEl) promptEl.value = text;
         if (statusEl) {
             statusEl.textContent = text
-                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time, naming each topic for you to rate in this Hot List tab — keep both tabs open; paste the reply back below and confirm the collected ratings On Deck."
+                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time, naming each topic as you just talk — the AI rates from the conversation; paste the receipt back below and it applies, with a movement log and undo On Deck."
                 : "The map is still loading — try again in a moment.";
         }
         if (dialog && typeof dialog.showModal === "function" && !dialog.open) {

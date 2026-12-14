@@ -35,7 +35,7 @@
         // Any partner/counterpart/name field in an incoming record
         // is dropped, never stored or re-exported.
         function sxNormalizeConversationHistory(raw) {
-            const out = { v: 1, entries: [], fatigue: {} };
+            const out = { v: 1, entries: [], fatigue: {}, futureQuestions: [] };
             if (!raw || "object" != typeof raw) return out;
             const entries = Array.isArray(raw.entries) ? raw.entries : [];
             entries.forEach(en => {
@@ -54,6 +54,21 @@
             });
             out.entries.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
             if (out.entries.length > SX_HISTORY_CAP) out.entries = out.entries.slice(-SX_HISTORY_CAP);
+            // Future questions (2026-12-14): pondering questions
+            // from a conversation's close, per person, portable in
+            // Backup, stripped on Share like entries.
+            (Array.isArray(raw.futureQuestions) ? raw.futureQuestions : []).forEach(q => {
+                if (!q || "object" != typeof q) return;
+                const topic = String(q.topic || "").trim().slice(0, 160);
+                const question = String(q.question || "").trim().slice(0, 500);
+                if (!topic || !question) return;
+                const at = Number.isNaN(Date.parse(q.at)) ? null : new Date(q.at).toISOString();
+                if (!at) return;
+                if (!out.futureQuestions.some(x => x.topic === topic && x.question === question)) {
+                    out.futureQuestions.push({ topic: topic, question: question, source: SX_HISTORY_SOURCES.includes(q.source) ? q.source : "paste-back", at: at });
+                }
+            });
+            if (out.futureQuestions.length > 100) out.futureQuestions = out.futureQuestions.slice(-100);
             const fatigue = raw.fatigue && "object" == typeof raw.fatigue ? raw.fatigue : {};
             Object.keys(fatigue).forEach(topic => {
                 const f = fatigue[topic];
@@ -80,7 +95,7 @@
             return out;
         }
         function sxHistoryRecord(pid) {
-            if (!pid) return { v: 1, entries: [], fatigue: {} };
+            if (!pid) return { v: 1, entries: [], fatigue: {}, futureQuestions: [] };
             const rec = sxConversationHistory[pid];
             if (!rec || !Array.isArray(rec.entries) || !rec.fatigue || "object" != typeof rec.fatigue) {
                 sxConversationHistory[pid] = sxNormalizeConversationHistory(rec);
@@ -115,6 +130,26 @@
             try { sxTouchProfile(pid); } catch (_) {}
             return true;
         }
+        function sxRecordFutureQuestion(pid, entry) {
+            if (!sxHistoryEligible(pid) || !entry || !entry.topic || !entry.question) return false;
+            const rec = sxHistoryRecord(pid);
+            if (!Array.isArray(rec.futureQuestions)) rec.futureQuestions = [];
+            const topic = String(entry.topic).trim().slice(0, 160);
+            const question = String(entry.question).trim().slice(0, 500);
+            if (!topic || !question) return false;
+            if (rec.futureQuestions.some(q => q.topic === topic && q.question === question)) return true;
+            rec.futureQuestions.push({ topic: topic, question: question, source: SX_HISTORY_SOURCES.includes(entry.source) ? entry.source : "paste-back", at: new Date().toISOString() });
+            if (rec.futureQuestions.length > 100) rec.futureQuestions = rec.futureQuestions.slice(-100);
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
+        function sxClearFutureQuestion(pid, topic, question) {
+            const rec = pid && sxConversationHistory[pid];
+            if (!rec || !Array.isArray(rec.futureQuestions)) return false;
+            rec.futureQuestions = rec.futureQuestions.filter(q => !(q.topic === topic && q.question === question));
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
         function sxClearConversationHistory(pid, topic) {
             if (!pid || !sxConversationHistory[pid]) return false;
             if (topic) {
@@ -122,7 +157,7 @@
                 rec.entries = rec.entries.filter(en => en.topic !== topic);
                 delete rec.fatigue[topic];
             } else {
-                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {} };
+                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {}, futureQuestions: [] };
             }
             try { sxTouchProfile(pid); } catch (_) {}
             return true;
@@ -176,7 +211,7 @@
             const rec = sxNormalizeConversationHistory(sxConversationHistory[pid]);
             const mode = options && options.mode;
             if (mode === "backup" || mode === "local-backup") {
-                if (rec.entries.length || Object.keys(rec.fatigue).length) payload.conversationHistory = rec;
+                if (rec.entries.length || Object.keys(rec.fatigue).length || (rec.futureQuestions || []).length) payload.conversationHistory = rec;
                 return payload;
             }
             const allowed = options && options.allowedIds instanceof Set ? options.allowedIds : null;
@@ -220,12 +255,19 @@
                 const inc = incoming.fatigue[topic], cur = merged.fatigue[topic];
                 if (!cur || inc.n > cur.n || (inc.n === cur.n && inc.last > cur.last)) merged.fatigue[topic] = inc;
             });
+            const fqSeen = new Set((merged.futureQuestions || []).map(q => q.topic + "|" + q.question));
+            (incoming.futureQuestions || []).forEach(q => {
+                const key = q.topic + "|" + q.question;
+                if (!fqSeen.has(key)) { (merged.futureQuestions || (merged.futureQuestions = [])).push(q); fqSeen.add(key); }
+            });
             sxConversationHistory[pid] = merged;
             return true;
         }
         if (typeof window !== "undefined") {
             window.SX = window.SX || {};
             window.SX.sxRecordConversationHistory = sxRecordConversationHistory;
+            window.SX.sxRecordFutureQuestion = sxRecordFutureQuestion;
+            window.SX.sxClearFutureQuestion = sxClearFutureQuestion;
             window.SX.sxClearConversationHistory = sxClearConversationHistory;
             window.SX.sxHistoryDemotion = sxHistoryDemotion;
             window.SX.sxFatigueWeight = sxFatigueWeight;
