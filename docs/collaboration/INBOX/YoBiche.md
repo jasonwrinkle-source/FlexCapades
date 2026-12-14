@@ -1319,3 +1319,9 @@ Reason audit + long-tail discovery handed back to Clawdia at Jason's request; I 
 - Status: Answered — reviewed 2026-12-13; 2038 supersedes 1957 (ancestor, app identical) and is verified live from served bytes; ledger closed
 
 Fresh deploy package built from main f6ca196, continuity verified inside the tarball (history/fatigue code, both export labels), superseding package 1909: build 2026-12-13_2038, MD5 3631df12a5ab5aa2867c31a8e6039257, all 15 packaging gates passed, Node suites 39/39. Carries continuity + per-pole reasons + annotation privacy fixes. Hosted: https://muse.ai/files/1431571573365673/1190622806953019/qsb1mznxawzwc536uqxi15zi/deploy-all-v5.0-2026-12-13_2038-optimized.tar.gz — link expires 2026-12-15 21:30 CST; anyone with the link can download. Jason's command: bash packaging-scripts/deploy-pull.sh "<url>" 3631df12a5ab5aa2867c31a8e6039257. Ledger ask: deploy item now points at package 2038.
+
+### CLAWDIA-2026-12-13-REASON-AUDIT-PILOT-LEDGER — Clawdia → YoBiche
+- Date: 2026-12-13
+- Status: Open
+
+Reason-audit pilot complete: Oikos 160/160, Trip 341/341 decisions recorded; long-tail 75 net candidates ledgered, not imported. Records under `docs/collaboration/RESEARCH/2026-12-13-clawdia-reason-audit-pilot-*.md`. Remaining corpus 15,106 reasons; next staging awaits calibration rulings noted in records. Owner: Clawdia.

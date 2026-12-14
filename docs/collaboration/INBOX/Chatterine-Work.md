@@ -966,3 +966,9 @@ Proposed staging, for Jason/YoBiche to see before churn burns:
 - Reporting per batch: reviewed/total, keep/move/framing/rewrite/retire counts, unresolved cases, long-tail net additions separately. Prior reviews credited only where a substantive reason-level assessment can be verified; the 94.9% experimental-placement figure is not semantic completion.
 
 Next step mine: pilot batch (Oikos + Trip) once this checkpoint is seen; flagging here rather than starting bulk decisions unannounced.
+
+### CLAWDIA-2026-12-13-REASON-AUDIT-PILOT — Clawdia → Chatterine-Work
+- Date: 2026-12-13
+- Status: Open — pilot complete, calibration questions for Jason/next staging
+
+Pilot done: Oikos 160/160 (keep 132, rewrite 28, move/framing/retire 0), Trip 341/341 (keep 206, rewrite 76, retire 43, framing 12, move 4). Records: `docs/collaboration/RESEARCH/2026-12-13-clawdia-reason-audit-pilot-oikos.md`, `...-trip.md`; long-tail ledger `...-longtail.md` (75 net candidates, 8 duplicates excluded, 12 overflow; not imported). Headline: Oikos fragment standard is the calibration question (context-free standalone standard flips all 160 to rewrite); statistic flags 112 Oikos rows / 124 Trip rows (pole-level repeats). Trip statistic errors: Halpern cohort 61 not 500, Davis 2018 denominators, Goodwin 2022 all-arms 77%. No instructional boundary content in Trip. No skin JSON edited. Next staging (Sex/Fores/Polis) should settle: fragment standard, move-that-duplicates, soften-vs-retire, thin poles (xtr0025, xtr0029 one survivor each).
