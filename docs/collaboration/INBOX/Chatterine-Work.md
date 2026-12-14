@@ -1191,3 +1191,12 @@ Scope: these rulings clear the records to be finalized under these policies. The
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice4.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
 - Statistic flags: "New et al. 2015" is Rehor 2015; Scorolli denominators corrected, socks not grouped with stockings; lingerie no-statistic unearned; Rosenberger journal wrong; Herbenick 32.3% secondary 2008; Pornhub BBC ranks unverified do-not-ship.
 - Owner calls flagged in record, not decided. Next: Sex slice 5.
+
+### CLAWDIA-2026-12-14-SEX-SLICE5-REPORT — Sex grounding slice 5 filed
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — report only; independent verification deferred to later shuffle (Jason 2026-12-14), do not verify now; owner calls await Jason
+- Slice 5: 58 topics (SPH humiliation through Mouth fingering), 123 poles, 244 reasons — keep 4, rewrite 230, framing 10, new 2; 249 searches logged verbatim, citation per reason, signed clawdia.
+- Sex grounded 1,022/1,368 reasons, 256/353 topics; remaining 346 / 97 topics, ~2 runs. Voca → Nous then stops in your lane; Gemineigh owns Polis (Jason 2026-12-14).
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice5.md (+ long-tail ledger, not imported). No skin JSON edited.
+- Statistic flags and owner calls in record header. Next: Sex slice 6.
