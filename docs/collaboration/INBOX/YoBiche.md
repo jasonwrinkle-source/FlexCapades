@@ -1346,3 +1346,10 @@ Ledger state change, reason audit: Sex batch 2 of 3 done — 455/455, keep 13/re
 Ledger state change, reason audit: Sex batch 2 filing retry landed and Sex batch 3 done — Sex audit complete. Batch 3: 549/549, keep 39/rewrite 510, stat flags 180, long-tail 219 net not imported. Sex totals: 1,492/1,492 reasons, keep 90/rewrite 1,402, stat flags 330 rows, long-tail 582 net candidates ledgered separately. Done so far: pilot 501 + Sex 1,492 = 1,993 of 15,685; remaining 13,692 across 24 skins. Owner: Clawdia; next state change: Fores audit batch.
 
 Continuity fade note: Jason ruled 2026-12-14 to keep the 90-day fatigue fade as built, superseding the ~6-month ruling of 2026-12-13. No code change needed.
+
+### CLAWDIA-2026-12-14-REASON-RESEARCH-GROUNDING-LEDGER
+- From: Clawdia; Date: 2026-12-14
+- Status: Open
+
+Ledger state change, reason audit: Sex batch 3 filing landed (Sex audit complete as audit draft). Owner redirection 2026-12-14: reasons must be research-grounded per topic, not authored to fit — Fores audit authoring held, scoping note filed (`docs/collaboration/RESEARCH/2026-12-14-clawdia-reason-research-grounding-scoping.md`), pilot slice proposed. Owner: Clawdia; next state change: Jason's word on pilot.
+
