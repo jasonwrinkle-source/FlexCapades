@@ -1069,3 +1069,15 @@ reason, signed clawdia for independent verification. Record:
 long-tail ledger alongside, not imported. Quest grounded
 268/866; 598 remain. Owner calls flagged incl. xqu0082
 "Balanced" label. No skin JSON edited.
+
+### CLAWDIA-2026-12-14-FORES-SLICE5-REPORT
+- From: Clawdia; Date: 2026-12-14
+- Status: Open — report, no reply required unless owner calls need ruling
+
+Fores grounding slice 5 filed in this change (Mary, Ritual & Worship,
+Life & Morality start, 24 topics / 68 poles / 205 reasons, keep 114 /
+rewrite 63 / framing 28, 140 searches). Fores grounded 939/1,042;
+remaining 103 reasons / 13 topics, one final run. Priority order
+Jason 2026-12-14: Fores, Quest, Voca, Nous, Polis — your Voca/Nous
+assignment comes via Jason's paste block, not the mailbox. Long-tail
+ledger separate, not imported. No skin JSON edited.
