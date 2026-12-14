@@ -1,0 +1,604 @@
+{
+  "baseline": "619f9fc949183ee91c360123b3f9510a191f46d5",
+  "questCheck": "273 of 273 reviewed ID/text pairs matched capades-skins main at review (77b8b38b).",
+  "scope": "41 Quest rewrites plus 18 distinct drafts from extension-review.json. IDs identify drafts or historical candidates only. Use pole for proposed direction. No migration or import. Wording is editorial, never testimony. Sources include search excerpts and secondary accounts. Verify before publication.",
+  "grades": {
+    "P": "Practitioner account or advice. Individual evidence only.",
+    "M": "Mechanic or scenario supported. Preference inferred.",
+    "C": "Related context only. Hold.",
+    "H": "Insufficient support. Hold.",
+    "X": "Outside role. Exclude."
+  },
+  "rows": [
+    {
+      "id": "R:xqu0010:give#CWRE1",
+      "topic": "xqu0010",
+      "pole": "give",
+      "grade": "M",
+      "finding": "Torch duration makes a visible turn budget possible.",
+      "source": "https://threemountaingames.com/old-school-essentials-torches/",
+      "wording": "I like running exploration in predictable turns so players can see when their plan will cost them another interval of light.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0010:give#CWRE2",
+      "topic": "xqu0010",
+      "pole": "give",
+      "grade": "C",
+      "finding": "Terrain modifies travel in a comparable hexcrawl. No specific OSR preference established.",
+      "source": "https://www.thealexandrian.net/creations/advanced-rules/hexcrawl-basic-cheat-sheet.pdf#page=1",
+      "wording": "I can take the same expedition rules into unfamiliar terrain and let the players notice what is different about this place.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0010:receive#CWRE3",
+      "topic": "xqu0010",
+      "pole": "receive",
+      "grade": "M",
+      "finding": "Conditions occupy inventory slots. A full pack makes the tradeoff real.",
+      "source": "https://mausritter.com/srd/inventory/",
+      "wording": "When my mouse gets hurt with every inventory slot full, I like deciding what to leave behind.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0011:receive#CWRE4",
+      "topic": "xqu0011",
+      "pole": "receive",
+      "grade": "M",
+      "finding": "Position and effect vary independently. Risk and potential benefit can both be high.",
+      "source": "https://bladesinthedark.com/setting-position-effect",
+      "wording": "I enjoy taking a big risk when I know my character can make a big difference.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0011:give#CWRE5",
+      "topic": "xqu0011",
+      "pole": "give",
+      "grade": "M",
+      "finding": "Crew advancement is assessed separately. Review order is optional.",
+      "source": "https://bladesinthedark.com/advancement",
+      "wording": "I like ending a session by asking what the crew achieved together that no one character could claim alone.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0012:receive#CWRE6",
+      "topic": "xqu0012",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Voice affects reactions in this rules example. Contrast with appearance remains inferred.",
+      "source": "https://gurps4.readthedocs.io/en/latest/advantages.html",
+      "wording": "I want my character’s voice to make a different impression from their appearance when I try to win someone over.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0012:give#CWRE7",
+      "topic": "xqu0012",
+      "pole": "give",
+      "grade": "C",
+      "finding": "A GM discusses low-level opponents losing relevance. Ordinary civilians are a broader claim.",
+      "source": "https://www.reddit.com/r/Pathfinder2e/comments/1tyo2xp/proficiency_wo_level_vs_standard_proficiency/",
+      "wording": "I like being able to keep ordinary people consequential in a campaign long after the party has grown powerful.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0013:give#CWRE8",
+      "topic": "xqu0013",
+      "pole": "give",
+      "grade": "C",
+      "finding": "Compact format supports shared reference. No evidence of the proposed staging benefit.",
+      "source": "https://johnharper.itch.io/lasers-feelings",
+      "wording": "I can keep a single reference in everyone’s sight while I switch scenes and introduce new characters.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0013:give#CWRE9",
+      "topic": "xqu0013",
+      "pole": "give",
+      "grade": "X",
+      "finding": "Publishing is a creator activity. Exclude from the facilitator pole.",
+      "source": "https://johnharper.itch.io/lasers-feelings/devlog/229726/lasers-feelings-updated-license",
+      "wording": "I like being able to publish the version I ran for friends when the license clearly allows it.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0014:give#CWRE10",
+      "topic": "xqu0014",
+      "pole": "give",
+      "grade": "P",
+      "finding": "A GM discussion recommends settling the group’s canon preferences in session zero.",
+      "source": "https://forum.swrpgcommunity.com/t/navigating-canon-as-a-game-master/42",
+      "wording": "I enjoy agreeing with my players about which versions of the source count before I build an adventure around a disputed event.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0016:give#CWRE11",
+      "topic": "xqu0016",
+      "pole": "give",
+      "grade": "H",
+      "finding": "Scale alone does not establish a community negotiation.",
+      "source": null,
+      "wording": "I like making a magical creature so large that the party has to negotiate how a whole community will share its home with it.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0017:receive#CWRE12",
+      "topic": "xqu0017",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "Outsider status alone does not explain the appeal of negotiating local customs.",
+      "source": null,
+      "wording": "I enjoy arriving as an outsider and choosing whether to respect an unfamiliar custom that powerful locals take seriously.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0024:give#CWRE13",
+      "topic": "xqu0024",
+      "pole": "give",
+      "grade": "C",
+      "finding": "City generation supports localization. Recasting a specific mystery is inferred.",
+      "source": "https://magpiegames.com/blogs/news/gen-con-announcement-4-urban-shadows-second-edition-2",
+      "wording": "I like moving a familiar magical premise to a different city and rebuilding the mystery around that city’s history.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0023:receive#CWRE14",
+      "topic": "xqu0023",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Teamwork shapes identity. Leadership uncertainty is an additional premise.",
+      "source": "https://magpiegames.com/pages/play-masks",
+      "wording": "I want to figure out how to act as a team before any of us knows who should be in charge.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0019:receive#CWRE15",
+      "topic": "xqu0019",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Traveller discussion documents recurring costs. Exploration tradeoff is inferred.",
+      "source": "https://forum.mongoosepublishing.com/threads/calendar.124886/",
+      "wording": "I enjoy choosing between chasing a discovery and taking the work that will keep our ship running.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0019:receive#CWRE16",
+      "topic": "xqu0019",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Ship design is supported. Reusing a vessel outside its brief remains hypothetical.",
+      "source": "https://forum.mongoosepublishing.com/threads/high-guard-2022-ship-design-spreadsheet.126250/",
+      "wording": "I like finding out what the ship I helped design for one job will let us do when our plans change.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0020:give#CWRE17",
+      "topic": "xqu0020",
+      "pole": "give",
+      "grade": "M",
+      "finding": "The opening removes command. Informal succession is the proposed appeal.",
+      "source": "https://johnharper.itch.io/lasers-feelings",
+      "wording": "I like opening with the captain out of action and seeing whose judgment the crew trusts first.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0020:receive#CWRE18",
+      "topic": "xqu0020",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Exploration and defense are duties in this premise. Duties to strangers are an extrapolation.",
+      "source": "https://johnharper.itch.io/lasers-feelings",
+      "wording": "I enjoy deciding when my duty to people we meet should take precedence over orders to explore and move on.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0021:receive#CWRE19",
+      "topic": "xqu0021",
+      "pole": "receive",
+      "grade": "M",
+      "finding": "Nomad vehicle repair provides a specific contribution to family mobility.",
+      "source": "https://rtalsoriangames.com/wp-content/uploads/2021/02/RTG-CPRed-SingleShotPackv1.1.pdf#page=11",
+      "wording": "I like playing a Nomad whose repairs keep the family’s vehicles on the road.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0021:give#CWRE20",
+      "topic": "xqu0021",
+      "pole": "give",
+      "grade": "H",
+      "finding": "A fictional memorial does not establish GM interest in selective public memory.",
+      "source": null,
+      "wording": "I like deciding whose name the city preserves in public and who the crew has to remember for themselves.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0022:receive#CWRE21",
+      "topic": "xqu0022",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Settlement surplus and scarcity are supported. Ripple effects between communities remain conjectural.",
+      "source": "https://apocalypse-world.com/previews/AW2ndEdPlaybooksPreview.pdf#page=17",
+      "wording": "I want a choice I make in one settlement to affect people my character has never met through the goods they depend on.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0022:receive#CWRE22",
+      "topic": "xqu0022",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "A barter economy does not establish a mediator role between hostile markets.",
+      "source": null,
+      "wording": "I enjoy playing the person who keeps a market open between groups that would rather avoid each other.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0022:give#CWRE23",
+      "topic": "xqu0022",
+      "pole": "give",
+      "grade": "H",
+      "finding": "Occupational prestige needs a concrete example of status reversal.",
+      "source": null,
+      "wording": "I like deciding which formerly ordinary occupations have become prestigious in the new world.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0018:receive#CWRE24",
+      "topic": "xqu0018",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Occupation shapes skills. An ordinary skill becoming vital under pressure is inferred.",
+      "source": "https://cthulhuwiki.chaosium.com/investigators/step-three-occupation-and-skills.html",
+      "wording": "I enjoy playing a character whose unremarkable day job gives me the one skill everyone suddenly needs.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0018:receive#CWRE25",
+      "topic": "xqu0018",
+      "pole": "receive",
+      "grade": "P",
+      "finding": "A participant describes tension from the tower. Limit this to tower-based horror.",
+      "source": "https://boardgamegeek.com/thread/2079244/the-dread-rpg-and-tensionfear-in-tabletop-games",
+      "wording": "In tower-based horror games, I like feeling my hand hesitate before I pull a block.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0025:give#CWRE26",
+      "topic": "xqu0025",
+      "pole": "give",
+      "grade": "C",
+      "finding": "Credit rating describes social class. Illustrating it with prices is an editorial technique.",
+      "source": "https://cthulhuwiki.chaosium.com/investigators/step-three-occupation-and-skills.html",
+      "wording": "I can use the price of a meal or a room to show my players what social position means in that period.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0027:receive#CWRE27",
+      "topic": "xqu0027",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "A pirate setting alone does not establish flag-based distrust.",
+      "source": null,
+      "wording": "I enjoy having to ask for help in a port where people have good reasons to distrust my flag.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0044:receive#CWRE28",
+      "topic": "xqu0044",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "A dramatic petition does not establish this ethical preference.",
+      "source": null,
+      "wording": "I want the person my character means to help to have a chance to tell me what my decision would cost them.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0050:receive#CWRE29",
+      "topic": "xqu0050",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Regional effects can reveal a nearby creature. Inferring values requires additional clues.",
+      "source": "https://www.dndbeyond.com/posts/1889-explore-the-exciting-changes-to-dragons-in-the-new",
+      "wording": "I like figuring out what the final opponent values by noticing how the place around them has changed.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0050:receive#CWRE30",
+      "topic": "xqu0050",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "A shared objective does not substantiate negotiating competing personal endings.",
+      "source": null,
+      "wording": "I enjoy comparing what each of us wants out of the last encounter before we commit to a shared plan.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0051:receive#CWRE31",
+      "topic": "xqu0051",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "Dungeon inhabitants alone do not establish interest in everyday work underground.",
+      "source": null,
+      "wording": "I like meeting someone who has an ordinary reason to be underground and can tell me what the place looks like to them.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0051:give#CWRE32",
+      "topic": "xqu0051",
+      "pole": "give",
+      "grade": "C",
+      "finding": "Multiple entrances support route choice. The shortcut motive is inferred.",
+      "source": "https://thealexandrian.net/wordpress/date/2010/07/page/2",
+      "wording": "I enjoy making a dungeon a route between destinations so the party can decide whether the shortcut is worthwhile.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0049:give#CWRE33",
+      "topic": "xqu0049",
+      "pole": "give",
+      "grade": "H",
+      "finding": "Restocking changes a room. The draft depends on a changed purpose for an unchanged obstacle.",
+      "source": null,
+      "wording": "I like setting an obstacle whose significance changes when the party returns through the same room with a different goal.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0048:receive#CWRE34",
+      "topic": "xqu0048",
+      "pole": "receive",
+      "grade": "M",
+      "finding": "Additional clues can resolve competing explanations. Keep this on the investigator side.",
+      "source": "https://pelgranepress.com/gumshoe/files/GUMSHOE%20SRD%20OGL%20version.pdf#page=31",
+      "wording": "I like finding the detail that makes me give up my favorite theory and follow a better one.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0052:receive#CWRE35",
+      "topic": "xqu0052",
+      "pole": "receive",
+      "grade": "M",
+      "finding": "Navigation rules cover getting lost and recovering direction. Retracing is a player choice.",
+      "source": "https://thealexandrian.net/wordpress/46156/roleplaying-games/5e-hexcrawl-part-4-navigation",
+      "wording": "I want to recognize when we have drifted off course and decide whether retracing our path is worth the time.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0052:give#CWRE36",
+      "topic": "xqu0052",
+      "pole": "give",
+      "grade": "C",
+      "finding": "Travel roles exist. They do not guarantee a meaningful choice for each participant.",
+      "source": "https://freeleaguepublishing.com/wp-content/uploads/2023/09/TOR_CB_Errata_and_FAQ.pdf#page=1",
+      "wording": "I like giving different players responsibilities during travel so each has a consequential decision before we arrive.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0053:receive#CWRE37",
+      "topic": "xqu0053",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Faction generation supports political play. Dual loyalty needs a specific example.",
+      "source": "https://magpiegames.com/blogs/news/gen-con-announcement-4-urban-shadows-second-edition-2",
+      "wording": "I like playing a trusted member of one group whose obligations to another group complicate every negotiation.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0053:receive#CWRE38",
+      "topic": "xqu0053",
+      "pole": "receive",
+      "grade": "M",
+      "finding": "Independent faction clocks can advance offscreen. A concession is one possible trigger.",
+      "source": "https://bladesinthedark.com/index.php/progress-clocks",
+      "wording": "I enjoy learning how a small concession to one faction advanced a rival’s plans elsewhere.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0054:receive#CWRE39",
+      "topic": "xqu0054",
+      "pole": "receive",
+      "grade": "M",
+      "finding": "Load bounds later item declarations. Distinct from retroactively preparing through a flashback.",
+      "source": "https://bladesinthedark.com/sites/default/files/blades_playerkit_v8_2.pdf#page=2",
+      "wording": "I like deciding what’s in my bag when I need it, knowing each choice leaves less room for the next surprise.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0057:receive#CWRE40",
+      "topic": "xqu0057",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Stores offer public play. Building trust before home visits remains inferred.",
+      "source": "https://www.dndbeyond.com/posts/711-how-to-find-a-dungeons-dragons-group-to-play-with",
+      "wording": "I like being welcomed at a regular public venue where I can get to know the group before visiting anyone’s home.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0064:give#CWRE41",
+      "topic": "xqu0064",
+      "pole": "give",
+      "grade": "H",
+      "finding": "Beginner guidance did not establish early responsibility as a teaching preference.",
+      "source": null,
+      "wording": "I like giving a newcomer a small but genuine responsibility in the scene before I explain the whole game.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0011:self#CWQD111",
+      "topic": "xqu0011",
+      "pole": "receive",
+      "grade": "M",
+      "finding": "A resistance roll sets stress cost after the consequence is known.",
+      "source": "https://bladesinthedark.com/resistance-armor",
+      "wording": "I like being able to risk stress to soften a consequence after I see how the roll turns out.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0012:self#CWQD113",
+      "topic": "xqu0012",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Wealth is tracked. A purchase changing future options is inferred.",
+      "source": "https://cthulhuwiki.chaosium.com/investigators/step-three-occupation-and-skills.html",
+      "wording": "I like tracking what my character can afford closely enough that even a small purchase can change tomorrow’s plans.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0013:self#CWQD120",
+      "topic": "xqu0013",
+      "pole": "give",
+      "grade": "C",
+      "finding": "The license supports variants. Comparing rule changes is a different motivation.",
+      "source": "https://johnharper.itch.io/lasers-feelings/devlog/229726/lasers-feelings-updated-license",
+      "wording": "I enjoy running two versions of a tiny game to see what a single rule changes at the table.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0014:self#CWQD121",
+      "topic": "xqu0014",
+      "pole": "give",
+      "grade": "H",
+      "finding": "Choosing canon is distinct from jointly building a city.",
+      "source": null,
+      "wording": "I like inviting players to decide together what makes our city different from the one in the books.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0016:self#CWQD202",
+      "topic": "xqu0016",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "Multiple community ties alone do not show competing priorities.",
+      "source": null,
+      "wording": "I enjoy finding out what the party will protect when our characters come from different communities.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0016:self#CWQD204",
+      "topic": "xqu0016",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "A local obligation needs a specific example.",
+      "source": null,
+      "wording": "I like deciding whether my character owes a town the same magic I used to help a friend.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0024:self#CWQD233",
+      "topic": "xqu0024",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Debts and allegiances coexist. Crossing a faction boundary is inferred.",
+      "source": "https://magpiegames.com/collections/urban-shadows/products/core-book-urban-shadows-1",
+      "wording": "I enjoy calling in a personal favor from someone whose faction usually shuts us out.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0024:self#CWQD235",
+      "topic": "xqu0024",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "Debt is supported. Losing a relationship on repayment remains hypothetical.",
+      "source": "https://magpiegames.com/collections/urban-shadows/products/core-book-urban-shadows-1",
+      "wording": "I like deciding whether settling a debt would end a connection my character still needs.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0023:self#CWQD230",
+      "topic": "xqu0023",
+      "pole": "receive",
+      "grade": "C",
+      "finding": "The personal pressures of heroism are explicit. Disappointing a friend is an illustration.",
+      "source": "https://magpiegames.com/pages/play-masks",
+      "wording": "I like playing a hero who can save the city and still have to make things right with a friend.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0019:self#CWQD214",
+      "topic": "xqu0019",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "Shared quarters alone do not substantiate an interest in shipboard routines.",
+      "source": null,
+      "wording": "I enjoy getting to know my crewmates through the routines of sharing a ship.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0019:self#CWQD216",
+      "topic": "xqu0019",
+      "pole": "give",
+      "grade": "H",
+      "finding": "First contact does not inherently supply conflicting professional goals.",
+      "source": null,
+      "wording": "I like giving each specialist a different idea of what a successful first encounter would look like.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0044:self#CWQD435",
+      "topic": "xqu0044",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "Bearing someone else’s cost needs a case beyond changing an interpretation.",
+      "source": null,
+      "wording": "I want to see whether I still stand by my choice when a companion offers to bear the cost.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0044:self#CI1",
+      "topic": "xqu0044",
+      "pole": "give",
+      "grade": "H",
+      "finding": "Testing consensus needs evidence beyond conflicting promises.",
+      "source": null,
+      "wording": "I enjoy building a dilemma around a belief the whole party takes for granted.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0050:self#IRB1",
+      "topic": "xqu0050",
+      "pole": "give",
+      "grade": "M",
+      "finding": "Some opponents can act at the end of another creature’s turn.",
+      "source": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf#page=302",
+      "wording": "I enjoy running a single opponent who can react between turns and keep everyone involved.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0057:self#CW3",
+      "topic": "xqu0057",
+      "pole": "give",
+      "grade": "H",
+      "finding": "Seating comfort needs separate evidence. Food requirements remain outside this wording.",
+      "source": null,
+      "wording": "I like choosing a place where each guest can sit comfortably for the whole session.",
+      "import": false
+    },
+    {
+      "id": "R:xqu0064:self#CWQD624",
+      "topic": "xqu0064",
+      "pole": "give",
+      "grade": "C",
+      "finding": "Adapting game pieces for low vision is documented. Early handling is a proposed teaching technique.",
+      "source": "https://www.ttrpgkids.com/2023/03/21/game-piece-accessibility-guide-for-players-with-visual-impairment-and-low-vision/",
+      "wording": "I like letting a newcomer try the pieces early so we can adapt anything that’s hard to handle.",
+      "import": false
+    },
+    {
+      "id": "R:t0003:self#CWSXA2",
+      "topic": "t0003",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "Joint meaning needs evidence distinct from visibility or commitment.",
+      "source": null,
+      "wording": "I like wearing a symbol whose meaning my partner and I chose together.",
+      "import": false
+    },
+    {
+      "id": "R:t0153:self#CWSB2",
+      "topic": "t0153",
+      "pole": "receive",
+      "grade": "H",
+      "finding": "Community identification needs evidence independent of receiving a gift.",
+      "source": null,
+      "wording": "I like wearing leather because it connects me to a community’s history.",
+      "import": false
+    }
+  ]
+}
