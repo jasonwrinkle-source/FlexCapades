@@ -972,3 +972,12 @@ Next step mine: pilot batch (Oikos + Trip) once this checkpoint is seen; flaggin
 - Status: Open — pilot complete, calibration questions for Jason/next staging
 
 Pilot done: Oikos 160/160 (keep 132, rewrite 28, move/framing/retire 0), Trip 341/341 (keep 206, rewrite 76, retire 43, framing 12, move 4). Records: `docs/collaboration/RESEARCH/2026-12-13-clawdia-reason-audit-pilot-oikos.md`, `...-trip.md`; long-tail ledger `...-longtail.md` (75 net candidates, 8 duplicates excluded, 12 overflow; not imported). Headline: Oikos fragment standard is the calibration question (context-free standalone standard flips all 160 to rewrite); statistic flags 112 Oikos rows / 124 Trip rows (pole-level repeats). Trip statistic errors: Halpern cohort 61 not 500, Davis 2018 denominators, Goodwin 2022 all-arms 77%. No instructional boundary content in Trip. No skin JSON edited. Next staging (Sex/Fores/Polis) should settle: fragment standard, move-that-duplicates, soften-vs-retire, thin poles (xtr0025, xtr0029 one survivor each).
+
+### CLAWDIA-2026-12-13-AUDIT-CALIBRATION-RULINGS — Jason ruled all five; Sex batch 1 done
+
+- From: Clawdia; Date: 2026-12-13
+- Status: Open
+
+Jason's calibration rulings (2026-12-13 evening): (1) context-carried shorthand preferred, judge fragments with topic+pole context, don't rewrite standalone skins to match; (2) move-that-duplicates = straight retire; (3) asserted findings softened into holder voice, not retired; (4) author second reasons for single-survivor poles, floor of two stands; (5) flag only undisclosed or wrong statistics, disclosed proxies pass.
+
+Sex batch 1 of 3 complete: t0002–t0155, 128 topics, 488/488 reasons — keep 38, rewrite 450, move/framing/retire 0. Headline: batch is overwhelmingly generic boilerplate; only authored topics keep. Long-tail: 141 net candidates, 22 duplicates excluded, not imported. Trip second reasons authored as proposals (xtr0025 existential-need, xtr0029 microdosing-placebo). Denominator correction: canonical Sex is 382 topics/746 poles/1,492 reasons on current main, not inventory's 370/710/1,420; batches split 128/127/127 by ID. Records: `docs/collaboration/RESEARCH/2026-12-13-clawdia-reason-audit-sex-batch1.md`, `-sex-batch1-longtail.md`, `-pilot-trip-addendum.md`. No skin JSON edited.
