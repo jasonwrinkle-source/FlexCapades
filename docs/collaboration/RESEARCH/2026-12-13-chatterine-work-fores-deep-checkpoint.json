@@ -727,6 +727,19 @@
       },
       "category": "Scripture & Authority",
       "candidates": 2
+    },
+    {
+      "id": "xfo0020",
+      "topic": "The papacy",
+      "decision": "add",
+      "note": "Retained one ecumenical motive. Added three hypotheses about minority protection, convening and local accountability.",
+      "baselineBlocks": {
+        "papal-primacy-of-jurisdiction": 3,
+        "primacy-of-honor": 3,
+        "no-papal-jurisdiction": 3
+      },
+      "category": "Scripture & Authority",
+      "candidates": 4
     }
   ],
   "additions": [
@@ -3203,11 +3216,58 @@
       ],
       "sources": [],
       "note": "Editorial inference from Islamic Normative Legal Theory: Framework and Applications | Journal of Law and Religion | Cambridge Core. Context only. No claim of prevalence or direct testimony."
+    },
+    {
+      "id": "R:xfo0020:papal-primacy-of-jurisdiction#CWFG3",
+      "topicId": "xfo0020",
+      "blockKey": "papal-primacy-of-jurisdiction",
+      "text": "I can affirm a binding role for the bishop of Rome while asking other churches to help shape how that authority is exercised in practice.",
+      "status": "hypothesis",
+      "sources": [],
+      "researchContext": [
+        "https://www.vatican.va/evangelii-gaudium/en/files/assets/basic-html/page29.html"
+      ],
+      "note": "Evangelii Gaudium §32 documents papal openness to suggestions for exercising primacy and recalls John Paul II’s ecumenical invitation. The first-person formulation is a hypothesis."
+    },
+    {
+      "id": "R:xfo0020:papal-primacy-of-jurisdiction#CWDEEP1",
+      "topicId": "xfo0020",
+      "blockKey": "papal-primacy-of-jurisdiction",
+      "text": "I want a bishop who can intervene across borders when local leaders close ranks against a small community.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.christianunity.va/content/unitacristiani/en/dialoghi/sezione-orientale/chiese-ortodosse-di-tradizione-bizantina/commissione-mista-internazionale-per-il-dialogo-teologico-tra-la/documenti-di-dialogo/testo-in-inglese.html"
+      ],
+      "sources": [],
+      "note": "Editorial thought experiment about who exercises authority. Ravenna §§40–45 provides context for the dispute only. No attribution to participants or traditions."
+    },
+    {
+      "id": "R:xfo0020:primacy-of-honor#CWDEEP1",
+      "topicId": "xfo0020",
+      "blockKey": "primacy-of-honor",
+      "text": "I want someone both sides can ask to convene a meeting without either side having to accept that person as its judge.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.christianunity.va/content/unitacristiani/en/dialoghi/sezione-orientale/chiese-ortodosse-di-tradizione-bizantina/commissione-mista-internazionale-per-il-dialogo-teologico-tra-la/documenti-di-dialogo/testo-in-inglese.html"
+      ],
+      "sources": [],
+      "note": "Editorial thought experiment about who exercises authority. Ravenna §§40–45 provides context for the dispute only. No attribution to participants or traditions."
+    },
+    {
+      "id": "R:xfo0020:no-papal-jurisdiction#CWDEEP1",
+      "topicId": "xfo0020",
+      "blockKey": "no-papal-jurisdiction",
+      "text": "I want the people who make a decision about our congregation to have to live alongside us afterward.",
+      "status": "hypothesis",
+      "researchContext": [
+        "https://www.christianunity.va/content/unitacristiani/en/dialoghi/sezione-orientale/chiese-ortodosse-di-tradizione-bizantina/commissione-mista-internazionale-per-il-dialogo-teologico-tra-la/documenti-di-dialogo/testo-in-inglese.html"
+      ],
+      "sources": [],
+      "note": "Editorial thought experiment about who exercises authority. Ravenna §§40–45 provides context for the dispute only. No attribution to participants or traditions."
     }
   ],
-  "reviewedTopicCount": 54,
+  "reviewedTopicCount": 55,
   "remainingTopicIds": [
-    "xfo0020",
     "xfo0021",
     "xfo0022",
     "xfo0023",
