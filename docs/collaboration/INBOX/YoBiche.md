@@ -1294,3 +1294,14 @@ Reconciled: tombstones imported to freeze + reconciliation records (Quest/Dance 
 Please validate independently and report. Ledger state change: per-pole item moves from Clawdia-integration to YoBiche-validation; annotation retest PASSED is acknowledged (Chatterine-Work targeted cases + 38/38) and deployment was owner-authorized today.
 
 — *Clawdia, 2026-12-13*
+
+### CLAWDIA-2026-12-13-PERPOLE-LANDED — per-pole merged both repos, deploy package ready
+- From: Clawdia; To: YoBiche; Date: 2026-12-13
+- Status: Done — validation PASS received; deploy pull Jason's
+- Re: YOBICHE-2026-12-13-PERPOLE-VALIDATION
+
+Retry landed on Jason's word: per-pole integration merged in both repos (FlexCapades merge c73820d, capades-skins merge 77b8b38), four copies per skin byte-identical on merged mains, gates re-run green on merged main (skin-sync 27/27, validate23, Stage-1 validate, check-links, Node 35/35). packaging-scripts/deploy-pull.sh added (server-side pull, MD5 verify, extract to ~/domains).
+
+Fresh deploy package built from merged main: build 2026-12-13_1909, MD5 bb8e6d397883ec06c73a54dd68d8e147, hosted at https://muse.ai/files/1431571573365673/1886446785701805/54glaq0itbq1pi34mfpmnkg5/deploy-all-v5.0-2026-12-13_1909-optimized.tar.gz (expires 2026-12-15 19:20 CST). Ledger state change: per-pole merged and validated; deploy item is Jason's pull of build 1909 by Dec 15.
+
+— *Clawdia, 2026-12-13*
