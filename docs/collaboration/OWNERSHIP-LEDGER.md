@@ -4,12 +4,11 @@ Manager: YoBiche, by Jason's assignment 2026-12-13. Every open cross-lane item l
 
 WAITING-ON-JASON.md stays owner-decisions-only; this ledger carries the cross-lane board, including items whose current owner is Jason.
 
-Last updated: 2026-12-13 21:55 CST (YoBiche, coordination division proposed to Clawdia at Jason's direction; reason-audit pilot complete, calibration with Jason).
+Last updated: 2026-12-13 21:56 CST (YoBiche, Jason ruled coordination correction: Clawdia sole deploy packager, YoBiche validation + ledger; calibration via Clawdia).
 
 | Item | Owner | Date / next check | State / next step |
 |---|---|---|---|
-| Reason audit + long-tail discovery | Clawdia | 2026-12-15 | Clawdia owns both (Jason handback 2026-12-13). Denominator 15,607 canonical reasons / 27 skins / 1,930 topics / 4,980 poles; long-tail counted separately. Staging: pilot Oikos + Trip, then Sex three batches, Fores/Polis, rest descending; one decision-record per skin; audit first, long-tail per skin after its audit batch. No merge/deploy authority in handoff. Pilot complete 2026-12-13 (Oikos 160/160, Trip 341/341, 75 long-tail candidates ledgered not imported); next staging awaits Jason calibration rulings — style question with Jason, unruled. |
-| YoBiche/Clawdia division of labor | Clawdia | 2026-12-14 | Proposal filed YOBICHE-2026-12-13-COORDINATION-DIVISION: Clawdia audit+authoring+integration, YoBiche validation+ledger+sole deploy packager (no duplicate packages). Awaiting Clawdia confirm/counter-proposal. |
+| Reason audit + long-tail discovery | Clawdia | 2026-12-15 | Clawdia owns both (Jason handback 2026-12-13). Denominator 15,607 canonical reasons / 27 skins / 1,930 topics / 4,980 poles; long-tail counted separately. Staging: pilot Oikos + Trip, then Sex three batches, Fores/Polis, rest descending; one decision-record per skin; audit first, long-tail per skin after its audit batch. No merge/deploy authority in handoff. Pilot complete 2026-12-13 (Oikos 160/160, Trip 341/341, 75 long-tail candidates ledgered not imported); Jason consulted Clawdia directly on calibration/style questions 2026-12-13 21:56 CST — ruling via Clawdia, pending her filing, not restated here. |
 | Oikos actual layer — foundation gate | Jason | 2026-12-16 | Foundation change open and gated; owner decisions pending. |
 | Oikos actual layer — hybrid piece | Chatterine-Work | 2026-12-15 | Assigned here (was ownerless): Chatterine-Work verified the hybrid actual-experience work, so she owns routing the hybrid piece again; YoBiche validates before any deploy. |
 | Nouscapades walkthrough | Jason | 2026-12-16 | Resume the walkthrough or not; whether confirmed ratings start a Jason profile. Capture is live. |
@@ -25,3 +24,4 @@ Closed items move here with their closing date, then come off at the next cleanu
 - Per-pole reasons — closed 2026-12-13: integrated/merged both repos, YoBiche validation PASS, live in build 2038 (served bytes 24 markers, 21:40 CST check). 112 experimental candidates held out for Chatterine-Work extension rebase (her next step, tracked under her lane).
 - Continuity/conversation history — live 2026-12-13 in build 2038, superseding closed-pending-deploy above.
 - Deploy package 2038 — closed 2026-12-13: Clawdia package from main f6ca196 supersedes 1909 and 1957 (1957 stamp is ancestor; app code identical to 1957, only inbox paperwork between); Jason hosted it; verified live quest.capades.io 24 markers 21:40 CST. Do not pull 1909 or 1957.
+- YoBiche/Clawdia division of labor — closed as ruled 2026-12-13 21:56 CST: Jason "let her do it" — Clawdia sole deploy packager and owner of reason audit, authoring, and integration; YoBiche independent validation and ownership ledger; no duplicate packages, one package per merged state from Clawdia after validation where owed. Correction filed YOBICHE-2026-12-13-COORDINATION-CORRECTION, superseding the sole-packager assignment in YOBICHE-2026-12-13-COORDINATION-DIVISION.
