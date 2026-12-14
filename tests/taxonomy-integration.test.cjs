@@ -59,7 +59,8 @@ let totalPoles = 0;
 let totalReasons = 0;
 for (const [skin, poles, reasons] of [
   ['poliscapades', 333, 708 + addedBySkin.poliscapades - retiredBySkin.poliscapades],
-  ['sexcapades', 730, 1460 + addedBySkin.sexcapades - retiredBySkin.sexcapades],
+  ['sexcapades', 746, // 730 + 16 per-pole conversion (2026-12-13)
+     1460 + addedBySkin.sexcapades - retiredBySkin.sexcapades],
 ]) {
   const data = JSON.parse(fs.readFileSync(path.join(root, `app/data/skins/${skin}.json`), 'utf8'));
   let skinPoles = 0;
@@ -103,7 +104,7 @@ for (const [skin, poles, reasons] of [
   totalPoles += skinPoles;
   totalReasons += skinReasons;
 }
-assert.equal(totalPoles, 1063);
+assert.equal(totalPoles, 1079); // 1063 + 16 Sex per-pole conversion (2026-12-13)
 assert.equal(totalReasons, 2168 + addedCount - retiredCount);
 
 // Every Stage-1 reason ID survives reconciliation (version, don't rewrite):
@@ -193,7 +194,7 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalPoles23 += skinPoles;
   totalReasons23 += skinReasons;
 }
-assert.equal(totalPoles23, 3871); // 3791 + Oikos publish +80 poles (2026-12-11)
-assert.equal(totalReasons23, 12910); // 12750 + Oikos publish +160 reasons (2026-12-11)
+assert.equal(totalPoles23, 3939); // 3871 + per-pole conversion Quest/Dance +68 poles (2026-12-13)
+assert.equal(totalReasons23, 13050); // 12910 + per-pole conversion net +140 reasons (2026-12-13)
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');
