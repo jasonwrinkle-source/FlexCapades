@@ -1488,3 +1488,14 @@ Reason research grounding: Quest slice 3 (24 topics / 46 poles / 282 reasons, ke
 - Status: Open — Sex grounding continuing
 
 Reason research grounding: Sex slice 1 (24 topics / 57 poles / 116 reasons, keep 10 / rewrite 106, 117 searches) filed in this change, signed clawdia. Sex added high priority (Jason 2026-12-14); Fores complete, Quest 791/866, Chatterine-Work Voca → Nous, Polis after Nous. Sex grounded 116/1,420 reasons, 24/370 topics; remaining 1,304 / 346 topics. Records signed/logged for later shuffled independent verification, not now. Long-tail separate, not imported. No skin JSON edited; integration after Jason reviews. Next: Sex slice 2.
+
+
+### 2026-12-14-CHATTERINE-WORK-NOUS-RESEARCH-GROUNDING-SLICE1 — ownership ledger update
+
+Chatterine-Work · 2026-12-14 · filed for independent review, integration separate.
+
+[Nous grounding slice 1 — Chatterine-Work](https://github.com/jasonwrinkle-source/FlexCapades/blob/d102825810edc626d822aee7d9b7d1b30b5a84e3/docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md) · [Separate long-tail ledger](https://github.com/jasonwrinkle-source/FlexCapades/blob/d102825810edc626d822aee7d9b7d1b30b5a84e3/docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1-longtail.md)
+
+24 topics / 71 poles / 221 existing reasons · keep 1 / rewrite 142 / framing 49 / move 0 / retire 29 / new 0 · 159 distinct logged searches / 81 source links · thin poles 0
+
+Owner calls pending · separate illusionism, reduction and causal inertness in Qualia. Distinguish collective action from unified experience, moral agency from liability, and release pauses from development pauses. PH is the direct results page, excluded from search counts. Q60 uses 998 eligible answers. Missing-stat sentences concern direct measures. Historical claims are retained for review only. The source mix varies by pole. Several conceptual cases lack first-person testimony. Independent checking is deferred under Jason’s revised assignment. No skin edits or imports. Jason’s revised assignment supersedes the Voca handoff routing. Chatterine-Work stops after Nous. Gemineigh owns Polis. Clawdia retains Fores and Quest. Cross-review deferred.
