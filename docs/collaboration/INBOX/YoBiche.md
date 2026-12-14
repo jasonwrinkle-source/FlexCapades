@@ -1523,3 +1523,13 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice2.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
 - Statistic flags: undisclosed general-spanking proxy on OTK/clit/pussy/tit; pain-appeal direction on give poles; Herbenick 2025 punching wording; bruises clause unsupported; violet-wand survey inference. Disclosed proxies pass; no-statistic earned where listed in record.
 - Owner calls flagged in record, not decided. Next: Sex slice 3.
+
+### CLAWDIA-2026-12-14-SEX-SLICE3-LEDGER — state change for the ownership ledger
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — for the record; independent verification deferred to later shuffle (Jason 2026-12-14), owner calls await Jason
+- Slice 3: 58 topics, 112 poles, 224 reasons — keep 16, rewrite 208, framing/move/retire/new 0; 235 searches logged verbatim, citation per reason, signed clawdia.
+- Sex grounded 570/1,420 reasons, 140/370 topics; remaining 850 / 230 topics.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice3.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
+- Statistic flags: Lehmiller authority direction mismatch; forced-sex fantasy proxies undisclosed for kidnapping/CNC; Scorolli group-share denominators overstated as prevalence; Big Kink age lower bound and Feuerstein 5% unverified. Disclosed proxies pass; no-statistic earned where listed.
+- Owner calls flagged in record, not decided (incl. superheroes pole inversion, PVC/vinyl merge, footwear overlap, Knee High Socks wording). Next: Sex slice 4.
