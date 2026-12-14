@@ -129,12 +129,7 @@
    toolbar/views and below all popovers/menus >= 120). */
 :root{--sx-view-header-height:52px}
 main.shell{padding:6px clamp(10px,1.8vw,20px) 10px}
-main.shell>header.intro{position:relative;z-index:95;flex:0 0 auto;grid-template-columns:minmax(105px,max-content) auto auto minmax(0,1fr) max-content;grid-template-areas:"title switch paste center review";align-items:center;min-height:var(--sx-view-header-height);height:var(--sx-view-header-height);padding:2px 4px;box-sizing:border-box;overflow:visible}
-/* Paste-back header door (2026-12-14, owner: the view-menu item was too
-   buried to find): a plainly labelled button beside the view switch, in
-   the same place on every skin, opening the universal paste-back dialog.
-   The Hot List titlebar carries the same button. */
-.pasteback-header-btn{grid-area:paste;flex:0 0 auto;min-height:44px;padding:4px 14px;white-space:nowrap;font-weight:700}
+main.shell>header.intro{position:relative;z-index:95;flex:0 0 auto;grid-template-columns:minmax(105px,max-content) auto minmax(0,1fr) max-content;grid-template-areas:"title switch center review";align-items:center;min-height:var(--sx-view-header-height);height:var(--sx-view-header-height);padding:2px 4px;box-sizing:border-box;overflow:visible}
 main.shell>header.intro h1{font-size:clamp(20px,1.9vw,26px);line-height:1}
 main.shell>header.intro>.guide-cluster{position:relative;z-index:96;height:100%;align-items:center;gap:6px;overflow:visible}
 main.shell>header.intro .guide-avatar-wrap{align-self:flex-start;margin-top:2px;margin-bottom:0!important;border-radius:50%;background:var(--paper);box-shadow:0 3px 10px rgba(0,0,0,.48)}
@@ -154,8 +149,8 @@ main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;
 .outline-shell{grid-template-rows:auto auto minmax(0,1fr)!important;background:var(--paper)}
 .safety-shell{grid-template-rows:auto minmax(0,1fr)!important;background:var(--paper)}
 #negotiationDialog[open],#scribeDialog[open],#scribeChoiceDialog[open]{grid-template-rows:auto auto minmax(0,1fr)}
-@media(max-width:620px){main.shell{padding:6px 8px 8px}main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"title switch paste review" "center center center center";height:auto;min-height:0;padding:4px 2px}main.shell>header.intro .pasteback-header-btn{padding:4px 8px}main.shell>header.intro>.guide-cluster{height:auto}main.shell>header.intro .guide-avatar-wrap{align-self:center;margin-top:0;box-shadow:none}.sx-titlebar{min-height:40px;height:auto;max-height:none;padding:6px 10px;gap:8px}.sx-brand{font-size:20px}.sx-brand-full{display:none}.sx-brand-compact{display:inline}}
-@media(max-width:430px){main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"title switch paste review" "center center center center"}}
+@media(max-width:620px){main.shell{padding:6px 8px 8px}main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center";height:auto;min-height:0;padding:4px 2px}main.shell>header.intro>.guide-cluster{height:auto}main.shell>header.intro .guide-avatar-wrap{align-self:center;margin-top:0;box-shadow:none}.sx-titlebar{min-height:40px;height:auto;max-height:none;padding:6px 10px;gap:8px}.sx-brand{font-size:20px}.sx-brand-full{display:none}.sx-brand-compact{display:inline}}
+@media(max-width:430px){main.shell>header.intro{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title switch review" "center center center"}}
 
 
 /* AVATAR-MUSIC: header cluster separation + player states.

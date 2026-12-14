@@ -310,27 +310,26 @@
         if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
     }
     function sxInstallUniversalPastebackDoor() {
-        // Visible header door (2026-12-14, owner: the view-menu item
-        // alone was too buried to find). The static "Paste back"
-        // buttons in the app header and the Hot List titlebar carry
-        // class sx-pasteback-open; one delegated listener wires them
-        // all, present and future, to the same universal dialog.
-        var doorRoot = document.documentElement || document;
-        if (typeof document.addEventListener === "function" && !(doorRoot.dataset && doorRoot.dataset.sxPastebackDoorWired) && !document.__sxPastebackDoorWired) {
-            document.__sxPastebackDoorWired = true;
-            if (doorRoot.dataset) doorRoot.dataset.sxPastebackDoorWired = "1";
-            document.addEventListener("click", function (e) {
-                var t = e.target && e.target.closest ? e.target.closest(".sx-pasteback-open") : null;
-                if (t) sxOpenUniversalPasteback();
-            });
-        }
+        // View-picker door (owner, 2026-12-14): no full Paste back
+        // button takes header or Hot List screen space. "Paste back"
+        // is listed plainly in the view picker under Map & Rate
+        // (static item in 09-tail.html); this wires that item, and
+        // recreates it in the same spot only if a shell lacks it.
         var menu = document.getElementById("viewNavMenu");
-        if (!menu || document.getElementById("sxUniversalPastebackItem")) return;
-        var btn = document.createElement("button");
-        btn.type = "button"; btn.id = "sxUniversalPastebackItem"; btn.className = "view-nav-item";
-        btn.innerHTML = '<span class="view-nav-text"><strong>Paste back a receipt</strong><small>Any encounter receipt → On Deck</small></span>';
+        if (!menu) return;
+        var btn = document.getElementById("sxUniversalPastebackItem");
+        if (!btn) {
+            btn = document.createElement("button");
+            btn.type = "button"; btn.id = "sxUniversalPastebackItem"; btn.className = "view-nav-item";
+            btn.setAttribute("role", "menuitem");
+            btn.innerHTML = '<span class="view-nav-text"><strong>Paste back</strong><small>Paste a receipt → On Deck</small></span>';
+            var hypermapItem = menu.querySelector('[data-view-target="map"]');
+            if (hypermapItem) menu.insertBefore(btn, hypermapItem);
+            else menu.appendChild(btn);
+        }
+        if (btn.dataset.sxPastebackWired) return;
+        btn.dataset.sxPastebackWired = "1";
         btn.addEventListener("click", function () { menu.hidden = true; sxOpenUniversalPasteback(); });
-        menu.appendChild(btn);
     }
     if (typeof document !== "undefined") {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sxInstallUniversalPastebackDoor);
