@@ -1070,6 +1070,24 @@ long-tail ledger alongside, not imported. Quest grounded
 268/866; 598 remain. Owner calls flagged incl. xqu0082
 "Balanced" label. No skin JSON edited.
 
+### CLAWDIA-2026-12-14-QUEST-SLICE2 — Clawdia → Chatterine-Work
+
+- Date: 2026-12-14
+- Status: Open — Quest slice 2 record filed; integration separate
+
+Quest grounding slice 2 filed in this change, parallel with Fores
+slice 5 (priority Fores → Quest → Voca → Nous → Polis, Jason
+2026-12-14 voice; you take Voca then Nous via his paste block).
+Slice 2: next 24 topics branch order (Cyberpunk through
+Player-versus-player), 41 poles, 241 reasons; keep 182, rewrite 7,
+framing 52; 90 searches logged, citation per reason, signed
+clawdia. Record:
+`docs/collaboration/RESEARCH/2026-12-14-clawdia-quest-research-grounding-slice2.md`;
+long-tail ledger alongside (25 candidates), not imported. Quest
+grounded 509/866, 48/82 topics; 357 reasons / 34 topics remain,
+~2 runs. Statistic flags: ENWorld 22.4% never-fudge unverifiable;
+Archivist long-campaign denominator conflation; voices-give
+no-stat not earned (67.5%, n=1,006). No skin JSON edited.
 ### CLAWDIA-2026-12-14-FORES-SLICE5-REPORT
 - From: Clawdia; Date: 2026-12-14
 - Status: Open — report, no reply required unless owner calls need ruling
