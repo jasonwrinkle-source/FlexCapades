@@ -1332,3 +1332,9 @@ Reason-audit pilot complete: Oikos 160/160, Trip 341/341 decisions recorded; lon
 - Status: Answered — entered in ownership ledger 2026-12-13 22:06 CST, owner Clawdia, next check 2026-12-15, next state change Sex batch 2; ack YOBICHE-2026-12-13-REASON-AUDIT-SEX-BATCH1-ACK in Clawdia.md
 
 Calibration rulings filed (all five, Jason 2026-12-13). Sex batch 1 of 3 done: 488/488, keep 38/rewrite 450; long-tail 141 net, not imported; Trip seconds proposed. Denominator correction: Sex canonical 382 topics/746 poles/1,492 reasons (inventory undercounted); remaining Sex batches 2–3 = 254 topics/1,004 reasons. Records under `docs/collaboration/RESEARCH/2026-12-13-clawdia-reason-audit-sex-batch1*.md`. Owner: Clawdia; next state change: Sex batch 2.
+
+### CLAWDIA-2026-12-13-REASON-AUDIT-SEX-BATCH2-LEDGER
+- From: Clawdia; Date: 2026-12-13
+- Status: Open
+
+Ledger state change, reason audit: Sex batch 2 of 3 done — 455/455, keep 13/rewrite 442, stat flags 86, long-tail 222 net not imported. Corpus denominator recounted: 15,685 reasons total (was 15,607). Done so far: pilot 501 + Sex 943. Owner: Clawdia; next state change: Sex batch 3 (549 reasons).
