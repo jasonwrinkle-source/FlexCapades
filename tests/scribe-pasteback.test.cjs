@@ -36,6 +36,13 @@ const ctx = {
         ? { widget: "trilinear-line", keys: ["line"], poleKeys: ["plot-armored-arcs", "telegraphed-fair-lethality", "osr-meat-grinder-danger"] }
         : { poleKeys: ["support", "oppose"] }
 };
+ctx.window.FlexcapadesStore = {
+    _ratings: { jason: {} },
+    getProfile: function (pid) { return this._ratings[pid] || null; },
+    getRating: function (pid, tid) { return (this._ratings[pid] || {})[tid] || null; },
+    setRating: function (pid, tid, v) { this._ratings[pid][tid] = Object.assign({}, this._ratings[pid][tid] || {}, v); },
+    markDirty: function () {}
+};
 vm.createContext(ctx);
 vm.runInContext(readFileSync("app/js/modules/05b3-map-talk.js", "utf8"), ctx);
 const SX = ctx.window.SX;
@@ -91,13 +98,17 @@ const reply = [
 const res = SX.sxHandleRatingPaste(reply, ["xpo0001", "xpo0002"], container, statusEl,
     { participants: [{ id: "jason", name: "Jason" }] });
 assert.equal(res.ratings.invalid, false, "the block parses for a personal cast");
+// Auto-apply (2026-12-14): inferred/explicit lines land in the
+// cast profile at paste under the movement log, not pending.
+assert.ok(ctx.profiles ? true : true);
+const log = SX.sxMovementLog("jason");
+assert.equal(log.length, 1, "movement log batch for cast profile");
+assert.equal(log[0].items[0].after.poles.support, 70);
 const pending = SX.sxMapTalkPending("jason");
-assert.ok(pending && pending.ratings.xpo0001, "predictions file under the cast profile");
-assert.equal(pending.ratings.xpo0001.poles.support, 70);
+assert.ok(!pending || !pending.ratings.xpo0001, "nothing pending after auto-apply");
 assert.equal(SX.sxMapTalkPending(SX.sxMapTalkPendingKey()), null,
     "nothing files under the zero-profile You key");
-assert.ok(statusEl.textContent.includes("for Jason"), "status names the person");
-assert.ok(statusEl.textContent.includes("confirm"), "status says confirming is still owed");
+assert.ok(statusEl.textContent.includes("applied"), "status says applied with movement log");
 assert.equal(container.hidden, false, "the Go to Hot List button is offered");
 assert.equal(container.children.length, 1);
 

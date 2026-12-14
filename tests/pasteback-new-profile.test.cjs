@@ -127,12 +127,12 @@ const receipt = (profileLine) => [
     assert.equal(names["profile-yobiche"], "YoBiche");
     assert.deepEqual(joined, ["profile-yobiche"], "new profile joins selection/scoring");
     assert.equal(SX.sxMapTalkPending("__new__:yobiche"), null, "placeholder emptied");
+    // Auto-apply on creation (2026-12-14): explicit receipt lands
+    // in the created profile under the movement log, no confirm.
+    assert.ok(profiles["profile-yobiche"].xno0001, "explicit rating auto-applied into the created profile");
+    assert.equal(SX.sxMovementLog("profile-yobiche").length, 1, "movement log batch recorded");
     const adopted = SX.sxMapTalkPending("profile-yobiche");
-    assert.ok(adopted && adopted.ratings.xno0001, "predictions adopted onto the created profile");
-    // Confirming on deck records into that profile.
-    const pred = adopted.ratings.xno0001;
-    assert.equal(SX.sxWritePredictedRating("profile-yobiche", "xno0001", pred.poles, "nouscapades", pred.receptivity, pred.appetites), true);
-    assert.ok(profiles["profile-yobiche"].xno0001, "confirmed rating recorded in the created profile");
+    assert.ok(!adopted || !adopted.ratings.xno0001, "nothing left pending after auto-apply");
 }
 
 // 2. Matched loaded profile: files under it, no creation offered.
@@ -142,7 +142,7 @@ const receipt = (profileLine) => [
     const box = container(), status = { textContent: "" };
     const res = SX.sxHandleRatingPaste(receipt("PROFILE: yobiche"), ["xno0001"], box, status, null);
     assert.deepEqual(h(res.people), [{ id: "profile-yobiche", name: "YoBiche" }]);
-    assert.ok(SX.sxMapTalkPending("profile-yobiche").ratings.xno0001);
+    assert.ok(profiles["profile-yobiche"].xno0001, "matched profile auto-applies at paste"); assert.equal(SX.sxMovementLog("profile-yobiche").length, 1);
     assert.equal(box.children[0].textContent, "Go to Hot List");
     box.children[0]._click();
     assert.equal(created.length, 0, "matched profile is not recreated");
@@ -204,7 +204,7 @@ const receipt = (profileLine) => [
     const box = container(), status = { textContent: "" };
     const res = SX.sxHandleRatingPaste(receipt(null), ["xno0001"], box, status, null);
     assert.equal(res.ratings.invalid, false);
-    assert.ok(SX.sxMapTalkPending("you-9").ratings.xno0001, "unnamed receipt files under You");
+    assert.ok(profiles["you-9"].xno0001, "unnamed receipt auto-applies under You"); assert.equal(SX.sxMovementLog("you-9").length, 1);
     assert.equal(SX.sxEnsureRatingProfile(), "you-9");
     assert.equal(skinTags["you-9"], undefined, "You is untagged so its tab shows here");
 }
@@ -226,7 +226,7 @@ const receipt = (profileLine) => [
     const res = SX.sxHandleRatingPaste(text, ["xno0001"], box, status,
         { participants: [{ id: "jason", name: "Jason" }] });
     assert.equal(res.ratings.predictions.length, 2);
-    assert.equal(SX.sxMapTalkPending("jason").ratings.xno0001.poles.know, 10);
+    assert.equal(profiles["jason"].xno0001.advocacy.know, 10, "loaded cast member auto-applies");
     assert.equal(SX.sxMapTalkPending("__new__:yobiche").ratings.xno0001.poles.know, 70);
     assert.equal(box.children[0].textContent, "Create profile YoBiche and go to Hot List");
 }

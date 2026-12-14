@@ -78,15 +78,15 @@ test("prompt carries instructions, ordered questions, and the appendix", () => {
     assert.ok(prompt.indexOf("TOUR ORDER") < prompt.indexOf("FULL MAP"));
 });
 
-test("prompt collects ratings: dual-tab Hot List + paste-back instruction", () => {
+test("prompt collects ratings: AI rates from conversation + paste-back instruction", () => {
     const SX = loadInterviewMe(fixtureSx());
     const prompt = SX.sxInterviewMePromptText();
     assert.ok(prompt.includes("COLLECTING RATINGS ON THE TOUR"));
-    assert.ok(prompt.includes("Hot List open in a second tab"));
-    assert.ok(prompt.includes("DUAL TAB"));
+    assert.ok(prompt.includes("I just talk")); assert.ok(prompt.includes("Rating is your job"));
+    assert.ok(prompt.includes("CONVERSATION FIRST") || prompt.includes("never pause for me to rate")); assert.ok(!prompt.includes("wait for me to set or confirm"));
     assert.ok(!prompt.includes("widgets/all.html"), "library frame deprecated");
     assert.ok(!prompt.includes("iframe"), "no frame surfacing");
-    assert.ok(prompt.includes("set by hand"));
+    assert.ok(prompt.includes("future question"));
     assert.ok(!prompt.includes("PURELY A TOUR"));
     assert.ok(prompt.indexOf("COLLECTING RATINGS") < prompt.indexOf("PREDICTED RATINGS"));
 });

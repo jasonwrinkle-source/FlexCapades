@@ -198,14 +198,17 @@
         // nothing is recorded before On Deck confirmation.
         let __sxOnDeckPasteText = "";
         function __sxOnDeckPastebackPanel() {
-            const panel = document.createElement("section");
+            // Collapsed disclosure (2026-12-14): clipboard button
+            // is the main act; the text field takes no real estate
+            // until opened.
+            const panel = document.createElement("details");
             panel.className = "sx-ondeck-pasteback";
             panel.id = "sxOnDeckPasteback";
             panel.setAttribute("aria-label", "Paste back a receipt");
-            const head = document.createElement("h3");
+            const head = document.createElement("summary");
             head.textContent = "Paste back a receipt";
             const lead = document.createElement("p");
-            lead.textContent = "Paste any Flexcapades receipt here — from Scene Setter, Scene Scribe, Scene Sentinel, Interview Me, cartography, or map talk. Its predictions land below on On Deck for your confirmation; nothing is recorded until you confirm each one, and your pasted text stays here untouched.";
+            lead.textContent = "Paste any Flexcapades receipt here — from Scene Setter, Scene Scribe, Scene Sentinel, Interview Me, cartography, or map talk. Explicit and inferred ratings apply at once, shown in the movement log below with undo; only uncertain lines wait for your decision. Your pasted text stays here untouched.";
             const text = document.createElement("textarea");
             text.id = "sxOnDeckPastebackText";
             text.rows = 6;
@@ -223,10 +226,24 @@
                     SX.sxHandleRatingPaste(text.value, [], go, status, null);
                 }
             });
-            panel.append(head, lead, text, status, go);
+            const clipBtn = document.createElement("button");
+            clipBtn.type = "button";
+            clipBtn.className = "action-btn primary";
+            clipBtn.id = "sxOnDeckPastebackClipboard";
+            clipBtn.textContent = "Paste receipt from clipboard";
+            clipBtn.addEventListener("click", function () {
+                const SX2 = (typeof window !== "undefined") ? (window.SX || {}) : {};
+                if (typeof SX2.sxClipboardPasteReceipt === "function") {
+                    SX2.sxClipboardPasteReceipt(status, go, panel);
+                } else {
+                    status.textContent = "Clipboard reading is not available here. Paste by hand below instead.";
+                    panel.open = true;
+                }
+            });
+            panel.append(head, lead, clipBtn, text, status, go);
             return panel;
         }
-        const __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate these first" ], [ "tier2", "Marked, but not rated yet" ], [ "mentioned", "Mentioned in the talk, not yet rated" ], [ "direction", "One direction missing" ], [ "tier3", "Coarse import ratings — refine when ready" ], [ "inferred", "Predicted ratings from the talk — confirm them" ], [ "unreviewed", "Unreviewed ratings from your tests — confirm them as your own" ] ];
+        const __sxOnDeckTierOrder = [ [ "tier1", "Broad matches from your import — rate these first" ], [ "tier2", "Marked, but not rated yet" ], [ "mentioned", "Mentioned in the talk, not yet rated" ], [ "direction", "One direction missing" ], [ "tier3", "Coarse import ratings — refine when ready" ], [ "inferred", "Uncertain lines from the talk — your decision" ], [ "unreviewed", "Unreviewed ratings from your tests — confirm them as your own" ] ];
         window.SX.sxOnDeckClear = function() {
             window.SX.sxOnDeck = !1, __sxOnDeckTouched.clear(), __sxOnDeckCollapsed.clear();
             const e = document.getElementById("outlineShowOnDeck");
@@ -610,10 +627,91 @@
             const store = droppedKeyRecords[profileId] || [];
             return droppedKeyRecords[profileId] = store.filter(e => e !== rec), sxTouchProfile(profileId), !0;
         }
+
+        // Movement log (2026-12-14): review-after for auto-applied
+        // receipts. Each batch shows before -> after per item with
+        // basis, one-tap undo per item and for the whole batch.
+        function __sxMovementLogSection(profileId) {
+            const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
+            if (typeof SX.sxMovementLog !== "function") return null;
+            const batches = SX.sxMovementLog(profileId) || [];
+            if (!batches.length) return null;
+            const section = document.createElement("section");
+            section.className = "sx-ondeck-movement-log";
+            section.id = "sxOnDeckMovementLog";
+            section.setAttribute("aria-label", "Movement log");
+            const head = document.createElement("h3");
+            head.textContent = "Movement log — applied from receipts (undo anything)";
+            section.appendChild(head);
+            const signed = n => (typeof n === "number" ? (n > 0 ? "+" : "") + n : "new");
+            batches.forEach(batch => {
+                const box = document.createElement("div");
+                box.className = "sx-movement-batch";
+                box.setAttribute("data-sx-movement-batch", batch.id);
+                const live = batch.items.filter(it => !it.undone).length;
+                const title = document.createElement("p");
+                title.textContent = "Receipt applied " + String(batch.at || "").slice(0, 16).replace("T", " ") + " — " + batch.items.length + " item" + (batch.items.length === 1 ? "" : "s") + (live < batch.items.length ? " (" + (batch.items.length - live) + " undone)" : "");
+                box.appendChild(title);
+                if (live) {
+                    const undoAll = document.createElement("button");
+                    undoAll.type = "button"; undoAll.className = "action-btn";
+                    undoAll.setAttribute("data-sx-undo-batch", batch.id);
+                    undoAll.textContent = "Undo whole batch";
+                    undoAll.addEventListener("click", function () {
+                        if (typeof SX.sxUndoMovementBatch === "function") SX.sxUndoMovementBatch(profileId, batch.id);
+                        if (typeof sxRenderHotList === "function") sxRenderHotList();
+                    });
+                    box.appendChild(undoAll);
+                }
+                batch.items.forEach((item, idx) => {
+                    const row = document.createElement("div");
+                    row.className = "sx-movement-item";
+                    row.setAttribute("data-sx-movement-item", item.topicId);
+                    const text = document.createElement("span");
+                    let line = "";
+                    if (item.kind === "rating") {
+                        const moves = [];
+                        const flank = (name, beforeMap, afterMap) => {
+                            Object.keys(afterMap || {}).forEach(k => {
+                                const from = beforeMap && typeof beforeMap[k] === "number" ? beforeMap[k] : null;
+                                moves.push(name + " " + k + ": " + signed(from) + " \u2192 " + signed(afterMap[k]));
+                            });
+                        };
+                        flank("Advocacy", item.before && item.before.poles, item.after && item.after.poles);
+                        flank("Receptivity", item.before && item.before.receptivity, item.after && item.after.receptivity);
+                        line = item.label + " (" + item.basis + "): " + moves.join("; ") + (item.reason ? " — " + item.reason : "");
+                    } else if (item.kind === "reason") {
+                        line = item.label + " reason (" + item.basis + "): " + item.text + " " + signed(item.before) + " \u2192 " + signed(item.after);
+                    } else if (item.kind === "annotation") {
+                        line = item.label + " note (" + item.basis + "): " + item.text;
+                    } else if (item.kind === "future-question") {
+                        line = item.label + " future question: " + item.text;
+                    }
+                    text.textContent = line + (item.undone ? " (undone)" : "");
+                    row.appendChild(text);
+                    if (!item.undone) {
+                        const undo = document.createElement("button");
+                        undo.type = "button"; undo.className = "action-btn";
+                        undo.setAttribute("data-sx-undo-item", item.topicId);
+                        undo.textContent = "Undo";
+                        undo.addEventListener("click", function () {
+                            if (typeof SX.sxUndoMovementItem === "function") SX.sxUndoMovementItem(profileId, batch.id, idx);
+                            if (typeof sxRenderHotList === "function") sxRenderHotList();
+                        });
+                        row.appendChild(undo);
+                    }
+                    box.appendChild(row);
+                });
+                section.appendChild(box);
+            });
+            return section;
+        }
         function __sxRenderOnDeck(e) {
             const t = window.SX.sxOnDeckMembers(e), n = window.SX.sxOnDeckIndex(e), i = document.getElementById("outlineShowOnDeck");
             i && (i.checked = !0), sxRenderOutlineProfileTabs(e), Ro.replaceChildren();
             Ro.append(__sxOnDeckPastebackPanel());
+            const __mlog = __sxMovementLogSection(e);
+            if (__mlog) Ro.append(__mlog);
             __sxOnDeckCollapsed.clear();
             let r = 0;
             __sxOnDeckTierOrder.forEach(([e, i]) => {
@@ -685,9 +783,9 @@
                     }), row.append(info, picker, apply), p.append(row);
                 }), s.append(p), Ro.append(s);
             }
-            if (!r && !parkedEntries.length) {
+            if (!r && !parkedEntries.length && !__mlog) {
                 const e = document.createElement("p");
-                e.className = "ondeck-empty", e.textContent = "Nothing on deck yet — paste a receipt above and its predictions will wait here for your confirmation.", 
+                e.className = "ondeck-empty", e.textContent = "Nothing on deck yet — paste a receipt above and it applies here, with a movement log and undo.", 
                 Ro.append(e);
             }
         }

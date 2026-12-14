@@ -502,10 +502,10 @@ assert.ok(instr.includes("never a named spectrum pole"), "the instruction forbid
 assert.ok(instr.includes("Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): xpo0002, xpo0001, t0002"), "the instruction lists the questions in ladder order");
 assert.ok(instr.includes("including any topic from the FULL MAP appendix the discussion actually reached"), "predicted ratings may cover any discussed full-map topic");
 assert.ok(!instr.includes("Do not add topics outside the list"), "no list-only restriction remains");
-assert.ok(instr.includes("Every prediction is provisional"), "the instruction says provisional suggestions, never silent recording");
+assert.ok(instr.includes("apply automatically on paste-back"), "explicit/inferred auto-apply under movement log"); assert.ok(instr.includes("Take the initiative") && instr.includes("Do not cut it short"), "AI directs, person closes");
 assert.ok(instr.includes("Predict, do not reproduce"), "the instruction forecasts post-indaba positions, not copies of existing ratings");
 assert.ok(instr.includes("Advocacy moves only on explicit endorsement"), "advocacy is endorsement-gated");
-assert.ok(instr.includes("merely listened to") && instr.includes("rate manually"), "silence gets no prediction; the topic waits to be rated manually");
+assert.ok(instr.includes("merely listened to") && instr.includes("future question"), "silence gets no prediction; future question, never manual homework");
 assert.ok(!instr.includes("is pre-filled from that position"), "settled positions are a starting point, not a predetermined outcome");
 
 // Parser: strict, fail-closed, mirroring the Steward weights rule.
@@ -1022,8 +1022,8 @@ const widgetInstr = SX.sxRatingWidgetInstructionText();
 assert.ok(widgetInstr.includes("appetite@advocacy=value"), "widget instruction carries appetite grammar");
 assert.ok(widgetInstr.includes("this-appeals@advocacy=value"), "widget instruction carries the this-appeals form");
 assert.ok(!widgetInstr.includes("self@") && !grammarInstr.includes("self@"), "no self@ in taught text");
-assert.ok(widgetInstr.includes("Confirmation picks up immediately"), "widget instruction: confirmation picks up immediately");
-assert.ok(widgetInstr.includes("pre-queued"), "widget instruction: next question pre-queued");
+assert.ok(widgetInstr.includes("Momentum is yours to keep"), "widget instruction: momentum, no confirm pause");
+assert.ok(widgetInstr.includes("next topic and question ready"), "widget instruction: next question ready");
 assert.ok(widgetInstr.includes("no dead air"), "widget instruction: no dead air");
 // Appendix marks single topics with the this-appeals grammar and label.
 coreCtx.window.SX.SX_SKIN_TOPICS = [{
