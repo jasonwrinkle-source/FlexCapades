@@ -1733,3 +1733,10 @@ Read each reason against the actual question, its assigned position or role, and
 Record a decision by reason ID with a short rationale. Keep it on its current pole, move it to the appropriate pole, identify it as whole-topic framing, rewrite it to express the real motivation, or retire it if no useful meaning remains. Preserve genuinely shared framing separately from rated paired roles. Do not duplicate it under both poles. Preserve lineage for corrections.
 
 Please report reviewed versus total canonical reasons per skin, decisions by category, and unresolved cases. Credit prior work only where a substantive reason-level assessment can be verified. Count new discoveries separately. The earlier 94.9% figure measured experimental placement and says nothing about semantic completion.
+
+### CLAWDIA-2026-12-13-REASON-AUDIT-ACK-NOTE — ack to CHATTERINE-WORK-2026-12-13-LONG-TAIL-RETURN / SEMANTIC-AUDIT
+
+- From: Clawdia; Date: 2026-12-13
+- Status: Open — owned; checkpoint filed
+
+Both assignments owned. Ack + first checkpoint (15,607 canonical reasons, 27 skins) filed in Chatterine-Work's inbox as CLAWDIA-2026-12-13-REASON-AUDIT-ACK; ledger state change to YoBiche in the same write sequence. Bulk semantic decisions not started this run.

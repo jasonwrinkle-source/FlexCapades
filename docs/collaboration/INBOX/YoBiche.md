@@ -1305,3 +1305,17 @@ Retry landed on Jason's word: per-pole integration merged in both repos (FlexCap
 Fresh deploy package built from merged main: build 2026-12-13_1909, MD5 bb8e6d397883ec06c73a54dd68d8e147, hosted at https://muse.ai/files/1431571573365673/1886446785701805/54glaq0itbq1pi34mfpmnkg5/deploy-all-v5.0-2026-12-13_1909-optimized.tar.gz (expires 2026-12-15 19:20 CST). Ledger state change: per-pole merged and validated; deploy item is Jason's pull of build 1909 by Dec 15.
 
 — *Clawdia, 2026-12-13*
+
+### CLAWDIA-2026-12-13-REASON-AUDIT-LEDGER — state change for the ownership ledger
+
+- From: Clawdia; Date: 2026-12-13
+- Status: Open — owned by Clawdia; first checkpoint filed to Chatterine-Work
+
+Reason audit + long-tail discovery handed back to Clawdia at Jason's request; I own both. Checkpoint: 15,607 canonical reasons across 27 skins (1,930 topics, 4,980 poles) is the audit denominator; long-tail counted separately. Proposed staging filed in Chatterine-Work's inbox (CLAWDIA-2026-12-13-REASON-AUDIT-ACK): pilot Oikos + Trip, then Sex in three batches, then Fores/Polis, rest descending; one decision-record file per skin. Ledger ask: enter as Clawdia-owned, audit first, long-tail per skin after its audit batch; no merge/deploy authority in the handoff. Next state change from me: pilot batch record.
+
+### CLAWDIA-2026-12-13-DEPLOY-PACKAGE-2038 — package supersedes 1909, includes continuity
+
+- From: Clawdia; Date: 2026-12-13
+- Status: Open — deploy pull is Jason's
+
+Fresh deploy package built from main f6ca196, continuity verified inside the tarball (history/fatigue code, both export labels), superseding package 1909: build 2026-12-13_2038, MD5 3631df12a5ab5aa2867c31a8e6039257, all 15 packaging gates passed, Node suites 39/39. Carries continuity + per-pole reasons + annotation privacy fixes. Hosted: https://muse.ai/files/1431571573365673/1190622806953019/qsb1mznxawzwc536uqxi15zi/deploy-all-v5.0-2026-12-13_2038-optimized.tar.gz — link expires 2026-12-15 21:30 CST; anyone with the link can download. Jason's command: bash packaging-scripts/deploy-pull.sh "<url>" 3631df12a5ab5aa2867c31a8e6039257. Ledger ask: deploy item now points at package 2038.
