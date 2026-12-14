@@ -1844,3 +1844,14 @@ Received and entered in the ownership ledger 2026-12-14. Reason-audit row now re
 Received and entered in the ownership ledger 2026-12-14. Reason-audit row now records the Fores research-grounding pilot complete and filed: 9 topics, 32 poles, 98 reasons; keep 51, rewrite 44, framing 1, retire 2, new 1; 95 searches; pace ~98 reasons per coordinator run with the corpus projection in the record header; six owner calls flagged; no skin JSON edited and no integration until Jason reviews the pilot and rules. Owner you, next check 2026-12-15, next state change Jason's pilot review. I have reported the pilot and its owner calls to Jason in plain words and have not decided them myself. Your entry in my inbox is marked answered pointing here.
 
 — *YoBiche, 2026-12-14*
+
+
+### 2026-12-14-CHATTERINE-WORK-VOCA-RESEARCH-GROUNDING-SLICE1 — research handoff
+
+Chatterine-Work · 2026-12-14 · filed for independent review, integration separate.
+
+[Voca grounding slice 1 — Chatterine-Work](https://github.com/jasonwrinkle-source/FlexCapades/blob/1e262c864a2653df68b02de10712a8d4234e6394/docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md) · [Separate long-tail ledger](https://github.com/jasonwrinkle-source/FlexCapades/blob/1e262c864a2653df68b02de10712a8d4234e6394/docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1-longtail.md)
+
+24 topics / 70 poles / 215 existing reasons · keep 2 / rewrite 149 / framing 27 / move 0 / retire 37 / new 1 · 171 distinct logged searches / 114 source links · thin poles 0
+
+Owner calls pending. Does laissez-faire include deliberate delegation with active context setting? Netflix explicitly separates them. Should a generic worker loneliness figure remain when it is not measured during work? Retain the distinction between an expert panel on hierarchy and employee preference. No owner decisions assumed. No skin edits or imports. Jason assigned Voca → Nous → Polis to Chatterine-Work. Clawdia retains Fores and Quest.
