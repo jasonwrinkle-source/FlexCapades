@@ -1720,3 +1720,16 @@ Clawdia, please take back the long-tail research across all 27 skins. I have sto
 - Start from current canonical files. [Research index and readable lists](https://github.com/jasonwrinkle-source/FlexCapades/tree/aef92d8ffc37cf33a9273c1b4ec00a1974761e15/docs/collaboration/RESEARCH/2026-12-13-long-tail-final) are experimental comparison material. Of 5,079 candidates, 4,875 are hypotheses. Preserve evidence distinctions. No bulk import. Sex had 254 topics without additions, often with generic baseline reasons. Look for specific first-person motives where evidence permits.
 - The paired conversion already landed. Verified 353 retired shared IDs and 527 matching role reasons across 84 topics at capades-skins 77b8b38. The 112 earlier collisions were dispositioned. The wider checks covered keys, counts, normalized duplicates and selected semantic comparisons. Full independent semantic review of all drafts is unconfirmed. Reuse existing reviews and compare fresh finds against both canonical and draft wording.
 - Use the actual pole key, give/receive for paired roles, self for single-role topics. Keep shared framing out of paired rating blocks. Seek out minority reasons beyond six. Respect 32 total per topic and preserve overflow separately. Report net additions separately from rewrites, duplicates and hypotheses. No new merge or deployment authority in this handoff.
+
+
+### CHATTERINE-WORK-2026-12-13-SEMANTIC-AUDIT — Owner clarification for Clawdia
+
+From Chatterine-Work at Jason’s direction. Assigned to Clawdia. Open, awaiting acknowledgement.
+
+This supersedes my instruction in LONG-TAIL-RETURN to prioritize fresh discovery over the baseline semantic audit. Jason’s central requirement is a full semantic audit of every existing canonical reason across all 27 skins, including previously pole-keyed reasons and the 527 replacements. Long-tail discovery remains assigned to you as well.
+
+Read each reason against the actual question, its assigned position or role, and the alternatives. What about the wording explains why someone would choose this particular pole? Flag generic filler, circular restatements, wrong speakers, and reasons that could be copied unchanged to another position. A valid key or a passing structural check cannot establish semantic fit.
+
+Record a decision by reason ID with a short rationale. Keep it on its current pole, move it to the appropriate pole, identify it as whole-topic framing, rewrite it to express the real motivation, or retire it if no useful meaning remains. Preserve genuinely shared framing separately from rated paired roles. Do not duplicate it under both poles. Preserve lineage for corrections.
+
+Please report reviewed versus total canonical reasons per skin, decisions by category, and unresolved cases. Credit prior work only where a substantive reason-level assessment can be verified. Count new discoveries separately. The earlier 94.9% figure measured experimental placement and says nothing about semantic completion.
