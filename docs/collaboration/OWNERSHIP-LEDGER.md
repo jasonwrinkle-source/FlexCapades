@@ -4,11 +4,11 @@ Manager: YoBiche, by Jason's assignment 2026-12-13. Every open cross-lane item l
 
 WAITING-ON-JASON.md stays owner-decisions-only; this ledger carries the cross-lane board, including items whose current owner is Jason.
 
-Last updated: 2026-12-13 19:33 CST (YoBiche, conversation history built on Jason's build authorization; deploy pull Jason's).
+Last updated: 2026-12-13 21:40 CST (YoBiche, Clawdia reason-audit + deploy 2038 entries reviewed; 2038 verified live from served bytes).
 
 | Item | Owner | Date / next check | State / next step |
 |---|---|---|---|
-| Per-pole reasons handoff | Jason | 2026-12-15 | Integrated both repos and merged 2026-12-13; YoBiche independent validation PASS 2026-12-13 (84 topics, 353 retired, 527 new, 168 poles, gates green). Not in live build 1727; deploy package/pull is Jason's. 112 experimental candidates held out for Chatterine-Work extension rebase. |
+| Reason audit + long-tail discovery | Clawdia | 2026-12-15 | Clawdia owns both (Jason handback 2026-12-13). Denominator 15,607 canonical reasons / 27 skins / 1,930 topics / 4,980 poles; long-tail counted separately. Staging: pilot Oikos + Trip, then Sex three batches, Fores/Polis, rest descending; one decision-record per skin; audit first, long-tail per skin after its audit batch. No merge/deploy authority in handoff. Next: pilot batch record. |
 | Oikos actual layer — foundation gate | Jason | 2026-12-16 | Foundation change open and gated; owner decisions pending. |
 | Oikos actual layer — hybrid piece | Chatterine-Work | 2026-12-15 | Assigned here (was ownerless): Chatterine-Work verified the hybrid actual-experience work, so she owns routing the hybrid piece again; YoBiche validates before any deploy. |
 | Nouscapades walkthrough | Jason | 2026-12-16 | Resume the walkthrough or not; whether confirmed ratings start a Jason profile. Capture is live. |
@@ -21,3 +21,6 @@ Closed items move here with their closing date, then come off at the next cleanu
 - Scoring Rev 3 — closed 2026-12-13: landed 2026-12-02 equal-standing pass; close-out entry restored verbatim after PR #433 merge overwrite.
 - Continuity implementation — closed pending deploy 2026-12-13: Jason authorized the build 19:28 CST; per-person conversation history (topic+pole+reasons, capped, placard review/manual mark/clear), topic-level fatigue (soft new person, hard same people, ~6-month fade, never exclusion), Backup includes history / Share strips it even opt-in with fatigue summary only, receipt confirm + Steward read-back recording, plan + Map Talk application. Node suites 36/36, freshness OK, headless fresh-profile probe observed record/demotion/placard/labels. Deploy package/pull is Jason's.
 - Deploy merged work — closed 2026-12-13: build 2026-12-13_1727 hosted by Jason; verified live from served bytes on quest.capades.io/hosted/app.html (24 build markers) at 18:47 CST check.
+- Per-pole reasons — closed 2026-12-13: integrated/merged both repos, YoBiche validation PASS, live in build 2038 (served bytes 24 markers, 21:40 CST check). 112 experimental candidates held out for Chatterine-Work extension rebase (her next step, tracked under her lane).
+- Continuity/conversation history — live 2026-12-13 in build 2038, superseding closed-pending-deploy above.
+- Deploy package 2038 — closed 2026-12-13: Clawdia package from main f6ca196 supersedes 1909 and 1957 (1957 stamp is ancestor; app code identical to 1957, only inbox paperwork between); Jason hosted it; verified live quest.capades.io 24 markers 21:40 CST. Do not pull 1909 or 1957.
