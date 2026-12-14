@@ -190,8 +190,8 @@
         // header drops the moment a topic completes while its row
         // stays pinned in view.
         const __sxOnDeckCollapsed = new Set;
-        // On Deck paste-back panel (2026-12-14, owner: paste-back was
-        // too buried to find): a clear paste section at the top of On
+        // On Deck paste-back panel (2026-12-14): a clear paste
+        // section at the top of On
         // Deck itself, wired to the same whole-map handler as the
         // universal dialog. The pasted text is stashed here so a
         // re-render (confirming a row, switching tabs) never eats it;
