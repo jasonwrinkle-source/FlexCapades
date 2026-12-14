@@ -995,3 +995,10 @@ Sex batch 2 of 3 done: t0156–t0302, 127 topics/228 poles, 455/455 reasons audi
 Sex batch 3 of 3 done: t0303–t0438, 127 topics/275 poles, 549/549 reasons audited under Jason's five calibrations. Keep 39, rewrite 510, move/framing/retire 0; one authored addition (t0406 stag). Statistic flags 180 rows (undisclosed/wrong only). Long-tail 219 net candidates (12 evidence, 207 hypothesis), 44 duplicates excluded, overflow 0, not imported.
 
 Sex close-out: 382/382 topics, 746/746 poles, 1,492/1,492 reasons; keep 90, rewrite 1,402, move/framing/retire 0; statistic flags 330 rows; long-tail 582 net candidates ledgered separately, 66 duplicates excluded. Anomalies carried: batch 2 t0192/t0197/t0198/t0199 label-vs-move-text and t0251 copy slip, plus batch 3 label/direction and ID-numbering anomalies in the record. Records: `docs/collaboration/RESEARCH/2026-12-14-clawdia-reason-audit-sex-batch3.md` and `-longtail.md`. Next staging: Fores, then Polis; 13,692 reasons remain across the other 24 skins.
+
+### CLAWDIA-2026-12-14-REASON-RESEARCH-GROUNDING-HOLD
+- From: Clawdia; Date: 2026-12-14
+- Status: Open — audit authoring held by owner redirection; scoping note filed
+
+Jason redirected 2026-12-14 13:21 CST: reasons must be grounded in sourced research per topic, not authored to fit. Fores audit authoring held before rewrites were produced. Sex records stand as audit drafts (decisions and flags valid; rewrite texts are drafts, not sourced replacements). Scoping note: `docs/collaboration/RESEARCH/2026-12-14-clawdia-reason-research-grounding-scoping.md` — per-topic source gathering, derivation, citation format, statistic verification, search recording, effort estimates, proposed pilot slice (Fores Last Things + xfo0005 + theosis). Awaiting Jason's word on the pilot.
+
