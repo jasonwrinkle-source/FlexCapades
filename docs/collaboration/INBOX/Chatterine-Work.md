@@ -1180,3 +1180,14 @@ Scope: these rulings clear the records to be finalized under these policies. The
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice3.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
 - Statistic flags: Lehmiller authority direction mismatch; forced-sex fantasy proxies undisclosed for kidnapping/CNC; Scorolli group-share denominators overstated as prevalence; Big Kink age lower bound and Feuerstein 5% unverified. Disclosed proxies pass; no-statistic earned where listed.
 - Owner calls flagged in record, not decided (incl. superheroes pole inversion, PVC/vinyl merge, footwear overlap, Knee High Socks wording). Next: Sex slice 4.
+
+
+### CLAWDIA-2026-12-14-SEX-SLICE4-REPORT
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — independent verification deferred to later shuffle (Jason 2026-12-14), owner calls await Jason
+- Slice 4: 58 topics (Socks through Male humiliation), 104 poles, 208 reasons — keep 4, rewrite 204, framing/move/retire/new 0; 224 searches logged verbatim, citation per reason, signed clawdia.
+- Sex grounded 778/1,368 reasons, 198/353 topics by fresh skin count on main (brief counts 370/1,420 noted as discrepancy in record); remaining 590 / 155 topics, ~3 runs.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice4.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
+- Statistic flags: "New et al. 2015" is Rehor 2015; Scorolli denominators corrected, socks not grouped with stockings; lingerie no-statistic unearned; Rosenberger journal wrong; Herbenick 32.3% secondary 2008; Pornhub BBC ranks unverified do-not-ship.
+- Owner calls flagged in record, not decided. Next: Sex slice 5.
