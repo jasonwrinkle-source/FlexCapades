@@ -1,0 +1,2148 @@
+{
+  "skin": "philos",
+  "canonical": "77b8b38b46d00f3dd3df954eea83b3997b5eea88",
+  "experimental": true,
+  "import": false,
+  "sources": {
+    "0": "https://github.com/jasonwrinkle-source/FlexCapades/blob/266df354810f4b05a8ff2bb0475d8afcbba537ac/docs/collaboration/RESEARCH/2026-12-12-chatterine-work-philos-independent-full.json",
+    "1": "https://github.com/jasonwrinkle-source/FlexCapades/blob/266df354810f4b05a8ff2bb0475d8afcbba537ac/docs/collaboration/RESEARCH/2026-12-13-chatterine-work-philos-deep-checkpoint.json"
+  },
+  "topics": {
+    "xph0001": {
+      "topic": "The Agrippan Trilemma",
+      "blocks": {
+        "foundationalism": {
+          "label": "Foundationalism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0001:foundationalism#CWPD2",
+              "topicId": "xph0001",
+              "blockKey": "foundationalism",
+              "text": "I want a way to choose between two equally consistent accounts. A fresh observation needs some standing before either account has explained it away.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/justep-coherence/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Coherentist Theories of Epistemic Justification. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "coherentism": {
+          "label": "Coherentism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0001:coherentism#CWPD1",
+              "topicId": "xph0001",
+              "blockKey": "coherentism",
+              "text": "I put more stock in agreement when witnesses arrived independently. Ten stories copied from one report should count for less even if they fit together perfectly.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/justep-coherence/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Coherentist Theories of Epistemic Justification. No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0001:coherentism#CWPD3",
+              "topicId": "xph0001",
+              "blockKey": "coherentism",
+              "text": "A small contradiction can expose a much larger mistake. I want to be able to question the original observation as readily as any conclusion drawn from it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/justep-coherence/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Coherentist Theories of Epistemic Justification. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "infinitism": {
+          "label": "Infinitism",
+          "existing": 3,
+          "entries": []
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0002": {
+      "topic": "Epistemic Grounds",
+      "blocks": {
+        "pure-rationalism": {
+          "label": "Pure Rationalism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0002:pure-rationalism#CWPD1",
+              "topicId": "xph0002",
+              "blockKey": "pure-rationalism",
+              "text": "I can recognize that a drawing falls short of a perfect circle. I struggle to see how imperfect examples alone supplied the standard I use against them.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/rationalism-empiricism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Rationalism vs. Empiricism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "radical-empiricism": {
+          "label": "Radical Empiricism",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xph0002:radical-empiricism#CWPD2",
+              "topicId": "xph0002",
+              "blockKey": "radical-empiricism",
+              "text": "Before I call an idea innate, I want to see what happens when people learn under very different conditions. A shared environment can look like a shared endowment.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/rationalism-empiricism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Rationalism vs. Empiricism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "pragmatism": {
+          "label": "Pragmatism",
+          "existing": 3,
+          "entries": []
+        },
+        "skepticism": {
+          "label": "Skepticism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0002:skepticism#CWPD3",
+              "topicId": "xph0002",
+              "blockKey": "skepticism",
+              "text": "Even if a capacity is inborn, that tells me how I came to believe something. I still need a reason to think it is true.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/rationalism-empiricism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Rationalism vs. Empiricism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0014": {
+      "topic": "Theories of Truth",
+      "blocks": {
+        "correspondence": {
+          "label": "Correspondence",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0014:correspondence#CWPD1",
+              "topicId": "xph0014",
+              "blockKey": "correspondence",
+              "text": "I want to leave room for a truth whose last trace has vanished. Burning the only record of an event changes what we can establish about it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/truth/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Truth. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "coherence": {
+          "label": "Coherence",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0014:coherence#CWPD3",
+              "topicId": "xph0014",
+              "blockKey": "coherence",
+              "text": "When a historical account depends on dates, translations and the reliability of witnesses, I cannot compare any single sentence with the past in isolation.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/truth/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Truth. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "pragmatic": {
+          "label": "Pragmatic",
+          "existing": 3,
+          "entries": []
+        },
+        "deflationary": {
+          "label": "Deflationary",
+          "existing": 3,
+          "entries": []
+        },
+        "semantic": {
+          "label": "Semantic",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xph0014:semantic#CWPD2",
+              "topicId": "xph0014",
+              "blockKey": "semantic",
+              "text": "A finite set of rules can explain how to evaluate sentences nobody has ever spoken. I want a theory that accounts for that ability.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/truth/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Truth. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "epistemic": {
+          "label": "Epistemic",
+          "existing": 3,
+          "entries": []
+        },
+        "phenomenological": {
+          "label": "Phenomenological",
+          "existing": 3,
+          "entries": []
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0015": {
+      "topic": "The Epistemological Octad",
+      "blocks": {
+        "empiricism": {
+          "label": "Empiricism",
+          "existing": 3,
+          "entries": []
+        },
+        "rationalism": {
+          "label": "Rationalism",
+          "existing": 3,
+          "entries": []
+        },
+        "pragmatism": {
+          "label": "Pragmatism",
+          "existing": 3,
+          "entries": []
+        },
+        "phenomenology": {
+          "label": "Phenomenology",
+          "existing": 3,
+          "entries": []
+        },
+        "hermeneutics": {
+          "label": "Hermeneutics",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0015:hermeneutics#CWPD1",
+              "topicId": "xph0015",
+              "blockKey": "hermeneutics",
+              "text": "An old text can expose a question I never realized I was bringing to it. Discovering my own assumptions is part of understanding the author.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/gadamer/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Hans-Georg Gadamer. No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0015:hermeneutics#CWPD2",
+              "topicId": "xph0015",
+              "blockKey": "hermeneutics",
+              "text": "I often understand a rule differently once I have to apply it to a case its author never imagined. Application belongs inside interpretation for me.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/gadamer/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Hans-Georg Gadamer. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "skepticism": {
+          "label": "Skepticism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0015:skepticism#CWPD3",
+              "topicId": "xph0015",
+              "blockKey": "skepticism",
+              "text": "When a small change in the wording of a thought experiment flips my judgment, I hold off on treating either answer as knowledge.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/experimental-philosophy/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Experimental Philosophy. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "mysticism": {
+          "label": "Mysticism",
+          "existing": 3,
+          "entries": []
+        },
+        "dialectics": {
+          "label": "Dialectics",
+          "existing": 3,
+          "entries": []
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0018": {
+      "topic": "Meaning & Reference",
+      "blocks": {
+        "internalist-mental-content": {
+          "label": "Internalist Mental Content",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0018:internalist-mental-content#CWPD1",
+              "topicId": "xph0018",
+              "blockKey": "internalist-mental-content",
+              "text": "A traveler can plan a perfectly sensible route with a mislabeled map. I want an account of what they meant that explains why their choice made sense to them.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/content-narrow/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Narrow Mental Content. No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0018:internalist-mental-content#CWPD3",
+              "topicId": "xph0018",
+              "blockKey": "internalist-mental-content",
+              "text": "A person can believe a fact under one name and doubt it under another. Knowing what both names point to leaves the difference in their thinking unexplained.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/content-narrow/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Narrow Mental Content. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "externalist-world-hooked": {
+          "label": "Externalist World-Hooked",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0018:externalist-world-hooked#CWPD2",
+              "topicId": "xph0018",
+              "blockKey": "externalist-world-hooked",
+              "text": "I can learn that nearly everything I believed about a person was false and still be correcting my beliefs about that very person. Something beyond my description keeps the subject fixed.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/content-narrow/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Narrow Mental Content. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0019": {
+      "topic": "Logic & Paradox",
+      "blocks": {
+        "classical-bivalence": {
+          "label": "Classical Bivalence",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0019:classical-bivalence#CWPD2",
+              "topicId": "xph0019",
+              "blockKey": "classical-bivalence",
+              "text": "I need to distinguish a gap in our evidence from a gap in the possibilities. An unread ballot can already be marked or unmarked.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/disjunction/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Disjunction. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "paraconsistent-intuitionist": {
+          "label": "Paraconsistent / Intuitionist",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0019:paraconsistent-intuitionist#CWPH1",
+              "topicId": "xph0019",
+              "blockKey": "paraconsistent-intuitionist",
+              "text": "I want an inference system that can keep answering questions when different records disagree. It should let me investigate the conflicting records without allowing that conflict to justify unrelated conclusions.",
+              "status": "documented",
+              "sources": [
+                "https://plato.stanford.edu/entries/logic-paraconsistent/"
+              ],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/logic-paraconsistent/"
+              ],
+              "note": "The SEP discusses deriving useful conclusions from inconsistent databases as an explicit motivation for paraconsistent logic. This applies to the paraconsistent side of the compound pole and is not a claim about intuitionism.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0019:paraconsistent-intuitionist#CWPD1",
+              "topicId": "xph0019",
+              "blockKey": "paraconsistent-intuitionist",
+              "text": "If I am promised that one of two procedures works, I want the proof to tell me which one I can actually run. That draws me to intuitionistic reasoning.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/disjunction/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Disjunction. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 2 hypotheses and retained 1 earlier candidates."
+      }
+    },
+    "xph0021": {
+      "topic": "Relation to Science",
+      "blocks": {
+        "naturalized-continuity": {
+          "label": "Naturalized Continuity",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0021:naturalized-continuity#CWPD1",
+              "topicId": "xph0021",
+              "blockKey": "naturalized-continuity",
+              "text": "I want to find out whose intuitions a philosopher means by ‘we’. People who never took a philosophy course deserve a place in that sample.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/experimental-philosophy/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Experimental Philosophy. No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0021:naturalized-continuity#CWPD3",
+              "topicId": "xph0021",
+              "blockKey": "naturalized-continuity",
+              "text": "If the order of two examples changes the verdict, I want to test for that effect before building a theory around it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/experimental-philosophy/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Experimental Philosophy. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "autonomous-first-philosophy": {
+          "label": "Autonomous First Philosophy",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0021:autonomous-first-philosophy#CWPD2",
+              "topicId": "xph0021",
+              "blockKey": "autonomous-first-philosophy",
+              "text": "A survey could tell me which answer people give first. I still need an argument about whether that answer should survive reflection.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/experimental-philosophy/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Experimental Philosophy. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0027": {
+      "topic": "Scientific realism",
+      "blocks": {
+        "realist": {
+          "label": "Realist",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0027:realist#CWPD1",
+              "topicId": "xph0027",
+              "blockKey": "realist",
+              "text": "I take an unseen entity more seriously when I can use it to investigate something else, even while rival theories disagree about its nature.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2015/entries/scientific-realism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Scientific Realism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "structural-realist": {
+          "label": "Structural realist",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0027:structural-realist#CWPD3",
+              "topicId": "xph0027",
+              "blockKey": "structural-realist",
+              "text": "I want to say what we learned about an unseen cause when several quite different mechanisms would produce the same pattern. Their shared relations are the part I can defend.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2015/entries/scientific-realism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Scientific Realism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "instrumentalist": {
+          "label": "Instrumentalist",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xph0027:instrumentalist#CWPD2",
+              "topicId": "xph0027",
+              "blockKey": "instrumentalist",
+              "text": "I can accept a theory as the basis for years of experiments while leaving open whether its invisible machinery exists. Commitment to a research program is enough for me.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2015/entries/scientific-realism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Scientific Realism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0004": {
+      "topic": "The Mind-Body Ontology Matrix",
+      "blocks": {
+        "matter-fundamental": {
+          "label": "Matter fundamental",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xph0004:matter-fundamental#CWPD2",
+              "topicId": "xph0004",
+              "blockKey": "matter-fundamental",
+              "text": "I can explain why two people agree about a table while their experiences differ by starting with a common object and two different sensory systems.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/neutral-monism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Neutral Monism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "mind-fundamental": {
+          "label": "Mind fundamental",
+          "existing": 3,
+          "entries": []
+        },
+        "neutral-monism": {
+          "label": "Neutral monism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0004:neutral-monism#CWPD1",
+              "topicId": "xph0004",
+              "blockKey": "neutral-monism",
+              "text": "I find it easier to explain why one event can be known privately as pain and publicly through measurement if neither way of knowing it has to supply its whole nature.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/neutral-monism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Neutral Monism. No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0004:neutral-monism#CWPD3",
+              "topicId": "xph0004",
+              "blockKey": "neutral-monism",
+              "text": "If physics tells me what things do to one another, it still leaves room to ask what stands in those relations. I see no reason to label that underlying reality physical or mental in advance.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/neutral-monism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Neutral Monism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0005": {
+      "topic": "Free Will & Agency",
+      "blocks": {
+        "hard-determinism": {
+          "label": "Hard Determinism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0005:hard-determinism#CWPD3",
+              "topicId": "xph0005",
+              "blockKey": "hard-determinism",
+              "text": "Knowing the causes of a harmful choice can help me prevent a repetition. I see no additional need to suppose its author deserves suffering for its own sake.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/freewill/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Free Will. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "compatibilism": {
+          "label": "Compatibilism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0005:compatibilism#CWPD1",
+              "topicId": "xph0005",
+              "blockKey": "compatibilism",
+              "text": "I judge control by how someone would respond to a good reason to stop. A habit that would survive every warning worries me more than an action with a predictable cause.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/freewill/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Free Will. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "libertarian-agency": {
+          "label": "Libertarian Agency",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0005:libertarian-agency#CWPD2",
+              "topicId": "xph0005",
+              "blockKey": "libertarian-agency",
+              "text": "I worry about a decision someone else has engineered me to want. Even wholehearted approval seems insufficient if I never had a hand in forming the will behind it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/freewill/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Free Will. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0006": {
+      "topic": "The Ontology of Universals",
+      "blocks": {
+        "platonic-realism": {
+          "label": "Platonic Realism",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xph0006:platonic-realism#CWPD1",
+              "topicId": "xph0006",
+              "blockKey": "platonic-realism",
+              "text": "I can be mistaken about a mathematical relationship even if everyone I know shares the mistake. I want a standard that survives all of us changing our minds together.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/abstract-objects/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Abstract Objects. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "conceptualism": {
+          "label": "Conceptualism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0006:conceptualism#CWPD3",
+              "topicId": "xph0006",
+              "blockKey": "conceptualism",
+              "text": "The same samples can teach a child to sort by shape or by use. Which resemblance counts depends on the distinction the learner has acquired.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/abstract-objects/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Abstract Objects. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "nominalism": {
+          "label": "Nominalism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0006:nominalism#CWPD2",
+              "topicId": "xph0006",
+              "blockKey": "nominalism",
+              "text": "I understand how contact with a particular thing could correct my beliefs. I struggle to explain how a timeless object outside every causal chain could do that.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/abstract-objects/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Abstract Objects. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0007": {
+      "topic": "The Metaphysics of Time",
+      "blocks": {
+        "presentism": {
+          "label": "Presentism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0007:presentism#CWPD2",
+              "topicId": "xph0007",
+              "blockKey": "presentism",
+              "text": "If the present keeps moving, I want to know why the moment I call now is really at the leading edge. Presentism gives me no earlier observer equally entitled to be mistaken about that.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/time/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Time (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "growing-block": {
+          "label": "Growing Block",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0007:growing-block#CWPD3",
+              "topicId": "xph0007",
+              "blockKey": "growing-block",
+              "text": "I want the list of events that exist to be capable of genuinely increasing. That gives passage a direction without requiring a second clock to measure how fast time moves.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/time/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Time (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "eternalism": {
+          "label": "Eternalism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0007:eternalism#CWPD1",
+              "topicId": "xph0007",
+              "blockKey": "eternalism",
+              "text": "I like being able to explain how the very same tree can be bare and leafy by locating those properties at different times, with neither description losing its place in reality.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/time/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Time (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0024": {
+      "topic": "God and the supernatural",
+      "blocks": {
+        "theist": {
+          "label": "Theist",
+          "existing": 3,
+          "entries": []
+        },
+        "atheist": {
+          "label": "Atheist",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0024:atheist#CWPD2",
+              "topicId": "xph0024",
+              "blockKey": "atheist",
+              "text": "When a particular definition demands attributes I find mutually inconsistent, I have a positive reason to reject that deity before weighing testimony about miracles.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/atheism-agnosticism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Atheism and Agnosticism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "agnostic": {
+          "label": "Agnostic",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0024:agnostic#CWPD1",
+              "topicId": "xph0024",
+              "blockKey": "agnostic",
+              "text": "I can reject a particular account of God quite confidently and still have no verdict about every possible kind of deity. A single negative answer would overstate my reach.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/atheism-agnosticism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Atheism and Agnosticism. No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0024:agnostic#CWPD3",
+              "topicId": "xph0024",
+              "blockKey": "agnostic",
+              "text": "I distinguish what it makes sense to hope for from what I am entitled to say I know. A commitment in how I live need not settle my judgment about existence.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/atheism-agnosticism/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Atheism and Agnosticism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "pantheist": {
+          "label": "Pantheist",
+          "existing": 3,
+          "entries": []
+        },
+        "deist": {
+          "label": "Deist",
+          "existing": 3,
+          "entries": []
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0025": {
+      "topic": "Causation",
+      "blocks": {
+        "regular-succession": {
+          "label": "Regular succession",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0025:regular-succession#CWPD3",
+              "topicId": "xph0025",
+              "blockKey": "regular-succession",
+              "text": "A device could remove a property just as we test for it. I would rather describe the full sequence of changes than infer a hidden tendency from a single failed test.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/dispositions/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Dispositions (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "real-powers": {
+          "label": "Real powers",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0025:real-powers#CWPD1",
+              "topicId": "xph0025",
+              "blockKey": "real-powers",
+              "text": "A fragile glass packed in foam can survive every fall. I want to distinguish a power that was prevented from showing itself from a power that was never there.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/dispositions/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Dispositions (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0025:real-powers#CWPD2",
+              "topicId": "xph0025",
+              "blockKey": "real-powers",
+              "text": "Two objects can react alike in ordinary conditions yet do so for different internal reasons. I want my explanation to tell me when their behavior will come apart.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/dispositions/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Dispositions (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "manipulability": {
+          "label": "Manipulability",
+          "existing": 3,
+          "entries": []
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0026": {
+      "topic": "Personal identity",
+      "blocks": {
+        "psychological": {
+          "label": "Psychological continuity",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0026:psychological#CWPD2",
+              "topicId": "xph0026",
+              "blockKey": "psychological",
+              "text": "When someone carries out a plan I made long ago, what matters to me is that they inherited the intention in the right way. A coincidentally identical plan would not count.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/identity-personal/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Personal Identity. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "bodily": {
+          "label": "Bodily continuity",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0026:bodily#CWPD1",
+              "topicId": "xph0026",
+              "blockKey": "bodily",
+              "text": "I can point to a time before I was able to form memories and say that was me developing. I see no later moment when a second occupant arrived.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/identity-personal/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Personal Identity. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "no-self": {
+          "label": "No persisting self",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0026:no-self#CWPD3",
+              "topicId": "xph0026",
+              "blockKey": "no-self",
+              "text": "If two successors could each love my family and finish my work, I would care what happened to both. My concern can survive the failure of a unique answer to which one is me.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/identity-personal/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Personal Identity. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0030": {
+      "topic": "Modal realism",
+      "blocks": {
+        "concrete-worlds": {
+          "label": "Real concrete worlds",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0030:concrete-worlds#CWPD1",
+              "topicId": "xph0030",
+              "blockKey": "concrete-worlds",
+              "text": "I want possibilities richer than the descriptions we can write. A world could contain qualities no one here has ever encountered or invented a name for.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/possible-worlds/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Possible Worlds. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "only-actual": {
+          "label": "Only the actual world",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0030:only-actual#CWPD3",
+              "topicId": "xph0030",
+              "blockKey": "only-actual",
+              "text": "I am reluctant to explain what this particular person could have done by appealing to what a different person elsewhere actually does.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/possible-worlds/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Possible Worlds. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "ersatz": {
+          "label": "Abstract representations",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0030:ersatz#CWPD2",
+              "topicId": "xph0030",
+              "blockKey": "ersatz",
+              "text": "A map can represent a place without being made of mountains. I find it equally plausible that an abstract structure could represent a concrete alternative without containing its inhabitants.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/possible-worlds/"
+              ],
+              "note": "Personal rationale inferred from the discussion in Possible Worlds. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Deep pass added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0008": {
+      "topic": "The Grand Normative Ethical Quartet",
+      "blocks": {
+        "deontology": {
+          "label": "Deontology",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0008:deontology#CWPD3",
+              "topicId": "xph0008",
+              "blockKey": "deontology",
+              "text": "I think a person I have promised something to has a special power to release me from it. A calculation of benefits alone misses why their permission matters.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/ethics-deontological/"
+              ],
+              "note": "Personal rationale inferred from Deontological Ethics. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "consequentialism": {
+          "label": "Consequentialism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0008:consequentialism#CWPD4",
+              "topicId": "xph0008",
+              "blockKey": "consequentialism",
+              "text": "I want to count the harm I could have prevented by acting. Keeping my own hands clean can leave someone else paying the price.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/ethics-deontological/"
+              ],
+              "note": "Personal rationale inferred from Deontological Ethics. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "virtue-ethics": {
+          "label": "Virtue Ethics",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0008:virtue-ethics#CWPD2",
+              "topicId": "xph0008",
+              "blockKey": "virtue-ethics",
+              "text": "I want to learn to notice when someone needs help before they have to ask. A rule about how to respond once asked starts too late.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2026/entries/ethics-virtue/"
+              ],
+              "note": "Personal rationale inferred from Virtue Ethics. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "care-ethics": {
+          "label": "Care Ethics",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0008:care-ethics#CWPD1",
+              "topicId": "xph0008",
+              "blockKey": "care-ethics",
+              "text": "I ask who gets the midnight call when a care plan fails. An arrangement can look fair on paper while quietly assuming one person will always be available.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/feminism-ethics/"
+              ],
+              "note": "Personal rationale inferred from Feminist Ethics (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 4 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0009": {
+      "topic": "Meta-Ethics Compass",
+      "blocks": {
+        "moral-realism": {
+          "label": "Moral Realism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0009:moral-realism#CWPD2",
+              "topicId": "xph0009",
+              "blockKey": "moral-realism",
+              "text": "I can reason from a moral claim inside an ‘if’ without endorsing it. That makes me think the claim has a stable meaning even when nobody is expressing approval.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/moral-cognitivism/"
+              ],
+              "note": "Personal rationale inferred from Moral Cognitivism vs. Non-Cognitivism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "moral-relativism": {
+          "label": "Moral Relativism",
+          "existing": 3,
+          "entries": []
+        },
+        "error-theory": {
+          "label": "Error Theory",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0009:error-theory#CWPD3",
+              "topicId": "xph0009",
+              "blockKey": "error-theory",
+              "text": "I can explain why a community would teach an obligation as binding on everyone without believing that the obligation exists independently of the people teaching it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/moral-cognitivism/"
+              ],
+              "note": "Personal rationale inferred from Moral Cognitivism vs. Non-Cognitivism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "expressivism": {
+          "label": "Expressivism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0009:expressivism#CWPD1",
+              "topicId": "xph0009",
+              "blockKey": "expressivism",
+              "text": "Two people can agree on every fact about a proposed rule and still struggle over which rule to live by. I hear that struggle in their moral language.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/moral-cognitivism/"
+              ],
+              "note": "Personal rationale inferred from Moral Cognitivism vs. Non-Cognitivism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0010": {
+      "topic": "Intrinsic Value",
+      "blocks": {
+        "hedonism": {
+          "label": "Hedonism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0010:hedonism#CWPD3",
+              "topicId": "xph0010",
+              "blockKey": "hedonism",
+              "text": "When someone insists an achievement improved my life, I want to know where its benefit ever entered my experience.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/well-being/"
+              ],
+              "note": "Personal rationale inferred from Well-Being. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "eudaimonism": {
+          "label": "Eudaimonism",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xph0010:eudaimonism#CWPD4",
+              "topicId": "xph0010",
+              "blockKey": "eudaimonism",
+              "text": "An excellent performance that happened by accident would give me less reason to call my life flourishing than a skill I could exercise again.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/well-being/"
+              ],
+              "note": "Personal rationale inferred from Well-Being. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "desire-satisfaction": {
+          "label": "Desire-Satisfaction",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0010:desire-satisfaction#CWPD1",
+              "topicId": "xph0010",
+              "blockKey": "desire-satisfaction",
+              "text": "A promise I cared about can be kept after I have lost the ability to find out. I still want that success to count toward how well my life went.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/well-being/"
+              ],
+              "note": "Personal rationale inferred from Well-Being. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "objective-list": {
+          "label": "Objective List",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0010:objective-list#CWPD2",
+              "topicId": "xph0010",
+              "blockKey": "objective-list",
+              "text": "If someone has learned to want very little because every avenue was closed, I hesitate to call their life good just because those wishes were met.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/well-being/"
+              ],
+              "note": "Personal rationale inferred from Well-Being. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 4 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0016": {
+      "topic": "Scope of Moral Circle",
+      "blocks": {
+        "partial-loyalties-first": {
+          "label": "Partial Loyalties First",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0016:partial-loyalties-first#CWPD3",
+              "topicId": "xph0016",
+              "blockKey": "partial-loyalties-first",
+              "text": "A child who relies on me has organized their life around my showing up. Sending the same amount of help elsewhere would leave a particular trust broken.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/feminism-ethics/"
+              ],
+              "note": "Personal rationale inferred from Feminist Ethics (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "impartial-sentientism": {
+          "label": "Impartial Sentientism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0016:impartial-sentientism#CWPD2",
+              "topicId": "xph0016",
+              "blockKey": "impartial-sentientism",
+              "text": "I worry that making sophisticated reasoning a condition for protection would exclude some humans I am certain deserve care.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/moral-animal/"
+              ],
+              "note": "Personal rationale inferred from The Moral Status of Animals. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "ecocentric-holism": {
+          "label": "Ecocentric Holism",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xph0016:ecocentric-holism#CWPD1",
+              "topicId": "xph0016",
+              "blockKey": "ecocentric-holism",
+              "text": "Even if I were the last human alive, I would feel I had done something wrong by destroying the last forest for amusement.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/ethics-environmental/"
+              ],
+              "note": "Personal rationale inferred from Environmental Ethics (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0017": {
+      "topic": "Population & Future Ethics",
+      "blocks": {
+        "person-affecting-focus": {
+          "label": "Person-Affecting Focus",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0017:person-affecting-focus#CWPD1",
+              "topicId": "xph0017",
+              "blockKey": "person-affecting-focus",
+              "text": "I resist calling a world better simply because enough extra lives barely worth living outweigh a smaller population living wonderfully well.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/repugnant-conclusion/"
+              ],
+              "note": "Personal rationale inferred from The Repugnant Conclusion. No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0017:person-affecting-focus#CWPD3",
+              "topicId": "xph0017",
+              "blockKey": "person-affecting-focus",
+              "text": "I feel a strong obligation to avoid bringing a child into a life of misery, yet no matching duty to have every happy child I could have.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2026/entries/parenthood/"
+              ],
+              "note": "Personal rationale inferred from Parenthood and Procreation. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "longtermist-aggregation": {
+          "label": "Longtermist Aggregation",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0017:longtermist-aggregation#CWPD2",
+              "topicId": "xph0017",
+              "blockKey": "longtermist-aggregation",
+              "text": "If everyone already alive does just as well and additional people lead rewarding lives, I find it hard to call their arrival a loss because the average falls.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/repugnant-conclusion/"
+              ],
+              "note": "Personal rationale inferred from The Repugnant Conclusion. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0011": {
+      "topic": "The Consciousness Spectrum",
+      "blocks": {
+        "illusionism": {
+          "label": "Illusionism",
+          "existing": 3,
+          "entries": []
+        },
+        "computational-functionalism": {
+          "label": "Computational Functionalism",
+          "existing": 4,
+          "entries": []
+        },
+        "biological-emergence": {
+          "label": "Biological Emergence",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0011:biological-emergence#CWPD3",
+              "topicId": "xph0011",
+              "blockKey": "biological-emergence",
+              "text": "I want to explain changes in awareness during sleep and waking within a single organism before deciding which features a simulation would have to reproduce.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/consciousness/"
+              ],
+              "note": "Personal rationale inferred from Consciousness. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "panpsychism": {
+          "label": "Panpsychism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0011:panpsychism#CWPD2",
+              "topicId": "xph0011",
+              "blockKey": "panpsychism",
+              "text": "I am uneasy about drawing a sharp line between two nearly identical organisms where one has an inner life and the other has none at all.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/panpsychism/index.html"
+              ],
+              "note": "Personal rationale inferred from Panpsychism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "cosmopsychism": {
+          "label": "Cosmopsychism",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0011:cosmopsychism#CWPD1",
+              "topicId": "xph0011",
+              "blockKey": "cosmopsychism",
+              "text": "I find it easier to start with one subject and ask how separate perspectives arise than to explain how many private viewpoints could ever add up to one observer.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/panpsychism/index.html"
+              ],
+              "note": "Personal rationale inferred from Panpsychism. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0022": {
+      "topic": "Leading Neural Theory",
+      "blocks": {
+        "global-workspace-broadcast": {
+          "label": "Global Workspace Broadcast",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0022:global-workspace-broadcast#CWPD2",
+              "topicId": "xph0022",
+              "blockKey": "global-workspace-broadcast",
+              "text": "I am struck by how one glimpse can guide a spoken answer, a change of plan and a later memory. I want a common explanation for that flexibility.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/consciousness/"
+              ],
+              "note": "Personal rationale inferred from Consciousness. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "integrated-information": {
+          "label": "Integrated Information (IIT)",
+          "existing": 3,
+          "entries": []
+        },
+        "predictive-processing": {
+          "label": "Predictive Processing",
+          "existing": 3,
+          "entries": []
+        },
+        "higher-order-thought": {
+          "label": "Higher-Order Thought",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0022:higher-order-thought#CWPD1",
+              "topicId": "xph0022",
+              "blockKey": "higher-order-thought",
+              "text": "I can be wrong about what I am feeling. A theory that distinguishes a state from my representation of it gives me somewhere to locate the mistake.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/consciousness-higher/"
+              ],
+              "note": "Personal rationale inferred from Higher-Order Theories of Consciousness (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0022:higher-order-thought#CWPD3",
+              "topicId": "xph0022",
+              "blockKey": "higher-order-thought",
+              "text": "I want to explain why an unnoticed perception can guide my hand even when I would sincerely deny seeing anything.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/consciousness-higher/"
+              ],
+              "note": "Personal rationale inferred from Higher-Order Theories of Consciousness (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0023": {
+      "topic": "Causal Power of Qualia",
+      "blocks": {
+        "epiphenomenal-passenger": {
+          "label": "Epiphenomenal Passenger",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0023:epiphenomenal-passenger#CWPD1",
+              "topicId": "xph0023",
+              "blockKey": "epiphenomenal-passenger",
+              "text": "Two effects of the same brain event could track each other perfectly. That makes me cautious about taking my report of pain as evidence that the feeling produced the report.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/epiphenomenalism/"
+              ],
+              "note": "Personal rationale inferred from Epiphenomenalism (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "downward-mental-causation": {
+          "label": "Downward Mental Causation",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0023:downward-mental-causation#CWPD2",
+              "topicId": "xph0023",
+              "blockKey": "downward-mental-causation",
+              "text": "If the feeling itself never affects anything I say, I struggle to explain how I can talk so specifically about the difference between two sensations.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/epiphenomenalism/"
+              ],
+              "note": "Personal rationale inferred from Epiphenomenalism (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 2 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0012": {
+      "topic": "Responses to the Absurd",
+      "blocks": {
+        "camusian-revolt": {
+          "label": "Camusian Revolt",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0012:camusian-revolt#CWPD1",
+              "topicId": "xph0012",
+              "blockKey": "camusian-revolt",
+              "text": "I can recognize the same limit being crossed in someone else’s life that I refuse to accept in my own. That gives me a reason to stand beside them even without a cosmic purpose.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/fall2024/entries/camus/"
+              ],
+              "note": "Personal rationale inferred from Albert Camus. No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0012:camusian-revolt#CWPD3",
+              "topicId": "xph0012",
+              "blockKey": "camusian-revolt",
+              "text": "I distrust promises of a perfect future that ask us to excuse cruelty today. I would rather keep resisting an injustice than give myself permission to do anything in the name of ending it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/fall2024/entries/camus/"
+              ],
+              "note": "Personal rationale inferred from Albert Camus. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "kierkegaardian-leap": {
+          "label": "Kierkegaardian Leap",
+          "existing": 2,
+          "entries": []
+        },
+        "sartrean-freedom": {
+          "label": "Sartrean Freedom",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0012:sartrean-freedom#CWPD2",
+              "topicId": "xph0012",
+              "blockKey": "sartrean-freedom",
+              "text": "Calling myself ‘just an employee’ can be a convenient way to pretend I had no choice. I want an outlook that makes me own the decisions hidden inside a role.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/existentialism/"
+              ],
+              "note": "Personal rationale inferred from Existentialism (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0012:sartrean-freedom#CWPD4",
+              "topicId": "xph0012",
+              "blockKey": "sartrean-freedom",
+              "text": "A promise I made years ago still needs my decision to honor it today. I find something freeing in having to choose again.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/existentialism/"
+              ],
+              "note": "Personal rationale inferred from Existentialism (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "nietzschean-overcoming": {
+          "label": "Nietzschean Overcoming",
+          "existing": 3,
+          "entries": []
+        },
+        "stoic-acceptance": {
+          "label": "Stoic Acceptance",
+          "existing": 3,
+          "entries": []
+        },
+        "transhumanist-overcoming": {
+          "label": "Transhumanist Overcoming",
+          "existing": 3,
+          "entries": []
+        },
+        "absurd-not-real": {
+          "label": "The Absurd is not real",
+          "existing": 3,
+          "entries": []
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 4 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0020": {
+      "topic": "Death & Annihilation",
+      "blocks": {
+        "epicurean-tranquility": {
+          "label": "Epicurean Tranquility",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0020:epicurean-tranquility#CWPD1",
+              "topicId": "xph0020",
+              "blockKey": "epicurean-tranquility",
+              "text": "I feel no dread about the centuries before I was born. When I imagine the years after my death, that symmetry helps quiet my fear.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/death/"
+              ],
+              "note": "Personal rationale inferred from Death (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "fierce-refusal-grief": {
+          "label": "Fierce Refusal & Grief",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0020:fierce-refusal-grief#CWPD2",
+              "topicId": "xph0020",
+              "blockKey": "fierce-refusal-grief",
+              "text": "I can lose something without ever learning of the loss. The years I might otherwise have had matter to me even if I will never feel their absence.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/death/"
+              ],
+              "note": "Personal rationale inferred from Death (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0020:fierce-refusal-grief#CWPD3",
+              "topicId": "xph0020",
+              "blockKey": "fierce-refusal-grief",
+              "text": "I have plans that reach into next year in a way none could reach into the century before my birth. That makes the two stretches of nonexistence feel quite different to me.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/death/"
+              ],
+              "note": "Personal rationale inferred from Death (Stanford Encyclopedia of Philosophy). No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 3 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0028": {
+      "topic": "Meaning of a life",
+      "blocks": {
+        "objective": {
+          "label": "Objective meaning",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0028:objective#CWPD1",
+              "topicId": "xph0028",
+              "blockKey": "objective",
+              "text": "A researcher could die convinced she had failed and still have made a discovery that changed countless lives. I think she could be mistaken about the significance of her own life.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/life-meaning/"
+              ],
+              "note": "Personal rationale inferred from The Meaning of Life. No claim about prevalence.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0028:objective#CWPD4",
+              "topicId": "xph0028",
+              "blockKey": "objective",
+              "text": "When someone devotes a lifetime to a project built on a deception, I think the discovery can change our assessment even if their dedication was entirely sincere.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/life-meaning/"
+              ],
+              "note": "Personal rationale inferred from The Meaning of Life. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "created": {
+          "label": "Created meaning",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0028:created#CWPD2",
+              "topicId": "xph0028",
+              "blockKey": "created",
+              "text": "Two people could spend their days doing identical work while only one has made it their own. I want a theory that can explain the difference from the inside.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/life-meaning/"
+              ],
+              "note": "Personal rationale inferred from The Meaning of Life. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "no-meaning": {
+          "label": "No meaning",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0028:no-meaning#CWPD3",
+              "topicId": "xph0028",
+              "blockKey": "no-meaning",
+              "text": "I can explain why each person and project matters to me without seeing a further question that my life as a whole must answer.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/life-meaning/"
+              ],
+              "note": "Personal rationale inferred from The Meaning of Life. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 4 hypotheses and retained 0 earlier candidates."
+      }
+    },
+    "xph0013": {
+      "topic": "The Four Theories of Justice",
+      "blocks": {
+        "distributive": {
+          "label": "Distributive",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0013:distributive#CWPD3",
+              "topicId": "xph0013",
+              "blockKey": "distributive",
+              "text": "An equal share of resources can buy very different levels of independence for people with different needs. I care about what each person can actually do with their share.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/justice/"
+              ],
+              "note": "Personal rationale inferred from Justice. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "retributive": {
+          "label": "Retributive",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0013:retributive#CWPD2",
+              "topicId": "xph0013",
+              "blockKey": "retributive",
+              "text": "I want a ceiling on punishment even if making an example of someone would deter many others. What they deserve sets a limit on what we may impose.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/justice-retributive/"
+              ],
+              "note": "Personal rationale inferred from Retributive Justice. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "restorative": {
+          "label": "Restorative",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0013:restorative#CWPH2",
+              "topicId": "xph0013",
+              "blockKey": "restorative",
+              "text": "I favor giving the person harmed a choice about taking part in a restorative process and the power to leave it. A process about repairing harm should not require them to participate on someone else’s terms.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://digitallibrary.un.org/nanna/record/617572/files/HandbookRestorativeJusticeProgrammes.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=67"
+              ],
+              "note": "UN guidance treats freely given and revocable consent as a safeguard. The argument that this makes a restorative option preferable is inferred.",
+              "file": 1
+            }
+          ]
+        },
+        "procedural": {
+          "label": "Procedural",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0013:procedural#CWPD1",
+              "topicId": "xph0013",
+              "blockKey": "procedural",
+              "text": "Two holdings can look identical today even though one came from theft and the other from a gift. I need their histories to know who owes restitution.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/entries/justice/"
+              ],
+              "note": "Personal rationale inferred from Justice. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 3 hypotheses and retained 1 earlier candidates."
+      }
+    },
+    "xph0029": {
+      "topic": "Political legitimacy",
+      "blocks": {
+        "consent": {
+          "label": "Consent",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0029:consent#CWPD1",
+              "topicId": "xph0029",
+              "blockKey": "consent",
+              "text": "I distinguish taking part in a shared decision from agreeing that the group may decide for me. I want to know when I actually granted that authority.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2026/entries/legitimacy/"
+              ],
+              "note": "Personal rationale inferred from Political Legitimacy. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "outcomes": {
+          "label": "Outcomes",
+          "existing": 4,
+          "entries": [
+            {
+              "id": "R:xph0029:outcomes#CWPD4",
+              "topicId": "xph0029",
+              "blockKey": "outcomes",
+              "text": "If following a common authority helps each of us meet obligations we already have to one another, I see a reason to grant it authority within that limited domain.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2026/entries/legitimacy/"
+              ],
+              "note": "Personal rationale inferred from Political Legitimacy. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "procedures": {
+          "label": "Fair procedures",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0029:procedures#CWPH3",
+              "topicId": "xph0029",
+              "blockKey": "procedures",
+              "text": "I find a public decision easier to accept when ordinary residents can take part in making it. Paying travel costs and arranging care can open participation to people who could not otherwise afford to be there.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html"
+              ],
+              "note": "OECD guidance recommends inclusive support including expenses and care as part of representative deliberation. The first-person legitimacy judgment is inferred.",
+              "file": 1
+            },
+            {
+              "id": "R:xph0029:procedures#CWPD2",
+              "topicId": "xph0029",
+              "blockKey": "procedures",
+              "text": "I want a way to settle a dispute among equals when we also disagree about what would count as a good outcome.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2026/entries/legitimacy/"
+              ],
+              "note": "Personal rationale inferred from Political Legitimacy. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        },
+        "no-state": {
+          "label": "No state is legitimate",
+          "existing": 3,
+          "entries": [
+            {
+              "id": "R:xph0029:no-state#CWPD3",
+              "topicId": "xph0029",
+              "blockKey": "no-state",
+              "text": "I can have excellent reasons to follow a particular law without accepting a general duty to obey whoever enacted it.",
+              "status": "hypothesis",
+              "sources": [],
+              "researchContext": [
+                "https://plato.stanford.edu/archives/spr2026/entries/legitimacy/"
+              ],
+              "note": "Personal rationale inferred from Political Legitimacy. No claim about prevalence.",
+              "file": 1
+            }
+          ]
+        }
+      },
+      "wholeTopic": [],
+      "priorReview": {
+        "file": 1,
+        "decision": "add",
+        "note": "Added 4 hypotheses and retained 1 earlier candidates."
+      }
+    }
+  },
+  "history": [],
+  "excluded": [],
+  "overflow": []
+}
