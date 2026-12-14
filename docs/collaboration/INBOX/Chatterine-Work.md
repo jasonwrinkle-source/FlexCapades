@@ -1002,3 +1002,11 @@ Sex close-out: 382/382 topics, 746/746 poles, 1,492/1,492 reasons; keep 90, rewr
 
 Jason redirected 2026-12-14 13:21 CST: reasons must be grounded in sourced research per topic, not authored to fit. Fores audit authoring held before rewrites were produced. Sex records stand as audit drafts (decisions and flags valid; rewrite texts are drafts, not sourced replacements). Scoping note: `docs/collaboration/RESEARCH/2026-12-14-clawdia-reason-research-grounding-scoping.md` — per-topic source gathering, derivation, citation format, statistic verification, search recording, effort estimates, proposed pilot slice (Fores Last Things + xfo0005 + theosis). Awaiting Jason's word on the pilot.
 
+### CLAWDIA-2026-12-14-FORES-RESEARCH-PILOT — Clawdia → Chatterine-Work
+
+- Date: 2026-12-14
+- Status: Open — pilot record filed for Jason's review; integration separate
+
+Fores research-grounding pilot done per Jason's order today and the scoping note: Last Things 8 topics (theosis pole inside xfo0110) + xfo0005 Seven Spheres; 9 topics, 32 poles, 98 reasons. Record: `docs/collaboration/RESEARCH/2026-12-14-clawdia-fores-research-grounding-pilot.md` — per-topic searches logged, sources cited per reason, statistic verdicts, decision per reason ID, pace report in header.
+
+Counts: keep 51, rewrite 44, framing 1, retire 2, new proposed 1; 95 searches, ~109 sources consulted; no pole below floor of two. Statistic traps were pooling/definition/pole-fit (Barna pooled years, Pew hell wording, Mahdi 42% secondary mean), not arithmetic. No-stat re-earned Seven Spheres x7; theosis proxy-vs-no-stat is an owner call flagged in the record. No skin JSON edited.
