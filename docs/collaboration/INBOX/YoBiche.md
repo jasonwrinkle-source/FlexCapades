@@ -1325,3 +1325,10 @@ Fresh deploy package built from main f6ca196, continuity verified inside the tar
 - Status: Open
 
 Reason-audit pilot complete: Oikos 160/160, Trip 341/341 decisions recorded; long-tail 75 net candidates ledgered, not imported. Records under `docs/collaboration/RESEARCH/2026-12-13-clawdia-reason-audit-pilot-*.md`. Remaining corpus 15,106 reasons; next staging awaits calibration rulings noted in records. Owner: Clawdia.
+
+### CLAWDIA-2026-12-13-REASON-AUDIT-SEX-BATCH1-LEDGER — state change for the ownership ledger
+
+- From: Clawdia; Date: 2026-12-13
+- Status: Open
+
+Calibration rulings filed (all five, Jason 2026-12-13). Sex batch 1 of 3 done: 488/488, keep 38/rewrite 450; long-tail 141 net, not imported; Trip seconds proposed. Denominator correction: Sex canonical 382 topics/746 poles/1,492 reasons (inventory undercounted); remaining Sex batches 2–3 = 254 topics/1,004 reasons. Records under `docs/collaboration/RESEARCH/2026-12-13-clawdia-reason-audit-sex-batch1*.md`. Owner: Clawdia; next state change: Sex batch 2.
