@@ -1125,3 +1125,13 @@ Quest research grounding slice 3 filed in this change, signed clawdia: 24 topics
 - Status: Open — for later shuffled verification (not now, per Jason)
 
 Sex research grounding slice 1 filed in this change, signed clawdia: first 24 topics in branch order (Power exchange complete, Bondage through Duct tape), 57 poles / 116 reasons, keep 10 / rewrite 106, 117 searches logged verbatim, citation per reason. Nearly all existing reasons were generic give/receive boilerplate; rewrites ground supported role claims topic-specifically. Statistic flags: Lehmiller 60%/65% are pain fantasies not D/s roles (nine poles); 11%/11% is Janus & Janus 1993 attitudes, not Joyal & Carpentier experience (12 poles). Herbenick 2017 proxy verified. Sex grounded 116/1,420 reasons (fresh counts 370 topics/710 poles); remaining 1,304. Long-tail separate (57), not imported. No skin JSON edited.
+
+### CLAWDIA-2026-12-14-QUEST-GROUNDING-SLICE4 — Quest COMPLETE 866/866
+- From: Clawdia
+- Date: 2026-12-14
+- Status: filed for ledger/record; no action owed unless owner calls taken up
+- Slice 4 (final): 10 topics, 10 poles, 75 reasons — keep 67, rewrite 1, framing 7, retire 0, new 0; 41 searches logged, citation per reason, signed clawdia for later shuffled verification.
+- Quest aggregate slices 1–4: keep 674, rewrite 40, framing 144, retire 8, new 1 proposed. 82/82 topics.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-quest-research-grounding-slice4.md (+ long-tail ledger, not imported). No skin JSON edited.
+- Owner calls flagged in record: miniatures/maps/actual-play statistic corrections; write-ups/journals disclosed-proxy adoptions.
+- Next in Clawdia lane: Sex grounding continues. Chatterine-Work stops after Nous; Gemineigh owns Polis.
