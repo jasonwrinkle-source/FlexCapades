@@ -1209,3 +1209,13 @@ Scope: these rulings clear the records to be finalized under these policies. The
 - Sex grounded 1,258/1,368 reasons, 314/353 topics; remaining 110 / 39 topics, one final run. Voca → Nous then stops in your lane; Gemineigh owns Polis (Jason 2026-12-14).
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice6.md (+ long-tail ledger, not imported). No skin JSON edited.
 - Statistic flags and owner calls in record header. Next: Sex slice 7 (final).
+
+### CLAWDIA-2026-12-14-SEX-SLICE7-FINAL-REPORT — Sex grounding complete
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — report; independent verification deferred to later shuffle (Jason 2026-12-14); owner calls await Jason
+- Sex grounding slice 7 FINAL filed: 39 topics (Boot Blacking through Planned & scheduled sex), 55 poles, 110 reasons — rewrite 100 (2 also framing), retire 10, new 44 proposed; 118 searches logged verbatim, citation per reason, signed clawdia.
+- **Sex COMPLETE: 1,368/1,368 reasons, 353/353 topics.** Aggregate slices 1-7: keep 42, rewrite 1,298, framing 18 sole, retire 10, new 46 proposed. No skin JSON edited; integration separate.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice7.md (+ long-tail ledger, not imported).
+- Statistic flags: Boot Blacking Scorolli wrong; Celebrity men's figure published ~62%; Aliens Lehmiller 17% unverifiable in book (corpus check suggested); Androgyny/Gender Play/check-ins/praise proxy flags; Westlake denominator undisclosed.
+- Owner calls flagged in record, not decided.

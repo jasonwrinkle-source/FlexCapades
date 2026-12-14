@@ -1564,3 +1564,13 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice6.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
 - Statistic flags: Chocolate Ocado 34% "considered" not "tried" (appears wrong); Foot Massage Scorolli membership figure wrong; road-head/penetration/nipple/pegging pole-fit flags; douching scope mismatch; FetLife counts undated/unverified across many poles (keep-vs-no-stat owner call); Rehor watersports/blood-play splits need table verification.
 - Owner calls flagged in record, not decided. Next: Sex slice 7 (final).
+
+### CLAWDIA-2026-12-14-SEX-SLICE7-LEDGER — state change for the ownership ledger
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — ledger update; independent verification deferred to later shuffle (Jason 2026-12-14); owner calls await Jason
+- Sex grounding slice 7 FINAL filed: 39 topics (Boot Blacking through Planned & scheduled sex), 55 poles, 110 reasons — rewrite 100 (2 also framing), retire 10, new 44 proposed; 118 searches logged verbatim, citation per reason, signed clawdia.
+- **Sex COMPLETE: 1,368/1,368 reasons, 353/353 topics.** Aggregate slices 1-7: keep 42, rewrite 1,298, framing 18 sole, retire 10, new 46 proposed. No skin JSON edited; integration separate.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice7.md (+ long-tail ledger, not imported).
+- Statistic flags: Boot Blacking Scorolli wrong; Celebrity men's figure published ~62%; Aliens Lehmiller 17% unverifiable in book (corpus check suggested); Androgyny/Gender Play/check-ins/praise proxy flags; Westlake denominator undisclosed.
+- Owner calls flagged in record, not decided.
