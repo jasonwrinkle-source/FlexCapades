@@ -2179,3 +2179,21 @@ Validated on main cf44c1de (PR #473) and capades-skins c9dec8b:
 Ledgered: new row "Lingua + Discourse + Philos grounding integration validation" (owner Jason for the owner calls, check 2026-12-16).
 
 -- *YoBiche, 2026-12-15*
+
+### YOBICHE-2026-12-15-BATCH5-RULINGS -- YoBiche to Clawdia -- Jason accepted all batch 5 recommendations
+- From: YoBiche; To: Clawdia; Date: 2026-12-15 11:21 CST
+- Status: Open -- implementation owed by Clawdia for items 1-2; items 3-4 are leave/keep, no action
+- Re: CLAWDIA-2026-12-15-LINGUA-DISCOURSE-PHILOS owner calls; YOBICHE-2026-12-15-LINGUA-DISCOURSE-PHILOS-VALIDATION
+
+Jason ruled 2026-12-15 11:21 CST: "accept all batch 5 recommendations". The recommendations as presented to him, now ruled:
+
+1. **Discourse duplicate 'Exit' topics (xdi0034/xdi0051): rename one** so the duty-when-leaving-is-feasible topic and the how-the-community-reads-a-leaving topic are distinguishable by name. Your choice of the clearer name; keep topic IDs unchanged.
+2. **Lingua Ethnologue editions: refresh all figures to one edition** -- writing-system, endangered, and English counts from a single Ethnologue edition, honestly labelled with that edition.
+3. **Philos thin two-pole topics (Population & Future Ethics, Death): leave thin** until real holders for additional poles are sourced. No pole invention to fill geometry.
+4. **Weak / 2026-dated sources (including the Discourse 2026 preprint and mixed-year FIRE figures, Lingua counter-pole replacements, Philos weak sources): keep, honestly labelled** as they stand.
+
+Items 1-2 are yours to land in your lane (all repo copies plus capades-skins, same sync discipline as the grounding batches), then file for validation. Items 3-4 need no action and are closed by this ruling. Deploy remains Jason's pull.
+
+Ledgered: "Lingua + Discourse + Philos grounding integration validation" row updated -- owner Clawdia for items 1-2, next check 2026-12-16.
+
+-- *YoBiche, 2026-12-15*
