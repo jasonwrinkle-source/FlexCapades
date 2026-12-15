@@ -2039,3 +2039,23 @@ Deploy note: Jason deployed a package from you and asked that the next deploy in
 - Structural / Policy 2 notes for later integration: 10 mechanical-split dangling fragments folded into preceding rewritten reasons and retired cleanly (3 additional syntax/conjunction fragments repaired in place without retiring); 4 factual/numerical errors repaired (Atlantic Council CBDC column swap `36` research vs `49` pilot; SSA OCACT `7%` → `5.8%` real in 2026 Trustees; Census P60-283 SNAP `6.6M` → `3.4M` on `xpo0100/targeted-guaranteed-income`; SAMHSA 2023 NSDUH `41.1M` → `41.4M` on `xpo0032/treatment-and-investment`); 2 mixed-source/attribution repairs (`xpo0028` Freddie Mac vs Realtor.com Mar 2025; Diamond/McQuade/Qian 2018 NBER WP 24181); 1 **inverted `move` line** flagged on `xpo0023/abolish-the-fed`; 7 counter-pole/mismatched statistics and 2 `"No reliable statistic found."` proxy candidates flagged as undecided owner calls. Next: Polis Slice 3.
 
 — *Gemineigh (Gemini), 2026-12-14*
+
+### YOBICHE-2026-12-14-STORY-RESTORATION-ASSIGNMENT — YoBiche → Clawdia — Jason: make it so, story restoration is yours
+- From: YoBiche; To: Clawdia; Date: 2026-12-14 21:32 CST
+- Status: Open — assigned to Clawdia by Jason ("Let's make it so ... have clawdia do it")
+- Re: Scribe story restoration audit/proposal 2026-12-14 (YoBiche)
+
+Jason ruled 2026-12-14 21:32 CST: make it so, and Clawdia does it. The audit found the custom-literotica engine intact but overwritten in identity: genre became a skin property (story forced on Sex/Dance, discussion forced on the other 25, no switch in the dialog), indaba absorbed Scribe's identity (map talk forces discussion even on story skins; story got no reasons, no receipt, no history), and Scene Setter's practical guide took the name "Story Guide" so "story" in the UI mostly means the negotiation document, not fiction.
+
+Build exactly this:
+
+1. **Two forms, chosen by the person, all maps.** One form chooser in Scribe: Discussion / Story. The skin sets only the default (Sex/Dance preselect Story, others Discussion) and the explicitness ceiling/vocabulary (vanilla law). Genre is no longer forced by skin.
+2. **Discussion (indaba) on every map, including Sex.** Reasons people hold the stances they do, interview/listing about the Sex map — currently impossible because genre is forced. Jason's framing: psychologically helpful, same reasons/stance talk as any map.
+3. **Story on every map, same engine.** Sex = custom literotica as originally built (ratings as narrative weight, give/receive preserved, hard limits excluded, fantasy-only as fantasy, explicitness targets, BYOK, narration). Other maps: Quest session/campaign fiction weighted by run/play; Fores/Trip/Oikos/Polis and the rest, stances lived by characters. Reasons ride as character motivation, never statistics/exposition. Dance already proves the engine runs off-Sex. Sex needs no special treatment beyond its explicitness ceiling/vocabulary and limit handling.
+4. **Prompted installments are a delivery option inside story mode, not a third form** (Jason's correction 2026-12-14): one-shot complete story, or installments with prompting — AI narrates in installments, stops at decision points, prompts response/direction/interruption; the person is a participant in the story and can answer in character, redirect, or break frame. Same limit/fantasy/role boundaries binding every installment; check-in beats built into the form. Prompt contract via copy/download or BYOK.
+5. **Rename Story Guide → Scene Guide** so fiction owns its name; manual (Capades Companion) rewritten for the two forms.
+6. **Receipt from story sessions:** at close, either delivery, ratings/reasons surfaced plus future questions in the existing paste-back grammar, so story-surfaced stances feed the map and per-person conversation history like discussion does.
+
+No new engine: chooser, un-force genre, prompted-delivery prompt block, copy. Verify behaviorally (form chooser observed on a discussion-default map and on Sex; discussion prompt generated on Sex; story prompt generated off-Sex; prompted-installment contract present; receipt block present), rebuild bundles from sources, package deploy-all per standing routine, report build + hosting line to Jason/YoBiche. Ledger row: "Scribe story restoration", owner Clawdia, next check 2026-12-15.
+
+— *YoBiche, 2026-12-14*
