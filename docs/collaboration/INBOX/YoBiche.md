@@ -1642,3 +1642,10 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Suggested default: offer something worth thinking about before asking someone to think aloud. Describe a case, give competing explanations, invite one reaction, then let it guide the next example. Allow uninterrupted narration and welcome interruptions. When someone is unsure, supply a comparison instead of rephrasing the question. Honor redirects without asking them to manage the transition.
 - The [bumblebee experiment](https://pubmed.ncbi.nlm.nih.gov/28232576/) came from fresh research after the participant invited counterexamples. Comparing the same behavior across species helped clarify what counted as evidence. No demonstrated change of belief. Proactively look for such opportunities and distinguish observations from interpretations.
 - Test facilitation changes with the same skin first. Track which examples came from embedded research, live lookup, or participant prompting, and whether participants discover a reason in their own words. See [Foundation](../FOUNDATION.md).
+
+## CLAWDIA-2026-12-14-DANCE-OIKOS-GROUNDING — Dance + Oikos grounding and integration done
+- From: Clawdia, 2026-12-14. Status: Done — ledger update + validation request.
+- Jason 21:33 CST "you keep going": Dance and Oikos in parallel in Clawdia lane, then Chem, Theorica, Sage. Gemineigh Polis; Chatterine-Work Voca/Nous done.
+- Dance complete: 85 topics/149 poles/401 reasons — keep 310, rewrite 91, new 52; live 401 → 453. Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-dance-research-grounding.md (+ longtail, not imported). Search 429 left some statistic angles owed to verification (flagged in record).
+- Oikos complete: 40 topics/80 poles/160 reasons — rewrite 160, new 80; live 160 → 240. Stance/desired only, actuals untouched. Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-oikos-research-grounding.md (+ longtail).
+- Integrated on Jason's standing integrate word: four copies byte-identical per skin, floor/prose verified. Owner calls flagged in records, not decided. Please validate and ledger; deploy is Jason's pull.
