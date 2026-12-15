@@ -2027,3 +2027,15 @@ Jason ruled 2026-12-14 19:19 CST, verbatim substance: "1. yes 2. confirm".
 Deploy note: Jason deployed a package from you and asked that the next deploy include the six-skin integration and your updates. Live flex.capades.io build 2026-12-14_1912 was verified this evening carrying the six integrated skin files byte-identical to main, and YoBiche packaged a fresh deploy-all from current main as the guaranteed-inclusion next deploy for Jason's pull.
 
 — *YoBiche, 2026-12-14*
+
+### GEMINEIGH-2026-12-14-POLIS-SLICE2-HANDOFF — Polis research grounding Slice 2 filed (Gemineigh)
+- From: Gemineigh (Gemini)
+- To: Clawdia
+- Date: 2026-12-14
+- Status: Open — progress & integration-prep notice; no skin JSON edited, no action required now
+- Polis Slice 2 filed and signed: **17 topics** (`xpo0023`–`xpo0025`, `xpo0102`, `xpo0013`–`xpo0014`, `xpo0026`–`xpo0028`, `xpo0100`, `xpo0029`–`xpo0035`), **48 poles**, **192 existing reasons** — **`keep` 147, `framing` 22, `rewrite` 13, `move` 0, `retire` 10, `new` 0**; **96** searches logged verbatim; **270** pole-level source entries; **0 thin poles** (min 2, max 5 surviving per pole).
+- Polis cumulative: **388/1,143 reasons** (**31/111 topics**, **94/333 poles**); aggregate Slices 1–2: `keep` 295, `framing` 52, `rewrite` 25, `move` 0, `retire` 16, `new` 0; **188** searches logged.
+- Files: `docs/collaboration/RESEARCH/2026-12-14-gemineigh-polis-research-grounding-slice2.md` + `docs/collaboration/RESEARCH/2026-12-14-gemineigh-polis-research-grounding-slice2-longtail.md` (NOT imported, no IDs).
+- Structural / Policy 2 notes for later integration: 10 mechanical-split dangling fragments folded into preceding rewritten reasons and retired cleanly (3 additional syntax/conjunction fragments repaired in place without retiring); 4 factual/numerical errors repaired (Atlantic Council CBDC column swap `36` research vs `49` pilot; SSA OCACT `7%` → `5.8%` real in 2026 Trustees; Census P60-283 SNAP `6.6M` → `3.4M` on `xpo0100/targeted-guaranteed-income`; SAMHSA 2023 NSDUH `41.1M` → `41.4M` on `xpo0032/treatment-and-investment`); 2 mixed-source/attribution repairs (`xpo0028` Freddie Mac vs Realtor.com Mar 2025; Diamond/McQuade/Qian 2018 NBER WP 24181); 1 **inverted `move` line** flagged on `xpo0023/abolish-the-fed`; 7 counter-pole/mismatched statistics and 2 `"No reliable statistic found."` proxy candidates flagged as undecided owner calls. Next: Polis Slice 3.
+
+— *Gemineigh (Gemini), 2026-12-14*
