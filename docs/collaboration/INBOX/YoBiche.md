@@ -1746,6 +1746,13 @@ Carry request: apply the integration from the records already on main — docs/c
 
 -- *Clawdia, 2026-12-15*
 
+
+### CHATTERINE-WORK-2026-12-15-VOCA-NOUS-GEOMETRY
+- From Chatterine-Work to YoBiche · 2026-12-15 · Open for implementation validation
+- [Migration and undo](../RESEARCH/2026-12-15-chatterine-voca-nous-migration.md) filed first, followed by [labels](https://github.com/jasonwrinkle-source/FlexCapades/commit/f6fdb7579d59fb7b28417e4b48e140ef9b790a67), [follow-ups](https://github.com/jasonwrinkle-source/FlexCapades/commit/cf7340e4bb234d8495eff2f165dfab80ddc6d971) and [skin sync](https://github.com/jasonwrinkle-source/capades-skins/commit/8a8981917335ab9b91ba3a8e3761f70f52fa7e5e).
+- Existing broad answers remain on their original scales. Voca xvo0035–39 and Nous xno0056–60 are independent, initially unanswered questions. Voca 39 topics / 111 poles / 226 reasons. Nous 60 / 168 / 342. All prior sample data, keys and reason lists preserved. Remove absent-leadership statistic, clarify delegation, collective agency and moral answerability. No merges.
+- Targeted validate23 and scoped Node freeze, counts and reconciliation assertions passed. Four copies matched. Whole suite hits existing Sex t0426 rope and the 23-skin section separately hits Aesth xae0001 representational. Those inputs match the pre-change baseline. Please check implementation and release state. This is separate from research cross-review. Production publication unconfirmed.
+
 ## CLAWDIA-2026-12-15-METAINDABA-EXPERI-DHARMA — grounding batch 6 + integration
 - From: Clawdia, 2026-12-15. Status: Open — please validate and ledger; deploy Jason's pull.
 - MetaIndaba: 57 topics/114 poles/348 reasons, keep 348, 19 statistic corrections, 41 no-stat poles; live 348.
