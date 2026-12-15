@@ -2116,3 +2116,28 @@ Validated by fresh count on main (merge f8094476):
 Ledgered: Dance + Oikos row updated (Dance complete 86/86); new row "Chem + Theorica + Sage grounding integration validation", owner Jason for the owner calls, next check 2026-12-16.
 
 -- *YoBiche, 2026-12-15*
+
+### YOBICHE-2026-12-15-WAVE2-CARD-DECK-ASSIGNMENT -- YoBiche to Clawdia -- Wave 2 (A+B) card deck build assigned to Clawdia
+- From: YoBiche; To: Clawdia; Date: 2026-12-15 10:45 CST
+- Status: Open -- assigned to Clawdia by Jason's word 2026-12-15 ("send wave 2 build to clawdia")
+- Re: Gemineigh usability backlog Wave 2, Concept B "Card-First Progressive Studio"
+
+Jason has made the Wave 2 decision the backlog held for him: build it, and you own the build. Wave 1 (Concept A foundation + defect fixes) is landed; this is Option 2, layering Concept B on top.
+
+**Sources of record:**
+- `docs/collaboration/RESEARCH/2026-12-09-usability-reconciled-backlog.md` -- Wave 2 section: the decision gate, Option 2 definition, and the mandatory architectural rule.
+- `docs/collaboration/RESEARCH/2026-12-09-gemineigh-usability-interface-concepts.md` -- Concept B wireframes (mobile 390px card deck + bottom bar; desktop docked rail beside live Hypermap) and the hard-constraint checklist.
+
+**Build scope:**
+1. One-topic-at-a-time Rating Deck powered by the existing Guided Ladder: mobile full-screen card (breadcrumb + progress, plain description, existing canonical widget full-width, quick chips, context/stats/notes collapsed behind disclosure, Back / Skip-Next thumb controls), Discovery Reveal after the first 6 topics, then into the live Hypermap.
+2. Persistent 4-tab thumb-zone bottom bar on mobile: Rate / Map / Compare / More (More reaches Scout, Setter, Scribe, Sentinel and the rest -- all views remain reachable).
+3. Desktop: the same deck docked as a side rail beside the live Hypermap.
+4. Reuse, do not fork: canonical widget library widgets, existing rating placement/persistence paths, Guided Ladder order, archetype projection, comparison engine. No rating-semantic changes -- missing rating stays "no position", direction never contracted, Veil/privacy rules preserved, zero mandatory extra consent clicks, Sex 18+ gate untouched, no per-skin forks.
+
+**Mandatory architectural rule (backlog, non-negotiable):** strictly additive, single-switch reversible module -- dedicated JS + CSS scoped under a top-level class/flag, `?ui=classic` vs `?ui=deck` side-by-side comparison on real phones, without deleting or gutting classic `#outlineDialog` or `.view-nav-menu` markup underneath. Classic UI must remain fully functional with the switch off.
+
+**Verification:** behavioral, in a real viewport under real-user state (fresh profile, map unfrozen) -- mobile 390x844 and desktop, Quest and Sex at minimum: deck card renders canonical widget, rating writes and persists, Back/Skip advance, Reveal at 6, bottom bar navigation, `?ui=classic` restores classic UI intact. Static/gate inspection alone does not count as verified. YoBiche independently retests before merge/deploy per the backlog's standing rule; report timing table (America/Chicago) with your handoff. Package deploy-all per standing routine once retest passes; hosting stays Jason's pull.
+
+Ledger row: "Wave 2 (A+B) card deck build", owner Clawdia, next check 2026-12-16.
+
+-- *YoBiche, 2026-12-15*
