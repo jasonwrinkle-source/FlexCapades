@@ -144,6 +144,7 @@ assert.ok(core, 'core exported');
   // Guided Socratic: broker-only path exists (no hard-fail on empty local key).
   assert.match(guided, /sxBrokerStatus/);
   assert.match(guided, /Broker-only users/);
+  assert.match(guided, /window\.SX && window\.SX\.sxAiByokCore/, 'guided reads the real core export');
 
   // Manual covers the new providers.
   for (const name of ['DeepSeek', 'OpenRouter', 'Mistral']) assert.ok(companion.includes(name), 'companion ' + name);

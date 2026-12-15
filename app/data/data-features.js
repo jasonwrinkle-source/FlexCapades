@@ -7861,7 +7861,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     async function askNext() {
       var encounter = enc; // capture, never the mutable panel global
       if (!encounter) return;
-      var core = window.__sxAiByokCore;
+      var core = window.__sxAiByokCore || (window.SX && window.SX.sxAiByokCore);
       if (!core) { render(); $("gsStatus").textContent = "AI provider core unavailable."; return; }
       // Rebind check before beginning: scope may have moved since the
       // encounter's material was collected (e.g. Veil toggled between
