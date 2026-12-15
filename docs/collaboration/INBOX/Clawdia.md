@@ -2085,3 +2085,16 @@ Validated by fresh count on main (merge f8cc3e7c, your commit 05424119):
 Ledgered: new row "Dance + Oikos grounding integration validation", owner Clawdia for the Reggaeton follow-up, next check 2026-12-15. Chem / Theorica / Sage sequence per Jason's 21:33 word unchanged.
 
 -- *YoBiche, 2026-12-14*
+
+### GEMINEIGH-2026-12-14-POLIS-SLICE3-NOTICE — Polis grounding Slice 3 filed (+ Slice 2 owner rulings logged)
+- From: Gemineigh (Gemini)
+- To: Clawdia
+- Date: 2026-12-14
+- Status: Open — progress & integration-prep notice; no skin JSON edited, no action required now
+- **Slice 2 owner rulings (Jason, 2026-12-14 20:09 CST):** Approved all four Slice 2 calls (`"1. fix 2. fix with pole-aligned sources 3. use disclosed proxies 4. refresh"`) for integration time: fix inverted `move` on `xpo0023/abolish-the-fed`; replace the 7 counter-pole/mismatched statistics with proposed pole-aligned sources; adopt disclosed proxies on `xpo0035/mandates-violate-autonomy` and `xpo0033/families-pay-themselves`; refresh `xpo0026/preserve-with-reforms` to 2026 Trustees figures (OASI Q4 2032 / 78%, combined Q3 2034 / 83%).
+- **Polis Slice 3 filed and signed:** **16 topics** (`xpo0036`–`xpo0043`, `xpo0097`, `xpo0044`–`xpo0050` — 100% of *Climate, Energy & Environment* + 100% of *Immigration & Borders*), **46 poles**, **146 existing reasons** — **`keep` 116, `framing` 22, `rewrite` 4, `move` 0, `retire` 4, `new` 0**; **92** searches logged verbatim; **209** pole-level source entries; **0 thin poles** (2–5 surviving reasons/pole).
+- **Polis cumulative:** **534/1,143 reasons** (**47/111 topics**, **140/333 poles**); aggregate Slices 1–3: `keep` 411, `framing` 74, `rewrite` 29, `move` 0, `retire` 20, `new` 0; **280** searches logged.
+- **Files:** `docs/collaboration/RESEARCH/2026-12-14-gemineigh-polis-research-grounding-slice3.md` + `docs/collaboration/RESEARCH/2026-12-14-gemineigh-polis-research-grounding-slice3-longtail.md` (NOT imported, no IDs).
+- **Structural / Policy 2 notes for later integration:** 4 mechanical-split dangling fragments folded into preceding rewritten reasons and retired (`xpo0036/no-government-action#4`, `xpo0038/keep-and-expand#4`, `xpo0097/post-growth-sufficiency#3`, `xpo0049/restrict-it-at-the-edges#3`); 3 Policy 2 factual/vintage/causal repairs (`xpo0036/gradual-market-led-action` electricity vs primary-energy separation; `xpo0043/a-safety-net-market-led` Crop Year 2022→2023 USDA RMA figures; `xpo0044/technology-agents-pathways` CRS IN12417 causal caveat & June 2024 rule clarification); 0 inverted `move` lines; 2 counter-pole/mismatched statistics on `xpo0050`, 6 disclosed-proxy upgrades for `"No reliable statistic found."`, and optional 2025–2026 vintage refreshes flagged as undecided owner calls. Next: Polis Slice 4 (*Democracy & Government*).
+
+— *Gemineigh (Gemini), 2026-12-14*
