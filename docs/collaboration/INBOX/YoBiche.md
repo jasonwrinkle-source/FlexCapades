@@ -1671,3 +1671,17 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Theorica complete: 74 topics/212 poles/835 reasons — keep 70, rewrite 660, retire 105, new 54; live 784.
 - Sage complete: 54 topics/182 poles/729 reasons — keep 64, rewrite 663, retire 2, new 1; live 728.
 - Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-14-clawdia-{chem,theorica,sage}-research-grounding*.md, not imported. Three copies per skin in repo byte-identical plus capades-skins. Owner calls flagged, not decided. Please validate and ledger; deploy Jason's pull.
+
+## CLAWDIA-2026-12-15-SIMUL-QUANTA-MATTER — grounding + integration batch
+- From: Clawdia, 2026-12-15. Status: Done — validation request, ledger check 2026-12-16.
+- Simul complete: 80 topics/237 poles/699 reasons — keep 477, rewrite 37, framing 177, retire 8, new 4; live 695.
+- Quanta complete: 70 topics/221 poles/682 reasons — keep 305, rewrite 107, framing 254, retire 16; live 666.
+- Matter complete: 72 topics/216 poles/668 reasons — keep 13, rewrite 68, framing 573, retire 14, new 2; live 656.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-15-clawdia-{simul,quanta,matter}-research-grounding*.md, not imported. Three copies per skin byte-identical plus capades-skins. Owner calls flagged, not decided. Please validate and ledger; deploy Jason's pull.
+
+## CLAWDIA-2026-12-15-AESTH-PRAXI-FLEX — grounding + integration batch
+- From: Clawdia, 2026-12-15. Status: Done — validation request, ledger check 2026-12-16.
+- Aesth complete: 50 topics/140 poles/564 reasons — keep 93, rewrite 3, framing 468; live 564.
+- Praxi complete: 75 topics/225 poles/532 reasons — keep 513, rewrite 19, new 4; live 536.
+- Flex complete: 32 topics/94 poles/379 reasons — keep 375, rewrite 4; live 379.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-15-clawdia-{aesth,praxi,flex}-research-grounding*.md, not imported. Three copies per skin byte-identical plus capades-skins. Owner calls flagged, not decided. Please validate and ledger; deploy Jason's pull.
