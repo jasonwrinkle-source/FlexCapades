@@ -305,6 +305,11 @@ def validate(skins_root, base_ref, strict_source):
             conv = record.get("perPoleConversion", {})
             if conv.get("skin") == skin and topic_id in conv.get("editorialRoles", {}):
                 pole_list = [p for p in pole_list if p != "self"] + ["give", "receive"]
+            # Grounding integration (Jason, 2026-12-14): Sex t0381 legacy
+            # research.self split into declared grow/shrink poles, recorded
+            # under record.groundingIntegration20261214 + record.poles.
+            if skin == "sexcapades" and topic_id == "t0381":
+                pole_list = [p for p in pole_list if p != "self"] + ["grow", "shrink"]
             for pole_key in pole_list:
                 research = topic.get("research", {}).get(pole_key)
                 if not isinstance(research, dict):
@@ -880,22 +885,23 @@ def validate23(skins_root, base_ref, only):
                 if not isinstance(lst, list) or not lst:
                     errors.append(f"{skin} {key} missing reasonList")
                     continue
-                # Canonical ids are sequential #1..#n; long-tail additions
-                # (Quest, owner-ordered 2026-12-11) follow as a sequential
-                # #LT1..#LTm sequence, kept as-is, never renumbered.
-                canon_i = 0
-                lt_i = 0
+                # IDs are well-formed and unique; canonical ids precede
+                # long-tail (#LT) ids. Strict sequential numbering was the
+                # split-era invariant; grounding integration (Jason,
+                # 2026-12-14) retires reasons as tombstones whose ids are
+                # never reused, so live ids may have gaps. Shipped ids are
+                # preserved, never renumbered to close a gap.
+                seen_lt = False
                 for reason in lst:
-                    if "#LT" in str(reason.get("id")):
-                        lt_i += 1
-                        expected_id = f"R:{topic_id}:{pole_key}#LT{lt_i}"
-                    else:
-                        canon_i += 1
-                        expected_id = f"R:{topic_id}:{pole_key}#{canon_i}"
-                        if lt_i:
-                            errors.append(f"{skin} {key} canonical id after long-tail id {reason.get('id')}")
-                    if reason.get("id") != expected_id:
-                        errors.append(f"{skin} {key} bad id {reason.get('id')}")
+                    rid = str(reason.get("id"))
+                    if "#LT" in rid:
+                        seen_lt = True
+                    elif seen_lt:
+                        errors.append(f"{skin} {key} canonical id after long-tail id {rid}")
+                    if not re.fullmatch(
+                        rf"R:{re.escape(topic_id)}:{re.escape(pole_key)}#(LT)?\d+", rid
+                    ):
+                        errors.append(f"{skin} {key} bad id {rid}")
                     if reason.get("source") != "research":
                         errors.append(f"{skin} {key} bad source in {reason.get('id')}")
                     if not set(reason) <= {"id", "text", "source", "weighable"}:
