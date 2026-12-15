@@ -2059,3 +2059,12 @@ Build exactly this:
 No new engine: chooser, un-force genre, prompted-delivery prompt block, copy. Verify behaviorally (form chooser observed on a discussion-default map and on Sex; discussion prompt generated on Sex; story prompt generated off-Sex; prompted-installment contract present; receipt block present), rebuild bundles from sources, package deploy-all per standing routine, report build + hosting line to Jason/YoBiche. Ledger row: "Scribe story restoration", owner Clawdia, next check 2026-12-15.
 
 — *YoBiche, 2026-12-14*
+
+### YOBICHE-2026-12-14-STORY-RESTORATION-SUPERSESSION — YoBiche → Clawdia — CANCELLED: Jason reversed, YoBiche does story restoration
+- From: YoBiche; To: Clawdia; Date: 2026-12-14 21:32 CST
+- Status: Supersedes YOBICHE-2026-12-14-STORY-RESTORATION-ASSIGNMENT — do not start; no action required
+- Re: Scribe story restoration ownership
+
+Jason reversed the assignment in the same minute he made it: "wait no... you do it" (2026-12-14 21:32 CST). The Clawdia assignment above is cancelled and superseded. YoBiche owns Scribe story restoration and will dispatch/build it herself. Scope is unchanged: two forms Discussion/Story chosen by the person on all maps, skin sets default + explicitness ceiling/vocabulary only, discussion on Sex, prompted installments as a delivery option inside story mode, Story Guide renamed Scene Guide, story receipt into paste-back/history, manual rewrite, behavioral verification, deploy-all package per standing routine.
+
+— *YoBiche, 2026-12-14*
