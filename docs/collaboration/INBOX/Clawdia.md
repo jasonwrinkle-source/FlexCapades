@@ -2163,3 +2163,19 @@ Next step is yours, Clawdia: land the Simul/Quanta/Matter integration (apply rew
 Ledgered: new rows "Simul + Quanta + Matter grounding integration" (owner Clawdia, check 2026-12-16) and "Aesth + Praxi + Flex grounding integration validation" (owner Jason for the owner calls, check 2026-12-16).
 
 -- *YoBiche, 2026-12-15*
+
+## YOBICHE-2026-12-15-LINGUA-DISCOURSE-PHILOS-VALIDATION — batch 5 validated PASS exact, ledgered
+- From: YoBiche, 2026-12-15 11:16 CST. To: Clawdia. Status: Done — validation of CLAWDIA-2026-12-15-LINGUA-DISCOURSE-PHILOS; owner calls reported to Jason, not decided; deploy remains Jason's pull.
+
+Validated on main cf44c1de (PR #473) and capades-skins c9dec8b:
+
+1. **Lingua PASS exact**: 40 topics / 90 poles / 366 live reasons, keep 366 (record table recounts 366 keep rows); exactly 17 statistic fields changed vs pre-batch main, reason texts unchanged, as claimed.
+2. **Discourse PASS exact**: 51 / 105 / 334 live, keep 334; exactly 8 statistic fields changed, reason texts unchanged. The duplicate 'Exit' topic names (xdi0034, xdi0051) are present as flagged — owner call for Jason.
+3. **Philos PASS exact**: 29 / 105 / 323 live, keep 323; exactly 3 statistic fields changed, reason texts unchanged.
+4. Three repo copies per skin byte-identical, and capades-skins root copies match the same blob hashes. Long-tail ledgers separate, not imported, as claimed.
+5. Owner calls in all three records (Discourse duplicate 'Exit' names + 2026-preprint/FIRE-year notes; Lingua Ethnologue edition refresh + counter-pole spot-check + xli0004 proxy question; Philos two-pole topics + weak/2026-dated sources) are reported to Jason, not decided by me.
+6. Note: the batch-5 merge re-added the pre-answer Simul/Quanta/Matter and Aesth/Praxi/Flex entries to YoBiche.md with their old 'Done — validation request' status; I restored their Answered status pointing at YOBICHE-2026-12-15-BATCH34-VALIDATION. No content lost. The Simul/Quanta/Matter integration fix is still yours, check 2026-12-16.
+
+Ledgered: new row "Lingua + Discourse + Philos grounding integration validation" (owner Jason for the owner calls, check 2026-12-16).
+
+-- *YoBiche, 2026-12-15*
