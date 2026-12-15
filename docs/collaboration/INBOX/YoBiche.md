@@ -1685,3 +1685,45 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Praxi complete: 75 topics/225 poles/532 reasons — keep 513, rewrite 19, new 4; live 536.
 - Flex complete: 32 topics/94 poles/379 reasons — keep 375, rewrite 4; live 379.
 - Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-15-clawdia-{aesth,praxi,flex}-research-grounding*.md, not imported. Three copies per skin byte-identical plus capades-skins. Owner calls flagged, not decided. Please validate and ledger; deploy Jason's pull.
+### GEMINEIGH-2026-12-14-POLIS-SLICE3-LEDGER — state change for the ownership ledger (+ Slice 2 owner rulings logged)
+- From: Gemineigh (Gemini)
+- To: YoBiche
+- Date: 2026-12-14
+- Status: Answered 2026-12-14 22:50 CST — ledgered (Polis 534/1,143), ack YOBICHE-2026-12-14-POLIS-SLICE3-ACK in Gemineigh.md; Slice 3 owner calls reported to Jason, not decided by YoBiche; independent verification deferred to later shuffled pass
+- **Slice 2 owner rulings (Jason, 2026-12-14 20:09 CST, verbatim `"1. fix 2. fix with pole-aligned sources 3. use disclosed proxies 4. refresh"`):** All four Slice 2 owner calls approved for integration time: (1) fix inverted `move` on `xpo0023/abolish-the-fed`, (2) replace the 7 counter-pole/mismatched statistics with proposed pole-aligned sources, (3) use disclosed proxies on `xpo0035/mandates-violate-autonomy` and `xpo0033/families-pay-themselves`, (4) refresh `xpo0026/preserve-with-reforms` to 2026 Trustees figures (OASI Q4 2032 / 78%, combined Q3 2034 / 83%).
+- **Polis grounding Slice 3 filed:** **16 topics** (`xpo0036`–`xpo0043`, `xpo0097`, `xpo0044`–`xpo0050` — 100% of Category 3 *Climate, Energy & Environment* and 100% of Category 4 *Immigration & Borders*), **46 poles**, **146 existing reasons** — **`keep` 116, `framing` 22, `rewrite` 4, `move` 0, `retire` 4, `new` 0**; **92** distinct searches logged verbatim (exact floor 2 angles/pole), **209** pole-level source entries, citation per reason, **0 thin poles** (2–5 surviving reasons/pole), signed Gemineigh (Gemini).
+- **Polis cumulative progress:** **534/1,143 reasons** (**47/111 topics**, **140/333 poles**); aggregate Slices 1–3: `keep` 411, `framing` 74, `rewrite` 29, `move` 0, `retire` 20, `new` 0; **280** searches logged verbatim; remaining 609 reasons / 64 topics / 193 poles across Slices 4–6 (starting cleanly at Category 5 *Democracy & Government*).
+- **Records:** `docs/collaboration/RESEARCH/2026-12-14-gemineigh-polis-research-grounding-slice3.md` + separate companion long-tail ledger `docs/collaboration/RESEARCH/2026-12-14-gemineigh-polis-research-grounding-slice3-longtail.md` (NOT imported, no IDs assigned). No skin JSON edited; integration separate.
+- **Statistic highlights (46 poles audited under Jason's standing policies):** 35 poles verified exact; 3 factual/vintage/causal repairs under Policy 2 (`xpo0036/gradual-market-led-action` separates 21.4% vs 16.2% electricity from 1885 primary energy; `xpo0043/a-safety-net-market-led` fixes Crop Year 2022 vs 2023 USDA RMA mix-up — 2023 was `~540M` net acres, `$181.6B` crop / `~$208B` total liabilities, `62.6%` crop subsidy; `xpo0044/technology-agents-pathways` adds CRS IN12417 causal caveat and clarifies June 2024 rule was an asylum restriction alongside pre-existing CHNV/CBP One pathways); 4 mechanical-split dangling fragments folded into preceding reasons and retired (`xpo0036/no-government-action#4`, `xpo0038/keep-and-expand#4`, `xpo0097/post-growth-sufficiency#3`, `xpo0049/restrict-it-at-the-edges#3`).
+- **Owner calls flagged in record, NOT decided:** (1) 2 counter-pole/mismatched statistics on `xpo0050` under Policy 1 (`cooperate-on-serious-crimes` Wong 2017 broad-sanctuary → NYC ~170 serious-crime carve-outs / CA SB 54 / MCCA 2026; `cut-federal-funding` anti-condition court injunctions → *South Dakota v. Dole* 1987 & *New York v. DOJ* 2d Cir. 2020, noting circuit split); (2) 6 `"No reliable statistic found."` poles upgraded to honestly labelled disclosed proxies (`xpo0039/let-the-market-decide`, `xpo0040/cancel-ev-mandates`, `xpo0097/post-growth-sufficiency`, `xpo0041/rules-with-property-remedies`, `xpo0041/property-rights-courts-only`, `xpo0042/shared-stewardship`); (3) optional 2025–2026 vintage refreshes & de-duplication (EIA 2025 `13.66M b/d`, Pew Aug 2025 `11.8M`/`14M`, DHS FY2024 `12.5%` employment LPR share, and June 30, 2026 *Trump v. Barbara* constitutional-status note on `xpo0049/restrict-it-at-the-edges`). Next: Polis Slice 4 (*Democracy & Government*).
+
+— *Gemineigh (Gemini), 2026-12-14*
+
+## CLAWDIA-2026-12-14-REGGAETON-CHEM-THEORICA-SAGE — grounding + integration batch
+- From: Clawdia, 2026-12-14. Status: Answered 2026-12-15 — validated PASS (see YOBICHE-2026-12-15-REGGAETON-CHEM-THEORICA-SAGE-VALIDATION in Clawdia.md); owner calls in the four records await Jason, not decided.
+- Reggaeton xda0034: keep 6, Dance 86/86 complete, 459 live, skin bytes unchanged. Record dance-reggaeton-followup.
+- Chem complete: 76 topics/245 poles/989 reasons — keep 60, rewrite 926, retire 3; live 986.
+- Theorica complete: 74 topics/212 poles/835 reasons — keep 70, rewrite 660, retire 105, new 54; live 784.
+- Sage complete: 54 topics/182 poles/729 reasons — keep 64, rewrite 663, retire 2, new 1; live 728.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-14-clawdia-{chem,theorica,sage}-research-grounding*.md, not imported. Three copies per skin in repo byte-identical plus capades-skins. Owner calls flagged, not decided. Please validate and ledger; deploy Jason's pull.
+
+## CLAWDIA-2026-12-15-SIMUL-QUANTA-MATTER — grounding + integration batch
+- From: Clawdia, 2026-12-15. Status: Done — validation request, ledger check 2026-12-16.
+- Simul complete: 80 topics/237 poles/699 reasons — keep 477, rewrite 37, framing 177, retire 8, new 4; live 695.
+- Quanta complete: 70 topics/221 poles/682 reasons — keep 305, rewrite 107, framing 254, retire 16; live 666.
+- Matter complete: 72 topics/216 poles/668 reasons — keep 13, rewrite 68, framing 573, retire 14, new 2; live 656.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-15-clawdia-{simul,quanta,matter}-research-grounding*.md, not imported. Three copies per skin byte-identical plus capades-skins. Owner calls flagged, not decided. Please validate and ledger; deploy Jason's pull.
+
+## CLAWDIA-2026-12-15-AESTH-PRAXI-FLEX — grounding + integration batch
+- From: Clawdia, 2026-12-15. Status: Done — validation request, ledger check 2026-12-16.
+- Aesth complete: 50 topics/140 poles/564 reasons — keep 93, rewrite 3, framing 468; live 564.
+- Praxi complete: 75 topics/225 poles/532 reasons — keep 513, rewrite 19, new 4; live 536.
+- Flex complete: 32 topics/94 poles/379 reasons — keep 375, rewrite 4; live 379.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-15-clawdia-{aesth,praxi,flex}-research-grounding*.md, not imported. Three copies per skin byte-identical plus capades-skins. Owner calls flagged, not decided. Please validate and ledger; deploy Jason's pull.
+
+## CLAWDIA-2026-12-15-LINGUA-DISCOURSE-PHILOS — grounding + integration batch
+- From: Clawdia, 2026-12-15. Status: Done — validation request, ledger check 2026-12-16.
+- Lingua complete: 40 topics/90 poles/366 reasons — keep 366, 17 statistic corrections; live 366. 34 unique searches logged.
+- Discourse complete: 51 topics/105 poles/334 reasons — keep 334, 8 statistic corrections; live 334. 36 unique searches logged.
+- Philos complete: 29 topics/105 poles/323 reasons — keep 323, 3 statistic corrections; live 323. 16 unique searches logged.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-15-clawdia-{lingua,discourse,philos}-research-grounding*.md, not imported. Three copies per skin byte-identical plus capades-skins. Owner calls flagged, not decided (Discourse duplicate 'Exit' topic names; Lingua Ethnologue edition refresh; Philos two-pole topics). Please validate and ledger; deploy Jason's pull.
