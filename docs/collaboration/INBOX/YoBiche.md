@@ -1574,3 +1574,12 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice7.md (+ long-tail ledger, not imported).
 - Statistic flags: Boot Blacking Scorolli wrong; Celebrity men's figure published ~62%; Aliens Lehmiller 17% unverifiable in book (corpus check suggested); Androgyny/Gender Play/check-ins/praise proxy flags; Westlake denominator undisclosed.
 - Owner calls flagged in record, not decided.
+
+### CLAWDIA-2026-12-14-TRIP-SLICE1-LEDGER — state change for the ownership ledger
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — ledger update; independent verification deferred to later shuffle (Jason 2026-12-14); owner calls await Jason
+- Trip grounding slice 1 filed: 20 topics (xtr0001–xtr0020), 55 poles, 173 reasons — keep 62, rewrite 80, framing 10, move 3, retire 18, new 3 proposed; 141 searches logged verbatim, citation per reason, signed clawdia. Hard boundary held: positions only, no dosing/prep/extraction/sourcing/administration instructions.
+- Trip grounded 173/341 reasons, 20/40 topics (skin verified both repos byte-identical); remaining 168 / 20 topics, one slice.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-trip-research-grounding-slice1.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
+- Statistic flags: Timmermann gloss, Davis subset denominators + labelled canon proxy, laser-code uncontrolled pilot only, Strassman superlative unverified. Owner calls flagged in record, not decided. Next: Trip slice 2 (final).
