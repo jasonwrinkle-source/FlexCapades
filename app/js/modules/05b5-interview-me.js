@@ -409,7 +409,7 @@
         }
     }
 
-    function sxInterviewMeOpen() {
+    function sxInterviewMeOpen(ev) {
         var dialog = byId("interviewMeDialog");
         var promptEl = byId("interviewMePrompt");
         var statusEl = byId("interviewMeStatus");
@@ -422,6 +422,12 @@
         }
         if (dialog && typeof dialog.showModal === "function" && !dialog.open) {
             try { dialog.showModal(); } catch (e) { dialog.setAttribute("open", ""); }
+        }
+        // Prompt auto-copy (2026-12-14, Jason): opening Interview
+        // Me generates the prompt, so it lands on the clipboard
+        // too. Trusted clicks only.
+        if (ev && ev.isTrusted && text && window.SX && window.SX.sxAutoCopyPrompt) {
+            window.SX.sxAutoCopyPrompt(text, { label: "Interview prompt", statusEl: statusEl, textarea: promptEl, copyBtn: byId("interviewMeCopy") });
         }
     }
 

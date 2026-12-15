@@ -604,13 +604,13 @@
     // Stop: close the encounter and show the look-back. Stopping
     // loses nothing already confirmed and invents nothing for what
     // was not discussed — the look-back runs on whatever was said.
-    function sxCartographyStop() {
+    function sxCartographyStop(ev) {
         var st = __sxCartography;
         if (!st) return { ok: false, reason: "not-active" };
         var api = socraticApi();
         try { if (api && st.enc) api.close(st.enc); } catch (e) {}
         st.status = "closed";
-        sxCartographyShowLookback();
+        sxCartographyShowLookback(ev);
         return { ok: true };
     }
 
@@ -821,7 +821,7 @@
     // Show the look-back section: the prompt (copyable) and the
     // paste-back field (the map-talk one-shot pattern). Nothing is
     // recorded by showing it.
-    function sxCartographyShowLookback() {
+    function sxCartographyShowLookback(ev) {
         var st = __sxCartography;
         if (!st) return;
         var lb = byId("cartographyLookback");
@@ -835,6 +835,11 @@
         var container = byId("cartographyPasteActions");
         if (container) { container.replaceChildren(); container.hidden = true; }
         sxCartographyRender();
+        // Prompt auto-copy (2026-12-14, Jason): showing/refreshing
+        // the look-back generates its prompt, so copy it too.
+        if (ev && ev.isTrusted && promptEl && promptEl.value && window.SX && window.SX.sxAutoCopyPrompt) {
+            window.SX.sxAutoCopyPrompt(promptEl.value, { label: "Look-back prompt", statusEl: statusEl, textarea: promptEl, copyBtn: byId("cartographyCopyLookback") });
+        }
     }
 
     // Paste-back for the conversation: the existing map-talk handler
@@ -923,14 +928,14 @@
         var resumeBtn = byId("cartographyResume");
         if (resumeBtn) resumeBtn.addEventListener("click", function () { sxCartographyResume(); });
         var stopBtn = byId("cartographyStop");
-        if (stopBtn) stopBtn.addEventListener("click", function () { sxCartographyStop(); });
+        if (stopBtn) stopBtn.addEventListener("click", function (ev) { sxCartographyStop(ev); });
         var listenBtn = byId("cartographyListenBtn");
         if (listenBtn) listenBtn.addEventListener("click", function () {
             var lt = byId("cartographyListenText");
             if (lt) lt.hidden = !lt.hidden;
         });
         var lookbackBtn = byId("cartographyLookbackBtn");
-        if (lookbackBtn) lookbackBtn.addEventListener("click", function () { sxCartographyShowLookback(); });
+        if (lookbackBtn) lookbackBtn.addEventListener("click", function (ev) { sxCartographyShowLookback(ev); });
         var copyBtn = byId("cartographyCopyLookback");
         if (copyBtn) copyBtn.addEventListener("click", function () {
             var p = byId("cartographyLookbackPrompt");

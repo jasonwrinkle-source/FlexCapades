@@ -428,8 +428,11 @@
       var txt = promptPacket();
       var out = byId("ppMessage");
       if (out) out.value = txt;
-      if (st) st.textContent = "Prompt packet shown above — copy it to your own AI, then paste the slot-form pitches back here later.";
-      copyText(txt, st, "Prompt packet copied. Take it to your own AI to grow your pitch suite.");
+      if (window.SX && window.SX.sxAutoCopyPrompt) {
+        window.SX.sxAutoCopyPrompt(txt, { label: "Prompt packet", statusEl: st, textarea: out });
+      } else {
+        copyText(txt, st, "Prompt packet copied. Take it to your own AI to grow your pitch suite.");
+      }
     });
   }
 

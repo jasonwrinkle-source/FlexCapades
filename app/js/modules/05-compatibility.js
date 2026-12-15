@@ -810,7 +810,7 @@
             const ok = await sxCopyClipboardText(text, ta);
             return ownTa && ta.remove(), statusEl && (statusEl.textContent = ok ? okText : failText), ok;
         }
-        e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", async function() {
+        e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", async function(ev) {
             // Pack gate (2026-12-11): this handler composes
             // synchronously against Scribe-pack functions (match
             // data, mode resolution, prompt build). Before the pack
@@ -874,17 +874,20 @@
                 if (lenUnit) scribeLengthUnit = [ "words", "paragraphs", "pages", "minutes", "chapters" ].includes(String(lenUnit.value || "")) ? lenUnit.value : "paragraphs";
                 if (lenDetail) scribeDetailLevel = [ "concise", "balanced", "detailed" ].includes(String(lenDetail.value || "")) ? lenDetail.value : "balanced";
                 if (lenCount) { const n = String(lenCount.value || "").trim(); scribeLengthValue = n || "5"; scribeLengthDisplay = n || "~5"; }
-                const runMapTalk = function () {
+                const runMapTalk = async function () {
                     const b = window.SX && window.SX.sxBuildMapDiscussionFromDialog;
-                    if (typeof b === "function") b();
+                    if (typeof b === "function") await b();
                     else if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not load. Close and reopen Scribe to try again.";
                 };
-                if (window.SX && typeof window.SX.sxBuildMapDiscussionFromDialog === "function") runMapTalk();
-                else if (window.SX && window.SX.sxLoadScribe) window.SX.sxLoadScribe().then(runMapTalk).catch(function () { if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not load. Close and reopen Scribe to try again."; });
-                else runMapTalk();
+                if (window.SX && typeof window.SX.sxBuildMapDiscussionFromDialog === "function") await runMapTalk();
+                else if (window.SX && window.SX.sxLoadScribe) await window.SX.sxLoadScribe().then(runMapTalk).catch(function () { if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not load. Close and reopen Scribe to try again."; });
+                else await runMapTalk();
+                if (ev && ev.isTrusted && currentScribePrompt() && window.SX.sxAutoCopyPrompt) {
+                    await window.SX.sxAutoCopyPrompt(currentScribePrompt(), { label: "Prompt", statusEl: e.byId("sceneDownloadStatus"), disclosure: e.byId("scribeManualPath"), textarea: e.byId("scenePromptText"), copyBtn: e.byId("copyScenePrompt") });
+                }
                 return;
             }
-            t.participantIds.length && t.topicData.length && (scribeRequestText = t.details, scribeGuideBriefText = t.guideBrief, scribeGuideBriefOrigin = t.guideBriefOrigin, function(t, n) {
+            const sxPromptBuilt = t.participantIds.length && t.topicData.length ? (scribeRequestText = t.details, scribeGuideBriefText = t.guideBrief, scribeGuideBriefOrigin = t.guideBriefOrigin, function(t, n) {
                 const i = e.byId("scribePageCount"), u = e.byId("scribeLengthUnit"), d = e.byId("scribeDetailLevel"), a = function() {
                     const t = e.byId("scribePageCount"), n = String(t?.value || "").trim().replace(/[–—]/g, "-");
                     if (!n) return t && t.setCustomValidity(""), "5";
@@ -902,7 +905,7 @@
                     return null !== r && r < a && ([a, r] = [ r, a ]), t && t.setCustomValidity(""), 
                     null === r ? String(a) : `${a}–${r}`;
                 }();
-                if (!a) return;
+                if (!a) return false;
                 scribeLengthUnit = [ "words", "paragraphs", "pages", "minutes", "chapters" ].includes(String(u?.value || "")) ? u.value : "paragraphs", scribeDetailLevel = [ "concise", "balanced", "detailed" ].includes(String(d?.value || "")) ? d.value : "balanced",
                 scribeLengthValue = a, scribeLengthDisplay = String(i?.value || "").trim() ? a.replace(/–/g, "-") : "~5";
                 const r = `Projected: ${scribeLengthDisplay} ${scribeLengthUnit}`;
@@ -924,7 +927,7 @@
                 // "single", which has no radio and no operation choice
                 // to cohere with, so it never blocks Generate.
                 if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation) && scribeEncounterHandoff.operation !== scribeOperation) {
-                    alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it."); return;
+                    alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it."); return false;
                 }
                 const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]), sxSharedData = sxSharedIds.length ? sxScribeMatchData(sxSharedIds, 1 === sxSharedIds.length) : null;
                 const o = "porn" === scribeMode, s = e.byId("scribeTitle"), l = e.byId("scribeModeSummary");
@@ -947,7 +950,7 @@
                     e.all("[data-copy-novelai]").forEach(e => e.textContent = "Copy");
                     e.byId("novelAiCopyStatus").textContent = "";
                     sxCloseModalDialog(Bc);
-                    return sxOpenModalDialog(jc), void requestAnimationFrame(() => jc.querySelector("[data-copy-novelai]")?.focus());
+                    sxOpenModalDialog(jc), requestAnimationFrame(() => jc.querySelector("[data-copy-novelai]")?.focus()); return "novelai";
                 }
                 const castNamesText = sxCollisionAwareCastText((scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]));
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castNamesText;
@@ -958,7 +961,16 @@
                 if (briefEl && !briefEl.hidden) {
                     try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("05-compatibility:583", _); }
                 }
-            }("porn", sxScribeIsDiscussion() || !(typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()) ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
+                return true;
+            }("porn", sxScribeIsDiscussion() || !(typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()) ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok")) : false;
+            if (ev && ev.isTrusted && sxPromptBuilt && window.SX.sxAutoCopyPrompt) {
+                if ("novelai" === sxPromptBuilt) {
+                    const np = e.byId("novelAiPrompt");
+                    if (np && np.value) await window.SX.sxAutoCopyPrompt(np.value, { label: "NovelAI prompt", statusEl: e.byId("novelAiCopyStatus"), textarea: np });
+                } else if (currentScribePrompt()) {
+                    await window.SX.sxAutoCopyPrompt(currentScribePrompt(), { label: "Prompt", statusEl: e.byId("sceneDownloadStatus"), disclosure: e.byId("scribeManualPath"), textarea: e.byId("scenePromptText"), copyBtn: e.byId("copyScenePrompt") });
+                }
+            }
             } catch (err) {
                 try { window.SX.sxErrLog("scribe-prompt-click", err); } catch (_) {}
                 if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "The prompt could not be generated — this page may be running mixed app files after an update. Reload the page, then click Prompt again.";

@@ -30604,6 +30604,49 @@ var MILESTONE_SHOWN_KEY = "sx_milestone_shown_v1", milestoneBaselineSeeded = new
             t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
         }
         if (e.byId("toastDismiss")) e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
+        // Prompt auto-copy (2026-12-14, Jason): hitting a button
+        // that generates a prompt also copies it to the clipboard,
+        // in addition to whatever else the button does. Callers
+        // gate on the click being the person's own (isTrusted), so
+        // programmatic prompt builds (BYOK generation clicking
+        // Prompt for itself) never clobber the clipboard. Success
+        // toasts; failure opens the fallback disclosure (when the
+        // surface has one), selects the text, and says so plainly.
+        async function sxAutoCopyPrompt(text, opts) {
+            opts = opts || {};
+            const label = opts.label || "Prompt";
+            if (!text) return false;
+            let ok = false;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    ok = true;
+                }
+            } catch (_) { ok = false; }
+            if (!ok) {
+                const ta = opts.textarea || null;
+                if (opts.disclosure) opts.disclosure.open = true;
+                try {
+                    if (ta) { ta.focus(); ta.select(); ok = document.execCommand("copy"); }
+                } catch (_) { ok = false; }
+            }
+            if (ok) {
+                sxShowStatusToast(label + " copied to clipboard.");
+                if (opts.statusEl) opts.statusEl.textContent = label + " copied to clipboard.";
+                if (opts.copyBtn) {
+                    const btn = opts.copyBtn, prev = btn.textContent;
+                    btn.textContent = "Copied";
+                    t.setTimeout(() => { btn.textContent = prev; }, 1600);
+                }
+            } else {
+                if (opts.disclosure) opts.disclosure.open = true;
+                if (opts.textarea) { try { opts.textarea.focus(); opts.textarea.select(); } catch (_) {} }
+                sxShowStatusToast("Clipboard blocked — " + label.toLowerCase() + " is shown below; copy it manually.", { tone: "error" });
+                if (opts.statusEl) opts.statusEl.textContent = "Clipboard blocked — copy the " + label.toLowerCase() + " manually.";
+            }
+            return ok;
+        }
+        window.SX.sxAutoCopyPrompt = sxAutoCopyPrompt;
         // Simple Hot List profile tabs + shared display order
         // (2026-12-13, Jason): name-only tabs in the titlebar region
         // that showed the current profile; click flips the active
@@ -41583,13 +41626,13 @@ var sxShareCache = null;
     // Stop: close the encounter and show the look-back. Stopping
     // loses nothing already confirmed and invents nothing for what
     // was not discussed — the look-back runs on whatever was said.
-    function sxCartographyStop() {
+    function sxCartographyStop(ev) {
         var st = __sxCartography;
         if (!st) return { ok: false, reason: "not-active" };
         var api = socraticApi();
         try { if (api && st.enc) api.close(st.enc); } catch (e) {}
         st.status = "closed";
-        sxCartographyShowLookback();
+        sxCartographyShowLookback(ev);
         return { ok: true };
     }
 
@@ -41800,7 +41843,7 @@ var sxShareCache = null;
     // Show the look-back section: the prompt (copyable) and the
     // paste-back field (the map-talk one-shot pattern). Nothing is
     // recorded by showing it.
-    function sxCartographyShowLookback() {
+    function sxCartographyShowLookback(ev) {
         var st = __sxCartography;
         if (!st) return;
         var lb = byId("cartographyLookback");
@@ -41814,6 +41857,11 @@ var sxShareCache = null;
         var container = byId("cartographyPasteActions");
         if (container) { container.replaceChildren(); container.hidden = true; }
         sxCartographyRender();
+        // Prompt auto-copy (2026-12-14, Jason): showing/refreshing
+        // the look-back generates its prompt, so copy it too.
+        if (ev && ev.isTrusted && promptEl && promptEl.value && window.SX && window.SX.sxAutoCopyPrompt) {
+            window.SX.sxAutoCopyPrompt(promptEl.value, { label: "Look-back prompt", statusEl: statusEl, textarea: promptEl, copyBtn: byId("cartographyCopyLookback") });
+        }
     }
 
     // Paste-back for the conversation: the existing map-talk handler
@@ -41902,14 +41950,14 @@ var sxShareCache = null;
         var resumeBtn = byId("cartographyResume");
         if (resumeBtn) resumeBtn.addEventListener("click", function () { sxCartographyResume(); });
         var stopBtn = byId("cartographyStop");
-        if (stopBtn) stopBtn.addEventListener("click", function () { sxCartographyStop(); });
+        if (stopBtn) stopBtn.addEventListener("click", function (ev) { sxCartographyStop(ev); });
         var listenBtn = byId("cartographyListenBtn");
         if (listenBtn) listenBtn.addEventListener("click", function () {
             var lt = byId("cartographyListenText");
             if (lt) lt.hidden = !lt.hidden;
         });
         var lookbackBtn = byId("cartographyLookbackBtn");
-        if (lookbackBtn) lookbackBtn.addEventListener("click", function () { sxCartographyShowLookback(); });
+        if (lookbackBtn) lookbackBtn.addEventListener("click", function (ev) { sxCartographyShowLookback(ev); });
         var copyBtn = byId("cartographyCopyLookback");
         if (copyBtn) copyBtn.addEventListener("click", function () {
             var p = byId("cartographyLookbackPrompt");
@@ -42390,7 +42438,7 @@ var sxShareCache = null;
         }
     }
 
-    function sxInterviewMeOpen() {
+    function sxInterviewMeOpen(ev) {
         var dialog = byId("interviewMeDialog");
         var promptEl = byId("interviewMePrompt");
         var statusEl = byId("interviewMeStatus");
@@ -42403,6 +42451,12 @@ var sxShareCache = null;
         }
         if (dialog && typeof dialog.showModal === "function" && !dialog.open) {
             try { dialog.showModal(); } catch (e) { dialog.setAttribute("open", ""); }
+        }
+        // Prompt auto-copy (2026-12-14, Jason): opening Interview
+        // Me generates the prompt, so it lands on the clipboard
+        // too. Trusted clicks only.
+        if (ev && ev.isTrusted && text && window.SX && window.SX.sxAutoCopyPrompt) {
+            window.SX.sxAutoCopyPrompt(text, { label: "Interview prompt", statusEl: statusEl, textarea: promptEl, copyBtn: byId("interviewMeCopy") });
         }
     }
 
@@ -44726,7 +44780,7 @@ var sxExpandHold = null;
             const ok = await sxCopyClipboardText(text, ta);
             return ownTa && ta.remove(), statusEl && (statusEl.textContent = ok ? okText : failText), ok;
         }
-        e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", async function() {
+        e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", async function(ev) {
             // Pack gate (2026-12-11): this handler composes
             // synchronously against Scribe-pack functions (match
             // data, mode resolution, prompt build). Before the pack
@@ -44790,17 +44844,20 @@ var sxExpandHold = null;
                 if (lenUnit) scribeLengthUnit = [ "words", "paragraphs", "pages", "minutes", "chapters" ].includes(String(lenUnit.value || "")) ? lenUnit.value : "paragraphs";
                 if (lenDetail) scribeDetailLevel = [ "concise", "balanced", "detailed" ].includes(String(lenDetail.value || "")) ? lenDetail.value : "balanced";
                 if (lenCount) { const n = String(lenCount.value || "").trim(); scribeLengthValue = n || "5"; scribeLengthDisplay = n || "~5"; }
-                const runMapTalk = function () {
+                const runMapTalk = async function () {
                     const b = window.SX && window.SX.sxBuildMapDiscussionFromDialog;
-                    if (typeof b === "function") b();
+                    if (typeof b === "function") await b();
                     else if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not load. Close and reopen Scribe to try again.";
                 };
-                if (window.SX && typeof window.SX.sxBuildMapDiscussionFromDialog === "function") runMapTalk();
-                else if (window.SX && window.SX.sxLoadScribe) window.SX.sxLoadScribe().then(runMapTalk).catch(function () { if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not load. Close and reopen Scribe to try again."; });
-                else runMapTalk();
+                if (window.SX && typeof window.SX.sxBuildMapDiscussionFromDialog === "function") await runMapTalk();
+                else if (window.SX && window.SX.sxLoadScribe) await window.SX.sxLoadScribe().then(runMapTalk).catch(function () { if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not load. Close and reopen Scribe to try again."; });
+                else await runMapTalk();
+                if (ev && ev.isTrusted && currentScribePrompt() && window.SX.sxAutoCopyPrompt) {
+                    await window.SX.sxAutoCopyPrompt(currentScribePrompt(), { label: "Prompt", statusEl: e.byId("sceneDownloadStatus"), disclosure: e.byId("scribeManualPath"), textarea: e.byId("scenePromptText"), copyBtn: e.byId("copyScenePrompt") });
+                }
                 return;
             }
-            t.participantIds.length && t.topicData.length && (scribeRequestText = t.details, scribeGuideBriefText = t.guideBrief, scribeGuideBriefOrigin = t.guideBriefOrigin, function(t, n) {
+            const sxPromptBuilt = t.participantIds.length && t.topicData.length ? (scribeRequestText = t.details, scribeGuideBriefText = t.guideBrief, scribeGuideBriefOrigin = t.guideBriefOrigin, function(t, n) {
                 const i = e.byId("scribePageCount"), u = e.byId("scribeLengthUnit"), d = e.byId("scribeDetailLevel"), a = function() {
                     const t = e.byId("scribePageCount"), n = String(t?.value || "").trim().replace(/[–—]/g, "-");
                     if (!n) return t && t.setCustomValidity(""), "5";
@@ -44818,7 +44875,7 @@ var sxExpandHold = null;
                     return null !== r && r < a && ([a, r] = [ r, a ]), t && t.setCustomValidity(""), 
                     null === r ? String(a) : `${a}–${r}`;
                 }();
-                if (!a) return;
+                if (!a) return false;
                 scribeLengthUnit = [ "words", "paragraphs", "pages", "minutes", "chapters" ].includes(String(u?.value || "")) ? u.value : "paragraphs", scribeDetailLevel = [ "concise", "balanced", "detailed" ].includes(String(d?.value || "")) ? d.value : "balanced",
                 scribeLengthValue = a, scribeLengthDisplay = String(i?.value || "").trim() ? a.replace(/–/g, "-") : "~5";
                 const r = `Projected: ${scribeLengthDisplay} ${scribeLengthUnit}`;
@@ -44840,7 +44897,7 @@ var sxExpandHold = null;
                 // "single", which has no radio and no operation choice
                 // to cohere with, so it never blocks Generate.
                 if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation) && scribeEncounterHandoff.operation !== scribeOperation) {
-                    alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it."); return;
+                    alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it."); return false;
                 }
                 const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]), sxSharedData = sxSharedIds.length ? sxScribeMatchData(sxSharedIds, 1 === sxSharedIds.length) : null;
                 const o = "porn" === scribeMode, s = e.byId("scribeTitle"), l = e.byId("scribeModeSummary");
@@ -44863,7 +44920,7 @@ var sxExpandHold = null;
                     e.all("[data-copy-novelai]").forEach(e => e.textContent = "Copy");
                     e.byId("novelAiCopyStatus").textContent = "";
                     sxCloseModalDialog(Bc);
-                    return sxOpenModalDialog(jc), void requestAnimationFrame(() => jc.querySelector("[data-copy-novelai]")?.focus());
+                    sxOpenModalDialog(jc), requestAnimationFrame(() => jc.querySelector("[data-copy-novelai]")?.focus()); return "novelai";
                 }
                 const castNamesText = sxCollisionAwareCastText((scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]));
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castNamesText;
@@ -44874,7 +44931,16 @@ var sxExpandHold = null;
                 if (briefEl && !briefEl.hidden) {
                     try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("05-compatibility:583", _); }
                 }
-            }("porn", sxScribeIsDiscussion() || !(typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()) ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
+                return true;
+            }("porn", sxScribeIsDiscussion() || !(typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()) ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok")) : false;
+            if (ev && ev.isTrusted && sxPromptBuilt && window.SX.sxAutoCopyPrompt) {
+                if ("novelai" === sxPromptBuilt) {
+                    const np = e.byId("novelAiPrompt");
+                    if (np && np.value) await window.SX.sxAutoCopyPrompt(np.value, { label: "NovelAI prompt", statusEl: e.byId("novelAiCopyStatus"), textarea: np });
+                } else if (currentScribePrompt()) {
+                    await window.SX.sxAutoCopyPrompt(currentScribePrompt(), { label: "Prompt", statusEl: e.byId("sceneDownloadStatus"), disclosure: e.byId("scribeManualPath"), textarea: e.byId("scenePromptText"), copyBtn: e.byId("copyScenePrompt") });
+                }
+            }
             } catch (err) {
                 try { window.SX.sxErrLog("scribe-prompt-click", err); } catch (_) {}
                 if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "The prompt could not be generated — this page may be running mixed app files after an update. Reload the page, then click Prompt again.";

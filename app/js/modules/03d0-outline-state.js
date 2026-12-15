@@ -831,6 +831,49 @@
             t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
         }
         if (e.byId("toastDismiss")) e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
+        // Prompt auto-copy (2026-12-14, Jason): hitting a button
+        // that generates a prompt also copies it to the clipboard,
+        // in addition to whatever else the button does. Callers
+        // gate on the click being the person's own (isTrusted), so
+        // programmatic prompt builds (BYOK generation clicking
+        // Prompt for itself) never clobber the clipboard. Success
+        // toasts; failure opens the fallback disclosure (when the
+        // surface has one), selects the text, and says so plainly.
+        async function sxAutoCopyPrompt(text, opts) {
+            opts = opts || {};
+            const label = opts.label || "Prompt";
+            if (!text) return false;
+            let ok = false;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    ok = true;
+                }
+            } catch (_) { ok = false; }
+            if (!ok) {
+                const ta = opts.textarea || null;
+                if (opts.disclosure) opts.disclosure.open = true;
+                try {
+                    if (ta) { ta.focus(); ta.select(); ok = document.execCommand("copy"); }
+                } catch (_) { ok = false; }
+            }
+            if (ok) {
+                sxShowStatusToast(label + " copied to clipboard.");
+                if (opts.statusEl) opts.statusEl.textContent = label + " copied to clipboard.";
+                if (opts.copyBtn) {
+                    const btn = opts.copyBtn, prev = btn.textContent;
+                    btn.textContent = "Copied";
+                    t.setTimeout(() => { btn.textContent = prev; }, 1600);
+                }
+            } else {
+                if (opts.disclosure) opts.disclosure.open = true;
+                if (opts.textarea) { try { opts.textarea.focus(); opts.textarea.select(); } catch (_) {} }
+                sxShowStatusToast("Clipboard blocked — " + label.toLowerCase() + " is shown below; copy it manually.", { tone: "error" });
+                if (opts.statusEl) opts.statusEl.textContent = "Clipboard blocked — copy the " + label.toLowerCase() + " manually.";
+            }
+            return ok;
+        }
+        window.SX.sxAutoCopyPrompt = sxAutoCopyPrompt;
         // Simple Hot List profile tabs + shared display order
         // (2026-12-13, Jason): name-only tabs in the titlebar region
         // that showed the current profile; click flips the active
