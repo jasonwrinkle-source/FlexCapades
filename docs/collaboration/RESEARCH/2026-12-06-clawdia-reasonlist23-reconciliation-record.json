@@ -53,8 +53,8 @@
    "reasons": 348
   },
   "nouscapades": {
-   "poles": 158,
-   "reasons": 332
+   "poles": 168,
+   "reasons": 342
   },
   "oikoscapades": {
    "poles": 80,
@@ -97,11 +97,151 @@
    "reasons": 287
   },
   "vocapades": {
-   "poles": 101,
-   "reasons": 216
+   "poles": 111,
+   "reasons": 226
   }
  },
  "poles": {
+  "vocapades|xvo0035|protect-my-way-of-life": [
+   {
+    "id": "R:xvo0035:protect-my-way-of-life#1",
+    "text": "I need a job that leaves room for care, relationships and time of my own.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0035|reorganize-around-work": [
+   {
+    "id": "R:xvo0035:reorganize-around-work#1",
+    "text": "I would rearrange my routines for work I might never get another chance to do.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0036|choose-my-own-methods": [
+   {
+    "id": "R:xvo0036:choose-my-own-methods#1",
+    "text": "I want discretion over how I reach a goal, even when the result is routine.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0036|follow-a-shared-method": [
+   {
+    "id": "R:xvo0036:follow-a-shared-method#1",
+    "text": "I value a predictable handoff more than choosing each step myself.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0037|create-something-new": [
+   {
+    "id": "R:xvo0037:create-something-new#1",
+    "text": "I want the chance to bring an idea of my own into the world.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0037|refine-an-existing-craft": [
+   {
+    "id": "R:xvo0037:refine-an-existing-craft#1",
+    "text": "I find satisfaction in making something proven work exceptionally well.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0038|reduce-hours-gradually": [
+   {
+    "id": "R:xvo0038:reduce-hours-gradually#1",
+    "text": "I would like time to hand over responsibilities and try a different weekly rhythm.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0038|finish-on-a-set-date": [
+   {
+    "id": "R:xvo0038:finish-on-a-set-date#1",
+    "text": "I want a clear end to my old obligations so I can plan what follows.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0039|start-a-different-role": [
+   {
+    "id": "R:xvo0039:start-a-different-role#1",
+    "text": "I would enjoy using what I know in a different field or community.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0039|leave-paid-work-behind": [
+   {
+    "id": "R:xvo0039:leave-paid-work-behind#1",
+    "text": "I want the freedom to decide what deserves my time without another employer.",
+    "source": "research"
+   }
+  ],
+  "nouscapades|xno0056|introspection-misrepresents-it": [
+   {
+    "id": "R:xno0056:introspection-misrepresents-it#1",
+    "text": "I think the mind can represent a sensory state as having a quality it lacks.",
+    "source": "research"
+   }
+  ],
+  "nouscapades|xno0056|the-quality-is-real": [
+   {
+    "id": "R:xno0056:the-quality-is-real#1",
+    "text": "I can doubt what caused the color while still taking its felt character seriously.",
+    "source": "research"
+   }
+  ],
+  "nouscapades|xno0057|a-physical-account-can-suffice": [
+   {
+    "id": "R:xno0057:a-physical-account-can-suffice#1",
+    "text": "I think two descriptions can pick out the same state even if they sound very different.",
+    "source": "research"
+   }
+  ],
+  "nouscapades|xno0057|something-remains-unexplained": [
+   {
+    "id": "R:xno0057:something-remains-unexplained#1",
+    "text": "I can imagine knowing every mechanism while still wondering how the experience feels.",
+    "source": "research"
+   }
+  ],
+  "nouscapades|xno0058|feeling-has-causal-power": [
+   {
+    "id": "R:xno0058:feeling-has-causal-power#1",
+    "text": "I take the unpleasantness of pain to be part of why I avoid it.",
+    "source": "research"
+   }
+  ],
+  "nouscapades|xno0058|feeling-accompanies-action": [
+   {
+    "id": "R:xno0058:feeling-accompanies-action#1",
+    "text": "I think the process producing the pain can also produce the withdrawal without a further push from the feeling.",
+    "source": "research"
+   }
+  ],
+  "nouscapades|xno0059|pause-creation": [
+   {
+    "id": "R:xno0059:pause-creation#1",
+    "text": "I want welfare criteria in place before bringing a potentially vulnerable being into existence.",
+    "source": "research"
+   }
+  ],
+  "nouscapades|xno0059|allow-reviewed-creation": [
+   {
+    "id": "R:xno0059:allow-reviewed-creation#1",
+    "text": "I think tightly supervised work can answer welfare questions that speculation cannot.",
+    "source": "research"
+   }
+  ],
+  "nouscapades|xno0060|keep-it-contained": [
+   {
+    "id": "R:xno0060:keep-it-contained#1",
+    "text": "I want to avoid exposing others to consequences that may be impossible to recall.",
+    "source": "research"
+   }
+  ],
+  "nouscapades|xno0060|permit-conditional-release": [
+   {
+    "id": "R:xno0060:permit-conditional-release#1",
+    "text": "I would consider release after a separate assessment of likely benefits, harms and monitoring.",
+    "source": "research"
+   }
+  ],
   "aesthcapades|xae0001|representational": [
    {
     "id": "R:xae0001:representational#1",

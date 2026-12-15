@@ -2346,7 +2346,17 @@
     "xno0054|combination-real": "41b40fac4cb6b62a66eefe4d2d3bc942314e14c638931b0f7b2ac4a35a37b833",
     "xno0055|an-illusion": "2bf1b5039095c0b404a49e1f53f6289a0f14bdf17495e90a83a01802df1462de",
     "xno0055|compatible-with-determinism": "7fb5a5188567e28ab11983c4e5f28f27016d8968c9b38310740b521be6e51e87",
-    "xno0055|grounded-in-indeterminacy": "a3958ebe5800f8cf8eb5a2485e133d7576bb322e47593269965386c03287e31a"
+    "xno0055|grounded-in-indeterminacy": "a3958ebe5800f8cf8eb5a2485e133d7576bb322e47593269965386c03287e31a",
+    "xno0056|introspection-misrepresents-it": "971e93b3883a547054126571c050c95ed7ffc5875a30c3ae5b8bc24d798f8ced",
+    "xno0056|the-quality-is-real": "32ecb38ca0826bc169cf9f2bb499e434ccad83c9f5f3a6aa06d5c71319766b1e",
+    "xno0057|a-physical-account-can-suffice": "a21998005d7cdae2f185f06f2f68f5bb6a9ecde0610615aca5059b54515acdb3",
+    "xno0057|something-remains-unexplained": "5ef74599a6e626e60be69fb86567fd2e109681e792f709e96bc30efe453096f3",
+    "xno0058|feeling-has-causal-power": "0814ef944c9563cc23fb7924d7689a44cff92ddf68ad43618f30006fe39b575f",
+    "xno0058|feeling-accompanies-action": "b08c72570e96e9e7046c409837a5ac80a8ed3e10ea6da1379b09a7ccd483e3c8",
+    "xno0059|pause-creation": "511316f91f2a5f63f4c6b323a5d9131def5813025b6f32d9a27be23cd3dfde02",
+    "xno0059|allow-reviewed-creation": "0455093a7bc4d399d3d5379e6ff7ae802adfa093c4f6322a9036e7ba46f5b2f7",
+    "xno0060|keep-it-contained": "df5fd66bebcc897586e8630cb2b9fef9cde861277c8a55fe8e48bf7f57d3d5d9",
+    "xno0060|permit-conditional-release": "939841bba6f0d1921785b76a5757c27d6cbfc258c56f117bf12edadb38de8346"
    }
   },
   "philoscapades": {
@@ -3975,7 +3985,17 @@
     "xvo0033|rivals": "a1a5aa9930b1dec8c9e4b4c4164967c32066d23508e8edc96ea9badab4bea222",
     "xvo0034|constraint": "a2ad02e3541e09c0305ec7be7aacce7a8d18303df300ac240b792d547c3fbe0d",
     "xvo0034|part-of-mission": "d81bf0005fe202b8891ca9088eee63e1e853b8b74686caeac07fc465cd5e5a89",
-    "xvo0034|responsibility": "50cb8dda5ab4d5f024d19d1f313410350d4c343b15a20e63c44357fdd71d615d"
+    "xvo0034|responsibility": "50cb8dda5ab4d5f024d19d1f313410350d4c343b15a20e63c44357fdd71d615d",
+    "xvo0035|protect-my-way-of-life": "ccef2f9333004f7717be6a714a3d5b51d07afbc94fe31e68e3079e5bb9d4fc65",
+    "xvo0035|reorganize-around-work": "d5e59a7cbb03129e076a803d9868064c53a224dd7ec347f7774c8a90b43f4de3",
+    "xvo0036|choose-my-own-methods": "be15640bb829cfe9a4f2e12b26594361a706f7a3552e6aa8178854419ba3d69d",
+    "xvo0036|follow-a-shared-method": "60ab3c01ee8c4b25daafbc92be9f139100cb45e0638e83709970b6051f66470a",
+    "xvo0037|create-something-new": "e276749c67713b26fcb50140767fd9a622e9085342d6bcca7e211eacfe36c72e",
+    "xvo0037|refine-an-existing-craft": "dd5ae1a853f1a4c626c51578a6720bc347027656c69087afa4eff9556895424d",
+    "xvo0038|reduce-hours-gradually": "c93675921b36f47b7d98f993d3726661bc1fd14cfdd472e0a5cfa9b0da40f165",
+    "xvo0038|finish-on-a-set-date": "999462b217e36ed6704cc2e7e94c2e30e2cf59b4ae8100cd00b77a62bacc2234",
+    "xvo0039|start-a-different-role": "c6efd94c5a4c6aa1183c3a42239483f6cb44ba88061a2e42f6ac435d2ffa1796",
+    "xvo0039|leave-paid-work-behind": "dee3c4ad7eab7277bcfb6179e00ab5094775480dd6b95408bbd95ae5edffb4b7"
    }
   },
   "tripcapades": {

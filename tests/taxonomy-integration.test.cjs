@@ -194,7 +194,7 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalPoles23 += skinPoles;
   totalReasons23 += skinReasons;
 }
-assert.equal(totalPoles23, 3939); // 3871 + per-pole conversion Quest/Dance +68 poles (2026-12-13)
-assert.equal(totalReasons23, 12745); // 12910 + per-pole +140 (2026-12-13) + grounding net -305: Fores -1, Quest -7, Trip -54, Voca -93 (309->216, framing stripped), Nous -150 (2026-12-14)
+assert.equal(totalPoles23, 3959); // Voca and Nous follow-ups add 20 poles
+assert.equal(totalReasons23, 12765); // one reason per new pole
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');
