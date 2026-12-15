@@ -182,6 +182,8 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
     privateBtn.className = genStoryBtn.className || "btn-secondary";
     privateBtn.style.marginLeft = "8px";
     privateBtn.textContent = "Private Internal Indaba";
+    privateBtn.title = "Run a private indaba using selected private notes. The result stays in a temporary viewer and is cleared on close.";
+    privateBtn.setAttribute("data-ui-tooltip", privateBtn.title);
     genStoryBtn.insertAdjacentElement("afterend", privateBtn);
     function syncPrivateButton() {
       privateBtn.hidden = !(scribeIsDiscussionForm() &&

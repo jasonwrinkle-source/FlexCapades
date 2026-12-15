@@ -380,3 +380,14 @@ body[data-sx-view] main.shell>.workspace{display:none!important}
 #markRatings.is-single #markGive{grid-area:slider;width:calc(100% - 76px);margin:0 38px;min-width:140px}
 #markRatings.is-single #markGiveOut{grid-area:output}
 #markRatings.is-single #markGiveClear{grid-area:clear}
+/* AI surfaces disclosure refactor (Concept A pattern, 2026-12-15):
+   primary actions stay visible; secondary controls tuck behind
+   disclosure triangles with plain-English hovertips. */
+.sx-ai-disclosure{border:1px solid var(--line);border-radius:10px;background:rgba(15,23,42,.45);padding:8px 12px}
+.sx-ai-disclosure>summary{cursor:pointer;font-size:13px;font-weight:700;color:#a5f3fc;padding:6px 0;list-style-position:outside}
+.sx-ai-disclosure>summary:hover,.sx-ai-disclosure>summary:focus-visible{color:#cffafe;text-decoration:underline;text-underline-offset:3px}
+.sx-ai-disclosure[open]>summary{margin-bottom:8px}
+.sx-ai-disclosure-body{display:grid;gap:12px}
+.scribe-advanced-details .sx-ai-disclosure-body{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));align-items:start}
+.narration-voice-details{flex:1 1 260px}
+.narration-voice-body{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

@@ -92,7 +92,7 @@ const viewsHtml=readFileSync('app/html/03-views.html','utf8');
 assert.match(viewsHtml,/id="scribePresentationField"/);
 assert.match(viewsHtml,/id="scribePresNarrated"[^>]*checked/);
 assert.match(viewsHtml,/id="scribePresDramatized"/);
-assert.match(viewsHtml,/id="setterDetailsWrap"[^>]*open/);
+assert.doesNotMatch(viewsHtml,/id="setterDetailsWrap"[^>]*\bopen=/);
 const briefIdx=viewsHtml.indexOf('id="scribeBriefDetails"');
 const scribeChipsIdx=viewsHtml.indexOf('id="scribeDetailsChips"');
 assert.ok(scribeChipsIdx>0 && briefIdx>scribeChipsIdx,'scribeDetailsChips must render outside collapsed scribeBriefDetails');

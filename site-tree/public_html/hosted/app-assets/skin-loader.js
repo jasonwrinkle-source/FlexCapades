@@ -1263,6 +1263,8 @@ if (typeof window.SX.sxAttachTopicToString !== "function") {
       b.type = "button";
       b.className = "framing-chip";
       b.textContent = c.label;
+      b.title = c.text;
+      b.setAttribute("data-ui-tooltip", c.text);
       b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", function (ev) {
         ev.preventDefault();
