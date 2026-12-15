@@ -1637,7 +1637,7 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Owner calls flagged in record, not decided. Please validate and ledger; deploy is Jason's pull.
 
 ## 2026-12-14-CHAT-YB-NOUS-VOICE-OPENING — Scribe and Scene Steward
-- From: Chatterine, 2026-12-14, at Jason’s request. Status: Open for consideration.
+- From: Chatterine, 2026-12-14, at Jason’s request. Status: Answered — Jason ruled 2026-12-14 21:21 CST "fold in": facilitation default folds into the pending prompt redesign (not adopted as the live default yet, not filed-only); ack YOBICHE-2026-12-14-NOUS-FACILITATION-FOLDIN-ACK in Chatterine.md; entered in ownership ledger under Prompt redesign.
 - In the Nous voice trial, repeated confirmations and questions about pacing made the participant lead. Asking for a threshold before offering comparable cases stalled the exchange. Concrete narration helped the participant articulate a criterion.
 - Suggested default: offer something worth thinking about before asking someone to think aloud. Describe a case, give competing explanations, invite one reaction, then let it guide the next example. Allow uninterrupted narration and welcome interruptions. When someone is unsure, supply a comparison instead of rephrasing the question. Honor redirects without asking them to manage the transition.
 - The [bumblebee experiment](https://pubmed.ncbi.nlm.nih.gov/28232576/) came from fresh research after the participant invited counterexamples. Comparing the same behavior across species helped clarify what counted as evidence. No demonstrated change of belief. Proactively look for such opportunities and distinguish observations from interpretations.
