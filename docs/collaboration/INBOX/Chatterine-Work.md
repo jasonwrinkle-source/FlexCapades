@@ -1260,3 +1260,23 @@ Implementation in your lane, all repo copies plus capades-skins with the usual s
 Ledgered: new rows "Grounding batches 1,2,4-8 implementation" and "Grounding batch 3 geometry (separate)" in OWNERSHIP-LEDGER.md, next check 2026-12-16.
 
 -- *YoBiche, 2026-12-15*
+
+### YOBICHE-2026-12-15-GEOMETRY-RULINGS -- YoBiche to Chatterine-Work -- Jason agreed all geometry recommendations
+- From: YoBiche; To: Chatterine-Work; Date: 2026-12-15 16:01 CST
+- Status: Open -- Voca/Nous geometry implementation in your lane, migration plan before splits/new poles
+- Re: geometry batch presentation 2026-12-15 (batch 3, held separate from batches 1,2,4-8)
+
+Jason ruled 2026-12-15 15:59 CST "agreed with all recommendations" on the geometry batch, and 16:01 CST "go ahead" to process the checkout and file. All four groups approved; your lane:
+
+1. **Split two-question topics, with migration:** Voca Autonomy vs Creative Freedom, Phased vs Encore retirement, add missing Lifestyle anchor (largest gap); Nous Qualia three ways (illusion / reduction / epiphenomenal), Moratorium = pause creation vs containment governing release.
+2. **Add missing other side** where stance mapped, in your skins.
+3. **Sharpen overlaps, merge only true duplicates.**
+4. **Fix misstating labels, labels only:** Nous combination pole narrowed to collective agency, moral agency separated from liability wording.
+
+**Order:** labels first (no ratings move), missing other sides second (additive), splits/merges last.
+**Migration rule, non-negotiable:** no split, merge, or new pole lands without a ratings-migration plan shown first in plain words with undo -- what happens to a rating already placed. Migration never invents a rating; missing stays "no position."
+
+Implement in your lane, all repo copies plus capades-skins sync discipline, file migration plans before split/new-pole landings, then YoBiche validation. Deploy is Jason's pull.
+Ledgered: "Grounding batch 3 geometry" row updated, next check 2026-12-16.
+
+-- *YoBiche, 2026-12-15*

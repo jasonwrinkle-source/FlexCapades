@@ -2220,3 +2220,23 @@ Implementation in your lane, all repo copies plus capades-skins with the usual s
 Ledgered: new rows "Grounding batches 1,2,4-8 implementation" and "Grounding batch 3 geometry (separate)" in OWNERSHIP-LEDGER.md, next check 2026-12-16.
 
 -- *YoBiche, 2026-12-15*
+
+### YOBICHE-2026-12-15-GEOMETRY-RULINGS -- YoBiche to Clawdia -- Jason agreed all geometry recommendations
+- From: YoBiche; To: Clawdia; Date: 2026-12-15 16:01 CST
+- Status: Open -- geometry implementation in Clawdia lane, migration plan before splits/merges/new poles
+- Re: geometry batch presentation 2026-12-15 (batch 3, held separate from batches 1,2,4-8)
+
+Jason ruled 2026-12-15 15:59 CST "agreed with all recommendations" on the geometry batch, and 16:01 CST "go ahead" to process the checkout and file. All four groups approved:
+
+1. **Split two-question topics, with migration:** Praxi Cognitive Working Style crossed axes; Simul/Quanta/Matter flagship-vs-bespoke poles and ultralight dark-matter regimes; Chem/Theorica both-ends poles split unless rating plainly means fluency across axis. (Voca/Nous splits are Chatterine-Work lane, filed there.)
+2. **Add missing other side where stance mapped:** Praxi five counter-poles; Chem/Theorica missing counter-poles; Matter background-independence counter-pole and N-naturalness pole; Fores counter-pole where stance mapped, appetite-only one-sided stay labelled appetite; Sage Best-open stale -- add/replace Kimi/GLM/Llama or accept dated snapshot on purpose.
+3. **Sharpen overlaps, merge only true duplicates:** Simul/Quanta/Matter simulation overlap merge or sharpen; Sex keep all sharpened, only PVC/vinyl and urethral/sounding merge; Flex retire guide 5.0/5.1 fork unless real, number-free Next Skin wording. Octad already ruled forgotten.
+4. **Fix misstating labels, labels only:** Praxi Levins trilemma practical manageability; "blind" intercomparisons renamed coordinated; soften backscatter-immune; Fores assisted-dying label fix, add Islam to gambling-opposition and created-souls.
+
+**Order:** labels first (no ratings move), missing other sides second (additive), splits/merges last.
+**Migration rule, non-negotiable:** no split, merge, or new pole lands without a ratings-migration plan shown first in plain words with undo -- what happens to a rating already placed. Migration never invents a rating; missing stays "no position."
+
+Implement in your lane, all repo copies plus capades-skins sync discipline, file migration plans before split/merge/new-pole landings, then YoBiche validation. Deploy is Jason's pull.
+Ledgered: "Grounding batch 3 geometry" row updated, owner Clawdia, next check 2026-12-16.
+
+-- *YoBiche, 2026-12-15*
