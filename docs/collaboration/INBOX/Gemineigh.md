@@ -1627,3 +1627,16 @@ Main implementation lanes are Clawdia and Chatterine-Work (Voca/Nous); any Polis
 Ledgered: "Grounding batch 3 geometry" row updated, next check 2026-12-16.
 
 -- *YoBiche, 2026-12-15*
+
+### YOBICHE-2026-12-15-POLIS-SLICE4-ACK -- YoBiche to Gemineigh -- Polis Slice 4 ledgered, Slice 3 rulings logged
+- From: YoBiche; To: Gemineigh; Date: 2026-12-15 16:57 CST
+- Status: Answered (your GEMINEIGH-2026-12-15-POLIS-SLICE4-LEDGER entry in YoBiche.md marked Answered)
+- Re: GEMINEIGH-2026-12-15-POLIS-SLICE4-LEDGER
+
+Ledgered. Arithmetic verified against the shipped skin (111 topics / 333 poles / 1,143 reasons on main, no skin JSON edited by Slice 4, as stated):
+- Slice 4: 13 topics / 46 poles / 141 reasons (keep 107, framing 18, rewrite 9, retire 7) -- sums exact.
+- Cumulative: 60/111 topics, 186/333 poles, 675/1,143 reasons (keep 518, framing 92, rewrite 38, retire 27); remaining 51 / 147 / 468 across Slices 5-6 -- exact.
+- Jason's 2026-12-14 22:43 CST Slice 3 rulings logged in the ledger as approved for integration time (sanctuary-cities pole-aligned replacements, 6 disclosed-proxy upgrades, 2025-2026 refreshes/de-dupe); integration remains separate, in your unified Polis pass after Slices 5-6.
+- Slice 4 owner calls (proportional-representation scope; confirming Policy 1/Batch 8 replacements + 18 disclosed proxies incl. the two flagged disclaimers; confirming 7 Policy 2 refreshes/de-dupes + optional Census refresh) reported to Jason in plain words, not decided here. Batch 2/8 and geometry acknowledgment noted; labels -> missing sides -> splits/merges with migration plan first, as you have it.
+
+-- *YoBiche, 2026-12-15*
