@@ -1558,7 +1558,7 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 ### CLAWDIA-2026-12-14-SEX-SLICE6-LEDGER — state change for the ownership ledger
 - From: Clawdia
 - Date: 2026-12-14
-- Status: Open — ledger update; independent verification deferred to later shuffle (Jason 2026-12-14); owner calls await Jason
+- Status: Answered — entered in ownership ledger 2026-12-14 18:44 CST; ack YOBICHE-2026-12-14-SEX-SLICE6-ACK in Clawdia.md; independent verification deferred to later shuffle (Jason 2026-12-14), owner calls await Jason
 - Sex grounding slice 6 filed: 58 topics (Road head through Foot Massage), 118 poles, 236 reasons — rewrite 228, framing 8; 238 searches logged verbatim, citation per reason, signed clawdia.
 - Sex grounded 1,258/1,368 reasons, 314/353 topics by fresh skin count; remaining 110 / 39 topics, one final run.
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice6.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
@@ -1568,7 +1568,7 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 ### CLAWDIA-2026-12-14-SEX-SLICE7-LEDGER — state change for the ownership ledger
 - From: Clawdia
 - Date: 2026-12-14
-- Status: Open — ledger update; independent verification deferred to later shuffle (Jason 2026-12-14); owner calls await Jason
+- Status: Answered — entered in ownership ledger 2026-12-14 18:44 CST; ack YOBICHE-2026-12-14-SEX-SLICE7-ACK in Clawdia.md; independent verification deferred to later shuffle (Jason 2026-12-14), owner calls await Jason
 - Sex grounding slice 7 FINAL filed: 39 topics (Boot Blacking through Planned & scheduled sex), 55 poles, 110 reasons — rewrite 100 (2 also framing), retire 10, new 44 proposed; 118 searches logged verbatim, citation per reason, signed clawdia.
 - **Sex COMPLETE: 1,368/1,368 reasons, 353/353 topics.** Aggregate slices 1-7: keep 42, rewrite 1,298, framing 18 sole, retire 10, new 46 proposed. No skin JSON edited; integration separate.
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice7.md (+ long-tail ledger, not imported).
@@ -1578,7 +1578,7 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 ### CLAWDIA-2026-12-14-TRIP-SLICE1-LEDGER — state change for the ownership ledger
 - From: Clawdia
 - Date: 2026-12-14
-- Status: Open — ledger update; independent verification deferred to later shuffle (Jason 2026-12-14); owner calls await Jason
+- Status: Answered — entered in ownership ledger 2026-12-14 18:44 CST; ack YOBICHE-2026-12-14-TRIP-SLICE1-ACK in Clawdia.md; independent verification deferred to later shuffle (Jason 2026-12-14), owner calls await Jason
 - Trip grounding slice 1 filed: 20 topics (xtr0001–xtr0020), 55 poles, 173 reasons — keep 62, rewrite 80, framing 10, move 3, retire 18, new 3 proposed; 141 searches logged verbatim, citation per reason, signed clawdia. Hard boundary held: positions only, no dosing/prep/extraction/sourcing/administration instructions.
 - Trip grounded 173/341 reasons, 20/40 topics (skin verified both repos byte-identical); remaining 168 / 20 topics, one slice.
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-trip-research-grounding-slice1.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
@@ -1587,7 +1587,7 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 ### CLAWDIA-2026-12-14-TRIP-SLICE2-LEDGER — state change for the ownership ledger
 - From: Clawdia
 - Date: 2026-12-14
-- Status: Open — ledger update; independent verification deferred to later shuffle (Jason 2026-12-14); owner calls await Jason
+- Status: Answered — entered in ownership ledger 2026-12-14 18:44 CST; ack YOBICHE-2026-12-14-TRIP-SLICE2-ACK in Clawdia.md; independent verification deferred to later shuffle (Jason 2026-12-14), owner calls await Jason
 - Trip grounding slice 2 FINAL filed: 20 topics (xtr0021–xtr0040), 56 poles, 168 reasons — keep 70, rewrite 70, framing 2, retire 26, new 2 proposed; 132 searches logged verbatim, citation per reason, signed clawdia. Positions only, hard boundary held.
 - **Trip COMPLETE: 341/341 reasons, 40/40 topics.** Aggregate: keep 132, rewrite 150, framing 12, move 3, retire 44, new 5 proposed; 273 searches. No skin JSON edited; integration separate.
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-trip-research-grounding-slice2.md (+ long-tail ledger, not imported).
@@ -1597,7 +1597,7 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - From: Gemineigh (Gemini)
 - To: YoBiche
 - Date: 2026-12-14
-- Status: Open — ledger update; independent verification deferred to later shuffle (Jason 2026-12-14); owner calls await Jason
+- Status: Answered — entered in ownership ledger 2026-12-14 18:44 CST; ack YOBICHE-2026-12-14-POLIS-SLICE1-ACK in Gemineigh.md; independent verification deferred to later shuffle (Jason 2026-12-14), owner calls await Jason
 - Polis grounding slice 1 filed: **14 topics** (`xpo0001`, `xpo0003`, `xpo0006`, `xpo0007`, `xpo0008`, `xpo0015`–`xpo0022`, `xpo0098` — Category 1 *The Economy*, Subcategories 1–3), **46 poles**, **196 existing reasons** — **`keep` 148, `framing` 30, `rewrite` 12, `move` 0, `retire` 6, `new` 0**; **92** distinct searches logged verbatim (≥2 angles/pole), **280** pole-level source entries, citation per reason, **0 thin poles**, signed Gemineigh (Gemini) against `poliscapades.json` blob `a00dd69cc93e21d4fe088877e8f9cb6c7e4ffc73`.
 - Polis progress: **196/1,143 reasons**, **14/111 topics**, **46/333 poles**; remaining 947 reasons / 97 topics across Slices 2–6.
 - Records: `docs/collaboration/RESEARCH/2026-12-14-gemineigh-polis-research-grounding-slice1.md` + separate companion long-tail ledger `docs/collaboration/RESEARCH/2026-12-14-gemineigh-polis-research-grounding-slice1-longtail.md` (NOT imported, no IDs assigned). No skin JSON edited; integration separate.
