@@ -188,6 +188,64 @@ def stage_app_assets(staged_hosted_dir, src_app_html, build_num):
         json.dump(manifest_data, f, indent=2)
 
 
+def catalog_skin_prefixes():
+    """Authoritative skin prefixes from app/js/skin-catalog.js.
+
+    SKIN_PREFIXES above is only the 22 manifest/icon skins; the broker
+    allowlist must cover every catalogued map (27), including Trip and
+    Oikos, whose omission made the broker silently ignore them.
+    """
+    catalog = open(os.path.join(ROOT_DIR, "app", "js", "skin-catalog.js"),
+                   encoding="utf-8").read()
+    prefixes = re.findall(r'prefix: "([^"]+)"', catalog)
+    if len(prefixes) != len(set(prefixes)) or len(prefixes) < 27:
+        raise ValueError(f"Skin catalog prefixes look wrong: {prefixes}")
+    return prefixes
+
+
+def stage_broker(capades_dir, build_num):
+    """Stage ai-keys broker and build-stamp its script URL.
+
+    broker.js was loaded unversioned under a 7-day CDN max-age, so a
+    fixed broker could stay invisible for a week. The stamped URL is a
+    new cache key every build (and .htaccess serves stamped JS
+    immutable), so hosting a package takes effect immediately.
+    """
+    broker_src = os.path.join(ROOT_DIR, "site-tree", "ai-keys.capades.io")
+    broker_dest = os.path.join(capades_dir, "ai-keys")
+    shutil.copytree(broker_src, broker_dest, symlinks=True)
+    index_path = os.path.join(broker_dest, "index.html")
+    with open(index_path, encoding="utf-8") as f:
+        index = f.read()
+    index = index.replace("__SX_CACHE__", build_num)
+    if "__SX_CACHE__" in index or f'broker.js?v={build_num}' not in index:
+        raise ValueError("Broker index.html cache stamp failed")
+    with open(index_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(index)
+
+
+def verify_broker(tar, build_num):
+    """Gate: every catalog skin origin allowlisted, providers present,
+    and broker.js loaded via the build-stamped (cache-busting) URL."""
+    broker_js = tar.extractfile(
+        "capades.io/public_html/ai-keys/broker.js").read().decode("utf-8")
+    for prefix in catalog_skin_prefixes():
+        origin = f'"https://{prefix}.capades.io"'
+        if origin not in broker_js:
+            raise AssertionError(f"broker.js allowlist lacks {origin}")
+    for needle in ("'deepseek'", "'openrouter'", "'mistral'"):
+        if needle not in broker_js:
+            raise AssertionError(f"broker.js lacks {needle}")
+    broker_index = tar.extractfile(
+        "capades.io/public_html/ai-keys/index.html").read().decode("utf-8")
+    if "__SX_CACHE__" in broker_index:
+        raise AssertionError("Broker index.html carries literal __SX_CACHE__")
+    if f'<script src="broker.js?v={build_num}"></script>' not in broker_index:
+        raise AssertionError("Broker index.html lacks build-stamped broker.js URL")
+    if '<script src="broker.js"></script>' in broker_index:
+        raise AssertionError("Broker index.html loads unversioned broker.js")
+
+
 def package_app(build_num, out_tar_path, src_app_html):
     """Build app-only deploy tarball."""
     print(f"=== Packaging Sexcapades 5.0 App Deploy (Build {build_num}) ===")
@@ -198,6 +256,7 @@ def package_app(build_num, out_tar_path, src_app_html):
         os.makedirs(hosted_dir, exist_ok=True)
 
         stage_app_assets(hosted_dir, src_app_html, build_num)
+        stage_broker(capades_dir, build_num)
 
         # Service worker
         sw_src = os.path.join(ROOT_DIR, "site-tree", "public_html", "sw.js")
@@ -369,10 +428,7 @@ def package_all(build_num, out_tar_path, src_app_html):
         # ~/domains/capades.io/public_html/ai-keys/broker.js). Until
         # 2026-12-15 deploy-all never carried the broker, so broker
         # updates silently never reached the server.
-        broker_src = os.path.join(ROOT_DIR, "site-tree", "ai-keys.capades.io")
-        broker_dest = os.path.join(
-            staged_pkg, "capades.io", "public_html", "ai-keys")
-        shutil.copytree(broker_src, broker_dest, symlinks=True)
+        stage_broker(capades_dir, build_num)
 
         print("9. Creating tarball with memory permissions filter...")
         create_tarball(staged_pkg, out_tar_path)
@@ -458,13 +514,8 @@ def verify_app_tarball(tar_path, build_num):
         if f"Build {build_num}" not in app_html:
             raise AssertionError(f"app.html lacks expected build marker Build {build_num}")
 
-        # Check broker carries the sex origin + all seven providers
-        broker_js = tar.extractfile(
-            "capades.io/public_html/ai-keys/broker.js").read().decode("utf-8")
-        for needle in ('"https://sex.capades.io"', "'deepseek'",
-                       "'openrouter'", "'mistral'"):
-            if needle not in broker_js:
-                raise AssertionError(f"broker.js lacks {needle}")
+        # Broker: every catalog origin allowlisted + cache-stamped script
+        verify_broker(tar, build_num)
 
         # Check version manifest
         f_man = tar.extractfile("capades.io/public_html/hosted/app-assets/version-manifest.json")
@@ -565,6 +616,9 @@ def verify_all_tarball(tar_path, build_num):
             raise AssertionError(f"version-manifest.json invalid: {man}")
 
         _verify_canonical_widget(tar, names)
+
+        # Broker: every catalog origin allowlisted + cache-stamped script
+        verify_broker(tar, build_num)
 
         # Check .htaccess no-cache rule
         f_ht = tar.extractfile("capades.io/public_html/.htaccess")

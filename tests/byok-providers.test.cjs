@@ -11,6 +11,7 @@ const guided = fs.readFileSync('app/js/modules/10f-guided-socratic.js', 'utf8');
 const scribe = fs.readFileSync('app/js/modules/10c-scribe-story-gen.js', 'utf8');
 const setter = fs.readFileSync('app/js/modules/10e-setter-ai-byok.js', 'utf8');
 const companion = fs.readFileSync('app/companion.html', 'utf8');
+const skinCatalog = fs.readFileSync('app/js/skin-catalog.js', 'utf8');
 
 let captured = null;
 function sseResponse(chunks) {
@@ -101,7 +102,13 @@ assert.ok(core, 'core exported');
   assert.deepEqual(JSON.parse(JSON.stringify(models2)), JSON.parse(JSON.stringify(models)));
 
   // Broker: allowlist, providers, endpoints, no-train, reasoning channel, OAuth.
-  assert.ok(broker.includes('"https://sex.capades.io"'), 'sex.capades.io allowlisted');
+  const catalogPrefixes = [...skinCatalog.matchAll(/prefix: "([^"]+)"/g)].map(m => m[1]);
+  assert.ok(catalogPrefixes.length >= 27, 'catalog prefixes parsed: ' + catalogPrefixes.length);
+  for (const prefix of catalogPrefixes) {
+    assert.ok(broker.includes('"https://' + prefix + '.capades.io"'), prefix + '.capades.io allowlisted');
+  }
+  assert.ok(vault.includes('<script src="broker.js?v=__SX_CACHE__"></script>'), 'vault loads build-stamped broker.js');
+  assert.ok(!vault.includes('<script src="broker.js"></script>'), 'vault never loads unversioned broker.js');
   assert.ok(broker.includes("'deepseek', 'openrouter', 'mistral'"), 'broker providers');
   assert.ok(broker.includes("deepseek: 'https://api.deepseek.com/chat/completions'"));
   assert.ok(broker.includes("openrouter: 'https://openrouter.ai/api/v1/chat/completions'"));

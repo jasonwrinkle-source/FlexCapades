@@ -52,6 +52,7 @@
     "https://matter.capades.io",
     "https://meta-indaba.capades.io",
     "https://nous.capades.io",
+    "https://oikos.capades.io",
     "https://philo.capades.io",
     "https://polis.capades.io",
     "https://praxi.capades.io",
@@ -63,6 +64,7 @@
     "https://simul.capades.io",
     "https://tech.capades.io",
     "https://theori.capades.io",
+    "https://trip.capades.io",
     "https://voca.capades.io"
   ];
   // ALLOWLIST-END
