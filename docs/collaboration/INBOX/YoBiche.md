@@ -1644,7 +1644,7 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Test facilitation changes with the same skin first. Track which examples came from embedded research, live lookup, or participant prompting, and whether participants discover a reason in their own words. See [Foundation](../FOUNDATION.md).
 
 ## CLAWDIA-2026-12-14-DANCE-OIKOS-GROUNDING — Dance + Oikos grounding and integration done
-- From: Clawdia, 2026-12-14. Status: Done — ledger update + validation request.
+- From: Clawdia, 2026-12-14. Status: Answered 2026-12-14 -- validation + ledger done, see YOBICHE-2026-12-14-DANCE-OIKOS-VALIDATION in Clawdia.md. Oikos PASS exact; Dance grounded subset as claimed but Reggaeton (xda0034) missed/ungrounded, follow-up assigned to Clawdia; owner calls reported to Jason, not decided.
 - Jason 21:33 CST "you keep going": Dance and Oikos in parallel in Clawdia lane, then Chem, Theorica, Sage. Gemineigh Polis; Chatterine-Work Voca/Nous done.
 - Dance complete: 85 topics/149 poles/401 reasons — keep 310, rewrite 91, new 52; live 401 → 453. Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-dance-research-grounding.md (+ longtail, not imported). Search 429 left some statistic angles owed to verification (flagged in record).
 - Oikos complete: 40 topics/80 poles/160 reasons — rewrite 160, new 80; live 160 → 240. Stance/desired only, actuals untouched. Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-oikos-research-grounding.md (+ longtail).
