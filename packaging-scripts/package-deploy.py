@@ -362,6 +362,18 @@ def package_all(build_num, out_tar_path, src_app_html):
             staged_pkg, "capades.io", "public_html", "indaba")
         shutil.copytree(indaba_src, indaba_dest, symlinks=True)
 
+        print("8c. Staging AI key broker tree...")
+        # ai-keys.capades.io docroot is capades.io/public_html/ai-keys
+        # (Hostinger subdomain folder inside the main docroot, same as
+        # indaba; proven live 2026-12-02 when broker.js was copied to
+        # ~/domains/capades.io/public_html/ai-keys/broker.js). Until
+        # 2026-12-15 deploy-all never carried the broker, so broker
+        # updates silently never reached the server.
+        broker_src = os.path.join(ROOT_DIR, "site-tree", "ai-keys.capades.io")
+        broker_dest = os.path.join(
+            staged_pkg, "capades.io", "public_html", "ai-keys")
+        shutil.copytree(broker_src, broker_dest, symlinks=True)
+
         print("9. Creating tarball with memory permissions filter...")
         create_tarball(staged_pkg, out_tar_path)
 
@@ -424,6 +436,14 @@ def verify_app_tarball(tar_path, build_num):
         if f"Build {build_num}" not in app_html:
             raise AssertionError(f"app.html lacks expected build marker Build {build_num}")
 
+        # Check broker carries the sex origin + all seven providers
+        broker_js = tar.extractfile(
+            "capades.io/public_html/ai-keys/broker.js").read().decode("utf-8")
+        for needle in ('"https://sex.capades.io"', "'deepseek'",
+                       "'openrouter'", "'mistral'"):
+            if needle not in broker_js:
+                raise AssertionError(f"broker.js lacks {needle}")
+
         # Check version manifest
         f_man = tar.extractfile("capades.io/public_html/hosted/app-assets/version-manifest.json")
         man = json.loads(f_man.read().decode("utf-8"))
@@ -476,6 +496,8 @@ def verify_all_tarball(tar_path, build_num):
             "capades.io/public_html/indaba/skins.html",
             "capades.io/public_html/indaba/app.js",
             "capades.io/public_html/indaba/style.css",
+            "capades.io/public_html/ai-keys/index.html",
+            "capades.io/public_html/ai-keys/broker.js",
         ]
         for req in required:
             if req not in names:
