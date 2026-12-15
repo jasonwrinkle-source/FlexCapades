@@ -1795,10 +1795,10 @@ window.SX.sxInit(function initScribeTtsNarration() {
     var engine = (narrateEngine ? narrateEngine.value : "gemini") || "gemini";
     if (narrateStatus) { narrateStatus.textContent = "Auditioning " + entry.name + " (" + entry.voice + ")…"; narrateStatus.style.color = "#38bdf8"; }
     if (engine === "gemini") {
-      var apiKey = (keyInput ? keyInput.value : "").trim();
-      if (!apiKey) { try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:audition-key", _); } }
+      var apiKey = "";
+      if (core && core.sxMigrateLocalKeysToBroker) await core.sxMigrateLocalKeysToBroker();
       narrateBrokerRoute = false;
-      if (!apiKey && await sxBrokerNarrationAvailable()) narrateBrokerRoute = true;
+      if (await sxBrokerNarrationAvailable()) narrateBrokerRoute = true;
       if (apiKey || narrateBrokerRoute) {
         var modelEl = document.getElementById("scribeNarrateModel");
         var model = (modelEl && modelEl.value) ? modelEl.value : "gemini-2.5-flash-preview-tts";
@@ -2098,18 +2098,15 @@ window.SX.sxInit(function initScribeTtsNarration() {
         return;
       }
 
-      var apiKey = (keyInput ? keyInput.value : "").trim();
-      if (!apiKey) {
-        try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:625", _); }
-      }
+      var apiKey = "";
+      if (core && core.sxMigrateLocalKeysToBroker) await core.sxMigrateLocalKeysToBroker();
       narrateBrokerRoute = false;
-      if (!apiKey) {
-        // No local key: ride the AI key broker, as text generation
-        // does. The alert fires only when neither route can serve.
+      {
+        // Broker-only narration, as text generation.
         if (await sxBrokerNarrationAvailable()) {
           narrateBrokerRoute = true;
         } else {
-          alert("Please enter and save your Gemini API key above to use Gemini voice narration.");
+          alert("Save a Gemini API key to your shared AI key broker to use Gemini voice narration.");
           if (keyInput) keyInput.focus();
           return;
         }
@@ -2440,7 +2437,6 @@ window.SX.sxInit(function initScribeTtsNarration() {
 
   // If Gemini key is already saved when TTS module initializes, populate TTS models immediately
   try {
-    var initGemKey = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey("gemini")) || "";
-    populateTtsModelOptions(initGemKey);
+    populateTtsModelOptions("");
   } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:848", _); }
 });

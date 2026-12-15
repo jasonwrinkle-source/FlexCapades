@@ -740,7 +740,7 @@
 <span style="font-size: 10px; text-transform: uppercase; padding: 2px 6px; background: rgba(103, 232, 249, 0.15); border: 1px solid rgba(103, 232, 249, 0.4); border-radius: 4px; color: #67e8f9; font-family: monospace;">BYOK</span>
 </h4>
 </div>
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Turn this guide into a scene guide for the verbal negotiation, or a plain-language readable version of the agreement — one key per provider, set once in the app-wide AI key dialog. Keys live only in your browser’s local storage.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Turn this guide into a scene guide for the verbal negotiation, or a plain-language readable version of the agreement — one key per provider, set once in the app-wide AI key dialog. Keys live only in your shared AI key broker.</p>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
 <span>Provider:</span>
@@ -817,7 +817,7 @@
 <span style="font-size: 10px; text-transform: uppercase; padding: 2px 6px; background: rgba(103, 232, 249, 0.15); border: 1px solid rgba(103, 232, 249, 0.4); border-radius: 4px; color: #67e8f9; font-family: monospace;">BYOK</span>
 </h4>
 </div>
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Generate a structured scene guide directly with AI — one key per provider, set once in the app-wide AI key dialog and shared with Scribe. Keys live only in your browser’s local storage.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Generate a structured scene guide directly with AI — one key per provider, set once in the app-wide AI key dialog and shared with Scribe. Keys live only in your shared AI key broker.</p>
 
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
@@ -1008,7 +1008,7 @@
     <span style="font-size: 10px; text-transform: uppercase; padding: 2px 6px; background: rgba(103, 232, 249, 0.15); border-radius: 4px; color: #a5f3fc;" id="scribeProviderBadge">BYOK · Multi-Provider</span>
   </h4>
 </div>
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Generate directly in Scribe with your own API key — one key per provider, set once in the app-wide AI key dialog and shared with Scene Setter. Keys live only in your browser's local storage.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Generate directly in Scribe with your own API key — one key per provider, set once in the app-wide AI key dialog and shared with Scene Setter. Keys live only in your shared AI key broker.</p>
 
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
   <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
@@ -1207,7 +1207,7 @@
 <button aria-label="Close AI key" class="close-btn" id="aiKeyCloseBtn" type="button" title="Close this dialog." data-ui-tooltip="Close this dialog.">×</button>
 </div>
 <div class="dialog-body">
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">One key per provider, shared by Scribe, Scene Setter, and the negotiation guide. Set it once here — saved only in this browser’s local storage — or once at the shared broker (ai-keys.capades.io) to use it on every Capades map. Keys are never sent to our servers.</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">One key per provider, shared by Scribe, Scene Setter, and the negotiation guide. Save it once to the shared broker (ai-keys.capades.io) to use it on every Capades map. Keys are never saved on a map or sent to our servers.</p>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
 <span>Provider:</span>
@@ -1225,7 +1225,7 @@
 </div>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
 <input type="password" id="aiKeyInput" placeholder="Paste Gemini API key (AIzaSy...)" autocomplete="off" style="flex: 1 1 240px; min-width: 200px; padding: 8px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-family: monospace; font-size: 13px;" />
-<button type="button" class="action-btn" id="aiKeySaveBtn" style="padding: 8px 14px; font-size: 13px;" title="Save this provider key." data-ui-tooltip="Save this provider key.">Save Key</button>
+<button type="button" class="action-btn" id="aiKeySaveBtn" style="padding: 8px 14px; font-size: 13px;" title="Save this provider key only in the shared AI key broker, never on this map." data-ui-tooltip="Save this provider key only in the shared AI key broker, never on this map.">Save to shared broker</button>
 <button type="button" class="action-btn" id="aiKeyClearBtn" style="padding: 8px 12px; font-size: 13px; opacity: 0.8;" title="Clear this field or saved value." data-ui-tooltip="Clear this field or saved value.">Clear</button>
 </div>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px;">
@@ -1233,7 +1233,7 @@
 <span id="aiKeyOpenRouterOAuthNote" style="font-size: 11px; color: #94a3b8;" hidden>Opens the shared broker (ai-keys.capades.io), where OpenRouter sign-in happens and the key stays — it never comes to this map.</span>
 </div>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px;">
-<button type="button" class="action-btn" id="aiKeyMoveBtn" style="padding: 8px 12px; font-size: 12px; opacity: 0.9;" title="Move this key to the shared key broker so every map can use it." data-ui-tooltip="Move this key to the shared key broker so every map can use it.">Move this key to the shared broker</button>
+<button type="button" class="action-btn" id="aiKeyMoveBtn" style="padding: 8px 12px; font-size: 12px; opacity: 0.9;" title="Move this key to the shared key broker so every map can use it." data-ui-tooltip="Move this key to the shared key broker so every map can use it.">Move legacy local keys to broker</button>
 <span style="font-size: 11px; color: #94a3b8;">Moves the selected provider’s key to ai-keys.capades.io and removes it from this device, so every Capades map can use it.</span>
 </div>
 <p id="aiKeyStatus" style="font-size: 11px; margin: 8px 0 0 0; color: #94a3b8;"></p>

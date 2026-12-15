@@ -19,9 +19,9 @@ function sseResponse(chunks) {
 }
 const store = {};
 const context = {
-  console: { log() {}, warn() {} }, TextDecoder, TextEncoder, URLSearchParams,
+  console: { log() {}, warn() {} }, TextDecoder, TextEncoder, URLSearchParams, setTimeout, clearTimeout,
   localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: k => { delete store[k]; } },
-  document: { getElementById: () => null, createElement: () => ({ style: {}, setAttribute() {} }), querySelectorAll: () => [] },
+  document: { body: { appendChild() {} }, getElementById: () => null, createElement: () => ({ style: {}, dataset: {}, setAttribute() {}, addEventListener() {} }), querySelectorAll: () => [] },
   fetch: async (url, opts) => {
     captured = { url, headers: (opts && opts.headers) || {}, body: opts && opts.body ? JSON.parse(opts.body) : null };
     if (String(url).includes('openrouter.ai/api/v1/models')) {
@@ -82,26 +82,17 @@ assert.ok(core, 'core exported');
   assert.ok(!/prov === "anthropic" \? "claude-sonnet-5-5" : "gemini/.test(scribe), '10c Gemini fallback gone');
   assert.ok(!/prov === "anthropic" \? "claude-sonnet-5-5" : "gemini/.test(setter), '10e Gemini fallback gone');
 
-  // DeepSeek streaming: reasoning_content separate from answer text.
-  let res = await core.streamTextGeneration({ provider: 'deepseek', apiKey: 'sk-test', model: 'deepseek-flash', systemPrompt: 'sys', fullPrompt: 'hi' });
-  assert.equal(captured.url, 'https://api.deepseek.com/chat/completions');
-  assert.equal(captured.headers.Authorization, 'Bearer sk-test');
-  assert.equal(captured.body.model, 'deepseek-flash');
-  assert.equal(res.totalText, 'Hello world');
-  assert.equal(res.reasoningText, 'thinking…');
-
-  // OpenRouter: no-train provider filter on every request.
-  res = await core.streamTextGeneration({ provider: 'openrouter', apiKey: 'sk-or-test', model: 'openrouter/free', systemPrompt: 'sys', fullPrompt: 'hi' });
-  assert.equal(captured.url, 'https://openrouter.ai/api/v1/chat/completions');
-  assert.deepEqual(JSON.parse(JSON.stringify(captured.body.provider)), { data_collection: 'deny' });
-  assert.equal(res.totalText, 'Hello world');
-
-  // Mistral request shape.
-  res = await core.streamTextGeneration({ provider: 'mistral', apiKey: 'm-test', model: 'mistral-small-2603', systemPrompt: 'sys', fullPrompt: 'hi' });
-  assert.equal(captured.url, 'https://api.mistral.ai/v1/chat/completions');
-  assert.equal(captured.body.model, 'mistral-small-2603');
-  assert.equal(captured.body.stream, true);
-  assert.deepEqual(JSON.parse(JSON.stringify(captured.body.messages[0])), { role: 'system', content: 'sys' });
+  // Broker-only generation: even a supplied/local key is never used
+  // directly from a map origin; without the broker it fails plainly.
+  captured = null;
+  await assert.rejects(
+    core.streamTextGeneration({ provider: 'deepseek', apiKey: 'sk-test', model: 'deepseek-flash', systemPrompt: 'sys', fullPrompt: 'hi' }),
+    /shared AI key broker/);
+  assert.equal(captured, null, 'no direct provider fetch from map origin');
+  assert.equal(core.getStoredOrInputKey({ value: 'sk-test' }, 'deepseek'), '');
+  assert.ok(!coreSrc.includes('localStorage.setItem(getStorageKey'), 'no local key save path');
+  assert.match(coreSrc, /sxMigrateLocalKeysToBroker/);
+  assert.match(broker, /type: 'keyCleared'/);
 
   // OpenRouter live catalog: free + big-context only, router first, cached.
   const models = await core.queryAvailableModels('', 'openrouter');

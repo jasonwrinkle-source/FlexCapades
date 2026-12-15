@@ -424,6 +424,17 @@
       return;
     }
 
+    if (d.type === 'clearKey') {
+      if (PROVIDERS.indexOf(d.provider) !== -1) {
+        var remaining = getKeys();
+        delete remaining[d.provider];
+        storeJSON(KEYS_LS, remaining);
+        logUse({ t: new Date().toISOString(), origin: event.origin, kind: 'key-clear', provider: d.provider, model: null, served: true });
+        reply({ type: 'keyCleared', provider: d.provider });
+      } else reply({ type: 'error', error: 'bad-provider' });
+      return;
+    }
+
     if (d.type === 'settings') {
       reply({ type: 'settings', settings: getSettings() });
       return;

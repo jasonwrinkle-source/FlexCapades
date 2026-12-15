@@ -132,12 +132,11 @@ window.SX.sxAiByokCore = (function() {
     el.textContent = getProviderWarning(getActiveProvider(providerSelect));
   }
 
-  function getStoredOrInputKey(keyInput, provider) {
-    var key = (keyInput ? keyInput.value : "").trim();
-    if (!key) {
-      try { key = localStorage.getItem(getStorageKey(provider)) || ""; } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:50", _); }
-    }
-    return key.trim();
+  function getStoredOrInputKey() {
+    // Broker-only keys (owner ruling 2026-12-15): a map origin never
+    // returns or uses a key. Legacy local keys are migrated by
+    // sxMigrateLocalKeysToBroker and then deleted.
+    return "";
   }
 
   // AI key broker (ai-keys.capades.io) — the trusted origin holding one
@@ -145,9 +144,9 @@ window.SX.sxAiByokCore = (function() {
   // 2026-11-30; phased plan in docs/collaboration). RESULTS-ONLY design:
   // the broker performs provider calls itself and returns the generated
   // text — the key never leaves the broker origin, and this client never
-  // receives it. Per-origin keys below remain the fallback (Phase 2).
-  // The one inbound key transit is the user-initiated "Move my keys"
-  // migration (sxBrokerStoreKey), sent once at the user's explicit click.
+  // receives it. Broker-only since 2026-12-15: no per-origin fallback.
+  // Legacy local keys migrate once through sxBrokerStoreKey and are
+  // deleted only after the broker confirms storage.
   var SX_BROKER_ORIGIN = "https://ai-keys.capades.io";
   var __sxBrokerFrame = null;
   var __sxBrokerPending = {};
@@ -269,12 +268,55 @@ window.SX.sxAiByokCore = (function() {
 
   async function sxBrokerStoreKey(provider, key) {
     var d = await sxBrokerRequest("storeKey", provider, null, null, { key: key });
-    return !!(d && d.type === "keyStored");
+    var ok = !!(d && d.type === "keyStored");
+    if (ok) {
+      __sxBrokerDown = false;
+      if (!__sxBrokerStatus) __sxBrokerStatus = { hasKey: {}, choice: null };
+      __sxBrokerStatus.hasKey[provider] = true;
+    }
+    return ok;
+  }
+
+  async function sxBrokerClearKey(provider) {
+    var d = await sxBrokerRequest("clearKey", provider);
+    var ok = !!(d && d.type === "keyCleared");
+    if (ok && __sxBrokerStatus && __sxBrokerStatus.hasKey) __sxBrokerStatus.hasKey[provider] = false;
+    return ok;
+  }
+
+  var __sxBrokerMigrationPromise = null;
+  function sxMigrateLocalKeysToBroker() {
+    if (__sxBrokerMigrationPromise) return __sxBrokerMigrationPromise;
+    __sxBrokerMigrationPromise = (async function() {
+      var local = {};
+      Object.keys(PROVIDER_CONFIG).forEach(function(provider) {
+        try {
+          var value = (localStorage.getItem(getStorageKey(provider)) || "").trim();
+          if (value) local[provider] = value;
+        } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:migrate-read", _); }
+      });
+      var providers = Object.keys(local);
+      if (!providers.length) return { ok: true, migrated: [], pending: [] };
+      var status = await sxBrokerStatus();
+      if (!status) return { ok: false, migrated: [], pending: providers };
+      var migrated = [], pending = [];
+      for (var i = 0; i < providers.length; i++) {
+        var provider = providers[i];
+        var stored = !!(status.hasKey && status.hasKey[provider]) || await sxBrokerStoreKey(provider, local[provider]);
+        if (stored) {
+          try { localStorage.removeItem(getStorageKey(provider)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:migrate-delete", _); }
+          migrated.push(provider);
+        } else pending.push(provider);
+      }
+      __sxBrokerStatus = null;
+      await sxBrokerStatus();
+      return { ok: pending.length === 0, migrated: migrated, pending: pending };
+    })().finally(function() { __sxBrokerMigrationPromise = null; });
+    return __sxBrokerMigrationPromise;
   }
 
   // Broker-side streaming generation. Returns null when the broker is
-  // unreachable or holds no key for the provider (caller falls back to a
-  // per-origin key); throws on a real provider error relayed by the broker.
+  // unreachable or holds no key; there is no per-origin fallback.
   async function sxBrokerGenerate(opts) {
     var status = await sxBrokerStatus();
     if (opts.signal && opts.signal.aborted) throw new DOMException("Aborted", "AbortError");
@@ -379,13 +421,11 @@ window.SX.sxAiByokCore = (function() {
     });
   }
 
-  // Per-origin key resolution (typed input, then this origin's stored
-  // key). Broker-held keys are used through sxBrokerGenerate instead —
-  // they are never handed to this origin.
-  async function resolveApiKey(keyInput, provider) {
-    var typed = (keyInput ? keyInput.value : "") || "";
-    if (typed.trim()) return typed.trim();
-    return getStoredOrInputKey(keyInput, provider);
+  // Broker-only key resolution: migrate any legacy local key, then
+  // return no key to this origin. Generation goes through the broker.
+  async function resolveApiKey() {
+    await sxMigrateLocalKeysToBroker();
+    return "";
   }
 
   // Gemini transport (ruling 7 / plan Phase 0.2): the key travels in the
@@ -418,7 +458,7 @@ window.SX.sxAiByokCore = (function() {
         }
       } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-cache", _); }
       try {
-        var orHeaders = apiKey ? { "Authorization": "Bearer " + apiKey } : {};
+        var orHeaders = {};
         var orRes = await fetch(PROVIDER_CONFIG.openrouter.modelsEndpoint, { headers: orHeaders });
         if (orRes.ok) {
           var orData = await orRes.json();
@@ -433,21 +473,6 @@ window.SX.sxAiByokCore = (function() {
         }
       } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-models", _); }
       return PROVIDER_CONFIG.openrouter.defaultModels.slice();
-    }
-    if (!apiKey) return [];
-    if (provider === "gemini") {
-      try {
-        var res = await sxGeminiFetch("https://generativelanguage.googleapis.com/v1beta/models", apiKey);
-        if (!res.ok) return [];
-        var data = await res.json();
-        if (data && data.models) {
-          return data.models.filter(function(m) {
-            return m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent");
-          }).map(function(m) {
-            return m.name.replace(/^models\//, "");
-          });
-        }
-      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:69", _); }
     }
     return (PROVIDER_CONFIG[provider] && PROVIDER_CONFIG[provider].defaultModels) || [];
   }
@@ -484,7 +509,7 @@ window.SX.sxAiByokCore = (function() {
     var provName = getProviderDisplayName(provider);
     if (!keyStatusEl) return;
     if (hasKey) {
-      keyStatusEl.textContent = provName + " API key saved locally on your device.";
+      keyStatusEl.textContent = provName + " API key saved in your shared AI key broker.";
       keyStatusEl.style.color = "#4ade80";
     } else {
       var targetNoun = typeof emptyNounFn === "function" ? emptyNounFn() : (emptyNounFn || "content");
@@ -514,14 +539,10 @@ window.SX.sxAiByokCore = (function() {
       ctx.getKeyLink.href = cfg.link;
       ctx.getKeyLink.textContent = cfg.linkText;
     }
-    var saved = "";
-    try {
-      saved = localStorage.getItem(getStorageKey(prov)) || "";
-      if (ctx.keyInput) ctx.keyInput.value = saved;
-      updateKeyUI(ctx.keyStatus, prov, Boolean(saved), ctx.emptyNoun);
-      populateModelOptions(ctx.modelSelect, saved, prov, ctx.modelOpts);
-    } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:128", _); }
-    sxBrokerStatus().then(function(st) {
+    if (ctx.keyInput) ctx.keyInput.value = "";
+    updateKeyUI(ctx.keyStatus, prov, false, ctx.emptyNoun);
+    populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
+    sxMigrateLocalKeysToBroker().then(function() { return sxBrokerStatus(); }).then(function(st) {
       if (!st) return;
       if (st.choice && st.choice.provider && !__sxChoiceApplied) {
         var localChoice = "";
@@ -533,7 +554,7 @@ window.SX.sxAiByokCore = (function() {
           return;
         }
       }
-      if (!st.hasKey || !st.hasKey[prov] || saved) return;
+      if (!st.hasKey || !st.hasKey[prov]) return;
       if (ctx.keyStatus) {
         ctx.keyStatus.textContent = getProviderDisplayName(prov) + " API key available from your AI key broker (ai-keys.capades.io).";
         ctx.keyStatus.style.color = "#4ade80";
@@ -565,48 +586,37 @@ window.SX.sxAiByokCore = (function() {
       });
     }
     if (ctx.saveKeyBtn) {
-      ctx.saveKeyBtn.addEventListener("click", function() {
+      ctx.saveKeyBtn.addEventListener("click", async function() {
         var prov = getActiveProvider(ctx.providerSelect);
         var val = (ctx.keyInput ? ctx.keyInput.value : "").trim();
         if (!val) {
-          if (ctx.keyStatus) {
-            ctx.keyStatus.textContent = "Please enter an API key first.";
-            ctx.keyStatus.style.color = "#f87171";
-          }
+          if (ctx.keyStatus) { ctx.keyStatus.textContent = "Please enter an API key first."; ctx.keyStatus.style.color = "#f87171"; }
           return;
         }
-        try {
-          localStorage.setItem(getStorageKey(prov), val);
-          updateKeyUI(ctx.keyStatus, prov, true, ctx.emptyNoun);
-          if (ctx.keyStatus) {
-            ctx.keyStatus.textContent = "API key saved! Loading models…";
-            ctx.keyStatus.style.color = "#4ade80";
-          }
-          populateModelOptions(ctx.modelSelect, val, prov, ctx.modelOpts).then(function() {
-            if (ctx.keyStatus) {
-              ctx.keyStatus.textContent = "API key verified & ready!";
-              ctx.keyStatus.style.color = "#4ade80";
-            }
-          });
-          if (typeof ctx.onStateChange === "function") ctx.onStateChange();
-        } catch (err) {
-          if (ctx.keyStatus) {
-            ctx.keyStatus.textContent = "Failed to save key to browser storage.";
-            ctx.keyStatus.style.color = "#f87171";
-          }
+        if (ctx.keyStatus) { ctx.keyStatus.textContent = "Saving to your shared AI key broker…"; ctx.keyStatus.style.color = "#94a3b8"; }
+        var ok = await sxBrokerStoreKey(prov, val);
+        if (!ok) {
+          if (ctx.keyStatus) { ctx.keyStatus.textContent = "The shared broker could not be reached — the key was not saved locally."; ctx.keyStatus.style.color = "#f87171"; }
+          return;
         }
+        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:save-delete-local", _); }
+        if (ctx.keyInput) ctx.keyInput.value = "";
+        updateKeyUI(ctx.keyStatus, prov, true, ctx.emptyNoun);
+        populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
+        if (typeof ctx.onStateChange === "function") ctx.onStateChange();
       });
     }
     if (ctx.clearKeyBtn) {
-      ctx.clearKeyBtn.addEventListener("click", function() {
+      ctx.clearKeyBtn.addEventListener("click", async function() {
         var prov = getActiveProvider(ctx.providerSelect);
-        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:174", _); }
+        var ok = await sxBrokerClearKey(prov);
+        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:clear-local", _); }
         if (ctx.keyInput) ctx.keyInput.value = "";
         updateKeyUI(ctx.keyStatus, prov, false, ctx.emptyNoun);
         populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
         if (ctx.keyStatus) {
-          ctx.keyStatus.textContent = "API key removed from this device.";
-          ctx.keyStatus.style.color = "#94a3b8";
+          ctx.keyStatus.textContent = ok ? "API key removed from your shared broker." : "The shared broker could not be reached — clear it at ai-keys.capades.io.";
+          ctx.keyStatus.style.color = ok ? "#94a3b8" : "#f87171";
         }
         if (typeof ctx.onStateChange === "function") ctx.onStateChange();
       });
@@ -688,11 +698,10 @@ window.SX.sxAiByokCore = (function() {
       throw new Error("Unknown AI provider \"" + String(prov || "none") + "\". Pick a provider in Manage AI key and try again.");
     }
 
-    if (!apiKey) {
-      // No per-origin key: the broker performs the call with its own key
-      // and streams back only the text (results-only design). A null
-      // result means the broker has no key either — fall through to the
-      // direct path, which surfaces the usual no-key error.
+    {
+      // Broker-only generation: migrate legacy local keys, then the
+      // broker performs the call and streams back only the text.
+      await sxMigrateLocalKeysToBroker();
       var brokerResult = await sxBrokerGenerate({
         provider: prov, model: model, systemPrompt: systemPrompt, fullPrompt: fullPrompt, messages: params.messages,
         temperature: temperature, maxTokens: maxTokens,
@@ -704,6 +713,7 @@ window.SX.sxAiByokCore = (function() {
         if (brokerResult.safety && statusEl) statusEl.textContent = "Generation halted: triggered safety filter.";
         return { totalText: brokerResult.totalText, reasoningText: brokerResult.reasoningText || "", hitTokenLimit: brokerResult.hitTokenLimit };
       }
+      throw new Error("No " + getProviderDisplayName(prov) + " key in your shared AI key broker. Open Manage AI key and save one to the broker.");
     }
 
     if (prov === "anthropic") {
@@ -1056,6 +1066,8 @@ window.SX.sxAiByokCore = (function() {
     sxBrokerGenerate: sxBrokerGenerate,
     sxBrokerTts: sxBrokerTts,
     sxBrokerStoreKey: sxBrokerStoreKey,
+    sxBrokerClearKey: sxBrokerClearKey,
+    sxMigrateLocalKeysToBroker: sxMigrateLocalKeysToBroker,
     resolveApiKey: resolveApiKey,
     sxBrokerGetSettings: sxBrokerGetSettings,
     sxBrokerSetSettings: sxBrokerSetSettings,
@@ -1077,7 +1089,7 @@ window.SX.sxAiByokCore = window.SX.sxAiByokCore;
 // form in the app. The tool panels keep only a status line and a
 // Manage button (.ai-key-manage-btn); the keys were always shared -
 // one localStorage key per provider - so this is a pure UI
-// consolidation with no storage change. Panels listen for
+// consolidation. Keys live only in the shared broker. Panels listen for
 // "sx-ai-key-changed" to refresh their status line and model list
 // after a save or clear here.
 window.SX.sxInit(function initAiKeyDialog() {
@@ -1109,29 +1121,14 @@ window.SX.sxInit(function initAiKeyDialog() {
   var moveBtn = document.getElementById("aiKeyMoveBtn");
   if (moveBtn) {
     moveBtn.addEventListener("click", async function() {
-      // Phase 2 migration: move this origin's key for the selected
-      // provider to the shared broker, then delete the local copy. The
-      // key transits this origin once, at the user's explicit click —
-      // the same exposure as saving it here today.
-      var prov = core.getActiveProvider(ctx.providerSelect);
-      var val = (ctx.keyInput ? ctx.keyInput.value : "").trim();
-      if (!val) { try { val = (localStorage.getItem(core.getStorageKey(prov)) || "").trim(); } catch (_) { window.SX.sxErrLog("10b-ai-key-dialog:move-read", _); } }
-      if (!val) {
-        if (ctx.keyStatus) { ctx.keyStatus.textContent = "No key on this device to move for " + core.getProviderDisplayName(prov) + "."; ctx.keyStatus.style.color = "#f87171"; }
-        return;
+      if (ctx.keyStatus) { ctx.keyStatus.textContent = "Moving any legacy local keys to the shared broker…"; ctx.keyStatus.style.color = "#94a3b8"; }
+      var result = await core.sxMigrateLocalKeysToBroker();
+      if (ctx.keyStatus) {
+        ctx.keyStatus.textContent = result.ok ? "Legacy local keys moved to the shared broker and removed from this map." : "The broker could not be reached — legacy keys remain pending migration and will not be used locally.";
+        ctx.keyStatus.style.color = result.ok ? "#4ade80" : "#f87171";
       }
-      if (ctx.keyStatus) { ctx.keyStatus.textContent = "Moving your key to the shared broker…"; ctx.keyStatus.style.color = "#94a3b8"; }
-      var ok = await core.sxBrokerStoreKey(prov, val);
-      if (ok) {
-        try { localStorage.removeItem(core.getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("10b-ai-key-dialog:move-delete", _); }
-        if (ctx.keyInput) ctx.keyInput.value = "";
-        if (ctx.keyStatus) { ctx.keyStatus.textContent = "Key moved to the shared broker (ai-keys.capades.io) and removed from this device."; ctx.keyStatus.style.color = "#4ade80"; }
-        core.loadSavedKey(ctx);
-        if (typeof ctx.onStateChange === "function") ctx.onStateChange();
-      } else if (ctx.keyStatus) {
-        ctx.keyStatus.textContent = "The broker could not be reached — your key is unchanged on this device.";
-        ctx.keyStatus.style.color = "#f87171";
-      }
+      core.loadSavedKey(ctx);
+      if (typeof ctx.onStateChange === "function") ctx.onStateChange();
     });
   }
   window.SX.sxOpenAiKeyDialog = function() {
@@ -3527,10 +3524,10 @@ window.SX.sxInit(function initScribeTtsNarration() {
     var engine = (narrateEngine ? narrateEngine.value : "gemini") || "gemini";
     if (narrateStatus) { narrateStatus.textContent = "Auditioning " + entry.name + " (" + entry.voice + ")…"; narrateStatus.style.color = "#38bdf8"; }
     if (engine === "gemini") {
-      var apiKey = (keyInput ? keyInput.value : "").trim();
-      if (!apiKey) { try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:audition-key", _); } }
+      var apiKey = "";
+      if (core && core.sxMigrateLocalKeysToBroker) await core.sxMigrateLocalKeysToBroker();
       narrateBrokerRoute = false;
-      if (!apiKey && await sxBrokerNarrationAvailable()) narrateBrokerRoute = true;
+      if (await sxBrokerNarrationAvailable()) narrateBrokerRoute = true;
       if (apiKey || narrateBrokerRoute) {
         var modelEl = document.getElementById("scribeNarrateModel");
         var model = (modelEl && modelEl.value) ? modelEl.value : "gemini-2.5-flash-preview-tts";
@@ -3830,18 +3827,15 @@ window.SX.sxInit(function initScribeTtsNarration() {
         return;
       }
 
-      var apiKey = (keyInput ? keyInput.value : "").trim();
-      if (!apiKey) {
-        try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:625", _); }
-      }
+      var apiKey = "";
+      if (core && core.sxMigrateLocalKeysToBroker) await core.sxMigrateLocalKeysToBroker();
       narrateBrokerRoute = false;
-      if (!apiKey) {
-        // No local key: ride the AI key broker, as text generation
-        // does. The alert fires only when neither route can serve.
+      {
+        // Broker-only narration, as text generation.
         if (await sxBrokerNarrationAvailable()) {
           narrateBrokerRoute = true;
         } else {
-          alert("Please enter and save your Gemini API key above to use Gemini voice narration.");
+          alert("Save a Gemini API key to your shared AI key broker to use Gemini voice narration.");
           if (keyInput) keyInput.focus();
           return;
         }
@@ -4172,8 +4166,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
 
   // If Gemini key is already saved when TTS module initializes, populate TTS models immediately
   try {
-    var initGemKey = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey("gemini")) || "";
-    populateTtsModelOptions(initGemKey);
+    populateTtsModelOptions("");
   } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:848", _); }
 });
 
