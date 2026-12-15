@@ -745,10 +745,13 @@
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
 <span>Provider:</span>
 <select id="negGuideAiProvider" style="padding: 6px 10px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-size: 12px;">
-<option value="gemini" selected>Google Gemini (Free tier)</option>
-<option value="grok">xAI Grok</option>
-<option value="openai">OpenAI (ChatGPT)</option>
-<option value="anthropic">Anthropic (Claude)</option>
+<option value="gemini" selected>Google Gemini — free tier, may train on your data, no adult story</option>
+<option value="grok">xAI Grok — paid, not an adult-story lane</option>
+<option value="openai">OpenAI (ChatGPT) — paid, no training by default, no adult story</option>
+<option value="anthropic">Anthropic (Claude) — paid, no training, no adult story</option>
+<option value="deepseek">DeepSeek — paid pennies, data in mainland China may train, NOT for explicit Story</option>
+<option value="openrouter">OpenRouter — free models (rate-limited) + paid, no-train filter on, story via permissive models</option>
+<option value="mistral">Mistral — paid cheap, no training, adult story allowed</option>
 </select>
 </label>
 </div>
@@ -820,10 +823,13 @@
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
 <span>Provider:</span>
 <select id="setterAiProvider" style="padding: 6px 10px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-size: 12px;">
-<option value="gemini" selected>Google Gemini (Free tier)</option>
-<option value="grok">xAI Grok</option>
-<option value="openai">OpenAI (ChatGPT)</option>
-<option value="anthropic">Anthropic (Claude)</option>
+<option value="gemini" selected>Google Gemini — free tier, may train on your data, no adult story</option>
+<option value="grok">xAI Grok — paid, not an adult-story lane</option>
+<option value="openai">OpenAI (ChatGPT) — paid, no training by default, no adult story</option>
+<option value="anthropic">Anthropic (Claude) — paid, no training, no adult story</option>
+<option value="deepseek">DeepSeek — paid pennies, data in mainland China may train, NOT for explicit Story</option>
+<option value="openrouter">OpenRouter — free models (rate-limited) + paid, no-train filter on, story via permissive models</option>
+<option value="mistral">Mistral — paid cheap, no training, adult story allowed</option>
 </select>
 </label>
 </div>
@@ -1006,10 +1012,13 @@
   <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
     <span>Provider:</span>
     <select id="scribeAiProvider" style="padding: 6px 10px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-size: 12px;">
-      <option value="gemini" selected>Google Gemini (Free tier)</option>
-      <option value="grok">xAI Grok</option>
-      <option value="openai">OpenAI (ChatGPT)</option>
-      <option value="anthropic">Anthropic (Claude)</option>
+      <option value="gemini" selected>Google Gemini — free tier, may train on your data, no adult story</option>
+      <option value="grok">xAI Grok — paid, not an adult-story lane</option>
+      <option value="openai">OpenAI (ChatGPT) — paid, no training by default, no adult story</option>
+      <option value="anthropic">Anthropic (Claude) — paid, no training, no adult story</option>
+      <option value="deepseek">DeepSeek — paid pennies, data in mainland China may train, NOT for explicit Story</option>
+      <option value="openrouter">OpenRouter — free models (rate-limited) + paid, no-train filter on, story via permissive models</option>
+      <option value="mistral">Mistral — paid cheap, no training, adult story allowed</option>
     </select>
   </label>
 </div>
@@ -1199,10 +1208,13 @@
 <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
 <span>Provider:</span>
 <select id="aiKeyProvider" style="padding: 6px 10px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-size: 12px;">
-<option value="gemini" selected>Google Gemini (Free tier)</option>
-<option value="grok">xAI Grok</option>
-<option value="openai">OpenAI (ChatGPT)</option>
-<option value="anthropic">Anthropic (Claude)</option>
+<option value="gemini" selected>Google Gemini — free tier, may train on your data, no adult story</option>
+<option value="grok">xAI Grok — paid, not an adult-story lane</option>
+<option value="openai">OpenAI (ChatGPT) — paid, no training by default, no adult story</option>
+<option value="anthropic">Anthropic (Claude) — paid, no training, no adult story</option>
+<option value="deepseek">DeepSeek — paid pennies, data in mainland China may train, NOT for explicit Story</option>
+<option value="openrouter">OpenRouter — free models (rate-limited) + paid, no-train filter on, story via permissive models</option>
+<option value="mistral">Mistral — paid cheap, no training, adult story allowed</option>
 </select>
 </label>
 <a id="aiKeyGetLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: #38bdf8; text-decoration: underline;">Get free Google AI Studio key ↗</a>
@@ -1211,6 +1223,10 @@
 <input type="password" id="aiKeyInput" placeholder="Paste Gemini API key (AIzaSy...)" autocomplete="off" style="flex: 1 1 240px; min-width: 200px; padding: 8px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-family: monospace; font-size: 13px;" />
 <button type="button" class="action-btn" id="aiKeySaveBtn" style="padding: 8px 14px; font-size: 13px;">Save Key</button>
 <button type="button" class="action-btn" id="aiKeyClearBtn" style="padding: 8px 12px; font-size: 13px; opacity: 0.8;">Clear</button>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px;">
+<button type="button" class="action-btn" id="aiKeyOpenRouterOAuthBtn" hidden>Sign in with OpenRouter (no key to paste)</button>
+<span id="aiKeyOpenRouterOAuthNote" style="font-size: 11px; color: #94a3b8;" hidden>Opens the shared broker (ai-keys.capades.io), where OpenRouter sign-in happens and the key stays — it never comes to this map.</span>
 </div>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px;">
 <button type="button" class="action-btn" id="aiKeyMoveBtn" style="padding: 8px 12px; font-size: 12px; opacity: 0.9;">Move this key to the shared broker</button>

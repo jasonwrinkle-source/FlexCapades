@@ -229,12 +229,12 @@ window.SX.sxInit(function initSceneSetterAi() {
       var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) await core.sxBrokerStatus();
       if (!apiKey && !core.brokerHasKey(prov)) {
-        alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
+        alert("No " + (core.getProviderDisplayName(prov)) + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
         return;
       }
 
-      var model = (modelSelect ? modelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
+      var model = (modelSelect ? modelSelect.value : "") || (core.defaultModelFor(prov));
 
       if (guideContainer) guideContainer.hidden = false;
       if (guideText) guideText.value = "";
@@ -315,7 +315,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         var finalElapsedSec = stopwatch.stop();
         var wordCount = (totalText.trim().match(/\S+/g) || []).length;
         if (guideStatus) {
-          guideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + ")";
+          guideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (core.getProviderDisplayName(prov)) + ")";
         }
       } catch (err) {
         stopwatch.stop();
@@ -841,7 +841,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         if (negGuideKeyInput) negGuideKeyInput.focus();
         return;
       }
-      var model = (negGuideModelSelect ? negGuideModelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
+      var model = (negGuideModelSelect ? negGuideModelSelect.value : "") || (core.defaultModelFor(prov));
       var isMod = setterIsModeration();
       var kindLabel = kind === "readable" ? "readable version" : "scene guide";
       if (negGuideContainer) negGuideContainer.hidden = false;
@@ -906,7 +906,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         var finalElapsedSec = stopwatch.stop();
         var wordCount = (totalText.trim().match(/\S+/g) || []).length;
         if (negGuideStatus) {
-          negGuideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + ")";
+          negGuideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (core.getProviderDisplayName(prov)) + ")";
         }
         if (kind === "plan") refreshNegGuidePlanSignatures();
       } catch (err) {

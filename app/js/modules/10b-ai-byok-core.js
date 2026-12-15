@@ -9,6 +9,8 @@ window.SX.sxAiByokCore = (function() {
       placeholder: "Paste Gemini API key (AIzaSy...)",
       link: "https://aistudio.google.com/app/apikey",
       linkText: "Get free Google AI Studio key ↗",
+      label: "Free tier · may train on your data · no adult story · 1M context (fits full-map prompt)",
+      warning: "Google Gemini — free tier. On the free tier Google may use your prompts to train its models and people may review them. Adult story content is not allowed. 1M-token context, so a full-map prompt fits.",
       defaultModels: ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-pro-latest"],
       fallbackModels: ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-pro-latest", "gemini-flash-latest"]
     },
@@ -16,6 +18,8 @@ window.SX.sxAiByokCore = (function() {
       placeholder: "Paste xAI Grok API key (xai-...)",
       link: "https://console.x.ai",
       linkText: "Get xAI Grok API key ↗",
+      label: "Paid · check xAI data policy · not an adult-story lane · large context",
+      warning: "xAI Grok — paid, no free tier. Whether xAI trains on API data is set by its current data policy — check it before sending private material. Explicit adult story content is restricted, so this is not a story lane. Large context; a full-map prompt fits on current models.",
       defaultModels: ["grok-2", "grok-2-latest", "grok-beta"],
       endpoint: "https://api.x.ai/v1/chat/completions"
     },
@@ -23,6 +27,8 @@ window.SX.sxAiByokCore = (function() {
       placeholder: "Paste OpenAI API key (sk-...)",
       link: "https://platform.openai.com/api-keys",
       linkText: "Get OpenAI API key ↗",
+      label: "Paid · API data not used for training by default · no adult story · large context",
+      warning: "OpenAI — paid, no free tier. API data is not used to train OpenAI's models by default. Adult erotica is restricted, so this is not a story lane. Large context; a full-map prompt fits on current models.",
       defaultModels: ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"],
       endpoint: "https://api.openai.com/v1/chat/completions"
     },
@@ -30,8 +36,38 @@ window.SX.sxAiByokCore = (function() {
       placeholder: "Paste Anthropic API key (sk-ant-...)",
       link: "https://console.anthropic.com/settings/keys",
       linkText: "Get Anthropic API key ↗",
+      label: "Paid · API data not used for training · no adult story · large context",
+      warning: "Anthropic Claude — paid, no free tier. API data is not used to train Anthropic's models. Adult erotica is restricted, so this is not a story lane. Large context; a full-map prompt fits on current models.",
       defaultModels: ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"],
       endpoint: "https://api.anthropic.com/v1/messages"
+    },
+    deepseek: {
+      placeholder: "Paste DeepSeek API key (sk-...)",
+      link: "https://platform.deepseek.com/api_keys",
+      linkText: "Get DeepSeek API key ↗",
+      label: "Paid pennies, no free tier · data stored in mainland China, may train · NOT for explicit Story · 1M context",
+      warning: "DeepSeek — paid pennies per call, no free tier. Your data is stored in mainland China and DeepSeek may train on it by default, with no self-serve opt-out. On China-sensitive topics (for example Taiwan, Tiananmen, Xinjiang) the model may slant its answers or refuse. Do NOT use it for explicit Story mode: DeepSeek's terms prohibit adult literotica and your account could be closed. 1M-token context, so a full-map prompt fits.",
+      defaultModels: ["deepseek-flash", "deepseek-v4-pro"],
+      endpoint: "https://api.deepseek.com/chat/completions"
+    },
+    openrouter: {
+      placeholder: "Paste OpenRouter API key (sk-or-...)",
+      link: "https://openrouter.ai/settings/keys",
+      linkText: "Get OpenRouter API key ↗",
+      label: "Free models (rate-limited, flaky) + paid · upstream privacy varies, no-train filter on · adult story via permissive models",
+      warning: "OpenRouter — one key reaches many models, including free ones. Free models are rate-limited and can be flaky or disappear; the model list here is fetched live. Upstream privacy varies by who serves the model, so every request carries a no-train/no-store provider filter (data_collection: deny) — that narrows the pool and a free model may still refuse. There is no platform ban on adult content, so permissive open models are a story lane; check the model you pick. Pick a model with at least ~200k context for a full-map prompt.",
+      defaultModels: ["openrouter/free"],
+      endpoint: "https://openrouter.ai/api/v1/chat/completions",
+      modelsEndpoint: "https://openrouter.ai/api/v1/models"
+    },
+    mistral: {
+      placeholder: "Paste Mistral API key",
+      link: "https://console.mistral.ai/api-keys",
+      linkText: "Get Mistral API key ↗",
+      label: "Paid, cheap · paid API does not train on your data · adult story allowed · Small 256k / Large 1M context",
+      warning: "Mistral — paid, cheap, no free API tier. The paid API does not train on your data. Mistral has no general ban on consensual adult erotica, so this is a story lane. Small 4 has a 256k-token context (a full-map prompt fits, with less room to spare); Large 4 has 1M.",
+      defaultModels: ["mistral-small-2603", "mistral-large-4-0", "mistral-small-latest"],
+      endpoint: "https://api.mistral.ai/v1/chat/completions"
     }
   };
   var ANTHROPIC_VERSION = "2023-06-01";
@@ -40,18 +76,58 @@ window.SX.sxAiByokCore = (function() {
     return (providerSelect ? providerSelect.value : "gemini") || "gemini";
   }
 
+  function isKnownProvider(provider) {
+    return Object.prototype.hasOwnProperty.call(PROVIDER_CONFIG, provider);
+  }
+
   function getProviderDisplayName(provider) {
+    if (provider === "gemini") return "Google Gemini";
     if (provider === "grok") return "xAI Grok";
     if (provider === "openai") return "OpenAI";
     if (provider === "anthropic") return "Anthropic Claude";
-    return "Google Gemini";
+    if (provider === "deepseek") return "DeepSeek";
+    if (provider === "openrouter") return "OpenRouter";
+    if (provider === "mistral") return "Mistral";
+    return "Unknown provider (" + String(provider || "none") + ")";
   }
 
   function getStorageKey(provider) {
-    if (provider === "grok") return "sx_grok_byok_api_key";
-    if (provider === "openai") return "sx_openai_byok_api_key";
-    if (provider === "anthropic") return "sx_anthropic_byok_api_key";
-    return "sx_gemini_byok_api_key";
+    if (!isKnownProvider(provider)) return "sx_unknown_byok_api_key";
+    return "sx_" + provider + "_byok_api_key";
+  }
+
+  // The provider's own default model. An unknown provider is an
+  // explicit error, never a silent Gemini model name (2026-12-15).
+  function defaultModelFor(provider) {
+    if (!isKnownProvider(provider)) {
+      throw new Error("Unknown AI provider \"" + String(provider || "none") + "\". Pick a provider in Manage AI key and try again.");
+    }
+    return PROVIDER_CONFIG[provider].defaultModels[0];
+  }
+
+  function getProviderWarning(provider) {
+    if (!isKnownProvider(provider)) {
+      return "Unknown AI provider \"" + String(provider || "none") + "\" — pick one of the listed providers. Nothing will be sent until you do.";
+    }
+    return PROVIDER_CONFIG[provider].warning || "";
+  }
+
+  // Plain-language provider warning shown right under every provider
+  // picker (2026-12-15 ruling): free/paid, training, adult story,
+  // context. Created once per select, updated on every load/change.
+  function updateProviderWarning(providerSelect) {
+    if (!providerSelect || !providerSelect.parentNode) return;
+    var el = providerSelect._sxProviderWarning;
+    if (!el || !el.isConnected) {
+      el = document.createElement("p");
+      el.className = "sx-provider-warning";
+      el.setAttribute("role", "note");
+      el.style.cssText = "font-size:11px;line-height:1.45;color:#fbbf24;margin:6px 0 0 0;max-width:560px;";
+      var host = providerSelect.closest ? (providerSelect.closest("label") || providerSelect) : providerSelect;
+      if (host.parentNode) host.parentNode.insertBefore(el, host.nextSibling);
+      providerSelect._sxProviderWarning = el;
+    }
+    el.textContent = getProviderWarning(getActiveProvider(providerSelect));
   }
 
   function getStoredOrInputKey(keyInput, provider) {
@@ -103,10 +179,16 @@ window.SX.sxAiByokCore = (function() {
       }
       return;
     }
+    if (d.type === "reasoningChunk") {
+      // Model thinking (e.g. DeepSeek reasoning_content) rides its own
+      // channel: kept out of the answer text, returned separately.
+      if (entry && entry.kind === "stream") entry.reasoningText = (entry.reasoningText || "") + (d.text || "");
+      return;
+    }
     if (d.type === "done") {
       if (entry && entry.kind === "stream") {
         delete __sxBrokerPending[d.id];
-        entry.resolve({ totalText: entry.totalText, hitTokenLimit: !!d.hitTokenLimit, safety: !!d.safety });
+        entry.resolve({ totalText: entry.totalText, reasoningText: entry.reasoningText || "", hitTokenLimit: !!d.hitTokenLimit, safety: !!d.safety });
       }
       return;
     }
@@ -216,7 +298,7 @@ window.SX.sxAiByokCore = (function() {
         }
       }, 150000);
       __sxBrokerPending[id] = {
-        kind: "stream", totalText: "", onChunk: opts.onChunk || null,
+        kind: "stream", totalText: "", reasoningText: "", onChunk: opts.onChunk || null,
         resolve: function(v) { clearTimeout(timer); resolve(v); },
         reject: function(e) { clearTimeout(timer); reject(e); }
       };
@@ -321,6 +403,35 @@ window.SX.sxAiByokCore = (function() {
   }
 
   async function queryAvailableModels(apiKey, provider) {
+    if (provider === "openrouter") {
+      // The free catalog rotates weekly, so it is fetched live from
+      // OpenRouter's public /models list (no key needed) and cached
+      // for 6 hours; openrouter/free (the free-models router) stays
+      // first as the always-valid fallback.
+      var cacheKey = "sx_openrouter_models_v1";
+      try {
+        var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+        if (cached && cached.at && Date.now() - cached.at < 6 * 3600 * 1000 && Array.isArray(cached.models) && cached.models.length) {
+          return cached.models;
+        }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-cache", _); }
+      try {
+        var orHeaders = apiKey ? { "Authorization": "Bearer " + apiKey } : {};
+        var orRes = await fetch(PROVIDER_CONFIG.openrouter.modelsEndpoint, { headers: orHeaders });
+        if (orRes.ok) {
+          var orData = await orRes.json();
+          var free = ((orData && orData.data) || []).filter(function(m) {
+            return m && typeof m.id === "string" && (/:free$/.test(m.id) || m.id === "openrouter/free") &&
+              (!m.context_length || m.context_length >= 131072);
+          }).sort(function(a, b) { return (b.context_length || 0) - (a.context_length || 0); })
+            .map(function(m) { return m.id; });
+          var models = ["openrouter/free"].concat(free.filter(function(id) { return id !== "openrouter/free"; }));
+          try { localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), models: models })); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-cache-write", _); }
+          return models;
+        }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-models", _); }
+      return PROVIDER_CONFIG.openrouter.defaultModels.slice();
+    }
     if (!apiKey) return [];
     if (provider === "gemini") {
       try {
@@ -382,7 +493,20 @@ window.SX.sxAiByokCore = (function() {
 
   function loadSavedKey(ctx) {
     var prov = getActiveProvider(ctx.providerSelect);
-    var cfg = PROVIDER_CONFIG[prov] || PROVIDER_CONFIG.gemini;
+    updateProviderWarning(ctx.providerSelect);
+    var oauthBtn = document.getElementById("aiKeyOpenRouterOAuthBtn");
+    if (oauthBtn) oauthBtn.hidden = prov !== "openrouter";
+    var oauthNote = document.getElementById("aiKeyOpenRouterOAuthNote");
+    if (oauthNote) oauthNote.hidden = prov !== "openrouter";
+    if (!isKnownProvider(prov)) {
+      if (ctx.keyStatus) {
+        ctx.keyStatus.textContent = getProviderWarning(prov);
+        ctx.keyStatus.style.color = "#f87171";
+      }
+      if (ctx.modelSelect) ctx.modelSelect.innerHTML = "";
+      return;
+    }
+    var cfg = PROVIDER_CONFIG[prov];
     if (ctx.keyInput) ctx.keyInput.placeholder = cfg.placeholder;
     if (ctx.getKeyLink) {
       ctx.getKeyLink.href = cfg.link;
@@ -418,6 +542,7 @@ window.SX.sxAiByokCore = (function() {
 
   function bindKeyControls(ctx) {
     if (ctx.providerSelect) {
+      updateProviderWarning(ctx.providerSelect);
       // Phase 0.4: the provider choice persists per origin (it used to
       // reset to Gemini on every reload).
       try {
@@ -556,6 +681,10 @@ window.SX.sxAiByokCore = (function() {
     var onClearTimeout = params.onClearTimeout;
     var hitTokenLimit = false;
     var totalText = "";
+    var reasoningText = "";
+    if (!PROVIDER_CONFIG[prov]) {
+      throw new Error("Unknown AI provider \"" + String(prov || "none") + "\". Pick a provider in Manage AI key and try again.");
+    }
 
     if (!apiKey) {
       // No per-origin key: the broker performs the call with its own key
@@ -571,7 +700,7 @@ window.SX.sxAiByokCore = (function() {
       if (brokerResult) {
         if (typeof onClearTimeout === "function") onClearTimeout();
         if (brokerResult.safety && statusEl) statusEl.textContent = "Generation halted: triggered safety filter.";
-        return { totalText: brokerResult.totalText, hitTokenLimit: brokerResult.hitTokenLimit };
+        return { totalText: brokerResult.totalText, reasoningText: brokerResult.reasoningText || "", hitTokenLimit: brokerResult.hitTokenLimit };
       }
     }
 
@@ -656,7 +785,7 @@ window.SX.sxAiByokCore = (function() {
           hitTokenLimit = true;
         }
       }
-    } else if (prov === "grok" || prov === "openai") {
+    } else if (prov === "grok" || prov === "openai" || prov === "deepseek" || prov === "openrouter" || prov === "mistral") {
       var chatEndpoint = PROVIDER_CONFIG[prov].endpoint;
       console.log("[" + logPrefix + " " + prov.toUpperCase() + "] Sending streaming request to:", chatEndpoint);
 
@@ -671,13 +800,25 @@ window.SX.sxAiByokCore = (function() {
         stream: true
       };
       if (maxTokens) bodyObj.max_tokens = Math.min(16384, maxTokens);
+      if (prov === "openrouter") {
+        // No-train/no-store routing by default: only upstream
+        // providers that do not collect data may serve the request.
+        // (zdr:true is deliberately not forced — it would exclude
+        // most free endpoints and kill the free lane.)
+        bodyObj.provider = { data_collection: "deny" };
+      }
+      var chatHeaders = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + apiKey
+      };
+      if (prov === "openrouter") {
+        if (typeof window !== "undefined" && window.location) chatHeaders["HTTP-Referer"] = window.location.origin;
+        chatHeaders["X-Title"] = "Capades";
+      }
 
       var response = await fetch(chatEndpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + apiKey
-        },
+        headers: chatHeaders,
         body: JSON.stringify(bodyObj),
         signal: signal
       });
@@ -708,7 +849,12 @@ window.SX.sxAiByokCore = (function() {
               if (dataStr === "[DONE]") break;
               try {
                 var parsed = JSON.parse(dataStr);
-                var delta = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].delta && parsed.choices[0].delta.content;
+                var deltaObj = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].delta;
+                var delta = deltaObj && deltaObj.content;
+                // DeepSeek thinking arrives as reasoning_content: kept
+                // separate from the answer, never silently dropped
+                // into it and never shown as story/discussion text.
+                if (deltaObj && deltaObj.reasoning_content) reasoningText += deltaObj.reasoning_content;
                 if (delta) {
                   totalText += delta;
                   if (onStreamChunk) onStreamChunk(delta);
@@ -726,6 +872,7 @@ window.SX.sxAiByokCore = (function() {
         var fallbackJson = await response.json();
         if (fallbackJson.choices && fallbackJson.choices[0] && fallbackJson.choices[0].message) {
           totalText = fallbackJson.choices[0].message.content || "";
+          reasoningText = fallbackJson.choices[0].message.reasoning_content || reasoningText;
         }
         if (fallbackJson.choices && fallbackJson.choices[0] && fallbackJson.choices[0].finish_reason === "length") {
           hitTokenLimit = true;
@@ -863,7 +1010,7 @@ window.SX.sxAiByokCore = (function() {
       }
     }
 
-    return { totalText: totalText, hitTokenLimit: hitTokenLimit };
+    return { totalText: totalText, reasoningText: reasoningText, hitTokenLimit: hitTokenLimit };
   }
 
   async function copyTextWithFeedback(text, fallbackInputEl, buttonEl, restoreLabel, copiedLabel, delayMs) {
@@ -896,6 +1043,10 @@ window.SX.sxAiByokCore = (function() {
     PROVIDER_CONFIG: PROVIDER_CONFIG,
     getActiveProvider: getActiveProvider,
     getProviderDisplayName: getProviderDisplayName,
+    isKnownProvider: isKnownProvider,
+    defaultModelFor: defaultModelFor,
+    getProviderWarning: getProviderWarning,
+    updateProviderWarning: updateProviderWarning,
     getStorageKey: getStorageKey,
     getStoredOrInputKey: getStoredOrInputKey,
     sxBrokerStatus: sxBrokerStatus,
@@ -945,6 +1096,14 @@ window.SX.sxInit(function initAiKeyDialog() {
     }
   };
   core.bindKeyControls(ctx);
+  var oauthBtn = document.getElementById("aiKeyOpenRouterOAuthBtn");
+  if (oauthBtn) {
+    oauthBtn.addEventListener("click", function() {
+      // OpenRouter OAuth (PKCE) runs on the broker origin so the
+      // issued key is stored there and never transits this map.
+      window.open("https://ai-keys.capades.io/#provider-openrouter", "_blank", "noopener");
+    });
+  }
   var moveBtn = document.getElementById("aiKeyMoveBtn");
   if (moveBtn) {
     moveBtn.addEventListener("click", async function() {

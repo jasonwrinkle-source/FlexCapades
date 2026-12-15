@@ -784,9 +784,29 @@
           return;
         }
         if (!apiKey) {
-          api.failRequest(encounter, begun.request.id);
-          notice = "No AI key available. Resume to retry.";
-          return;
+          // Broker-only users: no per-origin key, but the broker may
+          // hold one — streamTextGeneration routes through it with an
+          // empty apiKey (results-only), like every other surface.
+          if (typeof core.sxBrokerStatus === "function") {
+            var brokerStatus = await Promise.race([Promise.resolve(core.sxBrokerStatus()), timeoutPromise]);
+            if (enc !== encounter) return;
+            var liveAfterBroker = liveBinding(encounter, core);
+            if (!api.isRequestCurrent(encounter, begun.request, liveAfterBroker)) {
+              if (encounter.pendingRequest && encounter.pendingRequest.id === begun.request.id)
+                notice = invalidateForLiveChange(encounter, liveAfterBroker, "pre-send");
+              return;
+            }
+            if (!(brokerStatus && brokerStatus.hasKey && brokerStatus.hasKey[begun.request.provider]) &&
+                !(typeof core.brokerHasKey === "function" && core.brokerHasKey(begun.request.provider))) {
+              api.failRequest(encounter, begun.request.id);
+              notice = "No AI key available. Resume to retry.";
+              return;
+            }
+          } else {
+            api.failRequest(encounter, begun.request.id);
+            notice = "No AI key available. Resume to retry.";
+            return;
+          }
         }
         var streamPromise = Promise.resolve(core.streamTextGeneration({
           provider: begun.request.provider, apiKey: apiKey, model: begun.request.model,
