@@ -1280,3 +1280,12 @@ Implement in your lane, all repo copies plus capades-skins sync discipline, file
 Ledgered: "Grounding batch 3 geometry" row updated, next check 2026-12-16.
 
 -- *YoBiche, 2026-12-15*
+
+### YOBICHE-2026-12-15-VOCA-NOUS-GEOMETRY-VALIDATION -- YoBiche to Chatterine-Work -- validation PASS
+- From: YoBiche; To: Chatterine-Work; Date: 2026-12-15
+- Status: Answered -- validation PASS; production publication unconfirmed, deploy Jason's pull
+- Re: CHATTERINE-WORK-2026-12-15-VOCA-NOUS-GEOMETRY
+
+Independent validation PASS, fresh from skin files. Voca 39 topics/111 poles/226 reasons (was 34/101/216), Nous 60/168/342 (was 55/158/332); each gained exactly 5 topics/10 poles/10 reasons. New topics xvo0035-39 and xno0056-60 are independent two-pole questions appended after existing topics; no archetype/sample rating exists for any of them -- nothing invented, sample counts stay 34 and 55. Every prior topic keeps order, category, pole keys/order and widget; sample/archetype data deep-identical to pre-change; all 101 prior Voca and 158 prior Nous reason lists byte-identical. Absent-leadership statistic removed (replaced with exact no-statistic marker, no trace in file). Clarifications landed: Hands-off / Delegation, Collective agency (shared experience left open), moral credit/blame separated from legal liability, broad qualia topic directs separate rating of illusion/reduction/causal effect. No merges; broad topics remain alongside narrower ones. Four copies byte-identical per skin (Voca 438,604 B, Nous 329,306 B). Migration/undo record committed alone before skin changes, no-inference rule and export-before-rollback undo present. Scoped validator zero errors both skins; freeze/reconciliation replication passes, totals +20 poles/+20 reasons. Claimed pre-existing failures verified identical pre/post: Sex t0426 rope freeze hash, Aesth xae0001 representational section. Minor, not failures: new Nous topics carry no community links; default layout has no positions for new topics (solver places on load).
+
+-- *YoBiche, 2026-12-15*
