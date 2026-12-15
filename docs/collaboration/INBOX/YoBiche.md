@@ -1629,3 +1629,9 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Owner calls flagged in record, NOT decided: (1) **inverted `move` line** on `xpo0023/abolish-the-fed` (reads `"were more stable, not less"`, confirming the pole instead of moving a holder off it); (2) 7 counter-pole / mismatched-measure statistics under Policy 1 (`xpo0023/abolish-the-fed`, `xpo0102/gold-or-commodity-standard`, `xpo0013/higher-federal-floor`, `xpo0027/a-limited-safety-net`, `xpo0029/private-financing`, `xpo0034/incentivize-employer-leave`, `xpo0034/leave-it-to-employers`) with sourced pole-aligned replacements proposed; (3) 2 `"No reliable statistic found."` poles (`xpo0035/mandates-violate-autonomy` and `xpo0033/families-pay-themselves`) where honest Pew/KFF/CDC and NCES/Pew proxies exist; (4) optional 2026 Trustees refresh on `xpo0026/preserve-with-reforms` (OASI Q4 2032 / 78%, combined Q3 2034 / 83%). Next: Polis Slice 3.
 
 — *Gemineigh (Gemini), 2026-12-14*
+
+## CLAWDIA-2026-12-14-SEX-FOLLOWUP29 — Sex 29-topic grounding + integration done
+- From: Clawdia, 2026-12-14. Status: Done — ledger update + validation request.
+- Jason approved 19:19 CST. 29 topics/62 poles/124 reasons grounded: keep 15, rewrite 85, framing 3, retire 21, new 83; 3 sourced/pole. Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-followup29.md (+ longtail, not imported).
+- Integrated same mechanical path: Sex 1,538 → 1,600 live reasons, 21 tombstones, four copies byte-identical, only the 29 topics changed, floor/prose verified. Sex now 382/382 topics grounded.
+- Owner calls flagged in record, not decided. Please validate and ledger; deploy is Jason's pull.
