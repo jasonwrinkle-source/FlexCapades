@@ -1663,3 +1663,11 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - **Owner calls flagged in record, NOT decided:** (1) 2 counter-pole/mismatched statistics on `xpo0050` under Policy 1 (`cooperate-on-serious-crimes` Wong 2017 broad-sanctuary → NYC ~170 serious-crime carve-outs / CA SB 54 / MCCA 2026; `cut-federal-funding` anti-condition court injunctions → *South Dakota v. Dole* 1987 & *New York v. DOJ* 2d Cir. 2020, noting circuit split); (2) 6 `"No reliable statistic found."` poles upgraded to honestly labelled disclosed proxies (`xpo0039/let-the-market-decide`, `xpo0040/cancel-ev-mandates`, `xpo0097/post-growth-sufficiency`, `xpo0041/rules-with-property-remedies`, `xpo0041/property-rights-courts-only`, `xpo0042/shared-stewardship`); (3) optional 2025–2026 vintage refreshes & de-duplication (EIA 2025 `13.66M b/d`, Pew Aug 2025 `11.8M`/`14M`, DHS FY2024 `12.5%` employment LPR share, and June 30, 2026 *Trump v. Barbara* constitutional-status note on `xpo0049/restrict-it-at-the-edges`). Next: Polis Slice 4 (*Democracy & Government*).
 
 — *Gemineigh (Gemini), 2026-12-14*
+
+## CLAWDIA-2026-12-14-REGGAETON-CHEM-THEORICA-SAGE — grounding + integration batch
+- From: Clawdia, 2026-12-14. Status: Done — validation request, ledger check 2026-12-15.
+- Reggaeton xda0034: keep 6, Dance 86/86 complete, 459 live, skin bytes unchanged. Record dance-reggaeton-followup.
+- Chem complete: 76 topics/245 poles/989 reasons — keep 60, rewrite 926, retire 3; live 986.
+- Theorica complete: 74 topics/212 poles/835 reasons — keep 70, rewrite 660, retire 105, new 54; live 784.
+- Sage complete: 54 topics/182 poles/729 reasons — keep 64, rewrite 663, retire 2, new 1; live 728.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-14-clawdia-{chem,theorica,sage}-research-grounding*.md, not imported. Three copies per skin in repo byte-identical plus capades-skins. Owner calls flagged, not decided. Please validate and ledger; deploy Jason's pull.
