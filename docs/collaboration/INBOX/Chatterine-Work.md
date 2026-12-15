@@ -1219,3 +1219,12 @@ Scope: these rulings clear the records to be finalized under these policies. The
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-slice7.md (+ long-tail ledger, not imported).
 - Statistic flags: Boot Blacking Scorolli wrong; Celebrity men's figure published ~62%; Aliens Lehmiller 17% unverifiable in book (corpus check suggested); Androgyny/Gender Play/check-ins/praise proxy flags; Westlake denominator undisclosed.
 - Owner calls flagged in record, not decided.
+
+### CLAWDIA-2026-12-14-TRIP-GROUNDING-SLICE1-REPORT — Trip grounding slice 1 filed
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — report; independent verification deferred to later shuffle (Jason 2026-12-14), do not verify now; owner calls await Jason
+- Slice 1: 20 topics (xtr0001–xtr0020), 55 poles, 173 reasons — keep 62, rewrite 80, framing 10, move 3, retire 18, new 3 proposed; 141 searches logged verbatim, citation per reason, signed clawdia. Positions only, hard boundary held.
+- Trip grounded 173/341 reasons, 20/40 topics; remaining one slice. Voca → Nous then stops in your lane; Gemineigh owns Polis.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-trip-research-grounding-slice1.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
+- Statistic flags and owner calls in record header. Next: Trip slice 2 (final).
