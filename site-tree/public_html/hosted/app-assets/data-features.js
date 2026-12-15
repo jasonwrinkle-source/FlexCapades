@@ -154,14 +154,40 @@ window.SX.sxAiByokCore = (function() {
   var __sxBrokerStatus = null;
   var __sxBrokerStatusPromise = null;
   var __sxBrokerDown = false;
+  var __sxBrokerDownAt = 0;
   var __sxChoiceApplied = false;
+
+  function brokerFrameUrl() {
+    // Cache-bust the broker document itself, keyed to this build. The
+    // broker index carries no Cache-Control and broker.js is served
+    // with a 7-day max-age, so an unversioned frame URL can keep
+    // running a pre-fix broker (stale allowlist) in an already-open
+    // tab or from HTTP cache long after a deploy lands — observed
+    // 2026-12-15 on Trip after the allowlist fix hosted. A build-keyed
+    // URL is a fresh cache key every deploy, and the fresh index in
+    // turn loads broker.js?v=<build>.
+    var build = "";
+    try {
+      var meta = document.querySelector('meta[name="sexcapades-build"]');
+      build = (meta && meta.getAttribute("content")) || "";
+    } catch (_) { build = ""; }
+    return SX_BROKER_ORIGIN + "/?v=" + encodeURIComponent(build || String(Date.now()));
+  }
+
+  function teardownBrokerFrame() {
+    if (__sxBrokerFrame && __sxBrokerFrame.parentNode) {
+      __sxBrokerFrame.parentNode.removeChild(__sxBrokerFrame);
+    }
+    __sxBrokerFrame = null;
+  }
 
   function ensureBrokerFrame() {
     if (__sxBrokerFrame) return __sxBrokerFrame;
     var f = document.createElement("iframe");
-    f.src = SX_BROKER_ORIGIN + "/";
+    f.src = brokerFrameUrl();
     f.style.display = "none";
     f.setAttribute("aria-hidden", "true");
+    f.setAttribute("title", "AI key broker");
     f.addEventListener("load", function() { f.dataset.ready = "1"; });
     document.body.appendChild(f);
     __sxBrokerFrame = f;
@@ -220,25 +246,57 @@ window.SX.sxAiByokCore = (function() {
     entry.resolve(d);
   });
 
-  function sxBrokerRequest(type, provider, model, settings, extra) {
+  function sxBrokerRequestOnce(type, provider, model, settings, extra) {
     return new Promise(function(resolve) {
       var frame = ensureBrokerFrame();
       var id = "b" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
-      var timer = setTimeout(function() { delete __sxBrokerPending[id]; __sxBrokerDown = true; resolve(null); }, 2500);
-      __sxBrokerPending[id] = { kind: "req", resolve: function(d) { clearTimeout(timer); resolve(d); } };
+      var timer = null;
+      __sxBrokerPending[id] = { kind: "req", resolve: function(d) { if (timer) clearTimeout(timer); resolve(d); } };
       var send = function() {
+        if (!__sxBrokerPending[id]) return;
         try {
           frame.contentWindow.postMessage(Object.assign({ sxBroker: 1, type: type, id: id, provider: provider, model: model, settings: settings }, extra || {}), SX_BROKER_ORIGIN);
-        } catch (_) { clearTimeout(timer); delete __sxBrokerPending[id]; resolve(null); }
+        } catch (_) { delete __sxBrokerPending[id]; resolve(null); return; }
+        // The clock starts when the message is actually sent, not
+        // while the frame is still loading — a slow first load used
+        // to burn the whole 2.5s budget before anything was posted.
+        timer = setTimeout(function() {
+          delete __sxBrokerPending[id];
+          __sxBrokerDown = true;
+          __sxBrokerDownAt = Date.now();
+          // A frame that does not answer may be a stale cached broker;
+          // tear it down so the next attempt builds a fresh
+          // cache-busted frame instead of reusing the dead one.
+          if (__sxBrokerFrame === frame) teardownBrokerFrame();
+          resolve(null);
+        }, 8000);
       };
       if (frame.dataset.ready === "1") send();
       else frame.addEventListener("load", send);
     });
   }
 
+  async function sxBrokerRequest(type, provider, model, settings, extra) {
+    var d = await sxBrokerRequestOnce(type, provider, model, settings, extra);
+    if (d) { __sxBrokerDown = false; return d; }
+    // One retry on a fresh frame: the first attempt may have hit a
+    // stale cached broker document (pre-fix allowlist) that silently
+    // ignores this origin. The retry's frame is cache-busted, so it
+    // reaches the current broker. Status stays single-attempt — it
+    // runs on its own at startup and must not double the wait.
+    if (type === "status") return null;
+    teardownBrokerFrame();
+    d = await sxBrokerRequestOnce(type, provider, model, settings, extra);
+    if (d) __sxBrokerDown = false;
+    return d;
+  }
+
   async function sxBrokerStatus() {
     if (__sxBrokerStatus) return __sxBrokerStatus;
-    if (__sxBrokerDown) return null;
+    // A failed probe must not latch for the whole page session: after
+    // a short cooldown, probe again (on a fresh cache-busted frame).
+    if (__sxBrokerDown && Date.now() - __sxBrokerDownAt < 15000) return null;
+    __sxBrokerDown = false;
     if (!__sxBrokerStatusPromise) {
       __sxBrokerStatusPromise = sxBrokerRequest("status").then(function(d) {
         __sxBrokerStatusPromise = null;

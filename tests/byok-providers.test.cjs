@@ -109,6 +109,12 @@ assert.ok(core, 'core exported');
   }
   assert.ok(vault.includes('<script src="broker.js?v=__SX_CACHE__"></script>'), 'vault loads build-stamped broker.js');
   assert.ok(!vault.includes('<script src="broker.js"></script>'), 'vault never loads unversioned broker.js');
+  // Client frame: build-keyed cache-bust, never the bare broker root —
+  // an unversioned frame can run a stale cached broker (pre-fix
+  // allowlist) and silently ignore this origin (Trip, 2026-12-15).
+  assert.ok(coreSrc.includes('SX_BROKER_ORIGIN + "/?v="'), 'broker frame URL is cache-busted');
+  assert.ok(!coreSrc.includes('f.src = SX_BROKER_ORIGIN + "/";'), 'broker frame never loads bare broker root');
+  assert.ok(coreSrc.includes('teardownBrokerFrame'), 'dead broker frame is torn down for a fresh retry');
   assert.ok(broker.includes("'deepseek', 'openrouter', 'mistral'"), 'broker providers');
   assert.ok(broker.includes("deepseek: 'https://api.deepseek.com/chat/completions'"));
   assert.ok(broker.includes("openrouter: 'https://openrouter.ai/api/v1/chat/completions'"));

@@ -244,6 +244,22 @@ def verify_broker(tar, build_num):
         raise AssertionError("Broker index.html lacks build-stamped broker.js URL")
     if '<script src="broker.js"></script>' in broker_index:
         raise AssertionError("Broker index.html loads unversioned broker.js")
+    # Client side: the broker iframe URL must be build-keyed too, or a
+    # cached broker document (stale allowlist) survives the deploy in
+    # already-open tabs / HTTP cache (Trip, 2026-12-15).
+    try:
+        bundle = tar.extractfile(
+            "capades.io/public_html/hosted/app-assets/data-features.js"
+        ).read().decode("utf-8")
+    except KeyError:
+        bundle = ""
+    if bundle:
+        if 'SX_BROKER_ORIGIN + "/?v="' not in bundle:
+            raise AssertionError(
+                "Client broker frame URL is not cache-busted")
+        if 'f.src = SX_BROKER_ORIGIN + "/";' in bundle:
+            raise AssertionError(
+                "Client loads bare broker root (stale-cache trap)")
 
 
 def package_app(build_num, out_tar_path, src_app_html):
