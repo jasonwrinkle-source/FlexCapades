@@ -1,4 +1,4 @@
-  /* ---------------- Story guide Way B: paste-back, Dom playback, GibberLink check-in pulse (guide-1106-0847) ----------------
+  /* ---------------- Scene guide Way B: paste-back, Dom playback, GibberLink check-in pulse (guide-1106-0847) ----------------
      The Scene Setter story-guide prompt now requires ONE structured format
      from every AI (see STRUCTURED STORY GUIDE FORMAT in the Setter prompt):
        [MM:SS-MM:SS] Activity name — guidance for the Dom
@@ -214,8 +214,8 @@
       // a flag yet.
       var mtCtxLive = (typeof window.SX.sxZeroProfileActive === "function") ? window.SX.sxZeroProfileActive() : false;
       gwGuideStatus.textContent = g.steps.length
-        ? (guideIsMapTalk() ? "Talk outline queued: " : "Story guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Press Start playback " + (guideIsMapTalk() ? "when the talk begins." : "in the Dom panel when the scene begins.")
-        : (mtCtxLive ? "No talk outline queued — generate one in the Scene Setter first." : "No story guide queued.");
+        ? (guideIsMapTalk() ? "Talk outline queued: " : "Scene guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Press Start playback " + (guideIsMapTalk() ? "when the talk begins." : "in the Dom panel when the scene begins.")
+        : (mtCtxLive ? "No talk outline queued — generate one in the Scene Setter first." : "No scene guide queued.");
     }
     if (gwDomPanel) gwDomPanel.hidden = !g.steps.length;
     renderGuidePlayback();
@@ -267,7 +267,7 @@
     var last = state.guide.steps[state.guide.steps.length - 1];
     if (last && elapsed >= last.end) {
       guidePlay.on = false; guidePlay.paused = false;
-      if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Talk outline finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " progress checks fired. The journal below carries the scheduled activity for every tap." : "Story guide finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " check-in pulses fired. The journal below carries the scheduled activity for every tap.";
+      if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Talk outline finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " progress checks fired. The journal below carries the scheduled activity for every tap." : "Scene guide finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " check-in pulses fired. The journal below carries the scheduled activity for every tap.";
       vibrate([200, 80, 200]);
     }
     if (safetyDlg && safetyDlg.open) renderGuidePlayback();
@@ -536,7 +536,7 @@
     renderJournal();
     if (gwGuideStatus) {
       // Zero-profile (2026-12-07, reworked; Q7): the revision line
-      // names the outline, not a story guide. (The signatures branch
+      // names the outline, not a scene guide. (The signatures branch
       // cannot fire for a talk about the map — there are no
       // signatures to void.) The flag is read inline from state so
       // guideHotSwap stays extractable by the Node suites without its
@@ -686,7 +686,7 @@
         stewardSignNotice.textContent = diff.blockReason;
       } else if (isSex && diff.mutationClass === 3) {
         stewardSignNotice.hidden = false;
-        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Story Guide signatures, pauses Scene Sentinel if running, and requires fresh per-profile e-signing before resuming.";
+        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Scene Guide signatures, pauses Scene Sentinel if running, and requires fresh per-profile e-signing before resuming.";
       } else if (isSex && diff.mutationClass === 2) {
         stewardSignNotice.hidden = false;
         stewardSignNotice.textContent = "Sexcapades Option A rule: Pacing/narrowing adjustment (Class 2) logs a timestamped Amendment alongside your immutable signed baseline without voiding signatures.";
@@ -796,7 +796,7 @@
   }
   window.SX.sxSentinelRenderAll = renderAll;
 
-  // Link Story Guide playback between Scene Setter and Scene Sentinel.
+  // Link Scene Guide playback between Scene Setter and Scene Sentinel.
   // Playing a guide ENTERS Scene Sentinel (Jason report 2026-12-13:
   // "program still doesn't want to enter Scene Sentinel" — playback
   // started, status ticked in the Setter, but the Sentinel view never

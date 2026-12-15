@@ -78,7 +78,7 @@
             delete yt[o], sxSyncUnsavedFlag(), sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit(), !0;
         }
         // Drop a Setter handoff and return Scribe to its independent
-        // brief (2026-12-09, owner ruling): clearing the Story Guide
+        // brief (2026-12-09, owner ruling): clearing the Scene Guide
         // brief field, or the Disconnect from Setter button, releases
         // the piped-in operation and topic scope. The brief help text
         // has always said clearing the field returns Scribe to its
@@ -154,6 +154,36 @@
             }).join(" + ");
         }
 
+        // Scribe form chooser sync (2026-12-14 story restoration):
+        // Discussion / Story on every map, skin genre preselects
+        // the default only; delivery choice shows inside Story.
+        function sxSyncScribeFormField() {
+            const form = typeof sxScribeForm === "function" ? sxScribeForm() : (window.SX.__sxScribeFormChoice || (window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion"));
+            document.querySelectorAll('input[name="scribeForm"]').forEach(r => { r.checked = r.value === form; });
+            const delivery = typeof sxScribeDelivery === "function" ? sxScribeDelivery() : (window.SX.__sxScribeDeliveryChoice || "oneshot");
+            document.querySelectorAll('input[name="scribeDelivery"]').forEach(r => { r.checked = r.value === delivery; });
+            const wrap = e.byId("scribeDeliveryWrap");
+            if (wrap) wrap.hidden = "story" !== form;
+            const desc = e.byId("scribeModeDescription");
+            if (desc) desc.textContent = "discussion" === form
+                ? "Discussion (indaba): voices state their positions with reasons, meeting points and gaps are named, toward consensus. On this map too — reasons people hold their stances, in the open."
+                : (typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()
+                    ? "Story: custom literotica built from the map — ratings as narrative weight, limits excluded, fantasy-only as fantasy. One-shot whole, or installments with prompting where you take part."
+                    : "Story: narrative fiction built from this map — stances lived by characters, reasons as motivation. One-shot whole, or installments with prompting where you take part.");
+            const scope = e.byId("scribeEncounterScope");
+            if (scope) scope.hidden = "discussion" !== form || Boolean(scribeEncounterHandoff);
+        }
+        document.querySelectorAll('input[name="scribeForm"], input[name="scribeDelivery"]').forEach(r => {
+            r.addEventListener("change", () => {
+                if (!r.checked) return;
+                const form = document.querySelector('input[name="scribeForm"]:checked')?.value;
+                const delivery = document.querySelector('input[name="scribeDelivery"]:checked')?.value;
+                if (window.SX.sxSetScribeForm) window.SX.sxSetScribeForm(form, delivery);
+                else { window.SX.__sxScribeFormChoice = form; window.SX.__sxScribeDeliveryChoice = delivery; }
+                sxSyncScribeFormField();
+                sxSyncScribeOperationField();
+            });
+        });
         function sxOpenScribeChoice(t, handoff = null) {
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
@@ -244,6 +274,7 @@
             // instead of claiming "one profile" or asking for a
             // profile tab.
             if (!valid.length && e.byId("scribeChoiceIntro")) e.byId("scribeChoiceIntro").textContent = "No profiles selected: Generate talks about the map itself — its archetypes' recorded positions and the questions they raise. Use the brief below to guide it.";
+            sxSyncScribeFormField();
             // (Pre-existing syntax repair, 2026-12-07: the Scene Scout
             // promotion put this `const` in the middle of a comma
             // expression, which is a syntax error and broke the whole
@@ -897,7 +928,7 @@
                 }
                 const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]), sxSharedData = sxSharedIds.length ? sxScribeMatchData(sxSharedIds, 1 === sxSharedIds.length) : null;
                 const o = "porn" === scribeMode, s = e.byId("scribeTitle"), l = e.byId("scribeModeSummary");
-                if (s) s.textContent = o ? (sxScribeIsDiscussion() ? "Scribe — Discussion" : "Scribe — Story") : "Scribe — Story Guide";
+                if (s) s.textContent = o ? (sxScribeIsDiscussion() ? "Scribe — Discussion" : "Scribe — Story") : "Scribe — Scene Guide";
                 if (l) l.textContent = o ? (sxScribeIsDiscussion() && window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.panel && window.SX.SX_SCRIBE.panel.summary ? window.SX.SX_SCRIBE.panel.summary : "Fictional storytelling for enjoyment and fantasy — not a real-world plan.") : "Practical coordination guidance for real-world use — not fiction; confirm every activity together.";
                 sxNovelAiFields = null;
                 sxPrepScribeDialog(sxSharedData, !0);
@@ -927,7 +958,7 @@
                 if (briefEl && !briefEl.hidden) {
                     try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("05-compatibility:583", _); }
                 }
-            }("porn", sxScribeIsDiscussion() ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
+            }("porn", sxScribeIsDiscussion() || !(typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()) ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
             } catch (err) {
                 try { window.SX.sxErrLog("scribe-prompt-click", err); } catch (_) {}
                 if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "The prompt could not be generated — this page may be running mixed app files after an update. Reload the page, then click Prompt again.";
@@ -1002,7 +1033,7 @@
             if (ids.length < 1) return;
             const st = sxSceneCastPrefs(ids), tg = ev.target, isNegotiationLength = "setterNegotiationLength" === tg.id || "setterNegotiationLengthUnit" === tg.id;
             if ("setterLength" === tg.id) st.length = String(tg.value || "5").trim() || "5"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "paragraphs"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else if ("setterOperation" === tg.name) st.operation = String(tg.value || ""); else return;
-            sxStoreSceneGuide(ids), isNegotiationLength ? e.byId("negotiationGuideStatus") && (e.byId("negotiationGuideStatus").textContent = sxSetterIsModeration() ? "Discussion agreement length saved." : "Negotiation guide length saved.") : e.byId("negotiationCopyStatus") && (e.byId("negotiationCopyStatus").textContent = sxSetterIsModeration() ? "Story guide settings saved." : "Story guide settings saved.");
+            sxStoreSceneGuide(ids), isNegotiationLength ? e.byId("negotiationGuideStatus") && (e.byId("negotiationGuideStatus").textContent = sxSetterIsModeration() ? "Discussion agreement length saved." : "Negotiation guide length saved.") : e.byId("negotiationCopyStatus") && (e.byId("negotiationCopyStatus").textContent = sxSetterIsModeration() ? "Scene guide settings saved." : "Scene guide settings saved.");
         }), 
         e.byId("copyScenePrompt") && e.byId("copyScenePrompt").addEventListener("click", async function() {
             const n = e.byId("scenePromptText"), i = e.byId("sceneDownloadStatus"), a = e.byId("copyScenePrompt"), r = currentScribePrompt();

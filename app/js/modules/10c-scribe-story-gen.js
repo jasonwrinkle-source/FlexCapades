@@ -47,8 +47,12 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
     }
   };
 
+  function scribeIsDiscussionForm() {
+    if (typeof window.SX.sxScribeIsDiscussion === "function") return window.SX.sxScribeIsDiscussion();
+    return !!(window.SX.SX_SCRIBE && "discussion" === window.SX.SX_SCRIBE.genre);
+  }
   function scribeTargetNoun() {
-    return window.SX.SX_SCRIBE && "discussion" === window.SX.SX_SCRIBE.genre ? "discussion" : "story";
+    return scribeIsDiscussionForm() ? "discussion" : "story";
   }
 
   var keyCtx = {
@@ -177,7 +181,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
     privateBtn.textContent = "Private Internal Indaba";
     genStoryBtn.insertAdjacentElement("afterend", privateBtn);
     function syncPrivateButton() {
-      privateBtn.hidden = !(window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.genre === "discussion" &&
+      privateBtn.hidden = !(scribeIsDiscussionForm() &&
         typeof window.SX.sxPrivateIndabaInput === "function" && window.SX.sxPrivateIndabaInput());
     }
     window.SX.sxSyncPrivateIndabaButton = syncPrivateButton;
@@ -292,19 +296,23 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
         }
       }, 120000);
 
-      var isDisc = Boolean(window.SX.SX_SCRIBE && "discussion" === window.SX.SX_SCRIBE.genre);
+      var isDisc = scribeIsDiscussionForm();
       var indabaCopy = window.SX.SX_INDABA_COPY || null;
       var systemPrompt = isDisc
         ? (indabaCopy && indabaCopy.system ? indabaCopy.system : "You are Scribe, a writer of exemplary indabas: meetings of distinct perspectives toward understanding. Write for a listener who wants to discover what makes these perspectives intelligible to one another. Your work is an imagined exploration grounded in supplied profiles, not a transcript or a prediction of what real people will say. Intellectual fidelity and human readability are equally essential. Do not manufacture movement, consensus, evidence or personal motives.")
-        : "You are an expert creative writer specializing in rich, consensual, descriptive adult fiction and Literotica-style narratives.";
+        : (typeof window.SX.sxScribeExplicitCeiling === "function" && window.SX.sxScribeExplicitCeiling()
+            ? "You are an expert creative writer specializing in rich, consensual, descriptive adult fiction and Literotica-style narratives."
+            : "You are Scribe, a writer of narrative fiction built from a stance map: positions lived by characters in scenes, reasons as motivation, every voice steelmanned, no invented positions.");
 
       var scribeBudget = scribeTokenBudget(prompt);
       var fullPrompt = prompt + (isDisc
         ? (indabaCopy && typeof indabaCopy.byok === "function"
             ? indabaCopy.byok(scribeBudget)
             : ("\n\nWrite the finished indaba now, in the requested output format. Aim for " + (scribeBudget.text || "the supplied length budget") + "; prioritize fidelity, coverage and natural pacing over exact paragraph count. No code, file output or meta commentary. Keep speaker labels if requested."))
-        : ("\n\nWrite the complete, immersive narrative scene now as plain text, strictly honoring all character roles, boundaries, and pacing detailed above. Return ONLY plain text prose: do NOT generate code, Python scripts, ReportLab commands, or PDF/file outputs." +
-           "\n\nTarget length: " + scribeBudget.text + ". Do not stop early: keep writing until the full target length is reached."));
+        : (typeof window.SX.sxScribeDelivery === "function" && "installments" === window.SX.sxScribeDelivery()
+            ? "\n\nWrite the first installment now as plain text prose, strictly honoring all boundaries and pacing detailed above, and stop at the decision point with your prompt to the person. Return ONLY the installment and its closing prompt: no code, scripts, or file outputs."
+            : ("\n\nWrite the complete, immersive narrative scene now as plain text, strictly honoring all character roles, boundaries, and pacing detailed above. Return ONLY plain text prose: do NOT generate code, Python scripts, ReportLab commands, or PDF/file outputs." +
+               "\n\nTarget length: " + scribeBudget.text + ". Do not stop early: keep writing until the full target length is reached.")));
 
       var narrateBridge = window.SX.sxScribeNarrate;
 

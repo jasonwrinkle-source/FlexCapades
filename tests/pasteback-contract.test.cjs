@@ -5,7 +5,7 @@ const ctx={console};vm.createContext(ctx);
 vm.runInContext('function activeSkinId(){return "questcapades";}',ctx);
 for(const n of ["sxPastebackContractInstruction","sxParsePredictedRatings","sxParsePredictedReasons","sxParsePredictedAnnotations"])vm.runInContext(extract(n),ctx);
 const contract=ctx.sxPastebackContractInstruction({participants:[{name:"Jason"},{name:"Shel"}]});
-for(const needle of ["MAP: questcapades","PROFILE: <name>","explicit:","inferred:","uncertain:","never zero","never infer receptivity merely from advocacy","personal reason:","would move if:","Veil","story guide","FULL MAP"])assert.ok(contract.includes(needle),needle);
+for(const needle of ["MAP: questcapades","PROFILE: <name>","explicit:","inferred:","uncertain:","never zero","never infer receptivity merely from advocacy","personal reason:","would move if:","Veil","scene guide","FULL MAP"])assert.ok(contract.includes(needle),needle);
 const VALID={xqu0016:{label:"High Fantasy",poles:["give","receive"]},xpo0001:{label:"Support",poles:["support","oppose"]},xqu0076:{label:"Character Mortality",poles:["line"],widget:"trilinear-line"},xqu0030:{label:"Solo",poles:["self"],single:true,widget:"monopole-slider"}};
 const receipt=`guide text\n<<<PREDICTED_RATINGS_START>>>\nMAP: questcapades\nPROFILE: Jason\nxqu0016 | give=75, receive=90, appetite@give=60 | explicit: run and play\nxqu0076 | line@advocacy=-60, line@receptivity=5 | inferred: costly reversible\nPROFILE: Shel\nxpo0001 | support@advocacy=50, support@receptivity=65 | explicit: endorsed\nxqu0030 | this-appeals@advocacy=38 | uncertain: no strength\n<<<PREDICTED_RATINGS_END>>>`;
 const r=ctx.sxParsePredictedRatings(receipt,VALID,["Jason","Shel"]);

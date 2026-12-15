@@ -1,0 +1,46 @@
+// Scribe story restoration (owner ruling 2026-12-14): two forms
+// Discussion/Story on every map, skin genre default + explicitness
+// ceiling only, prompted installments inside story mode, story
+// receipt, Scene Guide rename.
+const { readFileSync } = require("node:fs");
+const assert = require("node:assert/strict");
+const read = p => readFileSync(p, "utf8");
+const scribe = read("app/js/modules/05b-scribe.js");
+const prompts = read("app/js/modules/05b2-scribe-prompts.js");
+const compat = read("app/js/modules/05-compatibility.js");
+const html = read("app/html/03-views.html");
+const manual = read("app/companion.html");
+
+// Form chooser in dialog, delivery inside story.
+for (const id of ["scribeFormDiscussion", "scribeFormStory", "scribeDeliveryOneshot", "scribeDeliveryInstallments", "scribeDeliveryWrap"])
+  assert.ok(html.includes(id), id);
+assert.ok(html.includes("Installments with prompting"));
+
+// Skin genre is default only; user choice overrides.
+assert.ok(scribe.includes("sxScribeSkinDefaultForm"));
+assert.ok(scribe.includes("sxScribeFormChoice"));
+assert.ok(scribe.includes("window.SX.sxSetScribeForm"));
+assert.ok(compat.includes("sxSyncScribeFormField"));
+
+// Explicitness ceiling: erotic composer only under Explicitness label.
+assert.ok(scribe.includes("sxScribeExplicitCeiling"));
+assert.ok(scribe.includes("sxComposeScribeStoryVanilla(promptCtx)"));
+assert.ok(prompts.includes("function sxComposeScribeStoryVanilla"));
+assert.ok(prompts.includes("reasons ride as character motivation"));
+
+// Prompted installments delivery contract.
+assert.ok(prompts.includes("DELIVERY — INSTALLMENTS WITH PROMPTING"));
+assert.ok(prompts.includes("participant in the story"));
+assert.ok(prompts.includes("DELIVERY — ONE-SHOT"));
+
+// Story receipt in same paste-back grammar.
+assert.ok(scribe.includes("STORY RECEIPT"));
+assert.ok(scribe.includes("const ratingSection = isStory"));
+
+// Scene Guide rename; story owns its name.
+assert.ok(!html.includes("Story Guide"), "html rename");
+assert.ok(!manual.includes("Story Guide"), "manual rename");
+assert.ok(manual.includes("two forms on every map"));
+assert.ok(!manual.includes("depends on the skin, not on the button"));
+
+console.log("scribe-story-restoration: PASS");

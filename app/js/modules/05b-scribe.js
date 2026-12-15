@@ -48,12 +48,46 @@
             const t = Math.max(0, Math.min(100, Number(e) || 0));
             return t <= 20 ? "tentatively Curious about" : t <= 35 ? "strongly Curious about" : t <= 55 ? "moderately Want to do" : t <= 79 ? "strongly Want to do" : "very strongly Want to do";
         }
-        // The active skin's Scribe genre: "discussion" on the vanilla
-        // stance/belief maps, "story" on Sexcapades. The loader sets
-        // window.SX.SX_SCRIBE from the skin JSON's `scribe` section.
-        function sxScribeIsDiscussion() {
-            return !!(window.SX.SX_SCRIBE && "discussion" === window.SX.SX_SCRIBE.genre);
+        // Scribe form (owner ruling 2026-12-14, story restoration):
+        // two forms on every map — Discussion (indaba) and Story —
+        // chosen by the person. The skin's `scribe.genre` only sets
+        // the default (Sex/Dance Story, others Discussion) and the
+        // explicitness ceiling; it no longer forces the form.
+        // Choice state lives on window.SX so the bootstrap dialog
+        // can set it before the lazy Scribe pack loads.
+        const sxScribeFormChoiceGet = () => window.SX.__sxScribeFormChoice || null;
+        const sxScribeFormChoiceSet = v => { window.SX.__sxScribeFormChoice = v; };
+        function sxScribeSkinDefaultForm() {
+            return window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion";
         }
+        function sxScribeForm() {
+            const c = sxScribeFormChoiceGet(); return "discussion" === c || "story" === c ? c : sxScribeSkinDefaultForm();
+        }
+        function sxScribeIsDiscussion() {
+            return "discussion" === sxScribeForm();
+        }
+        function sxScribeIsStoryForm() {
+            return "story" === sxScribeForm();
+        }
+        function sxScribeDelivery() {
+            return "installments" === window.SX.__sxScribeDeliveryChoice ? "installments" : "oneshot";
+        }
+        // The explicitness ceiling is the skin's: only a skin whose
+        // slider is literally Explicitness (Sexcapades) may carry
+        // erotic story targets; every other map's story stays in
+        // that map's own vocabulary (vanilla law).
+        function sxScribeExplicitCeiling() {
+            return !!(window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.explicitness && "Explicitness" === window.SX.SX_SCRIBE.explicitness.label);
+        }
+        window.SX.sxScribeForm = sxScribeForm;
+        window.SX.sxScribeIsDiscussion = sxScribeIsDiscussion;
+        window.SX.sxScribeDelivery = sxScribeDelivery;
+        window.SX.sxScribeExplicitCeiling = sxScribeExplicitCeiling;
+        window.SX.sxSetScribeForm = function(form, delivery) {
+            sxScribeFormChoiceSet("discussion" === form || "story" === form ? form : null);
+            if ("installments" === delivery || "oneshot" === delivery) window.SX.__sxScribeDeliveryChoice = delivery;
+            return sxScribeForm();
+        };
         // The active skin's Scene Setter genre: "moderation" on the
         // vanilla stance/belief maps, "play" on Sexcapades. The loader
         // sets window.SX.SX_SETTER from the skin JSON's `sceneSetter`
@@ -333,7 +367,7 @@
         }
         function gdPairReport(e, t, sxSettings) {
                 // Scribe's pair percentage comes from the sync engine v1.1:
-                // the Play headline for story guides, the Conversation Kink
+                // the Play headline for scene guides, the Conversation Kink
                 // Factor for stories. No second formula survives here.
                 const pair = sxPairByIds(e, t, sxSettings), story = "porn" === scribeMode, u = [], p = [];
                 if (pair) pair.topics.forEach(rec => {
@@ -609,7 +643,7 @@
         // tones (suggestive, explicit); anything unrecognized falls back
         // to the general-AI target "grok". The NovelAI target always
         // writes a story, whatever the caller asked for; the YoBitch
-        // target always writes a story guide; every other target follows
+        // target always writes a scene guide; every other target follows
         // the caller's mode ("treatment" for a multi-profile cast,
         // "porn" for a single profile).
         function sxResolveScribeMode(target, callerMode) {
@@ -643,7 +677,7 @@
                 shortName: "YoBitch",
                 storyMeta: "AI story",
                 head: () => "YoBitch story-guide prompt, ready to download and upload into Muse.",
-                title: () => "YoBitch story guide",
+                title: () => "YoBitch scene guide",
                 intro: () => "Includes slider ratings, all five topic markers, overlap results, limits, safeword decisions, and aftercare needs. Download it for the full guide.",
                 help: () => "Copy the full prompt below or download it as a text file, then give it to YoBitch in a Muse chat.",
                 note: (story, single) => `YoBitch story-guide prompt generated from ${single ? "the loaded profile, including limits, safeword decisions, and aftercare needs" : "the selected profiles, overlap results, limits, safewords, and aftercare needs"}.`
@@ -653,7 +687,7 @@
                 shortName: "Strict AI",
                 storyMeta: "Strict-AI story",
                 head: () => "Toned-down prompt for Gemini, ChatGPT, or another strict AI, ready to download.",
-                title: story => story ? "Suggestive story" : "Toned-down story guide",
+                title: story => story ? "Suggestive story" : "Toned-down scene guide",
                 intro: () => "Uses suggestive, non-graphic language while preserving slider ratings, every topic marker, recorded boundaries, and roles.",
                 help: () => "Copy the prompt below or download it, then give it to Gemini, ChatGPT, or another strict AI.",
                 note: story => `Strict-AI ${story ? "story" : "story-guide"} prompt generated with suggestive, non-graphic language.`
@@ -663,7 +697,7 @@
                 shortName: "Suggestive",
                 storyMeta: "Suggestive story",
                 head: () => "Suggestive prompt for a moderately strict AI, ready to download.",
-                title: story => story ? "Suggestive story" : "Suggestive story guide",
+                title: story => story ? "Suggestive story" : "Suggestive scene guide",
                 intro: () => "Uses sensual, non-graphic language while preserving slider ratings, every topic marker, recorded boundaries, and roles.",
                 help: () => "Copy the prompt below or download it, then give it to a moderately strict AI such as Gemini, ChatGPT, or Claude.",
                 note: story => `Suggestive ${story ? "story" : "story-guide"} prompt generated with sensual, non-graphic language.`
@@ -673,7 +707,7 @@
                 shortName: "Explicit",
                 storyMeta: "Explicit story",
                 head: () => "Explicit prompt with a restrained tone, ready to download.",
-                title: story => story ? "Explicit story" : "Explicit story guide",
+                title: story => story ? "Explicit story" : "Explicit scene guide",
                 intro: () => "Uses restrained, explicit language while preserving slider ratings, every topic marker, recorded boundaries, and roles.",
                 help: () => "Copy the full prompt below or download it as a text file, then give it to Grok, Claude, or another capable AI.",
                 note: story => `Explicit ${story ? "story" : "story-guide"} prompt generated with restrained, explicit language.`
@@ -683,10 +717,10 @@
                 shortName: "AI-agnostic",
                 storyMeta: "AI story",
                 head: story => sxScribeIsDiscussion() ? "AI-agnostic discussion prompt, ready to download and upload into Grok, Gemini, Claude, or another capable AI." : story ? "AI-agnostic story prompt, ready to download and upload into Grok, Gemini, Claude, or another capable AI." : "AI-agnostic story-guide prompt, ready to download.",
-                title: story => sxScribeIsDiscussion() && story ? "Informed discussion" : story ? "Literotica-style story" : "Story guide",
+                title: story => sxScribeIsDiscussion() && story ? "Informed discussion" : story ? "Literotica-style story" : "Scene guide",
                 intro: (story, single) => sxScribeIsDiscussion() ? "Weighted from the recorded pole stances. Positions come only from the recorded stances; the discussion steelmans each side and follows the agreement where the profiles overlap." : story ? "Weighted from slider ratings and all five topic markers. Limits stay out; favorites lead; fantasy-only stays clearly imagined; already-tried becomes past experience." : single ? "Built from this profile’s slider ratings and all five topic markers. Limits and fantasy-only topics stay out of practical play." : "Built from compatible ratings, all five topic markers, and the filled negotiation checklist.",
                 help: () => "Copy the full prompt below or download it as a text file, then give it to Grok, Gemini, Claude, or another capable AI.",
-                note: (story, single) => sxScribeIsDiscussion() && story ? "AI-agnostic discussion prompt generated from the selected profile data." : story ? "AI-agnostic story prompt generated from the selected profile data." : `AI-agnostic story guide generated from ${single ? "the loaded profile" : "the current Group and negotiation checklist"}.`
+                note: (story, single) => sxScribeIsDiscussion() && story ? "AI-agnostic discussion prompt generated from the selected profile data." : story ? "AI-agnostic story prompt generated from the selected profile data." : `AI-agnostic scene guide generated from ${single ? "the loaded profile" : "the current Group and negotiation checklist"}.`
             }
         };
         // One-line expectation for each operation, shown under both
@@ -774,7 +808,7 @@
             return sxPhaseSection("scribe", "Organize the output into the following phases, in this order, pacing each phase to its stated duration and transitioning clearly between phases:");
         }
         function setterPhaseSection() {
-            return sxPhaseSection("setter", sxSetterIsModeration() ? "Organize the story guide into the following phases, in this order, pacing each phase to its stated duration and transitioning clearly between phases:" : "Organize the story guide into the following phases, in this order, pacing each phase to its stated duration and transitioning clearly between phases:");
+            return sxPhaseSection("setter", sxSetterIsModeration() ? "Organize the scene guide into the following phases, in this order, pacing each phase to its stated duration and transitioning clearly between phases:" : "Organize the scene guide into the following phases, in this order, pacing each phase to its stated duration and transitioning clearly between phases:");
         }
         // Phase toggle wiring shared by both dialogs (refactor F2):
         // the prefix selects the dialog ("scribe" or "setter"); each
@@ -795,8 +829,8 @@
         function setterDetailsSection() {
             const t = String(e.byId("setterDetails")?.value || "").trim();
             if (!t) return "";
-            if (sxSetterIsModeration()) return [ "DISCUSSION DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the story guide wherever they fit the binding agreement above. If any part conflicts with a binding limit, an excluded topic, or another binding requirement, omit the conflicting part." ].join("\n");
-            return [ "SCENE DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the story guide wherever they fit the binding negotiation checklist above. If any part conflicts with a hard limit, a red topic, or another binding requirement, omit the conflicting part." ].join("\n");
+            if (sxSetterIsModeration()) return [ "DISCUSSION DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the scene guide wherever they fit the binding agreement above. If any part conflicts with a binding limit, an excluded topic, or another binding requirement, omit the conflicting part." ].join("\n");
+            return [ "SCENE DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the scene guide wherever they fit the binding negotiation checklist above. If any part conflicts with a hard limit, a red topic, or another binding requirement, omit the conflicting part." ].join("\n");
         }
 
         // On-screen brief rendering (writers refactor, Phase 1):
@@ -814,7 +848,7 @@
                 ? `Top ${f.curious.length} of ${f.totalCurious} curious`
                 : `${f.curious.length} curious`;
             const opLabel = s ? "" : "full_arc" === scribeOperation ? "Full arc (⋈⊙⊖)" : "minus" === scribeOperation ? "Circle Minus (⊖)" : "straight" === scribeOperation ? "Common ground (⊙)" : "Communion (⋈)";
-            n(e.byId("sceneBriefMeta"), `<span>${sxEscapeHtmlText(b)}</span>${opLabel ? `<span>${sxEscapeHtmlText(opLabel)}</span>` : ""}<span>${u ? (isDisc ? "Informed discussion" : targetInfo.storyMeta) : `${k} story guide`}</span><span>Target ${sxEscapeHtmlText(scribeLengthValue)} ${unitWord(scribeLengthValue, scribeLengthUnit)} · ${sxEscapeHtmlText("detailed" === scribeDetailLevel ? "high detail" : "concise" === scribeDetailLevel ? "concise" : "balanced detail")}</span>${s ? "" : `<span>Cast ${sxWriterLeniency}</span>`}<span>${estCountText}</span><span>${curCountText}</span>${g.length ? `<span>${g.length} ${sxMarkLabel("fantasyonly").label.toLowerCase()} ${u ? (isDisc ? "kept as ideas" : "kept fictional") : "excluded"}</span>` : ""}${m.length ? `<span>${m.length} ${sxMarkLabel("alreadytried").label.toLowerCase()}</span>` : ""}<span>${f.limits} ${sxMarkLabel("limit").label.toLowerCase()}${1 === f.limits ? "" : "s"} excluded</span>`);
+            n(e.byId("sceneBriefMeta"), `<span>${sxEscapeHtmlText(b)}</span>${opLabel ? `<span>${sxEscapeHtmlText(opLabel)}</span>` : ""}<span>${u ? (isDisc ? "Informed discussion" : targetInfo.storyMeta) : `${k} scene guide`}</span><span>Target ${sxEscapeHtmlText(scribeLengthValue)} ${unitWord(scribeLengthValue, scribeLengthUnit)} · ${sxEscapeHtmlText("detailed" === scribeDetailLevel ? "high detail" : "concise" === scribeDetailLevel ? "concise" : "balanced detail")}</span>${s ? "" : `<span>Cast ${sxWriterLeniency}</span>`}<span>${estCountText}</span><span>${curCountText}</span>${g.length ? `<span>${g.length} ${sxMarkLabel("fantasyonly").label.toLowerCase()} ${u ? (isDisc ? "kept as ideas" : "kept fictional") : "excluded"}</span>` : ""}${m.length ? `<span>${m.length} ${sxMarkLabel("alreadytried").label.toLowerCase()}</span>` : ""}<span>${f.limits} ${sxMarkLabel("limit").label.toLowerCase()}${1 === f.limits ? "" : "s"} excluded</span>`);
             const establishedLabels = f.established.map(e => e.label).join(" · ") || "None recorded", curiousLabels = f.curious.map(e => e.label).join(" · ") || "None recorded";
             e.byId("sceneNegotiationTitle").textContent = u ? (isDisc ? ("minus" === scribeOperation ? "Circle Minus ingredients" : "straight" === scribeOperation ? "Common ground ingredients" : "full_arc" === scribeOperation ? "Full arc ingredients (3 movements)" : "Discussion ingredients") : ("minus" === scribeOperation ? "Contrasting story ingredients" : "Story ingredients")) : "Negotiation notes";
             const roleDynamicItem = p.length ? `<li><strong>Established role dynamic</strong><span>${sxEscapeHtmlText(h)} Keep these dominant/submissive roles stable; do not suggest switching them.</span></li>` : "";
@@ -875,7 +909,7 @@
             if (!topics.length) return null;
             const lines = topics.map(x => "- " + sxSceneNodeLabel(x.id, ids) + (x.primaryOp ? " (" + x.primaryOp + ")" : ""));
             return {castIds: ids, operation: plan.operation, topicIds: topics.map(x => x.id),
-                guideText: "UNTIMED CONVERSATIONAL SCOPE — not a story guide, not consent to activities.\n" + lines.join("\n"),
+                guideText: "UNTIMED CONVERSATIONAL SCOPE — not a scene guide, not consent to activities.\n" + lines.join("\n"),
                 illustration: sxGetScribeIllustration(),
                 isModeration: sxScribeIsDiscussion(), rev: 1, includeHardExcluded: false, discussionOnly: true};
         };
@@ -914,7 +948,9 @@
             // composer — opt out here so it appears once.
             var opts = participants.length > 1 ? { participants: participants, widget: false } : { widget: false };
             var parts = [
-                "PREDICTED RATINGS FOR THIS TALK — after the finished talk, look back over everything each person said in the conversation and forecast their likely post-indaba positions in the block below: a genuine prediction, not a reproduction of the ratings they came in with. The block is separate from the talk: never interrupt the talk to ask for a rating, never end a section with a question owed to the listener, and never let the capture turn the talk into an interview.",
+                sxScribeIsDiscussion()
+                    ? "PREDICTED RATINGS FOR THIS TALK — after the finished talk, look back over everything each person said in the conversation and forecast their likely post-indaba positions in the block below: a genuine prediction, not a reproduction of the ratings they came in with. The block is separate from the talk: never interrupt the talk to ask for a rating, never end a section with a question owed to the listener, and never let the capture turn the talk into an interview."
+                    : "STORY RECEIPT — when the story is finished (one-shot: after the complete story; installments: only when the person draws the story to a close), look back over what the session surfaced — positions the person endorsed, redirected toward, or reacted to in character or out of it — and forecast their likely positions in the block below: a genuine prediction, not a reproduction of the ratings they came in with, and never a claim that fiction is testimony. The receipt sits after and outside the story: never interrupt the story to ask for a rating, and never let the capture turn the story into an interview. Include the FUTURE_QUESTIONS block with questions for pondering and the next conversation.",
                 window.SX.sxPredictedRatingsInstruction(ids, opts)
             ];
             if (typeof window.SX.sxPredictedReasonsInstruction === "function") {
@@ -968,7 +1004,7 @@
                 // builder above. Only the fantasy-only case keeps the
                 // old empty-prompt behavior: those topics are
                 // deliberately excluded from a practical guide.
-                if (!isStory && fantasyTopics.length) return e.byId("sceneAvailability").textContent = "Only fantasy-only topics are available. Add a real-world interest before creating a practical story guide.",
+                if (!isStory && fantasyTopics.length) return e.byId("sceneAvailability").textContent = "Only fantasy-only topics are available. Add a real-world interest before creating a practical scene guide.",
                 e.byId("scenePromptText").value = "", scribePromptCache = "", scribePrivateScope = null,
                 (typeof window.SX.sxSyncPrivateIndabaButton === "function" && window.SX.sxSyncPrivateIndabaButton()),
                 void (e.byId("sceneBrief").hidden = !0);
@@ -983,14 +1019,18 @@
             const promptCtx = { castIds, isSingle, isStory, leadName, castNames, castNameList, castSummary, establishedKindLabel, targetInfo, targetDisplayName, roleDynamics, roleDynamicText, fantasyTopics, triedTopics, promptMatchData, sections: null };
             sxRenderScribeBrief(promptCtx);
             promptCtx.sections = sxScribeSharedSections(castIds, isSingle, isStory, roleDynamics, promptMatchData, fantasyTopics, triedTopics);
-            const composedPrompt = isStory ? (sxScribeIsDiscussion() ? sxComposeScribeDiscussion(promptCtx) : sxComposeScribeStory(promptCtx)) : sxComposeScribeGuide(promptCtx);
+            const composedPrompt = isStory ? (sxScribeIsDiscussion() ? sxComposeScribeDiscussion(promptCtx) : sxScribeExplicitCeiling() ? sxComposeScribeStory(promptCtx) : sxComposeScribeStoryVanilla(promptCtx)) : sxComposeScribeGuide(promptCtx);
             let finalPrompt = sxFinishScribePrompt(composedPrompt, promptCtx);
             // Paste-back loop (owner order 2026-12-11): discussion
-            // Scribe only — a story or story guide records no
+            // Scribe only — a story or scene guide records no
             // ratings. A new prompt voids suggestions pasted for
             // the old one, same freshness rule as the zero-profile
             // builder.
-            const ratingSection = sxScribeIsDiscussion()
+            // Story receipt (2026-12-14): a story session returns
+            // discoveries through the same paste-back grammar as a
+            // discussion — ratings/reasons surfaced, future
+            // questions — after the story, never inside it.
+            const ratingSection = isStory
                 ? sxScribeRatingPasteSection(castIds, promptMatchData.established.concat(promptMatchData.curious).map(x => x.id))
                 : (window.SX.sxScribeRatingPasteContext = null, "");
             if (ratingSection) finalPrompt = [finalPrompt, ratingSection].join("\n\n");
@@ -1109,15 +1149,14 @@
             // skin's scribe genre is held at "discussion" for the
             // duration of this synchronous computation and restored
             // before returning. No await inside: no interleaving.
-            var scribeCfg = window.SX && window.SX.SX_SCRIBE;
-            var prevGenre = scribeCfg ? scribeCfg.genre : undefined;
+            var prevForm = sxScribeFormChoiceGet();
             var raw;
             try {
-                if (scribeCfg) scribeCfg.genre = "discussion";
+                sxScribeFormChoiceSet("discussion");
                 var op = ids.length < 2 ? "single" : (operation || "cross");
                 raw = sxEncounterMatchData(ids, op);
             } finally {
-                if (scribeCfg) scribeCfg.genre = prevGenre;
+                sxScribeFormChoiceSet(prevForm);
             }
             if (!raw) return empty;
             // Scope to the picked topics: the talk stays inside the
