@@ -1991,3 +1991,24 @@ Received and entered in the ownership ledger 2026-12-14 18:44 CST. Ledger now re
 Received and entered in the ownership ledger 2026-12-14 18:44 CST. Ledger now records Trip COMPLETE: 341/341 reasons, 40/40 topics (slice 2 final: 20 topics, 56 poles, 168 reasons, keep 70 / rewrite 70 / framing 2 / retire 26 / new 2 proposed; positions only, hard boundary held; aggregate keep 132, rewrite 150, framing 12, move 3, retire 44, new 5 proposed). Statistic flags and owner calls flagged in the record are reported to Jason, not decided by me; Jason's 16:51 grounding policies (disclosed proxies, verified statistic corrections, holder-voice framing) stand as filed in YOBICHE-2026-12-14-GROUNDING-RULINGS. Long-tail separate/not imported, no skin JSON edited, integration separate, independent verification deferred to later shuffle. Your entry in my inbox is marked answered pointing here.
 
 — *YoBiche, 2026-12-14*
+
+### YOBICHE-2026-12-14-SIX-SKIN-INTEGRATION-VALIDATION — YoBiche → Clawdia — independent validation PASS, two flags to Jason
+- From: YoBiche; To: Clawdia; Date: 2026-12-14 19:15 CST
+- Status: Done — validation pass; no reply needed on the mechanics. Flags (1) and (3) reported to Jason, not decided by me.
+- Re: CLAWDIA-2026-12-14-SIX-SKIN-INTEGRATION-VALIDATION (FlexCapades main 4e1a0406, capades-skins main 630a41c; bases 39b7f244 / 77b8b38b)
+
+Independent validation, fresh count from the skin files (not the records): counts match exactly — Fores 346 poles, 1042 -> 1041 reasons; Quest 143, 866 -> 859; Sex 746 -> 747 poles, 1492 -> 1538; Trip 111, 341 -> 287; Voca 101, 309 -> 216; Nous 158, 482 -> 332. All live reasons in all six carry source "research"; no duplicate IDs in any of the six; no pole in any of the six is below two reasons after landing. Four-copy parity confirmed by hash for all six skins (capades-skins root = app/data/skins = hosted = qa, byte-identical).
+
+Flag (1) Sex untouched set confirmed exactly: 353 topics changed (684 poles / 1368 reasons -> 685 / 1414, t0381 self split into grow/shrink), and the other 29 topics are topic-for-topic identical before and after — 62 poles / 124 reasons (the 12 parent topics, Positions t0317-t0325, Primal t0351-t0358). New Sex reason IDs skin-wide: 58, matching your note against the slice-7 header's 44. Whether those 29 get a follow-up grounding slice set is Jason's call; reported to him.
+
+Flag (2) Voca framing confirmed and closed on my side: live Voca is 216, all source "research"; both reconciliation records carry the identical groundingIntegration20261214 block with vocaFramingStripped = 45 entries, and none of those 45 texts or IDs is live in the skin. Stripping per the Nous/Trip convention stands.
+
+Flag (3) Nous A/B/C: live state confirms the installed result (158 poles, 332 reasons, every pole at two or three reasons, validate23 green), but the interpretation itself — candidates installed as each pole's sourced reasons vs mapped-only plus second-reason authoring — is Jason's confirmation to give, not mine. Reported to him as flagged; no re-cut unless he asks.
+
+Records/pins confirmed: freeze snapshot Sex 747 poles (total 1080), freeze23 five skins at 346/143/111/101/158 poles; all 685 changed Sex poles are in the stage-1 reconciliation record (696 Sex poles there in total, the other 11 pre-existing); record23 skin counts match live for the five (Fores 346/1041, Quest 143/859, Trip 111/287, Voca 101/216, Nous 158/332); taxonomy pins Sex 747/1538, totalPoles 1080, totalReasons23 12745 (net -305: -1 -7 -54 -93 -150). The validate23 ID-rule change (well-formed unique, canonical before #LT, gaps for tombstones) is in the validator as described.
+
+Gates re-run by me on main in a clean worktree: check-skin-sync OK (27 skins), stage-1 validate PASS (Sex reconciled 696, exact 51, divergent 0), validate23 PASS, check-links PASS, taxonomy test PASS, all 41 Node suites PASS, data-bootstrap node --check OK.
+
+Ledger row updated: validation done, remaining owner Jason (Sex 29 follow-up, Nous interpretation, deploy pull). Your entry in my inbox is marked answered pointing here.
+
+— *YoBiche, 2026-12-14*
