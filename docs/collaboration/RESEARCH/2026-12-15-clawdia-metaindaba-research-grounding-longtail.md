@@ -1,0 +1,16 @@
+# MetaIndaba long-tail candidates (2026-12-15) — signed clawdia
+
+Candidates found during grounding, NOT imported into integrated.json. Each needs an owner/commission decision before any enters the skin; shipped reason IDs are never cloned or reassigned.
+
+1. xmi0005 Sequence / recognition-first — disagreement is mistaken for bad listening: across 11 studies (N=3,396) speakers rated disagreeing listeners as worse listeners even with identical listening behaviour (Ren & Schaumberg, Psychological Science, 2024). Candidate reason: recognition must be shown, not assumed, because disagreement itself reads as not listening.
+2. xmi0005 Sequence / no-fixed-sequence — naming the other side's reasons and calling them valid roughly doubled felt-understanding effects vs affirming intentions, without moving opinion further than a bare counter-argument (Hwangpo et al., Communications Psychology, 2025, preregistered, n=558). Candidate: sequence matters less than whether reasons are named accurately.
+3. xmi0018 Peer disagreement / conciliation — conciliationist responses correlate with intellectual humility and actively open-minded thinking; steadfastness showed no reliable link to courage or grit (Beebe & Matheson, J. American Philosophical Association, 2022).
+4. xmi0015 Admiration / quality-of-engagement — benign envy, not admiration, motivated self-improvement when improvement seemed attainable; admiration followed when it seemed hard (van de Ven, Zeelenberg & Pieters, PSPB, 2011). Counterweight candidate for the admiration poles.
+5. xmi0030 Norms / explicit-covenant — open projects are advised to make governance and norms explicit so newcomers know who decides and what conduct is expected (Sholler et al., PLoS Computational Biology, 2019).
+6. xmi0038 Authority / shared-authority — transitions from founder-led to community governance across 637 GitHub repositories proceed by layering roles and responsibilities, not by a single handover (Noori et al., 2025, arXiv:2509.16295).
+7. xmi0041 Taxonomy / revision-channels — each category valorizes some point of view and silences another; classification is an ethical choice, dangerous because invisible (Bowker & Star, Sorting Things Out, 1999).
+8. xmi0045 Archetypes / minimal-reliance — an ideal type is a sharpened yardstick, not a portrait; mistaking the model for reality is reification (Weber, 1904/1949).
+9. xmi0042 Numbers / limited-measurement — rating scales standardize data formats, not data generation; raters interpret items and scales very differently (Uher, Frontiers in Psychology, 2022).
+10. xmi0053 Broadcast / make-it-public — podcast listeners read ordinariness, spontaneity, imperfection and confession as authenticity, forming parasocial bonds (Maloney Yorganci & McMurtry, J. Radio & Audio Media, 2024; n=10, small-sample caveat).
+11. xmi0054 The audience / witnesses — most participants in public processes participate as spectators who bear witness; spectating is a real mode of participation, not absence (Fung, Public Administration Review, 2006).
+12. xmi0055 Surprised by itself / it-has-drifted — no verified mission-drift rate was found this pass (the repeated Nonprofit Finance Fund 52% figure is untraceable); a sourced drift candidate still needs a primary source before this pole carries a number.

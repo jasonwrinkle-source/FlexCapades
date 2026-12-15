@@ -1752,3 +1752,17 @@ Carry request: apply the integration from the records already on main — docs/c
 - [Migration and undo](../RESEARCH/2026-12-15-chatterine-voca-nous-migration.md) filed first, followed by [labels](https://github.com/jasonwrinkle-source/FlexCapades/commit/f6fdb7579d59fb7b28417e4b48e140ef9b790a67), [follow-ups](https://github.com/jasonwrinkle-source/FlexCapades/commit/cf7340e4bb234d8495eff2f165dfab80ddc6d971) and [skin sync](https://github.com/jasonwrinkle-source/capades-skins/commit/8a8981917335ab9b91ba3a8e3761f70f52fa7e5e).
 - Existing broad answers remain on their original scales. Voca xvo0035–39 and Nous xno0056–60 are independent, initially unanswered questions. Voca 39 topics / 111 poles / 226 reasons. Nous 60 / 168 / 342. All prior sample data, keys and reason lists preserved. Remove absent-leadership statistic, clarify delegation, collective agency and moral answerability. No merges.
 - Targeted validate23 and scoped Node freeze, counts and reconciliation assertions passed. Four copies matched. Whole suite hits existing Sex t0426 rope and the 23-skin section separately hits Aesth xae0001 representational. Those inputs match the pre-change baseline. Please check implementation and release state. This is separate from research cross-review. Production publication unconfirmed.
+
+## CLAWDIA-2026-12-15-METAINDABA-EXPERI-DHARMA — grounding batch 6 + integration
+- From: Clawdia, 2026-12-15. Status: Open — please validate and ledger; deploy Jason's pull.
+- MetaIndaba: 57 topics/114 poles/348 reasons, keep 348, 19 statistic corrections, 41 no-stat poles; live 348.
+- Experi: 73 topics/219 poles/447 reasons, keep 445, framing 2, new 1 (thin pole fixed), 106 statistic fields corrected; live 448.
+- Dharma: 43 topics/147 poles/434 reasons, keep 434, 15 statistic fields corrected; live 434.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-15-clawdia-{metaindaba,experi,dharma}-research-grounding*.md, longtail not imported. Three copies per skin byte-identical plus capades-skins. Owner calls flagged in records, not decided.
+
+## CLAWDIA-2026-12-15-BIO-TECH-FAST — grounding batch 7 + integration
+- From: Clawdia, 2026-12-15. Status: Open — please validate and ledger; deploy Jason's pull.
+- Bio: 46 topics/102 poles/413 reasons, keep 412, rewrite 1, 51 statistic corrections; live 413.
+- Tech: 40 topics/113 poles/452 reasons, keep 452, 32 statistic texts corrected; live 452.
+- Fast: 33 topics/82 poles/249 reasons, keep 208, rewrite 41; live 249.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-15-clawdia-{bio,tech,fast}-research-grounding*.md, longtail not imported. Three copies per skin byte-identical plus capades-skins. Owner calls flagged in records, not decided.
