@@ -1,4 +1,1461 @@
 /* --- TaxoPolemics / Flexcapades Bundled Bootstrap --- */
+/* --- Canonical widget library: site-tree/public_html/widgets/placard-widget.js (verbatim) --- */
+/* Shared FlexCapades placard widget — THE canonical widget
+   implementation (owner order 2026-12-15). This file, dumped on
+   the widget library page, is the single source: all.html and
+   placard.html load it directly, the Indaba intro embeds it, and
+   the app (including Scene Sentinel) consumes these exact bytes
+   inlined verbatim by app/data/build-bundle.py. Do not fork a
+   second widget implementation in any host.
+
+   Data flow (owner order 2026-12-12): whoever surfaces a widget
+   supplies only the topic identity (skin + topic id) and the seeded
+   values. The page itself populates the form — topic name, poles,
+   question, hovertips, glyph — from the same-origin skin JSON the
+   app itself uses (../hosted/data/skins/<skin>.json), in the app's
+   exact wording. No pole or hovertip text is ever transcribed by
+   the surfacing AI, and nothing is baked per page.
+
+   Receipt grammar matches the paste-back (authoritative grammar,
+   2026-12-12): line topics write line@advocacy/line@receptivity,
+   single topics write this-appeals@advocacy/this-appeals@receptivity
+   pole, labelled "this appeals"; a named sole pole keeps its key),
+   give/receive topics write give=/receive=, named-pole topics
+   write pole@advocacy/pole@receptivity per pole — and every form
+   carries its appetites in the grammar, never in the reason text:
+   appetite@advocacy/appetite@receptivity beside the flank
+   assignments (appetite@give/appetite@receive on give/receive
+   topics), because leaning and appetite are separate numbers.
+   The receipt block and the numbers row are hidden from the user
+   (settled form 2026-12-12); the receipt stays in the DOM and a
+   Copy receipt button puts it on the clipboard for the chat flow.
+
+
+   Declared-shape rendering (owner order 2026-12-12, "Leave it how
+   it was in the damn skin"): the widget renders the shape the
+   topic declares, mirroring the app placard dispatch — triangle
+   (equilateral, centred; advocacy disc + receptivity ring pucks,
+   pole corners in the app's triad colours; dragging a puck off
+   the triangle and releasing resets that flank to unrated, the
+   puck itself never leaves the triangle while dragging), the
+   radar family (diamond/star/hexad/heptad/octad/decad), quad
+   compass, per-pole sliders (linear/trilinear/quad), monopole
+   and single sliders, and the cross-sliders for line and pair
+   topics. A declaration this library cannot render faithfully
+   shows an explicit notice instead of a wrong-shaped widget —
+   never a silent mis-render. Pole order is the skin's own,
+   unchanged.
+
+   Seeds: adv/rec + advApp/recApp as before for line/pair topics.
+   Polygon and per-pole shapes also accept advPoles/recPoles —
+   "pole-key:value,pole-key:value" with each value -100..100 in
+   the receipt's own assignment values (triangle: weights are
+   |value| shares, intensity the signed sum; radar/compass/
+   sliders: the pole values themselves). advApp/recApp then seed
+   that flank's intensity/appetite directly. */
+(function () {
+"use strict";
+
+/* The 27 skins (ids + display names only — topic data itself is
+   always loaded same-origin from the skin JSON, never baked). */
+var SKINS = [
+  ["aesthcapades", "Aesthcapades"], ["biocapades", "Biocapades"],
+  ["chemcapades", "Chemcapades"], ["dancecapades", "Dancecapades"],
+  ["dharmacapades", "Dharmacapades"], ["discoursecapades", "DiscourseCapades"],
+  ["expericapades", "Expericapades"], ["fastcapades", "Fastcapades"],
+  ["flexcapades", "Flexcapades"], ["forescapades", "Forescapades"],
+  ["linguacapades", "Linguacapades"], ["mattercapades", "Mattercapades"],
+  ["metaindabacapades", "Meta-IndabaCapades"], ["nouscapades", "Nouscapades"],
+  ["oikoscapades", "Oikos"], ["philoscapades", "Philoscapades"],
+  ["poliscapades", "Poliscapades"], ["praxicapades", "Praxicapades"],
+  ["quantacapades", "Quantacapades"], ["questcapades", "Questcapades"],
+  ["sagecapades", "SageCapades"], ["sexcapades", "Sexcapades"],
+  ["simulcapades", "Simulcapades"], ["techcapades", "Techcapades"],
+  ["theoricapades", "Theoricapades"], ["tripcapades", "Trip"],
+  ["vocapades", "Vocation"]
+];
+
+var skinCache = {};
+function loadSkin(skin) {
+  if (!skinCache[skin]) {
+    skinCache[skin] = fetch("../hosted/data/skins/" + skin + ".json").then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+  return skinCache[skin];
+}
+
+/* Every ratable topic on a skin, in map order: category topics and
+   parent topics, then subcategory topics, recursively. Each entry
+   carries its category path for catalogue search/display. */
+function collectTopics(data) {
+  var out = [], seen = {};
+  function absorb(list, path) {
+    (list || []).forEach(function (t) {
+      if (!t || !t.id || seen[t.id]) return;
+      seen[t.id] = true;
+      out.push({ topic: t, category: path });
+    });
+  }
+  function walkCat(cat, path) {
+    var here = path ? path + " / " + (cat.name || "") : (cat.name || "");
+    absorb(cat.parentTopics, here);
+    absorb(cat.topics, here);
+    (cat.subcategories || []).forEach(function (sub) { walkCat(sub, here); });
+  }
+  ((data && data.categories) || []).forEach(function (cat) { walkCat(cat, ""); });
+  return out;
+}
+
+function findTopic(data, topicId) {
+  var entries = collectTopics(data);
+  for (var i = 0; i < entries.length; i++) {
+    if (entries[i].topic.id === topicId) return entries[i].topic;
+  }
+  return null;
+}
+
+/* Poles for the form, populated from the topic record itself:
+   named-pole topics carry their poles; activity topics are
+   give/receive, labelled by the topic's own give/receive labels
+   where it has them. A single/self topic has ONE pole — "this
+   appeals" at the end of its line, lean toward it = more appeal,
+   away = less (owner order 2026-12-12); give/receive poles must
+   never be invented for it. */
+function isSingleTopic(topic) {
+  return topic.type === "single" || topic.widget === "monopole-slider" ||
+    (Array.isArray(topic.poles) && topic.poles.length === 1);
+}
+function topicPoles(topic) {
+  if (Array.isArray(topic.poles) && topic.poles.length) return topic.poles;
+  if (isSingleTopic(topic)) return [{ key: "self", label: "this appeals" }];
+  return [
+    { key: "give", label: topic.give_label || "Give" },
+    { key: "receive", label: topic.receive_label || "Receive" }
+  ];
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+var COLORS = ["#f87171", "#fbbf24", "#4ade80", "#63c2c8", "#c9a8e8", "#f0a35e", "#7fd4c1", "#e06f6a", "#d7bd55", "#9db4b8"];
+
+/* Pole colours per declared shape, copied from the app widgets
+   (03f1a/03f1b colour arrays; triad red/green/blue by pole order:
+   pole 0 bottom-left, pole 1 apex, pole 2 bottom-right). */
+var SHAPE_COLORS = {
+  "triangle": ["#ef4444", "#22c55e", "#3b82f6"],
+  "diamond": ["#22c55e", "#eab308", "#ef4444", "#3b82f6"],
+  "quad-compass": ["#22c55e", "#eab308", "#ef4444", "#3b82f6"],
+  "star-radar": ["#a855f7", "#06b6d4", "#f59e0b", "#ef4444", "#22c55e"],
+  "hexad-radar": ["#22c55e", "#06b6d4", "#6366f1", "#ef4444", "#f97316", "#eab308"],
+  "heptad-radar": ["#22c55e", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"],
+  "octad-radar": ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"],
+  "decad-radar": ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316", "#f59e0b", "#14b8a6"]
+};
+var RADAR_SHAPES = ["diamond", "star-radar", "hexad-radar", "heptad-radar", "octad-radar", "decad-radar"];
+
+/* Which library rendering a topic gets, from its own declaration —
+   the same dispatch the app placard makes on topic.widget. */
+function shapeOf(topic) {
+  var w = (topic && topic.widget) || "";
+  var n = (topic && Array.isArray(topic.poles)) ? topic.poles.length : 0;
+  if (w === "triangle") return n === 3 ? "triangle" : "notice";
+  if (RADAR_SHAPES.indexOf(w) >= 0) return n >= 4 ? w : "notice";
+  if (w === "quad-compass") return n === 4 ? w : "notice";
+  if (w === "linear-sliders" || w === "trilinear-sliders" || w === "quad-sliders") {
+    return n >= 2 ? "sliders" : "notice";
+  }
+  if (w === "monopole-slider") return n >= 1 ? "monopole" : "notice";
+  if (w === "trilinear-line" || w === "xy-switchbox") return "cross";
+  if (!w && topic && topic.type === "single") return "single";
+  if (!w) return "cross";
+  return "notice";
+}
+
+function isPolygonShape(shape) {
+  return shape === "triangle" || shape === "quad-compass" || RADAR_SHAPES.indexOf(shape) >= 0;
+}
+function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+/* advPoles/recPoles seed: "pole-key:value,pole-key:value". */
+function parsePoleSeeds(s) {
+  if (!s) return null;
+  var out = {}, any = false;
+  String(s).split(",").forEach(function (part) {
+    var m = /^\s*([^:=]+)[:=](-?\d+(?:\.\d+)?)\s*$/.exec(part);
+    if (m) { out[m[1].trim()] = clampNum(parseFloat(m[2]), -100, 100); any = true; }
+  });
+  return any ? out : null;
+}
+
+/* Compass pole values from a point, the app's own derivation
+   (sxCompassValuesFromPoint): quadrant shares of the intensity,
+   residual folded into the largest so the four sum to it. */
+function compassValues(u, v, intensity) {
+  var I = clampNum(intensity, -100, 100);
+  var vals = [
+    Math.round((1 - u) * (1 - v) * I),
+    Math.round(u * (1 - v) * I),
+    Math.round(u * v * I),
+    Math.round((1 - u) * v * I)
+  ];
+  var residual = Math.round(I) - (vals[0] + vals[1] + vals[2] + vals[3]);
+  if (residual !== 0) {
+    var maxIdx = 0;
+    for (var k = 1; k < 4; k++) if (Math.abs(vals[k]) > Math.abs(vals[maxIdx])) maxIdx = k;
+    vals[maxIdx] = clampNum(vals[maxIdx] + residual, -100, 100);
+  }
+  return vals;
+}
+
+/* Receipt assignments for one flank of a declared-shape topic, in
+   the paste-back grammar (pole@advocacy / pole@receptivity, each
+   -100..100). An unrated flank (triangle puck dragged off and
+   reset) writes nothing. */
+function shapeFlankAssignments(shape, poles, flank, st) {
+  if (!st || st.rated === false) return [];
+  var vals;
+  if (shape === "triangle") {
+    vals = st.vals.map(function (w) { return clampNum(Math.round(w * st.intensity), -100, 100); });
+  } else if (RADAR_SHAPES.indexOf(shape) >= 0) {
+    vals = st.vals.map(function (v) { return clampNum(Math.round(v / 100 * st.intensity), -100, 100); });
+  } else if (shape === "quad-compass") {
+    vals = compassValues(st.u, st.v, st.intensity);
+  } else {
+    vals = st.vals.map(function (v) { return clampNum(Math.round(v), -100, 100); });
+  }
+  var out = poles.map(function (p, i) { return p.key + "@" + flank + "=" + vals[i]; });
+  /* The flank's intensity rides as its appetite assignment, the
+     same grammar line/single receipts use (2026-12-12). */
+  if (shape === "triangle" || shape === "quad-compass" || RADAR_SHAPES.indexOf(shape) >= 0) {
+    out.push("appetite@" + flank + "=" + clampNum(Math.round(st.intensity), -100, 100));
+  }
+  return out;
+}
+
+var TEMPLATE =
+'<div class="pw-head"><div class="pw-heading">' +
+'<div aria-label="Topic marker" class="pw-toggle" role="radiogroup">' +
+'<button aria-checked="false" data-mark="favorite" role="radio" type="button" data-tip-name="Champion" data-tip-def="Champion — a position I stand for fully and would defend. My strongest stance on this question." data-tip-color="#d7bd55"><b aria-hidden="true">★</b><span>Champion</span></button>' +
+'<button aria-checked="true" data-mark="neutral" role="radio" type="button"><b aria-hidden="true">●</b><span>Neutral</span></button>' +
+'<button aria-checked="false" data-mark="notinterested" role="radio" type="button" data-tip-name="No stake" data-tip-def="No stake — this question doesn\'t matter to me. Not a rejection (that\'s a red line), just no position here. Hidden, but it doesn\'t close the branch."><b aria-hidden="true">○</b><span>No stake</span></button>' +
+'<button aria-checked="false" data-mark="limit" role="radio" type="button" data-tip-name="Red line" data-tip-def="Red line — a position I will not accept, full stop. Marks this whole branch off the table, not just this topic." data-tip-color="#e06f6a"><b aria-hidden="true">×</b><span>Red line</span></button>' +
+'</div>' +
+'<div aria-label="Topic experience markers" class="pw-flags">' +
+'<button aria-pressed="false" data-flag="fantasy" type="button" data-tip-name="In principle only" data-tip-def="In principle only — an idea I entertain in my head, not a stance I\'d act on or live by. Kept out of practical plans." data-tip-color="#63c2c8"><b aria-hidden="true">☁</b><span>In principle only</span></button>' +
+'<button aria-pressed="false" data-flag="tried" type="button" data-tip-name="Lived it" data-tip-def="Lived it — I\'ve actually lived by this position, or been in the situation it describes. Tested in practice, not just theoretical."><b aria-hidden="true">✓</b><span>Lived it</span></button>' +
+'</div>' +
+'<strong class="pw-title" data-pw="title-wrap" tabindex="0"><span data-pw="title"></span><span data-pw="glyph"></span></strong>' +
+'</div>' +
+'<button aria-label="Close topic details" class="pw-close" type="button">×</button>' +
+'</div>' +
+'<p class="pw-dim-hint" data-pw="hint"></p>' +
+'<div class="pw-poles" data-pw="poles"></div>' +
+'<div class="pw-shape" data-pw="shape" hidden></div>' +
+'<div class="pw-sliders">' +
+'<div class="pw-xs" data-dir="advocacy"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="adv-name">Advocacy</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Advocacy: leaning along the line, appetite up and down"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
+'<div class="pw-xs" data-dir="receptivity"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="rec-name">Receptivity</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Receptivity: leaning along the line, appetite up and down"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
+'</div>' +
+'<label class="pw-note-field"><span>Your note</span><textarea maxlength="255" title="Notes are limited to 255 characters" placeholder="Add a note for this topic…"></textarea></label>' +
+'<label class="pw-note-share"><input type="checkbox"> <span>Share notes on this topic</span><small>Unchecked by default (private on this device). Check to allow Scribe and shared profiles to read every note on this topic. A note already shared can\'t be unshared from copies already sent.</small></label>' +
+'<p class="pw-description" data-pw="desc"></p>' +
+'<pre class="pw-receipt" data-pw="receipt" hidden></pre>' +
+'<div class="pw-receipt-row"><button class="pw-copy-receipt" data-pw="copy-receipt" type="button">Copy receipt</button><span class="pw-copy-status" data-pw="copy-status" role="status" aria-live="polite"></span></div>' +
+'<div class="pw-tip" data-pw="tip" hidden><span class="pw-tip-name" data-pw="tip-name"></span><span class="pw-tip-def" data-pw="tip-def"></span></div>';
+
+/* Mount one topic's widget into `container`.
+   opts: { skin, topicId, topic (pre-loaded record, optional),
+           adv, rec, advApp, recApp (seeded leanings/appetites),
+           advPoles, recPoles (seeded pole values, declared shapes),
+           embed (host page owns the flow: no marks/note/receipt row),
+           disabled (inert, dimmed; onChange never fires),
+           flankLabels {advocacy, receptivity} (classic give/receive
+           hosts), onChange(rawStance, detail), onError, onReady }
+   onChange fires on every user change (never for the seed) with the
+   raw stance in the app's house shape —
+   { advocacy: {poleKey: value, ..., intensity},
+     receptivity: {poleKey: value, ..., intensity} } —
+   so a host page (the Indaba intro) records exactly what the
+   widget shows. detail carries {adv, rec, advApp, recApp}.
+   Returns a promise resolving to the topic record. */
+function mount(container, opts) {
+  opts = opts || {};
+  var skin = String(opts.skin || "questcapades").toLowerCase();
+  var topicId = opts.topicId || (opts.topic && opts.topic.id) || "";
+  function num(v, fallback) {
+    v = parseFloat(v);
+    return isNaN(v) ? fallback : Math.max(-100, Math.min(100, Math.round(v)));
+  }
+  var state = { advocacy: num(opts.adv, 0), receptivity: num(opts.rec, 0) };
+  state.advIntensity = num(opts.advApp, state.advocacy);
+  state.recIntensity = num(opts.recApp, state.receptivity);
+  state.advAppSeed = opts.advApp == null || opts.advApp === "" ? null : num(opts.advApp, 0);
+  state.recAppSeed = opts.recApp == null || opts.recApp === "" ? null : num(opts.recApp, 0);
+  state.advPoles = parsePoleSeeds(opts.advPoles);
+  state.recPoles = parsePoleSeeds(opts.recPoles);
+  container.innerHTML = "";
+  function fail(msg) {
+    container.innerHTML = '<p class="pw-error"></p>';
+    container.firstChild.textContent = msg;
+    if (opts.onError) opts.onError(msg);
+    return null;
+  }
+  if (!/^[a-z]+capades$/.test(skin) || !topicId) {
+    return Promise.resolve(fail("This widget needs a skin and topic, e.g. all.html?adv=-60&rec=5#questcapades/xqu0076"));
+  }
+  var ready = opts.topic ? Promise.resolve(opts.topic)
+    : loadSkin(skin).then(function (data) { return findTopic(data, topicId); });
+  return ready.then(function (topic) {
+    if (!topic) return fail("Topic " + topicId + " was not found on the " + skin + " map.");
+    render(container, topic, topicId, state, opts);
+    if (opts.onReady) opts.onReady(topic);
+    return topic;
+  }).catch(function () {
+    return fail("Could not load the " + skin + " map data for this widget.");
+  });
+}
+
+function render(container, topic, topicId, state, opts) {
+  opts = opts || {};
+  var shape = shapeOf(topic);
+  var isCross = shape === "cross" || shape === "single";
+  /* A single topic has no poles of its own; it is one appeal, not
+     an invented give/receive pair. Its one pole is labelled
+     "this appeals", and its receipt writes the human key
+     this-appeals@advocacy / this-appeals@receptivity (stored
+     pole key stays internal). */
+  var poles = shape === "single"
+    ? [{ key: "self", label: "this appeals" }]
+    : topicPoles(topic);
+  var isLine = topic.widget === "trilinear-line" || topic.archetype === "line";
+  var isSingle = shape === "single";
+  var isGiveReceive = isCross && !isLine && !isSingle && poles.length === 2 && poles[0].key === "give" && poles[1].key === "receive";
+  /* Pole colours mirror the app's sxPoleColor (03f1), the single
+     source of truth: line topics wear the spectrum (red/amber/
+     green, red/green for two poles); pair topics (xy-switchbox and
+     give/receive) wear green/blue. Colouring cross topics by the
+     generic COLORS position palette made Tactical Grid red here
+     and green in the app hovertip (owner report 2026-12-12). */
+  var poleColors = SHAPE_COLORS[shape] || (isLine
+    ? (poles.length === 2 ? ["#f87171", "#4ade80"] : COLORS)
+    : isSingle ? COLORS
+    : ["#22c55e", "#3b82f6"]);
+  function poleColor(i) { return poleColors[i % poleColors.length]; }
+  var flankLabels = {
+    advocacy: (opts.flankLabels && opts.flankLabels.advocacy) || "Advocacy",
+    receptivity: (opts.flankLabels && opts.flankLabels.receptivity) || "Receptivity"
+  };
+  var root = document.createElement("div");
+  /* Settled form: every cross question except give/receive --
+     line, pair (xy-switchbox) and single/self -- puts both pucks
+     on ONE line (advocacy filled disc, receptivity ring), each
+     keeping its own appetite arm centred on its puck, exactly as
+     the app cross-slider renders it. Give/receive alone keeps two
+     independent lines (no leaning, no tradeoff). Pair topics were
+     missing here, so the library showed two stacked lines while
+     the app showed one (owner report 2026-12-14, Indaba page). */
+  root.className = "pw" + (isCross && !isGiveReceive ? " pw-one-line" : "") + (isSingle ? " pw-single" : "") + (opts.embed ? " pw-embed" : "") + (opts.disabled ? " pw-disabled" : "");
+  root.setAttribute("role", "dialog");
+  root.setAttribute("aria-label", topic.name);
+  if (opts.disabled) { root.setAttribute("aria-disabled", "true"); root.inert = true; }
+  root.innerHTML = TEMPLATE;
+  container.innerHTML = "";
+  container.appendChild(root);
+  function $(name) { return root.querySelector('[data-pw="' + name + '"]'); }
+  $("title").textContent = topic.name;
+  if (topic.glyph) {
+    $("glyph").innerHTML = '<svg class="pw-title-icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="icon-ring-outline" cx="24" cy="24" r="23.5"></circle><circle class="icon-disc" cx="24" cy="24" r="22"></circle><circle class="icon-ring-outline" cx="24" cy="24" r="20.5"></circle><svg viewBox="0 0 24 24" width="29.76" height="29.76" x="9.12" y="9.12" overflow="visible"><path class="icon-glyph" d="' + esc(topic.glyph) + '"></path></svg></svg>';
+  }
+  /* Leaning vs appetite, kept visibly separate (2026-12-12:
+     "how much do you like it, then how much do you like liking
+     it" was muddy, worst on single-pole topics): along the line
+     is the leaning — where you stand; up/down the arm is the
+     appetite — how much you want it, a separate number. */
+  $("hint").innerHTML = (shape === "triangle" || isPolygonShape(shape))
+    ? "● <b>" + esc(flankLabels.advocacy) + "</b> · ○ <b>" + esc(flankLabels.receptivity) + "</b> — drag toward the poles each flank leans to; intensity below scales how strongly" + (shape === "triangle" ? "; drag a puck off the triangle and let go to reset it" : "")
+    : shape === "triangle"
+    ? "● <b>" + esc(flankLabels.advocacy) + "</b> disc · ○ <b>" + esc(flankLabels.receptivity) + "</b> ring — drag each puck toward the poles it leans to; drag a puck off the triangle and let go to reset it"
+    : shape === "notice"
+    ? "This topic declares a <b>" + esc(topic.widget || "unknown") + "</b> widget."
+    : isSingle
+    ? "● <b>" + esc(flankLabels.advocacy) + "</b> (filled) · ○ <b>" + esc(flankLabels.receptivity) + "</b> (ring) — <b>along the line: appeal</b> (toward “this appeals” = more appeal, away = less) · <b>pull a puck up/down: appetite</b>, separate from appeal (up = appetite, down = aversion)"
+    : isGiveReceive
+    ? "Two <b>independent</b> appetites — <b>" + esc(poles[0].label || "Give") + "</b> and <b>" + esc(poles[1].label || "Receive") + "</b> do not trade off; both can be 100. <b>Along each line:</b> how much that side appeals (right = more, left = less or aversion) · <b>pull a puck up/down:</b> its separate appetite arm"
+    : "● <b>" + esc(flankLabels.advocacy) + "</b> (filled) · ○ <b>" + esc(flankLabels.receptivity) + "</b> (ring) — <b>along the line: leaning</b>, where you stand between the poles · <b>pull a puck up/down: appetite</b>, separate from leaning (up = appetite, down = aversion)";
+  if (isGiveReceive) {
+    // Independent sliders labelled with the topic's own words
+    // (granularity audit 2026-12-12): no leaning, no tradeoff.
+    // State seeds keep their homes -- adv seed is the give value,
+    // rec seed the receive value -- and the receipt grammar is
+    // unchanged (give=/receive=, appetite@give/appetite@receive).
+    $("adv-name").textContent = poles[0].label || "Give";
+    $("rec-name").textContent = poles[1].label || "Receive";
+    $("adv-name").style.color = poleColor(0);
+    $("rec-name").style.color = poleColor(1);
+    [["adv-name", poles[0]], ["rec-name", poles[1]]].forEach(function (pair) {
+      var el = $(pair[0]); el.tabIndex = 0;
+      el.setAttribute("data-tip-name", pair[1].label || pair[1].key);
+      el.setAttribute("data-tip-def", "");
+      el.setAttribute("data-tip-color", el.style.color);
+      el.setAttribute("data-tip-pole", pair[1].key);
+    });
+  } else {
+    $("adv-name").textContent = flankLabels.advocacy + " — leaning";
+    $("rec-name").textContent = flankLabels.receptivity + " — leaning";
+  }
+  var tipPoles = (topic.hovertip && topic.hovertip.poles) || [];
+  if (isSingle) {
+    /* One pole at the end of the line: "this appeals" (a named
+       monopole pole keeps its own label there). The far end is
+       the same scale read the other way — less appeal — not a
+       second pole and never give/receive. */
+    var endLabel = poles[0].key === "self" ? "this appeals" : (poles[0].label || poles[0].key);
+    var endTip = ((tipPoles[0] && tipPoles[0].text) ? tipPoles[0].text + " " : "") + "Slide a puck toward “" + endLabel + "” (right) to vote for more appeal; away (left) for less or none. Filled disc = advocacy, ring = receptivity; pull a puck up/down for appetite, separate from appeal.";
+    $("poles").innerHTML =
+      '<span class="pw-pole pw-pole-less" tabindex="0" data-tip-name="less appeal" data-tip-def="Slide a puck away from “this appeals” toward this end to vote for less appeal, or none. Filled disc = advocacy, ring = receptivity; pull a puck up/down for appetite, separate from appeal.">less appeal</span>' +
+      '<span class="pw-pole" tabindex="0" style="color:' + COLORS[2] + '" data-tip-name="' + esc(endLabel) + '" data-tip-def="' + esc(endTip) + '" data-tip-color="' + COLORS[2] + '">' + esc(endLabel) + "</span>";
+  } else if (isGiveReceive) {
+    $("poles").innerHTML =
+      '<span class="pw-pole pw-pole-less" tabindex="0" data-tip-name="aversion" data-tip-def="Left end of each independent slider: aversion, or none. Each side is rated on its own — sliding one never moves the other.">aversion</span>' +
+      '<span class="pw-pole" tabindex="0" style="color:' + COLORS[2] + '" data-tip-name="appetite" data-tip-def="Right end of each independent slider: full appetite for that side. Both sides can sit at 100 at once.">appetite</span>';
+  } else {
+    $("poles").innerHTML = poles.map(function (p, i) {
+      var tip = tipPoles[i] || {};
+      return '<span class="pw-pole" tabindex="0" style="color:' + poleColor(i) + '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") + '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '">' + esc(p.label || p.key) + "</span>";
+    }).join("");
+  }
+  var question = topic.question || (topic.hovertip && topic.hovertip.issue) || "";
+  if (question) {
+    /* The question rides in the title's hovertip, not in a
+       paragraph under the form (settled form). */
+    var titleWrap = $("title-wrap");
+    titleWrap.setAttribute("data-tip-name", topic.name);
+    titleWrap.setAttribute("data-tip-def", question);
+    titleWrap.setAttribute("aria-label", topic.name + " — " + question);
+  }
+  var desc = [question].concat(poles.map(function (p, i) {
+    var t = tipPoles[i];
+    return t && t.text ? (p.label || p.key) + " — " + t.text : "";
+  }).filter(Boolean));
+  $("desc").textContent = desc.join("\n");
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function crossColor(app) {
+    var n = Math.min(1, Math.abs(app) / 100);
+    var a = [215, 189, 85], b = app > 0 ? [61, 168, 116] : [189, 79, 81];
+    return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * n) + "," + Math.round(a[1] + (b[1] - a[1]) * n) + "," + Math.round(a[2] + (b[2] - a[2]) * n) + ")";
+  }
+  var INSET = 38, sliders = {};
+  function poleAt(lean) {
+    if (poles.length === 1) return poles[0].label || poles[0].key;
+    var pos = (clamp(lean, -100, 100) + 100) / 200 * (poles.length - 1);
+    return poles[Math.round(pos)].label || poles[Math.round(pos)].key;
+  }
+  function makeSlider(dir, leanKey, appKey) {
+    var el = root.querySelector('.pw-xs[data-dir="' + dir + '"]');
+    var stage = el.querySelector(".pw-xs-stage"), track = el.querySelector(".pw-xs-track"),
+        puck = el.querySelector(".pw-xs-puck"), arm = el.querySelector(".pw-xs-arm"),
+        bubble = el.querySelector(".pw-xs-bubble"), vals = el.querySelector(".pw-xs-vals");
+    [-100, -50, 0, 50, 100].forEach(function (t) {
+      var d = document.createElement("div");
+      d.className = "pw-xs-tick" + (t === 0 ? " zero" : "");
+      d.dataset.tick = t;
+      d.innerHTML = "<span>" + (t > 0 ? "+" + t : t) + "</span>";
+      arm.appendChild(d);
+    });
+    var labels = document.createElement("div");
+    labels.className = "pw-xs-arm-labels";
+    labels.innerHTML = '<span class="up">Appetite ↑</span><span class="down">Aversion ↓</span>';
+    arm.appendChild(labels);
+    var drag = null;
+    /* Stable hover expansion, ported from the app cross-slider
+       (03f3, 2026-12-12). The library arm used to open on puck
+       mouseenter and close on mouseleave — but opening moves the
+       puck up/down the arm by its appetite, off the cursor, so
+       mouseleave closed it, the puck fell back under the cursor,
+       mouseenter reopened it: flicker, worst with a strong
+       appetite off-centre (reproduced headless 2026-12-12: 23
+       open/close transitions under a near-still pointer). Now
+       hover is tracked over the union of stage + expanded arm
+       bounds with a short close grace, and a live drag pins it
+       open. On a one-line form the two pucks share the stage, so
+       opening one arm closes the other. */
+    var hoverOpen = false, hoverCloseT = null, hoverWatching = false;
+    function hoverBoundsContains(x, y) {
+      var sr = stage.getBoundingClientRect();
+      if (x >= sr.left - 6 && x <= sr.right + 6 && y >= sr.top - 6 && y <= sr.bottom + 6) return true;
+      var armLeft = sr.left + (parseFloat(arm.style.left) || sr.width / 2) - 45;
+      var cy = sr.top + sr.height / 2, armH = arm.clientHeight || 192;
+      return x >= armLeft && x <= armLeft + 90 && y >= cy - armH / 2 - 6 && y <= cy + armH / 2 + 6;
+    }
+    function hoverWatch(e) {
+      if (drag) return;
+      if (hoverBoundsContains(e.clientX, e.clientY)) { if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; } }
+      else scheduleHoverClose();
+    }
+    function openHover() {
+      if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
+      Object.keys(sliders).forEach(function (k) {
+        if (k !== dir && sliders[k].closeHover) sliders[k].closeHover();
+      });
+      if (!hoverOpen) {
+        hoverOpen = true;
+        el.classList.add("arm-open");
+        if (!hoverWatching) { hoverWatching = true; window.addEventListener("pointermove", hoverWatch, true); }
+      }
+      renderSlider();
+    }
+    function closeHover() {
+      if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
+      if (hoverOpen) { hoverOpen = false; el.classList.remove("arm-open"); renderSlider(); }
+      if (hoverWatching) { hoverWatching = false; window.removeEventListener("pointermove", hoverWatch, true); }
+    }
+    function scheduleHoverClose() {
+      if (drag || hoverCloseT) return;
+      hoverCloseT = setTimeout(function () { hoverCloseT = null; if (!drag) closeHover(); }, 160);
+    }
+    function hoverEnter(e) {
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      openHover();
+    }
+    function armInner() { return Math.max(40, (arm.clientHeight || 192) - 32); }
+    function renderSlider() {
+      var lean = state[leanKey], app = state[appKey];
+      var pct = (clamp(lean, -100, 100) + 100) / 2;
+      puck.style.left = pct + "%";
+      el.style.setProperty("--dir-color", crossColor(app));
+      var stageW = stage.clientWidth || 0, stageH = stage.clientHeight || 54;
+      var puckX = INSET + (pct / 100) * Math.max(40, stageW - INSET * 2);
+      /* Anchor on the puck's live centre, viewport-clamped
+         (owner report 2026-12-13: popup opened far from the
+         puck when a stale stage width parked it). */
+      var sr = stage.getBoundingClientRect(), pr = puck.getBoundingClientRect();
+      if (sr.width && pr.width) {
+        var half = (arm.offsetWidth || 78) / 2 + 4;
+        puckX = Math.max(half, Math.min(window.innerWidth - half, pr.left + pr.width / 2)) - sr.left;
+      }
+      arm.style.left = puckX + "px";
+      var inner = armInner(), pad = 16;
+      arm.querySelectorAll(".pw-xs-tick").forEach(function (tk) {
+        var t = parseInt(tk.dataset.tick, 10);
+        tk.style.top = (pad + (1 - (t + 100) / 200) * inner) + "px";
+      });
+      var dragging = el.classList.contains("dragging");
+      var dy = dragging ? (drag && drag.armEngaged ? -app * (inner / 200) : 0)
+        : (el.classList.contains("arm-open") ? -app * (inner / 200) : 0);
+      /* The puck stays on its track (owner order 2026-12-12): the
+         appetite arm and bubble travel, the puck does not leave
+         the track line during or after the drag. */
+      puck.style.setProperty("--puck-dy", "0px");
+      bubble.textContent = app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion"; // word only, no number (owner 2026-12-12)
+      bubble.style.left = puckX + "px";
+      bubble.style.top = (stageH / 2 + dy) + "px";
+      bubble.style.transform = puckX > stageW - 130 ? "translate(calc(-100% - 26px),-50%)" : "translate(26px,-50%)";
+      vals.innerHTML = isGiveReceive
+        ? "<b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>"
+        : "Leaning <b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>";
+      puck.setAttribute("aria-valuenow", String(Math.round(lean)));
+      puck.setAttribute("aria-valuetext", (isGiveReceive
+        ? ((dir === "advocacy" ? (poles[0].label || "Give") : (poles[1].label || "Receive")) + " " + Math.round(lean) + ", independent of the other side")
+        : isSingle
+        ? (lean > 0 ? "leaning toward this appeals" : lean < 0 ? "leaning away from this appeals (less appeal)" : "neutral on appeal")
+        : "leaning toward " + poleAt(lean)) + "; appetite " + (app > 0 ? "+" : "") + Math.round(app) + " (separate up/down arm)");
+    }
+    function commit(lean, app) {
+      state[leanKey] = clamp(Math.round(lean), -100, 100);
+      state[appKey] = clamp(Math.round(app), -100, 100);
+      renderSlider();
+      renderReceipt();
+    }
+    function start(e, fromLine) {
+      drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startApp: state[appKey], startLean: state[leanKey], moved: false, fromLine: !!fromLine, axisMode: fromLine ? "lean" : "undecided", armEngaged: false, rect: track.getBoundingClientRect() };
+      el.classList.add("dragging");
+      openHover();
+      try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) {}
+      window.addEventListener("pointermove", move, true);
+      window.addEventListener("pointerup", end, true);
+      window.addEventListener("pointercancel", end, true);
+      /* No move(e): a press must not jump the puck to the pointer
+         (app cross-slider, 2026-12-12). Drags are offset-preserved;
+         click-to-position happens on release of a deliberate,
+         unmoved track click (see end). */
+      if (e.preventDefault) e.preventDefault();
+    }
+    function move(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
+      if (Math.abs(dx) >= 4 || Math.abs(dy) >= 4) drag.moved = true;
+      /* Axis lock (app cross-slider, owner report 2026-12-13): the
+         first declared axis wins. Horizontal-first locks lean-only
+         so incidental vertical drift cannot hijack the gesture into
+         the appetite marker; vertical-dominant-first engages
+         appetite deliberately. A line grab is lean-only. */
+      if (drag.axisMode === "undecided") {
+        if (Math.abs(dy) >= 14 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+          drag.axisMode = "appetite"; drag.armEngaged = true;
+        } else if ((Math.abs(dx) >= 10 && Math.abs(dx) >= Math.abs(dy)) ||
+                   Math.max(Math.abs(dx), Math.abs(dy)) >= 28) {
+          drag.axisMode = "lean";
+        }
+      }
+      var vTravel = drag.startY - e.clientY;
+      var vEff = Math.abs(vTravel) > 10 ? vTravel - Math.sign(vTravel) * 10 : 0;
+      var app = drag.armEngaged ? clamp(drag.startApp + vEff * (200 / armInner()), -100, 100) : drag.startApp;
+      var pct = clamp((drag.startLean + 100) / 2 + (dx / drag.rect.width) * 100, 0, 100);
+      commit(pct * 2 - 100, app);
+    }
+    function end(e) {
+      if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      if (!drag.moved && drag.fromLine && e && Number.isFinite(e.clientX)) {
+        var clickPct = clamp(((e.clientX - drag.rect.left) / drag.rect.width) * 100, 0, 100);
+        commit(clickPct * 2 - 100, drag.startApp);
+      }
+      drag = null;
+      window.removeEventListener("pointermove", move, true);
+      window.removeEventListener("pointerup", end, true);
+      window.removeEventListener("pointercancel", end, true);
+      el.classList.remove("dragging");
+      renderSlider();
+      if (e && Number.isFinite(e.clientX) && !hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
+    }
+    puck.addEventListener("pointerdown", start);
+    track.addEventListener("pointerdown", function (e) { if (e.target === puck) return; start(e, true); });
+    puck.addEventListener("lostpointercapture", function () { if (drag) end({ pointerId: drag.id }); });
+    el.addEventListener("touchmove", function (e) { if (drag && e.preventDefault) e.preventDefault(); }, { passive: false });
+    puck.addEventListener("pointerenter", hoverEnter);
+    track.addEventListener("pointerenter", hoverEnter);
+    el.addEventListener("pointerleave", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      if (!hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
+    });
+    puck.addEventListener("focus", openHover);
+    puck.addEventListener("blur", scheduleHoverClose);
+    puck.addEventListener("wheel", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
+      el.classList.add("dragging");
+      commit(state[leanKey], state[appKey] + step);
+      clearTimeout(puck._wt);
+      puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (!hoverOpen) scheduleHoverClose(); }, 450);
+    }, { passive: false });
+    puck.addEventListener("keydown", function (e) {
+      var lean = state[leanKey], app = state[appKey], handled = true;
+      if (e.key === "ArrowRight") lean += 4;
+      else if (e.key === "ArrowLeft") lean -= 4;
+      else if (e.key === "ArrowUp") { app += 4; el.classList.add("dragging"); }
+      else if (e.key === "ArrowDown") { app -= 4; el.classList.add("dragging"); }
+      else handled = false;
+      if (handled) {
+        e.preventDefault();
+        commit(lean, app);
+        clearTimeout(puck._wt);
+        puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (!hoverOpen) scheduleHoverClose(); }, 450);
+      }
+    });
+    sliders[dir] = { render: renderSlider, closeHover: closeHover };
+    renderSlider();
+  }
+  function flankAssignments(lean, app, flank) {
+    /* Returns [leaning assignments, appetite assignments]; the
+       receipt writes leanings first, then appetites, matching the
+       paste-back examples. Appetite always rides in the grammar —
+       appetite@advocacy/appetite@receptivity, or appetite@give/
+       appetite@receive on a give/receive topic — never in the
+       reason text, and never silently dropped. */
+    if (isLine) return [["line@" + flank + "=" + lean], ["appetite@" + flank + "=" + app]];
+    if (isSingle) return [["this-appeals@" + flank + "=" + lean], ["appetite@" + flank + "=" + app]];
+    if (isGiveReceive) {
+      var role = flank === "advocacy" ? "give" : "receive";
+      return [[role + "=" + lean], ["appetite@" + role + "=" + app]];
+    }
+    return [poles.map(function (p, i) {
+      var at = poles.length === 1 ? 0 : -100 + 200 * i / (poles.length - 1);
+      var span = poles.length === 1 ? 200 : 200 / (poles.length - 1);
+      var w = Math.max(0, 1 - Math.abs(lean - at) / span);
+      return p.key + "@" + flank + "=" + Math.round(app * w);
+    }), ["appetite@" + flank + "=" + app]];
+  }
+  /* Declared-shape rendering: triangle, radar family, quad
+     compass, per-pole sliders, monopole/single, and the explicit
+     notice for anything else. Returns the per-flank shape state
+     the receipt reads. */
+  function renderShapeWidget() {
+    var host = $("shape");
+    host.hidden = false;
+    if (shape === "notice") {
+      host.innerHTML = '<p class="pw-shape-notice">This topic declares a <b>' +
+        esc(topic.widget || "unknown") + "</b> widget, which the widget library does not " +
+        "render yet. It is shown as this notice rather than as a wrong-shaped widget; " +
+        "rate it in the app, where its declared shape renders.</p>";
+      return { advocacy: { vals: [], rated: false }, receptivity: { vals: [], rated: false } };
+    }
+    var isRadar = RADAR_SHAPES.indexOf(shape) >= 0;
+    var isPolygon = shape === "triangle" || isRadar || shape === "quad-compass";
+
+    function seedFlank(seedPoles, appSeed, fallbackIntensity) {
+      var vals = poles.map(function (p) {
+        return seedPoles && seedPoles[p.key] != null ? seedPoles[p.key] : null;
+      });
+      if (shape === "triangle") {
+        var sumAbs = 0, sum = 0;
+        vals.forEach(function (v) { if (v != null) { sumAbs += Math.abs(v); sum += v; } });
+        return {
+          vals: sumAbs > 0
+            ? vals.map(function (v) { return Math.abs(v || 0) / sumAbs; })
+            : [1 / 3, 1 / 3, 1 / 3],
+          intensity: appSeed != null ? appSeed
+            : sumAbs > 0 ? (sum < 0 ? -sumAbs : sumAbs) : fallbackIntensity,
+          rated: true
+        };
+      }
+      if (shape === "quad-compass") {
+        var cv = vals.map(function (v) { return v || 0; });
+        var total = cv[0] + cv[1] + cv[2] + cv[3];
+        return {
+          u: total !== 0 ? clamp((cv[1] + cv[2]) / total, 0, 1) : 0.5,
+          v: total !== 0 ? clamp((cv[2] + cv[3]) / total, 0, 1) : 0.5,
+          intensity: appSeed != null ? appSeed : total !== 0 ? clamp(total, -100, 100) : fallbackIntensity,
+          rated: true
+        };
+      }
+      if (isRadar) {
+        var seeded = vals.some(function (v) { return v != null; });
+        var rv = vals.map(function (v) { return clamp(Math.abs(v || 0), 0, 100); });
+        var strongest = rv.reduce(function (a, b) { return Math.max(a, b); }, 0);
+        return {
+          vals: rv,
+          intensity: appSeed != null ? appSeed : seeded ? strongest : fallbackIntensity,
+          rated: true
+        };
+      }
+      /* sliders / monopole / single: pole values are the rating. */
+      return {
+        vals: vals.map(function (v, i) {
+          if (v != null) return v;
+          if (shape === "single") return i === 0 ? state.advocacy : state.receptivity;
+          return 0;
+        }),
+        intensity: appSeed != null ? appSeed : fallbackIntensity,
+        rated: true
+      };
+    }
+    shapeState = {
+      advocacy: seedFlank(state.advPoles, state.advAppSeed, shape === "triangle" || shape === "quad-compass" ? 70 : 100),
+      receptivity: seedFlank(state.recPoles, state.recAppSeed, shape === "triangle" || shape === "quad-compass" ? 70 : 100)
+    };
+    if (shape === "single") {
+      /* One appeal, two flanks: advocacy and receptivity sliders. */
+      shapeState.advocacy.vals = [state.advPoles && state.advPoles.self != null ? state.advPoles.self : state.advocacy];
+      shapeState.receptivity.vals = [state.recPoles && state.recPoles.self != null ? state.recPoles.self : state.receptivity];
+    }
+
+    if (!isPolygon) {
+      /* Per-pole sliders (linear/trilinear/quad), monopole, single:
+         one slider per pole per flank, pole-coloured, hovertipped. */
+      var groups = [["advocacy", "● " + flankLabels.advocacy], ["receptivity", "○ " + flankLabels.receptivity]];
+      host.innerHTML = groups.map(function (g) {
+        var rows = poles.map(function (p, i) {
+          var tip = tipPoles[i] || {};
+          var label = p.label || p.key;
+          return '<div class="pw-pole-slider"><span class="pw-pole-slider-name" tabindex="0" style="color:' +
+            poleColor(i) + '" data-tip-name="' + esc(label) + '" data-tip-def="' + esc(tip.text || "") +
+            '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '" data-tip-flank="' + g[0] + '">' + esc(label) + '</span>' +
+            '<input type="range" min="-100" max="100" step="1" data-flank="' + g[0] + '" data-pole="' + i +
+            '" aria-label="' + esc(g[1].slice(2) + " — " + label) + '">' +
+            '<span class="pw-pole-slider-val"></span></div>';
+        }).join("");
+        return '<div class="pw-shape-group"><div class="pw-shape-group-name">' + g[1] + "</div>" + rows + "</div>";
+      }).join("");
+      host.querySelectorAll('input[type="range"]').forEach(function (input) {
+        var flank = input.getAttribute("data-flank"), idx = parseInt(input.getAttribute("data-pole"), 10);
+        var valEl = input.parentNode.querySelector(".pw-pole-slider-val");
+        function sync() {
+          input.value = String(Math.round(shapeState[flank].vals[idx]));
+          valEl.textContent = String(Math.round(shapeState[flank].vals[idx]));
+          input.style.setProperty("--pole-color", poleColor(idx));
+        }
+        input.addEventListener("input", function () {
+          shapeState[flank].vals[idx] = parseInt(input.value, 10);
+          sync();
+          renderReceipt();
+        });
+        sync();
+      });
+      return shapeState;
+    }
+
+    /* Polygon stage: equilateral triangle / regular radar polygon /
+       compass square, centred — never stretched full-width. */
+    var W = 540, H = shape === "triangle" ? 380 : 400;
+    host.innerHTML =
+      (isRadar
+        ? '<div class="pw-shape-mode" role="radiogroup" aria-label="Flank being edited">' +
+          '<button type="button" role="radio" data-mode="advocacy" aria-checked="true">● ' + esc(flankLabels.advocacy) + '</button>' +
+          '<button type="button" role="radio" data-mode="receptivity" aria-checked="false">○ ' + esc(flankLabels.receptivity) + '</button></div>'
+        : "") +
+      '<div class="pw-stage"><canvas width="' + W + '" height="' + H + '"></canvas>' +
+      poles.map(function (p, i) {
+        var tip = tipPoles[i] || {};
+        return '<span class="pw-corner" tabindex="0" data-corner="' + i + '" style="color:' + poleColor(i) +
+          '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") +
+          '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '">' + esc(p.label || p.key) + "</span>";
+      }).join("") +
+      '<button type="button" class="pw-puck pw-puck-adv" data-flank="advocacy" aria-label="' + esc(flankLabels.advocacy) + ' puck"></button>' +
+      '<button type="button" class="pw-puck pw-puck-rec" data-flank="receptivity" aria-label="' + esc(flankLabels.receptivity) + ' puck"></button>' +
+      "</div>" +
+      '<div class="pw-shape-readout" data-pw="shape-readout"></div>' +
+      ["advocacy", "receptivity"].map(function (flank) {
+        var lim = shape === "triangle" ? 300 : 100;
+        return '<label class="pw-intensity"><span>' + (flank === "advocacy" ? "● " + esc(flankLabels.advocacy) : "○ " + esc(flankLabels.receptivity)) +
+          ' intensity</span><input type="range" min="' + (-lim) + '" max="' + lim + '" step="1" data-intensity="' +
+          flank + '"><span class="pw-intensity-val"></span></label>';
+      }).join("");
+
+    var stage = host.querySelector(".pw-stage");
+    var canvas = host.querySelector("canvas");
+    var ctx = canvas.getContext("2d");
+    var puckEls = {
+      advocacy: host.querySelector(".pw-puck-adv"),
+      receptivity: host.querySelector(".pw-puck-rec")
+    };
+    var cornerEls = host.querySelectorAll(".pw-corner");
+    var readout = host.querySelector('[data-pw="shape-readout"]');
+    var mode = "advocacy";
+    if (isRadar) {
+      puckEls.advocacy.hidden = true;
+      puckEls.receptivity.hidden = true;
+      host.querySelectorAll("[data-mode]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          mode = b.getAttribute("data-mode");
+          host.querySelectorAll("[data-mode]").forEach(function (x) {
+            x.setAttribute("aria-checked", x === b ? "true" : "false");
+          });
+          draw();
+        });
+      });
+    }
+
+    /* Geometry, mirroring the app: triangle vertices from
+       sxGetTriVertices (equilateral, label bands top/bottom),
+       radar vertices on a circle from the top, compass square
+       with label room. */
+    function triVertices() {
+      var top = 44, bottom = 52, sidePad = 24;
+      var availH = Math.max(0, H - top - bottom);
+      var side = availH * 2 / Math.sqrt(3);
+      var maxSide = Math.max(0, W - 2 * sidePad);
+      if (side > maxSide) side = maxSide;
+      var triH = side * Math.sqrt(3) / 2;
+      var apexY = top + (availH - triH) / 2;
+      var baseY = apexY + triH;
+      var cx = W / 2, half = side / 2;
+      return [{ x: cx - half, y: baseY }, { x: cx, y: apexY }, { x: cx + half, y: baseY }];
+    }
+    function radarVertices() {
+      var cx = W / 2, cy = H / 2, r = Math.min(W, H) / 2 - 56;
+      return poles.map(function (p, k) {
+        var angle = -Math.PI / 2 + k * (2 * Math.PI / poles.length);
+        return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), angle: angle, cx: cx, cy: cy, r: r };
+      });
+    }
+    function compassSquare() {
+      var s = Math.max(40, Math.min(W - 150, H - 110));
+      return { cx: W / 2, cy: H / 2, s: s, x0: W / 2 - s / 2, y0: H / 2 - s / 2 };
+    }
+    function barycentric(px, py, V) {
+      var det = (V[1].y - V[2].y) * (V[0].x - V[2].x) + (V[2].x - V[1].x) * (V[0].y - V[2].y);
+      var w0 = ((V[1].y - V[2].y) * (px - V[2].x) + (V[2].x - V[1].x) * (py - V[2].y)) / det;
+      var w1 = ((V[2].y - V[0].y) * (px - V[2].x) + (V[0].x - V[2].x) * (py - V[2].y)) / det;
+      var w2 = 1 - w0 - w1;
+      return { raw: [w0, w1, w2], outside: w0 < -0.05 || w1 < -0.05 || w2 < -0.05 };
+    }
+    function clampedWeights(raw) {
+      var w = raw.map(function (v) { return Math.max(0, v); });
+      var sum = w[0] + w[1] + w[2];
+      return sum > 0 ? w.map(function (v) { return v / sum; }) : [1 / 3, 1 / 3, 1 / 3];
+    }
+    function flankPoint(flank) {
+      var st = shapeState[flank];
+      if (shape === "triangle") {
+        var V = triVertices(), w = st.rated === false ? [1 / 3, 1 / 3, 1 / 3] : st.vals;
+        return {
+          x: w[0] * V[0].x + w[1] * V[1].x + w[2] * V[2].x,
+          y: w[0] * V[0].y + w[1] * V[1].y + w[2] * V[2].y
+        };
+      }
+      var sq = compassSquare();
+      return { x: sq.x0 + st.u * sq.s, y: sq.y0 + st.v * sq.s };
+    }
+
+    var gradCache = null;
+    function drawTriangle() {
+      var V = triVertices();
+      var intensity = shapeState.advocacy.rated === false ? 0 : shapeState.advocacy.intensity;
+      var key = W + "x" + H + "x" + Math.round(intensity);
+      if (!gradCache || gradCache.key !== key) {
+        var minX = Math.floor(Math.min(V[0].x, V[1].x, V[2].x));
+        var maxX = Math.ceil(Math.max(V[0].x, V[1].x, V[2].x));
+        var minY = Math.floor(Math.min(V[0].y, V[1].y, V[2].y));
+        var maxY = Math.ceil(Math.max(V[0].y, V[1].y, V[2].y));
+        var bw = maxX - minX, bh = maxY - minY;
+        var off = document.createElement("canvas");
+        off.width = bw; off.height = bh;
+        var offCtx = off.getContext("2d");
+        var img = offCtx.createImageData(bw, bh);
+        var br = 0.28 + 0.72 * Math.min(1, Math.abs(intensity) / 100);
+        var rgb = [[240, 35, 45], [25, 225, 70], [35, 70, 245]].map(function (c) {
+          return intensity < 0 ? c.map(function (ch) { return 255 - ch; }) : c;
+        });
+        var det = (V[1].y - V[2].y) * (V[0].x - V[2].x) + (V[2].x - V[1].x) * (V[0].y - V[2].y);
+        for (var y = minY; y < maxY; y++) {
+          for (var x = minX; x < maxX; x++) {
+            var w0 = ((V[1].y - V[2].y) * (x - V[2].x) + (V[2].x - V[1].x) * (y - V[2].y)) / det;
+            var w1 = ((V[2].y - V[0].y) * (x - V[2].x) + (V[0].x - V[2].x) * (y - V[2].y)) / det;
+            var w2 = 1 - w0 - w1;
+            if (w0 >= -0.01 && w1 >= -0.01 && w2 >= -0.01) {
+              var w = clampedWeights([w0, w1, w2]);
+              var idx = ((y - minY) * bw + (x - minX)) * 4;
+              img.data[idx] = Math.round((w[0] * rgb[0][0] + w[1] * rgb[1][0] + w[2] * rgb[2][0]) * br);
+              img.data[idx + 1] = Math.round((w[0] * rgb[0][1] + w[1] * rgb[1][1] + w[2] * rgb[2][1]) * br);
+              img.data[idx + 2] = Math.round((w[0] * rgb[0][2] + w[1] * rgb[1][2] + w[2] * rgb[2][2]) * br);
+              img.data[idx + 3] = 230;
+            }
+          }
+        }
+        offCtx.putImageData(img, 0, 0);
+        gradCache = { key: key, img: off, minX: minX, minY: minY };
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(V[0].x, V[0].y); ctx.lineTo(V[1].x, V[1].y); ctx.lineTo(V[2].x, V[2].y);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(gradCache.img, gradCache.minX, gradCache.minY);
+      ctx.restore();
+      ctx.beginPath();
+      ctx.moveTo(V[0].x, V[0].y); ctx.lineTo(V[1].x, V[1].y); ctx.lineTo(V[2].x, V[2].y);
+      ctx.closePath();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "rgba(21,24,22,0.55)";
+      ctx.stroke();
+      var cx = (V[0].x + V[1].x + V[2].x) / 3, cy = (V[0].y + V[1].y + V[2].y) / 3;
+      ctx.beginPath();
+      V.forEach(function (v) { ctx.moveTo(v.x, v.y); ctx.lineTo(cx, cy); });
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.stroke();
+      ctx.setLineDash([]);
+      V.forEach(function (v, i) {
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, 4.5, 0, 2 * Math.PI);
+        ctx.fillStyle = poleColor(i);
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+      });
+      return V;
+    }
+    function drawRadar() {
+      var V = radarVertices(), cx = V[0].cx, cy = V[0].cy, r = V[0].r;
+      [0.25, 0.5, 0.75, 1].forEach(function (frac) {
+        ctx.beginPath();
+        V.forEach(function (v, k) {
+          var x = cx + r * frac * Math.cos(v.angle), y = cy + r * frac * Math.sin(v.angle);
+          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.lineWidth = frac === 1 ? 1.5 : 0.8;
+        ctx.strokeStyle = frac === 1 ? "rgba(21,24,22,0.5)" : "rgba(21,24,22,0.18)";
+        ctx.stroke();
+      });
+      ctx.beginPath();
+      V.forEach(function (v) { ctx.moveTo(cx, cy); ctx.lineTo(v.x, v.y); });
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = "rgba(21,24,22,0.3)";
+      ctx.stroke();
+      ctx.setLineDash([]);
+      [["advocacy", "rgba(61,168,116,0.35)", "#3da874"], ["receptivity", null, "#38bdf8"]].forEach(function (f) {
+        var st = shapeState[f[0]];
+        ctx.beginPath();
+        V.forEach(function (v, k) {
+          var s = clamp(st.vals[k], 0, 100) / 100;
+          var x = cx + (v.x - cx) * s, y = cy + (v.y - cy) * s;
+          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        if (f[1]) { ctx.fillStyle = f[1]; ctx.fill(); }
+        ctx.lineWidth = mode === f[0] ? 2.4 : 1.4;
+        ctx.strokeStyle = f[2];
+        ctx.stroke();
+        if (mode === f[0]) {
+          V.forEach(function (v, k) {
+            var s = clamp(st.vals[k], 0, 100) / 100;
+            ctx.beginPath();
+            ctx.arc(cx + (v.x - cx) * s, cy + (v.y - cy) * s, 7, 0, 2 * Math.PI);
+            ctx.fillStyle = poleColor(k);
+            ctx.fill();
+            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+          });
+        }
+      });
+      V.forEach(function (v, i) {
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, 4, 0, 2 * Math.PI);
+        ctx.fillStyle = poleColor(i);
+        ctx.fill();
+      });
+      return V;
+    }
+    function drawCompass() {
+      var sq = compassSquare();
+      var quads = [
+        [sq.x0, sq.y0], [sq.cx, sq.y0], [sq.cx, sq.cy], [sq.x0, sq.cy]
+      ];
+      quads.forEach(function (q, i) {
+        ctx.globalAlpha = 0.16;
+        ctx.fillStyle = poleColor(i);
+        ctx.fillRect(q[0], q[1], sq.s / 2, sq.s / 2);
+        ctx.globalAlpha = 1;
+      });
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "rgba(21,24,22,0.55)";
+      ctx.strokeRect(sq.x0, sq.y0, sq.s, sq.s);
+      ctx.beginPath();
+      ctx.moveTo(sq.cx, sq.y0); ctx.lineTo(sq.cx, sq.y0 + sq.s);
+      ctx.moveTo(sq.x0, sq.cy); ctx.lineTo(sq.x0 + sq.s, sq.cy);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = "rgba(21,24,22,0.3)";
+      ctx.stroke();
+      ctx.setLineDash([]);
+      return [
+        { x: sq.x0, y: sq.y0 }, { x: sq.x0 + sq.s, y: sq.y0 },
+        { x: sq.x0 + sq.s, y: sq.y0 + sq.s }, { x: sq.x0, y: sq.y0 + sq.s }
+      ];
+    }
+
+    function placeCorners(V) {
+      var rect = stage.getBoundingClientRect();
+      var sx = rect.width / W, sy = rect.height / H;
+      cornerEls.forEach(function (el, i) {
+        var v = V[i];
+        if (!v) { el.hidden = true; return; }
+        var dx = v.x - W / 2, dy = v.y - H / 2;
+        var len = Math.hypot(dx, dy) || 1;
+        var lx = (v.x + dx / len * 14) * sx, ly = (v.y + dy / len * 14) * sy;
+        el.style.left = lx + "px";
+        el.style.top = ly + "px";
+        el.style.transform = "translate(" + (dx < -20 ? "-100%" : dx > 20 ? "0" : "-50%") + "," +
+          (dy < -20 ? "-100%" : dy > 20 ? "0" : "-50%") + ")";
+      });
+    }
+    function placePucks(dragPoint) {
+      if (isRadar) return;
+      var rect = stage.getBoundingClientRect();
+      var sx = rect.width / W, sy = rect.height / H;
+      ["advocacy", "receptivity"].forEach(function (flank) {
+        var pt = dragPoint && dragPoint.flank === flank ? dragPoint : flankPoint(flank);
+        var el = puckEls[flank];
+        el.style.left = pt.x * sx + "px";
+        el.style.top = pt.y * sy + "px";
+        el.classList.toggle("pw-puck-unrated", shapeState[flank].rated === false);
+        el.classList.toggle("pw-puck-off", !!(dragPoint && dragPoint.flank === flank && dragPoint.outside));
+      });
+    }
+    function syncIntensity() {
+      host.querySelectorAll("[data-intensity]").forEach(function (input) {
+        var flank = input.getAttribute("data-intensity");
+        input.value = String(Math.round(shapeState[flank].intensity));
+        input.parentNode.querySelector(".pw-intensity-val").textContent =
+          shapeState[flank].rated === false ? "unrated" : String(Math.round(shapeState[flank].intensity));
+      });
+    }
+    function draw(dragPoint) {
+      ctx.clearRect(0, 0, W, H);
+      var V = shape === "triangle" ? drawTriangle() : isRadar ? drawRadar() : drawCompass();
+      placeCorners(V);
+      placePucks(dragPoint);
+      syncIntensity();
+      readout.innerHTML = ["advocacy", "receptivity"].map(function (flank) {
+        var parts = shapeFlankAssignments(shape, poles, flank, shapeState[flank])
+          .filter(function (a) { return a.indexOf("appetite@") !== 0; });
+        return "<span>" + (flank === "advocacy" ? "●" : "○") + " " +
+          (parts.length ? parts.map(function (a) {
+            var kv = a.split("=");
+            var idx = poles.findIndex(function (p) { return p.key + "@" + flank === kv[0]; });
+            return '<b style="color:' + poleColor(idx) + '">' + esc(poles[idx].label || poles[idx].key) +
+              " " + kv[1] + "</b>";
+          }).join(" · ") : "unrated") + "</span>";
+      }).join("");
+    }
+
+    host.querySelectorAll("[data-intensity]").forEach(function (input) {
+      input.addEventListener("input", function () {
+        var flank = input.getAttribute("data-intensity");
+        shapeState[flank].intensity = parseInt(input.value, 10);
+        if (shapeState[flank].rated === false && shapeState[flank].intensity !== 0) {
+          shapeState[flank].rated = true;
+        }
+        draw();
+        renderReceipt();
+      });
+    });
+
+    /* Dragging. The puck/handle is constrained to its track
+       geometry throughout the drag — triangle edge, radar axis,
+       compass square — so it can never strand off-track. For the
+       triangle, releasing while the pointer is off the triangle
+       (beyond the app's -0.05 barycentric margin) resets that
+       flank to unrated, per the owner's ruling. */
+    var drag = null;
+    function stagePoint(e) {
+      var rect = stage.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (W / rect.width),
+        y: (e.clientY - rect.top) * (H / rect.height)
+      };
+    }
+    function applyDrag(e) {
+      var pt = stagePoint(e);
+      if (shape === "triangle") {
+        var V = triVertices();
+        var bary = barycentric(pt.x, pt.y, V);
+        drag.outside = bary.outside;
+        var w = clampedWeights(bary.raw);
+        if (!bary.outside) {
+          shapeState[drag.flank].vals = w;
+          if (shapeState[drag.flank].rated === false) {
+            shapeState[drag.flank].rated = true;
+            if (!shapeState[drag.flank].intensity) shapeState[drag.flank].intensity = 70;
+          }
+        }
+        draw({
+          flank: drag.flank, outside: bary.outside,
+          x: w[0] * V[0].x + w[1] * V[1].x + w[2] * V[2].x,
+          y: w[0] * V[0].y + w[1] * V[1].y + w[2] * V[2].y
+        });
+      } else if (isRadar) {
+        var RV = radarVertices(), v = RV[drag.vertex];
+        var dot = (pt.x - v.cx) * Math.cos(v.angle) + (pt.y - v.cy) * Math.sin(v.angle);
+        shapeState[mode].vals[drag.vertex] = clamp(Math.round(dot / v.r * 100), 0, 100);
+        draw();
+      } else {
+        var sq = compassSquare();
+        shapeState[drag.flank].u = clamp((pt.x - sq.x0) / sq.s, 0, 1);
+        shapeState[drag.flank].v = clamp((pt.y - sq.y0) / sq.s, 0, 1);
+        draw();
+      }
+      renderReceipt();
+    }
+    function startDrag(e) {
+      var pt = stagePoint(e);
+      var flank = e.target && e.target.getAttribute && e.target.getAttribute("data-flank");
+      if (isRadar) {
+        var V = radarVertices();
+        var best = 0, bestD = Infinity;
+        V.forEach(function (v, k) {
+          var s = clamp(shapeState[mode].vals[k], 0, 100) / 100;
+          var d = Math.hypot(pt.x - (v.cx + (v.x - v.cx) * s), pt.y - (v.cy + (v.y - v.cy) * s));
+          if (d < bestD) { bestD = d; best = k; }
+        });
+        drag = { id: e.pointerId, vertex: best, outside: false };
+      } else {
+        if (!flank) {
+          var da = flankPoint("advocacy"), dr = flankPoint("receptivity");
+          flank = Math.hypot(pt.x - dr.x, pt.y - dr.y) < Math.hypot(pt.x - da.x, pt.y - da.y)
+            ? "receptivity" : "advocacy";
+        }
+        drag = { id: e.pointerId, flank: flank, outside: false };
+      }
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      applyDrag(e);
+      if (e.preventDefault) e.preventDefault();
+    }
+    function moveDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      applyDrag(e);
+    }
+    function endDrag(e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      if (shape === "triangle" && drag.outside) {
+        /* Dragged off and released: reset that flank to unrated. */
+        shapeState[drag.flank].vals = [1 / 3, 1 / 3, 1 / 3];
+        shapeState[drag.flank].intensity = 0;
+        shapeState[drag.flank].rated = false;
+      }
+      drag = null;
+      draw();
+      renderReceipt();
+    }
+    stage.addEventListener("pointerdown", startDrag);
+    stage.addEventListener("pointermove", moveDrag);
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+    stage.addEventListener("touchmove", function (e) {
+      if (drag && e.preventDefault) e.preventDefault();
+    }, { passive: false });
+    ["advocacy", "receptivity"].forEach(function (flank) {
+      puckEls[flank].addEventListener("keydown", function (e) {
+        var step = e.shiftKey ? 0.02 : 0.06, handled = true;
+        var pt = flankPoint(flank);
+        if (e.key === "ArrowRight") pt.x += step * W;
+        else if (e.key === "ArrowLeft") pt.x -= step * W;
+        else if (e.key === "ArrowDown") pt.y += step * H;
+        else if (e.key === "ArrowUp") pt.y -= step * H;
+        else handled = false;
+        if (!handled) return;
+        e.preventDefault();
+        drag = { id: -1, flank: flank, outside: false };
+        var rect = stage.getBoundingClientRect();
+        applyDrag({
+          clientX: rect.left + pt.x * (rect.width / W),
+          clientY: rect.top + pt.y * (rect.height / H)
+        });
+        drag = null;
+        draw();
+        renderReceipt();
+      });
+    });
+    window.addEventListener("resize", function () { draw(); });
+    draw();
+    return shapeState;
+  }
+
+  var shapeState = null;
+  var receiptSeeded = false;
+  function rawStance() {
+    function flank(lean, app, flankName, shapeSt) {
+      var out = { intensity: Math.round(!isCross && shapeSt ? shapeSt.intensity : app) };
+      if (isCross) {
+        poles.forEach(function (p, i) {
+          var at = poles.length === 1 ? 0 : -100 + 200 * i / (poles.length - 1);
+          var span = poles.length === 1 ? 200 : 200 / (poles.length - 1);
+          var w = Math.max(0, 1 - Math.abs(lean - at) / span);
+          out[p.key] = Math.round(app * w);
+        });
+      } else {
+        shapeFlankAssignments(shape, poles, flankName, shapeSt).forEach(function (a) {
+          var m = /^(.+)@(?:advocacy|receptivity)=(-?\d+)$/.exec(a);
+          if (m && m[1] !== "appetite") out[m[1]] = parseInt(m[2], 10);
+        });
+      }
+      return out;
+    }
+    return {
+      advocacy: flank(state.advocacy, state.advIntensity, "advocacy", shapeState && shapeState.advocacy),
+      receptivity: flank(state.receptivity, state.recIntensity, "receptivity", shapeState && shapeState.receptivity)
+    };
+  }
+  function renderReceipt() {
+    if (shape === "notice") {
+      $("receipt").textContent = "No rating collected here — this widget shape is not rendered by the library yet.";
+      return;
+    }
+    var parts;
+    if (isCross) {
+      var adv = flankAssignments(state.advocacy, state.advIntensity, "advocacy");
+      var rec = flankAssignments(state.receptivity, state.recIntensity, "receptivity");
+      parts = adv[0].concat(rec[0], adv[1], rec[1]);
+    } else {
+      parts = shapeFlankAssignments(shape, poles, "advocacy", shapeState.advocacy)
+        .concat(shapeFlankAssignments(shape, poles, "receptivity", shapeState.receptivity));
+    }
+    if (!parts.length) {
+      $("receipt").textContent = "Unrated — drag a puck into the triangle to rate. (Dragging a puck off the triangle resets that flank.)";
+      if (receiptSeeded && !opts.disabled && typeof opts.onChange === "function") opts.onChange(null, null);
+      receiptSeeded = true;
+      return;
+    }
+    $("receipt").textContent = "<<<PREDICTED_RATINGS_START>>>\n" + topicId + " | " + parts.join(", ") + " | confirmed on widget by hand\n<<<PREDICTED_RATINGS_END>>>";
+    if (receiptSeeded && !opts.disabled && typeof opts.onChange === "function") {
+      opts.onChange(rawStance(), {
+        adv: state.advocacy, rec: state.receptivity,
+        advApp: state.advIntensity, recApp: state.recIntensity
+      });
+    }
+    receiptSeeded = true;
+  }
+  if (isCross) {
+    makeSlider("advocacy", "advocacy", "advIntensity");
+    makeSlider("receptivity", "receptivity", "recIntensity");
+  } else {
+    root.querySelectorAll(".pw-xs").forEach(function (el) { el.hidden = true; });
+    /* Polygon shapes label their own corners (with hovertips);
+       the flat pole row would only duplicate them. */
+    if (shape === "triangle" || RADAR_SHAPES.indexOf(shape) >= 0 || shape === "quad-compass") {
+      $("poles").hidden = true;
+    }
+    shapeState = renderShapeWidget();
+  }
+  renderReceipt();
+  /* The receipt block is hidden; this button is how its values
+     leave the form — copied to the clipboard for the chat flow,
+     where they are confirmed by hand (settled form). */
+  $("copy-receipt").addEventListener("click", function () {
+    var text = $("receipt").textContent, status = $("copy-status"), btn = $("copy-receipt");
+    function done(ok) {
+      status.textContent = ok ? "Copied — paste it in the chat to confirm." : "Copy failed — your browser blocked the clipboard.";
+      btn.textContent = ok ? "Copied" : "Copy receipt";
+      clearTimeout(btn._ct);
+      btn._ct = setTimeout(function () { btn.textContent = "Copy receipt"; status.textContent = ""; }, 3000);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:absolute;left:-9999px;top:0";
+        root.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        root.removeChild(ta);
+        done(!!ok);
+      } catch (err) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  });
+  window.addEventListener("resize", function () {
+    Object.keys(sliders).forEach(function (k) { sliders[k].render(); });
+  });
+  root.querySelectorAll(".pw-toggle button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.querySelectorAll(".pw-toggle button").forEach(function (x) { x.setAttribute("aria-checked", "false"); });
+      b.setAttribute("aria-checked", "true");
+    });
+  });
+  root.querySelectorAll(".pw-flags button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    });
+  });
+  var tip = $("tip"), tipName = $("tip-name"), tipDef = $("tip-def");
+  var tipHideTimer = 0;
+  function hideTip() { clearTimeout(tipHideTimer); tip.hidden = true; tip.style.display = "none"; tip.classList.remove("pw-tip--reasons"); }
+  tip.addEventListener("mouseenter", function () { clearTimeout(tipHideTimer); });
+  tip.addEventListener("mouseleave", hideTip);
+  root.querySelectorAll("[data-tip-name]").forEach(function (el) {
+    function show() {
+      tipName.textContent = el.getAttribute("data-tip-name");
+      tipName.style.color = el.getAttribute("data-tip-color") || "";
+      tipDef.textContent = el.getAttribute("data-tip-def");
+      // Pole reasons are read-only here (owner reversal
+      // 2026-12-13): reasons are matched in conversation, never
+      // self-selected from a list. The hovertip shows the top
+      // reasons people hold this pole for; nothing is stored.
+      var poleKey = el.getAttribute("data-tip-pole");
+      var research = topic.research || {};
+      var entry = poleKey && (research[poleKey] || research.self);
+      var reasons = entry && Array.isArray(entry.reasonList) ? entry.reasonList.filter(function (r) { return r && r.text; }) : [];
+      tip.classList.toggle("pw-tip--reasons", reasons.length > 0);
+      if (reasons.length) {
+        var flank = (poleKey === "give" || poleKey === "receive") ? poleKey : (el.getAttribute("data-tip-flank") || "advocacy");
+        var wrap = document.createElement("div"); wrap.className = "pw-tip-reasons";
+        var head = document.createElement("div"); head.className = "pw-tip-reasons-head";
+        var topicLevel = !research[poleKey] && Boolean(research.self) && poleKey !== "self";
+        head.textContent = (topicLevel ? "Reasons people give for this topic — " : "Reasons people hold this pole — ") + flank.charAt(0).toUpperCase() + flank.slice(1);
+        wrap.appendChild(head);
+        var list = document.createElement("div"); list.className = "pw-tip-reasons-list";
+        reasons.forEach(function (r) {
+          var b = document.createElement("div");
+          b.className = "pw-tip-reason";
+          b.textContent = r.text;
+          list.appendChild(b);
+        });
+        wrap.appendChild(list);
+        tipDef.appendChild(wrap);
+      }
+      tip.hidden = false;
+      tip.style.display = "grid";
+      clearTimeout(tipHideTimer);
+      var r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
+      if (reasons.length) {
+        // Reasons placement v2 (Jason 2026-12-13): only the
+        // directed topic must stay visible. Candidates below/above
+        // the widget spanning its width, scored by overlap with
+        // the widget's own title/question, pole labels, sliders,
+        // pucks and marks — never beside it over the question.
+        var tr = tip.getBoundingClientRect(), w = tr.width, h = tr.height, gap = 8, edge = 8;
+        var avoid = [];
+        root.querySelectorAll('.pw-title, .pw-dim-hint, .pw-poles, .pw-pole, .pw-pole-slider-name, input[type="range"], .pw-stage, .pw-puck, .pw-xs, .pw-flags button, .pw-toggle button').forEach(function (c) {
+          var cr = c.getBoundingClientRect();
+          if (cr.width > 0 && cr.height > 0) avoid.push(cr);
+        });
+        var px = r.left + r.width / 2, py = r.top + r.height / 2, candidates = [];
+        function add(left, top, pref) {
+          left = Math.max(edge, Math.min(Math.max(edge, innerWidth - w - edge), left));
+          top = Math.max(edge, Math.min(Math.max(edge, innerHeight - h - edge), top));
+          candidates.push({ left: left, top: top, pref: pref || 0 });
+        }
+        add(rr.left + 12, rr.bottom + gap, 0);
+        add(rr.right - w - 12, rr.bottom + gap, 10);
+        add(px - w / 2, rr.bottom + gap, 20);
+        add(rr.left + 12, rr.top - h - gap, 40);
+        add(rr.right - w - 12, rr.top - h - gap, 50);
+        add(px - w / 2, r.bottom + gap, 80);
+        add(px - w / 2, r.top - h - gap, 100);
+        var best = null;
+        candidates.forEach(function (c) {
+          var overlap = 0;
+          avoid.forEach(function (a) {
+            var ox = Math.min(c.left + w, a.right) - Math.max(c.left, a.left);
+            var oy = Math.min(c.top + h, a.bottom) - Math.max(c.top, a.top);
+            if (ox > 0 && oy > 0) overlap += ox * oy;
+          });
+          var dx = px < c.left ? c.left - px : px > c.left + w ? px - (c.left + w) : 0;
+          var dy = py < c.top ? c.top - py : py > c.top + h ? py - (c.top + h) : 0;
+          var score = overlap * 20 + Math.hypot(dx, dy) + c.pref;
+          if (!best || score < best.score) best = { left: c.left, top: c.top, score: score };
+        });
+        tip.style.left = (best.left - rr.left) + "px";
+        tip.style.top = (best.top - rr.top) + "px";
+      } else {
+        var x = Math.min(Math.max(12, r.left - rr.left), Math.max(12, rr.width - 352));
+        tip.style.left = x + "px";
+        tip.style.top = (r.bottom - rr.top + 8) + "px";
+      }
+    }
+    function hide(ev) {
+      if (ev && ev.relatedTarget && tip.contains(ev.relatedTarget)) return;
+      // Reasons tip: 450ms grace to travel label -> tip, matching
+      // the app hovertip; entering the tip cancels the hide.
+      if (tip.classList.contains("pw-tip--reasons")) {
+        clearTimeout(tipHideTimer);
+        tipHideTimer = setTimeout(function () { if (!tip.matches(":hover")) hideTip(); }, 450);
+        return;
+      }
+      hideTip();
+    }
+    el.addEventListener("mouseenter", show);
+    el.addEventListener("mouseleave", hide);
+    el.addEventListener("focus", show);
+    el.addEventListener("blur", hide);
+  });
+}
+
+window.SXPlacardWidget = {
+  SKINS: SKINS,
+  loadSkin: loadSkin,
+  collectTopics: collectTopics,
+  findTopic: findTopic,
+  mount: mount,
+  /* Pure helpers, exposed for the Node census/receipt suite. */
+  shapeOf: shapeOf,
+  parsePoleSeeds: parsePoleSeeds,
+  shapeFlankAssignments: shapeFlankAssignments
+};
+})();
+
 /* --- Module: 01-dispatcher.js --- */
 /* SX registry (2026-11-28): the bundle's single namespaced registry object.
    The modules historically shared state through 172 window.__* globals. Those
@@ -4317,6 +5774,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get im() { return im; }, set im(v) { im = v; },
             get sm() { return sm; }, set sm(v) { sm = v; },
             get wm() { return wm; }, set wm(v) { wm = v; },
+            get rf() { return rf; }, set rf(v) { rf = v; },
             get of() { return of; }, set of(v) { of = v; },
             get If() { return If; }, set If(v) { If = v; },
             get Tf() { return Tf; }, set Tf(v) { Tf = v; },
@@ -21567,6 +23025,10 @@ var sxIntensitySeeded = new Set;
             sxTouchProfile(r);
             sxDropAttentionNode(topicId, r);
         }
+        // Canonical-widget hosts (Scene Sentinel) clear a flank
+        // through the same path the placard uses.
+        window.SX = window.SX || {};
+        window.SX.sxClearAdvocacyReceptivity = sxClearAdvocacyReceptivity;
 
 /* --- Module: 03f1a-tri-tetrad-widgets.js --- */
         var sxTriState = {
@@ -29485,6 +30947,8 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             if ("manual" === i) return sxClearFlankSource(e, t, n);
             Ze[e] || (Ze[e] = {}), Ze[e][t] || (Ze[e][t] = {}), Ze[e][t][n] = i;
         }
+        window.SX = window.SX || {};
+        window.SX.sxSetFlankSource = sxSetFlankSource;
         function sxClearFlankSource(e, t, n) {
             const i = Ze[e]?.[t];
             i && (delete i[n], Object.keys(i).length || delete Ze[e][t]);

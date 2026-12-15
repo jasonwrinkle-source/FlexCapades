@@ -623,6 +623,8 @@
             if ("manual" === i) return sxClearFlankSource(e, t, n);
             Ze[e] || (Ze[e] = {}), Ze[e][t] || (Ze[e][t] = {}), Ze[e][t][n] = i;
         }
+        window.SX = window.SX || {};
+        window.SX.sxSetFlankSource = sxSetFlankSource;
         function sxClearFlankSource(e, t, n) {
             const i = Ze[e]?.[t];
             i && (delete i[n], Object.keys(i).length || delete Ze[e][t]);

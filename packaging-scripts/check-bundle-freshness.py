@@ -3,7 +3,7 @@
 
 Runs app/data/build-bundle.py, which regenerates every built output
 (data-bootstrap.js, layout-editor.js, skin-loader.js,
-view-nav.js, scene-sentinel.js, docs-skin.js) from its sources and prints
+view-nav.js, scene-sentinel.js, docs-skin.js, app.css incl. canonical widget styles) from its sources and prints
 [Freshness] lines. This wrapper turns that into an exit code:
 
   exit 0 - every generated output was already up to date

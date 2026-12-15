@@ -406,6 +406,28 @@ def _verify_app_html_assets(app_html, build_num):
             raise AssertionError(f"Wrong build stamp in app.html ref: {ref}")
 
 
+def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
+    """Single-source gate (owner order 2026-12-15): the app bundle and
+    app.css must carry the library page's placard-widget bytes
+    verbatim, and the deleted widget-pack duplicate must stay gone."""
+    if "capades.io/public_html/hosted/app-assets/widget-pack.js" in names:
+        raise AssertionError("widget-pack.js duplicate resurfaced in tarball")
+    boot = tar.extractfile(
+        "capades.io/public_html/hosted/app-assets/data-bootstrap.js").read()
+    app_css = tar.extractfile(
+        "capades.io/public_html/hosted/app-assets/app.css").read()
+    if canonical_js is None:
+        canonical_js = tar.extractfile(
+            "capades.io/public_html/widgets/placard-widget.js").read()
+    if canonical_css is None:
+        canonical_css = tar.extractfile(
+            "capades.io/public_html/widgets/placard-widget.css").read()
+    if canonical_js not in boot:
+        raise AssertionError("data-bootstrap.js lacks canonical placard-widget.js verbatim")
+    if canonical_css not in app_css:
+        raise AssertionError("app.css lacks canonical placard-widget.css verbatim")
+
+
 def verify_app_tarball(tar_path, build_num):
     print("Verifying app tarball...")
     with tarfile.open(tar_path, "r:gz") as tar:
@@ -458,6 +480,12 @@ def verify_app_tarball(tar_path, build_num):
 
         # Check asset references in app.html
         _verify_app_html_assets(app_html, build_num)
+
+        with open(os.path.join(ROOT_DIR, "site-tree/public_html/widgets/placard-widget.js"), "rb") as fh:
+            _cjs = fh.read()
+        with open(os.path.join(ROOT_DIR, "site-tree/public_html/widgets/placard-widget.css"), "rb") as fh:
+            _ccss = fh.read()
+        _verify_canonical_widget(tar, names, _cjs, _ccss)
 
     print("All verification gates passed for app package.")
 
@@ -535,6 +563,8 @@ def verify_all_tarball(tar_path, build_num):
         man = json.loads(f_man.read().decode("utf-8"))
         if man["build"] != build_num or len(man["files"]) != len(EXPECTED_MANIFEST_FILES):
             raise AssertionError(f"version-manifest.json invalid: {man}")
+
+        _verify_canonical_widget(tar, names)
 
         # Check .htaccess no-cache rule
         f_ht = tar.extractfile("capades.io/public_html/.htaccess")

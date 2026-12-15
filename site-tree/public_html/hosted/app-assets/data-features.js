@@ -11,6 +11,8 @@ window.SX.sxAiByokCore = (function() {
       placeholder: "Paste Gemini API key (AIzaSy...)",
       link: "https://aistudio.google.com/app/apikey",
       linkText: "Get free Google AI Studio key ↗",
+      label: "Free tier · may train on your data · no adult story · 1M context (fits full-map prompt)",
+      warning: "Google Gemini — free tier. On the free tier Google may use your prompts to train its models and people may review them. Adult story content is not allowed. 1M-token context, so a full-map prompt fits.",
       defaultModels: ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-pro-latest"],
       fallbackModels: ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-pro-latest", "gemini-flash-latest"]
     },
@@ -18,6 +20,8 @@ window.SX.sxAiByokCore = (function() {
       placeholder: "Paste xAI Grok API key (xai-...)",
       link: "https://console.x.ai",
       linkText: "Get xAI Grok API key ↗",
+      label: "Paid · check xAI data policy · not an adult-story lane · large context",
+      warning: "xAI Grok — paid, no free tier. Whether xAI trains on API data is set by its current data policy — check it before sending private material. Explicit adult story content is restricted, so this is not a story lane. Large context; a full-map prompt fits on current models.",
       defaultModels: ["grok-2", "grok-2-latest", "grok-beta"],
       endpoint: "https://api.x.ai/v1/chat/completions"
     },
@@ -25,6 +29,8 @@ window.SX.sxAiByokCore = (function() {
       placeholder: "Paste OpenAI API key (sk-...)",
       link: "https://platform.openai.com/api-keys",
       linkText: "Get OpenAI API key ↗",
+      label: "Paid · API data not used for training by default · no adult story · large context",
+      warning: "OpenAI — paid, no free tier. API data is not used to train OpenAI's models by default. Adult erotica is restricted, so this is not a story lane. Large context; a full-map prompt fits on current models.",
       defaultModels: ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"],
       endpoint: "https://api.openai.com/v1/chat/completions"
     },
@@ -32,8 +38,38 @@ window.SX.sxAiByokCore = (function() {
       placeholder: "Paste Anthropic API key (sk-ant-...)",
       link: "https://console.anthropic.com/settings/keys",
       linkText: "Get Anthropic API key ↗",
+      label: "Paid · API data not used for training · no adult story · large context",
+      warning: "Anthropic Claude — paid, no free tier. API data is not used to train Anthropic's models. Adult erotica is restricted, so this is not a story lane. Large context; a full-map prompt fits on current models.",
       defaultModels: ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"],
       endpoint: "https://api.anthropic.com/v1/messages"
+    },
+    deepseek: {
+      placeholder: "Paste DeepSeek API key (sk-...)",
+      link: "https://platform.deepseek.com/api_keys",
+      linkText: "Get DeepSeek API key ↗",
+      label: "Paid pennies, no free tier · data stored in mainland China, may train · NOT for explicit Story · 1M context",
+      warning: "DeepSeek — paid pennies per call, no free tier. Your data is stored in mainland China and DeepSeek may train on it by default, with no self-serve opt-out. On China-sensitive topics (for example Taiwan, Tiananmen, Xinjiang) the model may slant its answers or refuse. Do NOT use it for explicit Story mode: DeepSeek's terms prohibit adult literotica and your account could be closed. 1M-token context, so a full-map prompt fits.",
+      defaultModels: ["deepseek-flash", "deepseek-v4-pro"],
+      endpoint: "https://api.deepseek.com/chat/completions"
+    },
+    openrouter: {
+      placeholder: "Paste OpenRouter API key (sk-or-...)",
+      link: "https://openrouter.ai/settings/keys",
+      linkText: "Get OpenRouter API key ↗",
+      label: "Free models (rate-limited, flaky) + paid · upstream privacy varies, no-train filter on · adult story via permissive models",
+      warning: "OpenRouter — one key reaches many models, including free ones. Free models are rate-limited and can be flaky or disappear; the model list here is fetched live. Upstream privacy varies by who serves the model, so every request carries a no-train/no-store provider filter (data_collection: deny) — that narrows the pool and a free model may still refuse. There is no platform ban on adult content, so permissive open models are a story lane; check the model you pick. Pick a model with at least ~200k context for a full-map prompt.",
+      defaultModels: ["openrouter/free"],
+      endpoint: "https://openrouter.ai/api/v1/chat/completions",
+      modelsEndpoint: "https://openrouter.ai/api/v1/models"
+    },
+    mistral: {
+      placeholder: "Paste Mistral API key",
+      link: "https://console.mistral.ai/api-keys",
+      linkText: "Get Mistral API key ↗",
+      label: "Paid, cheap · paid API does not train on your data · adult story allowed · Small 256k / Large 1M context",
+      warning: "Mistral — paid, cheap, no free API tier. The paid API does not train on your data. Mistral has no general ban on consensual adult erotica, so this is a story lane. Small 4 has a 256k-token context (a full-map prompt fits, with less room to spare); Large 4 has 1M.",
+      defaultModels: ["mistral-small-2603", "mistral-large-4-0", "mistral-small-latest"],
+      endpoint: "https://api.mistral.ai/v1/chat/completions"
     }
   };
   var ANTHROPIC_VERSION = "2023-06-01";
@@ -42,18 +78,58 @@ window.SX.sxAiByokCore = (function() {
     return (providerSelect ? providerSelect.value : "gemini") || "gemini";
   }
 
+  function isKnownProvider(provider) {
+    return Object.prototype.hasOwnProperty.call(PROVIDER_CONFIG, provider);
+  }
+
   function getProviderDisplayName(provider) {
+    if (provider === "gemini") return "Google Gemini";
     if (provider === "grok") return "xAI Grok";
     if (provider === "openai") return "OpenAI";
     if (provider === "anthropic") return "Anthropic Claude";
-    return "Google Gemini";
+    if (provider === "deepseek") return "DeepSeek";
+    if (provider === "openrouter") return "OpenRouter";
+    if (provider === "mistral") return "Mistral";
+    return "Unknown provider (" + String(provider || "none") + ")";
   }
 
   function getStorageKey(provider) {
-    if (provider === "grok") return "sx_grok_byok_api_key";
-    if (provider === "openai") return "sx_openai_byok_api_key";
-    if (provider === "anthropic") return "sx_anthropic_byok_api_key";
-    return "sx_gemini_byok_api_key";
+    if (!isKnownProvider(provider)) return "sx_unknown_byok_api_key";
+    return "sx_" + provider + "_byok_api_key";
+  }
+
+  // The provider's own default model. An unknown provider is an
+  // explicit error, never a silent Gemini model name (2026-12-15).
+  function defaultModelFor(provider) {
+    if (!isKnownProvider(provider)) {
+      throw new Error("Unknown AI provider \"" + String(provider || "none") + "\". Pick a provider in Manage AI key and try again.");
+    }
+    return PROVIDER_CONFIG[provider].defaultModels[0];
+  }
+
+  function getProviderWarning(provider) {
+    if (!isKnownProvider(provider)) {
+      return "Unknown AI provider \"" + String(provider || "none") + "\" — pick one of the listed providers. Nothing will be sent until you do.";
+    }
+    return PROVIDER_CONFIG[provider].warning || "";
+  }
+
+  // Plain-language provider warning shown right under every provider
+  // picker (2026-12-15 ruling): free/paid, training, adult story,
+  // context. Created once per select, updated on every load/change.
+  function updateProviderWarning(providerSelect) {
+    if (!providerSelect || !providerSelect.parentNode) return;
+    var el = providerSelect._sxProviderWarning;
+    if (!el || !el.isConnected) {
+      el = document.createElement("p");
+      el.className = "sx-provider-warning";
+      el.setAttribute("role", "note");
+      el.style.cssText = "font-size:11px;line-height:1.45;color:#fbbf24;margin:6px 0 0 0;max-width:560px;";
+      var host = providerSelect.closest ? (providerSelect.closest("label") || providerSelect) : providerSelect;
+      if (host.parentNode) host.parentNode.insertBefore(el, host.nextSibling);
+      providerSelect._sxProviderWarning = el;
+    }
+    el.textContent = getProviderWarning(getActiveProvider(providerSelect));
   }
 
   function getStoredOrInputKey(keyInput, provider) {
@@ -105,10 +181,16 @@ window.SX.sxAiByokCore = (function() {
       }
       return;
     }
+    if (d.type === "reasoningChunk") {
+      // Model thinking (e.g. DeepSeek reasoning_content) rides its own
+      // channel: kept out of the answer text, returned separately.
+      if (entry && entry.kind === "stream") entry.reasoningText = (entry.reasoningText || "") + (d.text || "");
+      return;
+    }
     if (d.type === "done") {
       if (entry && entry.kind === "stream") {
         delete __sxBrokerPending[d.id];
-        entry.resolve({ totalText: entry.totalText, hitTokenLimit: !!d.hitTokenLimit, safety: !!d.safety });
+        entry.resolve({ totalText: entry.totalText, reasoningText: entry.reasoningText || "", hitTokenLimit: !!d.hitTokenLimit, safety: !!d.safety });
       }
       return;
     }
@@ -218,7 +300,7 @@ window.SX.sxAiByokCore = (function() {
         }
       }, 150000);
       __sxBrokerPending[id] = {
-        kind: "stream", totalText: "", onChunk: opts.onChunk || null,
+        kind: "stream", totalText: "", reasoningText: "", onChunk: opts.onChunk || null,
         resolve: function(v) { clearTimeout(timer); resolve(v); },
         reject: function(e) { clearTimeout(timer); reject(e); }
       };
@@ -323,6 +405,35 @@ window.SX.sxAiByokCore = (function() {
   }
 
   async function queryAvailableModels(apiKey, provider) {
+    if (provider === "openrouter") {
+      // The free catalog rotates weekly, so it is fetched live from
+      // OpenRouter's public /models list (no key needed) and cached
+      // for 6 hours; openrouter/free (the free-models router) stays
+      // first as the always-valid fallback.
+      var cacheKey = "sx_openrouter_models_v1";
+      try {
+        var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+        if (cached && cached.at && Date.now() - cached.at < 6 * 3600 * 1000 && Array.isArray(cached.models) && cached.models.length) {
+          return cached.models;
+        }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-cache", _); }
+      try {
+        var orHeaders = apiKey ? { "Authorization": "Bearer " + apiKey } : {};
+        var orRes = await fetch(PROVIDER_CONFIG.openrouter.modelsEndpoint, { headers: orHeaders });
+        if (orRes.ok) {
+          var orData = await orRes.json();
+          var free = ((orData && orData.data) || []).filter(function(m) {
+            return m && typeof m.id === "string" && (/:free$/.test(m.id) || m.id === "openrouter/free") &&
+              (!m.context_length || m.context_length >= 131072);
+          }).sort(function(a, b) { return (b.context_length || 0) - (a.context_length || 0); })
+            .map(function(m) { return m.id; });
+          var models = ["openrouter/free"].concat(free.filter(function(id) { return id !== "openrouter/free"; }));
+          try { localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), models: models })); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-cache-write", _); }
+          return models;
+        }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-models", _); }
+      return PROVIDER_CONFIG.openrouter.defaultModels.slice();
+    }
     if (!apiKey) return [];
     if (provider === "gemini") {
       try {
@@ -384,7 +495,20 @@ window.SX.sxAiByokCore = (function() {
 
   function loadSavedKey(ctx) {
     var prov = getActiveProvider(ctx.providerSelect);
-    var cfg = PROVIDER_CONFIG[prov] || PROVIDER_CONFIG.gemini;
+    updateProviderWarning(ctx.providerSelect);
+    var oauthBtn = document.getElementById("aiKeyOpenRouterOAuthBtn");
+    if (oauthBtn) oauthBtn.hidden = prov !== "openrouter";
+    var oauthNote = document.getElementById("aiKeyOpenRouterOAuthNote");
+    if (oauthNote) oauthNote.hidden = prov !== "openrouter";
+    if (!isKnownProvider(prov)) {
+      if (ctx.keyStatus) {
+        ctx.keyStatus.textContent = getProviderWarning(prov);
+        ctx.keyStatus.style.color = "#f87171";
+      }
+      if (ctx.modelSelect) ctx.modelSelect.innerHTML = "";
+      return;
+    }
+    var cfg = PROVIDER_CONFIG[prov];
     if (ctx.keyInput) ctx.keyInput.placeholder = cfg.placeholder;
     if (ctx.getKeyLink) {
       ctx.getKeyLink.href = cfg.link;
@@ -420,6 +544,7 @@ window.SX.sxAiByokCore = (function() {
 
   function bindKeyControls(ctx) {
     if (ctx.providerSelect) {
+      updateProviderWarning(ctx.providerSelect);
       // Phase 0.4: the provider choice persists per origin (it used to
       // reset to Gemini on every reload).
       try {
@@ -558,6 +683,10 @@ window.SX.sxAiByokCore = (function() {
     var onClearTimeout = params.onClearTimeout;
     var hitTokenLimit = false;
     var totalText = "";
+    var reasoningText = "";
+    if (!PROVIDER_CONFIG[prov]) {
+      throw new Error("Unknown AI provider \"" + String(prov || "none") + "\". Pick a provider in Manage AI key and try again.");
+    }
 
     if (!apiKey) {
       // No per-origin key: the broker performs the call with its own key
@@ -573,7 +702,7 @@ window.SX.sxAiByokCore = (function() {
       if (brokerResult) {
         if (typeof onClearTimeout === "function") onClearTimeout();
         if (brokerResult.safety && statusEl) statusEl.textContent = "Generation halted: triggered safety filter.";
-        return { totalText: brokerResult.totalText, hitTokenLimit: brokerResult.hitTokenLimit };
+        return { totalText: brokerResult.totalText, reasoningText: brokerResult.reasoningText || "", hitTokenLimit: brokerResult.hitTokenLimit };
       }
     }
 
@@ -658,7 +787,7 @@ window.SX.sxAiByokCore = (function() {
           hitTokenLimit = true;
         }
       }
-    } else if (prov === "grok" || prov === "openai") {
+    } else if (prov === "grok" || prov === "openai" || prov === "deepseek" || prov === "openrouter" || prov === "mistral") {
       var chatEndpoint = PROVIDER_CONFIG[prov].endpoint;
       console.log("[" + logPrefix + " " + prov.toUpperCase() + "] Sending streaming request to:", chatEndpoint);
 
@@ -673,13 +802,25 @@ window.SX.sxAiByokCore = (function() {
         stream: true
       };
       if (maxTokens) bodyObj.max_tokens = Math.min(16384, maxTokens);
+      if (prov === "openrouter") {
+        // No-train/no-store routing by default: only upstream
+        // providers that do not collect data may serve the request.
+        // (zdr:true is deliberately not forced — it would exclude
+        // most free endpoints and kill the free lane.)
+        bodyObj.provider = { data_collection: "deny" };
+      }
+      var chatHeaders = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + apiKey
+      };
+      if (prov === "openrouter") {
+        if (typeof window !== "undefined" && window.location) chatHeaders["HTTP-Referer"] = window.location.origin;
+        chatHeaders["X-Title"] = "Capades";
+      }
 
       var response = await fetch(chatEndpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + apiKey
-        },
+        headers: chatHeaders,
         body: JSON.stringify(bodyObj),
         signal: signal
       });
@@ -710,7 +851,12 @@ window.SX.sxAiByokCore = (function() {
               if (dataStr === "[DONE]") break;
               try {
                 var parsed = JSON.parse(dataStr);
-                var delta = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].delta && parsed.choices[0].delta.content;
+                var deltaObj = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].delta;
+                var delta = deltaObj && deltaObj.content;
+                // DeepSeek thinking arrives as reasoning_content: kept
+                // separate from the answer, never silently dropped
+                // into it and never shown as story/discussion text.
+                if (deltaObj && deltaObj.reasoning_content) reasoningText += deltaObj.reasoning_content;
                 if (delta) {
                   totalText += delta;
                   if (onStreamChunk) onStreamChunk(delta);
@@ -728,6 +874,7 @@ window.SX.sxAiByokCore = (function() {
         var fallbackJson = await response.json();
         if (fallbackJson.choices && fallbackJson.choices[0] && fallbackJson.choices[0].message) {
           totalText = fallbackJson.choices[0].message.content || "";
+          reasoningText = fallbackJson.choices[0].message.reasoning_content || reasoningText;
         }
         if (fallbackJson.choices && fallbackJson.choices[0] && fallbackJson.choices[0].finish_reason === "length") {
           hitTokenLimit = true;
@@ -865,7 +1012,7 @@ window.SX.sxAiByokCore = (function() {
       }
     }
 
-    return { totalText: totalText, hitTokenLimit: hitTokenLimit };
+    return { totalText: totalText, reasoningText: reasoningText, hitTokenLimit: hitTokenLimit };
   }
 
   async function copyTextWithFeedback(text, fallbackInputEl, buttonEl, restoreLabel, copiedLabel, delayMs) {
@@ -898,6 +1045,10 @@ window.SX.sxAiByokCore = (function() {
     PROVIDER_CONFIG: PROVIDER_CONFIG,
     getActiveProvider: getActiveProvider,
     getProviderDisplayName: getProviderDisplayName,
+    isKnownProvider: isKnownProvider,
+    defaultModelFor: defaultModelFor,
+    getProviderWarning: getProviderWarning,
+    updateProviderWarning: updateProviderWarning,
     getStorageKey: getStorageKey,
     getStoredOrInputKey: getStoredOrInputKey,
     sxBrokerStatus: sxBrokerStatus,
@@ -947,6 +1098,14 @@ window.SX.sxInit(function initAiKeyDialog() {
     }
   };
   core.bindKeyControls(ctx);
+  var oauthBtn = document.getElementById("aiKeyOpenRouterOAuthBtn");
+  if (oauthBtn) {
+    oauthBtn.addEventListener("click", function() {
+      // OpenRouter OAuth (PKCE) runs on the broker origin so the
+      // issued key is stored there and never transits this map.
+      window.open("https://ai-keys.capades.io/#provider-openrouter", "_blank", "noopener");
+    });
+  }
   var moveBtn = document.getElementById("aiKeyMoveBtn");
   if (moveBtn) {
     moveBtn.addEventListener("click", async function() {
@@ -1031,7 +1190,10 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       gemini: ["gemini-flash-latest", "gemini-3.7-flash", "gemini-pro-latest"],
       grok: ["grok-2", "grok-2-latest", "grok-beta"],
       openai: ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"],
-      anthropic: ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"]
+      anthropic: ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"],
+      deepseek: ["deepseek-flash", "deepseek-v4-pro"],
+      openrouter: ["openrouter/free"],
+      mistral: ["mistral-small-2603", "mistral-large-4-0", "mistral-small-latest"]
     },
     onBeforePopulate: function(apiKey, provider) {
       if (provider === "gemini" && window.SX.sxScribeNarrate && typeof window.SX.sxScribeNarrate.populateTtsModelOptions === "function") {
@@ -1190,7 +1352,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) await core.sxBrokerStatus();
       if (!apiKey && !core.brokerHasKey(prov)) { alert("Set up your AI key first."); return; }
-      var model = modelSelect?.value || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
+      var model = modelSelect?.value || (core.defaultModelFor(prov));
       var dialog = document.createElement("dialog"), heading = document.createElement("h3"), output = document.createElement("textarea"), status = document.createElement("p"), close = document.createElement("button");
       dialog.id = "privateInternalIndabaDialog";
       dialog.style.cssText = "max-width:720px;width:min(92vw,720px);padding:18px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;";
@@ -1259,14 +1421,14 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) await core.sxBrokerStatus();
       if (!apiKey && !core.brokerHasKey(prov)) {
-        alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
+        alert("No " + (core.getProviderDisplayName(prov)) + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
         return;
       }
 
       var modelSelectEl = document.getElementById("scribeGeminiModel");
       var modelInput = document.getElementById("scribeGeminiModelInput");
-      var model = (modelSelectEl ? modelSelectEl.value : "") || (modelInput ? modelInput.value.trim() : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
+      var model = (modelSelectEl ? modelSelectEl.value : "") || (modelInput ? modelInput.value.trim() : "") || (core.defaultModelFor(prov));
 
       if (storyContainer) storyContainer.hidden = false;
       if (storyText) storyText.value = "";
@@ -1361,7 +1523,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
         var finalElapsedSec = stopwatch.stop();
         var wordCount = (totalText.trim().match(/\S+/g) || []).length;
         if (storyStatus) {
-          storyStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + ")" + (hitTokenLimit ? " — stopped at the token budget; the output was cut short. Raise the target length or regenerate for the full length." : "");
+          storyStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (core.getProviderDisplayName(prov)) + ")" + (hitTokenLimit ? " — stopped at the token budget; the output was cut short. Raise the target length or regenerate for the full length." : "");
         }
 
         if (narrateBridge && typeof narrateBridge.finishLiveSession === "function") {
@@ -4245,12 +4407,12 @@ window.SX.sxInit(function initSceneSetterAi() {
       var apiKey = await core.resolveApiKey(keyInput, prov);
       if (!apiKey) await core.sxBrokerStatus();
       if (!apiKey && !core.brokerHasKey(prov)) {
-        alert("No " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
+        alert("No " + (core.getProviderDisplayName(prov)) + " API key saved yet. Use Manage AI key to set one up — one key works app-wide.");
         if (keyInput) keyInput.focus();
         return;
       }
 
-      var model = (modelSelect ? modelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
+      var model = (modelSelect ? modelSelect.value : "") || (core.defaultModelFor(prov));
 
       if (guideContainer) guideContainer.hidden = false;
       if (guideText) guideText.value = "";
@@ -4331,7 +4493,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         var finalElapsedSec = stopwatch.stop();
         var wordCount = (totalText.trim().match(/\S+/g) || []).length;
         if (guideStatus) {
-          guideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + ")";
+          guideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (core.getProviderDisplayName(prov)) + ")";
         }
       } catch (err) {
         stopwatch.stop();
@@ -4857,7 +5019,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         if (negGuideKeyInput) negGuideKeyInput.focus();
         return;
       }
-      var model = (negGuideModelSelect ? negGuideModelSelect.value : "") || (prov === "grok" ? "grok-2" : prov === "openai" ? "gpt-4o" : prov === "anthropic" ? "claude-sonnet-5-5" : "gemini-flash-latest");
+      var model = (negGuideModelSelect ? negGuideModelSelect.value : "") || (core.defaultModelFor(prov));
       var isMod = setterIsModeration();
       var kindLabel = kind === "readable" ? "readable version" : "scene guide";
       if (negGuideContainer) negGuideContainer.hidden = false;
@@ -4922,7 +5084,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         var finalElapsedSec = stopwatch.stop();
         var wordCount = (totalText.trim().match(/\S+/g) || []).length;
         if (negGuideStatus) {
-          negGuideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (prov === "grok" ? "xAI Grok" : prov === "openai" ? "OpenAI" : prov === "anthropic" ? "Anthropic Claude" : "Gemini") + ")";
+          negGuideStatus.textContent = "Complete! (" + wordCount + " words in " + finalElapsedSec + "s via " + (core.getProviderDisplayName(prov)) + ")";
         }
         if (kind === "plan") refreshNegGuidePlanSignatures();
       } catch (err) {
@@ -6065,48 +6227,227 @@ window.SX.sxInit(function initSceneSetterAi() {
       var r = (pid && store && typeof store.getRating === "function") ? store.getRating(pid, tid) : null;
       return (r && (typeof r === "object" || typeof r === "number")) ? r : {};
     }
-    function livePoleValue(rec, flank, key) {
-      if (typeof rec === "number") return rec;
-      var src = flank && rec[flank] && typeof rec[flank] === "object" ? rec[flank] : rec;
-      var v = src ? src[key] : null;
-      return (typeof v === "number" && isFinite(v)) ? v : null;
+    /* Canonical widget adapter (owner order 2026-12-15): Scene
+       Sentinel mounts the widget-library widget — the same
+       SXPlacardWidget the library page serves, inlined verbatim
+       into the app bundle — instead of its old hand-rolled
+       per-pole sliders, which ignored the declared shape (a Sage
+       diamond topic rendered as four range inputs). The adapter
+       owns only seeding and persistence; the widget owns the form.
+       Writes are diffed per flank against the seed snapshot, so an
+       unrated flank the widget renders with defaults is never
+       persisted until the person actually moves it — missing
+       stays "no position". */
+    function liveClamp(v) { v = Math.round(Number(v) || 0); return Math.max(-100, Math.min(100, v)); }
+    function liveBag(rec, flank) {
+      if (!rec || typeof rec !== "object") return null;
+      if (rec[flank] && typeof rec[flank] === "object") return rec[flank];
+      return null;
     }
-    function liveWriteRating(pid, tid, flank, key, value, single) {
-      var store = window.FlexcapadesStore;
-      if (!pid || !store || typeof store.setRating !== "function") return false;
-      var ratings = window.SX && window.SX.State && typeof window.SX.State.getRatings === "function"
-        ? window.SX.State.getRatings(pid) : null;
-      if (single) {
-        // Single topics record one scalar; setRating's object-assign
-        // cannot write it, so write the record slot directly and
-        // mark dirty (the same touch/autosave path setRating uses).
-        if (!ratings) return false;
-        ratings[tid] = value;
-        if (typeof store.markDirty === "function") store.markDirty(pid);
-        return true;
+    function liveFlatBag(rec) {
+      if (!rec || typeof rec !== "object") return null;
+      var out = {}, any = false;
+      Object.keys(rec).forEach(function(k) {
+        if (typeof rec[k] === "number" && isFinite(rec[k])) { out[k] = rec[k]; any = true; }
+      });
+      return any ? out : null;
+    }
+    function liveWidgetSeed(info, rec) {
+      var topic = info.topic || { id: info.id, name: info.label, widget: info.widget, poles: info.poles };
+      var shape = (window.SXPlacardWidget && typeof window.SXPlacardWidget.shapeOf === "function")
+        ? window.SXPlacardWidget.shapeOf(topic) : "notice";
+      var classic = !info.skin || info.skin === "sexcapades";
+      var poles = (topic.poles && topic.poles.length) ? topic.poles : info.poles;
+      var keys = poles.map(function(p) { return p.key; });
+      var giveReceive = shape === "cross" && keys.indexOf("give") >= 0 && keys.indexOf("receive") >= 0;
+      var single = shape === "single" || !!info.single;
+      var advBag = liveBag(rec, classic ? "give" : "advocacy") || liveFlatBag(rec);
+      var recBag = liveBag(rec, classic ? "receive" : "receptivity");
+      var opts = { embed: true, topic: topic, skin: info.skin, topicId: info.id };
+      if (classic && !giveReceive && !single) opts.flankLabels = { advocacy: "Give", receptivity: "Receive" };
+      var snap = { shape: shape, classic: classic, giveReceive: giveReceive, single: single,
+                   keys: keys, advRaw: null, recRaw: null, advDetail: null, recDetail: null,
+                   advCommon: 0, recCommon: 0 };
+      function poleSeed(bag) {
+        if (!bag) return null;
+        var parts = [];
+        keys.forEach(function(k) { if (typeof bag[k] === "number") parts.push(k + ":" + bag[k]); });
+        return parts.length ? parts.join(",") : null;
       }
-      if (ratings && typeof ratings[tid] === "number") ratings[tid] = {};
-      var rec = liveRecorded(pid, tid);
-      if (flank === "advocacy" || flank === "receptivity") {
-        var next = Object.assign({}, (rec[flank] && typeof rec[flank] === "object") ? rec[flank] : {});
-        // Seed from flat pole values on first flank write so an
-        // existing flat rating is carried, not dropped.
-        if (!Object.keys(next).length) {
-          Object.keys(rec).forEach(function(k) { if (typeof rec[k] === "number") next[k] = rec[k]; });
+      if (shape === "cross" || single) {
+        function crossSeed(bag, flatKey, intKey) {
+          if (typeof rec === "number") return { lean: liveClamp(rec), app: liveClamp(rec) };
+          if (bag && typeof bag.line === "number") {
+            return { lean: liveClamp(bag.line), app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : bag.line) };
+          }
+          if (rec && typeof rec === "object" && typeof rec[flatKey] === "number") {
+            return { lean: liveClamp(rec[flatKey]),
+                     app: liveClamp(typeof rec[intKey] === "number" ? rec[intKey] : rec[flatKey]) };
+          }
+          if (bag && keys.length === 2 && typeof bag[keys[0]] === "number" && typeof bag[keys[1]] === "number") {
+            return { lean: liveClamp((bag[keys[1]] - bag[keys[0]]) / 2),
+                     app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : (bag[keys[1]] - bag[keys[0]]) / 2),
+                     common: (bag[keys[0]] + bag[keys[1]]) / 2 };
+          }
+          if (bag && typeof bag.give === "number") {
+            return { lean: liveClamp(bag.give), app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : bag.give) };
+          }
+          return null;
         }
-        next[key] = value;
-        var best = null, bestAbs = -1;
-        Object.keys(next).forEach(function(k) {
-          if (k !== "intensity" && typeof next[k] === "number" && Math.abs(next[k]) > bestAbs) { bestAbs = Math.abs(next[k]); best = next[k]; }
-        });
-        if (best !== null) next.intensity = best;
-        var valObj = {}; valObj[flank] = next;
-        store.setRating(pid, tid, valObj);
+        var a = giveReceive ? crossSeed(null, "give", "giveIntensity")
+              : single ? (crossSeed(advBag, "give", "giveIntensity") || crossSeed(null, "give", "giveIntensity"))
+              : crossSeed(advBag, "line", "intensity");
+        var r = giveReceive ? crossSeed(null, "receive", "receiveIntensity")
+              : single ? (crossSeed(recBag, "receive", "receiveIntensity") || a)
+              : crossSeed(recBag, "line", "intensity");
+        if (a) { opts.adv = a.lean; opts.advApp = a.app; snap.advCommon = a.common || 0; }
+        if (r) { opts.rec = r.lean; opts.recApp = r.app; snap.recCommon = r.common || 0; }
+        // Unrated flank renders at 0/0; snapshot that default so
+        // touching the other flank never persists it.
+        snap.advDetail = a ? { lean: a.lean, app: a.app } : { lean: 0, app: 0 };
+        snap.recDetail = r ? { lean: r.lean, app: r.app } : { lean: 0, app: 0 };
       } else {
-        var flat = {}; flat[key] = value;
-        store.setRating(pid, tid, flat);
+        var ap = poleSeed(advBag), rp = poleSeed(recBag);
+        if (ap) opts.advPoles = ap;
+        if (rp) opts.recPoles = rp;
+        var isRadar = ["diamond","star","hexad","heptad","octad","decad"].indexOf(shape) >= 0;
+        if (isRadar) { if (ap) opts.advApp = 100; if (rp) opts.recApp = 100; }
+        // Snapshot what the widget will REPORT for the seed, so an
+        // untouched flank diffs clean and is never rewritten:
+        // unrated flanks report their rendered defaults (triangle
+        // thirds at intensity 70, compass centre, zeros elsewhere);
+        // polygon reports are sign-normalized (radar magnitudes,
+        // triangle sign-of-sum times magnitudes).
+        function reportedRaw(bag) {
+          var out = {};
+          if (!bag) {
+            keys.forEach(function(k) {
+              out[k] = shape === "triangle" ? 70 / 3 : shape === "quad-compass" ? 70 / 4 : 0;
+            });
+            out.intensity = (shape === "triangle" || shape === "quad-compass") ? 70 : 100;
+            return out;
+          }
+          var sum = 0;
+          keys.forEach(function(k) { sum += Number(bag[k]) || 0; });
+          keys.forEach(function(k) {
+            var v = Number(bag[k]) || 0;
+            out[k] = isRadar ? Math.abs(v)
+              : shape === "triangle" ? (sum < 0 ? -Math.abs(v) : Math.abs(v))
+              : v;
+          });
+          out.intensity = typeof bag.intensity === "number" ? bag.intensity : 100;
+          return out;
+        }
+        snap.advRaw = reportedRaw(advBag);
+        snap.recRaw = reportedRaw(recBag);
       }
-      return true;
+      return { opts: opts, snap: snap };
+    }
+    function liveFlankDiffers(snapRaw, rawFlank, keys) {
+      if (!rawFlank) return !!snapRaw;
+      var poleKeys = Object.keys(rawFlank).filter(function(k) { return k !== "intensity"; });
+      if (!poleKeys.length) return true; // dragged off: unrate this flank
+      if (!snapRaw) return true;
+      return keys.some(function(k) {
+        var a = typeof snapRaw[k] === "number" ? Math.round(snapRaw[k]) : 0;
+        var b = typeof rawFlank[k] === "number" ? Math.round(rawFlank[k]) : 0;
+        return a !== b;
+      });
+    }
+    function liveWidgetWritePlan(info, snap, raw, detail) {
+      var actions = [];
+      if (raw === null) { // both triangle flanks dragged off
+        actions.push({ kind: "clear", flank: "advocacy" }, { kind: "clear", flank: "receptivity" });
+        return actions;
+      }
+      if (snap.shape === "cross" || snap.single) {
+        if (!detail) return actions;
+        var sides = [
+          { flank: "advocacy", lean: detail.adv, app: detail.advApp, was: snap.advDetail, common: snap.advCommon },
+          { flank: "receptivity", lean: detail.rec, app: detail.recApp, was: snap.recDetail, common: snap.recCommon }
+        ];
+        sides.forEach(function(s) {
+          if (s.was && Math.round(s.was.lean) === Math.round(s.lean) && Math.round(s.was.app) === Math.round(s.app)) return;
+          if (snap.giveReceive) {
+            actions.push({ kind: "flat", flank: s.flank,
+              values: s.flank === "advocacy"
+                ? { give: liveClamp(s.lean), giveIntensity: liveClamp(s.app) }
+                : { receive: liveClamp(s.lean), receiveIntensity: liveClamp(s.app) } });
+          } else if (snap.single && snap.classic) {
+            if (!actions.some(function(x) { return x.kind === "scalar"; })) {
+              actions.push({ kind: "scalar", flank: s.flank, value: liveClamp(s.lean) });
+            }
+          } else if (snap.single) {
+            var bag = { give: liveClamp(s.lean), intensity: liveClamp(s.app) };
+            if (snap.keys.length) bag[snap.keys[0]] = liveClamp(s.lean);
+            actions.push({ kind: "placement", flank: s.flank, bag: bag });
+          } else if (snap.keys.length === 1 && snap.keys[0] === "line" || (info.topic && info.topic.widget === "trilinear-line")) {
+            actions.push({ kind: "placement", flank: s.flank,
+              bag: { line: liveClamp(s.lean), intensity: liveClamp(s.app) } });
+          } else if (snap.keys.length === 2) {
+            var bag2 = { intensity: liveClamp(s.app) };
+            bag2[snap.keys[0]] = liveClamp(s.common - s.lean);
+            bag2[snap.keys[1]] = liveClamp(s.common + s.lean);
+            actions.push({ kind: "placement", flank: s.flank, bag: bag2, common: s.common });
+          } else {
+            actions.push({ kind: "placement", flank: s.flank,
+              bag: { line: liveClamp(s.lean), intensity: liveClamp(s.app) } });
+          }
+        });
+        return actions;
+      }
+      ["advocacy", "receptivity"].forEach(function(flank) {
+        var rawFlank = raw ? raw[flank] : null;
+        var snapRaw = flank === "advocacy" ? snap.advRaw : snap.recRaw;
+        if (!liveFlankDiffers(snapRaw, rawFlank, snap.keys)) return;
+        var poleKeys = rawFlank ? Object.keys(rawFlank).filter(function(k) { return k !== "intensity"; }) : [];
+        if (!poleKeys.length) { actions.push({ kind: "clear", flank: flank }); return; }
+        var bag = {};
+        snap.keys.forEach(function(k) { bag[k] = liveClamp(rawFlank[k]); });
+        var isRadar = ["diamond","star","hexad","heptad","octad","decad"].indexOf(snap.shape) >= 0;
+        if (isRadar || snap.shape === "sliders" || snap.shape === "monopole") {
+          var best = 0, bestAbs = -1;
+          snap.keys.forEach(function(k) { if (Math.abs(bag[k]) > bestAbs) { bestAbs = Math.abs(bag[k]); best = bag[k]; } });
+          bag.intensity = best;
+        } else {
+          bag.intensity = Math.max(-300, Math.min(300, Math.round(Number(rawFlank.intensity) || 0)));
+        }
+        actions.push({ kind: "placement", flank: flank, bag: bag });
+      });
+      return actions;
+    }
+    window.SX = window.SX || {};
+    window.SX.sxLiveWidgetSeed = liveWidgetSeed;
+    window.SX.sxLiveWidgetWritePlan = liveWidgetWritePlan;
+    function liveApplyActions(pid, tid, snap, raw, detail, actions) {
+      var store = window.FlexcapadesStore;
+      actions.forEach(function(act) {
+        if (act.kind === "placement" && typeof window.sxWritePlacement === "function") {
+          window.sxWritePlacement(tid, act.flank, act.bag, pid);
+        } else if (act.kind === "flat" && store && typeof store.setRating === "function") {
+          store.setRating(pid, tid, act.values);
+        } else if (act.kind === "scalar") {
+          var ratings = window.SX.State && typeof window.SX.State.getRatings === "function"
+            ? window.SX.State.getRatings(pid) : null;
+          if (ratings) { ratings[tid] = act.value; if (store && store.markDirty) store.markDirty(pid); }
+        } else if (act.kind === "clear" && window.SX.sxClearAdvocacyReceptivity) {
+          window.SX.sxClearAdvocacyReceptivity(tid, act.flank, pid);
+        }
+        if (window.SX.sxSetFlankSource) {
+          try { window.SX.sxSetFlankSource(pid, tid, act.flank, "manual"); } catch (_) {}
+        }
+      });
+      // Advance the snapshot to what was just written so the next
+      // diff is exact.
+      if (raw === null) { snap.advRaw = null; snap.recRaw = null; return; }
+      if (detail) {
+        snap.advDetail = { lean: detail.adv, app: detail.advApp };
+        snap.recDetail = { lean: detail.rec, app: detail.recApp };
+      }
+      if (raw) {
+        if (raw.advocacy) snap.advRaw = Object.assign({}, raw.advocacy);
+        if (raw.receptivity) snap.recRaw = Object.assign({}, raw.receptivity);
+      }
     }
     function liveTopicWidget(tid, pid) {
       var info = (typeof window.SX.sxStewardLiveTopicInfo === "function") ? window.SX.sxStewardLiveTopicInfo(tid) : null;
@@ -6115,16 +6456,6 @@ window.SX.sxInit(function initSceneSetterAi() {
       box.className = "steward-live-topic";
       box.setAttribute("data-live-topic", tid);
       box.style.cssText = "border:1px solid #1e293b;border-radius:6px;padding:8px;margin:6px 0;background:#020617";
-      var head = document.createElement("div");
-      head.style.cssText = "font-size:13px;color:#e2e8f0;font-weight:600";
-      head.textContent = info.label;
-      box.appendChild(head);
-      if (info.question && info.question !== info.label) {
-        var q = document.createElement("p");
-        q.style.cssText = "font-size:12px;color:#94a3b8;margin:2px 0 6px 0";
-        q.textContent = info.question;
-        box.appendChild(q);
-      }
       if (!pid) {
         var note = document.createElement("p");
         note.className = "steward-live-norater";
@@ -6132,81 +6463,27 @@ window.SX.sxInit(function initSceneSetterAi() {
         note.textContent = "Not recording — load your profile above to answer this question.";
         box.appendChild(note);
       }
-      var keys = info.poles.map(function(p) { return p.key; });
-      var giveReceive = keys.indexOf("give") >= 0 && keys.indexOf("receive") >= 0;
-      var flank = null;
-      var slidersBox = document.createElement("div");
-      function buildSliders() {
-        slidersBox.replaceChildren();
-        var rec = liveRecorded(pid, tid);
-        var rows = info.single
-          ? [{ key: "give", label: info.stance ? "Advocacy" : "Give" }]
-          : giveReceive
-            ? [{ key: "give", label: "Give" }, { key: "receive", label: "Receive" }]
-            : info.poles;
-        if (!rows.length) rows = [{ key: "line", label: info.label }];
-        if (rows.length === 1 && rows[0].key === "line" && info.lineEnds) {
-          rows = [{ key: "line", label: info.lineEnds[0] + " ↔ " + info.lineEnds[1] }];
-        }
-        rows.forEach(function(pole) {
-          // Placard slider form (xs-fine-row): circular thumb disc
-          // for advocacy/give, ring for receptivity/receive, thumb
-          // projected on the track — the same sliders as elsewhere.
-          var row = document.createElement("label");
-          row.className = "xs-fine-row";
-          var dir = flank || (pole.key === "receive" ? "receive" : "give");
-          row.setAttribute("data-dir", dir);
-          row.style.cssText = "grid-template-columns:150px 1fr 64px;color:#cbd5e1" + (pid ? "" : ";opacity:.55");
-          var name = document.createElement("span");
-          name.style.cssText = "font-size:12px;color:#cbd5e1";
-          name.textContent = pole.label;
-          var input = document.createElement("input");
-          input.type = "range"; input.min = "-100"; input.max = "100"; input.step = "5";
-          input.setAttribute("data-live-slider", tid + "|" + (flank || "flat") + "|" + pole.key);
-          input.setAttribute("aria-label", info.label + " — " + pole.label);
-          var cur = livePoleValue(rec, flank, pole.key);
-          input.value = String(cur === null ? 0 : cur);
-          input.disabled = !pid;
-          if (!pid) input.title = "Load your profile to record responses";
-          var val = document.createElement("output");
-          val.style.cssText = "color:#e2e8f0" + (cur === null ? ";font-size:11px;font-weight:400;color:#94a3b8" : "");
-          val.textContent = cur === null ? "not rated" : String(Math.round(cur));
-          input.addEventListener("input", function() {
-            var v = parseInt(input.value, 10) || 0;
-            val.textContent = String(v);
-            val.style.cssText = "color:#e2e8f0";
-            liveWriteRating(pid, tid, flank, pole.key, v, info.single);
-          });
-          row.appendChild(name); row.appendChild(input); row.appendChild(val);
-          slidersBox.appendChild(row);
-        });
+      var mountHost = document.createElement("div");
+      mountHost.className = "steward-live-canonical";
+      box.appendChild(mountHost);
+      var generation = live.generation || 0;
+      if (!window.SXPlacardWidget || typeof window.SXPlacardWidget.mount !== "function") {
+        mountHost.textContent = info.label + " — widget library unavailable; answer from the Hot List.";
+        return box;
       }
-      if (info.stance && !giveReceive && !info.single) {
-        flank = "advocacy";
-        var toggle = document.createElement("div");
-        toggle.style.cssText = "display:flex;gap:6px;margin:4px 0";
-        ["advocacy", "receptivity"].forEach(function(f) {
-          var b = document.createElement("button");
-          b.type = "button"; b.className = "action-btn";
-          b.textContent = f === "advocacy" ? "Advocacy" : "Receptivity";
-          b.setAttribute("data-live-flank", f);
-          b.setAttribute("aria-pressed", f === flank ? "true" : "false");
-          b.style.cssText = "padding:2px 10px;font-size:12px" + (f === flank ? ";outline:2px solid #38bdf8" : "");
-          b.addEventListener("click", function() {
-            flank = f;
-            toggle.querySelectorAll("[data-live-flank]").forEach(function(x) {
-              var on = x.getAttribute("data-live-flank") === flank;
-              x.setAttribute("aria-pressed", on ? "true" : "false");
-              x.style.outline = on ? "2px solid #38bdf8" : "";
-            });
-            buildSliders();
-          });
-          toggle.appendChild(b);
-        });
-        box.appendChild(toggle);
-      }
-      box.appendChild(slidersBox);
-      buildSliders();
+      var seeded = liveWidgetSeed(info, liveRecorded(pid, tid));
+      var snap = seeded.snap;
+      var opts = seeded.opts;
+      opts.disabled = !pid;
+      opts.onChange = function(raw, detail) {
+        if (!pid || live.pid !== pid || (live.generation || 0) !== generation) return;
+        var actions = liveWidgetWritePlan(info, snap, raw, detail);
+        if (actions.length) liveApplyActions(pid, tid, snap, raw, detail, actions);
+      };
+      opts.onError = function(message) {
+        mountHost.textContent = info.label + " — " + message;
+      };
+      window.SXPlacardWidget.mount(mountHost, opts);
       return box;
     }
     function liveElapsed() {
@@ -6269,7 +6546,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var wrap = document.getElementById("stewardLiveWidgets");
       if (!statusEl || !controls || !wrap) return;
       if (live.timer) { clearInterval(live.timer); live.timer = null; }
-      live = { steps: [], idx: 0, running: false, startedAt: 0, accum: 0, timer: null, pid: liveRaterId() };
+      live = { steps: [], idx: 0, running: false, startedAt: 0, accum: 0, timer: null, pid: liveRaterId(), generation: (live.generation || 0) + 1 };
       wrap.replaceChildren();
       var plan = livePlanSteps();
       var liveDisc = document.getElementById("stewardLiveDisclosure");
@@ -7699,7 +7976,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     async function askNext() {
       var encounter = enc; // capture, never the mutable panel global
       if (!encounter) return;
-      var core = window.__sxAiByokCore;
+      var core = window.__sxAiByokCore || (window.SX && window.SX.sxAiByokCore);
       if (!core) { render(); $("gsStatus").textContent = "AI provider core unavailable."; return; }
       // Rebind check before beginning: scope may have moved since the
       // encounter's material was collected (e.g. Veil toggled between
@@ -7769,9 +8046,29 @@ window.SX.sxInit(function initSceneSetterAi() {
           return;
         }
         if (!apiKey) {
-          api.failRequest(encounter, begun.request.id);
-          notice = "No AI key available. Resume to retry.";
-          return;
+          // Broker-only users: no per-origin key, but the broker may
+          // hold one — streamTextGeneration routes through it with an
+          // empty apiKey (results-only), like every other surface.
+          if (typeof core.sxBrokerStatus === "function") {
+            var brokerStatus = await Promise.race([Promise.resolve(core.sxBrokerStatus()), timeoutPromise]);
+            if (enc !== encounter) return;
+            var liveAfterBroker = liveBinding(encounter, core);
+            if (!api.isRequestCurrent(encounter, begun.request, liveAfterBroker)) {
+              if (encounter.pendingRequest && encounter.pendingRequest.id === begun.request.id)
+                notice = invalidateForLiveChange(encounter, liveAfterBroker, "pre-send");
+              return;
+            }
+            if (!(brokerStatus && brokerStatus.hasKey && brokerStatus.hasKey[begun.request.provider]) &&
+                !(typeof core.brokerHasKey === "function" && core.brokerHasKey(begun.request.provider))) {
+              api.failRequest(encounter, begun.request.id);
+              notice = "No AI key available. Resume to retry.";
+              return;
+            }
+          } else {
+            api.failRequest(encounter, begun.request.id);
+            notice = "No AI key available. Resume to retry.";
+            return;
+          }
         }
         var streamPromise = Promise.resolve(core.streamTextGeneration({
           provider: begun.request.provider, apiKey: apiKey, model: begun.request.model,

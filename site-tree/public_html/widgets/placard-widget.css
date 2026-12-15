@@ -1,6 +1,7 @@
-/* Shared FlexCapades placard widget styles — one copy, used by
-   placard.html (single-topic address) and all.html (the widget
-   library). Extracted from placard.html 2026-12-12. */
+/* Canonical FlexCapades placard widget styles — single source
+   (owner order 2026-12-15): library pages load this file; the app
+   consumes these exact bytes inlined into app.css by
+   packaging-scripts/build-css.py. Do not fork. */
 .pw{--paper:#151816;--paper-2:#1e221f;--ink:#eff2ec;--muted:#c5cbc5;--panel:#202521;--line:#3b423d;--line-strong:#646d66;--red:#e06f6a;--red-deep:#bd4f51;--green:#63c796;--green-deep:#3da874;--curious:#d7bd55;--focus:#63c2c8;box-sizing:border-box;position:relative;display:grid;gap:8px;width:100%;padding:14px;background:var(--paper);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;box-shadow:0 18px 50px #0000006b;font-family:"Source Sans 3",sans-serif;font-size:16px}
 .pw *{box-sizing:border-box}
 .pw button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 11px;border:0;border-radius:7px;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font-family:inherit;font-weight:750;cursor:pointer}
@@ -172,5 +173,8 @@
 .pw-tip-reasons{margin-top:7px;border-top:1px solid var(--line-strong);padding-top:6px}
 .pw-tip-reasons-head{font-weight:800;font-size:11px;margin-bottom:5px;color:var(--ink)}
 .pw-tip-reasons-list{display:grid;gap:4px;max-height:min(30vh,240px);overflow-y:auto;scrollbar-width:thin}
-.pw-tip-reason{display:block;width:100%;text-align:left;padding:5px 8px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.35;cursor:pointer}
+.pw-tip-reason{display:block;width:100%;text-align:left;padding:5px 8px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.35;cursor:default}
 .pw-tip-reason.selected{background:var(--focus,#d7bd55);color:#10131a;font-weight:650}
+
+/* Disabled embed (no recording profile): visible, inert, dimmed. */
+.pw-disabled{opacity:.55}

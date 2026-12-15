@@ -2049,48 +2049,227 @@ window.SX.sxInit(function initSceneSetterAi() {
       var r = (pid && store && typeof store.getRating === "function") ? store.getRating(pid, tid) : null;
       return (r && (typeof r === "object" || typeof r === "number")) ? r : {};
     }
-    function livePoleValue(rec, flank, key) {
-      if (typeof rec === "number") return rec;
-      var src = flank && rec[flank] && typeof rec[flank] === "object" ? rec[flank] : rec;
-      var v = src ? src[key] : null;
-      return (typeof v === "number" && isFinite(v)) ? v : null;
+    /* Canonical widget adapter (owner order 2026-12-15): Scene
+       Sentinel mounts the widget-library widget — the same
+       SXPlacardWidget the library page serves, inlined verbatim
+       into the app bundle — instead of its old hand-rolled
+       per-pole sliders, which ignored the declared shape (a Sage
+       diamond topic rendered as four range inputs). The adapter
+       owns only seeding and persistence; the widget owns the form.
+       Writes are diffed per flank against the seed snapshot, so an
+       unrated flank the widget renders with defaults is never
+       persisted until the person actually moves it — missing
+       stays "no position". */
+    function liveClamp(v) { v = Math.round(Number(v) || 0); return Math.max(-100, Math.min(100, v)); }
+    function liveBag(rec, flank) {
+      if (!rec || typeof rec !== "object") return null;
+      if (rec[flank] && typeof rec[flank] === "object") return rec[flank];
+      return null;
     }
-    function liveWriteRating(pid, tid, flank, key, value, single) {
-      var store = window.FlexcapadesStore;
-      if (!pid || !store || typeof store.setRating !== "function") return false;
-      var ratings = window.SX && window.SX.State && typeof window.SX.State.getRatings === "function"
-        ? window.SX.State.getRatings(pid) : null;
-      if (single) {
-        // Single topics record one scalar; setRating's object-assign
-        // cannot write it, so write the record slot directly and
-        // mark dirty (the same touch/autosave path setRating uses).
-        if (!ratings) return false;
-        ratings[tid] = value;
-        if (typeof store.markDirty === "function") store.markDirty(pid);
-        return true;
+    function liveFlatBag(rec) {
+      if (!rec || typeof rec !== "object") return null;
+      var out = {}, any = false;
+      Object.keys(rec).forEach(function(k) {
+        if (typeof rec[k] === "number" && isFinite(rec[k])) { out[k] = rec[k]; any = true; }
+      });
+      return any ? out : null;
+    }
+    function liveWidgetSeed(info, rec) {
+      var topic = info.topic || { id: info.id, name: info.label, widget: info.widget, poles: info.poles };
+      var shape = (window.SXPlacardWidget && typeof window.SXPlacardWidget.shapeOf === "function")
+        ? window.SXPlacardWidget.shapeOf(topic) : "notice";
+      var classic = !info.skin || info.skin === "sexcapades";
+      var poles = (topic.poles && topic.poles.length) ? topic.poles : info.poles;
+      var keys = poles.map(function(p) { return p.key; });
+      var giveReceive = shape === "cross" && keys.indexOf("give") >= 0 && keys.indexOf("receive") >= 0;
+      var single = shape === "single" || !!info.single;
+      var advBag = liveBag(rec, classic ? "give" : "advocacy") || liveFlatBag(rec);
+      var recBag = liveBag(rec, classic ? "receive" : "receptivity");
+      var opts = { embed: true, topic: topic, skin: info.skin, topicId: info.id };
+      if (classic && !giveReceive && !single) opts.flankLabels = { advocacy: "Give", receptivity: "Receive" };
+      var snap = { shape: shape, classic: classic, giveReceive: giveReceive, single: single,
+                   keys: keys, advRaw: null, recRaw: null, advDetail: null, recDetail: null,
+                   advCommon: 0, recCommon: 0 };
+      function poleSeed(bag) {
+        if (!bag) return null;
+        var parts = [];
+        keys.forEach(function(k) { if (typeof bag[k] === "number") parts.push(k + ":" + bag[k]); });
+        return parts.length ? parts.join(",") : null;
       }
-      if (ratings && typeof ratings[tid] === "number") ratings[tid] = {};
-      var rec = liveRecorded(pid, tid);
-      if (flank === "advocacy" || flank === "receptivity") {
-        var next = Object.assign({}, (rec[flank] && typeof rec[flank] === "object") ? rec[flank] : {});
-        // Seed from flat pole values on first flank write so an
-        // existing flat rating is carried, not dropped.
-        if (!Object.keys(next).length) {
-          Object.keys(rec).forEach(function(k) { if (typeof rec[k] === "number") next[k] = rec[k]; });
+      if (shape === "cross" || single) {
+        function crossSeed(bag, flatKey, intKey) {
+          if (typeof rec === "number") return { lean: liveClamp(rec), app: liveClamp(rec) };
+          if (bag && typeof bag.line === "number") {
+            return { lean: liveClamp(bag.line), app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : bag.line) };
+          }
+          if (rec && typeof rec === "object" && typeof rec[flatKey] === "number") {
+            return { lean: liveClamp(rec[flatKey]),
+                     app: liveClamp(typeof rec[intKey] === "number" ? rec[intKey] : rec[flatKey]) };
+          }
+          if (bag && keys.length === 2 && typeof bag[keys[0]] === "number" && typeof bag[keys[1]] === "number") {
+            return { lean: liveClamp((bag[keys[1]] - bag[keys[0]]) / 2),
+                     app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : (bag[keys[1]] - bag[keys[0]]) / 2),
+                     common: (bag[keys[0]] + bag[keys[1]]) / 2 };
+          }
+          if (bag && typeof bag.give === "number") {
+            return { lean: liveClamp(bag.give), app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : bag.give) };
+          }
+          return null;
         }
-        next[key] = value;
-        var best = null, bestAbs = -1;
-        Object.keys(next).forEach(function(k) {
-          if (k !== "intensity" && typeof next[k] === "number" && Math.abs(next[k]) > bestAbs) { bestAbs = Math.abs(next[k]); best = next[k]; }
-        });
-        if (best !== null) next.intensity = best;
-        var valObj = {}; valObj[flank] = next;
-        store.setRating(pid, tid, valObj);
+        var a = giveReceive ? crossSeed(null, "give", "giveIntensity")
+              : single ? (crossSeed(advBag, "give", "giveIntensity") || crossSeed(null, "give", "giveIntensity"))
+              : crossSeed(advBag, "line", "intensity");
+        var r = giveReceive ? crossSeed(null, "receive", "receiveIntensity")
+              : single ? (crossSeed(recBag, "receive", "receiveIntensity") || a)
+              : crossSeed(recBag, "line", "intensity");
+        if (a) { opts.adv = a.lean; opts.advApp = a.app; snap.advCommon = a.common || 0; }
+        if (r) { opts.rec = r.lean; opts.recApp = r.app; snap.recCommon = r.common || 0; }
+        // Unrated flank renders at 0/0; snapshot that default so
+        // touching the other flank never persists it.
+        snap.advDetail = a ? { lean: a.lean, app: a.app } : { lean: 0, app: 0 };
+        snap.recDetail = r ? { lean: r.lean, app: r.app } : { lean: 0, app: 0 };
       } else {
-        var flat = {}; flat[key] = value;
-        store.setRating(pid, tid, flat);
+        var ap = poleSeed(advBag), rp = poleSeed(recBag);
+        if (ap) opts.advPoles = ap;
+        if (rp) opts.recPoles = rp;
+        var isRadar = ["diamond","star","hexad","heptad","octad","decad"].indexOf(shape) >= 0;
+        if (isRadar) { if (ap) opts.advApp = 100; if (rp) opts.recApp = 100; }
+        // Snapshot what the widget will REPORT for the seed, so an
+        // untouched flank diffs clean and is never rewritten:
+        // unrated flanks report their rendered defaults (triangle
+        // thirds at intensity 70, compass centre, zeros elsewhere);
+        // polygon reports are sign-normalized (radar magnitudes,
+        // triangle sign-of-sum times magnitudes).
+        function reportedRaw(bag) {
+          var out = {};
+          if (!bag) {
+            keys.forEach(function(k) {
+              out[k] = shape === "triangle" ? 70 / 3 : shape === "quad-compass" ? 70 / 4 : 0;
+            });
+            out.intensity = (shape === "triangle" || shape === "quad-compass") ? 70 : 100;
+            return out;
+          }
+          var sum = 0;
+          keys.forEach(function(k) { sum += Number(bag[k]) || 0; });
+          keys.forEach(function(k) {
+            var v = Number(bag[k]) || 0;
+            out[k] = isRadar ? Math.abs(v)
+              : shape === "triangle" ? (sum < 0 ? -Math.abs(v) : Math.abs(v))
+              : v;
+          });
+          out.intensity = typeof bag.intensity === "number" ? bag.intensity : 100;
+          return out;
+        }
+        snap.advRaw = reportedRaw(advBag);
+        snap.recRaw = reportedRaw(recBag);
       }
-      return true;
+      return { opts: opts, snap: snap };
+    }
+    function liveFlankDiffers(snapRaw, rawFlank, keys) {
+      if (!rawFlank) return !!snapRaw;
+      var poleKeys = Object.keys(rawFlank).filter(function(k) { return k !== "intensity"; });
+      if (!poleKeys.length) return true; // dragged off: unrate this flank
+      if (!snapRaw) return true;
+      return keys.some(function(k) {
+        var a = typeof snapRaw[k] === "number" ? Math.round(snapRaw[k]) : 0;
+        var b = typeof rawFlank[k] === "number" ? Math.round(rawFlank[k]) : 0;
+        return a !== b;
+      });
+    }
+    function liveWidgetWritePlan(info, snap, raw, detail) {
+      var actions = [];
+      if (raw === null) { // both triangle flanks dragged off
+        actions.push({ kind: "clear", flank: "advocacy" }, { kind: "clear", flank: "receptivity" });
+        return actions;
+      }
+      if (snap.shape === "cross" || snap.single) {
+        if (!detail) return actions;
+        var sides = [
+          { flank: "advocacy", lean: detail.adv, app: detail.advApp, was: snap.advDetail, common: snap.advCommon },
+          { flank: "receptivity", lean: detail.rec, app: detail.recApp, was: snap.recDetail, common: snap.recCommon }
+        ];
+        sides.forEach(function(s) {
+          if (s.was && Math.round(s.was.lean) === Math.round(s.lean) && Math.round(s.was.app) === Math.round(s.app)) return;
+          if (snap.giveReceive) {
+            actions.push({ kind: "flat", flank: s.flank,
+              values: s.flank === "advocacy"
+                ? { give: liveClamp(s.lean), giveIntensity: liveClamp(s.app) }
+                : { receive: liveClamp(s.lean), receiveIntensity: liveClamp(s.app) } });
+          } else if (snap.single && snap.classic) {
+            if (!actions.some(function(x) { return x.kind === "scalar"; })) {
+              actions.push({ kind: "scalar", flank: s.flank, value: liveClamp(s.lean) });
+            }
+          } else if (snap.single) {
+            var bag = { give: liveClamp(s.lean), intensity: liveClamp(s.app) };
+            if (snap.keys.length) bag[snap.keys[0]] = liveClamp(s.lean);
+            actions.push({ kind: "placement", flank: s.flank, bag: bag });
+          } else if (snap.keys.length === 1 && snap.keys[0] === "line" || (info.topic && info.topic.widget === "trilinear-line")) {
+            actions.push({ kind: "placement", flank: s.flank,
+              bag: { line: liveClamp(s.lean), intensity: liveClamp(s.app) } });
+          } else if (snap.keys.length === 2) {
+            var bag2 = { intensity: liveClamp(s.app) };
+            bag2[snap.keys[0]] = liveClamp(s.common - s.lean);
+            bag2[snap.keys[1]] = liveClamp(s.common + s.lean);
+            actions.push({ kind: "placement", flank: s.flank, bag: bag2, common: s.common });
+          } else {
+            actions.push({ kind: "placement", flank: s.flank,
+              bag: { line: liveClamp(s.lean), intensity: liveClamp(s.app) } });
+          }
+        });
+        return actions;
+      }
+      ["advocacy", "receptivity"].forEach(function(flank) {
+        var rawFlank = raw ? raw[flank] : null;
+        var snapRaw = flank === "advocacy" ? snap.advRaw : snap.recRaw;
+        if (!liveFlankDiffers(snapRaw, rawFlank, snap.keys)) return;
+        var poleKeys = rawFlank ? Object.keys(rawFlank).filter(function(k) { return k !== "intensity"; }) : [];
+        if (!poleKeys.length) { actions.push({ kind: "clear", flank: flank }); return; }
+        var bag = {};
+        snap.keys.forEach(function(k) { bag[k] = liveClamp(rawFlank[k]); });
+        var isRadar = ["diamond","star","hexad","heptad","octad","decad"].indexOf(snap.shape) >= 0;
+        if (isRadar || snap.shape === "sliders" || snap.shape === "monopole") {
+          var best = 0, bestAbs = -1;
+          snap.keys.forEach(function(k) { if (Math.abs(bag[k]) > bestAbs) { bestAbs = Math.abs(bag[k]); best = bag[k]; } });
+          bag.intensity = best;
+        } else {
+          bag.intensity = Math.max(-300, Math.min(300, Math.round(Number(rawFlank.intensity) || 0)));
+        }
+        actions.push({ kind: "placement", flank: flank, bag: bag });
+      });
+      return actions;
+    }
+    window.SX = window.SX || {};
+    window.SX.sxLiveWidgetSeed = liveWidgetSeed;
+    window.SX.sxLiveWidgetWritePlan = liveWidgetWritePlan;
+    function liveApplyActions(pid, tid, snap, raw, detail, actions) {
+      var store = window.FlexcapadesStore;
+      actions.forEach(function(act) {
+        if (act.kind === "placement" && typeof window.sxWritePlacement === "function") {
+          window.sxWritePlacement(tid, act.flank, act.bag, pid);
+        } else if (act.kind === "flat" && store && typeof store.setRating === "function") {
+          store.setRating(pid, tid, act.values);
+        } else if (act.kind === "scalar") {
+          var ratings = window.SX.State && typeof window.SX.State.getRatings === "function"
+            ? window.SX.State.getRatings(pid) : null;
+          if (ratings) { ratings[tid] = act.value; if (store && store.markDirty) store.markDirty(pid); }
+        } else if (act.kind === "clear" && window.SX.sxClearAdvocacyReceptivity) {
+          window.SX.sxClearAdvocacyReceptivity(tid, act.flank, pid);
+        }
+        if (window.SX.sxSetFlankSource) {
+          try { window.SX.sxSetFlankSource(pid, tid, act.flank, "manual"); } catch (_) {}
+        }
+      });
+      // Advance the snapshot to what was just written so the next
+      // diff is exact.
+      if (raw === null) { snap.advRaw = null; snap.recRaw = null; return; }
+      if (detail) {
+        snap.advDetail = { lean: detail.adv, app: detail.advApp };
+        snap.recDetail = { lean: detail.rec, app: detail.recApp };
+      }
+      if (raw) {
+        if (raw.advocacy) snap.advRaw = Object.assign({}, raw.advocacy);
+        if (raw.receptivity) snap.recRaw = Object.assign({}, raw.receptivity);
+      }
     }
     function liveTopicWidget(tid, pid) {
       var info = (typeof window.SX.sxStewardLiveTopicInfo === "function") ? window.SX.sxStewardLiveTopicInfo(tid) : null;
@@ -2099,16 +2278,6 @@ window.SX.sxInit(function initSceneSetterAi() {
       box.className = "steward-live-topic";
       box.setAttribute("data-live-topic", tid);
       box.style.cssText = "border:1px solid #1e293b;border-radius:6px;padding:8px;margin:6px 0;background:#020617";
-      var head = document.createElement("div");
-      head.style.cssText = "font-size:13px;color:#e2e8f0;font-weight:600";
-      head.textContent = info.label;
-      box.appendChild(head);
-      if (info.question && info.question !== info.label) {
-        var q = document.createElement("p");
-        q.style.cssText = "font-size:12px;color:#94a3b8;margin:2px 0 6px 0";
-        q.textContent = info.question;
-        box.appendChild(q);
-      }
       if (!pid) {
         var note = document.createElement("p");
         note.className = "steward-live-norater";
@@ -2116,81 +2285,27 @@ window.SX.sxInit(function initSceneSetterAi() {
         note.textContent = "Not recording — load your profile above to answer this question.";
         box.appendChild(note);
       }
-      var keys = info.poles.map(function(p) { return p.key; });
-      var giveReceive = keys.indexOf("give") >= 0 && keys.indexOf("receive") >= 0;
-      var flank = null;
-      var slidersBox = document.createElement("div");
-      function buildSliders() {
-        slidersBox.replaceChildren();
-        var rec = liveRecorded(pid, tid);
-        var rows = info.single
-          ? [{ key: "give", label: info.stance ? "Advocacy" : "Give" }]
-          : giveReceive
-            ? [{ key: "give", label: "Give" }, { key: "receive", label: "Receive" }]
-            : info.poles;
-        if (!rows.length) rows = [{ key: "line", label: info.label }];
-        if (rows.length === 1 && rows[0].key === "line" && info.lineEnds) {
-          rows = [{ key: "line", label: info.lineEnds[0] + " ↔ " + info.lineEnds[1] }];
-        }
-        rows.forEach(function(pole) {
-          // Placard slider form (xs-fine-row): circular thumb disc
-          // for advocacy/give, ring for receptivity/receive, thumb
-          // projected on the track — the same sliders as elsewhere.
-          var row = document.createElement("label");
-          row.className = "xs-fine-row";
-          var dir = flank || (pole.key === "receive" ? "receive" : "give");
-          row.setAttribute("data-dir", dir);
-          row.style.cssText = "grid-template-columns:150px 1fr 64px;color:#cbd5e1" + (pid ? "" : ";opacity:.55");
-          var name = document.createElement("span");
-          name.style.cssText = "font-size:12px;color:#cbd5e1";
-          name.textContent = pole.label;
-          var input = document.createElement("input");
-          input.type = "range"; input.min = "-100"; input.max = "100"; input.step = "5";
-          input.setAttribute("data-live-slider", tid + "|" + (flank || "flat") + "|" + pole.key);
-          input.setAttribute("aria-label", info.label + " — " + pole.label);
-          var cur = livePoleValue(rec, flank, pole.key);
-          input.value = String(cur === null ? 0 : cur);
-          input.disabled = !pid;
-          if (!pid) input.title = "Load your profile to record responses";
-          var val = document.createElement("output");
-          val.style.cssText = "color:#e2e8f0" + (cur === null ? ";font-size:11px;font-weight:400;color:#94a3b8" : "");
-          val.textContent = cur === null ? "not rated" : String(Math.round(cur));
-          input.addEventListener("input", function() {
-            var v = parseInt(input.value, 10) || 0;
-            val.textContent = String(v);
-            val.style.cssText = "color:#e2e8f0";
-            liveWriteRating(pid, tid, flank, pole.key, v, info.single);
-          });
-          row.appendChild(name); row.appendChild(input); row.appendChild(val);
-          slidersBox.appendChild(row);
-        });
+      var mountHost = document.createElement("div");
+      mountHost.className = "steward-live-canonical";
+      box.appendChild(mountHost);
+      var generation = live.generation || 0;
+      if (!window.SXPlacardWidget || typeof window.SXPlacardWidget.mount !== "function") {
+        mountHost.textContent = info.label + " — widget library unavailable; answer from the Hot List.";
+        return box;
       }
-      if (info.stance && !giveReceive && !info.single) {
-        flank = "advocacy";
-        var toggle = document.createElement("div");
-        toggle.style.cssText = "display:flex;gap:6px;margin:4px 0";
-        ["advocacy", "receptivity"].forEach(function(f) {
-          var b = document.createElement("button");
-          b.type = "button"; b.className = "action-btn";
-          b.textContent = f === "advocacy" ? "Advocacy" : "Receptivity";
-          b.setAttribute("data-live-flank", f);
-          b.setAttribute("aria-pressed", f === flank ? "true" : "false");
-          b.style.cssText = "padding:2px 10px;font-size:12px" + (f === flank ? ";outline:2px solid #38bdf8" : "");
-          b.addEventListener("click", function() {
-            flank = f;
-            toggle.querySelectorAll("[data-live-flank]").forEach(function(x) {
-              var on = x.getAttribute("data-live-flank") === flank;
-              x.setAttribute("aria-pressed", on ? "true" : "false");
-              x.style.outline = on ? "2px solid #38bdf8" : "";
-            });
-            buildSliders();
-          });
-          toggle.appendChild(b);
-        });
-        box.appendChild(toggle);
-      }
-      box.appendChild(slidersBox);
-      buildSliders();
+      var seeded = liveWidgetSeed(info, liveRecorded(pid, tid));
+      var snap = seeded.snap;
+      var opts = seeded.opts;
+      opts.disabled = !pid;
+      opts.onChange = function(raw, detail) {
+        if (!pid || live.pid !== pid || (live.generation || 0) !== generation) return;
+        var actions = liveWidgetWritePlan(info, snap, raw, detail);
+        if (actions.length) liveApplyActions(pid, tid, snap, raw, detail, actions);
+      };
+      opts.onError = function(message) {
+        mountHost.textContent = info.label + " — " + message;
+      };
+      window.SXPlacardWidget.mount(mountHost, opts);
       return box;
     }
     function liveElapsed() {
@@ -2253,7 +2368,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var wrap = document.getElementById("stewardLiveWidgets");
       if (!statusEl || !controls || !wrap) return;
       if (live.timer) { clearInterval(live.timer); live.timer = null; }
-      live = { steps: [], idx: 0, running: false, startedAt: 0, accum: 0, timer: null, pid: liveRaterId() };
+      live = { steps: [], idx: 0, running: false, startedAt: 0, accum: 0, timer: null, pid: liveRaterId(), generation: (live.generation || 0) + 1 };
       wrap.replaceChildren();
       var plan = livePlanSteps();
       var liveDisc = document.getElementById("stewardLiveDisclosure");

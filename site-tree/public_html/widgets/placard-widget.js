@@ -1,7 +1,10 @@
-/* Shared FlexCapades placard widget — ONE implementation, used by
-   placard.html (single-topic address) and all.html (the widget
-   library). Extracted from placard.html 2026-12-12; do not fork a
-   second widget implementation in either page.
+/* Shared FlexCapades placard widget — THE canonical widget
+   implementation (owner order 2026-12-15). This file, dumped on
+   the widget library page, is the single source: all.html and
+   placard.html load it directly, the Indaba intro embeds it, and
+   the app (including Scene Sentinel) consumes these exact bytes
+   inlined verbatim by app/data/build-bundle.py. Do not fork a
+   second widget implementation in any host.
 
    Data flow (owner order 2026-12-12): whoever surfaces a widget
    supplies only the topic identity (skin + topic id) and the seeded
@@ -171,6 +174,9 @@ function shapeOf(topic) {
   return "notice";
 }
 
+function isPolygonShape(shape) {
+  return shape === "triangle" || shape === "quad-compass" || RADAR_SHAPES.indexOf(shape) >= 0;
+}
 function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
 /* advPoles/recPoles seed: "pole-key:value,pole-key:value". */
@@ -264,7 +270,9 @@ var TEMPLATE =
            adv, rec, advApp, recApp (seeded leanings/appetites),
            advPoles, recPoles (seeded pole values, declared shapes),
            embed (host page owns the flow: no marks/note/receipt row),
-           onChange(rawStance, detail), onError(message), onReady(topic) }
+           disabled (inert, dimmed; onChange never fires),
+           flankLabels {advocacy, receptivity} (classic give/receive
+           hosts), onChange(rawStance, detail), onError, onReady }
    onChange fires on every user change (never for the seed) with the
    raw stance in the app's house shape —
    { advocacy: {poleKey: value, ..., intensity},
@@ -335,6 +343,10 @@ function render(container, topic, topicId, state, opts) {
     : isSingle ? COLORS
     : ["#22c55e", "#3b82f6"]);
   function poleColor(i) { return poleColors[i % poleColors.length]; }
+  var flankLabels = {
+    advocacy: (opts.flankLabels && opts.flankLabels.advocacy) || "Advocacy",
+    receptivity: (opts.flankLabels && opts.flankLabels.receptivity) || "Receptivity"
+  };
   var root = document.createElement("div");
   /* Settled form: every cross question except give/receive --
      line, pair (xy-switchbox) and single/self -- puts both pucks
@@ -344,9 +356,10 @@ function render(container, topic, topicId, state, opts) {
      independent lines (no leaning, no tradeoff). Pair topics were
      missing here, so the library showed two stacked lines while
      the app showed one (owner report 2026-12-14, Indaba page). */
-  root.className = "pw" + (isCross && !isGiveReceive ? " pw-one-line" : "") + (isSingle ? " pw-single" : "") + (opts.embed ? " pw-embed" : "");
+  root.className = "pw" + (isCross && !isGiveReceive ? " pw-one-line" : "") + (isSingle ? " pw-single" : "") + (opts.embed ? " pw-embed" : "") + (opts.disabled ? " pw-disabled" : "");
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-label", topic.name);
+  if (opts.disabled) { root.setAttribute("aria-disabled", "true"); root.inert = true; }
   root.innerHTML = TEMPLATE;
   container.innerHTML = "";
   container.appendChild(root);
@@ -360,15 +373,17 @@ function render(container, topic, topicId, state, opts) {
      it" was muddy, worst on single-pole topics): along the line
      is the leaning — where you stand; up/down the arm is the
      appetite — how much you want it, a separate number. */
-  $("hint").innerHTML = shape === "triangle"
-    ? "● <b>Advocacy</b> disc · ○ <b>Receptivity</b> ring — drag each puck toward the poles it leans to; drag a puck off the triangle and let go to reset it"
+  $("hint").innerHTML = (shape === "triangle" || isPolygonShape(shape))
+    ? "● <b>" + esc(flankLabels.advocacy) + "</b> · ○ <b>" + esc(flankLabels.receptivity) + "</b> — drag toward the poles each flank leans to; intensity below scales how strongly" + (shape === "triangle" ? "; drag a puck off the triangle and let go to reset it" : "")
+    : shape === "triangle"
+    ? "● <b>" + esc(flankLabels.advocacy) + "</b> disc · ○ <b>" + esc(flankLabels.receptivity) + "</b> ring — drag each puck toward the poles it leans to; drag a puck off the triangle and let go to reset it"
     : shape === "notice"
     ? "This topic declares a <b>" + esc(topic.widget || "unknown") + "</b> widget."
     : isSingle
-    ? "● <b>Advocacy</b> (filled) · ○ <b>Receptivity</b> (ring) — <b>along the line: appeal</b> (toward “this appeals” = more appeal, away = less) · <b>pull a puck up/down: appetite</b>, separate from appeal (up = appetite, down = aversion)"
+    ? "● <b>" + esc(flankLabels.advocacy) + "</b> (filled) · ○ <b>" + esc(flankLabels.receptivity) + "</b> (ring) — <b>along the line: appeal</b> (toward “this appeals” = more appeal, away = less) · <b>pull a puck up/down: appetite</b>, separate from appeal (up = appetite, down = aversion)"
     : isGiveReceive
     ? "Two <b>independent</b> appetites — <b>" + esc(poles[0].label || "Give") + "</b> and <b>" + esc(poles[1].label || "Receive") + "</b> do not trade off; both can be 100. <b>Along each line:</b> how much that side appeals (right = more, left = less or aversion) · <b>pull a puck up/down:</b> its separate appetite arm"
-    : "● <b>Advocacy</b> (filled) = how much you advocate it · ○ <b>Receptivity</b> (ring) = how receptive you are to it — <b>along the line: leaning</b>, where you stand between the poles · <b>pull a puck up/down: appetite</b>, separate from leaning (up = appetite, down = aversion)";
+    : "● <b>" + esc(flankLabels.advocacy) + "</b> (filled) · ○ <b>" + esc(flankLabels.receptivity) + "</b> (ring) — <b>along the line: leaning</b>, where you stand between the poles · <b>pull a puck up/down: appetite</b>, separate from leaning (up = appetite, down = aversion)";
   if (isGiveReceive) {
     // Independent sliders labelled with the topic's own words
     // (granularity audit 2026-12-12): no leaning, no tradeoff.
@@ -387,8 +402,8 @@ function render(container, topic, topicId, state, opts) {
       el.setAttribute("data-tip-pole", pair[1].key);
     });
   } else {
-    $("adv-name").textContent = "Advocacy — leaning";
-    $("rec-name").textContent = "Receptivity — leaning";
+    $("adv-name").textContent = flankLabels.advocacy + " — leaning";
+    $("rec-name").textContent = flankLabels.receptivity + " — leaning";
   }
   var tipPoles = (topic.hovertip && topic.hovertip.poles) || [];
   if (isSingle) {
@@ -739,7 +754,7 @@ function render(container, topic, topicId, state, opts) {
     if (!isPolygon) {
       /* Per-pole sliders (linear/trilinear/quad), monopole, single:
          one slider per pole per flank, pole-coloured, hovertipped. */
-      var groups = [["advocacy", "● Advocacy"], ["receptivity", "○ Receptivity"]];
+      var groups = [["advocacy", "● " + flankLabels.advocacy], ["receptivity", "○ " + flankLabels.receptivity]];
       host.innerHTML = groups.map(function (g) {
         var rows = poles.map(function (p, i) {
           var tip = tipPoles[i] || {};
@@ -777,8 +792,8 @@ function render(container, topic, topicId, state, opts) {
     host.innerHTML =
       (isRadar
         ? '<div class="pw-shape-mode" role="radiogroup" aria-label="Flank being edited">' +
-          '<button type="button" role="radio" data-mode="advocacy" aria-checked="true">● Advocacy</button>' +
-          '<button type="button" role="radio" data-mode="receptivity" aria-checked="false">○ Receptivity</button></div>'
+          '<button type="button" role="radio" data-mode="advocacy" aria-checked="true">● ' + esc(flankLabels.advocacy) + '</button>' +
+          '<button type="button" role="radio" data-mode="receptivity" aria-checked="false">○ ' + esc(flankLabels.receptivity) + '</button></div>'
         : "") +
       '<div class="pw-stage"><canvas width="' + W + '" height="' + H + '"></canvas>' +
       poles.map(function (p, i) {
@@ -787,13 +802,13 @@ function render(container, topic, topicId, state, opts) {
           '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") +
           '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '">' + esc(p.label || p.key) + "</span>";
       }).join("") +
-      '<button type="button" class="pw-puck pw-puck-adv" data-flank="advocacy" aria-label="Advocacy puck"></button>' +
-      '<button type="button" class="pw-puck pw-puck-rec" data-flank="receptivity" aria-label="Receptivity puck"></button>' +
+      '<button type="button" class="pw-puck pw-puck-adv" data-flank="advocacy" aria-label="' + esc(flankLabels.advocacy) + ' puck"></button>' +
+      '<button type="button" class="pw-puck pw-puck-rec" data-flank="receptivity" aria-label="' + esc(flankLabels.receptivity) + ' puck"></button>' +
       "</div>" +
       '<div class="pw-shape-readout" data-pw="shape-readout"></div>' +
       ["advocacy", "receptivity"].map(function (flank) {
         var lim = shape === "triangle" ? 300 : 100;
-        return '<label class="pw-intensity"><span>' + (flank === "advocacy" ? "● Advocacy" : "○ Receptivity") +
+        return '<label class="pw-intensity"><span>' + (flank === "advocacy" ? "● " + esc(flankLabels.advocacy) : "○ " + esc(flankLabels.receptivity)) +
           ' intensity</span><input type="range" min="' + (-lim) + '" max="' + lim + '" step="1" data-intensity="' +
           flank + '"><span class="pw-intensity-val"></span></label>';
       }).join("");
@@ -1217,7 +1232,7 @@ function render(container, topic, topicId, state, opts) {
   var receiptSeeded = false;
   function rawStance() {
     function flank(lean, app, flankName, shapeSt) {
-      var out = { intensity: Math.round(app) };
+      var out = { intensity: Math.round(!isCross && shapeSt ? shapeSt.intensity : app) };
       if (isCross) {
         poles.forEach(function (p, i) {
           var at = poles.length === 1 ? 0 : -100 + 200 * i / (poles.length - 1);
@@ -1254,12 +1269,12 @@ function render(container, topic, topicId, state, opts) {
     }
     if (!parts.length) {
       $("receipt").textContent = "Unrated — drag a puck into the triangle to rate. (Dragging a puck off the triangle resets that flank.)";
-      if (receiptSeeded && typeof opts.onChange === "function") opts.onChange(null, null);
+      if (receiptSeeded && !opts.disabled && typeof opts.onChange === "function") opts.onChange(null, null);
       receiptSeeded = true;
       return;
     }
     $("receipt").textContent = "<<<PREDICTED_RATINGS_START>>>\n" + topicId + " | " + parts.join(", ") + " | confirmed on widget by hand\n<<<PREDICTED_RATINGS_END>>>";
-    if (receiptSeeded && typeof opts.onChange === "function") {
+    if (receiptSeeded && !opts.disabled && typeof opts.onChange === "function") {
       opts.onChange(rawStance(), {
         adv: state.advocacy, rec: state.receptivity,
         advApp: state.advIntensity, recApp: state.recIntensity
@@ -1332,42 +1347,27 @@ function render(container, topic, topicId, state, opts) {
       tipName.textContent = el.getAttribute("data-tip-name");
       tipName.style.color = el.getAttribute("data-tip-color") || "";
       tipDef.textContent = el.getAttribute("data-tip-def");
-      // Pole reasons multi-select (2026-12-13): reasons people hold
-      // this pole for, click toggles, persisted locally per
-      // topic+flank (library has no profile). Flank: give/receive
-      // poles are their own; else the label's flank or advocacy.
+      // Pole reasons are read-only here (owner reversal
+      // 2026-12-13): reasons are matched in conversation, never
+      // self-selected from a list. The hovertip shows the top
+      // reasons people hold this pole for; nothing is stored.
       var poleKey = el.getAttribute("data-tip-pole");
       var research = topic.research || {};
       var entry = poleKey && (research[poleKey] || research.self);
-      var reasons = entry && Array.isArray(entry.reasonList) ? entry.reasonList.filter(function (r) { return r && r.id && r.text; }) : [];
+      var reasons = entry && Array.isArray(entry.reasonList) ? entry.reasonList.filter(function (r) { return r && r.text; }) : [];
       tip.classList.toggle("pw-tip--reasons", reasons.length > 0);
       if (reasons.length) {
         var flank = (poleKey === "give" || poleKey === "receive") ? poleKey : (el.getAttribute("data-tip-flank") || "advocacy");
-        var storeKey = "pw-reasons:" + topic.id + ":" + flank;
-        var chosen = [];
-        try { chosen = JSON.parse(localStorage.getItem(storeKey) || "[]"); } catch (_) {}
         var wrap = document.createElement("div"); wrap.className = "pw-tip-reasons";
         var head = document.createElement("div"); head.className = "pw-tip-reasons-head";
         var topicLevel = !research[poleKey] && Boolean(research.self) && poleKey !== "self";
-        head.textContent = (topicLevel ? "Reasons people give for this topic — " : "Reasons people hold this pole — ") + flank.charAt(0).toUpperCase() + flank.slice(1) + " · click to select yours";
+        head.textContent = (topicLevel ? "Reasons people give for this topic — " : "Reasons people hold this pole — ") + flank.charAt(0).toUpperCase() + flank.slice(1);
         wrap.appendChild(head);
         var list = document.createElement("div"); list.className = "pw-tip-reasons-list";
         reasons.forEach(function (r) {
-          var b = document.createElement("button"); b.type = "button";
-          var sel = chosen.indexOf(r.id) !== -1;
-          b.className = "pw-tip-reason" + (sel ? " selected" : "");
-          b.setAttribute("aria-pressed", String(sel));
-          b.textContent = (sel ? "✓ " : "") + r.text;
-          b.addEventListener("click", function (ev) {
-            ev.preventDefault(); ev.stopPropagation();
-            var at = chosen.indexOf(r.id);
-            if (at === -1) chosen.push(r.id); else chosen.splice(at, 1);
-            try { localStorage.setItem(storeKey, JSON.stringify(chosen)); } catch (_) {}
-            var now = at === -1;
-            b.classList.toggle("selected", now);
-            b.setAttribute("aria-pressed", String(now));
-            b.textContent = (now ? "✓ " : "") + r.text;
-          });
+          var b = document.createElement("div");
+          b.className = "pw-tip-reason";
+          b.textContent = r.text;
           list.appendChild(b);
         });
         wrap.appendChild(list);

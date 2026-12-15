@@ -134,6 +134,7 @@ _fresh_targets = [
     os.path.join(base_dir, "../js/view-nav.js"),
     os.path.join(base_dir, "../js/scene-sentinel.js"),
     os.path.join(base_dir, "../js/docs-skin.js"),
+    os.path.join(base_dir, "../css/app.css"),
 ]
 # Hosted mirrors (2026-12-06): the build copies each generated bundle to
 # hosted/qa mirrors. A stale mirror was invisible: the copy overwrote it
@@ -153,6 +154,10 @@ _fresh_mirrors = [
     os.path.join(d, name)
     for name in ("data-bootstrap.js", "sex-tables.js", "data-features.js")
     for d in _mirror_dirs
+] + [
+    os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/app.css"),
+    os.path.join(base_dir, "../../site-tree/public_html/qa/css/app.css"),
+    os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/app.css"),
 ]
 def _hash_file(fp):
     if not os.path.exists(fp):
@@ -694,7 +699,23 @@ for _required in (["e", "t", "n", "yx", "__sxPackUnset"]
 _scope_entries = ",\n            ".join(
     f"get {name}() {{ return {name}; }}, set {name}(v) {{ {name} = v; }}"
     for name in _scope_names)
-bundle_text = "/* --- TaxoPolemics / Flexcapades Bundled Bootstrap --- */\n" + "\n".join(combined_code) + "\n"
+# Canonical widget library (owner order 2026-12-15): the widget
+# code lives once, dumped on the library page at
+# site-tree/public_html/widgets/placard-widget.js; the app consumes
+# those exact bytes inlined verbatim here (no transforms, hard fail
+# if missing) so Sentinel and every app host mount the same widget
+# the library page serves. Never fork it into app modules.
+_widget_lib_path = os.path.join(
+    base_dir, "../../site-tree/public_html/widgets/placard-widget.js")
+if not os.path.isfile(_widget_lib_path):
+    raise SystemExit("[Bundle] canonical widget library missing: " + _widget_lib_path)
+with open(_widget_lib_path, encoding="utf-8") as _wf:
+    _widget_lib = _wf.read().replace("\r\n", "\n").replace("\r", "\n")
+bundle_text = ("/* --- TaxoPolemics / Flexcapades Bundled Bootstrap --- */\n"
+    + "/* --- Canonical widget library: site-tree/public_html/widgets/placard-widget.js (verbatim) --- */\n"
+    + _widget_lib + "\n" + "\n".join(combined_code) + "\n")
+if bundle_text.count("window.SXPlacardWidget = {") != 1:
+    raise SystemExit("[Bundle] canonical widget library must appear exactly once")
 if bundle_text.count("/*@@PACK_SCOPE@@*/") != 1:
     raise SystemExit("[Bundle] pack scope placeholder not found exactly once")
 bundle_text = bundle_text.replace("/*@@PACK_SCOPE@@*/", _scope_entries)

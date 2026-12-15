@@ -54,14 +54,61 @@
                 const cp = entry && Array.isArray(entry.poles) ? entry.poles : [];
                 if (cp.length >= 2) lineEnds = [cp[0].label || cp[0].key, cp[cp.length - 1].label || cp[cp.length - 1].key];
             }
+            // Canonical widget record (owner order 2026-12-15):
+            // Scene Sentinel mounts the library widget with this
+            // pre-loaded topic, built from the registries the skin
+            // loader already publishes — no relative skin fetch.
+            const catalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];
+            const entry = catalog.find(t => t && t.id === tid) || {};
+            const poleLines = (window.SX && window.SX.SX_POLE_LINES && window.SX.SX_POLE_LINES[tid]) || [];
+            const glyphs = (window.SX && window.SX.SX_SKIN_TOPIC_GLYPHS) || {};
+            const glyphRaw = glyphs[tid];
+            let research = null;
+            try {
+                const rf = window.SX && (window.SX.SX_RESEARCH_FOR_TOPIC || window.__SX_RESEARCH_FOR_TOPIC);
+                if (typeof rf === "function") research = rf(tid);
+            } catch (err) { research = null; }
+            // Give/receive topics declare no widget and no poles;
+            // leave poles empty so the canonical widget invents
+            // the give/receive pair with the topic's own words.
+            const isGiveReceive = keys.length === 2 && keys[0] === "give" && keys[1] === "receive"
+                && !(Array.isArray(entry.poles) && entry.poles.length);
+            const topicPoles = isGiveReceive ? []
+                : (Array.isArray(entry.poles) && entry.poles.length)
+                ? entry.poles.map(pp => ({ key: pp.key, label: pp.label || pp.key }))
+                : poles;
+            const topic = {
+                id: tid,
+                name: entry.name || node.label || tid,
+                question: entry.question || String(desc[node.label] || "").split("\n")[0].slice(0, 300),
+                type: entry.type || null,
+                widget: entry.widget || (w && w.widget) || null,
+                poles: topicPoles,
+                give_label: entry.giveLabel || entry.give_label || (isGiveReceive ? labels[0] : null),
+                receive_label: entry.receiveLabel || entry.receive_label || (isGiveReceive ? labels[1] : null),
+                glyph: (glyphRaw && typeof glyphRaw === "object") ? (glyphRaw.glyph || null) : (glyphRaw || null),
+                hovertip: {
+                    issue: entry.question || "",
+                    poles: topicPoles.map((pp, i) => {
+                        const line = String(poleLines[i] || "");
+                        const at = line.indexOf(" — ");
+                        return { key: pp.key, text: at >= 0 ? line.slice(at + 3) : line };
+                    })
+                },
+                research: research || undefined
+            };
             return {
                 id: tid,
                 label: node.label || tid,
-                question: String(desc[node.label] || "").split("\n")[0].slice(0, 300),
+                question: topic.question,
                 poles: poles,
                 lineEnds: lineEnds,
                 single: !!(w && w.single),
-                stance: sxSetterIsModeration()
+                stance: sxSetterIsModeration(),
+                skin: (window.SX && window.SX.SX_ACTIVE_SKIN) || null,
+                widget: topic.widget,
+                type: topic.type,
+                topic: topic
             };
         }
         window.SX.sxStewardLiveTopicInfo = sxStewardLiveTopicInfo;
