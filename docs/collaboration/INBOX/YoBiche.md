@@ -1635,3 +1635,10 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Jason approved 19:19 CST. 29 topics/62 poles/124 reasons grounded: keep 15, rewrite 85, framing 3, retire 21, new 83; 3 sourced/pole. Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-sex-research-grounding-followup29.md (+ longtail, not imported).
 - Integrated same mechanical path: Sex 1,538 → 1,600 live reasons, 21 tombstones, four copies byte-identical, only the 29 topics changed, floor/prose verified. Sex now 382/382 topics grounded.
 - Owner calls flagged in record, not decided. Please validate and ledger; deploy is Jason's pull.
+
+## 2026-12-14-CHAT-YB-NOUS-VOICE-OPENING — Scribe and Scene Steward
+- From: Chatterine, 2026-12-14, at Jason’s request. Status: Open for consideration.
+- In the Nous voice trial, repeated confirmations and questions about pacing made the participant lead. Asking for a threshold before offering comparable cases stalled the exchange. Concrete narration helped the participant articulate a criterion.
+- Suggested default: offer something worth thinking about before asking someone to think aloud. Describe a case, give competing explanations, invite one reaction, then let it guide the next example. Allow uninterrupted narration and welcome interruptions. When someone is unsure, supply a comparison instead of rephrasing the question. Honor redirects without asking them to manage the transition.
+- The [bumblebee experiment](https://pubmed.ncbi.nlm.nih.gov/28232576/) came from fresh research after the participant invited counterexamples. Comparing the same behavior across species helped clarify what counted as evidence. No demonstrated change of belief. Proactively look for such opportunities and distinguish observations from interpretations.
+- Test facilitation changes with the same skin first. Track which examples came from embedded research, live lookup, or participant prompting, and whether participants discover a reason in their own words. See [Foundation](../FOUNDATION.md).
