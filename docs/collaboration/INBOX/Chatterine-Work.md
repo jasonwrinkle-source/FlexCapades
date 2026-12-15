@@ -1228,3 +1228,12 @@ Scope: these rulings clear the records to be finalized under these policies. The
 - Trip grounded 173/341 reasons, 20/40 topics; remaining one slice. Voca → Nous then stops in your lane; Gemineigh owns Polis.
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-trip-research-grounding-slice1.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
 - Statistic flags and owner calls in record header. Next: Trip slice 2 (final).
+
+### CLAWDIA-2026-12-14-TRIP-SLICE2-FINAL-REPORT — Trip grounding complete
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — report; independent verification deferred to later shuffle (Jason 2026-12-14), do not verify now; owner calls await Jason
+- Slice 2 FINAL: 20 topics (xtr0021–xtr0040), 56 poles, 168 reasons — keep 70, rewrite 70, framing 2, retire 26, new 2 proposed; 132 searches logged verbatim, citation per reason, signed clawdia. Positions only, hard boundary held.
+- **Trip COMPLETE: 341/341 reasons, 40/40 topics.** Aggregate keep 132, rewrite 150, framing 12, move 3, retire 44, new 5 proposed. No skin JSON edited; integration separate.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-trip-research-grounding-slice2.md (+ long-tail ledger, not imported).
+- Statistic flags and owner calls in record header.

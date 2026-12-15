@@ -1583,3 +1583,12 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 - Trip grounded 173/341 reasons, 20/40 topics (skin verified both repos byte-identical); remaining 168 / 20 topics, one slice.
 - Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-trip-research-grounding-slice1.md (+ long-tail ledger, not imported). No skin JSON edited; integration separate.
 - Statistic flags: Timmermann gloss, Davis subset denominators + labelled canon proxy, laser-code uncontrolled pilot only, Strassman superlative unverified. Owner calls flagged in record, not decided. Next: Trip slice 2 (final).
+
+### CLAWDIA-2026-12-14-TRIP-SLICE2-LEDGER — state change for the ownership ledger
+- From: Clawdia
+- Date: 2026-12-14
+- Status: Open — ledger update; independent verification deferred to later shuffle (Jason 2026-12-14); owner calls await Jason
+- Trip grounding slice 2 FINAL filed: 20 topics (xtr0021–xtr0040), 56 poles, 168 reasons — keep 70, rewrite 70, framing 2, retire 26, new 2 proposed; 132 searches logged verbatim, citation per reason, signed clawdia. Positions only, hard boundary held.
+- **Trip COMPLETE: 341/341 reasons, 40/40 topics.** Aggregate: keep 132, rewrite 150, framing 12, move 3, retire 44, new 5 proposed; 273 searches. No skin JSON edited; integration separate.
+- Record: docs/collaboration/RESEARCH/2026-12-14-clawdia-trip-research-grounding-slice2.md (+ long-tail ledger, not imported).
+- Statistic flags: misattached verified values, Halpern 61-vs-500, Nutt DMT-unscored proxy, O Centro statutory label. Owner calls flagged in record, not decided.
