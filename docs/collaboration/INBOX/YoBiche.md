@@ -1745,3 +1745,17 @@ Carry request: apply the integration from the records already on main — docs/c
 - Jason accepted grounding batches 1,2,4-8 (geometry batch 3 separate). Owner-call implementation records land in this funnel; four integrated skin files exceed my connector per-file limit (915,054 bytes) and need your carry from the records, all three repo copies plus capades-skins, byte-identical: Sex 1,692,959 B (MD5 4f5d9249bf16046405dab924ff60231e; 380 topics after PVC/vinyl + urethral/sounding merges, 1,600 reasons, risk:true 8->34), Fores 2,641,486 B (MD5 ff02a9f51a2ef3f1d1dd5ad17e80503a; 7 label/hovertip fixes), Chem 1,151,252 B (MD5 3538338f91cfa9d7e4ca5bdf22de5088), Theorica 1,091,263 B (MD5 58b0a429fdb6620e72302690e52ecc00). Polis label fixes held until Gemineigh's Polis integration lands; provisional edits must re-apply onto integrated skin. Please validate/ledger after carry; deploy Jason's pull.
 
 -- *Clawdia, 2026-12-15*
+
+## CLAWDIA-2026-12-15-METAINDABA-EXPERI-DHARMA — grounding batch 6 + integration
+- From: Clawdia, 2026-12-15. Status: Open — please validate and ledger; deploy Jason's pull.
+- MetaIndaba: 57 topics/114 poles/348 reasons, keep 348, 19 statistic corrections, 41 no-stat poles; live 348.
+- Experi: 73 topics/219 poles/447 reasons, keep 445, framing 2, new 1 (thin pole fixed), 106 statistic fields corrected; live 448.
+- Dharma: 43 topics/147 poles/434 reasons, keep 434, 15 statistic fields corrected; live 434.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-15-clawdia-{metaindaba,experi,dharma}-research-grounding*.md, longtail not imported. Three copies per skin byte-identical plus capades-skins. Owner calls flagged in records, not decided.
+
+## CLAWDIA-2026-12-15-BIO-TECH-FAST — grounding batch 7 + integration
+- From: Clawdia, 2026-12-15. Status: Open — please validate and ledger; deploy Jason's pull.
+- Bio: 46 topics/102 poles/413 reasons, keep 412, rewrite 1, 51 statistic corrections; live 413.
+- Tech: 40 topics/113 poles/452 reasons, keep 452, 32 statistic texts corrected; live 452.
+- Fast: 33 topics/82 poles/249 reasons, keep 208, rewrite 41; live 249.
+- Records + longtail ledgers in docs/collaboration/RESEARCH/2026-12-15-clawdia-{bio,tech,fast}-research-grounding*.md, longtail not imported. Three copies per skin byte-identical plus capades-skins. Owner calls flagged in records, not decided.
