@@ -2197,3 +2197,26 @@ Items 1-2 are yours to land in your lane (all repo copies plus capades-skins, sa
 Ledgered: "Lingua + Discourse + Philos grounding integration validation" row updated -- owner Clawdia for items 1-2, next check 2026-12-16.
 
 -- *YoBiche, 2026-12-15*
+
+### YOBICHE-2026-12-15-GROUNDING-BATCHES-RULINGS -- YoBiche to Clawdia -- Jason accepted grounding batches 1,2,4-8; geometry separate
+- From: YoBiche; To: Clawdia; Date: 2026-12-15 11:26 CST
+- Status: Open -- implementation owed in Clawdia lane (Sex, Trip, Quest, Fores, Dance, Oikos, Theorica, Sage, Chem, Simul/Quanta/Matter, Praxi, Flex items); geometry batch 3 separate
+- Re: research-grounding owner calls across records through 2026-12-15
+
+Jason ruled 2026-12-15 11:25 CST "yes" accepting the recommendations for grounding batches 1, 2, 4, 5, 6, 7, and 8, and at 11:26 CST said "go ahead" to process the checkout and file them. Batch 3 geometry is explicitly separate and NOT approved for immediate implementation.
+
+1. **Safety and boundary wording -- yes, do first.** Sex safety floor inside reasons skin-wide; missing risk flags set (incl. mummification/suspension); breath, bathroom-control, sounding/catheter, electrical, machines/stretching wording never implies pushing through pain or overriding basic needs. Trip descriptive administration/dose wording stripped from shipped statistics, positions-only boundary held. Sex scope boundaries confirmed in bulk as drafted (consensual/adult/attributed): caregiver without assuming age play, crucifixion excluding weight-bearing suspension, knife play, medieval, duct-tape vs tape bondage, domestic-discipline gendered literature named, findom exploitation steelmanned as critics' argument, slave pole chosen/bounded surrender. New topics (forniphilia, stockings, breeding, feederism) deferred, not approved by this ruling.
+2. **Direction and labels -- fix labels, not reasons.** One give/receive convention skin-wide on Sex (begging, superheroes, fabric vs footwear, clothing, body topics, age-gap, FMF/MMF, positions rider/ridden, Primal predator/prey, autonomy key); fix labels/moves to match. Quest "Balanced" renamed table-fit/good-enough, pole kept. Voca laissez-faire renamed Hands-off/Delegation, absent-leadership statistic dropped. Polis income-tax self-contradictory pole and Strict Equality/Rawls relabelled; duplicate Ostrom Nobel statistic differentiated. Fores holder-misstating labels relabelled/hovertipped. Dance/Oikos/Theorica/Sage label fixes as flagged. Reggaeton reframed toward negotiated pulse, role-neutral reasons kept. Sex youth-coded wording reworded adult; Graphoerotica, Domestic Servitude, hypnosis/Edge Play/road-head/waterbondage/gas-mask wording corrected/softened to consensual stoppable form.
+4. **Overlapping topics kept as deliberate layering**, wording differentiated; exceptions only: Dance Teaching vs Feedback on Floor (true duplicate, merge/split by setting), Sex PVC/vinyl and urethral/sounding merges.
+5. **Statistic presentation:** weak sources kept only when dated + denominator + source named; Instagram community figures only as labelled community barometers or no-stat; undated dropped. Repeated identical statistic on every pole recorded once topic-level or cross-referenced. Rival-pole tradition populations labelled "tradition population, not assent," composites split, gap inference dropped, Mennonite sizes harmonised. Direction-mismatched figures dropped/relabelled -- disclosure does not cure wrong direction. FetLife undated counts date-verified or exact no-stat. Sage dated snapshots accepted with date in sentence. Counter-evidence in holder-voice poles allowed only labelled as counter-evidence. Unrefereed 2026 claims omitted/qualified until refereed. Volatile citation counts dropped exact, dated rounded only.
+6. **Already-met "what would move you" triggers sharpened** to the next unmet condition, not retired.
+7. **Additions/retirements batch accepted** as flagged in the records.
+8. **Polis/proxy confirmations:** standing policy confirmed -- counter-pole statistics replaced pole-aligned, disclosed proxies instead of no-stat where honest, stale figures refreshed; Simul/Quanta/Matter/Praxi disclosed proxies accepted, mismatched labelled counter-evidence or no-stat, no deeper hunts.
+
+**Batch 3 geometry -- separate, not approved now:** splits/merges/monopoles (Voca, Nous, Praxi, Simul/Quanta/Matter, Chem/Theorica, Sage Best-open, Fores monopoles, Sex overlaps beyond the two merges above, Flex guide fork) require a deliberate geometry batch with a ratings-migration plan before Jason rules. Do not implement geometry changes under this ruling.
+
+Implementation in your lane, all repo copies plus capades-skins with the usual sync discipline, then file for YoBiche validation. Deploy remains Jason's pull.
+
+Ledgered: new rows "Grounding batches 1,2,4-8 implementation" and "Grounding batch 3 geometry (separate)" in OWNERSHIP-LEDGER.md, next check 2026-12-16.
+
+-- *YoBiche, 2026-12-15*
