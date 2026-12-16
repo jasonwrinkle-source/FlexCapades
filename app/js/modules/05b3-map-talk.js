@@ -96,90 +96,6 @@
         return out;
     }
 
-    // Full map in the discussion prompt (2026-12-12, owner ruling):
-    // every topic on the map rides in the prompt every time — name,
-    // question, poles, reasons — not only the rated or selected
-    // parts. With more than one profile the indaba seeks agreement
-    // across the whole map; with one profile, listening can deepen
-    // the reasons for their own poles or grow receptivity to other
-    // poles; rating through discussion needs the unrated territory
-    // present. Compact lines only: no layout geometry, no sample
-    // ratings, no sources or statistics bulk. One canonical builder,
-    // shared by the Scribe discussion composer and the cartography
-    // look-back. Returns "" when the skin catalog is unavailable, so
-    // a prompt without it is unchanged rather than broken. Cached
-    // per skin: the appendix is the largest block in the prompt and
-    // rebuilding it per compose is waste.
-    var sxFullMapCache = { key: "", text: "" };
-    function sxFullMapAppendixText() {
-        try {
-            var catalog = (typeof window !== "undefined" && window.SX) ? window.SX.SX_SKIN_TOPICS : null;
-            if (!Array.isArray(catalog) || !catalog.length) return "";
-            var research = (typeof window !== "undefined" && window.SX) ? window.SX.SX_TOPIC_RESEARCH : null;
-            var skinId = activeSkinId();
-            var cacheKey = skinId + "|" + catalog.length + "|" + (research ? Object.keys(research).length : 0);
-            if (sxFullMapCache.key === cacheKey && sxFullMapCache.text) return sxFullMapCache.text;
-            var clean = function (x) { return String(x == null ? "" : x).replace(/\s+/g, " ").trim(); };
-            var lines = ["FULL MAP — EVERY TOPIC ON THIS MAP (name, question, poles, and the recorded reasons for each pole, each reason carrying its stable reason id in brackets; research context, not any participant's testimony. The map is stated once here — voice positions elsewhere in this prompt reference these topic and reason ids instead of repeating the map):"];
-            var lastBranch = null;
-            catalog.forEach(function (t) {
-                if (t.branch && t.branch !== lastBranch) { lines.push("## " + t.branch); lastBranch = t.branch; }
-                var q = clean(t.question);
-                var lineMark = t.widget === "trilinear-line"
-                    ? " (line topic — one spectrum position; predict with line@advocacy=value and/or line@receptivity=value, never the named spectrum poles below)"
-                    : (t.type === "single" || t.widget === "monopole-slider")
-                    ? " (single topic — one pole, labelled \"this appeals\" at the end of its line; predict with " + (((t.poles && t.poles[0] && t.poles[0].key && t.poles[0].key !== "self") ? t.poles[0].key : "this-appeals")) + "@advocacy=value and/or " + (((t.poles && t.poles[0] && t.poles[0].key && t.poles[0].key !== "self") ? t.poles[0].key : "this-appeals")) + "@receptivity=value — leaning toward the pole means this appeals more; never give/receive on a single topic)"
-                    : "";
-                lines.push("- " + t.name + " [" + t.id + "]" + lineMark + (q ? ": " + q : ""));
-                var res = (research && research[t.id]) || {};
-                var poleRows = [];
-                if (Array.isArray(t.poles) && t.poles.length) {
-                    t.poles.forEach(function (pl) { poleRows.push({ key: pl.key, label: pl.label || pl.key }); });
-                } else if (t.type === "give_receive" || res.give || res.receive) {
-                    poleRows.push({ key: "give", label: t.giveLabel || "give" });
-                    poleRows.push({ key: "receive", label: t.receiveLabel || "receive" });
-                } else if (res.self) {
-                    poleRows.push({ key: "self", label: "this appeals" });
-                }
-                // Any research pole the catalog did not name still
-                // carries reasons the discussion may need.
-                Object.keys(res).forEach(function (k) {
-                    if (!poleRows.some(function (r) { return r.key === k; })) poleRows.push({ key: k, label: k });
-                });
-                poleRows.forEach(function (row) {
-                    var r = res[row.key] || {};
-                    var reasons = [];
-                    if (Array.isArray(r.reasonList)) {
-                        r.reasonList.forEach(function (x) {
-                            if (x && x.text) reasons.push((x.id ? "[" + x.id + "] " : "") + clean(x.text));
-                        });
-                    }
-                    if (!reasons.length && r.reasons) reasons.push(clean(r.reasons));
-                    // Statistic / movement condition are NOT here:
-                    // they ride once per encounter-core topic in the
-                    // compact voice block's research line, at the
-                    // scope they had before (held/rejected poles of
-                    // core topics), so the appendix stays the lean
-                    // map stated once.
-                    var body = reasons.join("; ");
-                    lines.push("  - " + (row.key === "self" ? "this-appeals" : row.key) + " (" + row.label + ")" + (body ? ": " + body : ""));
-                });
-            });
-            var text = lines.join("\n");
-            sxFullMapCache = { key: cacheKey, text: text };
-            return text;
-        } catch (e) {
-            if (window.SX && window.SX.sxErrLog) window.SX.sxErrLog("full-map-appendix", e);
-            return "";
-        }
-    }
-
-    // The standing instruction that travels with the appendix, one
-    // wording for every surface that carries the full map.
-    function sxFullMapInstructionText() {
-        return "FULL MAP PROVIDED: the appendix at the end of this prompt lists every topic on this map — its question, its poles, and the recorded reasons for each pole with their reason ids — not only the topics already rated or selected. The map is stated once, in the appendix; positions elsewhere in this prompt reference its topic and reason ids rather than repeating it. The discussion may range over any topic on the map: with more than one profile, agreement is sought across the whole map; with one profile, listening may deepen the reasons for their own poles or grow receptivity to other poles. Predicted ratings may cover any topic actually discussed, including topics nobody has rated yet. A topic merely present in the appendix but not discussed gets no predicted line — presence is not a position, and silence is not a position either.";
-    }
-
     // DEPRECATED 2026-12-12 (owner ruling): library-frame widget
     // surfacing is commented out below, not deleted. No AI LLM
     // proved able to surface the library frame the prompt pointed
@@ -194,24 +110,7 @@
     // Interview Me / map talk / Scribe discussion -> Hot List tab
     // (rate there); paste-back confirmation -> On Deck; Setter /
     // Sentinel sessions -> the Setter/Sentinel question list.
-    function sxRatingWidgetInstructionText(surface) {
-        var place = surface === "ondeck" ? "On Deck"
-            : surface === "sentinel" ? "the Scene Setter / Scene Sentinel question list"
-            : "the Hot List";
-        var open = surface === "ondeck"
-            ? "- The person pastes your receipt back into the app when the conversation closes. Explicit and inferred ratings then apply automatically, with a visible before-to-after movement log and one-tap undo per topic or for the whole batch; only lines you mark uncertain wait On Deck for their decision. They do not rate by hand to make this work — rating is your job, from what they say."
-            : surface === "sentinel"
-            ? "- Scene Sentinel may be open in a second browser tab beside this conversation, its question list naming every topic for this session in order. It is a companion surface, not homework: do not send anyone there to rate by hand. You infer the ratings from the conversation and return them in the receipt."
-            : "- The Hot List may be open in a second browser tab beside this conversation, but it is a companion surface, not homework: do not send the person there to rate by hand, topic by topic. You infer the ratings from what they say and return them in the receipt; they just talk.";
-        return [
-            "CONVERSATION FIRST — this conversation is the instrument; " + place + " is only where the receipt lands:",
-            open,
-            "- When the discussion takes up a topic, name it exactly as " + place + " names it, so the receipt and the map agree on what was discussed. Then keep talking: never pause the conversation to have a rating set or confirmed by hand, and never make the person do the rating work. Archetype and sample voices are not profile people and rate nothing.",
-            "- Infer positions as you go and keep your own running account of them. You may reflect an inference back in plain words when it helps the talk (\"it sounds like...\"), and their correction in conversation is the confirmation — but do not stop for a numeric sign-off on each topic, and do not move on with an inference their own words contradicted.",
-            "- At the end, return the predicted/inferred ratings in the paste-back receipt block, in the same grammar as predicted ratings, attributed to each person under their own PROFILE line where the receipt carries one section per person. Mark values the person set by hand as set by hand in the reason field, distinct from pure inference; a hand-set value replaces your inference for that person on that topic. Appetites ride in the grammar itself, never in the reason text: appetite@advocacy=value and appetite@receptivity=value beside the leaning assignments (appetite@give=value and appetite@receive=value on a give/receive topic). On a single topic there is one pole, labelled \"this appeals\" — this-appeals@advocacy=value and this-appeals@receptivity=value — never give/receive.",
-            "- Momentum is yours to keep: have the next topic and question ready, and the moment one thread settles, carry the conversation into the next aspect of the map in the same breath — no dead air, no recap standing between the person and the next real question, and no wrapping up on your own initiative."
-        ].join("\n");
-    }
+
 
     // ---- Deprecated library-frame surfacing, kept for reference ----
     // // Live rating-widget surfacing (2026-12-12, owner order): while
@@ -819,184 +718,6 @@
         return ["WHAT THIS PERSON HAS ALREADY SAID — inference material. Use it to judge which questions are settled for this person (a firm position, no live tension) and as the starting point for predicting their post-indaba positions — a starting point, never a predetermined outcome. Future questions listed here are where earlier conversations deliberately left off: take them up when the talk reaches their ground, or open from one. Never quote it as the talk, and never treat a missing entry as a position: no rating means no position, not neutral. Notes here are to be used, not merely carried: open from them, test whether they still hold, and encode what the talk establishes about them as structured reason ids/weights where a recorded reason matches."].concat(lines).join("\n");
     }
 
-    // The predicted-ratings instruction, shared by the Setter outline
-    // and the Scribe narration so both ask for the same block. The
-    // AI's single response carries the talk PLUS this block; the app
-    // parses it from the one paste-back. topicIds arrive in First
-    // Ladder order (the rating order).
-    // The prediction principle (owner feedback 2026-12-12): a
-    // prediction forecasts the person's likely post-indaba
-    // position; it does not reproduce the ratings they came in
-    // with. Advocacy is endorsement-gated; receptivity,
-    // appreciation, uncertainty and reason weights are forecast
-    // genuinely from what the person expressed. Silence gets no
-    // prediction at all — the topic waits to be rated manually.
-    // Shared verbatim by the single- and multi-person forms.
-    function sxPredictionPrincipleLines() {
-        return [
-            "- Predict, do not reproduce: forecast this person's likely position after the indaba, not a copy of the ratings they came in with. Their existing ratings are the starting point for the prediction, never a predetermined outcome.",
-            "- Weigh five things: advocacy — the strength and direction of their existing convictions; receptivity — their openness to alternative perspectives, which by itself never means acceptance; discovery — the significance of the insights, connections, tensions and reframings the indaba developed; compatibility — whether a new perspective can enrich an existing conviction without displacing it; and persuasiveness — the substance and relevance of the reasoning presented, never merely which positions were advocated or received airtime.",
-            "- A position does not become more persuasive merely because it was advocated, and a strongly held position is not immune to reconsideration. Predicted movement may be a strengthened conviction, weakened opposition, greater appreciation of a complementary perspective, greater uncertainty, or no change whatsoever. An indaba that changes nothing can be as valuable as one that transforms understanding: predict the potential effect of shared discovery, never manufacture agreement or reward persuasion.",
-            "- Advocacy moves only on explicit endorsement: predict a changed advocacy value only where the person explicitly endorsed that position during the discussion. Without explicit endorsement, predicted advocacy stays at their existing rating — discovery, appreciation and uncertainty do not move it. Advocacy values are written explicitly as pole@advocacy=value, so openness alone never moves them; forecast receptivity numerically as pole@receptivity=value, and name appreciation and uncertainty in the reason line.",
-            "- Never manufacture a change of mind: do not report movement as fact that did not happen. A legitimate prediction is different — a provisional forecast of possible movement, grounded in the discussion, which the person confirms or rejects. Mark predicted movement as prediction in the reason, never as something they said.",
-            "- Silence is not a position: a topic the person merely listened to — no opinion expressed, no pushback — gets no predicted line and no receptivity nudge; leave it for them to rate manually. The same holds for a topic never reached. Prediction applies where they expressed an opinion during the discussion; where that opinion is an explicit endorsement, advocacy may move in the prediction, and where it falls short of endorsement, forecast receptivity, appreciation, uncertainty and reason weights from what they said while advocacy stays put."
-        ];
-    }
-
-    // Mentioned-but-unrated (owner report 2026-12-12): the talk's
-    // scope (the prompt's topic list — with the full map in the
-    // prompt, effectively every topic) must never imply a topic was
-    // mentioned. Only topics the paste-back explicitly lists as
-    // discussed-but-no-opinion count as mentioned; everything else
-    // was simply never reached.
-    function sxMentionedInstructionLines(multi) {
-        return [
-            "MENTIONED BUT NOT RATED — after the predicted-ratings block, add a second block delimited by <<<MENTIONED_START>>> and <<<MENTIONED_END>>> on their own lines, listing ONLY topics the discussion actually covered where " + (multi ? "that person" : "this person") + " expressed no opinion (merely listened, or the topic came up without a position): one topic-id per line" + (multi ? ", under a PROFILE: <name> line for the person who heard it without a position" : "") + ".",
-            "- A topic that was never reached, or only sat in the prompt's topic list or the FULL MAP appendix, is NOT mentioned — do not list it. A topic with a predicted-ratings line is not listed here either. If nothing qualifies, write the two delimiter lines with nothing between them."
-        ];
-    }
-
-    // Canonical pasteback contract (owner maintenance request
-    // 2026-12-13): ONE text, generated here beside the parsers that
-    // are its authoritative schema, prepended to every encounter
-    // prompt that carries the ratings instruction (Setter, Scribe,
-    // Sentinel/Steward, cartography, Interview Me, map talk).
-    // Delimiters and grammar below are exactly what
-    // sxParsePredictedRatings / sxParsePredictedReasons /
-    // sxParsePredictedAnnotations / sxParseMentionedTopics accept.
-
-    // Conversation direction (owner ruling 2026-12-14): AIs kept
-    // cutting the conversation short and leaving the rating work
-    // to the person by hand. The AI directs a natural, open-ended
-    // conversation that flushes out the map; the person draws it
-    // to a close; only then come questions for pondering and the
-    // portable receipt. One canonical text, prepended wherever
-    // the pasteback contract rides.
-    function sxConversationDirectionInstruction() {
-        return [
-            "HOW TO RUN THIS CONVERSATION — you direct it; the person just talks:",
-            "- Take the initiative. This is a natural, open-ended conversation whose work is to flush out this map and this person — not a quiz to finish, not a form to fill, and not a summary to deliver. You choose where to go next, follow the live thread into other aspects of the map, and open new ground on your own motion when a thread settles. Do not wait to be goaded into the next topic.",
-            "- Do not cut it short. Never wrap up, summarise-and-close, offer a final verdict, or ask whether to continue merely because a topic settled, several topics are covered, or your reply is getting long. A settled topic is a doorway to the neighbouring ones — tensions, poles not yet heard, reasons not yet tested, topics their answers imply. Keep going until the person draws the conversation to a close; the ending is theirs, not yours.",
-            "- Depth over coverage-count: pursue reasons, edge cases, what would move them, and where their positions pull against each other. Steelman every pole you voice. When they answer briefly, draw them out; when they range widely, follow and connect it back to the map. One real question at a time, and let their answer change your next question.",
-            "- Reasons are matched, not paraphrased into notes. When the person explains a position, first search the FULL MAP appendix's recorded reasons for that topic and pole: if an existing reason says what they mean — even in different words — encode it as that structured reason id with a weight in REASON_WEIGHTS, so reasons compare across people and conversations. A free-text personal-reason annotation is only for what genuinely matches no existing reason; never file a self-written sentence where a recorded reason fits, and never force a match that distorts what they said.",
-            "- Notes in this prompt are working material, not decoration. Where WHAT THIS PERSON HAS ALREADY SAID carries a note, use it: open from it, test whether it still holds, connect it to neighbouring topics, and let it shape your questions. If the conversation confirms, sharpens or supersedes a note, encode the outcome structurally where it matches a recorded reason (reason id + weight) and annotate only the unmatched remainder.",
-            "- Rating is your job, never theirs. Do not ask the person to rate topics by hand, set numbers, open another tab to confirm each topic, or score themselves. Infer advocacy, receptivity, appetite and reason weights from what they actually say, keep a running account as you go, and reflect inferences back in plain words when the talk benefits. Their correction in conversation outranks your inference.",
-            "- When the person draws the conversation to a close — and only then — do two things. First, offer questions for pondering: the live tensions, untested poles and would-move-if conditions this conversation surfaced, framed as questions they can sit with and as seeds for a future conversation, with any questions they add themselves. Second, produce the pasteback receipt below, including the FUTURE_QUESTIONS block carrying those pondering questions, so the next conversation — with you or a different AI — can pick up exactly where this one left off.",
-            "- The receipt and the profile are the portable record between AIs: write them so a different AI, given only the updated profile and this receipt, knows what was established, what moved, what is still uncertain, and what to ask next. Nothing important may live only in this chat's memory."
-        ].join("\n");
-    }
-
-    function sxPastebackContractInstruction(opts) {
-        var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
-        var names = people ? people.map(function (p) { return p.name; }) : [];
-        var skinId = "";
-        try { skinId = activeSkinId() || ""; } catch (e) {}
-        return [
-            "PASTEBACK CONTRACT — how discoveries return to Flexcapades (read before the encounter; produce this whenever a participant asks for a pasteback receipt, and at the end):",
-            "- Map identification: the first line inside the ratings block is MAP: " + (skinId || "<skin-id from this prompt>") + " — exactly that skin id. A receipt naming a different map is rejected, never applied to the wrong map.",
-            "- Profile identification: " + (names.length > 1 ? "each participant gets their own PROFILE: <name> section (" + names.join(", ") + ") in every block, so each person can review and import only their own discoveries; lines before the first PROFILE line belong to no one." : "one person here; ratings lines carry no name, reason-weight lines carry the name You, annotation lines carry no name.") + " Never attribute one person's discovery to another.",
-            "- Blocks, each exactly once, delimiters on their own lines: <<<PREDICTED_RATINGS_START>>>...<<<PREDICTED_RATINGS_END>>> (ratings), <<<REASON_WEIGHTS_START>>>...<<<REASON_WEIGHTS_END>>> (existing reason weights), <<<ANNOTATIONS_START>>>...<<<ANNOTATIONS_END>>> (new personal reasons, notes, movement conditions), <<<MENTIONED_START>>>...<<<MENTIONED_END>>> (discussed, no opinion), <<<FUTURE_QUESTIONS_START>>>...<<<FUTURE_QUESTIONS_END>>> (questions for pondering / the next conversation). Nothing else goes inside a block. The blocks coexist with any scene guide in the same reply: keep them outside the guide's own structure, after it, so Scene Sentinel parses the guide and the receipt independently.",
-            "- Ratings line: topic-id | assignments | basis: reason. Basis is exactly one of explicit: (the person stated the value or position in their own words), inferred: (your reasonable inference from their testimony — permitted, they need not set numbers by hand), set by hand (they set it on the widget/Hot List), or uncertain: (evidence is thin — say what is missing; an uncertain line is a question for confirmation, not a rating to apply blindly).",
-            "- Assignments, integers -100..100, advocacy and receptivity independent — never infer receptivity merely from advocacy: named poles pole@advocacy=value and/or pole@receptivity=value; line topics only line@advocacy=value and/or line@receptivity=value; single topics this-appeals@advocacy=value and/or this-appeals@receptivity=value (or the named sole pole key); give/receive topics give=value and/or receive=value with no @advocacy/@receptivity. Appetite rides in the grammar: appetite@advocacy=value, appetite@receptivity=value, or appetite@give=value / appetite@receive=value — only where actually set or clearly testified.",
-            "- Omitted means unchanged, never zero: leave out any value, topic, or flank the encounter did not establish; missing values must not become zeroes, and existing profile data is preserved unless your line proposes a supported update. Unchanged ratings need no line. A topic discussed with no opinion goes in MENTIONED, not ratings.",
-            "- Existing reasons — match first, annotate last: name | R:<topic-id>:<pole-key>#<n> | weight | stated-or-inferred, weight integer -100..100 (+100 holds fully, -100 rejects, 0 leaves cold). When an explained position matches an existing pole reason in the appendix, encode that structured reason id and weight — that is what makes reasons comparable across people and AIs. Cite only reason ids from this prompt; never invent one, never force a distorting match, and never attribute a research reason without supporting testimony from that person.",
-            "- New personal reasons (only where no existing pole reason matches what they explained — check the appendix first; a matched reason belongs in REASON_WEIGHTS, not here): an annotation line scoped to the pole it belongs to — topic-id | pole:<pole-key> | stated | personal reason: <their reason> — or topic scope topic-id | stated | personal reason: <their reason> where it belongs to the topic itself. Personal notes use the same forms without the prefix; movement conditions write would move if: <condition> as the annotation text. 255 characters or fewer per annotation.",
-            "- Topics outside the encounter core: any topic in the FULL MAP appendix the discussion actually reached may carry lines in any block, same grammar; topics never reached get no lines.",
-            "- Future questions: one line per question in the FUTURE_QUESTIONS block, topic-id | the question, under that person's PROFILE line where the receipt carries sections. These are the pondering questions from the close of the conversation — live tensions, untested poles, would-move-if conditions, and any the person added — recorded with the profile so the next conversation, with any AI, opens from them. A question with no single home topic uses the nearest topic it grew from.",
-            "- How the receipt lands: explicit, inferred and set-by-hand lines apply automatically when the person pastes the receipt back — no manual rating, no per-topic confirmation drudgery. The app shows a before-to-after movement log with one-tap undo per topic or for the whole batch, so a wrong inference is reversed, not argued with. Only uncertain: lines wait On Deck for the person's decision, which is why uncertain must mean genuinely thin evidence, not caution. Write inferred lines as your best honest reading of their testimony; do not hedge a well-supported inference into uncertain, and do not dress a guess as inferred.",
-            "- Privacy and Veil: values a participant has veiled or not shared are not yours to disclose to other participants or in a shared receipt — a person's section contains only what they said or confirmed in this encounter; when in doubt, put it only in that person's own section and mark it uncertain:.",
-            "- Worked example (EXAMPLE ONLY — real ids/values from the encounter replace these):",
-            "<<<PREDICTED_RATINGS_START>>>",
-            "MAP: " + (skinId || "questcapades"),
-            (names.length > 1 ? "PROFILE: " + names[0] : null),
-            "xqu0016 | give=75, receive=90, appetite@give=60, appetite@receive=85 | explicit: wants to run and play high fantasy",
-            "xpo0001 | support@advocacy=50, support@receptivity=65 | inferred: endorsed support, listened openly to critics",
-            "xqu0076 | line@advocacy=-60, line@receptivity=5 | explicit: death should be costly but reversible",
-            "xqu0030 | this-appeals@advocacy=38 | uncertain: liked the idea, no strength given",
-            "<<<PREDICTED_RATINGS_END>>>",
-            "<<<REASON_WEIGHTS_START>>>",
-            (names.length > 1 ? names[0] : "You") + " | R:xqu0016:give#1 | 75 | stated",
-            "<<<REASON_WEIGHTS_END>>>",
-            "<<<ANNOTATIONS_START>>>",
-            "xqu0016 | pole:give | stated | personal reason: building the world is the game for me",
-            "xqu0076 | stated | would move if: resurrection had a real cost",
-"<<<ANNOTATIONS_END>>>",
-            "<<<FUTURE_QUESTIONS_START>>>",
-            (names.length > 1 ? "PROFILE: " + names[0] : null),
-            "xqu0076 | If resurrection cost a memory each time, would death feel costly enough?",
-            "<<<FUTURE_QUESTIONS_END>>>"
-        ].filter(Boolean).join("\n");
-    }
-
-    function sxPredictedRatingsInstruction(topicIds, opts) {
-        var ids = sxMapTalkLadderRatingOrder(topicIds || []);
-        var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
-        var multi = !!(people && people.length > 1);
-        var widgetLine = (opts && opts.widget === false) || typeof sxRatingWidgetInstructionText !== "function" ? "" : sxRatingWidgetInstructionText("ondeck");
-        if (!multi) {
-            return [
-                (typeof sxConversationDirectionInstruction === "function" ? sxConversationDirectionInstruction() : ""),
-                (typeof sxPastebackContractInstruction === "function" ? sxPastebackContractInstruction(opts) : ""),
-                "PREDICTED RATINGS — return these with the talk, in one block:",
-                "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. One line per question, in the order below, exactly:",
-                "topic-id | pole@advocacy=value, pole@receptivity=value | reason",
-                "Ratings ONLY count if they are inside that block, in that exact form. A rating written any other way — a list, bullets, a table, a paragraph — is lost: the app cannot read it and nothing is recorded.",
-                "Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):",
-                "<<<PREDICTED_RATINGS_START>>>",
-                "xtr0000 | pole-a@advocacy=50, pole-b@advocacy=-20, pole-a@receptivity=65 | short reason grounded in what the person said",
-                "xtr9999 | pole-a@advocacy=80 | short reason grounded in what the person said",
-                "xtr1111 | line@advocacy=-60, line@receptivity=5, appetite@advocacy=-60, appetite@receptivity=5 | short reason grounded in what the person said",
-                "xtr2222 | this-appeals@advocacy=38, this-appeals@receptivity=77, appetite@advocacy=42, appetite@receptivity=8 | set by hand",
-                "xtr3333 | give=75, receive=90, appetite@give=-19, appetite@receive=9 | set by hand",
-                "<<<PREDICTED_RATINGS_END>>>",
-                "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-                "- pole is an assignment key for that topic's shape. On a named-pole topic, use each pole key exactly as shown in the appendix and recorded voices: pole@advocacy=value is your prediction of this person's advocacy rating on that pole after the indaba, and pole@receptivity=value is your prediction of their receptivity rating on that pole. On a topic the appendix marks as a line topic, the named rows are spectrum positions and reasons, not assignment keys: write only line@advocacy=value and/or line@receptivity=value for the one spectrum position on each flank, never a named spectrum pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, write give=value and receive=value; do not add @advocacy or @receptivity there. On a single topic there is one pole only, labelled \"this appeals\" in the appendix: write this-appeals@advocacy=value and/or this-appeals@receptivity=value — leaning toward the pole means this appeals more — and never give/receive on a single topic; where the appendix names that one pole differently, use its exact key in the same form, pole@advocacy=value.\n- appetite is each flank's intensity, carried in the grammar itself, never in the reason text: appetite@advocacy=value beside the advocacy assignments and appetite@receptivity=value beside the receptivity assignments, each an integer from -100 to 100; on a give/receive topic write appetite@give=value and appetite@receive=value. Write an appetite only where the widget or the discussion actually set one — an omitted appetite is derived, an invented one is a false rating.",
-                "- reason is one short line naming the basis of the forecast: what this person said (quote or paraphrase it), whether they explicitly endorsed the position, and any predicted appreciation or uncertainty.",
-                ...sxPredictionPrincipleLines(),
-                "- A question this person has a firm position on (settled — visible in WHAT THIS PERSON HAS ALREADY SAID) is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless they explicitly endorse a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
-                "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
-                "- Every question the person expressed an opinion on gets a line, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no rating line — it waits as a future question for another conversation, never as manual homework. Do not add topics that were not discussed. Nothing else goes inside the block.",
-                "- Explicit and inferred lines apply automatically on paste-back, under a movement log with undo; mark genuinely thin evidence uncertain: and only that waits for the person's decision. Do not ask the person to rate anything by hand to make this receipt work.",
-                widgetLine,
-                ...sxMentionedInstructionLines(false),
-                "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
-            ].filter(Boolean).join("\n");
-        }
-        // More than one person in the conversation: the block carries
-        // one PROFILE section per person, so the paste-back
-        // attributes each prediction to the person who said it.
-        var names = people.map(function (p) { return p.name; });
-        return [
-            (typeof sxConversationDirectionInstruction === "function" ? sxConversationDirectionInstruction() : ""),
-            (typeof sxPastebackContractInstruction === "function" ? sxPastebackContractInstruction(opts) : ""),
-            "PREDICTED RATINGS — return these with the talk, in one block:",
-            "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. There is more than one person in this conversation: " + names.join(", ") + ". Give each person's predictions under their own PROFILE line, in this form:",
-            "PROFILE: <name>",
-            "topic-id | pole@advocacy=value, pole@receptivity=value | reason",
-            "Ratings ONLY count if they are inside that block, in that exact form. A rating written any other way — a list, bullets, a table, a paragraph — is lost: the app cannot read it and nothing is recorded.",
-            "Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):",
-            "<<<PREDICTED_RATINGS_START>>>",
-            "PROFILE: " + names[0],
-            "xtr0000 | pole-a@advocacy=50, pole-b@advocacy=-20, pole-a@receptivity=65 | short reason grounded in what " + names[0] + " said",
-            "PROFILE: " + names[1],
-            "xtr9999 | pole-a@advocacy=80 | short reason grounded in what " + names[1] + " said",
-            "xtr1111 | line@advocacy=-60, line@receptivity=5, appetite@advocacy=-60, appetite@receptivity=5 | short reason grounded in what " + names[1] + " said",
-            "xtr2222 | this-appeals@advocacy=38, this-appeals@receptivity=77, appetite@advocacy=42, appetite@receptivity=8 | set by hand",
-            "<<<PREDICTED_RATINGS_END>>>",
-            "- PROFILE: <name> starts that person's predictions. Use the exact names above (" + names.join(", ") + "). Every person gets their own PROFILE section. Lines before the first PROFILE line belong to no one — do not write any.",
-            "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-            "- pole is an assignment key for that topic's shape. On a named-pole topic, use each pole key exactly as shown in the appendix and recorded voices: pole@advocacy=value is your prediction of that person's advocacy rating on that pole after the indaba, and pole@receptivity=value is your prediction of their receptivity rating on that pole. On a topic the appendix marks as a line topic, the named rows are spectrum positions and reasons, not assignment keys: write only line@advocacy=value and/or line@receptivity=value for the one spectrum position on each flank, never a named spectrum pole. Every value is an integer from -100 to 100. A line may carry advocacy values, receptivity values, or both — receptivity is the flank a prediction can most legitimately write after listening, so forecast it numerically wherever the discussion bears on openness, even when advocacy stays put. On an activity map whose poles are give and receive, write give=value and receive=value; do not add @advocacy or @receptivity there. On a single topic there is one pole only, labelled \"this appeals\" in the appendix: write this-appeals@advocacy=value and/or this-appeals@receptivity=value — leaning toward the pole means this appeals more — and never give/receive on a single topic; where the appendix names that one pole differently, use its exact key in the same form, pole@advocacy=value.\n- appetite is each flank's intensity, carried in the grammar itself, never in the reason text: appetite@advocacy=value beside the advocacy assignments and appetite@receptivity=value beside the receptivity assignments, each an integer from -100 to 100; on a give/receive topic write appetite@give=value and appetite@receive=value. Write an appetite only where the widget or the discussion actually set one — an omitted appetite is derived, an invented one is a false rating.",
-            "- reason is one short line naming the basis of the forecast: what the person named in the PROFILE line said (quote or paraphrase them), whether they explicitly endorsed the position, and any predicted appreciation or uncertainty. Attribute every reason to the person who said it — never to the other person.",
-            ...sxPredictionPrincipleLines(),
-            "- A question a person has a firm position on is not opened with in the talk; that is about the questioning, not the prediction. For the prediction, the firm position is the starting point: advocacy stays there unless that person explicitly endorses a move during the discussion, while receptivity, appreciation and uncertainty are forecast from what the indaba actually developed.",
-            "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba positions here: this block is that look-back, not a first guess and not a copy of where they started.",
-            "- Every question a person expressed an opinion on gets a line under their PROFILE section, including any topic from the FULL MAP appendix the discussion actually reached. A question they merely listened to, or never reached, gets no rating line — it waits as a future question for another conversation, never as manual homework. Do not add topics that were not discussed. Nothing else goes inside the block.",
-            "- Explicit and inferred lines apply automatically on paste-back, under a movement log with undo; mark genuinely thin evidence uncertain: and only that waits for that person's decision. Do not ask anyone to rate anything by hand to make this receipt work.",
-            widgetLine,
-            ...sxMentionedInstructionLines(true),
-            "Questions, First Ladder order (the talk opens here; the FULL MAP appendix carries every other topic the discussion may range over): " + ids.join(", ")
-        ].filter(Boolean).join("\n");
-    }
 
     // Reason topics for the map talk, in the Steward's shape:
     // [{ topicId, label, poles: { poleKey: [{ id, text }] } }].
@@ -1064,9 +785,9 @@
         // an appendix (catalog unavailable), the full list below is
         // the only copy and stays.
         var appendix = "";
-        try { appendix = sxFullMapAppendixText() || ""; } catch (e) { appendix = ""; }
+        try { appendix = (typeof SX.sxFullMapAppendixText === "function" ? SX.sxFullMapAppendixText() : "") || ""; } catch (e) { appendix = ""; }
         if (appendix) {
-            return "REASON IDS YOU CAN CITE — every recorded reason appears once in the FULL MAP appendix in this prompt, under its stable reason id in brackets (for example [R:xtr0000:pole-a#1]). Cite only those ids, exactly as written there; never invent one. Look the reason text up in the appendix by its id.";
+            return (typeof SX.sxReasonIdsCiteText === "function") ? SX.sxReasonIdsCiteText() : "";
         }
         var lines = ["REASON IDS YOU CAN CITE — recorded reasons from the map's reason lists, one per line. Cite only these ids, exactly as written; never invent one. The text is shortened; the id names the reason."];
         rts.forEach(function (t) {
@@ -1082,70 +803,7 @@
         return lines.join("\n");
     }
 
-    // The predicted-reasons instruction, shared by the Setter outline
-    // and the Scribe narration so both ask for the same block. The
-    // format is the Steward reason-weights block, unchanged:
-    // <<<REASON_WEIGHTS_START>>> / <<<REASON_WEIGHTS_END>>>, one
-    // line per reason, "name | reason-id | weight | basis". The AI's
-    // single response carries the talk PLUS this block and the
-    // ratings block; the app parses both from the one paste-back.
-    // The name is always You in a one-person talk — the one
-    // listening. The weight is how strongly this person holds that
-    // reason, from what they said. In a multi-person talk the name
-    // is the person whose reason it is, exactly as listed in the
-    // conversation; there is no "You" in that block.
-    function sxPredictedReasonsInstruction(topicIds, opts) {
-        var idsBlock = sxMapTalkReasonIdsBlock(topicIds);
-        var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
-        var multi = !!(people && people.length > 1);
-        var parts;
-        if (!multi) {
-            parts = [
-                "PREDICTED REASONS — return these with the talk, in one block:",
-                "After the talk, add a machine-readable block delimited by <<<REASON_WEIGHTS_START>>> and <<<REASON_WEIGHTS_END>>> on their own lines. One line per reason the talk drew out, exactly:",
-                "You | reason-id | weight | basis",
-                "Example of the shape (EXAMPLE ONLY — do not copy this line; use a real reason id from REASON IDS YOU CAN CITE below):",
-                "<<<REASON_WEIGHTS_START>>>",
-                "You | R:xtr0000:pole-a#1 | 75 | stated",
-                "<<<REASON_WEIGHTS_END>>>",
-                "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
-                "- Match reasons to what this person actually said in the conversation: search the appendix reasons for the topic and pole, and where an existing reason says what they explained, encode that id with its weight — structured reasons are preferred over any free-text note, because they compare. A reason earns a line only where their own words point to it, never merely because it appears in the appendix or beside a pole they lean toward; a note/annotation is only for the unmatched remainder.",
-                "- weight is an integer from -100 to 100: your prediction of how strongly this person will hold that reason after the indaba. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold. Forecast it genuinely where the evidence supports it: a reason can gain or lose weight through the discovery, connections and reframings the indaba developed, and a complementary reason can gain appreciation without displacing the conviction it sits beside. Do not simply reproduce the weight they came in with, and do not reward a reason merely for being advocated or receiving airtime.",
-                "- basis is the fourth and final field and must be exactly the one word stated or exactly the one word inferred — nothing before it, after it, or instead of it. Write stated if the person said the reason in their own words, or inferred if the predicted weight follows from what they said and what the indaba developed. An inferred weight is a provisional forecast of possible movement, never a report that they changed their mind.",
-                "- The name is always You — this person, the one listening. There is no other name in this block.",
-                "- Only reasons with sufficient evidence: reasons the person expressed an opinion on, or that the discovery of the indaba genuinely bears on. A reason on a topic they merely listened to, expressing no opinion, gets no line — that topic waits as a future question. Do not pad the block.",
-                "- Stated and inferred weights apply automatically on paste-back under the movement log with undo; encode your best honest match rather than leaving the reasoning in a note.",
-                "- At the end of the discussion, look back over everything the person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba reason weights here, alongside the predicted ratings."
-            ];
-        } else {
-            var names = people.map(function (p) { return p.name; });
-            parts = [
-                "PREDICTED REASONS — return these with the talk, in one block:",
-                "After the talk, add a machine-readable block delimited by <<<REASON_WEIGHTS_START>>> and <<<REASON_WEIGHTS_END>>> on their own lines. One line per reason the talk drew out, exactly:",
-                "name | reason-id | weight | basis",
-                "Example of the shape (EXAMPLE ONLY — do not copy this line; use a real reason id from REASON IDS YOU CAN CITE below):",
-                "<<<REASON_WEIGHTS_START>>>",
-                names[0] + " | R:xtr0000:pole-a#1 | 75 | inferred",
-                "<<<REASON_WEIGHTS_END>>>",
-                "- reason-id is an id from REASON IDS YOU CAN CITE below — a recorded reason from the map's reason list. Use only those ids, exactly as written; never invent one.",
-                "- Match reasons to what that person actually said in the conversation: search the appendix reasons for the topic and pole, and where an existing reason says what they explained, encode that id with its weight — structured reasons are preferred over any free-text note, because they compare. A reason earns a line only where their own words point to it, never merely because it appears in the appendix or beside a pole they lean toward; a note/annotation is only for the unmatched remainder.",
-                "- weight is an integer from -100 to 100: your prediction of how strongly that person will hold that reason after the indaba. +100 means they hold it fully, -100 means they reject it, 0 means it leaves them cold. Forecast it genuinely where the evidence supports it: a reason can gain or lose weight through the discovery, connections and reframings the indaba developed, and a complementary reason can gain appreciation without displacing the conviction it sits beside. Do not simply reproduce the weight they came in with, and do not reward a reason merely for being advocated or receiving airtime.",
-                "- basis is the fourth and final field and must be exactly the one word stated or exactly the one word inferred — nothing before it, after it, or instead of it. Write stated if the person said the reason in their own words, or inferred if the predicted weight follows from what they said and what the indaba developed. An inferred weight is a provisional forecast of possible movement, never a report that they changed their mind.",
-                "- The name is the person whose reason it is — exactly " + names.join(" or ") + ", as listed in the conversation above. Each person's reasons carry their own name. There is no 'You' in this block.",
-                "- Only reasons with sufficient evidence: reasons that person expressed an opinion on, or that the discovery of the indaba genuinely bears on. A reason on a topic they merely listened to, expressing no opinion, gets no line — that topic waits as a future question. Do not pad the block.",
-                "- Stated and inferred weights apply automatically on paste-back under the movement log with undo; encode your best honest match rather than leaving the reasoning in a note.",
-                "- At the end of the discussion, look back over everything each person said — the whole conversation, not just the last exchange — and forecast their likely post-indaba reason weights here, alongside the predicted ratings."
-            ];
-        }
-        if (idsBlock) parts.push(idsBlock);
-        return parts.join("\n");
-    }
-
-    // The predicted-annotations instruction, shared by the Setter
-    // outline, the Scribe narration and the cartography look-back so
-    // all three ask for the same block. The AI's single response
-    // carries the talk PLUS this block; the app parses it from the
-    // one paste-back. An annotation is a free-text personal note —
+    // An annotation is a free-text personal note —
     // what this person wants remembered about a topic, a pole, or a
     // reason — independent of predicted ratings and reason weights.
     // Three scopes, one line each:
@@ -1157,47 +815,7 @@
     // included — an overlong one is rejected whole, never truncated.
     // Basis is stated if the person said it in their own words, or
     // inferred if it follows from what they said.
-    function sxPredictedAnnotationsInstruction(topicIds, opts) {
-        var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
-        var multi = !!(people && people.length > 1);
-        var head = [
-            "PERSONAL ANNOTATIONS — return these with the talk, in one block, only if the talk drew any out:",
-            "After the talk, add a machine-readable block delimited by <<<ANNOTATIONS_START>>> and <<<ANNOTATIONS_END>>> on their own lines. One line per annotation, in one of these three forms:",
-            "topic-id | stated | annotation text",
-            "topic-id | pole:<pole-key> | stated | annotation text",
-            "topic-id | reason:<reason-id> | stated | annotation text",
-            "An annotation is a free-text personal note — what this person wants remembered — attached to a whole topic, to one pole of a topic, or to one recorded reason. It is the last resort, not the default: if what they explained matches an existing pole reason, encode that structured reason id and weight in REASON_WEIGHTS instead, and annotate only what no recorded reason covers. It extends or qualifies the topic, pole or reason; it never changes the map itself.",
-            "- topic-id is the id in brackets after the topic label (for example xtr0040). Use only topic ids from this prompt.",
-            "- pole:<pole-key> names one pole of that topic — use only the pole keys shown for the topic in this prompt; on a topic the appendix marks as a line topic, the pole scope is pole:line, never a named spectrum pole. reason:<reason-id> names one recorded reason — use only ids from REASON IDS YOU CAN CITE below, exactly as written; never invent one.",
-            "- stated means the person said the annotation in their own words; inferred means it follows from what they said. Say which, on every line.",
-            "- Keep each annotation to 255 characters or fewer, scope tag included. A longer annotation is rejected whole — the app cannot store it, and it will not be shortened for you.",
-            "- Only annotations the talk actually drew out. An annotation for a topic, pole or reason the person never touched gets no line. Do not pad the block. An empty block means no annotations — that is fine, and the block may be left out entirely.",
-            "- Annotations apply automatically on paste-back as private notes under the movement log with undo — which is exactly why a matched recorded reason must go in REASON_WEIGHTS instead of here."
-        ];
-        if (!multi) {
-            head.push("Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):");
-            head.push("<<<ANNOTATIONS_START>>>");
-            head.push("xtr0000 | stated | remember this for me in my own words");
-            head.push("xtr0000 | pole:pole-a | inferred | only when the room is quiet");
-            head.push("xtr9999 | reason:R:xtr9999:pole-a#LT1 | stated | this reason is why I stay");
-            head.push("<<<ANNOTATIONS_END>>>");
-            head.push("- No name is written in this block in a one-person talk — each line belongs to this person, the one listening.");
-            return head.join("\n");
-        }
-        var names = people.map(function (p) { return p.name; });
-        head.push("There is more than one person in this conversation: " + names.join(", ") + ". Give each person's annotations under their own PROFILE line, in this form:");
-        head.push("PROFILE: <name>");
-        head.push("topic-id | stated | annotation text");
-        head.push("Example of the shape (EXAMPLE ONLY — do not copy these lines; use the real topic ids from the list below):");
-        head.push("<<<ANNOTATIONS_START>>>");
-        head.push("PROFILE: " + names[0]);
-        head.push("xtr0000 | stated | remember this for me in my own words");
-        head.push("PROFILE: " + names[1]);
-        head.push("xtr9999 | pole:pole-a | inferred | only when the room is quiet");
-        head.push("<<<ANNOTATIONS_END>>>");
-        head.push("- PROFILE: <name> starts that person's annotations. Use the exact names above (" + names.join(", ") + "). Every person gets their own PROFILE section. Lines before the first PROFILE line belong to no one — do not write any.");
-        return head.join("\n");
-    }
+
 
     // Predicted-annotations parser — the <<<ANNOTATIONS_START>>> /
     // <<<ANNOTATIONS_END>>> block. One line per annotation, in one of
@@ -2820,8 +2438,6 @@
     SX.sxMapTalkContext = null;
     SX.sxMapTalkSkin = sxMapTalkSkin;
     SX.sxMapTalkTopics = sxMapTalkTopics;
-    SX.sxFullMapAppendixText = sxFullMapAppendixText;
-    SX.sxFullMapInstructionText = sxFullMapInstructionText;
     SX.sxMapTalkArchetypes = sxMapTalkArchetypes;
     SX.sxMapTalkSetReference = sxMapTalkSetReference;
     SX.sxMapTalkClearReference = sxMapTalkClearReference;
@@ -2836,16 +2452,11 @@
     SX.sxMapTalkOrderItems = sxMapTalkOrderItems;
     SX.sxMapTalkLadderRatingOrder = sxMapTalkLadderRatingOrder;
     SX.sxMapTalkKnownPositionsBlock = sxMapTalkKnownPositionsBlock;
-    SX.sxPredictedRatingsInstruction = sxPredictedRatingsInstruction;
-    if (typeof sxPastebackContractInstruction === "function") SX.sxPastebackContractInstruction = sxPastebackContractInstruction;
-    SX.sxRatingWidgetInstructionText = sxRatingWidgetInstructionText;
     SX.sxMapTalkValidTopics = sxMapTalkValidTopics;
     SX.sxParsePredictedRatings = sxParsePredictedRatings;
     SX.sxMapTalkReasonTopics = sxMapTalkReasonTopics;
     SX.sxMapTalkReasonLookup = sxMapTalkReasonLookup;
     SX.sxMapTalkReasonIdsBlock = sxMapTalkReasonIdsBlock;
-    SX.sxPredictedReasonsInstruction = sxPredictedReasonsInstruction;
-    SX.sxPredictedAnnotationsInstruction = sxPredictedAnnotationsInstruction;
     SX.sxParsePredictedAnnotations = sxParsePredictedAnnotations;
     SX.sxAnnotationScopeKey = sxAnnotationScopeKey;
     SX.sxAnnotationStoredText = sxAnnotationStoredText;
@@ -2853,7 +2464,6 @@
     SX.sxParsePredictedReasons = sxParsePredictedReasons;
     SX.sxParseMentionedTopics = sxParseMentionedTopics;
     SX.sxParseFutureQuestions = sxParseFutureQuestions;
-    SX.sxConversationDirectionInstruction = sxConversationDirectionInstruction;
     SX.sxAutoApplyReceipt = sxAutoApplyReceipt;
     SX.sxClipboardPasteReceipt = sxClipboardPasteReceipt;
     SX.sxWrapCopyPasteFields = sxWrapCopyPasteFields;

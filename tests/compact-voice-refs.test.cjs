@@ -54,6 +54,8 @@ function loadBuilder(appendix) {
     };
     ctx.globalThis = ctx;
     vm.createContext(ctx);
+    vm.runInContext(readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8"), ctx);
+    ctx.window.SX.sxFullMapAppendixText = () => appendix; // fixture stub wins over core
     vm.runInContext(readFileSync("app/js/modules/05b2-scribe-prompts.js", "utf8"), ctx);
     return ctx.window.SX;
 }

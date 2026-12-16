@@ -75,6 +75,7 @@ parts = [
     "04-topic-picker.js",
     "05a-sync-engine.js",
     "05b0-score-terms.js",
+    "05b0b-prompt-core.js",
     "05b1a-sync-metrics.js",
     "05b1b-pair-compute.js",
     "05b1-sync-compute.js",

@@ -5,7 +5,7 @@
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
-const src = readFileSync("app/js/modules/05b3-map-talk.js", "utf8");
+const src = readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8") + "\n" + readFileSync("app/js/modules/05b3-map-talk.js", "utf8");
 function extract(name) {
   const m = `function ${name}(`; let s = src.indexOf(m); assert.ok(s >= 0, name);
   let i = src.indexOf("{", s), d = 0, str = null, esc = false;
@@ -20,7 +20,7 @@ function extract(name) {
 // Prompt wording: direction + contract + reason matching
 const ctx = { console };
 vm.createContext(ctx);
-vm.runInContext('function activeSkinId(){return "questcapades";}', ctx);
+vm.runInContext('function sxPromptCoreSkinId(){return "questcapades";}', ctx);
 for (const n of ["sxConversationDirectionInstruction", "sxPastebackContractInstruction", "sxParseFutureQuestions"])
   vm.runInContext(extract(n), ctx);
 const dir = ctx.sxConversationDirectionInstruction();

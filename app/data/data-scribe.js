@@ -1404,7 +1404,7 @@ sxPrepScribeDialog = function sxPrepScribeDialog(precomputed, resetDraft) {
             // appendix, under their reason ids — this
             // tells the guide to use them as material, never as if
             // they were already the person's own.
-            parts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons in the FULL MAP appendix (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
+            parts.push(window.SX.sxAskWhyStanceText());
             if (window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.nonflat) parts.push(window.SX.SX_INDABA_COPY.nonflat);
             var finalPrompt = parts.filter(Boolean).join("\n\n");
             scribePromptCache = finalPrompt;
@@ -1745,9 +1745,7 @@ sxEncounterTopicText = function sxEncounterTopicText(item, ids) {
         // the appendix is unavailable (mixed files), so callers fall
         // back to the old per-topic rendering rather than emitting
         // references that dangle.
-        function sxCompactVoiceInstructionText() {
-            return "VOICE POSITIONS BY REFERENCE: each voice is named once below, followed by one compact line per rated topic in the encounter core, in the form topic-id | pole@advocacy=value, pole@receptivity=value (give=value and receive=value on give/receive topics; line@advocacy=value and line@receptivity=value on line topics; on an activity map's named-pole topics, @advocacy is the give placement and @receptivity the receive placement). Look up each topic's name, question, pole labels and recorded reasons — with their reason ids — in the FULL MAP appendix in this prompt; the map is stated once there and is not repeated per voice. A core topic with no line for a voice is unrecorded for that voice, not neutral. Research reasons in the appendix are context, not a voice's own reason, unless a reason weight (reason-id =weight, stated or inferred) or a quoted note on the voice's line says so. Intensity is derived, not stated: the signed largest-magnitude pole value on that flank. Marker tags on a line: favorite; fantasy-only (an idea, not a real-world position or willingness); already-tried (past experience may be referenced without inventing details).";
-        }
+
         function sxCompactAssignments(topicId, pid) {
             let stance;
             try { stance = sxDecodeTopicStance(topicId, pid); } catch (_) { return []; }
@@ -1853,7 +1851,7 @@ sxEncounterTopicText = function sxEncounterTopicText(item, ids) {
             const samples = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || {};
             const getW = (typeof window !== "undefined" && typeof window.__sxGetReasonWeights === "function")
                 ? window.__sxGetReasonWeights : null;
-            const voiceLines = [sxCompactVoiceInstructionText(), "", "ENCOUNTER CORE — topic order and engine relation (names, questions, poles and reasons in the FULL MAP appendix):", ...groupLines, "", "RECORDED VOICES BY VOICE:"];
+            const voiceLines = [window.SX.sxCompactVoiceInstructionText(), "", "ENCOUNTER CORE — topic order and engine relation (names, questions, poles and reasons in the FULL MAP appendix):", ...groupLines, "", "RECORDED VOICES BY VOICE:"];
             ids.forEach(pid => {
                 const about = samples[pid] && samples[pid].about ? clean(samples[pid].about) : "";
                 voiceLines.push("", `${sxCastNameText(pid)}${about ? " — " + about : ""}`);
@@ -1891,7 +1889,8 @@ sxEncounterTopicText = function sxEncounterTopicText(item, ids) {
         }
         if (typeof window !== "undefined" && window.SX) {
             window.SX.sxCompactVoicePositionsText = sxCompactVoicePositionsText;
-            window.SX.sxCompactVoiceInstructionText = sxCompactVoiceInstructionText;
+            // sxCompactVoiceInstructionText registers from the
+            // shared prompt core (05b0b), loaded before this pack.
         }
         function sxBudgetPromptMatchData(data) {
             if (!data) return data;
@@ -2454,25 +2453,6 @@ sxPersonalNoteText = function sxPersonalNoteText(topicId, profileIds) {
             if (!list.length) return "";
             return `BACKGROUND — WHY THESE ACTIVITIES APPEAL (use only to inform how the characters feel; never state, paraphrase, or explain these reasons in the story; never cite a statistic; never explain why anyone wants anything — the reasons exist only so the rendered feeling is psychologically true rather than generic): ${list.join(" ")}`;
         }
-        // Discussion copy (2026-12-04, owner-approved Chatterine review).
-        // One wording for the exported prompt and for BYOK. Story and
-        // guide composers do not read this object.
-        window.SX.SX_INDABA_COPY = {
-            purpose: "PURPOSE OF AN INDABA — Cultivate curiosity and enrich our lives through shared discovery. An indaba is an encounter in which distinct perspectives become resources for discovery rather than obstacles to agreement. Similarity can reveal recognition and companionship; complementarity can reveal possibilities neither perspective offers alone; disagreement can expose assumptions, values and vulnerabilities. All three have equal standing. Discovery may be self-discovery, understanding another person, or understanding made possible together. Every person deserves equal standing and fair hearing, not necessarily equal airtime or equal validity for every claim. Remaining unconvinced is a complete and respectable outcome. Give extra care to those living with the consequences of a question others can discuss at a distance. The aim is not agreement, but something worth discovering through the encounter.",
-            system: "You are Scribe, a writer of exemplary indabas: meetings of distinct perspectives toward understanding. Write for a listener who wants to discover what makes these perspectives intelligible to one another. Your work is an imagined exploration grounded in supplied profiles, not a transcript or a prediction of what real people will say. Intellectual fidelity and human readability are equally essential. Do not manufacture movement, consensus, evidence or personal motives.",
-            form: "Write for the ear: begin with a concrete question or surprising relationship, let ideas encounter one another, and end with something worth thinking about. Do not announce the movements or explain your safeguards. Use natural transitions, varied sentence lengths and selective evidence. Fidelity means preserving the meaning of what you use, not reciting everything supplied. Give each recorded voice fair hearing; cover every selected topic, its supported positions, meaningful connections or gaps, and a grounded question. Spend more time where discovery is fruitful. Similar convictions can hide different reasons; weaker convictions may reveal something about stronger ones; competing commitments within one voice can disclose tensions. Develop what follows, not merely what differs. Use supplied facts only; infer implications in your own words, with natural conditional language. Research explains possible reasons and possible reconsideration conditions, never personal testimony or exclusive requirements. Attribute only authorized personal notes; do not invent motives, emotions, events, agreement, concessions or change. Missing reasons invite inquiry, not invented answers. Each voice states its reasons with its position, because the reason is what makes the position legible: two voices can hold the same stance for different reasons, and the difference is the discovery. Where a voice's reasons are recorded — its own written reason, or a documented reason for a pole it holds — state them as its reasons. Where the only reasons are research context, the NARRATOR puts them into play as questions, never as a voice's own testimony: name a recorded reason in plain words and ask what it would mean for the voices here. A missing reason is an open question to the listener, not a gap to fill. Preserve polarity and relative intensity without reciting ratings; receptivity is per pole, distinct from advocacy or consent. Never infer neutrality from missing data or irreconcilability from distance. In labelled mode use exact cast labels and NARRATOR, one speaker per turn. Return only the finished indaba.",
-            example: "CRAFT EXAMPLE — invented unrelated material, not part of this encounter; do not reuse its subject or wording. Suppose two recorded voices both support a library, one prioritizing quiet reading and the other community gatherings. Research suggests noise can impede concentration, while gatherings can help neighbors meet. Rather than listing both reasons and ratings, consider: \"A library can be a place to be alone without being lonely. It can also be a place to meet someone. Perhaps the question isn't which purpose deserves the building, but whether the building can make room for both without either defeating the other.\" Notice how a grounded implication opens a question without inventing a concession or personal motive.",
-            nonflat: "NON-FLATTENING — BINDING: Preserve the meaning and provenance of every supplied position and reason. Paraphrasing is welcome; invented personal reasons, facts, agreement, concessions and changes of mind are not. Distinguish an illustrative encounter from actual participant testimony. Where a question remains unsettled, leave it open.",
-            // Steelman always (2026-12-12, owner ruling): the explicit
-            // strongest-form instruction was gated behind the retired
-            // Counterpoint toggle; it is now a standing rule of every
-            // discussion prompt, every voice, any voice count.
-            steelman: "STEELMAN — BINDING: Present every voice's reasoning in its strongest form, on its own reasons, without caricature and without flattening any voice to a foil or a straw man. No voice is an opponent to be defeated; each is a perspective to be understood at its best before it is compared, questioned, or answered.",
-            byok: function(budget) {
-                const text = budget && budget.text ? budget.text : "the supplied length budget";
-                return "\n\nWrite the finished indaba now, in the requested output format. Aim for " + text + "; prioritize fidelity, coverage and natural pacing over exact paragraph count. No code, file output or meta commentary. Keep speaker labels if requested.";
-            }
-        };
         // Discussion composer (2026-11-16, Jason's ruling): on the
         // vanilla stance/belief maps Scribe writes an informed
         // discussion between the stances recorded on the map - or, for
@@ -2545,8 +2525,8 @@ sxIndabaOverlay = function sxIndabaOverlay(op, single) {
                 "SELECTED MATERIAL — not a script:\n"+data,
                 // Full map every time (2026-12-12, owner ruling):
                 // the whole map rides in the prompt, not only the
-                // rated/selected parts. Builder lives in core
-                // (05b3); guarded so a mixed-files pack degrades to
+                // rated/selected parts. Builder lives in the shared
+                // prompt core (05b0b); guarded so a mixed-files pack degrades to
                 // today's prompt instead of throwing.
                 (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") ? window.SX.sxRatingWidgetInstructionText() : "",
                 (typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapInstructionText === "function") ? window.SX.sxFullMapInstructionText() : "",
@@ -3211,13 +3191,14 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION STORY GUIDE FOR
         // pole and reason, not only the encounter's selected topics.
         // The selected topics remain the plan's core; the plan may
         // range over the rest of the map where discovery leads.
-        // Canonical appendix builder lives in core (05b3); guarded
+        // Canonical appendix builder lives in the prompt core
+        // (05b0b); guarded
         // and fail-closed — catalog absent, today's prompt unchanged.
         function sxSetterFullMapParts() {
             var appendix = (typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapAppendixText === "function") ? window.SX.sxFullMapAppendixText() : "";
             if (!appendix) return [];
             return [
-                "FULL MAP PROVIDED: the FULL MAP appendix below lists every topic on this map — its question, its poles, and the recorded reasons for each pole — not only the topics selected for this encounter. The selected topics remain the plan's core; the plan may also range over any other topic on the map where discovery leads there — a connection worth following, a question the selected topics raise, ground the participants turn out to share or contest. Ranging is for the conversation: a topic merely present in the appendix is not thereby agreed, desired, or in scope for action — presence is not a position — and recorded exclusions stay excluded wherever they appear.",
+                window.SX.sxFullMapInstructionText("setter-plan"),
                 appendix
             ];
         }
@@ -3239,7 +3220,7 @@ var SX_NEGOTIATION_DISCUSSION_FORMAT = [ "STRUCTURED NEGOTIATION STORY GUIDE FOR
             // discussion alike — surface each topic's rating widget
             // during the conversation and collect confirmed values
             // for the paste-back. Play guide and readable version
-            // never carry it. Canonical wording in core (05b3).
+            // never carry it. Canonical wording in the prompt core (05b0b).
             if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") parts.push("", window.SX.sxRatingWidgetInstructionText("sentinel"));
             const detailsSection = setterDetailsSection();
             if (detailsSection) parts.push("", detailsSection);
@@ -3400,7 +3381,7 @@ sxSetterModerationData = function sxSetterModerationData(ids) {
             });
             lines.push("", "WHERE THEY AGREE", ...(mod.agree.length ? mod.agree.map(fmt) : [ "- No shared established stance." ]));
             lines.push("", "WHERE THEY PART", ...(mod.part.length ? mod.part.map(fmt) : [ "- No shared established stance where they part." ]));
-            lines.push("", "GROUND RULES", ...(rules.length ? rules.map(r => `- ${r}`) : [ "- Steelman every position: state each side in its strongest form before comparing." ]));
+            lines.push("", "GROUND RULES", ...(rules.length ? rules.map(r => `- ${r}`) : [ "- " + window.SX.sxSteelmanGroundRuleText() ]));
             return lines.join(" ");
         }
         function sxDiscussionDataBlock(e) {
@@ -3500,7 +3481,7 @@ sxSetterModerationData = function sxSetterModerationData(ids) {
                 L.push("", "WHERE THEY PART", ...list(mod.part.map(agreeLine), "No shared established stance where they part."));
             }
             const spec = window.SX.SX_SETTER || null, rules = (spec && Array.isArray(spec.groundRules)) ? spec.groundRules : [];
-            L.push("", "GROUND RULES", ...list(rules, "Steelman every position: state each side in its strongest form before comparing."));
+            L.push("", "GROUND RULES", ...list(rules, window.SX.sxSteelmanGroundRuleText()));
             if (brief) {
                 L.push("", "DISCUSSION DATA", `- ${iuData.warmup.length} opening, ${iuData.main.length} development, and ${iuData.aftercare.length} closing ideas recorded.`);
             } else if ("compact" === sp.tier) {
@@ -3536,7 +3517,7 @@ sxSetterModerationPanelHtml = function sxSetterModerationPanelHtml(i, mod) {
             // attached (06d). Called from the dialog's open handler.
             const spec = window.SX.SX_SETTER || null,
                 rules = (spec && Array.isArray(spec.groundRules)) ? spec.groundRules : [];
-            return `<details class="guide-block"><summary><h4 style="display:inline;">Compare settings</h4></summary><p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(i.ids))}</p></details><details class="guide-block"><summary><h4 style="display:inline;">Ground rules</h4></summary><p class="guide-source-intro">The ground rules below are the binding layer for the scene guide. The shared ground and the per-person stances come from the selected profiles' recorded ratings.</p><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(e => null == e.agreement ? e.label : `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(e => `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance where they part.")}</ul><details class="guide-voices-details"><summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Recorded stances</summary>${mod.perPerson.map((p, pi) => `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort((x, y) => Math.abs(y.score) - Math.abs(x.score)).slice(0, 5).map(e => `${e.label} (${Math.round(e.score)}%)`), "No established stance recorded.")}</ul>`).join("")}</details><h5>Ground rules</h5><ul>${sxListItemMarkup(rules, "Steelman every position: state each side in its strongest form before comparing.")}</ul></details><details class="guide-block"><summary><h4 style="display:inline;">Discussion source material</h4></summary><p class="guide-source-intro">This is the profile-derived idea pool the AI may arrange into a plan. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(i.warmup, "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(i.main, "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(i.aftercare, "No shared closing topic is recorded.")}</ul></div><div class="guide-source-group"><h5>${sxIsVanillaSkin() ? "Red-line-excluded" : "Hard-excluded"}</h5><ul>${sxListItemMarkup([ ...new Set(i.excluded.concat(i.mutuals)) ].concat(i.names.map((e, t) => i.terms[t] ? e + ` — ${sxIsVanillaSkin() ? "red lines" : "hard limits"} named in Terms (binding), quoted above` : "").filter(Boolean)), "None marked.")}</ul></div></div></details>`;
+            return `<details class="guide-block"><summary><h4 style="display:inline;">Compare settings</h4></summary><p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(i.ids))}</p></details><details class="guide-block"><summary><h4 style="display:inline;">Ground rules</h4></summary><p class="guide-source-intro">The ground rules below are the binding layer for the scene guide. The shared ground and the per-person stances come from the selected profiles' recorded ratings.</p><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(e => null == e.agreement ? e.label : `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(e => `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance where they part.")}</ul><details class="guide-voices-details"><summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Recorded stances</summary>${mod.perPerson.map((p, pi) => `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort((x, y) => Math.abs(y.score) - Math.abs(x.score)).slice(0, 5).map(e => `${e.label} (${Math.round(e.score)}%)`), "No established stance recorded.")}</ul>`).join("")}</details><h5>Ground rules</h5><ul>${sxListItemMarkup(rules, window.SX.sxSteelmanGroundRuleText())}</ul></details><details class="guide-block"><summary><h4 style="display:inline;">Discussion source material</h4></summary><p class="guide-source-intro">This is the profile-derived idea pool the AI may arrange into a plan. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(i.warmup, "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(i.main, "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(i.aftercare, "No shared closing topic is recorded.")}</ul></div><div class="guide-source-group"><h5>${sxIsVanillaSkin() ? "Red-line-excluded" : "Hard-excluded"}</h5><ul>${sxListItemMarkup([ ...new Set(i.excluded.concat(i.mutuals)) ].concat(i.names.map((e, t) => i.terms[t] ? e + ` — ${sxIsVanillaSkin() ? "red lines" : "hard limits"} named in Terms (binding), quoted above` : "").filter(Boolean)), "None marked.")}</ul></div></div></details>`;
         }
         // Draft data computed once per open (writers refactor): the
         // open handler hands Fu the Iu() result it already computed
@@ -3681,7 +3662,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                 // instruction) — this tells the guide to use them as
                 // material, never as if they were already the
                 // person's own.
-                ratingParts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons in the FULL MAP appendix (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
+                ratingParts.push(window.SX.sxAskWhyStanceText());
             } catch (e) {}
             var prefs = sxSceneCastPrefs(archetypeIds);
             var target = (prefs.length || "5") + " " + unitWord(prefs.length || "5", prefs.lengthUnit || "paragraphs");
@@ -3704,7 +3685,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
                     // reason ids; the play talk's scope stays inside
                     // the selected topics, as ruled.
                     ...((typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapAppendixText === "function" && window.SX.sxFullMapAppendixText())
-                        ? ["FULL MAP PROVIDED AS REFERENCE: the appendix below lists every topic on this map — its question, its poles, and the recorded reasons for each pole with their reason ids — so the compact voice lines above can reference it instead of repeating the map. It is reference material for lookup; this talk stays inside the selected topics.",
+                        ? [window.SX.sxFullMapInstructionText("reference"),
                            window.SX.sxFullMapAppendixText()] : [])
                 ].filter(Boolean).join("\n\n");
             }
@@ -3766,7 +3747,7 @@ sxStoreSceneGuide = function sxStoreSceneGuide(t, precomputed, precomputedMod) {
             var spec = window.SX.SX_SETTER || null,
                 rules = (spec && Array.isArray(spec.groundRules)) ? spec.groundRules : [];
             var ctx = window.SX && window.SX.sxMapTalkContext;
-            return `<details class="guide-block"><summary><h4 style="display:inline;">Compare settings</h4></summary><p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(mod.ids))}</p></details><p class="guide-source-intro">About this map — no profile · ${sxEscapeHtmlText(ctx && ctx.skinName ? ctx.skinName : "")} · ${mod.ids.length} voice${mod.ids.length === 1 ? "" : "s"}. The ground rules below are the binding layer for the outline. The shared ground and the per-voice stances come from the map's archetypes' recorded ratings.</p><details class="guide-block"><summary><h4 style="display:inline;">Ground rules</h4></summary><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(function (x) { return null == x.agreement ? x.label : x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(function (x) { return x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance where they part.")}</ul><details class="guide-voices-details"><summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Archetype stances</summary>${mod.perPerson.map(function (p, pi) { return `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort(function (x, y) { return Math.abs(y.score) - Math.abs(x.score); }).slice(0, 5).map(function (x) { return x.label + " (" + Math.round(x.score) + "%)"; }), "No established stance recorded.")}</ul>`; }).join("")}</details><h5>Ground rules</h5><ul>${sxListItemMarkup(rules, "Steelman every position: state each side in its strongest form before comparing.")}</ul></details><details class="guide-block"><summary><h4 style="display:inline;">Discussion source material</h4></summary><p class="guide-source-intro">This is the map-derived idea pool the AI may arrange into a plan. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(mod.encounter.warmup ? mod.encounter.warmup.map(function (x) { return x.label; }) : [], "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(mod.encounter.escalation ? mod.encounter.escalation.map(function (x) { return x.label; }) : [], "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(mod.encounter.aftercare ? mod.encounter.aftercare.map(function (x) { return x.label; }) : [], "No shared closing topic is recorded.")}</ul></div></div></details>`;
+            return `<details class="guide-block"><summary><h4 style="display:inline;">Compare settings</h4></summary><p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(mod.ids))}</p></details><p class="guide-source-intro">About this map — no profile · ${sxEscapeHtmlText(ctx && ctx.skinName ? ctx.skinName : "")} · ${mod.ids.length} voice${mod.ids.length === 1 ? "" : "s"}. The ground rules below are the binding layer for the outline. The shared ground and the per-voice stances come from the map's archetypes' recorded ratings.</p><details class="guide-block"><summary><h4 style="display:inline;">Ground rules</h4></summary><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(function (x) { return null == x.agreement ? x.label : x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(function (x) { return x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance where they part.")}</ul><details class="guide-voices-details"><summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Archetype stances</summary>${mod.perPerson.map(function (p, pi) { return `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort(function (x, y) { return Math.abs(y.score) - Math.abs(x.score); }).slice(0, 5).map(function (x) { return x.label + " (" + Math.round(x.score) + "%)"; }), "No established stance recorded.")}</ul>`; }).join("")}</details><h5>Ground rules</h5><ul>${sxListItemMarkup(rules, window.SX.sxSteelmanGroundRuleText())}</ul></details><details class="guide-block"><summary><h4 style="display:inline;">Discussion source material</h4></summary><p class="guide-source-intro">This is the map-derived idea pool the AI may arrange into a plan. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(mod.encounter.warmup ? mod.encounter.warmup.map(function (x) { return x.label; }) : [], "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(mod.encounter.escalation ? mod.encounter.escalation.map(function (x) { return x.label; }) : [], "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(mod.encounter.aftercare ? mod.encounter.aftercare.map(function (x) { return x.label; }) : [], "No shared closing topic is recorded.")}</ul></div></div></details>`;
         }
         // Open the standard Setter dialog with no profile loaded.
         // Awaits the pack (the Option B gate pattern) so the compose

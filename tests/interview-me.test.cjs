@@ -14,8 +14,12 @@ const test = require("node:test");
 const src = readFileSync("app/js/modules/05b5-interview-me.js", "utf8");
 
 function loadInterviewMe(sx, extraWindow) {
-    const window = Object.assign({ SX: sx }, extraWindow || {});
+    const window = Object.assign({ SX: {} }, extraWindow || {});
     const ctx = vm.createContext({ window, console });
+    // Shared prompt core loads before consumers, as in the bundle;
+    // fixture stubs then override the pieces a test isolates.
+    vm.runInContext(readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8"), ctx);
+    Object.assign(window.SX, sx);
     vm.runInContext(src, ctx);
     return window.SX;
 }

@@ -706,7 +706,8 @@
             if (SX && typeof SX.sxFullMapInstructionText === "function") parts.push(SX.sxFullMapInstructionText());
             if (SX && typeof SX.sxFullMapAppendixText === "function") {
                 var appendix = SX.sxFullMapAppendixText();
-                if (appendix) parts.push(appendix);
+                if (appendix && typeof SX.sxPromptAppendOnce === "function") SX.sxPromptAppendOnce(parts, appendix, "FULL MAP — EVERY TOPIC");
+                else if (appendix) parts.push(appendix);
             }
         } catch (e) {}
         parts.push("");
@@ -941,10 +942,9 @@
             var p = byId("cartographyLookbackPrompt");
             if (!p) return;
             var done = function () { var s = byId("cartographyPasteStatus"); if (s) s.textContent = "Look-back prompt copied. Paste it to your AI, then paste the reply back below."; };
-            try {
-                if (navigator && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.value).then(done, function () { p.select(); });
-                else { p.select(); if (document.execCommand) document.execCommand("copy"); done(); }
-            } catch (e) { try { p.select(); } catch (e2) {} }
+            window.SX.sxCopyPromptText(p.value, p).then(function (ok) {
+                if (ok) done(); else { try { p.select(); } catch (e) {} }
+            });
         });
         var pasteEl = byId("cartographyPaste");
         if (pasteEl) pasteEl.addEventListener("input", function () { sxCartographyHandlePaste(); });
