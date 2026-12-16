@@ -2699,7 +2699,11 @@ window.SX.sxInit(function initSceneSetterAi() {
       if(here.turns.length>recent.length)messages.push({role:"user",content:"Earlier turns omitted from this provider context. Do not infer their contents or consent. "+(recap?"Group-entered recap (not authorization): "+recap:"No recap supplied.")});
       else if(recap)messages.push({role:"user",content:"Group-entered recap (not authorization): "+recap});
       messages=messages.concat(recent.map(function(t){return {role:t.role,content:t.content};}));
-      messages.push({role:"user",content:synth?"Human invitation: Synthesize.":"Human invitation: facilitate the next useful exchange."});
+      var roomBridge=window.SX.sxSentinelRoom;
+      var roomState=roomBridge&&typeof roomBridge.roomStateForLlm==="function"?roomBridge.roomStateForLlm():null;
+      messages.push({role:"user",content:(synth?"Human invitation: Synthesize.":"Human invitation: facilitate the next useful exchange.")+
+        (roomState?"\n\nCURRENT MULTI-DEVICE ROOM STATE (host-supplied; values/completion only where disclosure permits):\n"+roomState+
+          "\nMeander as the conversation leads. End your reply with exactly one ROOM_FOCUS marker for the topic you take up, so every phone shows its widget.":"")});
       messages=messages.reduce(function(a,m){var last=a[a.length-1];if(last&&last.role===m.role)last.content+="\n"+m.content;else a.push(m);return a;},[]);
       while(messages.length>1 && messages[0].role==="assistant")messages.shift();
       if(messages.some(function(m){return m.content.length>24000;}))return status("Recent contributions exceed provider context; shorten your recap or start a new room.");
@@ -2713,27 +2717,61 @@ window.SX.sxInit(function initSceneSetterAi() {
         if(serial!==ticket||signal.aborted)return;
         if(!contextMatches(here))return rejectContext("Disclosure changed or could not be verified while awaiting reply. Reopen and renew agreement.");
         var reply=String(result.totalText||"").trim();if(!reply)throw Error("Empty reply");
+        var focusResult=null;
+        if(roomBridge&&typeof roomBridge.applyLlmReply==="function"){
+          focusResult=await roomBridge.applyLlmReply(reply,{source:"steward-byok"});
+          if(focusResult&&typeof focusResult.text==="string"&&focusResult.text)reply=focusResult.text;
+          else if(focusResult&&focusResult.delimited)reply=reply.replace(/<<<ROOM_FOCUS>>>[\s\S]*?<<<ROOM_FOCUS_END>>>/g,"").trim();
+        }
         here.turns.push({role:"assistant",content:reply}); savePersisted();
         var engine=window.SX.sxStewardEngine,parsed=engine&&engine.extractDelimitedGuideBlock(reply);
         here.proposal=!here.fromScribe&&!result.hitTokenLimit&&parsed&&parsed.delimited&&parsed.revision===here.data.nextRev&&parsed.parsed.steps.length&&reply.includes("<<<SENTINEL_CHANGELOG_END>>>")?reply:"";
         resetConfirmations();
         var rw=extractReasonWeightsBlock(reply,here.data);
+        var focusNote=focusResult&&focusResult.moved?" Shared widget moved to the discussed topic on every phone."
+          :focusResult&&focusResult.needsApproval?" Outside-agenda topic awaits host Allow in the phone room; widget has not moved yet."
+          :focusResult&&focusResult.delimited&&focusResult.invalid?" Room-focus marker was invalid; widget stayed put."
+          :focusResult&&focusResult.delimited&&focusResult.error?" "+focusResult.error:"";
         if (rw.delimited && rw.invalid) {
           clearReasonReadback();
-          status("Steward replied, but its reason read-back could not be read — ask it to restate the reasons.");
+          status("Steward replied, but its reason read-back could not be read — ask it to restate the reasons."+focusNote);
         } else if (rw.delimited && rw.weights.length) {
           here.reasonReadback={weights:rw.weights};
           renderReasonReadback();
-          status("Steward replied. A reason read-back is ready below — each person corrects and confirms only their own."+(here.proposal?" A guide revision is also awaiting confirmation.":""));
+          status("Steward replied. A reason read-back is ready below — each person corrects and confirms only their own."+(here.proposal?" A guide revision is also awaiting confirmation.":"")+focusNote);
         } else {
           clearReasonReadback();
-          status(result.hitTokenLimit?"Reply truncated; no revision available.":"Steward replied. No guide change applied.");
+          status((result.hitTokenLimit?"Reply truncated; no revision available.":"Steward replied. No guide change applied.")+focusNote);
         }
       }catch(e){if(serial===ticket)status("Request failed or stopped. No revision applied.");}
       finally{clearTimeout(timer);if(serial===ticket){pending=null;render();}}
     }
     el("Summary").addEventListener("input",function(){if(room){room.proposal="";resetConfirmations();render();}});
     el("Ask").onclick=function(){invite(false);};el("Synthesize").onclick=function(){invite(true);};
+    var applyPastebackBtn=el("ApplyPasteback");
+    if(applyPastebackBtn)applyPastebackBtn.onclick=async function(){
+      if(!room||!room.started)return status("Start the Steward room first.");
+      var box=el("Pasteback"), text=box?String(box.value||"").trim():"";
+      if(!text)return status("Paste the external Steward reply first.");
+      var bridge=window.SX.sxSentinelRoom;
+      if(!bridge||typeof bridge.applyLlmReply!=="function")return status("Phone-room bridge unavailable in this build.");
+      var res=await bridge.applyLlmReply(text,{source:"steward-pasteback"});
+      var clean=res&&typeof res.text==="string"&&res.text?res.text:text.replace(/<<<ROOM_FOCUS>>>[\s\S]*?<<<ROOM_FOCUS_END>>>/g,"").trim();
+      if(clean){room.turns.push({role:"assistant",content:clean});savePersisted();render();}
+      if(res&&res.moved){if(box)box.value="";status("External Steward reply applied. Shared widget moved on every phone.");}
+      else if(res&&res.needsApproval)status("External Steward reply added. Outside-agenda topic awaits host Allow in the phone room.");
+      else if(res&&res.delimited&&res.invalid)status(res.error||"Room-focus marker was invalid; widget stayed put.");
+      else if(res&&!res.delimited)status("External Steward reply added, but it carried no room-focus marker; widget stayed put.");
+      else status((res&&res.error)||"External Steward reply added; widget stayed put.");
+    };
+    var openDeviceRoomBtn=el("OpenDeviceRoom");
+    if(openDeviceRoomBtn)openDeviceRoomBtn.onclick=function(){
+      var bridge=window.SX.sxSentinelRoom;
+      if(!bridge||typeof bridge.openAgendaRoom!=="function")return status("Phone-room bridge unavailable in this build.");
+      var agenda=bridge.openAgendaRoom();
+      status(agenda?"Setter/Scribe agenda loaded into the phone room below. Start the room to get its code and QR."
+        :"No Setter/Scribe agenda found yet — prepare a timed plan or Scribe scope first.");
+    };
     el("Review").onclick=function(){
       if(!room||!room.proposal||pending||room.confirmed.size!==room.data.names.length)return;
       if(!contextMatches(room))return rejectContext("Disclosure changed or could not be verified; reopen and renew agreement.");

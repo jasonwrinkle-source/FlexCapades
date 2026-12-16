@@ -153,6 +153,7 @@
 <h3 id="stewardRoomTitle">Room — facilitation &amp; response form</h3>
 <p id="stewardRoomDisclosure"></p>
 <button type="button" class="action-btn" id="stewardRoomPrepareGuide" title="Go to Scene Setter to prepare a guide." data-ui-tooltip="Go to Scene Setter to prepare a guide.">Prepare a guide in Scene Setter</button>
+<button type="button" class="action-btn primary" id="stewardRoomOpenDeviceRoom" title="Open this Setter or Scribe plan as a multi-device room agenda." data-ui-tooltip="Open this Setter or Scribe plan as a multi-device room agenda.">Open plan as phone room</button>
 <details class="sentinel-disclosure sx-ai-disclosure" id="stewardLiveDisclosure">
 <summary title="Open or close: Live listening — response form. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Live listening — response form. Secondary controls stay tucked away until you need them.">Live listening — response form</summary>
 <div id="stewardLiveListening" style="margin:12px 0;border:1px solid #1e293b;border-radius:8px;padding:10px;background:#0b1120">
@@ -186,6 +187,12 @@
 <button type="button" class="action-btn" id="stewardRoomPass" title="Pass this turn without adding a contribution." data-ui-tooltip="Pass this turn without adding a contribution.">Pass</button>
 <button type="button" class="action-btn" id="stewardRoomAsk" title="Invite the AI facilitator to respond." data-ui-tooltip="Invite the AI facilitator to respond.">Invite Steward</button>
 <button type="button" class="action-btn" id="stewardRoomSynthesize" title="Ask the facilitator to synthesize the discussion so far." data-ui-tooltip="Ask the facilitator to synthesize the discussion so far.">Synthesize</button>
+<details class="sentinel-disclosure sx-ai-disclosure" id="stewardRoomPastebackDisclosure">
+<summary title="Open or close: Apply an external Steward reply. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Apply an external Steward reply. Secondary controls stay tucked away until you need them.">Apply an external Steward reply</summary>
+<p>Paste a reply from another AI chat. Its room-focus marker is validated on this host phone; an outside-agenda topic still needs host Allow in the phone room.</p>
+<textarea id="stewardRoomPasteback" rows="5" style="width:100%" placeholder="Paste Steward reply"></textarea>
+<button type="button" class="action-btn primary" id="stewardRoomApplyPasteback" title="Apply the pasted Steward reply and move the shared widget." data-ui-tooltip="Apply the pasted Steward reply and move the shared widget.">Apply Steward reply</button>
+</details>
 <fieldset id="stewardRoomConfirmations" hidden><legend>Confirm this exact proposed revision</legend></fieldset>
 <fieldset id="stewardRoomReasonWeights" hidden><legend>Reason read-back — correct and confirm only your own</legend></fieldset>
 <button type="button" class="action-btn" id="stewardRoomApplyReasons" disabled title="Apply only the reason weights you confirmed." data-ui-tooltip="Apply only the reason weights you confirmed.">Apply confirmed reason weights</button>

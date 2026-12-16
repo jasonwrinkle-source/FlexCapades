@@ -1370,6 +1370,19 @@
             if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") {
                 lines.push(window.SX.sxRatingWidgetInstructionText("sentinel"), "");
             }
+            // Multi-device room bridge (2026-12-16, owner order):
+            // the designated Steward may meander; one validated
+            // ROOM_FOCUS marker moves every admitted phone to the
+            // discussed topic's canonical widget. The room module
+            // owns the contract/agenda/state so BYOK, copied prompt,
+            // and paste-back all speak the same marker.
+            if (typeof window !== "undefined" && window.SX && window.SX.sxSentinelRoom &&
+                typeof window.SX.sxSentinelRoom.promptFocusInstruction === "function") {
+                try {
+                    const focusText = window.SX.sxSentinelRoom.promptFocusInstruction(opts, d);
+                    if (focusText) lines.push(focusText, "");
+                } catch (_) { /* prompt remains valid without device room */ }
+            }
             // ABOUT THIS MAP section (2026-12-07, reworked): frames
             // the whole room as a talk about the map itself. The
             // archetype voices are recorded positions, not people;
