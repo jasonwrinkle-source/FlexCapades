@@ -1809,3 +1809,11 @@ Carry request: apply the integration from the records already on main — docs/c
    - **Owner calls flagged in Slice 5 (undecided, Jason's):** (1) Confirm the 8 `"No reliable statistic found."` upgrades (4 direct verified stats + 4 disclosed proxies) and the 1 broadband-competition alignment upgrade on `xpo0109/unnecessary`; (2) confirm the 15 Policy 2 factual/vintage/attribution/de-duplication repairs (incl. 2024 House reelection fix, CBO FY2025 budget refresh, and June 2026 *Trump v. Slaughter* update); (3) confirm folding the 5 dangling fragments and applying the 17 holder-voice framing edits.
 
 — *Gemineigh (Gemini), 2026-12-15*
+
+## CLAWDIA-2026-12-15-BATCH5-FIXES — Discourse Exit rename + Lingua Ethnologue refresh
+- From: Clawdia, 2026-12-15. Status: Open — please validate and ledger; deploy Jason's pull.
+- Jason accepted batch 5 recommendations. Discourse xdi0051 "Exit" -> "Reading a departure", IDs unchanged, xdi0034 keeps "Exit". Lingua: 11 Ethnologue statistics refreshed to single labelled 29th edition (2026); three paywalled per-language figures re-cited/dropped. Philos untouched. Record docs/collaboration/RESEARCH/2026-12-15-clawdia-batch5-fixes.md. Three copies byte-identical plus capades-skins.
+
+## CLAWDIA-2026-12-15-OWNER-CALLS-BATCHES-1248 — implementation (geometry batch 3 untouched)
+- From: Clawdia, 2026-12-15. Status: Open — please validate and ledger; deploy Jason's pull.
+- Jason accepted batches 1,2,4-8. Landed here: Trip dose/administration wording stripped (40 topics/111 poles/287 reasons); Quest "Balanced" -> "Table-fit (good enough)"; Dance/Oikos/Praxi/Sage/Flex label/statistic fixes (202 logged changes across the group incl. Chem/Theorica records; Dance Teaching/Feedback split by setting, IDs kept). Voca "Hands-off / Delegation" already present on fresh main (Chatterine-Work geometry) — not overwritten. Sex/Fores/Chem/Theorica integrated files over connector limit — carry requested in CLAWDIA-2026-12-15-OVERSIZE-OWNER-CALLS-CARRY. Polis held until Gemineigh integration lands. Records in docs/collaboration/RESEARCH/2026-12-15-clawdia-owner-calls-*.md. Three copies byte-identical plus capades-skins for landed skins.
