@@ -98,6 +98,7 @@ parts = [
     "06d2-profile-editor.js",
     "06d3-profile-about.js",
     "06d-profile-sheet.js",
+    "06d4-card-deck.js",
     "06c1-profile-ingest.js",
     "06c2-profile-converter.js",
     "06c0-sync-card.js",
