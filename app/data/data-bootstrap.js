@@ -272,6 +272,13 @@ var TEMPLATE =
            adv, rec, advApp, recApp (seeded leanings/appetites),
            advPoles, recPoles (seeded pole values, declared shapes),
            embed (host page owns the flow: no marks/note/receipt row),
+           compact (row-sized: no title/hint, tighter stage),
+           hideTitle (host already names the topic),
+           onRelease(detail) (gesture settled: pointer up, key/wheel
+           settle, shape drag end),
+           adv/rec null (that flank is unrated: ghost puck at centre,
+           omitted from the receipt until dragged; dragging a rated
+           puck off either end and releasing unrates that flank),
            disabled (inert, dimmed; onChange never fires),
            flankLabels {advocacy, receptivity} (classic give/receive
            hosts), onChange(rawStance, detail), onError, onReady }
@@ -290,7 +297,8 @@ function mount(container, opts) {
     v = parseFloat(v);
     return isNaN(v) ? fallback : Math.max(-100, Math.min(100, Math.round(v)));
   }
-  var state = { advocacy: num(opts.adv, 0), receptivity: num(opts.rec, 0) };
+  var state = { advocacy: num(opts.adv, 0), receptivity: num(opts.rec, 0),
+                advRated: opts.adv !== null, recRated: opts.rec !== null };
   state.advIntensity = num(opts.advApp, state.advocacy);
   state.recIntensity = num(opts.recApp, state.receptivity);
   state.advAppSeed = opts.advApp == null || opts.advApp === "" ? null : num(opts.advApp, 0);
@@ -358,7 +366,7 @@ function render(container, topic, topicId, state, opts) {
      independent lines (no leaning, no tradeoff). Pair topics were
      missing here, so the library showed two stacked lines while
      the app showed one (owner report 2026-12-14, Indaba page). */
-  root.className = "pw" + (isCross && !isGiveReceive ? " pw-one-line" : "") + (isSingle ? " pw-single" : "") + (opts.embed ? " pw-embed" : "") + (opts.disabled ? " pw-disabled" : "");
+  root.className = "pw" + (isCross && !isGiveReceive ? " pw-one-line" : "") + (isSingle ? " pw-single" : "") + (opts.embed ? " pw-embed" : "") + (opts.compact ? " pw-compact" : "") + (opts.hideTitle ? " pw-hide-title" : "") + (opts.disabled ? " pw-disabled" : "");
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-label", topic.name);
   if (opts.disabled) { root.setAttribute("aria-disabled", "true"); root.inert = true; }
@@ -455,7 +463,7 @@ function render(container, topic, topicId, state, opts) {
     var pos = (clamp(lean, -100, 100) + 100) / 200 * (poles.length - 1);
     return poles[Math.round(pos)].label || poles[Math.round(pos)].key;
   }
-  function makeSlider(dir, leanKey, appKey) {
+  function makeSlider(dir, leanKey, appKey, ratedKey) {
     var el = root.querySelector('.pw-xs[data-dir="' + dir + '"]');
     var stage = el.querySelector(".pw-xs-stage"), track = el.querySelector(".pw-xs-track"),
         puck = el.querySelector(".pw-xs-puck"), arm = el.querySelector(".pw-xs-arm"),
@@ -525,6 +533,8 @@ function render(container, topic, topicId, state, opts) {
     function armInner() { return Math.max(40, (arm.clientHeight || 192) - 32); }
     function renderSlider() {
       var lean = state[leanKey], app = state[appKey];
+      var rated = state[ratedKey] !== false;
+      el.classList.toggle("pw-xs-unrated", !rated);
       var pct = (clamp(lean, -100, 100) + 100) / 2;
       puck.style.left = pct + "%";
       el.style.setProperty("--dir-color", crossColor(app));
@@ -564,15 +574,17 @@ function render(container, topic, topicId, state, opts) {
         : isSingle
         ? (lean > 0 ? "leaning toward this appeals" : lean < 0 ? "leaning away from this appeals (less appeal)" : "neutral on appeal")
         : "leaning toward " + poleAt(lean)) + "; appetite " + (app > 0 ? "+" : "") + Math.round(app) + " (separate up/down arm)");
+      if (!rated) puck.setAttribute("aria-valuetext", "Unrated. Drag along the line to rate.");
     }
     function commit(lean, app) {
+      state[ratedKey] = true;
       state[leanKey] = clamp(Math.round(lean), -100, 100);
       state[appKey] = clamp(Math.round(app), -100, 100);
       renderSlider();
       renderReceipt();
     }
     function start(e, fromLine) {
-      drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startApp: state[appKey], startLean: state[leanKey], moved: false, fromLine: !!fromLine, axisMode: fromLine ? "lean" : "undecided", armEngaged: false, rect: track.getBoundingClientRect() };
+      drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startApp: state[appKey], startLean: state[ratedKey] === false ? 0 : state[leanKey], moved: false, fromLine: !!fromLine, axisMode: fromLine ? "lean" : "undecided", armEngaged: false, wasUnrated: state[ratedKey] === false, offEnd: false, rect: track.getBoundingClientRect() };
       el.classList.add("dragging");
       openHover();
       try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) {}
@@ -605,16 +617,38 @@ function render(container, topic, topicId, state, opts) {
       var vTravel = drag.startY - e.clientY;
       var vEff = Math.abs(vTravel) > 10 ? vTravel - Math.sign(vTravel) * 10 : 0;
       var app = drag.armEngaged ? clamp(drag.startApp + vEff * (200 / armInner()), -100, 100) : drag.startApp;
-      var pct = clamp((drag.startLean + 100) / 2 + (dx / drag.rect.width) * 100, 0, 100);
+      var rawPct = (drag.startLean + 100) / 2 + (dx / drag.rect.width) * 100;
+      if (drag.wasUnrated && !drag.moved) return;
+      if (rawPct < 0 || rawPct > 100) {
+        /* Past the end: preview only; releasing here unrates this
+           flank (app cross-slider slide-off). Puck travels past the
+           cap, greying, centre still on the line. */
+        drag.offEnd = true;
+        el.classList.add("pw-xs-off-end");
+        var over = rawPct < 0 ? -rawPct : rawPct - 100;
+        var rp = 38 / Math.max(1, drag.rect.width) * 100;
+        var t = clamp(over / rp, 0, 1);
+        puck.style.left = clamp(rawPct, -rp, 100 + rp) + "%";
+        puck.style.filter = "grayscale(" + t + ")";
+        puck.style.opacity = String(1 - 0.55 * t);
+        return;
+      }
+      if (drag.offEnd) { drag.offEnd = false; el.classList.remove("pw-xs-off-end"); puck.style.filter = ""; puck.style.opacity = ""; }
+      var pct = clamp(rawPct, 0, 100);
       commit(pct * 2 - 100, app);
     }
     function end(e) {
       if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      var wasOffEnd = drag.offEnd && !drag.wasUnrated;
       if (!drag.moved && drag.fromLine && e && Number.isFinite(e.clientX)) {
         var clickPct = clamp(((e.clientX - drag.rect.left) / drag.rect.width) * 100, 0, 100);
         commit(clickPct * 2 - 100, drag.startApp);
       }
       drag = null;
+      el.classList.remove("pw-xs-off-end");
+      puck.style.filter = ""; puck.style.opacity = "";
+      if (wasOffEnd) { state[ratedKey] = false; renderSlider(); renderReceipt(); }
+      if (typeof opts.onRelease === "function") opts.onRelease(detailOf());
       window.removeEventListener("pointermove", move, true);
       window.removeEventListener("pointerup", end, true);
       window.removeEventListener("pointercancel", end, true);
@@ -622,7 +656,29 @@ function render(container, topic, topicId, state, opts) {
       renderSlider();
       if (e && Number.isFinite(e.clientX) && !hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
     }
-    puck.addEventListener("pointerdown", start);
+    puck.addEventListener("pointerdown", function (e) {
+      /* Coincident pucks: ring rides on top; a press in its hollow
+         centre grabs the disc, the ring band grabs the ring. */
+      if (dir === "receptivity" && sliders.advocacy && sliders.advocacy.puckEl) {
+        var mine = puck.getBoundingClientRect(), theirs = sliders.advocacy.puckEl.getBoundingClientRect();
+        var cx = mine.left + mine.width / 2, cy = mine.top + mine.height / 2;
+        if (Math.abs(cx - (theirs.left + theirs.width / 2)) <= 6 && Math.abs(cy - (theirs.top + theirs.height / 2)) <= 6 &&
+            Math.hypot(e.clientX - cx, e.clientY - cy) <= mine.width * 0.28) {
+          sliders.advocacy.startDrag(e); return;
+        }
+      }
+      start(e);
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (drag || (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen")) return;
+      if (!root.classList.contains("pw-one-line")) return;
+      var other = sliders[dir === "advocacy" ? "receptivity" : "advocacy"];
+      if (!other || !other.puckEl) return;
+      var mine = puck.getBoundingClientRect(), theirs = other.puckEl.getBoundingClientRect();
+      var dMine = Math.abs(e.clientX - (mine.left + mine.width / 2));
+      var dTheirs = Math.abs(e.clientX - (theirs.left + theirs.width / 2));
+      if (dTheirs < dMine) other.openHover(); else openHover();
+    });
     track.addEventListener("pointerdown", function (e) { if (e.target === puck) return; start(e, true); });
     puck.addEventListener("lostpointercapture", function () { if (drag) end({ pointerId: drag.id }); });
     el.addEventListener("touchmove", function (e) { if (drag && e.preventDefault) e.preventDefault(); }, { passive: false });
@@ -636,11 +692,12 @@ function render(container, topic, topicId, state, opts) {
     puck.addEventListener("blur", scheduleHoverClose);
     puck.addEventListener("wheel", function (e) {
       e.preventDefault(); e.stopPropagation();
+      if (state[ratedKey] === false) return;
       var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
       el.classList.add("dragging");
       commit(state[leanKey], state[appKey] + step);
       clearTimeout(puck._wt);
-      puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (!hoverOpen) scheduleHoverClose(); }, 450);
+      puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (typeof opts.onRelease === "function") opts.onRelease(detailOf()); if (!hoverOpen) scheduleHoverClose(); }, 450);
     }, { passive: false });
     puck.addEventListener("keydown", function (e) {
       var lean = state[leanKey], app = state[appKey], handled = true;
@@ -653,10 +710,10 @@ function render(container, topic, topicId, state, opts) {
         e.preventDefault();
         commit(lean, app);
         clearTimeout(puck._wt);
-        puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (!hoverOpen) scheduleHoverClose(); }, 450);
+        puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (typeof opts.onRelease === "function") opts.onRelease(detailOf()); if (!hoverOpen) scheduleHoverClose(); }, 450);
       }
     });
-    sliders[dir] = { render: renderSlider, closeHover: closeHover };
+    sliders[dir] = { render: renderSlider, closeHover: closeHover, openHover: openHover, puckEl: puck, startDrag: start };
     renderSlider();
   }
   function flankAssignments(lean, app, flank) {
@@ -1195,6 +1252,7 @@ function render(container, topic, topicId, state, opts) {
       drag = null;
       draw();
       renderReceipt();
+      if (typeof opts.onRelease === "function") opts.onRelease(detailOf());
     }
     stage.addEventListener("pointerdown", startDrag);
     stage.addEventListener("pointermove", moveDrag);
@@ -1232,8 +1290,16 @@ function render(container, topic, topicId, state, opts) {
 
   var shapeState = null;
   var receiptSeeded = false;
+  function detailOf() {
+    return {
+      adv: state.advRated === false ? null : state.advocacy,
+      rec: state.recRated === false ? null : state.receptivity,
+      advApp: state.advIntensity, recApp: state.recIntensity
+    };
+  }
   function rawStance() {
     function flank(lean, app, flankName, shapeSt) {
+      if (isCross && lean === null) return { intensity: Math.round(app) };
       var out = { intensity: Math.round(!isCross && shapeSt ? shapeSt.intensity : app) };
       if (isCross) {
         poles.forEach(function (p, i) {
@@ -1251,8 +1317,8 @@ function render(container, topic, topicId, state, opts) {
       return out;
     }
     return {
-      advocacy: flank(state.advocacy, state.advIntensity, "advocacy", shapeState && shapeState.advocacy),
-      receptivity: flank(state.receptivity, state.recIntensity, "receptivity", shapeState && shapeState.receptivity)
+      advocacy: flank(state.advRated === false ? null : state.advocacy, state.advIntensity, "advocacy", shapeState && shapeState.advocacy),
+      receptivity: flank(state.recRated === false ? null : state.receptivity, state.recIntensity, "receptivity", shapeState && shapeState.receptivity)
     };
   }
   function renderReceipt() {
@@ -1262,8 +1328,8 @@ function render(container, topic, topicId, state, opts) {
     }
     var parts;
     if (isCross) {
-      var adv = flankAssignments(state.advocacy, state.advIntensity, "advocacy");
-      var rec = flankAssignments(state.receptivity, state.recIntensity, "receptivity");
+      var adv = state.advRated === false ? [[], []] : flankAssignments(state.advocacy, state.advIntensity, "advocacy");
+      var rec = state.recRated === false ? [[], []] : flankAssignments(state.receptivity, state.recIntensity, "receptivity");
       parts = adv[0].concat(rec[0], adv[1], rec[1]);
     } else {
       parts = shapeFlankAssignments(shape, poles, "advocacy", shapeState.advocacy)
@@ -1277,16 +1343,13 @@ function render(container, topic, topicId, state, opts) {
     }
     $("receipt").textContent = "<<<PREDICTED_RATINGS_START>>>\n" + topicId + " | " + parts.join(", ") + " | confirmed on widget by hand\n<<<PREDICTED_RATINGS_END>>>";
     if (receiptSeeded && !opts.disabled && typeof opts.onChange === "function") {
-      opts.onChange(rawStance(), {
-        adv: state.advocacy, rec: state.receptivity,
-        advApp: state.advIntensity, recApp: state.recIntensity
-      });
+      opts.onChange(rawStance(), detailOf());
     }
     receiptSeeded = true;
   }
   if (isCross) {
-    makeSlider("advocacy", "advocacy", "advIntensity");
-    makeSlider("receptivity", "receptivity", "recIntensity");
+    makeSlider("advocacy", "advocacy", "advIntensity", "advRated");
+    makeSlider("receptivity", "receptivity", "recIntensity", "recRated");
   } else {
     root.querySelectorAll(".pw-xs").forEach(function (el) { el.hidden = true; });
     /* Polygon shapes label their own corners (with hovertips);
@@ -5685,6 +5748,7 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get pr() { return pr; }, set pr(v) { pr = v; },
             get vr() { return vr; }, set vr(v) { vr = v; },
             get sxPersistAdvocacyReceptivity() { return sxPersistAdvocacyReceptivity; }, set sxPersistAdvocacyReceptivity(v) { sxPersistAdvocacyReceptivity = v; },
+            get sxCanonicalTopicInfo() { return sxCanonicalTopicInfo; }, set sxCanonicalTopicInfo(v) { sxCanonicalTopicInfo = v; },
             get sxRequestMapPaint() { return sxRequestMapPaint; }, set sxRequestMapPaint(v) { sxRequestMapPaint = v; },
             get Or() { return Or; }, set Or(v) { Or = v; },
             get qr() { return qr; }, set qr(v) { qr = v; },
@@ -5774,7 +5838,6 @@ var Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108"
             get im() { return im; }, set im(v) { im = v; },
             get sm() { return sm; }, set sm(v) { sm = v; },
             get wm() { return wm; }, set wm(v) { wm = v; },
-            get rf() { return rf; }, set rf(v) { rf = v; },
             get of() { return of; }, set of(v) { of = v; },
             get If() { return If; }, set If(v) { If = v; },
             get Tf() { return Tf; }, set Tf(v) { Tf = v; },
@@ -6799,7 +6862,7 @@ var sxActualMode = "desired";
             let area=document.getElementById("sxActualLayer");
             if(!area){
                 area=document.createElement("section");area.id="sxActualLayer";
-                const before=document.getElementById("markTriangleWrap");
+                const before=document.getElementById("markCanonicalWrap");
                 if(!before)return false;
                 before.parentNode.insertBefore(area,before);
             }
@@ -10560,7 +10623,10 @@ var sxNodeById = (e) => typeof window !== "undefined" && typeof window.Xn === "f
             const N = sxTooltipAttrs(i, L, stemValGive, { tapFirst: !0 }), _ = sxTooltipAttrs(i, T, stemValReceive, { tapFirst: !0 });
             let D = "";
             const sxShowMapSliders = Boolean(mn && mn.mapSliders);
-            const sxZoomOk = "function" !== typeof window.sxMapZoomAllowsWidgets || window.sxMapZoomAllowsWidgets();
+            /* Hypermap rating widgets (2026-12-16): the spoke paints a
+               readout chip (mark painting); activating it opens the
+               canonical widget popup. No second interactive renderer
+               lives in the SVG at any zoom. */
             const R = g && !sxIsBlind() ? sxSharedCountColor(e) : null, O = Ga.heatWidths(n, sxD);
             if (SpokeGeometry.taperedPath(t, O.w0, O.w1), R) {
                 const overlayTip = "Overlaid profiles into this topic", a = `${R.count}/${R.total}`;
@@ -10646,7 +10712,7 @@ var sxNodeById = (e) => typeof window !== "undefined" && typeof window.Xn === "f
                     return 1 === t.length ? `${Math.round(e.score)}% · ${sxDirectedPairText(t[0])}` : `${Math.round(e.score)}% · ${t.length} matched routes`;
                 }(U), d = (U.routes || []).map(e => `${sxDirectedPairText(e, !0)}; combined ${Math.round(e.score)}%`).join(" · "), p = Za.controlTagWidth(r, "group") * a, h = 24 * a, g = l, m = c;
                 D += `<g class="direction-control group-match-control" data-id="${e}" data-direction="group" data-base-cx="${g}" data-base-cy="${m}" data-base-angle="${i}" data-index="0" data-tag-width="${p}" data-tag-height="${h}" data-control-scale="${a}" role="img" tabindex="0" aria-label="Combined match ${Math.round(U.score)} percent. ${sxEscapeHtmlText(d)}"><title>Combined match ${Math.round(U.score)}%. ${sxEscapeHtmlText(d)}</title><rect class="direction-tag-bg" x="${(g - p / 2).toFixed(2)}" y="${(m - h / 2).toFixed(2)}" width="${p.toFixed(2)}" height="${h.toFixed(2)}" rx="${6 * a}" transform="rotate(${i.toFixed(2)} ${g.toFixed(2)} ${m.toFixed(2)})" fill="${sxInterestColor(U.score)}"/><text class="direction-tag" x="${g.toFixed(2)}" y="${m.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${i.toFixed(2)} ${g.toFixed(2)} ${m.toFixed(2)})" textLength="${Math.max(50, p - 12 * a).toFixed(2)}" lengthAdjust="spacing" style="font-size:${5.5 * a}px">${sxEscapeHtmlText(r)}</text></g>`;
-            } else if (g && S && d && sxShowMapSliders && !sxZoomOk) {
+            } else if (g && S && d && sxShowMapSliders) {
                 // Zoom gate (Jason, 2026-11-22): below the reasonable
                 // zoom the full on-map widget is too small to hit
                 // accurately, so show a readout chip instead - the
@@ -10699,441 +10765,6 @@ var sxNodeById = (e) => typeof window !== "undefined" && typeof window.Xn === "f
                 } else chipText = "Unrated";
                 const chipW = Za.controlTagWidth(chipText, "pair") * m, chipH = 24 * m, iconR = (null != sxLeafD ? sxLeafD : u * mapFontScale()) / 2, gx = l + p * (iconR + chipH / 2 + 6 * m), gy = c + h * (iconR + chipH / 2 + 6 * m), rot = (180 * Math.atan2(h, p) / Math.PI).toFixed(2);
                 D += `<g class="direction-control map-readout-chip" data-id="${e}" role="button" tabindex="0" aria-label="${sxEscapeHtmlText(`${I.label || e}: ${chipText}. Activate to open the full rating widget.`)}"><title>${sxEscapeHtmlText(chipText)}</title><rect class="direction-tag-bg" x="${(gx - chipW / 2).toFixed(2)}" y="${(gy - chipH / 2).toFixed(2)}" width="${chipW.toFixed(2)}" height="${chipH.toFixed(2)}" rx="${(6 * m).toFixed(2)}" transform="rotate(${rot} ${gx.toFixed(2)} ${gy.toFixed(2)})" fill="${chipFill}"/><text class="direction-tag" x="${gx.toFixed(2)}" y="${gy.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot} ${gx.toFixed(2)} ${gy.toFixed(2)})" textLength="${Math.max(30, chipW - 12 * m).toFixed(2)}" lengthAdjust="spacing" style="font-size:${(5.5 * m).toFixed(2)}px">${sxEscapeHtmlText(chipText)}</text></g>`;
-            } else if (g && S && d && sxShowMapSliders) {
-                const t = sxRatingRecord(e, S), n = l - o, i = c - s, d = Math.hypot(n, i), p = n / d, h = i / d, g = 180 * Math.atan2(i, n) / Math.PI, m = sxControlScale(sxD, u), f = $.keys, y = $.labels, b = !$.single && "give" === y[0] && "receive" === y[1], v = e => Za.controlTagWidth(e, "pair") * m, w = {};
-                // On-map pole tips (Build 2026-11-18): each pole label
-                // carries the exact pole line the placard shows for the
-                // same pole (same helper), so the shared tooltip popup
-                // shows byte-identical text on the map and the placard.
-                // Labels are focusable so keyboard focus shows the tip too.
-                const sxPoleTipAttrs = k => {
-                    const tip = (typeof sxPoleLine === "function") ? sxPoleLine(e, f[k]) : null;
-                    // Pole-name color: the shared tooltip paints its name
-                    // in the pole's color; a pole with no color stays plain.
-                    const col = tip && (typeof sxPoleColor === "function") ? sxPoleColor(e, f[k]) : null;
-                    return (tip ? ` data-ui-tooltip="${sxEscapeHtmlText(tip)}" data-tooltip-name="${sxEscapeHtmlText(y[k] || f[k])}"${col ? ` data-tooltip-name-color="${col}"` : ""} data-tooltip-tap-first` : "") + ` tabindex="0"`;
-                };
-                if ($.octad) {
-                    // 8-Pole Octad Widget on Hypermap:
-                    // Regular octagon deformation polygon
-                    const iconR = (null != sxLeafD ? sxLeafD : u * mapFontScale()) / 2;
-                    const spanW = 68 * m;
-                    const dCenter = iconR + spanW / 2 + 4 * m;
-                    const cx = l + p * dCenter, cy = c + h * dCenter;
-                    const r = spanW / 2;
-                    const baseAngle = Math.atan2(h, p); // Top pole points outward radially along spoke
-
-                    // 8 vertices (45 deg = PI / 4 step)
-                    const P = [];
-                    for (let k = 0; k < 8; k++) {
-                        const phi = baseAngle - Math.PI / 2 + k * (Math.PI / 4);
-                        P.push({ x: cx + r * Math.cos(phi), y: cy + r * Math.sin(phi), phi });
-                    }
-
-                    const ratings = f.map(k => (t[k + "Known"] ? t[k] : 0));
-                    const isKnown = f.some(k => Boolean(t[k + "Known"]));
-                    const maxR = sxSignedIntensity(ratings);
-                    const maxAbsR = Math.max(...ratings.map(v => Math.abs(v)));
-                    const fillCol = isKnown ? sxInterestColor(maxR) : "rgba(103, 232, 249, 0.45)";
-
-                    const S = P.map((pt, k) => {
-                        const dk = maxAbsR > 0 ? Math.abs(ratings[k]) / maxAbsR : 0;
-                        return { x: cx + (pt.x - cx) * dk, y: cy + (pt.y - cy) * dk };
-                    });
-
-                    const isAct = Boolean(Nt && Nt.id === e);
-                    const actCls = isAct ? " active-rating" : "";
-                    const ariaTxt = isKnown ? f.map((k, i) => `${y[i] || k}: ${Math.round(ratings[i])}`).join(", ") : "Unrated";
-
-                    D += `<g class="direction-control map-octad-control${actCls}" data-id="${e}" data-direction="octad" data-base-cx="${cx.toFixed(1)}" data-base-cy="${cy.toFixed(1)}" data-control-scale="${m}" data-tag-width="${spanW.toFixed(1)}" data-tag-height="${spanW.toFixed(1)}">`;
-                    // Reference octagon outline
-                    const polyRef = P.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
-                    D += `<polygon points="${polyRef}" fill="rgba(15,23,42,0.4)" stroke="rgba(255,255,255,0.3)" stroke-width="${1.2 * m}"/>`;
-                    // Radial axes
-                    P.forEach(pt => {
-                        D += `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${pt.x.toFixed(1)}" y2="${pt.y.toFixed(1)}" stroke="rgba(255,255,255,0.25)" stroke-dasharray="2,2" stroke-width="${0.8 * m}"/>`;
-                    });
-                    // Deformed Polygon
-                    const polyPts = S.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
-                    D += `<polygon points="${polyPts}" fill="${fillCol}" fill-opacity="0.45" stroke="#ffffff" stroke-width="${1.8 * m}"/>`;
-                    // Vertex dots
-                    const octCols = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"];
-                    S.forEach((pt, k) => {
-                        D += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${3.5 * m}" fill="${octCols[k]}" stroke="#ffffff" stroke-width="${1 * m}"/>`;
-                    });
-                    // Hit Target first: pole labels paint on top so they stay hoverable for their tips.
-                    // Hit Target
-                    D += `<polygon class="direction-hit map-octad-hit" data-id="${e}" data-direction="octad" points="${polyRef}" fill="transparent" cursor="pointer" role="slider" aria-label="${e}, Octad 8-pole dynamic. ${ariaTxt}. Drag a vertex to set that pole." tabindex="0"><title>${e} (Octad): ${ariaTxt}</title></polygon>`;
-                    // Labels
-                    P.forEach((pt, k) => {
-                        const lx = pt.x + (pt.x - cx) * 0.28;
-                        const ly = pt.y + (pt.y - cy) * 0.28;
-                        D += `<text class="map-octad-label"${sxPoleTipAttrs(k)} x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="${octCols[k]}" style="font-size:${5 * m}px;font-weight:700;">${(y[k] || f[k]).slice(0, 10)}</text>`;
-                    });
-                    D += `</g>`;
-                } else if ($.heptad) {
-                    // 7-Pole Heptad Widget on Hypermap:
-                    // Regular heptagon deformation polygon
-                    const iconR = (null != sxLeafD ? sxLeafD : u * mapFontScale()) / 2;
-                    const spanW = 64 * m;
-                    const dCenter = iconR + spanW / 2 + 4 * m;
-                    const cx = l + p * dCenter, cy = c + h * dCenter;
-                    const r = spanW / 2;
-                    const baseAngle = Math.atan2(h, p); // Top pole points outward radially along spoke
-
-                    // 7 vertices
-                    const P = [];
-                    for (let k = 0; k < 7; k++) {
-                        const phi = baseAngle - Math.PI / 2 + k * (2 * Math.PI / 7);
-                        P.push({ x: cx + r * Math.cos(phi), y: cy + r * Math.sin(phi), phi });
-                    }
-
-                    const ratings = f.map(k => (t[k + "Known"] ? t[k] : 0));
-                    const isKnown = f.some(k => Boolean(t[k + "Known"]));
-                    const maxR = sxSignedIntensity(ratings);
-                    const maxAbsR = Math.max(...ratings.map(v => Math.abs(v)));
-                    const fillCol = isKnown ? sxInterestColor(maxR) : "rgba(103, 232, 249, 0.45)";
-
-                    const S = P.map((pt, k) => {
-                        const dk = maxAbsR > 0 ? Math.abs(ratings[k]) / maxAbsR : 0;
-                        return { x: cx + (pt.x - cx) * dk, y: cy + (pt.y - cy) * dk };
-                    });
-
-                    const isAct = Boolean(Nt && Nt.id === e);
-                    const actCls = isAct ? " active-rating" : "";
-                    const ariaTxt = isKnown ? f.map((k, i) => `${y[i] || k}: ${Math.round(ratings[i])}`).join(", ") : "Unrated";
-
-                    D += `<g class="direction-control map-heptad-control${actCls}" data-id="${e}" data-direction="heptad" data-base-cx="${cx.toFixed(1)}" data-base-cy="${cy.toFixed(1)}" data-control-scale="${m}" data-tag-width="${spanW.toFixed(1)}" data-tag-height="${spanW.toFixed(1)}">`;
-                    // Reference heptagon outline
-                    const polyRef = P.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
-                    D += `<polygon points="${polyRef}" fill="rgba(15,23,42,0.4)" stroke="rgba(255,255,255,0.3)" stroke-width="${1.2 * m}"/>`;
-                    // Radial axes
-                    P.forEach(pt => {
-                        D += `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${pt.x.toFixed(1)}" y2="${pt.y.toFixed(1)}" stroke="rgba(255,255,255,0.25)" stroke-dasharray="2,2" stroke-width="${0.8 * m}"/>`;
-                    });
-                    // Deformed Polygon
-                    const polyPts = S.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
-                    D += `<polygon points="${polyPts}" fill="${fillCol}" fill-opacity="0.45" stroke="#ffffff" stroke-width="${1.8 * m}"/>`;
-                    // Vertex dots
-                    const heptCols = ["#22c55e", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"];
-                    S.forEach((pt, k) => {
-                        D += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${3.5 * m}" fill="${heptCols[k]}" stroke="#ffffff" stroke-width="${1 * m}"/>`;
-                    });
-                    // Hit Target first: pole labels paint on top so they stay hoverable for their tips.
-                    // Hit Target
-                    D += `<polygon class="direction-hit map-heptad-hit" data-id="${e}" data-direction="heptad" points="${polyRef}" fill="transparent" cursor="pointer" role="slider" aria-label="${e}, Heptad 7-pole dynamic. ${ariaTxt}. Drag a vertex to set that pole." tabindex="0"><title>${e} (Heptad): ${ariaTxt}</title></polygon>`;
-                    // Labels
-                    P.forEach((pt, k) => {
-                        const lx = pt.x + (pt.x - cx) * 0.28;
-                        const ly = pt.y + (pt.y - cy) * 0.28;
-                        D += `<text class="map-heptad-label"${sxPoleTipAttrs(k)} x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="${heptCols[k]}" style="font-size:${5.2 * m}px;font-weight:700;">${(y[k] || f[k]).slice(0, 10)}</text>`;
-                    });
-                    D += `</g>`;
-                } else if ($.hexad) {
-                    // 6-Pole Hexad Widget on Hypermap:
-                    // Regular hexagon deformation polygon
-                    const iconR = (null != sxLeafD ? sxLeafD : u * mapFontScale()) / 2;
-                    const spanW = 60 * m;
-                    const dCenter = iconR + spanW / 2 + 4 * m;
-                    const cx = l + p * dCenter, cy = c + h * dCenter;
-                    const r = spanW / 2;
-                    const baseAngle = Math.atan2(h, p); // Top pole points outward radially along spoke
-
-                    // 6 vertices
-                    const P = [];
-                    for (let k = 0; k < 6; k++) {
-                        const phi = baseAngle - Math.PI / 2 + k * (Math.PI / 3);
-                        P.push({ x: cx + r * Math.cos(phi), y: cy + r * Math.sin(phi), phi });
-                    }
-
-                    const ratings = f.map(k => (t[k + "Known"] ? t[k] : 0));
-                    const isKnown = f.some(k => Boolean(t[k + "Known"]));
-                    const maxR = sxSignedIntensity(ratings);
-                    const maxAbsR = Math.max(...ratings.map(v => Math.abs(v)));
-                    const fillCol = isKnown ? sxInterestColor(maxR) : "rgba(103, 232, 249, 0.45)";
-
-                    const S = P.map((pt, k) => {
-                        const dk = maxAbsR > 0 ? Math.abs(ratings[k]) / maxAbsR : 0;
-                        return { x: cx + (pt.x - cx) * dk, y: cy + (pt.y - cy) * dk };
-                    });
-
-                    const isAct = Boolean(Nt && Nt.id === e);
-                    const actCls = isAct ? " active-rating" : "";
-                    const ariaTxt = isKnown ? f.map((k, i) => `${y[i] || k}: ${Math.round(ratings[i])}`).join(", ") : "Unrated";
-
-                    D += `<g class="direction-control map-hexad-control${actCls}" data-id="${e}" data-direction="hexad" data-base-cx="${cx.toFixed(1)}" data-base-cy="${cy.toFixed(1)}" data-control-scale="${m}" data-tag-width="${spanW.toFixed(1)}" data-tag-height="${spanW.toFixed(1)}">`;
-                    // Reference hexagon outline
-                    const polyRef = P.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
-                    D += `<polygon points="${polyRef}" fill="rgba(15,23,42,0.4)" stroke="rgba(255,255,255,0.3)" stroke-width="${1.2 * m}"/>`;
-                    // Radial axes
-                    P.forEach(pt => {
-                        D += `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${pt.x.toFixed(1)}" y2="${pt.y.toFixed(1)}" stroke="rgba(255,255,255,0.25)" stroke-dasharray="2,2" stroke-width="${0.8 * m}"/>`;
-                    });
-                    // Deformed Polygon
-                    const polyPts = S.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
-                    D += `<polygon points="${polyPts}" fill="${fillCol}" fill-opacity="0.45" stroke="#ffffff" stroke-width="${1.8 * m}"/>`;
-                    // Vertex dots
-                    const hexCols = ["#22c55e", "#06b6d4", "#6366f1", "#ef4444", "#f97316", "#eab308"];
-                    S.forEach((pt, k) => {
-                        D += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${3.5 * m}" fill="${hexCols[k]}" stroke="#ffffff" stroke-width="${1 * m}"/>`;
-                    });
-                    // Hit Target first: pole labels paint on top so they stay hoverable for their tips.
-                    // Hit Target
-                    D += `<polygon class="direction-hit map-hexad-hit" data-id="${e}" data-direction="hexad" points="${polyRef}" fill="transparent" cursor="pointer" role="slider" aria-label="${e}, Hexad 6-pole dynamic. ${ariaTxt}. Drag a vertex to set that pole." tabindex="0"><title>${e} (Hexad): ${ariaTxt}</title></polygon>`;
-                    // Labels
-                    P.forEach((pt, k) => {
-                        const lx = pt.x + (pt.x - cx) * 0.28;
-                        const ly = pt.y + (pt.y - cy) * 0.28;
-                        D += `<text class="map-hexad-label"${sxPoleTipAttrs(k)} x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="${hexCols[k]}" style="font-size:${5.5 * m}px;font-weight:700;">${(y[k] || f[k]).slice(0, 10)}</text>`;
-                    });
-                    D += `</g>`;
-                } else if ($.pentad) {
-                    // 5-Pole Pentad Widget on Hypermap:
-                    // Regular pentagon / star deformation polygon
-                    const iconR = (null != sxLeafD ? sxLeafD : u * mapFontScale()) / 2;
-                    const spanW = 56 * m;
-                    const dCenter = iconR + spanW / 2 + 4 * m;
-                    const cx = l + p * dCenter, cy = c + h * dCenter;
-                    const r = spanW / 2;
-                    const baseAngle = Math.atan2(h, p); // Top pole points outward radially along spoke
-
-                    // 5 vertices
-                    const P = [];
-                    for (let k = 0; k < 5; k++) {
-                        const phi = baseAngle - Math.PI / 2 + k * (2 * Math.PI / 5);
-                        P.push({ x: cx + r * Math.cos(phi), y: cy + r * Math.sin(phi), phi });
-                    }
-
-                    const ratings = f.map(k => (t[k + "Known"] ? t[k] : 0));
-                    const isKnown = f.some(k => Boolean(t[k + "Known"]));
-                    const maxR = sxSignedIntensity(ratings);
-                    const maxAbsR = Math.max(...ratings.map(v => Math.abs(v)));
-                    const fillCol = isKnown ? sxInterestColor(maxR) : "rgba(103, 232, 249, 0.45)";
-
-                    const S = P.map((pt, k) => {
-                        const dk = maxAbsR > 0 ? Math.abs(ratings[k]) / maxAbsR : 0;
-                        return { x: cx + (pt.x - cx) * dk, y: cy + (pt.y - cy) * dk };
-                    });
-
-                    const isAct = Boolean(Nt && Nt.id === e);
-                    const actCls = isAct ? " active-rating" : "";
-                    const ariaTxt = isKnown ? f.map((k, i) => `${y[i] || k}: ${Math.round(ratings[i])}`).join(", ") : "Unrated";
-
-                    D += `<g class="direction-control map-pentad-control${actCls}" data-id="${e}" data-direction="pentad" data-base-cx="${cx.toFixed(1)}" data-base-cy="${cy.toFixed(1)}" data-control-scale="${m}" data-tag-width="${spanW.toFixed(1)}" data-tag-height="${spanW.toFixed(1)}">`;
-                    // Reference pentagon outline
-                    const polyRef = P.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
-                    D += `<polygon points="${polyRef}" fill="rgba(15,23,42,0.4)" stroke="rgba(255,255,255,0.3)" stroke-width="${1.2 * m}"/>`;
-                    // Radial axes
-                    P.forEach(pt => {
-                        D += `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${pt.x.toFixed(1)}" y2="${pt.y.toFixed(1)}" stroke="rgba(255,255,255,0.2)" stroke-width="${1 * m}" stroke-dasharray="${2 * m},${2 * m}"/>`;
-                    });
-                    // Deformed polygon
-                    if (isKnown && ratings.some(val => val > 0)) {
-                        const polyDef = S.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
-                        D += `<polygon points="${polyDef}" fill="${fillCol}" fill-opacity="0.55" stroke="#ffffff" stroke-width="${1.4 * m}"/>`;
-                    }
-                    // Pole dots (Purple, Cyan, Amber, Red, Green)
-                    const pentColors = ["#a855f7", "#06b6d4", "#f59e0b", "#ef4444", "#22c55e"];
-                    P.forEach((pt, k) => {
-                        D += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${3 * m}" fill="${pentColors[k]}" stroke="#ffffff" stroke-width="${0.8 * m}"/>`;
-                    });
-                    // Hit Target first: pole labels paint on top so they stay hoverable for their tips.
-                    // Hit polygon
-                    D += `<polygon class="direction-hit map-pentad-hit" data-id="${e}" data-direction="pentad" points="${polyRef}" fill="transparent" pointer-events="all" style="cursor:crosshair" role="slider" aria-label="${sxEscapeHtmlText(y.join(' / '))}: ${ariaTxt}. Drag a vertex to set that pole." tabindex="0"/>`;
-                    // Pole labels
-                    P.forEach((pt, k) => {
-                        const lx = pt.x + Math.cos(pt.phi) * 8 * m;
-                        const ly = pt.y + Math.sin(pt.phi) * 8 * m;
-                        D += `<text class="map-pentad-label"${sxPoleTipAttrs(k)} x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${6.5 * m}px" font-weight="700" fill="${pentColors[k]}">${sxEscapeHtmlText(y[k] || f[k])}</text>`;
-                    });
-                    D += `</g>`;
-                } else if ($.tetrad) {
-                    // 4-Pole Tetrad Widget on Hypermap:
-                    // If archetype === "diamond" (Type II multi-affinity): Radar / Diamond Deformation Polygon
-                    // If archetype === "quad" or "simplex": 4-Pole Square/Cross Continuum
-                    const iconR = (null != sxLeafD ? sxLeafD : u * mapFontScale()) / 2;
-                    const spanW = 54 * m;
-                    const dCenter = iconR + spanW / 2 + 4 * m;
-                    const cx = l + p * dCenter, cy = c + h * dCenter;
-                    const nx = -h, ny = p; // Tangent normal perpendicular to midline radial (p, h)
-
-                    // 4 Orthogonal Pole Vertices:
-                    // Pole 0 (Radial Outward - North - Green): cx + p * (spanW/2), cy + h * (spanW/2)
-                    // Pole 1 (Tangent Right - East - Yellow): cx + nx * (spanW/2), cy + ny * (spanW/2)
-                    // Pole 2 (Radial Inward - South - Red): cx - p * (spanW/2), cy - h * (spanW/2)
-                    // Pole 3 (Tangent Left - West - Blue): cx - nx * (spanW/2), cy - ny * (spanW/2)
-                    const P0 = { x: cx + p * (spanW / 2), y: cy + h * (spanW / 2) };
-                    const P1 = { x: cx + nx * (spanW / 2), y: cy + ny * (spanW / 2) };
-                    const P2 = { x: cx - p * (spanW / 2), y: cy - h * (spanW / 2) };
-                    const P3 = { x: cx - nx * (spanW / 2), y: cy - ny * (spanW / 2) };
-
-                    const r0 = t[f[0] + "Known"] ? t[f[0]] : 0;
-                    const r1 = t[f[1] + "Known"] ? t[f[1]] : 0;
-                    const r2 = t[f[2] + "Known"] ? t[f[2]] : 0;
-                    const r3 = t[f[3] + "Known"] ? t[f[3]] : 0;
-                    const isKnown = Boolean(t[f[0] + "Known"] || t[f[1] + "Known"] || t[f[2] + "Known"] || t[f[3] + "Known"]);
-
-                    // Radar diamond deformation: vertex scale 0 to 1
-                    const maxAbsT = Math.max(Math.abs(r0), Math.abs(r1), Math.abs(r2), Math.abs(r3));
-                    const d0 = maxAbsT > 0 ? Math.abs(r0) / maxAbsT : 0;
-                    const d1 = maxAbsT > 0 ? Math.abs(r1) / maxAbsT : 0;
-                    const d2 = maxAbsT > 0 ? Math.abs(r2) / maxAbsT : 0;
-                    const d3 = maxAbsT > 0 ? Math.abs(r3) / maxAbsT : 0;
-
-                    const S0 = { x: cx + (P0.x - cx) * d0, y: cy + (P0.y - cy) * d0 };
-                    const S1 = { x: cx + (P1.x - cx) * d1, y: cy + (P1.y - cy) * d1 };
-                    const S2 = { x: cx + (P2.x - cx) * d2, y: cy + (P2.y - cy) * d2 };
-                    const S3 = { x: cx + (P3.x - cx) * d3, y: cy + (P3.y - cy) * d3 };
-
-                    const isAct = Boolean(Nt && Nt.id === e);
-                    const actCls = isAct ? " active-rating" : "";
-                    const ariaTxt = isKnown ? `${y[0]}: ${Math.round(r0)}, ${y[1]}: ${Math.round(r1)}, ${y[2]}: ${Math.round(r2)}, ${y[3]}: ${Math.round(r3)}` : "Unrated";
-                    const maxR = sxSignedIntensity([r0, r1, r2, r3]);
-                    const fillCol = isKnown ? sxInterestColor(maxR) : "rgba(103, 232, 249, 0.45)";
-
-                    D += `<g class="direction-control map-tetrad-control${actCls}" data-id="${e}" data-direction="tetrad" data-base-cx="${cx.toFixed(1)}" data-base-cy="${cy.toFixed(1)}" data-control-scale="${m}" data-tag-width="${spanW.toFixed(1)}" data-tag-height="${spanW.toFixed(1)}">`;
-                    // Outer Reference Frame (Diamond Outline)
-                    D += `<polygon points="${P0.x.toFixed(1)},${P0.y.toFixed(1)} ${P1.x.toFixed(1)},${P1.y.toFixed(1)} ${P2.x.toFixed(1)},${P2.y.toFixed(1)} ${P3.x.toFixed(1)},${P3.y.toFixed(1)}" fill="rgba(15,23,42,0.4)" stroke="rgba(255,255,255,0.3)" stroke-width="${1.2 * m}"/>`;
-                    // Orthogonal Crosshairs
-                    D += `<line x1="${P0.x.toFixed(1)}" y1="${P0.y.toFixed(1)}" x2="${P2.x.toFixed(1)}" y2="${P2.y.toFixed(1)}" stroke="rgba(255,255,255,0.2)" stroke-width="${1 * m}" stroke-dasharray="${2 * m},${2 * m}"/>`;
-                    D += `<line x1="${P1.x.toFixed(1)}" y1="${P1.y.toFixed(1)}" x2="${P3.x.toFixed(1)}" y2="${P3.y.toFixed(1)}" stroke="rgba(255,255,255,0.2)" stroke-width="${1 * m}" stroke-dasharray="${2 * m},${2 * m}"/>`;
-                    // Filled deformed diamond polygon
-                    if (isKnown && (d0 > 0 || d1 > 0 || d2 > 0 || d3 > 0)) {
-                        D += `<polygon points="${S0.x.toFixed(1)},${S0.y.toFixed(1)} ${S1.x.toFixed(1)},${S1.y.toFixed(1)} ${S2.x.toFixed(1)},${S2.y.toFixed(1)} ${S3.x.toFixed(1)},${S3.y.toFixed(1)}" fill="${fillCol}" fill-opacity="0.55" stroke="#ffffff" stroke-width="${1.4 * m}"/>`;
-                    }
-                    // Pole Dots (N-Green, E-Yellow, S-Red, W-Blue)
-                    D += `<circle cx="${P0.x.toFixed(1)}" cy="${P0.y.toFixed(1)}" r="${3 * m}" fill="#22c55e" stroke="#ffffff" stroke-width="${0.8 * m}"/>`;
-                    D += `<circle cx="${P1.x.toFixed(1)}" cy="${P1.y.toFixed(1)}" r="${3 * m}" fill="#eab308" stroke="#ffffff" stroke-width="${0.8 * m}"/>`;
-                    D += `<circle cx="${P2.x.toFixed(1)}" cy="${P2.y.toFixed(1)}" r="${3 * m}" fill="#ef4444" stroke="#ffffff" stroke-width="${0.8 * m}"/>`;
-                    D += `<circle cx="${P3.x.toFixed(1)}" cy="${P3.y.toFixed(1)}" r="${3 * m}" fill="#3b82f6" stroke="#ffffff" stroke-width="${0.8 * m}"/>`;
-                    // Hit Target first: pole labels paint on top so they stay hoverable for their tips.
-                    // Hit area
-                    D += `<polygon class="direction-hit map-tetrad-hit" data-id="${e}" data-direction="tetrad" points="${P0.x.toFixed(1)},${P0.y.toFixed(1)} ${P1.x.toFixed(1)},${P1.y.toFixed(1)} ${P2.x.toFixed(1)},${P2.y.toFixed(1)} ${P3.x.toFixed(1)},${P3.y.toFixed(1)}" fill="transparent" pointer-events="all" style="cursor:crosshair" role="slider" aria-label="${sxEscapeHtmlText(y.join(' / '))}: ${ariaTxt}. Drag a corner to set that pole." tabindex="0"/>`;
-                    // Labels
-                    D += `<text class="map-tetrad-label"${sxPoleTipAttrs(0)} x="${(P0.x + p * 8 * m).toFixed(1)}" y="${(P0.y + h * 8 * m).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${6.5 * m}px" font-weight="700" fill="#22c55e">${sxEscapeHtmlText(y[0])}</text>`;
-                    D += `<text class="map-tetrad-label"${sxPoleTipAttrs(1)} x="${(P1.x + nx * 8 * m).toFixed(1)}" y="${(P1.y + ny * 8 * m).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${6.5 * m}px" font-weight="700" fill="#eab308">${sxEscapeHtmlText(y[1])}</text>`;
-                    D += `<text class="map-tetrad-label"${sxPoleTipAttrs(2)} x="${(P2.x - p * 8 * m).toFixed(1)}" y="${(P2.y - h * 8 * m).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${6.5 * m}px" font-weight="700" fill="#ef4444">${sxEscapeHtmlText(y[2])}</text>`;
-                    D += `<text class="map-tetrad-label"${sxPoleTipAttrs(3)} x="${(P3.x - nx * 8 * m).toFixed(1)}" y="${(P3.y - ny * 8 * m).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${6.5 * m}px" font-weight="700" fill="#3b82f6">${sxEscapeHtmlText(y[3])}</text>`;
-                    D += `</g>`;
-                } else if ($.triangle) {
-                    // 2D Barycentric Triangle on Hypermap for Triad Topics
-                    // Orientation: One side tangent to the node's icon,
-                    // with the 'middle position' pole (index 1) radial in line with the node's midline.
-                    const iconR = (null != sxLeafD ? sxLeafD : u * mapFontScale()) / 2;
-                    const baseW = 58 * m;
-                    const triH = baseW * 0.866025; // Equilateral triangle height
-                    const dBase = iconR + 4 * m;
-                    const bx = l + p * dBase, by = c + h * dBase;
-                    const nx = -h, ny = p; // Unit normal vector perpendicular to midline radial (p, h)
-
-                    // Base side: connects Pole 0 (Red) and Pole 2 (Blue), perfectly tangent to the icon circle!
-                    const V0 = { x: bx - nx * (baseW / 2), y: by - ny * (baseW / 2) };
-                    const V2 = { x: bx + nx * (baseW / 2), y: by + ny * (baseW / 2) };
-                    // Apex: Pole 1 (Green, 'middle position' pole), pointing radially along the spoke midline!
-                    const V1 = { x: bx + p * triH, y: by + h * triH };
-
-                    const cx = (V0.x + V1.x + V2.x) / 3, cy = (V0.y + V1.y + V2.y) / 3;
-
-                    const r0 = t[f[0] + "Known"] ? t[f[0]] : 0;
-                    const r1 = t[f[1] + "Known"] ? t[f[1]] : 0;
-                    const r2 = t[f[2] + "Known"] ? t[f[2]] : 0;
-                    const isKnown = Boolean(t[f[0] + "Known"] || t[f[1] + "Known"] || t[f[2] + "Known"]);
-                    const triad = sxMapTriadModel(V0, V1, V2, [ r0, r1, r2 ]);
-                    const maxR = sxSignedIntensity([r0, r1, r2]);
-                    const puckColor = isKnown ? sxInterestColor(maxR) : Ga.FALLBACK_COLOR;
-                    const isAct = Boolean(Nt && Nt.id === e);
-                    const actCls = isAct ? " active-rating" : "";
-                    const ariaTxt = isKnown ? `${y[0]}: ${Math.round(r0)}, ${y[1]}: ${Math.round(r1)}, ${y[2]}: ${Math.round(r2)}` : "Unrated";
-                    const gradId = `tri-grad-${A}`;
-
-                    D += `<g class="direction-control map-triad-control${actCls}" data-id="${e}" data-direction="triangle" data-base-cx="${cx.toFixed(1)}" data-base-cy="${cy.toFixed(1)}" data-control-scale="${m}" data-tag-width="${(4 * triH / 3).toFixed(1)}" data-tag-height="${(4 * triH / 3).toFixed(1)}">`;
-                    D += `<defs><linearGradient id="${gradId}" x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${V1.x.toFixed(1)}" y2="${V1.y.toFixed(1)}" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/><stop offset="50%" stop-color="#ef4444" stop-opacity="0.35"/><stop offset="100%" stop-color="#22c55e" stop-opacity="0.45"/></linearGradient></defs>`;
-                    D += `<polygon class="map-triangle-frame" points="${V0.x.toFixed(1)},${V0.y.toFixed(1)} ${V1.x.toFixed(1)},${V1.y.toFixed(1)} ${V2.x.toFixed(1)},${V2.y.toFixed(1)}" fill="url(#${gradId})" stroke="rgba(255,255,255,0.45)" stroke-width="${1.8 * m}" stroke-linejoin="round"/>`;
-                    D += `<line x1="${V0.x.toFixed(1)}" y1="${V0.y.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="rgba(255,255,255,0.2)" stroke-width="${1 * m}" stroke-dasharray="${3 * m},${3 * m}"/>`;
-                    D += `<line x1="${V1.x.toFixed(1)}" y1="${V1.y.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="rgba(255,255,255,0.2)" stroke-width="${1 * m}" stroke-dasharray="${3 * m},${3 * m}"/>`;
-                    D += `<line x1="${V2.x.toFixed(1)}" y1="${V2.y.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="rgba(255,255,255,0.2)" stroke-width="${1 * m}" stroke-dasharray="${3 * m},${3 * m}"/>`;
-                    // RGB Pole dots
-                    D += `<circle cx="${V0.x.toFixed(1)}" cy="${V0.y.toFixed(1)}" r="${3.5 * m}" fill="#ef4444" stroke="#ffffff" stroke-width="${0.8 * m}"/>`;
-                    D += `<circle cx="${V1.x.toFixed(1)}" cy="${V1.y.toFixed(1)}" r="${3.5 * m}" fill="#22c55e" stroke="#ffffff" stroke-width="${0.8 * m}"/>`;
-                    D += `<circle cx="${V2.x.toFixed(1)}" cy="${V2.y.toFixed(1)}" r="${3.5 * m}" fill="#3b82f6" stroke="#ffffff" stroke-width="${0.8 * m}"/>`;
-                    // Hit Target first: pole labels paint on top so they stay hoverable for their tips.
-                    D += `<polygon class="${triad.hit.cls}" data-id="${e}" data-direction="triangle" data-v0x="${triad.hit.points[0].x.toFixed(1)}" data-v0y="${triad.hit.points[0].y.toFixed(1)}" data-v1x="${triad.hit.points[1].x.toFixed(1)}" data-v1y="${triad.hit.points[1].y.toFixed(1)}" data-v2x="${triad.hit.points[2].x.toFixed(1)}" data-v2y="${triad.hit.points[2].y.toFixed(1)}" points="${triad.hit.points[0].x.toFixed(1)},${triad.hit.points[0].y.toFixed(1)} ${triad.hit.points[1].x.toFixed(1)},${triad.hit.points[1].y.toFixed(1)} ${triad.hit.points[2].x.toFixed(1)},${triad.hit.points[2].y.toFixed(1)}" fill="transparent" pointer-events="all" style="cursor:crosshair" role="slider" aria-label="${sxEscapeHtmlText(y.join(' / '))}: ${ariaTxt}. Drag to adjust triad balance." tabindex="0"/>`;
-                    // Labels offset outward from each vertex
-                    const l0x = V0.x - nx * 9 * m, l0y = V0.y - ny * 9 * m;
-                    const l1x = V1.x + p * 12 * m, l1y = V1.y + h * 12 * m;
-                    const l2x = V2.x + nx * 9 * m, l2y = V2.y + ny * 9 * m;
-                    D += `<text class="map-triangle-label"${sxPoleTipAttrs(0)} x="${l0x.toFixed(1)}" y="${l0y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${8 * m}px" font-weight="700" fill="#ef4444">${sxEscapeHtmlText(y[0])}</text>`;
-                    D += `<text class="map-triangle-label"${sxPoleTipAttrs(1)} x="${l1x.toFixed(1)}" y="${l1y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${8 * m}px" font-weight="700" fill="#22c55e">${sxEscapeHtmlText(y[1])}</text>`;
-                    D += `<text class="map-triangle-label"${sxPoleTipAttrs(2)} x="${l2x.toFixed(1)}" y="${l2y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${8 * m}px" font-weight="700" fill="#3b82f6">${sxEscapeHtmlText(y[2])}</text>`;
-                    triad.pucks.forEach(puck => { D += `<circle class="${puck.cls}${actCls}" data-id="${e}" data-direction="triangle" data-placement="${puck.side}" pointer-events="none" cx="${puck.x.toFixed(1)}" cy="${puck.y.toFixed(1)}" r="${7.5 * m}" fill="${puckColor}" stroke="#ffffff" stroke-width="${1.5 * m}"/>`; });
-                    D += `</g>`;
-                } else {
-                    f.forEach((k, idx) => {
-                        w[k] = ($.single ? Za.controlTagWidth(y[idx], "single") : v(y[idx])) || 30 * m;
-                    });
-                    const k = ($.single ? 20 : 24) * m, x = 320 * m, E = sxRailPx(m);
-                    let C = $.single ? [ 0 ] : (f.length === 3 ? [ -w[f[0]] - 4 * m, 0, w[f[2]] + 4 * m ] : [ -w[f[0]] / 2, w[f[1]] / 2 ]);
-                // Slider blow-up repair (2026-11-01): E (the rating rail's stroke-width) was 44 * mapFontScale() - unbounded and font-derived, so at the baked fontScale 40 the rail rendered 1760 screen px thick (non-scaling-stroke) and one inadvertently picked slider filled the viewport at high zoom-out. It is now the fixed 44 of the 44px spec at every font scale and zoom, matching the .rating-rail CSS rule. Track length (x = 320 * m, map units, camera-scaled) is unchanged.
-                // Slider size repair #2 (2026-11-01): E now comes from sxRailPx(m) - 14% of the track's delivered screen length at the current camera, capped at the same fixed 44 - so the attribute, the .rating-rail CSS variable, and the hit strokes all agree at every zoom instead of the fixed 44px thickness dwarfing the shrunken track at Full zoom-out.
-                f.forEach((n, i) => {
-                    let sxRingHit = "", sxDiscHit = "";
-                    const o = w[n], s = o + 10 * m, d = C[i], u = l - p * d, f = c - h * d, v = u - a * x / 2, M = f - r * x / 2, I = u + a * x / 2, P = f + r * x / 2, L = `M ${v.toFixed(2)} ${M.toFixed(2)} L ${I.toFixed(2)} ${P.toFixed(2)}`, T = s / 2, F = `M ${(u - p * T).toFixed(2)} ${(f - h * T).toFixed(2)} L ${(u + p * T).toFixed(2)} ${(f + h * T).toFixed(2)}`, N = `grad-${A}-${n}`, _ = t[n + "Known"], R = _ ? t[n] : 0, O = (R + 100) / 200, B = Boolean(t[n + "Derived"]), j = Math.round(R), q = _ ? B ? `${j}, rolled up from ${t[n + "RatedChildren"]} of ${t.childCount} child topics` : String(j) : "Unrated", H = sxGiveReceiveNounText(e, n), W = sxClassicFlankText(e, n, S), U = Boolean(Nt && Nt.id === e && Nt.direction === n), G = U ? " active-rating" : "", K = `data-id="${e}" data-direction="${n}" data-x0="${v}" data-y0="${M}" data-x1="${I}" data-y1="${P}" data-nx="${a}" data-ny="${r}" data-offset="0"`, z = v + (I - v) * O, V = M + (P - M) * O, Y = $.single ? 1 : 0 === i ? -1 : 1, X = u + p * Y * (o / 2), Z = f + h * Y * (o / 2), Q = _ ? sxInterestColor(R) : Ga.FALLBACK_COLOR;
-                    D += `<g class="direction-control${$.single ? " single-label-control" : ""}${G}" data-id="${e}" data-direction="${n}"${W ? ` data-rating-tooltip="${sxEscapeHtmlText(W)}"` : ""} data-derived="${B}" data-base-cx="${u}" data-base-cy="${f}" data-base-angle="${g}" data-index="${i}" data-tag-width="${o}" data-tag-height="${k}" data-control-scale="${m}" style="--sx-rail-px:${E.toFixed(1)}px;--sx-rail-hit-px:${Math.max(14, Math.min(44, E * 1.6)).toFixed(1)}px">`, 
-                    D += `<defs><linearGradient id="${N}" gradientUnits="userSpaceOnUse" x1="${v}" y1="${M}" x2="${I}" y2="${P}"><stop offset="0" stop-color="var(--red-deep)"/><stop offset=".5" stop-color="var(--curious)"/><stop offset="1" stop-color="var(--green-deep)"/></linearGradient></defs>`, 
-                    D += `<path class="visual-rail rating-rail${G}" data-id="${e}" data-direction="${n}" d="${L}" fill="none" stroke="url(#${N})" stroke-width="${E}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`, 
-                    // Trilinear line: one rail, two pucks. The filled disc
-                    // is the advocacy position, the ring is receptivity.
-                    // A single-placement line keeps the one thumb.
-                    (n === "line" && typeof sxDualPlacements === "function" && sxDualPlacements(e)) ? (function() {
-                        const advObj = t.advocacy, recObj = t.receptivity;
-                        const advKnown = Boolean(advObj && (advObj.known || t.advocacyKnown) && Number.isFinite(Number(advObj.line)));
-                        const recKnown = Boolean(recObj && (recObj.known || t.receptivityKnown) && Number.isFinite(Number(recObj.line)));
-                        const advV = advKnown ? Number(advObj.line) : (_ ? R : 0);
-                        const recV = recKnown ? Number(recObj.line) : 0;
-                        const aT = (Math.max(-100, Math.min(100, advV)) + 100) / 200, rT = (Math.max(-100, Math.min(100, recV)) + 100) / 200;
-                        const ax = v + (I - v) * aT, ay = M + (P - M) * aT, rx = v + (I - v) * rT, ry = M + (P - M) * rT;
-                        const advCol = (advKnown || _) ? sxInterestColor(advV) : "rgba(255,255,255,0.55)";
-                        const recCol = recKnown ? sxInterestColor(recV) : "rgba(56,189,248,0.9)";
-                        D += `<circle class="slider-thumb map-line-disc${G}" data-id="${e}" data-direction="${n}" data-placement="advocacy" pointer-events="none" cx="${ax.toFixed(2)}" cy="${ay.toFixed(2)}" r="${8 * m}" fill="${advCol}" stroke="#0f172a" stroke-width="${1.4 * m}"/>`;
-                        D += `<circle class="slider-thumb map-line-ring${recKnown ? "" : " is-unrated"}${G}" data-id="${e}" data-direction="${n}" data-placement="receptivity" pointer-events="none" cx="${rx.toFixed(2)}" cy="${ry.toFixed(2)}" r="${13 * m}" fill="none" stroke="${recCol}" stroke-width="${3.2 * m}"${recKnown ? "" : ` stroke-dasharray="${3 * m} ${2.5 * m}"`}/>`;
-                        // Screen-sized grabs. A non-scaling stroke on these
-                        // circles does not hit-test where it is drawn, and
-                        // the tag's wide stroke sits on the spoke centre.
-                        // The disc is a filled 12px circle. The ring is a
-                        // filled band from 16px to 28px, so the two stay
-                        // grabbable when they share a position.
-                        let sxHitPer = 0.01;
-                        try {
-                            const sxCtm = In.getScreenCTM();
-                            if (sxCtm) sxHitPer = Math.hypot(sxCtm.a, sxCtm.b) || sxHitPer;
-                        } catch (sxHitErr) { window.SX.sxErrLog("02f-spoke-geometry:566", sxHitErr); }
-                        const sxPxToMap = px => px / (sxHitPer > 1e-6 ? sxHitPer : 0.01);
-                        const sxDiscR = sxPxToMap(12), sxRingIn = sxPxToMap(16), sxRingOut = sxPxToMap(28);
-                        const sxDonut = (cx0, cy0, outer, inner) => {
-                            const lap = rad => `M ${(cx0 - rad).toFixed(2)} ${cy0.toFixed(2)} a ${rad.toFixed(2)} ${rad.toFixed(2)} 0 1 0 ${(2 * rad).toFixed(2)} 0 a ${rad.toFixed(2)} ${rad.toFixed(2)} 0 1 0 ${(-2 * rad).toFixed(2)} 0`;
-                            return lap(outer) + lap(inner);
-                        };
-                        sxRingHit = `<path class="rating-track-hit map-line-ring-hit" data-id="${e}" data-direction="${n}" data-placement="receptivity" data-x0="${v}" data-y0="${M}" data-x1="${I}" data-y1="${P}" data-nx="${a}" data-ny="${r}" data-offset="0" fill="transparent" fill-rule="evenodd" stroke="none" d="${sxDonut(rx, ry, sxRingOut, sxRingIn)}"/>`;
-                        sxDiscHit = `<circle class="rating-track-hit map-line-disc-hit" data-id="${e}" data-direction="${n}" data-placement="advocacy" data-x0="${v}" data-y0="${M}" data-x1="${I}" data-y1="${P}" data-nx="${a}" data-ny="${r}" data-offset="0" cx="${ax.toFixed(2)}" cy="${ay.toFixed(2)}" r="${sxDiscR.toFixed(2)}" fill="transparent" stroke="none"/>`;
-                    })() : ((_ || U) && (D += `<circle class="slider-thumb${G}" data-id="${e}" data-direction="${n}" cx="${z.toFixed(2)}" cy="${V.toFixed(2)}" r="${10 * m}" fill="${sxInterestColor(R)}"/>`)),
-                    D += `<path class="rating-track-hit${G}" ${K}${sxRingHit ? ` data-placement="advocacy"` : ""} d="${L}"/>`;
-                    const J = U ? `tabindex="0" role="button" aria-label="Clear ${sxEscapeHtmlText(`${sxRoleLabelText(e, n)}${H ? ` ${H}` : ""}`)} rating"` : 'tabindex="-1" aria-hidden="true"', ee = g + 90;
-                    D += `<g class="rating-clear${G}" data-id="${e}" data-direction="${n}"><rect class="rating-clear-bg" x="${(X - 23 * (mapFontScale() * sxF / 3)).toFixed(2)}" y="${(Z - 10 * (mapFontScale() * sxF / 3)).toFixed(2)}" width="${46 * (mapFontScale() * sxF / 3)}" height="${20 * (mapFontScale() * sxF / 3)}" rx="5" transform="rotate(${ee.toFixed(2)} ${X.toFixed(2)} ${Z.toFixed(2)})"/><rect class="rating-clear-hit" data-id="${e}" data-direction="${n}" x="${(X - 28).toFixed(2)}" y="${(Z - 15).toFixed(2)}" width="56" height="30" rx="7" transform="rotate(${ee.toFixed(2)} ${X.toFixed(2)} ${Z.toFixed(2)})" ${J}/><text class="rating-clear-text" x="${X.toFixed(2)}" y="${Z.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${ee.toFixed(2)} ${X.toFixed(2)} ${Z.toFixed(2)})">Clear</text></g>`, 
-                    D += `<path class="direction-hit" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="${_ ? j : 0}" aria-valuetext="${q}" aria-label="${sxEscapeHtmlText(`${sxRoleLabelText(e, n)}${H ? `: ${H}` : ""}. ${q}. Tap to open its rating scale; drag, then release to choose.`)}" aria-expanded="${U}" ${K}${sxRingHit ? ` data-placement="advocacy"` : ""} d="${F}"/>`,
-                    $.single && (D += `<rect class="direction-tag-occluder" x="${(u - o / 2 - 3 * m).toFixed(2)}" y="${(f - k / 2 - 3 * m).toFixed(2)}" width="${(o + 6 * m).toFixed(2)}" height="${(k + 6 * m).toFixed(2)}" rx="${7 * m}" transform="rotate(${g.toFixed(2)} ${u.toFixed(2)} ${f.toFixed(2)})"/>`), 
-                    D += `<rect class="direction-tag-bg" data-id="${e}" data-direction="${n}" x="${(u - o / 2).toFixed(2)}" y="${(f - k / 2).toFixed(2)}" width="${o}" height="${k}" rx="${5 * m}" transform="rotate(${g.toFixed(2)} ${u.toFixed(2)} ${f.toFixed(2)})" fill="${Q}" opacity="${_ ? 1 : .62}"/>`;
-                    // TAG FILL (ruled 2026-11-02, Jason): the give/receive
-                    // lettering fills its tag capsule - font-size equals
-                    // the tag height k exactly (single 20 * m, pair
-                    // 24 * m), no wasted space top or bottom. The capsule
-                    // takes its width from the word itself at this font
-                    // (Za.controlTagWidth), so the word fits with no
-                    // sideways squeeze and no shrink: the old textLength
-                    // cap (spacingAndGlyphs) is gone.
-                    const te = $.single ? y[i] : b ? "give" === n ? "G" : "R" : y[i], ne = k;
-                    D += `<text class="direction-tag" data-id="${e}" data-direction="${n}" x="${u.toFixed(2)}" y="${f.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${g.toFixed(2)} ${u.toFixed(2)} ${f.toFixed(2)})" style="font-size:${ne}px">${sxEscapeHtmlText(te)}</text>${sxRingHit}${sxDiscHit}</g>`;
-                });
-                }
             }
             if (g && !sxIsBlind() && !x) {
                 const i = sxScoringProfileIds(), a = $.keys || ($.single ? [ "give" ] : [ "give", "receive" ]), r = i.length * a.length, o = (n > 7 ? Math.min(18, 4 + 1.6 * r) : Math.min(14, 3 + 1.4 * r)) * (mapFontScale() * sxF / 3), s = Math.max(1.35, n / Math.min(r, 6)) * (mapFontScale() * sxF / 3);
@@ -21550,184 +21181,15 @@ var H = l.querySelector(".hidden-count-badge");
 }
 
 /* --- Module: 03f1-polygon-math.js --- */
-        /* --- Widget approachability: one shared pole-label system (T5/T6/T3/T7) ---
-           Every polygon widget except the triangle draws its pole names
-           the same way: rotated to the tangent of the circumscribing
-           circle at the vertex (tangent = vertex angle + 90°, normalised
-           to (-90, 90] so no label is ever upside-down), centred 13px out
-           from the vertex along the vertex direction, in one font (bold
-           9px system-ui). A long name slides along that tangent to stay
-           on the canvas; it steps inward only when the tangent cannot
-           save it. The triangle keeps horizontal labels outside its
-           vertices. Each drawn label is recorded on canvas.__sxLabelRects
-           (axis-aligned box + angle + pole key + full name) for the
-           canvas hover hit-test (seam B). */
-var SX_POLE_LABEL_FONT = "bold 9px system-ui, sans-serif";
-var SX_POLE_LABEL_OFFSET = 13;
-        function sxNormTangentDeg(deg) {
-            let d = deg;
-            while (d > 90) d -= 180;
-            while (d <= -90) d += 180;
-            return d;
-        }
-        function sxRecordPoleLabelRect(canvas, text, x, y, w, h, angleDeg, key, name, ax, ay, tw, th) {
-            if (!canvas || !text) return;
-            if (!canvas.__sxLabelRects) canvas.__sxLabelRects = [];
-            canvas.__sxLabelRects.push({
-                text: text,
-                name: name || text,
-                x: Math.round(x * 10) / 10,
-                y: Math.round(y * 10) / 10,
-                w: Math.round(w * 10) / 10,
-                h: Math.round(h * 10) / 10,
-                angle: Math.round(angleDeg * 10) / 10,
-                key: key || "",
-                /* Rotated hit-test frame: anchor + unrotated half-extents.
-                   The axis-aligned box above is the clamp/probe record; the
-                   hit test uses the true rotated shape so long steep labels
-                   don't claim the whole canvas. Defaults = the box itself. */
-                ax: (ax !== undefined ? Math.round(ax * 10) / 10 : Math.round((x + w / 2) * 10) / 10),
-                ay: (ay !== undefined ? Math.round(ay * 10) / 10 : Math.round((y + h / 2) * 10) / 10),
-                tw: (tw !== undefined ? Math.round(tw * 10) / 10 : Math.round(w * 10) / 10),
-                th: (th !== undefined ? Math.round(th * 10) / 10 : Math.round(h * 10) / 10)
-            });
-        }
-        function sxDrawPoleLabelAt(ctx, canvas, ax, ay, angleDeg, text, color, key, name, radialRad, maxWidth) {
-            if (!ctx || !canvas || !text) return;
-            const W = canvas.width, H = canvas.height;
-            const theta = (angleDeg * Math.PI) / 180;
-            ctx.save();
-            ctx.font = SX_POLE_LABEL_FONT;
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            // A name longer than the gap to the next pole wraps, and the
-            // extra lines stack outward so they stay on their own slot.
-            let lines = [text];
-            if (maxWidth > 0 && ctx.measureText(text).width > maxWidth) lines = sxWrapPoleLines(ctx, text, maxWidth);
-            // Numbers not reported on widgets (owner 2026-12-12):
-            // pole labels draw the name alone.
-            const lineH = 11;
-            const tw = Math.max.apply(null, lines.map(l => ctx.measureText(l).width).concat([1]));
-            const th = lines.length * lineH;
-            if (lines.length > 1 && typeof radialRad === "number") {
-                const extra = (lines.length - 1) * lineH / 2;
-                ax += Math.cos(radialRad) * extra;
-                ay += Math.sin(radialRad) * extra;
-            }
-            const c = Math.abs(Math.cos(theta)), s = Math.abs(Math.sin(theta));
-            const bw = tw * c + th * s, bh = tw * s + th * c;
-            const pad = 2;
-            if (typeof radialRad === "number") {
-                // Stay on the circumcircle. Slide along the tangent first
-                // so a long name moves sideways around the rim. Only the
-                // leftover, the part the tangent cannot fix, steps inward.
-                const ux = Math.cos(radialRad), uy = Math.sin(radialRad);
-                const tx = -uy, ty = ux;
-                const overflow = (x, y) => ({
-                    dx: x < bw / 2 + pad ? bw / 2 + pad - x : x > W - bw / 2 - pad ? W - bw / 2 - pad - x : 0,
-                    dy: y < bh / 2 + pad ? bh / 2 + pad - y : y > H - bh / 2 - pad ? H - bh / 2 - pad - y : 0
-                });
-                let corr = overflow(ax, ay);
-                const slide = corr.dx * tx + corr.dy * ty;
-                ax += tx * slide;
-                ay += ty * slide;
-                corr = overflow(ax, ay);
-                const inward = corr.dx * ux + corr.dy * uy;
-                if (inward < 0) { ax += ux * inward; ay += uy * inward; }
-                corr = overflow(ax, ay);
-                ax += corr.dx;
-                ay += corr.dy;
-            } else {
-                ax = Math.max(bw / 2 + pad, Math.min(W - bw / 2 - pad, ax));
-                ay = Math.max(bh / 2 + pad, Math.min(H - bh / 2 - pad, ay));
-            }
-            ctx.translate(ax, ay);
-            ctx.rotate(theta);
-            ctx.fillStyle = color;
-            // Line 0 sits at the top of the rotated text, so the name
-            // reads in order. The block center was already shifted outward.
-            lines.forEach((ln, i) => {
-                ctx.fillText(ln, 0, (i - (lines.length - 1) / 2) * lineH);
-            });
-            ctx.restore();
-            sxRecordPoleLabelRect(canvas, lines.join(" "), ax - bw / 2, ay - bh / 2, bw, bh, angleDeg, key, name, ax, ay, tw, th);
-        }
-        function sxDrawPoleLabel(ctx, canvas, vx, vy, angleRad, text, color, key, name, nPoles, radius) {
-            if (!ctx || !canvas || !text) return;
-            const tangentDeg = sxNormTangentDeg((angleRad * 180) / Math.PI + 90);
-            const dx = Math.cos(angleRad), dy = Math.sin(angleRad);
-            const labelR = (Number(radius) || 0) + SX_POLE_LABEL_OFFSET;
-            const slot = nPoles >= 3 && labelR > 0 ? Math.max(36, labelR * 2 * Math.PI / nPoles * 0.82) : 0;
-            sxDrawPoleLabelAt(ctx, canvas, vx + dx * SX_POLE_LABEL_OFFSET, vy + dy * SX_POLE_LABEL_OFFSET, tangentDeg, text, color, key, name || text, angleRad, slot);
-        }
-        function sxPoleLabels(shape, n) {
-            // Label, else pole key, else "" - never a "Pole N" fallback (T7).
-            const out = [];
-            for (let k = 0; k < n; k++) {
-                out.push((shape && shape.labels && shape.labels[k]) || (shape && shape.keys && shape.keys[k]) || "");
-            }
-            return out;
-        }
-        function sxShortAxisWord(label) {
-            // "X-Axis (Give / Electron-Pair Donor)" -> "X-Axis"; a plain
-            // verb like "overpower" passes through unchanged (T4/T2).
-            const s = String(label || "");
-            if (!s) return "";
-            const cut = s.indexOf(" (");
-            return (cut >= 0 ? s.slice(0, cut) : s).trim();
-        }
-        function sxShortRoleWord(label, fallback) {
-            // Parenthetical last word: "X-Axis (Give / Electron-Pair
-            // Donor)" -> "Donor"; plain "Give"/"Receive" -> "Giver"/"Receiver".
-            const s = String(label || "");
-            if (!s) return fallback;
-            const m = /\(([^)]*)\)\s*$/.exec(s);
-            const inner = m ? m[1] : s;
-            const parts = inner.split("/").map(x => x.trim()).filter(Boolean);
-            const last = parts.length ? parts[parts.length - 1] : inner;
-            const words = last.split(/\s+/).filter(Boolean);
-            const w = words.length ? words[words.length - 1] : fallback;
-            if (/^give$/i.test(w)) return "Giver";
-            if (/^receive$/i.test(w)) return "Receiver";
-            return w;
-        }
-        function sxSwitchboxRoleWords(topicId) {
-            // Short role words from the topic's own labels; the classic
-            // Sexcapades names apply only on the Sexcapades skin (T2).
-            const classic = !window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades";
-            let g = "Giver", r = "Receiver";
-            if (topicId && typeof sxWidgetConfig === "function") {
-                const shape = sxWidgetConfig(topicId);
-                if (shape && shape.labels) {
-                    if (shape.labels[0]) g = sxShortRoleWord(shape.labels[0], "Giver");
-                    if (shape.labels[1]) r = sxShortRoleWord(shape.labels[1], "Receiver");
-                }
-            }
-            return { g: g, r: r, classic: classic };
-        }
-        function sxSetSwitchboxQuadrants(topicId) {
-            const words = sxSwitchboxRoleWords(topicId);
-            const names = words.classic
-                ? { tl: "Bottom / Receiver", tr: "Versatile Switch", bl: "Hard Red Limit", br: "Top / Giver" }
-                : { tl: words.r + " only", tr: "Both " + words.g + " + " + words.r, bl: "Neither (limit)", br: words.g + " only" };
-            const set = (cls, text) => {
-                const el = document.querySelector("#markSwitchboxWrap " + cls + " .mark-quad-name");
-                if (el) el.textContent = text;
-            };
-            set(".mark-quad-tl", names.tl);
-            set(".mark-quad-tr", names.tr);
-            set(".mark-quad-bl", names.bl);
-            set(".mark-quad-br", names.br);
-        }
-        // One pole's color, by shape and pole index — the single source
-        // of truth for pole colors (the widget readout rows' pCol logic,
-        // moved here so the tooltips can share it). Shape flags and
-        // index order match 03f-polygon-widgets.js exactly: octad 8,
-        // heptad 7, hexad 6, pentad 5, compass/tetrad 4, triad 3,
-        // 2-pole (give/receive) 2. Returns null when the topic has no
-        // widget config or the key is not one of its poles. The optional
-        // profileId keeps the widget readout's explicit profile (pId);
-        // other callers omit it and take the active profile.
+        /* Pole colour/line + intensity derivations kept after the
+           canonical widget migration (2026-12-16): the renderer is
+           SXPlacardWidget; these helpers serve hovertips, scoring
+           and intensity seeding. */
+var SX_COMPASS_COLORS = ["#22c55e", "#eab308", "#ef4444", "#3b82f6"];
+var SX_PENTAD_COLORS = ["#a855f7", "#06b6d4", "#f59e0b", "#ef4444", "#22c55e"];
+var SX_HEXAD_COLORS = ["#22c55e", "#06b6d4", "#6366f1", "#ef4444", "#f97316", "#eab308"];
+var SX_HEPTAD_COLORS = ["#22c55e", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"];
+var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"];
         function sxPoleColor(topicId, key, profileId) {
             if (!topicId || !key) return null;
             if (typeof sxWidgetConfig !== "function") return null;
@@ -21803,233 +21265,6 @@ var SX_POLE_LABEL_OFFSET = 13;
             }
             return null;
         }
-        function sxSetPoleTip(el, topicId, key) {
-            if (!el) return;
-            const line = sxPoleLine(topicId, key);
-            if (line) {
-                el.setAttribute("data-ui-tooltip", line);
-                const sep = line.indexOf(" — ");
-                const name = sep !== -1 ? line.slice(0, sep).trim() : (el.textContent?.trim() || key);
-                const def = sep !== -1 ? line.slice(sep + 3).trim() : line;
-                el.setAttribute("data-tooltip-name", name);
-                el.setAttribute("data-tooltip-definition", def);
-                el.setAttribute("data-tooltip-tap-first", "");
-                el.setAttribute("data-tooltip-topic-id", topicId);
-                el.setAttribute("data-tooltip-pole-key", key);
-                // Pole-name color: the shared tooltip paints its name in
-                // the pole's color; a pole with no color leaves it plain.
-                const col = (typeof sxPoleColor === "function") ? sxPoleColor(topicId, key) : null;
-                if (col) el.setAttribute("data-tooltip-name-color", col);
-                else el.removeAttribute("data-tooltip-name-color");
-                el.dataset.ratingTooltip = line;
-            } else {
-                el.removeAttribute("data-ui-tooltip");
-                el.removeAttribute("data-tooltip-name");
-                el.removeAttribute("data-tooltip-definition");
-                el.removeAttribute("data-tooltip-tap-first");
-                el.removeAttribute("data-tooltip-topic-id");
-                el.removeAttribute("data-tooltip-pole-key");
-                el.removeAttribute("data-tooltip-name-color");
-                delete el.dataset.ratingTooltip;
-            }
-        }
-        function sxSetMeterLine(wrap, topicId) {
-            // T9: label the intensity slider with the metered word, from
-            // the skin JSON (per-skin default word, per-topic override).
-            // Suppress the redundant "What this measures: ..." line.
-            if (!wrap) return;
-            const existingLine = wrap.querySelector(":scope > .sx-meter-line");
-            if (existingLine) existingLine.remove();
-
-            const word = (typeof window.SX.SX_METER_FOR_TOPIC === "function") ? window.SX.SX_METER_FOR_TOPIC(topicId) : null;
-            const labelText = word ? (word.charAt(0).toUpperCase() + word.slice(1)) : "Intensity";
-
-            // Update any slider label in this wrap or the dialog stage
-            const labels = wrap.querySelectorAll(".mark-tri-slider-label");
-            labels.forEach(l => { l.textContent = labelText; });
-            const directLabel = wrap.querySelector(".mark-tri-slider-label");
-            if (!directLabel) {
-                // If wrap is parent container or dialog, search within it
-                const stageLabels = document.querySelectorAll("#hotListWidgetDialog .mark-tri-slider-label, #markMenu .mark-tri-slider-label");
-                stageLabels.forEach(l => {
-                    if (wrap.contains(l)) l.textContent = labelText;
-                });
-            }
-        }
-        function sxHitPoleLabel(canvas, evt) {
-            const rects = canvas.__sxLabelRects;
-            if (!rects || !rects.length) return null;
-            const rect = canvas.getBoundingClientRect();
-            const px = (evt.clientX - rect.left) * (canvas.width / rect.width);
-            const py = (evt.clientY - rect.top) * (canvas.height / rect.height);
-            for (let i = 0; i < rects.length; i++) {
-                const r = rects[i];
-                if (!Number.isFinite(r.ax) || !Number.isFinite(r.ay) || !Number.isFinite(r.tw) || !Number.isFinite(r.th)) continue;
-                // Point in the label's own (rotated) frame: rotate the
-                // offset by -angle, then test against the unrotated box.
-                const theta = ((r.angle || 0) * Math.PI) / 180;
-                const dx = px - r.ax, dy = py - r.ay;
-                const c = Math.cos(-theta), s = Math.sin(-theta);
-                const lx = dx * c - dy * s, ly = dx * s + dy * c;
-                if (Math.abs(lx) <= r.tw / 2 + 2 && Math.abs(ly) <= r.th / 2 + 2) return r;
-            }
-            return null;
-        }
-        function sxBindPoleHover(canvas, getDragging) {
-            // Seam B: hovering a canvas pole label shows that pole's line;
-            // hovering empty canvas shows nothing. Skipped while dragging.
-            if (!canvas || canvas.dataset.poleHoverBound) return;
-            canvas.dataset.poleHoverBound = "1";
-            canvas.addEventListener("pointermove", (evt) => {
-                if ((getDragging && getDragging()) || typeof window.SX.SX_TIP_SHOW !== "function") return;
-                const hit = sxHitPoleLabel(canvas, evt);
-                if (!hit) {
-                    if (typeof window.SX.SX_TIP_HIDE === "function") window.SX.SX_TIP_HIDE();
-                    return;
-                }
-                // The popup canvas carries its own hover topic (set fresh
-                // on every open); placard canvases never set it and keep
-                // resolving via Qr, the placard's current topic.
-                const line = sxPoleLine(canvas.__sxHoverTopicId || Qr, hit.key);
-                if (line) window.SX.SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(canvas.__sxHoverTopicId || Qr, hit.key) : null, canvas.__sxHoverTopicId || Qr, hit.key);
-                else if (typeof window.SX.SX_TIP_HIDE === "function") window.SX.SX_TIP_HIDE();
-            });
-            canvas.addEventListener("pointerleave", () => {
-                if (typeof window.SX.SX_TIP_HIDE === "function") window.SX.SX_TIP_HIDE();
-            });
-        }
-
-        function sxGetTriVertices(width, height) {
-            // Pole 0 (Red, bottom-left), Pole 1 (Green, top center / middle position), Pole 2 (Blue, bottom-right)
-            // Label margins (2026-11-18, placard triad fix): the triangle
-            // sits INSIDE the canvas with room left OUTSIDE it for
-            // horizontal pole labels - a band above the top vertex and a
-            // two-line band below the base - so no label ever runs
-            // diagonally along an edge, cramped against the fill.
-            // Regular N-gon ruling (2026-11-19): the triangle is
-            // EQUILATERAL - one uniform scale on both axes, the same
-            // discipline the tetrad/radar widgets get from their circle
-            // geometry. (The old fractional-x vertices made a tall
-            // isosceles: on the 240px popup canvas the sides measured
-            // 167px against a 110px base.) The side is set by whichever
-            // of the label-banded height or the canvas width runs out
-            // first, and the triangle is centred in what remains.
-            const top = 36, bottom = 46, sidePad = 16;
-            const availH = Math.max(0, height - top - bottom);
-            let side = availH * 2 / Math.sqrt(3);
-            const maxSide = Math.max(0, width - 2 * sidePad);
-            if (side > maxSide) side = maxSide;
-            const triH = side * Math.sqrt(3) / 2;
-            const apexY = top + (availH - triH) / 2;
-            const baseY = apexY + triH;
-            const cx = width / 2, half = side / 2;
-            return {
-                V0: { x: cx - half, y: baseY },
-                V1: { x: cx, y: apexY },
-                V2: { x: cx + half, y: baseY }
-            };
-        }
-
-        function sxPointToBarycentric(px, py, V0, V1, V2) {
-            const det = (V1.y - V2.y) * (V0.x - V2.x) + (V2.x - V1.x) * (V0.y - V2.y);
-            if (Math.abs(det) < 1e-5) return { w0: 1 / 3, w1: 1 / 3, w2: 1 / 3 };
-            let w0 = ((V1.y - V2.y) * (px - V2.x) + (V2.x - V1.x) * (py - V2.y)) / det;
-            let w1 = ((V2.y - V0.y) * (px - V2.x) + (V0.x - V2.x) * (py - V2.y)) / det;
-            let w2 = 1 - w0 - w1;
-            // 'outside' (2026-12-02, drag-off-to-unrate): true when
-            // the point lies beyond a triangle edge. A -0.05 margin
-            // (~6px) keeps edge-hugging drags from unrating on
-            // pointer jitter. Callers that only read w0/w1/w2 are
-            // unaffected by the extra field.
-            var outside = w0 < -0.05 || w1 < -0.05 || w2 < -0.05;
-            w0 = Math.max(0, w0);
-            w1 = Math.max(0, w1);
-            w2 = Math.max(0, w2);
-            const sum = w0 + w1 + w2;
-            if (sum > 0) {
-                w0 /= sum;
-                w1 /= sum;
-                w2 /= sum;
-            } else {
-                w0 = 1 / 3; w1 = 1 / 3; w2 = 1 / 3;
-            }
-            return { w0, w1, w2, outside };
-        }
-
-        function sxWrapPoleLines(ctx, text, maxWidth) {
-            // Break on spaces only. A single long word stays whole so a
-            // name is never cut mid-letter just to fit the slot.
-            const words = String(text || "").split(/\s+/).filter(Boolean);
-            if (!words.length) return [""];
-            if (ctx.measureText(words.join(" ")).width <= maxWidth) return [words.join(" ")];
-            const lines = [];
-            let cur = "";
-            words.forEach(w => {
-                const trial = cur ? cur + " " + w : w;
-                if (ctx.measureText(trial).width <= maxWidth || !cur) cur = trial;
-                else { lines.push(cur); cur = w; }
-            });
-            if (cur) lines.push(cur);
-            return lines;
-        }
-        function sxWrapLabelLines(ctx, text, maxWidth) {
-            // Greedy word wrap at the shared pole-label font; a single
-            // over-long word is hard-split so it can never overflow.
-            const words = String(text || "").split(/\s+/).filter(Boolean);
-            const lines = [];
-            let cur = "";
-            const pushWord = (w) => {
-                while (ctx.measureText(w).width > maxWidth && w.length > 1) {
-                    let cut = 1;
-                    while (cut < w.length && ctx.measureText(w.slice(0, cut + 1)).width <= maxWidth) cut++;
-                    lines.push(w.slice(0, cut));
-                    w = w.slice(cut);
-                }
-                if (w) {
-                    const trial = cur ? cur + " " + w : w;
-                    if (ctx.measureText(trial).width <= maxWidth || !cur) cur = trial;
-                    else { lines.push(cur); cur = w; }
-                }
-            };
-            words.forEach(pushWord);
-            if (cur) lines.push(cur);
-            return lines.length ? lines : [""];
-        }
-        function sxDrawTriPoleLabel(ctx, canvas, cx, cy, text, color, key, maxWidth, above) {
-            // Horizontal exterior triad label (2026-11-18): never rotated,
-            // never along an edge. `above` stacks the wrapped block so it
-            // ends just above the vertex; otherwise it starts just below
-            // it. The block is centred on the vertex x, clamped to its
-            // own half of the canvas, and recorded as one axis-aligned
-            // rect (angle 0) for the hover hit-test.
-            if (!ctx || !canvas || !text) return;
-            ctx.save();
-            ctx.font = SX_POLE_LABEL_FONT;
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            const lines = sxWrapLabelLines(ctx, text, Math.max(30, maxWidth));
-            const lineH = 11;
-            const blockW = Math.max.apply(null, lines.map(l => ctx.measureText(l).width).concat([1]));
-            const half = blockW / 2;
-            const ccx = Math.max(half + 3, Math.min(canvas.width - half - 3, cx));
-            const blockH = lines.length * lineH;
-            const topY = above ? (cy - 14 - blockH) : (cy + 14);
-            ctx.fillStyle = color;
-            lines.forEach((ln, i) => {
-                ctx.fillText(ln, ccx, topY + i * lineH + lineH / 2);
-            });
-            ctx.restore();
-            sxRecordPoleLabelRect(canvas, lines.join(" "), ccx - half, topY, blockW, blockH, 0, key, text, ccx, topY + blockH / 2, blockW, blockH);
-        }
-
-
-        // Signed-intensity model (2026-11-19, Jason's ruling): for the
-        // radar/tetrad families the intensity of a pole vector is its
-        // strongest value WITH its sign - negative intensity is aversion
-        // to the topic as a whole, while the proportions (each value over
-        // the signed intensity) describe the blend. Draws render the
-        // proportions at the widget's fixed frame, so sweeping intensity
-        // rescales the stored numbers without moving the shape.
         function sxSignedIntensity(vals) {
             let best = 0;
             for (let i = 0; i < vals.length; i++) {
@@ -22078,31 +21313,6 @@ var SX_POLE_LABEL_OFFSET = 13;
             if (family === "triad") return Math.round(sxTriSignedIntensity(vals));
             return Math.round(sxSignedIntensity(vals));
         }
-        function sxWidenIntensitySlider(slider, value) {
-            if (!slider) return;
-            const lim = Math.max(100, Math.abs(Math.round(Number(value) || 0)));
-            slider.min = String(-lim);
-            slider.max = String(lim);
-            slider.value = String(Math.round(Number(value) || 0));
-            // W1B-3 (usability Wave 1B, fix 2026-12-09): keep the ARIA
-            // value attributes in sync with the value. Native range
-            // inputs do not expose aria-valuenow via getAttribute
-            // unless it is set explicitly, and the gate requires
-            // valuenow/min/max on every placard range input.
-            slider.setAttribute("aria-valuemin", String(-lim));
-            slider.setAttribute("aria-valuemax", String(lim));
-            slider.setAttribute("aria-valuenow", String(Math.round(Number(value) || 0)));
-        }
-        // Brightness ramps with |intensity| up to full at ±100. Zero is
-        // the dim don't-care floor. Negative uses each channel's complement.
-        function sxIntensityRGB(r, g, b, intensity) {
-            const v = Number(intensity) || 0;
-            const mag = Math.min(1, Math.abs(v) / 100);
-            const br = 0.28 + 0.72 * mag;
-            let R = r, G = g, B = b;
-            if (v < 0) { R = 255 - r; G = 255 - g; B = 255 - b; }
-            return "rgb(" + Math.round(R * br) + "," + Math.round(G * br) + "," + Math.round(B * br) + ")";
-        }
 var sxIntensitySeeded = new Set;
         function sxSeedProfileIntensities(profileId) {
             if (!profileId || sxIntensitySeeded.has(profileId) || typeof vt === "undefined" || !vt[profileId]) return;
@@ -22128,684 +21338,6 @@ var sxIntensitySeeded = new Set;
                 sxPersistIntensity(topicId, sxDerivedFromVals(vals, family), profileId);
             });
         }
-        function sxAdoptIntensity(state, rec, derived, slider, sliderOut, topicId, profileId) {
-            let intensity;
-            if (rec && rec.intensityKnown) intensity = Math.round(Number(rec.intensity) || 0);
-            else {
-                intensity = Math.round(Number(derived) || 0);
-                if (intensity && topicId) sxPersistIntensity(topicId, intensity, profileId);
-            }
-            if (state) state.intensity = intensity;
-            sxWidenIntensitySlider(slider, intensity);
-            if (sliderOut) sliderOut.textContent = String(Math.round(intensity));
-            return intensity;
-        }
-
-        function sxFindClosestAxis(px, py, cx, cy, vertices, currentValues, handleRadius = 22) {
-            let bestHandleIdx = null, bestHandleDist = handleRadius;
-            if (currentValues && currentValues.length) {
-                vertices.forEach((v, idx) => {
-                    const s = Math.max(0, Math.min(100, Math.abs(currentValues[idx] || 0))) / 100;
-                    const vx = cx + (v.x - cx) * s, vy = cy + (v.y - cy) * s;
-                    const d = Math.hypot(px - vx, py - vy);
-                    if (d < bestHandleDist) {
-                        bestHandleDist = d;
-                        bestHandleIdx = idx;
-                    }
-                });
-                if (bestHandleIdx !== null) return bestHandleIdx;
-            }
-
-            const clickAngle = Math.atan2(py - cy, px - cx);
-            let bestAngleIdx = 0, minAngleDiff = Infinity;
-            vertices.forEach((v, idx) => {
-                let diff = (clickAngle - v.angle) % (2 * Math.PI);
-                if (diff < -Math.PI) diff += 2 * Math.PI;
-                if (diff > Math.PI) diff -= 2 * Math.PI;
-                const absDiff = Math.abs(diff);
-                if (absDiff < minAngleDiff) {
-                    minAngleDiff = absDiff;
-                    bestAngleIdx = idx;
-                }
-            });
-            return bestAngleIdx;
-        }
-
-        function sxClosestVertexByAngle(px, py, cx, cy, vertices) {
-            const ptrAngle = Math.atan2(py - cy, px - cx);
-            let best = 0, bestD = Infinity;
-            for (let i = 0; i < vertices.length; i++) {
-                let d = Math.abs(vertices[i].angle - ptrAngle);
-                if (d > Math.PI) d = 2 * Math.PI - d;
-                if (d < bestD) { bestD = d; best = i; }
-            }
-            return best;
-        }
-
-        function sxGetRegularPolygonVertices(width, height, n, margin = 24) {
-            const cx = width / 2, cy = height / 2;
-            const r = Math.min(width, height) / 2 - margin;
-            const vertices = [];
-            for (let k = 0; k < n; k++) {
-                const angle = -Math.PI / 2 + k * (2 * Math.PI / n);
-                vertices.push({ x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), angle });
-            }
-            return { cx, cy, r, vertices };
-        }
-
-        function sxDrawRadarPolygonWidget(canvas, shape, state, poleCount, getVerticesFn, colors) {
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d");
-            if (!ctx) return;
-            const width = canvas.width, height = canvas.height;
-            ctx.clearRect(0, 0, width, height);
-
-            const { cx, cy, r, vertices } = getVerticesFn(width, height);
-
-            // 1. Concentric reference polygon rings (25%, 50%, 75%, 100%)
-            [0.25, 0.5, 0.75, 1.0].forEach(frac => {
-                ctx.beginPath();
-                for (let k = 0; k < poleCount; k++) {
-                    const angle = vertices[k].angle;
-                    const x = cx + r * frac * Math.cos(angle);
-                    const y = cy + r * frac * Math.sin(angle);
-                    if (k === 0) ctx.moveTo(x, y);
-                    else ctx.lineTo(x, y);
-                }
-                ctx.closePath();
-                ctx.lineWidth = frac === 1.0 ? 1.5 : 0.8;
-                ctx.strokeStyle = frac === 1.0 ? "rgba(255, 255, 255, 0.45)" : "rgba(255, 255, 255, 0.15)";
-                ctx.stroke();
-            });
-
-            // 2. Radial spoke axes from center to each vertex
-            ctx.beginPath();
-            ctx.lineWidth = 1;
-            ctx.setLineDash([2, 2]);
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
-            for (let k = 0; k < poleCount; k++) {
-                ctx.moveTo(cx, cy);
-                ctx.lineTo(vertices[k].x, vertices[k].y);
-            }
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            // 3. Advocacy polygon & Receptivity polygon
-            const isClassic = !sxDualPlacements(state && state.topicId ? state.topicId : null);
-            const pVals = [];
-            for (let k = 0; k < poleCount; k++) pVals.push(state["p" + k] != null ? state["p" + k] : 0);
-            const sxMaxAbs = Math.abs(sxSignedIntensity(pVals));
-            const s = pVals.map(val => (sxMaxAbs > 0 ? Math.abs(val) / sxMaxAbs : 0));
-
-            const polyPtsAdv = vertices.map((v, k) => ({
-                x: cx + (v.x - cx) * s[k],
-                y: cy + (v.y - cy) * s[k]
-            }));
-
-            // Advocacy Centroid
-            let sumAdvX = 0, sumAdvY = 0;
-            polyPtsAdv.forEach(pt => { sumAdvX += pt.x; sumAdvY += pt.y; });
-            const cxAdv = sumAdvX / poleCount;
-            const cyAdv = sumAdvY / poleCount;
-            const advInt = state.intensity != null ? state.intensity : sxSignedIntensity(pVals);
-            const advCol = sxIntensityRGB(61, 168, 116, advInt);
-
-            if (isClassic) {
-                // Filled shape
-                ctx.beginPath();
-                polyPtsAdv.forEach((pt, k) => {
-                    if (k === 0) ctx.moveTo(pt.x, pt.y);
-                    else ctx.lineTo(pt.x, pt.y);
-                });
-                ctx.closePath();
-                ctx.fillStyle = advCol;
-                ctx.globalAlpha = 0.45;
-                ctx.fill();
-                ctx.globalAlpha = 1.0;
-                ctx.lineWidth = 2;
-                ctx.strokeStyle = "#ffffff";
-                ctx.stroke();
-
-                // Pole vertex handles
-                polyPtsAdv.forEach((pt, idx) => {
-                    ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, 5.5, 0, 2 * Math.PI);
-                    ctx.fillStyle = colors[idx];
-                    ctx.fill();
-                    ctx.lineWidth = 1.5;
-                    ctx.strokeStyle = "#ffffff";
-                    ctx.stroke();
-                });
-
-                // Pole Labels
-                canvas.__sxLabelRects = [];
-                const labels = sxPoleLabels(shape, poleCount);
-                vertices.forEach((v, idx) => {
-                    sxDrawPoleLabel(ctx, canvas, v.x, v.y, v.angle, labels[idx], colors[idx], shape && shape.keys && shape.keys[idx], labels[idx], poleCount, r);
-                });
-
-                canvas.__sxPucks = { adv: { x: cxAdv, y: cyAdv }, rec: null };
-                return;
-            }
-
-            // Stance skin: Dual Mode (Advocacy ● disc & Receptivity ○ ring)
-            const activeMode = state.mode || "advocacy";
-            const recRated = Boolean(state.recRated);
-            const recPVals = [];
-            for (let k = 0; k < poleCount; k++) recPVals.push(state["recP" + k] != null ? state["recP" + k] : 0);
-            const recMaxAbs = Math.abs(sxSignedIntensity(recPVals));
-            const sRec = recPVals.map(val => (recMaxAbs > 0 ? Math.abs(val) / recMaxAbs : 0));
-
-            const polyPtsRec = vertices.map((v, k) => ({
-                x: cx + (v.x - cx) * sRec[k],
-                y: cy + (v.y - cy) * sRec[k]
-            }));
-
-            let sumRecX = 0, sumRecY = 0;
-            polyPtsRec.forEach(pt => { sumRecX += pt.x; sumRecY += pt.y; });
-            const cxRec = recRated ? (sumRecX / poleCount) : cx;
-            const cyRec = recRated ? (sumRecY / poleCount) : cy;
-            const recInt = Number(state.recIntensity) || 0;
-            const recCol = sxIntensityRGB(56, 189, 248, recInt);
-
-            canvas.__sxPucks = {
-                adv: { x: cxAdv, y: cyAdv },
-                rec: { x: cxRec, y: cyRec, rated: recRated }
-            };
-
-            // 3a. Draw Inactive Deformation first
-            if (activeMode === "receptivity") {
-                // Advocacy is inactive: dashed outline / dimmed fill
-                ctx.save();
-                ctx.beginPath();
-                polyPtsAdv.forEach((pt, k) => {
-                    if (k === 0) ctx.moveTo(pt.x, pt.y);
-                    else ctx.lineTo(pt.x, pt.y);
-                });
-                ctx.closePath();
-                ctx.fillStyle = advCol;
-                ctx.globalAlpha = 0.20;
-                ctx.fill();
-                ctx.globalAlpha = 0.50;
-                ctx.lineWidth = 1.5;
-                ctx.setLineDash([4, 4]);
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
-                ctx.stroke();
-                ctx.restore();
-            } else if (recRated) {
-                // Receptivity is inactive: dashed outline / dimmed cyan
-                ctx.save();
-                ctx.beginPath();
-                polyPtsRec.forEach((pt, k) => {
-                    if (k === 0) ctx.moveTo(pt.x, pt.y);
-                    else ctx.lineTo(pt.x, pt.y);
-                });
-                ctx.closePath();
-                ctx.fillStyle = recCol;
-                ctx.globalAlpha = 0.18;
-                ctx.fill();
-                ctx.globalAlpha = 0.50;
-                ctx.lineWidth = 1.5;
-                ctx.setLineDash([4, 4]);
-                ctx.strokeStyle = "rgba(56, 189, 248, 0.75)";
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            // 3b. Draw Active Deformation
-            const activePts = (activeMode === "receptivity") ? polyPtsRec : polyPtsAdv;
-            const activeColor = (activeMode === "receptivity") ? recCol : advCol;
-            if (activeMode === "advocacy" || recRated) {
-                ctx.save();
-                ctx.beginPath();
-                activePts.forEach((pt, k) => {
-                    if (k === 0) ctx.moveTo(pt.x, pt.y);
-                    else ctx.lineTo(pt.x, pt.y);
-                });
-                ctx.closePath();
-                ctx.fillStyle = activeColor;
-                ctx.globalAlpha = 0.42;
-                ctx.fill();
-                ctx.globalAlpha = 1.0;
-                ctx.lineWidth = 2;
-                ctx.strokeStyle = (activeMode === "receptivity") ? "rgba(56, 189, 248, 0.95)" : "#ffffff";
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            // 4. Pole vertex handles for the active shape
-            if (activeMode === "advocacy" || recRated) {
-                activePts.forEach((pt, idx) => {
-                    ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, 5.5, 0, 2 * Math.PI);
-                    ctx.fillStyle = colors[idx];
-                    ctx.fill();
-                    ctx.lineWidth = 1.5;
-                    ctx.strokeStyle = "#ffffff";
-                    ctx.stroke();
-                });
-            }
-
-            // 5. Centroid Pucks: Disc ● (Advocacy) and Ring ○ (Receptivity)
-            const drawDisc = (isActive) => {
-                ctx.save();
-                ctx.globalAlpha = isActive ? 1.0 : 0.45;
-                if (isActive) {
-                    ctx.beginPath();
-                    ctx.arc(cxAdv, cyAdv, 11, 0, 2 * Math.PI);
-                    ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-                    ctx.fill();
-                }
-                ctx.beginPath();
-                ctx.arc(cxAdv, cyAdv, 6, 0, 2 * Math.PI);
-                ctx.fillStyle = advCol;
-                ctx.fill();
-                ctx.lineWidth = 1.6;
-                ctx.strokeStyle = "#0f172a";
-                ctx.stroke();
-                ctx.restore();
-            };
-
-            const drawRing = (isActive) => {
-                ctx.save();
-                if (!recRated) {
-                    ctx.setLineDash([3, 3]);
-                    ctx.lineWidth = 1.6;
-                    ctx.strokeStyle = isActive ? "rgba(56, 189, 248, 0.85)" : "rgba(255, 255, 255, 0.35)";
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, 10.5, 0, 2 * Math.PI);
-                    ctx.stroke();
-                    ctx.setLineDash([]);
-                } else {
-                    ctx.globalAlpha = isActive ? 1.0 : 0.45;
-                    if (isActive) {
-                        ctx.beginPath();
-                        ctx.arc(cxRec, cyRec, 15, 0, 2 * Math.PI);
-                        ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
-                        ctx.fill();
-                    }
-                    ctx.beginPath();
-                    ctx.arc(cxRec, cyRec, 10.5, 0, 2 * Math.PI);
-                    ctx.lineWidth = 3.2;
-                    ctx.strokeStyle = recCol;
-                    ctx.stroke();
-                    ctx.beginPath();
-                    ctx.arc(cxRec, cyRec, 12.2, 0, 2 * Math.PI);
-                    ctx.lineWidth = 0.8;
-                    ctx.strokeStyle = "rgba(15, 23, 42, 0.8)";
-                    ctx.stroke();
-                }
-                ctx.restore();
-            };
-
-            if (activeMode === "receptivity") {
-                drawDisc(false);
-                drawRing(true);
-            } else {
-                drawRing(false);
-                drawDisc(true);
-            }
-
-            // 6. Pole Labels - tangent-rotated (T5).
-            canvas.__sxLabelRects = [];
-            const labels = sxPoleLabels(shape, poleCount);
-            vertices.forEach((v, idx) => {
-                sxDrawPoleLabel(ctx, canvas, v.x, v.y, v.angle, labels[idx], colors[idx], shape && shape.keys && shape.keys[idx], labels[idx], poleCount, r);
-            });
-        }
-
-        function sxApplyPolygonRatings(topicId, state, poleCount, skipSync) {
-            if (!topicId) return;
-            const shape = sxWidgetConfig(topicId);
-            if (!shape || !shape.keys || shape.keys.length < poleCount) return;
-            const isClassic = !sxDualPlacements(topicId);
-            if (isClassic) {
-                sxPersistIntensity(topicId, state.intensity);
-                const vals = [];
-                for (let k = 0; k < poleCount; k++) vals.push(Math.round(state["p" + k]));
-                sxStorePolygon(topicId, vals, !0);
-            } else {
-                const mode = state.mode || "advocacy";
-                if (mode === "receptivity") {
-                    const vals = {};
-                    for (let k = 0; k < poleCount; k++) {
-                        vals[shape.keys[k]] = Math.round(state["recP" + k] != null ? state["recP" + k] : 0);
-                    }
-                    sxPersistAdvocacyReceptivity(topicId, "receptivity", vals, state.recIntensity);
-                } else {
-                    const vals = {};
-                    for (let k = 0; k < poleCount; k++) {
-                        vals[shape.keys[k]] = Math.round(state["p" + k] != null ? state["p" + k] : 0);
-                    }
-                    sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, state.intensity);
-                }
-            }
-            if (!skipSync) sxSyncMarkRatings(topicId);
-        }
-
-        function sxClearPolygonRatings(topicId, poleCount) {
-            if (!topicId) return;
-            const shape = sxWidgetConfig(topicId);
-            if (!shape || !shape.keys || shape.keys.length < poleCount) return;
-            const isClassic = !sxDualPlacements(topicId);
-            if (isClassic) {
-                sxClearTopicRating(topicId, "intensity", !1);
-                for (let k = 0; k < poleCount; k++) {
-                    sxClearTopicRating(topicId, shape.keys[k], k === poleCount - 1);
-                }
-            } else {
-                const state = (poleCount === 4) ? sxTetradState : (poleCount === 5) ? sxPentadState : (poleCount === 6) ? sxHexadState : (poleCount === 7) ? sxHeptadState : sxOctadState;
-                const mode = state.mode || "advocacy";
-                sxClearAdvocacyReceptivity(topicId, mode);
-            }
-            sxSyncMarkRatings(topicId);
-        }
-
-        function sxBindPolygonRadarWidget({
-            canvasId,
-            sliderId,
-            recSliderId,
-            advColId,
-            recColId,
-            clearBtnId,
-            intensityOutId,
-            recIntensityOutId,
-            state,
-            poleCount,
-            getVerticesFn,
-            drawFn,
-            applyFn,
-            clearFn
-        }) {
-            const canvas = e.byId(canvasId);
-            const advSlider = e.byId(sliderId);
-            const advOut = e.byId(intensityOutId);
-            const advCol = advColId ? e.byId(advColId) : null;
-            const recSlider = recSliderId ? e.byId(recSliderId) : null;
-            const recOut = recIntensityOutId ? e.byId(recIntensityOutId) : null;
-            const recCol = recColId ? e.byId(recColId) : null;
-            const clearBtn = e.byId(clearBtnId);
-            if (!canvas || canvas.dataset.bound) return;
-            canvas.dataset.bound = "1";
-            sxBindPoleHover(canvas, () => state.isDragging);
-
-            const setMode = (newMode) => {
-                state.mode = newMode;
-                if (advCol) advCol.classList.toggle("is-active", newMode === "advocacy");
-                if (recCol) recCol.classList.toggle("is-active", newMode === "receptivity");
-                if (Qr) {
-                    const shape = sxWidgetConfig(Qr);
-                    drawFn(canvas, shape, state);
-                }
-            };
-
-            const updateFromPointer = (evt) => {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = evt.clientX !== undefined ? evt.clientX : (evt.touches && evt.touches[0] ? evt.touches[0].clientX : 0);
-                const clientY = evt.clientY !== undefined ? evt.clientY : (evt.touches && evt.touches[0] ? evt.touches[0].clientY : 0);
-                const px = (clientX - rect.left) * (canvas.width / rect.width);
-                const py = (clientY - rect.top) * (canvas.height / rect.height);
-
-                const { cx, cy, r, vertices } = getVerticesFn(canvas.width, canvas.height);
-                const isClassic = !sxDualPlacements(state && state.topicId ? state.topicId : null);
-                const mode = isClassic ? "advocacy" : (state.mode || "advocacy");
-                const prefix = (mode === "receptivity") ? "recP" : "p";
-
-                const curVals = [];
-                for (let k = 0; k < poleCount; k++) curVals.push(state[prefix + k] != null ? state[prefix + k] : 0);
-                const isAllZero = curVals.every(v => !v);
-
-                if (state.activeVertex === null) {
-                    state.activeVertex = sxFindClosestAxis(px, py, cx, cy, vertices, isAllZero ? null : curVals, 22);
-                }
-
-                if (state.dragFromZero && !state.vertexLocked) {
-                    state.activeVertex = sxClosestVertexByAngle(px, py, cx, cy, vertices);
-                }
-
-                const v = state.activeVertex;
-                const angle = vertices[v].angle;
-                const cosA = Math.cos(angle), sinA = Math.sin(angle);
-                const dot = (px - cx) * cosA + (py - cy) * sinA;
-                const val = Math.max(0, Math.min(100, Math.round((dot / r) * 100)));
-
-                if ((isAllZero || (state.dragFromZero && !state.vertexLocked)) && val > 0) {
-                    const base = Math.max(20, Math.round(val * 0.5));
-                    for (let k = 0; k < poleCount; k++) {
-                        state[`${prefix}${k}`] = (k === v) ? val : base;
-                    }
-                    if (val > base) state.vertexLocked = true;
-                } else {
-                    state[`${prefix}${v}`] = val;
-                }
-
-                const pVals = [];
-                for (let k = 0; k < poleCount; k++) pVals.push(state[`${prefix}${k}`]);
-                const maxVal = sxSignedIntensity(pVals);
-
-                if (mode === "receptivity") {
-                    if (!state.recRated) {
-                        state.recRated = true;
-                        if (!state.recIntensity) state.recIntensity = Math.round(maxVal) || 70;
-                    }
-                    if (recSlider) {
-                        recSlider.value = String(Math.round(state.recIntensity || maxVal));
-                        recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, state.recIntensity || maxVal));
-                    }
-                    if (recOut) recOut.textContent = String(Math.round(state.recIntensity || maxVal));
-                } else {
-                    if (advSlider) {
-                        advSlider.value = String(Math.round(state.intensity != null && state.intensity !== 0 ? state.intensity : maxVal));
-                        advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, state.intensity != null && state.intensity !== 0 ? state.intensity : maxVal));
-                    }
-                    if (advOut) advOut.textContent = String(Math.round(state.intensity != null && state.intensity !== 0 ? state.intensity : maxVal));
-                }
-
-                if (Qr) {
-                    const shape = sxWidgetConfig(Qr);
-                    drawFn(canvas, shape, state);
-                    applyFn(Qr, true);
-                }
-            };
-
-            canvas.addEventListener("pointerdown", (evt) => {
-                const isClassic = !sxDualPlacements(state && state.topicId ? state.topicId : null);
-                if (!isClassic && canvas.__sxPucks) {
-                    const rect = canvas.getBoundingClientRect();
-                    const clientX = evt.clientX !== undefined ? evt.clientX : (evt.touches && evt.touches[0] ? evt.touches[0].clientX : 0);
-                    const clientY = evt.clientY !== undefined ? evt.clientY : (evt.touches && evt.touches[0] ? evt.touches[0].clientY : 0);
-                    const px = (clientX - rect.left) * (canvas.width / rect.width);
-                    const py = (clientY - rect.top) * (canvas.height / rect.height);
-                    const pucks = canvas.__sxPucks;
-                    const dAdv = pucks.adv ? Math.hypot(px - pucks.adv.x, py - pucks.adv.y) : Infinity;
-                    const dRec = pucks.rec ? Math.hypot(px - pucks.rec.x, py - pucks.rec.y) : Infinity;
-                    if (dAdv <= 18 && dRec <= 18) {
-                        if (dRec > 7 && dRec <= 18) setMode("receptivity");
-                        else setMode("advocacy");
-                    } else if (dRec <= 18) {
-                        setMode("receptivity");
-                    } else if (dAdv <= 18) {
-                        setMode("advocacy");
-                    }
-                }
-
-                state.isDragging = !0;
-                state.activeVertex = null;
-                state.vertexLocked = !1;
-                const isClassicCheck = !sxDualPlacements(state && state.topicId ? state.topicId : null);
-                const mode = isClassicCheck ? "advocacy" : (state.mode || "advocacy");
-                const prefix = (mode === "receptivity") ? "recP" : "p";
-
-                let allZero = true;
-                for (let k = 0; k < poleCount; k++) {
-                    if (state[prefix + k]) { allZero = false; break; }
-                }
-                state.dragFromZero = allZero;
-                canvas.setPointerCapture(evt.pointerId);
-                updateFromPointer(evt);
-            });
-
-            canvas.addEventListener("pointermove", (evt) => {
-                if (!state.isDragging) return;
-                updateFromPointer(evt);
-            });
-
-            const stopDrag = (evt) => {
-                if (state.isDragging) {
-                    state.isDragging = !1;
-                    state.activeVertex = null;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { window.SX.sxErrLog("03f1-polygon-math:1079", ignore); }
-                    if (Qr) applyFn(Qr);
-                }
-            };
-            canvas.addEventListener("pointerup", stopDrag);
-            canvas.addEventListener("pointercancel", stopDrag);
-
-            // Wheel strictly scoped to centroid pucks
-            canvas.addEventListener("wheel", (evt) => {
-                const isClassic = !sxDualPlacements(state && state.topicId ? state.topicId : null);
-                const rect = canvas.getBoundingClientRect();
-                const px = (evt.clientX - rect.left) * (canvas.width / rect.width);
-                const py = (evt.clientY - rect.top) * (canvas.height / rect.height);
-                const pucks = canvas.__sxPucks;
-                const dAdv = (pucks && pucks.adv) ? Math.hypot(px - pucks.adv.x, py - pucks.adv.y) : Infinity;
-                const dRec = (pucks && pucks.rec) ? Math.hypot(px - pucks.rec.x, py - pucks.rec.y) : Infinity;
-
-                let target = null;
-                if (dAdv <= 18 && (isClassic || dAdv < dRec)) {
-                    target = "advocacy";
-                } else if (!isClassic && dRec <= 18) {
-                    target = "receptivity";
-                }
-
-                if (!target) return;
-
-                evt.preventDefault();
-                evt.stopPropagation();
-                // Wheel tracks 10x (owner order, 2026-11-25): one notch
-                // moves the value ten times as far as before.
-                const step = (evt.shiftKey ? 50 : 10) * (evt.deltaY < 0 ? 1 : -1);
-
-                if (target === "receptivity") {
-                    if (!state.recRated) {
-                        state.recRated = true;
-                        state.recIntensity = 70;
-                    }
-                    state.recIntensity = Math.max(-400, Math.min(400, Math.round((Number(state.recIntensity) || 0) + step)));
-                    if (recSlider) {
-                        recSlider.value = String(Math.round(state.recIntensity));
-                        recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, state.recIntensity));
-                    }
-                    if (recOut) recOut.textContent = String(Math.round(state.recIntensity));
-                    setMode("receptivity");
-                    if (Qr) applyFn(Qr, true);
-                } else {
-                    state.intensity = Math.max(-400, Math.min(400, Math.round((Number(state.intensity) || 0) + step)));
-                    if (advSlider) {
-                        advSlider.value = String(Math.round(state.intensity));
-                        advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, state.intensity));
-                    }
-                    if (advOut) advOut.textContent = String(Math.round(state.intensity));
-                    setMode("advocacy");
-                    if (Qr) applyFn(Qr, true);
-                }
-                if (Qr) {
-                    const shape = sxWidgetConfig(Qr);
-                    drawFn(canvas, shape, state);
-                }
-            }, { passive: false });
-
-            if (advSlider) {
-                advSlider.addEventListener("pointerdown", () => setMode("advocacy"));
-                advSlider.addEventListener("focus", () => setMode("advocacy"));
-                advSlider.addEventListener("input", () => {
-                    setMode("advocacy");
-                    const val = Math.max(-400, Math.min(400, Math.round(Number(advSlider.value) || 0)));
-                    state.intensity = val;
-                    if (advOut) advOut.textContent = String(val);
-                    advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, val));
-                    if (Qr) {
-                        const shape = sxWidgetConfig(Qr);
-                        drawFn(canvas, shape, state);
-                        applyFn(Qr, true);
-                    }
-                });
-            }
-
-            if (recSlider) {
-                recSlider.addEventListener("pointerdown", () => setMode("receptivity"));
-                recSlider.addEventListener("focus", () => setMode("receptivity"));
-                recSlider.addEventListener("input", () => {
-                    setMode("receptivity");
-                    if (!state.recRated) state.recRated = true;
-                    const val = Math.max(-400, Math.min(400, Math.round(Number(recSlider.value) || 0)));
-                    state.recIntensity = val;
-                    if (recOut) recOut.textContent = String(val);
-                    recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, val));
-                    if (Qr) {
-                        const shape = sxWidgetConfig(Qr);
-                        drawFn(canvas, shape, state);
-                        applyFn(Qr, true);
-                    }
-                });
-            }
-
-            if (clearBtn) {
-                clearBtn.addEventListener("click", () => {
-                    if (Qr) {
-                        clearFn(Qr);
-                    }
-                });
-            }
-        }
-
-        window.sxSyncDualSliders = function({
-            state,
-            rec,
-            isClassic,
-            advSlider,
-            advOut,
-            advCol,
-            recSlider,
-            recOut,
-            recCol
-        }) {
-            if (isClassic) {
-                if (recCol) { recCol.hidden = true; recCol.style.display = "none"; }
-                if (advCol) advCol.classList.remove("is-active");
-                return;
-            }
-            if (recCol) { recCol.hidden = false; recCol.style.display = ""; }
-            const mode = state.mode || "advocacy";
-            if (advCol) advCol.classList.toggle("is-active", mode === "advocacy");
-            if (recCol) recCol.classList.toggle("is-active", mode === "receptivity");
-
-            const recKnown = rec.receptivity && rec.receptivity.known;
-
-            if (recKnown) {
-                state.recRated = true;
-                state.recIntensity = Math.round(rec.receptivity.intensity);
-                if (recSlider) {
-                    sxWidenIntensitySlider(recSlider, state.recIntensity);
-                    recSlider.value = String(state.recIntensity);
-                    recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, state.recIntensity));
-                }
-                if (recOut) recOut.textContent = String(state.recIntensity);
-            } else {
-                state.recRated = false;
-                state.recIntensity = 0;
-                if (recSlider) {
-                    recSlider.value = "0";
-                    recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, 0));
-                }
-                if (recOut) recOut.textContent = "—";
-            }
-
-            if (advSlider) {
-                advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, state.intensity));
-            }
-        };
-
 
 /* --- Module: 03f1-placement-write.js --- */
         function sxPersistIntensity(topicId, value, profileId) {
@@ -23030,3810 +21562,428 @@ var sxIntensitySeeded = new Set;
         window.SX = window.SX || {};
         window.SX.sxClearAdvocacyReceptivity = sxClearAdvocacyReceptivity;
 
-/* --- Module: 03f1a-tri-tetrad-widgets.js --- */
-        var sxTriState = {
-            topicId: null,
-            mode: "advocacy",
-            w0: 1 / 3,
-            w1: 1 / 3,
-            w2: 1 / 3,
-            intensity: 0,
-            recW0: 1 / 3,
-            recW1: 1 / 3,
-            recW2: 1 / 3,
-            recIntensity: 0,
-            recRated: !1,
-            isDragging: !1,
-            dragTarget: null
-        };
-
-        function sxDrawTriangleWidget(canvas, shape, weights, intensity) {
-            if (typeof intensity !== "number" && weights && typeof weights.intensity === "number") intensity = weights.intensity;
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d");
-            if (!ctx) return;
-            const width = canvas.width, height = canvas.height;
-            ctx.clearRect(0, 0, width, height);
-
-            const { V0, V1, V2 } = sxGetTriVertices(width, height);
-            const det = (V1.y - V2.y) * (V0.x - V2.x) + (V2.x - V1.x) * (V0.y - V2.y);
-
-            // 1. Barycentric RGB color gradient fill
-            const minX = Math.floor(Math.min(V0.x, V1.x, V2.x));
-            const maxX = Math.ceil(Math.max(V0.x, V1.x, V2.x));
-            const minY = Math.floor(Math.min(V0.y, V1.y, V2.y));
-            const maxY = Math.ceil(Math.max(V0.y, V1.y, V2.y));
-            const bw = maxX - minX, bh = maxY - minY;
-
-            // 1. Barycentric RGB color gradient fill - cached per canvas
-            // (2026-11-18, puck-drag smoothness): the gradient depends
-            // only on canvas size + intensity brightness, never on the
-            // puck position, so rebuilding it pixel-by-pixel on every
-            // pointermove was the drag jank. Rebuild only when the key
-            // (size x rounded intensity) changes; otherwise reuse.
-            const sxIntSigned = typeof intensity === "number" ? intensity : 0;
-            const absInt = Math.abs(sxIntSigned);
-            const gradKey = width + "x" + height + "x" + Math.round(sxIntSigned);
-            let grad = canvas.__sxTriGradient;
-            if ((!grad || grad.key !== gradKey) && bw > 0 && bh > 0 && Math.abs(det) > 1e-5) {
-                const offCanvas = document.createElement("canvas");
-                offCanvas.width = bw;
-                offCanvas.height = bh;
-                const offCtx = offCanvas.getContext("2d");
-                const imgData = offCtx.createImageData(bw, bh);
-                const data = imgData.data;
-
-                // Intensity scales gradient brightness. Full at ±100.
-                // Negative intensity paints each pole's complement.
-                const br = 0.28 + 0.72 * Math.min(1, absInt / 100);
-                const sxNeg = (typeof intensity === "number" ? intensity : 0) < 0;
-                const sxPoleRGB = [[240, 35, 45], [25, 225, 70], [35, 70, 245]].map(c => sxNeg ? c.map(ch => 255 - ch) : c);
-
-                for (let y = minY; y < maxY; y++) {
-                    for (let x = minX; x < maxX; x++) {
-                        const w0 = ((V1.y - V2.y) * (x - V2.x) + (V2.x - V1.x) * (y - V2.y)) / det;
-                        const w1 = ((V2.y - V0.y) * (x - V2.x) + (V0.x - V2.x) * (y - V2.y)) / det;
-                        const w2 = 1 - w0 - w1;
-                        if (w0 >= -0.01 && w1 >= -0.01 && w2 >= -0.01) {
-                            const cw0 = Math.max(0, w0), cw1 = Math.max(0, w1), cw2 = Math.max(0, w2);
-                            const sum = cw0 + cw1 + cw2;
-                            const nw0 = sum > 0 ? cw0 / sum : 1/3;
-                            const nw1 = sum > 0 ? cw1 / sum : 1/3;
-                            const nw2 = sum > 0 ? cw2 / sum : 1/3;
-                            // Pole 0 = Red, pole 1 = Green, pole 2 = Blue.
-                            // Negative intensity has already swapped each
-                            // pole to its complement.
-                            const r = (nw0 * sxPoleRGB[0][0] + nw1 * sxPoleRGB[1][0] + nw2 * sxPoleRGB[2][0]) * br;
-                            const g = (nw0 * sxPoleRGB[0][1] + nw1 * sxPoleRGB[1][1] + nw2 * sxPoleRGB[2][1]) * br;
-                            const b = (nw0 * sxPoleRGB[0][2] + nw1 * sxPoleRGB[1][2] + nw2 * sxPoleRGB[2][2]) * br;
-                            const idx = ((y - minY) * bw + (x - minX)) * 4;
-                            data[idx] = Math.round(r);
-                            data[idx + 1] = Math.round(g);
-                            data[idx + 2] = Math.round(b);
-                            data[idx + 3] = 230; // 90% opacity
-                        }
-                    }
-                }
-                offCtx.putImageData(imgData, 0, 0);
-                grad = canvas.__sxTriGradient = { key: gradKey, img: offCanvas, minX: minX, minY: minY };
+/* --- Module: 03f0-canonical-widget-host.js --- */
+        /* Canonical widget host (owner order 2026-12-16, Builder 2):
+           the one app-side adapter every rating surface mounts --
+           placard, Hot List rows + popup, hypermap chip popup, and
+           Scene Sentinel (which keeps its own mount behaviour and
+           calls the seed/write-plan exported here). The renderer is
+           SXPlacardWidget, the widget-library files inlined verbatim;
+           this module owns only topic info, seeding, per-flank diff
+           and persistence through the existing placement-write path.
+           Direction is never contracted: advocacy disc and
+           receptivity ring diff and write as separate flanks, and
+           touching one never invents the other. */
+        function sxCanonicalTopicInfo(tid) {
+            if (!tid) return null;
+            const node = sxNodeRegistry[tid] || sxNodeById(tid);
+            if (!node || node.kind !== "Topic") return null;
+            const w = (typeof sxWidgetConfig === "function") ? sxWidgetConfig(tid) : null;
+            const keys = (w && Array.isArray(w.keys)) ? w.keys : [];
+            const labels = (w && Array.isArray(w.labels)) ? w.labels : [];
+            const poles = keys.map((k, i) => ({ key: k, label: labels[i] || k }));
+            const desc = (window.SX && window.SX.SX_SKIN_DESCRIPTIONS) || {};
+            // Trilinear (line) topics: widget keys collapse to one
+            // "line" slider; carry the end-pole labels from the
+            // full-map catalog so the slider names both ends, not
+            // just the first pole.
+            let lineEnds = null;
+            if (keys.length === 1 && keys[0] === "line") {
+                const catalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];
+                const entry = catalog.find(t => t && t.id === tid);
+                const cp = entry && Array.isArray(entry.poles) ? entry.poles : [];
+                if (cp.length >= 2) lineEnds = [cp[0].label || cp[0].key, cp[cp.length - 1].label || cp[cp.length - 1].key];
             }
-
-            if (grad && grad.img) {
-                ctx.save();
-                ctx.beginPath();
-                ctx.moveTo(V0.x, V0.y);
-                ctx.lineTo(V1.x, V1.y);
-                ctx.lineTo(V2.x, V2.y);
-                ctx.closePath();
-                ctx.clip();
-                ctx.drawImage(grad.img, grad.minX, grad.minY);
-                ctx.restore();
-            }
-
-            // 2. Triangle Frame & grid lines
-            ctx.beginPath();
-            ctx.moveTo(V0.x, V0.y);
-            ctx.lineTo(V1.x, V1.y);
-            ctx.lineTo(V2.x, V2.y);
-            ctx.closePath();
-            ctx.lineWidth = 1.8;
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-            ctx.stroke();
-
-            // Centroid grid lines
-            const cx = (V0.x + V1.x + V2.x) / 3;
-            const cy = (V0.y + V1.y + V2.y) / 3;
-            ctx.beginPath();
-            ctx.moveTo(V0.x, V0.y); ctx.lineTo(cx, cy);
-            ctx.moveTo(V1.x, V1.y); ctx.lineTo(cx, cy);
-            ctx.moveTo(V2.x, V2.y); ctx.lineTo(cx, cy);
-            ctx.lineWidth = 1;
-            ctx.setLineDash([2, 2]);
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            // 3. Colored Pole Dots (Red, Green, Blue)
-            // Pole 0: Red
-            ctx.beginPath();
-            ctx.arc(V0.x, V0.y, 4.5, 0, 2 * Math.PI);
-            ctx.fillStyle = "#ef4444";
-            ctx.fill();
-            ctx.lineWidth = 1.2;
-            ctx.strokeStyle = "#ffffff";
-            ctx.stroke();
-
-            // Pole 1: Green (Middle position)
-            ctx.beginPath();
-            ctx.arc(V1.x, V1.y, 4.5, 0, 2 * Math.PI);
-            ctx.fillStyle = "#22c55e";
-            ctx.fill();
-            ctx.lineWidth = 1.2;
-            ctx.strokeStyle = "#ffffff";
-            ctx.stroke();
-
-            // Pole 2: Blue
-            ctx.beginPath();
-            ctx.arc(V2.x, V2.y, 4.5, 0, 2 * Math.PI);
-            ctx.fillStyle = "#3b82f6";
-            ctx.fill();
-            ctx.lineWidth = 1.2;
-            ctx.strokeStyle = "#ffffff";
-            ctx.stroke();
-
-            // 4. Pole labels (matching RGB colors) - horizontal and
-            // EXTERIOR to the triangle (2026-11-18): the old shared
-            // tangent rotation ran the long bottom labels diagonally
-            // along the edges, cramped against the fill. Green sits in
-            // one wrapped block above the top vertex; red and blue sit
-            // in wrapped blocks below their base vertices, each clamped
-            // to its own half of the canvas so they never overlap.
-            canvas.__sxLabelRects = [];
-            const labels = sxPoleLabels(shape, 3);
-            const triCols = ["#ef4444", "#22c55e", "#3b82f6"];
-            const triKeys = shape && shape.keys;
-            sxDrawTriPoleLabel(ctx, canvas, V1.x, V1.y, labels[1], triCols[1], triKeys && triKeys[1], width - 24, true);
-            const triHalfW = width / 2 - 14;
-            sxDrawTriPoleLabel(ctx, canvas, V0.x, V0.y, labels[0], triCols[0], triKeys && triKeys[0], triHalfW, false);
-            sxDrawTriPoleLabel(ctx, canvas, V2.x, V2.y, labels[2], triCols[2], triKeys && triKeys[2], triHalfW, false);
-
-            // 5. Active point puck position(s): Advocacy (● disc) & Receptivity (○ ring)
-            const isClassic = !sxDualPlacements(weights && weights.topicId ? weights.topicId : null);
-            const w0 = weights.w0, w1 = weights.w1, w2 = weights.w2;
-            const pxAdv = w0 * V0.x + w1 * V1.x + w2 * V2.x;
-            const pyAdv = w0 * V0.y + w1 * V1.y + w2 * V2.y;
-            const advInt = typeof intensity === "number" ? intensity : (weights.intensity || 0);
-
-            if (isClassic) {
-                ctx.beginPath();
-                ctx.arc(pxAdv, pyAdv, 11, 0, 2 * Math.PI);
-                ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.arc(pxAdv, pyAdv, 6, 0, 2 * Math.PI);
-                ctx.fillStyle = "#ffffff";
-                ctx.fill();
-                ctx.lineWidth = 1.8;
-                ctx.strokeStyle = "#0f172a";
-                ctx.stroke();
-                canvas.__sxPucks = { adv: { x: pxAdv, y: pyAdv }, rec: null };
-                return;
-            }
-
-            const activeMode = weights.mode || "advocacy";
-            const recRated = Boolean(weights.recRated);
-            const rw0 = weights.recW0 != null ? weights.recW0 : 1 / 3;
-            const rw1 = weights.recW1 != null ? weights.recW1 : 1 / 3;
-            const rw2 = weights.recW2 != null ? weights.recW2 : 1 / 3;
-            const pxRec = recRated ? (rw0 * V0.x + rw1 * V1.x + rw2 * V2.x) : cx;
-            const pyRec = recRated ? (rw0 * V0.y + rw1 * V1.y + rw2 * V2.y) : cy;
-            const recInt = Number(weights.recIntensity) || 0;
-
-            canvas.__sxPucks = {
-                adv: { x: pxAdv, y: pyAdv },
-                rec: { x: pxRec, y: pyRec, rated: recRated }
+            // Canonical widget record (owner order 2026-12-15):
+            // Scene Sentinel mounts the library widget with this
+            // pre-loaded topic, built from the registries the skin
+            // loader already publishes — no relative skin fetch.
+            const catalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];
+            const entry = catalog.find(t => t && t.id === tid) || {};
+            const poleLines = (window.SX && window.SX.SX_POLE_LINES && window.SX.SX_POLE_LINES[tid]) || [];
+            const glyphs = (window.SX && window.SX.SX_SKIN_TOPIC_GLYPHS) || {};
+            const glyphRaw = glyphs[tid];
+            let research = null;
+            try {
+                const rf = window.SX && (window.SX.SX_RESEARCH_FOR_TOPIC || window.__SX_RESEARCH_FOR_TOPIC);
+                if (typeof rf === "function") research = rf(tid);
+            } catch (err) { research = null; }
+            // Give/receive topics declare no widget and no poles;
+            // leave poles empty so the canonical widget invents
+            // the give/receive pair with the topic's own words.
+            const isGiveReceive = keys.length === 2 && keys[0] === "give" && keys[1] === "receive"
+                && !(Array.isArray(entry.poles) && entry.poles.length);
+            const topicPoles = isGiveReceive ? []
+                : (Array.isArray(entry.poles) && entry.poles.length)
+                ? entry.poles.map(pp => ({ key: pp.key, label: pp.label || pp.key }))
+                : poles;
+            const topic = {
+                id: tid,
+                name: entry.name || node.label || tid,
+                question: entry.question || String(desc[node.label] || "").split("\n")[0].slice(0, 300),
+                type: entry.type || null,
+                widget: entry.widget || (w && w.widget) || null,
+                poles: topicPoles,
+                give_label: entry.giveLabel || entry.give_label || (isGiveReceive ? labels[0] : null),
+                receive_label: entry.receiveLabel || entry.receive_label || (isGiveReceive ? labels[1] : null),
+                glyph: (glyphRaw && typeof glyphRaw === "object") ? (glyphRaw.glyph || null) : (glyphRaw || null),
+                hovertip: {
+                    issue: entry.question || "",
+                    poles: topicPoles.map((pp, i) => {
+                        const line = String(poleLines[i] || "");
+                        const at = line.indexOf(" — ");
+                        return { key: pp.key, text: at >= 0 ? line.slice(at + 3) : line };
+                    })
+                },
+                research: research || undefined
             };
-
-            const colAdv = sxIntensityRGB(255, 255, 255, advInt);
-            const colRec = sxIntensityRGB(56, 189, 248, recInt);
-
-            const drawDisc = (isActive) => {
-                ctx.save();
-                ctx.globalAlpha = isActive ? 1.0 : 0.45;
-                if (isActive) {
-                    ctx.beginPath();
-                    ctx.arc(pxAdv, pyAdv, 11, 0, 2 * Math.PI);
-                    ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-                    ctx.fill();
-                }
-                ctx.beginPath();
-                ctx.arc(pxAdv, pyAdv, 6, 0, 2 * Math.PI);
-                ctx.fillStyle = colAdv;
-                ctx.fill();
-                ctx.lineWidth = 1.6;
-                ctx.strokeStyle = "#0f172a";
-                ctx.stroke();
-                ctx.restore();
-            };
-
-            const drawRing = (isActive) => {
-                ctx.save();
-                if (!recRated) {
-                    ctx.setLineDash([3, 3]);
-                    ctx.lineWidth = 1.6;
-                    ctx.strokeStyle = isActive ? "rgba(56, 189, 248, 0.85)" : "rgba(255, 255, 255, 0.35)";
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, 10.5, 0, 2 * Math.PI);
-                    ctx.stroke();
-                    ctx.setLineDash([]);
-                } else {
-                    ctx.globalAlpha = isActive ? 1.0 : 0.45;
-                    if (isActive) {
-                        ctx.beginPath();
-                        ctx.arc(pxRec, pyRec, 15, 0, 2 * Math.PI);
-                        ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
-                        ctx.fill();
-                    }
-                    ctx.beginPath();
-                    ctx.arc(pxRec, pyRec, 10.5, 0, 2 * Math.PI);
-                    ctx.lineWidth = 3.2;
-                    ctx.strokeStyle = colRec;
-                    ctx.stroke();
-                    ctx.beginPath();
-                    ctx.arc(pxRec, pyRec, 12.2, 0, 2 * Math.PI);
-                    ctx.lineWidth = 0.8;
-                    ctx.strokeStyle = "rgba(15, 23, 42, 0.8)";
-                    ctx.stroke();
-                }
-                ctx.restore();
-            };
-
-            if (activeMode === "receptivity") {
-                drawDisc(false);
-                drawRing(true);
-            } else {
-                drawRing(false);
-                drawDisc(true);
-            }
-        }
-
-        function sxApplyTriRatings(topicId, skipSync) {
-            if (!topicId) return;
-            const shape = sxWidgetConfig(topicId);
-            if (!shape || !shape.keys || shape.keys.length < 3) return;
-            const isClassic = !sxDualPlacements(topicId);
-            if (isClassic) {
-                const { w0, w1, w2, intensity } = sxTriState;
-                const v0 = Math.round(w0 * 100);
-                const v1 = Math.round(w1 * 100);
-                const v2 = Math.round(w2 * 100);
-                sxPersistIntensity(topicId, intensity);
-                sxStorePolygon(topicId, [ v0, v1, v2 ], !0);
-            } else {
-                const mode = sxTriState.mode || "advocacy";
-                if (mode === "receptivity") {
-                    const vals = {
-                        [shape.keys[0]]: Math.round(sxTriState.recW0 * 100),
-                        [shape.keys[1]]: Math.round(sxTriState.recW1 * 100),
-                        [shape.keys[2]]: Math.round(sxTriState.recW2 * 100)
-                    };
-                    sxPersistAdvocacyReceptivity(topicId, "receptivity", vals, sxTriState.recIntensity);
-                } else {
-                    const vals = {
-                        [shape.keys[0]]: Math.round(sxTriState.w0 * 100),
-                        [shape.keys[1]]: Math.round(sxTriState.w1 * 100),
-                        [shape.keys[2]]: Math.round(sxTriState.w2 * 100)
-                    };
-                    sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, sxTriState.intensity);
-                }
-            }
-            if (!skipSync) sxSyncMarkRatings(topicId);
-            // Header-ring repaint (2026-12-02, FIX 4): dual-triangle
-            // writes persist via sxPersistAdvocacyReceptivity, which
-            // never requests a map paint, so the header Charted ring
-            // kept a stale dasharray after a centre rating even though
-            // the write and the computation were correct. (Classic
-            // triangles already paint via sxStorePolygon.) Request the
-            // same release-time repaint the cross-slider path gets.
-            // Gated on !skipSync so mid-drag writes (which pass
-            // skipSync) do not paint on every pointer move.
-            if (!skipSync && !isClassic && typeof sxRequestMapPaint === "function") sxRequestMapPaint();
-        }
-
-        function sxClearTriRatings(topicId) {
-            if (!topicId) return;
-            const isClassic = !sxDualPlacements(topicId);
-            if (isClassic) {
-                const shape = sxWidgetConfig(topicId);
-                if (!shape || !shape.keys || shape.keys.length < 3) return;
-                sxClearTopicRating(topicId, "intensity", !1);
-                sxClearTopicRating(topicId, shape.keys[0], !1);
-                sxClearTopicRating(topicId, shape.keys[1], !1);
-                sxClearTopicRating(topicId, shape.keys[2], !0);
-            } else {
-                const mode = sxTriState.mode || "advocacy";
-                sxClearAdvocacyReceptivity(topicId, mode);
-            }
-            sxSyncMarkRatings(topicId);
-        }
-
-        // --- 4-Pole Tetrad Radar / Diamond Deformation State & Widget ---
-        var sxTetradState = {
-            topicId: null,
-            mode: "advocacy",
-            intensity: 0,
-            recIntensity: 0,
-            recRated: !1,
-            p0: 0,
-            p1: 0,
-            p2: 0,
-            p3: 0,
-            recP0: 0,
-            recP1: 0,
-            recP2: 0,
-            recP3: 0,
-            // Shape = pole values as ratios to the max (max = 1). Saved
-            // whenever the values are non-zero, so the intensity slider can
-            // restore the same shape after being taken to 0 (where the
-            // values themselves are all 0 and the shape would be lost).
-            shape: null,
-            activeVertex: null,
-            isDragging: !1,
-            dragFromZero: !1,
-            vertexLocked: !1
-        };
-
-var SX_TETRAD_COLORS = ["#22c55e", "#eab308", "#ef4444", "#3b82f6"];
-
-        function sxGetTetradVertices(width, height) {
-            const poly = sxGetRegularPolygonVertices(width, height, 4);
             return {
-                cx: poly.cx, cy: poly.cy, r: poly.r,
-                P0: poly.vertices[0],
-                P1: poly.vertices[1],
-                P2: poly.vertices[2],
-                P3: poly.vertices[3],
-                vertices: poly.vertices
+                id: tid,
+                label: node.label || tid,
+                question: topic.question,
+                poles: poles,
+                lineEnds: lineEnds,
+                single: !!(w && w.single),
+                stance: typeof sxDualPlacements === "function" ? sxDualPlacements(tid) : false,
+                skin: (window.SX && window.SX.SX_ACTIVE_SKIN) || null,
+                widget: topic.widget,
+                type: topic.type,
+                topic: topic
             };
         }
-
-        function sxDrawTetradWidget(canvas, shape, state) {
-            sxDrawRadarPolygonWidget(canvas, shape, state, 4, sxGetTetradVertices, SX_TETRAD_COLORS);
+    function liveClamp(v) { v = Math.round(Number(v) || 0); return Math.max(-100, Math.min(100, v)); }
+    function liveBag(rec, flank) {
+      if (!rec || typeof rec !== "object") return null;
+      if (rec[flank] && typeof rec[flank] === "object") return rec[flank];
+      return null;
+    }
+    function liveFlatBag(rec) {
+      if (!rec || typeof rec !== "object") return null;
+      var out = {}, any = false;
+      Object.keys(rec).forEach(function(k) {
+        if (typeof rec[k] === "number" && isFinite(rec[k])) { out[k] = rec[k]; any = true; }
+      });
+      return any ? out : null;
+    }
+    function liveWidgetSeed(info, rec) {
+      var topic = info.topic || { id: info.id, name: info.label, widget: info.widget, poles: info.poles };
+      var shape = (window.SXPlacardWidget && typeof window.SXPlacardWidget.shapeOf === "function")
+        ? window.SXPlacardWidget.shapeOf(topic) : "notice";
+      var classic = !info.skin || info.skin === "sexcapades";
+      var poles = (topic.poles && topic.poles.length) ? topic.poles : info.poles;
+      var keys = poles.map(function(p) { return p.key; });
+      var giveReceive = shape === "cross" && keys.indexOf("give") >= 0 && keys.indexOf("receive") >= 0;
+      var single = shape === "single" || !!info.single;
+      var advBag = liveBag(rec, classic ? "give" : "advocacy") || liveFlatBag(rec);
+      var recBag = liveBag(rec, classic ? "receive" : "receptivity");
+      var opts = { embed: true, topic: topic, skin: info.skin, topicId: info.id };
+      if (classic && !giveReceive && !single) opts.flankLabels = { advocacy: "Give", receptivity: "Receive" };
+      var snap = { shape: shape, classic: classic, giveReceive: giveReceive, single: single,
+                   keys: keys, advRaw: null, recRaw: null, advDetail: null, recDetail: null,
+                   advCommon: 0, recCommon: 0 };
+      function poleSeed(bag) {
+        if (!bag) return null;
+        var parts = [];
+        keys.forEach(function(k) { if (typeof bag[k] === "number") parts.push(k + ":" + bag[k]); });
+        return parts.length ? parts.join(",") : null;
+      }
+      if (shape === "cross" || single) {
+        function crossSeed(bag, flatKey, intKey) {
+          if (typeof rec === "number") return { lean: liveClamp(rec), app: liveClamp(rec) };
+          if (bag && typeof bag.line === "number") {
+            return { lean: liveClamp(bag.line), app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : bag.line) };
+          }
+          if (rec && typeof rec === "object" && typeof rec[flatKey] === "number") {
+            return { lean: liveClamp(rec[flatKey]),
+                     app: liveClamp(typeof rec[intKey] === "number" ? rec[intKey] : rec[flatKey]) };
+          }
+          if (bag && keys.length === 2 && typeof bag[keys[0]] === "number" && typeof bag[keys[1]] === "number") {
+            return { lean: liveClamp((bag[keys[1]] - bag[keys[0]]) / 2),
+                     app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : (bag[keys[1]] - bag[keys[0]]) / 2),
+                     common: (bag[keys[0]] + bag[keys[1]]) / 2 };
+          }
+          if (bag && typeof bag.give === "number") {
+            return { lean: liveClamp(bag.give), app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : bag.give) };
+          }
+          return null;
         }
-
-        function sxApplyTetradRatings(topicId, skipSync) {
-            sxApplyPolygonRatings(topicId, sxTetradState, 4, skipSync);
-        }
-
-        function sxClearTetradRatings(topicId) {
-            sxClearPolygonRatings(topicId, 4);
-        }
-
-        // --- 4-Pole Political Compass (quad-compass) State & Widget ---
-        // A square with two axes: horizontal = economic (left/right),
-        // vertical = authority (authoritarian top / libertarian bottom).
-        // One draggable point. Pole order is the JSON's, clockwise from
-        // top-left: keys[0] = top-left, keys[1] = top-right,
-        // keys[2] = bottom-right, keys[3] = bottom-left.
-        // Storage: the four values are bilinear weights x intensity, so
-        // they sum to the intensity (0..100) and the point is recoverable
-        // from them: u = (v1 + v2) / I, v = (v2 + v3) / I, I = sum.
-        var sxCompassState = {
-            topicId: null,
-            mode: "advocacy",
-            u: 0.5, v: 0.5, intensity: 0,
-            recU: 0.5, recV: 0.5, recIntensity: 0, recRated: !1,
-            isDragging: !1
-        };
-
-        // Corner colors in JSON pole order (top-left, top-right,
-        // bottom-right, bottom-left) - same four colors as the tetrad.
-var SX_COMPASS_COLORS = ["#22c55e", "#eab308", "#ef4444", "#3b82f6"];
-
-        function sxCompassShortLabel(label) {
-            // "Authoritarian Left (State Socialism)" -> "Auth Left".
-            // The canvas corners are too narrow for the full labels;
-            // the full labels stay in the readout rows below the canvas.
-            const s = String(label || "");
-            const cut = s.indexOf(" (");
-            const base = cut >= 0 ? s.slice(0, cut) : s;
-            return base.replace("Authoritarian", "Auth").replace("Libertarian", "Lib");
-        }
-
-        function sxGetCompassSquare(width, height) {
-            // Square with room for the corner labels outside it.
-            const s = Math.max(40, Math.min(width - 110, height - 80));
-            const cx = width / 2, cy = height / 2;
-            return { cx, cy, s, x0: cx - s / 2, y0: cy - s / 2, x1: cx + s / 2, y1: cy + s / 2 };
-        }
-
-        function sxCompassPointToUV(px, py, sq) {
-            const u = Math.max(0, Math.min(1, (px - sq.x0) / sq.s));
-            const v = Math.max(0, Math.min(1, (py - sq.y0) / sq.s));
-            return { u, v };
-        }
-
-        function sxCompassValuesFromPoint(u, v, intensity) {
-            const I = Math.max(-100, Math.min(100, intensity));
-            const vals = [
-                Math.round((1 - u) * (1 - v) * I),
-                Math.round(u * (1 - v) * I),
-                Math.round(u * v * I),
-                Math.round((1 - u) * v * I)
-            ];
-            // Per-key rounding can leave the sum off by 1-2; fold the
-            // residual into the largest value so the four values sum to
-            // the intensity exactly (the storage shape's invariant).
-            const residual = Math.round(I) - (vals[0] + vals[1] + vals[2] + vals[3]);
-            if (residual !== 0) {
-                let maxIdx = 0;
-                for (let k = 1; k < 4; k++) if (Math.abs(vals[k]) > Math.abs(vals[maxIdx])) maxIdx = k;
-                vals[maxIdx] = Math.max(-100, Math.min(100, vals[maxIdx] + residual));
-            }
-            return vals;
-        }
-
-        function sxCompassPointFromValues(r0, r1, r2, r3) {
-            const vals = [r0, r1, r2, r3].map(n => Math.max(-100, Math.min(100, Number(n) || 0)));
-            const I = Math.max(-100, Math.min(100, vals[0] + vals[1] + vals[2] + vals[3]));
-            if (I === 0) return { u: 0.5, v: 0.5, intensity: 0 };
-            return {
-                u: Math.max(0, Math.min(1, (vals[1] + vals[2]) / I)),
-                v: Math.max(0, Math.min(1, (vals[2] + vals[3]) / I)),
-                intensity: I
-            };
-        }
-
-        function sxDrawCompassWidget(canvas, shape, state) {
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d");
-            if (!ctx) return;
-            const width = canvas.width, height = canvas.height;
-            ctx.clearRect(0, 0, width, height);
-
-            const sq = sxGetCompassSquare(width, height);
-            const { cx, cy, s, x0, y0, x1, y1 } = sq;
-
-            // 1. Tinted quadrant backgrounds. Brightness follows the stored
-            // intensity; a negative intensity uses each quadrant's complement.
-            const sxBr = 0.28 + 0.72 * Math.min(1, Math.abs(Number(state && state.intensity) || 0) / 100);
-            const sxNeg = (Number(state && state.intensity) || 0) < 0;
-            const sxQuad = sxNeg
-                ? [[221, 58, 161], [21, 76, 247], [16, 187, 187], [196, 125, 209]]
-                : [[34, 197, 94], [234, 179, 8], [239, 68, 68], [59, 130, 246]];
-            const tints = sxQuad.map(c => "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + (0.10 * sxBr).toFixed(3) + ")");
-            ctx.fillStyle = tints[0]; ctx.fillRect(x0, y0, s / 2, s / 2);
-            ctx.fillStyle = tints[1]; ctx.fillRect(cx, y0, s / 2, s / 2);
-            ctx.fillStyle = tints[2]; ctx.fillRect(cx, cy, s / 2, s / 2);
-            ctx.fillStyle = tints[3]; ctx.fillRect(x0, cy, s / 2, s / 2);
-
-            // 2. Gridlines at 25/50/75% + square frame
-            [0.25, 0.5, 0.75].forEach(frac => {
-                ctx.beginPath();
-                ctx.moveTo(x0 + s * frac, y0); ctx.lineTo(x0 + s * frac, y1);
-                ctx.moveTo(x0, y0 + s * frac); ctx.lineTo(x1, y0 + s * frac);
-                ctx.lineWidth = 0.8;
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
-                ctx.stroke();
+        var a = giveReceive ? crossSeed(null, "give", "giveIntensity")
+              : single ? (crossSeed(advBag, "give", "giveIntensity") || crossSeed(null, "give", "giveIntensity"))
+              : crossSeed(advBag, "line", "intensity");
+        var r = giveReceive ? crossSeed(null, "receive", "receiveIntensity")
+              : single ? (crossSeed(recBag, "receive", "receiveIntensity") || a)
+              : crossSeed(recBag, "line", "intensity");
+        if (a) { opts.adv = a.lean; opts.advApp = a.app; snap.advCommon = a.common || 0; }
+        else opts.adv = null; // unrated flank: ghost puck, no position
+        if (r) { opts.rec = r.lean; opts.recApp = r.app; snap.recCommon = r.common || 0; }
+        else opts.rec = null;
+        snap.advDetail = a ? { lean: a.lean, app: a.app } : null;
+        snap.recDetail = r ? { lean: r.lean, app: r.app } : null;
+      } else {
+        var ap = poleSeed(advBag), rp = poleSeed(recBag);
+        if (ap) opts.advPoles = ap;
+        if (rp) opts.recPoles = rp;
+        var isRadar = ["diamond","star","hexad","heptad","octad","decad"].indexOf(shape) >= 0;
+        if (isRadar) { if (ap) opts.advApp = 100; if (rp) opts.recApp = 100; }
+        // Snapshot what the widget will REPORT for the seed, so an
+        // untouched flank diffs clean and is never rewritten:
+        // unrated flanks report their rendered defaults (triangle
+        // thirds at intensity 70, compass centre, zeros elsewhere);
+        // polygon reports are sign-normalized (radar magnitudes,
+        // triangle sign-of-sum times magnitudes).
+        function reportedRaw(bag) {
+          var out = {};
+          if (!bag) {
+            keys.forEach(function(k) {
+              out[k] = shape === "triangle" ? 70 / 3 : shape === "quad-compass" ? 70 / 4 : 0;
             });
-            ctx.beginPath();
-            ctx.rect(x0, y0, s, s);
-            ctx.lineWidth = 1.5;
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-            ctx.stroke();
-
-            // 3. Crosshair axes (dashed)
-            ctx.beginPath();
-            ctx.moveTo(cx, y0); ctx.lineTo(cx, y1);
-            ctx.moveTo(x0, cy); ctx.lineTo(x1, cy);
-            ctx.lineWidth = 1;
-            ctx.setLineDash([2, 2]);
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            // 4. Axis captions
-            const axes = (shape && shape.axes) || null;
-            ctx.font = "9px system-ui, sans-serif";
-            if (axes && axes[0]) {
-                ctx.textAlign = "center"; ctx.textBaseline = "bottom";
-                ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-                ctx.fillText(axes[0], cx, y1 - 4);
+            out.intensity = (shape === "triangle" || shape === "quad-compass") ? 70 : 100;
+            return out;
+          }
+          var sum = 0;
+          keys.forEach(function(k) { sum += Number(bag[k]) || 0; });
+          keys.forEach(function(k) {
+            var v = Number(bag[k]) || 0;
+            out[k] = isRadar ? Math.abs(v)
+              : shape === "triangle" ? (sum < 0 ? -Math.abs(v) : Math.abs(v))
+              : v;
+          });
+          out.intensity = typeof bag.intensity === "number" ? bag.intensity : 100;
+          return out;
+        }
+        snap.advRaw = reportedRaw(advBag);
+        snap.recRaw = reportedRaw(recBag);
+      }
+      return { opts: opts, snap: snap };
+    }
+    function liveFlankDiffers(snapRaw, rawFlank, keys) {
+      if (!rawFlank) return !!snapRaw;
+      var poleKeys = Object.keys(rawFlank).filter(function(k) { return k !== "intensity"; });
+      if (!poleKeys.length) return true; // dragged off: unrate this flank
+      if (!snapRaw) return true;
+      return keys.some(function(k) {
+        var a = typeof snapRaw[k] === "number" ? Math.round(snapRaw[k]) : 0;
+        var b = typeof rawFlank[k] === "number" ? Math.round(rawFlank[k]) : 0;
+        return a !== b;
+      });
+    }
+    function liveWidgetWritePlan(info, snap, raw, detail) {
+      var actions = [];
+      if (raw === null) { // both triangle flanks dragged off
+        actions.push({ kind: "clear", flank: "advocacy" }, { kind: "clear", flank: "receptivity" });
+        return actions;
+      }
+      if (snap.shape === "cross" || snap.single) {
+        if (!detail) return actions;
+        var sides = [
+          { flank: "advocacy", lean: detail.adv, app: detail.advApp, was: snap.advDetail, common: snap.advCommon },
+          { flank: "receptivity", lean: detail.rec, app: detail.recApp, was: snap.recDetail, common: snap.recCommon }
+        ];
+        sides.forEach(function(s) {
+          if (s.lean === null || s.lean === undefined) {
+            if (s.was) actions.push({ kind: "clear", flank: s.flank });
+            return;
+          }
+          if (s.was && Math.round(s.was.lean) === Math.round(s.lean) && Math.round(s.was.app) === Math.round(s.app)) return;
+          if (snap.giveReceive) {
+            actions.push({ kind: "flat", flank: s.flank,
+              values: s.flank === "advocacy"
+                ? { give: liveClamp(s.lean), giveIntensity: liveClamp(s.app) }
+                : { receive: liveClamp(s.lean), receiveIntensity: liveClamp(s.app) } });
+          } else if (snap.single && snap.classic) {
+            if (!actions.some(function(x) { return x.kind === "scalar"; })) {
+              actions.push({ kind: "scalar", flank: s.flank, value: liveClamp(s.lean) });
             }
-            if (axes && axes[1]) {
-                ctx.save();
-                ctx.translate(x0 + 10, cy);
-                ctx.rotate(-Math.PI / 2);
-                ctx.textAlign = "center"; ctx.textBaseline = "bottom";
-                ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-                ctx.fillText(axes[1], 0, -4);
-                ctx.restore();
-            }
-
-            // 5. Corner labels
-            canvas.__sxLabelRects = [];
-            const labels = sxPoleLabels(shape, 4);
-            const short = labels.map(l => sxCompassShortLabel(l));
-            const corners = [
-                { x: x0, y: y0 },
-                { x: x1, y: y0 },
-                { x: x1, y: y1 },
-                { x: x0, y: y1 }
-            ];
-            corners.forEach((corner, idx) => {
-                sxDrawPoleLabel(ctx, canvas, corner.x, corner.y, Math.atan2(corner.y - cy, corner.x - cx), short[idx], SX_COMPASS_COLORS[idx], shape && shape.keys && shape.keys[idx], labels[idx], 4, Math.hypot(x0 - cx, y0 - cy));
+          } else if (snap.single) {
+            var bag = { give: liveClamp(s.lean), intensity: liveClamp(s.app) };
+            if (snap.keys.length) bag[snap.keys[0]] = liveClamp(s.lean);
+            actions.push({ kind: "placement", flank: s.flank, bag: bag });
+          } else if (snap.keys.length === 1 && snap.keys[0] === "line" || (info.topic && info.topic.widget === "trilinear-line")) {
+            actions.push({ kind: "placement", flank: s.flank,
+              bag: { line: liveClamp(s.lean), intensity: liveClamp(s.app) } });
+          } else if (snap.keys.length === 2) {
+            var bag2 = { intensity: liveClamp(s.app) };
+            bag2[snap.keys[0]] = liveClamp(s.common - s.lean);
+            bag2[snap.keys[1]] = liveClamp(s.common + s.lean);
+            actions.push({ kind: "placement", flank: s.flank, bag: bag2, common: s.common });
+          } else {
+            actions.push({ kind: "placement", flank: s.flank,
+              bag: { line: liveClamp(s.lean), intensity: liveClamp(s.app) } });
+          }
+        });
+        return actions;
+      }
+      ["advocacy", "receptivity"].forEach(function(flank) {
+        var rawFlank = raw ? raw[flank] : null;
+        var snapRaw = flank === "advocacy" ? snap.advRaw : snap.recRaw;
+        if (!liveFlankDiffers(snapRaw, rawFlank, snap.keys)) return;
+        var poleKeys = rawFlank ? Object.keys(rawFlank).filter(function(k) { return k !== "intensity"; }) : [];
+        if (!poleKeys.length) { actions.push({ kind: "clear", flank: flank }); return; }
+        var bag = {};
+        snap.keys.forEach(function(k) { bag[k] = liveClamp(rawFlank[k]); });
+        var isRadar = ["diamond","star","hexad","heptad","octad","decad"].indexOf(snap.shape) >= 0;
+        if (isRadar || snap.shape === "sliders" || snap.shape === "monopole") {
+          var best = 0, bestAbs = -1;
+          snap.keys.forEach(function(k) { if (Math.abs(bag[k]) > bestAbs) { bestAbs = Math.abs(bag[k]); best = bag[k]; } });
+          bag.intensity = best;
+        } else {
+          bag.intensity = Math.max(-300, Math.min(300, Math.round(Number(rawFlank.intensity) || 0)));
+        }
+        actions.push({ kind: "placement", flank: flank, bag: bag });
+      });
+      return actions;
+    }
+    function liveApplyActions(pid, tid, snap, raw, detail, actions) {
+      var store = window.FlexcapadesStore;
+      actions.forEach(function(act) {
+        if (act.kind === "placement" && typeof window.sxWritePlacement === "function") {
+          window.sxWritePlacement(tid, act.flank, act.bag, pid);
+        } else if (act.kind === "flat") {
+          /* Through the flank setter so a fresh empty-template
+             profile mints a real one on first write, as every
+             app surface did before. */
+          if (typeof sxStoreFlankRating === "function") {
+            Object.keys(act.values).forEach(function(k) {
+              sxStoreFlankRating(tid, k, act.values[k], false, pid);
             });
-
-            // 6. Active point puck position(s): Advocacy (● disc) & Receptivity (○ ring)
-            const isClassic = !sxDualPlacements(state && state.topicId ? state.topicId : null);
-            const u = (state && typeof state.u === "number") ? state.u : 0.5;
-            const v = (state && typeof state.v === "number") ? state.v : 0.5;
-            const pxAdv = x0 + u * s, pyAdv = y0 + v * s;
-            const advInt = Number(state && state.intensity) || 0;
-
-            if (isClassic) {
-                ctx.beginPath();
-                ctx.arc(pxAdv, pyAdv, 11, 0, 2 * Math.PI);
-                ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-                ctx.fill();
-                ctx.beginPath();
-                ctx.arc(pxAdv, pyAdv, 6, 0, 2 * Math.PI);
-                ctx.fillStyle = "#ffffff";
-                ctx.fill();
-                ctx.lineWidth = 1.8;
-                ctx.strokeStyle = "#0f172a";
-                ctx.stroke();
-                canvas.__sxPucks = { adv: { x: pxAdv, y: pyAdv }, rec: null };
-                return;
-            }
-
-            const activeMode = (state && state.mode) || "advocacy";
-            const recRated = Boolean(state && state.recRated);
-            const recU = (state && typeof state.recU === "number") ? state.recU : 0.5;
-            const recV = (state && typeof state.recV === "number") ? state.recV : 0.5;
-            const pxRec = recRated ? (x0 + recU * s) : cx;
-            const pyRec = recRated ? (y0 + recV * s) : cy;
-            const recInt = Number(state && state.recIntensity) || 0;
-
-            canvas.__sxPucks = {
-                adv: { x: pxAdv, y: pyAdv },
-                rec: { x: pxRec, y: pyRec, rated: recRated }
-            };
-
-            const colAdv = sxIntensityRGB(255, 255, 255, advInt);
-            const colRec = sxIntensityRGB(56, 189, 248, recInt);
-
-            const drawDisc = (isActive) => {
-                ctx.save();
-                ctx.globalAlpha = isActive ? 1.0 : 0.45;
-                if (isActive) {
-                    ctx.beginPath();
-                    ctx.arc(pxAdv, pyAdv, 11, 0, 2 * Math.PI);
-                    ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-                    ctx.fill();
-                }
-                ctx.beginPath();
-                ctx.arc(pxAdv, pyAdv, 6, 0, 2 * Math.PI);
-                ctx.fillStyle = colAdv;
-                ctx.fill();
-                ctx.lineWidth = 1.6;
-                ctx.strokeStyle = "#0f172a";
-                ctx.stroke();
-                ctx.restore();
-            };
-
-            const drawRing = (isActive) => {
-                ctx.save();
-                if (!recRated) {
-                    ctx.setLineDash([3, 3]);
-                    ctx.lineWidth = 1.6;
-                    ctx.strokeStyle = isActive ? "rgba(56, 189, 248, 0.85)" : "rgba(255, 255, 255, 0.35)";
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, 10.5, 0, 2 * Math.PI);
-                    ctx.stroke();
-                    ctx.setLineDash([]);
-                } else {
-                    ctx.globalAlpha = isActive ? 1.0 : 0.45;
-                    if (isActive) {
-                        ctx.beginPath();
-                        ctx.arc(pxRec, pyRec, 15, 0, 2 * Math.PI);
-                        ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
-                        ctx.fill();
-                    }
-                    ctx.beginPath();
-                    ctx.arc(pxRec, pyRec, 10.5, 0, 2 * Math.PI);
-                    ctx.lineWidth = 3.2;
-                    ctx.strokeStyle = colRec;
-                    ctx.stroke();
-                    ctx.beginPath();
-                    ctx.arc(pxRec, pyRec, 12.2, 0, 2 * Math.PI);
-                    ctx.lineWidth = 0.8;
-                    ctx.strokeStyle = "rgba(15, 23, 42, 0.8)";
-                    ctx.stroke();
-                }
-                ctx.restore();
-            };
-
-            if (activeMode === "receptivity") {
-                drawDisc(false);
-                drawRing(true);
-            } else {
-                drawRing(false);
-                drawDisc(true);
-            }
+          } else if (store && typeof store.setRating === "function") {
+            store.setRating(pid, tid, act.values);
+          }
+        } else if (act.kind === "scalar") {
+          var ratings = window.SX.State && typeof window.SX.State.getRatings === "function"
+            ? window.SX.State.getRatings(pid) : null;
+          if (ratings) { ratings[tid] = act.value; if (store && store.markDirty) store.markDirty(pid); }
+        } else if (act.kind === "clear") {
+          if (window.SX.sxClearAdvocacyReceptivity) window.SX.sxClearAdvocacyReceptivity(tid, act.flank, pid);
+          var ratings = window.SX.State && typeof window.SX.State.getRatings === "function"
+            ? window.SX.State.getRatings(pid) : null;
+          if (ratings && ratings[tid] && typeof ratings[tid] === "object") {
+            if (act.flank === "advocacy") { delete ratings[tid].give; delete ratings[tid].giveIntensity; }
+            else { delete ratings[tid].receive; delete ratings[tid].receiveIntensity; }
+            if (store && store.markDirty) store.markDirty(pid);
+          }
         }
-
-        function sxApplyCompassRatings(topicId, skipSync) {
-            if (!topicId) return;
-            const shape = sxWidgetConfig(topicId);
-            if (!shape || !shape.keys || shape.keys.length < 4) return;
-            const isClassic = !sxDualPlacements(topicId);
-            if (isClassic) {
-                const vals = sxCompassValuesFromPoint(sxCompassState.u, sxCompassState.v, 100);
-                sxPersistIntensity(topicId, sxCompassState.intensity);
-                sxStorePolygon(topicId, vals, !0);
-            } else {
-                const mode = sxCompassState.mode || "advocacy";
-                if (mode === "receptivity") {
-                    const vals = sxCompassValuesFromPoint(sxCompassState.recU, sxCompassState.recV, 100);
-                    const obj = {};
-                    shape.keys.slice(0, 4).forEach((k, idx) => { obj[k] = vals[idx]; });
-                    sxPersistAdvocacyReceptivity(topicId, "receptivity", obj, sxCompassState.recIntensity);
-                } else {
-                    const vals = sxCompassValuesFromPoint(sxCompassState.u, sxCompassState.v, 100);
-                    const obj = {};
-                    shape.keys.slice(0, 4).forEach((k, idx) => { obj[k] = vals[idx]; });
-                    sxPersistAdvocacyReceptivity(topicId, "advocacy", obj, sxCompassState.intensity);
-                }
-            }
-            if (!skipSync) sxSyncMarkRatings(topicId);
+        if (window.SX.sxSetFlankSource) {
+          try { window.SX.sxSetFlankSource(pid, tid, act.flank, "manual"); } catch (_) {}
         }
-
-        function sxClearCompassRatings(topicId) {
-            if (!topicId) return;
-            const isClassic = !sxDualPlacements(topicId);
-            if (isClassic) {
-                const shape = sxWidgetConfig(topicId);
-                if (!shape || !shape.keys || shape.keys.length < 4) return;
-                sxClearTopicRating(topicId, "intensity", !1);
-                sxClearTopicRating(topicId, shape.keys[0], !1);
-                sxClearTopicRating(topicId, shape.keys[1], !1);
-                sxClearTopicRating(topicId, shape.keys[2], !1);
-                sxClearTopicRating(topicId, shape.keys[3], !0);
-            } else {
-                const mode = sxCompassState.mode || "advocacy";
-                sxClearAdvocacyReceptivity(topicId, mode);
-            }
-            sxSyncMarkRatings(topicId);
+      });
+      // Advance the snapshot to what was just written so the next
+      // diff is exact.
+      if (raw === null) { snap.advRaw = null; snap.recRaw = null; return; }
+      if (detail) {
+        snap.advDetail = detail.adv === null ? null : { lean: detail.adv, app: detail.advApp };
+        snap.recDetail = detail.rec === null ? null : { lean: detail.rec, app: detail.recApp };
+      }
+      if (raw) {
+        if (raw.advocacy) snap.advRaw = Object.assign({}, raw.advocacy);
+        if (raw.receptivity) snap.recRaw = Object.assign({}, raw.receptivity);
+      }
+    }
+        window.SX = window.SX || {};
+        window.SX.sxCanonicalTopicInfo = sxCanonicalTopicInfo;
+        window.SX.sxStewardLiveTopicInfo = sxCanonicalTopicInfo;
+        window.SX.sxLiveWidgetSeed = liveWidgetSeed;
+        window.SX.sxLiveWidgetWritePlan = liveWidgetWritePlan;
+        window.SX.sxLiveApplyActions = liveApplyActions;
+        function sxCanonicalRecord(pid, tid) {
+            var store = window.FlexcapadesStore;
+            var r = (pid && store && typeof store.getRating === "function") ? store.getRating(pid, tid) : null;
+            return (r && (typeof r === "object" || typeof r === "number")) ? r : {};
         }
-
-/* --- Module: 03f1b-compass-pentad-widgets.js --- */
-        function sxBindCompassWidget() {
-            const canvas = e.byId("markCompassCanvas");
-            const advSlider = e.byId("markCompassIntensity");
-            const advOut = e.byId("markCompassIntensityOut");
-            const advCol = e.byId("markCompassAdvCol");
-            const recSlider = e.byId("markCompassRecIntensity");
-            const recOut = e.byId("markCompassRecIntensityOut");
-            const recCol = e.byId("markCompassRecCol");
-            const clearBtn = e.byId("markCompassClear");
-            if (!canvas || canvas.dataset.bound) return;
-            canvas.dataset.bound = "1";
-            sxBindPoleHover(canvas, () => sxCompassState.isDragging);
-
-            const setMode = (newMode) => {
-                sxCompassState.mode = newMode;
-                if (advCol) advCol.classList.toggle("is-active", newMode === "advocacy");
-                if (recCol) recCol.classList.toggle("is-active", newMode === "receptivity");
-                if (Qr) {
-                    const shape = sxWidgetConfig(Qr);
-                    sxDrawCompassWidget(canvas, shape, sxCompassState);
+        /* Mount the canonical widget for one topic into container.
+           opts: { compact, hideTitle, disabled, onRelease, onWrite }.
+           No recording profile: visible, inert, dimmed, never writes.
+           Returns true when mounted. */
+        function sxMountCanonicalWidget(container, topicId, profileId, opts) {
+            opts = opts || {};
+            if (!container || !topicId) return false;
+            var info = sxCanonicalTopicInfo(topicId);
+            if (!info || !window.SXPlacardWidget || typeof window.SXPlacardWidget.mount !== "function") {
+                container.textContent = (info ? info.label : topicId) + " — widget library unavailable.";
+                return false;
+            }
+            var pid = profileId || null;
+            var seeded = liveWidgetSeed(info, sxCanonicalRecord(pid, topicId));
+            var snap = seeded.snap;
+            var wopts = seeded.opts;
+            wopts.compact = !!opts.compact;
+            wopts.hideTitle = !!opts.hideTitle;
+            wopts.disabled = !!opts.disabled || !pid;
+            wopts.onChange = function(raw, detail) {
+                if (!pid || wopts.disabled) return;
+                var actions = liveWidgetWritePlan(info, snap, raw, detail);
+                if (actions.length) {
+                    liveApplyActions(pid, topicId, snap, raw, detail, actions);
+                    if (typeof opts.onWrite === "function") opts.onWrite(actions);
                 }
             };
-
-            const updatePointFromPointer = (evt) => {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = evt.clientX !== undefined ? evt.clientX : (evt.touches && evt.touches[0] ? evt.touches[0].clientX : 0);
-                const clientY = evt.clientY !== undefined ? evt.clientY : (evt.touches && evt.touches[0] ? evt.touches[0].clientY : 0);
-                const px = (clientX - rect.left) * (canvas.width / rect.width);
-                const py = (clientY - rect.top) * (canvas.height / rect.height);
-                const sq = sxGetCompassSquare(canvas.width, canvas.height);
-                // Drag-off tracking (2026-12-02): dragging off the
-                // square and releasing unrates the flank.
-                const offSquare = px < sq.x0 - 14 || px > sq.x1 + 14 || py < sq.y0 - 14 || py > sq.y1 + 14;
-                sxCompassState.__sxOffSquare = offSquare;
-                const { u, v } = sxCompassPointToUV(px, py, sq);
-                const isClassic = !sxDualPlacements(sxCompassState.topicId);
-                const mode = isClassic ? "advocacy" : (sxCompassState.mode || "advocacy");
-                // Off the square: do not move the puck or store
-                // anything while outside; the release handler unrates
-                // if the drag ends here.
-                if (offSquare) {
-                    if (Qr) {
-                        const shapeOff = sxWidgetConfig(Qr);
-                        sxDrawCompassWidget(canvas, shapeOff, sxCompassState);
-                    }
-                    return;
-                }
-
-                if (mode === "receptivity") {
-                    sxCompassState.recU = u;
-                    sxCompassState.recV = v;
-                    if (!sxCompassState.recRated) {
-                        sxCompassState.recRated = true;
-                        if (!sxCompassState.recIntensity) {
-                            sxCompassState.recIntensity = 70;
-                            if (recSlider) recSlider.value = "70";
-                            if (recOut) recOut.textContent = "70";
-                        }
-                    }
-                    if (recSlider) recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, sxCompassState.recIntensity));
-                } else {
-                    sxCompassState.u = u;
-                    sxCompassState.v = v;
-                    if (!sxCompassState.intensity) {
-                        sxCompassState.intensity = 70;
-                        if (advSlider) advSlider.value = "70";
-                        if (advOut) advOut.textContent = "70";
-                    }
-                    if (advSlider) advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, sxCompassState.intensity));
-                }
-
-                if (Qr) {
-                    const shape = sxWidgetConfig(Qr);
-                    sxDrawCompassWidget(canvas, shape, sxCompassState);
-                    sxApplyCompassRatings(Qr, true);
-                }
+            wopts.onRelease = function(detail) {
+                if (typeof opts.onRelease === "function") opts.onRelease(detail);
             };
-
-            canvas.addEventListener("pointerdown", (evt) => {
-                const isClassic = !sxDualPlacements(sxCompassState.topicId);
-                if (!isClassic && canvas.__sxPucks) {
-                    const rect = canvas.getBoundingClientRect();
-                    const clientX = evt.clientX !== undefined ? evt.clientX : (evt.touches && evt.touches[0] ? evt.touches[0].clientX : 0);
-                    const clientY = evt.clientY !== undefined ? evt.clientY : (evt.touches && evt.touches[0] ? evt.touches[0].clientY : 0);
-                    const px = (clientX - rect.left) * (canvas.width / rect.width);
-                    const py = (clientY - rect.top) * (canvas.height / rect.height);
-                    const pucks = canvas.__sxPucks;
-                    const dAdv = pucks.adv ? Math.hypot(px - pucks.adv.x, py - pucks.adv.y) : Infinity;
-                    const dRec = pucks.rec ? Math.hypot(px - pucks.rec.x, py - pucks.rec.y) : Infinity;
-                    if (dAdv <= 18 && dRec <= 18) {
-                        if (dRec > 7 && dRec <= 18) setMode("receptivity");
-                        else setMode("advocacy");
-                    } else if (dRec <= 18) {
-                        setMode("receptivity");
-                    } else if (dAdv <= 18) {
-                        setMode("advocacy");
-                    }
-                }
-                sxCompassState.isDragging = !0;
-                canvas.setPointerCapture(evt.pointerId);
-                updatePointFromPointer(evt);
-            });
-            canvas.addEventListener("pointermove", (evt) => {
-                if (!sxCompassState.isDragging) return;
-                updatePointFromPointer(evt);
-            });
-            const stopDrag = (evt) => {
-                if (sxCompassState.isDragging) {
-                    sxCompassState.isDragging = !1;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { window.SX.sxErrLog("03f1b-compass-pentad-widgets:96", ignore); }
-                    // Releasing off the square unrates that flank
-                    // (2026-12-02); otherwise the drag's final
-                    // position is applied as before.
-                    if (Qr) {
-                        if (sxCompassState.__sxOffSquare) sxClearCompassRatings(Qr);
-                        else sxApplyCompassRatings(Qr);
-                    }
-                    sxCompassState.__sxOffSquare = !1;
-                }
-            };
-            canvas.addEventListener("pointerup", stopDrag);
-            canvas.addEventListener("pointercancel", stopDrag);
-
-            // Mouse wheel strictly scoped to puck hover
-            canvas.addEventListener("wheel", (evt) => {
-                const isClassic = !sxDualPlacements(sxCompassState.topicId);
-                const rect = canvas.getBoundingClientRect();
-                const px = (evt.clientX - rect.left) * (canvas.width / rect.width);
-                const py = (evt.clientY - rect.top) * (canvas.height / rect.height);
-                const pucks = canvas.__sxPucks;
-                const dAdv = (pucks && pucks.adv) ? Math.hypot(px - pucks.adv.x, py - pucks.adv.y) : Infinity;
-                const dRec = (pucks && pucks.rec) ? Math.hypot(px - pucks.rec.x, py - pucks.rec.y) : Infinity;
-
-                let target = null;
-                if (dAdv <= 18 && (isClassic || dAdv < dRec)) {
-                    target = "advocacy";
-                } else if (!isClassic && dRec <= 18) {
-                    target = "receptivity";
-                }
-
-                if (!target) return;
-
-                evt.preventDefault();
-                evt.stopPropagation();
-                // Wheel tracks 10x (owner order, 2026-11-25): one notch
-                // moves the value ten times as far as before.
-                const step = (evt.shiftKey ? 50 : 10) * (evt.deltaY < 0 ? 1 : -1);
-
-                if (target === "receptivity") {
-                    if (!sxCompassState.recRated) {
-                        sxCompassState.recRated = true;
-                        sxCompassState.recIntensity = 70;
-                    }
-                    sxCompassState.recIntensity = Math.max(-400, Math.min(400, Math.round((Number(sxCompassState.recIntensity) || 0) + step)));
-                    if (recSlider) {
-                        recSlider.value = String(Math.round(sxCompassState.recIntensity));
-                        recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, sxCompassState.recIntensity));
-                    }
-                    if (recOut) recOut.textContent = String(Math.round(sxCompassState.recIntensity));
-                    setMode("receptivity");
-                    if (Qr) sxApplyCompassRatings(Qr, true);
-                } else {
-                    sxCompassState.intensity = Math.max(-400, Math.min(400, Math.round((Number(sxCompassState.intensity) || 0) + step)));
-                    if (advSlider) {
-                        advSlider.value = String(Math.round(sxCompassState.intensity));
-                        advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, sxCompassState.intensity));
-                    }
-                    if (advOut) advOut.textContent = String(Math.round(sxCompassState.intensity));
-                    setMode("advocacy");
-                    if (Qr) sxApplyCompassRatings(Qr, true);
-                }
-                if (Qr) {
-                    const shape = sxWidgetConfig(Qr);
-                    sxDrawCompassWidget(canvas, shape, sxCompassState);
-                }
-            }, { passive: false });
-
-            if (advSlider) {
-                advSlider.addEventListener("pointerdown", () => setMode("advocacy"));
-                advSlider.addEventListener("focus", () => setMode("advocacy"));
-                advSlider.addEventListener("input", () => {
-                    setMode("advocacy");
-                    sxCompassState.intensity = Math.max(-400, Math.min(400, Math.round(Number(advSlider.value) || 0)));
-                    if (advOut) advOut.textContent = String(Math.round(sxCompassState.intensity));
-                    advSlider.style.setProperty("--adv-color", sxIntensityRGB(255, 255, 255, sxCompassState.intensity));
-                    if (Qr) {
-                        sxPersistIntensity(Qr, sxCompassState.intensity);
-                        const shape = sxWidgetConfig(Qr);
-                        sxDrawCompassWidget(canvas, shape, sxCompassState);
-                        sxApplyCompassRatings(Qr, true);
-                    }
-                });
-            }
-
-            if (recSlider) {
-                recSlider.addEventListener("pointerdown", () => setMode("receptivity"));
-                recSlider.addEventListener("focus", () => setMode("receptivity"));
-                recSlider.addEventListener("input", () => {
-                    setMode("receptivity");
-                    if (!sxCompassState.recRated) sxCompassState.recRated = true;
-                    sxCompassState.recIntensity = Math.max(-400, Math.min(400, Math.round(Number(recSlider.value) || 0)));
-                    if (recOut) recOut.textContent = String(Math.round(sxCompassState.recIntensity));
-                    recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, sxCompassState.recIntensity));
-                    if (Qr) {
-                        const shape = sxWidgetConfig(Qr);
-                        sxDrawCompassWidget(canvas, shape, sxCompassState);
-                        sxApplyCompassRatings(Qr, true);
-                    }
-                });
-            }
-
-            if (clearBtn) {
-                clearBtn.addEventListener("click", () => {
-                    if (Qr) {
-                        sxClearCompassRatings(Qr);
-                    }
-                });
-            }
+            container.innerHTML = "";
+            var hostEl = document.createElement("div");
+            hostEl.className = "sx-canonical-host";
+            hostEl.setAttribute("data-canonical-topic", topicId);
+            container.appendChild(hostEl);
+            window.SXPlacardWidget.mount(hostEl, wopts);
+            container.__sxCanonical = { topicId: topicId, profileId: pid, snap: snap, info: info };
+            return true;
         }
-
-        function sxBindTetradWidget() {
-            sxBindPolygonRadarWidget({
-                canvasId: "markTetradCanvas",
-                sliderId: "markTetradIntensity",
-                recSliderId: "markTetradRecIntensity",
-                advColId: "markTetradAdvCol",
-                recColId: "markTetradRecCol",
-                clearBtnId: "markTetradClear",
-                intensityOutId: "markTetradIntensityOut",
-                recIntensityOutId: "markTetradRecIntensityOut",
-                state: sxTetradState,
-                poleCount: 4,
-                getVerticesFn: sxGetTetradVertices,
-                drawFn: sxDrawTetradWidget,
-                applyFn: sxApplyTetradRatings,
-                clearFn: sxClearTetradRatings
-            });
+        /* Clear both flanks of a topic through the same paths the
+           widget writes (placement clearer + flat mirror). */
+        function sxClearCanonicalTopic(topicId, profileId) {
+            if (!topicId || !profileId) return;
+            var info = sxCanonicalTopicInfo(topicId);
+            var seeded = liveWidgetSeed(info || { id: topicId, poles: [] }, sxCanonicalRecord(profileId, topicId));
+            liveApplyActions(profileId, topicId, seeded.snap, null, null, [
+                { kind: "clear", flank: "advocacy" },
+                { kind: "clear", flank: "receptivity" }
+            ]);
         }
-
-        // --- 5-Pole Pentad Radar / Star Deformation State & Widget ---
-        var sxPentadState = {
-            topicId: null,
-            mode: "advocacy",
-            intensity: 0,
-            recIntensity: 0,
-            recRated: !1,
-            p0: 0, p1: 0, p2: 0, p3: 0, p4: 0,
-            recP0: 0, recP1: 0, recP2: 0, recP3: 0, recP4: 0,
-            shape: null,
-            activeVertex: null,
-            isDragging: !1,
-            dragFromZero: !1,
-            vertexLocked: !1
-        };
-
-var SX_PENTAD_COLORS = ["#a855f7", "#06b6d4", "#f59e0b", "#ef4444", "#22c55e"];
-
-        function sxGetPentadVertices(width, height) {
-            return sxGetRegularPolygonVertices(width, height, 5);
-        }
-
-        function sxDrawPentadWidget(canvas, shape, state) {
-            sxDrawRadarPolygonWidget(canvas, shape, state, 5, sxGetPentadVertices, SX_PENTAD_COLORS);
-        }
-
-        function sxApplyPentadRatings(topicId, skipSync) {
-            sxApplyPolygonRatings(topicId, sxPentadState, 5, skipSync);
-        }
-
-        function sxClearPentadRatings(topicId) {
-            sxClearPolygonRatings(topicId, 5);
-        }
-
-        function sxBindPentadWidget() {
-            sxBindPolygonRadarWidget({
-                canvasId: "markPentadCanvas",
-                sliderId: "markPentadIntensity",
-                recSliderId: "markPentadRecIntensity",
-                advColId: "markPentadAdvCol",
-                recColId: "markPentadRecCol",
-                clearBtnId: "markPentadClear",
-                intensityOutId: "markPentadIntensityOut",
-                recIntensityOutId: "markPentadRecIntensityOut",
-                state: sxPentadState,
-                poleCount: 5,
-                getVerticesFn: sxGetPentadVertices,
-                drawFn: sxDrawPentadWidget,
-                applyFn: sxApplyPentadRatings,
-                clearFn: sxClearPentadRatings
-            });
-        }
-
-        // --- 6-Pole Hexad Radar Deformation State & Widget ---
-        var sxHexadState = {
-            topicId: null,
-            mode: "advocacy",
-            intensity: 0,
-            recIntensity: 0,
-            recRated: !1,
-            p0: 0, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0,
-            recP0: 0, recP1: 0, recP2: 0, recP3: 0, recP4: 0, recP5: 0,
-            shape: null,
-            activeVertex: null,
-            isDragging: !1,
-            dragFromZero: !1,
-            vertexLocked: !1
-        };
-
-var SX_HEXAD_COLORS = ["#22c55e", "#06b6d4", "#6366f1", "#ef4444", "#f97316", "#eab308"];
-
-        function sxGetHexadVertices(width, height) {
-            return sxGetRegularPolygonVertices(width, height, 6);
-        }
-
-        function sxDrawHexadWidget(canvas, shape, state) {
-            sxDrawRadarPolygonWidget(canvas, shape, state, 6, sxGetHexadVertices, SX_HEXAD_COLORS);
-        }
-
-        function sxApplyHexadRatings(topicId, skipSync) {
-            sxApplyPolygonRatings(topicId, sxHexadState, 6, skipSync);
-        }
-
-        function sxClearHexadRatings(topicId) {
-            sxClearPolygonRatings(topicId, 6);
-        }
-
-        function sxBindHexadWidget() {
-            sxBindPolygonRadarWidget({
-                canvasId: "markHexadCanvas",
-                sliderId: "markHexadIntensity",
-                recSliderId: "markHexadRecIntensity",
-                advColId: "markHexadAdvCol",
-                recColId: "markHexadRecCol",
-                clearBtnId: "markHexadClear",
-                intensityOutId: "markHexadIntensityOut",
-                recIntensityOutId: "markHexadRecIntensityOut",
-                state: sxHexadState,
-                poleCount: 6,
-                getVerticesFn: sxGetHexadVertices,
-                drawFn: sxDrawHexadWidget,
-                applyFn: sxApplyHexadRatings,
-                clearFn: sxClearHexadRatings
-            });
-        }
-
-        // --- 7-Pole Heptad Radar Deformation State & Widget ---
-        var sxHeptadState = {
-            topicId: null,
-            mode: "advocacy",
-            intensity: 0,
-            recIntensity: 0,
-            recRated: !1,
-            p0: 0, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0,
-            recP0: 0, recP1: 0, recP2: 0, recP3: 0, recP4: 0, recP5: 0, recP6: 0,
-            shape: null,
-            activeVertex: null,
-            isDragging: !1,
-            dragFromZero: !1,
-            vertexLocked: !1
-        };
-
-var SX_HEPTAD_COLORS = ["#22c55e", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"];
-
-        function sxGetHeptadVertices(width, height) {
-            return sxGetRegularPolygonVertices(width, height, 7);
-        }
-
-        function sxDrawHeptadWidget(canvas, shape, state) {
-            sxDrawRadarPolygonWidget(canvas, shape, state, 7, sxGetHeptadVertices, SX_HEPTAD_COLORS);
-        }
-
-        function sxApplyHeptadRatings(topicId, skipSync) {
-            sxApplyPolygonRatings(topicId, sxHeptadState, 7, skipSync);
-        }
-
-        function sxClearHeptadRatings(topicId) {
-            sxClearPolygonRatings(topicId, 7);
-        }
-
-        function sxBindHeptadWidget() {
-            sxBindPolygonRadarWidget({
-                canvasId: "markHeptadCanvas",
-                sliderId: "markHeptadIntensity",
-                recSliderId: "markHeptadRecIntensity",
-                advColId: "markHeptadAdvCol",
-                recColId: "markHeptadRecCol",
-                clearBtnId: "markHeptadClear",
-                intensityOutId: "markHeptadIntensityOut",
-                recIntensityOutId: "markHeptadRecIntensityOut",
-                state: sxHeptadState,
-                poleCount: 7,
-                getVerticesFn: sxGetHeptadVertices,
-                drawFn: sxDrawHeptadWidget,
-                applyFn: sxApplyHeptadRatings,
-                clearFn: sxClearHeptadRatings
-            });
-        }
-
-        // --- 8-Pole Octad Radar Deformation State & Widget ---
-        var sxOctadState = {
-            topicId: null,
-            mode: "advocacy",
-            intensity: 0,
-            recIntensity: 0,
-            recRated: !1,
-            p0: 0, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0, p7: 0,
-            recP0: 0, recP1: 0, recP2: 0, recP3: 0, recP4: 0, recP5: 0, recP6: 0, recP7: 0,
-            shape: null,
-            activeVertex: null,
-            isDragging: !1,
-            dragFromZero: !1,
-            vertexLocked: !1
-        };
-
-var SX_OCTAD_COLORS = ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"];
-
-        function sxGetOctadVertices(width, height) {
-            return sxGetRegularPolygonVertices(width, height, 8);
-        }
-
-        function sxDrawOctadWidget(canvas, shape, state) {
-            sxDrawRadarPolygonWidget(canvas, shape, state, 8, sxGetOctadVertices, SX_OCTAD_COLORS);
-        }
-
-        function sxApplyOctadRatings(topicId, skipSync) {
-            sxApplyPolygonRatings(topicId, sxOctadState, 8, skipSync);
-        }
-
-        function sxClearOctadRatings(topicId) {
-            sxClearPolygonRatings(topicId, 8);
-        }
+        window.SX.sxMountCanonicalWidget = sxMountCanonicalWidget;
+        window.SX.sxClearCanonicalTopic = sxClearCanonicalTopic;
 
 /* --- Module: 03f-polygon-widgets.js --- */
-        function sxBindOctadWidget() {
-            sxBindPolygonRadarWidget({
-                canvasId: "markOctadCanvas",
-                sliderId: "markOctadIntensity",
-                recSliderId: "markOctadRecIntensity",
-                advColId: "markOctadAdvCol",
-                recColId: "markOctadRecCol",
-                clearBtnId: "markOctadClear",
-                intensityOutId: "markOctadIntensityOut",
-                recIntensityOutId: "markOctadRecIntensityOut",
-                state: sxOctadState,
-                poleCount: 8,
-                getVerticesFn: sxGetOctadVertices,
-                drawFn: sxDrawOctadWidget,
-                applyFn: sxApplyOctadRatings,
-                clearFn: sxClearOctadRatings
-            });
-        }
-
+        /* Hot List / hypermap widget popup: canonical widget host
+           (2026-12-16). One renderer for every declared shape; the
+           dialog chrome (title, description, Clear, Done) stays. */
         window.sxOpenHotListWidgetPopup = function(topicId, profileId, root) {
             const dlg = root || e.byId("hotListWidgetDialog");
             if (!dlg || !topicId) return;
-            // A Hot List row passes its own inline host. The second call
-            // only redraws, so a rating change does not rebind the canvas.
-            if (root && root.__sxRedraw) return void root.__sxRedraw();
-            const pick = (id, sel) => root ? (dlg.matches && dlg.matches(sel) ? dlg : dlg.querySelector(sel)) : e.byId(id);
-            // Hot List freeze fix (2026-11-15): pId may be the empty-template id
-            // on a fresh boot. The first write mints a real profile, so every
-            // handler re-resolves the id before reading/writing - otherwise
-            // reads keep hitting the empty template and the readout never moves.
-            // An explicitly passed real profile id is preserved as-is.
             let pId = profileId || sxActiveProfileId();
             const freshPid = () => (profileId && profileId !== Et) ? profileId : sxActiveProfileId();
-            const shape = sxWidgetConfig(topicId, pId);
-            const item = sxNodeRegistry[topicId] || sxNodeById(topicId) || (at[pId] || {})[topicId] || {};
+            const item = sxNodeRegistry[topicId] || sxNodeById(topicId) || {};
+            const pick = (id, sel) => root ? (dlg.matches && dlg.matches(sel) ? dlg : dlg.querySelector(sel)) : e.byId(id);
             const titleEl = pick("hotListWidgetTitle", ".outline-inline-title");
-            const badgeEl = pick("hotListWidgetBadge", ".outline-inline-badge");
             const descEl = pick("hotListWidgetDesc", ".outline-inline-desc");
-            const canvas = pick("hotListWidgetCanvas", ".outline-inline-canvas");
-            const slider = pick("hotListWidgetIntensity", ".outline-inline-slider");
-            const sliderOut = pick("hotListWidgetIntensityOut", ".outline-inline-out");
-            const recSlider = pick("hotListWidgetRecIntensity", ".outline-inline-rec-slider");
-            const recOut = pick("hotListWidgetRecIntensityOut", ".outline-inline-rec-out");
-            const readoutEl = pick("hotListWidgetReadout", ".outline-inline-readout");
+            const stage = pick("hotListWidgetStage", ".outline-canonical-host");
             const clearBtn = pick("hotListWidgetClear", ".outline-inline-clear");
             const closeBtn = pick("closeHotListWidgetBtn", ".outline-inline-close");
             const doneBtn = pick("doneHotListWidgetBtn", ".outline-inline-done");
-            if (!canvas) return;
-            if (root) canvas.__sxInline = true;
-
-            const label = item.label || item.name || topicId;
-            titleEl && (titleEl.textContent = label);
+            if (!stage) return;
+            titleEl && (titleEl.textContent = item.label || item.name || topicId);
             descEl && (descEl.textContent = sxPlacardAboutText(item));
-
-            const isOctad = Boolean(shape.octad || (shape.keys && shape.keys.length === 8));
-            const isHeptad = Boolean(shape.heptad || (shape.keys && shape.keys.length === 7));
-            const isHexad = Boolean(shape.hexad || (shape.keys && shape.keys.length === 6));
-            const isPentad = Boolean(shape.pentad || (shape.keys && shape.keys.length === 5));
-            const isCompass = shape.widget === "quad-compass";
-            const isTetrad = !isCompass && Boolean(shape.tetrad || (shape.keys && shape.keys.length === 4));
-            const isTriad = Boolean(shape.triangle || (shape.keys && shape.keys.length === 3));
-            const is2Pole = !isOctad && !isHeptad && !isHexad && !isPentad && !isTetrad && !isTriad;
-            // Pair topics carry their appetite per flank on the cross
-            // slider (one puck per flank, arm = appetite), so the
-            // single generic intensity slider stays off here: one
-            // number cannot hold two flanks, and the wheel must not
-            // rescale the leanings.
-            const isSwitch = is2Pole && !isCompass && !shape.single;
-            if (slider) slider.disabled = isSwitch;
-            // Pole-space switchbox (Phase 2, 2026-12-01): the gated
-            // placement-form pair topics of 03f4 get the two-puck
-            // canvas here too, not the cross slider. The canvas is
-            // shared across opens and widget families, so a pole-space
-            // binding left over from an earlier open is stood down
-            // whenever this open is not a gated topic.
-            const isPoleSpace = isSwitch && typeof sxIsPoleSpaceTopic === "function" && sxIsPoleSpaceTopic(topicId);
-            if (canvas.__sxPoleSpace && !isPoleSpace) canvas.__sxPoleSpace.binding.enabled = () => false;
-
-            badgeEl && (badgeEl.textContent = isCompass ? "Political Compass" : isOctad ? "8-Pole Octad" : isHeptad ? "7-Pole Heptad" : isHexad ? "6-Pole Hexad" : isPentad ? "5-Pole Pentad" : isTetrad ? "4-Pole Tetrad" : isTriad ? "3-Pole Triad" : (shape.single ? "Monopole" : isPoleSpace ? "Switchbox" : "Cross Slider"));
-
-            const keys = shape.keys || [];
-            if (readoutEl) {
-                readoutEl.innerHTML = "";
-                readoutEl.style.display = "none";
-                readoutEl.hidden = true;
-            }
-            const valSpans = [];
-            keys.forEach((k, idx) => {
-                const statBox = document.createElement("div");
-                statBox.className = "mark-tri-stat";
-                const pName = shape.labels[idx] || k;
-                // Pole color: single source of truth is sxPoleColor
-                // (03f1-polygon-math.js); the pId keeps the readout's
-                // explicit profile so the color matches this widget.
-                const pCol = sxPoleColor(topicId, k, pId);
-                statBox.innerHTML = `<span style="color:${pCol}">${pName}</span>: <b style="color:${pCol}">0</b>`;
-                // Seam A: the pole name span carries the pole's hovertip line.
-                sxSetPoleTip(statBox.querySelector("span"), topicId, k);
-                readoutEl && readoutEl.append(statBox);
-                valSpans.push(statBox.querySelector("b"));
+            const mount = () => window.SX.sxMountCanonicalWidget(stage, topicId, freshPid(), {
+                hideTitle: true,
+                onRelease: () => { sxRequestMapPaint(); }
             });
-
-            const syncReadouts = () => {
-                const curRec = sxDecodeTopicStance(topicId, pId);
-                keys.forEach((k, idx) => {
-                    const isK = curRec[k + "Known"];
-                    const v = isK ? Math.round(curRec[k]) : "—";
-                    if (valSpans[idx]) valSpans[idx].textContent = String(v);
-                });
-            };
-
-            // Placement-shaped topics (2026-11-22): where the engine
-            // carries dual placements -- stance skins, and n-pole topics
-            // on the classic skin -- the popup edits the PRIMARY
-            // placement (advocacy on stance skins, give on the classic
-            // skin) through the placement persister, so its writes are
-            // what the parser reads back. Flat topics keep the flat
-            // setter paths below.
-            const dualRec = () => {
-                if (!sxDualPlacements(topicId)) return null;
-                const r = sxDecodeTopicStance(topicId, freshPid());
-                return (r.advocacyKnown || r.givePlacementKnown) ? r : null;
-            };
-            const persistPrimary = (valsArr, intensity) => {
-                const obj = {};
-                keys.forEach((k, idx) => { obj[k] = Math.round(valsArr[idx]); });
-                sxPersistAdvocacyReceptivity(topicId, "advocacy", obj, intensity, freshPid());
-            };
-            let widgetMode = (root && root.__sxWidgetMode) || "advocacy";
-            const setWidgetMode = (mode) => {
-                widgetMode = mode === "receptivity" ? "receptivity" : "advocacy";
-                if (root) root.__sxWidgetMode = widgetMode;
-                const advWrap = slider && slider.closest(".outline-inline-intensity, .hot-list-intensity-row");
-                const recWrap = recSlider && recSlider.closest(".outline-inline-rec, .hot-list-rec-box");
-                const recHidden = !recWrap || recWrap.hidden;
-                if (advWrap) advWrap.classList.toggle("is-active", recHidden || widgetMode === "advocacy");
-                if (recWrap) recWrap.classList.toggle("is-active", !recHidden && widgetMode === "receptivity");
-            };
-            const persistMode = (mode, valsArr, intensity) => {
-                const obj = {};
-                keys.forEach((k, idx) => { obj[k] = Math.round(valsArr[idx]); });
-                sxPersistAdvocacyReceptivity(topicId, mode, obj, intensity, freshPid());
-            };
-            // Pole-space switchbox for gated pair topics (Phase 2,
-            // 2026-12-01): the placard's glue, mirrored -- state reads
-            // the decoded placement record, writes set the flank's two
-            // pole values and its intensity through the placement
-            // persister, a null write clears the flank. The factory
-            // instance binds ONCE per canvas (the dialog canvas is a
-            // single persistent element) behind a delegating record
-            // that each open re-points at its own topic and handlers;
-            // the record's enabled predicate stands the instance down
-            // whenever a non-gated topic owns the canvas.
-            var poleSpaceKeys = null;
-            const poleSpaceState = (dir) => {
-                if (!poleSpaceKeys) return null;
-                const rec = sxDecodeTopicStance(topicId, freshPid());
-                if (!rec || !rec[dir + "Known"] || !rec[dir] || "object" != typeof rec[dir]) return null;
-                const fs = sxCrossFlankState(rec, dir, poleSpaceKeys);
-                if (!fs) return null;
-                return {
-                    v0: sxPoleSpaceClamp(rec[dir][poleSpaceKeys[0]]),
-                    v1: sxPoleSpaceClamp(rec[dir][poleSpaceKeys[1]]),
-                    intensity: fs.app
-                };
-            };
-            const poleSpaceWrite = (dir, value) => {
-                if (!poleSpaceKeys) return;
-                if (null === value || undefined === value) {
-                    if (typeof sxClearAdvocacyReceptivity === "function") sxClearAdvocacyReceptivity(topicId, dir, freshPid());
-                } else {
-                    const vals = {};
-                    vals[poleSpaceKeys[0]] = sxPoleSpaceClamp(value.v0);
-                    vals[poleSpaceKeys[1]] = sxPoleSpaceClamp(value.v1);
-                    sxPersistAdvocacyReceptivity(topicId, dir, vals, sxPoleSpaceClamp(value.intensity), freshPid());
-                }
-                redraw();
-                paintRow();
-            };
-            const ensurePoleSpace = () => {
-                if (!canvas) return null;
-                let rec = canvas.__sxPoleSpace;
-                if (!rec) {
-                    const binding = { get: () => null, onChange: () => {}, onRelease: () => {}, enabled: () => false };
-                    const inst = sxCreatePoleSpaceSwitchbox(canvas, {
-                        pad: canvas.width <= 160 ? 12 : 22,
-                        enabled: () => binding.enabled(),
-                        get: (dir) => binding.get(dir),
-                        onChange: (dir, st) => binding.onChange(dir, st),
-                        onRelease: () => binding.onRelease()
-                    });
-                    rec = canvas.__sxPoleSpace = { inst: inst, binding: binding };
-                    if (canvas.tabIndex < 0) canvas.tabIndex = 0;
-                }
-                rec.binding.get = (dir) => poleSpaceState(dir);
-                rec.binding.onChange = (dir, value) => poleSpaceWrite(dir, value);
-                rec.binding.onRelease = () => finishGesture();
-                rec.binding.enabled = () => isPoleSpace;
-                return rec;
-            };
-            // Cross slider for pair topics (2026-11-24): two compact
-            // lines, one puck per flank, appetite on the arm. Created
-            // once per popup open (the dialog host is cleared first so
-            // a re-open does not stack instances); the inline host
-            // never sees a pair topic, so it is created on demand.
-            var crossPair = null, crossHost = null;
-            const ensureCrossPair = () => {
-                if (crossPair) return crossPair;
-                var host = pick("hotListCrossSliderHost", ".hot-list-cross-host");
-                if (!host && canvas) {
-                    host = document.createElement("div");
-                    host.className = "hot-list-cross-host";
-                    canvas.parentNode.insertBefore(host, canvas.nextSibling);
-                }
-                if (!host) return null;
-                crossHost = host;
-                host.innerHTML = "";
-                // The flank keys for this topic: give/receive on the
-                // classic skin, advocacy/receptivity on stance skins.
-                var stance = sxDualPlacements(topicId);
-                var fl = stance ? ["advocacy", "receptivity"] : ["give", "receive"];
-                var getFlank = (dir) => {
-                    var rec = sxDecodeTopicStance(topicId, freshPid());
-                    return sxCrossFlankState(rec, dir, keys);
-                };
-                var writeFlank = (dir, value) => {
-                    sxCrossWriteFlank(topicId, dir, value, freshPid(), keys);
-                    redraw();
-                    paintRow();
-                };
-                crossPair = {
-                    first: sxCreateCrossSlider({ dir: fl[0], compact: true, get: () => getFlank(fl[0]), onChange: v => writeFlank(fl[0], v), onRelease: () => finishGesture() }),
-                    second: sxCreateCrossSlider({ dir: fl[1], compact: true, get: () => getFlank(fl[1]), onChange: v => writeFlank(fl[1], v), onRelease: () => finishGesture() })
-                };
-                sxMountCrossPair(host, crossPair.first, crossPair.second);
-                return crossPair;
-            };
-            const redraw = () => {
-                pId = freshPid();
-                sxSeedProfileIntensities(pId);
-                const curRec = sxDecodeTopicStance(topicId, pId);
-                const vals = keys.map(k => (curRec[k + "Known"] ? curRec[k] : 0));
-                if (canvas.__sxInline) {
-                    const map = {};
-                    keys.forEach((k) => { if (curRec[k + "Known"]) map[k] = String(Math.round(curRec[k])); });
-                    canvas.__sxPoleValMap = map;
-                }
-                const maxVal = sxSignedIntensity(vals);
-                // The slider reads the stored +1. A rating that has never
-                // stored one is seeded from the old derivation so the
-                // number on the slider does not jump.
-                const family = isCompass ? "compass" : isTriad ? "triad" : "radar";
-                const derived = isSwitch ? 0 : sxDerivedFromVals(vals, family);
-                const sliderVal = !isSwitch && curRec.intensityKnown ? Math.round(Number(curRec.intensity) || 0) : derived;
-                if (!isSwitch) {
-                    // The derived intensity can exceed the slider's static
-                    // ±100 range (triad sums reach ±300, compass sums ±400):
-                    // widen the range to cover it before assigning, or the
-                    // element silently clamps and misreads the stored blend
-                    // (Adam readback defect, finisher 2026-11-19).
-                    if (slider) {
-                        const lim = Math.max(100, Math.abs(Math.round(sliderVal)));
-                        slider.min = String(-lim);
-                        slider.max = String(lim);
-                        slider.value = String(Math.round(sliderVal));
-                    }
-                    sliderOut && (sliderOut.textContent = String(Math.round(sliderVal)));
-                }
-                const showRec = typeof sxDualPlacements === "function" && sxDualPlacements(topicId) && !isSwitch;
-                const recWrap = recSlider && recSlider.closest(".outline-inline-rec, .hot-list-rec-box");
-                if (recWrap) recWrap.hidden = !showRec;
-                if (recSlider) recSlider.disabled = !showRec;
-                if (slider && slider.parentElement) {
-                    const lab = slider.parentElement.querySelector(":scope > span");
-                    if (lab) lab.textContent = showRec ? "● Adv" : "Intensity";
-                }
-                if (showRec && recSlider) {
-                    const recInt = curRec.receptivityIntensityKnown ? Math.round(Number(curRec.receptivityIntensity) || 0) : 0;
-                    const limR = Math.max(100, Math.abs(recInt));
-                    recSlider.min = String(-limR);
-                    recSlider.max = String(limR);
-                    recSlider.value = String(recInt);
-                    if (typeof sxIntensityRGB === "function") recSlider.style.setProperty("--rec-color", sxIntensityRGB(56, 189, 248, recInt));
-                    if (recOut) recOut.textContent = (curRec.receptivityKnown || curRec.receptivityIntensityKnown) ? String(recInt) : "—";
-                }
-                setWidgetMode(widgetMode);
-                syncReadouts();
-
-                // Pair topics show the cross slider (compact), not the
-                // 2D plane: two lines, one puck per flank, appetite on
-                // the arm. The canvas stays hidden while it is up.
-                // Gated pole-space topics (Phase 2) are the exception:
-                // the canvas comes back, carrying the two pucks.
-                if (isSwitch) {
-                    if (isPoleSpace) {
-                        var pcfg = sxCrossSliderConfigFor(topicId, shape);
-                        poleSpaceKeys = pcfg.keys;
-                        var ps = ensurePoleSpace();
-                        if (canvas) canvas.style.display = "";
-                        if (crossHost) crossHost.hidden = true;
-                        if (ps) {
-                            ps.inst.setContext({
-                                labels: [pcfg.leftLabel, pcfg.rightLabel],
-                                flankNames: [pcfg.firstLabel, pcfg.secondLabel]
-                            });
-                            ps.inst.render();
-                        }
-                        return;
-                    }
-                    var pair = ensureCrossPair();
-                    if (canvas) canvas.style.display = "none";
-                    if (pair) {
-                        if (crossHost) crossHost.hidden = false;
-                        var cfg = sxCrossSliderConfigFor(topicId, shape);
-                        pair.first.setLabel(cfg.firstLabel);
-                        pair.second.setLabel(cfg.secondLabel);
-                        pair.first.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: topicId, keys: cfg.keys });
-                        pair.second.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: topicId, keys: cfg.keys });
-                        if (typeof sxSetPoleTip === "function") {
-                            sxSetPoleTip(pair.first.labelEl, topicId, cfg.firstTipKey);
-                            sxSetPoleTip(pair.second.labelEl, topicId, cfg.secondTipKey);
-                        }
-                        pair.first.render();
-                        pair.second.render();
-                    }
-                    return;
-                }
-                if (canvas) canvas.style.display = "";
-                if (crossHost) crossHost.hidden = true;
-
-                if (isCompass) {
-                    const pt = sxCompassPointFromValues(vals[0], vals[1], vals[2], vals[3]);
-                    pt.intensity = sliderVal;
-                    pt.topicId = topicId;
-                    if (curRec.receptivityKnown && curRec.receptivity) {
-                        const rp = sxCompassPointFromValues(Number(curRec.receptivity[keys[0]]) || 0, Number(curRec.receptivity[keys[1]]) || 0, Number(curRec.receptivity[keys[2]]) || 0, Number(curRec.receptivity[keys[3]]) || 0);
-                        pt.recU = rp.u; pt.recV = rp.v; pt.recRated = !0;
-                        pt.recIntensity = curRec.receptivityIntensityKnown ? curRec.receptivityIntensity : 0;
-                    }
-                    sxDrawCompassWidget(canvas, shape, pt);
-                } else if (isOctad) {
-                    const radarState = { p0: vals[0], p1: vals[1], p2: vals[2], p3: vals[3], p4: vals[4], p5: vals[5], p6: vals[6], p7: vals[7], intensity: sliderVal, topicId: topicId, mode: widgetMode, recRated: Boolean(curRec.receptivityKnown), recIntensity: curRec.receptivityIntensityKnown ? curRec.receptivityIntensity : 0 };
-                    keys.forEach((k, idx) => { radarState["recP" + idx] = (curRec.receptivity && null != curRec.receptivity[k]) ? Number(curRec.receptivity[k]) : 0; });
-                    sxDrawOctadWidget(canvas, shape, radarState);
-                } else if (isHeptad) {
-                    const radarState = { p0: vals[0], p1: vals[1], p2: vals[2], p3: vals[3], p4: vals[4], p5: vals[5], p6: vals[6], intensity: sliderVal, topicId: topicId, mode: widgetMode, recRated: Boolean(curRec.receptivityKnown), recIntensity: curRec.receptivityIntensityKnown ? curRec.receptivityIntensity : 0 };
-                    keys.forEach((k, idx) => { radarState["recP" + idx] = (curRec.receptivity && null != curRec.receptivity[k]) ? Number(curRec.receptivity[k]) : 0; });
-                    sxDrawHeptadWidget(canvas, shape, radarState);
-                } else if (isHexad) {
-                    const radarState = { p0: vals[0], p1: vals[1], p2: vals[2], p3: vals[3], p4: vals[4], p5: vals[5], intensity: sliderVal, topicId: topicId, mode: widgetMode, recRated: Boolean(curRec.receptivityKnown), recIntensity: curRec.receptivityIntensityKnown ? curRec.receptivityIntensity : 0 };
-                    keys.forEach((k, idx) => { radarState["recP" + idx] = (curRec.receptivity && null != curRec.receptivity[k]) ? Number(curRec.receptivity[k]) : 0; });
-                    sxDrawHexadWidget(canvas, shape, radarState);
-                } else if (isPentad) {
-                    const radarState = { p0: vals[0], p1: vals[1], p2: vals[2], p3: vals[3], p4: vals[4], intensity: sliderVal, topicId: topicId, mode: widgetMode, recRated: Boolean(curRec.receptivityKnown), recIntensity: curRec.receptivityIntensityKnown ? curRec.receptivityIntensity : 0 };
-                    keys.forEach((k, idx) => { radarState["recP" + idx] = (curRec.receptivity && null != curRec.receptivity[k]) ? Number(curRec.receptivity[k]) : 0; });
-                    sxDrawPentadWidget(canvas, shape, radarState);
-                } else if (isTetrad) {
-                    const radarState = { p0: vals[0], p1: vals[1], p2: vals[2], p3: vals[3], intensity: sliderVal, topicId: topicId, mode: widgetMode, recRated: Boolean(curRec.receptivityKnown), recIntensity: curRec.receptivityIntensityKnown ? curRec.receptivityIntensity : 0 };
-                    keys.forEach((k, idx) => { radarState["recP" + idx] = (curRec.receptivity && null != curRec.receptivity[k]) ? Number(curRec.receptivity[k]) : 0; });
-                    sxDrawTetradWidget(canvas, shape, radarState);
-                } else if (isTriad) {
-                    // 2026-11-18 (puck-drag smoothness): the weights must
-                    // sum to 1 - the draw places the puck at w0*V0 +
-                    // w1*V1 + w2*V2, so the old raw vals/100 (summing to
-                    // intensity/100, e.g. 0.7) dragged the puck toward the
-                    // canvas origin, and let it jump whenever the
-                    // intensity changed mid-drag. Normalised by absolute
-                    // value, mirroring the placard's derivation.
-                    const sumAbs = Math.abs(vals[0]) + Math.abs(vals[1]) + Math.abs(vals[2]);
-                    const nw = sumAbs > 0 ? [Math.abs(vals[0]) / sumAbs, Math.abs(vals[1]) / sumAbs, Math.abs(vals[2]) / sumAbs] : [1 / 3, 1 / 3, 1 / 3];
-                    const recVals = keys.map(k => (curRec.receptivity && null != curRec.receptivity[k]) ? Number(curRec.receptivity[k]) : 0);
-                    const recSum = Math.abs(recVals[0]) + Math.abs(recVals[1]) + Math.abs(recVals[2]);
-                    const rnw = recSum > 0 ? [Math.abs(recVals[0]) / recSum, Math.abs(recVals[1]) / recSum, Math.abs(recVals[2]) / recSum] : [1 / 3, 1 / 3, 1 / 3];
-                    sxDrawTriangleWidget(canvas, shape, {
-                        x: 0, y: 0, w0: nw[0], w1: nw[1], w2: nw[2], intensity: sliderVal,
-                        topicId: topicId, mode: widgetMode,
-                        recW0: rnw[0], recW1: rnw[1], recW2: rnw[2],
-                        recRated: Boolean(curRec.receptivityKnown),
-                        recIntensity: curRec.receptivityIntensityKnown ? curRec.receptivityIntensity : 0
-                    });
-                } else {
-                    sxDrawSwitchboxWidget(canvas, shape, {
-                        give: curRec.giveKnown ? curRec.give : 0,
-                        receive: curRec.receiveKnown ? curRec.receive : 0
-                    });
-                }
-            };
-
-            redraw();
-
-            // The inline row sits on top of the map. Repainting the map
-            // on every click (Mr) is what made the widget feel late: the
-            // list already covers the map, and closing the list paints it.
-            // Ss would also draw this same canvas a second time.
-            const paintRow = () => {
-                if (root) return;
-                const row = Ro && Ro.querySelector(`.outline-row[data-outline-id="${CSS.escape(topicId)}"]`);
-                row && sxSyncOutlineRow(row);
-            };
-            const finishGesture = () => {
-                if (root) {
-                    try { sxRefreshHotListStatus(); } catch (err) { window.SX.sxErrLog("03f-polygon-widgets:321", err); }
-                    return;
-                }
-                sxRequestMapPaint();
-                paintRow();
-            };
-
-            let activeIdx = null, isDragging = false;
-
-            // Hot List popup meter line + pole tips (2026-11-16): the
-            // same T9 line and hover seams as the placard. The meter
-            // line lives in the widget stage (above the canvas); the
-            // hover topic is refreshed on every open because the canvas
-            // is persistent while the bind is once-only (dataset guard).
-            sxSetMeterLine(pick("hotListWidgetStage", ".outline-inline-widget"), topicId);
-            canvas.__sxHoverTopicId = topicId;
-            sxBindPoleHover(canvas, () => isDragging);
-            const onPointer = (evt) => {
-                pId = freshPid();
-                const rect = canvas.getBoundingClientRect();
-                const clientX = evt.clientX !== undefined ? evt.clientX : (evt.touches && evt.touches[0] ? evt.touches[0].clientX : 0);
-                const clientY = evt.clientY !== undefined ? evt.clientY : (evt.touches && evt.touches[0] ? evt.touches[0].clientY : 0);
-                const px = (clientX - rect.left) * (canvas.width / rect.width);
-                const py = (clientY - rect.top) * (canvas.height / rect.height);
-
-                if (isOctad || isHeptad || isHexad || isPentad || isTetrad) {
-                    const getVerts = isOctad ? sxGetOctadVertices : isHeptad ? sxGetHeptadVertices : isHexad ? sxGetHexadVertices : isPentad ? sxGetPentadVertices : sxGetTetradVertices;
-                    const { cx, cy, r, vertices } = getVerts(canvas.width, canvas.height);
-                    const curRec = sxDecodeTopicStance(topicId, pId);
-                    const curVals = keys.map(k => (curRec[k + "Known"] ? curRec[k] : 0));
-                    const isAllZero = curVals.every(v => !v);
-
-                    if (activeIdx === null) {
-                        activeIdx = sxFindClosestAxis(px, py, cx, cy, vertices, isAllZero ? null : curVals, 22);
-                    }
-                    const v = vertices[activeIdx];
-                    const angle = v.angle;
-                    const dot = (px - cx) * Math.cos(angle) + (py - cy) * Math.sin(angle);
-                    const val = Math.max(0, Math.min(100, Math.round((dot / r) * 100)));
-
-                    if (sxDualPlacements(topicId)) {
-                        const mode = widgetMode === "receptivity" ? "receptivity" : "advocacy";
-                        const src = mode === "receptivity" ? keys.map(k => (curRec.receptivity && null != curRec.receptivity[k]) ? Number(curRec.receptivity[k]) : 0) : curVals;
-                        const newVals = src.slice();
-                        const blank = src.every(v => !v);
-                        if (blank && val > 0) {
-                            const base = Math.max(20, Math.round(val * 0.5));
-                            keys.forEach((k, idx) => { newVals[idx] = (idx === activeIdx) ? val : base; });
-                        } else newVals[activeIdx] = val;
-                        const inten = mode === "receptivity" ? (curRec.receptivityIntensityKnown ? curRec.receptivityIntensity : 70) : (curRec.intensityKnown ? curRec.intensity : sxDerivedFromVals(newVals, "radar"));
-                        persistMode(mode, newVals, inten);
-                    } else if (isAllZero && val > 0) {
-                        const base = Math.max(20, Math.round(val * 0.5));
-                        sxStorePolygon(topicId, keys.map((k, idx) => (idx === activeIdx) ? val : base), !1, pId);
-                    } else {
-                        sxStoreFlankRating(topicId, keys[activeIdx], val, !1, pId);
-                    }
-                    redraw();
-                    paintRow();
-                } else if (isCompass) {
-                    const sq = sxGetCompassSquare(canvas.width, canvas.height);
-                    const { u, v } = sxCompassPointToUV(px, py, sq);
-                    const vals = sxCompassValuesFromPoint(u, v, 100);
-                    if (sxDualPlacements(topicId)) {
-                        const mode = widgetMode === "receptivity" ? "receptivity" : "advocacy";
-                        const curC = sxDecodeTopicStance(topicId, pId);
-                        const inten = mode === "receptivity" ? (curC.receptivityIntensityKnown ? curC.receptivityIntensity : 70) : (curC.intensityKnown ? curC.intensity : sxDerivedFromVals(vals, "compass"));
-                        persistMode(mode, vals, inten);
-                    } else sxStorePolygon(topicId, vals, !1, pId);
-                    redraw();
-                    paintRow();
-                } else if (isTriad) {
-                    const { V0, V1, V2 } = sxGetTriVertices(canvas.width, canvas.height);
-                    const bary = sxPointToBarycentric(px, py, V0, V1, V2);
-                    const { w0, w1, w2 } = bary;
-                    // Drag-off reset (owner ruling 2026-12-12, aligning
-                    // this popup with the placard triangle): while the
-                    // pointer is off the triangle nothing is stored —
-                    // the puck stays on its last in-triangle position,
-                    // never stranded outside — and releasing there
-                    // unrates the flank (see onUp).
-                    canvas.__sxTriOff = !!bary.outside;
-                    if (bary.outside) { redraw(); paintRow(); return; }
-                    const triVals = [Math.round(w0 * 100), Math.round(w1 * 100), Math.round(w2 * 100)];
-                    if (sxDualPlacements(topicId)) {
-                        const mode = widgetMode === "receptivity" ? "receptivity" : "advocacy";
-                        const curT = sxDecodeTopicStance(topicId, pId);
-                        const inten = mode === "receptivity" ? (curT.receptivityIntensityKnown ? curT.receptivityIntensity : 70) : (curT.intensityKnown ? curT.intensity : sxDerivedFromVals(triVals, "triad"));
-                        persistMode(mode, triVals, inten);
-                    } else {
-                        sxStorePolygon(topicId, triVals, !1, pId);
-                    }
-                    redraw();
-                    paintRow();
-                }
-            };
-
-            const onDown = (evt) => {
-                const hit = sxHitPoleLabel(canvas, evt);
-                if (hit && evt.pointerType !== "mouse") {
-                    // From unrated, a touch tap on a pole label must
-                    // place the puck, not just show the pole's tip
-                    // (owner report, 2026-11-30): the label zones sit
-                    // on the vertices, exactly where a first rating
-                    // tap lands. Once the topic is rated, a touch tap
-                    // on a label still shows its tip instead.
-                    const tipTopic = canvas.__sxHoverTopicId || Qr;
-                    let rated = false;
-                    try {
-                        const st = tipTopic ? sxDecodeTopicStance(tipTopic, pId) : null;
-                        rated = Boolean(st && (keys.some((k) => st[k + "Known"]) || (st.receptivity && Object.keys(st.receptivity).length)));
-                    } catch (e) { rated = false; }
-                    const line = rated ? sxPoleLine(tipTopic, hit.key) : null;
-                    if (line) {
-                        window.SX.SX_TIP_SHOW(canvas, hit.name || hit.text, line, evt.clientX, evt.clientY, (typeof sxPoleColor === "function") ? sxPoleColor(tipTopic, hit.key) : null, tipTopic);
-                        return;
-                    }
-                }
-                if (isTriad && sxDualPlacements(topicId) && canvas.__sxPucks) {
-                    const rect = canvas.getBoundingClientRect();
-                    const clientX = evt.clientX !== undefined ? evt.clientX : 0;
-                    const clientY = evt.clientY !== undefined ? evt.clientY : 0;
-                    const px = (clientX - rect.left) * (canvas.width / rect.width);
-                    const py = (clientY - rect.top) * (canvas.height / rect.height);
-                    const pucks = canvas.__sxPucks;
-                    const dAdv = pucks.adv ? Math.hypot(px - pucks.adv.x, py - pucks.adv.y) : Infinity;
-                    const dRec = pucks.rec ? Math.hypot(px - pucks.rec.x, py - pucks.rec.y) : Infinity;
-                    if ((dAdv <= 22 || dRec <= 22) && dRec < dAdv) setWidgetMode("receptivity");
-                    else if (dAdv <= 22) setWidgetMode("advocacy");
-                }
-                isDragging = true;
-                activeIdx = null;
-                try { canvas.setPointerCapture(evt.pointerId); } catch (e) { window.SX.sxErrLog("03f-polygon-widgets:432", e); }
-                onPointer(evt);
-            };
-            const onMove = (evt) => { if (isDragging) onPointer(evt); };
-            const onUp = (evt) => {
-                if (isDragging) {
-                    isDragging = false;
-                    activeIdx = null;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (e) { window.SX.sxErrLog("03f-polygon-widgets:440", e); }
-                    if (isTriad && canvas.__sxTriOff) {
-                        // Released off the triangle: reset that flank
-                        // to unrated, as the placard triangle does.
-                        canvas.__sxTriOff = false;
-                        if (sxDualPlacements(topicId)) {
-                            sxClearAdvocacyReceptivity(topicId, widgetMode === "receptivity" ? "receptivity" : "advocacy", freshPid());
-                        } else {
-                            sxClearTopicRating(topicId, "intensity", !1, freshPid());
-                            keys.forEach((k, idx) => sxClearTopicRating(topicId, k, idx === keys.length - 1, freshPid()));
-                        }
-                        redraw();
-                        paintRow();
-                    }
-                    finishGesture();
-                }
-            };
-
-            canvas.onpointerdown = onDown;
-            canvas.onpointermove = onMove;
-            canvas.onpointerup = onUp;
-            canvas.onpointercancel = onUp;
-
-            // Wheel sets intensity. On the Hot List the listener is the
-            // whole widget, so the vertical slider and the canvas share
-            // it, and the list does not scroll underneath. The popup
-            // keeps the listener on its canvas and still repaints the
-            // map; the Hot List does not, because the list covers it.
-            const onWheel = (evt) => {
-                pId = freshPid();
-                evt.preventDefault();
-                evt.stopPropagation();
-                if (isSwitch) return;
-                if (recSlider && (evt.target === recSlider || recSlider.contains(evt.target))) setWidgetMode("receptivity");
-                else if (slider && (evt.target === slider || slider.contains(evt.target))) setWidgetMode("advocacy");
-                // Wheel tracks 10x (owner order, 2026-11-25): one notch
-                // moves the value ten times as far as before.
-                const step = (evt.shiftKey ? 50 : 10) * (evt.deltaY < 0 ? 1 : -1);
-                const curRec = sxDecodeTopicStance(topicId, pId);
-                const vals = keys.map(k => (curRec[k + "Known"] ? curRec[k] : 0));
-                const family = isCompass ? "compass" : isTriad ? "triad" : "radar";
-                const cur = curRec.intensityKnown ? Number(curRec.intensity) || 0 : sxDerivedFromVals(vals, family);
-                if (sxDualPlacements(topicId)) {
-                    const mode = widgetMode === "receptivity" ? "receptivity" : "advocacy";
-                    const src = mode === "receptivity" ? keys.map(k => (curRec.receptivity && null != curRec.receptivity[k]) ? Number(curRec.receptivity[k]) : 0) : vals;
-                    const base = mode === "receptivity" ? (curRec.receptivityIntensityKnown ? Number(curRec.receptivityIntensity) || 0 : 0) : cur;
-                    persistMode(mode, src, base + step);
-                } else sxPersistIntensity(topicId, cur + step, pId);
-                redraw();
-                if (root) {
-                    clearTimeout(root.__sxWheelWs);
-                    root.__sxWheelWs = setTimeout(() => { try { sxRefreshHotListStatus(); } catch (err) { window.SX.sxErrLog("03f-polygon-widgets:478", err); } }, 200);
-                } else {
+            mount();
+            if (root) root.__sxRedraw = mount;
+            if (clearBtn && !clearBtn.__sxCanonicalClear) {
+                clearBtn.__sxCanonicalClear = true;
+                clearBtn.addEventListener("click", () => {
+                    const tid = stage.__sxCanonical && stage.__sxCanonical.topicId;
+                    if (!tid) return;
+                    window.SX.sxClearCanonicalTopic(tid, freshPid());
+                    window.SX.sxMountCanonicalWidget(stage, tid, freshPid(), { hideTitle: true });
                     sxRequestMapPaint();
-                    paintRow();
-                }
-            };
-            if (root) root.onwheel = onWheel;
-            else canvas.onwheel = onWheel;
-
-            if (slider) {
-                slider.oninput = () => {
-                    pId = freshPid();
-                    if (isSwitch) return;
-                    // The slider edits only the stored +1. Pole numbers stay.
-                    setWidgetMode("advocacy");
-                    if (sxDualPlacements(topicId)) {
-                        const curRecS = sxDecodeTopicStance(topicId, pId);
-                        persistMode("advocacy", keys.map(k => (curRecS[k + "Known"] ? curRecS[k] : 0)), Number(slider.value));
-                    } else sxPersistIntensity(topicId, Number(slider.value), pId);
-                    redraw();
-                    paintRow();
-                };
-                slider.onchange = () => {
-                    finishGesture();
-                };
+                });
             }
-
-            if (recSlider) {
-                recSlider.oninput = () => {
-                    pId = freshPid();
-                    if (isSwitch || !sxDualPlacements(topicId)) return;
-                    setWidgetMode("receptivity");
-                    const curRecR = sxDecodeTopicStance(topicId, pId);
-                    const vals = keys.map(k => (curRecR.receptivity && null != curRecR.receptivity[k]) ? Number(curRecR.receptivity[k]) : 0);
-                    persistMode("receptivity", vals, Number(recSlider.value));
-                    redraw();
-                    paintRow();
-                };
-                recSlider.onchange = () => { finishGesture(); };
-            }
-
-            if (clearBtn) {
-                clearBtn.onclick = () => {
-                    if (isPoleSpace) {
-                        // Gated topics clear through the placement
-                        // clearer, both flanks -- the flat setters
-                        // below would leave the placement record live.
-                        sxClearAdvocacyReceptivity(topicId, "advocacy", freshPid());
-                        sxClearAdvocacyReceptivity(topicId, "receptivity", freshPid());
-                        redraw();
-                        if (root) finishGesture();
-                        else paintRow();
-                        return;
-                    }
-                    if (sxDualPlacements(topicId) && !isSwitch) {
-                        sxClearAdvocacyReceptivity(topicId, "advocacy", pId);
-                        sxClearAdvocacyReceptivity(topicId, "receptivity", pId);
-                        redraw();
-                        if (root) finishGesture();
-                        else paintRow();
-                        return;
-                    }
-                    sxClearTopicRating(topicId, "intensity", !1, pId);
-                    // Pair topics: clearing must also drop the stored
-                    // per-flank appetites, or a re-rate would inherit a
-                    // stale appetite from the cleared rating.
-                    if (isSwitch) {
-                        sxClearTopicRating(topicId, "giveIntensity", !1, pId);
-                        sxClearTopicRating(topicId, "receiveIntensity", !1, pId);
-                    }
-                    keys.forEach((k, idx) => sxClearTopicRating(topicId, k, !root && idx === keys.length - 1, pId));
-                    redraw();
-                    if (root) finishGesture();
-                    else paintRow();
-                };
-            }
-
-            if (root) {
-                root.__sxRedraw = redraw;
-                return;
-            }
-            const closeDialog = () => {
-                try { dlg.close(); } catch (e) { dlg.hidden = true; }
-                sxRequestMapPaint();
-            };
-            closeBtn && (closeBtn.onclick = closeDialog);
-            doneBtn && (doneBtn.onclick = closeDialog);
-
-            try {
-                if (typeof dlg.showModal === "function") dlg.showModal();
-                else dlg.hidden = false;
-            } catch (err) {
-                dlg.hidden = false;
-            }
+            const close = () => { if (dlg.close) dlg.close(); else dlg.hidden = true; };
+            if (closeBtn && !closeBtn.__sxCanonicalClose) { closeBtn.__sxCanonicalClose = true; closeBtn.addEventListener("click", close); }
+            if (doneBtn && !doneBtn.__sxCanonicalClose) { doneBtn.__sxCanonicalClose = true; doneBtn.addEventListener("click", close); }
+            if (!root && dlg.showModal && !dlg.open) dlg.showModal();
         };
-
-        function sxBindTriangleWidget() {
-            const canvas = e.byId("markTriangleCanvas");
-            const advSlider = e.byId("markTriangleIntensity");
-            const advOut = e.byId("markTriangleIntensityOut");
-            const advCol = e.byId("markTriAdvCol");
-            const recSlider = e.byId("markTriangleRecIntensity");
-            const recOut = e.byId("markTriangleRecIntensityOut");
-            const recCol = e.byId("markTriangleRecCol");
-            const clearBtn = e.byId("markTriangleClear");
-            // Slider thumb color (2026-12-02): the R-Y-G interest scale
-            // (window.zi), not the single-hue brightness ramp. The thumb
-            // reads the intensity value (red negative, yellow 0, green
-            // positive), matching the slider track gradient; the disc
-            // (adv) vs ring (rec) glyph still distinguishes the two
-            // sliders. Falls back to the old brightness ramp if zi is
-            // unavailable. Puck colors are untouched (brightness ramp,
-            // per the 2026-11-22 ruling).
-            const sliderRYG = (v, r, g, b) => (typeof window !== "undefined" && typeof window.zi === "function") ? window.zi(v) : sxIntensityRGB(r, g, b, v);
-            if (!canvas || canvas.dataset.bound) return;
-            canvas.dataset.bound = "1";
-            sxBindPoleHover(canvas, () => sxTriState.isDragging);
-
-            const setMode = (newMode) => {
-                sxTriState.mode = newMode;
-                if (advCol) advCol.classList.toggle("is-active", newMode === "advocacy");
-                if (recCol) recCol.classList.toggle("is-active", newMode === "receptivity");
-                if (Qr) {
-                    const shape = sxWidgetConfig(Qr);
-                    sxDrawTriangleWidget(canvas, shape, sxTriState, sxTriState.intensity);
-                }
-            };
-
-            const updatePointFromPointer = (evt) => {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = evt.clientX !== undefined ? evt.clientX : (evt.touches && evt.touches[0] ? evt.touches[0].clientX : 0);
-                const clientY = evt.clientY !== undefined ? evt.clientY : (evt.touches && evt.touches[0] ? evt.touches[0].clientY : 0);
-                const px = (clientX - rect.left) * (canvas.width / rect.width);
-                const py = (clientY - rect.top) * (canvas.height / rect.height);
-                const { V0, V1, V2 } = sxGetTriVertices(canvas.width, canvas.height);
-                const bary = sxPointToBarycentric(px, py, V0, V1, V2);
-                const { w0, w1, w2 } = bary;
-                // Drag-off tracking (2026-12-02): dragging off the
-                // triangle and releasing unrates the flank.
-                sxTriState.__sxOffTriangle = !!bary.outside;
-                const isClassic = !sxDualPlacements(sxTriState.topicId);
-                const mode = isClassic ? "advocacy" : (sxTriState.mode || "advocacy");
-                // Off the triangle: do not move the puck or store
-                // anything while outside; the release handler unrates
-                // if the drag ends here.
-                if (sxTriState.__sxOffTriangle) {
-                    if (Qr) {
-                        const shapeOff = sxWidgetConfig(Qr);
-                        sxDrawTriangleWidget(canvas, shapeOff, sxTriState, sxTriState.intensity);
-                    }
-                    return;
-                }
-
-                if (mode === "receptivity") {
-                    sxTriState.recW0 = w0;
-                    sxTriState.recW1 = w1;
-                    sxTriState.recW2 = w2;
-                    if (!sxTriState.recRated) {
-                        sxTriState.recRated = true;
-                        if (!sxTriState.recIntensity) {
-                            sxTriState.recIntensity = 70;
-                            if (recSlider) recSlider.value = "70";
-                            if (recOut) recOut.textContent = "70";
-                        }
-                    }
-                    if (recSlider) recSlider.style.setProperty("--rec-color", sliderRYG(sxTriState.recIntensity, 56, 189, 248));
-                } else {
-                    sxTriState.w0 = w0;
-                    sxTriState.w1 = w1;
-                    sxTriState.w2 = w2;
-                    if (!sxTriState.intensity) {
-                        sxTriState.intensity = 70;
-                        if (advSlider) advSlider.value = "70";
-                        if (advOut) advOut.textContent = "70";
-                    }
-                    if (advSlider) advSlider.style.setProperty("--adv-color", sliderRYG(sxTriState.intensity, 255, 255, 255));
-                }
-
-                if (Qr) {
-                    const shape = sxWidgetConfig(Qr);
-                    sxDrawTriangleWidget(canvas, shape, sxTriState, sxTriState.intensity);
-                    const v0El = e.byId("markTriVal0"), v1El = e.byId("markTriVal1"), v2El = e.byId("markTriVal2");
-                    const activeIntensity = (mode === "receptivity") ? sxTriState.recIntensity : sxTriState.intensity;
-                    const curW0 = (mode === "receptivity") ? sxTriState.recW0 : sxTriState.w0;
-                    const curW1 = (mode === "receptivity") ? sxTriState.recW1 : sxTriState.w1;
-                    const curW2 = (mode === "receptivity") ? sxTriState.recW2 : sxTriState.w2;
-                    if (v0El) v0El.textContent = String(Math.round(curW0 * activeIntensity));
-                    if (v1El) v1El.textContent = String(Math.round(curW1 * activeIntensity));
-                    if (v2El) v2El.textContent = String(Math.round(curW2 * activeIntensity));
-                    if (!sxTriState.__sxApplyRaf) {
-                        sxTriState.__sxApplyRaf = requestAnimationFrame(() => {
-                            sxTriState.__sxApplyRaf = 0;
-                            if (Qr) sxApplyTriRatings(Qr, true);
-                        });
-                    }
-                }
-            };
-
-            canvas.addEventListener("pointerdown", (evt) => {
-                const isClassic = !sxDualPlacements(sxTriState.topicId);
-                if (!isClassic && canvas.__sxPucks) {
-                    const rect = canvas.getBoundingClientRect();
-                    const clientX = evt.clientX !== undefined ? evt.clientX : (evt.touches && evt.touches[0] ? evt.touches[0].clientX : 0);
-                    const clientY = evt.clientY !== undefined ? evt.clientY : (evt.touches && evt.touches[0] ? evt.touches[0].clientY : 0);
-                    const px = (clientX - rect.left) * (canvas.width / rect.width);
-                    const py = (clientY - rect.top) * (canvas.height / rect.height);
-                    const pucks = canvas.__sxPucks;
-                    const dAdv = pucks.adv ? Math.hypot(px - pucks.adv.x, py - pucks.adv.y) : Infinity;
-                    const dRec = pucks.rec ? Math.hypot(px - pucks.rec.x, py - pucks.rec.y) : Infinity;
-                    if (dAdv <= 18 && dRec <= 18) {
-                        if (dRec > 7 && dRec <= 18) setMode("receptivity");
-                        else setMode("advocacy");
-                    } else if (dRec <= 18) {
-                        setMode("receptivity");
-                    } else if (dAdv <= 18) {
-                        setMode("advocacy");
-                    }
-                }
-                sxTriState.isDragging = !0;
-                canvas.setPointerCapture(evt.pointerId);
-                updatePointFromPointer(evt);
-            });
-            canvas.addEventListener("pointermove", (evt) => {
-                if (!sxTriState.isDragging) return;
-                updatePointFromPointer(evt);
-            });
-            const stopDrag = (evt) => {
-                if (sxTriState.isDragging) {
-                    sxTriState.isDragging = !1;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (ignore) { window.SX.sxErrLog("03f-polygon-widgets:673", ignore); }
-                    if (sxTriState.__sxApplyRaf) { cancelAnimationFrame(sxTriState.__sxApplyRaf); sxTriState.__sxApplyRaf = 0; }
-                    // Releasing off the triangle unrates that flank
-                    // (2026-12-02); otherwise the drag's final
-                    // position is applied as before.
-                    if (Qr) {
-                        if (sxTriState.__sxOffTriangle) sxClearTriRatings(Qr);
-                        else sxApplyTriRatings(Qr);
-                    }
-                    sxTriState.__sxOffTriangle = !1;
-                }
-            };
-            canvas.addEventListener("pointerup", stopDrag);
-            canvas.addEventListener("pointercancel", stopDrag);
-
-            // Mouse wheel strictly scoped to puck hover
-            canvas.addEventListener("wheel", (evt) => {
-                const isClassic = !sxDualPlacements(sxTriState.topicId);
-                const rect = canvas.getBoundingClientRect();
-                const px = (evt.clientX - rect.left) * (canvas.width / rect.width);
-                const py = (evt.clientY - rect.top) * (canvas.height / rect.height);
-                const pucks = canvas.__sxPucks;
-                const dAdv = (pucks && pucks.adv) ? Math.hypot(px - pucks.adv.x, py - pucks.adv.y) : Infinity;
-                const dRec = (pucks && pucks.rec) ? Math.hypot(px - pucks.rec.x, py - pucks.rec.y) : Infinity;
-
-                let target = null;
-                if (dAdv <= 18 && (isClassic || dAdv < dRec)) {
-                    target = "advocacy";
-                } else if (!isClassic && dRec <= 18) {
-                    target = "receptivity";
-                }
-
-                if (!target) return;
-
-                evt.preventDefault();
-                evt.stopPropagation();
-                // Wheel tracks 10x (owner order, 2026-11-25): one notch
-                // moves the value ten times as far as before.
-                const step = (evt.shiftKey ? 50 : 10) * (evt.deltaY < 0 ? 1 : -1);
-
-                if (target === "receptivity") {
-                    if (!sxTriState.recRated) {
-                        sxTriState.recRated = true;
-                        sxTriState.recIntensity = 70;
-                    }
-                    const current = typeof sxTriState.recIntensity === "number" ? sxTriState.recIntensity : 0;
-                    sxTriState.recIntensity = Math.max(-400, Math.min(400, Math.round(current + step)));
-                    if (recSlider) {
-                        recSlider.value = String(Math.round(sxTriState.recIntensity));
-                        recSlider.style.setProperty("--rec-color", sliderRYG(sxTriState.recIntensity, 56, 189, 248));
-                    }
-                    if (recOut) recOut.textContent = String(Math.round(sxTriState.recIntensity));
-                    setMode("receptivity");
-                    if (Qr) sxApplyTriRatings(Qr, true);
-                } else {
-                    const current = typeof sxTriState.intensity === "number" ? sxTriState.intensity : 0;
-                    sxTriState.intensity = Math.max(-400, Math.min(400, Math.round(current + step)));
-                    if (advSlider) {
-                        advSlider.value = String(Math.round(sxTriState.intensity));
-                        advSlider.style.setProperty("--adv-color", sliderRYG(sxTriState.intensity, 255, 255, 255));
-                    }
-                    if (advOut) advOut.textContent = String(Math.round(sxTriState.intensity));
-                    setMode("advocacy");
-                    if (Qr) sxApplyTriRatings(Qr, true);
-                }
-                if (Qr) {
-                    const shape = sxWidgetConfig(Qr);
-                    sxDrawTriangleWidget(canvas, shape, sxTriState, sxTriState.intensity);
-                }
-            }, { passive: false });
-
-            if (advSlider) {
-                advSlider.addEventListener("pointerdown", () => setMode("advocacy"));
-                advSlider.addEventListener("focus", () => setMode("advocacy"));
-                advSlider.addEventListener("input", () => {
-                    setMode("advocacy");
-                    sxTriState.intensity = Math.max(-400, Math.min(400, Math.round(Number(advSlider.value) || 0)));
-                    if (advOut) advOut.textContent = String(Math.round(sxTriState.intensity));
-                    advSlider.style.setProperty("--adv-color", sliderRYG(sxTriState.intensity, 255, 255, 255));
-                    if (Qr) {
-                        sxPersistIntensity(Qr, sxTriState.intensity);
-                        const shape = sxWidgetConfig(Qr);
-                        sxDrawTriangleWidget(canvas, shape, sxTriState, sxTriState.intensity);
-                        sxApplyTriRatings(Qr, true);
-                    }
-                });
-            }
-
-            if (recSlider) {
-                recSlider.addEventListener("pointerdown", () => setMode("receptivity"));
-                recSlider.addEventListener("focus", () => setMode("receptivity"));
-                recSlider.addEventListener("input", () => {
-                    setMode("receptivity");
-                    if (!sxTriState.recRated) sxTriState.recRated = true;
-                    sxTriState.recIntensity = Math.max(-400, Math.min(400, Math.round(Number(recSlider.value) || 0)));
-                    if (recOut) recOut.textContent = String(Math.round(sxTriState.recIntensity));
-                    recSlider.style.setProperty("--rec-color", sliderRYG(sxTriState.recIntensity, 56, 189, 248));
-                    if (Qr) {
-                        const shape = sxWidgetConfig(Qr);
-                        sxDrawTriangleWidget(canvas, shape, sxTriState, sxTriState.intensity);
-                        sxApplyTriRatings(Qr, true);
-                    }
-                });
-            }
-
-            if (clearBtn) {
-                clearBtn.addEventListener("click", () => {
-                    if (Qr) {
-                        sxClearTriRatings(Qr);
-                    }
-                });
-            }
-        }
-
-/* --- Module: 03f2-switchbox-widget.js --- */
-        // --- 2D XY Role Switch-Box State & Widget ---
-        var sxSwitchboxState = {
-            topicId: null,
-            give: 0,
-            receive: 0,
-            isDragging: false
-        };
-
-        function sxGetSwitchboxRole(give, receive, topicId) {
-            const g = Math.round(give), r = Math.round(receive);
-            const words = sxSwitchboxRoleWords(topicId);
-            if (g === 0 && r === 0) return "Neutral / Open";
-            if (g > 20 && r > 20) return words.classic ? "Versatile Switch" : "Both " + words.g + " + " + words.r;
-            if (g < -20 && r < -20) return words.classic ? "Hard Red Limit" : "Neither (limit)";
-            if (g > 20 && r < -20) return words.classic ? "Dedicated Top / Giver" : words.g + " only";
-            if (g < -20 && r > 20) return words.classic ? "Dedicated Bottom / Receiver" : words.r + " only";
-            if (g > 20 && Math.abs(r) <= 20) return words.classic ? "Top Leaning" : words.g + " leaning";
-            if (r > 20 && Math.abs(g) <= 20) return words.classic ? "Bottom Leaning" : words.r + " leaning";
-            if (g < -20 && Math.abs(r) <= 20) return words.classic ? "Give Limit" : words.g + " limit";
-            if (r < -20 && Math.abs(g) <= 20) return words.classic ? "Receive Limit" : words.r + " limit";
-            return "Moderate Engagement";
-        }
-
-        function sxDrawSwitchboxWidget(canvas, shape, state) {
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d");
-            if (!ctx) return;
-            const width = canvas.width, height = canvas.height;
-            ctx.clearRect(0, 0, width, height);
-
-            const cx = width / 2, cy = height / 2;
-            const pad = 22;
-            const r = Math.min(cx, cy) - pad;
-
-            // 1. Tinted Quadrant Backgrounds
-            // QI (Top-Right: +Give, +Receive -> Versatile Switch)
-            ctx.fillStyle = "rgba(34, 197, 94, 0.12)";
-            ctx.fillRect(cx, cy - r, r, r);
-
-            // QII (Top-Left: -Give, +Receive -> Bottom / Receiver)
-            ctx.fillStyle = "rgba(59, 130, 246, 0.10)";
-            ctx.fillRect(cx - r, cy - r, r, r);
-
-            // QIII (Bottom-Left: -Give, -Receive -> Hard Limit)
-            ctx.fillStyle = "rgba(239, 68, 68, 0.12)";
-            ctx.fillRect(cx - r, cy, r, r);
-
-            // QIV (Bottom-Right: +Give, -Receive -> Top / Giver)
-            ctx.fillStyle = "rgba(234, 179, 8, 0.10)";
-            ctx.fillRect(cx, cy, r, r);
-
-            // 2. Reference Grid & Border
-            ctx.lineWidth = 1;
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
-            ctx.strokeRect(cx - r, cy - r, 2 * r, 2 * r);
-
-            // Grid lines at +/- 50
-            ctx.setLineDash([2, 2]);
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-            ctx.beginPath();
-            ctx.moveTo(cx - r * 0.5, cy - r); ctx.lineTo(cx - r * 0.5, cy + r);
-            ctx.moveTo(cx + r * 0.5, cy - r); ctx.lineTo(cx + r * 0.5, cy + r);
-            ctx.moveTo(cx - r, cy - r * 0.5); ctx.lineTo(cx + r, cy - r * 0.5);
-            ctx.moveTo(cx - r, cy + r * 0.5); ctx.lineTo(cx + r, cy + r * 0.5);
-            ctx.stroke();
-
-            // Diagonal switch line Y = X (Top-Right to Bottom-Left)
-            ctx.beginPath();
-            ctx.moveTo(cx - r, cy + r);
-            ctx.lineTo(cx + r, cy - r);
-            ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            // 3. Main Crosshairs
-            ctx.beginPath();
-            ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy);
-            ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r);
-            ctx.lineWidth = 1.2;
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-            ctx.stroke();
-
-            // Deadband center circle
-            ctx.beginPath();
-            ctx.arc(cx, cy, 4, 0, 2 * Math.PI);
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
-            ctx.stroke();
-
-            // 4. Pole Axis Labels - short axis words on canvas (T2/T4);
-            // the full names live in the readout rows + hovertips. Side
-            // labels run vertical (tangent, 90°) so they fit the 190px
-            // canvas instead of clipping past its edge (T3).
-            canvas.__sxLabelRects = [];
-            const giveFull = (shape && shape.labels && shape.labels[0]) || "Give";
-            const recvFull = (shape && shape.labels && shape.labels[1]) || "Receive";
-            const giveLabel = sxShortAxisWord(giveFull);
-            const recvLabel = sxShortAxisWord(recvFull);
-
-            // Top (+Receive) - horizontal
-            sxDrawPoleLabelAt(ctx, canvas, cx, cy - r - 9, 0, `+ ${recvLabel}`, "#4ade80", "receive", recvFull);
-            // Bottom (-Receive Limit) - horizontal
-            sxDrawPoleLabelAt(ctx, canvas, cx, cy + r + 9, 0, `- ${recvLabel} Limit`, "#f87171", "receive", recvFull);
-            // Right (+Give) - vertical
-            sxDrawPoleLabelAt(ctx, canvas, cx + r + 9, cy, 90, `+ ${giveLabel}`, "#4ade80", "give", giveFull);
-            // Left (-Give Limit) - vertical
-            sxDrawPoleLabelAt(ctx, canvas, cx - r - 9, cy, 90, `- ${giveLabel} Limit`, "#f87171", "give", giveFull);
-
-            // 5. Active Puck Position
-            const isUnrated = Boolean(state.isUnrated);
-            const g = Math.max(-100, Math.min(100, state.give || 0));
-            const recvVal = Math.max(-100, Math.min(100, state.receive || 0));
-            const px = cx + (g / 100) * r;
-            const py = cy - (recvVal / 100) * r; // screen y is inverted
-
-            if (isUnrated) {
-                // Parked unrated ghost prompt at 50% center midpoint
-                ctx.beginPath();
-                ctx.arc(cx - 9, cy, 7.5, 0, 2 * Math.PI);
-                ctx.lineWidth = 1.5;
-                ctx.setLineDash([3, 3]);
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.arc(cx + 9, cy, 8, 0, 2 * Math.PI);
-                ctx.lineWidth = 3;
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-                ctx.stroke();
-                ctx.setLineDash([]);
-
-                ctx.font = "italic 10px system-ui, sans-serif";
-                ctx.textAlign = "center";
-                ctx.textBaseline = "middle";
-                ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
-                ctx.fillText("Click or drag to rate", cx, cy - 16);
-            } else {
-                const ziColor = typeof sxInterestColor === "function" ? sxInterestColor : (v => v > 20 ? "#4ade80" : v < -20 ? "#f87171" : "#d7bd55");
-                const giveCol = ziColor(g);
-                const recvCol = ziColor(recvVal);
-
-                // Give / Advocacy Flank: Solid Disc (matches hypermap / hot list)
-                ctx.beginPath();
-                ctx.arc(px - 9, py, 8.5, 0, 2 * Math.PI);
-                ctx.fillStyle = giveCol;
-                ctx.fill();
-                ctx.lineWidth = 1.8;
-                ctx.strokeStyle = "#ffffff";
-                ctx.stroke();
-
-                // Receive / Receptivity Flank: Thick Ring with Transparent Center (matches hypermap / hot list)
-                ctx.beginPath();
-                ctx.arc(px + 9, py, 9, 0, 2 * Math.PI);
-                ctx.lineWidth = 4.5;
-                ctx.strokeStyle = recvCol;
-                ctx.stroke();
-                ctx.beginPath();
-                ctx.arc(px + 9, py, 11.2, 0, 2 * Math.PI);
-                ctx.lineWidth = 1.2;
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
-                ctx.stroke();
-            }
-        }
-
-        function sxUpdateSwitchboxReadouts(give, receive, isUnrated = false) {
-            const gVal = e.byId("markSwitchboxGiveVal");
-            const rVal = e.byId("markSwitchboxRecvVal");
-            const roleVal = e.byId("markSwitchboxRoleVal");
-            if (isUnrated) {
-                if (gVal) gVal.textContent = "Unrated";
-                if (rVal) rVal.textContent = "Unrated";
-                if (roleVal) roleVal.textContent = "Unrated (click box to rate)";
-            } else {
-                if (gVal) gVal.textContent = String(Math.round(give));
-                if (rVal) rVal.textContent = String(Math.round(receive));
-                if (roleVal) roleVal.textContent = sxGetSwitchboxRole(give, receive, sxSwitchboxState.topicId);
-            }
-        }
-
-        function sxBindSwitchboxWidget() {
-            const canvas = e.byId("markSwitchboxCanvas");
-            const clearBtn = e.byId("markSwitchboxClear");
-            if (!canvas || canvas.dataset.bound) return;
-            canvas.dataset.bound = "1";
-            sxBindPoleHover(canvas, () => sxSwitchboxState.isDragging);
-
-            const updateFromPointer = (evt) => {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = evt.clientX !== undefined ? evt.clientX : (evt.touches && evt.touches[0] ? evt.touches[0].clientX : 0);
-                const clientY = evt.clientY !== undefined ? evt.clientY : (evt.touches && evt.touches[0] ? evt.touches[0].clientY : 0);
-                const px = (clientX - rect.left) * (canvas.width / rect.width);
-                const py = (clientY - rect.top) * (canvas.height / rect.height);
-                const cx = canvas.width / 2, cy = canvas.height / 2;
-                const r = Math.min(cx, cy) - 22;
-
-                // Deadband center snap (within 6px)
-                let dx = px - cx, dy = py - cy;
-                if (Math.hypot(dx, dy) < 6) {
-                    dx = 0; dy = 0;
-                }
-                const g = Math.max(-100, Math.min(100, Math.round((dx / r) * 100)));
-                const recv = Math.max(-100, Math.min(100, Math.round((-dy / r) * 100)));
-
-                sxSwitchboxState.give = g;
-                sxSwitchboxState.receive = recv;
-                sxSwitchboxState.isUnrated = false;
-
-                if (Qr) {
-                    const shape = sxWidgetConfig(Qr);
-                    sxDrawSwitchboxWidget(canvas, shape, sxSwitchboxState);
-                    sxStoreFlankRating(Qr, "give", g, !1);
-                    sxStoreFlankRating(Qr, "receive", recv, !1);
-                    sxUpdateSwitchboxReadouts(g, recv, false);
-                }
-            };
-
-            canvas.addEventListener("pointerdown", (evt) => {
-                sxSwitchboxState.isDragging = !0;
-                try { canvas.setPointerCapture(evt.pointerId); } catch (e) { window.SX.sxErrLog("03f2-switchbox-widget:218", e); }
-                updateFromPointer(evt);
-            });
-            canvas.addEventListener("pointermove", (evt) => {
-                if (!sxSwitchboxState.isDragging) return;
-                updateFromPointer(evt);
-            });
-            const stopDrag = (evt) => {
-                if (sxSwitchboxState.isDragging) {
-                    sxSwitchboxState.isDragging = !1;
-                    try { canvas.releasePointerCapture(evt.pointerId); } catch (e) { window.SX.sxErrLog("03f2-switchbox-widget:228", e); }
-                    if (Qr) {
-                        sxRequestMapPaint();
-                    }
-                }
-            };
-            canvas.addEventListener("pointerup", stopDrag);
-            canvas.addEventListener("pointercancel", stopDrag);
-
-            if (clearBtn) {
-                clearBtn.addEventListener("click", () => {
-                    if (Qr) {
-                        sxClearTopicRating(Qr, "give", !1);
-                        sxClearTopicRating(Qr, "receive", !0);
-                        sxSwitchboxState.give = 0;
-                        sxSwitchboxState.receive = 0;
-                        sxSwitchboxState.isUnrated = true;
-                        const shape = sxWidgetConfig(Qr);
-                        sxDrawSwitchboxWidget(canvas, shape, sxSwitchboxState);
-                        sxUpdateSwitchboxReadouts(0, 0, true);
-                        sxSyncMarkRatings(Qr);
-                    }
-                });
-            }
-        }
-
-/* --- Module: 03f3-cross-slider.js --- */
-        // --- Cross Slider: the pair-topic control (2026-11-24) ---
-        // Ported from the ruled mockup (ts-spaces/cross-slider-mockup).
-        // One long line, two pucks on it (owner ruling 2026-12-12,
-        // superseding the two close-spaced lines): sxMountCrossPair
-        // overlays the two flank instances on a single shared line,
-        // the settled widget-library form. The giving flank
-        // (give on the classic skin, advocacy on stance skins) is a
-        // filled disc, the receiving flank (receive / receptivity) an
-        // open ring with a hollow transparent centre.
-        // Puck position along the line is the leaning; drag up/down and
-        // the same puck rides a vertical appetite arm that overlays the
-        // other line and reserves no layout space. Puck colour is the
-        // appetite on the app's own interest scale (zi). Drag a puck
-        // off either end of the line and release to unrate that flank
-        // — the unrate is implied by the action, not spelled out: there
-        // are no "off" labels and no faded run-off extensions at the
-        // ends (2026-11-25). The unrated puck ghosts charcoal at the
-        // centre of its own line, never at an end. Vertical travel
-        // never unrates, not even into aversion.
-        //
-        // Scale note: the app stores leanings signed (-100..+100) and
-        // the line shows them as 0..100 (lean = (appLean + 100) / 2),
-        // so "Lean out" is the left end (-100) and "Lean in" the right
-        // (+100). Appetite is the per-flank (n+1)th number, -100..+100,
-        // stored per flank as <flank>Intensity (giveIntensity /
-        // receiveIntensity on the classic skin, advocacyIntensity /
-        // receptivityIntensity on stance skins) and read stored-first,
-        // derived only when missing (the derivation is
-        // the signed strongest holding of the single flank value --
-        // the leaning itself). The 2D switchbox canvas this replaces
-        // coupled both flanks into one drag, coloured by leaning, and
-        // had no appetite dimension at all.
-        function sxCrossClamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-        function sxCrossLeanToPct(lean) { return (sxCrossClamp(Number(lean) || 0, -100, 100) + 100) / 2; }
-        function sxCrossPctToLean(pct) { return sxCrossClamp(Math.round(pct * 2 - 100), -100, 100); }
-        function sxCrossColor(app) {
-            if (typeof sxInterestColor === "function") return sxInterestColor(app);
-            var v = Number(app) || 0, n = Math.min(1, Math.abs(v) / 100);
-            var a = [215, 189, 85], b = v > 0 ? [61, 168, 116] : [189, 79, 81];
-            return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * n) + "," + Math.round(a[1] + (b[1] - a[1]) * n) + "," + Math.round(a[2] + (b[2] - a[2]) * n) + ")";
-        }
-        // Read one flank from a parsed record (ca): { lean, app } or
-        // null when the flank is unrated. Appetite is the stored
-        // per-flank intensity first; without one it derives from the
-        // leaning, the way sxPlacementIntensity derives a missing
-        // placement intensity (signed strongest holding).
-        // A placement flank (stance skins, and classic n-pole topics)
-        // stores one OBJECT per flank -- {poleA, poleB, intensity} --
-        // not a single number, so Number(rec[dir]) is NaN and reads 0.
-        // With keys (the shape's two pole keys) the leaning is the
-        // spectrum position between the poles: (v1 - v0) / 2, so
-        // keys[0] sits on the LEFT (-100) and keys[1] sits on the
-        // RIGHT (+100), matching trilinear-line and hovertip order.
-        // Appetite is the placement's stored intensity.
-        function sxCrossFlankState(rec, dir, keys) {
-            if (!rec || !rec[dir + "Known"]) return null;
-            if (keys && keys.length >= 2 && rec[dir] && typeof rec[dir] === "object") {
-                var v0 = Number(rec[dir][keys[0]]) || 0, v1 = Number(rec[dir][keys[1]]) || 0;
-                var lean = sxCrossClamp(Math.round((v1 - v0) / 2), -100, 100);
-                var app = null, appKnown = false;
-                // Deliberate appetite only when intensity was stored
-                // on the placement itself. The decode mirror marks a
-                // DERIVED intensity known too, so dirIntensityKnown
-                // cannot tell deliberate from derived -- and treating
-                // derived as deliberate froze the puck colour at the
-                // first small value of a horizontal set (2026-12-13).
-                if (Number.isFinite(Number(rec[dir].intensity))) { app = sxCrossClamp(Number(rec[dir].intensity), -100, 100); appKnown = true; }
-                else if (typeof sxSignedIntensity === "function") app = sxCrossClamp(sxSignedIntensity([lean]), -100, 100);
-                else app = lean;
-                return { lean: lean, app: app, appKnown: appKnown };
-            }
-            var lean = sxCrossClamp(Number(rec[dir]) || 0, -100, 100);
-            var app = null, appKnown = false;
-            if (rec[dir + "IntensityKnown"] && Number.isFinite(Number(rec[dir + "Intensity"]))) { app = sxCrossClamp(Number(rec[dir + "Intensity"]), -100, 100); appKnown = true; }
-            else if (typeof sxSignedIntensity === "function") app = sxCrossClamp(sxSignedIntensity([lean]), -100, 100);
-            else app = lean;
-            return { lean: lean, app: app, appKnown: appKnown };
-        }
-        // Write one flank through the flat setters. A null value clears
-        // the flank: leaning and its stored appetite both go, so a
-        // slide-off unrate leaves no orphan intensity behind.
-        // A placement flank (keys + a dual-placement topic) writes
-        // through the placement persister, not the flat setters: the
-        // flat setter would store a bare number under the flank key and
-        // destroy the per-pole placement object on re-read. The write
-        // preserves the placement's common level -- c = (v0 + v1) / 2 --
-        // and moves only the spectrum position (left = keys[0],
-        // right = keys[1]), so a drag never silently drops how much
-        // the user holds both poles.
-        function sxCrossWriteFlank(topicId, dir, value, profileId, keys) {
-            if (!topicId) return;
-            var isPlacement = !!(keys && keys.length >= 2 && typeof sxDualPlacements === "function" && sxDualPlacements(topicId));
-            if (value === null || value === undefined) {
-                if (isPlacement && typeof sxClearAdvocacyReceptivity === "function") { sxClearAdvocacyReceptivity(topicId, dir, profileId || null); return; }
-                if (typeof sxClearTopicRating === "function") { sxClearTopicRating(topicId, dir, !1, profileId || null); sxClearTopicRating(topicId, dir + "Intensity", !1, profileId || null); }
-                return;
-            }
-            var lean = sxCrossClamp(Math.round(Number(value.lean) || 0), -100, 100);
-            var app = sxCrossClamp(Math.round(Number(value.app) || 0), -100, 100);
-            if (isPlacement && typeof sxPersistAdvocacyReceptivity === "function" && typeof sxDecodeTopicStance === "function") {
-                var cur = null;
-                try { cur = sxDecodeTopicStance(topicId, profileId || null); } catch (err) { cur = null; }
-                var placement = cur && cur[dir] && typeof cur[dir] === "object" ? cur[dir] : null;
-                var c0 = placement ? (Number(placement[keys[0]]) || 0) : 0;
-                var c1 = placement ? (Number(placement[keys[1]]) || 0) : 0;
-                var common = (c0 + c1) / 2;
-                var vals = {};
-                vals[keys[0]] = sxCrossClamp(Math.round(common - lean), -100, 100);
-                vals[keys[1]] = sxCrossClamp(Math.round(common + lean), -100, 100);
-                // Derived appetite (appKnown false) is not stored:
-                // storing it froze puck colour at the first value
-                // of a horizontal set. Absent intensity re-derives
-                // from the leaning on every read, live and reload.
-                sxPersistAdvocacyReceptivity(topicId, dir, vals, value.appKnown === false ? null : app, profileId || null);
-                return;
-            }
-            if (typeof sxStoreFlankRating !== "function") return;
-            sxStoreFlankRating(topicId, dir, lean, !1, profileId || null);
-            if (value.appKnown === false) { if (typeof sxClearTopicRating === "function") sxClearTopicRating(topicId, dir + "Intensity", !1, profileId || null); }
-            else sxStoreFlankRating(topicId, dir + "Intensity", app, !1, profileId || null);
-        }
-
-        // --- Trilinear-line topics wear the cross slider too
-        // (2026-12-12, owner order). A line topic stores ONE scalar
-        // per flank -- {line, intensity} on the advocacy /
-        // receptivity placement (stance skins), or a flat "line"
-        // (classic). The puck position is that scalar (left pole
-        // -100, centre pole 0, right pole +100); the vertical arm
-        // is the placement intensity, the same number the detached
-        // vertical slider used to write. No format change: reads
-        // and writes go through the placement persister exactly as
-        // sxCommitLinePlacement did, preserving any extra keys.
-        function sxCrossLineFlankState(rec, dir) {
-            if (!rec) return null;
-            var bag = rec[dir];
-            if (bag && typeof bag === "object" && Number.isFinite(Number(bag.line))) {
-                var lean = sxCrossClamp(Math.round(Number(bag.line)), -100, 100);
-                var app = null, appKnown = false;
-                if (Number.isFinite(Number(bag.intensity))) { app = sxCrossClamp(Math.round(Number(bag.intensity)), -100, 100); appKnown = true; }
-                else app = lean;
-                return { lean: lean, app: app, appKnown: appKnown };
-            }
-            if (dir === "give" && rec.lineKnown && Number.isFinite(Number(rec.line))) {
-                var flatLean = sxCrossClamp(Math.round(Number(rec.line)), -100, 100);
-                var flatKnown = Boolean(rec.intensityKnown && Number.isFinite(Number(rec.intensity)));
-                var flatApp = flatKnown ? sxCrossClamp(Math.round(Number(rec.intensity)), -100, 100) : flatLean;
-                return { lean: flatLean, app: flatApp, appKnown: flatKnown };
-            }
-            return null;
-        }
-        function sxCrossWriteLineFlank(topicId, dir, value, profileId) {
-            if (!topicId) return;
-            var dual = typeof sxDualPlacements === "function" && sxDualPlacements(topicId);
-            if (value === null || value === undefined) {
-                if (dual && typeof sxClearAdvocacyReceptivity === "function") { sxClearAdvocacyReceptivity(topicId, dir, profileId || null); return; }
-                if (typeof sxClearTopicRating === "function") { sxClearTopicRating(topicId, "line", !1, profileId || null); sxClearTopicRating(topicId, "intensity", !1, profileId || null); }
-                return;
-            }
-            var lean = sxCrossClamp(Math.round(Number(value.lean) || 0), -100, 100);
-            var app = sxCrossClamp(Math.round(Number(value.app) || 0), -100, 100);
-            if (dual && typeof sxWritePlacement === "function") {
-                var extra = {};
-                try {
-                    var rec = typeof sxDecodeTopicStance === "function" ? sxDecodeTopicStance(topicId, profileId || null) : null;
-                    var bag = rec && rec[dir] && typeof rec[dir] === "object" ? rec[dir] : null;
-                    if (bag) Object.keys(bag).forEach(function (k) { if (k !== "line" && k !== "intensity" && k !== "known") extra[k] = bag[k]; });
-                } catch (err) { extra = {}; }
-                extra.line = lean;
-                if (value.appKnown !== false) extra.intensity = app;
-                sxWritePlacement(topicId, dir, extra, profileId || null);
-                return;
-            }
-            if (typeof sxStoreFlankRating !== "function") return;
-            sxStoreFlankRating(topicId, "line", lean, !1, profileId || null);
-            if (value.appKnown === false) { if (typeof sxClearTopicRating === "function") sxClearTopicRating(topicId, "intensity", !1, profileId || null); }
-            else sxStoreFlankRating(topicId, "intensity", app, !1, profileId || null);
-        }
-        // Header/scale labels for a line topic: Advocacy disc +
-        // Receptivity ring spanning left pole .. right pole, centre
-        // pole named at the middle when the line has exactly three.
-        function sxCrossLineConfigFor(topicId, shape) {
-            var dual = typeof sxDualPlacements === "function" && sxDualPlacements(topicId);
-            var labels = (shape && shape.labels) || [];
-            var poleKeys = (shape && shape.poleKeys) || (shape && shape.keys) || [];
-            var last = Math.max(0, labels.length - 1);
-            return {
-                stance: dual,
-                line: true,
-                single: !dual,
-                flanks: dual ? ["advocacy", "receptivity"] : ["give", "receive"],
-                keys: [poleKeys[0] || null, poleKeys[last] || null],
-                centerKey: labels.length === 3 ? (poleKeys[1] || null) : null,
-                firstLabel: dual ? "Advocacy" : "Position",
-                secondLabel: "Receptivity",
-                leftLabel: labels[0] || "Lean out",
-                centerLabel: labels.length === 3 ? (labels[1] || "") : "",
-                rightLabel: labels[last] || "Lean in",
-                isPoles: true,
-                firstTipKey: null,
-                secondTipKey: null
-            };
-        }
-
-        // Resolve header labels, track-end pole labels, and tooltip keys
-        // for any pair topic across all three surfaces (Hot List row,
-        // placard, Hot List widget popup). On stance skins each row is
-        // Advocacy / Receptivity spanning pole[0] (left) .. pole[1] (right).
-        // On classic skins each row is the give / receive role label
-        // spanning Lean out (left) .. Lean in (right).
-        function sxCrossSliderConfigFor(topicId, shape) {
-            var stance = typeof sxDualPlacements === "function" && sxDualPlacements(topicId);
-            var fl = stance ? ["advocacy", "receptivity"] : ["give", "receive"];
-            var keys = (shape && shape.keys && shape.keys.length >= 2) ? shape.keys : fl;
-            var labels = (shape && shape.labels && shape.labels.length >= 2) ? shape.labels : null;
-            if (stance) {
-                var left = (labels && labels[0]) || keys[0] || "Lean out";
-                var right = (labels && labels[1]) || keys[1] || "Lean in";
-                return {
-                    stance: true,
-                    flanks: fl,
-                    keys: keys,
-                    firstLabel: "Advocacy",
-                    secondLabel: "Receptivity",
-                    leftLabel: left,
-                    rightLabel: right,
-                    isPoles: Boolean(labels && (labels[0] || labels[1])),
-                    firstTipKey: null,
-                    secondTipKey: null
-                };
-            }
-            var l0 = labels && labels[0] ? (labels[0] === "give" ? "Give" : labels[0]) : "Give";
-            var l1 = labels && labels[1] ? (labels[1] === "receive" ? "Receive" : labels[1]) : "Receive";
-            return {
-                stance: false,
-                flanks: fl,
-                keys: keys,
-                firstLabel: l0,
-                secondLabel: l1,
-                leftLabel: "Lean out",
-                rightLabel: "Lean in",
-                isPoles: false,
-                firstTipKey: keys[0] || "give",
-                secondTipKey: keys[1] || "receive"
-            };
-        }
-
-        // ONE arm open at a time, globally (owner hard rule
-        // 2026-12-13: both cross sliders opening at once caused
-        // numerous problems). Every instance registers its closer;
-        // openHover -- the single entry for hover, drag, wheel,
-        // keyboard and focus -- closes every other registered arm
-        // immediately, pair peer or another row/widget alike.
-        var sxCrossArmClosers = new Set();
-        function sxCreateCrossSlider(opts) {
-            opts = opts || {};
-            var dir = (typeof opts.dir === "string" && opts.dir) ? opts.dir : "give";
-            var compact = !!opts.compact;
-            var get = opts.get || function () { return null; };
-            var onChangeRaw = opts.onChange || function () {};
-            var onChange = function (v) {
-                // Active flank for the pole hovertip reason multi-select:
-                // last-moved puck wins (2026-12-13).
-                try { (window.__sxLastFlank = window.__sxLastFlank || {})[opts.topicId || "*"] = dir; } catch (_) {}
-                onChangeRaw(v);
-            };
-            var onRelease = opts.onRelease || function () {};
-            var label = opts.label || (dir.charAt(0).toUpperCase() + dir.slice(1));
-            var leftLabel = opts.leftLabel || "Lean out";
-            var rightLabel = opts.rightLabel || "Lean in";
-            var scaleIsPoles = !!opts.isPoles;
-            var centerLabel = opts.centerLabel || "";
-            var inset = compact ? 34 : 38;
-            var overW = compact ? 24 : 28; // overshoot allowance past the track end (px) — no visible run-off is drawn; the drag past the end is what unrates.
-            var root = document.createElement("div");
-            root.className = "xs" + (compact ? " compact" : "");
-            root.dataset.dir = dir;
-            root.innerHTML =
-                '<div class="xs-head">' +
-                    '<span class="xs-name"><span class="xs-dot"></span><span class="xs-label"></span></span>' +
-                    '<span class="xs-vals"></span>' +
-                '</div>' +
-                '<div class="xs-stage">' +
-                    '<div class="xs-arm"><div class="rail"></div><div class="xs-arm-marker"></div></div>' +
-                    '<div class="xs-track"><div class="xs-fill"></div><div class="xs-mid"></div>' +
-                        '<div class="xs-puck" tabindex="0" role="slider"></div>' +
-                    '</div>' +
-                    '<div class="xs-bubble"></div>' +
-                    '<div class="xs-scale"><span class="xs-scale-left"></span><span class="xs-scale-center"></span><span class="xs-scale-right"></span></div>' +
-                '</div>';
-            var stage = root.querySelector(".xs-stage");
-            var track = root.querySelector(".xs-track");
-            var fill = root.querySelector(".xs-fill");
-            var puck = root.querySelector(".xs-puck");
-            puck.setAttribute("aria-valuemin", "-100");
-            puck.setAttribute("aria-valuemax", "100");
-            var arm = root.querySelector(".xs-arm");
-            var bubble = root.querySelector(".xs-bubble");
-            var armMarker = root.querySelector(".xs-arm-marker");
-            var vals = root.querySelector(".xs-vals");
-            var labelEl = root.querySelector(".xs-label");
-            // Compact inline legend abbreviates Advocacy/Receptivity
-            // to Adv/Rec (owner, 2026-12-12 -- full words repeated
-            // everywhere); full words live in the hovertip and aria.
-            // Give/Receive are already short and stay whole.
-            function paintLabel() {
-                var short = compact ? ({ Advocacy: "Adv", Receptivity: "Rec" }[label] || label) : label;
-                labelEl.textContent = short;
-                if (short !== label) {
-                    var tip = label + (label === "Advocacy" ? " — the filled disc: how much you advocate this. Slide along the line to lean; pull up/down for appetite." : " — the ring: how receptive you are to this. Slide along the line to lean; pull up/down for appetite.");
-                    labelEl.setAttribute("data-ui-tooltip", tip);
-                    labelEl.setAttribute("data-tooltip-name", label);
-                    labelEl.setAttribute("data-tooltip-definition", tip.slice(label.length + 3));
-                    labelEl.tabIndex = 0;
-                } else {
-                    labelEl.removeAttribute("data-ui-tooltip");
-                    labelEl.removeAttribute("data-tooltip-name");
-                    labelEl.removeAttribute("data-tooltip-definition");
-                }
-            }
-            var scaleEl = root.querySelector(".xs-scale");
-            var leftScaleEl = root.querySelector(".xs-scale-left");
-            var rightScaleEl = root.querySelector(".xs-scale-right");
-            var centerScaleEl = root.querySelector(".xs-scale-center");
-            function clearTipAttrs(el) {
-                if (!el) return;
-                el.removeAttribute("data-ui-tooltip");
-                el.removeAttribute("data-tooltip-name");
-                el.removeAttribute("data-tooltip-definition");
-                el.removeAttribute("data-tooltip-tap-first");
-                el.removeAttribute("data-tooltip-name-color");
-                el.removeAttribute("tabindex");
-                delete el.dataset.ratingTooltip;
-            }
-            function syncPuckAriaLabel() {
-                puck.setAttribute("aria-label", scaleIsPoles ? (label + ": " + leftLabel + " to " + rightLabel + ", and appetite") : (label + " leaning and appetite"));
-            }
-            function applyScale(left, right, scaleOpts) {
-                scaleOpts = scaleOpts || {};
-                leftLabel = left || "Lean out";
-                rightLabel = right || "Lean in";
-                scaleIsPoles = !!scaleOpts.isPoles;
-                leftScaleEl.textContent = leftLabel;
-                rightScaleEl.textContent = rightLabel;
-                if (centerScaleEl) {
-                    centerLabel = scaleOpts.centerLabel || "";
-                    centerScaleEl.textContent = centerLabel;
-                    centerScaleEl.hidden = !scaleOpts.centerLabel;
-                    if (scaleOpts.centerLabel && scaleOpts.topicId && scaleOpts.centerKey && typeof sxSetPoleTip === "function") {
-                        sxSetPoleTip(centerScaleEl, scaleOpts.topicId, scaleOpts.centerKey);
-                        centerScaleEl.tabIndex = 0;
-                    } else clearTipAttrs(centerScaleEl);
-                }
-                scaleEl.classList.toggle("is-poles", scaleIsPoles);
-                // Pole colours: sxPoleColor is the single source of
-                // truth (03f1) — the end/centre labels take the same
-                // colour the hovertip name paints, never a CSS
-                // position palette (owner report 2026-12-12: Tactical
-                // Grid was green in the hovertip, red under the
-                // slider). The widget pack ships this module without
-                // 03f1; its mount is pair topics only, so the fallback
-                // mirrors sxPoleColor's two-pole default.
-                var paintPoleLabel = function (el, key, fallback) {
-                    var col = null;
-                    if (scaleIsPoles && scaleOpts.topicId && key && typeof sxPoleColor === "function") col = sxPoleColor(scaleOpts.topicId, key);
-                    if (!col && scaleIsPoles) col = fallback;
-                    el.style.color = col || "";
-                };
-                paintPoleLabel(leftScaleEl, scaleOpts.keys && scaleOpts.keys[0], "#22c55e");
-                paintPoleLabel(rightScaleEl, scaleOpts.keys && scaleOpts.keys[1], "#3b82f6");
-                if (centerScaleEl) paintPoleLabel(centerScaleEl, scaleOpts.centerKey, "#fbbf24");
-                if (scaleIsPoles && scaleOpts.topicId && scaleOpts.keys && scaleOpts.keys.length >= 2 && typeof sxSetPoleTip === "function") {
-                    sxSetPoleTip(leftScaleEl, scaleOpts.topicId, scaleOpts.keys[0]);
-                    sxSetPoleTip(rightScaleEl, scaleOpts.topicId, scaleOpts.keys[1]);
-                    leftScaleEl.tabIndex = 0;
-                    rightScaleEl.tabIndex = 0;
-                } else {
-                    clearTipAttrs(leftScaleEl);
-                    clearTipAttrs(rightScaleEl);
-                }
-                syncPuckAriaLabel();
-            }
-            paintLabel();
-            applyScale(leftLabel, rightLabel, { isPoles: scaleIsPoles, topicId: opts.topicId, keys: opts.poleKeys, centerLabel: opts.centerLabel, centerKey: opts.centerKey });
-            [-100, -50, 0, 50, 100].forEach(function (t) {
-                var el = document.createElement("div");
-                el.className = "xs-tick" + (t === 0 ? " zero" : "");
-                el.dataset.tick = t;
-                el.innerHTML = ""; // tick marks only, no numbers (owner 2026-12-12)
-                arm.appendChild(el);
-            });
-            var labels = document.createElement("div");
-            labels.className = "xs-arm-labels";
-            labels.innerHTML = '<span class="up">Appetite</span><span class="down">Aversion</span>';
-            arm.appendChild(labels);
-
-            // --- Stable hover expansion (2026-12-12). The arm used
-            // to exist only while dragging, and the demo hover form
-            // flickered: the arm is pointer-events:none and overflows
-            // the root, so puck-hover -> arm-area -> root-leave ->
-            // close -> puck-hover retriggered in a loop, and the
-            // wheel/key timers collapsed the arm under a resting
-            // pointer. Now hover state is tracked at the root with
-            // a window watch over the union of stage + expanded arm
-            // bounds and a short close grace: opens once, stays open
-            // anywhere on puck/track/arm, closes cleanly on leave,
-            // and a live drag pins it open regardless of pointer.
-            var hoverOpen = false, hoverCloseT = null, hoverWatching = false;
-            var pairPeer = null; // set by sxMountCrossPair: the other flank on the shared line
-            function hoverBoundsContains(x, y) {
-                var sr = stage.getBoundingClientRect();
-                if (x >= sr.left - 6 && x <= sr.right + 6 && y >= sr.top - 6 && y <= sr.bottom + 6) return true;
-                var armLeft = sr.left + (parseFloat(arm.style.left) || sr.width / 2) - 45;
-                var cy = sr.top + sr.height / 2, armH = arm.clientHeight || 192;
-                return x >= armLeft && x <= armLeft + 90 && y >= cy - armH / 2 - 6 && y <= cy + armH / 2 + 6;
-            }
-            // Anchor the appetite popup on the puck's LIVE centre
-            // (owner report 2026-12-13, Quest row 54: popup opened
-            // far left of the puck, not under the cursor). The old
-            // left was computed in render() from stage.clientWidth
-            // at render time -- a row rendered while its phase was
-            // collapsed measured ~0 width, parked the arm at the
-            // track's left end, and openHover never re-anchored.
-            // Reading the puck rect at open/drag time cannot go
-            // stale; the centre is clamped so the popup stays in
-            // the viewport at the track ends.
-            function anchorArm() {
-                var sr = stage.getBoundingClientRect(), pr = puck.getBoundingClientRect();
-                if (!sr.width || !pr.width) return null;
-                var half = (arm.offsetWidth || 78) / 2 + 4;
-                var cx = pr.left + pr.width / 2;
-                cx = Math.max(half, Math.min(window.innerWidth - half, cx));
-                var x = cx - sr.left;
-                arm.style.left = x + "px";
-                bubble.style.left = x + "px";
-                return x;
-            }
-            // Nearest-flank arbitration (2026-12-13, Character Death
-            // report): both stages share one grid cell, so root /
-            // stage / puck pointerenter each used to open their OWN
-            // flank and the two arms fought -- hovering the line
-            // activated BOTH cross sliders. Every hover entry point
-            // now runs the same nearest-puck decision, so the triple
-            // firing is idempotent and only the nearest flank opens.
-            function puckCentreDist(el, x, y) {
-                var r = el.getBoundingClientRect();
-                return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
-            }
-            function openNearestHover(e) {
-                if (pairPeer && pairPeer.puck && pairPeer.openHover && !pairPeer.root.hidden &&
-                    puckCentreDist(pairPeer.puck, e.clientX, e.clientY) < puckCentreDist(puck, e.clientX, e.clientY)) {
-                    pairPeer.openHover();
-                    return;
-                }
-                openHover();
-            }
-            function hoverWatch(e) {
-                if (drag) return;
-                // Hand off while sliding along the line: crossing the
-                // midpoint toward the peer puck switches the open arm
-                // to that flank (4px hysteresis, no midpoint flicker).
-                // Only inside the stage band -- hovering a head keeps
-                // that head's flank.
-                if (hoverOpen && pairPeer && pairPeer.puck && pairPeer.openHover && !pairPeer.root.hidden) {
-                    var sr = stage.getBoundingClientRect();
-                    if (e.clientX >= sr.left && e.clientX <= sr.right && e.clientY >= sr.top && e.clientY <= sr.bottom &&
-                        puckCentreDist(pairPeer.puck, e.clientX, e.clientY) + 4 < puckCentreDist(puck, e.clientX, e.clientY)) {
-                        pairPeer.openHover();
-                        return;
-                    }
-                }
-                if (hoverOpen) anchorArm();
-                if (hoverBoundsContains(e.clientX, e.clientY)) { if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; } }
-                else scheduleHoverClose();
-            }
-            function openHover() {
-                if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
-                sxCrossArmClosers.forEach(function (entry) {
-                    if (entry.root === root) return;
-                    if (!entry.root.isConnected) { sxCrossArmClosers.delete(entry); return; }
-                    entry.close();
-                });
-                if (pairPeer && pairPeer.closeHover) pairPeer.closeHover();
-                if (!hoverOpen) {
-                    hoverOpen = true;
-                    root.classList.add("arm-open");
-                    if (!hoverWatching) { hoverWatching = true; window.addEventListener("pointermove", hoverWatch, true); }
-                }
-                anchorArm();
-            }
-            function closeHover() {
-                if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
-                hoverOpen = false;
-                root.classList.remove("arm-open");
-                if (hoverWatching) { hoverWatching = false; window.removeEventListener("pointermove", hoverWatch, true); }
-            }
-            sxCrossArmClosers.add({ root: root, close: closeHover });
-            function scheduleHoverClose() {
-                if (drag || hoverCloseT) return;
-                hoverCloseT = setTimeout(function () { hoverCloseT = null; if (!drag) closeHover(); }, 160);
-            }
-            function hoverEnter(e) {
-                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-                openNearestHover(e);
-            }
-            puck.addEventListener("pointerenter", hoverEnter);
-            // Hovering anywhere on the stage opens the arm
-            // (2026-12-12: puck-only hover was so hard to trigger
-            // the popup seemed gone). Paired on one line, the
-            // NEAREST puck's arm opens, so the shared line never
-            // opens the wrong flank.
-            stage.addEventListener("pointerenter", function (e) {
-                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-                openNearestHover(e);
-            });
-            stage.addEventListener("pointermove", function (e) {
-                if (drag || (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen")) return;
-                openNearestHover(e);
-            });
-            root.addEventListener("pointerenter", function (e) {
-                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-                // A head hover names its flank outright; anywhere on
-                // the shared line the nearest puck wins.
-                if (e.target && e.target.closest && e.target.closest(".xs-head")) openHover();
-                else openNearestHover(e);
-            });
-            root.addEventListener("pointerleave", function (e) {
-                if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-                if (!hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
-            });
-            puck.addEventListener("focus", openHover);
-            puck.addEventListener("blur", scheduleHoverClose);
-
-            function render() {
-                var s = get();
-                var stageW = stage.clientWidth || 0;
-                var stageH = stage.clientHeight || 48;
-                var h = arm.clientHeight || 192;
-                var pad = 16, inner = Math.max(40, h - pad * 2);
-                var ticks = arm.querySelectorAll(".xs-tick");
-                for (var ti = 0; ti < ticks.length; ti++) {
-                    var t = parseInt(ticks[ti].dataset.tick, 10);
-                    ticks[ti].style.top = (pad + (1 - (t + 100) / 200) * inner) + "px";
-                }
-                if (!s) {
-                    root.classList.add("unrated");
-                    root.style.setProperty("--dir-color", "#57534a");
-                    if (!root.classList.contains("dragging")) {
-                        puck.style.left = "50%";
-                        puck.style.filter = "";
-                        puck.style.opacity = "";
-                    }
-                    puck.style.setProperty("--puck-dy", "0px");
-                    fill.style.width = "0%";
-                    var parkX = inset + Math.max(40, stageW - inset * 2) / 2;
-                    if (anchorArm() == null) { arm.style.left = parkX + "px"; bubble.style.left = parkX + "px"; }
-                    bubble.textContent = label + " \u00b7 unrated \u2014 drag along the line";
-                    if (armMarker) armMarker.style.top = (pad + inner / 2) + "px";
-                    bubble.style.top = (stageH / 2) + "px";
-                    // W1B-3 (usability Wave 1B, fix 2026-12-09): keep
-                    // aria-valuenow present even when unrated. The puck
-                    // rests at the centre (0) and aria-valuetext carries
-                    // the "Unrated" state, so a screen reader announces
-                    // the state, not a missing value; the gate requires
-                    // valuenow/min/max on every .xs-puck.
-                    puck.setAttribute("aria-valuenow", "0");
-                    puck.setAttribute("aria-valuetext", "Unrated. Drag along the line to rate.");
-                    vals.textContent = "Unrated";
-                    return;
-                }
-                root.classList.remove("unrated");
-                var lean = s.lean, app = s.app;
-                var pct = sxCrossLeanToPct(lean);
-                puck.style.left = pct + "%";
-                fill.style.width = pct + "%";
-                root.style.setProperty("--dir-color", sxCrossColor(app));
-                puck.style.setProperty("--dir-color", sxCrossColor(app));
-                var leanText = scaleIsPoles
-                    ? (lean < 0 ? (Math.abs(Math.round(lean)) + " toward " + leftLabel) : lean > 0 ? (Math.round(lean) + " toward " + rightLabel) : ("Balanced between " + leftLabel + " and " + rightLabel))
-                    : ("Leaning " + Math.round(lean) + " of 100");
-                puck.setAttribute("aria-valuenow", String(Math.round(lean)));
-                puck.setAttribute("aria-valuetext", leanText + ", appetite " + (app > 0 ? "+" : "") + Math.round(app));
-                var puckX = inset + (pct / 100) * Math.max(40, stageW - inset * 2);
-                var anchoredX = anchorArm();
-                if (anchoredX != null) puckX = anchoredX; else arm.style.left = puckX + "px";
-                if (!root.classList.contains("off-end")) {
-                    puck.style.filter = "";
-                    puck.style.opacity = "";
-                }
-                // The puck centre stays ON the line at all times
-                // (2026-12-13, Character Death report: the puck left
-                // the line while moving and the hand lost the
-                // setting). --puck-dy is always 0; appetite reads
-                // from the marker riding the arm rail, the puck
-                // colour, and the bubble naming flank + appetite
-                // word + lean (words only, no numbers -- owner
-                // 2026-12-12).
-                puck.style.setProperty("--puck-dy", "0px");
-                if (armMarker) armMarker.style.top = (pad + (1 - (app + 100) / 200) * inner) + "px";
-                var appWord = app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion";
-                var leanWord = scaleIsPoles
-                    ? (lean <= -34 ? "toward " + leftLabel : lean >= 34 ? "toward " + rightLabel : (centerLabel || ("between " + leftLabel + " and " + rightLabel)))
-                    : (lean <= -34 ? "leaning out" : lean >= 34 ? "leaning in" : "balanced");
-                bubble.textContent = label + " \u00b7 " + appWord + " \u00b7 " + leanWord;
-                bubble.style.left = puckX + "px";
-                bubble.style.top = (stageH / 2) + "px";
-                bubble.style.transform = puckX > stageW - (bubble.offsetWidth || 130) - 40 ? "translate(calc(-100% - 26px), -50%)" : "translate(26px, -50%)";
-                if (root.classList.contains("off-end")) vals.textContent = "Release to unrate";
-                else vals.textContent = ""; // numbers not reported on widgets (owner 2026-12-12); aria/hovertip keep them
-            }
-
-            var drag = null;
-            function overPct(rect) { return (overW / rect.width) * 100; }
-            function armInner() {
-                var h = arm.clientHeight || 192;
-                return Math.max(40, h - 32);
-            }
-            function start(e, fromLine, source) {
-                var rect = track.getBoundingClientRect();
-                var cur = get();
-                drag = {
-                    id: e.pointerId,
-                    startX: e.clientX,
-                    startY: e.clientY,
-                    startApp: cur ? cur.app : 0,
-                    startAppKnown: cur ? cur.appKnown !== false : false,
-                    startLean: cur ? cur.lean : 0,
-                    moved: false,
-                    wasUnrated: !cur,
-                    fromLine: !!fromLine,
-                    // Drag-source axis lock (owner report 2026-12-13
-                    // 19:47: dragging the main-line puck grabbed the
-                    // little appetite marker instead). A line grab is
-                    // lean-only; a marker grab is appetite-only; a
-                    // main-puck grab stays undecided until the hand
-                    // declares an axis (see move()).
-                    source: source || (fromLine ? "line" : "puck"),
-                    axisMode: source === "marker" ? "appetite" : (fromLine ? "lean" : "undecided"),
-                    offEnd: false,
-                    armEngaged: source === "marker",
-                    rect: rect
-                };
-                root.classList.add("dragging");
-                root.classList.remove("off-end");
-                if (hoverCloseT) { clearTimeout(hoverCloseT); hoverCloseT = null; }
-                openHover(); // closes the peer arm: one flank active while dragging
-                // Pointer capture is a convenience, never a load-bearing
-                // wall: some engines throw or quietly drop it for touch.
-                // The drag ALSO listens on window (capture phase) for the
-                // whole gesture, so moves keep arriving and the release
-                // ALWAYS reaches end() no matter what element the browser
-                // retargets events to, at either end of the line.
-                try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { window.SX.sxErrLog("03f3-cross-slider:330", err); }
-                window.addEventListener("pointermove", move, true);
-                window.addEventListener("pointerup", end, true);
-                window.addEventListener("pointercancel", end, true);
-                // No move(e) here: a press must not jump the puck to
-                // the mouse (2026-12-12). Drags are offset-preserved
-                // (puck moves the mouse's delta, synced 1:1 from the
-                // grab point -- the browser cannot move the mouse to
-                // the puck, so the offset is preserved instead).
-                // Click-to-position happens on release of a
-                // deliberate, unmoved track/stage click (see end).
-                if (e.preventDefault) e.preventDefault();
-            }
-            function move(e) {
-                if (!drag || e.pointerId !== drag.id) return;
-                var rect = drag.rect;
-                if (Math.abs(e.clientX - drag.startX) >= 4 || Math.abs(e.clientY - drag.startY) >= 4) drag.moved = true;
-                // Offset-preserved: puck pct = start pct + mouse delta.
-                var rawPct = sxCrossLeanToPct(drag.startLean) + ((e.clientX - drag.startX) / rect.width) * 100;
-                // Axis lock (2026-12-13): the old rule engaged the
-                // appetite arm on ANY >10px vertical drift, so a
-                // main-line drag with incidental vertical wander
-                // started moving the little arm marker and the hand
-                // felt it had grabbed that instead of the puck.
-                // Now the first declared axis wins the gesture:
-                // horizontal-first locks lean-only (marker cannot
-                // hijack), vertical-dominant-first engages appetite
-                // deliberately. A marker grab is appetite-only and
-                // a line grab lean-only from the press.
-                var dxTravel = e.clientX - drag.startX;
-                var dyTravel = e.clientY - drag.startY;
-                if (drag.axisMode === "undecided") {
-                    if (Math.abs(dyTravel) >= 14 && Math.abs(dyTravel) > Math.abs(dxTravel) * 1.25) {
-                        drag.axisMode = "appetite";
-                        drag.armEngaged = true;
-                    } else if ((Math.abs(dxTravel) >= 10 && Math.abs(dxTravel) >= Math.abs(dyTravel)) ||
-                               Math.max(Math.abs(dxTravel), Math.abs(dyTravel)) >= 28) {
-                        drag.axisMode = "lean";
-                    }
-                }
-                if (drag.axisMode === "appetite" && drag.source === "puck") drag.armEngaged = true;
-                var vTravel = drag.startY - e.clientY;
-                var vEff = drag.source === "marker" ? vTravel :
-                    (Math.abs(vTravel) > 10 ? vTravel - Math.sign(vTravel) * 10 : 0);
-                if (drag.axisMode === "appetite" && drag.source === "marker") rawPct = sxCrossLeanToPct(drag.startLean);
-                var leanNow = sxCrossPctToLean(sxCrossClamp(rawPct, 0, 100));
-                // No deliberate appetite yet: appetite derives from
-                // the leaning, so the puck colours by the value
-                // being set, live. The arm makes it deliberate.
-                var app = drag.armEngaged ? sxCrossClamp(drag.startApp + vEff * (200 / armInner()), -100, 100) : (drag.startAppKnown ? drag.startApp : leanNow);
-                var rp = overPct(rect);
-                if (drag.wasUnrated) {
-                    // The unrated puck rests ON the line at its centre, so
-                    // a mere grab must not rate it: nothing happens until
-                    // the finger has actually moved a few px. Then dragging
-                    // it anywhere along the line rates it; past the end
-                    // it stays unrated, following the finger so the drag
-                    // can be felt the whole way.
-                    if (!drag.moved) return;
-                    if (rawPct >= 0 && rawPct <= 100) {
-                        drag.wasUnrated = false;
-                        onChange({ lean: sxCrossPctToLean(rawPct), app: Math.round(app), appKnown: drag.armEngaged || drag.startAppKnown });
-                    } else {
-                        puck.style.left = sxCrossClamp(rawPct, -rp, 100 + rp) + "%";
-                        puck.style.setProperty("--puck-dy", "0px");
-                    }
-                    render();
-                    return;
-                }
-                if (rawPct < 0 || rawPct > 100) {
-                    // Past the end: preview only -- nothing is committed
-                    // until release, and dragging back on cancels it. The
-                    // puck travels past the end cap from the moment it
-                    // crosses it, greying out progressively the further
-                    // past the end it goes. No run-off is drawn; the
-                    // unrate is implied by the drag itself (2026-11-25).
-                    if (!drag.offEnd) { drag.offEnd = true; root.classList.add("off-end"); }
-                    var over = rawPct < 0 ? -rawPct : rawPct - 100;
-                    var t = sxCrossClamp(over / rp, 0, 1);
-                    puck.style.left = sxCrossClamp(rawPct, -rp, 100 + rp) + "%";
-                    puck.style.filter = "grayscale(" + t + ")";
-                    puck.style.opacity = String(1 - 0.55 * t);
-                    puck.style.setProperty("--puck-dy", "0px"); // centre stays on the line even past the end
-                    if (anchorArm() == null) arm.style.left = (inset + (sxCrossClamp(rawPct, -rp, 100 + rp) / 100) * rect.width) + "px";
-                    vals.textContent = "Release to unrate";
-                    return;
-                }
-                if (drag.offEnd) {
-                    drag.offEnd = false;
-                    root.classList.remove("off-end");
-                    puck.style.filter = "";
-                    puck.style.opacity = "";
-                }
-                onChange({ lean: sxCrossPctToLean(rawPct), app: Math.round(app), appKnown: drag.armEngaged || drag.startAppKnown });
-                render();
-            }
-            function end(e) {
-                if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
-                var wasOffEnd = drag.offEnd;
-                // Deliberate track/stage click (press+release, no
-                // drag): position at the click point. A drag start
-                // never jumps the puck; only this unmoved click does.
-                if (!drag.moved && drag.fromLine && e && Number.isFinite(e.clientX)) {
-                    var clickPct = ((e.clientX - drag.rect.left) / drag.rect.width) * 100;
-                    if (clickPct >= 0 && clickPct <= 100) { var clickLean = sxCrossPctToLean(clickPct); onChange({ lean: clickLean, app: Math.round(drag.startAppKnown ? drag.startApp : clickLean), appKnown: drag.startAppKnown }); }
-                }
-                drag = null;
-                window.removeEventListener("pointermove", move, true);
-                window.removeEventListener("pointerup", end, true);
-                window.removeEventListener("pointercancel", end, true);
-                root.classList.remove("dragging");
-                root.classList.remove("off-end");
-                puck.style.filter = "";
-                puck.style.opacity = "";
-                if (e && Number.isFinite(e.clientX) && !hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
-                else if (!hoverWatching && hoverOpen) { hoverWatching = true; window.addEventListener("pointermove", hoverWatch, true); }
-                // The app's slide-off, preserved: releasing off the end
-                // of the line clears this flank to unrated.
-                if (wasOffEnd) onChange(null);
-                render();
-                onRelease(get());
-            }
-            puck.addEventListener("pointerdown", function (e) {
-                // Coincident pucks on the shared line: the ring rides
-                // on top, so its hollow centre would swallow the
-                // disc's grab. A press in the ring's centre while
-                // the pucks coincide grabs the disc; the ring band
-                // itself still grabs the ring.
-                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden && root.dataset.xsPaired === "second") {
-                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
-                    var cx = mine.left + mine.width / 2, cy = mine.top + mine.height / 2;
-                    var coincident = Math.abs(cx - (theirs.left + theirs.width / 2)) <= 6 && Math.abs(cy - (theirs.top + theirs.height / 2)) <= 6;
-                    if (coincident && Math.hypot(e.clientX - cx, e.clientY - cy) <= mine.width * 0.28) { pairPeer.startDrag(e); return; }
-                }
-                start(e);
-            });
-            if (armMarker) armMarker.addEventListener("pointerdown", function (e) {
-                // Deliberate arm interaction only: grabbing the marker
-                // away from the line adjusts appetite alone. Where it
-                // overlaps a main puck (appetite near neutral, pucks
-                // coincident), the MAIN puck wins the press.
-                var mine = puck.getBoundingClientRect();
-                var inRect = function (r) { return e.clientX >= r.left - 4 && e.clientX <= r.right + 4 && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4; };
-                if (inRect(mine)) { start(e, false, "puck"); return; }
-                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden && inRect(pairPeer.puck.getBoundingClientRect())) { pairPeer.startDrag(e, false, "puck"); return; }
-                if (!get()) { start(e, false, "puck"); return; }
-                if (e.stopPropagation) e.stopPropagation();
-                start(e, false, "marker");
-            });
-            track.addEventListener("pointerdown", function (e) {
-                if (e.target && e.target.closest && e.target.closest(".xs-arm")) return;
-                if (e.target === puck || (puck.contains && puck.contains(e.target))) return;
-                // Shared line: a press on the line grabs the NEAREST
-                // puck (ties to the filled disc, so coincident pucks
-                // stay reachable even though the ring rides on top).
-                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden) {
-                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
-                    var dMine = Math.abs(e.clientX - (mine.left + mine.width / 2));
-                    var dTheirs = Math.abs(e.clientX - (theirs.left + theirs.width / 2));
-                    if (dTheirs < dMine) { pairPeer.startDrag(e, true); return; }
-                }
-                start(e, true);
-            });
-            // The whole stage is the grab surface, not just the 8px
-            // line: a press anywhere in the stage row grabs the nearest
-            // puck and positions it there, then drags as usual.
-            stage.addEventListener("pointerdown", function (e) {
-                if (e.target && e.target.closest && e.target.closest(".xs-arm")) return;
-                if (e.target === puck || e.target === track) return;
-                if (puck.contains && puck.contains(e.target)) return;
-                if (track.contains && track.contains(e.target)) return;
-                if (pairPeer && pairPeer.puck && !pairPeer.root.hidden) {
-                    var mine = puck.getBoundingClientRect(), theirs = pairPeer.puck.getBoundingClientRect();
-                    var dMine = Math.abs(e.clientX - (mine.left + mine.width / 2));
-                    var dTheirs = Math.abs(e.clientX - (theirs.left + theirs.width / 2));
-                    if (dTheirs < dMine || (dTheirs === dMine && root.dataset.xsPaired === "second")) { pairPeer.startDrag(e, true); return; }
-                }
-                start(e, true);
-            });
-            puck.addEventListener("pointermove", move);
-            track.addEventListener("pointermove", move);
-            puck.addEventListener("pointerup", end);
-            puck.addEventListener("pointercancel", end);
-            track.addEventListener("pointerup", end);
-            track.addEventListener("pointercancel", end);
-            // If capture is lost without an up (engine quirk), treat it
-            // as the release at wherever the puck currently sits.
-            puck.addEventListener("lostpointercapture", function () {
-                if (drag) end({ pointerId: drag.id });
-            });
-            // While a drag is live, stop the page scroll from taking the
-            // gesture over (the takeover is what cancels a finger drag
-            // mid-travel on engines without touch-action support).
-            root.addEventListener("touchmove", function (e) {
-                if (drag && e.preventDefault) e.preventDefault();
-            }, { passive: false });
-
-            puck.addEventListener("wheel", function (e) {
-                if (e.preventDefault) e.preventDefault();
-                if (e.stopPropagation) e.stopPropagation();
-                var s = get();
-                if (!s) return; // unrated: the wheel does not rate -- drag onto the line
-                var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
-                root.classList.add("dragging");
-                openHover();
-                onChange({ lean: s.lean, app: sxCrossClamp(Math.round(s.app + step), -100, 100), appKnown: true });
-                render();
-                clearTimeout(puck._wheelT);
-                puck._wheelT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); if (!hoverOpen) scheduleHoverClose(); }, 450);
-            }, { passive: false });
-
-            puck.addEventListener("keydown", function (e) {
-                var s = get() || { lean: 0, app: 0, appKnown: false }; // arrows re-rate an unrated flank from mid-line
-                var handled = true;
-                if (e.key === "ArrowRight") { var nl = sxCrossClamp(s.lean + 4, -100, 100); s = { lean: nl, app: s.appKnown === false ? nl : s.app, appKnown: s.appKnown !== false }; }
-                else if (e.key === "ArrowLeft") { var nl2 = sxCrossClamp(s.lean - 4, -100, 100); s = { lean: nl2, app: s.appKnown === false ? nl2 : s.app, appKnown: s.appKnown !== false }; }
-                else if (e.key === "ArrowUp") { s = { lean: s.lean, app: sxCrossClamp(s.app + 4, -100, 100), appKnown: true }; root.classList.add("dragging"); }
-                else if (e.key === "ArrowDown") { s = { lean: s.lean, app: sxCrossClamp(s.app - 4, -100, 100), appKnown: true }; root.classList.add("dragging"); }
-                else handled = false;
-                if (handled) {
-                    if (e.preventDefault) e.preventDefault();
-                    openHover(); // keyboard: this arm only, closes every other
-                    onChange({ lean: Math.round(s.lean), app: Math.round(s.app), appKnown: s.appKnown !== false });
-                    render();
-                    clearTimeout(puck._keyT);
-                    puck._keyT = setTimeout(function () { root.classList.remove("dragging"); render(); onRelease(get()); if (document.activeElement !== puck) scheduleHoverClose(); }, 600);
-                }
-            });
-
-            render();
-            return {
-                root: root,
-                puck: puck,
-                closeHover: closeHover,
-                openHover: openHover,
-                startDrag: function (e, fromLine, source) { start(e, fromLine, source); },
-                setPairPeer: function (peer) { pairPeer = peer; },
-                labelEl: labelEl,
-                leftScaleEl: leftScaleEl,
-                rightScaleEl: rightScaleEl,
-                render: render,
-                setLabel: function (name) {
-                    label = name || label;
-                    paintLabel();
-                    syncPuckAriaLabel();
-                },
-                setScale: function (left, right, scaleOpts) {
-                    applyScale(left, right, scaleOpts);
-                },
-                // Re-point this instance at a different flank (the
-                // placard creates one pair and re-points it on every
-                // sync, so a classic pair topic followed by a stance
-                // pair topic re-uses the same two sliders with new
-                // dirs, getters, and writers). The label is left
-                // alone -- the caller sets it via setLabel.
-                setDir: function (newDir, newGet, newOnChange) {
-                    dir = newDir;
-                    root.dataset.dir = newDir;
-                    if (typeof newGet === "function") get = newGet;
-                    if (typeof newOnChange === "function") onChange = newOnChange;
-                    // Re-point reset (2026-12-02, FIX 3): this slider
-                    // pair is re-used across topics, so a topic change
-                    // must cancel any in-progress drag from the previous
-                    // topic and clear the dragging/off-end classes.
-                    // Otherwise render() below can leave the previous
-                    // topic's puck/vals on screen for a flank the user
-                    // dragged there — the unrated branch's puck reset is
-                    // guarded by !dragging, and a stale drag object
-                    // would keep feeding the old flank's position.
-                    // (A drag is never in progress when a sync runs
-                    // except across a topic change, so this is a no-op
-                    // on ordinary re-renders.)
-                    if (drag) {
-                        drag = null;
-                        window.removeEventListener("pointermove", move, true);
-                        window.removeEventListener("pointerup", end, true);
-                        window.removeEventListener("pointercancel", end, true);
-                    }
-                    root.classList.remove("dragging");
-                    root.classList.remove("off-end");
-                    closeHover();
-                    puck.style.filter = "";
-                    puck.style.opacity = "";
-                    render();
-                }
-            };
-        }
-
-        // Mount a cross-slider pair on ONE long line with two pucks
-        // (owner ruling 2026-12-12): the two flank instances keep
-        // their own heads (label + values), appetite arms centred on
-        // their pucks, drag/keyboard/wheel handling and write paths;
-        // only the stages overlay, so the filled disc and the ring
-        // ride the same line and the pole labels show once, under
-        // it. The second instance's track line and scale are hidden
-        // by the .xs-pair rules; its track takes no pointer events,
-        // so the ring puck is the handle and the shared line itself
-        // grabs the nearest puck. A hidden second root (single-flank
-        // topics) collapses to the one head and line.
-        function sxMountCrossPair(host, first, second) {
-            var pair = document.createElement("div");
-            pair.className = "xs-pair";
-            first.root.dataset.xsPaired = "first";
-            second.root.dataset.xsPaired = "second";
-            if (first.setPairPeer) first.setPairPeer(second);
-            if (second.setPairPeer) second.setPairPeer(first);
-            pair.appendChild(first.root);
-            pair.appendChild(second.root);
-            if (host) host.appendChild(pair);
-            return pair;
-        }
-
-/* --- Module: 03f4-polespace-switchbox.js --- */
-        // --- Two-Puck Pole-Space Switchbox (2026-12-01, Phase 1) ---
-        // The pole-space reading of the pair geometry, ruled by the
-        // owner on 2026-12-01: the axes of the plane are the topic's
-        // two poles (pole[0] vertical, pole[1] horizontal), and each
-        // flank gets its own puck whose position IS that flank's pair
-        // of pole values -- so a puck's quadrant shows the relation
-        // between the poles for that flank (holding both, against
-        // both, one pole's ground), and the two pucks' separation
-        // shows advocacy against receptivity at a glance. The solid
-        // disc is advocacy, the open ring is receptivity (the puck
-        // shapes settled 2026-11-23). A puck's colour is its flank's
-        // intensity on the app's own interest scale (sxInterestColor),
-        // the same red-to-green spectrum the cross-slider's pucks use.
-        //
-        // Rendering (Phase 2, owner direction 2026-12-01): the canvas
-        // treatment is the legacy switchbox canvas's own (03f2's
-        // sxDrawSwitchboxWidget) carried over to the two-puck
-        // geometry -- the same quadrant tints, grid, diagonal and
-        // crosshairs, the same disc/ring marker sizes and strokes,
-        // the same parked ghosts and "Click or drag to rate" prompt,
-        // axis labels in the old bold 9px at the old 9-unit offset,
-        // and the plot pad of 22 the old draw used. What differs is
-        // the plotting itself (two independent pucks, no shared
-        // point to offset from) and the puck colour's meaning (the
-        // flank's intensity, as ruled, where the old markers were
-        // coloured per axis value).
-        //
-        // Data is frozen: this control reads through sxDecodeTopicStance
-        // and writes through sxPersistAdvocacyReceptivity /
-        // sxClearAdvocacyReceptivity, setting the flank's two pole
-        // values and its intensity exactly as the placement storage
-        // contract specifies. No storage version, no migration.
-        //
-        // Interactions (ruled): drag moves the grabbed puck (a press
-        // grabs the nearest puck; pucks pass through each other);
-        // dragging a puck off the plane's edge and releasing unrates
-        // that flank only; the mouse wheel over a puck adjusts that
-        // flank's intensity; Tab switches the focused puck and the
-        // arrow keys move it (keyboard parity with the cross-slider);
-        // + / - adjust the focused puck's intensity. An unrated
-        // flank's puck parks ghosted at the centre, as the old canvas
-        // parked its ghosts.
-        //
-        // The gate below limits this control to the topics that can
-        // actually be drawn in pole space -- a per-pole pair of values
-        // per flank in placement storage. Every other pair topic
-        // (classic skin, Quest's flat topics, all others) keeps the
-        // cross-slider exactly as before.
-        // Pole-space gate (generated 2026-12-01 by script from
-        // app/data/skins/*.json; do not hand-edit): the topics whose
-        // declared xy-switchbox geometry has placement-form storage
-        // (per-pole values per flank) -- the Phase 0 census's 177.
-        // Only these topics get the two-puck pole-space placard
-        // control; every other pair topic keeps the cross-slider.
-        var SX_POLESPACE_TOPICS = {
-            aesthcapades: ["xae0033", "xae0034", "xae0035", "xae0036", "xae0037", "xae0038", "xae0040", "xae0041",
-                "xae0043", "xae0044"],
-            biocapades: ["xbi0007", "xbi0008", "xbi0009", "xbi0016", "xbi0023", "xbi0024", "xbi0025", "xbi0026",
-                "xbi0028", "xbi0029", "xbi0033"],
-            chemcapades: ["xch0047", "xch0075"],
-            dharmacapades: ["xdh0029", "xdh0030", "xdh0031", "xdh0032", "xdh0033", "xdh0034"],
-            discoursecapades: ["xdi0001", "xdi0002", "xdi0003", "xdi0005", "xdi0006", "xdi0007", "xdi0008", "xdi0009",
-                "xdi0010", "xdi0011", "xdi0012", "xdi0013", "xdi0014", "xdi0015", "xdi0016", "xdi0017",
-                "xdi0018", "xdi0019", "xdi0020", "xdi0021", "xdi0022", "xdi0023", "xdi0024", "xdi0026",
-                "xdi0027", "xdi0028", "xdi0029", "xdi0030", "xdi0031", "xdi0032", "xdi0033", "xdi0034",
-                "xdi0035", "xdi0036", "xdi0037", "xdi0038", "xdi0039", "xdi0040", "xdi0041", "xdi0042",
-                "xdi0043", "xdi0044", "xdi0045", "xdi0047", "xdi0048", "xdi0049", "xdi0050", "xdi0051"],
-            expericapades: ["xex0045"],
-            fastcapades: ["xfa0002", "xfa0003", "xfa0004", "xfa0008", "xfa0009", "xfa0011", "xfa0012", "xfa0014",
-                "xfa0016", "xfa0017", "xfa0020", "xfa0021", "xfa0022", "xfa0023", "xfa0024", "xfa0026",
-                "xfa0027", "xfa0033"],
-            forescapades: ["xfo0065", "xfo0093", "xfo0094", "xfo0098", "xfo0118"],
-            linguacapades: ["xli0026", "xli0027", "xli0033", "xli0040"],
-            metaindabacapades: ["xmi0001", "xmi0002", "xmi0003", "xmi0004", "xmi0005", "xmi0006", "xmi0007", "xmi0008",
-                "xmi0009", "xmi0010", "xmi0011", "xmi0012", "xmi0013", "xmi0014", "xmi0015", "xmi0016",
-                "xmi0017", "xmi0018", "xmi0019", "xmi0020", "xmi0021", "xmi0022", "xmi0023", "xmi0024",
-                "xmi0025", "xmi0026", "xmi0027", "xmi0028", "xmi0029", "xmi0030", "xmi0031", "xmi0032",
-                "xmi0033", "xmi0034", "xmi0035", "xmi0036", "xmi0037", "xmi0038", "xmi0039", "xmi0040",
-                "xmi0041", "xmi0042", "xmi0043", "xmi0044", "xmi0045", "xmi0046", "xmi0047", "xmi0048",
-                "xmi0049", "xmi0050", "xmi0051", "xmi0052", "xmi0053", "xmi0054", "xmi0055", "xmi0056",
-                "xmi0057"],
-            nouscapades: ["xno0002"],
-            philoscapades: ["xph0019"],
-            poliscapades: ["xpo0024", "xpo0029", "xpo0046", "xpo0067"],
-            praxicapades: ["xpr0069"],
-            quantacapades: ["xqa0065"],
-            sagecapades: ["xsa0008", "xsa0053"],
-            simulcapades: ["xsi0017", "xsi0074"],
-            theoricapades: ["xth0043"],
-            vocapades: ["xvo0022", "xvo0026"]
-        };
-        function sxIsPoleSpaceTopic(topicId) {
-            if (!topicId) return !1;
-            var skin = "";
-            try { skin = String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase(); } catch (err) { skin = ""; }
-            var list = SX_POLESPACE_TOPICS[skin];
-            return Boolean(list && list.indexOf(topicId) !== -1);
-        }
-        function sxPoleSpaceClamp(v) { return Math.max(-100, Math.min(100, Math.round(Number(v) || 0))); }
-        // The zone a puck sits in, from its flank's two pole values
-        // (v0 = pole[0], vertical; v1 = pole[1], horizontal). Zone
-        // names as ruled in the Phase 0 mockup.
-        function sxPoleSpaceZone(v0, v1, label0, label1) {
-            var s0 = v0 > 10 ? 1 : v0 < -10 ? -1 : 0;
-            var s1 = v1 > 10 ? 1 : v1 < -10 ? -1 : 0;
-            if (0 === s0 && 0 === s1) return "Uncommitted";
-            if (s0 > 0 && s1 > 0) return "Holding both";
-            if (s0 < 0 && s1 < 0) return "Against both";
-            if (s0 > 0) return label0 + " ground";
-            if (s1 > 0) return label1 + " ground";
-            return "Against both";
-        }
-        // Instance factory, the shape sxCreateCrossSlider proved: one
-        // instance binds one canvas; opts.get(dir) reads a flank as
-        // { v0, v1, intensity } or null, opts.onChange(dir, state|null)
-        // writes it (null unrates the flank), opts.onRelease() runs
-        // when a gesture settles. opts.readout carries the placard's
-        // readout elements ({ advVal, recVal, role, advName, recName })
-        // or null. opts.pad overrides the plot padding (default 22,
-        // the legacy canvas's pad; compact hosts pass less).
-        // opts.enabled, when given, gates
-        // the pointer/wheel/key handlers -- a host whose canvas is
-        // shared across widget families (the Hot List popup) passes a
-        // predicate that is true only while this control owns the
-        // canvas. setContext points the instance at a topic.
-        function sxCreatePoleSpaceSwitchbox(canvas, opts) {
-            opts = opts || {};
-            var get = opts.get || function () { return null; };
-            var onChange = opts.onChange || function () {};
-            var onRelease = opts.onRelease || function () {};
-            var readout = opts.readout || null;
-            var dirs = ["advocacy", "receptivity"];
-            var labels = ["Pole 1", "Pole 2"];
-            var flankNames = ["Advocacy", "Receptivity"];
-            var focusDir = "advocacy";
-            var drag = null;
-            var PAD = (opts.pad != null && isFinite(Number(opts.pad))) ? Number(opts.pad) : 22;
-            var enabledFn = "function" == typeof opts.enabled ? opts.enabled : null;
-            function live() { return !enabledFn || enabledFn(); }
-            function geom() {
-                var w = canvas.width || 288, h = canvas.height || 288;
-                return { w: w, h: h, cx: w / 2, cy: h / 2, r: Math.min(w, h) / 2 - PAD };
-            }
-            function interestColor(v) {
-                if (typeof sxInterestColor === "function") return sxInterestColor(v);
-                return v > 20 ? "#4ade80" : v < -20 ? "#f87171" : "#d7bd55";
-            }
-            function derivedIntensity(v0, v1) {
-                // A flank rated for the first time carries the intensity
-                // the storage contract derives for it when none is
-                // stored: the signed strongest holding (the same
-                // derivation sxPlacementIntensity applies on read).
-                if (typeof sxSignedIntensity === "function") return sxPoleSpaceClamp(sxSignedIntensity([v0, v1]));
-                return Math.abs(v0) >= Math.abs(v1) ? v0 : v1;
-            }
-            function puckPos(dir, st, g) {
-                if (!st) {
-                    // Unrated pucks park ghosted at the centre, the
-                    // disc left and the ring right, as the old canvas
-                    // parked its two markers (9 units either side).
-                    return { x: g.cx + ("advocacy" === dir ? -9 : 9), y: g.cy };
-                }
-                return { x: g.cx + (st.v1 / 100) * g.r, y: g.cy - (st.v0 / 100) * g.r };
-            }
-            function fitText(ctx, text, maxW, basePx, weight) {
-                var wgt = weight || "600";
-                var px = basePx;
-                ctx.font = wgt + " " + px + "px system-ui, sans-serif";
-                while (px > 7 && ctx.measureText(text).width > maxW) {
-                    px -= 0.5;
-                    ctx.font = wgt + " " + px + "px system-ui, sans-serif";
-                }
-                var t = text;
-                while (t.length > 3 && ctx.measureText(t).width > maxW) t = t.slice(0, -2);
-                if (t !== text) t = t.slice(0, -1) + "…";
-                return t;
-            }
-            function shortLabel(label) {
-                if (typeof sxShortAxisWord === "function") return sxShortAxisWord(label);
-                return String(label || "");
-            }
-            function drawPuck(ctx, dir, st, g, opts2) {
-                var p = puckPos(dir, st, g);
-                var grey = Boolean(opts2 && opts2.grey);
-                if (!st) {
-                    // Parked ghosts, the old canvas's own: dashed,
-                    // the disc thinner and brighter than the ring.
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, "advocacy" === dir ? 7.5 : 8, 0, 2 * Math.PI);
-                    ctx.setLineDash([3, 3]);
-                    ctx.lineWidth = "advocacy" === dir ? 1.5 : 3;
-                    ctx.strokeStyle = "advocacy" === dir ? "rgba(255, 255, 255, 0.55)" : "rgba(255, 255, 255, 0.45)";
-                    ctx.stroke();
-                    ctx.restore();
-                    return;
-                }
-                var col = grey ? "#8a8a8a" : interestColor(st.intensity);
-                ctx.save();
-                if (grey) ctx.globalAlpha = 0.5;
-                if ("advocacy" === dir) {
-                    // Solid disc, the old marker: r 8.5, white rim.
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, 8.5, 0, 2 * Math.PI);
-                    ctx.fillStyle = col;
-                    ctx.fill();
-                    ctx.lineWidth = 1.8;
-                    ctx.strokeStyle = "#ffffff";
-                    ctx.stroke();
-                } else {
-                    // Open ring, the old marker: r 9 at 4.5 weight,
-                    // with its thin white outer circle.
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, 9, 0, 2 * Math.PI);
-                    ctx.lineWidth = 4.5;
-                    ctx.strokeStyle = col;
-                    ctx.stroke();
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, 11.2, 0, 2 * Math.PI);
-                    ctx.lineWidth = 1.2;
-                    ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
-                    ctx.stroke();
-                }
-                if (dir === focusDir) {
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, 13, 0, 2 * Math.PI);
-                    ctx.setLineDash([3, 3]);
-                    ctx.lineWidth = 1.2;
-                    ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
-                    ctx.stroke();
-                }
-                ctx.restore();
-            }
-            function render() {
-                var ctx = (canvas && typeof canvas.getContext === "function") ? canvas.getContext("2d") : null;
-                if (!ctx) return;
-                var g = geom();
-                var states = { advocacy: get("advocacy"), receptivity: get("receptivity") };
-                ctx.clearRect(0, 0, g.w, g.h);
-                // Quadrant tints: the old canvas's four, in pole-space
-                // positions (TR both poles held, BL both refused).
-                ctx.fillStyle = "rgba(34, 197, 94, 0.12)";
-                ctx.fillRect(g.cx, g.cy - g.r, g.r, g.r);
-                ctx.fillStyle = "rgba(59, 130, 246, 0.10)";
-                ctx.fillRect(g.cx - g.r, g.cy - g.r, g.r, g.r);
-                ctx.fillStyle = "rgba(239, 68, 68, 0.12)";
-                ctx.fillRect(g.cx - g.r, g.cy, g.r, g.r);
-                ctx.fillStyle = "rgba(234, 179, 8, 0.10)";
-                ctx.fillRect(g.cx, g.cy, g.r, g.r);
-                // Grid at +/- 50 and the equal-holding diagonal.
-                ctx.save();
-                ctx.lineWidth = 1;
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
-                ctx.strokeRect(g.cx - g.r, g.cy - g.r, 2 * g.r, 2 * g.r);
-                ctx.setLineDash([2, 2]);
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-                ctx.beginPath();
-                ctx.moveTo(g.cx - g.r * 0.5, g.cy - g.r); ctx.lineTo(g.cx - g.r * 0.5, g.cy + g.r);
-                ctx.moveTo(g.cx + g.r * 0.5, g.cy - g.r); ctx.lineTo(g.cx + g.r * 0.5, g.cy + g.r);
-                ctx.moveTo(g.cx - g.r, g.cy - g.r * 0.5); ctx.lineTo(g.cx + g.r, g.cy - g.r * 0.5);
-                ctx.moveTo(g.cx - g.r, g.cy + g.r * 0.5); ctx.lineTo(g.cx + g.r, g.cy + g.r * 0.5);
-                ctx.stroke();
-                ctx.beginPath();
-                ctx.moveTo(g.cx - g.r, g.cy + g.r);
-                ctx.lineTo(g.cx + g.r, g.cy - g.r);
-                ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
-                ctx.stroke();
-                ctx.setLineDash([]);
-                ctx.beginPath();
-                ctx.moveTo(g.cx - g.r, g.cy); ctx.lineTo(g.cx + g.r, g.cy);
-                ctx.moveTo(g.cx, g.cy - g.r); ctx.lineTo(g.cx, g.cy + g.r);
-                ctx.lineWidth = 1.2;
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-                ctx.stroke();
-                ctx.beginPath();
-                ctx.arc(g.cx, g.cy, 4, 0, 2 * Math.PI);
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
-                ctx.stroke();
-                ctx.restore();
-                // Zone names in the plane's corners.
-                var s0 = shortLabel(labels[0]), s1 = shortLabel(labels[1]);
-                ctx.save();
-                ctx.font = "600 9px system-ui, sans-serif";
-                ctx.fillStyle = "rgba(203, 213, 225, 0.75)";
-                ctx.textBaseline = "top";
-                ctx.textAlign = "left";
-                ctx.fillText(fitText(ctx, s0 + " ground", g.r - 10, 9), g.cx - g.r + 5, g.cy - g.r + 4);
-                ctx.textAlign = "right";
-                ctx.fillText(fitText(ctx, "Holding both", g.r - 10, 9), g.cx + g.r - 5, g.cy - g.r + 4);
-                ctx.textBaseline = "bottom";
-                ctx.textAlign = "left";
-                ctx.fillText(fitText(ctx, "Against both", g.r - 10, 9), g.cx - g.r + 5, g.cy + g.r - 4);
-                ctx.textAlign = "right";
-                ctx.fillText(fitText(ctx, s1 + " ground", g.r - 10, 9), g.cx + g.r - 5, g.cy + g.r - 4);
-                ctx.restore();
-                // Axis labels: pole[0] vertical, pole[1] horizontal --
-                // the old canvas's placement: bold 9px, centred on the
-                // axis, 9 units outside the plot edge, the side labels
-                // rotated tangent. (The old negative labels carried a
-                // "Limit" suffix from the give/receive frame; in pole
-                // space a negative pole value is opposition, not a
-                // limit, so the suffix does not carry over.)
-                ctx.save();
-                ctx.fillStyle = "#4ade80";
-                ctx.textAlign = "center";
-                ctx.textBaseline = "middle";
-                ctx.fillText(fitText(ctx, "+ " + s0, g.w - 16, 9, "700"), g.cx, g.cy - g.r - 9);
-                ctx.fillStyle = "#f87171";
-                ctx.fillText(fitText(ctx, "- " + s0, g.w - 16, 9, "700"), g.cx, g.cy + g.r + 9);
-                ctx.fillStyle = "#4ade80";
-                ctx.textAlign = "left";
-                ctx.save();
-                ctx.translate(g.cx + g.r + 9, g.cy);
-                ctx.rotate(Math.PI / 2);
-                ctx.fillText(fitText(ctx, "+ " + s1, g.w - 16, 9, "700"), 0, 0);
-                ctx.restore();
-                ctx.fillStyle = "#f87171";
-                ctx.textAlign = "right";
-                ctx.save();
-                ctx.translate(g.cx - g.r - 9, g.cy);
-                ctx.rotate(Math.PI / 2);
-                ctx.fillText(fitText(ctx, "- " + s1, g.w - 16, 9, "700"), 0, 0);
-                ctx.restore();
-                ctx.restore();
-                // Pucks: the dragged one previews greyed at the clamped
-                // edge while the pointer is off the plane.
-                dirs.forEach(function (dir) {
-                    var grey = Boolean(drag && drag.dir === dir && drag.offPlane);
-                    drawPuck(ctx, dir, states[dir], g, { grey: grey });
-                });
-                // The old canvas's unrated prompt, verbatim, when
-                // neither flank is rated.
-                if (!states.advocacy && !states.receptivity) {
-                    ctx.save();
-                    ctx.font = "italic 10px system-ui, sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.textBaseline = "middle";
-                    ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
-                    ctx.fillText("Click or drag to rate", g.cx, g.cy - 16);
-                    ctx.restore();
-                }
-                // Readout + caption under the widget.
-                if (readout) {
-                    var fmt = function (st) {
-                        if (!st) return "Unrated";
-                        var sign = function (v) { return (v > 0 ? "+" : "") + v; };
-                        return labels[0] + " " + sign(st.v0) + " · " + labels[1] + " " + sign(st.v1) + " · intensity " + sign(st.intensity);
-                    };
-                    if (readout.advVal) readout.advVal.textContent = fmt(states.advocacy);
-                    if (readout.recVal) readout.recVal.textContent = fmt(states.receptivity);
-                    if (readout.advName) readout.advName.textContent = flankNames[0];
-                    if (readout.recName) readout.recName.textContent = flankNames[1];
-                    if (readout.role) {
-                        var zoneOf = function (st, i) {
-                            return flankNames[i] + ": " + (st ? sxPoleSpaceZone(st.v0, st.v1, labels[0], labels[1]) : "Unrated");
-                        };
-                        readout.role.textContent = (drag && drag.offPlane)
-                            ? "Release to unrate " + flankNames["advocacy" === drag.dir ? 0 : 1]
-                            : zoneOf(states.advocacy, 0) + " · " + zoneOf(states.receptivity, 1);
-                    }
-                }
-                canvas.setAttribute("aria-label", "Pole-space switchbox. " +
-                    flankNames[0] + ": " + (states.advocacy ? (labels[0] + " " + states.advocacy.v0 + ", " + labels[1] + " " + states.advocacy.v1 + ", intensity " + states.advocacy.intensity) : "unrated") + ". " +
-                    flankNames[1] + ": " + (states.receptivity ? (labels[0] + " " + states.receptivity.v0 + ", " + labels[1] + " " + states.receptivity.v1 + ", intensity " + states.receptivity.intensity) : "unrated") + ". " +
-                    "Tab switches puck; arrow keys move the focused puck; plus and minus adjust its intensity.");
-            }
-            function toCanvasPos(e) {
-                var rect = canvas.getBoundingClientRect();
-                var clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
-                var clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
-                return {
-                    x: (clientX - rect.left) * (canvas.width / rect.width),
-                    y: (clientY - rect.top) * (canvas.height / rect.height)
-                };
-            }
-            function posToValues(p, g) {
-                var dx = p.x - g.cx, dy = g.cy - p.y;
-                if (Math.hypot(p.x - g.cx, p.y - g.cy) < 6) { dx = 0; dy = 0; }
-                return {
-                    v0: sxPoleSpaceClamp((dy / g.r) * 100),
-                    v1: sxPoleSpaceClamp((dx / g.r) * 100),
-                    off: p.x < g.cx - g.r - 14 || p.x > g.cx + g.r + 14 || p.y < g.cy - g.r - 14 || p.y > g.cy + g.r + 14
-                };
-            }
-            function start(e) {
-                if (!live()) return;
-                var g = geom();
-                var p = toCanvasPos(e);
-                // A press grabs the nearest puck -- rated position or
-                // parked ghost -- and the pucks pass through each
-                // other, so proximity is the only priority.
-                var best = null, bestD = Infinity;
-                dirs.forEach(function (dir) {
-                    var pp = puckPos(dir, get(dir), g);
-                    var d = Math.hypot(pp.x - p.x, pp.y - p.y);
-                    if (d < bestD) { bestD = d; best = dir; }
-                });
-                if (!best) return;
-                focusDir = best;
-                drag = {
-                    id: e.pointerId,
-                    dir: best,
-                    wasUnrated: !get(best),
-                    moved: !1,
-                    offPlane: !1,
-                    startX: p.x,
-                    startY: p.y
-                };
-                try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { window.SX.sxErrLog("03f4-polespace-switchbox:start", err); }
-                window.addEventListener("pointermove", move, true);
-                window.addEventListener("pointerup", end, true);
-                window.addEventListener("pointercancel", end, true);
-                if (e.preventDefault) e.preventDefault();
-                // A press on the plane places a RATED puck where it
-                // lands (the old canvas's click-to-rate); an unrated
-                // ghost is not rated by a mere grab -- it rates once
-                // the press actually moves, as the cross-slider's
-                // unrated puck does.
-                if (!drag.wasUnrated) {
-                    var vals = posToValues(p, g);
-                    if (!vals.off) {
-                        var cur = get(drag.dir);
-                        drag.moved = !0;
-                        onChange(drag.dir, { v0: vals.v0, v1: vals.v1, intensity: cur ? cur.intensity : derivedIntensity(vals.v0, vals.v1) });
-                    }
-                }
-                render();
-            }
-            function move(e) {
-                if (!drag || e.pointerId !== drag.id) return;
-                var g = geom();
-                var p = toCanvasPos(e);
-                if (!drag.moved && Math.hypot(p.x - drag.startX, p.y - drag.startY) < 4) return;
-                drag.moved = !0;
-                var vals = posToValues(p, g);
-                drag.offPlane = vals.off;
-                if (vals.off) { render(); return; }
-                var cur = get(drag.dir);
-                // A puck being rated for the first time derives its
-                // intensity from where it currently sits (the stored
-                // intensity does not exist yet to preserve); a rated
-                // puck keeps its intensity while it is repositioned.
-                var intensity = (cur && !drag.wasUnrated) ? cur.intensity : derivedIntensity(vals.v0, vals.v1);
-                onChange(drag.dir, { v0: vals.v0, v1: vals.v1, intensity: intensity });
-                render();
-            }
-            function end(e) {
-                if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
-                var done = drag;
-                drag = null;
-                window.removeEventListener("pointermove", move, true);
-                window.removeEventListener("pointerup", end, true);
-                window.removeEventListener("pointercancel", end, true);
-                // Releasing off the plane's edge unrates that flank
-                // only; an unrated flank dragged off simply stays
-                // unrated.
-                if (done.offPlane && !done.wasUnrated) onChange(done.dir, null);
-                render();
-                onRelease();
-            }
-            canvas.addEventListener("pointerdown", start);
-            canvas.addEventListener("pointermove", move);
-            canvas.addEventListener("pointerup", end);
-            canvas.addEventListener("pointercancel", end);
-            canvas.addEventListener("lostpointercapture", function () {
-                if (drag) end({ pointerId: drag.id });
-            });
-            canvas.addEventListener("touchmove", function (e) {
-                if (drag && e.preventDefault) e.preventDefault();
-            }, { passive: false });
-            canvas.addEventListener("wheel", function (e) {
-                if (!live()) return;
-                var g = geom();
-                var p = toCanvasPos(e);
-                var best = null, bestD = Infinity;
-                dirs.forEach(function (dir) {
-                    var st = get(dir);
-                    if (!st) return;
-                    var pp = puckPos(dir, st, g);
-                    var d = Math.hypot(pp.x - p.x, pp.y - p.y);
-                    if (d < bestD) { bestD = d; best = dir; }
-                });
-                if (!best || bestD > 44) return; // the wheel turns a puck's intensity, nothing else
-                if (e.preventDefault) e.preventDefault();
-                if (e.stopPropagation) e.stopPropagation();
-                var st = get(best);
-                focusDir = best;
-                var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
-                onChange(best, { v0: st.v0, v1: st.v1, intensity: sxPoleSpaceClamp(st.intensity + step) });
-                render();
-                clearTimeout(canvas._psWheelT);
-                canvas._psWheelT = setTimeout(function () { render(); onRelease(); }, 450);
-            }, { passive: false });
-            canvas.addEventListener("keydown", function (e) {
-                if (!live()) return;
-                var dir = focusDir;
-                var st = get(dir);
-                var handled = !0;
-                if ("Tab" === e.key) {
-                    focusDir = "advocacy" === dir ? "receptivity" : "advocacy";
-                } else if ("ArrowLeft" === e.key || "ArrowRight" === e.key || "ArrowUp" === e.key || "ArrowDown" === e.key) {
-                    // Arrows re-rate an unrated flank from the centre,
-                    // the cross-slider's mid-line parity.
-                    var base = st || { v0: 0, v1: 0, intensity: 0 };
-                    var nv = { v0: base.v0, v1: base.v1, intensity: base.intensity };
-                    if ("ArrowLeft" === e.key) nv.v1 = sxPoleSpaceClamp(base.v1 - 4);
-                    if ("ArrowRight" === e.key) nv.v1 = sxPoleSpaceClamp(base.v1 + 4);
-                    if ("ArrowUp" === e.key) nv.v0 = sxPoleSpaceClamp(base.v0 + 4);
-                    if ("ArrowDown" === e.key) nv.v0 = sxPoleSpaceClamp(base.v0 - 4);
-                    if (!st) nv.intensity = derivedIntensity(nv.v0, nv.v1);
-                    onChange(dir, nv);
-                } else if ("+" === e.key || "=" === e.key || "PageUp" === e.key) {
-                    if (!st) return;
-                    onChange(dir, { v0: st.v0, v1: st.v1, intensity: sxPoleSpaceClamp(st.intensity + 4) });
-                } else if ("-" === e.key || "_" === e.key || "PageDown" === e.key) {
-                    if (!st) return;
-                    onChange(dir, { v0: st.v0, v1: st.v1, intensity: sxPoleSpaceClamp(st.intensity - 4) });
-                } else handled = !1;
-                if (handled) {
-                    if (e.preventDefault) e.preventDefault();
-                    render();
-                    clearTimeout(canvas._psKeyT);
-                    canvas._psKeyT = setTimeout(function () { render(); onRelease(); }, 600);
-                }
-            });
-            render();
-            return {
-                canvas: canvas,
-                render: render,
-                setContext: function (ctx2) {
-                    if (ctx2) {
-                        if (ctx2.labels && ctx2.labels.length >= 2) labels = [String(ctx2.labels[0] || "Pole 1"), String(ctx2.labels[1] || "Pole 2")];
-                        if (ctx2.flankNames && ctx2.flankNames.length >= 2) flankNames = [String(ctx2.flankNames[0] || "Advocacy"), String(ctx2.flankNames[1] || "Receptivity")];
-                    }
-                    render();
-                }
-            };
-        }
 
 /* --- Module: 03e0-map-renderers.js --- */
         // =========================================================================
@@ -29619,672 +24769,36 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
             sxRenderPlacardReasons(id);
             sxRenderPlacardHistory(id);
             sxSeedProfileIntensities(sxActiveProfileId());
-            const give = e.byId("markGive"), recv = e.byId("markReceive"), giveOut = e.byId("markGiveOut"), recvOut = e.byId("markReceiveOut"), giveLabel = e.byId("markGiveLabel"), recvLabel = e.byId("markReceiveLabel"), recvRow = e.byId("markReceiveRow");
-            const role3 = e.byId("markRole3"), role3Out = e.byId("markRole3Out"), role3Label = e.byId("markRole3Label"), role3Row = e.byId("markRole3Row");
-            const role4 = e.byId("markRole4"), role4Out = e.byId("markRole4Out"), role4Label = e.byId("markRole4Label"), role4Row = e.byId("markRole4Row");
-            const role5 = e.byId("markRole5"), role5Out = e.byId("markRole5Out"), role5Label = e.byId("markRole5Label"), role5Row = e.byId("markRole5Row");
-            const role6Row = e.byId("markRole6Row"), role6 = e.byId("markRole6"), role6Out = e.byId("markRole6Out"), role6Label = e.byId("markRole6Label");
-            const role7Row = e.byId("markRole7Row"), role7 = e.byId("markRole7"), role7Out = e.byId("markRole7Out"), role7Label = e.byId("markRole7Label");
-            const role8Row = e.byId("markRole8Row"), role8 = e.byId("markRole8"), role8Out = e.byId("markRole8Out"), role8Label = e.byId("markRole8Label");
-
-            const isClassic = !sxDualPlacements(id);
-            // On the classic skin the dual placements are give/receive:
-            // relabel the dual-slider columns for n-pole topics (and
-            // restore the advocacy/receptivity wording otherwise).
-            {
-                const sxClassicSkin = !window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades";
-                document.querySelectorAll(".mark-tri-slider-label").forEach(el => {
-                    const isRecLbl = "Receptivity" === el.getAttribute("title");
-                    if (sxClassicSkin && !isClassic) el.textContent = isRecLbl ? "○ Receive" : "● Give";
-                    else el.textContent = isRecLbl ? "○ Rec" : "● Adv";
-                });
-                // The switchbox intensity box's spoken labels follow the
-                // same skin wording: the classic skin stores give and
-                // receive only, never advocacy/receptivity.
-                const advInput = e.byId("markSwitchboxIntensity"), recInput = e.byId("markSwitchboxRecIntensity");
-                if (advInput) advInput.setAttribute("aria-label", sxClassicSkin && !isClassic ? "Give intensity" : "Advocacy intensity");
-                if (recInput) recInput.setAttribute("aria-label", sxClassicSkin && !isClassic ? "Receive intensity" : "Receptivity intensity");
-            }
-
-            const triWrap = e.byId("markTriangleWrap");
-            const triCanvas = e.byId("markTriangleCanvas");
-            const triIntensity = e.byId("markTriangleIntensity");
-            const triIntensityOut = e.byId("markTriangleIntensityOut");
-            const triAdvCol = e.byId("markTriAdvCol");
-            const triRecCol = e.byId("markTriangleRecCol");
-            const triRecIntensity = e.byId("markTriangleRecIntensity");
-            const triRecIntensityOut = e.byId("markTriangleRecIntensityOut");
-            const triVal0 = e.byId("markTriVal0"), triVal1 = e.byId("markTriVal1"), triVal2 = e.byId("markTriVal2");
-            const triPole0 = e.byId("markTriPole0"), triPole1 = e.byId("markTriPole1"), triPole2 = e.byId("markTriPole2");
-
-            const tetradWrap = e.byId("markTetradWrap");
-            const tetradCanvas = e.byId("markTetradCanvas");
-            const tetradIntensity = e.byId("markTetradIntensity");
-            const tetradIntensityOut = e.byId("markTetradIntensityOut");
-            const tetradAdvCol = e.byId("markTetradAdvCol");
-            const tetradRecCol = e.byId("markTetradRecCol");
-            const tetradRecIntensity = e.byId("markTetradRecIntensity");
-            const tetradRecIntensityOut = e.byId("markTetradRecIntensityOut");
-            const tetradVal0 = e.byId("markTetradVal0"), tetradVal1 = e.byId("markTetradVal1"), tetradVal2 = e.byId("markTetradVal2"), tetradVal3 = e.byId("markTetradVal3");
-            const tetradPole0 = e.byId("markTetradPole0"), tetradPole1 = e.byId("markTetradPole1"), tetradPole2 = e.byId("markTetradPole2"), tetradPole3 = e.byId("markTetradPole3");
-
-            const compassWrap = e.byId("markCompassWrap");
-            const compassCanvas = e.byId("markCompassCanvas");
-            const compassIntensity = e.byId("markCompassIntensity");
-            const compassIntensityOut = e.byId("markCompassIntensityOut");
-            const compassAdvCol = e.byId("markCompassAdvCol");
-            const compassRecCol = e.byId("markCompassRecCol");
-            const compassRecIntensity = e.byId("markCompassRecIntensity");
-            const compassRecIntensityOut = e.byId("markCompassRecIntensityOut");
-            const compassVal0 = e.byId("markCompassVal0"), compassVal1 = e.byId("markCompassVal1"), compassVal2 = e.byId("markCompassVal2"), compassVal3 = e.byId("markCompassVal3");
-            const compassPole0 = e.byId("markCompassPole0"), compassPole1 = e.byId("markCompassPole1"), compassPole2 = e.byId("markCompassPole2"), compassPole3 = e.byId("markCompassPole3");
-
-            const pentadWrap = e.byId("markPentadWrap");
-            const pentadCanvas = e.byId("markPentadCanvas");
-            const pentadIntensity = e.byId("markPentadIntensity");
-            const pentadIntensityOut = e.byId("markPentadIntensityOut");
-            const pentadAdvCol = e.byId("markPentadAdvCol");
-            const pentadRecCol = e.byId("markPentadRecCol");
-            const pentadRecIntensity = e.byId("markPentadRecIntensity");
-            const pentadRecIntensityOut = e.byId("markPentadRecIntensityOut");
-            const pentadVal0 = e.byId("markPentadVal0"), pentadVal1 = e.byId("markPentadVal1"), pentadVal2 = e.byId("markPentadVal2"), pentadVal3 = e.byId("markPentadVal3"), pentadVal4 = e.byId("markPentadVal4");
-            const pentadPole0 = e.byId("markPentadPole0"), pentadPole1 = e.byId("markPentadPole1"), pentadPole2 = e.byId("markPentadPole2"), pentadPole3 = e.byId("markPentadPole3"), pentadPole4 = e.byId("markPentadPole4");
-
-            const hexadWrap = e.byId("markHexadWrap");
-            const hexadCanvas = e.byId("markHexadCanvas");
-            const hexadIntensity = e.byId("markHexadIntensity");
-            const hexadIntensityOut = e.byId("markHexadIntensityOut");
-            const hexadAdvCol = e.byId("markHexadAdvCol");
-            const hexadRecCol = e.byId("markHexadRecCol");
-            const hexadRecIntensity = e.byId("markHexadRecIntensity");
-            const hexadRecIntensityOut = e.byId("markHexadRecIntensityOut");
-            const hexadVal0 = e.byId("markHexadVal0"), hexadVal1 = e.byId("markHexadVal1"), hexadVal2 = e.byId("markHexadVal2"), hexadVal3 = e.byId("markHexadVal3"), hexadVal4 = e.byId("markHexadVal4"), hexadVal5 = e.byId("markHexadVal5");
-            const hexadPole0 = e.byId("markHexadPole0"), hexadPole1 = e.byId("markHexadPole1"), hexadPole2 = e.byId("markHexadPole2"), hexadPole3 = e.byId("markHexadPole3"), hexadPole4 = e.byId("markHexadPole4"), hexadPole5 = e.byId("markHexadPole5");
-
-            const heptadWrap = e.byId("markHeptadWrap");
-            const heptadCanvas = e.byId("markHeptadCanvas");
-            const heptadIntensity = e.byId("markHeptadIntensity");
-            const heptadIntensityOut = e.byId("markHeptadIntensityOut");
-            const heptadAdvCol = e.byId("markHeptadAdvCol");
-            const heptadRecCol = e.byId("markHeptadRecCol");
-            const heptadRecIntensity = e.byId("markHeptadRecIntensity");
-            const heptadRecIntensityOut = e.byId("markHeptadRecIntensityOut");
-            const heptadVal0 = e.byId("markHeptadVal0"), heptadVal1 = e.byId("markHeptadVal1"), heptadVal2 = e.byId("markHeptadVal2"), heptadVal3 = e.byId("markHeptadVal3"), heptadVal4 = e.byId("markHeptadVal4"), heptadVal5 = e.byId("markHeptadVal5"), heptadVal6 = e.byId("markHeptadVal6");
-            const heptadPole0 = e.byId("markHeptadPole0"), heptadPole1 = e.byId("markHeptadPole1"), heptadPole2 = e.byId("markHeptadPole2"), heptadPole3 = e.byId("markHeptadPole3"), heptadPole4 = e.byId("markHeptadPole4"), heptadPole5 = e.byId("markHeptadPole5"), heptadPole6 = e.byId("markHeptadPole6");
-
-            const octadWrap = e.byId("markOctadWrap");
-            const octadCanvas = e.byId("markOctadCanvas");
-            const octadIntensity = e.byId("markOctadIntensity");
-            const octadIntensityOut = e.byId("markOctadIntensityOut");
-            const octadAdvCol = e.byId("markOctadAdvCol");
-            const octadRecCol = e.byId("markOctadRecCol");
-            const octadRecIntensity = e.byId("markOctadRecIntensity");
-            const octadRecIntensityOut = e.byId("markOctadRecIntensityOut");
-            const octadVal0 = e.byId("markOctadVal0"), octadVal1 = e.byId("markOctadVal1"), octadVal2 = e.byId("markOctadVal2"), octadVal3 = e.byId("markOctadVal3"), octadVal4 = e.byId("markOctadVal4"), octadVal5 = e.byId("markOctadVal5"), octadVal6 = e.byId("markOctadVal6"), octadVal7 = e.byId("markOctadVal7");
-            const octadPole0 = e.byId("markOctadPole0"), octadPole1 = e.byId("markOctadPole1"), octadPole2 = e.byId("markOctadPole2"), octadPole3 = e.byId("markOctadPole3"), octadPole4 = e.byId("markOctadPole4"), octadPole5 = e.byId("markOctadPole5"), octadPole6 = e.byId("markOctadPole6"), octadPole7 = e.byId("markOctadPole7");
-
-            const switchboxWrap = e.byId("markSwitchboxWrap");
-
-            const linearRatings = e.byId("markRatings");
-
-            // Guaranteed single widget helper: only activeWrap is shown, all others hidden
-            const allWraps = [triWrap, tetradWrap, compassWrap, pentadWrap, hexadWrap, heptadWrap, octadWrap, switchboxWrap, linearRatings];
-            const setOnlyWrap = (activeWrap) => {
-                for (let i = 0; i < allWraps.length; i++) {
-                    const w = allWraps[i];
-                    if (w) w.hidden = (w !== activeWrap);
-                }
-                linearRatings && linearRatings.classList.remove("is-trilinear");
-                linearRatings && linearRatings.classList.remove("is-single");
-                sxSetMeterLine(activeWrap, id);
-            };
-
-            if (sxActualPlacard(id, allWraps)) return;
-            if (!give || !id) {
-                setOnlyWrap(null);
-                return;
-            }
+            const wrap = e.byId("markCanonicalWrap");
+            const host = e.byId("markCanonicalHost");
+            if (!wrap || !host) return;
+            if (sxActualPlacard(id, [wrap])) return;
             const rInfo = sxNodeRegistry[id];
-            if (rInfo && (rInfo.kind === "Category" || rInfo.kind === "Subcategory")) {
-                setOnlyWrap(null);
+            if (!id || (rInfo && (rInfo.kind === "Category" || rInfo.kind === "Subcategory"))) {
+                wrap.hidden = true;
                 return;
             }
-
-            const shape = sxWidgetConfig(id), rec = sxDecodeTopicStance(id, sxActiveProfileId()), single = Boolean(shape.single);
-            const widget = shape.widget || (shape.octad ? "octad-radar" : shape.heptad ? "heptad-radar" : shape.hexad ? "hexad-radar" : shape.pentad ? "star-radar" : shape.tetrad ? "diamond" : shape.triangle ? "triangle" : shape.single ? "monopole-slider" : "xy-switchbox");
-
-            if (widget === "octad-radar") {
-                // 8-Pole Octad Radar / Regular Octagon Deformation Polygon Widget
-                setOnlyWrap(octadWrap);
-
-                const keys = shape.keys;
-                const ratings = keys.map(k => (rec[k + "Known"] ? rec[k] : 0));
-                sxOctadState.topicId = id;
-                sxOctadState.p0 = ratings[0];
-                sxOctadState.p1 = ratings[1];
-                sxOctadState.p2 = ratings[2];
-                sxOctadState.p3 = ratings[3];
-                sxOctadState.p4 = ratings[4];
-                sxOctadState.p5 = ratings[5];
-                sxOctadState.p6 = ratings[6];
-                sxOctadState.p7 = ratings[7];
-
-                for (let k = 0; k < 8; k++) {
-                    sxOctadState["recP" + k] = (rec.receptivity && rec.receptivity[keys[k]] != null) ? rec.receptivity[keys[k]] : 0;
-                }
-
-                const maxR = sxSignedIntensity(ratings);
-                if (maxR !== 0) sxOctadState.shape = ratings.map(v => v / maxR);
-                sxAdoptIntensity(sxOctadState, rec, maxR, octadIntensity, octadIntensityOut, id, sxActiveProfileId());
-
-                if (window.sxSyncDualSliders) {
-                    window.sxSyncDualSliders({
-                        state: sxOctadState, rec, isClassic,
-                        advSlider: octadIntensity, advOut: octadIntensityOut, advCol: octadAdvCol,
-                        recSlider: octadRecIntensity, recOut: octadRecIntensityOut, recCol: octadRecCol
-                    });
-                }
-
-                const poleEls = [octadPole0, octadPole1, octadPole2, octadPole3, octadPole4, octadPole5, octadPole6, octadPole7];
-                const valEls = [octadVal0, octadVal1, octadVal2, octadVal3, octadVal4, octadVal5, octadVal6, octadVal7];
-                const isRecMode = !isClassic && (sxOctadState.mode === "receptivity");
-
-                for (let k = 0; k < 8; k++) {
-                    const col = SX_OCTAD_COLORS[k];
-                    if (poleEls[k]) { poleEls[k].textContent = shape.labels[k] || keys[k]; poleEls[k].style.color = col; sxSetPoleTip(poleEls[k], id, keys[k]); }
-                    if (valEls[k]) {
-                        if (isRecMode) {
-                            valEls[k].textContent = (rec.receptivity && rec.receptivity.known && rec.receptivity[keys[k]] != null) ? String(Math.round(rec.receptivity[keys[k]])) : "—";
-                        } else {
-                            valEls[k].textContent = rec[keys[k] + "Known"] ? String(Math.round(ratings[k])) : "—";
-                        }
-                        valEls[k].style.color = col;
-                    }
-                }
-
-                sxDrawOctadWidget(octadCanvas, shape, sxOctadState);
-            } else if (widget === "heptad-radar") {
-                // 7-Pole Heptad Radar / Heptagon Deformation Polygon Widget
-                setOnlyWrap(heptadWrap);
-
-                const keys = shape.keys;
-                const ratings = keys.map(k => (rec[k + "Known"] ? rec[k] : 0));
-                sxHeptadState.topicId = id;
-                sxHeptadState.p0 = ratings[0];
-                sxHeptadState.p1 = ratings[1];
-                sxHeptadState.p2 = ratings[2];
-                sxHeptadState.p3 = ratings[3];
-                sxHeptadState.p4 = ratings[4];
-                sxHeptadState.p5 = ratings[5];
-                sxHeptadState.p6 = ratings[6];
-
-                for (let k = 0; k < 7; k++) {
-                    sxHeptadState["recP" + k] = (rec.receptivity && rec.receptivity[keys[k]] != null) ? rec.receptivity[keys[k]] : 0;
-                }
-
-                const maxR = sxSignedIntensity(ratings);
-                if (maxR !== 0) sxHeptadState.shape = ratings.map(v => v / maxR);
-                sxAdoptIntensity(sxHeptadState, rec, maxR, heptadIntensity, heptadIntensityOut, id, sxActiveProfileId());
-
-                if (window.sxSyncDualSliders) {
-                    window.sxSyncDualSliders({
-                        state: sxHeptadState, rec, isClassic,
-                        advSlider: heptadIntensity, advOut: heptadIntensityOut, advCol: heptadAdvCol,
-                        recSlider: heptadRecIntensity, recOut: heptadRecIntensityOut, recCol: heptadRecCol
-                    });
-                }
-
-                const poleEls = [heptadPole0, heptadPole1, heptadPole2, heptadPole3, heptadPole4, heptadPole5, heptadPole6];
-                const valEls = [heptadVal0, heptadVal1, heptadVal2, heptadVal3, heptadVal4, heptadVal5, heptadVal6];
-                const isRecMode = !isClassic && (sxHeptadState.mode === "receptivity");
-
-                for (let k = 0; k < 7; k++) {
-                    const col = SX_HEPTAD_COLORS[k];
-                    if (poleEls[k]) { poleEls[k].textContent = shape.labels[k] || keys[k]; poleEls[k].style.color = col; sxSetPoleTip(poleEls[k], id, keys[k]); }
-                    if (valEls[k]) {
-                        if (isRecMode) {
-                            valEls[k].textContent = (rec.receptivity && rec.receptivity.known && rec.receptivity[keys[k]] != null) ? String(Math.round(rec.receptivity[keys[k]])) : "—";
-                        } else {
-                            valEls[k].textContent = rec[keys[k] + "Known"] ? String(Math.round(ratings[k])) : "—";
-                        }
-                        valEls[k].style.color = col;
-                    }
-                }
-
-                sxDrawHeptadWidget(heptadCanvas, shape, sxHeptadState);
-            } else if (widget === "hexad-radar") {
-                // 6-Pole Hexad Radar / Hexagon Deformation Polygon Widget
-                setOnlyWrap(hexadWrap);
-
-                const keys = shape.keys;
-                const ratings = keys.map(k => (rec[k + "Known"] ? rec[k] : 0));
-                sxHexadState.topicId = id;
-                sxHexadState.p0 = ratings[0];
-                sxHexadState.p1 = ratings[1];
-                sxHexadState.p2 = ratings[2];
-                sxHexadState.p3 = ratings[3];
-                sxHexadState.p4 = ratings[4];
-                sxHexadState.p5 = ratings[5];
-
-                for (let k = 0; k < 6; k++) {
-                    sxHexadState["recP" + k] = (rec.receptivity && rec.receptivity[keys[k]] != null) ? rec.receptivity[keys[k]] : 0;
-                }
-
-                const maxR = sxSignedIntensity(ratings);
-                if (maxR !== 0) sxHexadState.shape = ratings.map(v => v / maxR);
-                sxAdoptIntensity(sxHexadState, rec, maxR, hexadIntensity, hexadIntensityOut, id, sxActiveProfileId());
-
-                if (window.sxSyncDualSliders) {
-                    window.sxSyncDualSliders({
-                        state: sxHexadState, rec, isClassic,
-                        advSlider: hexadIntensity, advOut: hexadIntensityOut, advCol: hexadAdvCol,
-                        recSlider: hexadRecIntensity, recOut: hexadRecIntensityOut, recCol: hexadRecCol
-                    });
-                }
-
-                const poleEls = [hexadPole0, hexadPole1, hexadPole2, hexadPole3, hexadPole4, hexadPole5];
-                const valEls = [hexadVal0, hexadVal1, hexadVal2, hexadVal3, hexadVal4, hexadVal5];
-                const isRecMode = !isClassic && (sxHexadState.mode === "receptivity");
-
-                for (let k = 0; k < 6; k++) {
-                    const col = SX_HEXAD_COLORS[k];
-                    if (poleEls[k]) { poleEls[k].textContent = shape.labels[k] || keys[k]; poleEls[k].style.color = col; sxSetPoleTip(poleEls[k], id, keys[k]); }
-                    if (valEls[k]) {
-                        if (isRecMode) {
-                            valEls[k].textContent = (rec.receptivity && rec.receptivity.known && rec.receptivity[keys[k]] != null) ? String(Math.round(rec.receptivity[keys[k]])) : "—";
-                        } else {
-                            valEls[k].textContent = rec[keys[k] + "Known"] ? String(Math.round(ratings[k])) : "—";
-                        }
-                        valEls[k].style.color = col;
-                    }
-                }
-
-                sxDrawHexadWidget(hexadCanvas, shape, sxHexadState);
-            } else if (widget === "star-radar") {
-                // 5-Pole Pentad Radar / Star Deformation Polygon Widget
-                setOnlyWrap(pentadWrap);
-
-                const keys = shape.keys;
-                const ratings = keys.map(k => (rec[k + "Known"] ? rec[k] : 0));
-                sxPentadState.topicId = id;
-                sxPentadState.p0 = ratings[0];
-                sxPentadState.p1 = ratings[1];
-                sxPentadState.p2 = ratings[2];
-                sxPentadState.p3 = ratings[3];
-                sxPentadState.p4 = ratings[4];
-
-                for (let k = 0; k < 5; k++) {
-                    sxPentadState["recP" + k] = (rec.receptivity && rec.receptivity[keys[k]] != null) ? rec.receptivity[keys[k]] : 0;
-                }
-
-                const maxR = sxSignedIntensity(ratings);
-                if (maxR !== 0) sxPentadState.shape = ratings.map(v => v / maxR);
-                sxAdoptIntensity(sxPentadState, rec, maxR, pentadIntensity, pentadIntensityOut, id, sxActiveProfileId());
-
-                if (window.sxSyncDualSliders) {
-                    window.sxSyncDualSliders({
-                        state: sxPentadState, rec, isClassic,
-                        advSlider: pentadIntensity, advOut: pentadIntensityOut, advCol: pentadAdvCol,
-                        recSlider: pentadRecIntensity, recOut: pentadRecIntensityOut, recCol: pentadRecCol
-                    });
-                }
-
-                const poleEls = [pentadPole0, pentadPole1, pentadPole2, pentadPole3, pentadPole4];
-                const valEls = [pentadVal0, pentadVal1, pentadVal2, pentadVal3, pentadVal4];
-                const isRecMode = !isClassic && (sxPentadState.mode === "receptivity");
-
-                for (let k = 0; k < 5; k++) {
-                    const col = SX_PENTAD_COLORS[k];
-                    if (poleEls[k]) { poleEls[k].textContent = shape.labels[k] || keys[k]; poleEls[k].style.color = col; sxSetPoleTip(poleEls[k], id, keys[k]); }
-                    if (valEls[k]) {
-                        if (isRecMode) {
-                            valEls[k].textContent = (rec.receptivity && rec.receptivity.known && rec.receptivity[keys[k]] != null) ? String(Math.round(rec.receptivity[keys[k]])) : "—";
-                        } else {
-                            valEls[k].textContent = rec[keys[k] + "Known"] ? String(Math.round(ratings[k])) : "—";
-                        }
-                        valEls[k].style.color = col;
-                    }
-                }
-
-                sxDrawPentadWidget(pentadCanvas, shape, sxPentadState);
-            } else if (widget === "quad-compass") {
-                // 4-Pole Political Compass: square, economic x authority axes,
-                // one draggable point; values are bilinear weights x intensity.
-                setOnlyWrap(compassWrap);
-
-                const k0 = shape.keys[0], k1 = shape.keys[1], k2 = shape.keys[2], k3 = shape.keys[3];
-                const r0 = rec[k0 + "Known"] ? rec[k0] : 0;
-                const r1 = rec[k1 + "Known"] ? rec[k1] : 0;
-                const r2 = rec[k2 + "Known"] ? rec[k2] : 0;
-                const r3 = rec[k3 + "Known"] ? rec[k3] : 0;
-
-                const pt = sxCompassPointFromValues(r0, r1, r2, r3);
-                const allZero = !r0 && !r1 && !r2 && !r3;
-                const keepPoint = allZero && sxCompassState.topicId === id &&
-                    typeof sxCompassState.u === "number" && typeof sxCompassState.v === "number";
-                sxCompassState.topicId = id;
-                if (!keepPoint) {
-                    sxCompassState.u = pt.u;
-                    sxCompassState.v = pt.v;
-                }
-
-                if (rec.receptivity && rec.receptivity.known) {
-                    const recVals = [k0, k1, k2, k3].map(k => rec.receptivity[k] || 0);
-                    const recPt = sxCompassPointFromValues(recVals[0], recVals[1], recVals[2], recVals[3]);
-                    sxCompassState.recU = recPt.u;
-                    sxCompassState.recV = recPt.v;
-                } else {
-                    sxCompassState.recU = 0.5;
-                    sxCompassState.recV = 0.5;
-                }
-
-                sxAdoptIntensity(sxCompassState, rec, keepPoint ? 0 : pt.intensity, compassIntensity, compassIntensityOut, id, sxActiveProfileId());
-
-                if (window.sxSyncDualSliders) {
-                    window.sxSyncDualSliders({
-                        state: sxCompassState, rec, isClassic,
-                        advSlider: compassIntensity, advOut: compassIntensityOut, advCol: compassAdvCol,
-                        recSlider: compassRecIntensity, recOut: compassRecIntensityOut, recCol: compassRecCol
-                    });
-                }
-
-                if (compassPole0) { compassPole0.textContent = shape.labels[0] || k0; compassPole0.style.color = SX_COMPASS_COLORS[0]; sxSetPoleTip(compassPole0, id, k0); }
-                if (compassPole1) { compassPole1.textContent = shape.labels[1] || k1; compassPole1.style.color = SX_COMPASS_COLORS[1]; sxSetPoleTip(compassPole1, id, k1); }
-                if (compassPole2) { compassPole2.textContent = shape.labels[2] || k2; compassPole2.style.color = SX_COMPASS_COLORS[2]; sxSetPoleTip(compassPole2, id, k2); }
-                if (compassPole3) { compassPole3.textContent = shape.labels[3] || k3; compassPole3.style.color = SX_COMPASS_COLORS[3]; sxSetPoleTip(compassPole3, id, k3); }
-
-                const isRecMode = !isClassic && (sxCompassState.mode === "receptivity");
-                if (compassVal0) {
-                    compassVal0.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k0] != null) ? String(Math.round(rec.receptivity[k0])) : "—") : (rec[k0 + "Known"] ? String(Math.round(r0)) : "—");
-                    compassVal0.style.color = SX_COMPASS_COLORS[0];
-                }
-                if (compassVal1) {
-                    compassVal1.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k1] != null) ? String(Math.round(rec.receptivity[k1])) : "—") : (rec[k1 + "Known"] ? String(Math.round(r1)) : "—");
-                    compassVal1.style.color = SX_COMPASS_COLORS[1];
-                }
-                if (compassVal2) {
-                    compassVal2.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k2] != null) ? String(Math.round(rec.receptivity[k2])) : "—") : (rec[k2 + "Known"] ? String(Math.round(r2)) : "—");
-                    compassVal2.style.color = SX_COMPASS_COLORS[2];
-                }
-                if (compassVal3) {
-                    compassVal3.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k3] != null) ? String(Math.round(rec.receptivity[k3])) : "—") : (rec[k3 + "Known"] ? String(Math.round(r3)) : "—");
-                    compassVal3.style.color = SX_COMPASS_COLORS[3];
-                }
-
-                sxDrawCompassWidget(compassCanvas, shape, sxCompassState);
-            } else if (widget === "diamond") {
-                // 4-Pole Tetrad Radar / Diamond Deformation Polygon Widget
-                setOnlyWrap(tetradWrap);
-
-                const k0 = shape.keys[0], k1 = shape.keys[1], k2 = shape.keys[2], k3 = shape.keys[3];
-                const r0 = rec[k0 + "Known"] ? rec[k0] : 0;
-                const r1 = rec[k1 + "Known"] ? rec[k1] : 0;
-                const r2 = rec[k2 + "Known"] ? rec[k2] : 0;
-                const r3 = rec[k3 + "Known"] ? rec[k3] : 0;
-
-                sxTetradState.topicId = id;
-                sxTetradState.p0 = r0;
-                sxTetradState.p1 = r1;
-                sxTetradState.p2 = r2;
-                sxTetradState.p3 = r3;
-
-                sxTetradState.recP0 = (rec.receptivity && rec.receptivity[k0] != null) ? rec.receptivity[k0] : 0;
-                sxTetradState.recP1 = (rec.receptivity && rec.receptivity[k1] != null) ? rec.receptivity[k1] : 0;
-                sxTetradState.recP2 = (rec.receptivity && rec.receptivity[k2] != null) ? rec.receptivity[k2] : 0;
-                sxTetradState.recP3 = (rec.receptivity && rec.receptivity[k3] != null) ? rec.receptivity[k3] : 0;
-
-                const maxR = sxSignedIntensity([r0, r1, r2, r3]);
-                if (maxR !== 0) sxTetradState.shape = [r0 / maxR, r1 / maxR, r2 / maxR, r3 / maxR];
-                sxAdoptIntensity(sxTetradState, rec, maxR, tetradIntensity, tetradIntensityOut, id, sxActiveProfileId());
-
-                if (window.sxSyncDualSliders) {
-                    window.sxSyncDualSliders({
-                        state: sxTetradState, rec, isClassic,
-                        advSlider: tetradIntensity, advOut: tetradIntensityOut, advCol: tetradAdvCol,
-                        recSlider: tetradRecIntensity, recOut: tetradRecIntensityOut, recCol: tetradRecCol
-                    });
-                }
-
-                if (tetradPole0) { tetradPole0.textContent = shape.labels[0] || k0; tetradPole0.style.color = "#22c55e"; sxSetPoleTip(tetradPole0, id, k0); }
-                if (tetradPole1) { tetradPole1.textContent = shape.labels[1] || k1; tetradPole1.style.color = "#eab308"; sxSetPoleTip(tetradPole1, id, k1); }
-                if (tetradPole2) { tetradPole2.textContent = shape.labels[2] || k2; tetradPole2.style.color = "#ef4444"; sxSetPoleTip(tetradPole2, id, k2); }
-                if (tetradPole3) { tetradPole3.textContent = shape.labels[3] || k3; tetradPole3.style.color = "#3b82f6"; sxSetPoleTip(tetradPole3, id, k3); }
-
-                const isRecMode = !isClassic && (sxTetradState.mode === "receptivity");
-                if (tetradVal0) {
-                    tetradVal0.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k0] != null) ? String(Math.round(rec.receptivity[k0])) : "—") : (rec[k0 + "Known"] ? String(Math.round(r0)) : "—");
-                    tetradVal0.style.color = "#22c55e";
-                }
-                if (tetradVal1) {
-                    tetradVal1.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k1] != null) ? String(Math.round(rec.receptivity[k1])) : "—") : (rec[k1 + "Known"] ? String(Math.round(r1)) : "—");
-                    tetradVal1.style.color = "#eab308";
-                }
-                if (tetradVal2) {
-                    tetradVal2.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k2] != null) ? String(Math.round(rec.receptivity[k2])) : "—") : (rec[k2 + "Known"] ? String(Math.round(r2)) : "—");
-                    tetradVal2.style.color = "#ef4444";
-                }
-                if (tetradVal3) {
-                    tetradVal3.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k3] != null) ? String(Math.round(rec.receptivity[k3])) : "—") : (rec[k3 + "Known"] ? String(Math.round(r3)) : "—");
-                    tetradVal3.style.color = "#3b82f6";
-                }
-
-                sxDrawTetradWidget(tetradCanvas, shape, sxTetradState);
-            } else if (widget === "triangle") {
-                // 3-Pole Triad Barycentric Simplex Widget
-                setOnlyWrap(triWrap);
-
-                const k0 = shape.keys[0], k1 = shape.keys[1], k2 = shape.keys[2];
-                const r0 = rec[k0 + "Known"] ? rec[k0] : 0;
-                const r1 = rec[k1 + "Known"] ? rec[k1] : 0;
-                const r2 = rec[k2 + "Known"] ? rec[k2] : 0;
-                const anyKnown = rec[k0 + "Known"] || rec[k1 + "Known"] || rec[k2 + "Known"];
-
-                let intensity = 0;
-                let w0 = 1 / 3, w1 = 1 / 3, w2 = 1 / 3;
-                if (anyKnown) {
-                    const abs0 = Math.abs(r0), abs1 = Math.abs(r1), abs2 = Math.abs(r2);
-                    const sumAbs = abs0 + abs1 + abs2;
-                    const sign = (r0 + r1 + r2 < 0) ? -1 : 1;
-                    intensity = sign * sumAbs;
-                    if (sumAbs > 0) {
-                        w0 = abs0 / sumAbs;
-                        w1 = abs1 / sumAbs;
-                        w2 = abs2 / sumAbs;
-                    } else if (sxTriState.topicId === id && (sxTriState.w0 + sxTriState.w1 + sxTriState.w2) > 0) {
-                        w0 = sxTriState.w0; w1 = sxTriState.w1; w2 = sxTriState.w2;
-                    }
-                }
-                sxTriState.topicId = id;
-                sxTriState.w0 = w0;
-                sxTriState.w1 = w1;
-                sxTriState.w2 = w2;
-
-                if (rec.receptivity && rec.receptivity.known) {
-                    const rec0 = rec.receptivity[k0] || 0, rec1 = rec.receptivity[k1] || 0, rec2 = rec.receptivity[k2] || 0;
-                    const sumRec = Math.abs(rec0) + Math.abs(rec1) + Math.abs(rec2);
-                    if (sumRec > 0) {
-                        sxTriState.recW0 = Math.abs(rec0) / sumRec;
-                        sxTriState.recW1 = Math.abs(rec1) / sumRec;
-                        sxTriState.recW2 = Math.abs(rec2) / sumRec;
-                    } else {
-                        sxTriState.recW0 = 1 / 3; sxTriState.recW1 = 1 / 3; sxTriState.recW2 = 1 / 3;
-                    }
-                } else {
-                    sxTriState.recW0 = 1 / 3; sxTriState.recW1 = 1 / 3; sxTriState.recW2 = 1 / 3;
-                }
-
-                intensity = sxAdoptIntensity(sxTriState, rec, intensity, triIntensity, triIntensityOut, id, sxActiveProfileId());
-
-                if (window.sxSyncDualSliders) {
-                    window.sxSyncDualSliders({
-                        state: sxTriState, rec, isClassic,
-                        advSlider: triIntensity, advOut: triIntensityOut, advCol: triAdvCol,
-                        recSlider: triRecIntensity, recOut: triRecIntensityOut, recCol: triRecCol
-                    });
-                }
-
-                if (triPole0) { triPole0.textContent = shape.labels[0] || k0; triPole0.style.color = "#ef4444"; sxSetPoleTip(triPole0, id, k0); }
-                if (triPole1) { triPole1.textContent = shape.labels[1] || k1; triPole1.style.color = "#22c55e"; sxSetPoleTip(triPole1, id, k1); }
-                if (triPole2) { triPole2.textContent = shape.labels[2] || k2; triPole2.style.color = "#3b82f6"; sxSetPoleTip(triPole2, id, k2); }
-
-                const isRecMode = !isClassic && (sxTriState.mode === "receptivity");
-                if (triVal0) {
-                    triVal0.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k0] != null) ? String(Math.round(rec.receptivity[k0])) : "—") : (rec[k0 + "Known"] ? String(Math.round(r0)) : "—");
-                    triVal0.style.color = "#ef4444";
-                }
-                if (triVal1) {
-                    triVal1.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k1] != null) ? String(Math.round(rec.receptivity[k1])) : "—") : (rec[k1 + "Known"] ? String(Math.round(r1)) : "—");
-                    triVal1.style.color = "#22c55e";
-                }
-                if (triVal2) {
-                    triVal2.textContent = isRecMode ? ((rec.receptivity && rec.receptivity.known && rec.receptivity[k2] != null) ? String(Math.round(rec.receptivity[k2])) : "—") : (rec[k2 + "Known"] ? String(Math.round(r2)) : "—");
-                    triVal2.style.color = "#3b82f6";
-                }
-
-                sxDrawTriangleWidget(triCanvas, shape, sxTriState, intensity);
-            } else if (widget === "trilinear-sliders") {
-                // 3 Independent Linear Sliders (for multi-affinity triadic appetites)
-                setOnlyWrap(linearRatings);
-
-                const k0 = shape.keys[0], k1 = shape.keys[1], k2 = shape.keys[2];
-                giveLabel && (giveLabel.textContent = shape.labels[0] || k0);
-                recvLabel && (recvLabel.textContent = shape.labels[1] || k1);
-                role3Label && (role3Label.textContent = shape.labels[2] || k2);
-                sxSetPoleTip(giveLabel, id, k0);
-                sxSetPoleTip(recvLabel, id, k1);
-                sxSetPoleTip(role3Label, id, k2);
-                recvRow && (recvRow.hidden = !1);
-                role3Row && (role3Row.hidden = !1);
-                role4Row && (role4Row.hidden = !0);
-                role5Row && (role5Row.hidden = !0);
-                role6Row && (role6Row.hidden = !0);
-                role7Row && (role7Row.hidden = !0);
-                role8Row && (role8Row.hidden = !0);
-
-                give.value = rec[k0 + "Known"] ? rec[k0] : 0;
-                recv && (recv.value = rec[k1 + "Known"] ? rec[k1] : 0);
-                role3 && (role3.value = rec[k2 + "Known"] ? rec[k2] : 0);
-
-                giveOut && (giveOut.textContent = rec[k0 + "Known"] ? String(Math.round(rec[k0])) : "Unrated");
-                recvOut && (recvOut.textContent = rec[k1 + "Known"] ? String(Math.round(rec[k1])) : "Unrated");
-                role3Out && (role3Out.textContent = rec[k2 + "Known"] ? String(Math.round(rec[k2])) : "Unrated");
-            } else if (widget === "quad-sliders") {
-                // 4 Independent Linear Sliders
-                setOnlyWrap(linearRatings);
-
-                const k0 = shape.keys[0], k1 = shape.keys[1], k2 = shape.keys[2], k3 = shape.keys[3];
-                giveLabel && (giveLabel.textContent = shape.labels[0] || k0);
-                recvLabel && (recvLabel.textContent = shape.labels[1] || k1);
-                role3Label && (role3Label.textContent = shape.labels[2] || k2);
-                role4Label && (role4Label.textContent = shape.labels[3] || k3);
-                sxSetPoleTip(giveLabel, id, k0);
-                sxSetPoleTip(recvLabel, id, k1);
-                sxSetPoleTip(role3Label, id, k2);
-                sxSetPoleTip(role4Label, id, k3);
-                recvRow && (recvRow.hidden = !1);
-                role3Row && (role3Row.hidden = !1);
-                role4Row && (role4Row.hidden = !1);
-                role5Row && (role5Row.hidden = !0);
-                role6Row && (role6Row.hidden = !0);
-                role7Row && (role7Row.hidden = !0);
-                role8Row && (role8Row.hidden = !0);
-
-                give.value = rec[k0 + "Known"] ? rec[k0] : 0;
-                recv && (recv.value = rec[k1 + "Known"] ? rec[k1] : 0);
-                role3 && (role3.value = rec[k2 + "Known"] ? rec[k2] : 0);
-                role4 && (role4.value = rec[k3 + "Known"] ? rec[k3] : 0);
-
-                giveOut && (giveOut.textContent = rec[k0 + "Known"] ? String(Math.round(rec[k0])) : "Unrated");
-                recvOut && (recvOut.textContent = rec[k1 + "Known"] ? String(Math.round(rec[k1])) : "Unrated");
-                role3Out && (role3Out.textContent = rec[k2 + "Known"] ? String(Math.round(rec[k2])) : "Unrated");
-                role4Out && (role4Out.textContent = rec[k3 + "Known"] ? String(Math.round(rec[k3])) : "Unrated");
-            } else if (widget === "monopole-slider" || single) {
-                // 1-Pole Monopole Slider: pole at the end of the line
-                // labelled "this appeals" (named sole pole keeps its
-                // label), less appeal at the far end; puck toward
-                // "this appeals" = more appeal. Full-width slider,
-                // same track alignment as the cross sliders.
-                setOnlyWrap(linearRatings);
-                linearRatings && linearRatings.classList.add("is-single");
-
-                recvRow && (recvRow.hidden = !0);
-                role3Row && (role3Row.hidden = !0);
-                role4Row && (role4Row.hidden = !0);
-                role5Row && (role5Row.hidden = !0);
-                role6Row && (role6Row.hidden = !0);
-                role7Row && (role7Row.hidden = !0);
-                role8Row && (role8Row.hidden = !0);
-                if (giveLabel) {
-                    const endLabel = (shape.labels && shape.labels[0] && shape.labels[0] !== "everything") ? shape.labels[0] : "this appeals";
-                    giveLabel.innerHTML = "";
-                    const less = document.createElement("span");
-                    less.className = "mark-single-less", less.textContent = "less appeal";
-                    less.setAttribute("data-ui-tooltip", "less appeal — Slide away from “" + endLabel + "” toward this end to vote for less appeal, or none.");
-                    less.setAttribute("data-tooltip-name", "less appeal");
-                    less.setAttribute("data-tooltip-definition", "Slide away from “" + endLabel + "” toward this end to vote for less appeal, or none.");
-                    const more = document.createElement("span");
-                    more.className = "mark-single-more", more.textContent = endLabel;
-                    more.setAttribute("data-ui-tooltip", endLabel + " — Slide toward “" + endLabel + "” (right) to vote for more appeal. The further right, the more this appeals to you.");
-                    more.setAttribute("data-tooltip-name", endLabel);
-                    more.setAttribute("data-tooltip-definition", "Slide toward “" + endLabel + "” (right) to vote for more appeal. The further right, the more this appeals to you.");
-                    giveLabel.append(less, more);
-                }
-                give.value = rec.giveKnown ? rec.give : 0;
-                giveOut && (giveOut.textContent = rec.giveKnown ? String(Math.round(rec.give)) : "Unrated");
-            } else if (widget === "trilinear-line") {
-                // 3-Pole LINE wears the cross sliders (2026-12-12,
-                // owner order): advocacy disc + receptivity ring on
-                // the spectrum, centre pole named at the middle,
-                // appetite on the vertical arm centred on the puck.
-                // Same {line, intensity} record as the gradient rows
-                // this replaces; marks/flags/note untouched.
-                setOnlyWrap(switchboxWrap);
-                sxSyncCrossSliderPlacard(shape);
-            } else {
-                // 2-Pole Interactive Topic: Directly render designated rating widget (2D Switchbox vs Linear Sliders)
-                if (shape.widget === "linear-sliders" || (shape.keys && shape.keys[0] === "give" && shape.keys[1] === "receive")) {
-                    // Give/receive (granularity audit 2026-12-12):
-                    // two independent appetite sliders with the
-                    // topic's own labels, not a leaning gradient.
-                    // Values are the stored give/receive poles;
-                    // both can be 100.
-                    setOnlyWrap(linearRatings);
-                    recvRow && (recvRow.hidden = !1);
-                    role3Row && (role3Row.hidden = !0);
-                    role4Row && (role4Row.hidden = !0);
-                    role5Row && (role5Row.hidden = !0);
-                    role6Row && (role6Row.hidden = !0);
-                    role7Row && (role7Row.hidden = !0);
-                    role8Row && (role8Row.hidden = !0);
-                    giveLabel && (giveLabel.textContent = shape.labels[0] || "Give");
-                    recvLabel && (recvLabel.textContent = shape.labels[1] || "Receive");
-                    /* Per-key display: bind writes via shape.keys, so the readout must
-                       read the same keys — not give/receive (a non-role dipole's
-                       keys are its pole slugs). No Sexcapades topic returns
-                       "linear-sliders", so this branch is unreachable for Sexcapades. */
-                    const k0 = (shape.keys && shape.keys[0]) || "give", k1 = (shape.keys && shape.keys[1]) || "receive";
-                    sxSetPoleTip(giveLabel, id, k0);
-                    sxSetPoleTip(recvLabel, id, k1);
-                    give.value = rec[k0 + "Known"] ? rec[k0] : 0;
-                    recv && (recv.value = rec[k1 + "Known"] ? rec[k1] : 0);
-                    giveOut && (giveOut.textContent = rec[k0 + "Known"] ? String(Math.round(rec[k0])) : "Unrated");
-                    recvOut && (recvOut.textContent = rec[k1 + "Known"] ? String(Math.round(rec[k1])) : "Unrated");
-                } else {
-                    setOnlyWrap(switchboxWrap);
-                    // Pole-space gate (2026-12-01): the census's 177
-                    // placement-form pair topics get the two-puck
-                    // pole-space canvas; every other pair topic keeps
-                    // the cross-slider.
-                    if (typeof sxIsPoleSpaceTopic === "function" && sxIsPoleSpaceTopic(id) && shape.keys && shape.keys.length >= 2) sxSyncPoleSpacePlacard(shape);
-                    else sxSyncCrossSliderPlacard(shape);
-                }
+            wrap.hidden = false;
+            const clearBtn = e.byId("markCanonicalClear");
+            if (clearBtn && !clearBtn.dataset.sxCanonicalBound) {
+                clearBtn.dataset.sxCanonicalBound = "1";
+                clearBtn.addEventListener("click", () => {
+                    if (!Qr) return;
+                    window.SX.sxClearCanonicalTopic(Qr, sxActiveProfileId());
+                    sxSyncMarkRatings(Qr);
+                    sxRequestMapPaint();
+                });
             }
-            sxSyncLinearIntensities(id, rec, shape);
-            // W1B-3 (usability Wave 1B, fix 2026-12-09): keep the ARIA
-            // value attributes in sync on every placard range input.
-            // Native range inputs do not expose aria-valuenow via
-            // getAttribute unless it is set explicitly, and the gate
-            // requires valuenow/min/max on every placard slider.
+            /* The placard rating form is the canonical widget-library
+               widget (2026-12-16): one renderer for every declared
+               shape -- pair disc/ring on one line, give/receive two
+               independent lines, single this-appeals, line, triangle/
+               radar/compass, per-pole sliders. Placard head keeps
+               marks/flags/title; Your reasons + note stay below. */
+            window.SX.sxMountCanonicalWidget(host, id, sxActiveProfileId(), {
+                hideTitle: true,
+                onRelease: () => { sxRequestMapPaint(); }
+            });
             sxSyncPlacardRangeAria();
         }
         function sxSyncPlacardRangeAria() {
@@ -30297,10 +24811,6 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
                 input.setAttribute("aria-valuenow", String(v));
             });
         }
-        // Live drags: a delegated input listener keeps aria-valuenow
-        // current while the user drags a placard range input. Registered
-        // once (guarded) — programmatic sets are covered by the sync
-        // above, which runs on every placard sync.
         if (typeof window !== "undefined" && !window.__sxPlacardRangeAriaWired) {
             window.__sxPlacardRangeAriaWired = true;
             document.addEventListener("input", function (ev) {
@@ -30322,372 +24832,9 @@ var Qr = null, Jr = null, eo = null, to = !1, no = null;
            four numbers written out longhand, in sync both ways. */
 
 /* --- Module: 03e1-mark-dialog.js --- */
-        var sxCrossPlacard = null;
-        // The current topic's pole keys (shape.keys): the placement
-        // flank read/write needs them to find the spectrum position
-        // inside a per-pole placement object. Set on every sync; null
-        // when the shape carries none (classic pair topics read/write
-        // flat give/receive numbers, and the object branch is skipped).
-        var sxCrossPlacardKeys = null;
-        // Trilinear-line topics wear the same cross-slider pair
-        // (2026-12-12): state/write route to the line helpers, which
-        // read/write {line, intensity} per flank.
-        var sxCrossPlacardLine = false;
-        function sxCrossPlacardState(dir) {
-            if (!Qr) return null;
-            var rec = sxDecodeTopicStance(Qr, sxActiveProfileId());
-            if (sxCrossPlacardLine) return sxCrossLineFlankState(rec, dir);
-            return sxCrossFlankState(rec, dir, sxCrossPlacardKeys);
-        }
-        function sxCrossPlacardWrite(dir, value) {
-            if (!Qr) return;
-            if (sxCrossPlacardLine) { sxCrossWriteLineFlank(Qr, dir, value, sxActiveProfileId()); return; }
-            sxCrossWriteFlank(Qr, dir, value, sxActiveProfileId(), sxCrossPlacardKeys);
-        }
-        function sxCrossPlacardRelease() {
-            if (Qr) { sxSyncMarkRatings(Qr); sxRequestMapPaint(); }
-        }
-        // The flank keys for the current topic: give/receive on the
-        // classic skin, advocacy/receptivity on stance skins (the
-        // cross slider reads/writes the real keys, so a stance pair
-        // topic shows live advocacy/receptivity pucks, not ghosts).
-        function sxCrossPlacardFlanks() {
-            return sxDualPlacements(Qr) ? ["advocacy", "receptivity"] : ["give", "receive"];
-        }
-        function sxBindCrossSliderPlacard() {
-            var clearBtn = e.byId("markSwitchboxClear");
-            if (clearBtn && !clearBtn.dataset.sxCrossBound) {
-                clearBtn.dataset.sxCrossBound = "1";
-                clearBtn.addEventListener("click", () => {
-                    if (!Qr) return;
-                    var fl = sxCrossPlacardFlanks();
-                    if (sxDualPlacements(Qr) && typeof sxClearAdvocacyReceptivity === "function") {
-                        // Placement flanks clear through the placement
-                        // clearer (it drops the object and its flat
-                        // mirror keys); the flat Fo() path would leave
-                        // the placement object behind.
-                        fl.forEach(k => sxClearAdvocacyReceptivity(Qr, k, sxActiveProfileId()));
-                    } else if (sxCrossPlacardLine) {
-                        sxCrossWriteLineFlank(Qr, "give", null, sxActiveProfileId());
-                    } else {
-                        fl.forEach(k => { sxClearTopicRating(Qr, k, !1); sxClearTopicRating(Qr, k + "Intensity", !1); });
-                    }
-                    sxSyncMarkRatings(Qr);
-                    sxRequestMapPaint();
-                });
-            }
-            var host = e.byId("markCrossSliderHost");
-            // Self-healing bind (2026-12-02, FIX 2 + FIX 3): the bind
-            // guard used to be the host's dataset.bound flag alone, but
-            // that flag (a DOM attribute) can outlive the sxCrossPlacard
-            // registry (a JS variable) — bound set, registry null — and
-            // then every sxSyncCrossSliderPlacard early-returns, so the
-            // placard never re-points its labels or values on a topic
-            // change (stale "Give"/"Receive" labels; a dragged flank's
-            // values leak onto the next topic). If the registry is null,
-            // drop any orphaned sliders and re-bind cleanly. When the
-            // registry is set, this is the same early return as before.
-            if (!host) return;
-            if (host.dataset.bound && sxCrossPlacard) return;
-            if (!sxCrossPlacard) {
-                host.innerHTML = "";
-                delete host.dataset.bound;
-            }
-            host.dataset.bound = "1";
-            var fl = sxCrossPlacardFlanks();
-            var first = sxCreateCrossSlider({ dir: fl[0], get: () => sxCrossPlacardState(fl[0]), onChange: v => sxCrossPlacardWrite(fl[0], v), onRelease: () => sxCrossPlacardRelease() });
-            var second = sxCreateCrossSlider({ dir: fl[1], get: () => sxCrossPlacardState(fl[1]), onChange: v => sxCrossPlacardWrite(fl[1], v), onRelease: () => sxCrossPlacardRelease() });
-            sxMountCrossPair(host, first, second);
-            sxCrossPlacard = { first: first, second: second };
-        }
-        function sxSyncCrossSliderPlacard(shape) {
-            sxBindCrossSliderPlacard();
-            // A pole-space topic may have used this wrap before this
-            // sync: put the cross-slider host back and the canvas away.
-            var psStage = e.byId("markPoleSpaceStage");
-            if (psStage) psStage.hidden = !0;
-            var csHost = e.byId("markCrossSliderHost");
-            if (csHost) csHost.hidden = !1;
-            var swTitle = e.byId("markSwitchboxTitle");
-            if (swTitle) swTitle.textContent = "Cross Slider";
-            if (!sxCrossPlacard) return;
-            var isLine = Boolean(shape && shape.widget === "trilinear-line");
-            sxCrossPlacardLine = isLine;
-            var cfg = isLine ? sxCrossLineConfigFor(Qr, shape) : sxCrossSliderConfigFor(Qr, shape);
-            sxCrossPlacardKeys = cfg.keys;
-            sxCrossPlacard.second.root.hidden = Boolean(cfg.single);
-            var fl = cfg.flanks;
-            sxCrossPlacard.first.setDir(fl[0], () => sxCrossPlacardState(fl[0]), v => sxCrossPlacardWrite(fl[0], v));
-            sxCrossPlacard.second.setDir(fl[1], () => sxCrossPlacardState(fl[1]), v => sxCrossPlacardWrite(fl[1], v));
-            sxCrossPlacard.first.setLabel(cfg.firstLabel);
-            sxCrossPlacard.second.setLabel(cfg.secondLabel);
-            sxCrossPlacard.first.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey });
-            sxCrossPlacard.second.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey });
-            if (typeof sxSetPoleTip === "function" && Qr) {
-                sxSetPoleTip(sxCrossPlacard.first.labelEl, Qr, cfg.firstTipKey);
-                sxSetPoleTip(sxCrossPlacard.second.labelEl, Qr, cfg.secondTipKey);
-            }
-            sxCrossPlacard.first.render();
-            sxCrossPlacard.second.render();
-        }
-        // --- Pole-space placard glue (2026-12-01, Phase 1) ---
-        // The two-puck pole-space control for the gated topics of
-        // 03f4: one instance bound once to the restored canvas, re-
-        // pointed at the current topic on every sync, exactly the
-        // cross-slider pair's pattern. Its getters read the live
-        // decoded record; its writes set the flank's two pole values
-        // and its intensity through the placement persister, and a
-        // null write clears that flank through the placement clearer.
-        var sxPoleSpacePlacard = null;
-        var sxPoleSpacePlacardKeys = null;
-        function sxPoleSpacePlacardState(dir) {
-            if (!Qr || !sxPoleSpacePlacardKeys) return null;
-            var rec = sxDecodeTopicStance(Qr, sxActiveProfileId());
-            if (!rec || !rec[dir + "Known"] || !rec[dir] || "object" != typeof rec[dir]) return null;
-            var fs = sxCrossFlankState(rec, dir, sxPoleSpacePlacardKeys);
-            if (!fs) return null;
-            return {
-                v0: sxPoleSpaceClamp(rec[dir][sxPoleSpacePlacardKeys[0]]),
-                v1: sxPoleSpaceClamp(rec[dir][sxPoleSpacePlacardKeys[1]]),
-                intensity: fs.app
-            };
-        }
-        function sxPoleSpacePlacardWrite(dir, value) {
-            if (!Qr || !sxPoleSpacePlacardKeys) return;
-            if (null === value || undefined === value) {
-                if (typeof sxClearAdvocacyReceptivity === "function") sxClearAdvocacyReceptivity(Qr, dir, sxActiveProfileId());
-                return;
-            }
-            var vals = {};
-            vals[sxPoleSpacePlacardKeys[0]] = sxPoleSpaceClamp(value.v0);
-            vals[sxPoleSpacePlacardKeys[1]] = sxPoleSpaceClamp(value.v1);
-            sxPersistAdvocacyReceptivity(Qr, dir, vals, sxPoleSpaceClamp(value.intensity), sxActiveProfileId());
-        }
-        function sxPoleSpacePlacardRelease() {
-            if (Qr) { sxSyncMarkRatings(Qr); sxRequestMapPaint(); }
-        }
-        function sxBindPoleSpacePlacard() {
-            var canvas = e.byId("markPoleSpaceCanvas");
-            if (!canvas) return;
-            // A boot-time sync can bind the canvas before this scope
-            // settles (the flag outlives the instance); re-bind when
-            // the instance is gone or the placard is inert.
-            if (sxPoleSpacePlacard && canvas.dataset.bound) return;
-            canvas.dataset.bound = "1";
-            sxPoleSpacePlacard = sxCreatePoleSpaceSwitchbox(canvas, {
-                get: dir => sxPoleSpacePlacardState(dir),
-                onChange: (dir, v) => sxPoleSpacePlacardWrite(dir, v),
-                onRelease: () => sxPoleSpacePlacardRelease(),
-                readout: {
-                    advVal: e.byId("markPoleSpaceAdvVal"),
-                    recVal: e.byId("markPoleSpaceRecVal"),
-                    role: e.byId("markPoleSpaceRole"),
-                    advName: e.byId("markPoleSpaceAdvName"),
-                    recName: e.byId("markPoleSpaceRecName")
-                }
-            });
-        }
-        function sxSyncPoleSpacePlacard(shape) {
-            sxBindPoleSpacePlacard();
-            var stage = e.byId("markPoleSpaceStage");
-            if (stage) stage.hidden = !1;
-            var host = e.byId("markCrossSliderHost");
-            if (host) host.hidden = !0;
-            var title = e.byId("markSwitchboxTitle");
-            if (title) title.textContent = "Switchbox";
-            if (!sxPoleSpacePlacard) return;
-            var cfg = sxCrossSliderConfigFor(Qr, shape);
-            sxPoleSpacePlacardKeys = cfg.keys;
-            sxPoleSpacePlacard.setContext({
-                labels: [cfg.leftLabel, cfg.rightLabel],
-                flankNames: [cfg.firstLabel, cfg.secondLabel]
-            });
-            sxPoleSpacePlacard.render();
-        }
-        /* Placement intensities for the slider family + switchbox (2026-11-23):
-           the canvas widgets carry disc/ring intensity sliders; the linear
-           family, the line, and the switchbox stored the same per-placement
-           intensity with no slider to write it. These two boxes mirror the
-           canvas pattern -- disc thumb writes advocacy intensity, ring thumb
-           writes receptivity intensity, poles untouched. */
-        function sxWritePlacementIntensity(mode, v) {
-            if (!Qr) return;
-            // Give/receive placard: intensity boxes are the
-            // per-direction appetites (giveIntensity /
-            // receiveIntensity), not advocacy/receptivity flank
-            // intensities -- the two sides are independent.
-            try {
-                const grShape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(Qr) : null;
-                if (grShape && grShape.keys && grShape.keys[0] === "give" && grShape.keys[1] === "receive" && !grShape.single) {
-                    if (typeof sxStoreFlankRating === "function") sxStoreFlankRating(Qr, mode === "receptivity" ? "receiveIntensity" : "giveIntensity", Math.max(-100, Math.min(100, Math.round(Number(v) || 0))), !1, sxActiveProfileId());
-                    return;
-                }
-            } catch (err) { window.SX.sxErrLog("03e1-mark-dialog:gr-intensity", err); }
-            try {
-                const o = sxRatingsForProfile(sxActiveProfileId());
-                const raw = (o && o[Qr] && typeof o[Qr] === "object") ? o[Qr] : {};
-                const placement = (raw[mode] && typeof raw[mode] === "object") ? raw[mode] : {};
-                const values = {};
-                Object.keys(placement).forEach(k => { if (k !== "intensity") values[k] = placement[k]; });
-                if (typeof sxWritePlacement === "function") sxWritePlacement(Qr, mode, Object.assign(values, { intensity: v }), sxActiveProfileId());
-                else if (typeof sxPersistIntensity === "function") sxPersistIntensity(Qr, v, sxActiveProfileId());
-            } catch (err) { window.SX.sxErrLog("03e1-mark-dialog:92", err); }
-        }
-        function sxSyncLinearIntensities(id, rec, shape) {
-            const linBox = e.byId("markLinearIntensityBox"), swBox = e.byId("markSwitchboxIntensityBox");
-            if (!linBox && !swBox) return;
-            // Cross slider carries appetite per flank via puck vertical travel;
-            // keep both vertical intensity boxes hidden whenever it is active.
-            const switchboxWrap = e.byId("markSwitchboxWrap");
-            const crossActive = Boolean(switchboxWrap && !switchboxWrap.hidden && e.byId("markCrossSliderHost"));
-            if (crossActive) {
-                if (linBox) linBox.hidden = true;
-                if (swBox) swBox.hidden = true;
-                return;
-            }
-            const w = (shape && shape.widget) || "";
-            const isGiveReceive = Boolean(shape && shape.keys && shape.keys[0] === "give" && shape.keys[1] === "receive" && !shape.single);
-            const inLinear = w === "linear-sliders" || w === "trilinear-sliders" || w === "quad-sliders" || w === "monopole-slider" || w === "trilinear-line" || Boolean(shape && shape.single) || isGiveReceive;
-            const inSwitch = w === "xy-switchbox";
-            let dual = false;
-            try { dual = typeof sxDualPlacements === "function" && sxDualPlacements(id); } catch (err) { dual = false; }
-            // Flat-line records (scalar "line", no placements) keep today's
-            // behavior; the box serves dual-placement records only.
-
-            if (linBox) linBox.hidden = !(inLinear && (dual || isGiveReceive));
-            if (swBox) swBox.hidden = !(inSwitch && dual);
-            if ((!inLinear && !inSwitch) || (!dual && !isGiveReceive)) return;
-            if (isGiveReceive && linBox) {
-                // Appetite boxes are per-direction here:
-                // appetite@give / appetite@receive, stored
-                // giveIntensity / receiveIntensity, labelled with
-                // the topic's own words.
-                const labels = (shape && shape.labels) || ["Give", "Receive"];
-                const cols = linBox.querySelectorAll(".mark-tri-slider-label");
-                if (cols[0]) { cols[0].textContent = "● " + (labels[0] || "Give") + " appetite"; cols[0].title = labels[0] || "Give"; }
-                if (cols[1]) { cols[1].textContent = "○ " + (labels[1] || "Receive") + " appetite"; cols[1].title = labels[1] || "Receive"; }
-                const seedGR = (known, v, fallback) => known && Number.isFinite(Number(v)) ? Math.round(Number(v)) : fallback;
-                const bindGR = (input, out, key, fallback) => {
-                    if (!input) return;
-                    const rec2 = sxDecodeTopicStance(id, sxActiveProfileId()) || {};
-                    const val = seedGR(rec2[key + "Known"], rec2[key], fallback);
-                    input.value = String(Math.max(-100, Math.min(100, val)));
-                    if (out) out.textContent = String(val);
-                    if (!input.dataset.sxBound) {
-                        input.dataset.sxBound = "1";
-                        input.addEventListener("input", () => {
-                            const v = Math.max(-100, Math.min(100, Math.round(Number(input.value) || 0)));
-                            const o2 = document.getElementById(input.id + "Out");
-                            if (o2) o2.textContent = String(v);
-                            sxWritePlacementIntensity(input.id.indexOf("Rec") >= 0 ? "receptivity" : "advocacy", v);
-                        });
-                    }
-                };
-                bindGR(e.byId("markLinearIntensity"), e.byId("markLinearIntensityOut"), "giveIntensity", rec && rec.giveKnown ? Math.round(rec.give) : 0);
-                bindGR(e.byId("markLinearRecIntensity"), e.byId("markLinearRecIntensityOut"), "receiveIntensity", rec && rec.receiveKnown ? Math.round(rec.receive) : 0);
-                return;
-            }
-            const seed = (p) => {
-                if (!p) return 0;
-                if (Number.isFinite(Number(p.intensity))) return Math.round(Number(p.intensity));
-                let best = 0;
-                Object.keys(p).forEach(k => {
-                    if (k === "intensity" || k === "known") return;
-                    const v = Number(p[k]);
-                    if (Number.isFinite(v) && Math.abs(v) > Math.abs(best)) best = v;
-                });
-                return Math.round(best);
-            };
-            const bind = (input, out, mode, p) => {
-                if (!input) return;
-                const val = seed(p);
-                if (typeof sxWidenIntensitySlider === "function") { try { sxWidenIntensitySlider(input, val); } catch (err) { window.SX.sxErrLog("03e1-mark-dialog:131", err); } }
-                const lo = Number(input.min || -100), hi = Number(input.max || 100);
-                input.value = String(Math.max(lo, Math.min(hi, val)));
-                if (out) out.textContent = String(val);
-                if (!input.dataset.sxBound) {
-                    input.dataset.sxBound = "1";
-                    input.addEventListener("input", () => {
-                        const v = Math.max(-400, Math.min(400, Math.round(Number(input.value) || 0)));
-                        if (out) out.textContent = String(v);
-                        sxWritePlacementIntensity(mode, v);
-                    });
-                }
-            };
-            const base = inLinear ? "markLinear" : "markSwitchbox";
-            bind(e.byId(base + "Intensity"), e.byId(base + "IntensityOut"), "advocacy", rec && rec.advocacy);
-            bind(e.byId(base + "RecIntensity"), e.byId(base + "RecIntensityOut"), "receptivity", rec && rec.receptivity);
-        }
-        function sxBindMarkRatings() {
-            sxBindTriangleWidget();
-            sxBindTetradWidget();
-            sxBindCompassWidget();
-            sxBindPentadWidget();
-            sxBindHexadWidget();
-            sxBindHeptadWidget();
-            sxBindOctadWidget();
-            sxBindCrossSliderPlacard();
-            sxBindPoleSpacePlacard();
-            const give = e.byId("markGive"), recv = e.byId("markReceive"), giveOut = e.byId("markGiveOut"), recvOut = e.byId("markReceiveOut");
-            if (!give || give.dataset.bound) return;
-            give.dataset.bound = "1";
-            const show = (input, out, known) => { out && (out.textContent = known ? String(Math.round(Number(input.value))) : "Unrated"); };
-            const getKey = (idx, fallback) => {
-                if (!Qr) return fallback;
-                const shape = sxWidgetConfig(Qr);
-                return (shape.keys && shape.keys[idx]) || fallback;
-            };
-            give.addEventListener("input", () => show(give, giveOut, !0));
-            give.addEventListener("change", () => {
-                if (Qr) {
-                    if (sxIsTrilinearDual(Qr)) sxCommitLinePlacement(Qr, "advocacy", Number(give.value), sxActiveProfileId(), !0);
-                    else sxStoreFlankRating(Qr, getKey(0, "give"), Number(give.value), !0);
-                    sxSyncMarkRatings(Qr);
-                }
-            });
-            e.byId("markGiveClear") && e.byId("markGiveClear").addEventListener("click", () => {
-                if (Qr) {
-                    if (sxIsTrilinearDual(Qr)) sxCommitLinePlacement(Qr, "advocacy", NaN, sxActiveProfileId(), !0);
-                    else sxClearTopicRating(Qr, getKey(0, "give"), !0);
-                    sxSyncMarkRatings(Qr);
-                }
-            });
-            if (recv) {
-                recv.addEventListener("input", () => show(recv, recvOut, !0));
-                recv.addEventListener("change", () => {
-                    if (Qr) {
-                        if (sxIsTrilinearDual(Qr)) sxCommitLinePlacement(Qr, "receptivity", Number(recv.value), sxActiveProfileId(), !0);
-                        else sxStoreFlankRating(Qr, getKey(1, "receive"), Number(recv.value), !0);
-                        sxSyncMarkRatings(Qr);
-                    }
-                });
-                e.byId("markReceiveClear") && e.byId("markReceiveClear").addEventListener("click", () => {
-                    if (Qr) {
-                        if (sxIsTrilinearDual(Qr)) sxCommitLinePlacement(Qr, "receptivity", NaN, sxActiveProfileId(), !0);
-                        else sxClearTopicRating(Qr, getKey(1, "receive"), !0);
-                        sxSyncMarkRatings(Qr);
-                    }
-                });
-            }
-            [3, 4, 5, 6, 7, 8].forEach(idx => {
-                const input = e.byId("markRole" + idx);
-                const out = e.byId("markRole" + idx + "Out");
-                const clear = e.byId("markRole" + idx + "Clear");
-                if (!input) return;
-                const fallback = "role" + idx;
-                input.addEventListener("input", () => show(input, out, !0));
-                input.addEventListener("change", () => {
-                    if (!Qr) return;
-                    sxStoreFlankRating(Qr, getKey(idx - 1, fallback), Number(input.value), !0);
-                    sxSyncMarkRatings(Qr);
-                });
-                clear && clear.addEventListener("click", () => {
-                    if (!Qr) return;
-                    sxClearTopicRating(Qr, getKey(idx - 1, fallback), !0);
-                    sxSyncMarkRatings(Qr);
-                });
-            });
-        }
+        /* Placard rating form: canonical widget host mounts on every
+           sync (03e1a); no app-side renderer binds here any more. */
+        function sxBindMarkRatings() {}
         function sxOpenMarkPlacard(e, t, i, a = {}) {
             if (Rt || !sxNodeRegistry[e]) return;
             Qr && Qr !== e && sxSavePlacardNote();
@@ -32340,10 +26487,13 @@ var xs = 0;
             // owner ruling 2026-11-25) re-renders it here, in place
             // of the range-input loop below (which finds no inputs
             // on such a row).
-            if (e.__sxCrossPair) { e.__sxCrossPair.first.render(); e.__sxCrossPair.second.render(); }
-            // A row carrying the two-puck pole-space canvas (gated
-            // pair topics, Phase 2) re-renders it here the same way.
-            if (e.__sxPoleSpace) { e.__sxPoleSpace.render(); }
+            if (e.__sxCanonicalHost && e.__sxCanonicalTopic &&
+                !e.__sxCanonicalHost.querySelector(".dragging")) {
+                window.SX.sxMountCanonicalWidget(e.__sxCanonicalHost, e.__sxCanonicalTopic, n, {
+                    compact: true,
+                    onRelease: () => { sxSyncOutlineRow(e); }
+                });
+            }
             e.querySelectorAll("[data-outline-direction]").forEach(e => {
                 const t = e.dataset.outlineDirection, place = e.dataset.placement;
                 let known, val, app;
@@ -32383,8 +26533,6 @@ var xs = 0;
             const sh = e.querySelector("[data-outline-note-shared]");
             if (sh) sh.checked = l ? sxIsNoteShared(n, t) : false;
             if (o) o.dataset.noteShared = String(l ? sxIsNoteShared(n, t) : false);
-            const inline = e.querySelector(".outline-inline-widget");
-            inline && inline.__sxRedraw && inline.__sxRedraw();
         }
         function sxOutlineChildRows(e, t) {
             return Array.from(e.querySelectorAll(".outline-row[data-outline-parent]")).filter(e => e.dataset.outlineParent === t);
@@ -32498,242 +26646,17 @@ var xs = 0;
             p.setAttribute("aria-expanded", "false"), u.append(p), r.append(u), n.append(r);
             const h = document.createElement("div");
             h.className = "outline-rating-group";
-            if (i.octad || i.heptad || i.hexad || i.pentad || i.tetrad || i.triangle || i.triple) {
-                const inline = document.createElement("div");
-                inline.className = "outline-inline-widget";
-                inline.innerHTML = '<canvas class="outline-inline-canvas" width="148" height="148" aria-label="Topic widget"></canvas>' +
-                    '<label class="outline-inline-intensity"><span>Intensity</span><input class="outline-inline-slider mark-thumb-disc" type="range" min="-100" max="100" step="1" value="0" aria-label="Advocacy intensity"><output class="outline-inline-out">0</output></label>' +
-                    '<label class="outline-inline-intensity outline-inline-rec" hidden=""><span>○ Rec</span><input class="outline-inline-slider outline-inline-rec-slider mark-thumb-ring" type="range" min="-100" max="100" step="1" value="0" aria-label="Receptivity intensity"><output class="outline-inline-rec-out">—</output></label>' +
-                    '<button class="outline-inline-clear" type="button">Clear</button><div class="outline-inline-readout mark-triangle-readout"></div>';
-                h.append(inline);
-                typeof window.sxOpenHotListWidgetPopup === "function" && window.sxOpenHotListWidgetPopup(e.id, t, inline);
-            } else if (i.widget === "trilinear-line") {
-                const r = document.createElement("div");
-                r.className = "outline-rating outline-rating-trilinear";
-                const poleBar = document.createElement("div");
-                poleBar.className = "outline-trilinear-poles";
-                const triParts = i.labels.length === 2 ? [i.labels[0] || "", "", i.labels[1] || ""] : [i.labels[0] || "", i.labels[1] || "", i.labels[2] || ""];
-                const poleClasses = ["tri-pole-left", "tri-pole-center", "tri-pole-right"];
-                triParts.forEach((p, idx) => {
-                    const sp = document.createElement("span");
-                    sp.className = `outline-trilinear-pole ${poleClasses[idx]}`;
-                    sp.textContent = p;
-                    const poleKey = i.labels.length === 2 ? ((i.poleKeys && i.poleKeys[idx === 2 ? 1 : 0]) || null) : ((i.poleKeys && i.poleKeys[idx]) || (i.keys && i.keys[idx]));
-                    if (typeof sxSetPoleTip === "function") sxSetPoleTip(sp, e.id, poleKey);
-                    if (!sp.getAttribute("data-ui-tooltip") && p) {
-                        const fallbackTip = (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, poleKey) : null) || p;
-                        const sep = fallbackTip.indexOf(" — ");
-                        const tipName = sep !== -1 ? fallbackTip.slice(0, sep).trim() : p;
-                        const tipDef = sep !== -1 ? fallbackTip.slice(sep + 3).trim() : fallbackTip;
-                        sp.setAttribute("data-ui-tooltip", fallbackTip);
-                        sp.setAttribute("data-tooltip-name", tipName);
-                        sp.setAttribute("data-tooltip-definition", tipDef);
-                        sp.setAttribute("data-tooltip-tap-first", "");
-                        sp.dataset.ratingTooltip = fallbackTip;
-                    }
-                    // Pole colour from sxPoleColor, the single source
-                    // the hovertip name uses — not the CSS position
-                    // palette (kept only as a no-JS-colour fallback).
-                    if (poleKey && typeof sxPoleColor === "function") {
-                        const poleCol = sxPoleColor(e.id, poleKey);
-                        if (poleCol) sp.style.color = poleCol;
-                    }
-                    sp.tabIndex = 0;
-                    poleBar.appendChild(sp);
-                });
-                // Cross sliders in the row (2026-12-12, owner
-                // order): advocacy disc + receptivity ring on the
-                // spectrum under the pole bar, appetite on the
-                // vertical arm centred on the puck -- the placard
-                // component, compact. Writes {line, intensity}
-                // through the line helpers; no gradient inputs.
-                const cfg = sxCrossLineConfigFor(e.id, i);
-                const fl = cfg.flanks;
-                const host = document.createElement("div");
-                host.className = "outline-cross-host outline-line-cross-host";
-                const getFlank = (dir) => sxCrossLineFlankState(sxDecodeTopicStance(e.id, Go), dir);
-                let pair = null;
-                const renderPair = () => { if (pair) { pair.first.render(); pair.second.render(); } };
-                const writeFlank = (dir, value) => {
-                    sxCrossWriteLineFlank(e.id, dir, value, Go);
-                    renderPair();
-                };
-                const finishGesture = () => { sxSyncOutlineRow(n); };
-                const mk = (dir, label) => sxCreateCrossSlider({ dir: dir, label: label, leftLabel: cfg.leftLabel, rightLabel: cfg.rightLabel, centerLabel: cfg.centerLabel, centerKey: cfg.centerKey, isPoles: true, topicId: e.id, poleKeys: cfg.keys, compact: true, get: () => getFlank(dir), onChange: v => writeFlank(dir, v), onRelease: () => finishGesture() });
-                pair = { first: mk(fl[0], cfg.firstLabel), second: mk(fl[1], cfg.secondLabel) };
-                if (cfg.single) pair.second.root.hidden = true;
-                sxMountCrossPair(host, pair.first, pair.second);
-                n.__sxCrossPair = pair;
-                r.append(poleBar, host);
-                h.append(r);
-            } else if (!i.single && i.keys && i.keys.length === 2 && !(i.keys[0] === "give" && i.keys[1] === "receive")) {
-                // Give/receive topics (351, granularity audit
-                // 2026-12-12) are NOT pair gradients: run it and
-                // face it are independent appetites, both can be
-                // 100. They fall through to the two independent
-                // range sliders below, labelled with the topic's
-                // own words; no leaning, no tradeoff.
-                // Pair topic: the placard's cross slider, in the row
-                // (owner ruling, 2026-11-25 — one widget in three
-                // places: placard, hypermap, hotlist). The two fader
-                // range inputs go away; the row mounts the same cross
-                // slider component the placard mounts (compact), so
-                // the receptivity ring and the appetite arm are here
-                // in the row — the ring can finally be set from the
-                // Hot List / outline row, not only from the popup.
-                // The row's fader drag (03d) gates on
-                // [data-outline-direction], which the cross slider
-                // has none of, and the row's click/dblclick guards
-                // ignore .outline-rating-group, so the slider's own
-                // gestures are undisturbed.
-                // Gated pole-space topics (Phase 2, 2026-12-01, owner
-                // ruling 6) mount the two-puck pole-space canvas in
-                // the row instead: 148x148, the cross pair's height.
-                // Its glue mirrors the placard's -- state from the
-                // decoded placement record, writes through the
-                // placement persister, a null write clears the flank.
-                if (typeof sxIsPoleSpaceTopic === "function" && sxIsPoleSpaceTopic(e.id)) {
-                    const psCfg = sxCrossSliderConfigFor(e.id, i);
-                    const psKeys = psCfg.keys;
-                    const psCanvas = document.createElement("canvas");
-                    psCanvas.className = "outline-polespace-canvas";
-                    psCanvas.width = 148;
-                    psCanvas.height = 148;
-                    psCanvas.tabIndex = 0;
-                    h.append(psCanvas);
-                    const psGet = (dir) => {
-                        const rec = sxDecodeTopicStance(e.id, Go);
-                        if (!rec || !rec[dir + "Known"] || !rec[dir] || "object" != typeof rec[dir]) return null;
-                        const fs = sxCrossFlankState(rec, dir, psKeys);
-                        if (!fs) return null;
-                        return {
-                            v0: sxPoleSpaceClamp(rec[dir][psKeys[0]]),
-                            v1: sxPoleSpaceClamp(rec[dir][psKeys[1]]),
-                            intensity: fs.app
-                        };
-                    };
-                    const psWrite = (dir, value) => {
-                        if (null === value || undefined === value) {
-                            if (typeof sxClearAdvocacyReceptivity === "function") sxClearAdvocacyReceptivity(e.id, dir, Go);
-                        } else {
-                            const vals = {};
-                            vals[psKeys[0]] = sxPoleSpaceClamp(value.v0);
-                            vals[psKeys[1]] = sxPoleSpaceClamp(value.v1);
-                            sxPersistAdvocacyReceptivity(e.id, dir, vals, sxPoleSpaceClamp(value.intensity), Go);
-                        }
-                        if (n.__sxPoleSpace) n.__sxPoleSpace.render();
-                    };
-                    const psInst = sxCreatePoleSpaceSwitchbox(psCanvas, {
-                        pad: 12,
-                        get: psGet,
-                        onChange: psWrite,
-                        onRelease: () => { sxSyncOutlineRow(n); }
-                    });
-                    psInst.setContext({
-                        labels: [psCfg.leftLabel, psCfg.rightLabel],
-                        flankNames: [psCfg.firstLabel, psCfg.secondLabel]
-                    });
-                    n.__sxPoleSpace = psInst;
-                } else {
-                const host = document.createElement("div");
-                host.className = "outline-cross-host";
-                h.append(host);
-                const cfg = sxCrossSliderConfigFor(e.id, i);
-                const fl = cfg.flanks;
-                const keys = cfg.keys;
-                const getFlank = (dir) => sxCrossFlankState(sxDecodeTopicStance(e.id, Go), dir, keys);
-                let pair = null;
-                const renderPair = () => { if (pair) { pair.first.render(); pair.second.render(); } };
-                const writeFlank = (dir, value) => {
-                    sxCrossWriteFlank(e.id, dir, value, Go, keys);
-                    renderPair();
-                };
-                const finishGesture = () => { sxSyncOutlineRow(n); };
-                pair = {
-                    first: sxCreateCrossSlider({ dir: fl[0], label: cfg.firstLabel, leftLabel: cfg.leftLabel, rightLabel: cfg.rightLabel, isPoles: cfg.isPoles, topicId: e.id, poleKeys: keys, compact: true, get: () => getFlank(fl[0]), onChange: v => writeFlank(fl[0], v), onRelease: () => finishGesture() }),
-                    second: sxCreateCrossSlider({ dir: fl[1], label: cfg.secondLabel, leftLabel: cfg.leftLabel, rightLabel: cfg.rightLabel, isPoles: cfg.isPoles, topicId: e.id, poleKeys: keys, compact: true, get: () => getFlank(fl[1]), onChange: v => writeFlank(fl[1], v), onRelease: () => finishGesture() })
-                };
-                if (typeof sxSetPoleTip === "function") {
-                    if (cfg.firstTipKey) sxSetPoleTip(pair.first.labelEl, e.id, cfg.firstTipKey);
-                    if (cfg.secondTipKey) sxSetPoleTip(pair.second.labelEl, e.id, cfg.secondTipKey);
-                }
-                sxMountCrossPair(host, pair.first, pair.second);
-                n.__sxCrossPair = pair;
-                }
-            } else (i.single ? [ "give" ] : i.keys).forEach((n, a) => {
-                const r = document.createElement("label"), o = !i.single && "give" === i.labels[0] && "receive" === i.labels[1];
-                r.className = "outline-rating" + (i.single ? " outline-rating-single" : (i.keys && i.keys[0] === "give" && i.keys[1] === "receive" ? " outline-rating-give-receive" : ""));
-                const s = document.createElement("span");
-                if (i.single) {
-                    // Single topic (2026-12-12, owner): one pole at the
-                    // end of the line, labelled "this appeals" (a named
-                    // sole pole keeps its label there); the far end is
-                    // less appeal. Puck toward "this appeals" = more
-                    // appeal -- never the legacy "everything" label at
-                    // the less end, which read backwards. Pole bar
-                    // spans the track; slider below is full row width,
-                    // same track length/alignment as dual-pole cross
-                    // sliders (34px compact inset each side).
-                    const endLabel = (i.labels && i.labels[0] && i.labels[0] !== "everything") ? i.labels[0] : "this appeals";
-                    s.className = "outline-single-poles";
-                    const less = document.createElement("span");
-                    less.className = "outline-single-less", less.textContent = "less appeal";
-                    const more = document.createElement("span");
-                    more.className = "outline-single-more", more.textContent = endLabel;
-                    s.append(less, more);
-                } else {
-                    s.className = "outline-rating-label", s.textContent = o ? n : i.labels[a] || n;
-                    // Give/receive label wears its pole colour, the
-                    // same source the hovertip name paints.
-                    if (i.keys && i.keys[0] === "give" && typeof sxPoleColor === "function") {
-                        const pc = sxPoleColor(e.id, n);
-                        if (pc) s.style.color = pc;
-                    }
-                }
-                const l = o ? function(e, t, n = sxActiveProfileId()) {
-                    const i = sxWidgetConfig(e, n);
-                    if (i.single || "give" !== i.labels[0] || "receive" !== i.labels[1]) return "";
-                    const a = sxGiveReceiveNounText(e, t), r = sxNodeLabelText(e, n), o = e => String(e || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, " ");
-                    return a && o(a) !== o(r) ? `${"receive" === t ? "Receive" : "Give"}: ${a}` : "";
-                }(e.id, n, t) : "";
-                // Hovertip for EVERY pole, not just give/receive pairs
-                // (2026-11-19): the placard's pole line is the first
-                // source (skin topics carry a "Label — text" line per
-                // pole); fall back to the pole's full label so the tip
-                // always names the whole pole. No native title here —
-                // the shared popup is this row's one tooltip, and a
-                // title would arrive late and overlap it.
-                const grTip = (i.keys && i.keys[0] === "give" && i.keys[1] === "receive" && !i.single)
-                    ? `${s.textContent} — Independent appetite: slide right for more, left for less or aversion. This side does not trade off against “${i.labels[1 - a] || ""}” — both can be 100. Pull up/down while dragging for its separate appetite arm.`
-                    : "";
-                const tip = i.single
-                    ? `${s.lastChild.textContent} — Slide toward “${s.lastChild.textContent}” (right) to vote for more appeal; slide away toward “less appeal” (left) for less or none. The further right, the more this appeals to you.`
-                    : grTip || l || (typeof window.SX.SX_POLE_LINE_FOR === "function" ? window.SX.SX_POLE_LINE_FOR(e.id, n) : null) || (o ? "" : s.textContent);
-                if (tip) {
-                    r.dataset.ratingTooltip = tip;
-                    r.setAttribute("data-tooltip-tap-first", "");
-                    r.setAttribute("data-ui-tooltip", tip);
-                    r.setAttribute("data-tooltip-topic-id", e.id);
-                    r.setAttribute("data-tooltip-pole-key", i.single ? ((i.keys && i.keys[0]) || "self") : n);
-                    const sep = tip.indexOf(" — ");
-                    if (sep !== -1) {
-                        r.setAttribute("data-tooltip-name", tip.slice(0, sep).trim());
-                        r.setAttribute("data-tooltip-definition", tip.slice(sep + 3).trim());
-                    } else {
-                        r.setAttribute("data-tooltip-name", s.textContent);
-                        r.setAttribute("data-tooltip-definition", tip);
-                    }
-                    // Pole-name color: the shared tooltip paints its name
-                    // in the pole's color; a pole with no color stays plain.
-                    const col = (typeof sxPoleColor === "function") ? sxPoleColor(e.id, n) : null;
-                    if (col) r.setAttribute("data-tooltip-name-color", col);
-                    else r.removeAttribute("data-tooltip-name-color");
-                }
-                const c = document.createElement("input");
-                c.type = "range", c.min = "-100", c.max = "100", c.step = "1", c.value = "0", c.dataset.outlineDirection = n, 
-                c.setAttribute("aria-label", i.single ? `${e.label}, less appeal to ${s.lastChild.textContent}` : `${e.label}, ${s.textContent}${l ? `: ${l.replace(/^[^:]+:\s*/, "")}` : ""}`);
-                const d = document.createElement("output");
-                r.append(s, c, d), h.append(r);
+            /* Hot List rating form is the canonical widget, compact
+               (2026-12-16): same renderer as placard/Sentinel/library
+               for every shape. Row head already names the topic. */
+            const canonicalHost = document.createElement("div");
+            canonicalHost.className = "outline-canonical-host";
+            h.append(canonicalHost);
+            n.__sxCanonicalHost = canonicalHost;
+            n.__sxCanonicalTopic = e.id;
+            window.SX.sxMountCanonicalWidget(canonicalHost, e.id, t, {
+                compact: true,
+                onRelease: () => { sxSyncOutlineRow(n); }
             });
             n.append(h);
             const g = document.createElement("label");
@@ -49564,22 +43487,7 @@ var sxWheelProb = { dir: 0, acc: 0, n: 0, t: 0 };
 var sxLastNodeTapTime = 0, sxLastNodeTapId = null, sxLastNodeTapX = 0, sxLastNodeTapY = 0, sxPendingNodeTapTimer = null, sxSingleTapTimeout = 0, sxLastDoubleTime = 0;
         function sxReleaseMapGesture(e) {
             sxNoteHoldRelease(e);
-            if (eh.delete(e.pointerId), Cp = !1, qp = null, sxClearPlacardTimer(), Gp && sxStopViewportCamera(), triDragState && triDragState.pointerId === e.pointerId) {
-                const t = triDragState;
-                triDragState = null;
-                sxRequestMapPaint();
-                sxMapPlacardSync(t.id);
-                checkMilestoneTransition(sxActiveProfileId(), t.prevRated);
-                return;
-            }
-            if (radarDragState && radarDragState.pointerId === e.pointerId) {
-                const t = radarDragState;
-                radarDragState = null;
-                sxRequestMapPaint();
-                sxMapPlacardSync(t.id);
-                checkMilestoneTransition(sxActiveProfileId(), t.prevRated);
-                return;
-            }
+            eh.delete(e.pointerId), Cp = !1, qp = null, sxClearPlacardTimer(), Gp && sxStopViewportCamera();
             if (Pp && Pp.pointerId === e.pointerId) {
                 const t = Pp;
                 return Pp = null, void ("pointerup" === e.type && sxClearTopicRating(t.id, t.direction));
@@ -49793,347 +43701,7 @@ var sxLastNodeTapTime = 0, sxLastNodeTapId = null, sxLastNodeTapX = 0, sxLastNod
         // a drag/wheel burst writes use the no-repaint flag and the widget
         // DOM is patched live; one full repaint + placard sync + milestone
         // check happen at gesture end.
-        function sxMapTriMemoryFor(topicId) {
-            // In-memory triad gesture state (session-only, never stored):
-            // the live intensity + weights, mirroring the placard's
-            // in-memory triad state. It is what carries the intensity
-            // through the all-zero crossing, where the stored ratings round
-            // to 0 and can no longer say whether the intensity was +1 or -1.
-            return sxMapTriMemory[topicId] || null;
-        }
-        function sxMapTriRemember(topicId, intensity, w0, w1, w2) {
-            sxMapTriMemory[topicId] = { intensity, w0, w1, w2 };
-        }
-        function sxMapTriIntensity(topicId) {
-            // Live triad intensity: the placard's in-memory intensity when
-            // it is open for this topic; else derived from the stored
-            // ratings exactly as the placard sync does (signed sum of
-            // absolute values); when the stored ratings are all zero, the
-            // map's own gesture memory (if any) carries the intensity
-            // through the zero crossing. Returns 0 when nothing is known;
-            // callers apply the drag-start 70 default where it belongs.
-            if (Qr === topicId && sxTriState.topicId === topicId) return sxTriState.intensity;
-            const shape = sxWidgetConfig(topicId);
-            if (!shape || !shape.keys || shape.keys.length !== 3) return 0;
-            const rec = sxRatingRecord(topicId, sxActiveProfileId());
-            const r0 = rec && rec[shape.keys[0] + "Known"] ? rec[shape.keys[0]] : 0;
-            const r1 = rec && rec[shape.keys[1] + "Known"] ? rec[shape.keys[1]] : 0;
-            const r2 = rec && rec[shape.keys[2] + "Known"] ? rec[shape.keys[2]] : 0;
-            const sumAbs = Math.abs(r0) + Math.abs(r1) + Math.abs(r2);
-            if (sumAbs > 0) return (r0 + r1 + r2 < 0 ? -1 : 1) * sumAbs;
-            const mem = sxMapTriMemoryFor(topicId);
-            return mem ? mem.intensity : 0;
-        }
-        function sxMapTriWeights(topicId) {
-            // Barycentric weights from the stored ratings; when all stored
-            // ratings are zero, keep the placard's in-memory weights if the
-            // placard is open for this topic, else the map's own gesture
-            // memory, else the centroid.
-            const shape = sxWidgetConfig(topicId);
-            const w = { w0: 1 / 3, w1: 1 / 3, w2: 1 / 3 };
-            if (!shape || !shape.keys || shape.keys.length !== 3) return w;
-            const rec = sxRatingRecord(topicId, sxActiveProfileId());
-            const a0 = rec && rec[shape.keys[0] + "Known"] ? Math.abs(rec[shape.keys[0]]) : 0;
-            const a1 = rec && rec[shape.keys[1] + "Known"] ? Math.abs(rec[shape.keys[1]]) : 0;
-            const a2 = rec && rec[shape.keys[2] + "Known"] ? Math.abs(rec[shape.keys[2]]) : 0;
-            const sum = a0 + a1 + a2;
-            if (sum > 0) { w.w0 = a0 / sum; w.w1 = a1 / sum; w.w2 = a2 / sum; }
-            else if (Qr === topicId && sxTriState.topicId === topicId && (sxTriState.w0 + sxTriState.w1 + sxTriState.w2) > 0) {
-                w.w0 = sxTriState.w0; w.w1 = sxTriState.w1; w.w2 = sxTriState.w2;
-            } else {
-                const mem = sxMapTriMemoryFor(topicId);
-                if (mem && (mem.w0 + mem.w1 + mem.w2) > 0) { w.w0 = mem.w0; w.w1 = mem.w1; w.w2 = mem.w2; }
-            }
-            return w;
-        }
-        function sxMapPlacardSync(topicId) {
-            // Gesture-end placard sync: only when the placard is open for
-            // this same topic; the sync re-derives the placard widget state
-            // (sliders/capsule/puck/point + pole tips) from stored ratings.
-            if (!topicId) return;
-            try {
-                if (Qr === topicId && Pr && !Pr.hidden && typeof sxSyncMarkRatings === "function") sxSyncMarkRatings(topicId);
-            } catch (err) { window.SX.sxErrLog("map-placard-sync", err); }
-        }
-        function sxMapPatchTriLive(topicId, v0, v1, v2, bary, values, intensity) {
-            // Live DOM patch for the on-map triangle: puck position/fill,
-            // vertex-dot emphasis by weight, gradient brightness by
-            // |intensity| (mirrors the placard draw's brightness rule).
-            const ctl = In.querySelector(`.map-triad-control[data-id="${CSS.escape(topicId)}"]`);
-            if (!ctl) return;
-            if (!ctl.classList.contains("active-rating")) {
-                In.querySelectorAll(".active-rating").forEach(el => el.classList.remove("active-rating"));
-                ctl.classList.add("active-rating");
-            }
-            const puck = ctl.querySelector(".map-triangle-puck");
-            if (puck) {
-                const at = sxMapTriadPuckAt(v0, v1, v2, bary.w0, bary.w1, bary.w2);
-                puck.setAttribute("cx", at.x.toFixed(1));
-                puck.setAttribute("cy", at.y.toFixed(1));
-                puck.setAttribute("fill", sxInterestColor(sxSignedIntensity(values)));
-            }
-            const dots = ctl.querySelectorAll("circle:not(.map-triangle-puck)");
-            dots.forEach((dot, k) => {
-                const w = [bary.w0, bary.w1, bary.w2][k];
-                if (w === undefined) return;
-                dot.setAttribute("fill-opacity", (0.3 + 0.7 * w).toFixed(2));
-            });
-            const br = 0.28 + 0.72 * (Math.abs(intensity) / 100);
-            ctl.querySelectorAll("linearGradient stop").forEach(stop => {
-                if (!stop.dataset.sxBaseOp) stop.dataset.sxBaseOp = stop.getAttribute("stop-opacity") || "0.35";
-                stop.setAttribute("stop-opacity", (parseFloat(stop.dataset.sxBaseOp) * br).toFixed(2));
-            });
-        }
-        function sxMapPatchRadarLive(topicId, type, cx, cy, vertices, values) {
-            // Live DOM patch for an on-map radar: deformed polygon points
-            // + vertex dots moved to the deformed positions. Creates the
-            // deformed polygon if the paint never emitted one (all-zero
-            // start: pentad/tetrad only emit it when some value > 0).
-            const ctl = In.querySelector(`.map-${type}-control[data-id="${CSS.escape(topicId)}"]`);
-            if (!ctl) return;
-            const sxMapRadarMaxAbs = Math.max(...values.map(v => Math.abs(v || 0)), 0);
-            const pts = vertices.map((v, k) => {
-                const d = sxMapRadarMaxAbs > 0 ? Math.abs(values[k] || 0) / sxMapRadarMaxAbs : 0;
-                return { x: cx + (v.x - cx) * d, y: cy + (v.y - cy) * d };
-            });
-            const ptsStr = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-            let def = ctl.querySelector("polygon[fill-opacity]");
-            const maxV = sxSignedIntensity(values);
-            if (!def) {
-                const hit = ctl.querySelector(".direction-hit");
-                if (!hit) return;
-                def = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
-                def.setAttribute("fill-opacity", "0.55");
-                def.setAttribute("stroke", "#ffffff");
-                def.setAttribute("stroke-width", "1.4");
-                hit.parentNode.insertBefore(def, hit);
-            }
-            def.setAttribute("points", ptsStr);
-            def.setAttribute("fill", sxInterestColor(maxV));
-            const dots = ctl.querySelectorAll("circle");
-            dots.forEach((dot, k) => {
-                if (!pts[k]) return;
-                dot.setAttribute("cx", pts[k].x.toFixed(1));
-                dot.setAttribute("cy", pts[k].y.toFixed(1));
-            });
-        }
-        function sxMapClientToLocal(e, el) {
-            // Convert a pointer event's client coords into an SVG element's
-            // own local space. The element's getScreenCTM includes every
-            // ancestor transform, including its control group's own
-            // translate/rotate. The map-root conversion
-            // (__sxScreenCtm(In)) lands in the camera group's space, which
-            // is NOT a control's local space when the control carries a
-            // non-identity transform - quad-compass controls do (a
-            // translate of several hundred local units), so a root-space
-            // pointer measured against local-space vertices read ~30% off
-            // (drag-from-zero gave 100/40/40/40 instead of 80/25/25/25).
-            // Controls with an identity transform are unaffected: the two
-            // conversions agree there. Returns null when the element has
-            // no CTM (callers fall back to the root conversion).
-            try {
-                const ctm = el && el.getScreenCTM ? el.getScreenCTM() : null;
-                if (!ctm) return null;
-                const pt = Cn.createSVGPoint();
-                pt.x = e.clientX; pt.y = e.clientY;
-                return pt.matrixTransform(ctm.inverse());
-            } catch (err) { window.SX.sxErrLog("client-to-local", err); return null; }
-        }
-        function sxMapRadarVertices(hitEl, type) {
-            // Reference vertices (in key order: Ka emits vertex k for key
-            // k) from a radar hit polygon's points attribute, with angles.
-            const poly = hitEl.classList.contains(`map-${type}-hit`) ? hitEl : hitEl.querySelector(`.map-${type}-hit`);
-            if (!poly) return null;
-            const ctl = poly.closest(".direction-control");
-            const cx = ctl ? parseFloat(ctl.dataset.baseCx) : NaN;
-            const cy = ctl ? parseFloat(ctl.dataset.baseCy) : NaN;
-            if (!Number.isFinite(cx) || !Number.isFinite(cy)) return null;
-            const ptsAttr = poly.getAttribute("points") || "";
-            const vertices = ptsAttr.trim().split(/\s+/).map(pair => {
-                const parts = pair.split(",");
-                const x = Number(parts[0]), y = Number(parts[1]);
-                return { x, y, angle: Math.atan2(y - cy, x - cx) };
-            }).filter(v => Number.isFinite(v.x) && Number.isFinite(v.y));
-            if (!vertices.length) return null;
-            return { cx, cy, vertices, r: Math.hypot(vertices[0].x - cx, vertices[0].y - cy), poly };
-        }
-        function sxMapRadarDragStart(e, hitEl, type) {
-            // Tap/drag-a-vertex start, mirroring the placard bind pattern:
-            // closest-axis pick with a 22px screen handle made scale-aware,
-            // drag-from-zero polygon init (dragged = value, others = base =
-            // max(20, value/2), lock once value > base).
-            const topicId = hitEl.dataset.id;
-            if (!topicId) return false;
-            const shape = sxWidgetConfig(topicId);
-            if (!shape || !shape.keys || shape.keys.length < 3) return false;
-            const geom = sxMapRadarVertices(hitEl, type);
-            if (!geom || geom.vertices.length !== shape.keys.length || !(geom.r > 0)) return false;
-            const { cx, cy, vertices, r, poly } = geom;
-            const pt = Cn.createSVGPoint();
-            pt.x = e.clientX; pt.y = e.clientY;
-            // Pointer in the hit polygon's own local space (see the helper:
-            // the map-root conversion is the wrong space when the control
-            // carries its own transform, as quad-compass controls do).
-            const mapPt = sxMapClientToLocal(e, poly) || pt.matrixTransform(__sxScreenCtm(In).inverse());
-            const rec = sxRatingRecord(topicId, sxActiveProfileId());
-            const values = shape.keys.map(k => {
-                const v = rec && rec[k + "Known"] ? rec[k] : 0;
-                return Math.max(-100, Math.min(100, Math.round(v || 0)));
-            });
-            const isAllZero = values.every(v => !v);
-            let handleRadius = 22;
-            try {
-                // 22 screen px expressed in the polygon's local units, so
-                // the closest-axis handle is a real on-screen distance.
-                // (Dividing by the map-root scale instead made it ~0.5px
-                // on screen - drags still worked on-axis, but a tap
-                // slightly off-axis would pick no axis at all.)
-                const ctm = poly.getScreenCTM();
-                const scale = ctm ? Math.hypot(ctm.a, ctm.b) : 0;
-                if (scale > 0) handleRadius = 22 / scale;
-            } catch (err) { window.SX.sxErrLog("radar-handle-scale", err); }
-            const active = sxFindClosestAxis(mapPt.x, mapPt.y, cx, cy, vertices, isAllZero ? null : values, handleRadius);
-            const angle = vertices[active].angle;
-            const dot = (mapPt.x - cx) * Math.cos(angle) + (mapPt.y - cy) * Math.sin(angle);
-            const val = Math.max(0, Math.min(100, Math.round((dot / r) * 100)));
-            let dragFromZero = false, vertexLocked = false, base = 0;
-            if (isAllZero && val > 0) {
-                dragFromZero = true;
-                base = Math.max(20, Math.round(val / 2));
-                for (let k = 0; k < values.length; k++) values[k] = (k === active) ? val : base;
-                if (val > base) vertexLocked = true;
-                sxStorePolygon(topicId, values, !1);
-            } else {
-                values[active] = val;
-                sxStoreFlankRating(topicId, shape.keys[active], val, !1);
-            }
-            radarDragState = {
-                pointerId: e.pointerId, id: topicId, type,
-                cx, cy, vertices, r, activeVertex: active,
-                dragFromZero, vertexLocked, base, values,
-                prevRated: sxOutlineRatedCounts(sxActiveProfileId()).rated
-            };
-            sxMapPatchRadarLive(topicId, type, cx, cy, vertices, values);
-            return true;
-        }
-        function sxMapRadarDragMove(e) {
-            // Returns true when the event was consumed by an active radar
-            // drag (including a stale-geometry cancel).
-            if (!radarDragState || radarDragState.pointerId !== e.pointerId) return false;
-            const st = radarDragState;
-            // Staleness guard: a repaint/settle mid-drag re-emits the hit
-            // polygon; if the reference vertices moved, cancel the drag
-            // rather than writing against stale geometry.
-            const hit = In.querySelector(`.map-${st.type}-hit[data-id="${CSS.escape(st.id)}"]`);
-            if (!hit) { radarDragState = null; return true; }
-            const live = (hit.getAttribute("points") || "").trim().split(/\s+/).map(pair => {
-                const parts = pair.split(",");
-                return { x: Number(parts[0]), y: Number(parts[1]) };
-            });
-            let stale = live.length !== st.vertices.length;
-            if (!stale) for (let k = 0; k < live.length; k++) {
-                if (Math.abs(live[k].x - st.vertices[k].x) > 0.01 || Math.abs(live[k].y - st.vertices[k].y) > 0.01) { stale = true; break; }
-            }
-            if (stale) { radarDragState = null; return true; }
-            const shape = sxWidgetConfig(st.id);
-            if (!shape || !shape.keys || shape.keys.length !== st.vertices.length) { radarDragState = null; return true; }
-            const pt = Cn.createSVGPoint();
-            pt.x = e.clientX; pt.y = e.clientY;
-            const mapPt = sxMapClientToLocal(e, hit) || pt.matrixTransform(__sxScreenCtm(In).inverse());
-            if (st.dragFromZero && !st.vertexLocked) {
-                st.activeVertex = sxClosestVertexByAngle(mapPt.x, mapPt.y, st.cx, st.cy, st.vertices);
-            }
-            const v = st.activeVertex;
-            const angle = st.vertices[v].angle;
-            const dot = (mapPt.x - st.cx) * Math.cos(angle) + (mapPt.y - st.cy) * Math.sin(angle);
-            const val = Math.max(0, Math.min(100, Math.round((dot / st.r) * 100)));
-            if (st.dragFromZero && !st.vertexLocked && val > 0) {
-                const base = Math.max(20, Math.round(val / 2));
-                st.base = base;
-                for (let k = 0; k < st.values.length; k++) st.values[k] = (k === v) ? val : base;
-                if (val > base) st.vertexLocked = true;
-                sxStorePolygon(st.id, st.values, !1);
-            } else {
-                st.values[v] = val;
-                sxStoreFlankRating(st.id, shape.keys[v], val, !1);
-            }
-            sxMapPatchRadarLive(st.id, st.type, st.cx, st.cy, st.vertices, st.values);
-            return true;
-        }
-        function sxMapScheduleWidgetRepaint(topicId, prevRated) {
-            // One trailing full repaint 150ms after the last wheel event in
-            // a burst, then the placard sync + milestone check. The
-            // previous-rated count is the burst's first (pre-write) count.
-            if (sxWidgetWheelPending) {
-                sxWidgetWheelPending.topicId = topicId;
-                try { window.clearTimeout(sxWidgetWheelPending.timer); } catch (_) { window.SX.sxErrLog("06-1-map-widget-gesture:506", _); }
-            } else {
-                sxWidgetWheelPending = { topicId, prevRated, timer: 0 };
-            }
-            sxWidgetWheelPending.timer = window.setTimeout(() => {
-                const pending = sxWidgetWheelPending;
-                sxWidgetWheelPending = null;
-                if (!pending) return;
-                sxRequestMapPaint();
-                sxMapPlacardSync(pending.topicId);
-                checkMilestoneTransition(sxActiveProfileId(), pending.prevRated);
-            }, 150);
-        }
-        function sxMapWidgetWheel(e) {
-            // Delegated widget wheel: returns true when the wheel was
-            // consumed by an on-map n-pole widget (or swallowed on a frozen
-            // map), false to let the existing zoom path run. Runs before any
-            // zoom/debounce state is touched; routing is positional per
-            // event, so leaving the widget releases back to zoom with no
-            // capture state. Mid-drag wheels route the same way; the drag
-            // re-anchors from the pointer on its next move.
-            const tgt = e.target;
-            const wHit = tgt && tgt.closest ? tgt.closest(".map-triangle-hit, .map-tetrad-hit, .map-pentad-hit, .map-hexad-hit, .map-heptad-hit, .map-octad-hit, .map-triangle-puck, .map-triad-control, .map-tetrad-control, .map-pentad-control, .map-hexad-control, .map-heptad-control, .map-octad-control") : null;
-            if (!wHit) return false;
-            e.preventDefault();
-            if (mn.staticMap) return true;
-            const ctl = wHit.closest ? wHit.closest(".direction-control") : null;
-            const topicId = (ctl && ctl.dataset.id) || wHit.dataset.id;
-            const direction = (ctl && ctl.dataset.direction) || wHit.dataset.direction;
-            if (!topicId || !direction) return true;
-            const shape = sxWidgetConfig(topicId);
-            if (!shape || !shape.keys) return true;
-            const step = (e.shiftKey ? 10 : 50) * (e.deltaY < 0 ? 1 : -1);
-            const prevRated = sxOutlineRatedCounts(sxActiveProfileId()).rated;
-            const rec = sxRatingRecord(topicId, sxActiveProfileId());
-            if (direction === "triangle" && shape.keys.length === 3) {
-                const w = sxMapTriWeights(topicId);
-                // Wheel steps from the live intensity (no 70 default here:
-                // the wheel must step through zero to the opposite sign,
-                // which the gesture memory makes possible).
-                const intensity = Math.max(-100, Math.min(100, sxMapTriIntensity(topicId) + step));
-                const v0r = Math.round(w.w0 * intensity);
-                const v1r = Math.round(w.w1 * intensity);
-                const v2r = Math.round(w.w2 * intensity);
-                sxStoreMapTriad(topicId, [ v0r, v1r, v2r ]);
-                sxMapTriRemember(topicId, intensity, w.w0, w.w1, w.w2);
-                const hit = In.querySelector(`.map-triangle-hit[data-id="${CSS.escape(topicId)}"]`);
-                if (hit) {
-                    const vv = [{ x: +hit.dataset.v0x, y: +hit.dataset.v0y }, { x: +hit.dataset.v1x, y: +hit.dataset.v1y }, { x: +hit.dataset.v2x, y: +hit.dataset.v2y }];
-                    sxMapPatchTriLive(topicId, vv[0], vv[1], vv[2], w, [v0r, v1r, v2r], intensity);
-                }
-            } else if (["tetrad", "pentad", "hexad", "heptad", "octad"].indexOf(direction) >= 0) {
-                const scale = (100 + step) / 100;
-                const values = shape.keys.map(k => {
-                    const v = rec && rec[k + "Known"] ? rec[k] : 0;
-                    return Math.max(-100, Math.min(100, Math.round(v * scale)));
-                });
-                sxStorePolygon(topicId, values, !1);
-                const geom = sxMapRadarVertices(In.querySelector(`.map-${direction}-hit[data-id="${CSS.escape(topicId)}"]`) || wHit, direction);
-                if (geom && geom.vertices.length === shape.keys.length) sxMapPatchRadarLive(topicId, direction, geom.cx, geom.cy, geom.vertices, values);
-            } else {
-                return true;
-            }
-            sxMapScheduleWidgetRepaint(topicId, prevRated);
-            return true;
-        }
         Cn.addEventListener("wheel", e => {
-            if (sxMapWidgetWheel(e)) return;
             e.preventDefault();
             if (mn.staticMap) return;
             if (Xp) { cancelAnimationFrame(Xp); Xp = 0; }
@@ -50311,111 +43879,6 @@ var sxNoteHold = null, sxNoteTapTime = 0, sxNoteTapId = null, sxNoteTapX = 0, sx
             const heptadHit = __sxClosestAction(e.target, "heptadHit") || (e.target.closest && e.target.closest(".map-heptad-hit, .map-heptad-control"));
             const octadHit = __sxClosestAction(e.target, "octadHit") || (e.target.closest && e.target.closest(".map-octad-hit, .map-octad-control"));
             const sxWidgetNoteHit = octadHit || heptadHit || hexadHit || pentadHit || tetradHit || triHit;
-            if (sxWidgetNoteHit && 1 === eh.size && sxWidgetNoteOnDown(e, sxWidgetNoteHit.dataset && sxWidgetNoteHit.dataset.id)) return;
-            if (octadHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = octadHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "octad" };
-                    // Tap = set only (owner decision pending): the drag
-                    // starts here; the placard still opens by
-                    // double-tapping the node. The old Pi() call was dead
-                    // (never assigned as a function) and is removed, not
-                    // left guarded.
-                    sxMapRadarDragStart(e, octadHit, "octad");
-                }
-                return;
-            }
-            if (heptadHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = heptadHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "heptad" };
-                    // Tap = set only (owner decision pending); see octad.
-                    sxMapRadarDragStart(e, heptadHit, "heptad");
-                }
-                return;
-            }
-            if (hexadHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = hexadHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "hexad" };
-                    // Tap = set only (owner decision pending); see octad.
-                    sxMapRadarDragStart(e, hexadHit, "hexad");
-                }
-                return;
-            }
-            if (pentadHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = pentadHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "pentad" };
-                    // Tap = set only (owner decision pending); see octad.
-                    sxMapRadarDragStart(e, pentadHit, "pentad");
-                }
-                return;
-            }
-            if (tetradHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = tetradHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "tetrad" };
-                    // Tap = set only (owner decision pending); see octad.
-                    // Quad-compass topics render as this tetrad diamond
-                    // (same drag-a-vertex behaviour; keys in vertex order).
-                    sxMapRadarDragStart(e, tetradHit, "tetrad");
-                }
-                return;
-            }
-            if (triHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = triHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "triangle" };
-                    In.querySelectorAll(".active-rating").forEach(el => el.classList.remove("active-rating"));
-                    const ctl = triHit.closest(".map-triad-control");
-                    ctl && ctl.classList.add("active-rating");
-                }
-                const v0x = parseFloat(triHit.dataset.v0x), v0y = parseFloat(triHit.dataset.v0y);
-                const v1x = parseFloat(triHit.dataset.v1x), v1y = parseFloat(triHit.dataset.v1y);
-                const v2x = parseFloat(triHit.dataset.v2x), v2y = parseFloat(triHit.dataset.v2y);
-                if (Number.isFinite(v0x) && Number.isFinite(v1x) && Number.isFinite(v2x)) {
-                    const v0 = { x: v0x, y: v0y };
-                    const v1 = { x: v1x, y: v1y };
-                    const v2 = { x: v2x, y: v2y };
-                    const pt = Cn.createSVGPoint();
-                    pt.x = e.clientX, pt.y = e.clientY;
-                    // Pointer in the triangle hit polygon's own local
-                    // space (same mixed-space trap as the radar drag:
-                    // the map-root conversion is wrong when the control
-                    // carries its own transform).
-                    const mapPt = sxMapClientToLocal(e, triHit) || pt.matrixTransform(__sxScreenCtm(In).inverse());
-                    const bary = sxPointToBarycentric(mapPt.x, mapPt.y, v0, v1, v2);
-                    const shape = sxWidgetConfig(topicId);
-                    // Live intensity (placard memory, else signed sum of
-                    // stored absolute values, else gesture memory); 0
-                    // defaults to 70, the placard's drag-start rule. The
-                    // old hardcoded 80 is gone.
-                    const intensity = sxMapTriIntensity(topicId) || 70;
-                    if (shape && shape.keys && shape.keys.length === 3) {
-                        const v0r = Math.round(bary.w0 * intensity);
-                        const v1r = Math.round(bary.w1 * intensity);
-                        const v2r = Math.round(bary.w2 * intensity);
-                        sxStoreMapTriad(topicId, [ v0r, v1r, v2r ]);
-                        sxMapPatchTriLive(topicId, v0, v1, v2, bary, [v0r, v1r, v2r], intensity);
-                        sxMapTriRemember(topicId, intensity, bary.w0, bary.w1, bary.w2);
-                    }
-                    triDragState = {
-                        pointerId: e.pointerId,
-                        id: topicId,
-                        v0: v0, v1: v1, v2: v2,
-                        intensity: intensity,
-                        prevRated: sxOutlineRatedCounts(sxActiveProfileId()).rated
-                    };
-                }
-                return;
-            }
             if (a && 1 === eh.size) return e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId),
             void (Lp = {
                 pointerId: e.pointerId,
@@ -50423,7 +43886,7 @@ var sxNoteHold = null, sxNoteTapTime = 0, sxNoteTapId = null, sxNoteTapX = 0, sx
                 startX: e.clientX,
                 startY: e.clientY
             });
-            if (Nt && !d(r) && !d(l) && !d(c) && !triHit) {
+            if (Nt && !d(r) && !d(l) && !d(c)) {
                 Nt = null;
                 In.querySelectorAll(".active-rating").forEach(e => e.classList.remove("active-rating"));
             }
@@ -50587,36 +44050,6 @@ var sxNoteHold = null, sxNoteTapTime = 0, sxNoteTapId = null, sxNoteTapX = 0, sx
                 x: e.clientX,
                 y: e.clientY
             }));
-            if (triDragState && triDragState.pointerId === e.pointerId) {
-                const st = triDragState;
-                // Staleness guard: a repaint/settle mid-drag re-emits the
-                // hit polygon; if the vertices moved, cancel the drag
-                // rather than writing against stale geometry.
-                const triHitNow = In.querySelector(`.map-triangle-hit[data-id="${CSS.escape(st.id)}"]`);
-                let triStale = !triHitNow;
-                if (triHitNow) {
-                    const liveVs = [[+triHitNow.dataset.v0x, +triHitNow.dataset.v0y], [+triHitNow.dataset.v1x, +triHitNow.dataset.v1y], [+triHitNow.dataset.v2x, +triHitNow.dataset.v2y]];
-                    const stVs = [st.v0, st.v1, st.v2];
-                    for (let k = 0; k < 3; k++) if (Math.abs(liveVs[k][0] - stVs[k].x) > 0.01 || Math.abs(liveVs[k][1] - stVs[k].y) > 0.01) { triStale = true; break; }
-                }
-                if (triStale) { triDragState = null; return; }
-                const pt = Cn.createSVGPoint();
-                pt.x = e.clientX, pt.y = e.clientY;
-                const mapPt = sxMapClientToLocal(e, triHitNow) || pt.matrixTransform(__sxScreenCtm(In).inverse());
-                const bary = sxPointToBarycentric(mapPt.x, mapPt.y, st.v0, st.v1, st.v2);
-                const shape = sxWidgetConfig(st.id);
-                if (shape && shape.keys && shape.keys.length === 3) {
-                    const intensity = st.intensity;
-                    const v0r = Math.round(bary.w0 * intensity);
-                    const v1r = Math.round(bary.w1 * intensity);
-                    const v2r = Math.round(bary.w2 * intensity);
-                    sxStoreMapTriad(st.id, [ v0r, v1r, v2r ]);
-                    sxMapPatchTriLive(st.id, st.v0, st.v1, st.v2, bary, [v0r, v1r, v2r], intensity);
-                    sxMapTriRemember(st.id, intensity, bary.w0, bary.w1, bary.w2);
-                }
-                return;
-            }
-            if (sxMapRadarDragMove(e)) return;
             if (eo && eo.pointerId === e.pointerId) {
                 if (eo.longPressed) return;
                 if (Math.hypot(e.clientX - eo.startX, e.clientY - eo.startY) >= sxNoteSlop(e)) {

@@ -1,24 +1,21 @@
-// Cross-slider drag priority (owner report 2026-12-13 19:47):
-// dragging the main-line puck must not grab the little appetite
-// marker. First declared axis wins; marker grab is appetite-only;
-// main puck wins overlap. Behaviour verified headless fresh viewport.
+// Cross-slider drag priority (owner report 2026-12-13), now in the
+// canonical widget (2026-12-16 migration): first declared axis wins,
+// horizontal-first lean-only, vertical-dominant appetite; coincident
+// pucks: press in ring centre grabs disc. Behaviour verified headless.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
-const js = readFileSync("app/js/modules/03f3-cross-slider.js", "utf8");
-const css = readFileSync("app/css/components/07-polygon-cross-widgets.css", "utf8");
+const js = readFileSync("site-tree/public_html/widgets/placard-widget.js", "utf8");
 
 test("axis lock: horizontal-first lean-only, vertical-dominant appetite", () => {
-    assert.ok(js.includes('axisMode: source === "marker" ? "appetite"'));
-    assert.ok(js.includes("Math.abs(dyTravel) >= 14 && Math.abs(dyTravel) > Math.abs(dxTravel) * 1.25"));
+    assert.ok(js.includes("Math.abs(dy) >= 14 && Math.abs(dy) > Math.abs(dx) * 1.25"));
     assert.ok(js.includes('drag.axisMode = "lean"'));
-    assert.ok(!js.includes("if (!drag.armEngaged && Math.abs(e.clientY - drag.startY) > 10)"));
+    assert.ok(js.includes('drag.axisMode = "appetite"; drag.armEngaged = true;'));
 });
 
-test("marker deliberate-only, main puck overlap priority", () => {
-    assert.ok(js.includes("armMarker.addEventListener(\"pointerdown\""));
-    assert.ok(js.includes('if (inRect(mine)) { start(e, false, "puck"); return; }'));
-    assert.ok(js.includes('start(e, false, "marker")'));
-    assert.ok(css.includes(".xs.arm-open .xs-arm-marker{pointer-events:auto;cursor:ns-resize;touch-action:none;}"));
-    assert.ok(css.includes(".xs-arm *{pointer-events:none;}"));
+test("coincident pucks: main disc wins ring-centre press; nearest-flank hover", () => {
+    assert.ok(js.includes("sliders.advocacy.startDrag(e)"));
+    assert.ok(js.includes("dTheirs < dMine"));
+    assert.ok(js.includes("pw-xs-unrated"), "unrated ghost puck");
+    assert.ok(js.includes("wasOffEnd"), "drag off end unrates");
 });

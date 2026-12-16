@@ -270,6 +270,13 @@ var TEMPLATE =
            adv, rec, advApp, recApp (seeded leanings/appetites),
            advPoles, recPoles (seeded pole values, declared shapes),
            embed (host page owns the flow: no marks/note/receipt row),
+           compact (row-sized: no title/hint, tighter stage),
+           hideTitle (host already names the topic),
+           onRelease(detail) (gesture settled: pointer up, key/wheel
+           settle, shape drag end),
+           adv/rec null (that flank is unrated: ghost puck at centre,
+           omitted from the receipt until dragged; dragging a rated
+           puck off either end and releasing unrates that flank),
            disabled (inert, dimmed; onChange never fires),
            flankLabels {advocacy, receptivity} (classic give/receive
            hosts), onChange(rawStance, detail), onError, onReady }
@@ -288,7 +295,8 @@ function mount(container, opts) {
     v = parseFloat(v);
     return isNaN(v) ? fallback : Math.max(-100, Math.min(100, Math.round(v)));
   }
-  var state = { advocacy: num(opts.adv, 0), receptivity: num(opts.rec, 0) };
+  var state = { advocacy: num(opts.adv, 0), receptivity: num(opts.rec, 0),
+                advRated: opts.adv !== null, recRated: opts.rec !== null };
   state.advIntensity = num(opts.advApp, state.advocacy);
   state.recIntensity = num(opts.recApp, state.receptivity);
   state.advAppSeed = opts.advApp == null || opts.advApp === "" ? null : num(opts.advApp, 0);
@@ -356,7 +364,7 @@ function render(container, topic, topicId, state, opts) {
      independent lines (no leaning, no tradeoff). Pair topics were
      missing here, so the library showed two stacked lines while
      the app showed one (owner report 2026-12-14, Indaba page). */
-  root.className = "pw" + (isCross && !isGiveReceive ? " pw-one-line" : "") + (isSingle ? " pw-single" : "") + (opts.embed ? " pw-embed" : "") + (opts.disabled ? " pw-disabled" : "");
+  root.className = "pw" + (isCross && !isGiveReceive ? " pw-one-line" : "") + (isSingle ? " pw-single" : "") + (opts.embed ? " pw-embed" : "") + (opts.compact ? " pw-compact" : "") + (opts.hideTitle ? " pw-hide-title" : "") + (opts.disabled ? " pw-disabled" : "");
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-label", topic.name);
   if (opts.disabled) { root.setAttribute("aria-disabled", "true"); root.inert = true; }
@@ -453,7 +461,7 @@ function render(container, topic, topicId, state, opts) {
     var pos = (clamp(lean, -100, 100) + 100) / 200 * (poles.length - 1);
     return poles[Math.round(pos)].label || poles[Math.round(pos)].key;
   }
-  function makeSlider(dir, leanKey, appKey) {
+  function makeSlider(dir, leanKey, appKey, ratedKey) {
     var el = root.querySelector('.pw-xs[data-dir="' + dir + '"]');
     var stage = el.querySelector(".pw-xs-stage"), track = el.querySelector(".pw-xs-track"),
         puck = el.querySelector(".pw-xs-puck"), arm = el.querySelector(".pw-xs-arm"),
@@ -523,6 +531,8 @@ function render(container, topic, topicId, state, opts) {
     function armInner() { return Math.max(40, (arm.clientHeight || 192) - 32); }
     function renderSlider() {
       var lean = state[leanKey], app = state[appKey];
+      var rated = state[ratedKey] !== false;
+      el.classList.toggle("pw-xs-unrated", !rated);
       var pct = (clamp(lean, -100, 100) + 100) / 2;
       puck.style.left = pct + "%";
       el.style.setProperty("--dir-color", crossColor(app));
@@ -562,15 +572,17 @@ function render(container, topic, topicId, state, opts) {
         : isSingle
         ? (lean > 0 ? "leaning toward this appeals" : lean < 0 ? "leaning away from this appeals (less appeal)" : "neutral on appeal")
         : "leaning toward " + poleAt(lean)) + "; appetite " + (app > 0 ? "+" : "") + Math.round(app) + " (separate up/down arm)");
+      if (!rated) puck.setAttribute("aria-valuetext", "Unrated. Drag along the line to rate.");
     }
     function commit(lean, app) {
+      state[ratedKey] = true;
       state[leanKey] = clamp(Math.round(lean), -100, 100);
       state[appKey] = clamp(Math.round(app), -100, 100);
       renderSlider();
       renderReceipt();
     }
     function start(e, fromLine) {
-      drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startApp: state[appKey], startLean: state[leanKey], moved: false, fromLine: !!fromLine, axisMode: fromLine ? "lean" : "undecided", armEngaged: false, rect: track.getBoundingClientRect() };
+      drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startApp: state[appKey], startLean: state[ratedKey] === false ? 0 : state[leanKey], moved: false, fromLine: !!fromLine, axisMode: fromLine ? "lean" : "undecided", armEngaged: false, wasUnrated: state[ratedKey] === false, offEnd: false, rect: track.getBoundingClientRect() };
       el.classList.add("dragging");
       openHover();
       try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) {}
@@ -603,16 +615,38 @@ function render(container, topic, topicId, state, opts) {
       var vTravel = drag.startY - e.clientY;
       var vEff = Math.abs(vTravel) > 10 ? vTravel - Math.sign(vTravel) * 10 : 0;
       var app = drag.armEngaged ? clamp(drag.startApp + vEff * (200 / armInner()), -100, 100) : drag.startApp;
-      var pct = clamp((drag.startLean + 100) / 2 + (dx / drag.rect.width) * 100, 0, 100);
+      var rawPct = (drag.startLean + 100) / 2 + (dx / drag.rect.width) * 100;
+      if (drag.wasUnrated && !drag.moved) return;
+      if (rawPct < 0 || rawPct > 100) {
+        /* Past the end: preview only; releasing here unrates this
+           flank (app cross-slider slide-off). Puck travels past the
+           cap, greying, centre still on the line. */
+        drag.offEnd = true;
+        el.classList.add("pw-xs-off-end");
+        var over = rawPct < 0 ? -rawPct : rawPct - 100;
+        var rp = 38 / Math.max(1, drag.rect.width) * 100;
+        var t = clamp(over / rp, 0, 1);
+        puck.style.left = clamp(rawPct, -rp, 100 + rp) + "%";
+        puck.style.filter = "grayscale(" + t + ")";
+        puck.style.opacity = String(1 - 0.55 * t);
+        return;
+      }
+      if (drag.offEnd) { drag.offEnd = false; el.classList.remove("pw-xs-off-end"); puck.style.filter = ""; puck.style.opacity = ""; }
+      var pct = clamp(rawPct, 0, 100);
       commit(pct * 2 - 100, app);
     }
     function end(e) {
       if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      var wasOffEnd = drag.offEnd && !drag.wasUnrated;
       if (!drag.moved && drag.fromLine && e && Number.isFinite(e.clientX)) {
         var clickPct = clamp(((e.clientX - drag.rect.left) / drag.rect.width) * 100, 0, 100);
         commit(clickPct * 2 - 100, drag.startApp);
       }
       drag = null;
+      el.classList.remove("pw-xs-off-end");
+      puck.style.filter = ""; puck.style.opacity = "";
+      if (wasOffEnd) { state[ratedKey] = false; renderSlider(); renderReceipt(); }
+      if (typeof opts.onRelease === "function") opts.onRelease(detailOf());
       window.removeEventListener("pointermove", move, true);
       window.removeEventListener("pointerup", end, true);
       window.removeEventListener("pointercancel", end, true);
@@ -620,7 +654,29 @@ function render(container, topic, topicId, state, opts) {
       renderSlider();
       if (e && Number.isFinite(e.clientX) && !hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
     }
-    puck.addEventListener("pointerdown", start);
+    puck.addEventListener("pointerdown", function (e) {
+      /* Coincident pucks: ring rides on top; a press in its hollow
+         centre grabs the disc, the ring band grabs the ring. */
+      if (dir === "receptivity" && sliders.advocacy && sliders.advocacy.puckEl) {
+        var mine = puck.getBoundingClientRect(), theirs = sliders.advocacy.puckEl.getBoundingClientRect();
+        var cx = mine.left + mine.width / 2, cy = mine.top + mine.height / 2;
+        if (Math.abs(cx - (theirs.left + theirs.width / 2)) <= 6 && Math.abs(cy - (theirs.top + theirs.height / 2)) <= 6 &&
+            Math.hypot(e.clientX - cx, e.clientY - cy) <= mine.width * 0.28) {
+          sliders.advocacy.startDrag(e); return;
+        }
+      }
+      start(e);
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (drag || (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen")) return;
+      if (!root.classList.contains("pw-one-line")) return;
+      var other = sliders[dir === "advocacy" ? "receptivity" : "advocacy"];
+      if (!other || !other.puckEl) return;
+      var mine = puck.getBoundingClientRect(), theirs = other.puckEl.getBoundingClientRect();
+      var dMine = Math.abs(e.clientX - (mine.left + mine.width / 2));
+      var dTheirs = Math.abs(e.clientX - (theirs.left + theirs.width / 2));
+      if (dTheirs < dMine) other.openHover(); else openHover();
+    });
     track.addEventListener("pointerdown", function (e) { if (e.target === puck) return; start(e, true); });
     puck.addEventListener("lostpointercapture", function () { if (drag) end({ pointerId: drag.id }); });
     el.addEventListener("touchmove", function (e) { if (drag && e.preventDefault) e.preventDefault(); }, { passive: false });
@@ -634,11 +690,12 @@ function render(container, topic, topicId, state, opts) {
     puck.addEventListener("blur", scheduleHoverClose);
     puck.addEventListener("wheel", function (e) {
       e.preventDefault(); e.stopPropagation();
+      if (state[ratedKey] === false) return;
       var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
       el.classList.add("dragging");
       commit(state[leanKey], state[appKey] + step);
       clearTimeout(puck._wt);
-      puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (!hoverOpen) scheduleHoverClose(); }, 450);
+      puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (typeof opts.onRelease === "function") opts.onRelease(detailOf()); if (!hoverOpen) scheduleHoverClose(); }, 450);
     }, { passive: false });
     puck.addEventListener("keydown", function (e) {
       var lean = state[leanKey], app = state[appKey], handled = true;
@@ -651,10 +708,10 @@ function render(container, topic, topicId, state, opts) {
         e.preventDefault();
         commit(lean, app);
         clearTimeout(puck._wt);
-        puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (!hoverOpen) scheduleHoverClose(); }, 450);
+        puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (typeof opts.onRelease === "function") opts.onRelease(detailOf()); if (!hoverOpen) scheduleHoverClose(); }, 450);
       }
     });
-    sliders[dir] = { render: renderSlider, closeHover: closeHover };
+    sliders[dir] = { render: renderSlider, closeHover: closeHover, openHover: openHover, puckEl: puck, startDrag: start };
     renderSlider();
   }
   function flankAssignments(lean, app, flank) {
@@ -1193,6 +1250,7 @@ function render(container, topic, topicId, state, opts) {
       drag = null;
       draw();
       renderReceipt();
+      if (typeof opts.onRelease === "function") opts.onRelease(detailOf());
     }
     stage.addEventListener("pointerdown", startDrag);
     stage.addEventListener("pointermove", moveDrag);
@@ -1230,8 +1288,16 @@ function render(container, topic, topicId, state, opts) {
 
   var shapeState = null;
   var receiptSeeded = false;
+  function detailOf() {
+    return {
+      adv: state.advRated === false ? null : state.advocacy,
+      rec: state.recRated === false ? null : state.receptivity,
+      advApp: state.advIntensity, recApp: state.recIntensity
+    };
+  }
   function rawStance() {
     function flank(lean, app, flankName, shapeSt) {
+      if (isCross && lean === null) return { intensity: Math.round(app) };
       var out = { intensity: Math.round(!isCross && shapeSt ? shapeSt.intensity : app) };
       if (isCross) {
         poles.forEach(function (p, i) {
@@ -1249,8 +1315,8 @@ function render(container, topic, topicId, state, opts) {
       return out;
     }
     return {
-      advocacy: flank(state.advocacy, state.advIntensity, "advocacy", shapeState && shapeState.advocacy),
-      receptivity: flank(state.receptivity, state.recIntensity, "receptivity", shapeState && shapeState.receptivity)
+      advocacy: flank(state.advRated === false ? null : state.advocacy, state.advIntensity, "advocacy", shapeState && shapeState.advocacy),
+      receptivity: flank(state.recRated === false ? null : state.receptivity, state.recIntensity, "receptivity", shapeState && shapeState.receptivity)
     };
   }
   function renderReceipt() {
@@ -1260,8 +1326,8 @@ function render(container, topic, topicId, state, opts) {
     }
     var parts;
     if (isCross) {
-      var adv = flankAssignments(state.advocacy, state.advIntensity, "advocacy");
-      var rec = flankAssignments(state.receptivity, state.recIntensity, "receptivity");
+      var adv = state.advRated === false ? [[], []] : flankAssignments(state.advocacy, state.advIntensity, "advocacy");
+      var rec = state.recRated === false ? [[], []] : flankAssignments(state.receptivity, state.recIntensity, "receptivity");
       parts = adv[0].concat(rec[0], adv[1], rec[1]);
     } else {
       parts = shapeFlankAssignments(shape, poles, "advocacy", shapeState.advocacy)
@@ -1275,16 +1341,13 @@ function render(container, topic, topicId, state, opts) {
     }
     $("receipt").textContent = "<<<PREDICTED_RATINGS_START>>>\n" + topicId + " | " + parts.join(", ") + " | confirmed on widget by hand\n<<<PREDICTED_RATINGS_END>>>";
     if (receiptSeeded && !opts.disabled && typeof opts.onChange === "function") {
-      opts.onChange(rawStance(), {
-        adv: state.advocacy, rec: state.receptivity,
-        advApp: state.advIntensity, recApp: state.recIntensity
-      });
+      opts.onChange(rawStance(), detailOf());
     }
     receiptSeeded = true;
   }
   if (isCross) {
-    makeSlider("advocacy", "advocacy", "advIntensity");
-    makeSlider("receptivity", "receptivity", "recIntensity");
+    makeSlider("advocacy", "advocacy", "advIntensity", "advRated");
+    makeSlider("receptivity", "receptivity", "recIntensity", "recRated");
   } else {
     root.querySelectorAll(".pw-xs").forEach(function (el) { el.hidden = true; });
     /* Polygon shapes label their own corners (with hovertips);

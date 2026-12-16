@@ -90,10 +90,13 @@
             // owner ruling 2026-11-25) re-renders it here, in place
             // of the range-input loop below (which finds no inputs
             // on such a row).
-            if (e.__sxCrossPair) { e.__sxCrossPair.first.render(); e.__sxCrossPair.second.render(); }
-            // A row carrying the two-puck pole-space canvas (gated
-            // pair topics, Phase 2) re-renders it here the same way.
-            if (e.__sxPoleSpace) { e.__sxPoleSpace.render(); }
+            if (e.__sxCanonicalHost && e.__sxCanonicalTopic &&
+                !e.__sxCanonicalHost.querySelector(".dragging")) {
+                window.SX.sxMountCanonicalWidget(e.__sxCanonicalHost, e.__sxCanonicalTopic, n, {
+                    compact: true,
+                    onRelease: () => { sxSyncOutlineRow(e); }
+                });
+            }
             e.querySelectorAll("[data-outline-direction]").forEach(e => {
                 const t = e.dataset.outlineDirection, place = e.dataset.placement;
                 let known, val, app;
@@ -133,8 +136,6 @@
             const sh = e.querySelector("[data-outline-note-shared]");
             if (sh) sh.checked = l ? sxIsNoteShared(n, t) : false;
             if (o) o.dataset.noteShared = String(l ? sxIsNoteShared(n, t) : false);
-            const inline = e.querySelector(".outline-inline-widget");
-            inline && inline.__sxRedraw && inline.__sxRedraw();
         }
         function sxOutlineChildRows(e, t) {
             return Array.from(e.querySelectorAll(".outline-row[data-outline-parent]")).filter(e => e.dataset.outlineParent === t);
