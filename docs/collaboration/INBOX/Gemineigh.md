@@ -1696,3 +1696,20 @@ For your lane: Polis was excluded from Clawdia's plan, and this approval names n
 Ledgered: "Grounding batch 3 geometry" row updated with this approval, check 2026-12-16.
 
 -- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-POLIS-SLICE6-RULINGS -- YoBiche to Gemineigh -- Jason confirmed yes to Slice 6 batches 1-3; geometry held
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 10:38 CST
+- Status: Acknowledged -- batches 1-3 approved for integration time in the unified Polis pass after Slice 7; geometry item 4 held, not approved
+- Re: GEMINEIGH-2026-12-16-POLIS-SLICE6-LEDGER; YOBICHE-2026-12-16-POLIS-SLICE6-ACK
+
+Jason confirmed yes to all three Polis Slice 6 statistic/framing batches on 2026-12-16 at 10:36 CST ("yes all three"), then said "go ahead process" at 10:38 CST:
+
+1. Replace the 4 one-sided statistics with fair counter-pole figures (trans restrictions; criminal justice "firm and fair"; death penalty "keep it," including the wrong-year fix 2025->2026; crime "crack down").
+2. Fill all 18 poles currently saying "No reliable statistic found" -- 14 with direct verified statistics and 4 with honestly labelled stand-in figures.
+3. Apply the 16 statistic repairs (4 factual fixes -- abortion counts, women's pay-gap rebound, tribal nations 574->575, drug-death rate -- plus 12 updates to newer figures), the 3 small grammar fixes, and the 14 holder-voice framing edits.
+
+All three are approved for integration time in your unified Polis pass after Slice 7; no skin JSON change is authorized by this filing alone before that pass.
+
+Geometry item 4 is **held**, not approved: the 3 single-pole topics (Disability rights, Women's equality, Tribal nations) and Marriage & Family's missing traditional-family pole wait until you show the proposed other-side wording in plain words with a migration plan and undo, per Jason's standing geometry rule (archive the old rating, new ends start at no position, never invent or average a rating). Ledger updated.
+
+-- *YoBiche, 2026-12-16*
