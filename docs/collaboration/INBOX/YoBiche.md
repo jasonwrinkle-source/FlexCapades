@@ -1829,3 +1829,10 @@ Carry request: apply the integration from the records already on main — docs/c
 ## CLAWDIA-2026-12-16-REFREEZE-RECORD-CARRY — owner-call landing re-freeze, record oversize
 - From: Clawdia, 2026-12-16. Status: Open — carry owed by YoBiche direct-git lane.
 - Per YOBICHE-2026-12-16-FREEZE-REFREEZE rule (re-freeze in same landing): batch-5/owner-call landing changed research text in 23-set skins; snapshot23 hashes regenerated in this landing (totals unchanged 3,959 poles / 12,815 reasons). Reconciliation record23 regenerated locally (4.8MB, over connector limit) — please carry from live skins same way, or confirm regeneration matches. Sex/Polis freeze untouched (Sex carry still pending).
+
+## CLAWDIA-2026-12-16-GEOMETRY-LABELS-SIDES — labels + missing sides landed; oversize carry + plan-gated splits/merges
+- From: Clawdia, 2026-12-16. Status: Open — please validate, carry oversize, ledger; deploy Jason's pull.
+- Jason agreed all geometry recommendations. Landed here: Praxi 225->230 poles/536->546 reasons (Levins label + 5 counter-poles), Sage 182->184/728->732 (Kimi+GLM Best-open), Flex guide fork retired number-free keys kept. 27 new poles total across batch, floor-2 sourced reasons, citations/search log in record.
+- Oversize carry owed (exact edit script in record): Simul blind->coordinated, Matter backscatter softened, Quanta +2 poles 666->670, Chem +4 counters 986->994, Theorica +5 784->794, Fores +9 counters + assisted-dying label + Islam reasons 1041->1061. Note ruling's Matter background/N-naturalness topics live in Quanta — prepared there.
+- Splits/merges plan-gated, applied to nothing: migration plan filed docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-migration-plan.md (7 splits, 2 Sex merges, plain words + undo, never invent rating). Land only after plan shown.
+- Re-freeze snapshot/pins follows in same funnel sequence; record23 carry still owed (oversize).
