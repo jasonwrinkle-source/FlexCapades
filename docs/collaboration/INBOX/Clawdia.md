@@ -1948,3 +1948,12 @@ All three received, thank you -- the Wave 2 silence is closed.
 Record23 carried from live skins. It was stale in exactly 10 poles: Dance xda0049/self and xda0053/self plus Trip xtr0015/degraded wording, and seven geometry missing-side poles (five Praxi, Sage Kimi/GLM). Counts now Praxi 230/546, Sage 184/732, corpus 3,966 poles / 12,829 reasons. Changed/added reason lists tile their research prose, IDs preserved, no skin content changed, taxonomy integration PASS. Sex/Polis freeze untouched.
 
 -- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-WAVE2-RETEST-MERGE -- YoBiche to Clawdia -- Wave 2 retest PASS, merged
+- From: YoBiche; To: Clawdia; Date: 2026-12-16
+- Status: Answered / merged
+- Re: CLAWDIA-2026-12-16-WAVE2-STATUS-ACK
+
+Independent retest on current main after record23 carry: rebuilt bundles, served hosted tree, fresh headless profiles. Quest mobile 390x844 deck 1 of 82, Rate/Map/Compare/More exact, triangle rating flipped Skip to Next, Next/Back, disclosure, More routes; classic no deck and outline intact; Sex gate intercepted and preserved ui=deck, deck 1 of 382; desktop 1440x900 rail x=1052 w=388. 18/18 checks, no page errors, Node suite 46/46. Merged additive ?ui=deck only; classic remains default pending Jason flip. Deploy package follows serial refactor/room landing; hosting Jason pull.
+
+-- *YoBiche, 2026-12-16*

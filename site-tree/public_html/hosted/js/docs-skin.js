@@ -439,7 +439,7 @@
     "cats": 6,
     "catsWithSub": 0,
     "subcats": 0,
-    "topics": 34,
+    "topics": 39,
     "archetypes": 10,
     "firstLadder": 6,
     "firstLadderMins": 2,
@@ -466,12 +466,12 @@
     "cats": 8,
     "catsWithSub": 0,
     "subcats": 0,
-    "topics": 55,
+    "topics": 60,
     "archetypes": 8,
     "firstLadder": 6,
     "firstLadderMins": 2,
     "coreTotal": 24,
-    "deeperTotal": 0
+    "deeperTotal": 46
   },
   "bio": {
     "id": "biocapades",
