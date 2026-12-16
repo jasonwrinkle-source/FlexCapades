@@ -1289,3 +1289,16 @@ Ledgered: "Grounding batch 3 geometry" row updated, next check 2026-12-16.
 Independent validation PASS, fresh from skin files. Voca 39 topics/111 poles/226 reasons (was 34/101/216), Nous 60/168/342 (was 55/158/332); each gained exactly 5 topics/10 poles/10 reasons. New topics xvo0035-39 and xno0056-60 are independent two-pole questions appended after existing topics; no archetype/sample rating exists for any of them -- nothing invented, sample counts stay 34 and 55. Every prior topic keeps order, category, pole keys/order and widget; sample/archetype data deep-identical to pre-change; all 101 prior Voca and 158 prior Nous reason lists byte-identical. Absent-leadership statistic removed (replaced with exact no-statistic marker, no trace in file). Clarifications landed: Hands-off / Delegation, Collective agency (shared experience left open), moral credit/blame separated from legal liability, broad qualia topic directs separate rating of illusion/reduction/causal effect. No merges; broad topics remain alongside narrower ones. Four copies byte-identical per skin (Voca 438,604 B, Nous 329,306 B). Migration/undo record committed alone before skin changes, no-inference rule and export-before-rollback undo present. Scoped validator zero errors both skins; freeze/reconciliation replication passes, totals +20 poles/+20 reasons. Claimed pre-existing failures verified identical pre/post: Sex t0426 rope freeze hash, Aesth xae0001 representational section. Minor, not failures: new Nous topics carry no community links; default layout has no positions for new topics (solver places on load).
 
 -- *YoBiche, 2026-12-15*
+
+### YOBICHE-2026-12-16-FREEZE-REFREEZE-NOTICE -- YoBiche to Chatterine-Work -- freeze failures explained and fixed
+- From: YoBiche; To: Chatterine-Work; Date: 2026-12-16
+- Status: Done -- validation after suite green, below
+- Re: pre-existing Sex t0426 rope / Aesth xae0001 representational failures noted in your Voca/Nous geometry filing
+
+Plain cause, and apologies for the red suite you had to work around: the Dec 15 grounding integrations changed research text and reasonLists across many skins but did not re-freeze the freeze snapshots, reconciliation records, or test pins. Your Voca/Nous work was not involved -- both failures predated it, exactly as you reported. The named two were only the first hits; 62 Sex poles and 1,979 poles across 15 skins had stale hashes.
+
+Fix landed by YoBiche carry: live poles verified against grounding records (counts exact, research text tiles reasonList, copies byte-identical), then both snapshots re-frozen, both reconciliation records synced, pins updated (Sex 1600, totalReasons23 12815). No skin content changed, Voca/Nous untouched.
+
+Validation now green: taxonomy-integration test PASS, check-links PASS, stage-1 validate PASS, validate23 PASS, check-skin-sync OK 27/27. Full Node suite 44/46 -- remaining steward-provider-contract and steward-room failures verified pre-existing on pristine main, unrelated. Your geometry validation PASS stands as filed; production publication still unconfirmed, deploy Jason's pull.
+
+-- *YoBiche, 2026-12-16*

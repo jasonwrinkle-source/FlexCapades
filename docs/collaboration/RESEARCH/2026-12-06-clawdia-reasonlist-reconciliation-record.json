@@ -6223,6 +6223,11 @@
     "id": "R:t0408:humiliation#4",
     "text": "the charge is in the degradation itself, in feeling lowered and exposed, and in trusting a partner to wield that power carefully rather than cruelly.",
     "source": "research"
+   },
+   {
+    "id": "R:t0408:humiliation#5",
+    "text": "holders say humiliation is intensely focused attention \u2014 every word aimed at them \u2014 and being that seen, even in diminishment, is part of the reward",
+    "source": "research"
    }
   ],
   "t0408|primal": [
@@ -6235,6 +6240,11 @@
     "id": "R:t0408:primal#4",
     "text": "the charge is in the unpolished version, sex that feels raw and unperformed rather than choreographed, where the loss of control is the point rather than a failure of it.",
     "source": "research"
+   },
+   {
+    "id": "R:t0408:primal#5",
+    "text": "holders say pursuit is the engine \u2014 chasing, pinning, being caught \u2014 desire proved by struggle rather than declared in words",
+    "source": "research"
    }
   ],
   "t0408|sensual": [
@@ -6246,6 +6256,11 @@
    {
     "id": "R:t0408:sensual#4",
     "text": "the charge is in lingering, in sex that savours each sensation rather than racing toward a finish, and in a partner who treats attention as the act rather than the prelude.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0408:sensual#5",
+    "text": "holders say sensual touch works anywhere \u2014 neck, forearm, back \u2014 because the mode of touch, not only the zone, carries the eroticism",
     "source": "research"
    }
   ],
@@ -6946,24 +6961,34 @@
   "t0351|give": [
    {
     "id": "R:t0351:give#1",
-    "text": "I enjoy playing a fictional pursuer whose motives I can invent with my partner.",
+    "text": "The hunt itself is the scene for me \u2014 stalking, chasing, the catch \u2014 instinct and pursuit rather than protocol or script.",
     "source": "research"
    },
    {
     "id": "R:t0351:give#2",
-    "text": "I like building suspense through the character I portray even when the ending is agreed in advance.",
+    "text": "Holders describe focus and confidence in the predator role, and the contest being real: they genuinely evade, I genuinely work to catch and hold them.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0351:give#3",
+    "text": "Everything wild about it sits on negotiation done beforehand \u2014 roles, limits and a stop signal agreed while calm; I would drop the role if it were ever confused with permission outside the scene.",
     "source": "research"
    }
   ],
   "t0351|receive": [
    {
     "id": "R:t0351:receive#1",
-    "text": "I like exploring the feeling of being singled out in a story I helped create.",
+    "text": "Being hunted means being wanted that badly \u2014 holders name feeling singled out and pursued, inside a story we agreed, as the core thrill.",
     "source": "research"
    },
    {
     "id": "R:t0351:receive#2",
-    "text": "I enjoy playing a character who knows something the fictional pursuer has yet to discover.",
+    "text": "I get to run, resist and be caught \u2014 the adrenaline of fleeing converts into surrender that feels earned because I made them work for it.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0351:receive#3",
+    "text": "Prey is not the same as submission for holders: I hand nothing over, it gets taken \u2014 but only inside limits and a stop signal we set, and I would leave the story if my real boundaries became part of the game.",
     "source": "research"
    }
   ],
@@ -6977,6 +7002,11 @@
     "id": "R:t0352:give#2",
     "text": "I like the playful competition of trying to catch up when the result is open.",
     "source": "research"
+   },
+   {
+    "id": "R:t0352:give#3",
+    "text": "I like the focused, patient part \u2014 stalking, closing the distance, knowing the catch is coming because we agreed it would.",
+    "source": "research"
    }
   ],
   "t0352|receive": [
@@ -6987,7 +7017,12 @@
    },
    {
     "id": "R:t0352:receive#2",
-    "text": "I like wondering whether I will get away this time even when the game itself matters more than the ending.",
+    "text": "I like the double feeling of running to get away and wanting to be caught \u2014 the adrenaline is real, and so is knowing I chose the game and can stop it.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0352:receive#3",
+    "text": "Being pursued tells me I'm wanted intensely, without anyone having to say it \u2014 the chase itself is the proof.",
     "source": "research"
    }
   ],
@@ -6999,19 +7034,29 @@
    },
    {
     "id": "R:t0353:give#2",
-    "text": "I like playing the more assertive role for a clearly bounded round and returning to equal footing afterward.",
+    "text": "I like dominance that has to be earned with my body in the moment \u2014 pinning someone who is really struggling back, inside rules we agreed, then back to equal footing after.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0353:give#3",
+    "text": "The full-body contact is the point for me \u2014 weight, grip, breath, effort \u2014 there's no room to perform or overthink while we're grappling.",
     "source": "research"
    }
   ],
   "t0353|receive": [
    {
     "id": "R:t0353:receive#1",
-    "text": "I like testing my own resolve against a partner in an agreed contest.",
+    "text": "I like surrender I can feel in my body: I really tried, I really couldn't get free, and yielding after a genuine struggle means more than just agreeing to submit.",
     "source": "research"
    },
    {
     "id": "R:t0353:receive#2",
     "text": "I enjoy deciding when I am ready to concede a round and start fresh.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0353:receive#3",
+    "text": "Letting someone use their full strength on me is a trust thing \u2014 I get to be vulnerable with someone I know will stop the instant I tap.",
     "source": "research"
    }
   ],
@@ -7025,6 +7070,11 @@
     "id": "R:t0354:give#2",
     "text": "I value learning which kinds of contact my partner actively welcomes rather than guessing from the moment.",
     "source": "research"
+   },
+   {
+    "id": "R:t0354:give#3",
+    "text": "Leaving a mark we both wanted feels possessive in a good way \u2014 seeing it the next day brings the whole night back for both of us.",
+    "source": "research"
    }
   ],
   "t0354|receive": [
@@ -7036,6 +7086,11 @@
    {
     "id": "R:t0354:receive#2",
     "text": "I can enjoy a temporary reminder of a shared moment when I have chosen that in advance.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0354:receive#3",
+    "text": "A bite or scratch at the right moment reads as lost composure \u2014 proof my partner wants me too much to stay polite about it.",
     "source": "research"
    }
   ],
@@ -14954,6 +15009,873 @@
     "text": "Pleasure-first keeps me honest: if it stops being enjoyable, no identity or theory should keep me there.",
     "source": "research"
    }
+  ],
+  "t0426|rope": [
+   {
+    "id": "R:t0426:rope#1",
+    "text": "holders say rope itself is the draw: the feel of line on skin, a tie that holds securely, and the calm or charge of being unable to move \u2014 or of being the one whose hands made that happen.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:rope#3",
+    "text": "holders say chosen helplessness is the point: within limits they negotiated, they can stop directing and simply feel, and that surrender reads as relief, not fear.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:rope#4",
+    "text": "holders who tie say the reward is trust made tangible: a partner relaxing into a tie they built, and the closeness that follows a scene that went well.",
+    "source": "research"
+   }
+  ],
+  "t0426|shibari": [
+   {
+    "id": "R:t0426:shibari#1",
+    "text": "holders say shibari is rope as art: the pattern on the body, the form and asymmetry of the tie, and being made into something beautiful to look at \u2014 restraint in service of aesthetics, not only immobilisation.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:shibari#3",
+    "text": "holders say the tying itself is the encounter: slow, deliberate attention from the rigger, breath and tension read moment to moment, a conversation conducted in rope.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:shibari#4",
+    "text": "holders say it can be meditation as much as eroticism: stillness, body awareness and emotional release reported by practitioners, with or without sex.",
+    "source": "research"
+   }
+  ],
+  "t0426|cuffs": [
+   {
+    "id": "R:t0426:cuffs#1",
+    "text": "holders say cuffs are restraint without the craft barrier: on in seconds, secure, and immediately legible as power exchange \u2014 leather, neoprene or metal doing the holding so the scene can start.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:cuffs#3",
+    "text": "holders say the hardware itself carries meaning: the weight, the click, spreader bars fixing a position the body cannot argue with.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:cuffs#4",
+    "text": "holders say padded cuffs spread pressure and release fast, so restraint can be sustained comfortably and stopped instantly \u2014 accessibility as part of the appeal, including for beginners.",
+    "source": "research"
+   }
+  ],
+  "t0426|tape": [
+   {
+    "id": "R:t0426:tape#1",
+    "text": "holders say tape wraps where rope ties: broad, even pressure over limbs or torso, a glossy second-skin look, and immobilisation built layer by layer.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:tape#3",
+    "text": "holders say self-clinging tape that sticks to itself, not skin or hair, makes wrapping accessible: no knots, no keys, no residue \u2014 and the knowledge you could break out but agreed not to is part of the charge.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:tape#4",
+    "text": "holders say the stillness is the sensation: movement narrowing as layers build, touch and anticipation sharpening inside the wrap.",
+    "source": "research"
+   }
+  ],
+  "t0426|mummification": [
+   {
+    "id": "R:t0426:mummification#1",
+    "text": "holders say total enclosure is the draw: cocooned, compressed, unable to move at all, the outside world narrowed to breath, heartbeat and whatever a trusted partner chooses to do.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:mummification#3",
+    "text": "holders say enforced stillness quiets a busy mind: no choices, no performance, deep even pressure they compare to a weighted blanket or a firm embrace.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:mummification#4",
+    "text": "holders say the transformation matters too: limbs disappearing into one contained form \u2014 package, statue, object of attention \u2014 and complete dependence on the partner who wrapped them, which sources also flag as carrying real overheating, circulation and breathing risks that demand constant monitoring.",
+    "source": "research"
+   }
+  ],
+  "t0426|blindfold": [
+   {
+    "id": "R:t0426:blindfold#1",
+    "text": "holders say losing sight sharpens everything else: touch, voice and anticipation move to the front because nothing can be seen coming.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:blindfold#3",
+    "text": "holders say it quiets self-consciousness: not watching or being watched, they can stop monitoring how they look and simply feel.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:blindfold#4",
+    "text": "holders say surrendering a sense is a trust act with a low threshold: nothing is tied down, yet dependence on the partner for information is immediate and intimate.",
+    "source": "research"
+   }
+  ],
+  "t0426|caging": [
+   {
+    "id": "R:t0426:caging#1",
+    "text": "holders say a cage restrains the whole person and tells a story about what they are: kept, owned, put away \u2014 containment as a visible statement of status, not just stopped movement.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:caging#3",
+    "text": "holders say the waiting is the scene: anticipation, display through bars, and a partner who controls the key, the schedule and the moment of release.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:caging#4",
+    "text": "holders say it can read as care rather than punishment: a den or resting place inside pet play, or being kept safe and looked after by the person who locked the door.",
+    "source": "research"
+   }
+  ],
+  "t0426|suspension": [
+   {
+    "id": "R:t0426:suspension#1",
+    "text": "holders say suspension is weightlessness and total surrender: the floor gone, the body held entirely by rope and a rigger's skill, unable to put themselves down.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:suspension#3",
+    "text": "holders who rig say it is the craft at its highest expression \u2014 rope artistry, engineering and anatomy at once \u2014 and holders who fly describe trust made physical, every gram of weight resting on a partner's attention.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0426:suspension#4",
+    "text": "holders say the spectacle matters: the body displayed in the air, positions floor bondage cannot make \u2014 while sources are blunt that nerve injury is the characteristic risk, radial-nerve compression in 9 of 10 injured practitioners in one case series.",
+    "source": "research"
+   }
+  ],
+  "t0115|give": [
+   {
+    "id": "R:t0115:give#1",
+    "text": "holders say giving smothering is power at its most visceral: a partner has entrusted them with something as fundamental as breath, and holding that responsibility \u2014 reading the partner moment to moment inside negotiated limits \u2014 is itself the erotic charge.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0115:give#2",
+    "text": "holders say the reward is the partner's surrender reflected back: being worshipped, obeyed and trusted with control, including when smothering sits inside facesitting where the person on top sets pace and pressure.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0115:give#3",
+    "text": "holders say they are drawn by the intimacy of the trust exchange, while sources are explicit that the risk is real and cannot be negotiated away: breath play is described in the literature as one of the most dangerous kink activities, and accidental deaths are documented.",
+    "source": "research"
+   }
+  ],
+  "t0115|receive": [
+   {
+    "id": "R:t0115:receive#1",
+    "text": "holders say receiving smothering is surrender in its most complete form: surrounded by a partner's body, warmth, scent and weight, with nothing to do but yield inside limits they negotiated beforehand.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0115:receive#2",
+    "text": "holders say the intensity is sensory and psychological at once: pressure and restriction narrowing attention to the partner, and being the focus of that partner's full attention while breath is in their hands.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0115:receive#3",
+    "text": "holders describe a rush when breathing resumes and a deepened connection from the trust involved, while medical literature states plainly that restricting oxygen can cause loss of consciousness, brain injury or death, and that no consent arrangement removes that risk.",
+    "source": "research"
+   }
+  ],
+  "t0428|give": [
+   {
+    "id": "R:t0428:give#1",
+    "text": "holders say giving breath restriction is an intense form of control: a partner who asked for it by name has handed over something fundamental, and being trusted with it \u2014 inside explicit, negotiated consent \u2014 is what makes it erotic for them.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0428:give#2",
+    "text": "holders say the reward is the partner's response: excitement, arousal and gratitude reflected back, and for some the feeling of power itself, which practitioners in survey research name as a motivation.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0428:give#3",
+    "text": "holders say trust and communication are the frame that gives the act its meaning, while clinical sources state there is no medically safe way to restrict a partner's oxygen or neck blood flow, and that loss of consciousness can arrive faster than any signal.",
+    "source": "research"
+   }
+  ],
+  "t0428|receive": [
+   {
+    "id": "R:t0428:receive#1",
+    "text": "holders say receiving breath restriction lets them surrender control completely to a trusted partner, inside limits they chose; survey respondents who wanted it describe excitement and heightened pleasure as the draw.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0428:receive#2",
+    "text": "holders say being the focus of a partner's hands and attention \u2014 chosen, wanted, held at the edge by someone they trust \u2014 is itself the appeal, distinct from the physical sensation alone.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0428:receive#3",
+    "text": "holders describe lightheadedness, euphoria and a rush on release, while medical sources state the same mechanism can cause brain injury, stroke or death unpredictably, that repeated episodes are associated with brain changes in imaging research, and that consent does not make it safe.",
+    "source": "research"
+   }
+  ],
+  "t0051|give": [
+   {
+    "id": "R:t0051:give#1",
+    "text": "holders say giving pain well is a craft of attention: reading a partner's body moment to moment, dosing intensity they asked for, and taking responsibility for the line between good pain and harm.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0051:give#2",
+    "text": "holders say a consensual sadist is turned on by the partner's reaction \u2014 pleasure, surrender, gratitude \u2014 not by suffering for its own sake; the partner wanting it is what makes giving it erotic.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0051:give#3",
+    "text": "holders say power is the medium: in practitioner narratives, exchanging power with a trusted partner is the most commonly named reason for sadomasochistic play, ahead of pain itself.",
+    "source": "research"
+   }
+  ],
+  "t0051|receive": [
+   {
+    "id": "R:t0051:receive#1",
+    "text": "holders say pain they chose, in an erotic context they control, lands differently from pain imposed on them: wanted intensity becomes pleasure, release, even calm.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0051:receive#2",
+    "text": "holders say receiving is surrender with a trusted partner: stopping directing, being the focus of full attention, and letting sensation carry them out of self-monitoring.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0051:receive#3",
+    "text": "holders say the altered state is a goal in itself \u2014 subspace, a floating, time-distorted quiet that small studies link to transient hypofrontality in bottoms and to stress-and-reward chemistry rising together.",
+    "source": "research"
+   }
+  ],
+  "t0052|give": [
+   {
+    "id": "R:t0052:give#1",
+    "text": "holders say punishment is discipline made physical: rules agreed in advance, infractions with known consequences, and the authority to correct \u2014 the meaning, not only the sensation, is what they are giving.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0052:give#2",
+    "text": "holders say the reward is a partner who accepts correction inside the dynamic: accountability, ritual and the trust that the punishment is fair, composed and never anger.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0052:give#3",
+    "text": "holders say consistency is the craft: the same standard held every time is what makes correction feel like care and structure rather than arbitrary force.",
+    "source": "research"
+   }
+  ],
+  "t0052|receive": [
+   {
+    "id": "R:t0052:receive#1",
+    "text": "holders say being punished inside an agreed dynamic is structure they chose: clear rules, known consequences, and relief from ambiguity about what is expected of them.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0052:receive#2",
+    "text": "holders say accepting correction is surrender with meaning: making amends, catharsis, and feeling cared for by a partner who holds the standard consistently.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0052:receive#3",
+    "text": "holders distinguish punishment from funishment and from abuse by consent: the frame is negotiated, the safeword stays live, and erotic spanking between adults has nothing to do with punishing children.",
+    "source": "research"
+   }
+  ],
+  "t0053|give": [
+   {
+    "id": "R:t0053:give#1",
+    "text": "holders say striking well is craft: choosing thud or sting, building rhythm and intensity, and reading a partner's breathing, sound and tension in real time.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0053:give#2",
+    "text": "holders say the reward is the response they can see and hear \u2014 flush, marks, sounds, surrender \u2014 and the wordless communication of a partner trusting them with intensity.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0053:give#3",
+    "text": "holders say anticipation is part of what they give: pauses, rhythm established and broken, the wait between strikes doing as much work as the strikes.",
+    "source": "research"
+   }
+  ],
+  "t0053|receive": [
+   {
+    "id": "R:t0053:receive#1",
+    "text": "holders say being struck inside consent turns pain into intensity they can sink into: the body awake, the mind quiet, attention narrowed to the next strike and the partner delivering it.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0053:receive#2",
+    "text": "holders say surrender is the draw as much as sensation: letting go of control to a partner whose undivided attention makes them feel seen, chosen and cared for.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0053:receive#3",
+    "text": "holders say the after-state matters: rush, float and catharsis, with practitioner narratives naming power exchange, receiving pain and altered state as the three main reasons \u2014 and marks afterwards cherished by some as a reminder.",
+    "source": "research"
+   }
+  ],
+  "t0054|give": [
+   {
+    "id": "R:t0054:give#1",
+    "text": "holders say percussion is impact as music: continuous measured rhythm rather than single strikes, tempo and pattern in their hands, building waves of sensation on a partner's body.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0054:give#2",
+    "text": "holders say the reward is watching a partner sink into the beat: predictability letting surrender deepen, and their own even rhythm holding the scene steady.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0054:give#3",
+    "text": "holders say varying tempo is the expression: faster and lighter to warm and tease, slower and heavier to deepen, the body played like an instrument they are learning.",
+    "source": "research"
+   }
+  ],
+  "t0054|receive": [
+   {
+    "id": "R:t0054:receive#1",
+    "text": "holders say a steady beat is something to fall into: predictable rhythm letting them stop bracing and sink, sensation building like music rather than arriving as separate blows.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0054:receive#2",
+    "text": "holders say being drummed on is surrender to tempo: a partner setting the pace of their body, attention pinned to rhythm, pause and the next strike.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0054:receive#3",
+    "text": "holders describe it as hypnotic or trance-like, which fits wider research: rhythmic drumming is used across cultures to induce altered states, and neural tracking of a steady beat predicts stronger altered experience in laboratory work \u2014 an analogy from auditory rhythm, not a study of percussion play itself.",
+    "source": "research"
+   }
+  ],
+  "t0055|give": [
+   {
+    "id": "R:t0055:give#1",
+    "text": "holders say pressure points are precision control: intense sensation from thumbs alone, no implements and no marks, the partner's response telling them exactly where they are.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0055:give#2",
+    "text": "holders say the reward is immediacy: a small, exact press producing a large, visible reaction \u2014 compliance, surrender or release \u2014 inside negotiated limits.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0055:give#3",
+    "text": "holders say learning a partner's body is the craft: the same spot tickles one person, does nothing to another and is exquisitely painful to a third, so knowledge of this body is the skill.",
+    "source": "research"
+   }
+  ],
+  "t0055|receive": [
+   {
+    "id": "R:t0055:receive#1",
+    "text": "holders say a well-placed press is ache and release in one sensation: sharp intensity that melts into relief, tension they did not know they were holding letting go.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0055:receive#2",
+    "text": "holders say being pressed is intimate attention at close range: a partner's hands finding the exact spot, reading their response, and being trusted with pain that leaves no mark.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0055:receive#3",
+    "text": "holders say firm pressure can calm as well as hurt: deep-pressure stimulation is associated in clinical studies with reduced anxiety and a shift toward rest-and-digest, which is why the same hands can soothe or torment depending on intent.",
+    "source": "research"
+   }
+  ],
+  "t0151|give": [
+   {
+    "id": "R:t0151:give#1",
+    "text": "holders say playing the sister in a negotiated scene between unrelated consenting adults lets them wield the taboo label itself \u2014 teasing, closeness and the forbidden name do the work, while the fiction stays clearly framed and droppable at any word",
+    "source": "research"
+   },
+   {
+    "id": "R:t0151:give#2",
+    "text": "holders say the charge they give is permission: a partner who can hear the 'sister' role without flinching, inside agreed limits, reflects back that the fantasy can be spoken aloud without shame",
+    "source": "research"
+   },
+   {
+    "id": "R:t0151:give#3",
+    "text": "holders say the sibling frame imports a ready-made dynamic \u2014 lifelong closeness, rivalry, being fully known \u2014 that stranger or authority roleplay has to build from scratch",
+    "source": "research"
+   }
+  ],
+  "t0151|receive": [
+   {
+    "id": "R:t0151:receive#1",
+    "text": "holders say receiving the brother role lets them be teased inside a fiction both partners authored \u2014 the forbidden label lands on them while limits, safe word and the clear unreality of the roles keep it play",
+    "source": "research"
+   },
+   {
+    "id": "R:t0151:receive#2",
+    "text": "holders say being wanted under the taboo name, by a partner who knows it is a character and not a relative, makes them feel chosen for the most unspeakable version of the fantasy",
+    "source": "research"
+   },
+   {
+    "id": "R:t0151:receive#3",
+    "text": "holders say the brother seat flips the usual script: closeness and familiarity, normally the things that kill erotic charge, are exactly what the role eroticises",
+    "source": "research"
+   }
+  ],
+  "t0427|feet": [
+   {
+    "id": "R:t0427:feet#1",
+    "text": "holders say feet concentrate the charge \u2014 soles, toes and arch, usually hidden and therefore intimate when offered, plus the footwear that frames them: heels, boots, bare soles",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:feet#3",
+    "text": "holders say worship is the native register here: kissing, massaging, washing or being stepped on puts them literally at a partner's feet, and the lowering is part of the pleasure",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:feet#4",
+    "text": "holders say feet are unusually sensitive skin, so touch there registers strongly \u2014 tickle, pressure and scent included \u2014 rather than being a purely visual taste",
+    "source": "research"
+   }
+  ],
+  "t0427|hands": [
+   {
+    "id": "R:t0427:hands#1",
+    "text": "holders say hands are the draw \u2014 shape, fingers, veins, nails, gesture \u2014 and gloves intensify it by concealing exactly what they want to see, in leather or satin",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:hands#3",
+    "text": "holders say palms and fingertips are among the most touch-sensitive skin on the body, so hand attention \u2014 holding, palm massage, fingers traced \u2014 carries sensation out of proportion to its innocence",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:hands#4",
+    "text": "holders say hands reveal a partner \u2014 competence, care, intent \u2014 and watching capable hands work, or being handled by them, is the erotic event",
+    "source": "research"
+   }
+  ],
+  "t0427|breasts": [
+   {
+    "id": "R:t0427:breasts#1",
+    "text": "holders say the chest is the focus \u2014 cleavage, fullness, muscular pecs, and above all nipples, which answer touch directly and visibly",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:breasts#3",
+    "text": "holders say breast worship is unhurried by nature \u2014 holding, sucking, pressing close \u2014 a form of attention that reads as adoration rather than escalation",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:breasts#4",
+    "text": "holders say shape matters more than sheer size \u2014 firmness and proportion are what the eye keeps returning to, across very different bodies and cultures",
+    "source": "research"
+   }
+  ],
+  "t0427|glutes": [
+   {
+    "id": "R:t0427:glutes#1",
+    "text": "holders say the buttocks themselves are the draw \u2014 curve, fullness, athletic gluteal shape, the way hips move \u2014 before any spanking enters the picture",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:glutes#3",
+    "text": "holders say glutes invite handling \u2014 gripping, squeezing, spanking \u2014 a body part that takes impact and pressure well, so worship and rough play share one address",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:glutes#4",
+    "text": "holders say the waist-to-hip curve is the signal their eye is built to catch; protrusion in profile, not just width from the front, is what registers",
+    "source": "research"
+   }
+  ],
+  "t0427|muscles": [
+   {
+    "id": "R:t0427:muscles#1",
+    "text": "holders say a built physique is the draw \u2014 flexed arms, vascularity, the V-taper of shoulders to waist \u2014 strength made visible",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:muscles#3",
+    "text": "holders say muscle worship is tactile \u2014 squeezing a flexed bicep, feeling a partner tense on request \u2014 power offered up for handling",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:muscles#4",
+    "text": "holders say muscularity reads as dominance and capability in the body, and being held, lifted or pinned by that strength is the point, not a side effect",
+    "source": "research"
+   }
+  ],
+  "t0427|hair": [
+   {
+    "id": "R:t0427:hair#1",
+    "text": "holders say long hair frames everything \u2014 falling over shoulders and back, moving, catching light \u2014 and the frame itself is erotic, not just the face inside it",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:hair#3",
+    "text": "holders say hair is for handling \u2014 brushing, stroking, gathering it in a fist, pulling \u2014 scent and texture at close range, a handle the body offers",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:hair#4",
+    "text": "holders say healthy long hair signals vitality \u2014 years of growth worn visibly \u2014 and that aliveness is what they are responding to",
+    "source": "research"
+   }
+  ],
+  "t0427|bodyhair": [
+   {
+    "id": "R:t0427:bodyhair#1",
+    "text": "holders say hair on the body is the draw \u2014 beard, chest hair, a natural pubic bush \u2014 maturity and masculinity or femininity worn unshaven",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:bodyhair#3",
+    "text": "holders say texture is the pleasure \u2014 beard against skin, fingers through chest hair \u2014 a roughness smooth skin cannot offer",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:bodyhair#4",
+    "text": "holders say keeping body hair reads as unperformed and adult, against a groomed norm; the refusal to remove it is part of the charge",
+    "source": "research"
+   }
+  ],
+  "t0427|pregnancy": [
+   {
+    "id": "R:t0427:pregnancy#1",
+    "text": "holders say the pregnant body itself is the draw \u2014 rounded belly, fuller figure, visible fertility \u2014 a transformation they find beautiful rather than despite itself",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:pregnancy#3",
+    "text": "holders say lactation carries its own charge \u2014 full breasts, milk let down by arousal or sucking \u2014 nourishment and eroticism in one act",
+    "source": "research"
+   },
+   {
+    "id": "R:t0427:pregnancy#4",
+    "text": "holders say pregnancy eroticises tenderness \u2014 protectiveness, reverence, being trusted with a body doing something momentous \u2014 as much as shape",
+    "source": "research"
+   }
+  ],
+  "t0290|self": [
+   {
+    "id": "R:t0290:self#1",
+    "text": "holders say morning is when their body is already primed \u2014 testosterone peaks near waking, erections arrive unbidden, and desire is there before the day argues with it",
+    "source": "research"
+   },
+   {
+    "id": "R:t0290:self#3",
+    "text": "holders say half-asleep closeness is the draw \u2014 warm, unguarded, no performance yet \u2014 intimacy before either person has put their public self on",
+    "source": "research"
+   },
+   {
+    "id": "R:t0290:self#4",
+    "text": "holders say starting the day wanted changes the day \u2014 connection first, everything else after \u2014 and that ordering is the pleasure, not just the act",
+    "source": "research"
+   }
+  ],
+  "t0317|self": [
+   {
+    "id": "R:t0317:self#1",
+    "text": "holders say simultaneity is the whole offer \u2014 giving and receiving oral at once, arousal answering arousal in real time, neither partner waiting their turn",
+    "source": "research"
+   },
+   {
+    "id": "R:t0317:self#3",
+    "text": "holders say the equality is erotic \u2014 nobody is only serving or only served \u2014 and the mutual vulnerability of the arrangement builds trust fast",
+    "source": "research"
+   },
+   {
+    "id": "R:t0317:self#4",
+    "text": "holders say the divided attention is a feature when it works \u2014 pleasure received feeds pleasure given \u2014 even though the same split is why others abandon it",
+    "source": "research"
+   }
+  ],
+  "t0318|self": [
+   {
+    "id": "R:t0318:self#1",
+    "text": "holders say the rider holds every lever \u2014 depth, pace, angle, pressure \u2014 and can grind so the clitoris stays pressed and rubbed rather than hoping thrusting does it",
+    "source": "research"
+   },
+   {
+    "id": "R:t0318:self#3",
+    "text": "holders underneath say the view and the surrender are the draw \u2014 watching a partner ride, hands free for breasts, hips and clitoris, being used at their rhythm",
+    "source": "research"
+   },
+   {
+    "id": "R:t0318:self#4",
+    "text": "holders say face-to-face on top keeps communication open \u2014 eyes, words, adjustment mid-motion \u2014 so the position corrects itself as it goes",
+    "source": "research"
+   }
+  ],
+  "t0319|self": [
+   {
+    "id": "R:t0319:self#1",
+    "text": "holders say rear entry reaches differently \u2014 the canal aligns with entry, depth comes easily, and pressure lands on walls face-to-face positions ration",
+    "source": "research"
+   },
+   {
+    "id": "R:t0319:self#3",
+    "text": "holders say the grip and the view are the giver's draw \u2014 hands on hips, back and glutes in full sight, pace set by thrust \u2014 while receivers name being taken and not having to perform a face",
+    "source": "research"
+   },
+   {
+    "id": "R:t0319:self#4",
+    "text": "holders say a free hand makes the position complete \u2014 clitoral touch from either partner compensates for the contact rear entry removes",
+    "source": "research"
+   }
+  ],
+  "t0320|self": [
+   {
+    "id": "R:t0320:self#1",
+    "text": "Face to face is the point for me \u2014 eye contact, kissing, talking, reading their expression as it changes; no other arrangement lets me be that present with them.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0320:self#2",
+    "text": "Holders say it feels connecting rather than performative \u2014 less pressure to perform, more closeness, chest to chest and fully seen.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0320:self#3",
+    "text": "I like how easily we can adjust together \u2014 verbal and non-verbal cues are right there, so pace and touch respond to each other in real time.",
+    "source": "research"
+   }
+  ],
+  "t0321|self": [
+   {
+    "id": "R:t0321:self#1",
+    "text": "Riding facing away, I set the pace, depth and angle myself \u2014 that control over exactly where the pressure lands is what I come back for.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0321:self#2",
+    "text": "The turned-around angle simply feels different from facing them, and leaning forward or back changes it again \u2014 nothing adjacent gives that sensation.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0321:self#3",
+    "text": "Holders name the view and the tease of it \u2014 being watched from behind, or watching, without faces to manage; the not-seeing is part of the charge.",
+    "source": "research"
+   }
+  ],
+  "t0322|self": [
+   {
+    "id": "R:t0322:self#1",
+    "text": "Full-body contact, chest to back, wrapped around each other \u2014 holders say that warmth and closeness, not novelty, is the whole appeal.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0322:self#2",
+    "text": "Neither of us is holding ourselves up, so it stays slow, low-effort and sustainable \u2014 tender rather than performative, and easy to linger in.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0322:self#3",
+    "text": "I like that small shifts change everything \u2014 hip angle, pace, a hand reaching around \u2014 and that not being watched lets me relax into it.",
+    "source": "research"
+   }
+  ],
+  "t0323|self": [
+   {
+    "id": "R:t0323:self#1",
+    "text": "It needs no bed and no setup \u2014 against a wall, in the shower, wherever we are; that anywhere-ness and spontaneity is the thrill.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0323:self#2",
+    "text": "Holders name the urgency and physicality \u2014 strength, balance, being lifted or pinning a partner, a short intense burst rather than a long session.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0323:self#3",
+    "text": "Face to face standing keeps eye contact and kissing in it, while the upright angle feels different from anything lying down.",
+    "source": "research"
+   }
+  ],
+  "t0324|give": [
+   {
+    "id": "R:t0324:give#1",
+    "text": "Enthroned is the word holders use \u2014 I set pace, pressure and angle from above, and being worshipped while I take my pleasure is the point, not a means to theirs.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0324:give#2",
+    "text": "Watching them serve from underneath, wholly focused on me, is the reward reflected back \u2014 dominance made literal and intimate at once.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0324:give#3",
+    "text": "Holders and safety writers alike name the trust it demands: sources note breathing can be restricted in this position and that the smothering element carries real risk, so the responsibility for my partner's safety is part of what I take on.",
+    "source": "research"
+   }
+  ],
+  "t0324|receive": [
+   {
+    "id": "R:t0324:receive#1",
+    "text": "Underneath, I stop directing and simply serve \u2014 surrounded by their body, weight and scent, with one job and nothing else to manage.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0324:receive#2",
+    "text": "Holders call it worship and surrender in one act: being their throne, chosen and used for their pleasure, is itself the draw.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0324:receive#3",
+    "text": "The trust is the charge for me \u2014 sources note the position can restrict breathing and that smothering carries risk no consent removes, so handing that over to a partner I trust, inside limits we negotiated, is what makes the surrender feel complete.",
+    "source": "research"
+   }
+  ],
+  "t0325|give": [
+   {
+    "id": "R:t0325:give#1",
+    "text": "The forms come from John Norman's Gor novels, and commanding them \u2014 nadu, bara, tower \u2014 lets me see obedience made visible in posture, presentation and stillness.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0325:give#2",
+    "text": "Holders say the ritual language and positions build a shared world, not just a pose \u2014 a high-protocol headspace where her trained grace reflects the dynamic back to me.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0325:give#3",
+    "text": "Practitioners stress the break from the fiction: in the novels positions are commanded of slaves with no choice, while real-life practice is a protocol consenting adults agree and can change \u2014 holding that responsibility is part of the role for me.",
+    "source": "research"
+   }
+  ],
+  "t0325|receive": [
+   {
+    "id": "R:t0325:receive#1",
+    "text": "Kneeling in nadu \u2014 the pleasure-slave posture from the Gor novels \u2014 says what words don't: I am here, I am yours, I am listening; holders describe positions as ritual that expresses the relationship.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0325:receive#2",
+    "text": "Each form carries a meaning I get to inhabit \u2014 open-kneed availability in nadu, closed-kneed service in tower \u2014 and being read correctly in them makes me feel I belong to a tradition, not a costume.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0325:receive#3",
+    "text": "I chose this; practitioners distinguish real-life Gorean submission as consensual power exchange borrowing the novels' lore, not the non-consensual slavery of the fiction \u2014 that chosen obedience is the draw.",
+    "source": "research"
+   }
+  ],
+  "t0355|give": [
+   {
+    "id": "R:t0355:give#1",
+    "text": "I like feeling strong and in control of a willing partner \u2014 holding them down with my own weight and grip, knowing they asked for exactly this and can stop it.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0355:give#2",
+    "text": "The moment their resistance stops is the reward \u2014 feeling them go from struggling to surrendering under me, because they trust me to hold the line we negotiated.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0355:give#3",
+    "text": "It's intensity without words: I don't have to perform dominance, I just have to be physically present and read their body moment to moment.",
+    "source": "research"
+   }
+  ],
+  "t0355|receive": [
+   {
+    "id": "R:t0355:receive#1",
+    "text": "Inside limits I negotiated, being overpowered lets me stop deciding and just feel \u2014 someone else holds all the responsibility for a while, and I can end it with one word.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0355:receive#2",
+    "text": "It makes me feel wanted past politeness \u2014 desired so strongly my partner can't hold back, while I know the whole scene is one I chose and shaped.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0355:receive#3",
+    "text": "The helplessness is physical, not pretend: being pinned by someone genuinely stronger, after really trying to get free, is what lets me let go completely.",
+    "source": "research"
+   }
+  ],
+  "t0356|give": [
+   {
+    "id": "R:t0356:give#1",
+    "text": "I like directing my partner's body with my hands \u2014 gripping, turning, positioning them where I want them, firmly and without hesitation, inside what we agreed.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0356:give#2",
+    "text": "Watching them relax and melt when I take physical charge is the reward \u2014 my confidence lets them stop steering and just be handled.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0356:give#3",
+    "text": "It's dominance you can feel rather than hear: no titles or protocol, just my hands deciding and their body answering.",
+    "source": "research"
+   }
+  ],
+  "t0356|receive": [
+   {
+    "id": "R:t0356:receive#1",
+    "text": "I like being moved around like I don't have to direct anything \u2014 picked up, turned, held where I'm wanted, by someone whose limits-checking I trust.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0356:receive#2",
+    "text": "Firm hands tell me I'm desired: being grabbed and positioned with intent feels like being claimed, not just touched.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0356:receive#3",
+    "text": "The quick, unpredictable movements are exhilarating \u2014 a little roller-coaster nervousness inside something I know is safe and stoppable.",
+    "source": "research"
+   }
+  ],
+  "t0357|give": [
+   {
+    "id": "R:t0357:give#1",
+    "text": "I enjoy playing the hunter in a scene we negotiated in detail \u2014 the pursuit, what counts as caught, and how it ends \u2014 so the intensity is a role we built, not a real threat.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0357:give#2",
+    "text": "The capture is the peak for me: after the effort of the hunt, seizing my partner and feeling the fight go out of them into surrender.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0357:give#3",
+    "text": "I like the patience of it \u2014 stalking, waiting, choosing my moment \u2014 being fully focused on one person who wants to be found by me.",
+    "source": "research"
+   }
+  ],
+  "t0357|receive": [
+   {
+    "id": "R:t0357:receive#1",
+    "text": "I want to be caught inside a fence we built together \u2014 agreed space, struggle level, and stop signal \u2014 so being overwhelmed still feels safe and mine to end.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0357:receive#2",
+    "text": "Being hunted makes me feel chosen: someone wants me enough to pursue, catch, and claim me, and my running is part of the game, not a real no.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0357:receive#3",
+    "text": "The relief when I'm finally caught is its own pleasure \u2014 the running stops, the wanting can start, and I don't have to decide anything anymore.",
+    "source": "research"
+   }
+  ],
+  "t0358|self": [
+   {
+    "id": "R:t0358:self#1",
+    "text": "I like dropping words, titles, and protocol and going on instinct \u2014 growling, grappling, chasing, biting within limits we set while we could still talk about them.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0358:self#3",
+    "text": "The headspace is the draw: thinking quiets, my body takes over, and I stop monitoring how I look or sound.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0358:self#4",
+    "text": "It feels honest in a way performed scenes don't \u2014 raw physical connection with someone I trust enough to be unpolished and animal with.",
+    "source": "research"
+   }
   ]
  },
  "pending": {
@@ -18444,102 +19366,6 @@
     "text": "I value finding out that I can change my mind at a difficult moment and be heard immediately.",
     "source": "research"
    }
-  ],
-  "t0351|give": [
-   {
-    "id": "R:t0351:give#1",
-    "text": "I enjoy playing a fictional pursuer whose motives I can invent with my partner.",
-    "source": "research"
-   },
-   {
-    "id": "R:t0351:give#2",
-    "text": "I like building suspense through the character I portray even when the ending is agreed in advance.",
-    "source": "research"
-   }
-  ],
-  "t0351|receive": [
-   {
-    "id": "R:t0351:receive#1",
-    "text": "I like exploring the feeling of being singled out in a story I helped create.",
-    "source": "research"
-   },
-   {
-    "id": "R:t0351:receive#2",
-    "text": "I enjoy playing a character who knows something the fictional pursuer has yet to discover.",
-    "source": "research"
-   }
-  ],
-  "t0352|give": [
-   {
-    "id": "R:t0352:give#1",
-    "text": "I enjoy taking my cue from a willing partner who decides when the game starts.",
-    "source": "research"
-   },
-   {
-    "id": "R:t0352:give#2",
-    "text": "I like the playful competition of trying to catch up when the result is open.",
-    "source": "research"
-   }
-  ],
-  "t0352|receive": [
-   {
-    "id": "R:t0352:receive#1",
-    "text": "I enjoy being the one who sets a playful chase in motion.",
-    "source": "research"
-   },
-   {
-    "id": "R:t0352:receive#2",
-    "text": "I like wondering whether I will get away this time even when the game itself matters more than the ending.",
-    "source": "research"
-   }
-  ],
-  "t0353|give": [
-   {
-    "id": "R:t0353:give#1",
-    "text": "I enjoy trying to win a friendly contest against a partner who can surprise me.",
-    "source": "research"
-   },
-   {
-    "id": "R:t0353:give#2",
-    "text": "I like playing the more assertive role for a clearly bounded round and returning to equal footing afterward.",
-    "source": "research"
-   }
-  ],
-  "t0353|receive": [
-   {
-    "id": "R:t0353:receive#1",
-    "text": "I like testing my own resolve against a partner in an agreed contest.",
-    "source": "research"
-   },
-   {
-    "id": "R:t0353:receive#2",
-    "text": "I enjoy deciding when I am ready to concede a round and start fresh.",
-    "source": "research"
-   }
-  ],
-  "t0354|give": [
-   {
-    "id": "R:t0354:give#1",
-    "text": "I like having an agreed way to express a more instinctive side of myself.",
-    "source": "research"
-   },
-   {
-    "id": "R:t0354:give#2",
-    "text": "I value learning which kinds of contact my partner actively welcomes rather than guessing from the moment.",
-    "source": "research"
-   }
-  ],
-  "t0354|receive": [
-   {
-    "id": "R:t0354:receive#1",
-    "text": "I am drawn to the contrast between a sharp sensation and the gentler contact around it.",
-    "source": "research"
-   },
-   {
-    "id": "R:t0354:receive#2",
-    "text": "I can enjoy a temporary reminder of a shared moment when I have chosen that in advance.",
-    "source": "research"
-   }
   ]
  },
  "tombstoned": [
@@ -19644,5 +20470,243 @@
    }
   ],
   "idRule": "Retired IDs are tombstones, never reused; live IDs may therefore be non-sequential (gaps). validate23 updated 2026-12-14 to require well-formed unique IDs (canonical before #LT) instead of strict sequential numbering, preserving shipped IDs."
+ },
+ "groundingRefreeze20261216": {
+  "date": "2026-12-16",
+  "authority": "YoBiche carry (Jason 2026-12-16 check-box: fix Sex/Aesth freeze failures). Grounding integrations landed 2026-12-15 (Clawdia batches, Dance/Oikos, Sex followup-29) changed research text/reasonLists without re-freezing snapshots/records/pins; live poles verified against grounding records (counts exact, research text tiles reasonList, copies byte-identical via check-skin-sync) before re-freeze. No skin content changed by this re-freeze.",
+  "summary": {
+   "poliscapades": {
+    "hashMismatchesRefrozen": 0,
+    "poles": 333,
+    "reasons": 1143
+   },
+   "sexcapades": {
+    "hashMismatchesRefrozen": 62,
+    "poles": 747,
+    "reasons": 1600
+   },
+   "stage1Record": {
+    "polesAdded": 51,
+    "polesChanged": 11,
+    "polesTotal": 1080
+   },
+   "aesthcapades": {
+    "hashMismatchesRefrozen": 140,
+    "recordPolesSynced": 140,
+    "countsBefore": {
+     "poles": 140,
+     "reasons": 564
+    },
+    "countsAfter": {
+     "poles": 140,
+     "reasons": 564
+    }
+   },
+   "biocapades": {
+    "hashMismatchesRefrozen": 1,
+    "recordPolesSynced": 1,
+    "countsBefore": {
+     "poles": 102,
+     "reasons": 413
+    },
+    "countsAfter": {
+     "poles": 102,
+     "reasons": 413
+    }
+   },
+   "chemcapades": {
+    "hashMismatchesRefrozen": 242,
+    "recordPolesSynced": 242,
+    "countsBefore": {
+     "poles": 245,
+     "reasons": 989
+    },
+    "countsAfter": {
+     "poles": 245,
+     "reasons": 986
+    }
+   },
+   "dancecapades": {
+    "hashMismatchesRefrozen": 106,
+    "recordPolesSynced": 104,
+    "countsBefore": {
+     "poles": 151,
+     "reasons": 407
+    },
+    "countsAfter": {
+     "poles": 151,
+     "reasons": 459
+    }
+   },
+   "expericapades": {
+    "hashMismatchesRefrozen": 219,
+    "recordPolesSynced": 3,
+    "countsBefore": {
+     "poles": 219,
+     "reasons": 447
+    },
+    "countsAfter": {
+     "poles": 219,
+     "reasons": 448
+    }
+   },
+   "fastcapades": {
+    "hashMismatchesRefrozen": 36,
+    "recordPolesSynced": 35,
+    "countsBefore": {
+     "poles": 82,
+     "reasons": 249
+    },
+    "countsAfter": {
+     "poles": 82,
+     "reasons": 249
+    }
+   },
+   "flexcapades": {
+    "hashMismatchesRefrozen": 7,
+    "recordPolesSynced": 3,
+    "countsBefore": {
+     "poles": 94,
+     "reasons": 379
+    },
+    "countsAfter": {
+     "poles": 94,
+     "reasons": 379
+    }
+   },
+   "mattercapades": {
+    "hashMismatchesRefrozen": 215,
+    "recordPolesSynced": 215,
+    "countsBefore": {
+     "poles": 216,
+     "reasons": 668
+    },
+    "countsAfter": {
+     "poles": 216,
+     "reasons": 656
+    }
+   },
+   "metaindabacapades": {
+    "hashMismatchesRefrozen": 6,
+    "recordPolesSynced": 0,
+    "countsBefore": {
+     "poles": 114,
+     "reasons": 348
+    },
+    "countsAfter": {
+     "poles": 114,
+     "reasons": 348
+    }
+   },
+   "praxicapades": {
+    "hashMismatchesRefrozen": 218,
+    "recordPolesSynced": 22,
+    "countsBefore": {
+     "poles": 225,
+     "reasons": 532
+    },
+    "countsAfter": {
+     "poles": 225,
+     "reasons": 536
+    }
+   },
+   "quantacapades": {
+    "hashMismatchesRefrozen": 196,
+    "recordPolesSynced": 196,
+    "countsBefore": {
+     "poles": 221,
+     "reasons": 682
+    },
+    "countsAfter": {
+     "poles": 221,
+     "reasons": 666
+    }
+   },
+   "sagecapades": {
+    "hashMismatchesRefrozen": 174,
+    "recordPolesSynced": 174,
+    "countsBefore": {
+     "poles": 182,
+     "reasons": 729
+    },
+    "countsAfter": {
+     "poles": 182,
+     "reasons": 728
+    }
+   },
+   "simulcapades": {
+    "hashMismatchesRefrozen": 127,
+    "recordPolesSynced": 126,
+    "countsBefore": {
+     "poles": 237,
+     "reasons": 699
+    },
+    "countsAfter": {
+     "poles": 237,
+     "reasons": 695
+    }
+   },
+   "theoricapades": {
+    "hashMismatchesRefrozen": 212,
+    "recordPolesSynced": 212,
+    "countsBefore": {
+     "poles": 212,
+     "reasons": 835
+    },
+    "countsAfter": {
+     "poles": 212,
+     "reasons": 784
+    }
+   },
+   "oikoscapades": {
+    "hashMismatchesRefrozen": 80,
+    "recordPolesSynced": 80,
+    "countsBefore": {
+     "poles": 80,
+     "reasons": 160
+    },
+    "countsAfter": {
+     "poles": 80,
+     "reasons": 240
+    }
+   },
+   "stage1AddedSuperseded": {
+    "poles": {
+     "t0351|give": [
+      "R:t0351:give#1",
+      "R:t0351:give#2"
+     ],
+     "t0351|receive": [
+      "R:t0351:receive#1",
+      "R:t0351:receive#2"
+     ],
+     "t0352|give": [
+      "R:t0352:give#1",
+      "R:t0352:give#2"
+     ],
+     "t0352|receive": [
+      "R:t0352:receive#1",
+      "R:t0352:receive#2"
+     ],
+     "t0353|give": [
+      "R:t0353:give#1",
+      "R:t0353:give#2"
+     ],
+     "t0353|receive": [
+      "R:t0353:receive#1",
+      "R:t0353:receive#2"
+     ],
+     "t0354|give": [
+      "R:t0354:give#1",
+      "R:t0354:give#2"
+     ],
+     "t0354|receive": [
+      "R:t0354:receive#1",
+      "R:t0354:receive#2"
+     ]
+    },
+    "note": "Per-pole conversion #1/#2 entries removed from added: followup grounding appended #3, so Stage-1 numbering check (added beyond old count) no longer describes them; IDs/texts remain in poles."
+   }
+  }
  }
 }

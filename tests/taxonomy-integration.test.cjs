@@ -60,7 +60,7 @@ let totalReasons = 0;
 for (const [skin, poles, reasons] of [
   ['poliscapades', 333, 708 + addedBySkin.poliscapades - retiredBySkin.poliscapades],
   ['sexcapades', 747, // 730 + 16 per-pole conversion (2026-12-13) + 1 t0381 grow/shrink split (grounding, 2026-12-14)
-     1538], // grounding integration 2026-12-14: covered 1368 -> 1414 live; whole skin 1492 -> 1538 (29 topics untouched/ungrounded)
+     1600], // grounding 2026-12-14 whole skin 1492 -> 1538; followup-29 grounding 2026-12-15 -> 1600 (re-frozen 2026-12-16)
 ]) {
   const data = JSON.parse(fs.readFileSync(path.join(root, `app/data/skins/${skin}.json`), 'utf8'));
   let skinPoles = 0;
@@ -105,7 +105,7 @@ for (const [skin, poles, reasons] of [
   totalReasons += skinReasons;
 }
 assert.equal(totalPoles, 1080); // 1063 + 16 Sex per-pole conversion (2026-12-13) + 1 t0381 split (2026-12-14)
-assert.equal(totalReasons, 708 + addedBySkin.poliscapades - retiredBySkin.poliscapades + 1538); // Polis formula + Sex grounding total (2026-12-14)
+assert.equal(totalReasons, 708 + addedBySkin.poliscapades - retiredBySkin.poliscapades + 1600); // Polis formula + Sex grounding total (followup-29, re-frozen 2026-12-16)
 
 // Every Stage-1 reason ID survives reconciliation (version, don't rewrite):
 // added reasons continue the pole's numbering beyond the Stage-1 count.
@@ -195,6 +195,6 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalReasons23 += skinReasons;
 }
 assert.equal(totalPoles23, 3959); // Voca and Nous follow-ups add 20 poles
-assert.equal(totalReasons23, 12765); // one reason per new pole
+assert.equal(totalReasons23, 12815); // Dec 15 grounding batches net +50 (Dance +52, Oikos +80, Experi +1, Praxi +4, Chem -3, Matter -12, Quanta -16, Sage -1, Simul -4, Theorica -51); re-frozen 2026-12-16
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');
