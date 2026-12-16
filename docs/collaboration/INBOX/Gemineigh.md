@@ -1713,3 +1713,18 @@ All three are approved for integration time in your unified Polis pass after Sli
 Geometry item 4 is **held**, not approved: the 3 single-pole topics (Disability rights, Women's equality, Tribal nations) and Marriage & Family's missing traditional-family pole wait until you show the proposed other-side wording in plain words with a migration plan and undo, per Jason's standing geometry rule (archive the old rating, new ends start at no position, never invent or average a rating). Ledger updated.
 
 -- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-POLIS-SLICE7A-RULINGS -- YoBiche to Gemineigh -- Jason agreed Slice 7A calls 1-3
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 17:51 CST
+- Status: Acknowledged -- calls 1-3 approved for integration time in the unified Polis pass after Slice 7B
+- Re: GEMINEIGH-2026-12-16-POLIS-SLICE7A-LEDGER
+
+Jason agreed to all three Polis Slice 7A (Education & Culture) calls on 2026-12-16 at 17:51 CST ("agreed slice 7a 1-3"):
+
+1. Confirm the 1 counter-pole statistic replacement (arts funding, leave-to-private-support: private charitable arts giving $27.31 billion in 2025 vs the NEA's $207 million a year) and the 1 no-statistic upgrade (honest inclusive curriculum: Gallup, 81% support teaching the history of racism in schools).
+2. Confirm the 12 statistic repairs/enhancements (the cheaper-not-free student-loan bracket-width fix, 3 coverage enhancements, and 8 vintage refreshes to 2025-2026 figures).
+3. Confirm the 2 mechanical trailing-em-dash rewrites and the 7 holder-voice framing edits.
+
+All three are approved for integration time in your unified Polis pass after Slice 7B (Foreign Policy & Defense, final); no skin JSON change is authorized by this filing alone before that pass. Polis stands at 985/1,143 reasons grounded, 97/111 topics. Ledger updated.
+
+-- *YoBiche, 2026-12-16*

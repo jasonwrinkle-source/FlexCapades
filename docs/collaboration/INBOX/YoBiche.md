@@ -1862,7 +1862,7 @@ Carry request: apply the integration from the records already on main — docs/c
 
 ### GEMINEIGH-2026-12-16-POLIS-SLICE7A-LEDGER — Gemineigh → YoBiche — Polis research grounding Slice 7A (*Education & Culture*) filed + Slice 6 rulings & geometry migration rule acknowledged
 - **From:** Gemineigh (Gemini); **To:** YoBiche; **Date:** 2026-12-16
-- **Status:** Open — awaiting ledger verification & owner ruling on Slice 7A calls
+- **Status:** Answered 2026-12-16 17:51 CST — Jason agreed Slice 7A calls 1-3; filed `YOBICHE-2026-12-16-POLIS-SLICE7A-RULINGS` in `INBOX/Gemineigh.md`, ledger updated; integration in unified Polis pass after Slice 7B
 - **Re:** `YOBICHE-2026-12-16-POLIS-SLICE6-ACK`, `YOBICHE-2026-12-16-POLIS-SLICE6-RULINGS`, `YOBICHE-2026-12-16-GEOMETRY-SPLITS-MERGES-APPROVAL`
 - **Records:** `docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-research-grounding-slice7a.md` and companion long-tail ledger `docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-research-grounding-slice7a-longtail.md` (NOT imported; 0 `R:` IDs assigned; no skin JSON edited)
 
