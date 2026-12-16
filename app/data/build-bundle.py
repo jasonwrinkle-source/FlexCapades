@@ -9,8 +9,8 @@ data-importers), layout-editor/skin-loader/view-nav/scene-sentinel/
 docs-skin, app.css, the app shells (app/sexcapades-5.0.html and the
 hosted app/gate/companion/guide pages), app-side companion mirrors
 (quickstart/flyer pages and gate/guide/quickstart assets), and the
-hosted/app-assets + hosted/data/skins + hosted/js mirrors (qa/
-mirrors too, when a local qa/ tree exists). Generated outputs are
+hosted/app-assets + hosted/data/skins + hosted/js mirrors, and the
+qa/ mirrors (taxonomy-integration validates the qa skin copies). Generated outputs are
 NOT tracked in git (see .gitignore) and must never be hand-edited;
 edit the source parts and re-run this. Packaging
 (packaging-scripts/package-deploy.py) runs this first and fails
@@ -164,18 +164,19 @@ def _inject_data(code, module_name):
         return f'window.__sxLazyTable("{fname}.{key}")'
     return re.sub(r'"@@DATA:([A-Za-z0-9_-]+)\.([A-Za-z0-9_$]+)@@"', repl, code)
 
-# Mirror destinations: create the hosted ones unconditionally so a
-# clean clone with no generated outputs builds the full served tree.
-# qa/ is a local-only serving mirror: sync into it only when present.
+# Mirror destinations: create them unconditionally so a clean clone
+# with no generated outputs builds the full served tree, qa/ mirrors
+# included (taxonomy-integration.py validates qa/data/skins copies;
+# the whole qa/ tree is gitignored).
 _repo_root = os.path.abspath(os.path.join(base_dir, "../.."))
 for _d in ("site-tree/public_html/hosted/app-assets",
            "site-tree/public_html/hosted/data/skins",
-           "site-tree/public_html/hosted/js"):
+           "site-tree/public_html/hosted/js",
+           "site-tree/public_html/qa/data/skins",
+           "site-tree/public_html/qa/app-assets",
+           "site-tree/public_html/qa/js",
+           "site-tree/public_html/qa/css"):
     os.makedirs(os.path.join(_repo_root, _d), exist_ok=True)
-_qa_root = os.path.join(_repo_root, "site-tree/public_html/qa")
-if os.path.isdir(_qa_root):
-    for _d in ("data/skins", "app-assets", "js", "css"):
-        os.makedirs(os.path.join(_qa_root, _d), exist_ok=True)
 
 print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 
