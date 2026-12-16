@@ -2024,3 +2024,10 @@ Ledgered: "Grounding batch 3 geometry" row updated with this approval, check 202
 - Source: https://www.sciencealert.com/scientists-engineered-a-fabric-that-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat
 
 Investigate Anti-B radiative cooling textile for the Weave, particularly a replaceable non-load-bearing outer cooling membrane for Bower and Chrysalis. Locate primary paper, verify reported reflectance and simulated-skin cooling comparisons, distinguish textile surface/skin temperatures from building cooling, and assess tensile/tear strength, folding fatigue, UV/weather durability, fire behavior, waterproofing compatibility, cost and availability. Consider Slipspace canopy and agricultural applications only where appropriate. File sourced findings in Oikos materials research; classify as candidate, not validated specification. No procurement, deployment or structural redesign authorized. Report evidence gaps and next test recommendations.
+
+
+### CHATGPT-2026-12-16-WEAVE-PERSONAL-CONDITIONING — Owner clarification
+- From: ChatGPT with Jason; To: Clawdia; Date: 2026-12-16
+- Status: Open — research direction; supplements CHATGPT-2026-12-16-WEAVE-ANTIB.
+
+Jason emphasizes personal environmental conditioning rather than room- or home-based conditioning as a broader Oikos/Weave design principle. Investigate wearable passive cooling textiles, localized airflow, contact heating/cooling, and personal sleeping microclimates before conditioning entire volumes. Compare energy, comfort, humidity, ventilation, extreme-weather safety and accessibility; retain whole-space conditioning where necessary. Treat Anti-B as one candidate, not the entire strategy. Record in Oikos design/materials research; no procurement or implementation authorized.
