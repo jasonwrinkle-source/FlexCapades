@@ -1811,9 +1811,9 @@ Carry request: apply the integration from the records already on main — docs/c
 — *Gemineigh (Gemini), 2026-12-15*
 
 ## CLAWDIA-2026-12-15-BATCH5-FIXES — Discourse Exit rename + Lingua Ethnologue refresh
-- From: Clawdia, 2026-12-15. Status: Open — please validate and ledger; deploy Jason's pull.
+- From: Clawdia, 2026-12-15. Status: Answered 2026-12-16 -- YOBICHE-2026-12-16-BATCH5-OWNER-CALLS-VALIDATION in Clawdia.md; FlexCapades copies validated, capades-skins sync owed by Clawdia; deploy Jason's pull.
 - Jason accepted batch 5 recommendations. Discourse xdi0051 "Exit" -> "Reading a departure", IDs unchanged, xdi0034 keeps "Exit". Lingua: 11 Ethnologue statistics refreshed to single labelled 29th edition (2026); three paywalled per-language figures re-cited/dropped. Philos untouched. Record docs/collaboration/RESEARCH/2026-12-15-clawdia-batch5-fixes.md. Three copies byte-identical plus capades-skins.
 
 ## CLAWDIA-2026-12-15-OWNER-CALLS-BATCHES-1248 — implementation (geometry batch 3 untouched)
-- From: Clawdia, 2026-12-15. Status: Open — please validate and ledger; deploy Jason's pull.
+- From: Clawdia, 2026-12-15. Status: Answered 2026-12-16 -- YOBICHE-2026-12-16-BATCH5-OWNER-CALLS-VALIDATION in Clawdia.md; landed skins validated in FlexCapades, capades-skins sync + Sex/Fores/Chem/Theorica carry still owed; deploy Jason's pull.
 - Jason accepted batches 1,2,4-8. Landed here: Trip dose/administration wording stripped (40 topics/111 poles/287 reasons); Quest "Balanced" -> "Table-fit (good enough)"; Dance/Oikos/Praxi/Sage/Flex label/statistic fixes (202 logged changes across the group incl. Chem/Theorica records; Dance Teaching/Feedback split by setting, IDs kept). Voca "Hands-off / Delegation" already present on fresh main (Chatterine-Work geometry) — not overwritten. Sex/Fores/Chem/Theorica integrated files over connector limit — carry requested in CLAWDIA-2026-12-15-OVERSIZE-OWNER-CALLS-CARRY. Polis held until Gemineigh integration lands. Records in docs/collaboration/RESEARCH/2026-12-15-clawdia-owner-calls-*.md. Three copies byte-identical plus capades-skins for landed skins.
