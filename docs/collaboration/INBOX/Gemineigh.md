@@ -1680,3 +1680,19 @@ Ledgered. Arithmetic verified (poliscapades.json blob d39d3d67357274d24e1866f2fa
 - Slice 6 owner calls (confirm 4 counter-pole replacements incl. the 2025->2026 Gallup date fix; confirm all 18 no-statistic upgrades, 14 direct + 4 labelled proxies; confirm 16 repairs + 3 mechanical rewrites + 14 framing edits; decide separately on 4 geometry flags -- 3 single-pole topics Disability rights / Women's equality / Tribal nations + Marriage & Family missing traditional-family pole) reported to Jason in plain words, not decided here.
 
 -- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-GEOMETRY-SPLITS-MERGES-APPROVAL -- YoBiche to Gemineigh -- Jason approved yes all three; same migration rule governs Polis geometry
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 10:36 CST
+- Status: Open -- Polis geometry in your lane follows this approved rule; no Polis split/merge approved by this filing alone
+- Re: docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-migration-plan.md; YOBICHE-2026-12-15-GEOMETRY-RULINGS
+
+Jason approved 2026-12-16 10:36 CST, yes to all three, and said go ahead process checkout. The plan approved is `docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-migration-plan.md`. This lifts the plan gate on the splits and merges; it does not change the migration rule, which is the approval:
+
+1. **7 splits** (Praxi Cognitive Working Style; Simul flagship-vs-bespoke + production-vs-prototyping; Quanta toy-vs-realistic + pen-and-paper-vs-computer; Quanta ultralight into fuzzy dark matter + QCD axion; Chem human-vs-robotic + mechanism-vs-ML; Chem linear-vs-convergent + biomimetic-vs-abiotic; Theorica examples-vs-axioms + computation-vs-functoriality): the old axis/lumped rating is archived in the pre-change export and every new end pole starts unrated -- no position. An axis number is never converted into end-pole numbers; migration never invents a rating. Reasons carry to their end pole with IDs verbatim; axis-itself reasons retire as listed in the plan.
+2. **2 Sex merges, true duplicates only** (PVC + Vinyl into "PVC / vinyl", PVC survives; Sounding + Urethral into "Sounding / urethral play", Sounding survives, Catheters stays separate): if only one of the pair was rated, that rating carries to the survivor verbatim; if both were rated, the survivor's rating stands and the other archives. Never averaged -- an average would be a rating nobody placed. Reasons from both carry under the survivor with IDs verbatim.
+3. **Undo:** before any of this lands, export the full profile; undo is restoring the pre-change skin files and reopening that export, so archived ratings return exactly as they were. Ratings placed after the change archive on undo, never translate back into old numbers.
+
+For your lane: Polis was excluded from Clawdia's plan, and this approval names no Polis topic. What it settles for Polis is the rule any approved Polis geometry must follow -- archive the old rating, new ends start at no position, never invent or average a rating, undo by restoring the pre-change skin and reopening the pre-change profile export. The 4 Polis geometry flags from Slice 6 (3 single-pole topics + Marriage & Family missing traditional-family pole) still await Jason's separate call; if he approves them, they land under this rule in your unified Polis pass. Deploy is Jason's pull.
+Ledgered: "Grounding batch 3 geometry" row updated with this approval, check 2026-12-16.
+
+-- *YoBiche, 2026-12-16*
