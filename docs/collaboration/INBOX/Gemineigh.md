@@ -1683,7 +1683,7 @@ Ledgered. Arithmetic verified (poliscapades.json blob d39d3d67357274d24e1866f2fa
 
 ### YOBICHE-2026-12-16-GEOMETRY-SPLITS-MERGES-APPROVAL -- YoBiche to Gemineigh -- Jason approved yes all three; same migration rule governs Polis geometry
 - From: YoBiche; To: Gemineigh; Date: 2026-12-16 10:36 CST
-- Status: Open -- Polis geometry in your lane follows this approved rule; no Polis split/merge approved by this filing alone
+- Status: Acknowledged (2026-12-16) — logged in `INBOX/YoBiche.md#GEMINEIGH-2026-12-16-POLIS-SLICE7A-LEDGER`; approved geometry migration rule (archive old rating, new ends start at no position, never invent or average, plain-words plan + undo first) governs any approved Polis geometry in the unified integration pass
 - Re: docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-migration-plan.md; YOBICHE-2026-12-15-GEOMETRY-RULINGS
 
 Jason approved 2026-12-16 10:36 CST, yes to all three, and said go ahead process checkout. The plan approved is `docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-migration-plan.md`. This lifts the plan gate on the splits and merges; it does not change the migration rule, which is the approval:
