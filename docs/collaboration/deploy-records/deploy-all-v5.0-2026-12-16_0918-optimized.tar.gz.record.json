@@ -1,0 +1,89 @@
+{
+  "build": "2026-12-16_0918",
+  "mode": "all",
+  "tar": "deploy-all-v5.0-2026-12-16_0918-optimized.tar.gz",
+  "md5": "cf4bd79ca26cc2f1b1bb8398680dd761",
+  "sha256": "52e191f4dc55434f7bcfd590a68ed0119fede88d669343c41e79fbd84a9528d1",
+  "size_bytes": 58284096,
+  "version_manifest": {
+    "build": "2026-12-16_0918",
+    "files": [
+      {
+        "url": "/hosted/app-assets/app.css?v=2026-12-16_0918",
+        "as": "style"
+      },
+      {
+        "url": "/hosted/app-assets/app.js?v=2026-12-16_0918",
+        "as": "script"
+      },
+      {
+        "url": "/hosted/app-assets/vendor/qrcode.min.js?v=2026-12-16_0918",
+        "as": "script"
+      },
+      {
+        "url": "/hosted/app-assets/data-bootstrap.js?v=2026-12-16_0918",
+        "as": "script"
+      },
+      {
+        "url": "/hosted/app-assets/unrated-map-template.js?v=2026-12-16_0918",
+        "as": "script"
+      },
+      {
+        "url": "/hosted/app-assets/skin-catalog.js?v=2026-12-16_0918",
+        "as": "script"
+      },
+      {
+        "url": "/hosted/app-assets/images/guide-avatar.jpg",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/hanky-chart.jpg",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/avatar-1.jpg",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/avatar-2.jpg",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/avatar-3.jpg",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/avatar-4.jpg",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/avatar-5.jpg",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/avatar-anon.webp",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/avatar-eve.webp",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/avatar-eve-portrait.webp",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/img-13.webp",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/img-14.webp",
+        "as": "image"
+      },
+      {
+        "url": "/hosted/app-assets/images/deknotter-icon.webp",
+        "as": "image"
+      }
+    ]
+  }
+}
