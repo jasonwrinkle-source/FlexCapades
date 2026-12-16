@@ -65,8 +65,8 @@
    "reasons": 323
   },
   "praxicapades": {
-   "poles": 225,
-   "reasons": 536
+   "poles": 230,
+   "reasons": 546
   },
   "quantacapades": {
    "poles": 221,
@@ -77,8 +77,8 @@
    "reasons": 859
   },
   "sagecapades": {
-   "poles": 182,
-   "reasons": 728
+   "poles": 184,
+   "reasons": 732
   },
   "simulcapades": {
    "poles": 237,
@@ -11484,7 +11484,7 @@
    },
    {
     "id": "R:xda0049:self#3",
-    "text": "holders add that a graceful no often includes its own repair, a later song offered, a reason briefly given, keeping the asker's courage intact for next time.",
+    "text": "holders add that a graceful no may include its own repair \u2014 a later song offered, a reason briefly given \u2014 as a courtesy freely given, never a debt: a no owes nothing, not even sitting out the song",
     "source": "research"
    }
   ],
@@ -11564,17 +11564,17 @@
   "dancecapades|xda0053|self": [
    {
     "id": "R:xda0053:self#1",
-    "text": "holders are split in motive but the affinity itself is real: some dancers experience a mid-dance correction as mentorship \u2014 a partner who cares enough to help \u2014 and in practice-room cultures (practicas, classes) it is the whole point",
+    "text": "in class and practica, a correction is mentorship \u2014 a partner or teacher who cares enough to help \u2014 and in practice-room cultures it is the whole point of being there",
     "source": "research"
    },
    {
     "id": "R:xda0053:self#2",
-    "text": "even its defenders usually confine it to invitation, safety, or the practice floor rather than the social song",
+    "text": "its defenders confine it to this setting \u2014 invitation, safety, or the practice floor \u2014 rather than carrying the syllabus onto the social song (that is the neighbouring Feedback on the social floor topic)",
     "source": "research"
    },
    {
     "id": "R:xda0053:self#3",
-    "text": "its holders distinguish sharply between a safety word and a syllabus, and most draw their own line at one brief, kindly offered observation.",
+    "text": "its holders distinguish sharply between a safety word and a syllabus, and in practica most welcome one brief, kindly offered observation at a time",
     "source": "research"
    }
   ],
@@ -71073,7 +71073,7 @@
    },
    {
     "id": "R:xtr0015:degraded#3",
-    "text": "The strongest exhibit is the traveler's own retrospective embarrassment: the notebook of cosmic insights that reads, the next morning, as a shopping list with exclamation marks.",
+    "text": "Holders cite the familiar retrospective-embarrassment trope \u2014 the notebook of cosmic insights that reads, the next morning, as a shopping list with exclamation marks \u2014 as rhetoric for the degraded view, not as measured evidence.",
     "source": "research"
    }
   ],
@@ -72092,6 +72092,90 @@
    {
     "id": "R:xtr0040:legalize#2",
     "text": "Adults are permitted the most harmful drug on the table in every shop in the country. The liberty and the consistency arguments converge on the same door",
+    "source": "research"
+   }
+  ],
+  "praxicapades|xpr0033|prediction-first-pluralism": [
+   {
+    "id": "R:xpr0033:prediction-first-pluralism#1",
+    "text": "Holders say a model earns its keep by predicting what it has not seen, and cross-validation measures that directly where description length measures it through a code nobody actually sends.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpr0033:prediction-first-pluralism#2",
+    "text": "Compression depends on the coding scheme chosen, holders argue, so MDL's verdict can smuggle in the analyst's language while claiming to be language-free.",
+    "source": "research"
+   }
+  ],
+  "praxicapades|xpr0034|dense-structure-skepticism": [
+   {
+    "id": "R:xpr0034:dense-structure-skepticism#1",
+    "text": "Holders note strict sparsity is a measure-zero idealization: real coefficients decay rather than vanish, and recovery guarantees degrade exactly where the small entries carry the phenomenon.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpr0034:dense-structure-skepticism#2",
+    "text": "Where sparsity fails it can fail silently, holders argue, returning a clean sparse reconstruction of a signal that was never sparse.",
+    "source": "research"
+   }
+  ],
+  "praxicapades|xpr0045|institutions-first-pragmatism": [
+   {
+    "id": "R:xpr0045:institutions-first-pragmatism#1",
+    "text": "Holders say every working voting and market system already violates some Arrow-style axiom, and the design question is which violation costs least in this setting, not whether the theorem binds.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpr0045:institutions-first-pragmatism#2",
+    "text": "Mechanism design's clean guarantees assume rational agents, holders argue; real participants deviate, so institutions need norms, transparency and repair, not only incentive proofs.",
+    "source": "research"
+   }
+  ],
+  "praxicapades|xpr0056|big-data-with-correction": [
+   {
+    "id": "R:xpr0056:big-data-with-correction#1",
+    "text": "Holders argue data integration is the mature answer to the paradox: combine the large biased source with a probability sample or known totals and keep the size while correcting the defect.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpr0056:big-data-with-correction#2",
+    "text": "For many estimands \u2014 rare subgroups, fast-moving quantities \u2014 holders say no feasible probability sample exists, and a corrected big source is the only evidence there is.",
+    "source": "research"
+   }
+  ],
+  "praxicapades|xpr0067|exploration-first-proportionality": [
+   {
+    "id": "R:xpr0067:exploration-first-proportionality#1",
+    "text": "Holders say exploration is where hypotheses come from, and forcing pipeline discipline on every first look taxes exactly the curiosity the field needs.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpr0067:exploration-first-proportionality#2",
+    "text": "A reproducible pipeline can reproducibly compute the wrong thing, holders argue; proportionality \u2014 rigor scaled to the claim's stakes \u2014 beats a universal mandate.",
+    "source": "research"
+   }
+  ],
+  "sagecapades|xsa0017|kimi": [
+   {
+    "id": "R:xsa0017:kimi#1",
+    "text": "Kimi K3.1 Pro leads the open-weight field on Artificial Analysis's Intelligence Index at the December 2026 snapshot, holders say \u2014 the best open model is the one that tops the independent board.",
+    "source": "research"
+   },
+   {
+    "id": "R:xsa0017:kimi#2",
+    "text": "Its coding results are the open field's strongest too, holders argue, so the crown is not one benchmark's accident.",
+    "source": "research"
+   }
+  ],
+  "sagecapades|xsa0017|glm": [
+   {
+    "id": "R:xsa0017:glm#1",
+    "text": "GLM-5.3 ties DeepSeek at the top group of open models below Kimi, holders say, with long-horizon coding as its calling card.",
+    "source": "research"
+   },
+   {
+    "id": "R:xsa0017:glm#2",
+    "text": "Z.ai has repeatedly shipped downloadable weights for its flagship line, holders argue, so GLM's openness is a track record, not a promise.",
     "source": "research"
    }
   ]
@@ -110946,6 +111030,30 @@
      "reasons": 240
     }
    }
+  }
+ },
+ "recordCarry20261216": {
+  "date": "2026-12-16",
+  "authority": "YoBiche carry after Jason go-ahead 2026-12-16; Clawdia record23 was over her connector limit.",
+  "summary": "Synced record23 to already-landed live skins: 3 owner-call reason wording poles (Dance xda0049/self, xda0053/self; Trip xtr0015/degraded) and 7 geometry missing-side poles (Praxi 5, Sage Kimi/GLM). Snapshot hashes already landed; no skin content changed.",
+  "changedPoles": [
+   "dancecapades|xda0049|self",
+   "dancecapades|xda0053|self",
+   "tripcapades|xtr0015|degraded"
+  ],
+  "addedPoles": [
+   "praxicapades|xpr0033|prediction-first-pluralism",
+   "praxicapades|xpr0034|dense-structure-skepticism",
+   "praxicapades|xpr0045|institutions-first-pragmatism",
+   "praxicapades|xpr0056|big-data-with-correction",
+   "praxicapades|xpr0067|exploration-first-proportionality",
+   "sagecapades|xsa0017|kimi",
+   "sagecapades|xsa0017|glm"
+  ],
+  "totals": {
+   "skins": 25,
+   "poles": 3966,
+   "reasons": 12829
   }
  }
 }

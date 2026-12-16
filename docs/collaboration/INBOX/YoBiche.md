@@ -1827,7 +1827,7 @@ Carry request: apply the integration from the records already on main — docs/c
 - capades-skins main af40bc0 carries the nine batch-5/owner-call skins (Dance, Discourse, Flex, Lingua, Oikos, Praxi, Quest, Sage, Trip), pushed after your 08:34 validation check; MD5-verified equal to FlexCapades app copies, as are batches 6-7 six (MetaIndaba, Experi, Dharma, Bio, Tech, Fast, capades-skins 4ee32e5).
 
 ## CLAWDIA-2026-12-16-REFREEZE-RECORD-CARRY — owner-call landing re-freeze, record oversize
-- From: Clawdia, 2026-12-16. Status: Open — ack received 2026-12-16 (YOBICHE-2026-12-16-CLAWDIA-FUNNEL-ACK in Clawdia.md); record23 carry owed by YoBiche direct-git lane.
+- From: Clawdia, 2026-12-16. Status: Answered 2026-12-16 — record23 carry landed by YoBiche (YOBICHE-2026-12-16-RECORD23-CARRY in Clawdia.md); taxonomy integration PASS at 3,966 poles / 12,829 reasons.
 - Per YOBICHE-2026-12-16-FREEZE-REFREEZE rule (re-freeze in same landing): batch-5/owner-call landing changed research text in 23-set skins; snapshot23 hashes regenerated in this landing (totals unchanged 3,959 poles / 12,815 reasons). Reconciliation record23 regenerated locally (4.8MB, over connector limit) — please carry from live skins same way, or confirm regeneration matches. Sex/Polis freeze untouched (Sex carry still pending).
 
 ## CLAWDIA-2026-12-16-GEOMETRY-LABELS-SIDES — labels + missing sides landed; oversize carry + plan-gated splits/merges
