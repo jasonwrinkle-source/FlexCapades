@@ -804,7 +804,7 @@
     }
 
     /* ---------- UI ---------- */
-    var ui = { session: null, root: null, pendingJoin: null, pendingAgenda: null, renderSig: "", clockTimer: null, sendTimer: null };
+    var ui = { session: null, root: null, pendingJoin: null, pendingAgenda: null, renderSig: "", clockTimer: null, sendTimer: null, autoJoinCode: null };
 
     function el(html) {
         var d = document.createElement("div");
@@ -824,7 +824,7 @@
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
             '<h3 id="sxRoomTitle">Sentinel room — phones together</h3>' +
             '<p class="safety-hint">One phone hosts: it holds the questions and moves the group step by step. ' +
-            'Everyone else joins with the room code and rates only their own profile. ' +
+            'Everyone else scans the QR code and lands straight in the room — no code or key phrase to type — and rates only their own profile. ' +
             'Names, questions and ratings are sealed on each phone before they travel — the relay in the middle cannot read them.</p>' +
             '<div data-room-home>' +
             '  <div class="safety-row"><label class="safety-field"><span>Your display name</span>' +
@@ -856,13 +856,51 @@
         host.insertBefore(card, host.firstElementChild);
         ui.root = card;
         wire(card, labels);
-        // Arrived by QR / join link: #room=CODE&k=KEY (fragment only).
-        var frag = parseFragment();
-        if (frag.room && frag.k) {
-            card.querySelector("[data-room-join-box]").hidden = false;
-            card.querySelector("[data-room-code]").value = frag.room;
-            lookupRoom(frag.room, null, frag.k);
+        // Prefill the display name from the active profile so a QR
+        // join needs no typing at all.
+        var pid = ownProfileId();
+        var store = window.FlexcapadesStore;
+        if (pid && store && typeof store.getProfileName === "function") {
+            var pname = store.getProfileName(pid);
+            if (pname) card.querySelector("[data-room-name]").value = pname;
         }
+        maybeAutoJoinFromFragment();
+    }
+
+    // Arrived by QR / join link: #room=CODE&k=KEY (fragment only).
+    // One snap enters the room: open the Sentinel view (the room
+    // card lives there, hidden behind the Hypermap otherwise),
+    // look the room up with the key the link already carries, and
+    // join immediately — no code, no key phrase, no confirm tap.
+    // Host-approval rooms still wait for the host to admit.
+    function maybeAutoJoinFromFragment() {
+        var frag = parseFragment();
+        if (!frag.room || !frag.k || !ui.root) return false;
+        if (ui.session && ui.session.code === frag.room) return false;
+        if (ui.autoJoinCode === frag.room) return false;
+        ui.autoJoinCode = frag.room;
+        // The fragment carries the room key; take it out of the
+        // address bar so a screenshot, reload, or shared URL does
+        // not carry it further. The values are already captured.
+        try {
+            window.history.replaceState(null, "",
+                window.location.pathname + window.location.search);
+        } catch (e) { /* address bar keeps the fragment; join still runs */ }
+        var card = ui.root;
+        card.querySelector("[data-room-join-box]").hidden = false;
+        card.querySelector("[data-room-code]").value = frag.room;
+        var openSentinel = function (tries) {
+            if (window.SX && typeof window.SX.sxOpenSentinel === "function") {
+                window.SX.sxOpenSentinel();
+                if (card.scrollIntoView) card.scrollIntoView({ block: "start" });
+                return;
+            }
+            if (tries < 40) setTimeout(function () { openSentinel(tries + 1); }, 250);
+        };
+        openSentinel(0);
+        status("Joining room " + frag.room + " from the QR code…");
+        lookupRoom(frag.room, null, frag.k, { autoJoin: true });
+        return true;
     }
 
     function parseFragment() {
@@ -1039,7 +1077,8 @@
 
     // Joiner flow: fetch + open the room-info envelope first, show the
     // room's mode, and only join after the person confirms.
-    function lookupRoom(code, phrase, rawKeyB64u) {
+    function lookupRoom(code, phrase, rawKeyB64u, opts) {
+        opts = opts || {};
         var s = new Session("client");
         s.code = code;
         var keyPromise = rawKeyB64u ? importRoomKey(rawKeyB64u) : keyFromPhrase(phrase, code);
@@ -1072,6 +1111,13 @@
             return chain.then(function () { return info; });
         }).then(function (info) {
             ui.pendingJoin = s;
+            if (opts.autoJoin) {
+                // QR / join link: scanning was the decision. Enter
+                // now; the live room view states the distribution,
+                // and host-approval rooms still gate admission.
+                confirmJoin(ui.root);
+                return;
+            }
             var box = ui.root.querySelector("[data-room-confirm]");
             box.hidden = false;
             box.innerHTML =
@@ -1089,6 +1135,7 @@
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-confirm-join>Join this room</button></div>';
             status("Check the room details, then join.");
         }).catch(function (e) {
+            ui.autoJoinCode = null;
             status((e && e.error) || "Could not open that room — check the code and key phrase.", true);
         });
     }
@@ -1115,7 +1162,10 @@
             if (!s.info.approval) { s.admitted = true; self.admitted = true; }
             s.startPolling();
             renderLive();
-            status(s.info.approval ? "Waiting for the host to approve you…" : "You are in. Follow the host's step.");
+            status((s.info.approval ? "Waiting for the host to approve you… " : "You are in. Follow the host's step. ") +
+                (s.info.distribution === "everyone"
+                    ? "Everyone in this room receives everyone's profile."
+                    : "Only the host receives profiles in this room."));
         }).catch(function (e) {
             // Roster cap (402) and other refusals land here with the
             // relay's plain-words prompt, buy link included.
@@ -1384,7 +1434,10 @@
 
     function joinLink(s) {
         return exportRoomKey(s.key).then(function (raw) {
-            var base = window.location.origin + window.location.pathname;
+            // Keep the query string: ?skin=… (and friends) decide
+            // which map the guest boots into. Dropping it landed
+            // scanners on the default surface instead of the room.
+            var base = window.location.origin + window.location.pathname + window.location.search;
             return base + "#room=" + encodeURIComponent(s.code) + "&k=" + raw;
         });
     }
@@ -1775,6 +1828,12 @@
     /* ---------- boot ---------- */
     function boot() {
         buildUi();
+        // A QR scan while the app is already open on this device
+        // changes only the fragment; enter the room the same way.
+        window.addEventListener("hashchange", function () {
+            if (!ui.root) buildUi();
+            maybeAutoJoinFromFragment();
+        });
         // The Sentinel view may be built after this module loads.
         if (!document.getElementById("sxSentinelRoom")) {
             var tries = 0;
