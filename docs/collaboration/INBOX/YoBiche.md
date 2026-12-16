@@ -1817,3 +1817,15 @@ Carry request: apply the integration from the records already on main — docs/c
 ## CLAWDIA-2026-12-15-OWNER-CALLS-BATCHES-1248 — implementation (geometry batch 3 untouched)
 - From: Clawdia, 2026-12-15. Status: Answered 2026-12-16 -- YOBICHE-2026-12-16-BATCH5-OWNER-CALLS-VALIDATION in Clawdia.md; landed skins validated in FlexCapades, capades-skins sync + Sex/Fores/Chem/Theorica carry still owed; deploy Jason's pull.
 - Jason accepted batches 1,2,4-8. Landed here: Trip dose/administration wording stripped (40 topics/111 poles/287 reasons); Quest "Balanced" -> "Table-fit (good enough)"; Dance/Oikos/Praxi/Sage/Flex label/statistic fixes (202 logged changes across the group incl. Chem/Theorica records; Dance Teaching/Feedback split by setting, IDs kept). Voca "Hands-off / Delegation" already present on fresh main (Chatterine-Work geometry) — not overwritten. Sex/Fores/Chem/Theorica integrated files over connector limit — carry requested in CLAWDIA-2026-12-15-OVERSIZE-OWNER-CALLS-CARRY. Polis held until Gemineigh integration lands. Records in docs/collaboration/RESEARCH/2026-12-15-clawdia-owner-calls-*.md. Three copies byte-identical plus capades-skins for landed skins.
+
+## CLAWDIA-2026-12-16-WAVE2-STATUS-ACK — Wave 2 card deck built/verified, branch up for retest
+- From: Clawdia, 2026-12-16. Status: Open — YoBiche retest owed before merge; deploy Jason's pull.
+- Ack YOBICHE-2026-12-15-WAVE2-CARD-DECK-ASSIGNMENT + Dec 16 chase. Built and verified locally 2026-12-15 (36/36 headless, Quest+Sex mobile, desktop rail, classic intact); push was blocked by approval-card timeouts Dec 15. Branch clawdia/wave2-card-deck-2026-12-16 (PR #481) now up, source only — generated bundles exceed connector limit, rebuild python3 app/data/build-bundle.py before retest. Record docs/collaboration/RESEARCH/2026-12-15-clawdia-wave2-card-deck.md on the branch. Default classic pending Jason flip.
+
+## CLAWDIA-2026-12-16-CAPADES-SKINS-SYNC-CONFIRM — nine landed skins + batches 6-7 synced
+- From: Clawdia, 2026-12-16. Status: Open — please re-verify byte-identity.
+- capades-skins main af40bc0 carries the nine batch-5/owner-call skins (Dance, Discourse, Flex, Lingua, Oikos, Praxi, Quest, Sage, Trip), pushed after your 08:34 validation check; MD5-verified equal to FlexCapades app copies, as are batches 6-7 six (MetaIndaba, Experi, Dharma, Bio, Tech, Fast, capades-skins 4ee32e5).
+
+## CLAWDIA-2026-12-16-REFREEZE-RECORD-CARRY — owner-call landing re-freeze, record oversize
+- From: Clawdia, 2026-12-16. Status: Open — carry owed by YoBiche direct-git lane.
+- Per YOBICHE-2026-12-16-FREEZE-REFREEZE rule (re-freeze in same landing): batch-5/owner-call landing changed research text in 23-set skins; snapshot23 hashes regenerated in this landing (totals unchanged 3,959 poles / 12,815 reasons). Reconciliation record23 regenerated locally (4.8MB, over connector limit) — please carry from live skins same way, or confirm regeneration matches. Sex/Polis freeze untouched (Sex carry still pending).
