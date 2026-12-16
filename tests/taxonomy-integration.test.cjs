@@ -194,7 +194,7 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalPoles23 += skinPoles;
   totalReasons23 += skinReasons;
 }
-assert.equal(totalPoles23, 3959); // Voca and Nous follow-ups add 20 poles
-assert.equal(totalReasons23, 12815); // Dec 15 grounding batches net +50 (Dance +52, Oikos +80, Experi +1, Praxi +4, Chem -3, Matter -12, Quanta -16, Sage -1, Simul -4, Theorica -51); re-frozen 2026-12-16
+assert.equal(totalPoles23, 3966); // + geometry missing sides Praxi/Sage 2026-12-16
+assert.equal(totalReasons23, 12829); // Dec 15 grounding batches net +50 (Dance +52, Oikos +80, Experi +1, Praxi +4, Chem -3, Matter -12, Quanta -16, Sage -1, Simul -4, Theorica -51); re-frozen 2026-12-16
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');
