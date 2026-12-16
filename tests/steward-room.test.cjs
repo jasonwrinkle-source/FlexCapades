@@ -128,7 +128,7 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  e('Ask').onclick();await settle();assertCleared();assert.match(e('Status').textContent,/could not be verified/);
  assert.equal(sends,1);
  const html=fs.readFileSync('app/html/03-views.html','utf8');
- assert.match(html,/id="stewardRoomRetract">Clear local conversation and close room</);
+ assert.match(html,/id="stewardRoomRetract"[^>]*>Clear local conversation and close room</);
 
  // The room merged into Sentinel: opening lands in Sentinel with
  // the room disclosure open; Stop collapses the room and stays.
