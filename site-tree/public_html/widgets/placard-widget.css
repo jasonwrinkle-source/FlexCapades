@@ -153,6 +153,11 @@
 .pw-one-line .pw-xs-stage{height:44px}
 .pw-one-line .pw-xs-track{pointer-events:none}
 .pw-one-line .pw-xs-puck{pointer-events:auto}
+/* Both containers need a z-index: the puck's own z-index:42 would
+   otherwise escape the advocacy container (z auto, no stacking
+   context) and sit above the receptivity container's z-index:2,
+   making the coincident ring ungrabbable (2026-12-16 probe). */
+.pw-one-line .pw-xs[data-dir=advocacy]{z-index:1}
 .pw-one-line .pw-xs[data-dir=receptivity]{z-index:2}
 .pw-one-line .pw-xs.dragging,.pw-one-line .pw-xs.arm-open{z-index:40}
 .pw-pole-less{color:var(--muted);font-weight:600}

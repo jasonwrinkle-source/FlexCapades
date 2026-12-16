@@ -637,7 +637,14 @@ function render(container, topic, topicId, state, opts) {
     }
     function end(e) {
       if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
-      var wasOffEnd = drag.offEnd && !drag.wasUnrated;
+      /* Off-end release unrates even when the drag started on the
+         unrated ghost: the puck crossed the track on its way off,
+         and those intermediate commits already wrote a value
+         (2026-12-16 Hot List probe: ghost dragged off settled at
+         -85). Clearing here writes the unrate through onChange;
+         a ghost that never entered the track diffs clean in the
+         host, so no spurious clear is stored. */
+      var wasOffEnd = drag.offEnd;
       if (!drag.moved && drag.fromLine && e && Number.isFinite(e.clientX)) {
         var clickPct = clamp(((e.clientX - drag.rect.left) / drag.rect.width) * 100, 0, 100);
         commit(clickPct * 2 - 100, drag.startApp);
