@@ -14,7 +14,8 @@
         // importData re-key move all enumerate THIS list - no lifecycle
         // path keeps a hand-written enumeration of its own. Members, in
         // order: ratings (Ye), rating sources (Ze), name (Xe), uuid
-        // (profileUuids), sample flag (sampleProfileFlags), gender (rt),
+        // (profileUuids), cross-map identity defaults
+        // (profileIdentities), sample flag (sampleProfileFlags), gender (rt),
         // pronouns (pz), sexuality (ot), roles (st), age (lt), location
         // (ct), photos (dt), contact (ut), about (nt), terms (it), veil
         // (vpt), veil-enabled (vht), imported children (at), loader state
@@ -34,7 +35,7 @@
         // import create writes them itself and close/move carry them as
         // documented path extras; and curveBends (bt), whose keys are
         // map-node ids, not profile ids.
-        const SX_PROFILE_FIELDS = [ Ye, Ze, Xe, profileUuids, sampleProfileFlags, rt, pz, ot, st, lt, ct, dt, ut, nt, it, vpt, vht, at, gt, mt, Qe, Je, et, tt, sxNoteShared, tn, ft, yt, profileSkins, sxActualRatings, sxConversationHistory ];
+        const SX_PROFILE_FIELDS = [ Ye, Ze, Xe, profileUuids, profileIdentities, sampleProfileFlags, rt, pz, ot, st, lt, ct, dt, ut, nt, it, vpt, vht, at, gt, mt, Qe, Je, et, tt, sxNoteShared, tn, ft, yt, profileSkins, sxActualRatings, sxConversationHistory ];
         // The object-valued subset of SX_PROFILE_FIELDS that the create
         // paths initialize to {} for a fresh profile: ratings, rating
         // sources, annotations, fantasy-only, already-tried, notes,

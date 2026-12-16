@@ -528,6 +528,53 @@ def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
         raise AssertionError("app.css lacks canonical placard-widget.css verbatim")
 
 
+def verify_mcp(tar, names):
+    """Gate (2026-12-16): the MCP widget server ships in deploy-all
+    from the canonical site tree — endpoint, shared OAuth/room
+    library, host room endpoints, routes — and never carries secrets:
+    the legacy bearer token and all state live server-side in
+    capades.io/mcp-private/, outside the docroot and outside git."""
+    required = [
+        "capades.io/public_html/mcp/mcp.php",
+        "capades.io/public_html/mcp/lib.php",
+        "capades.io/public_html/mcp/room.php",
+        "capades.io/public_html/mcp/index.html",
+        "capades.io/public_html/mcp/.htaccess",
+    ]
+    for req in required:
+        if req not in names:
+            raise AssertionError(f"Missing MCP entry: {req}")
+    for name in names:
+        if "mcp-private" in name:
+            raise AssertionError(f"Tarball carries private MCP state: {name}")
+        if name in ("capades.io/public_html/mcp/config.php",):
+            raise AssertionError(f"Tarball carries MCP config/secrets: {name}")
+    mcp_php = tar.extractfile(
+        "capades.io/public_html/mcp/mcp.php").read().decode("utf-8")
+    for needle in ("export_receipt", "bind_room", "room_status",
+                   "securitySchemes", "mcp/www_authenticate",
+                   "oauth-protected-resource", "capades.read",
+                   "capades.write", "sexcapades is held out"):
+        if needle not in mcp_php:
+            raise AssertionError(f"mcp.php lacks {needle}")
+    lib_php = tar.extractfile(
+        "capades.io/public_html/mcp/lib.php").read().decode("utf-8")
+    for needle in ("https://capades.io/mcp", "code_challenge",
+                   "refresh_token", "client_id_metadata_document_supported",
+                   "profile_uuid", "host_secret", "bind_secret"):
+        if needle not in lib_php:
+            raise AssertionError(f"mcp/lib.php lacks {needle}")
+    for label, text in (("mcp.php", mcp_php), ("mcp/lib.php", lib_php)):
+        if re.search(r"Bearer (?![a-z_]+=)[A-Za-z0-9_\-]{24,}", text):
+            raise AssertionError(f"{label} appears to embed a bearer token")
+    root_ht = tar.extractfile(
+        "capades.io/public_html/.htaccess").read().decode("utf-8")
+    for needle in ("^mcp$", "oauth-protected-resource",
+                   "oauth-authorization-server"):
+        if needle not in root_ht:
+            raise AssertionError(f"root .htaccess lacks MCP route {needle}")
+
+
 def verify_app_tarball(tar_path, build_num):
     print("Verifying app tarball...")
     with tarfile.open(tar_path, "r:gz") as tar:
@@ -663,6 +710,9 @@ def verify_all_tarball(tar_path, build_num):
 
         # Broker: every catalog origin allowlisted + cache-stamped script
         verify_broker(tar, build_num)
+
+        # MCP widget server: canonical tree present, no secrets aboard
+        verify_mcp(tar, names)
 
         # Check .htaccess no-cache rule
         f_ht = tar.extractfile("capades.io/public_html/.htaccess")

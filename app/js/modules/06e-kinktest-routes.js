@@ -1235,10 +1235,21 @@
                     };
                     const rememberedName = String(wt[e] || "").trim();
                     (!n.profileName || /^unknown$/i.test(String(n.profileName).trim())) && (n.profileName = rememberedName && !/^unknown$/i.test(rememberedName) ? rememberedName : "Untitled profile"), n.version = 16, n.app = "capades";
+                    // Same-ID dedupe (2026-12-16): if this identity is
+                    // already loaded on its map, ingest selects that
+                    // record and returns it. It is NOT a throwaway
+                    // import, so the re-key move below must not move
+                    // or clobber it under the stored id.
+                    const sxPreExistingId = "function" == typeof sxFindProfileByUuid && n.identity && n.identity.id
+                        ? sxFindProfileByUuid(n.identity.id, { skin: n.skin || window.SX.SX_ACTIVE_SKIN || "sexcapades" })
+                        : "function" == typeof sxFindProfileByUuid && n.profileUuid
+                            ? sxFindProfileByUuid(n.profileUuid, { skin: n.skin || window.SX.SX_ACTIVE_SKIN || "sexcapades" })
+                            : null;
                     const r = sxMergeAsProfile(n, {
                         quiet: !0,
-                        autoSelect: opts && opts.autoSelect
-                    }), o = e || r;
+                        autoSelect: opts && opts.autoSelect,
+                        rememberRestore: Boolean(opts && opts.rememberRestore)
+                    }), o = sxPreExistingId && r === sxPreExistingId ? r : e || r;
                     if (o !== r) {
                         const t = Mt === r, n = It === r;
                         // F1: the re-key move carries EVERY list on the

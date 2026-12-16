@@ -1117,29 +1117,26 @@
             const i = sxNormalizeTermText(t.replace(/\([^)]*\)/g, " "));
             return { t: t, n: n, i: i, hit: map && map[i] ? map[i] : null };
         }
+        // Skin relation of an incoming profile (2026-12-16, Jason):
+        // a profile from another map is no longer refused. Its
+        // identity (profileUuid + default name/about/gender/pronouns)
+        // creates or selects the same-ID record on the current map
+        // with empty ratings; the other map's ratings never import.
+        // This helper only reports the relation — sxIngestProfileFile
+        // decides, because samples, reveal, pair merges, and the
+        // remember-restore path each treat cross-map differently.
+        // A payload with no skin tag is a legacy Sexcapades profile.
         function sxCheckSkinCompatibility(e) {
-            if (!e || typeof e !== "object") return;
-            const curSkin = (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades";
-            const fileSkin = (typeof e.skin === "string" && e.skin.trim()) ? e.skin.trim().toLowerCase() : null;
-            const skinTitle = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "Sexcapades";
-            if (curSkin === "sexcapades") {
-                if (fileSkin && fileSkin !== "sexcapades") {
-                    throw new Error(`This profile is for the ${skinTitle(fileSkin)} skin, not Sexcapades.`);
-                }
-            } else {
-                if (!fileSkin) {
-                    throw new Error(`This profile does not specify a skin (legacy Sexcapades profile) and cannot be imported into ${skinTitle(curSkin)}.`);
-                }
-                if (fileSkin !== curSkin) {
-                    throw new Error(`This profile is for the ${skinTitle(fileSkin)} skin, not ${skinTitle(curSkin)}.`);
-                }
-            }
+            const curSkin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades").toLowerCase();
+            if (!e || typeof e !== "object") return { currentSkin: curSkin, fileSkin: null, crossMap: false };
+            const fileSkin = (typeof e.skin === "string" && e.skin.trim()) ? e.skin.trim().toLowerCase() : "sexcapades";
+            return { currentSkin: curSkin, fileSkin: fileSkin, crossMap: fileSkin !== curSkin };
         }
         function sxIngestProfileFile(e, n = {}) {
             sxClearStatusToast();
-            const i = ("string" == typeof e.profileName ? e.profileName : "").trim().replace(/\s+/g, " ").slice(0, 40);
+            const i = ("string" == typeof e.profileName && e.profileName.trim() ? e.profileName : e.identity && "string" == typeof e.identity.defaultName ? e.identity.defaultName : "").trim().replace(/\s+/g, " ").slice(0, 40);
             if (!i) throw new Error("This profile file does not include a profile name.");
-            sxCheckSkinCompatibility(e);
+            const sxSkinInfo = sxCheckSkinCompatibility(e) || {};
             // Reveal authorization is an encounter commitment, never inferred
             // from a flag, profile selection or import alone. Static sender
             // agreement cannot be cryptographically verified.
@@ -1163,6 +1160,62 @@
                 if (agreed == null || agreed.trim() !== revealOp) throw new Error("Reveal cancelled: encounter agreement required.");
             }
             importTopicNames = e.topicNames && "object" == typeof e.topicNames ? e.topicNames : null;
+            // Cross-map identity + same-ID dedupe (2026-12-16, Jason).
+            // Runs after reveal authorization, before any rating is
+            // read. Excluded, by design: reveal/blind (encounter
+            // disclosure is not roster identity), samples/archetypes
+            // (map material, not people), pair/group payloads, and
+            // pair-tab merges. The remember-restore path
+            // (opts.rememberRestore) is local persistence, not an
+            // import: it restores the record on its own map with its
+            // ratings, so it bypasses the cross-map branch — but a
+            // same-ID record already loaded on that map still dedupes.
+            const sxIsSamplePayload = !0 === e.sampleProfile || Boolean(e.archetype);
+            const sxCrossMap = Boolean(sxSkinInfo.crossMap);
+            if (!reveal && !sxIsSamplePayload && "group" !== e.pairKind && !(n && n.mergeIntoGroup)) {
+                const sxIdentity = "function" == typeof sxIdentityFromPayload ? sxIdentityFromPayload(e) : null;
+                const sxRestoreSkin = n && n.rememberRestore ? (sxSkinInfo.fileSkin || sxSkinInfo.currentSkin) : null;
+                if (sxCrossMap && !sxRestoreSkin) {
+                    // Identity only: sxCreateIdentityProfile reads no
+                    // ratings, so the other map's ratings cannot ride
+                    // in. Name/about/gender/pronouns prepopulate from
+                    // the identity defaults (profileName/aboutMe are
+                    // the other map's overrides and do not override
+                    // the defaults here).
+                    const sxCreatedId = sxCreateIdentityProfile(e, {
+                        skin: sxSkinInfo.currentSkin,
+                        select: n && void 0 !== n.select ? Boolean(n.select) : !(n && n.quiet)
+                    });
+                    if (!sxCreatedId) throw new Error("This profile file does not include a usable identity.");
+                    sxCloseModalDialog(Sg);
+                    if (!(n && n.quiet)) sxShowStatusToast(`${wt[sxCreatedId] || i} is on this map now with a fresh, empty profile — ratings from the other map were not imported.`, { persistent: !0 });
+                    return sxCreatedId;
+                }
+                if (sxIdentity && sxIdentity.id) {
+                    const sxExistingId = sxFindProfileByUuid(sxIdentity.id, { skin: sxRestoreSkin || sxSkinInfo.currentSkin });
+                    if (sxExistingId) {
+                        // Same ID, same map: select the existing record
+                        // rather than duplicate it. Its ratings and
+                        // per-map overrides stay exactly as they are;
+                        // re-importing a file never silently overwrites
+                        // local edits.
+                        if (!(n && n.quiet) || (n && n.select)) sxSelectIdentityProfile(sxExistingId);
+                        sxCloseModalDialog(Sg);
+                        if (!(n && n.quiet)) sxShowStatusToast(`${wt[sxExistingId] || i} is already on this map — selected the existing profile instead of importing a duplicate.`, { persistent: !0 });
+                        return sxExistingId;
+                    }
+                }
+            } else if (sxCrossMap && !(n && n.rememberRestore)) {
+                // Fail closed where identity creation would be wrong:
+                // sample/archetype material and reveal stay on their
+                // own map, and a pair merge never takes other-map
+                // ratings.
+                const sxSkinTitle = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "Sexcapades";
+                if (reveal) throw new Error("A blind/reveal profile from another map cannot be revealed here — reveal it on its own map, in the agreed encounter.");
+                if (sxIsSamplePayload) throw new Error(`This sample is for the ${sxSkinTitle(sxSkinInfo.fileSkin)} map, not ${sxSkinTitle(sxSkinInfo.currentSkin)} — samples load on their own map.`);
+                if (n && n.mergeIntoGroup) throw new Error("A profile from another map cannot be loaded into a pair here — its ratings belong to the other map. Import it as its own profile instead.");
+                if ("group" === e.pairKind) throw new Error("A pair/group profile from another map cannot be imported here — its ratings belong to the other map.");
+            }
             const a = {};
             e.importedChildren && "object" == typeof e.importedChildren && Object.values(e.importedChildren).forEach(e => {
                 if (!e || "object" != typeof e) return;
@@ -1227,9 +1280,9 @@
                 } while (sxFindProfileByName(n));
                 return n;
             }(i), c = sxAllocateProfileId(o);
-            SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = /^[0-9a-f-]{36}$/i.test(String(e.profileUuid || "")) ? String(e.profileUuid) : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(e.gender), pz[c] = String(e.pronouns || "").trim().slice(0, 60),
+            SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = sxValidProfileUuid(e.identity && e.identity.id) ? String(e.identity.id).toLowerCase() : sxValidProfileUuid(e.profileUuid) ? String(e.profileUuid).toLowerCase() : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(null != e.gender ? e.gender : e.identity && e.identity.gender), pz[c] = String(null != e.pronouns ? e.pronouns : e.identity && e.identity.pronouns || "").trim().slice(0, 60),
             ot[c] = sxNormalizeOrientations(e.sexuality), st[c] = sxNormalizeRoles(e.roles || e.role), lt[c] = sxNormalizeAgeText(e.age), ct[c] = sxNormalizeLocationText(e.location),
-            dt[c] = sxSanitizePhotoRecords(e.photos), ut[c] = sxNormalizeContactRecord(e.contact), nt[c] = String(e.aboutMe || "").trim().slice(0, 1500),
+            dt[c] = sxSanitizePhotoRecords(e.photos), ut[c] = sxNormalizeContactRecord(e.contact), nt[c] = String(null != e.aboutMe ? e.aboutMe : e.identity && e.identity.defaultAbout || "").trim().slice(0, 1500),
             it[c] = String(e.termsOfService || "").trim().slice(0, 1500), vpt[c] = sxClampVeilLevel(null != e.veil ? e.veil : e.net),
             vht[c] = Boolean(null != e.veilEnabled ? e.veilEnabled : e.netEnabled), at[c] = a, gt[c] = e.loaderState && "object" == typeof e.loaderState ? e.loaderState : {},
             mt[c] = sxNormalizeTimers(e.completionTimes), delete ft[c], "group" === e.pairKind && (ft[c] = {
@@ -1243,6 +1296,17 @@
                (untagged = legacy, shows everywhere). */
             profileSkins[c] = "string" == typeof e.skin && e.skin ? e.skin : window.SX.SX_ACTIVE_SKIN || "sexcapades",
             sxProfileColor(c);
+            // Identity defaults ride with the record (2026-12-16):
+            // defaultName/defaultAbout from the payload identity when
+            // carried, else this import's name/about become the
+            // defaults. wt/nt above stay this map's overrides.
+            profileIdentities[c] = {
+                id: profileUuids[c],
+                defaultName: sxCleanIdentityName(e.identity && e.identity.defaultName || i),
+                defaultAbout: sxCleanIdentityAbout(e.identity && null != e.identity.defaultAbout ? e.identity.defaultAbout : nt[c]),
+                gender: sxNormalizeGenders(e.identity && null != e.identity.gender ? e.identity.gender : rt[c]),
+                pronouns: String(e.identity && null != e.identity.pronouns ? e.identity.pronouns : pz[c] || "").trim().slice(0, 60)
+            };
             importProfileRatings(c, e), ingestProfileSections(c, e, noteDropped, !1), e.ratingSources && "object" == typeof e.ratingSources && Object.keys(e.ratingSources).forEach(k => {
                 r.has(k) || noteDropped(k, "ratingSources", e.ratingSources[k]);
             });

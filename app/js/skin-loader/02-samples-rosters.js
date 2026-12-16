@@ -19,6 +19,52 @@
      profile id, so two profiles with the same name still cannot clash
      with a built-in sample key. */
   var LOCAL_SAMPLES_KEY = "sexcapades_local_samples";
+  /* Cross-map identity (2026-12-16, Jason): every roster/local-sample
+     entry carries identity {id, defaultName, defaultAbout, gender,
+     pronouns} and profileUuid (= identity.id, the existing profile
+     UUID), mirrored into entry.payload so the sample loader and any
+     re-export keep the same person. The ID is authoritative roster
+     identity across maps; no account. Entries saved before this
+     field existed get an ID minted once, on save/export, and keep it
+     from then on. */
+  function rosterEntryIdentity(entry, mint) {
+    if (!entry || typeof entry !== "object") return null;
+    var payload = entry.payload && typeof entry.payload === "object" ? entry.payload : {};
+    var sx = window.SX || {};
+    var identity = null;
+    if (typeof sx.sxNormalizeProfileIdentity === "function") {
+      identity = sx.sxNormalizeProfileIdentity(entry, { mint: Boolean(mint) })
+        || sx.sxNormalizeProfileIdentity(payload, { mint: Boolean(mint) });
+    }
+    if (!identity) {
+      var raw = entry.identity && typeof entry.identity === "object" ? entry.identity
+        : payload.identity && typeof payload.identity === "object" ? payload.identity : {};
+      var id = raw.id || entry.profileUuid || payload.profileUuid || "";
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id))) {
+        id = mint && window.crypto && typeof window.crypto.randomUUID === "function" ? window.crypto.randomUUID() : "";
+      }
+      identity = {
+        id: String(id || "").toLowerCase(),
+        defaultName: String(raw.defaultName || entry.name || payload.profileName || "Profile").trim().slice(0, 40),
+        defaultAbout: String(raw.defaultAbout != null ? raw.defaultAbout : payload.aboutMe || "").trim().slice(0, 1500),
+        gender: Array.isArray(raw.gender) ? raw.gender.slice() : Array.isArray(payload.gender) ? payload.gender.slice() : [],
+        pronouns: String(raw.pronouns != null ? raw.pronouns : payload.pronouns || "").trim().slice(0, 60)
+      };
+    }
+    if (!identity.defaultName) identity.defaultName = String(entry.name || payload.profileName || "Profile").trim().slice(0, 40);
+    return identity;
+  }
+  function stampRosterEntryIdentity(entry, mint) {
+    var identity = rosterEntryIdentity(entry, mint);
+    if (!identity) return entry;
+    entry.identity = identity;
+    if (identity.id) entry.profileUuid = identity.id;
+    if (entry.payload && typeof entry.payload === "object") {
+      entry.payload.identity = JSON.parse(JSON.stringify(identity));
+      if (identity.id) entry.payload.profileUuid = identity.id;
+    }
+    return entry;
+  }
   function readLocalSamplesStore() {
     try {
       var raw = localStorage.getItem(LOCAL_SAMPLES_KEY);
@@ -73,14 +119,42 @@
       if (!store.skins[skin] || typeof store.skins[skin] !== "object") store.skins[skin] = {};
       var per = store.skins[skin];
       var nameKey = String(entry.name).trim().toLowerCase();
+      /* Identity first (2026-12-16): the profile ID is who this is,
+         across maps and across display-name changes on this map.
+         A same-ID entry updates in place even under a new name;
+         the name match remains the fallback for legacy entries
+         that carry no ID yet. */
+      var incomingIdentity = rosterEntryIdentity(entry, false);
+      var incomingId = incomingIdentity && incomingIdentity.id ? incomingIdentity.id : "";
       var existingKey = null;
-      Object.keys(per).forEach(function (k) {
-        if (per[k] && String(per[k].name || "").trim().toLowerCase() === nameKey) existingKey = k;
-      });
+      if (incomingId) {
+        Object.keys(per).forEach(function (k) {
+          var held = per[k] ? rosterEntryIdentity(per[k], false) : null;
+          if (held && held.id === incomingId) existingKey = k;
+        });
+      }
+      if (!existingKey) {
+        Object.keys(per).forEach(function (k) {
+          if (per[k] && String(per[k].name || "").trim().toLowerCase() === nameKey) existingKey = k;
+        });
+      }
       var key = existingKey || ("local-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1296).toString(36));
       var updated = Boolean(existingKey);
       var saved = JSON.parse(JSON.stringify(entry));
       saved.local = true;
+      /* Stamp the identity that will be stored: an update of a
+         legacy entry keeps the ID that entry already carries; a
+         brand-new entry with no ID mints one here, once, so every
+         later export/import of this member is the same person. */
+      if (existingKey && per[existingKey]) {
+        var heldIdentity = rosterEntryIdentity(per[existingKey], false);
+        var savedIdentity = rosterEntryIdentity(saved, false);
+        if (heldIdentity && heldIdentity.id && !(savedIdentity && savedIdentity.id)) {
+          saved.identity = heldIdentity;
+          saved.profileUuid = heldIdentity.id;
+        }
+      }
+      stampRosterEntryIdentity(saved, true);
       /* (d) A member updating their own roster profile stays in the
          roster: preserve the existing entry's roster tags on update,
          so the update is a content change, not a membership change.
@@ -184,13 +258,21 @@
       }
     } catch (e) { /* a toast must never break the app */ window.SX.sxErrLog("02-samples-rosters:185", e); }
   }
-  function cleanRosterEntry(raw) {
+  function cleanRosterEntry(raw, opts) {
     if (!raw || typeof raw !== "object") return null;
-    var name = String(raw.name || "").trim();
+    /* Cross-map identity entries (opts.allowEmpty) may carry no
+       payload/ratings at all — identity is the whole point there,
+       and any ratings present belong to the other map. Same-map
+       roster samples still require ratings to load back. */
+    var allowEmpty = Boolean(opts && opts.allowEmpty);
+    var name = String(raw.name || (raw.identity && raw.identity.defaultName) || (raw.payload && raw.payload.profileName) || "").trim();
     var payload = raw.payload;
-    if (!name || !payload || typeof payload !== "object" || !payload.ratings || typeof payload.ratings !== "object") return null;
-    if (!Object.keys(payload.ratings).length) return null;
+    if (!name) return null;
+    if (!allowEmpty && (!payload || typeof payload !== "object" || !payload.ratings || typeof payload.ratings !== "object")) return null;
+    if (!allowEmpty && !Object.keys(payload.ratings).length) return null;
     var entry = JSON.parse(JSON.stringify(raw));
+    if (!entry.payload || typeof entry.payload !== "object") entry.payload = { profileName: name, ratings: {} };
+    if (!entry.payload.ratings || typeof entry.payload.ratings !== "object") entry.payload.ratings = {};
     entry.kind = "sample";
     entry.name = name;
     delete entry.photo;
@@ -199,18 +281,29 @@
     entry.payload.profileName = entry.payload.profileName || name;
     entry.count = Object.keys(entry.payload.ratings).length;
     if (entry.about) entry.about = String(entry.about).slice(0, 300);
+    /* Roster entries carry identity/profileUuid (2026-12-16): from
+       the pack when present, minted once here for a legacy pack
+       entry that predates identity, so the stored member and every
+       later export keep the same ID. */
+    stampRosterEntryIdentity(entry, true);
     return entry;
   }
   function importRosterPack(pack, sourceLabel, slug) {
     var api = window.SX.SX_LOCAL_SAMPLES;
-    if (!api || typeof api.save !== "function") { rosterToast("Roster packs are not available right now — reload and try again."); return null; }
     if (!pack || pack.format !== ROSTER_FORMAT || !Array.isArray(pack.samples)) {
       rosterToast("That file is not a roster pack."); return null;
     }
     var skin = currentSkinId();
-    if (pack.skin && String(pack.skin) !== skin) {
-      rosterToast("That roster is for a different map — open it on its own map to load it."); return null;
-    }
+    /* Cross-map roster (2026-12-16, Jason): a roster from another
+       map imports its PEOPLE, not its ratings. Each entry creates
+       or selects the same-ID profile on this map with empty
+       ratings and name/about/gender/pronouns prepopulated from the
+       entry identity. Nothing is stored as a local sample here —
+       the other map's ratings must not sit under this map's skin
+       waiting to load. Same-map packs keep the sample path below. */
+    var crossMap = Boolean(pack.skin && String(pack.skin).toLowerCase() !== String(skin).toLowerCase());
+    if (!crossMap && (!api || typeof api.save !== "function")) { rosterToast("Roster packs are not available right now — reload and try again."); return null; }
+    if (crossMap && typeof window.SX.sxCreateIdentityProfile !== "function") { rosterToast("Roster packs are not available right now — reload and try again."); return null; }
     /* Each roster gets its own entry in the add menu (Jason,
        2026-11-22): entries carry roster/rosterKey tags, and
        importing a pack REPLACES that roster's previous copy — a pack
@@ -229,7 +322,7 @@
     if (frImp && typeof frImp.ensureGate === "function" && typeof frImp.individualsOf === "function") {
       var packN = 0;
       pack.samples.forEach(function (raw) {
-        var e0 = cleanRosterEntry(raw);
+        var e0 = cleanRosterEntry(raw, { allowEmpty: crossMap });
         if (e0) packN += frImp.individualsOf(e0);
       });
       var gImp = frImp.ensureGate(skin, rosterKey, packN);
@@ -237,6 +330,31 @@
         if (typeof frImp.blockedToast === "function") frImp.blockedToast(gImp);
         return null;
       }
+    }
+    if (crossMap) {
+      var created = 0, selected = 0, crossSkipped = 0, lastId = null, lastIdentity = null;
+      pack.samples.forEach(function (raw) {
+        var entry = cleanRosterEntry(raw, { allowEmpty: true });
+        if (!entry || !entry.identity) { crossSkipped++; return; }
+        var beforeId = typeof window.SX.sxFindProfileByUuid === "function"
+          ? window.SX.sxFindProfileByUuid(entry.identity.id, { skin: skin }) : null;
+        var pid = null;
+        try { pid = window.SX.sxCreateIdentityProfile(entry.identity, { skin: skin, select: false }); } catch (e) { pid = null; }
+        if (!pid) { crossSkipped++; return; }
+        if (beforeId && beforeId === pid) selected++; else created++;
+        lastId = pid;
+        lastIdentity = entry.identity;
+      });
+      if (lastId && lastIdentity) {
+        /* Select the last member so the import lands somewhere
+           visible; creating each with select:false avoids tab
+           thrash through the whole roster. Reuse the exact identity
+           object from the loop — re-cleaning a legacy entry would
+           mint a different ID and duplicate the person. */
+        try { window.SX.sxCreateIdentityProfile(lastIdentity, { skin: skin, select: true }); } catch (e) { /* selection is best-effort */ }
+      }
+      rosterToast("Roster \u201C" + rosterName + "\u201D from another map: " + created + " new empty profile" + (created === 1 ? "" : "s") + " on this map" + (selected ? ", " + selected + " already here" : "") + (crossSkipped ? ", " + crossSkipped + " skipped" : "") + ". Ratings from the other map were not imported." + (sourceLabel ? " (" + sourceLabel + ")" : ""));
+      return { added: created, selected: selected, swept: 0, skipped: crossSkipped, crossMap: true };
     }
     var swept = 0;
     var before = api.list(skin) || {};
@@ -268,6 +386,9 @@
     var samples = Object.keys(locals).map(function (k) {
       var e = JSON.parse(JSON.stringify(locals[k]));
       delete e.local;
+      /* Every pack entry carries identity/profileUuid (2026-12-16),
+         including legacy local samples saved before identity. */
+      stampRosterEntryIdentity(e, true);
       return e;
     });
     if (!samples.length) { rosterToast("No local samples on this map yet — save a profile as a local sample first, then export the roster."); return; }

@@ -921,6 +921,7 @@
             dt[id] = [], ut[id] = null, nt[id] = "", it[id] = "";
             vpt[id] = 50, vht[id] = !1;
             profileUuids[id] = makeProfileUuid(), sampleProfileFlags[id] = !1;
+            profileIdentities[id] = { id: profileUuids[id], defaultName: clean, defaultAbout: "", gender: [], pronouns: "" };
             delete profileSkins[id];
             sxTouchProfile(id);
             sxRenderProfileTabs();

@@ -222,5 +222,44 @@ const tick = () => new Promise(r => setImmediate(r));
         assert.equal(roomOpens, 1, "fresh click opens the room exactly once");
         assert.equal(world.status.textContent, "", "status line cleared after the fresh open completes");
     }
+    // 9. Chat-AI MCP sync contract (2026-12-16): the Connect panel
+    // is host-only, guests keep QR-only setup, polling stops on
+    // close/leave, and every phone shows its recording identity
+    // plus its own receipt button. Behavioural create/poll/ack
+    // coverage lives in sentinel-room.test.cjs; this pins the
+    // wiring the bridge depends on.
+    {
+        const roomSrc = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+        const room = require("../app/js/modules/10h-sentinel-room.js");
+        assert.equal(room.MCP_ROOM_URL, "https://capades.io/mcp/room.php");
+        assert.equal(room.MCP_POLL_MS, 2000);
+        assert.match(roomSrc, /Connect chat AI \(MCP\)/);
+        assert.match(roomSrc, /data-room-mcp-create/);
+        assert.match(roomSrc, /data-room-mcp-copy/);
+        assert.match(roomSrc, /data-room-mcp-status/);
+        // Panel builder itself refuses non-hosts, so a guest render
+        // can never surface binding setup.
+        assert.match(roomSrc, /function mcpPanelHtml\(s\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/);
+        // MCP events go through the existing focus path, outside
+        // agenda still pending the host's Allow.
+        assert.match(roomSrc, /focusTopic\(topicId, \{ source: "mcp-chat", mcpSeq: seq \}\)/);
+        assert.match(roomSrc, /"pending-allow"/);
+        // Acks carry aggregate state only.
+        assert.match(roomSrc, /state_text: roomStateAggregateText\(\)/);
+        // Polling stops when the room closes or the phone leaves.
+        const closeBody = extractFunction(roomSrc, "closeRoom");
+        const leaveBody = extractFunction(roomSrc, "leaveRoom");
+        assert.match(closeBody, /stopMcpPolling\(\)/);
+        assert.match(leaveBody, /stopMcpPolling\(\)/);
+        // Every phone: recording identity line + own receipt button.
+        assert.match(roomSrc, /data-room-identity/);
+        assert.match(roomSrc, /Not recording/);
+        assert.match(roomSrc, /data-room-own-receipt/);
+        assert.match(roomSrc, /Copy my room receipt/);
+        // The external paste fallback stays beside the MCP panel.
+        assert.match(roomSrc, /data-room-external-ai/);
+        assert.match(roomSrc, /data-room-copy-prompt/);
+        assert.match(roomSrc, /data-room-apply-reply/);
+    }
     console.log("steward-room-bridge: all assertions passed");
 })().catch(e => { console.error(e); process.exit(1); });

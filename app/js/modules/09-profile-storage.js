@@ -660,7 +660,7 @@ window.SX.sxInit(function () {
           continue;
         }
         try {
-          var imported = await api.importData(profileId, data);
+          var imported = await api.importData(profileId, data, { rememberRestore: true });
           if (imported) {
             loaded++;
             restoredIds.push(typeof imported === "string" ? imported : profileId);
@@ -698,7 +698,8 @@ window.SX.sxInit(function () {
 
   function savedProfileName(entry) {
     var data = entry && typeof entry === "object" && "data" in entry ? entry.data : entry;
-    var name = data && typeof data.profileName === "string" ? data.profileName.trim() : "";
+    var name = data && typeof data.profileName === "string" && data.profileName.trim() ? data.profileName.trim()
+      : data && data.identity && typeof data.identity.defaultName === "string" ? data.identity.defaultName.trim() : "";
     return name && !/^unknown$/i.test(name) ? name : "Untitled profile";
   }
 
@@ -800,7 +801,7 @@ window.SX.sxInit(function () {
     if (!data) return;
     var result = null;
     try {
-      result = api.importData(profileId, data, {autoSelect: !0});
+      result = api.importData(profileId, data, {autoSelect: !0, rememberRestore: true});
     } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error); }
     closeSavedMenu();
     var addMenu = SexcapadesRuntime.DOM.byId("profileAddMenu");

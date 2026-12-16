@@ -49,11 +49,25 @@
    Room state returns to the Steward only on invitation/paste-back,
    never continuously, and host-only or Veiled values are not
    forwarded to the LLM.
+
+   Chat-AI MCP sync (2026-12-16): the host — only the host — may
+   bind this room to a Claude/ChatGPT chat through the Capades MCP
+   connector. The host phone creates a binding at
+   capades.io/mcp/room.php, copies a prompt telling the chat AI to
+   bind_room and then show_topic whenever it meanders to a topic,
+   and polls for those topic events, applying each through the
+   same focusTopic path (outside-agenda topics still wait for the
+   host's Allow). Acks carry aggregate room state only — counts,
+   current topic, nudge tally; never names or individual ratings.
+   Guests do no setup beyond the QR snap. The external paste
+   fallback above stays for chats without the connector.
    ================================================================ */
 (function () {
     "use strict";
 
     var RELAY_PATH = "api/relay.php";
+    var MCP_ROOM_URL = "https://capades.io/mcp/room.php";
+    var MCP_POLL_MS = 2000;
     var FREE_JOINERS = 5;
     var POLL_MS = 1500;
     var WORDS = ("amber anchor apple arrow aspen atlas autumn bamboo banner basin beacon berry birch breeze bridge brook " +
@@ -686,6 +700,7 @@
 
     /* ---------- agenda collection from Setter / Scribe ---------- */
     function topicCatalog() {
+        if (typeof ui !== "undefined" && ui && ui.topicCatalogOverride) return ui.topicCatalogOverride;
         try {
             if (window.SX && typeof window.SX.sxMapTalkTopics === "function") return window.SX.sxMapTalkTopics() || [];
         } catch (e) { /* catalog unavailable */ }
@@ -820,6 +835,250 @@
         var rec = store.getRating(pid, topicId);
         return rec == null ? null : cloneJson(rec);
     }
+    // This phone's recording identity. Archetypes/samples are source
+    // material, never the recorder: an active sample (or no active
+    // profile) means "not recording", said plainly on every phone so
+    // nobody rates into the wrong profile by accident. The profile
+    // UUID is read through whichever identity accessor the profile
+    // modules expose; this module never mints or edits one.
+    var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    function profileUuidFor(pid) {
+        if (!pid) return null;
+        var candidates = [];
+        try {
+            var store = window.FlexcapadesStore;
+            var sx = window.SX || {};
+            var state = sx.State || {};
+            [["getProfileUuid", store], ["getProfileUUID", store], ["getUuid", store],
+             ["getProfileUuid", state], ["getProfileUUID", state],
+             ["sxProfileUuid", sx], ["sxGetProfileUuid", sx], ["sxProfileUUID", sx]
+            ].forEach(function (pair) {
+                var fn = pair[1] && pair[1][pair[0]];
+                if (typeof fn === "function") {
+                    try { candidates.push(fn.call(pair[1], pid)); } catch (e) { /* next accessor */ }
+                }
+            });
+            ["getProfileUuids", "getUuids"].forEach(function (name) {
+                [store, state].forEach(function (obj) {
+                    if (obj && typeof obj[name] === "function") {
+                        try {
+                            var map = obj[name]();
+                            if (map && typeof map === "object") candidates.push(map[pid]);
+                        } catch (e) { /* next accessor */ }
+                    }
+                });
+            });
+            if (window.profileUuids && typeof window.profileUuids === "object") {
+                candidates.push(window.profileUuids[pid]);
+            }
+            if (store && typeof store.getProfile === "function") {
+                var rec = store.getProfile(pid);
+                if (rec && typeof rec === "object") candidates.push(rec.uuid, rec.profile_uuid, rec.profileUuid);
+            }
+        } catch (e) { /* identity accessors unavailable */ }
+        for (var i = 0; i < candidates.length; i++) {
+            var c = candidates[i];
+            if (c && typeof c === "object") c = c.uuid || c.profile_uuid || c.profileUuid;
+            if (typeof c === "string" && UUID_RE.test(c.trim())) return c.trim();
+        }
+        return null;
+    }
+    function ownProfileIdentity() {
+        var rawPid = null, name = "", sample = false;
+        try {
+            var store = window.FlexcapadesStore;
+            rawPid = store && typeof store.getActiveProfileId === "function"
+                ? store.getActiveProfileId() : null;
+            if (rawPid && store && typeof store.getProfileName === "function") {
+                name = String(store.getProfileName(rawPid) || "");
+            }
+            var flags = window.SX && window.SX.State && typeof window.SX.State.getSampleFlags === "function"
+                ? window.SX.State.getSampleFlags() : null;
+            sample = !!(rawPid && flags && flags[rawPid]);
+        } catch (e) { rawPid = null; }
+        var recording = !!rawPid && !sample;
+        return {
+            pid: recording ? rawPid : null,
+            activePid: rawPid || null,
+            name: name,
+            uuid: recording ? profileUuidFor(rawPid) : null,
+            sample: sample,
+            recording: recording,
+            reason: recording ? "" : (sample ? "sample" : "none")
+        };
+    }
+    function identityLineHtml(identity) {
+        if (identity.recording) {
+            var id = identity.uuid || identity.pid;
+            return '<p class="safety-hint" data-room-identity>Recording as <strong>' +
+                esc(identity.name || "your profile") + '</strong> · profile ID <code>' +
+                esc(id) + "</code> — this phone rates only that profile.</p>";
+        }
+        return '<p class="safety-hint" data-room-identity><strong>Not recording</strong> — ' +
+            (identity.reason === "sample"
+                ? "a sample/archetype profile is active, and samples never record. Load your own profile to rate."
+                : "no active profile on this phone. Load your own profile to rate.") + "</p>";
+    }
+
+    /* ---------- own export receipt ----------
+       One button on every phone copies a machine block of THIS
+       phone's active-profile ratings on the room topics. Flanks stay
+       separate (advocacy/receptivity, give/receive on the Sex map),
+       pole values are carried as recorded, and an unrated topic or
+       flank is absent — never zero, never neutral. If the profile
+       modules expose a text receipt export, that is used instead. */
+    function receiptNum(v) {
+        return Math.round(Number(v) * 100) / 100;
+    }
+    function receiptBagText(bag) {
+        if (!bag || typeof bag !== "object") return "";
+        return Object.keys(bag).filter(function (k) {
+            return typeof bag[k] === "number" && Number.isFinite(bag[k]);
+        }).sort().map(function (k) { return k + "=" + receiptNum(bag[k]); }).join(", ");
+    }
+    function receiptRatingParts(rating, labels) {
+        var first = String(labels[0] || "Advocacy").toLowerCase();
+        var second = String(labels[1] || "Receptivity").toLowerCase();
+        if (typeof rating === "number" && Number.isFinite(rating)) {
+            return ["value: " + receiptNum(rating)];
+        }
+        if (!rating || typeof rating !== "object") return [];
+        var parts = [];
+        var flankPairs = [["advocacy", "receptivity"], ["give", "receive"]];
+        for (var i = 0; i < flankPairs.length; i++) {
+            var aBag = rating[flankPairs[i][0]], bBag = rating[flankPairs[i][1]];
+            var aText = receiptBagText(aBag), bText = receiptBagText(bBag);
+            if (aText || bText) {
+                if (aText) parts.push(flankPairs[i][0] + ": " + aText);
+                if (bText) parts.push(flankPairs[i][1] + ": " + bText);
+                return parts;
+            }
+        }
+        if (typeof rating.give === "number" || typeof rating.receive === "number") {
+            if (typeof rating.give === "number") {
+                parts.push("give: " + receiptNum(rating.give) +
+                    (typeof rating.giveIntensity === "number" ? ", intensity=" + receiptNum(rating.giveIntensity) : ""));
+            }
+            if (typeof rating.receive === "number") {
+                parts.push("receive: " + receiptNum(rating.receive) +
+                    (typeof rating.receiveIntensity === "number" ? ", intensity=" + receiptNum(rating.receiveIntensity) : ""));
+            }
+            return parts;
+        }
+        if (typeof rating.a === "number" || typeof rating.b === "number") {
+            if (typeof rating.a === "number") parts.push(first + ": " + receiptNum(rating.a));
+            if (typeof rating.b === "number") parts.push(second + ": " + receiptNum(rating.b));
+            return parts;
+        }
+        // Legacy flat pole bag: the first flank's placement, as the
+        // canonical widget reads it. No second flank is invented.
+        var flat = receiptBagText(rating);
+        if (flat) parts.push(first + ": " + flat);
+        return parts;
+    }
+    function buildOwnReceipt(opts) {
+        opts = opts || {};
+        var labels = opts.labels || ["Advocacy", "Receptivity"];
+        var lines = ["<<<ROOM_RECEIPT>>>"];
+        lines.push("map: " + (opts.skin || "unknown"));
+        lines.push("profile: " + (opts.profileName || "Unnamed profile"));
+        if (opts.profileId) lines.push("profile_id: " + opts.profileId);
+        var rated = 0;
+        (opts.topics || []).forEach(function (t) {
+            if (!t || !t.id) return;
+            var parts = receiptRatingParts(t.rating, labels);
+            if (!parts.length) return; // unrated: absent, never neutral
+            rated++;
+            lines.push("topic: " + t.id + " | " + (t.label || t.id) + " | " + parts.join(" | "));
+        });
+        lines.push("<<<ROOM_RECEIPT_END>>>");
+        return { text: lines.join("\n"), rated: rated };
+    }
+    function roomTopicList(s) {
+        var ids = s && s.agenda && s.agenda.topicIds && s.agenda.topicIds.length
+            ? s.agenda.topicIds.slice()
+            : (s ? s.questions.map(function (q) { return q.id; }) : []);
+        if (s && s.focus && ids.indexOf(s.focus.topicId) < 0) ids.push(s.focus.topicId);
+        return uniq(ids).map(function (tid) { return { id: tid, label: topicLabel(tid) }; });
+    }
+    function ownReceiptText() {
+        var s = ui.session;
+        var identity = ownProfileIdentity();
+        if (!s || !identity.recording) return null;
+        var topics = roomTopicList(s);
+        var skin = (s.agenda && s.agenda.skin) || (s.info && s.info.skin) ||
+            (window.SX && window.SX.SX_ACTIVE_SKIN) || null;
+        // Existing profile export wins when the profile modules
+        // expose one that returns receipt text for these topics.
+        var exporters = [];
+        try {
+            if (window.SX && typeof window.SX.sxExportProfileReceipt === "function") {
+                exporters.push(function () {
+                    return window.SX.sxExportProfileReceipt(identity.pid, topics.map(function (t) { return t.id; }));
+                });
+            }
+            var store = window.FlexcapadesStore;
+            if (store && typeof store.exportReceipt === "function") {
+                exporters.push(function () {
+                    return store.exportReceipt(identity.pid, topics.map(function (t) { return t.id; }));
+                });
+            }
+        } catch (e) { exporters = []; }
+        var fallback = function () {
+            return buildOwnReceipt({
+                skin: skin, profileName: identity.name || s.name,
+                profileId: identity.uuid || identity.pid, labels: flankLabels(),
+                topics: topics.map(function (t) {
+                    return { id: t.id, label: t.label, rating: ownRatingRecord(t.id) };
+                })
+            });
+        };
+        if (!exporters.length) return Promise.resolve(fallback());
+        return Promise.resolve().then(exporters[0]).then(function (text) {
+            if (typeof text === "string" && text.trim()) {
+                return { text: text, rated: null, viaExport: true };
+            }
+            return fallback();
+        }).catch(fallback);
+    }
+    function copyOwnReceipt(card) {
+        var identity = ownProfileIdentity();
+        if (!identity.recording) {
+            status("Not recording — load your own profile first; there is no receipt to export.", true);
+            return Promise.resolve(null);
+        }
+        return ownReceiptText().then(function (receipt) {
+            if (!receipt) { status("No room receipt available yet.", true); return null; }
+            if (receipt.rated === 0) {
+                status("No ratings on the room topics yet for " + (identity.name || "your profile") +
+                    " — unrated topics stay absent, so the receipt is empty.", true);
+                return receipt;
+            }
+            return copyTextWithFallback(card, receipt.text, "[data-room-receipt-fallback]",
+                "Your room receipt is copied — paste it where it was asked for. It carries only your own ratings on the room topics, flanks separate.",
+                "Clipboard copy blocked — your room receipt is shown below; copy it manually.");
+        });
+    }
+    function copyTextWithFallback(card, text, fallbackSelector, doneMsg, blockedMsg) {
+        var fallback = card && fallbackSelector ? card.querySelector(fallbackSelector) : null;
+        var blocked = function () {
+            if (fallback) {
+                fallback.value = text;
+                fallback.hidden = false;
+                if (typeof fallback.select === "function") fallback.select();
+            }
+            status(blockedMsg, true);
+            return { copied: false, text: text };
+        };
+        if (typeof navigator !== "undefined" && navigator.clipboard &&
+            typeof navigator.clipboard.writeText === "function") {
+            return navigator.clipboard.writeText(text).then(function () {
+                status(doneMsg);
+                return { copied: true, text: text };
+            }).catch(blocked);
+        }
+        return Promise.resolve(blocked());
+    }
     function ratingSummary(rating, labels) {
         if (rating == null) return "";
         if (typeof rating === "number") return " · " + rating;
@@ -843,7 +1102,7 @@
     }
 
     /* ---------- UI ---------- */
-    var ui = { session: null, root: null, pendingJoin: null, pendingAgenda: null, renderSig: "", clockTimer: null, sendTimer: null, autoJoinCode: null };
+    var ui = { session: null, root: null, pendingJoin: null, pendingAgenda: null, renderSig: "", clockTimer: null, sendTimer: null, autoJoinCode: null, mcp: null, mcpTransport: null, topicCatalogOverride: null };
 
     function el(html) {
         var d = document.createElement("div");
@@ -1017,6 +1276,13 @@
                 if (nsel && nsel.value) sendNudge("topic", nsel.value);
             }
             else if (t.matches("[data-room-nudge-clear]")) sendNudge("clear");
+            else if (t.matches("[data-room-mcp-create]")) createMcpBinding();
+            else if (t.matches("[data-room-mcp-copy]")) copyMcpPrompt(card);
+            else if (t.matches("[data-room-mcp-stop]")) {
+                closeMcpBindingServer();
+                stopMcpBinding("Chat AI disconnected by the host. The room itself stays open.");
+            }
+            else if (t.matches("[data-room-own-receipt]")) copyOwnReceipt(card);
         });
     }
 
@@ -1241,15 +1507,18 @@
         var s = ui.session;
         if (!s || s.role !== "host") return Promise.resolve({ ok: false, error: "Only the host can move the room focus." });
         if (!isMapTopic(topicId)) {
-            status("Steward named a topic that is not on this map; focus did not move.", true);
+            status((opts.source === "mcp-chat" ? "Chat AI" : "Steward") +
+                " named a topic that is not on this map; focus did not move.", true);
             return Promise.resolve({ ok: false, error: "unknown-topic", topicId: topicId });
         }
         var inAgenda = !!(s.agenda && s.agenda.topicIds.indexOf(topicId) >= 0);
         if (!inAgenda && !opts.approvedOutside) {
             s.pendingFocus = { topicId: topicId, label: topicLabel(topicId),
-                stepIndex: opts.stepIndex == null ? null : opts.stepIndex, source: opts.source || "steward" };
+                stepIndex: opts.stepIndex == null ? null : opts.stepIndex, source: opts.source || "steward",
+                mcpSeq: opts.mcpSeq == null ? null : opts.mcpSeq };
             renderLive(true);
-            status("Steward wants to bring in “" + s.pendingFocus.label + "”, outside the agreed agenda. Allow it?");
+            status((opts.source === "mcp-chat" ? "Chat AI" : "Steward") +
+                " wants to bring in “" + s.pendingFocus.label + "”, outside the agreed agenda. Allow it?");
             return Promise.resolve({ ok: false, needsApproval: true, topicId: topicId, label: s.pendingFocus.label });
         }
         if (!inAgenda && opts.approvedOutside) {
@@ -1284,17 +1553,30 @@
     }
     function allowPendingFocus() {
         var s = ui.session;
-        if (!s || !s.pendingFocus) return;
+        if (!s || !s.pendingFocus) return Promise.resolve(null);
         var p = s.pendingFocus;
-        focusTopic(p.topicId, { source: p.source, stepIndex: p.stepIndex, approvedOutside: true });
+        return focusTopic(p.topicId, { source: p.source, stepIndex: p.stepIndex, approvedOutside: true })
+            .then(function (res) {
+                // A chat-AI topic held for Allow gets its final ack
+                // once the host rules, so the chat learns the phones
+                // actually moved.
+                if (p.source === "mcp-chat" && p.mcpSeq != null) {
+                    ackMcpEvent(p.mcpSeq, res && res.ok ? "applied" : "error");
+                }
+                return res;
+            });
     }
     function rejectPendingFocus() {
         var s = ui.session;
         if (!s) return;
-        var label = s.pendingFocus && s.pendingFocus.label;
+        var p = s.pendingFocus;
+        var label = p && p.label;
         s.pendingFocus = null;
         renderLive(true);
         status("Outside-agenda topic not allowed" + (label ? ": " + label : "") + ". Focus stayed put.");
+        if (p && p.source === "mcp-chat" && p.mcpSeq != null) {
+            ackMcpEvent(p.mcpSeq, "rejected-by-host");
+        }
     }
     function advance(dir) {
         var s = ui.session;
@@ -1357,6 +1639,9 @@
     function closeRoom() {
         var s = ui.session;
         if (!s) return;
+        closeMcpBindingServer();
+        stopMcpPolling();
+        ui.mcp = null;
         s.stopPolling();
         relay({ action: "close", room: s.code, host: s.me }).then(function () {
             ui.session = null; ui.renderSig = "";
@@ -1367,6 +1652,8 @@
     function leaveRoom() {
         var s = ui.session;
         if (!s) return;
+        stopMcpPolling();
+        ui.mcp = null;
         s.post("bye", {}).catch(function () {}).then(function () {
             s.stopPolling();
             ui.session = null; ui.renderSig = "";
@@ -1668,6 +1955,439 @@
         return focusInstruction(agenda, roomStateForLlm());
     }
 
+    /* ---------- chat-AI MCP sync (host only) ----------
+       The host phone binds the room to a Claude/ChatGPT chat that
+       has the Capades MCP connector. Guests never see this panel
+       and do no setup beyond the QR snap. The binding secret stays
+       on the host phone; only the binding code rides in the copied
+       prompt. Topic events the chat sends back are applied through
+       focusTopic with source "mcp-chat", so an outside-agenda topic
+       still waits for the host's Allow, and every ack carries
+       aggregate state only. */
+    function mcpRoomUrl() {
+        try {
+            var override = window.localStorage && localStorage.getItem("sxMcpRoomUrl");
+            if (override) return override;
+        } catch (e) { /* storage may be unavailable */ }
+        return MCP_ROOM_URL;
+    }
+    function mcpPost(body) {
+        if (typeof ui.mcpTransport === "function") return ui.mcpTransport(body);
+        return fetch(mcpRoomUrl(), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        }).then(function (r) {
+            return r.json().catch(function () { return { ok: false, error: "MCP room reply was not readable." }; })
+                .then(function (j) { j._status = r.status; return j; });
+        });
+    }
+    function roomSkin(s) {
+        return (s && s.agenda && s.agenda.skin) || (s && s.info && s.info.skin) ||
+            (typeof window !== "undefined" && window.SX && window.SX.SX_ACTIVE_SKIN) || null;
+    }
+    function mcpAgendaPayload(s) {
+        var agenda = s && s.agenda ? s.agenda : null;
+        if (agenda) {
+            return {
+                topicIds: agenda.topicIds.slice(),
+                topics: agenda.topics.map(function (t) { return { id: t.id, label: t.label }; }),
+                steps: agenda.steps.map(function (st) {
+                    return { start: st.start, end: st.end, activity: st.activity,
+                        note: st.note, topicIds: (st.topicIds || []).slice() };
+                }),
+                source: agenda.source
+            };
+        }
+        var questions = s ? s.questions : [];
+        return {
+            topicIds: questions.map(function (q) { return q.id; }),
+            topics: questions.map(function (q) { return { id: q.id, label: q.label }; }),
+            steps: questions.map(function (q) {
+                return { start: null, end: null, activity: q.label, note: "", topicIds: [q.id] };
+            }),
+            source: "Room questions"
+        };
+    }
+    function mcpCreatePayload(s, hostProfileUuid) {
+        var skin = roomSkin(s);
+        var detail = mcpAgendaPayload(s);
+        return {
+            action: "create",
+            room_code: s ? s.code : null,
+            skin: skin,
+            // The room service takes the agenda as {skin, topic_id}
+            // entries; agenda_detail carries the full steps/labels
+            // shape alongside for any consumer that reads it.
+            agenda: detail.topicIds.map(function (tid) { return { skin: skin, topic_id: tid }; }),
+            agenda_detail: detail,
+            host_profile_uuid: hostProfileUuid || null
+        };
+    }
+    function mcpErrorText(res, fallback) {
+        if (res && res.error_description) return String(res.error_description);
+        if (res && res.error) return String(res.error);
+        return fallback;
+    }
+    function mcpPromptText(bindingCode, skin, agenda, opts) {
+        opts = opts || {};
+        var topics = agenda && agenda.topics && agenda.topics.length
+            ? agenda.topics.map(function (t) { return "- " + t.id + " — " + t.label; }).join("\n")
+            : "(Use only exact topic IDs the connector returns; never invent one.)";
+        // Two binding spellings: the room service hands the chat a
+        // room_code + bind_secret and bind_room returns the opaque
+        // room_binding token to pass onward; a binding_code service
+        // takes the code directly and reuses it as room_binding.
+        var bindLine, bindingArg;
+        if (opts.serverContract && opts.roomCode) {
+            bindLine = "1. First, call bind_room(room_code=\"" + opts.roomCode +
+                "\", bind_secret=\"" + bindingCode + "\"). It returns an opaque room_binding token — keep it and pass it as room_binding in every later call below. Do this before facilitating, and do not read the bind secret aloud.";
+            bindingArg = "<room_binding token from bind_room>";
+        } else {
+            bindLine = "1. First, call bind_room with binding_code \"" + bindingCode + "\". Do this before facilitating, and do not read the binding code aloud.";
+            bindingArg = bindingCode;
+        }
+        return [
+            "You are the facilitator for a live Capades room: people together on their own phones, each phone showing the current topic's rating widget, each person rating only their own profile. Guests joined by QR code and need no setup — never ask them for a code, key, or account.",
+            "",
+            "Connect this chat to the room through the Capades MCP connector:",
+            bindLine,
+            "2. Whenever the conversation meanders to a map topic — at the start, when you move to a fresh topic, and when you return to one — call show_topic(skin=\"" + (skin || "<skin>") + "\", topic_id=\"<exact topic ID>\", room_binding=\"" + bindingArg + "\") so every phone shows that topic's proper widget. Call it as you take the topic up, not after discussing it.",
+            "3. A topic outside the agenda below is a scope expansion: show_topic then waits for the host to Allow it on the host phone. If the result says it is pending, keep talking and do not claim the phones have moved until it is applied.",
+            "4. Call room_status(room_binding=\"" + bindingArg + "\") when you want the room's aggregate state — current topic, how many have answered, and the silent stay/next/suggest nudge counts. It carries counts only, never names or individual ratings; weigh the nudge, and never name who voted which way.",
+            "5. Call export_receipt(room_binding=\"" + bindingArg + "\") only when a person asks for a receipt in writing in this chat. Never call it unasked, and never speak a receipt or any machine block aloud — receipts are silent written records.",
+            "",
+            "Facilitate as indaba, not debate: name the topic, let each voice state its position with reasons, steelman every position in its strongest form, name meeting points and gaps, and pose the open question. Meander as the conversation leads; do not cut it short. A missing rating means \"no position\", never neutral. Never invent a topic ID, a rating, a position, or consent for anyone.",
+            "",
+            "Room agenda topics (exact IDs):",
+            topics,
+            "",
+            "Start now: bind the room, greet the group briefly, take up the first topic (or the current one from room_status), and call show_topic for it."
+        ].join("\n");
+    }
+    // Aggregate-only room state for MCP acks: counts, current
+    // topic/step, nudge tally. Names and individual ratings never
+    // ride here, whatever the room distribution — roomStateForLlm's
+    // named lines are for the host-invited paste/BYOK path only.
+    function roomStateAggregateText() {
+        var s = ui.session;
+        if (!s) return "Device room: closed.";
+        var focus = s.focus;
+        var step = focus && s.agenda ? s.agenda.steps[focus.stepIndex] : null;
+        var members = Object.keys(s.members).map(function (id) { return s.members[id]; })
+            .filter(function (m) { return m.admitted; });
+        var tally = nudgeTally(s);
+        var lines = [];
+        lines.push("Device room (aggregate only): distribution=" +
+            (s.info ? s.info.distribution : "host") +
+            "; agenda=" + (s.agenda ? s.agenda.source : "manual questions") +
+            (s.agenda && s.agenda.operation ? "; operation=" + s.agenda.operation : "") +
+            "; admitted=" + members.length);
+        if (step) {
+            lines.push("Current step: " + (focus.stepIndex + 1) + " of " + s.agenda.steps.length +
+                " — " + step.activity);
+        }
+        lines.push(focus
+            ? "Current shared widget topic: " + focus.topicId + " — " + topicLabel(focus.topicId) +
+                " (focus sequence " + focus.seq + ", source " + (focus.source || "host") + ")"
+            : "Current shared widget topic: none yet");
+        if (s.pendingFocus) {
+            lines.push("Outside-agenda topic awaiting host Allow: " +
+                s.pendingFocus.topicId + " — " + s.pendingFocus.label);
+        }
+        if (focus) {
+            var answered = members.filter(function (m) { return !m.veil && m.done[focus.topicId]; }).length;
+            lines.push("Answered current topic: " + answered + " of " + members.length +
+                " admitted (Veiled completion withheld; individual ratings withheld).");
+        }
+        var nudgeParts = ["stay " + tally.stay, "next " + tally.next];
+        Object.keys(tally.topics).sort(function (a, b) { return tally.topics[b] - tally.topics[a]; })
+            .forEach(function (tid) {
+                nudgeParts.push("suggest " + tid + " — " + topicLabel(tid) + " ×" + tally.topics[tid]);
+            });
+        lines.push("Silent nudge on current topic: " + nudgeParts.join(", ") +
+            " (" + tally.voters + " of " + tally.admitted + " admitted voted; counts only, no names).");
+        return lines.join("\n");
+    }
+    function mcpStatusText() {
+        var m = ui.mcp;
+        if (!m) return "Not connected. Create a binding, then paste the prompt into a chat whose host account has the Capades connector (added once).";
+        if (m.error && !m.bindingId) return m.error;
+        var focus = ui.session && ui.session.focus;
+        var focusText = focus
+            ? "Current focus: " + topicLabel(focus.topicId) + " (" + focus.topicId + ")."
+            : "Current focus: none yet.";
+        var head = m.bound
+            ? "Chat AI bound and syncing — its show_topic calls move every phone."
+            : "Binding created — waiting for the chat AI to bind. Paste the copied prompt into the chat.";
+        if (m.stopped) head = "Chat AI sync stopped" + (m.stopReason ? ": " + m.stopReason : ".");
+        var bits = [head, focusText];
+        if (m.serverContract && m.mcpRoomCode) {
+            bits.push("MCP room code: " + m.mcpRoomCode + " (the bind secret rides in the copied prompt).");
+        } else if (m.bindingCode) bits.push("Binding code: " + m.bindingCode + ".");
+        if (m.expiresAt) bits.push("Expires: " + m.expiresAt + ".");
+        if (m.lastEventAt) bits.push("Last topic event: " + m.lastEventAt + ".");
+        if (m.error) bits.push(m.error);
+        return bits.join(" ");
+    }
+    function updateMcpPanel() {
+        // In-place only: a 2s poll must never remount the canonical
+        // widget under someone's finger.
+        if (!ui.root) return;
+        var statusEl = ui.root.querySelector("[data-room-mcp-status]");
+        if (statusEl) statusEl.textContent = mcpStatusText();
+        var copyBtn = ui.root.querySelector("[data-room-mcp-copy]");
+        if (copyBtn) copyBtn.disabled = !(ui.mcp && ui.mcp.bindingCode && !ui.mcp.stopped);
+        var stopBtn = ui.root.querySelector("[data-room-mcp-stop]");
+        if (stopBtn) stopBtn.hidden = !(ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped);
+        var createBtn = ui.root.querySelector("[data-room-mcp-create]");
+        if (createBtn) {
+            createBtn.textContent = ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped
+                ? "Create a fresh binding" : "Create binding";
+        }
+    }
+    function mcpPanelHtml(s) {
+        if (!s || s.role !== "host") return "";
+        return '<div class="safety-card" data-room-mcp>' +
+            "<h4>Connect chat AI (MCP)</h4>" +
+            '<p class="safety-hint">One public Capades server makes the room binding — any host can use it, no server account or credentials. Add the Capades connector once in your own Claude, ChatGPT, Gemini, or Grok account and allow its tools there; guests never install or allow anything. Then bind this room to that chat: ' +
+            "whenever the chat meanders to a topic, every phone shows that topic's widget. " +
+            "Guests need nothing beyond the QR code. An outside-agenda topic still needs your Allow. " +
+            "The paste-a-reply path below stays as the fallback for chats without the connector.</p>" +
+            '<p class="safety-hint" data-room-mcp-status>' + esc(mcpStatusText()) + "</p>" +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn primary" data-room-mcp-create>Create binding</button>' +
+            '<button type="button" class="action-btn" data-room-mcp-copy' +
+            (ui.mcp && ui.mcp.bindingCode ? "" : " disabled") + ">Copy prompt for chat AI</button>" +
+            '<button type="button" class="action-btn" data-room-mcp-stop' +
+            (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + ">Disconnect chat AI</button>" +
+            "</div>" +
+            '<textarea data-room-mcp-fallback hidden readonly rows="6" style="width:100%" aria-label="Chat AI prompt for manual copy"></textarea>' +
+            "</div>";
+    }
+    function createMcpBinding() {
+        var s = ui.session;
+        if (!s || s.role !== "host") {
+            status("Only the host phone can connect a chat AI.", true);
+            return Promise.resolve(null);
+        }
+        stopMcpPolling();
+        var identity = ownProfileIdentity();
+        if (!identity.recording || !identity.uuid) {
+            ui.mcp = { error: "Not recording — load your own profile first; the binding is made under the host profile ID." };
+            updateMcpPanel();
+            status(ui.mcp.error, true);
+            return Promise.resolve(null);
+        }
+        if (roomSkin(s) === "sexcapades") {
+            ui.mcp = { error: "Chat-AI sync is held out on this map pending its privacy/age-gate review. The paste-a-reply fallback still works." };
+            updateMcpPanel();
+            status(ui.mcp.error, true);
+            return Promise.resolve(null);
+        }
+        var payload = mcpCreatePayload(s, identity.uuid);
+        status("Creating chat-AI binding…");
+        return mcpPost(payload).then(function (res) {
+            if (ui.session !== s) return null;
+            var bindingId = res && (res.binding_id || res.room_id);
+            var bindingCode = res && (res.binding_code || res.bind_secret);
+            if (!res || res.error || !bindingId || !res.host_secret || !bindingCode) {
+                ui.mcp = { error: mcpErrorText(res,
+                    "The MCP room service did not return a binding. The paste-a-reply fallback still works.") };
+                updateMcpPanel();
+                status(ui.mcp.error, true);
+                return null;
+            }
+            ui.mcp = {
+                bindingId: bindingId, hostSecret: res.host_secret,
+                bindingCode: bindingCode, expiresAt: res.expires_at || null,
+                mcpRoomCode: res.room_code || s.code,
+                serverContract: !!res.bind_secret,
+                afterSeq: 0, timer: null, polling: false, inFlight: false,
+                bound: false, stopped: false, stopReason: "", error: "",
+                lastEventAt: null, skin: payload.skin
+            };
+            renderLive(true);
+            status("Binding created. Copy the prompt into your Claude or ChatGPT chat — it binds itself and then moves every phone as it meanders.");
+            startMcpPolling();
+            return ui.mcp;
+        }).catch(function () {
+            if (ui.session !== s) return null;
+            ui.mcp = { error: "Could not reach the MCP room service. The paste-a-reply fallback still works." };
+            updateMcpPanel();
+            status(ui.mcp.error, true);
+            return null;
+        });
+    }
+    function copyMcpPrompt(card) {
+        var s = ui.session;
+        var m = ui.mcp;
+        if (!s || s.role !== "host" || !m || !m.bindingCode) {
+            status("Create a binding first, then copy the prompt.", true);
+            return Promise.resolve(null);
+        }
+        var text = mcpPromptText(m.bindingCode, m.skin || roomSkin(s), mcpAgendaPayload(s),
+            { serverContract: m.serverContract, roomCode: m.mcpRoomCode });
+        return copyTextWithFallback(card, text, "[data-room-mcp-fallback]",
+            "Chat-AI prompt copied. Paste it into a chat whose host account has the Capades connector; it binds the room and moves every phone as it meanders.",
+            "Clipboard copy blocked — the chat-AI prompt is shown below; copy it manually into the chat.");
+    }
+    function ackMcpEvent(seq, ackStatus) {
+        var m = ui.mcp;
+        if (!m || !m.bindingId || seq == null) return Promise.resolve(null);
+        // The room service's ack is the host decision itself
+        // (approve/reject); a pending-allow ack there would read as
+        // approval, so it waits until the host actually rules.
+        if (ackStatus === "pending-allow" && m.serverContract) {
+            return Promise.resolve(null);
+        }
+        return mcpPost({
+            action: "ack", binding_id: m.bindingId, room_id: m.bindingId,
+            host_secret: m.hostSecret,
+            seq: seq, status: ackStatus,
+            decision: ackStatus === "applied" ? "approve" : "reject",
+            state_text: roomStateAggregateText()
+        }).then(function (res) {
+            if (res && (res.ok === false || res.error) && ui.mcp === m) {
+                m.error = "Last ack was refused: " + mcpErrorText(res, "unknown error");
+                updateMcpPanel();
+            }
+            return res;
+        }).catch(function () {
+            if (ui.mcp === m) {
+                m.error = "Could not send the last ack to the MCP room service.";
+                updateMcpPanel();
+            }
+            return null;
+        });
+    }
+    function applyMcpEvent(ev) {
+        var s = ui.session;
+        var m = ui.mcp;
+        if (!s || s.role !== "host" || !m || !ev) return Promise.resolve(null);
+        var seq = Number(ev.seq);
+        var topicId = ev.topic_id || ev.topicId || "";
+        m.bound = true; // an event proves the chat bound and is driving
+        m.lastEventAt = ev.at || new Date().toISOString();
+        var skin = roomSkin(s);
+        if (ev.skin && skin && ev.skin !== skin) {
+            status("Chat AI named a topic on another map (" + ev.skin + "); focus did not move.", true);
+            updateMcpPanel();
+            return ackMcpEvent(seq, "rejected-wrong-skin");
+        }
+        return focusTopic(topicId, { source: "mcp-chat", mcpSeq: seq }).then(function (res) {
+            var ackStatus = res && res.ok ? "applied"
+                : (res && res.needsApproval ? "pending-allow"
+                : (res && res.error === "unknown-topic" ? "rejected-unknown-topic" : "error"));
+            updateMcpPanel();
+            return ackMcpEvent(seq, ackStatus).then(function () { return res; });
+        });
+    }
+    function mcpExpired(m) {
+        if (!m || !m.expiresAt) return false;
+        var t = typeof m.expiresAt === "number"
+            ? (m.expiresAt < 1e12 ? m.expiresAt * 1000 : m.expiresAt)
+            : Date.parse(m.expiresAt);
+        return Number.isFinite(t) && Date.now() > t;
+    }
+    function pollMcpOnce() {
+        var s = ui.session;
+        var m = ui.mcp;
+        if (!s || s.role !== "host" || !m || !m.bindingId || m.stopped || m.inFlight) {
+            return Promise.resolve(null);
+        }
+        if (mcpExpired(m)) {
+            stopMcpBinding("the binding expired. Create a fresh binding to reconnect the chat AI.");
+            return Promise.resolve(null);
+        }
+        m.inFlight = true;
+        return mcpPost({
+            action: "poll", binding_id: m.bindingId, room_id: m.bindingId,
+            host_secret: m.hostSecret, after_seq: m.afterSeq, since_seq: m.afterSeq
+        }).then(function (res) {
+            m.inFlight = false;
+            if (ui.session !== s || ui.mcp !== m || m.stopped) return null;
+            var pollOk = res && !res.error &&
+                (res.ok || Array.isArray(res.events) || res.bound_clients != null || res.room_id);
+            if (!pollOk) {
+                var code = res && res._status;
+                if (code === 401 || code === 403 || code === 404 || code === 410) {
+                    stopMcpBinding(mcpErrorText(res, "the binding is no longer valid."));
+                    return null;
+                }
+                m.error = "Chat-AI sync poll failed: " +
+                    mcpErrorText(res, "no readable reply") + " — retrying.";
+                updateMcpPanel();
+                return null;
+            }
+            m.error = "";
+            if (res.bound === true || res.status === "bound" ||
+                Number(res.bound_clients) > 0) m.bound = true;
+            var events = (Array.isArray(res.events) ? res.events : [])
+                .filter(function (ev) { return ev && Number(ev.seq) > m.afterSeq; })
+                .sort(function (a, b) { return Number(a.seq) - Number(b.seq); });
+            var chain = Promise.resolve();
+            events.forEach(function (ev) {
+                chain = chain.then(function () {
+                    if (ui.session !== s || ui.mcp !== m || m.stopped) return null;
+                    // Advance the cursor before applying/acking so a
+                    // refused ack never replays the same topic move.
+                    m.afterSeq = Math.max(m.afterSeq, Number(ev.seq));
+                    return applyMcpEvent(ev);
+                });
+            });
+            return chain.then(function () { updateMcpPanel(); return res; });
+        }).catch(function () {
+            m.inFlight = false;
+            if (ui.session === s && ui.mcp === m && !m.stopped) {
+                m.error = "Cannot reach the MCP room service right now — retrying.";
+                updateMcpPanel();
+            }
+            return null;
+        });
+    }
+    function startMcpPolling() {
+        var m = ui.mcp;
+        if (!m || !m.bindingId) return;
+        stopMcpPolling();
+        m.polling = true;
+        m.stopped = false;
+        var tick = function () {
+            if (ui.mcp !== m || m.stopped) return;
+            pollMcpOnce().then(function () {
+                if (ui.mcp === m && !m.stopped && m.polling) {
+                    m.timer = setTimeout(tick, MCP_POLL_MS);
+                }
+            });
+        };
+        tick();
+    }
+    function stopMcpPolling() {
+        var m = ui.mcp;
+        if (!m) return;
+        m.polling = false;
+        if (m.timer) { clearTimeout(m.timer); m.timer = null; }
+    }
+    function closeMcpBindingServer() {
+        // Best-effort revoke so the chat's room_binding dies with
+        // the room/disconnect; local polling stops regardless.
+        var m = ui.mcp;
+        if (!m || !m.bindingId || m.stopped) return Promise.resolve(null);
+        return mcpPost({
+            action: "close", binding_id: m.bindingId, room_id: m.bindingId,
+            host_secret: m.hostSecret
+        }).catch(function () { return null; });
+    }
+    function stopMcpBinding(reason) {
+        var m = ui.mcp;
+        stopMcpPolling();
+        if (m) {
+            m.stopped = true;
+            m.stopReason = reason || "";
+        }
+        updateMcpPanel();
+        if (reason) status(reason);
+    }
     function membersHtml(s, labels) {
         var html = "";
         Object.keys(s.members).forEach(function (id) {
@@ -1779,11 +2499,14 @@
         home.hidden = true;
         live.hidden = false;
         var labels = flankLabels();
-        var pid = ownProfileId();
+        var identity = ownProfileIdentity();
+        var pid = identity.pid;
         var sig = JSON.stringify({
             role: s.role, admitted: !!s.admitted, rejected: !!s.rejected,
             step: s.step, focus: s.focus, pending: s.pendingFocus,
             agenda: s.agenda, questions: s.questions, pid: pid,
+            identity: [identity.name, identity.uuid, identity.recording, identity.reason],
+            mcpBinding: ui.mcp && ui.mcp.bindingId ? ui.mcp.bindingId : null,
             timer: [s.agendaStartedAt, s.agendaPausedElapsed],
             members: Object.keys(s.members).sort().map(function (id) {
                 var m = s.members[id]; return [id, m.name, m.admitted];
@@ -1794,6 +2517,7 @@
             // remount the widget under someone's finger.
             live.querySelector("[data-room-members]").innerHTML = membersHtml(s, labels);
             updateNudgePanel();
+            updateMcpPanel();
             return;
         }
         ui.renderSig = sig;
@@ -1815,6 +2539,7 @@
                 (s.info.distribution === "everyone" ? "everyone receives everyone's profile" : "only the host receives profiles") +
                 (s.admitted ? "" : " · <strong>waiting for host approval</strong>") + "</p>";
         }
+        html += identityLineHtml(identity);
         if (s.agenda) {
             html += '<p class="safety-hint" data-room-agenda-live><strong>' + esc(s.agenda.source) + '</strong> · ' +
                 s.agenda.steps.length + ' steps · ' + s.agenda.topicIds.length + ' topics' +
@@ -1834,7 +2559,8 @@
         html += '<ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
         if (s.role === "host" && s.pendingFocus) {
             html += '<div data-room-pending-focus style="border:1px solid #92400e;border-radius:8px;padding:10px;margin:8px 0">' +
-                '<p class="safety-hint">Steward wants to bring in <strong>' + esc(s.pendingFocus.label) +
+                '<p class="safety-hint">' + (s.pendingFocus.source === "mcp-chat" ? "Chat AI" : "Steward") +
+                ' wants to bring in <strong>' + esc(s.pendingFocus.label) +
                 '</strong>, outside the agreed agenda. Allow it?</p>' +
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-allow-focus>Allow topic</button>' +
                 '<button type="button" class="action-btn" data-room-reject-focus>Keep agenda</button></div></div>';
@@ -1866,6 +2592,14 @@
             }
         }
         html += nudgeHtml(s);
+        html += '<div class="safety-row">' +
+            '<button type="button" class="action-btn" data-room-own-receipt' +
+            (identity.recording ? "" : " disabled") +
+            ">Copy my room receipt</button></div>" +
+            '<p class="safety-hint">' + (identity.recording
+                ? "Your own ratings on the room topics only, flanks separate; unrated topics stay absent."
+                : "Not recording — load your own profile to export a receipt.") + "</p>" +
+            '<textarea data-room-receipt-fallback hidden readonly rows="6" style="width:100%" aria-label="Your room receipt for manual copy"></textarea>';
         if (s.role === "host") {
             var timed = s.agenda && s.agenda.steps.some(function (st) { return st.start != null; });
             html += '<div class="safety-row">' +
@@ -1882,6 +2616,7 @@
                     }).join("") + '</select></label>' +
                     '<button type="button" class="action-btn" data-room-focus-topic>Show on every phone</button></div>';
             }
+            html += mcpPanelHtml(s);
             html += '<div class="safety-card" data-room-external-ai>' +
                 '<h4>Use an AI in another tab — no key needed</h4>' +
                 '<p class="safety-hint"><strong>Step 1:</strong> copy the room prompt and paste it into any AI chat tab (ChatGPT, Claude, Gemini). ' +
@@ -1990,8 +2725,18 @@
         externalPromptText: externalPromptText,
         stripForSpeech: stripForSpeech, speakText: speakText,
         focusTopic: focusTopic, openAgendaRoom: openAgendaRoom,
+        allowPendingFocus: allowPendingFocus, rejectPendingFocus: rejectPendingFocus,
         normalizeNudge: normalizeNudge, nudgeTally: nudgeTally,
         nudgeSummaryText: nudgeSummaryText, sendNudge: sendNudge,
+        ownProfileIdentity: ownProfileIdentity, profileUuidFor: profileUuidFor,
+        buildOwnReceipt: buildOwnReceipt, ownReceiptText: ownReceiptText,
+        mcpCreatePayload: mcpCreatePayload, mcpAgendaPayload: mcpAgendaPayload,
+        mcpPromptText: mcpPromptText, createMcpBinding: createMcpBinding,
+        pollMcpOnce: pollMcpOnce, applyMcpEvent: applyMcpEvent,
+        ackMcpEvent: ackMcpEvent, stopMcpPolling: stopMcpPolling,
+        stopMcpBinding: stopMcpBinding, roomStateAggregateText: roomStateAggregateText,
+        MCP_ROOM_URL: MCP_ROOM_URL, MCP_POLL_MS: MCP_POLL_MS,
+        _setMcpTransport: function (fn) { ui.mcpTransport = fn; },
         _ui: ui, _renderLive: renderLive, _boot: boot
     };
     if (typeof window !== "undefined") {

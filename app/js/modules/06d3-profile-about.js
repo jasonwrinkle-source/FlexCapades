@@ -534,7 +534,7 @@
             });
         }
         function sxFinishLocalSampleSave(name, payload, aboutText) {
-            var entry = { kind: "sample", name: name, count: Object.keys(payload.ratings).length, payload: payload };
+            var entry = { kind: "sample", name: name, count: Object.keys(payload.ratings).length, payload: payload, identity: payload.identity || null, profileUuid: payload.profileUuid || (payload.identity && payload.identity.id) || null };
             if (aboutText) entry.about = aboutText;
             var api = window.SX.SX_LOCAL_SAMPLES;
             if (!api || typeof api.save !== "function") {
@@ -690,7 +690,7 @@
                 if (!payload || !payload.ratings || !Object.keys(payload.ratings).length) { skipped.push(p.name); return; }
                 payload.photos = [];
                 payload.noFlash = true;
-                var entry = { kind: "sample", name: p.name, count: Object.keys(payload.ratings).length, payload: payload, roster: rosterName, rosterKey: rosterKey };
+                var entry = { kind: "sample", name: p.name, count: Object.keys(payload.ratings).length, payload: payload, roster: rosterName, rosterKey: rosterKey, identity: payload.identity || null, profileUuid: payload.profileUuid || (payload.identity && payload.identity.id) || null };
                 var about = oneLiners[p.id] || "";
                 if (about) entry.about = about;
                 var isMember = Boolean(rosterNames[p.name.toLowerCase()]);
@@ -715,6 +715,8 @@
                     if (e.rosterKey !== rosterKey) return;
                     var copy = JSON.parse(JSON.stringify(e));
                     delete copy.local;
+                    if (!copy.identity && copy.payload && copy.payload.identity) copy.identity = copy.payload.identity;
+                    if (!copy.profileUuid) copy.profileUuid = (copy.identity && copy.identity.id) || (copy.payload && copy.payload.profileUuid) || null;
                     members.push(copy);
                 });
             } catch (err) { members = []; }
@@ -805,7 +807,23 @@
             Hg.value = Hy ? wt[Hy] : "", sxApplyGenderSelection(i), sxApplyOrientationSelection(Hy ? ot[Hy] : []), sxApplyRoleSelection(Hy ? st[Hy] : []), Pz.value = Hy ? String(pz[Hy] || "") : "",
             Kg.value = Hy ? sxNormalizeAgeText(lt[Hy]) : "", zg.value = Hy ? sxNormalizeLocationText(ct[Hy]) : "", sxFillContactFields(Hy ? ut[Hy] : null),
             im.value = Hy ? String(nt[Hy] || "") : "", rm.value = Hy ? String(it[Hy] || "") : "",
-            sxRefreshAboutCounts(), Wy = Hy ? sxClonePhotoRecords(dt[Hy]) : [], lm.value = "", sxRenderPhotoThumbs(), sxRenderTimingSummary(Hy), sxRefreshGenderPicker(), sxCloseGenderPicker(), sxRefreshOrientationPicker(),
+            sxRefreshAboutCounts(), Wy = Hy ? sxClonePhotoRecords(dt[Hy]) : [], lm.value = "", sxRenderPhotoThumbs(), sxRenderTimingSummary(Hy),
+            // Cross-map identity (2026-12-16): name/About Me above are
+            // THIS map's display overrides, prepopulated from the
+            // identity defaults when the profile arrived from another
+            // map. Show the profile ID and defaults; the checkbox is
+            // the explicit way to promote this map's wording to the
+            // defaults other maps prepopulate from.
+            (function () {
+                const box = e.byId("profileDetailsIdentity"), text = e.byId("profileDetailsIdentityText"), promote = e.byId("profileDetailsIdentityPromote");
+                if (!box || !text || !promote) return;
+                promote.checked = !1;
+                if (!Hy) { box.hidden = !0; text.textContent = ""; return; }
+                const ident = sxProfileIdentity(Hy);
+                box.hidden = !1;
+                text.textContent = ident ? `Profile ID ${ident.id} — the same ID on every map, no account. Default name: ${ident.defaultName || "—"}. Name and About Me above are this map's wording; gender and pronouns carry to other maps as defaults.` : "";
+            })(),
+            sxRefreshGenderPicker(), sxCloseGenderPicker(), sxRefreshOrientationPicker(),
             sxCloseOrientationPicker(), sxRefreshRolePicker(), sxCloseRolePicker(), sxMarkFieldInvalid("profileDetailsNameField", "profileDetailsNameError", !1),
             sxMarkFieldInvalid("profileDetailsGenderField", "profileDetailsGenderError", !1), sxMarkFieldInvalid("profileDetailsSexualityField", "profileDetailsSexualityError", !1),
             sxMarkFieldInvalid("profileDetailsAgeField", "profileDetailsAgeError", !1), sm.textContent = "",
@@ -835,7 +853,7 @@
             sm.textContent = "Check the age and try again." + (jY ? ` Then your ${jY} opens.` : ""), void (Kg.focus(), jY && sm.scrollIntoView({ block: "nearest" }));
             sxMarkFieldInvalid("profileDetailsNameField", "profileDetailsNameError", !1), sxMarkFieldInvalid("profileDetailsGenderField", "profileDetailsGenderError", !1), sxMarkFieldInvalid("profileDetailsSexualityField", "profileDetailsSexualityError", !1);
             if (sm.textContent = "", u.error) return sm.textContent = u.error + (jY ? ` Then your ${jY} opens.` : ""), void (u.field.focus(), jY && sm.scrollIntoView({ block: "nearest" }));
-            const p = u.contact, h = im.value.trim().slice(0, 975), g = rm.value.trim().slice(0, 325), m = sxFindProfileByName(n), q = Pz.value.trim().slice(0, 60);
+            const p = u.contact, h = im.value.trim().slice(0, 975), g = rm.value.trim().slice(0, 325), m = sxFindProfileByName(n), q = Pz.value.trim().slice(0, 60), promoteIdentity = Boolean(e.byId("profileDetailsIdentityPromote") && e.byId("profileDetailsIdentityPromote").checked);
             if (!nameWasBlank && m && m !== l) return sm.textContent = `${n} already has a profile.` + (jY ? ` Then your ${jY} opens.` : ""), Hg.focus(),
             void (Hg.select(), jY && sm.scrollIntoView({ block: "nearest" }));
             const sxEditVy = id => { const b = Vy; Vy = null, jY = null, b && b(id); };
@@ -845,8 +863,21 @@
             }), Hy = null, Wy = [], lm.value = "", Uy = "", Gy = [], l) {
                 if (!vt[l]) return;
                 const u = wt[l] !== n || JSON.stringify(sxNormalizeGenders(rt[l])) !== JSON.stringify(i) || JSON.stringify(sxNormalizeOrientations(ot[l])) !== JSON.stringify(a) || JSON.stringify(sxNormalizeRoles(st[l])) !== JSON.stringify(r) || sxNormalizeAgeText(lt[l]) !== o || sxNormalizeLocationText(ct[l]) !== s || JSON.stringify(sxClonePhotoRecords(dt[l])) !== JSON.stringify(c) || JSON.stringify(sxNormalizeContactRecord(ut[l])) !== JSON.stringify(p) || String(nt[l] || "") !== h || String(it[l] || "") !== g || sxClampVeilLevel(vpt[l]) !== d || String(pz[l] || "") !== q;
+                // Identity (2026-12-16): gender/pronouns are identity
+                // defaults and always update; name/about are this
+                // map's overrides and become the cross-map defaults
+                // only when the person checked the promote box.
+                const identBefore = sxProfileIdentity(l);
+                profileIdentities[l] = {
+                    id: identBefore ? identBefore.id : sxProfileUuid(l),
+                    defaultName: promoteIdentity ? n : identBefore ? identBefore.defaultName : n,
+                    defaultAbout: promoteIdentity ? h : identBefore ? identBefore.defaultAbout : h,
+                    gender: i.slice(),
+                    pronouns: q
+                };
+                const identChanged = !identBefore || JSON.stringify(profileIdentities[l]) !== JSON.stringify(identBefore);
                 return wt[l] = n, rt[l] = i, ot[l] = a, st[l] = r, pz[l] = q, lt[l] = o, ct[l] = s, dt[l] = c,
-                ut[l] = p, nt[l] = h, it[l] = g, vpt[l] = d, u && sxTouchProfile(l), sxSendConsentedSurvey("save", l), void requestAnimationFrame(() => {
+                ut[l] = p, nt[l] = h, it[l] = g, vpt[l] = d, (u || identChanged) && sxTouchProfile(l), sxSendConsentedSurvey("save", l), void requestAnimationFrame(() => {
                     sxRenderProfileTabs(), sxRequestMapPaint({
                         animate: !1
                     }), Cn.getBoundingClientRect(), Oc.open && sxPrepScribeDialog(), f ? f.action() : "outline" === e ? sxOpenHotList(l) : "testchooser" === e ? sxOpenTestChooser(l) : e ? sxOpenResultConverter(e, t, l) : sxEditVy(l);
@@ -854,7 +885,9 @@
             }
             const y = sxAllocateProfileId(n);
             SX_PROFILE_RECORD_LISTS.forEach(e => e[y] = {}), wt[y] = n, rt[y] = i, ot[y] = a, st[y] = r, pz[y] = q, lt[y] = o, ct[y] = s,
-            dt[y] = c, ut[y] = p, nt[y] = h, it[y] = g, vpt[y] = d, vht[y] = !1, profileUuids[y] = makeProfileUuid(), sampleProfileFlags[y] = !1, sxTouchProfile(y), sxAdoptDraftRatings(y),
+            dt[y] = c, ut[y] = p, nt[y] = h, it[y] = g, vpt[y] = d, vht[y] = !1, profileUuids[y] = makeProfileUuid(), sampleProfileFlags[y] = !1,
+            profileIdentities[y] = { id: profileUuids[y], defaultName: n, defaultAbout: h, gender: i.slice(), pronouns: q },
+            sxTouchProfile(y), sxAdoptDraftRatings(y),
             sxAutoSelect(y), sxActivateProfile(y, {
                 blankStart: !0
             }), sxSendConsentedSurvey("save", y);

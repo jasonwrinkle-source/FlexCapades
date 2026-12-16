@@ -377,7 +377,12 @@
                     return t.profiles = t.profiles.map(e => this.validate("profile", e)), t;
                 }
                 if (sxRewriteLegacySlugs(t), !sxIsProfilePayload(t)) throw new Error("This is not a valid current Capades profile.");
-                if (!("string" == typeof t.profileName ? t.profileName : "").trim()) throw new Error("This profile file does not include a profile name.");
+                if (!("string" == typeof t.profileName && t.profileName.trim() ? t.profileName : t.identity && "string" == typeof t.identity.defaultName ? t.identity.defaultName : "").trim()) throw new Error("This profile file does not include a profile name.");
+                // Cross-map is not a validation failure (2026-12-16):
+                // ingest creates/selects the identity on the current
+                // map with empty ratings, and refuses only the
+                // sample/reveal/pair cases. Serializing a remembered
+                // other-map profile likewise stays valid.
                 sxCheckSkinCompatibility(t);
                 return t;
             },
@@ -663,6 +668,22 @@
                                 .filter(([id]) => a(id) && Number.isInteger(l(id)))
                                 .map(([id, v]) => [ l(id), v.anchorVersion, v.position ]);
                             if (sxAc.length) { S.ac = sxAc; S.v = 9; }
+                        }
+                        // Cross-map identity (2026-12-16): pi carries
+                        // [profileUuid, defaultName, defaultAbout] and
+                        // sk the map these ratings belong to, so a
+                        // card scanned on another map creates/selects
+                        // the same-ID empty profile instead of importing
+                        // other-map ratings. Gender/pronouns already
+                        // ride as g/p. Additive fields: older readers
+                        // ignore them, version unchanged. Never on a
+                        // blind or identity-stripped card.
+                        if (keepId && !i && "function" == typeof sxProfileIdentity) {
+                            const sxIdent = sxProfileIdentity(pid);
+                            if (sxIdent && sxIdent.id) {
+                                S.pi = [ sxIdent.id, sxIdent.defaultName, sxIdent.defaultAbout ];
+                                S.sk = ("undefined" != typeof profileSkins && profileSkins[pid]) || (typeof window !== "undefined" && window.SX && window.SX.SX_ACTIVE_SKIN) || "sexcapades";
+                            }
                         }
                         return S;
                     }(t.person, t.allowedIds, !1 !== t.includeProfileInfo, Boolean(t.blind), Boolean(t.stripIdentity), Boolean(t.includeActual)));

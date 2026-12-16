@@ -408,6 +408,22 @@
                 notes: d,
                 noteShared: dShared,
                 importedChildren: i,
+                // Cross-map identity (2026-12-16): pi/sk restore the
+                // profile ID, defaults, and home map so ingest can
+                // dedupe or create the empty same-ID profile on
+                // another map. A blind payload's pi is ignored —
+                // reveal never links to roster identity.
+                ...(1 !== e.k && Array.isArray(e.pi) && e.pi[0] ? {
+                    profileUuid: String(e.pi[0]),
+                    identity: {
+                        id: String(e.pi[0]),
+                        defaultName: String(e.pi[1] || e.n || "Profile"),
+                        defaultAbout: String(e.pi[2] || ""),
+                        gender: e.g || [],
+                        pronouns: e.p || ""
+                    }
+                } : {}),
+                ...(1 !== e.k && "string" == typeof e.sk && e.sk ? { skin: e.sk } : {}),
                 ...(Object.keys(sxActual).length ? { actualRatings: sxActual } : {})
             };
         }
@@ -680,6 +696,27 @@
                 version: 17,
                 profileName: n || wt[e] || "Profile",
                 profileUuid: profileUuids[e] || (profileUuids[e] = makeProfileUuid()),
+                /* Cross-map identity (2026-12-16, Jason): identity.id is
+                   the profileUuid — the same person on every map, no
+                   account. defaultName/defaultAbout are the defaults
+                   that prepopulate another map's display name/about;
+                   profileName/aboutMe above/below remain THIS map's
+                   editable overrides. Gender/pronouns are identity
+                   language and carry as defaults. A display-name
+                   override passed by a masking caller also masks the
+                   default name, so a masked export never leaks it. */
+                identity: (function () {
+                    const ident = "function" == typeof sxProfileIdentity ? sxProfileIdentity(e) : null;
+                    const outIdent = ident || {
+                        id: profileUuids[e],
+                        defaultName: wt[e] || "Profile",
+                        defaultAbout: String(nt[e] || ""),
+                        gender: sxNormalizeGenders(rt[e]),
+                        pronouns: String(pz[e] || "")
+                    };
+                    if (n && n !== wt[e]) outIdent.defaultName = n;
+                    return outIdent;
+                })(),
                 sampleProfile: Boolean(sampleProfileFlags[e]),
                 /* Skin tag (2026-11-17, 2026-11-21): always include the skin
                    name on exported profiles so re-imports and cross-skin
@@ -772,7 +809,10 @@
             // Blind/reveal shares carry no fatigue summary either:
             // topic coverage is inference-sensitive and reveal is
             // fail-closed. History entries never ride any share.
-            if (a) { r.blind = !0; delete r.conversationFatigue; delete r.conversationHistory; }
+            // Blind/reveal also carries no roster identity: the
+            // profile ID would link the reveal to the person's
+            // cross-map identity, and reveal is fail-closed.
+            if (a) { r.blind = !0; delete r.conversationFatigue; delete r.conversationHistory; delete r.identity; delete r.profileUuid; }
             if (n) return r;
             // E4a: the share subset is self-describing too, with
             // topicNames restricted to the topics this subset carries.

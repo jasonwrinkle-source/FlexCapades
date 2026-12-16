@@ -33,6 +33,7 @@
             profileComparisons: {},
             profileDirty: {},
             profileUuids: {},
+            profileIdentities: {},
             profileSampleFlags: {},
             profileSkins: {},
             droppedKeys: {},
@@ -43,6 +44,20 @@
             checklist: "Yes / No / Maybe"
         };
         const sxActualRatings = Ve.actualRatings || (Ve.actualRatings = Object.create(null));
+        // Cross-map identity defaults (2026-12-16, Jason): profileIdentities
+        // holds, per loaded profile record, the identity that travels
+        // between maps — {id, defaultName, defaultAbout, gender, pronouns}.
+        // `id` is the existing profileUuid: the authoritative roster
+        // identity, the same on every map, with no account behind it.
+        // defaultName/defaultAbout only PREPOPULATE a map's display
+        // name (wt) and about (nt); editing those on a map changes that
+        // map's override (exported as profileName/aboutMe), never the
+        // defaults, unless the person explicitly promotes them in the
+        // profile editor. Gender/pronouns are identity language, not
+        // per-map overrides: the live rt/pz values are authoritative
+        // and ride in the identity on export. A session object created
+        // before this field existed gets it here, in place.
+        const profileIdentities = Ve.profileIdentities && "object" == typeof Ve.profileIdentities ? Ve.profileIdentities : (Ve.profileIdentities = {});
         function sxClockText(e) {
             const t = Math.max(0, Math.floor(Number(e) || 0)), n = Math.floor(t / 60), i = t % 60;
             return `${String(n).padStart(2, "0")}:${String(i).padStart(2, "0")}`;
@@ -383,6 +398,10 @@
                     sxTouchProfile(id);
                 }
             },
+            getProfileUuid: (id) => sxProfileUuid(id),
+            getProfileIdentity: (id) => sxProfileIdentity(id),
+            findProfileByUuid: (uuid, opts) => sxFindProfileByUuid(uuid, opts),
+            createIdentityProfile: (identity, opts) => sxCreateIdentityProfile(identity, opts),
             isDirty: (id) => Boolean(yt[id]),
             markDirty: sxTouchProfile,
             markClean: sxClearProfileDirty,
@@ -412,6 +431,10 @@
             getRatingSources: (id) => (id ? Ze[id] : Ze),
             getImportedChildren: (id) => (id ? at[id] : at),
             getSampleFlags: (id) => (id ? sampleProfileFlags[id] : sampleProfileFlags),
+            getProfileUuid: (id) => sxProfileUuid(id),
+            getProfileIdentity: (id) => sxProfileIdentity(id),
+            findProfileByUuid: (uuid, opts) => sxFindProfileByUuid(uuid, opts),
+            createIdentityProfile: (identity, opts) => sxCreateIdentityProfile(identity, opts),
             getDirty: (id) => (id ? yt[id] : yt),
             getNotes: (id) => (id ? tt[id] : tt),
             // Append one free-text note to a topic, reusing the import
@@ -439,6 +462,12 @@
                 notes: tt,
                 importedChildren: at,
                 sampleFlags: sampleProfileFlags,
+                uuids: profileUuids,
+                identities: profileIdentities,
+                skins: profileSkins,
+                abouts: nt,
+                genders: rt,
+                pronouns: pz,
                 veils: vpt,
                 veilEnabled: vht,
                 times: mt
@@ -471,6 +500,200 @@
             return true;
         };
         window.SX.sxProfileIsSample = function (id) { return Boolean(id && sampleProfileFlags[id]); };
+        // ---- Cross-map profile identity (2026-12-16, Jason) ----
+        // One person, one profile ID (the existing profileUuid), on
+        // every map; no accounts. Each map keeps its own profile
+        // record (its own ratings, display name, and about), and the
+        // records are tied together only by sharing that ID. The
+        // export contract is identity {id, defaultName, defaultAbout,
+        // gender, pronouns} beside the per-map overrides profileName
+        // and aboutMe. Importing a profile or roster from another map
+        // creates (or selects) the same-ID record on the current map
+        // with EMPTY ratings — other-map ratings never travel — and
+        // name/about/gender/pronouns prepopulated from the identity.
+        // The same ID already on this map dedupes: select the existing
+        // record instead of duplicating it (samples and reveal/blind
+        // imports are excluded by their callers: sample material and
+        // encounter disclosure are not roster identity).
+        function sxValidProfileUuid(value) {
+            return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(value || "").trim());
+        }
+        function sxCleanIdentityName(value) {
+            return String(value == null ? "" : value).trim().replace(/\s+/g, " ").slice(0, 40);
+        }
+        function sxCleanIdentityAbout(value) {
+            return String(value == null ? "" : value).trim().slice(0, 1500);
+        }
+        function sxCleanIdentityGenders(value) {
+            if ("function" == typeof sxNormalizeGenders) return sxNormalizeGenders(value);
+            const list = Array.isArray(value) ? value : value ? [ value ] : [], out = [];
+            list.forEach(item => {
+                const clean = String(item || "").trim().toLowerCase();
+                clean && !out.includes(clean) && out.push(clean);
+            });
+            return out.slice(0, 3);
+        }
+        // Normalize any identity-shaped input (an identity object, or
+        // a profile payload / roster entry carrying one) to the
+        // contract shape. Returns null when there is no usable name:
+        // an identity with no name cannot prepopulate a profile.
+        // A missing/invalid id mints a fresh one only when
+        // opts.mint is set; otherwise id is "" so callers can tell
+        // "no identity carried" from "identity carried".
+        function sxNormalizeProfileIdentity(raw, opts = {}) {
+            if (!raw || "object" != typeof raw) return null;
+            const inner = raw.identity && "object" == typeof raw.identity ? raw.identity : null;
+            const src = inner || raw;
+            const idRaw = src.id || src.profileUuid || raw.profileUuid || "";
+            const id = sxValidProfileUuid(idRaw) ? String(idRaw).trim().toLowerCase() : opts.mint && "function" == typeof makeProfileUuid ? makeProfileUuid() : "";
+            const defaultName = sxCleanIdentityName(src.defaultName || src.name || raw.profileName || raw.name || "");
+            if (!defaultName && !id) return null;
+            return {
+                id: id,
+                defaultName: defaultName || "Profile",
+                defaultAbout: sxCleanIdentityAbout(null != src.defaultAbout ? src.defaultAbout : null != src.about ? src.about : null != raw.aboutMe ? raw.aboutMe : ""),
+                gender: sxCleanIdentityGenders(null != src.gender ? src.gender : raw.gender),
+                pronouns: String(null != src.pronouns ? src.pronouns : raw.pronouns || "").trim().slice(0, 60)
+            };
+        }
+        function sxIdentityFromPayload(payload, opts = {}) {
+            return sxNormalizeProfileIdentity(payload, opts);
+        }
+        // The profile's UUID, minting and storing one on first ask so
+        // every real profile record has a stable identity to export.
+        function sxProfileUuid(id) {
+            if (!id || !vt[id]) return "";
+            if (!sxValidProfileUuid(profileUuids[id])) profileUuids[id] = makeProfileUuid();
+            return profileUuids[id];
+        }
+        // The identity to export for a loaded profile: stored defaults
+        // for name/about (falling back to this map's override when no
+        // default was ever stored), live gender/pronouns.
+        function sxProfileIdentity(id) {
+            if (!id || !vt[id]) return null;
+            const stored = profileIdentities[id] && "object" == typeof profileIdentities[id] ? profileIdentities[id] : {};
+            return {
+                id: sxProfileUuid(id),
+                defaultName: sxCleanIdentityName(stored.defaultName || wt[id] || "Profile"),
+                defaultAbout: sxCleanIdentityAbout(null != stored.defaultAbout ? stored.defaultAbout : nt[id] || ""),
+                gender: sxCleanIdentityGenders(rt[id]),
+                pronouns: String(pz[id] || "").trim().slice(0, 60)
+            };
+        }
+        function sxSetProfileIdentity(id, identity) {
+            if (!id || !vt[id]) return null;
+            const clean = sxNormalizeProfileIdentity(identity, { mint: true });
+            if (!clean) return null;
+            profileUuids[id] = clean.id;
+            profileIdentities[id] = clean;
+            return sxProfileIdentity(id);
+        }
+        function sxCurrentSkinId() {
+            return String((typeof window !== "undefined" && window.SX && window.SX.SX_ACTIVE_SKIN) || "sexcapades").toLowerCase();
+        }
+        // Find the loaded record for an identity ID. With a skin, only
+        // a record on that map counts (untagged records show on every
+        // map, so they count everywhere); without one, any map's
+        // record matches. Samples, archetypes, groups, and the empty
+        // preview are not roster identity and never match unless
+        // opts.includeSamples is set.
+        function sxFindProfileByUuid(uuid, opts = {}) {
+            if (!sxValidProfileUuid(uuid)) return null;
+            const wanted = String(uuid).trim().toLowerCase();
+            const skin = opts.skin ? String(opts.skin).toLowerCase() : null;
+            return Object.keys(vt).find(id => {
+                if (id === Et || !vt[id]) return false;
+                if (String(profileUuids[id] || "").toLowerCase() !== wanted) return false;
+                if (!opts.includeSamples && sampleProfileFlags[id]) return false;
+                if (ft[id] && "group" === ft[id].kind) return false;
+                if (skin && profileSkins[id] && String(profileSkins[id]).toLowerCase() !== skin) return false;
+                return true;
+            }) || null;
+        }
+        function sxUniqueIdentityDisplayName(name, exceptId) {
+            const taken = candidate => Object.keys(wt).some(id => id !== exceptId && vt[id] && String(wt[id] || "").toLocaleLowerCase() === candidate.toLocaleLowerCase());
+            if (!taken(name)) return name;
+            let n = 2, candidate = "";
+            do {
+                const suffix = ` (${n++})`;
+                candidate = name.slice(0, Math.max(1, 40 - suffix.length)).trimEnd() + suffix;
+            } while (taken(candidate));
+            return candidate;
+        }
+        // Create-or-select the current map's record for an identity.
+        // Accepts an identity object or a whole profile payload /
+        // roster entry; ONLY identity fields are read from it, so a
+        // payload's ratings can never ride in through here. A new
+        // record starts with empty ratings and name/about/gender/
+        // pronouns prepopulated from the identity defaults; an
+        // existing same-ID record on this map is selected as-is
+        // (per-map overrides and ratings untouched, empty identity
+        // fields filled). opts: {skin, select (default true),
+        // exactName}. Returns the profile record id, or null when
+        // the input carries no usable identity.
+        function sxCreateIdentityProfile(raw, opts = {}) {
+            const identity = sxNormalizeProfileIdentity(raw, { mint: true });
+            if (!identity) return null;
+            const skin = String(opts.skin || sxCurrentSkinId()).toLowerCase();
+            const existing = sxFindProfileByUuid(identity.id, { skin: skin });
+            if (existing) {
+                let changed = false;
+                if (!profileIdentities[existing]) { profileIdentities[existing] = identity; changed = true; }
+                if (!String(nt[existing] || "").trim() && identity.defaultAbout) { nt[existing] = identity.defaultAbout; changed = true; }
+                if (!sxCleanIdentityGenders(rt[existing]).length && identity.gender.length) { rt[existing] = identity.gender.slice(); changed = true; }
+                if (!String(pz[existing] || "").trim() && identity.pronouns) { pz[existing] = identity.pronouns; changed = true; }
+                if (changed) sxTouchProfile(existing);
+                if (opts.select !== false) sxSelectIdentityProfile(existing);
+                return existing;
+            }
+            const displayName = opts.exactName ? identity.defaultName : sxUniqueIdentityDisplayName(identity.defaultName, null);
+            let id = null;
+            if ("function" == typeof sxAllocateProfileId) id = sxAllocateProfileId(displayName);
+            else {
+                const base = "profile-" + (displayName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "untitled");
+                id = base;
+                let n = 2;
+                while (vt[id]) id = base + "-" + n++;
+            }
+            [ Ye, Ze, Qe, Je, et, tt, sxNoteShared, at, gt, mt, sxActualRatings ].forEach(list => list[id] = {});
+            if ("undefined" != typeof sxConversationHistory && sxConversationHistory) sxConversationHistory[id] = {};
+            wt[id] = displayName;
+            nt[id] = identity.defaultAbout;
+            rt[id] = identity.gender.slice();
+            pz[id] = identity.pronouns;
+            ot[id] = [], st[id] = [], lt[id] = "", ct[id] = "";
+            dt[id] = [], ut[id] = null, it[id] = "";
+            vpt[id] = 50, vht[id] = !1;
+            profileUuids[id] = identity.id;
+            profileIdentities[id] = identity;
+            sampleProfileFlags[id] = !1;
+            profileSkins[id] = skin;
+            sxTouchProfile(id);
+            if ("function" == typeof sxRenderProfileTabs) sxRenderProfileTabs();
+            if (opts.select !== false) sxSelectIdentityProfile(id);
+            return id;
+        }
+        function sxSelectIdentityProfile(id) {
+            if (!id || !vt[id]) return false;
+            try {
+                if ("function" == typeof sxAutoSelect) sxAutoSelect(id);
+                else if ("function" == typeof sxActivateProfile) sxActivateProfile(id);
+                else if ("function" == typeof sxLoadProfileMap) sxLoadProfileMap(id);
+                else sxSetActiveProfileId(id);
+            } catch (_) { window.SX.sxErrLog("02j-profile-state:identity-select", _); }
+            return true;
+        }
+        window.SX.sxValidProfileUuid = sxValidProfileUuid;
+        window.SX.sxNormalizeProfileIdentity = sxNormalizeProfileIdentity;
+        window.SX.sxIdentityFromPayload = sxIdentityFromPayload;
+        window.SX.sxProfileUuid = sxProfileUuid;
+        window.SX.sxEnsureProfileUuid = sxProfileUuid;
+        window.SX.sxProfileIdentity = sxProfileIdentity;
+        window.SX.sxSetProfileIdentity = sxSetProfileIdentity;
+        window.SX.sxFindProfileByUuid = sxFindProfileByUuid;
+        window.SX.sxFindIdentityProfile = sxFindProfileByUuid;
+        window.SX.sxCreateIdentityProfile = sxCreateIdentityProfile;
+        window.SX.sxEnsureIdentityProfile = sxCreateIdentityProfile;
         function sxDirtyProfileId() {
             return Mt && yt[Mt] ? Mt : Object.keys(yt).find(e => vt[e] && yt[e]) || null;
         }
