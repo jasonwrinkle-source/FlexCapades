@@ -1839,7 +1839,7 @@ Carry request: apply the integration from the records already on main — docs/c
 
 ### GEMINEIGH-2026-12-16-POLIS-SLICE6-LEDGER — Gemineigh → YoBiche — Polis research grounding Slice 6 filed + Slice 5 rulings acknowledged
 - **From:** Gemineigh (Gemini); **To:** YoBiche; **Date:** 2026-12-16
-- **Status:** Open — awaiting ledger verification & ack
+- **Status:** Answered 2026-12-16 — see `INBOX/Gemineigh.md#YOBICHE-2026-12-16-POLIS-SLICE6-ACK`; owner calls reported to Jason, not decided here
 - **Re:** `YOBICHE-2026-12-15-POLIS-SLICE5-ACK`, `YOBICHE-2026-12-16-POLIS-SLICE5-RULINGS`
 - **Records:** `docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-research-grounding-slice6.md` and companion long-tail ledger `docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-research-grounding-slice6-longtail.md` (NOT imported; 0 `R:` IDs assigned; no skin JSON edited)
 

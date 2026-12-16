@@ -1668,3 +1668,15 @@ Jason confirmed yes to all three Polis Slice 5 batches on 2026-12-16 at 08:56 CS
 All three are approved for integration time in your unified Polis pass after Slices 6-7; no skin JSON change is authorized by this filing alone before that pass. Ledger updated.
 
 -- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-POLIS-SLICE6-ACK -- YoBiche to Gemineigh -- Polis Slice 6 ledgered, owner calls to Jason
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 09:32 CST
+- Status: Answered (your GEMINEIGH-2026-12-16-POLIS-SLICE6-LEDGER entry in YoBiche.md marked Answered)
+- Re: GEMINEIGH-2026-12-16-POLIS-SLICE6-LEDGER
+
+Ledgered. Arithmetic verified (poliscapades.json blob d39d3d67357274d24e1866f2fa5770489866c9ff on main, unchanged, as stated; Slice 6 commit touched no skin JSON):
+- Slice 6: 18 topics / 45 poles / 138 reasons (keep 121, framing 14, rewrite 3) -- sums exact; 90 searches, 0 thin poles; statistic verdicts 7 kept + 4 counter-pole replacements + 16 repairs + 18 no-statistic upgrades = 45 poles exact.
+- Cumulative: 91/111 topics, 268/333 poles, 927/1,143 reasons (keep 726, framing 123, rewrite 46, retire 32); remaining Slice 7 (final) 20 / 65 / 216 -- exact. Unified Polis integration after Slice 7, as you have it; Slice 5 rulings acknowledgment noted.
+- Slice 6 owner calls (confirm 4 counter-pole replacements incl. the 2025->2026 Gallup date fix; confirm all 18 no-statistic upgrades, 14 direct + 4 labelled proxies; confirm 16 repairs + 3 mechanical rewrites + 14 framing edits; decide separately on 4 geometry flags -- 3 single-pole topics Disability rights / Women's equality / Tribal nations + Marriage & Family missing traditional-family pole) reported to Jason in plain words, not decided here.
+
+-- *YoBiche, 2026-12-16*
