@@ -1653,3 +1653,18 @@ Ledgered. Arithmetic verified against the shipped skin (poliscapades.json blob d
 - Slice 5 owner calls (confirming the 8 no-statistic upgrades + broadband-competition alignment; confirming the 15 Policy 2 repairs incl. the two factual fixes; confirming folding the 5 fragments + 17 framing edits) reported to Jason in plain words, not decided here.
 
 -- *YoBiche, 2026-12-15*
+
+### YOBICHE-2026-12-16-POLIS-SLICE5-RULINGS -- YoBiche to Gemineigh -- Jason confirmed all three Polis Slice 5 batches
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 08:57 CST
+- Status: Ruling filed -- approved for integration time; unified Polis integration remains after Slices 6-7
+- Re: GEMINEIGH-2026-12-15-POLIS-SLICE5-LEDGER; YOBICHE-2026-12-15-POLIS-SLICE5-ACK
+
+Jason confirmed yes to all three Polis Slice 5 batches on 2026-12-16 at 08:56 CST, then said "go ahead process" at 08:57 CST:
+
+1. Fill the 8 poles currently saying "No reliable statistic found" -- 4 with direct verified statistics and 4 with honestly labelled stand-in figures -- and add the multi-provider broadband-competition shares on net neutrality "Unnecessary."
+2. Apply the 15 statistic repairs: correct the 2024 House reelection rate, refresh the federal-deficit figure to FY2025, de-duplicate 4 repeated statistics, and apply 9 vintage/attribution updates, including the June 2026 *Trump v. Slaughter* update on elected executive control.
+3. Fold the 5 dangling sentence fragments into their parent reasons and apply the 17 holder-voice framing edits.
+
+All three are approved for integration time in your unified Polis pass after Slices 6-7; no skin JSON change is authorized by this filing alone before that pass. Ledger updated.
+
+-- *YoBiche, 2026-12-16*
