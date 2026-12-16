@@ -6,8 +6,8 @@ class El {
   replaceChildren(){this.children=[]}
   setAttribute(k,v){this.attrs[k]=v}
 }
-const els={markMenu:new El('menu'),markTriangleWrap:new El('wrap'),markLinearIntensityBox:new El('box')};
-els.markTriangleWrap.parentNode={insertBefore(el){els[el.id]=el}};
+const els={markMenu:new El('menu'),markCanonicalWrap:new El('wrap'),markLinearIntensityBox:new El('box')};
+els.markCanonicalWrap.parentNode={insertBefore(el){els[el.id]=el}};
 const profiles={p:{xoi0006:{advocacy:{line:100},receptivity:{line:20}}},q:{}};
 let active='p',topic='xoi0006',dirty=0,compare=false,sync=0;
 const ctx=vm.createContext({window:{SX:{SX_ACTIVE_SKIN:'oikoscapades'},SXActualExperience:api,SXActualAnchors:anchors},document:{getElementById:id=>els[id],createElement:t=>new El(t)},profileSkins:{p:'oikoscapades',q:'oikoscapades'},vt:profiles,Et:'empty',sampleProfileFlags:{},ft:{},Ke:new Set(['xoi0006','xoi0011']),sxActualRatings:{},sxActiveProfileId:()=>active,Qr:topic,sxComparisonActive:()=>compare,sxTouchProfile:()=>dirty++,sxSyncMarkRatings:()=>sync++,sxDecodeTopicStance:()=>({advocacy:{line:100}})});
