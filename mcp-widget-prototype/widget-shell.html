@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capades topic widget</title>
+<style>
+  body { margin: 0; padding: 12px; font-family: system-ui, sans-serif;
+         background: transparent; color: #888; }
+  #capades-status { font-size: 12px; opacity: .75; min-height: 16px; margin-top: 8px; }
+  /*__CANONICAL_CSS__*/
+</style>
+</head>
+<body>
+<div id="capades-widget"></div>
+<div id="capades-status" role="status" aria-live="polite"></div>
+<script>
+/*__CANONICAL_JS__*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var statusEl = document.getElementById("capades-status");
+  var mounted = null;      // {skin, topicId}
+  var saveTimer = 0;
+  var rpcId = 0;
+  var rpcPending = {};
+
+  function setStatus(msg) { statusEl.textContent = msg || ""; }
+
+  /* ---- rating bridge: one save path, three transports ---- */
+  function saveRating(payload) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      setStatus("Saving…");
+      var done = function (ok) {
+        setStatus(ok ? "Saved — the interviewer can see this rating."
+                     : "Save failed — rating is still on screen; tell the interviewer.");
+      };
+      if (window.openai && window.openai.callTool) {
+        // ChatGPT Apps SDK bridge.
+        window.openai.callTool("record_rating", payload).then(function () {
+          if (window.openai.setWidgetState) {
+            window.openai.setWidgetState({ lastRating: payload });
+          }
+          done(true);
+        }, function () { done(false); });
+      } else if (mcpAppsReady) {
+        // MCP Apps bridge: JSON-RPC tools/call through the host,
+        // plus a quiet model-context update so the interviewer
+        // knows the rating next turn without a spoken receipt.
+        rpcCall("tools/call", { name: "record_rating", arguments: payload })
+          .then(function () {
+            rpcNotify("ui/update-model-context", {
+              content: [{ type: "text",
+                text: "Widget rating recorded for " + payload.skin + "/" +
+                      payload.topic_id + ": " + JSON.stringify(payload.stance) }]
+            });
+            done(true);
+          }, function () { done(false); });
+      } else {
+        // Standalone demo page served by the prototype server.
+        fetch("/api/record", { method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload) })
+          .then(function (r) { done(r.ok); }, function () { done(false); });
+      }
+    }, 350);
+  }
+
+  function mountFrom(payload) {
+    if (!payload || !payload.topic) return;
+    var skin = payload.skin || "questcapades";
+    var topic = payload.topic;
+    var seed = payload.seed || {};
+    mounted = { skin: skin, topicId: topic.id };
+    window.SXPlacardWidget.mount(document.getElementById("capades-widget"), {
+      skin: skin,
+      topicId: topic.id,
+      topic: topic,               // pre-loaded record: no fetch, no transcription
+      adv: seed.adv == null ? null : seed.adv,
+      rec: seed.rec == null ? null : seed.rec,
+      advApp: seed.adv_app == null ? null : seed.adv_app,
+      recApp: seed.rec_app == null ? null : seed.rec_app,
+      advPoles: seed.adv_poles || null,
+      recPoles: seed.rec_poles || null,
+      embed: true,
+      onChange: function (rawStance) {
+        if (!mounted) return;
+        var receiptEl = document.querySelector(".pw-receipt");
+        saveRating({
+          skin: mounted.skin,
+          topic_id: mounted.topicId,
+          stance: rawStance,       // null = unrated / dragged off
+          receipt: receiptEl ? receiptEl.textContent : ""
+        });
+      },
+      onError: function (msg) { setStatus(msg); }
+    });
+    setStatus("");
+  }
+
+  /* ---- ChatGPT Apps SDK host ---- */
+  function tryOpenAi() {
+    if (!window.openai) return false;
+    var meta = window.openai.toolResponseMetadata || {};
+    var out = window.openai.toolOutput || {};
+    if (meta.topic) {
+      mountFrom({ skin: out.skin, topic: meta.topic, seed: meta.seed });
+      return true;
+    }
+    return false;
+  }
+  window.addEventListener("openai:set_globals", tryOpenAi);
+
+  /* ---- MCP Apps host (Claude and other ui/* hosts) ---- */
+  var mcpAppsReady = false;
+  function rpcSend(msg) { window.parent.postMessage(msg, "*"); }
+  function rpcCall(method, params) {
+    return new Promise(function (resolve, reject) {
+      var id = ++rpcId;
+      rpcPending[id] = { resolve: resolve, reject: reject };
+      rpcSend({ jsonrpc: "2.0", id: id, method: method, params: params || {} });
+    });
+  }
+  function rpcNotify(method, params) {
+    rpcSend({ jsonrpc: "2.0", method: method, params: params || {} });
+  }
+  window.addEventListener("message", function (event) {
+    var msg = event.data;
+    if (!msg || msg.jsonrpc !== "2.0") return;
+    if (msg.id != null && rpcPending[msg.id]) {
+      var p = rpcPending[msg.id];
+      delete rpcPending[msg.id];
+      if (msg.error) p.reject(msg.error); else p.resolve(msg.result);
+      return;
+    }
+    if (msg.method === "ui/notifications/tool-result") {
+      var result = msg.params || {};
+      var meta = result._meta || {};
+      var out = result.structuredContent || {};
+      if (meta.topic) mountFrom({ skin: out.skin, topic: meta.topic, seed: meta.seed });
+    }
+  });
+  function initMcpApps() {
+    if (window.parent === window) return;
+    rpcCall("ui/initialize", {
+      protocolVersion: "2026-01-26",
+      appInfo: { name: "capades-topic-widget", version: "0.1.0" },
+      appCapabilities: {}
+    }).then(function () {
+      mcpAppsReady = true;
+      rpcNotify("ui/notifications/initialized", {});
+    }, function () { /* not an MCP Apps host; demo fallback below */ });
+  }
+
+  /* ---- boot ---- */
+  if (!tryOpenAi()) {
+    initMcpApps();
+    // Standalone demo fallback (prototype server page, no host):
+    // if no host delivers a topic shortly, load the demo topic.
+    setTimeout(function () {
+      if (mounted) return;
+      var q = new URLSearchParams(location.search);
+      var skin = q.get("skin") || "questcapades";
+      var id = q.get("topic") || "xqu0076";
+      fetch("/api/topic?skin=" + encodeURIComponent(skin) +
+            "&topic_id=" + encodeURIComponent(id))
+        .then(function (r) { return r.json(); })
+        .then(function (data) { if (!mounted) mountFrom(data); })
+        .catch(function () { if (!mounted) setStatus("Waiting for the interviewer to show a topic…"); });
+    }, 1200);
+  }
+})();
+</script>
+</body>
+</html>
