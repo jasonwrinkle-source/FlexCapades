@@ -140,5 +140,11 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.deepStrictEqual(tally.names.topics, {}, "Veiled suggestion stays unnamed");
   assert.ok(!room.nudgeSummaryText(host).includes("Bo"));
 
+  // Speech: the focus marker and machine blocks are silent, never spoken.
+  const spoken = room.stripForSpeech(
+    "**Welcome.** Let us begin.\n<<<ROOM_FOCUS>>>\ntopic=xqu0045 | step=1 | action=focus\n<<<ROOM_FOCUS_END>>>\nWhat draws you here?");
+  assert.strictEqual(spoken, "Welcome. Let us begin. What draws you here?");
+  assert.ok(!/ROOM_FOCUS|topic=/.test(spoken));
+
   console.log("sentinel-room: all crypto/protocol/agenda/focus/nudge checks passed");
 })().catch((e) => { console.error(e); process.exit(1); });

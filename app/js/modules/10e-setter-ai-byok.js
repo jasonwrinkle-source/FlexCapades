@@ -1917,6 +1917,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   (function initStewardRoom() {
     function el(id) { return document.getElementById("stewardRoom" + id); }
     var dlg = el(""), room = null, pending = null, serial = 0, recognition = null;
+    var voiceInterview = false;
     if (!dlg) return;
     function status(s) { el("Status").textContent = s; }
     // Names the room's UI attributes turns and agreements to. A
@@ -2478,6 +2479,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       });
     }
     function clear() {
+      voiceInterview=false; var vib=el("VoiceInterview"); if(vib)vib.textContent="Start voice interview";
       stopAudio(); serial++; if(pending) pending.abort(); pending=null; room=null;
       el("Turn").value=""; el("Summary").value=""; el("CopyFallback").value=""; el("CopyFallback").hidden=true; resetConfirmations(); clearReasonReadback(); renderPersistBoxes(); el("Consent").checked=false; el("Consent").disabled=false;
       var illEl = el("Illustration"); if (illEl) illEl.disabled=false;
@@ -2743,7 +2745,13 @@ window.SX.sxInit(function initSceneSetterAi() {
           clearReasonReadback();
           status((result.hitTokenLimit?"Reply truncated; no revision available.":"Steward replied. No guide change applied.")+focusNote);
         }
-      }catch(e){if(serial===ticket)status("Request failed or stopped. No revision applied.");}
+        if(voiceInterview&&room===here){
+          // Speak the natural reply only; the focus marker was
+          // already parsed silently and stripped from `reply`.
+          pending=null;render();
+          speakSteward(reply,function(){if(voiceInterview&&room===here)listenOnce();});
+        }
+      }catch(e){if(serial===ticket){status("Request failed or stopped. No revision applied.");if(voiceInterview){pending=null;listenOnce();}}}
       finally{clearTimeout(timer);if(serial===ticket){pending=null;render();}}
     }
     el("Summary").addEventListener("input",function(){if(room){room.proposal="";resetConfirmations();render();}});
@@ -2817,6 +2825,76 @@ window.SX.sxInit(function initSceneSetterAi() {
         status("Clipboard unavailable — the prompt is shown below; copy it manually.");
       }
     };
+    // Voice interview: speak naturally; the app adds the turn,
+    // invites the Steward (BYOK, no copy-paste), parses the silent
+    // focus marker so every phone shows the topic widget, speaks
+    // the reply aloud with the marker stripped, then reopens the
+    // microphone. Say "stop voice interview" or tap the button.
+    function speakSteward(text, onDone){
+      var bridge=window.SX.sxSentinelRoom;
+      if(bridge&&typeof bridge.speakText==="function")return bridge.speakText(text,onDone);
+      var clean=String(text||"").replace(/<<<[A-Z_]+>>>[\s\S]*?<<<[A-Z_]+_END>>>/g," ").replace(/\s+/g," ").trim();
+      if(!clean||!window.speechSynthesis||!window.SpeechSynthesisUtterance){if(onDone)onDone(false);return false;}
+      stopAudio();
+      var utt=new window.SpeechSynthesisUtterance(clean);
+      var voice=window.speechSynthesis.getVoices().find(function(v){return v.localService;});
+      if(voice)utt.voice=voice;
+      utt.onend=function(){if(onDone)onDone(true);};
+      utt.onerror=function(){if(onDone)onDone(false);};
+      window.speechSynthesis.speak(utt);
+      return true;
+    }
+    function voiceInterviewButton(){
+      var b=el("VoiceInterview");
+      if(b)b.textContent=voiceInterview?"Stop voice interview":"Start voice interview";
+    }
+    function stopVoiceInterview(note){
+      voiceInterview=false; voiceInterviewButton(); stopAudio();
+      if(note)status(note);
+    }
+    function listenOnce(){
+      if(!voiceInterview||!room||!room.started||pending)return;
+      var STT=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!STT)return stopVoiceInterview("Speech recognition unavailable in this browser; voice interview stopped.");
+      if(!el("Speaker").value){
+        var names=roomHumanNames(room);
+        if(names.length)el("Speaker").value=names[0];
+      }
+      var here=room;
+      recognition=new STT();recognition.interimResults=false;recognition.maxAlternatives=1;
+      recognition.onresult=function(e){
+        if(room!==here||!voiceInterview)return;
+        var said=String(e.results[0][0].transcript||"").trim().slice(0,4000);
+        if(!said){listenOnce();return;}
+        if(/\bstop (the )?voice interview\b/i.test(said))return stopVoiceInterview("Voice interview stopped.");
+        el("Turn").value=said;
+        add(false);
+        status("Heard you. Asking the Steward…");
+        invite(false);
+      };
+      recognition.onerror=function(e){
+        if(!voiceInterview)return;
+        if(e&&(e.error==="no-speech"||e.error==="aborted")){listenOnce();return;}
+        stopVoiceInterview("Microphone unavailable; voice interview stopped. Type instead, or start it again.");
+      };
+      recognition.onend=function(){recognition=null;};
+      status("Listening — speak naturally. Say “stop voice interview” to end.");
+      try{recognition.start();}catch(_){stopVoiceInterview("Microphone could not start; voice interview stopped.");}
+    }
+    var voiceInterviewBtn=el("VoiceInterview");
+    if(voiceInterviewBtn)voiceInterviewBtn.onclick=function(){
+      if(voiceInterview)return stopVoiceInterview("Voice interview stopped.");
+      if(!room||!room.started)return status("Start the room first, then start the voice interview.");
+      if(pending)return status("Wait for the Steward reply first.");
+      var STT=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!STT)return status("Speech recognition unavailable in this browser.");
+      if(!window.confirm("Voice interview: your speech may go to your browser's speech provider, each turn is sent to the selected AI provider, and replies are read aloud. The room-focus marker is silent and never spoken. Start?"))return;
+      voiceInterview=true; voiceInterviewButton();
+      // Open with the Steward taking up the current/first topic,
+      // unless a conversation is already under way.
+      if(!room.turns.length){status("Voice interview started. Asking the Steward to open…");invite(false);}
+      else listenOnce();
+    };
     el("Voice").onclick=function(){
       if(!room||!room.started||pending||!el("Speaker").value)return status("Select your name first.");
       var STT=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -2832,9 +2910,8 @@ window.SX.sxInit(function initSceneSetterAi() {
       if(!room||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return status("Read-aloud unavailable.");
       var last=room.turns.slice().reverse().find(t=>t.role==="assistant");
       if(!last)return status("No Steward reply yet.");
-      var voice=window.speechSynthesis.getVoices().find(v=>v.localService);
-      if(!voice)return status("No local speech voice available.");
-      stopAudio();var utterance=new window.SpeechSynthesisUtterance(last.content);utterance.voice=voice;window.speechSynthesis.speak(utterance);
+      // Marker/machine blocks are silent: never read them aloud.
+      if(!speakSteward(last.content))return status("No local speech voice available.");
     };
     el("Silence").onclick=stopAudio;
     el("Retract").onclick=function(){stop();window.alert("Local conversation cleared. Provider records may remain. Binding limits are unchanged.");};

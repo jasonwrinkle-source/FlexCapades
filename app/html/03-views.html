@@ -176,7 +176,7 @@
 <textarea id="stewardRoomIllustration" rows="4" placeholder="Paste the talk the Scribe prepared. The Steward will introduce and summarize it for anyone who has not read it." style="width:100%;box-sizing:border-box;"></textarea>
 <p style="font-size:11px;color:#94a3b8;">Set before starting; changing it requires reopening the room.</p>
 <button type="button" class="action-btn" id="stewardRoomStart" title="Use “Start room”." data-ui-tooltip="Use “Start room”.">Start room</button>
-<button type="button" class="action-btn" id="stewardRoomCopyRoomPrompt" disabled title="Copy the room prompt for another AI." data-ui-tooltip="Copy the room prompt for another AI.">Copy room prompt</button>
+<button type="button" class="action-btn" id="stewardRoomCopyRoomPrompt" disabled title="Copy the room prompt for an AI chat in another tab. No key needed." data-ui-tooltip="Copy the room prompt for an AI chat in another tab. No key needed.">Copy room prompt for another AI tab (no key needed)</button>
 <textarea id="stewardRoomCopyFallback" hidden readonly rows="8" style="width:100%" aria-label="Room prompt for manual copy"></textarea>
 <div id="stewardRoomActive" hidden>
 <label for="stewardRoomSpeaker">Speaking as</label><select id="stewardRoomSpeaker" title="Choose an option." data-ui-tooltip="Choose an option."></select>
@@ -188,10 +188,10 @@
 <button type="button" class="action-btn" id="stewardRoomAsk" title="Invite the AI facilitator to respond." data-ui-tooltip="Invite the AI facilitator to respond.">Invite Steward</button>
 <button type="button" class="action-btn" id="stewardRoomSynthesize" title="Ask the facilitator to synthesize the discussion so far." data-ui-tooltip="Ask the facilitator to synthesize the discussion so far.">Synthesize</button>
 <details class="sentinel-disclosure sx-ai-disclosure" id="stewardRoomPastebackDisclosure">
-<summary title="Open or close: Apply an external Steward reply. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Apply an external Steward reply. Secondary controls stay tucked away until you need them.">Apply an external Steward reply</summary>
-<p>Paste a reply from another AI chat. Its room-focus marker is validated on this host phone; an outside-agenda topic still needs host Allow in the phone room.</p>
-<textarea id="stewardRoomPasteback" rows="5" style="width:100%" placeholder="Paste Steward reply"></textarea>
-<button type="button" class="action-btn primary" id="stewardRoomApplyPasteback" title="Apply the pasted Steward reply and move the shared widget." data-ui-tooltip="Apply the pasted Steward reply and move the shared widget.">Apply Steward reply</button>
+<summary title="Open or close: Apply an external Steward reply. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Apply an external Steward reply. Secondary controls stay tucked away until you need them.">Paste a reply from another AI tab</summary>
+<p>Step 2 of the other-tab workflow: paste the AI's reply and Apply — every phone moves to the topic it took up. An outside-agenda topic still needs host Allow in the phone room. (The phone room card above has both steps together.)</p>
+<textarea id="stewardRoomPasteback" rows="5" style="width:100%" placeholder="Paste the AI's reply here"></textarea>
+<button type="button" class="action-btn primary" id="stewardRoomApplyPasteback" title="Apply the pasted Steward reply and move the shared widget." data-ui-tooltip="Apply the pasted Steward reply and move the shared widget.">Apply reply — move every phone</button>
 </details>
 <fieldset id="stewardRoomConfirmations" hidden><legend>Confirm this exact proposed revision</legend></fieldset>
 <fieldset id="stewardRoomReasonWeights" hidden><legend>Reason read-back — correct and confirm only your own</legend></fieldset>
@@ -204,6 +204,7 @@
 <label for="stewardRoomSummary">Optional group-reviewed recap of earlier contributions (not consent)</label>
 <textarea id="stewardRoomSummary" maxlength="4000" rows="2"></textarea>
 <small>Only the latest 12 turns plus this optional recap are sent. Earlier turns remain visible locally. No recap is treated as approval.</small>
+<button type="button" class="action-btn primary" id="stewardRoomVoiceInterview" title="Hands-free voice interview: speak, the Steward answers aloud, every phone shows the topic widget. The focus marker is silent and never spoken." data-ui-tooltip="Hands-free voice interview: speak, the Steward answers aloud, every phone shows the topic widget. The focus marker is silent and never spoken.">Start voice interview</button>
 <button type="button" class="action-btn" id="stewardRoomVoice" title="Dictate your contribution by voice." data-ui-tooltip="Dictate your contribution by voice.">Dictate contribution</button>
 <button type="button" class="action-btn" id="stewardRoomRead" title="Read the latest facilitator reply aloud." data-ui-tooltip="Read the latest facilitator reply aloud.">Read latest reply aloud</button>
 <button type="button" class="action-btn" id="stewardRoomSilence" title="Stop spoken audio." data-ui-tooltip="Stop spoken audio.">Stop audio</button>
@@ -822,8 +823,8 @@
 <h2 id="appAboutTitle">About Sex.Capades.IO</h2>
 <div class="app-about-header-meta">
 <div class="app-about-version-cluster">
-<span class="app-about-version">Version 5.0 · Build 2026-12-16_0918</span>
-<span class="app-about-version app-about-buildtag">release-5.0-1216-0918</span>
+<span class="app-about-version">Version 5.0 · Build 2026-12-16_1051</span>
+<span class="app-about-version app-about-buildtag">release-5.0-1216-1051</span>
 <label class="remember-profile-label"><input id="rememberProfileCheckbox2x" type="checkbox"/><span>Remember this tab's profiles on this device</span></label>
 <button class="flush-profiles-btn" id="flushProfilesBtn2x" title="Clear all saved profiles from this device" type="button">Flush profiles</button>
 </div>

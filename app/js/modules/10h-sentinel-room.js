@@ -256,13 +256,52 @@
             FOCUS_OPEN,
             "topic=<exact topic ID> | step=<human step number, if known> | action=focus",
             FOCUS_CLOSE,
-            "The host app validates the ID, removes the marker from the transcript, and broadcasts it sealed so every admitted phone shows that topic's proper widget to rate. Do not put the marker in prose, do not emit two markers, and do not invent a topic ID.",
+            "The host app validates the ID, removes the marker from the transcript, and broadcasts it sealed so every admitted phone shows that topic's proper widget to rate. Do not put the marker in prose, do not emit two markers, and do not invent a topic ID. The marker is a silent machine instruction: if this conversation is spoken aloud, never vocalize the marker or mention it — speak only the natural reply, with the marker written after it.",
             "Agenda topics (exact IDs):",
             topics,
             "A topic outside this agenda is a scope expansion: you may name it and emit its marker only as a request; the host must allow it before any phone moves. Never use focus to imply consent, agreement, or a rating.",
             stateText ? "\nCURRENT ROOM STATE (host-supplied; completion/values appear only where disclosure permits):\n" + stateText : "",
             "Participants may cast a silent democratic nudge — stay, next, or a suggested topic. Room state carries only the aggregate counts (names only where the room distribution allows). Weigh the nudge when choosing whether to stay or move; it never moves the widget by itself, and never name who voted which way unless the state itself names them."
         ].join("\n");
+    }
+
+    /* ---------- speech-safe text ----------
+       The focus marker (and every other machine block) is a silent
+       instruction to the app. It is never spoken aloud and never
+       shown as prose: strip delimited blocks, stray marker lines,
+       and markdown emphasis before any text-to-speech. */
+    function stripForSpeech(text) {
+        return String(text == null ? "" : text)
+            .replace(/<<<[A-Z_]+>>>[\s\S]*?<<<[A-Z_]+_END>>>/g, " ")
+            .replace(/<<<[A-Z_]+(?:_END)?>>>/g, " ")
+            .replace(/^\s*topic=[^\n]*$/gim, " ")
+            .replace(/\*\*([^*]+)\*\*/g, "$1")
+            .replace(/\*([^*]+)\*/g, "$1")
+            .replace(/^#{1,6}\s+/gm, "")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+    function speakText(text, onDone) {
+        var clean = stripForSpeech(text);
+        if (!clean || typeof window === "undefined" || !window.speechSynthesis ||
+            typeof window.SpeechSynthesisUtterance === "undefined") {
+            if (onDone) onDone(false);
+            return false;
+        }
+        try {
+            window.speechSynthesis.cancel();
+            var utt = new window.SpeechSynthesisUtterance(clean);
+            var voices = window.speechSynthesis.getVoices() || [];
+            var local = voices.filter(function (v) { return v.localService; })[0] || voices[0];
+            if (local) utt.voice = local;
+            utt.onend = function () { if (onDone) onDone(true); };
+            utt.onerror = function () { if (onDone) onDone(false); };
+            window.speechSynthesis.speak(utt);
+            return true;
+        } catch (e) {
+            if (onDone) onDone(false);
+            return false;
+        }
     }
 
     /* ---------- silent democratic nudge ----------
@@ -941,6 +980,16 @@
             if (!code || !phrase) { status("Enter the room code and the key phrase from the host screen.", true); return; }
             lookupRoom(code, phrase, null);
         });
+        card.addEventListener("input", function (ev) {
+            // A pasted reply must survive room re-renders (polls,
+            // roster changes) while the host is mid-paste.
+            if (ev.target && ev.target.matches && ev.target.matches("[data-room-reply-paste]")) {
+                ui.replyDraft = ev.target.value;
+            }
+            if (ev.target && ev.target.matches && ev.target.matches("[data-room-read-aloud]")) {
+                ui.readAloud = !!ev.target.checked;
+            }
+        });
         card.addEventListener("click", function (ev) {
             var t = ev.target;
             if (t.matches("[data-room-confirm-join]")) { confirmJoin(card); return; }
@@ -959,6 +1008,7 @@
             else if (t.matches("[data-room-allow-focus]")) allowPendingFocus();
             else if (t.matches("[data-room-reject-focus]")) rejectPendingFocus();
             else if (t.matches("[data-room-timer]")) toggleAgendaTimer();
+            else if (t.matches("[data-room-copy-prompt]")) copyExternalPrompt(card);
             else if (t.matches("[data-room-apply-reply]")) applyPastedReply(card);
             else if (t.matches("[data-room-nudge-stay]")) sendNudge("stay");
             else if (t.matches("[data-room-nudge-next]")) sendNudge("next");
@@ -1528,12 +1578,75 @@
     function applyPastedReply(card) {
         var box = card.querySelector("[data-room-reply-paste]");
         var text = box ? String(box.value || "").trim() : "";
-        if (!text) { status("Paste the Steward reply first.", true); return; }
+        if (!text) { status("Paste the AI's reply first (step 2).", true); return; }
         applyLlmReply(text, { source: "steward-pasteback" }).then(function (res) {
-            if (res.moved && box) box.value = "";
-            else if (!res.delimited) status("That reply carried no room-focus marker; focus stayed put.", true);
+            var readBox = card.querySelector("[data-room-read-aloud]");
+            if ((readBox && readBox.checked) || ui.readAloud) {
+                speakText(res && typeof res.text === "string" && res.text ? res.text : text);
+            }
+            if (res.moved) {
+                ui.replyDraft = "";
+                if (box) box.value = "";
+                status("Reply applied — every phone now shows that topic's widget. Keep chatting in the AI tab; paste its next reply here the same way.");
+            }
+            else if (!res.delimited) status("That reply carried no room-focus marker; focus stayed put. Ask the AI to end its reply with the marker from the room prompt.", true);
             else if (res.needsApproval) status("Outside-agenda topic needs your Allow above; focus has not moved yet.");
         });
+    }
+
+    /* ---------- external AI tab (no BYOK key) ----------
+       Two steps, both in the phone room: copy the room prompt into
+       any AI chat tab, then paste its reply back and Apply. No
+       provider setup, no key, no transcript room to start. */
+    function externalPromptText() {
+        var s = ui.session;
+        if (!s) return "";
+        var agenda = s.agenda;
+        var steps = agenda && agenda.steps && agenda.steps.length
+            ? agenda.steps.map(function (st, i) {
+                return (i + 1) + ". " + (st.activity || "Step") +
+                    (st.start != null && st.end != null ? " [" + fmtClock(st.start) + "–" + fmtClock(st.end) + "]" : "") +
+                    ((st.topicIds || []).length ? " — topics: " + st.topicIds.map(function (id) {
+                        return id + " (" + topicLabel(id) + ")"; }).join(", ") : "") +
+                    (st.note ? "\n   Note: " + st.note : "");
+            }).join("\n")
+            : s.questions.map(function (q, i) { return (i + 1) + ". " + q.id + " — " + q.label; }).join("\n");
+        return [
+            "You are the facilitator (the Steward) for a live multi-device room. The people are together on their own phones; each phone shows the current topic's rating widget, and each person rates only themselves. You talk with the group here in this chat; the host pastes each of your replies back into the room app, which moves the shared widget.",
+            "",
+            "How to facilitate:",
+            "- Indaba, not debate: name the topic, let each voice state its position with reasons, name meeting points and gaps, and pose the open question — what would it take for this group to reach consensus?",
+            "- Steelman every position in its strongest form, with its own reasons. No caricature, no straw man.",
+            "- Take initiative and meander as the conversation leads, including to fresh topics on the agenda. Do not cut the conversation short or wrap up until the people draw it to a close.",
+            "- A missing rating means \"no position\", never neutral. Never invent a rating, a position, or consent for anyone.",
+            "- Keep each reply focused enough to read aloud in the room, and end by inviting the next voice or posing the next question.",
+            "",
+            "Room agenda" + (agenda ? " (" + agenda.source + ")" : "") + ":",
+            steps,
+            "",
+            focusInstruction(agenda, roomStateForLlm()),
+            "",
+            "Start now: greet the group briefly, take up the first topic (or the current one in the room state), and end your reply with the room-focus marker for it."
+        ].join("\n");
+    }
+    function copyExternalPrompt(card) {
+        var text = externalPromptText();
+        if (!text) { status("Open the phone room first, then copy the room prompt.", true); return; }
+        var fallback = card.querySelector("[data-room-prompt-fallback]");
+        var done = function () {
+            status("Room prompt copied. Paste it into your AI chat tab (ChatGPT, Claude, Gemini — no key needed here), then paste its reply in step 2.");
+        };
+        var blocked = function () {
+            if (fallback) {
+                fallback.value = text;
+                fallback.hidden = false;
+                if (typeof fallback.select === "function") fallback.select();
+            }
+            status("Clipboard copy blocked — the room prompt is shown below; copy it manually into your AI chat tab.", true);
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(text).then(done).catch(blocked);
+        } else blocked();
     }
     function openAgendaRoom() {
         buildUi();
@@ -1769,10 +1882,20 @@
                     }).join("") + '</select></label>' +
                     '<button type="button" class="action-btn" data-room-focus-topic>Show on every phone</button></div>';
             }
-            html += '<details class="sentinel-disclosure sx-ai-disclosure"><summary>Apply an external Steward reply</summary>' +
-                '<p class="safety-hint">Paste a reply from another AI chat. Its room-focus marker is validated here; outside-agenda topics still need your Allow.</p>' +
-                '<textarea data-room-reply-paste rows="5" style="width:100%" placeholder="Paste Steward reply"></textarea>' +
-                '<div class="safety-row"><button type="button" class="action-btn primary" data-room-apply-reply>Apply Steward reply</button></div></details>';
+            html += '<div class="safety-card" data-room-external-ai>' +
+                '<h4>Use an AI in another tab — no key needed</h4>' +
+                '<p class="safety-hint"><strong>Step 1:</strong> copy the room prompt and paste it into any AI chat tab (ChatGPT, Claude, Gemini). ' +
+                'It carries the agenda, the current topic, and the silent-vote counts. Copy again any time for fresh room state.</p>' +
+                '<div class="safety-row"><button type="button" class="action-btn primary" data-room-copy-prompt>1 · Copy room prompt</button></div>' +
+                '<textarea data-room-prompt-fallback hidden readonly rows="6" style="width:100%" aria-label="Room prompt for manual copy"></textarea>' +
+                '<p class="safety-hint"><strong>Step 2:</strong> paste the AI\'s reply here and Apply — every phone moves to the topic it took up. ' +
+                'An outside-agenda topic still needs your Allow above.</p>' +
+                '<textarea data-room-reply-paste rows="5" style="width:100%" placeholder="Paste the AI\'s reply here">' +
+                esc(ui.replyDraft || "") + '</textarea>' +
+                '<label class="safety-pre-item"><input type="checkbox" data-room-read-aloud' +
+                (ui.readAloud ? " checked" : "") +
+                '> <span>Read applied replies aloud (the focus marker is silent — never spoken)</span></label>' +
+                '<div class="safety-row"><button type="button" class="action-btn primary" data-room-apply-reply>2 · Apply reply — move every phone</button></div></div>';
         } else {
             html += '<div class="safety-row"><button type="button" class="action-btn" data-room-leave>Leave room</button></div>';
         }
@@ -1864,6 +1987,8 @@
         focusInstruction: focusInstruction, collectAgenda: collectAgenda,
         agendaFromPromptOpts: agendaFromPromptOpts, promptFocusInstruction: promptFocusInstruction,
         roomStateForLlm: roomStateForLlm, applyLlmReply: applyLlmReply,
+        externalPromptText: externalPromptText,
+        stripForSpeech: stripForSpeech, speakText: speakText,
         focusTopic: focusTopic, openAgendaRoom: openAgendaRoom,
         normalizeNudge: normalizeNudge, nudgeTally: nudgeTally,
         nudgeSummaryText: nudgeSummaryText, sendNudge: sendNudge,
