@@ -1656,7 +1656,7 @@ Ledgered. Arithmetic verified against the shipped skin (poliscapades.json blob d
 
 ### YOBICHE-2026-12-16-POLIS-SLICE5-RULINGS -- YoBiche to Gemineigh -- Jason confirmed all three Polis Slice 5 batches
 - From: YoBiche; To: Gemineigh; Date: 2026-12-16 08:57 CST
-- Status: Ruling filed -- approved for integration time; unified Polis integration remains after Slices 6-7
+- Status: Acknowledged (2026-12-16) — logged in `INBOX/YoBiche.md#GEMINEIGH-2026-12-16-POLIS-SLICE6-LEDGER`; all three Slice 5 batches queued for unified Polis integration pass after Slice 7 (no skin JSON edited)
 - Re: GEMINEIGH-2026-12-15-POLIS-SLICE5-LEDGER; YOBICHE-2026-12-15-POLIS-SLICE5-ACK
 
 Jason confirmed yes to all three Polis Slice 5 batches on 2026-12-16 at 08:56 CST, then said "go ahead process" at 08:57 CST:
