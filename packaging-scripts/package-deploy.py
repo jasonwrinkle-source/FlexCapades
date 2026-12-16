@@ -54,6 +54,34 @@ EXPECTED_MANIFEST_FILES = [
     "images/deknotter-icon.webp",
 ]
 
+# Generated outputs are untracked (2026-12-16): packaging runs the
+# one build command (app/data/build-bundle.py) first and fails
+# closed if generation fails or any primary output is missing.
+# Staging copies the freshly generated files from disk; git tracking
+# is irrelevant to the tar. --skip-bundle is only for a tree the
+# build just ran in, and still verifies every primary output exists.
+GENERATED_PRIMARY = [
+    "app/data/data-bootstrap.js", "app/data/sex-tables.js",
+    "app/data/data-features.js", "app/data/data-scribe.js",
+    "app/data/data-importers.js",
+    "app/js/layout-editor.js", "app/js/skin-loader.js",
+    "app/js/view-nav.js", "app/js/scene-sentinel.js",
+    "app/js/docs-skin.js", "app/css/app.css",
+    "app/sexcapades-5.0.html",
+    "site-tree/public_html/hosted/data/skins/questcapades.json",
+    "site-tree/public_html/hosted/js/docs-skin.js",
+]
+
+
+def verify_generated_outputs():
+    missing = [f for f in GENERATED_PRIMARY
+               if not os.path.isfile(os.path.join(ROOT_DIR, f))]
+    if missing:
+        raise RuntimeError(
+            "Generated outputs missing (run python3 "
+            f"app/data/build-bundle.py): {missing}")
+
+
 SKIN_PREFIXES = [
     "sex", "flex", "polis", "fores", "chem", "aesth", "experi", "dharma",
     "matter", "philo", "praxi", "quanta", "simul", "tech", "theori", "voca", "nous",
@@ -730,8 +758,11 @@ def main():
     out_tar_path = os.path.join(outdir, tar_name)
 
     if not args.skip_bundle:
-        print("1. Running build-bundle.py to refresh ES module bundles...")
+        print("1. Running build-bundle.py (the one build command)...")
         run_command([sys.executable, BUILD_BUNDLE])
+    else:
+        print("1. --skip-bundle: verifying generated outputs exist...")
+    verify_generated_outputs()
 
     if not args.skip_skin_check:
         print("1.5. Checking skin sync across repos (check-skin-sync.py)...")
@@ -749,11 +780,31 @@ def main():
     else:
         package_all(build_num, out_tar_path, args.src)
 
-    md5 = hashlib.md5(open(out_tar_path, "rb").read()).hexdigest()
+    tar_bytes = open(out_tar_path, "rb").read()
+    md5 = hashlib.md5(tar_bytes).hexdigest()
     size_mb = os.path.getsize(out_tar_path) / (1024 * 1024)
     print(f"\nPackage generated: {out_tar_path}")
     print(f"Size: {size_mb:.2f} MB")
     print(f"MD5: {md5}")
+    # Deploy record (2026-12-16): generated outputs are untracked, so
+    # the durable record of a deploy is the build marker plus tar
+    # checksums and the version manifest, not committed bundles.
+    # This replaces the stamped-outputs commit for generated files
+    # (D019 conflict flagged in AGENTS.md / DECISIONS.md).
+    with tarfile.open(out_tar_path, "r:gz") as tar:
+        manifest = json.loads(tar.extractfile(
+            "capades.io/public_html/hosted/app-assets/version-manifest.json"
+        ).read().decode("utf-8"))
+    record = {
+        "build": build_num, "mode": args.mode, "tar": tar_name,
+        "md5": md5, "sha256": hashlib.sha256(tar_bytes).hexdigest(),
+        "size_bytes": len(tar_bytes), "version_manifest": manifest,
+    }
+    record_path = out_tar_path + ".record.json"
+    with open(record_path, "w", encoding="utf-8") as rf:
+        json.dump(record, rf, indent=2)
+        rf.write("\n")
+    print(f"Deploy record: {record_path}")
 
     if args.deploy:
         deploy_to_hostinger(out_tar_path)

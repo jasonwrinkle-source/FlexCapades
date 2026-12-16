@@ -1,3 +1,4 @@
+require("./helpers/ensure-bundles.cjs"); // generated bundles: build once if absent
 // Canonical widget library, single source (owner order 2026-12-15):
 // the widget code lives once on the library page
 // (site-tree/public_html/widgets/placard-widget.js/.css); the app

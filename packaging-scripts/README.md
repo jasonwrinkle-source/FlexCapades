@@ -16,9 +16,16 @@ python3 packaging-scripts/package-deploy.py --mode app [--src exported.html]
 - **`package-deploy-all-5.0.sh` / `package-deploy-app-5.0.sh`**: thin wrappers
   over `package-deploy.py`, kept for command compatibility. Do not add logic
   to them.
-- **`check-bundle-freshness.py`**: runs the bundle build and exits non-zero if
-  any generated output (data-bootstrap.js, patches.js, layout-editor.js,
-  skin-loader.js, view-nav.js, scene-sentinel.js, docs-skin.js) was stale.
+- **Generated outputs are untracked** (2026-12-16): the one build command
+  is `python3 app/data/build-bundle.py`; it regenerates every bundle,
+  join, shell, and hosted mirror from source. `package-deploy.py` runs
+  it first and fails closed; `--skip-bundle` only verifies the outputs
+  already exist. Never hand-edit or commit a generated file. Each
+  package also writes `deploy-output/<tar>.record.json` (build marker,
+  tar MD5/SHA-256, version manifest) as the deploy record.
+- **`check-bundle-freshness.py`**: builds twice and verifies the outputs
+  are byte-identical (deterministic), none is tracked in git, and the
+  canonical widget rides verbatim exactly once.
 - **`sexcapades-5.0-optimize.py`**: the extraction, asset deduping, and
   minification engine invoked by `package-deploy.py`.
 - **`optimize-skins.py`**: skin JSON optimizer (a different job from the site

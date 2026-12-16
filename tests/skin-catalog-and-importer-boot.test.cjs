@@ -1,3 +1,4 @@
+require("./helpers/ensure-bundles.cjs"); // generated bundles: build once if absent
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
