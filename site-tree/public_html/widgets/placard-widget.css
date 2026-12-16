@@ -153,6 +153,11 @@
 .pw-one-line .pw-xs-stage{height:44px}
 .pw-one-line .pw-xs-track{pointer-events:none}
 .pw-one-line .pw-xs-puck{pointer-events:auto}
+/* Both containers need a z-index: the puck's own z-index:42 would
+   otherwise escape the advocacy container (z auto, no stacking
+   context) and sit above the receptivity container's z-index:2,
+   making the coincident ring ungrabbable (2026-12-16 probe). */
+.pw-one-line .pw-xs[data-dir=advocacy]{z-index:1}
 .pw-one-line .pw-xs[data-dir=receptivity]{z-index:2}
 .pw-one-line .pw-xs.dragging,.pw-one-line .pw-xs.arm-open{z-index:40}
 .pw-pole-less{color:var(--muted);font-weight:600}
@@ -178,3 +183,19 @@
 
 /* Disabled embed (no recording profile): visible, inert, dimmed. */
 .pw-disabled{opacity:.55}
+
+/* Compact row embed (Hot List / hypermap popup): host row already
+   names the topic; widget is the rating form at row size. */
+.pw-compact{padding:6px 8px;gap:4px;border:0;box-shadow:none;background:transparent}
+.pw-compact .pw-head,.pw-compact .pw-dim-hint{display:none}
+.pw-hide-title .pw-head{display:none}
+.pw-compact .pw-xs-stage{height:36px}
+.pw-compact.pw-one-line .pw-sliders{height:36px}
+.pw-compact .pw-xs-puck{width:28px;height:28px}
+.pw-compact .pw-stage{width:min(300px,100%)}
+.pw-compact .pw-pole-slider-name{flex-basis:110px}
+/* Unrated cross flank: ghost charcoal puck at centre — no position,
+   never a rated neutral. Drag along the line to rate. */
+.pw-xs-unrated{--dir-color:#57534a}
+.pw-xs-unrated .pw-xs-puck{opacity:.55;border-style:dashed}
+.pw-xs-off-end .pw-xs-vals{color:var(--red)}

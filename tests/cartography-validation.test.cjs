@@ -276,7 +276,7 @@ const USERS = [
 ];
 
 // ---------------------------------------------------------------- vm setup
-const mapTalkSrc = readFileSync("app/js/modules/05b3-map-talk.js", "utf8");
+const mapTalkSrc = readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8") + "\n" + readFileSync("app/js/modules/05b3-map-talk.js", "utf8");
 const cartographySrc = readFileSync("app/js/modules/05b4-conversational-cartography.js", "utf8");
 
 // Stub SX: the fixture topics, the pole lines, the real predicted-
@@ -313,7 +313,7 @@ sandbox.SX = {
 vm.createContext(sandbox);
 // Extracted helpers, run into the context so they become globals
 // the other extracted functions can call.
-["sxMapTalkLadderRankMap", "sxMapTalkLadderRatingOrder", "sxPredictionPrincipleLines", "sxMentionedInstructionLines", "sxPredictedRatingsInstruction"].forEach(function (name) {
+["sxMapTalkLadderRankMap", "sxMapTalkLadderRatingOrder", "sxPromptCoreLadderOrder", "sxPredictionPrincipleLines", "sxMentionedInstructionLines", "sxPredictedRatingsInstruction"].forEach(function (name) {
     vm.runInContext(extractFunction(mapTalkSrc, name), sandbox);
 });
 sandbox.SX.sxPredictedRatingsInstruction = sandbox.sxPredictedRatingsInstruction;

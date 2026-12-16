@@ -1401,7 +1401,7 @@
             // appendix, under their reason ids — this
             // tells the guide to use them as material, never as if
             // they were already the person's own.
-            parts.push("ASK WHY TO FIND THE STANCE. The purpose of this talk is to record stances — what this person holds on each question. The way to draw a stance out is to ask why. When the person is unsure, fishing around, or has no firm position yet, do not press for a rating. Ask what appeals to them about it, or what puts them off. One plain question, in their own terms. The answer reveals the stance — record that.\n\nThe recorded reasons in the FULL MAP appendix (REASON IDS YOU CAN CITE) are real reasons the map holds for these questions. Use them as material for the why-question: name one in plain words and ask whether it rings true, or ask what their own reason is. Never present a listed reason as if it were already theirs — it is a question, not their answer. If their reason is none of the listed ones, take their words as the reason; do not force it onto a listed id.\n\nWhen the person gives a reason, that is the stance showing itself. Record the stance it implies, and move to the next question. Do not linger on the reason for its own sake, and do not collect reasons instead of ratings.");
+            parts.push(window.SX.sxAskWhyStanceText());
             if (window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.nonflat) parts.push(window.SX.SX_INDABA_COPY.nonflat);
             var finalPrompt = parts.filter(Boolean).join("\n\n");
             scribePromptCache = finalPrompt;

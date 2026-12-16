@@ -1,4 +1,25 @@
 #!/usr/bin/env python3
+"""THE one build command (2026-12-16, generated-bundles-out-of-source):
+
+    python3 app/data/build-bundle.py
+
+Regenerates every generated output and mirror from source: the data
+bundles (data-bootstrap/sex-tables/data-features/data-scribe/
+data-importers), layout-editor/skin-loader/view-nav/scene-sentinel/
+docs-skin, app.css, the app shells (app/sexcapades-5.0.html and the
+hosted app/gate/companion/guide pages), app-side companion mirrors
+(quickstart/flyer pages and gate/guide/quickstart assets), and the
+hosted/app-assets + hosted/data/skins + hosted/js mirrors, and the
+qa/ mirrors (taxonomy-integration validates the qa skin copies). Generated outputs are
+NOT tracked in git (see .gitignore) and must never be hand-edited;
+edit the source parts and re-run this. Packaging
+(packaging-scripts/package-deploy.py) runs this first and fails
+closed if it fails. packaging-scripts/check-bundle-freshness.py
+verifies determinism (two runs, identical bytes), that no generated
+output is tracked, and the canonical widget verbatim-once rule.
+Scene Sentinel: app/js/scene-sentinel/*.js parts are the source
+(room parts included); app/js/scene-sentinel.js is only their join.
+"""
 import os
 import shutil
 import re
@@ -53,12 +74,8 @@ parts = [
     "03e2-settle-engine.js",
     "03f1-polygon-math.js",
     "03f1-placement-write.js",
-    "03f1a-tri-tetrad-widgets.js",
-    "03f1b-compass-pentad-widgets.js",
+    "03f0-canonical-widget-host.js",
     "03f-polygon-widgets.js",
-    "03f2-switchbox-widget.js",
-    "03f3-cross-slider.js",
-    "03f4-polespace-switchbox.js",
     "03e0-map-renderers.js",
     "03e4a-paint-preamble.js",
     "03e4-paint-generator.js",
@@ -75,6 +92,7 @@ parts = [
     "04-topic-picker.js",
     "05a-sync-engine.js",
     "05b0-score-terms.js",
+    "05b0b-prompt-core.js",
     "05b1a-sync-metrics.js",
     "05b1b-pair-compute.js",
     "05b1-sync-compute.js",
@@ -118,55 +136,7 @@ parts = [
     "10h-sentinel-room.js"
 ]
 
-import hashlib
 import json
-
-# Freshness check (2026-11-28): snapshot the generated outputs before the
-# build; anything whose content changes was STALE and is reported at the end.
-# packaging-scripts/check-bundle-freshness.py wraps this build and exits
-# non-zero when anything was stale, so staleness is visible in automation.
-_fresh_targets = [
-    target_app,
-    os.path.join(base_dir, "sex-tables.js"),
-    os.path.join(base_dir, "data-features.js"),
-    os.path.join(base_dir, "data-scribe.js"),
-    os.path.join(base_dir, "data-importers.js"),
-    os.path.join(base_dir, "../js/layout-editor.js"),
-    os.path.join(base_dir, "../js/skin-loader.js"),
-    os.path.join(base_dir, "../js/view-nav.js"),
-    os.path.join(base_dir, "../js/scene-sentinel.js"),
-    os.path.join(base_dir, "../js/docs-skin.js"),
-    os.path.join(base_dir, "../css/app.css"),
-]
-# Hosted mirrors (2026-12-06): the build copies each generated bundle to
-# hosted/qa mirrors. A stale mirror was invisible: the copy overwrote it
-# silently while the checker exited 0, because only app-side outputs were
-# watched (2026-12-06 Cast Builder head 77b54221: the tracked hosted
-# bootstrap differed from the app bootstrap, yet the checker reported
-# "all fresh"). Mirrors are watched the same way, so a mirror the build
-# had to fix is reported STALE and the wrapper exits non-zero. The mirror
-# paths below must match the sync destinations used later in this file.
-_mirror_dirs = [
-    os.path.join(base_dir, "../../hosted/data"),
-    os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets"),
-    os.path.join(base_dir, "../../site-tree/public_html/qa/data"),
-    os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets"),
-]
-_fresh_mirrors = [
-    os.path.join(d, name)
-    for name in ("data-bootstrap.js", "sex-tables.js", "data-features.js")
-    for d in _mirror_dirs
-] + [
-    os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/app.css"),
-    os.path.join(base_dir, "../../site-tree/public_html/qa/css/app.css"),
-    os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/app.css"),
-]
-def _hash_file(fp):
-    if not os.path.exists(fp):
-        return None
-    with open(fp, "rb") as fh:
-        return hashlib.md5(fh.read()).hexdigest()
-_fresh_before = {fp: _hash_file(fp) for fp in _fresh_targets + _fresh_mirrors}
 
 # Data injection (2026-11-28): module sources reference large static data
 # through tokens of the form "@@DATA:<file>.<key>@@" (a quoted string in the
@@ -193,6 +163,20 @@ def _inject_data(code, module_name):
         _tables_out[f"{fname}.{key}"] = _data_cache[fname][key]
         return f'window.__sxLazyTable("{fname}.{key}")'
     return re.sub(r'"@@DATA:([A-Za-z0-9_-]+)\.([A-Za-z0-9_$]+)@@"', repl, code)
+
+# Mirror destinations: create them unconditionally so a clean clone
+# with no generated outputs builds the full served tree, qa/ mirrors
+# included (taxonomy-integration.py validates qa/data/skins copies;
+# the whole qa/ tree is gitignored).
+_repo_root = os.path.abspath(os.path.join(base_dir, "../.."))
+for _d in ("site-tree/public_html/hosted/app-assets",
+           "site-tree/public_html/hosted/data/skins",
+           "site-tree/public_html/hosted/js",
+           "site-tree/public_html/qa/data/skins",
+           "site-tree/public_html/qa/app-assets",
+           "site-tree/public_html/qa/js",
+           "site-tree/public_html/qa/css"):
+    os.makedirs(os.path.join(_repo_root, _d), exist_ok=True)
 
 print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 
@@ -872,7 +856,7 @@ if os.path.isdir(sentinel_dir):
 js_src_dir = os.path.join(base_dir, "../js")
 shell_js = [
     "shell-head.js", "shell-boot.js", "shell-overlay.js", "shell-runtime.js", "shell-post.js",
-    "view-nav.js", "layout-editor.js", "scene-sentinel.js", "pitch-pitcher.js", "pitch-pitcher-bank.js",
+    "view-nav.js", "layout-editor.js", "scene-sentinel.js", "pitch-pitcher.js",
     "avatar-music.js", "sx-songbook.js", "skin-loader.js", "skin-catalog.js", "docs-skin.js"
 ]
 for f in shell_js:
@@ -896,6 +880,67 @@ html_builder = os.path.join(base_dir, "../../packaging-scripts/build-html.py")
 if os.path.isfile(html_builder):
     subprocess.run([sys.executable, html_builder], cwd=os.path.join(base_dir, "../.."), check=True)
 
+# pitch-pitcher-bank.js source lives in app/data (not app/js).
+_bank_src = os.path.join(base_dir, "pitch-pitcher-bank.js")
+for _bank_dst in [
+    os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/pitch-pitcher-bank.js"),
+    os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/pitch-pitcher-bank.js"),
+]:
+    if os.path.exists(os.path.dirname(_bank_dst)):
+        shutil.copyfile(_bank_src, _bank_dst)
+        print(f"[Bundle] Synced pitch-pitcher-bank.js to {_bank_dst}")
+
+# Images and vendor libraries: app/images and app/vendor are the
+# source; hosted/app-assets copies are mirrors (packaging restages
+# them the same way). Sync here so the served tree is complete from
+# a clean clone without packaging.
+for _src_name, _dst_name in (("images", "images"), ("vendor", "vendor")):
+    _src = os.path.join(base_dir, "..", _src_name)
+    _dst = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets", _dst_name)
+    if os.path.isdir(_src):
+        shutil.copytree(_src, _dst, dirs_exist_ok=True)
+        print(f"[Bundle] Synced {_src_name}/ to hosted/app-assets/{_dst_name}/")
+
+# app.js is the view-nav + layout-editor + scene-sentinel join
+# (packaging stages the identical join); version-manifest.json is
+# the preload list keyed to the shell build marker (packaging
+# restages it with the deploy build number).
+_app_assets_dir = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets")
+_app_js_parts = []
+for _bp in ("view-nav.js", "layout-editor.js", "scene-sentinel.js"):
+    with open(os.path.join(js_src_dir, _bp), encoding="utf-8") as _bf:
+        _app_js_parts.append(_bf.read())
+with open(os.path.join(_app_assets_dir, "app.js"), "w", encoding="utf-8", newline="\n") as _af:
+    _af.write("\n".join(_app_js_parts))
+print("[Bundle] Built hosted/app-assets/app.js")
+with open(os.path.join(base_dir, "../sexcapades-5.0.html"), encoding="utf-8") as _hf:
+    _marker = re.search(r"Version [0-9.]+ \u00b7 Build (\d{4}-\d{2}-\d{2}_\d{4})", _hf.read())
+if not _marker:
+    raise SystemExit("[Bundle] no build marker in app/sexcapades-5.0.html")
+_build_num = _marker.group(1)
+# Keep in sync with EXPECTED_MANIFEST_FILES in package-deploy.py.
+_manifest_files = [
+    "app.css", "app.js", "vendor/qrcode.min.js", "data-bootstrap.js",
+    "unrated-map-template.js", "skin-catalog.js",
+    "images/guide-avatar.jpg", "images/hanky-chart.jpg",
+    "images/avatar-1.jpg", "images/avatar-2.jpg", "images/avatar-3.jpg",
+    "images/avatar-4.jpg", "images/avatar-5.jpg",
+    "images/avatar-anon.webp", "images/avatar-eve.webp",
+    "images/avatar-eve-portrait.webp", "images/img-13.webp",
+    "images/img-14.webp", "images/deknotter-icon.webp",
+]
+_manifest = {"build": _build_num, "files": []}
+for _asset in _manifest_files:
+    if not os.path.isfile(os.path.join(_app_assets_dir, _asset)):
+        raise SystemExit(f"[Bundle] manifest asset missing: {_asset}")
+    _as = "image" if _asset.startswith("images/") else ("style" if _asset.endswith(".css") else "script")
+    _url = f"/hosted/app-assets/{_asset}" + ("" if _as == "image" else f"?v={_build_num}")
+    _manifest["files"].append({"url": _url, "as": _as})
+with open(os.path.join(_app_assets_dir, "version-manifest.json"), "w", encoding="utf-8", newline="\n") as _mf:
+    json.dump(_manifest, _mf, indent=2)
+    _mf.write("\n")
+print(f"[Bundle] Wrote hosted/app-assets/version-manifest.json (build {_build_num})")
+
 # Sync the injected-data JSON sources next to the other served data files.
 for data_name in ["alias-tables.json", "topic-descriptions.json", "fetlife-import.json"]:
     data_src = os.path.join(base_dir, data_name)
@@ -908,14 +953,5 @@ for data_name in ["alias-tables.json", "topic-descriptions.json", "fetlife-impor
             if os.path.exists(os.path.dirname(data_dst)):
                 shutil.copyfile(data_src, data_dst)
                 print(f"[Bundle] Synced {data_name} to {data_dst}")
-
-_stale = [fp for fp in _fresh_targets if _hash_file(fp) != _fresh_before[fp]]
-_stale_mirrors = [fp for fp in _fresh_mirrors if _hash_file(fp) != _fresh_before[fp]]
-for fp in _stale:
-    print(f"[Freshness] STALE -> FIXED: {os.path.relpath(fp, os.path.join(base_dir, '../..'))} was out of date and has been regenerated")
-for fp in _stale_mirrors:
-    print(f"[Freshness] STALE -> FIXED: {os.path.relpath(fp, os.path.join(base_dir, '../..'))} was out of date and has been synced from the app bundle")
-if not _stale and not _stale_mirrors:
-    print("[Freshness] OK: all generated outputs were already up to date")
 
 print(f"[Bundle] Complete! Generated {round(os.path.getsize(target_app)/1024, 1)} KB ES-bundled bundle.")

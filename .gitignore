@@ -13,3 +13,73 @@ test-results/
 playwright-report/
 layout-bakes/
 .idea/
+
+# Generated outputs (2026-12-16): built by the one build command
+#   python3 app/data/build-bundle.py
+# Never hand-edit, never commit. Sources stay tracked: app/js/modules,
+# app/js/<name>/ part dirs, app/html, app/css/components, app/data/skins
+# JSON, app/images, app/vendor, the widget library page.
+# Primary bundles and shells
+/app/data/data-bootstrap.js
+/app/data/sex-tables.js
+/app/data/data-features.js
+/app/data/data-scribe.js
+/app/data/data-importers.js
+/app/js/layout-editor.js
+/app/js/skin-loader.js
+/app/js/view-nav.js
+/app/js/scene-sentinel.js
+/app/js/docs-skin.js
+/app/css/app.css
+/app/sexcapades-5.0.html
+# App-side mirrors of hosted companion pages/assets (build-html.py)
+/app/quickstart.html
+/app/flyer.html
+/app/gate-assets/gate.css
+/app/gate-assets/gate.js
+/app/guide-assets/guide-fonts.css
+/app/guide-assets/guide-manifest.json
+/app/guide-assets/guide.css
+/app/guide-assets/guide.js
+/app/quickstart-assets/quickstart.css
+/app/quickstart-assets/quickstart.js
+# Hosted generated pages and mirrors
+/site-tree/public_html/hosted/app.html
+/site-tree/public_html/hosted/gate.html
+/site-tree/public_html/hosted/companion.html
+/site-tree/public_html/hosted/guide.html
+/site-tree/public_html/hosted/js/docs-skin.js
+/site-tree/public_html/hosted/data/skins/
+# hosted/app-assets is a generated mirror dir; firebase-ai-init.js is
+# the one hand-authored file living there and stays tracked.
+/site-tree/public_html/hosted/app-assets/alias-tables.json
+/site-tree/public_html/hosted/app-assets/app.css
+/site-tree/public_html/hosted/app-assets/app.js
+/site-tree/public_html/hosted/app-assets/avatar-music.js
+/site-tree/public_html/hosted/app-assets/data-bootstrap.js
+/site-tree/public_html/hosted/app-assets/data-features.js
+/site-tree/public_html/hosted/app-assets/data-importers.js
+/site-tree/public_html/hosted/app-assets/data-scribe.js
+/site-tree/public_html/hosted/app-assets/docs-skin.js
+/site-tree/public_html/hosted/app-assets/embedded-communities.js
+/site-tree/public_html/hosted/app-assets/fetlife-import.json
+/site-tree/public_html/hosted/app-assets/layout-editor.js
+/site-tree/public_html/hosted/app-assets/pitch-pitcher-bank.js
+/site-tree/public_html/hosted/app-assets/pitch-pitcher.js
+/site-tree/public_html/hosted/app-assets/scene-sentinel.js
+/site-tree/public_html/hosted/app-assets/sex-tables.js
+/site-tree/public_html/hosted/app-assets/shell-boot.js
+/site-tree/public_html/hosted/app-assets/shell-head.js
+/site-tree/public_html/hosted/app-assets/shell-overlay.js
+/site-tree/public_html/hosted/app-assets/shell-post.js
+/site-tree/public_html/hosted/app-assets/shell-runtime.js
+/site-tree/public_html/hosted/app-assets/skin-catalog.js
+/site-tree/public_html/hosted/app-assets/skin-loader.js
+/site-tree/public_html/hosted/app-assets/sx-songbook.js
+/site-tree/public_html/hosted/app-assets/topic-descriptions.json
+/site-tree/public_html/hosted/app-assets/unrated-map-template.js
+/site-tree/public_html/hosted/app-assets/version-manifest.json
+/site-tree/public_html/hosted/app-assets/view-nav.js
+/site-tree/public_html/hosted/app-assets/images/
+/site-tree/public_html/hosted/app-assets/vendor/
+/.bundle-build-lock/

@@ -1,8 +1,8 @@
 const {readFileSync}=require("node:fs");const vm=require("node:vm");const assert=require("node:assert/strict");
-const src=readFileSync("app/js/modules/05b3-map-talk.js","utf8");
+const src=readFileSync("app/js/modules/05b0b-prompt-core.js","utf8")+"\n"+readFileSync("app/js/modules/05b3-map-talk.js","utf8");
 function extract(name){const m=`function ${name}(`;let s=src.indexOf(m);assert.ok(s>=0,name);let i=src.indexOf("{",s),d=0,str=null,esc=false;for(;i<src.length;i++){const c=src[i];if(str){if(esc)esc=false;else if(c==="\\")esc=true;else if(c===str)str=null;continue;}if(c==='"'||c==="'"||c==="`"){str=c;continue;}if(c==="/"&&src[i+1]==="/"){i=src.indexOf("\n",i);continue;}if(c==="{")d++;else if(c==="}"){d--;if(!d)return src.slice(s,i+1);}}throw new Error(name);}
 const ctx={console};vm.createContext(ctx);
-vm.runInContext('function activeSkinId(){return "questcapades";}',ctx);
+vm.runInContext('function sxPromptCoreSkinId(){return "questcapades";} function activeSkinId(){return "questcapades";}',ctx);
 for(const n of ["sxPastebackContractInstruction","sxParsePredictedRatings","sxParsePredictedReasons","sxParsePredictedAnnotations"])vm.runInContext(extract(n),ctx);
 const contract=ctx.sxPastebackContractInstruction({participants:[{name:"Jason"},{name:"Shel"}]});
 for(const needle of ["MAP: questcapades","PROFILE: <name>","explicit:","inferred:","uncertain:","never zero","never infer receptivity merely from advocacy","personal reason:","would move if:","Veil","scene guide","FULL MAP"])assert.ok(contract.includes(needle),needle);

@@ -28,111 +28,6 @@
             const heptadHit = __sxClosestAction(e.target, "heptadHit") || (e.target.closest && e.target.closest(".map-heptad-hit, .map-heptad-control"));
             const octadHit = __sxClosestAction(e.target, "octadHit") || (e.target.closest && e.target.closest(".map-octad-hit, .map-octad-control"));
             const sxWidgetNoteHit = octadHit || heptadHit || hexadHit || pentadHit || tetradHit || triHit;
-            if (sxWidgetNoteHit && 1 === eh.size && sxWidgetNoteOnDown(e, sxWidgetNoteHit.dataset && sxWidgetNoteHit.dataset.id)) return;
-            if (octadHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = octadHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "octad" };
-                    // Tap = set only (owner decision pending): the drag
-                    // starts here; the placard still opens by
-                    // double-tapping the node. The old Pi() call was dead
-                    // (never assigned as a function) and is removed, not
-                    // left guarded.
-                    sxMapRadarDragStart(e, octadHit, "octad");
-                }
-                return;
-            }
-            if (heptadHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = heptadHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "heptad" };
-                    // Tap = set only (owner decision pending); see octad.
-                    sxMapRadarDragStart(e, heptadHit, "heptad");
-                }
-                return;
-            }
-            if (hexadHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = hexadHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "hexad" };
-                    // Tap = set only (owner decision pending); see octad.
-                    sxMapRadarDragStart(e, hexadHit, "hexad");
-                }
-                return;
-            }
-            if (pentadHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = pentadHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "pentad" };
-                    // Tap = set only (owner decision pending); see octad.
-                    sxMapRadarDragStart(e, pentadHit, "pentad");
-                }
-                return;
-            }
-            if (tetradHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = tetradHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "tetrad" };
-                    // Tap = set only (owner decision pending); see octad.
-                    // Quad-compass topics render as this tetrad diamond
-                    // (same drag-a-vertex behaviour; keys in vertex order).
-                    sxMapRadarDragStart(e, tetradHit, "tetrad");
-                }
-                return;
-            }
-            if (triHit && 1 === eh.size) {
-                e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId);
-                const topicId = triHit.dataset.id;
-                if (topicId) {
-                    Nt = { id: topicId, direction: "triangle" };
-                    In.querySelectorAll(".active-rating").forEach(el => el.classList.remove("active-rating"));
-                    const ctl = triHit.closest(".map-triad-control");
-                    ctl && ctl.classList.add("active-rating");
-                }
-                const v0x = parseFloat(triHit.dataset.v0x), v0y = parseFloat(triHit.dataset.v0y);
-                const v1x = parseFloat(triHit.dataset.v1x), v1y = parseFloat(triHit.dataset.v1y);
-                const v2x = parseFloat(triHit.dataset.v2x), v2y = parseFloat(triHit.dataset.v2y);
-                if (Number.isFinite(v0x) && Number.isFinite(v1x) && Number.isFinite(v2x)) {
-                    const v0 = { x: v0x, y: v0y };
-                    const v1 = { x: v1x, y: v1y };
-                    const v2 = { x: v2x, y: v2y };
-                    const pt = Cn.createSVGPoint();
-                    pt.x = e.clientX, pt.y = e.clientY;
-                    // Pointer in the triangle hit polygon's own local
-                    // space (same mixed-space trap as the radar drag:
-                    // the map-root conversion is wrong when the control
-                    // carries its own transform).
-                    const mapPt = sxMapClientToLocal(e, triHit) || pt.matrixTransform(__sxScreenCtm(In).inverse());
-                    const bary = sxPointToBarycentric(mapPt.x, mapPt.y, v0, v1, v2);
-                    const shape = sxWidgetConfig(topicId);
-                    // Live intensity (placard memory, else signed sum of
-                    // stored absolute values, else gesture memory); 0
-                    // defaults to 70, the placard's drag-start rule. The
-                    // old hardcoded 80 is gone.
-                    const intensity = sxMapTriIntensity(topicId) || 70;
-                    if (shape && shape.keys && shape.keys.length === 3) {
-                        const v0r = Math.round(bary.w0 * intensity);
-                        const v1r = Math.round(bary.w1 * intensity);
-                        const v2r = Math.round(bary.w2 * intensity);
-                        sxStoreMapTriad(topicId, [ v0r, v1r, v2r ]);
-                        sxMapPatchTriLive(topicId, v0, v1, v2, bary, [v0r, v1r, v2r], intensity);
-                        sxMapTriRemember(topicId, intensity, bary.w0, bary.w1, bary.w2);
-                    }
-                    triDragState = {
-                        pointerId: e.pointerId,
-                        id: topicId,
-                        v0: v0, v1: v1, v2: v2,
-                        intensity: intensity,
-                        prevRated: sxOutlineRatedCounts(sxActiveProfileId()).rated
-                    };
-                }
-                return;
-            }
             if (a && 1 === eh.size) return e.preventDefault(), e.stopPropagation(), sxCaptureSvgPointer(e.pointerId),
             void (Lp = {
                 pointerId: e.pointerId,
@@ -140,7 +35,7 @@
                 startX: e.clientX,
                 startY: e.clientY
             });
-            if (Nt && !d(r) && !d(l) && !d(c) && !triHit) {
+            if (Nt && !d(r) && !d(l) && !d(c)) {
                 Nt = null;
                 In.querySelectorAll(".active-rating").forEach(e => e.classList.remove("active-rating"));
             }
@@ -304,36 +199,6 @@
                 x: e.clientX,
                 y: e.clientY
             }));
-            if (triDragState && triDragState.pointerId === e.pointerId) {
-                const st = triDragState;
-                // Staleness guard: a repaint/settle mid-drag re-emits the
-                // hit polygon; if the vertices moved, cancel the drag
-                // rather than writing against stale geometry.
-                const triHitNow = In.querySelector(`.map-triangle-hit[data-id="${CSS.escape(st.id)}"]`);
-                let triStale = !triHitNow;
-                if (triHitNow) {
-                    const liveVs = [[+triHitNow.dataset.v0x, +triHitNow.dataset.v0y], [+triHitNow.dataset.v1x, +triHitNow.dataset.v1y], [+triHitNow.dataset.v2x, +triHitNow.dataset.v2y]];
-                    const stVs = [st.v0, st.v1, st.v2];
-                    for (let k = 0; k < 3; k++) if (Math.abs(liveVs[k][0] - stVs[k].x) > 0.01 || Math.abs(liveVs[k][1] - stVs[k].y) > 0.01) { triStale = true; break; }
-                }
-                if (triStale) { triDragState = null; return; }
-                const pt = Cn.createSVGPoint();
-                pt.x = e.clientX, pt.y = e.clientY;
-                const mapPt = sxMapClientToLocal(e, triHitNow) || pt.matrixTransform(__sxScreenCtm(In).inverse());
-                const bary = sxPointToBarycentric(mapPt.x, mapPt.y, st.v0, st.v1, st.v2);
-                const shape = sxWidgetConfig(st.id);
-                if (shape && shape.keys && shape.keys.length === 3) {
-                    const intensity = st.intensity;
-                    const v0r = Math.round(bary.w0 * intensity);
-                    const v1r = Math.round(bary.w1 * intensity);
-                    const v2r = Math.round(bary.w2 * intensity);
-                    sxStoreMapTriad(st.id, [ v0r, v1r, v2r ]);
-                    sxMapPatchTriLive(st.id, st.v0, st.v1, st.v2, bary, [v0r, v1r, v2r], intensity);
-                    sxMapTriRemember(st.id, intensity, bary.w0, bary.w1, bary.w2);
-                }
-                return;
-            }
-            if (sxMapRadarDragMove(e)) return;
             if (eo && eo.pointerId === e.pointerId) {
                 if (eo.longPressed) return;
                 if (Math.hypot(e.clientX - eo.startX, e.clientY - eo.startY) >= sxNoteSlop(e)) {

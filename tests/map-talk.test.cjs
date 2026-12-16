@@ -108,6 +108,7 @@ const coreCtx = {
     sxNodeRegistry: NODE_REGISTRY
 };
 vm.createContext(coreCtx);
+vm.runInContext(readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8"), coreCtx);
 vm.runInContext(readFileSync("app/js/modules/05b3-map-talk.js", "utf8"), coreCtx);
 const SX = coreCtx.window.SX;
 

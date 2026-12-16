@@ -13,7 +13,7 @@
 // Hot List while talking in another tab.
 //
 // The prompt carries the full map appendix (the one canonical
-// builder in 05b3-map-talk.js) plus the ordered question list, so
+// builder in 05b0b-prompt-core.js) plus the ordered question list, so
 // the interviewer can clarify any question, pole, or reason from
 // the research context. State handoff (2026-12-12 inbox defect:
 // the interviewer did not know where the person stood and
@@ -97,15 +97,6 @@
             }
         });
         return order;
-    }
-
-    // The steelman rule, canonical wording: read it from the indaba
-    // copy when the Scribe pack has loaded, else the same words
-    // verbatim (the pack is lazy; the tour must not wait on it).
-    function sxInterviewMeSteelmanText() {
-        var copy = (typeof window !== "undefined" && window.SX) ? window.SX.SX_INDABA_COPY : null;
-        if (copy && copy.steelman) return copy.steelman;
-        return "STEELMAN — BINDING: Present every voice's reasoning in its strongest form, on its own reasons, without caricature and without flattening any voice to a foil or a straw man. No voice is an opponent to be defeated; each is a perspective to be understood at its best before it is compared, questioned, or answered.";
     }
 
     function sxInterviewMeSkinName() {
@@ -279,8 +270,8 @@
                 "HOW THE TOUR WORKS",
                 "- Ask one question at a time, in the tour order below (Guided Ladder order, the order the Hot List displays them). For each question: ask the question, then list its poles by their labels, so I can see the shape of the answer before I give one.",
                 "- Then stop and let me respond. I may answer in my own words, ask for more information, or ask you to clarify the question, a pole, or a reason before answering. Clarifying is part of the tour, not a detour from it.",
-                "- The full map appendix at the end of this prompt lists every topic with its question, its poles, and the recorded reasons for each pole. Draw on it to clarify: explain what a pole means, give the reasons people hold it, and answer my questions about the topic. The reasons are research context — ways people see it — not testimony, and never my position unless I say so myself.",
-                "- " + sxInterviewMeSteelmanText() + " That rule governs how you present every pole and reason on this tour: each in its strongest form, on its own reasons, none caricatured and none flattened to a foil.",
+                window.SX.sxFullMapInstructionText("interview"),
+                "- " + window.SX.sxSteelmanText() + " That rule governs how you present every pole and reason on this tour: each in its strongest form, on its own reasons, none caricatured and none flattened to a foil.",
                 "- If more than one character or voice speaks during the tour, each one introduces themselves by name at the start of every turn, every time they speak — so the speakers stay distinguishable, including when the conversation is narrated aloud.",
                 "- Follow my lead. I may skip a question, go back to an earlier one, jump to a topic that catches my eye, linger, or stop the tour at any time. The tour order is the default path, not a cage; when I wander, note where we left the path and offer to return when I am ready.",
                 "- Keep each step short: the question, its poles, and room for me to talk. Do not lecture, do not summarise my answers back at length, and do not move to the next question until I have answered, skipped, or asked to move on.",
@@ -401,7 +392,8 @@
             } else if (typeof window.SX.sxRatingWidgetInstructionText === "function") {
                 lines.push("", window.SX.sxRatingWidgetInstructionText());
             }
-            if (appendix) lines.push("", appendix);
+            if (appendix && typeof window.SX.sxPromptAppendOnce === "function") { lines.push(""); window.SX.sxPromptAppendOnce(lines, appendix, "FULL MAP — EVERY TOPIC"); }
+            else if (appendix) lines.push("", appendix);
             return lines.join("\n");
         } catch (e) {
             if (window.SX && window.SX.sxErrLog) window.SX.sxErrLog("interview-me-prompt", e);
@@ -438,15 +430,9 @@
         var done = function () {
             if (statusEl) statusEl.textContent = "Interview prompt copied. Paste it to your AI and answer at your own pace — skip, ask, or stop anytime.";
         };
-        try {
-            if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(promptEl.value).then(done, function () { promptEl.select(); });
-            } else {
-                promptEl.select();
-                if (document.execCommand) document.execCommand("copy");
-                done();
-            }
-        } catch (e) { try { promptEl.select(); } catch (e2) {} }
+        window.SX.sxCopyPromptText(promptEl.value, promptEl).then(function (ok) {
+            if (ok) done(); else { try { promptEl.select(); } catch (e) {} }
+        });
     }
 
     var __sxInterviewMeWired = false;

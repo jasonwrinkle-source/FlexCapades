@@ -45,7 +45,7 @@ function extractFunction(src, name) {
 }
 
 // ---------------------------------------------------------------- fixtures
-const SRC = readFileSync("app/js/modules/05b3-map-talk.js", "utf8");
+const SRC = readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8") + "\n" + readFileSync("app/js/modules/05b3-map-talk.js", "utf8");
 const ctx = {
     console: { log: () => {} },
 };

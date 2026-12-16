@@ -1,3 +1,4 @@
+require("./helpers/ensure-bundles.cjs"); // generated bundles: build once if absent
 // Canonical widget library, single source (owner order 2026-12-15):
 // the widget code lives once on the library page
 // (site-tree/public_html/widgets/placard-widget.js/.css); the app
@@ -58,11 +59,11 @@ function loadAdapter() {
     const sandbox = { window: {}, console };
     vm.createContext(sandbox);
     vm.runInContext(canonicalJs, sandbox);
-    const src = readFileSync("app/js/modules/10e-setter-ai-byok.js", "utf8");
+    const src = readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
     const start = src.indexOf("    function liveClamp(");
-    const end = src.indexOf("    function liveApplyActions(", start);
+    const end = src.indexOf("        window.SX = window.SX || {};", start);
     assert.ok(start >= 0 && end > start, "adapter segment found");
-    vm.runInContext(src.slice(start, end), sandbox);
+    vm.runInContext(src.slice(start, end) + "\nwindow.SX={sxLiveWidgetSeed:liveWidgetSeed,sxLiveWidgetWritePlan:liveWidgetWritePlan};", sandbox);
     return sandbox.window.SX;
 }
 const sageDiamond = {
@@ -121,7 +122,7 @@ test("seed/write-plan: pair common level preserved; give/receive sides independe
     assert.equal(opts.adv, -20, "lean from pole difference");
     const plan = SX.sxLiveWidgetWritePlan(pair, snap,
         { advocacy: {}, receptivity: {} },
-        { adv: 10, advApp: 40, rec: 0, recApp: 0 });
+        { adv: 10, advApp: 40, rec: null, recApp: 0 });
     assert.equal(plan.length, 1);
     assert.equal(plan[0].bag.a, 40, "common level 50 preserved: 50-10");
     assert.equal(plan[0].bag.b, 60, "common level 50 preserved: 50+10");
@@ -137,4 +138,53 @@ test("seed/write-plan: pair common level preserved; give/receive sides independe
         { adv: 80, advApp: 80, rec: 20, recApp: 20 });
     assert.equal(gplan.length, 1, "only changed side writes");
     assert.deepEqual({ ...gplan[0].values }, { give: 80, giveIntensity: 80 });
+});
+
+test("widget migration: every app surface mounts canonical; duplicate renderers gone", () => {
+    const surfaces = {
+        placard: readFileSync("app/js/modules/03e1a-placard-sync.js", "utf8"),
+        hotList: readFileSync("app/js/modules/03d3-outline-rows.js", "utf8"),
+        popup: readFileSync("app/js/modules/03f-polygon-widgets.js", "utf8"),
+        host: readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8"),
+    };
+    assert.ok(surfaces.placard.includes("sxMountCanonicalWidget(host, id"), "placard mounts canonical");
+    assert.ok(surfaces.hotList.includes("sxMountCanonicalWidget(canonicalHost, e.id"), "Hot List row mounts canonical");
+    assert.ok(surfaces.popup.includes("sxMountCanonicalWidget(stage, topicId"), "popup mounts canonical");
+    assert.ok(surfaces.host.includes("window.SXPlacardWidget.mount(hostEl, wopts)"), "host mounts SXPlacardWidget");
+    const spoke = readFileSync("app/js/modules/02f-spoke-geometry.js", "utf8");
+    assert.ok(spoke.includes("map-readout-chip"), "hypermap paints readout chip");
+    assert.ok(!spoke.includes("map-triangle-hit") && !spoke.includes("direction-hit"), "no interactive SVG widget painted");
+    for (const p of [
+        "app/js/modules/03f1a-tri-tetrad-widgets.js",
+        "app/js/modules/03f1b-compass-pentad-widgets.js",
+        "app/js/modules/03f2-switchbox-widget.js",
+        "app/js/modules/03f3-cross-slider.js",
+        "app/js/modules/03f4-polespace-switchbox.js",
+    ]) assert.ok(!existsSync(p), p + " deleted");
+    const bundle = readFileSync("app/data/data-bootstrap.js", "utf8");
+    for (const entry of ["sxCreateCrossSlider", "sxMountCrossPair", "sxCreatePoleSpaceSwitchbox",
+                         "sxBindTriangleWidget", "sxDrawRadarPolygonWidget", "sxMapRadarDragStart"]) {
+        assert.ok(!bundle.includes("function " + entry), entry + " entry point gone from bundle");
+    }
+    assert.ok(canonicalJs.includes("opts.compact"), "compact opt");
+    assert.ok(canonicalJs.includes("opts.onRelease"), "onRelease opt");
+    assert.ok(canonicalJs.includes("pw-xs-unrated"), "unrated ghost puck");
+    assert.ok(canonicalJs.includes("wasOffEnd"), "drag-off unrates cross flank");
+});
+
+test("seed/write-plan: cross drag-off clears only that flank; unrated stays unrated", () => {
+    const SX = loadAdapter();
+    const pair = { id: "x", label: "Pair", skin: "sagecapades", widget: "xy-switchbox",
+        stance: true, single: false,
+        poles: [{ key: "a", label: "A" }, { key: "b", label: "B" }],
+        topic: { id: "x", name: "Pair", widget: "xy-switchbox",
+                 poles: [{ key: "a", label: "A" }, { key: "b", label: "B" }] } };
+    const seeded = SX.sxLiveWidgetSeed(pair, { advocacy: { a: 70, b: 30, intensity: 40 } });
+    assert.equal(seeded.opts.rec, null, "unseeded receptivity is unrated, not centre");
+    const plan = SX.sxLiveWidgetWritePlan(pair, seeded.snap, { advocacy: {}, receptivity: {} },
+        { adv: null, advApp: 40, rec: null, recApp: 0 });
+    assert.equal(plan.map(a => a.kind + ":" + a.flank).join(","), "clear:advocacy");
+    const untouched = SX.sxLiveWidgetWritePlan(pair, seeded.snap, { advocacy: {}, receptivity: {} },
+        { adv: -20, advApp: 40, rec: null, recApp: 0 });
+    assert.equal(untouched.length, 0, "touching nothing writes nothing");
 });

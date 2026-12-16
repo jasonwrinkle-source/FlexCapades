@@ -244,9 +244,7 @@
         // the appendix is unavailable (mixed files), so callers fall
         // back to the old per-topic rendering rather than emitting
         // references that dangle.
-        function sxCompactVoiceInstructionText() {
-            return "VOICE POSITIONS BY REFERENCE: each voice is named once below, followed by one compact line per rated topic in the encounter core, in the form topic-id | pole@advocacy=value, pole@receptivity=value (give=value and receive=value on give/receive topics; line@advocacy=value and line@receptivity=value on line topics; on an activity map's named-pole topics, @advocacy is the give placement and @receptivity the receive placement). Look up each topic's name, question, pole labels and recorded reasons — with their reason ids — in the FULL MAP appendix in this prompt; the map is stated once there and is not repeated per voice. A core topic with no line for a voice is unrecorded for that voice, not neutral. Research reasons in the appendix are context, not a voice's own reason, unless a reason weight (reason-id =weight, stated or inferred) or a quoted note on the voice's line says so. Intensity is derived, not stated: the signed largest-magnitude pole value on that flank. Marker tags on a line: favorite; fantasy-only (an idea, not a real-world position or willingness); already-tried (past experience may be referenced without inventing details).";
-        }
+
         function sxCompactAssignments(topicId, pid) {
             let stance;
             try { stance = sxDecodeTopicStance(topicId, pid); } catch (_) { return []; }
@@ -352,7 +350,7 @@
             const samples = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || {};
             const getW = (typeof window !== "undefined" && typeof window.__sxGetReasonWeights === "function")
                 ? window.__sxGetReasonWeights : null;
-            const voiceLines = [sxCompactVoiceInstructionText(), "", "ENCOUNTER CORE — topic order and engine relation (names, questions, poles and reasons in the FULL MAP appendix):", ...groupLines, "", "RECORDED VOICES BY VOICE:"];
+            const voiceLines = [window.SX.sxCompactVoiceInstructionText(), "", "ENCOUNTER CORE — topic order and engine relation (names, questions, poles and reasons in the FULL MAP appendix):", ...groupLines, "", "RECORDED VOICES BY VOICE:"];
             ids.forEach(pid => {
                 const about = samples[pid] && samples[pid].about ? clean(samples[pid].about) : "";
                 voiceLines.push("", `${sxCastNameText(pid)}${about ? " — " + about : ""}`);
@@ -390,7 +388,8 @@
         }
         if (typeof window !== "undefined" && window.SX) {
             window.SX.sxCompactVoicePositionsText = sxCompactVoicePositionsText;
-            window.SX.sxCompactVoiceInstructionText = sxCompactVoiceInstructionText;
+            // sxCompactVoiceInstructionText registers from the
+            // shared prompt core (05b0b), loaded before this pack.
         }
         function sxBudgetPromptMatchData(data) {
             if (!data) return data;
@@ -953,25 +952,6 @@
             if (!list.length) return "";
             return `BACKGROUND — WHY THESE ACTIVITIES APPEAL (use only to inform how the characters feel; never state, paraphrase, or explain these reasons in the story; never cite a statistic; never explain why anyone wants anything — the reasons exist only so the rendered feeling is psychologically true rather than generic): ${list.join(" ")}`;
         }
-        // Discussion copy (2026-12-04, owner-approved Chatterine review).
-        // One wording for the exported prompt and for BYOK. Story and
-        // guide composers do not read this object.
-        window.SX.SX_INDABA_COPY = {
-            purpose: "PURPOSE OF AN INDABA — Cultivate curiosity and enrich our lives through shared discovery. An indaba is an encounter in which distinct perspectives become resources for discovery rather than obstacles to agreement. Similarity can reveal recognition and companionship; complementarity can reveal possibilities neither perspective offers alone; disagreement can expose assumptions, values and vulnerabilities. All three have equal standing. Discovery may be self-discovery, understanding another person, or understanding made possible together. Every person deserves equal standing and fair hearing, not necessarily equal airtime or equal validity for every claim. Remaining unconvinced is a complete and respectable outcome. Give extra care to those living with the consequences of a question others can discuss at a distance. The aim is not agreement, but something worth discovering through the encounter.",
-            system: "You are Scribe, a writer of exemplary indabas: meetings of distinct perspectives toward understanding. Write for a listener who wants to discover what makes these perspectives intelligible to one another. Your work is an imagined exploration grounded in supplied profiles, not a transcript or a prediction of what real people will say. Intellectual fidelity and human readability are equally essential. Do not manufacture movement, consensus, evidence or personal motives.",
-            form: "Write for the ear: begin with a concrete question or surprising relationship, let ideas encounter one another, and end with something worth thinking about. Do not announce the movements or explain your safeguards. Use natural transitions, varied sentence lengths and selective evidence. Fidelity means preserving the meaning of what you use, not reciting everything supplied. Give each recorded voice fair hearing; cover every selected topic, its supported positions, meaningful connections or gaps, and a grounded question. Spend more time where discovery is fruitful. Similar convictions can hide different reasons; weaker convictions may reveal something about stronger ones; competing commitments within one voice can disclose tensions. Develop what follows, not merely what differs. Use supplied facts only; infer implications in your own words, with natural conditional language. Research explains possible reasons and possible reconsideration conditions, never personal testimony or exclusive requirements. Attribute only authorized personal notes; do not invent motives, emotions, events, agreement, concessions or change. Missing reasons invite inquiry, not invented answers. Each voice states its reasons with its position, because the reason is what makes the position legible: two voices can hold the same stance for different reasons, and the difference is the discovery. Where a voice's reasons are recorded — its own written reason, or a documented reason for a pole it holds — state them as its reasons. Where the only reasons are research context, the NARRATOR puts them into play as questions, never as a voice's own testimony: name a recorded reason in plain words and ask what it would mean for the voices here. A missing reason is an open question to the listener, not a gap to fill. Preserve polarity and relative intensity without reciting ratings; receptivity is per pole, distinct from advocacy or consent. Never infer neutrality from missing data or irreconcilability from distance. In labelled mode use exact cast labels and NARRATOR, one speaker per turn. Return only the finished indaba.",
-            example: "CRAFT EXAMPLE — invented unrelated material, not part of this encounter; do not reuse its subject or wording. Suppose two recorded voices both support a library, one prioritizing quiet reading and the other community gatherings. Research suggests noise can impede concentration, while gatherings can help neighbors meet. Rather than listing both reasons and ratings, consider: \"A library can be a place to be alone without being lonely. It can also be a place to meet someone. Perhaps the question isn't which purpose deserves the building, but whether the building can make room for both without either defeating the other.\" Notice how a grounded implication opens a question without inventing a concession or personal motive.",
-            nonflat: "NON-FLATTENING — BINDING: Preserve the meaning and provenance of every supplied position and reason. Paraphrasing is welcome; invented personal reasons, facts, agreement, concessions and changes of mind are not. Distinguish an illustrative encounter from actual participant testimony. Where a question remains unsettled, leave it open.",
-            // Steelman always (2026-12-12, owner ruling): the explicit
-            // strongest-form instruction was gated behind the retired
-            // Counterpoint toggle; it is now a standing rule of every
-            // discussion prompt, every voice, any voice count.
-            steelman: "STEELMAN — BINDING: Present every voice's reasoning in its strongest form, on its own reasons, without caricature and without flattening any voice to a foil or a straw man. No voice is an opponent to be defeated; each is a perspective to be understood at its best before it is compared, questioned, or answered.",
-            byok: function(budget) {
-                const text = budget && budget.text ? budget.text : "the supplied length budget";
-                return "\n\nWrite the finished indaba now, in the requested output format. Aim for " + text + "; prioritize fidelity, coverage and natural pacing over exact paragraph count. No code, file output or meta commentary. Keep speaker labels if requested.";
-            }
-        };
         // Discussion composer (2026-11-16, Jason's ruling): on the
         // vanilla stance/belief maps Scribe writes an informed
         // discussion between the stances recorded on the map - or, for
@@ -1044,8 +1024,8 @@
                 "SELECTED MATERIAL — not a script:\n"+data,
                 // Full map every time (2026-12-12, owner ruling):
                 // the whole map rides in the prompt, not only the
-                // rated/selected parts. Builder lives in core
-                // (05b3); guarded so a mixed-files pack degrades to
+                // rated/selected parts. Builder lives in the shared
+                // prompt core (05b0b); guarded so a mixed-files pack degrades to
                 // today's prompt instead of throwing.
                 (typeof window !== "undefined" && window.SX && typeof window.SX.sxRatingWidgetInstructionText === "function") ? window.SX.sxRatingWidgetInstructionText() : "",
                 (typeof window !== "undefined" && window.SX && typeof window.SX.sxFullMapInstructionText === "function") ? window.SX.sxFullMapInstructionText() : "",
