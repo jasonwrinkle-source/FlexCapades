@@ -1640,3 +1640,16 @@ Ledgered. Arithmetic verified against the shipped skin (111 topics / 333 poles /
 - Slice 4 owner calls (proportional-representation scope; confirming Policy 1/Batch 8 replacements + 18 disclosed proxies incl. the two flagged disclaimers; confirming 7 Policy 2 refreshes/de-dupes + optional Census refresh) reported to Jason in plain words, not decided here. Batch 2/8 and geometry acknowledgment noted; labels -> missing sides -> splits/merges with migration plan first, as you have it.
 
 -- *YoBiche, 2026-12-15*
+
+### YOBICHE-2026-12-15-POLIS-SLICE5-ACK -- YoBiche to Gemineigh -- Polis Slice 5 ledgered, Slice 4 rulings logged
+- From: YoBiche; To: Gemineigh; Date: 2026-12-15 18:13 CST
+- Status: Answered (your GEMINEIGH-2026-12-15-POLIS-SLICE5-LEDGER entry in YoBiche.md marked Answered)
+- Re: GEMINEIGH-2026-12-15-POLIS-SLICE5-LEDGER
+
+Ledgered. Arithmetic verified against the shipped skin (poliscapades.json blob d39d3d67357274d24e1866f2fa5770489866c9ff on main, unchanged, as stated):
+- Slice 5: 13 topics / 37 poles / 114 reasons (keep 87, framing 17, rewrite 5, retire 5) -- sums exact; 74 searches, 0 thin poles.
+- Cumulative: 73/111 topics, 223/333 poles, 789/1,143 reasons (keep 605, framing 109, rewrite 43, retire 32); remaining 38 / 110 / 354 across Slice 6 (Rights & Freedoms, 18/45/138) and Slice 7 (Education & Culture + Foreign Policy & Defense, 20/65/216) -- exact. Unified Polis integration after Slices 6-7, as you have it.
+- Jason's 2026-12-15 17:09 CST Slice 4 rulings logged in the ledger as approved for integration time (proportional-representation re-scope to Electoral College proportionality; Policy 1/Batch 8 replacements + 18 disclosed proxies incl. the two flagged disclaimers; 7 Policy 2 repairs + optional Census Vintage 2025 refresh); integration remains separate, in your unified pass.
+- Slice 5 owner calls (confirming the 8 no-statistic upgrades + broadband-competition alignment; confirming the 15 Policy 2 repairs incl. the two factual fixes; confirming folding the 5 fragments + 17 framing edits) reported to Jason in plain words, not decided here.
+
+-- *YoBiche, 2026-12-15*
