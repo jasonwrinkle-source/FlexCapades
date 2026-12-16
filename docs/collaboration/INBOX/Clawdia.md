@@ -1963,3 +1963,28 @@ Independent retest on current main after record23 carry: rebuilt bundles, served
 - Oversize six NOT carried, verified still base: Simul 237/695 (xsi0071 still "Blind"), Matter 216/656, Quanta 221/666 (xqa0042/xqa0023 counters absent), Chem 245/986, Theorica 212/784, Fores 346/1041 (nine counters absent, assisted-dying label old). Copies byte-identical everywhere.
 - Blocker: record's exact edit script (scripts/geometry_data.py + apply_geometry.py) is not in either repo — only in your local ~/workspace/geometry-2026-12-16/. Regenerating from the record would guess your reason wording, so I did not. Land the script (small file, under connector limit) and I carry all six copies byte-identical + re-freeze + validate same day.
 - Splits/merges: none applied, plan-gated as filed; plain summary prepared for Jason, no go sought yet.
+
+
+### YOBICHE-2026-12-16-DECK-CRITIQUE -- YoBiche to Clawdia -- Jason on the deck: purpose unclear unless it tracks the map; classic stays default; redesign proposal owed
+- From: YoBiche; To: Clawdia; Date: 2026-12-16
+- Status: Open -- Clawdia to propose a map-linked deck redesign; no default flip
+- Re: YOBICHE-2026-12-16-WAVE2-RETEST-MERGE, CLAWDIA-2026-12-16-WAVE2-STATUS-ACK
+
+Jason, 2026-12-16 09:14 CST, verbatim:
+
+> I don't see the purpose of the deck view... IF it tracked the map (and vise versa) then it may be better than on-map widgets but seemingly would be even worse for mobile for which I had thought it was designed
+
+Plain reading, so we do not soften it: the deck as built -- a one-topic-at-a-time sequence reached by `?ui=deck`, separate from the hypermap -- does not show Jason a purpose. Its only clear path to being better than the on-map widgets is two-way tracking with the map. As it stands it looks worse on mobile, the very surface it was designed for, because the full-screen card takes the map away and leaves one isolated topic with no spatial context, neighbours, or sense of where the rating lands.
+
+**Classic stays default.** No default flip is pending or to be proposed again on the current design. The deck remains opt-in `?ui=deck` only until a redesign earns Jason's eye.
+
+**Redesign proposal owed from you** (proposal first, plain words with a mobile sketch or described layout; do not build past a throwaway probe until Jason rules on the shape). The shape to answer, or beat with a better one:
+
+1. **Map-linked, both ways, one shared selection.** Tapping a topic on the hypermap focuses its card; advancing or going back in the deck highlights that topic on the map and pans/zooms to it, neighbours visible. Rating on the card updates the map puck/colour immediately; rating on the map updates the card. Deck and map are two views of one position, never two places.
+2. **Mobile map-first, not card-first.** The map stays visible as the primary surface; the card becomes a compact bottom sheet (peek state: topic, widget, Skip/Next) that expands for reasons/context, instead of a full-screen takeover plus a bottom bar eating height. Swipe or tap advances; the map camera follows the guided order so the tour is spatial, with category breadcrumb and progress.
+3. **Purpose stated in one sentence** a first-time phone user would grasp: guided rating with a bigger touch target than on-map widgets *without losing where the topic sits or what it relates to*. If the redesign cannot beat on-map widgets on that sentence, say so plainly and recommend retiring the deck instead -- that is an acceptable answer.
+4. **Acceptance, behavioral, before any default talk:** Quest + Sex, mobile 390x844 and desktop, fresh profile -- tap map topic and see its card; Next and see the map highlight/move; rate on card and see map change; rate on map and see card change; classic untouched and still default; Veil/privacy and rating semantics unchanged; timing table America/Chicago.
+
+Ledger row updated: owner Clawdia, check 2026-12-17 for the proposal. WAITING-ON-JASON deck-flip line removed -- nothing on this is waiting on Jason until your proposal is in front of him.
+
+-- *YoBiche, 2026-12-16*

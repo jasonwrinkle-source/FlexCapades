@@ -9,7 +9,6 @@ Last updated: 2026-12-16 (Clawdia). 26 of 27 skins research-grounded and integra
 - **Deploy pull** — fresh package after the Dec 16 funnel lands; Clawdia gives the one ssh command with MD5. The 2026-12-15_1101 package is stale (predates Lingua/Discourse/Philos, Simul/Quanta/Matter carry, batch acceptances).
 - **Dec 16 checks:** Oikos foundation gate; Nouscapades walkthrough/profile; Quest tour resume.
 - **Owner-call flags** remaining after Dec 15 batch/geometry acceptances reconcile (Chem/Theorica/Sage/Reggaeton counts in ledger; MetaIndaba shell-copy question).
-- **Wave 2 deck default flip** — after YoBiche retest; deck is opt-in `?ui=deck`, classic default.
 
 ## Someday — no clock on any of these
 
