@@ -7,7 +7,7 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 8;
+  var PROFILE_STORAGE_VERSION = 9;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -418,6 +418,94 @@ window.SX.sxInit(function () {
           if (prof.ratings) delete prof.ratings.xfo0118;
         });
         payload.v = 8;
+      }
+      if (v === 8) {
+        // v8 -> v9: Nous architecture batch (2026-12-16). Re-poled,
+        // narrowed, split, and retired Nous topics archive their exact
+        // old rating and provenance in droppedKeys and return unrated;
+        // nothing is averaged or silently reinterpreted. Current saves
+        // wrap each profile as {data: {...}, savedAt}, so unwrap that
+        // shape (and tolerate a bare profile). The import path runs
+        // the same archive in sxMigrateNousArchitectureBatch, keyed by
+        // taxonomyVersion so post-batch ratings are never archived.
+        var nousArchive = {
+          xno0002: "Cognitive light cone: reach of concern",
+          xno0008: "Where a self ends",
+          xno0010: "The size of a self's goals",
+          xno0030: "The expanding moral circle",
+          xno0035: "Your own light cone",
+          xno0040: "Large Language Models",
+          xno0042: "Plants & Fungal Networks",
+          xno0043: "Mind Uploading & Digital Afterlives",
+          xno0044: "Meditation & Pure Awareness",
+          xno0045: "Psychedelics & Ego Dissolution",
+          xno0046: "Cognitive light cone: continuity and threshold",
+          xno0047: "Platonic Space of Patterns",
+          xno0048: "Target Morphology & Anatomical Homeostasis",
+          xno0050: "Redrawing the Human Cognitive Light Cone",
+          xno0051: "Ethics of Synthetic Morphology",
+          xno0052: "Qualia, real or illusion?",
+          xno0053: "Does cognition need feeling?",
+          xno0054: "The combination problem",
+          xno0055: "Free will"
+        };
+        var profiles9 = payload.profiles || {};
+        Object.keys(profiles9).forEach(function (pid) {
+          var entry = profiles9[pid];
+          var prof = entry && typeof entry === "object" && entry.data && typeof entry.data === "object"
+            ? entry.data : entry;
+          if (!prof || typeof prof !== "object" || prof.sampleProfile) return;
+          var skin = String(prof.skin || "").toLowerCase();
+          if (skin && skin !== "nouscapades") return;
+          if (!skin && !(prof.ratings && Object.keys(prof.ratings).some(function (k) { return /^xno\d+$/.test(k); }))) return;
+          if (!Array.isArray(prof.droppedKeys)) prof.droppedKeys = [];
+          Object.keys(nousArchive).forEach(function (tid) {
+            ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+              var map = prof[section];
+              if (!map || typeof map !== "object" || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+              var rec = {
+                key: tid,
+                section: section,
+                value: map[tid],
+                kind: "retired",
+                label: nousArchive[tid]
+              };
+              var exists = prof.droppedKeys.some(function (old) {
+                return old && old.key === rec.key && old.section === rec.section &&
+                  JSON.stringify(old.value) === JSON.stringify(rec.value);
+              });
+              if (!exists) prof.droppedKeys.push(rec);
+              delete map[tid];
+            });
+          });
+          var history9 = prof.conversationHistory;
+          if (history9 && typeof history9 === "object") {
+            [ "entries", "futureQuestions" ].forEach(function (section) {
+              if (!Array.isArray(history9[section])) return;
+              var kept9 = [];
+              history9[section].forEach(function (entry) {
+                var tid = entry && entry.topic;
+                if (tid && Object.prototype.hasOwnProperty.call(nousArchive, tid)) {
+                  var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: nousArchive[tid] };
+                  var exists = prof.droppedKeys.some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                      JSON.stringify(old.value) === JSON.stringify(rec.value);
+                  });
+                  if (!exists) prof.droppedKeys.push(rec);
+                } else kept9.push(entry);
+              });
+              history9[section] = kept9;
+            });
+            if (history9.fatigue && typeof history9.fatigue === "object") {
+              Object.keys(nousArchive).forEach(function (tid) { delete history9.fatigue[tid]; });
+            }
+          }
+          if (prof.conversationFatigue && typeof prof.conversationFatigue === "object" && prof.conversationFatigue.topics) {
+            Object.keys(nousArchive).forEach(function (tid) { delete prof.conversationFatigue.topics[tid]; });
+          }
+          prof.taxonomyVersion = "2026-12-16";
+        });
+        payload.v = 9;
       }
       v = payload.v;
     }

@@ -222,6 +222,7 @@
             sxMigrateQuantaRenameKeys(e, r);
             sxMigrateMatterPoleRenames(e, r);
             sxMigrateQuestCoherenceShapes(e, r);
+            sxMigrateNousArchitectureBatch(e, r, parked, dropped);
             sxMigrateWidgetFitShapes(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
@@ -333,6 +334,96 @@
                     });
                 });
             });
+        }
+
+        // Nous architecture batch (2026-12-16): Nous became a general
+        // philosophy-of-mind map. Topics below were re-poled, narrowed,
+        // split, or retired, so a pre-batch rating cannot be carried
+        // onto the new meaning. Archive the exact old rating and its
+        // provenance in droppedKeys (kind "retired", old label kept);
+        // the topic returns unrated. Nothing is averaged or silently
+        // reinterpreted. taxonomyVersion distinguishes a pre-batch
+        // file from a post-batch export whose new ratings must stay.
+        // Samples are authored against the current map and never
+        // archive. Remembered profiles run the same archive as the
+        // v8 -> v9 storage step in 09-profile-storage.js.
+        function sxMigrateNousArchitectureBatch(e, r, parked, dropped) {
+            if (!e || e.sampleProfile || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (skin && skin !== "nouscapades") return;
+            if (!skin && !Object.keys(e.ratings).some(function (k) { return /^xno\d+$/.test(k); })) return;
+            var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
+            if (taxonomyVersion >= "2026-12-16") return;
+            var archive = {
+                xno0002: "Cognitive light cone: reach of concern",
+                xno0008: "Where a self ends",
+                xno0010: "The size of a self's goals",
+                xno0030: "The expanding moral circle",
+                xno0035: "Your own light cone",
+                xno0040: "Large Language Models",
+                xno0042: "Plants & Fungal Networks",
+                xno0043: "Mind Uploading & Digital Afterlives",
+                xno0044: "Meditation & Pure Awareness",
+                xno0045: "Psychedelics & Ego Dissolution",
+                xno0046: "Cognitive light cone: continuity and threshold",
+                xno0047: "Platonic Space of Patterns",
+                xno0048: "Target Morphology & Anatomical Homeostasis",
+                xno0050: "Redrawing the Human Cognitive Light Cone",
+                xno0051: "Ethics of Synthetic Morphology",
+                xno0052: "Qualia, real or illusion?",
+                xno0053: "Does cognition need feeling?",
+                xno0054: "The combination problem",
+                xno0055: "Free will"
+            };
+            var alreadyParked = function (rec) {
+                return (parked || []).concat(dropped || []).some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                        JSON.stringify(old.value) === JSON.stringify(rec.value);
+                });
+            };
+            Object.keys(archive).forEach(function (tid) {
+                ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+                    var map = e[section];
+                    if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                    var rec = {
+                        key: tid,
+                        section: section,
+                        value: map[tid],
+                        kind: "retired",
+                        label: archive[tid]
+                    };
+                    if (!alreadyParked(rec)) dropped.push(rec);
+                    delete map[tid];
+                });
+            });
+            // Words attached to a changed topic are archived with the
+            // rating: a note/history entry about the old question must
+            // not be fed to prompts as if it were about the new one.
+            var history = e.conversationHistory;
+            if (history && "object" == typeof history) {
+                [ "entries", "futureQuestions" ].forEach(function (section) {
+                    if (!Array.isArray(history[section])) return;
+                    var kept = [];
+                    history[section].forEach(function (entry) {
+                        var tid = entry && entry.topic;
+                        if (tid && Object.prototype.hasOwnProperty.call(archive, tid)) {
+                            var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: archive[tid] };
+                            if (!alreadyParked(rec)) dropped.push(rec);
+                        } else kept.push(entry);
+                    });
+                    history[section] = kept;
+                });
+                if (history.fatigue && "object" == typeof history.fatigue) {
+                    Object.keys(archive).forEach(function (tid) { delete history.fatigue[tid]; });
+                }
+            }
+            if (e.conversationFatigue && "object" == typeof e.conversationFatigue && e.conversationFatigue.topics) {
+                Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
+            }
+            e.taxonomyVersion = "2026-12-16";
         }
 
         // Widget-fit shape migration (owner rulings, 2026-11-30):

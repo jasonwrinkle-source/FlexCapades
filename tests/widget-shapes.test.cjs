@@ -47,8 +47,8 @@ assert.ok(topics > 1900, "census covers the corpus");
 // every declared shape has a faithful library rendering.
 assert.equal(Object.keys(census).filter(k => k.endsWith("-> notice")).length, 0,
   "no declared shape falls back to the notice");
-assert.equal(census["triangle -> triangle"], 214);
-assert.equal(census["trilinear-line -> cross"], 734);
+assert.equal(census["triangle -> triangle"], 213); // Nous xno0008 -> independent sliders, 2026-12-16
+assert.equal(census["trilinear-line -> cross"], 729); // Nous architecture batch net -4 trilinear topics, 2026-12-16
 
 // Quest anchors stay triangle, pole order unchanged.
 const quest = JSON.parse(readFileSync(join(root, "app/data/skins/questcapades.json"), "utf8"));

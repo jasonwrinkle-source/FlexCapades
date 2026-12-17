@@ -813,9 +813,34 @@ function cap_ratings_file(): string {
     return cap_ensure_private() . '/ratings.jsonl';
 }
 
+/* Nous architecture batch (2026-12-16): these Nous topics were
+   re-poled, narrowed, split, allocation-to-independent, or retired.
+   A server-side rating recorded before the batch (no taxonomy_version,
+   or an older one) must never be read back or exported as if it meant
+   the new question. The row stays in the private file as archive;
+   reads skip it. New rows stamp the current taxonomy version. */
+const CAP_TAXONOMY_VERSION = '2026-12-16';
+const CAP_NOUS_ARCHIVED_TOPICS = [
+    'xno0002' => true, 'xno0008' => true, 'xno0010' => true,
+    'xno0030' => true, 'xno0035' => true, 'xno0040' => true,
+    'xno0042' => true, 'xno0043' => true, 'xno0044' => true,
+    'xno0045' => true, 'xno0046' => true, 'xno0047' => true,
+    'xno0048' => true, 'xno0050' => true, 'xno0051' => true,
+    'xno0052' => true, 'xno0053' => true, 'xno0054' => true,
+    'xno0055' => true,
+];
+
+function cap_is_archived_nous_row(array $row): bool {
+    if (($row['skin'] ?? null) !== 'nouscapades') return false;
+    if (!isset(CAP_NOUS_ARCHIVED_TOPICS[(string)($row['topic_id'] ?? '')])) return false;
+    $version = $row['taxonomy_version'] ?? '';
+    return !is_string($version) || $version < CAP_TAXONOMY_VERSION;
+}
+
 function cap_record_rating_row(array $args, ?string $profileUuid): array {
     $entry = [
         'at' => gmdate('c'),
+        'taxonomy_version' => CAP_TAXONOMY_VERSION,
         'profile_uuid' => $profileUuid,
         'skin' => $args['skin'] ?? null,
         'topic_id' => $args['topic_id'] ?? null,
@@ -836,6 +861,7 @@ function cap_read_ratings(?string $profileUuid, int $limit = 200): array {
         if (!is_array($row)) continue;
         $rowProfile = $row['profile_uuid'] ?? null; // pre-partition rows are legacy
         if ($rowProfile !== $profileUuid) continue;
+        if (cap_is_archived_nous_row($row)) continue;
         $out[] = $row;
     }
     return $limit > 0 ? array_slice($out, -$limit) : $out;

@@ -53,8 +53,8 @@
    "reasons": 348
   },
   "nouscapades": {
-   "poles": 168,
-   "reasons": 342
+   "poles": 172,
+   "reasons": 347
   },
   "oikoscapades": {
    "poles": 80,
@@ -68502,24 +68502,28 @@
    {
     "id": "R:xno0002:reach-in-space#1",
     "text": "I ask how far away an outcome can be and still guide behavior here",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0002:reach-in-space#2",
     "text": "Spatial reach lets me distinguish local regulation from concern for a whole territory.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0002|reach-in-time": [
    {
     "id": "R:xno0002:reach-in-time#1",
     "text": "I judge reach by how distant a future goal can guide action today",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0002:reach-in-time#2",
     "text": "A history that still shapes present decisions adds depth even when an agent stays put.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0003|body-plan-space": [
@@ -68642,189 +68646,80 @@
     "source": "research"
    }
   ],
-  "nouscapades|xno0042|non-conscious-signaling": [
-   {
-    "id": "R:xno0042:non-conscious-signaling#1",
-    "text": "I think signaling can coordinate a defense without anyone feeling threatened",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0042:non-conscious-signaling#2",
-    "text": "I need evidence that distinguishes subjective experience from adaptive behavior.",
-    "source": "research"
-   }
-  ],
   "nouscapades|xno0042|slow-vegetative-awareness": [
    {
     "id": "R:xno0042:slow-vegetative-awareness#1",
     "text": "I think coordinated plant behavior warrants asking what a plant might experience on its own timescale",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0042:slow-vegetative-awareness#2",
     "text": "I would leave room for an unfamiliar organization to support awareness.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0046|continuous-scale-of-selves": [
-   {
-    "id": "R:xno0046:continuous-scale-of-selves#1",
-    "text": "I can compare very different agents by the extent of their goals",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0046:continuous-scale-of-selves#2",
-    "text": "Longer planning horizons let me describe growth without declaring a new kind of being.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0046|sharp-neural-threshold": [
-   {
-    "id": "R:xno0046:sharp-neural-threshold#1",
-    "text": "I look for layered neural maps that could support sensory experience",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0046:sharp-neural-threshold#2",
-    "text": "Reaching a distant goal alone does not show me that a subject feels anything.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0047|non-physical-form-attractors": [
    {
     "id": "R:xno0047:non-physical-form-attractors#1",
     "text": "I think abstract structures limit which solutions are possible before any physical instance exists",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0047:non-physical-form-attractors#2",
     "text": "Finding the same pattern in unrelated materials makes me take its independent reality seriously.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0047|purely-emergent-physical-dynamics": [
    {
     "id": "R:xno0047:purely-emergent-physical-dynamics#1",
     "text": "I can treat a pattern as a stable relation among physical events",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0047:purely-emergent-physical-dynamics#2",
     "text": "I see no explanatory gain in adding an abstract object with no causal role",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0047:purely-emergent-physical-dynamics#3",
     "text": "A model that produces order from local interactions gives me a physical alternative.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0052|real-irreducible": [
-   {
-    "id": "R:xno0052:real-irreducible#1",
-    "text": "phenomenal experience is the one thing known directly",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0052:real-irreducible#2",
-    "text": "I still want to know why discrimination feels like anything from within.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0052|real-embodied": [
-   {
-    "id": "R:xno0052:real-embodied#1",
-    "text": "I take feelings of bodily need to be the starting point of experience",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0052:real-embodied#2",
-    "text": "I think sensing the condition of my own body gives experience its first-person character.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0052|epiphenomenal": [
-   {
-    "id": "R:xno0052:epiphenomenal#1",
-    "text": "I think introspection presents ordinary processes as having extraordinary qualities",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0052:epiphenomenal#2",
-    "text": "I would explain why we report special qualities before assuming they exist.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0053|feeling-required": [
    {
     "id": "R:xno0053:feeling-required#1",
     "text": "I rely on felt signals to narrow a difficult choice",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0053:feeling-required#2",
     "text": "Bodily need gives outcomes a personal importance that calculation alone lacks.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0053|cognition-separate": [
    {
     "id": "R:xno0053:cognition-separate#1",
     "text": "I recognize a cognitive operation by what it does with inputs",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0053:cognition-separate#2",
     "text": "Equally accurate decisions can come with different levels of reported awareness.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0053|feeling-epiphenomenal": [
-   {
-    "id": "R:xno0053:feeling-epiphenomenal#1",
-    "text": "I think physical processing can account for a response on its own",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0053:feeling-epiphenomenal#2",
-    "text": "I can explain the alignment of feeling and behavior if one process produces both.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0054|combination-real": [
-   {
-    "id": "R:xno0054:combination-real#1",
-    "text": "I count a new problem-solving capacity at group level as a real achievement of composition",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0054:combination-real#2",
-    "text": "Parts can coordinate toward a goal none can reach alone, which gives me a starting point for explaining unity.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0054|combination-hard": [
-   {
-    "id": "R:xno0054:combination-hard#1",
-    "text": "I can imagine all the small subjects existing without an extra subject above them",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0054:combination-hard#2",
-    "text": "I still need an account of how simple qualities yield the range of a unified experience.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0054|combination-nonissue": [
-   {
-    "id": "R:xno0054:combination-nonissue#1",
-    "text": "I identify a mental state by its role in the organized whole",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0054:combination-nonissue#2",
-    "text": "I do not need to assign a tiny experience to every component to explain that role.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0006|a-switch": [
@@ -68975,36 +68870,28 @@
    {
     "id": "R:xno0010:fixed-by-the-body#1",
     "text": "I take my own reach and capacities as the starting scale of action",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0010:fixed-by-the-body#2",
     "text": "A distant ambition cannot give me an action my body cannot perform.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0010|set-by-its-niche": [
-   {
-    "id": "R:xno0010:set-by-its-niche#1",
-    "text": "I think what an agent can aim for depends on the opportunities its habitat offers",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0010:set-by-its-niche#2",
-    "text": "Changing surroundings can change the goals available to the very same body.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0010|as-big-as-its-goals": [
    {
     "id": "R:xno0010:as-big-as-its-goals#1",
     "text": "I measure a self by the widest outcome it can actively pursue",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0010:as-big-as-its-goals#2",
     "text": "I include the future an agent can work toward even when its physical reach is small.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0011|self-maintenance": [
@@ -69215,72 +69102,28 @@
    {
     "id": "R:xno0040:stochastic-parrots#1",
     "text": "I think predicting word forms alone leaves their reference unresolved",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0040:stochastic-parrots#2",
     "text": "I worry that I supply the communicative intent when I read fluent output.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0040|proto-cognitive-world-models": [
    {
     "id": "R:xno0040:proto-cognitive-world-models#1",
     "text": "I take recoverable board state as evidence that prediction can build internal structure",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0040:proto-cognitive-world-models#2",
     "text": "Changing a representation and seeing predictions change tells me more than accuracy alone.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0040|glimmers-of-moral-patiency": [
-   {
-    "id": "R:xno0040:glimmers-of-moral-patiency#1",
-    "text": "I think uncertainty warrants checking for possible welfare interests",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0040:glimmers-of-moral-patiency#2",
-    "text": "I worry that overlooking harm could matter enormously if many systems are affected.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0051|bold-morphospace-exploration": [
-   {
-    "id": "R:xno0051:bold-morphospace-exploration#1",
-    "text": "I want society to have a chance to gain from useful discoveries",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0051:bold-morphospace-exploration#2",
-    "text": "I value room for inquiry even when its eventual benefits are unclear.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0051|strict-developmental-containment": [
-   {
-    "id": "R:xno0051:strict-developmental-containment#1",
-    "text": "I want independent oversight before uncertainty is imposed on others",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0051:strict-developmental-containment#2",
-    "text": "I want safeguards against consequences that may extend beyond the original decision makers.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0051|developmental-moratorium": [
-   {
-    "id": "R:xno0051:developmental-moratorium#1",
-    "text": "I want a pause until public oversight can address unresolved risks",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0051:developmental-moratorium#2",
-    "text": "I can revisit a pause more easily than undo an irreversible consequence.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0016|chemistry-is-the-signal": [
@@ -69465,40 +69308,6 @@
    {
     "id": "R:xno0020:brief-and-trust#2",
     "text": "Regenerating fragments can coordinate many cells without detailed external instructions.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0048|stored-anatomical-set-point": [
-   {
-    "id": "R:xno0048:stored-anatomical-set-point#1",
-    "text": "Correction after disturbance suggests a target worth modelling",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0048:stored-anatomical-set-point#2",
-    "text": "Different routes to a similar outcome make the endpoint informative",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0048:stored-anatomical-set-point#3",
-    "text": "Limb regeneration studies investigate retention of positional information. This falls short of a complete anatomical image.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0048|local-neighbor-rules-only": [
-   {
-    "id": "R:xno0048:local-neighbor-rules-only#1",
-    "text": "Local reactions and diffusion can generate ordered patterns",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0048:local-neighbor-rules-only#2",
-    "text": "Small differences can grow into large-scale structure without a central planner",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0048:local-neighbor-rules-only#3",
-    "text": "Cells can respond to position-dependent signals. The source of the gradient still needs explaining.",
     "source": "research"
    }
   ],
@@ -69716,47 +69525,6 @@
     "source": "research"
    }
   ],
-  "nouscapades|xno0055|grounded-in-indeterminacy": [
-   {
-    "id": "R:xno0055:grounded-in-indeterminacy#1",
-    "text": "If the past settles every act, I worry that alternatives were never open",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0055:grounded-in-indeterminacy#2",
-    "text": "Indeterminacy must leave room for control by the agent to matter.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0055|compatible-with-determinism": [
-   {
-    "id": "R:xno0055:compatible-with-determinism#1",
-    "text": "I can act freely when my own reasons guide what I do",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0055:compatible-with-determinism#2",
-    "text": "Responsiveness to different reasons can matter even when the actual past is fixed.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0055|an-illusion": [
-   {
-    "id": "R:xno0055:an-illusion#1",
-    "text": "I did not choose the starting conditions that shaped my choices",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0055:an-illusion#2",
-    "text": "Adding luck would still leave ultimate authorship unexplained",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0055:an-illusion#3",
-    "text": "Activity before reported awareness carried information about a later simple choice. Prediction is not proof of inevitability.",
-    "source": "research"
-   }
-  ],
   "nouscapades|xno0026|one-event": [
    {
     "id": "R:xno0026:one-event#1",
@@ -69921,64 +69689,46 @@
     "source": "research"
    }
   ],
-  "nouscapades|xno0043|desirable-digital-continuance": [
-   {
-    "id": "R:xno0043:desirable-digital-continuance#1",
-    "text": "If psychological continuity matters most, I can see why preserving it digitally might count",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0043:desirable-digital-continuance#2",
-    "text": "A change of material need not break every connection I value.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0043|uncanny-copy-trap": [
-   {
-    "id": "R:xno0043:uncanny-copy-trap#1",
-    "text": "A second instance could share my contents without being this particular mind",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0043:uncanny-copy-trap#2",
-    "text": "The possibility of several instances puts pressure on claims of unique survival.",
-    "source": "research"
-   }
-  ],
   "nouscapades|xno0030|the-circle-is-finished": [
    {
     "id": "R:xno0030:the-circle-is-finished#1",
     "text": "A rational-agency criterion gives me a principled boundary",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0030:the-circle-is-finished#2",
     "text": "Capacity for moral reasoning can ground distinctive duties between persons.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0030|expanding-with-edges": [
    {
     "id": "R:xno0030:expanding-with-edges#1",
     "text": "Different capacities can ground different kinds of consideration",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0030:expanding-with-edges#2",
     "text": "I can widen protection without assigning identical claims to everyone.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0030|it-keeps-expanding": [
    {
     "id": "R:xno0030:it-keeps-expanding#1",
     "text": "Reason can expose inconsistency in favouring my own group",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0030:it-keeps-expanding#2",
     "text": "A principle I accept for strangers can challenge a species boundary too.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0031|needs-a-brain-like-ours": [
@@ -70176,42 +69926,6 @@
     "source": "research"
    }
   ],
-  "nouscapades|xno0035|people-i-will-meet": [
-   {
-    "id": "R:xno0035:people-i-will-meet#1",
-    "text": "Personal relationships give me reasons to prioritize particular people",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0035:people-i-will-meet#2",
-    "text": "A commitment can create obligations I do not owe everyone.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0035|beings-i-affect": [
-   {
-    "id": "R:xno0035:beings-i-affect#1",
-    "text": "Small contributions can connect me to harms I never see",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0035:beings-i-affect#2",
-    "text": "Uncertainty about my individual impact complicates how I assign responsibility.",
-    "source": "research"
-   }
-  ],
-  "nouscapades|xno0035|beings-i-will-never-see": [
-   {
-    "id": "R:xno0035:beings-i-will-never-see#1",
-    "text": "Present decisions can change the options future people inherit",
-    "source": "research"
-   },
-   {
-    "id": "R:xno0035:beings-i-will-never-see#2",
-    "text": "Their inability to reciprocate need not remove their interests from view.",
-    "source": "research"
-   }
-  ],
   "nouscapades|xno0036|meaning-is-found": [
    {
     "id": "R:xno0036:meaning-is-found#1",
@@ -70360,82 +70074,502 @@
    {
     "id": "R:xno0044:brain-state-without-content#1",
     "text": "Wakefulness may remain when ordinary contents recede",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0044:brain-state-without-content#2",
     "text": "A minimal state could help distinguish arousal from particular objects of awareness.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0044|window-into-ground-of-being": [
    {
     "id": "R:xno0044:window-into-ground-of-being#1",
     "text": "In Advaita the self is understood as awareness itself",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0044:window-into-ground-of-being#2",
     "text": "Changing objects of awareness need not define the awareness by which they are known.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0045|cognitive-perturbation": [
    {
     "id": "R:xno0045:cognitive-perturbation#1",
     "text": "A compelling sense of discovery can accompany a mistaken belief",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0045:cognitive-perturbation#2",
     "text": "Altered belief formation may help explain why an interpretation persists",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0045:cognitive-perturbation#3",
     "text": "REBUS proposes less influence from high-level priors. It cannot determine the truth of an individual insight.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0045|epistemic-insight-tool": [
    {
     "id": "R:xno0045:epistemic-insight-tool#1",
     "text": "A changed perspective may help me recognize assumptions about myself",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0045:epistemic-insight-tool#2",
     "text": "Personal understanding may survive doubt about a metaphysical interpretation.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0050|embrace-hybrid-collective-minds": [
    {
     "id": "R:xno0050:embrace-hybrid-collective-minds#1",
     "text": "A reliably available external aid can play a memory-like role",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0050:embrace-hybrid-collective-minds#2",
     "text": "Habitual integration matters more to this argument than physical location",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0050:embrace-hybrid-collective-minds#3",
     "text": "An interface can translate brain activity into device commands. Functional coupling leaves the location of thought open.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    }
   ],
   "nouscapades|xno0050|guard-individual-biological-boundaries": [
    {
     "id": "R:xno0050:guard-individual-biological-boundaries#1",
     "text": "Access to mental information raises questions about who controls disclosure",
-    "source": "research"
+    "source": "research",
+    "weighable": true
    },
    {
     "id": "R:xno0050:guard-individual-biological-boundaries#2",
     "text": "Cognitive liberty gives me a reason to resist unwanted interference.",
-    "source": "research"
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0042|no-plant-experience": [
+   {
+    "id": "R:xno0042:no-plant-experience#1",
+    "text": "I think signaling can coordinate a defense without anyone feeling threatened",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0042:no-plant-experience#2",
+    "text": "I need evidence that distinguishes subjective experience from adaptive behavior.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0046|poor-measure-of-a-self": [
+   {
+    "id": "R:xno0046:poor-measure-of-a-self#1",
+    "text": "I can imagine far-reaching optimization with no subject at its center.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0046:poor-measure-of-a-self#2",
+    "text": "I need evidence about experience and integration that reach alone does not supply.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0046|good-measure-of-a-self": [
+   {
+    "id": "R:xno0046:good-measure-of-a-self#1",
+    "text": "I find goal reach a common scale for comparing very different agents.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0046:good-measure-of-a-self#2",
+    "text": "I think a wider cone usually means more of the world is gathered into one point of view.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0063|physicalism": [
+   {
+    "id": "R:xno0063:physicalism#1",
+    "text": "I think mental facts are fixed by physical facts.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0063:physicalism#2",
+    "text": "I see no need for a nonphysical substance to explain mind.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0063|dualism": [
+   {
+    "id": "R:xno0063:dualism#1",
+    "text": "I think subjective experience is not exhausted by physical description.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0063:dualism#2",
+    "text": "I take the first-person point of view to mark a real ontological difference.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0063|panpsychism": [
+   {
+    "id": "R:xno0063:panpsychism#1",
+    "text": "I think experience does not appear from wholly non-experiential ingredients.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0063:panpsychism#2",
+    "text": "I would place proto-experience low in nature rather than invent a sharp emergence.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0063|process-philosophy": [
+   {
+    "id": "R:xno0063:process-philosophy#1",
+    "text": "I think becoming is more basic than static substance.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0063:process-philosophy#2",
+    "text": "I understand a self as a maintained process rather than an inner object.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0063|idealism": [
+   {
+    "id": "R:xno0063:idealism#1",
+    "text": "I think experience is the one reality I know directly, and physical objects are known through it.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0063:idealism#2",
+    "text": "I would explain matter in terms of mind rather than mind in terms of matter.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0054|micro-experience-exists": [
+   {
+    "id": "R:xno0054:micro-experience-exists#1",
+    "text": "I think experience may be fundamental rather than appearing only in whole brains.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0054:micro-experience-exists#2",
+    "text": "I would rather explain large minds from small experiential parts than from no experience at all.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0054|combination-is-possible": [
+   {
+    "id": "R:xno0054:combination-is-possible#1",
+    "text": "I think organization can create a new subject at a higher level.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0054:combination-is-possible#2",
+    "text": "I still need an account of how many points of view become one point of view.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0065|only-members-are-selves": [
+   {
+    "id": "R:xno0065:only-members-are-selves#1",
+    "text": "I think collective language is shorthand for many individual decisions.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0065:only-members-are-selves#2",
+    "text": "I worry that blaming a collective lets responsible people hide.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0065|collective-is-a-self": [
+   {
+    "id": "R:xno0065:collective-is-a-self#1",
+    "text": "I think organization can create agency at the group level.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0065:collective-is-a-self#2",
+    "text": "I can hold an institution responsible without reducing that to one member.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0055|free-will-is-real": [
+   {
+    "id": "R:xno0055:free-will-is-real#1",
+    "text": "I can act freely when my own reasons guide what I do.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0055:free-will-is-real#2",
+    "text": "I did not choose my starting conditions, so ultimate authorship still troubles me.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0055|indeterminacy-is-required": [
+   {
+    "id": "R:xno0055:indeterminacy-is-required#1",
+    "text": "If the past settles every act, I worry that alternatives were never open",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0055:indeterminacy-is-required#2",
+    "text": "Indeterminacy must leave room for control by the agent to matter.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0043|copy-not-survival": [
+   {
+    "id": "R:xno0043:copy-not-survival#1",
+    "text": "A second instance could share my contents without being this particular mind",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0043:copy-not-survival#2",
+    "text": "The possibility of several instances puts pressure on claims of unique survival.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0043|preserved-through-emulation": [
+   {
+    "id": "R:xno0043:preserved-through-emulation#1",
+    "text": "If psychological continuity matters most, I can see why preserving it digitally might count",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0043:preserved-through-emulation#2",
+    "text": "A change of material need not break every connection I value.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0062|refuse-uploading": [
+   {
+    "id": "R:xno0062:refuse-uploading#1",
+    "text": "I value embodied life and do not want my continuation converted into software.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0062:refuse-uploading#2",
+    "text": "I worry about who would own, edit, pause, or delete an uploaded mind.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0062|choose-uploading": [
+   {
+    "id": "R:xno0062:choose-uploading#1",
+    "text": "I would choose a chance to continue over certain extinction.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0062:choose-uploading#2",
+    "text": "I think a digital life could still contain experience, agency, and relationships.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0064|sentience": [
+   {
+    "id": "R:xno0064:sentience#1",
+    "text": "I think suffering and enjoyment ground direct moral concern.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0064:sentience#2",
+    "text": "I ask first whether there is something it is like to be this being.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0064|agency": [
+   {
+    "id": "R:xno0064:agency#1",
+    "text": "I think goal-directed agency creates interests worth respecting.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0064:agency#2",
+    "text": "I count a being more when it can pursue a future of its own.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0064|selfhood": [
+   {
+    "id": "R:xno0064:selfhood#1",
+    "text": "I think a unified self can be wronged in ways a mere process cannot.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0064:selfhood#2",
+    "text": "I give weight to continuity and a first-person perspective.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0064|relationships": [
+   {
+    "id": "R:xno0064:relationships#1",
+    "text": "I think creating or depending on a being can make us answerable for it.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0064:relationships#2",
+    "text": "I let relationships ground duties even where sentience is uncertain.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0064|ecological-role": [
+   {
+    "id": "R:xno0064:ecological-role#1",
+    "text": "I think a being can count through the whole it sustains.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0064:ecological-role#2",
+    "text": "I resist reducing moral standing to properties inside one individual.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0061|no-precaution-needed": [
+   {
+    "id": "R:xno0061:no-precaution-needed#1",
+    "text": "I worry that precaution would grant moral claims on the basis of fluent imitation.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0061:no-precaution-needed#2",
+    "text": "I want evidence of experience before duties to a machine arise.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0061|precaution-under-uncertainty": [
+   {
+    "id": "R:xno0061:precaution-under-uncertainty#1",
+    "text": "I think uncertainty warrants checking for possible welfare interests",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0061:precaution-under-uncertainty#2",
+    "text": "I worry that overlooking harm could matter enormously if many systems are affected.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0066|creators-may-reprogram": [
+   {
+    "id": "R:xno0066:creators-may-reprogram#1",
+    "text": "I think creators retain authority to correct dangerous or defective designs.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0066:creators-may-reprogram#2",
+    "text": "I would not require consent from a being that cannot yet understand the choice.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0066|consent-is-required": [
+   {
+    "id": "R:xno0066:consent-is-required#1",
+    "text": "I think making a being does not make it property.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0066:consent-is-required#2",
+    "text": "I would protect its goals and body from revision it has not agreed to.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0035|concern-in-space": [
+   {
+    "id": "R:xno0035:concern-in-space#1",
+    "text": "I think distance alone should not erase a being from my concern.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0035:concern-in-space#2",
+    "text": "I give special weight to the people and places my actions can actually reach.",
+    "source": "research",
+    "weighable": true
+   }
+  ],
+  "nouscapades|xno0035|concern-in-time": [
+   {
+    "id": "R:xno0035:concern-in-time#1",
+    "text": "I think people who will live after me can matter now.",
+    "source": "research",
+    "weighable": true
+   },
+   {
+    "id": "R:xno0035:concern-in-time#2",
+    "text": "I weigh present needs more heavily when future effects are uncertain.",
+    "source": "research",
+    "weighable": true
    }
   ],
   "tripcapades|xtr0001|a-witness-remains": [
@@ -111054,6 +111188,75 @@
    "skins": 25,
    "poles": 3966,
    "reasons": 12829
+  }
+ },
+ "nousArchitectureBatch20261216": {
+  "date": "2026-12-16",
+  "authority": "Jason ruled Nous is a general philosophy-of-mind map and asked for automated recommendations/repairs without topic-by-topic rulings, 2026-12-16.",
+  "summary": "Nous 60 topics/168 poles/342 reasons -> 63 topics/172 poles/347 reasons. Retired xno0048, xno0051, xno0052 as duplicates; split LLM patiency and upload desirability into xno0061/xno0062; added metaphysics fork (with idealism pole), moral-criteria profile, collectives, and consent (xno0063-xno0066). Aging was dropped after independent review: false damage/programmed spectrum, weakest philosophy-of-mind fit. Ambiguous old ratings archive in droppedKeys and topics return unrated; no rating is averaged or silently reinterpreted.",
+  "addedPoles": [
+   "nouscapades|xno0035|concern-in-space",
+   "nouscapades|xno0035|concern-in-time",
+   "nouscapades|xno0042|no-plant-experience",
+   "nouscapades|xno0043|copy-not-survival",
+   "nouscapades|xno0043|preserved-through-emulation",
+   "nouscapades|xno0046|good-measure-of-a-self",
+   "nouscapades|xno0046|poor-measure-of-a-self",
+   "nouscapades|xno0054|combination-is-possible",
+   "nouscapades|xno0054|micro-experience-exists",
+   "nouscapades|xno0055|free-will-is-real",
+   "nouscapades|xno0055|indeterminacy-is-required",
+   "nouscapades|xno0061|no-precaution-needed",
+   "nouscapades|xno0061|precaution-under-uncertainty",
+   "nouscapades|xno0062|choose-uploading",
+   "nouscapades|xno0062|refuse-uploading",
+   "nouscapades|xno0063|dualism",
+   "nouscapades|xno0063|idealism",
+   "nouscapades|xno0063|panpsychism",
+   "nouscapades|xno0063|physicalism",
+   "nouscapades|xno0063|process-philosophy",
+   "nouscapades|xno0064|agency",
+   "nouscapades|xno0064|ecological-role",
+   "nouscapades|xno0064|relationships",
+   "nouscapades|xno0064|selfhood",
+   "nouscapades|xno0064|sentience",
+   "nouscapades|xno0065|collective-is-a-self",
+   "nouscapades|xno0065|only-members-are-selves",
+   "nouscapades|xno0066|consent-is-required",
+   "nouscapades|xno0066|creators-may-reprogram"
+  ],
+  "removedPoles": [
+   "nouscapades|xno0010|set-by-its-niche",
+   "nouscapades|xno0035|beings-i-affect",
+   "nouscapades|xno0035|beings-i-will-never-see",
+   "nouscapades|xno0035|people-i-will-meet",
+   "nouscapades|xno0040|glimmers-of-moral-patiency",
+   "nouscapades|xno0042|non-conscious-signaling",
+   "nouscapades|xno0043|desirable-digital-continuance",
+   "nouscapades|xno0043|uncanny-copy-trap",
+   "nouscapades|xno0046|continuous-scale-of-selves",
+   "nouscapades|xno0046|sharp-neural-threshold",
+   "nouscapades|xno0048|local-neighbor-rules-only",
+   "nouscapades|xno0048|stored-anatomical-set-point",
+   "nouscapades|xno0051|bold-morphospace-exploration",
+   "nouscapades|xno0051|developmental-moratorium",
+   "nouscapades|xno0051|strict-developmental-containment",
+   "nouscapades|xno0052|epiphenomenal",
+   "nouscapades|xno0052|real-embodied",
+   "nouscapades|xno0052|real-irreducible",
+   "nouscapades|xno0053|feeling-epiphenomenal",
+   "nouscapades|xno0054|combination-hard",
+   "nouscapades|xno0054|combination-nonissue",
+   "nouscapades|xno0054|combination-real",
+   "nouscapades|xno0055|an-illusion",
+   "nouscapades|xno0055|compatible-with-determinism",
+   "nouscapades|xno0055|grounded-in-indeterminacy"
+  ],
+  "changedReasonPoles": [],
+  "totals": {
+   "skins": 25,
+   "poles": 3970,
+   "reasons": 12834
   }
  }
 }

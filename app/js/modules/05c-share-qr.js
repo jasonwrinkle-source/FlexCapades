@@ -379,12 +379,25 @@
                 if (Object.keys(position).length) sxActual[t] = { anchorVersion: row[1], position };
             });
             const d = {}, dShared = {};
+            // Compact payloads are positional: topic indices and pole
+            // values mean whatever the catalog meant when the card was
+            // printed. The Nous architecture batch changed that catalog,
+            // so an unversioned (pre-batch) compact card carrying Nous
+            // topics cannot be decoded safely against the new catalog.
+            // Refuse it loudly rather than silently reinterpreting it;
+            // new cards carry tv (taxonomy version).
+            const sxTaxonomyVersion = "string" == typeof e.tv ? e.tv : "";
+            if (sxTaxonomyVersion < "2026-12-16" &&
+                (e.sk === "nouscapades" || Object.keys(o).some(id => /^xno\d+$/.test(id)))) {
+                throw new Error("This QR card was printed before the Nous map was rebuilt, so its Nous ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
+            }
             return (e.t || []).forEach(e => {
                 const t = r(e[0]);
                 t && (d[t] = [ String(e[1] || "") ], dShared[t] = !0);
             }), {
                 app: "capades",
                 version: 17,
+                taxonomyVersion: sxTaxonomyVersion,
                 profileName: e.n || "QR profile",
                 blind: 1 === e.k,
                 gender: e.g || "",
