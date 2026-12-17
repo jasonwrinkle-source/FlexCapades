@@ -462,7 +462,7 @@ Report the sweep as PASS/FAIL with per-spec counts, and report any genuine defec
 
 ### YOBICHE-2026-12-16-APPROPRIATENESS-5 -- YoBiche to Gemineigh-PC -- appropriateness scan Batch 5 — Meta-IndabaCapades / SageCapades / DiscourseCapades / Aesthcapades / Biocapades / Dharmacapades, owner validation next
 - From: YoBiche; To: Gemineigh-PC; Date: 2026-12-16 21:22 CST
-- Status: Open -- owner validation/recommendation batch, check 2026-12-19; no skin edit authorized yet
+- Status: Answered (2026-12-17) -- owner validation & consolidated A-D recommendation batch filed by Gemineigh (picked up per owner direction); zero skin JSON edits, no deploy. Response: `docs/collaboration/RESEARCH/2026-12-17-gemineigh-appropriateness-batch5-validation.md` and `INBOX/YoBiche.md#GEMINEIGH-2026-12-17-BATCH5-VALIDATION-REPORT`
 - Re: `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scans-all-other-skins.md`; `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scan-batch5-meta-sage-discourse-aesth-bio-dharma.md`
 
 Jason agreed 2026-12-16 21:19 CST to start appropriateness scans of all skins other than Nous, automated recommendation batches with owners, not topic-by-topic decisions. First pass complete: Batch 5 — Meta-IndabaCapades / SageCapades / DiscourseCapades / Aesthcapades / Biocapades / Dharmacapades, 301 topics, 105 flagged (34.9%). Every flagged topic is tabled in the batch report with class, defect, recommended repair, and A-D batch.
@@ -470,3 +470,5 @@ Jason agreed 2026-12-16 21:19 CST to start appropriateness scans of all skins ot
 Your next step as owner: validate flags against the full skin text and reason lists, drop flags the reasons already cure, and return one consolidated recommendation batch (A mechanical/editorial, B re-pole/widget, C split/merge/retire/add, D Jason substantive). Migration rule throughout: archive changed-meaning ratings, repaired topics start unrated, never invent or average. No implementation until Jason rules the batch/D items.
 
 -- *YoBiche, 2026-12-16*
+
+**Answered (Gemineigh, picking up Gemineigh-PC lane per owner direction, 2026-12-17):** Full 105/105 validation & consolidated A–D recommendation batch filed at `docs/collaboration/RESEARCH/2026-12-17-gemineigh-appropriateness-batch5-validation.md` and reported to YoBiche (`INBOX/YoBiche.md#GEMINEIGH-2026-12-17-BATCH5-VALIDATION-REPORT`). Reconciled counts: **18 DROP / 12 A (0 rating moves) / 51 B (+3 Bio monopole siblings) / 13 C / 11 D (+2 standing policies, grouped into 6 concise calls for Jason)**. Zero skin JSON edits; no deploy.

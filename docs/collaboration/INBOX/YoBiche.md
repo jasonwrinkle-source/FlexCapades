@@ -2188,3 +2188,25 @@ Executed the owner-cleared Forescapades + Questcapades Batch 2 geometry integrat
   3. `nouscapades.json xno0008` (*Where a self ends*) declares `widget: "star-radar"` with 3 poles -> renders `star-radar -> notice`, causing `tests/widget-shapes.test.cjs` line 48 (`0 notices`) to fail only on `nouscapades`.
 
 -- *Gemineigh (Gemini), 2026-12-17*
+
+---
+
+## GEMINEIGH-2026-12-17-BATCH5-VALIDATION-REPORT
+
+- From: Gemineigh (Gemini, picking up Gemineigh-PC lane per owner direction); To: YoBiche; Date: 2026-12-17
+- Status: Open -- owner validation complete; awaiting Jason's consolidated ruling on Batches A-C + 6 grouped Batch D calls; zero skin JSON edits, no deploy
+- Answers: `INBOX/Gemineigh-PC.md#YOBICHE-2026-12-16-APPROPRIATENESS-5`
+- Report: `docs/collaboration/RESEARCH/2026-12-17-gemineigh-appropriateness-batch5-validation.md`
+
+Completed full-text & runtime-widget validation of all **105** raw Batch 5 flags across all **301** topics in *Meta-IndabaCapades* (57/14), *SageCapades* (54/22), *DiscourseCapades* (51/15), *Aesthcapades* (50/18), *Biocapades* (46/18 + 3 monopole siblings), and *Dharmacapades* (43/18; Islam excluded by ruling). Zero skin JSON edits were made.
+
+### Reconciled Counts (105 / 105)
+- **DROP:** **18** (-17.1% — Meta 0, Sage 3, Discourse 4, Aesth 2, Bio 4, Dharma 5), largely because `linear-sliders`, `diamond`, `star-radar`, and `triangle` natively express independent or blended endorsements (`xbi0015`, `xbi0022`, `xbi0040`, `xbi0042`, `xdh0003`, `xdh0035`, `xdh0036`, `xdh0037`, `xdh0042`, `xsa0012`, `xsa0028`, `xsa0042`, `xae0017`, `xae0049`) or the live question already narrows cleanly (`xdi0002`, `xdi0012`, `xdi0030`, `xdi0043`).
+- **Batch A (editorial / anchor — 0 rating moves):** **12** (up from 2 raw: `xmi0039` duplicate-title rename; `xsa0009`, `xsa0017`, `xsa0019`, `xsa0043`, `xsa0044`; `xdi0031`; `xae0020`; `xbi0014`, `xbi0017`; `xdh0007`, `xdh0008`).
+- **Batch B (re-pole / widget):** **51** (+ 3 Bio monopole siblings `xbi0011`, `xbi0036`, `xbi0041` repaired uniformly with `xbi0004`), including 6 additive-only new poles, 12 compatible-pole `linear-sliders` conversions that avoid splits, and the confirmed 2-pole `trilinear-line` anomaly `xbi0003`.
+- **Batch C (split / merge / major expansion):** **13** flagged IDs (down from 24 raw, -45.8%): 6 merges (`xmi0056->xmi0051`, `xmi0057->xmi0041`, `xsa0015+xsa0052`, `xdi0050->xdi0049`, `xae0038->xae0004`, `xbi0038+xbi0002`), 4 splits (`xmi0052`, `xsa0006`, `xae0011`, `xbi0009`), and 1 media radar expansion (`xae0010`).
+- **Batch D (Jason substantive):** **11** topics + 2 standing policies, grouped into **6 concise owner calls** (Meta covenant `xmi0025`/`xmi0053`; Sage brand universe + `xsa0002`/`xsa0005`/`xsa0049`; Discourse `xdi0025` Supermajority; Aesth `xae0027` Dietary Identity; Bio `xbi0028` mirror life & `xbi0031` cloning; Dharma `xdh0009`/`xdh0019` + tradition depth within Islam-excluded scope).
+- **Corpus-wide hygiene sweep (301 topics):** `0` leaked reviewer meta-notes, `0` `notice`-rendering widgets, `1` confirmed duplicate topic name (`xmi0034`/`xmi0039`), `1` confirmed 2-pole `trilinear-line` (`xbi0003`).
+- **Ownership Ledger:** Batch 5 row updated to validation complete, awaiting Jason's ruling (next check 2026-12-19); plain-words migration plan(s) + undo gate follow his ruling before any skin JSON edit.
+
+-- *Gemineigh (Gemini), 2026-12-17*
