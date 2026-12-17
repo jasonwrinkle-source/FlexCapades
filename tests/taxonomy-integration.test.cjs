@@ -60,8 +60,8 @@ let totalReasons = 0;
 for (const [skin, poles, reasons] of [
   ['poliscapades', 372, // 333 -> 372 unified grounding + Batch A/B/C geometry integration (2026-12-16: 111 -> 117 topics)
      1214], // 1143 -> 1214 unified grounding (Slices 1-7B-2) + geometry migration (2026-12-16)
-  ['sexcapades', 743, // 747 - 4 geometry merges t0155->t0154, t0312->t0089 (Jason approved 2026-12-16, carried 2026-12-17)
-     1600], // grounding 2026-12-14 whole skin 1492 -> 1538; followup-29 grounding 2026-12-15 -> 1600 (re-frozen 2026-12-16)
+  ['sexcapades', 786, // Batch 1 appropriateness (Jason rulings 2026-12-17): 377 category topics/750 poles + 12 unchanged parentTopics/36 poles
+     1764], // 1656 category reasons + 108 parentTopic reasons; was 743/1600 pre-Batch-1 (re-frozen 2026-12-17)
 ]) {
   const data = JSON.parse(fs.readFileSync(path.join(root, `app/data/skins/${skin}.json`), 'utf8'));
   let skinPoles = 0;
@@ -105,8 +105,8 @@ for (const [skin, poles, reasons] of [
   totalPoles += skinPoles;
   totalReasons += skinReasons;
 }
-assert.equal(totalPoles, 1115); // 372 Polis (2026-12-16 unified integration) + 743 Sex (after 2026-12-16 merges)
-assert.equal(totalReasons, 2814); // 1214 Polis (2026-12-16 unified integration) + 1600 Sex
+assert.equal(totalPoles, 1158); // 372 Polis (2026-12-16 unified integration) + 786 Sex (Batch 1, 2026-12-17)
+assert.equal(totalReasons, 2978); // 1214 Polis (2026-12-16 unified integration) + 1764 Sex (Batch 1)
 
 // Every Stage-1 reason ID survives reconciliation (version, don't rewrite):
 // added reasons continue the pole's numbering beyond the Stage-1 count.

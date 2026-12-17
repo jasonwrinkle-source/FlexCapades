@@ -271,7 +271,7 @@ def validate(skins_root, base_ref, strict_source):
         # record's `new` value exactly (the correction is applied, not just
         # normalized away for the invariance comparison above).
         for corr in record.get("content_corrections", []):
-            if corr.get("skin") != skin:
+            if corr.get("skin") != skin or corr.get("superseded"):
                 continue
             topic = topics.get(corr.get("topic"))
             research = topic.get("research") if topic else None
@@ -300,7 +300,27 @@ def validate(skins_root, base_ref, strict_source):
             skin == "poliscapades"
             and isinstance(record.get("polisUnifiedIntegration20261216"), dict)
         )
-        if polis_unified:
+        sex_batch1 = (
+            skin == "sexcapades"
+            and isinstance(record.get("sexBatch1Appropriateness20261217"), dict)
+        )
+        if sex_batch1:
+            batch1 = record["sexBatch1Appropriateness20261217"]
+            for retired_tid in batch1.get("tombstoneTopics", []):
+                if retired_tid in topics:
+                    errors.append(f"{skin} tombstone topic {retired_tid} still present")
+            for added_tid in batch1.get("addedTopics", []):
+                if added_tid not in topics:
+                    errors.append(f"{skin} added topic {added_tid} missing")
+            # Live research poles are the Batch-1 truth (give/receive/
+            # self and declared multi-pole keys alike); expected
+            # reasonLists come from record.poles, re-frozen same landing.
+            topic_pole_iter = [
+                (tid, list(t.get("research", {}).keys()))
+                for tid, t in topics.items()
+                if isinstance(t.get("research"), dict)
+            ]
+        elif polis_unified:
             geom = record["polisUnifiedIntegration20261216"].get("geometry", {})
             for retired_tid in geom.get("retiredTopics", []):
                 if retired_tid in topics:
@@ -336,12 +356,14 @@ def validate(skins_root, base_ref, strict_source):
             # recorded under record.perPoleConversion + record.poles.
             pole_list = list(poles)
             conv = record.get("perPoleConversion", {})
-            if conv.get("skin") == skin and topic_id in conv.get("editorialRoles", {}):
+            # Batch 1 live research keys are already final; the legacy
+            # conversion adjustments below would double-count poles.
+            if not sex_batch1 and conv.get("skin") == skin and topic_id in conv.get("editorialRoles", {}):
                 pole_list = [p for p in pole_list if p != "self"] + ["give", "receive"]
             # Grounding integration (Jason, 2026-12-14): Sex t0381 legacy
             # research.self split into declared grow/shrink poles, recorded
             # under record.groundingIntegration20261214 + record.poles.
-            if skin == "sexcapades" and topic_id == "t0381":
+            if not sex_batch1 and skin == "sexcapades" and topic_id == "t0381":
                 pole_list = [p for p in pole_list if p != "self"] + ["grow", "shrink"]
             for pole_key in pole_list:
                 research = topic.get("research", {}).get(pole_key)
@@ -371,8 +393,20 @@ def validate(skins_root, base_ref, strict_source):
                         id_topics = [topic_id]
                         if topic_id in survivor_retired:
                             id_topics.append(survivor_retired[topic_id])
+                        if sex_batch1:
+                            # Split children carry parent reason IDs
+                            # verbatim (recorded map only).
+                            id_topics += record["sexBatch1Appropriateness20261217"].get(
+                                "carriedReasonIdPoles", {}).get(record_key, [])
+                        carried_prefixes = []
+                        if sex_batch1:
+                            carried_prefixes = record["sexBatch1Appropriateness20261217"].get(
+                                "carriedReasonIdPoles", {}).get(record_key, [])
                         if not re.fullmatch(
                             rf"R:(?:{'|'.join(re.escape(t) for t in id_topics)}):{re.escape(pole_key)}#\d+", rid
+                        ) and not any(
+                            re.fullmatch(rf"R:{re.escape(cp)}#\d+", rid)
+                            for cp in carried_prefixes
                         ):
                             errors.append(f"{skin} bad reason id {rid}")
                     elif reason.get("id") != expected_id:

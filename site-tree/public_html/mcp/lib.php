@@ -1819,7 +1819,7 @@ function cap_ratings_file(): string {
    or an older one) must never be read back or exported as if it meant
    the new question. The row stays in the private file as archive;
    reads skip it. New rows stamp the current taxonomy version. */
-const CAP_TAXONOMY_VERSION = '2026-12-17.1';
+const CAP_TAXONOMY_VERSION = '2026-12-17.2';
 const CAP_NOUS_ARCHIVED_TOPICS = [
     'xno0002' => true, 'xno0008' => true, 'xno0010' => true,
     'xno0030' => true, 'xno0035' => true, 'xno0040' => true,
@@ -1911,6 +1911,108 @@ function cap_is_archived_polis_row(array $row): bool {
     return !is_string($version) || $version < '2026-12-17';
 }
 
+
+/* Sex appropriateness Batch 1 (2026-12-17.2): changed/retired Sex
+   topics archive pre-batch rows the same way; reads/exports skip
+   them, nothing is averaged or reinterpreted. */
+const CAP_SEX_BATCH1_ARCHIVED_TOPICS = [
+    't0004' => true,
+    't0017' => true,
+    't0021' => true,
+    't0036' => true,
+    't0049' => true,
+    't0081' => true,
+    't0082' => true,
+    't0084' => true,
+    't0086' => true,
+    't0098' => true,
+    't0101' => true,
+    't0121' => true,
+    't0122' => true,
+    't0124' => true,
+    't0125' => true,
+    't0126' => true,
+    't0127' => true,
+    't0129' => true,
+    't0130' => true,
+    't0132' => true,
+    't0136' => true,
+    't0140' => true,
+    't0142' => true,
+    't0143' => true,
+    't0148' => true,
+    't0166' => true,
+    't0167' => true,
+    't0168' => true,
+    't0176' => true,
+    't0181' => true,
+    't0195' => true,
+    't0196' => true,
+    't0206' => true,
+    't0212' => true,
+    't0230' => true,
+    't0237' => true,
+    't0239' => true,
+    't0244' => true,
+    't0245' => true,
+    't0246' => true,
+    't0247' => true,
+    't0263' => true,
+    't0266' => true,
+    't0267' => true,
+    't0268' => true,
+    't0269' => true,
+    't0271' => true,
+    't0275' => true,
+    't0278' => true,
+    't0279' => true,
+    't0280' => true,
+    't0281' => true,
+    't0286' => true,
+    't0287' => true,
+    't0306' => true,
+    't0309' => true,
+    't0311' => true,
+    't0316' => true,
+    't0318' => true,
+    't0319' => true,
+    't0321' => true,
+    't0322' => true,
+    't0326' => true,
+    't0334' => true,
+    't0336' => true,
+    't0346' => true,
+    't0347' => true,
+    't0359' => true,
+    't0370' => true,
+    't0371' => true,
+    't0379' => true,
+    't0380' => true,
+    't0384' => true,
+    't0385' => true,
+    't0406' => true,
+    't0407' => true,
+    't0409' => true,
+    't0414' => true,
+    't0415' => true,
+    't0418' => true,
+    't0423' => true,
+    't0424' => true,
+    't0430' => true,
+    't0433' => true,
+    't0434' => true,
+    't0435' => true,
+    't0436' => true,
+    't0437' => true,
+];
+
+function cap_is_archived_sex_batch1_row(array $row): bool {
+    if (($row['skin'] ?? null) !== 'sexcapades') return false;
+    if (!isset(CAP_SEX_BATCH1_ARCHIVED_TOPICS[(string)($row['topic_id'] ?? '')])) return false;
+    $version = $row['taxonomy_version'] ?? '';
+    return !is_string($version) || $version < '2026-12-17.2';
+}
+
 function cap_record_rating_row(array $args, ?string $profileUuid): array {
     $entry = [
         'at' => gmdate('c'),
@@ -1939,6 +2041,7 @@ function cap_read_ratings(?string $profileUuid, int $limit = 200): array {
         if (cap_is_archived_nous_row($row)) continue;
         if (cap_is_archived_geometry_row($row)) continue;
         if (cap_is_archived_polis_row($row)) continue;
+        if (cap_is_archived_sex_batch1_row($row)) continue;
         $out[] = $row;
     }
     return $limit > 0 ? array_slice($out, -$limit) : $out;

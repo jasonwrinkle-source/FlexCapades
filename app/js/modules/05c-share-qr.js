@@ -402,6 +402,11 @@
             if (sxTaxonomyVersion < "2026-12-17" && e.sk === "poliscapades") {
                 throw new Error("This QR card was printed before the Polis map was rebuilt, so its Polis ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
             }
+            // Sex appropriateness Batch 1 (2026-12-17.2) changed Sex
+            // topic indices and meanings (368 -> 377 topics).
+            if (sxTaxonomyVersion < "2026-12-17.2" && e.sk === "sexcapades") {
+                throw new Error("This QR card was printed before the Sex map was rebuilt, so its Sex ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
+            }
             return (e.t || []).forEach(e => {
                 const t = r(e[0]);
                 t && (d[t] = [ String(e[1] || "") ], dShared[t] = !0);

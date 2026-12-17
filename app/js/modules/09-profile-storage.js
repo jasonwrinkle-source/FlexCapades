@@ -7,7 +7,7 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 12;
+  var PROFILE_STORAGE_VERSION = 13;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -759,6 +759,159 @@ window.SX.sxInit(function () {
           prof.taxonomyVersion = "2026-12-17.1";
         });
         payload.v = 12;
+      }
+      if (v === 12) {
+        // v12 -> v13: Sex appropriateness Batch 1 (2026-12-17.2,
+        // Jason rulings 2026-12-17). 88 Sex topics were re-poled,
+        // split, refocused, or retired (20 tombstones), so a
+        // pre-batch rating cannot be carried onto the new meaning.
+        // Archive the exact old rating and provenance in
+        // droppedKeys and return unrated; never averaged or
+        // reinterpreted. Import path: sxMigrateSexBatch1.
+        var sexBatch1Archive = {
+          t0004: "Reward & correction",
+          t0017: "Female Supremacy",
+          t0021: "Pro Domme",
+          t0036: "Speech restriction",
+          t0049: "Waterbondage",
+          t0081: "Ball Kicking",
+          t0082: "Ballbusting",
+          t0084: "Cock and Ball Torture",
+          t0086: "Knife Play",
+          t0098: "Temperature",
+          t0101: "Electrical Play",
+          t0121: "ABDL",
+          t0122: "DDlg",
+          t0124: "Infantilism",
+          t0125: "Caregiver",
+          t0126: "Mommy/girl",
+          t0127: "Authority roles",
+          t0129: "Doctor/patient",
+          t0130: "Medical",
+          t0132: "Gor",
+          t0136: "Pet",
+          t0140: "Creature fantasy",
+          t0142: "Historical",
+          t0143: "Pirates",
+          t0148: "Robots",
+          t0166: "Heels & boots",
+          t0167: "High Heels",
+          t0168: "Pumps",
+          t0176: "Uniforms (general)",
+          t0181: "Lingerie",
+          t0195: "Inflatables",
+          t0196: "Harnesses",
+          t0206: "Bald Girls",
+          t0212: "Depilation",
+          t0230: "BBC",
+          t0237: "Body worship",
+          t0239: "Degradation",
+          t0244: "Fear",
+          t0245: "Fear Play",
+          t0246: "Interrogation",
+          t0247: "Military Interrogation",
+          t0263: "Dirty talk",
+          t0266: "Watching & being watched",
+          t0267: "Private Media",
+          t0268: "Performance for a partner",
+          t0269: "Public Play",
+          t0271: "Sexting",
+          t0275: "Fetish Models",
+          t0278: "Threesomes",
+          t0279: "Group encounters",
+          t0280: "Swinging",
+          t0281: "Bull / Hotwife / Cuckold",
+          t0286: "FMF threesomes",
+          t0287: "Interracial Sex",
+          t0306: "Penetration",
+          t0309: "Stretching",
+          t0311: "Pumping",
+          t0316: "Squirting",
+          t0318: "Cowgirl",
+          t0319: "Doggystyle",
+          t0321: "Reverse cowgirl",
+          t0322: "Spooning",
+          t0326: "Orgasm control",
+          t0334: "Edge Play",
+          t0336: "Tease & Denial",
+          t0346: "Liquor",
+          t0347: "Douching",
+          t0359: "Acts of service",
+          t0370: "French Maids",
+          t0371: "Maid",
+          t0379: "Mythical creatures",
+          t0380: "Aliens",
+          t0384: "Gender Play",
+          t0385: "Crossdressing",
+          t0406: "Cuckqueen / stag / vixen",
+          t0407: "Top / bottom / side",
+          t0409: "Sensation / power / intimacy",
+          t0414: "Orgasm dynamics",
+          t0415: "Intimacy geometry",
+          t0418: "Erotic intimacy languages",
+          t0423: "BDSM archetypes",
+          t0424: "Sensory modalities",
+          t0430: "Exclusivity & Openness",
+          t0433: "Compersion",
+          t0434: "24/7 or scene-only",
+          t0435: "Financial domination",
+          t0436: "MMF threesomes",
+          t0437: "Race play"
+        };
+        var sexSections = ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"];
+        var profiles13 = payload.profiles || {};
+        Object.keys(profiles13).forEach(function (pid) {
+          var entry = profiles13[pid];
+          var prof = entry && typeof entry === "object" && entry.data && typeof entry.data === "object"
+            ? entry.data : entry;
+          if (!prof || typeof prof !== "object" || prof.sampleProfile) return;
+          if (typeof prof.taxonomyVersion === "string" && prof.taxonomyVersion >= "2026-12-17.2") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          if (skin && skin !== "sexcapades") return;
+          if (!skin && !(prof.ratings && Object.keys(prof.ratings).some(function (k) { return /^t\d{4}$/.test(k); }))) return;
+          if (!Array.isArray(prof.droppedKeys)) prof.droppedKeys = [];
+          Object.keys(sexBatch1Archive).forEach(function (tid) {
+            sexSections.forEach(function (section) {
+              var map = prof[section];
+              if (!map || typeof map !== "object" || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+              var rec = { key: tid, section: section, value: map[tid],
+                kind: "retired", label: sexBatch1Archive[tid] };
+              var exists = prof.droppedKeys.some(function (old) {
+                return old && old.key === rec.key && old.section === rec.section &&
+                  JSON.stringify(old.value) === JSON.stringify(rec.value);
+              });
+              if (!exists) prof.droppedKeys.push(rec);
+              delete map[tid];
+            });
+          });
+          var history13 = prof.conversationHistory;
+          if (history13 && typeof history13 === "object") {
+            [ "entries", "futureQuestions" ].forEach(function (section) {
+              if (!Array.isArray(history13[section])) return;
+              var kept13 = [];
+              history13[section].forEach(function (entry) {
+                var tid = entry && entry.topic;
+                if (tid && Object.prototype.hasOwnProperty.call(sexBatch1Archive, tid)) {
+                  var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: sexBatch1Archive[tid] };
+                  var exists = prof.droppedKeys.some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                      JSON.stringify(old.value) === JSON.stringify(rec.value);
+                  });
+                  if (!exists) prof.droppedKeys.push(rec);
+                } else kept13.push(entry);
+              });
+              history13[section] = kept13;
+            });
+            if (history13.fatigue && typeof history13.fatigue === "object") {
+              Object.keys(sexBatch1Archive).forEach(function (tid) { delete history13.fatigue[tid]; });
+            }
+          }
+          if (prof.conversationFatigue && typeof prof.conversationFatigue === "object" && prof.conversationFatigue.topics) {
+            Object.keys(sexBatch1Archive).forEach(function (tid) { delete prof.conversationFatigue.topics[tid]; });
+          }
+          prof.taxonomyVersion = "2026-12-17.2";
+        });
+        payload.v = 13;
       }
       v = payload.v;
     }
