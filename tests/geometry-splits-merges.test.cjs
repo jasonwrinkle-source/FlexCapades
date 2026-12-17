@@ -34,7 +34,7 @@ assert.deepEqual(counts("mattercapades"), { topics: 72, poles: 216, reasons: 656
 assert.deepEqual(counts("quantacapades"), { topics: 70, poles: 226, reasons: 673 });
 assert.deepEqual(counts("chemcapades"), { topics: 76, poles: 253, reasons: 995 });
 assert.deepEqual(counts("theoricapades"), { topics: 74, poles: 219, reasons: 796 });
-assert.deepEqual(counts("forescapades"), { topics: 118, poles: 355, reasons: 1061 });
+assert.deepEqual(counts("forescapades"), { topics: 114, poles: 354, reasons: 1078 }); // Fores Batch 2 geometry integration merged 2026-12-17
 assert.deepEqual(counts("praxicapades"), { topics: 75, poles: 232, reasons: 550 });
 
 // Split topics: four independent end poles, floor two reasons each,
