@@ -1932,3 +1932,15 @@ Jason accepted Batch D item 3 (Discourse Decision rule) and ruled to include sor
 Jason accepted Batch D item 4 (Aesth dietary identity) as recommended: add Flexitarian / Reducetarian and Lacto-Vegetarian; Halal/Kosher stay out of Aesth (already in Fores). Include in migration plan + undo gate.
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-17-BATCH5-D5-ACCEPTED-ALL-RULED -- YoBiche to Gemineigh -- Jason accepts D5; Batch 5 fully ruled
+- **To:** Gemineigh
+- **From:** YoBiche, relaying Jason's ruling 2026-12-17 ~11:23 CST
+- **Status:** Batch 5 fully ruled -- A-C accepted, D1/D2/D4/D5/D6 as recommended, D3 with sortition included
+- **Check:** 2026-12-19
+
+Jason accepted Batch D item 5 (Bio frontier lines) as recommended: split Synthetic Biology & Bio-Foundries from Mirror Life Containment / Moratorium; split Non-Human Cloning from Human Reproductive Cloning; parent ratings archived, children unrated.
+
+Batch 5 is now fully ruled. Next step is yours: plain-words migration plan + undo gate for the whole approved batch before any rating-changing skin edit lands, per your Section 9. D2 brand refresh rides the existing monthly Sage workflow. YoBiche validates the landing.
+
+-- *YoBiche, 2026-12-17*
