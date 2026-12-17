@@ -612,6 +612,37 @@ def verify_mcp(tar, names):
             raise AssertionError(f"root .htaccess lacks MCP route {needle}")
 
 
+def verify_songbook(tar, names, app_html):
+    """Gate (2026-12-17, Jason): songbook demoted to its own page —
+    culture, not manual. The standalone page ships with the seven
+    existing tracks and the idle cache-warming; the app boot path
+    carries no player, no cueing, no audio — only the avatar's plain
+    /songbook/ link. Intro leads the front door."""
+    page = "capades.io/public_html/songbook/index.html"
+    if page not in names:
+        raise AssertionError(f"Missing songbook page: {page}")
+    sb = tar.extractfile(page).read().decode("utf-8")
+    if sb.count("<audio ") != 7:
+        raise AssertionError("songbook page must carry the seven existing tracks")
+    for needle in ("a room where a conversation can see itself",
+                   "The Shape We Make", "requestIdleCallback",
+                   'preload="none"', "https://flex.capades.io/"):
+        if needle not in sb:
+            raise AssertionError(f"songbook page lacks {needle}")
+    if 'href="/songbook/"' not in app_html:
+        raise AssertionError("app.html avatar lacks plain /songbook/ link")
+    for banned in ("avatar-music.js", "sx-songbook.js", "Play the verse"):
+        if banned in app_html:
+            raise AssertionError(f"app.html still surfaces songbook player: {banned}")
+    qs = tar.extractfile(
+        "capades.io/public_html/hosted/quickstart.html").read().decode("utf-8")
+    if "A room that remembers" not in qs or 'href="/songbook/"' not in qs:
+        raise AssertionError("quickstart lacks room-that-remembers lead / songbook link")
+    comp = tar.extractfile(
+        "capades.io/public_html/hosted/companion.html").read().decode("utf-8")
+    if "A room that remembers" not in comp or 'href="/songbook/"' not in comp:
+        raise AssertionError("companion lacks room-that-remembers lead / songbook link")
+
 def verify_app_tarball(tar_path, build_num):
     print("Verifying app tarball...")
     with tarfile.open(tar_path, "r:gz") as tar:
@@ -752,6 +783,9 @@ def verify_all_tarball(tar_path, build_num):
 
         # MCP widget server: canonical tree present, no secrets aboard
         verify_mcp(tar, names)
+
+        # Songbook demotion: own page, plain link, intro leads
+        verify_songbook(tar, names, app_html)
 
         # Check .htaccess no-cache rule
         f_ht = tar.extractfile("capades.io/public_html/.htaccess")

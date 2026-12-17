@@ -98,7 +98,7 @@
       font-weight: 700;
     }
 
-    .lede {
+    .lede, .room-lede {
       max-width: 670px;
       margin: 22px 0 0;
       color: var(--muted);
@@ -106,7 +106,7 @@
       line-height: 1.55;
     }
 
-    .lede strong { color: var(--text); font-weight: 600; }
+    .lede strong, .room-lede strong { color: var(--text); font-weight: 600; }
 
     .actions {
       display: flex;

@@ -1,6 +1,6 @@
 /* ---- inline block 1 (document order) ---- */
 
-      /* GATE APP HEADER — About dialog + avatar music.
+      /* GATE APP HEADER — About dialog. (Avatar music demoted to /songbook/ 2026-12-17.)
          Self-contained; does not import the app bundle. The verse is the
          app's hypermap verse (avatar-music.js TABLE "hypermap"). The mp3s
          are not in the repo yet (Jason adds them from his machine), so a
@@ -8,9 +8,6 @@
          crash, no console error storm. */
       (function () {
         "use strict";
-        var VERSE_URL = "/hosted/assets/audio/the-explainer/e1/verse-hypermap.mp3";
-        var VERSE_LABEL = "Hypermap";
-
         /* ---- About dialog ---- */
         var aboutBtn = document.getElementById("gateAppAboutBtn");
         var aboutDlg = document.getElementById("gateAboutDialog");
@@ -24,90 +21,9 @@
           });
         }
 
-        /* ---- Avatar music (play/stop) ---- */
-        var btn = document.getElementById("gateAvatarMusicBtn");
-        var audio = null;
-        var seq = 0;
-        var warned = false;
-
-        function setIdle() {
-          if (!btn) return;
-          btn.classList.remove("is-playing");
-          btn.classList.remove("is-loading");
-          btn.setAttribute("aria-pressed", "false");
-          btn.setAttribute("aria-label", "Play the verse for the " + VERSE_LABEL);
-        }
-        function setPlaying() {
-          if (!btn) return;
-          btn.classList.remove("is-loading");
-          btn.classList.add("is-playing");
-          btn.setAttribute("aria-pressed", "true");
-          btn.setAttribute("aria-label", "Stop the verse for the " + VERSE_LABEL);
-        }
-        function ensureAudio() {
-          if (audio) return audio;
-          audio = new Audio();
-          audio.preload = "none";
-          audio.addEventListener("ended", function () { setIdle(); });
-          audio.addEventListener("playing", function () { setPlaying(); });
-          audio.addEventListener("error", function () {
-            /* One quiet warn per attempt at most; never an error storm.
-               Also pause the element so its state matches the idle button. */
-            try { audio.pause(); } catch (e) {}
-            if (!warned) { warned = true; console.warn("Gate music: verse audio could not be loaded (" + VERSE_URL + ")"); }
-            setIdle();
-          });
-          return audio;
-        }
-        function playVerse() {
-          if (!btn) return;
-          if (btn.classList.contains("is-playing") || btn.classList.contains("is-loading")) return;
-          warned = false;
-          var mySeq = ++seq;
-          var a = ensureAudio();
-          btn.classList.add("is-loading");
-          btn.setAttribute("aria-pressed", "true");
-          btn.setAttribute("aria-label", "Stop the verse for the " + VERSE_LABEL);
-          try { a.src = VERSE_URL; } catch (e) { setIdle(); return; }
-          var p = null;
-          try { p = a.play(); } catch (e) { setIdle(); return; }
-          if (p && typeof p.then === "function") {
-            p.then(function () {
-              if (mySeq !== seq) return;
-              setPlaying();
-            }, function () {
-              if (mySeq !== seq) return;
-              setIdle();
-            });
-          } else {
-            setPlaying();
-          }
-        }
-        function stopVerse() {
-          seq++;
-          if (audio) { try { audio.pause(); } catch (e) {} }
-          setIdle();
-        }
-        function toggleVerse() {
-          if (!btn) return;
-          if (btn.classList.contains("is-playing") || btn.classList.contains("is-loading")) stopVerse();
-          else playVerse();
-        }
-        if (btn) btn.addEventListener("click", toggleVerse);
-        setIdle();
-
-        /* Auto-play on Enter: called from the Enter click handler (a user
-           gesture, so autoplay-with-sound is allowed). Only starts when
-           nothing is playing. */
-        window.sxGateMusicAutoPlay = function () { playVerse(); };
-        window.sxGateMusicState = function () {
-          return { playing: !!(btn && btn.classList.contains("is-playing")),
-                   loading: !!(btn && btn.classList.contains("is-loading")),
-                   src: audio ? (audio.getAttribute("src") || null) : null,
-                   paused: audio ? audio.paused : true,
-                   readyState: audio ? audio.readyState : 0 };
-        };
+        /* Songbook demoted 2026-12-17: avatar is a plain link to /songbook/; no player here. */
       })();
+
     
 /* ---- inline block 2 (document order) ---- */
 
