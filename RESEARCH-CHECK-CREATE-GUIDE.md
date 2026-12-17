@@ -194,6 +194,57 @@ explicitly asked to do both).
 
 ---
 
+
+### 2.8 Appropriateness and conglomeration check (amendment, 2026-12-17)
+
+*Added 2026-12-17 from two audits of the existing skins: the appropriateness
+scans (26 skins, 556 of 1,880 topics flagged) and the
+conglomeration/expression-loss audit (238 multi-pole and identity topics,
+99 flagged). When CHECKing a skin's research, also check the skin's topics
+themselves against this list and report flags by topic name; when CREATEing,
+treat it as a pre-flight list the research must not paper over. The
+authoring version lives in the whole-cloth guide §7.1.*
+
+- [ ] **One question, one kind.** Flag any topic whose poles mix kinds —
+  role + appetite + dynamic + identity + belief + practice + sensation on
+  one widget. Bad example: "BDSM archetypes" (roles, appetites, a dynamic,
+  and fluidity itself on one radar). Sound example: Dietary Identity (one
+  kind, dietary pattern). A clean 2×2 or competing answers to one question
+  passes.
+- [ ] **No self-declared identity topics.** Flag rated topics asking which
+  archetype/type/tradition/home-branch the rater claims. Archetypes must
+  fall out of ratings on concrete topics; identity labels belong in
+  unrated profile fields. Topics about how archetypes are used pass.
+- [ ] **No conglomerate double-counting.** Flag umbrella topics whose poles
+  are each covered by finer topics, unless the umbrella is explicitly
+  unscored (headline/priority). Flag meta/combo poles ("Pluralism",
+  "Portfolio", "Both", "Hybrid") that double-count neighbours. Priority
+  radars pass only if excluded from scoring.
+- [ ] **Expression loss named.** Where research proposes merging, lumping,
+  or retiring topics, check it names what finer expression dies — including
+  abstract appetite (e.g. pain as such) that fine-grained implement topics
+  do not cover. A conglomerate carrying expression no finer topic holds
+  must not be retired before gap topics or profile fields exist.
+- [ ] **Shape fits the question.** Flag forced axes where compatible
+  positions cannot both be affirmed (needs independent sliders), missing
+  middle/other side, two questions in one topic, false spectra, and
+  scope-partitioned poles. Flag pole counts forced into 2–4 or padded to
+  fill a widget; same-kind radars of 5–10 poles are legitimate.
+- [ ] **Additions audited harder.** Topics added after a skin's core spine
+  flagged at 67% in the Nous pilot vs 15% for core. Weight the check
+  toward later additions and say so in the report.
+- [ ] **Reasons grounded, proxies labelled.** Per §2.3, plus: a proxy
+  statistic passes only if disclosed as a proxy with its real population;
+  flag undisclosed proxies, wrong denominators, and opposite-pole figures.
+  Reasons must be recognisable in speech (matched in conversation,
+  taggable as influential by the person).
+- [ ] **Migration law respected in any proposed revision.** Archive-not-
+  average; additive poles keep ratings, new poles at no position; splits
+  archive the parent, children unrated; merges never average; missing
+  rating is "no position", never neutral, never inferred.
+
+---
+
 ## 3. How to CREATE research (following the given structure)
 
 You are given a skin (its JSON: topics, poles, archetypes, samples, ratings) and

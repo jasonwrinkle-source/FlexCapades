@@ -601,7 +601,8 @@ separate step, done by the project owner.
 - [ ] Every statistic was verified against its named source (number, population,
   year), and every `No reliable statistic found.` is backed by two recorded failed
   searches.
-- [ ] Every topic has 2, 3, or 4 poles, and the `widget` matches the pole count.
+- [ ] Every topic's pole count follows its question and the `widget` matches it
+  (slider/triangle/switchbox, or same-kind radar of 5–10 poles; §7.1).
 - [ ] Every archetype and every sample has ratings on **every** topic (§4.4).
 - [ ] No rating sets `receptivity` or `intensity` by hand — both are derived (§4.1),
   and any receptivity values present were computed with exact fractions, never float.
@@ -619,6 +620,77 @@ separate step, done by the project owner.
 
 If a box is unchecked, fix it before delivering. Do not deliver a skin with an
 unchecked box and a note saying you will fix it later.
+
+
+### 7.1 Pre-flight: appropriateness and conglomeration (amendment, 2026-12-17)
+
+*Added 2026-12-17 from two audits of the existing skins: the appropriateness
+scans (26 skins, 556 of 1,880 topics flagged — topic shape not fitting its
+question) and the conglomeration/expression-loss audit (238 multi-pole and
+identity topics, 99 flagged). New skins must not be born with these defects.
+Run this checklist over every topic before delivery; it is part of §7.*
+
+- [ ] **One question, one kind.** Every pole on a topic is the same kind of
+  thing — all roles, all appetites/activities, all dynamics, all beliefs,
+  all practices, all sensations. A radar mixing kinds (role + appetite +
+  dynamic + identity) is a defect: split it or redesign it. Bad example:
+  "BDSM archetypes" (Sovereign and Daddy/Mommy are roles, Sadist and
+  Masochist appetites, Brat a dynamic, Switch fluidity itself — ten poles,
+  four kinds). Sound example: Dietary Identity (Carnivore…Fruitarian —
+  one kind, dietary pattern, each pole asking how strongly it fits).
+  A clean 2×2 quadrant or competing answers to one question is sound, not
+  mixed.
+- [ ] **Identity falls out of ratings; it is never self-declared.** Do not
+  author a rated topic asking which archetype/type/label the rater claims
+  ("which branch are you", "which tradition", "player style"). Archetypes
+  are discovered by comparing a person's ratings on concrete topics against
+  archetype profiles. Identity and home-branch labels belong in unrated
+  profile fields. Topics *about* archetypes (how they are used) are fine;
+  topics asking the rater to pick one are not.
+- [ ] **No conglomerate double-counting.** If finer topics already cover an
+  umbrella topic's poles, the umbrella either does not exist or is unscored
+  (headline/priority only) — otherwise one appetite is counted two or
+  three layers deep in matching. Drop meta/combo poles that double-count
+  their neighbours ("Pluralism", "Portfolio", "Both", "Hybrid"). Priority
+  radars (how much each area matters) are genuine expression: keep them,
+  exclude them from scoring, and say so.
+- [ ] **Expression-loss check before any merge or lump.** Before combining
+  topics or poles, name in the research (§3.5) what finer expression dies.
+  Fine-grained specifics do not cover the abstraction: forty impact topics
+  by implement and site still leave "pain as such — sting vs thud, how
+  much" homeless. Abstract appetite needs its own home even when the
+  implements are fine-grained. Conversely, a conglomerate may be carrying
+  expression finer topics never picked up — do not retire or merge it
+  until gap topics or profile fields carry that expression.
+- [ ] **Shape fits the question (appropriateness).** For each topic check:
+  forced axis vs independent sliders (compatible positions must both be
+  affirmable — if a holder can honestly rate two poles high, they are not
+  opposite ends of one axis); missing middle or missing other side (the
+  honest "neither / both / a third answer" must have a home); two
+  questions in one topic (split); false spectrum (poles that are not
+  points on one dimension); scope-partitioned poles (poles partitioning
+  different scopes so most holders hold both). Pole count follows the
+  question: radars run 5–10 poles where the domain genuinely has that many
+  same-kind answers (heptad/octad/nonad/decad); never force a topic into
+  2–4 poles, and never pad poles to fill a widget.
+- [ ] **Additions are where failures concentrate.** In the Nous pilot the
+  core topics flagged at 15% and later additions at 67%. Audit topics
+  added after the core spine harder than the spine itself, and re-run this
+  checklist whenever topics are added to an existing skin.
+- [ ] **Reasons are research-grounded per pole.** Holder-voice, steelmanned,
+  one standalone claim each (§3.3). Statistics are verified or explicitly
+  absent; a disclosed proxy statistic is allowed only when honestly
+  labelled as a proxy with its real population — never an undisclosed
+  proxy, a wrong denominator, or a figure for the opposite pole. Reasons
+  are matched to a person in conversation and may be tagged influential by
+  the person; author them so a facilitator can recognise them in speech.
+- [ ] **Later changes obey migration law.** If this skin is later revised:
+  archive-not-average (a changed-meaning rating is archived verbatim and
+  the topic starts clean; never average two ratings into a new one);
+  additive poles keep existing ratings with new poles at no position;
+  splits archive the parent and children start unrated; merges never
+  average. A missing rating means "no position", never neutral, and
+  ratings are never extended by inference.
 
 ## 8. Independent Research Scope and Domain Registry
 

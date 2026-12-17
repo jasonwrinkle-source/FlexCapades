@@ -195,7 +195,17 @@ minor note — same rule as the research check.
   triangle. Flag any pole whose reasons (§4.3) cannot be stated in its holders'
   terms.
 - [ ] **Pole count matches the widget.** 2 poles → slider, 3 poles → triangle,
-  4 poles → switchbox (whole-cloth guide §2.3). Flag any mismatch.
+  4 poles → switchbox, 5–10 same-kind poles → radar (whole-cloth guide §2.3,
+  §7.1). Flag any mismatch, any count forced into 2–4, and any poles padded
+  to fill a widget.
+- [ ] **One question, one kind; no self-declared identity; no conglomerate
+  double-counting.** Run the appropriateness/conglomeration pre-flight
+  (whole-cloth guide §7.1; research guide §2.8, added 2026-12-17 from the
+  appropriateness scans and conglomeration audit): mixed-kind poles,
+  rated archetype/identity-label topics, umbrella topics double-counting
+  finer topics, meta/combo poles, forced axes, missing middles, and
+  unnamed expression loss are review findings, flagged by topic name.
+  Later additions are audited harder than the core spine.
 - [ ] **Questions are answerable.** Each topic's `question` is one plain question a
   rater can answer. Flag any question that is really two questions, or that no
   rater could answer from their own position.
