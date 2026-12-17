@@ -8,9 +8,7 @@ Last updated: 2026-12-17 (Clawdia). 27 of 27 skins research-grounded; Polis unif
 
 - **Deploy pull** — package 2026-12-16_2353 (deck opt-in + merge + splits/merges, gates 15/15), hosted, link expires 2026-12-19 06:17 UTC. One ssh command with MD5 already given in chat; pull when ready. Note: Polis unified integration landed after 2353, so 2353 predates it; next package after your rulings, one pull.
 - **Appropriateness Batch 1 (Sex), check 2026-12-19** — validation filed: 110 flags → A 24 mechanical, B 24 re-pole/widget, C 24 split/merge/retire/add, D 10 substantive yours, 28 dropped. Decision: accept A/B/C wholesale or amend; rule the 10 D items. No skin edits until you rule. Reconcile first: 9 flagged topics don't exist in skin, count 351 vs 380.
-- **Appropriateness Batch 2 (Fores/Polis/Quest)** — 130 flags → 35 dropped, A/B/C sorted, D 3 Fores substantive + inclusion principle. Decision: accept A/B/C, rule 3 D; Polis: one unified integration pass (recommended) or two-step. Live Fores bugs (4 unrenderable four-pole widgets, 5 leaked meta-notes) clean up once you rule.
 - **Prompt-redesign ruling, check 2026-12-19** — yours to rule.
-- **Fores/Quest migration plan signoff** — yours.
 - **Nous pilot** — 8 decisions awaiting your word.
 - **Steward meta-feedback** — your word to proceed or park.
 
