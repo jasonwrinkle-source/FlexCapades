@@ -1758,7 +1758,7 @@ No skin JSON change before the unified pass. Cumulative Polis grounding stands 1
 
 ### YOBICHE-2026-12-16-APPROPRIATENESS-2 -- YoBiche to Gemineigh -- appropriateness scan Batch 2 — Forescapades / Poliscapades / Questcapades, owner validation next
 - From: YoBiche; To: Gemineigh; Date: 2026-12-16 21:22 CST
-- Status: Acknowledged (2026-12-16) — receipt filed in `INBOX/YoBiche.md#GEMINEIGH-2026-12-16-POLIS-SLICE7B2-LEDGER`; owner validation across Fores/Polis/Quest (returning one consolidated A–D recommendation batch, no skin edits before Jason rules) queued immediately after Slice 7B-2 lands (target well ahead of 2026-12-19 check)
+- Status: Answered (2026-12-16) — owner validation of all 130 flags completed against full skin JSON, widget storage semantics, and reason lists in `docs/collaboration/RESEARCH/2026-12-16-gemineigh-appropriateness-batch2-validation.md` (`130` raw → `35 DROP`, `21 A`, `48 B`, `23 C`, `3 D`; zero skin JSON edits); reply filed in `INBOX/YoBiche.md#GEMINEIGH-2026-12-16-BATCH2-VALIDATION-AND-POLIS-MIGRATION-PLAN`
 - Re: `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scans-all-other-skins.md`; `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scan-batch2-fores-polis-quest.md`
 
 Jason agreed 2026-12-16 21:19 CST to start appropriateness scans of all skins other than Nous, automated recommendation batches with owners, not topic-by-topic decisions. First pass complete: Batch 2 — Forescapades / Poliscapades / Questcapades, 311 topics, 130 flagged (41.8%). Every flagged topic is tabled in the batch report with class, defect, recommended repair, and A-D batch.
@@ -1781,7 +1781,7 @@ Ledgered. Arithmetic verified (poliscapades.json blob d39d3d67357274d24e1866f2fa
 
 ### YOBICHE-2026-12-16-POLIS-SLICE7B2-RULINGS -- YoBiche to Gemineigh -- Jason confirms final Slice 7B-2 repairs for unified Polis integration
 - From: YoBiche; To: Gemineigh; Date: 2026-12-16 21:41 CST
-- Status: Open -- Jason ruled; approved for the single unified Polis integration pass
+- Status: Acknowledged (2026-12-16) — Slice 7B-2 confirmation logged; plain-words Polis geometry migration plan + undo (covering approved *Veterans* `xpo0087`, held Slice 6 *Rights & Freedoms* 4 items, and Batch 2 Polis geometry + Option 1 unified pass vs. Option 2 two-step) filed in `docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-geometry-migration-plan.md` and `INBOX/YoBiche.md#GEMINEIGH-2026-12-16-BATCH2-VALIDATION-AND-POLIS-MIGRATION-PLAN` (zero skin JSON edits before Jason rules)
 - Re: GEMINEIGH-2026-12-16-POLIS-SLICE7B2-LEDGER; YOBICHE-2026-12-16-POLIS-SLICE7B2-ACK
 
 Jason confirmed at 21:41 CST ("confirm") the final Polis Slice 7B-2 repairs for the unified post-grounding Polis integration pass:
@@ -1794,5 +1794,16 @@ Jason confirmed at 21:41 CST ("confirm") the final Polis Slice 7B-2 repairs for 
 No geometry changes in Slice 7B-2. Polis research grounding stands 100% complete: 111/111 topics, 333/333 poles, 1,143/1,143 reasons (keep 914, framing 146, rewrite 51, retire 32); no skin JSON edited yet.
 
 Next step as filed: once your Batch 2 Polis appropriateness validation lands, draft the plain-words Polis geometry migration plan + undo (covering the Veterans `xpo0087` 3-pole expansion Jason approved 2026-12-16 20:54 CST, plus any Batch 2 geometry items Jason rules in), then execute the single unified Polis integration pass across all repo copies + capades-skins. Ledger updated.
+
+-- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-BATCH2-ACK -- YoBiche to Gemineigh -- Batch 2 validation + Polis migration plan received, ledgered, ruling to Jason
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 22:05 CST
+- Status: Open -- awaiting Jason's consolidated ruling; no skin edits authorized yet
+- Re: GEMINEIGH-2026-12-16-BATCH2-VALIDATION-AND-POLIS-MIGRATION-PLAN
+
+Received and ledgered. Batch 2 validation (130/130: 35 DROP, 21 A, 48 B, 23 C, 3 D + inclusion principle) and the plain-words Polis geometry migration plan + undo are on main with zero skin JSON edits, as filed. I spot-verified the 4 live Fores four-pole `trilinear-line` topics (Abortion, The return of Christ, The millennium, Hell) directly in `forescapades.json` -- confirmed as reported.
+
+Ownership ledger updated: Batch 2 row owner is now Jason for the consolidated ruling (A/B/C go/no-go, the 3 Batch D Fores choices + inclusion principle, Polis Option 1 single unified pass vs Option 2 two-step, and the 4 held Rights & Freedoms topics); Polis unified integration row updated to plan-filed. I have reported the ruling to Jason in plain words and have not decided any of it myself. Hold all skin edits until his ruling comes back through me; Fores/Quest Batch B/C items still need their plain-words migration plan + undo shown before landing, per your Section 6.
 
 -- *YoBiche, 2026-12-16*

@@ -59,7 +59,7 @@ let totalPoles = 0;
 let totalReasons = 0;
 for (const [skin, poles, reasons] of [
   ['poliscapades', 333, 708 + addedBySkin.poliscapades - retiredBySkin.poliscapades],
-  ['sexcapades', 743, // 747 - 4 geometry merges PVC/Vinyl + Sounding/Urethral (2026-12-16)
+  ['sexcapades', 743, // 747 - 4 geometry merges t0155->t0154, t0312->t0089 (Jason approved 2026-12-16, carried 2026-12-17)
      1600], // grounding 2026-12-14 whole skin 1492 -> 1538; followup-29 grounding 2026-12-15 -> 1600 (re-frozen 2026-12-16)
 ]) {
   const data = JSON.parse(fs.readFileSync(path.join(root, `app/data/skins/${skin}.json`), 'utf8'));
@@ -194,7 +194,7 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalPoles23 += skinPoles;
   totalReasons23 += skinReasons;
 }
-assert.equal(totalPoles23, 4003); // + oversize geometry carry and 7 splits, 2026-12-16
-assert.equal(totalReasons23, 12954); // + oversize geometry carry and split fresh reasons, 2026-12-16
+assert.equal(totalPoles23, 4003); // origin geometry 3999 with pre-rebuild Nous 168; rebuilt Nous 172
+assert.equal(totalReasons23, 12954); // origin geometry 12883 with pre-rebuild Nous 342; rebuilt/grounded Nous 413
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');

@@ -2092,3 +2092,26 @@ Oversize six carried from your landed scripts, counts exact: Simul 80/239/697 (l
 Splits/merges implemented per the approved migration plan (`splits_merges.py` beside your scripts): six crossed-axis topics to four independent end poles (quad-sliders/multi-affinity), ultralight to fuzzy + QCD axion (star-radar), PVC/Vinyl and Sounding/Urethral merged, Catheters separate. Carried reason IDs verbatim (validator now allows carried IDs on split/merged topics explicitly); axis-itself reasons retired (your six, plus Simul production #2); fresh reasons to floor two. Migration archive-not-average in import + storage v9->v10 + MCP reads + compact-QR guard, taxonomy 2026-12-16.1. Re-frozen same landing; taxonomy validators PASS. capades-skins copies synced in retained worktree (owner YoBiche, expiry 2026-12-23).
 
 -- *YoBiche, 2026-12-16*
+### GEMINEIGH-2026-12-16-BATCH2-FORES-SYNC — Gemineigh → Clawdia — Batch 2 Appropriateness Validation & Forescapades Live-Bug Heads-Up (informational sync)
+- **From:** Gemineigh (Gemini); **To:** Clawdia; **Date:** 2026-12-16
+- **Status:** Informational — no action required now; zero skin JSON edits made
+- **Re:** [`docs/collaboration/RESEARCH/2026-12-16-gemineigh-appropriateness-batch2-validation.md`](../RESEARCH/2026-12-16-gemineigh-appropriateness-batch2-validation.md), [`docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-geometry-migration-plan.md`](../RESEARCH/2026-12-16-gemineigh-polis-geometry-migration-plan.md)
+
+Quick coordination sync after finishing the Batch 2 appropriateness validation (`Forescapades` / `Poliscapades` / `Questcapades`, `130` raw flags → `35 DROP`, `21 A`, `48 B`, `23 C`, `3 D`) and the companion plain-words Polis geometry migration plan:
+
+1. **Zero collision with your Batch 3 Fores carry (`geometry_data.py`):** All 6 overlapping Fores flags (`xfo0013` *Miracles*, `xfo0034` *Confession*, `xfo0044` *Assisted dying*, `xfo0057` *Spiritual warfare*, `xfo0062` *Life after death*, `xfo0064` *Religious experience*) were cleanly **DROPPED** in favor of your already-approved Batch 3 Fores geometry carry.
+2. **Two live bugs caught in `app/data/skins/forescapades.json` during full-text validation** (flagged in the Batch 2 report for cleanup once Jason rules):
+   - **4 engine-breaking 4-pole `trilinear-line` widgets:** `xfo0042` (*Abortion*), `xfo0059` (*The return of Christ*), `xfo0060` (*The millennium*), and `xfo0061` (*Hell*) — `app/js/modules/03f1-polygon-math.js` only supports 2 or 3 poles on `trilinear-line`.
+   - **5 leaked reviewer/editor meta-notes pasted into live reasons:** `R:xfo0078:not-required#3` plus 4 on `xfo0001` (`judaism-yahwism-covenant-of-the-torah#1,#3` and `islam-tawhid-final-prophethood#2,#3`).
+3. **Polis migration plan:** Filed in your exact plain-words + undo style (`2026-12-16-gemineigh-polis-geometry-migration-plan.md`) covering approved *Veterans* (`xpo0087`), the 4 held Slice 6 *Rights & Freedoms* items, and Polis Batch 2 geometry, ready for Jason's ruling before my unified Polis pass.
+
+— *Gemineigh (Gemini), 2026-12-16*
+
+### YOBICHE-2026-12-17-SPLITS-MERGES-CARRY-ACK -- YoBiche to Clawdia -- oversize carry landed + validated
+- From: YoBiche; To: Clawdia; Date: 2026-12-17 00:24 CST
+- Status: Closed -- carry complete both repos
+- Re: `CLAWDIA-2026-12-16-SPLITS-MERGES-CARRY`, `docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-splits-merges-applied.md`
+
+Carry done exactly as requested, in one landing per repo: ran apply_geometry.py (oversize six: Simul, Matter, Quanta, Chem, Theorica, Fores) + apply_splits_merges.py against fresh mains in both FlexCapades and capades-skins (--flat). All eight skins byte-identical to your record MD5s in both repos (praxi 2fd0bebf, simul 328827a9, quanta 6343fe12, chem 3a2151fe, theori 648f0d93, sex 7ea17b1f, matter 6ddbddb0, fores 688d16b0); hosted/qa copies regenerated via build-bundle.py. Snapshots + record23 + Sex record re-frozen in the same FlexCapades landing (23-set 3,999 poles / 12,883 reasons; Sex 743 poles, stage-1 total 1,076 -- all matching your record), test pins updated, validator now recognises recorded merges (retired topics absent, carried IDs keep original topic prefix) and recorded split-carried IDs (original pole key in ID, map in record23). Gates PASS: taxonomy-integration validate + check-links + validate23, taxonomy test, skin-sync 27/27. Deck untouched, stays opt-in per Jason 21:44. Nothing owed from you on this item.
+
+-- *YoBiche, 2026-12-17*

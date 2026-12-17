@@ -270,7 +270,16 @@
     "/home/hatch/workspace/reasonlist-all-skins-2026-12-06/SkinsWT/chemcapades.json"
    ],
    "poles": {
+    "xch0047|abiotic": "68dd8d10d5f3f1b2ae5b0eeb9d8283652e3e4ce60f2a1a1ea394e70b49829927",
+    "xch0047|biomimetic": "3ba96bddc1facf0467043166376becec18f58e0b28f39d84b89096455ce80bea",
+    "xch0047|convergent": "3ba096f43caacc713836cca00f4f08007c7a855ae70ed12cb58dc5a48c4ca159",
+    "xch0047|linear-stepwise": "7ce9dcc8c32f3364ec2185ecfd7788fe205e5900c5cbf53fc8e3c10aaf39d3cf",
+    "xch0075|human-bench-craft": "c7f921c828f6ab46bb9c24537875134962c65e4992b3f1a15a5d51b747e11931",
+    "xch0075|mechanistic-hypothesis": "56f2284035001200271ccb763e2a4c545fb4cf8b04d9cb2d18b22e8412dde884",
+    "xch0075|ml-bayesian-optimization": "3b93401b3fbbf769295b2cc9e01f5446b5358bb1ccd83f2ec0b24cee7e508e33",
+    "xch0075|robotic-automation": "e6ccdbc5fe1c87939c1ec6a8bd834ac0dc6a65bb64ce57475048fb9f5f031e7e",
     "xch0001|unconditional-mass-atom-conservation": "7133f3541be74be27b60dc054a02269ea80b8b19645c20e4943ce88b357769ca",
+    "xch0001|open-system-defect-regimes": "de42901f6619c3c88e8e2a7e4155a336d039f47d8ba179ac4e6ff37330c40511",
     "xch0002|strict-physical-realist": "5a4d72656945ff3b9971a01c41a62f5e3c00fd571f5e19db3280e2b3922ff57b",
     "xch0002|pattern-realist": "a709cc6a81f064fc8e47774eb5135db2e4e7744208a19e525b3e6cfbec171097",
     "xch0002|pure-instrumentalist": "84df716416a2f4f7f04770d9d2b551c0fb1cdc5409b5a2997b7a6e99cd70724d",
@@ -311,6 +320,7 @@
     "xch0009|superheavy-island-of-stability": "4278acef2999834110d36628bb12952bf6b45a2b6373c1fa92b05e47d42225ca",
     "xch0009|relativistic-breakdown": "e4e55ec01625776c32e519c36f738a7b93266a60fd9bf5cf99b3dfe7d54ac20e",
     "xch0063|investing-in-actinide-lanthanide-and-relativistic-fronti": "f04989fd3ab891d1b02c59ae2fbdbc8c5d1476eb74c63dd77e6cd32232cfb6fb",
+    "xch0063|light-element-mainstream-first": "0bbb83ea6b73fa48f3ee12253a8c9ca5273ccfb267c85dc57bf93cffef5c82bb",
     "xch0010|arrow-pushing-intuition": "7c90ddb6619b331ec891ffafeb592613fb5c12d5f602a65e6a8a20c59a5693e6",
     "xch0010|calibrated-heuristic": "7f6392911faf13e7bed4e51c39bd2b950d5f6e671173ae94f996bf2892b4f226",
     "xch0010|wavefunction-and-orbital-analysis": "d007cb4a046be692a9f2561bd4ee861d267f2f54295b2a46d6f26999e338787d",
@@ -332,6 +342,7 @@
     "xch0044|bounded-multi-criteria-tool": "05c3460540737e6079d2dd62e029a2631a8015f7ac791d113b16a2cbda6e4f72",
     "xch0044|ill-defined-catch-all": "27f5447ad1735f6e2622f916d61aff739babbcfa8c0dbbb24600a164b4c2b254",
     "xch0045|hammett-kie-mechanistic-rigor": "eab039e77eb671a240190f1812286339973f5fea93aa8b6c5182c1d64642cb36",
+    "xch0045|synthesis-and-scope-first": "6677fa9cc55c82e98d311c3b2ff1a021f658f32ef6451e7e66e6f062af6cefcc",
     "xch0055|fit-for-purpose-pragmatism": "62877c3ded224337fdb8988b9ab8a563a6704b28ebf8c76ccde7f2aad8302bff",
     "xch0055|standard-journal-threshold": "8aef3a8ff403f687ee5cc8ba3e17dcfc4faf9284bafe5a71811318e9543b9847",
     "xch0055|obsessive-quantitative-rigor": "3c3a5661225d1c860c25724bb3981624193a8607b156decf4560f1f7ab3239db",
@@ -475,6 +486,7 @@
     "xch0036|hybrid-workflow": "9668ca092f110c67bd334d663e47feb424fdd24fc120c19107c45c88c33e0b1e",
     "xch0036|automated": "3ce4d0c5953cb5c6d092321b2b220d997a962cc546c71e06a71f3c1592c5c97b",
     "xch0056|mandatory-negative-data-and-independent-checking": "b8f50def4a54377a83624b4852fcc43b1a07e1e700bc3c54e359942c276add15",
+    "xch0056|selective-reporting-proportionality": "4c470d926bd5950abace7230d858a605a35fb3a2edc649d8489ad9667d019ac2",
     "xch0037|electrochemical-battery-dominance": "d4d5b491dcf12d360263a8bb28034a218423f5020625a30c19fa87ea947a9842",
     "xch0037|green-hydrogen-ammonia-carriers": "878995c553b91354b61ce44a7b25dab03785c990eca3e074773b0c799f11449b",
     "xch0037|electrosynthesis-photoredox-revolution": "a213a43b538b5598bd20816841f2f13dee00822f2390e0eccde6c9b03de90fea",
@@ -510,19 +522,7 @@
     "xch0068|bulk-commodity-process-engineering": "6aff1b0ddf7c5bc6ad5d475b22d9ad9ab3535801b793de459037fa6e1eecf680",
     "xch0069|drop-in-bio-based-and-compostable-polymers": "15095074d4dc326bd049c575b34d238aa57b7bf3d2114604feaff10d764fa78d",
     "xch0069|closed-loop-chemical-depolymerization": "701028ced04340305c6d9dbcee9ce7635ca54a3b7b4f7f85efb8745f0a065383",
-    "xch0069|mechanical-recycling-and-demand-reduction": "3025588a6e4889770f7ef0598f2ea5a279f5dbfc9c12fbd7d92ea921ca888ebc",
-    "xch0001|open-system-defect-regimes": "de42901f6619c3c88e8e2a7e4155a336d039f47d8ba179ac4e6ff37330c40511",
-    "xch0045|synthesis-and-scope-first": "6677fa9cc55c82e98d311c3b2ff1a021f658f32ef6451e7e66e6f062af6cefcc",
-    "xch0047|abiotic-unnatural-disconnections": "68dd8d10d5f3f1b2ae5b0eeb9d8283652e3e4ce60f2a1a1ea394e70b49829927",
-    "xch0047|biomimetic": "3ba96bddc1facf0467043166376becec18f58e0b28f39d84b89096455ce80bea",
-    "xch0047|convergent-modular": "3ba096f43caacc713836cca00f4f08007c7a855ae70ed12cb58dc5a48c4ca159",
-    "xch0047|linear-stepwise": "3960d77813babb0597dd1f9c565ac73e8147dd62c8ef1ae4c03725e189a1b9ad",
-    "xch0056|selective-reporting-proportionality": "4c470d926bd5950abace7230d858a605a35fb3a2edc649d8489ad9667d019ac2",
-    "xch0063|light-element-mainstream-first": "0bbb83ea6b73fa48f3ee12253a8c9ca5273ccfb267c85dc57bf93cffef5c82bb",
-    "xch0075|human-bench-craft": "f165d4fb6447fadc7356ef5f4419840e3dcf67dbe3e329d592aeea2f96b40f3b",
-    "xch0075|mechanistic-hypothesis": "56f2284035001200271ccb763e2a4c545fb4cf8b04d9cb2d18b22e8412dde884",
-    "xch0075|ml-bayesian-optimization": "3b93401b3fbbf769295b2cc9e01f5446b5358bb1ccd83f2ec0b24cee7e508e33",
-    "xch0075|robotic-automation": "f8a10c4c944dd0fb94e6dd8cd5c06028cb4cd36f733979e06df3e44819529c8d"
+    "xch0069|mechanical-recycling-and-demand-reduction": "3025588a6e4889770f7ef0598f2ea5a279f5dbfc9c12fbd7d92ea921ca888ebc"
    }
   },
   "dancecapades": {
@@ -1399,6 +1399,7 @@
     "xfo0008|through-the-son": "755508a895158f48a0f35d87a503001e9c9300be6210a0abd29bf308d820b931",
     "xfo0008|father-alone": "fa85ce0b1ba53db9cd1f5d0a39d451ce50e64e99b143c75d0f4e2f9ef0bd03a0",
     "xfo0064|knowledge-of-god-and-revelation": "eedd26e42fe1fc4ae9cc7c692a4dd0b2addf1309aedd5655c2e11cc7b81fbc47",
+    "xfo0064|natural-knowledge-sufficient": "43720e5f39f9875b01177c344aa2245ff498ab836f7bcda66764fe46f89c2c30",
     "xfo0083|purely-allegorical": "d70523e509e09fb45b3b1513da95c403b4d36718815819a27f690c90683ced2b",
     "xfo0083|real-attributes-meaning-deferred": "b3462b22e4c1d5f13553bd6afd83a3c4a7f616eb61f1853122f23473a2b978b9",
     "xfo0083|affirmed-literally-bila-kayfa": "a56545a3bcd9d5522977d64d3f413c2a10dace11c7238d60b67fcfc29497193b",
@@ -1422,6 +1423,7 @@
     "xfo0012|day-age": "99f039fe876b152f59c5361c0054e0c0c6d78bfea409ed90c1ae201111a9c31c",
     "xfo0012|god-creates-manner-not-defined": "b284ab0b12b231e7373c4813f9703a97fe6a5795388aecec01e9fd588e2b4ca4",
     "xfo0013|providence-and-evil": "28af54ae0ea54a856298e711f81d26ce5fe215d0e6cbc808bec310132ff7d79a",
+    "xfo0013|open-theism": "8f52dd1bebf4b7f8798d0526bb85e34562c1f99bf14c073e8ef3b43e5969c7d6",
     "xfo0014|original-sin-inherited": "b261fb8357cc827a1bb4eb3a2de504ccc20af6c2306fa46aeaee52f538767faf",
     "xfo0014|ancestral-sin-inherited": "7ff4b1803643bf65ae123ca88ae4f16f4e876e083299bdc6dd24784b6ff173fa",
     "xfo0014|no-inherited-sin": "1d999b77ad6b5ccd770a08c5667d5602a968316858bafbf9b728961e9931eefc",
@@ -1510,6 +1512,7 @@
     "xfo0071|binding-but-evolves": "91947faa0e7694ad210e498cd8902ca5635a5ed7d6b195934a72f5e6823788b1",
     "xfo0071|guide-interpreted-by-conscience": "e8bc16f980c42ba3b93db321d6b090aa53f650ba7d0f57f08b4a56588e63f7e1",
     "xfo0072|sharia-islamic-law": "a9212badf4a72ed1da8a00acb4d979f738491baf5f5aab2396e686d7acc4e62c",
+    "xfo0072|sharia-personal-conscience": "a1957531fa44828f1766771e582ee597a6b75586b9be2fa6329038bf7b359a95",
     "xfo0020|papal-primacy-of-jurisdiction": "425875f776ecef610b7dad645b39d3a443f9ae15917940d8811497cf3c46ef0d",
     "xfo0020|primacy-of-honor": "e6a5a46dbe036c471b7e181af63d5d3747b53d5b4ec630ea47190d06b83b59ed",
     "xfo0020|no-papal-jurisdiction": "0c5dd6e9106a1d6b25c8a123c6b4185f56d2cfc9b93f28f72e03cda9dfcd0d76",
@@ -1558,6 +1561,7 @@
     "xfo0085|designation-ratified-by-consultation": "0dbd172fcd191219122f44ea14fda798375b925aedd8f756c593293d718a3499",
     "xfo0085|communal-consensus-and-consultation": "75f5a6f1aea147d629a94b255b9bc6e73af144ea4994e2973f0950c7fc348d58",
     "xfo0034|discipline-and-membership": "db756efcddcf327b4e03850fdc4f5e2ae28b7192f25753fa5a10b6b95d903def",
+    "xfo0034|restorative-no-formal-discipline": "0db8885746e9d28e6b62ac082bfa62c364565f6730b90f3f0737247fcecb4603",
     "xfo0081|matrilineal-descent-or-formal-conversion": "466af568a67f72335b3d932d760ca51d872b1053ce212245683812252137005c",
     "xfo0081|baptism-faith-in-christ": "fd27a591a24425a44989741678604701ebb832b402c9923f46db0b2d6a6bdfed",
     "xfo0081|shahada-and-practice": "87c3b4ca6b57fa909b1dc59186490d4c36cc3bfc715a15db7a2eaf4fb2197140",
@@ -1628,7 +1632,9 @@
     "xfo0038|corporate-confession-and-absolution": "f228b2d9f87dca2a293a363a17c6564fb394f3c7126d8be67bfffb5308673c65",
     "xfo0038|confession-to-god-directly": "6252fbd9e2259cb64100e3f4bc36df31ed0411cc380ada4ada5e2cf24c1fd8b2",
     "xfo0065|frequent-celebration": "295c1f9773039971b3d18d015c26b165ce42a91525548b2a5317409f72af94be",
+    "xfo0065|infrequent-celebration": "3f54e04c108b6fa8161e045dcc8a20c46f810c7adf087192a2518d3130b4bd92",
     "xfo0119|lay-administration": "50e0a865d1ded461888098b536e00937812e741fb640d0f9e4f3ad57f499ddb7",
+    "xfo0119|ordained-only-presidency": "ba59bc3bd534ff6da467931c101f938cc261addeafbbd3e7f69372546d17682d",
     "xfo0106|baptism-for-the-living-only": "e62757720aa269bc5bc85bbbcd71590e19ed589016dfa47f60c207152f25bf03",
     "xfo0106|baptism-for-the-dead": "4c188fde23c31ceea61a9bc440dce6bdf79f5eb4064fea2a0d09194354deecee",
     "xfo0106|temple-ordinances-for-living-and-dead": "b31cdb0a68c3068b37401b07f6448a03ebfa8990f7227d4261b730429da2bd70",
@@ -1648,6 +1654,7 @@
     "xfo0056|open-but-cautious": "c532716a8a5aadbff9e52b04d9e7290d3afa3d4a8ac8af5279a98b5f9d1c52bc",
     "xfo0056|the-miraculous-gifts-continue-today": "884404549710c06e2b033d78c642c69ac5d1d8b81bea9b4a7750bf71bde73125",
     "xfo0057|christmas-and-easter-observance": "6237a1bb15231820e171f465aa9905f0f38b03df3de8ff7655ea83d095ecb4b6",
+    "xfo0057|simple-commemoration": "30acf0885694ca5e940dba1bd33a6c4eefcf983608f2dc9e625edd05e09794ea",
     "xfo0058|prescribed-communal-fasts": "c3ac4ac30886cc52b786ea1475a67fe148c184d4cfb1f71db148caaa08acf44b",
     "xfo0058|prescribed-seasons-voluntary-extras": "290cb99f1abd3ec535798b1ad5016c924eb91465ee274acd14957088a7335a32",
     "xfo0058|fasting-is-voluntary-and-private": "20b3dfbef233127ce24530ede7e30c0f3dcc8489c606c762ee85d6b0daf6301d",
@@ -1679,6 +1686,7 @@
     "xfo0042|permitted-as-last-resort": "0362bbf59dbe135f6afc4e750773bb571dac96efbe04695472b004736e85edba",
     "xfo0042|permitted-on-request": "24f5e5fe3026a9b885a32f70071ccc781ecfa82000660056c4e40f2f88c7be41",
     "xfo0044|euthanasia-and-assisted-dying": "3a3c5b788e1e26d2b3bdc23537d1c861b9dea93dee9c1b7ba077f1a6e2749a0e",
+    "xfo0044|sanctity-of-life": "ef397752f9b6f28a92999fbaef0646f87284c582fc245f6168da0262cdad1a76",
     "xfo0045|the-death-penalty-is-inadmissible": "ac646c6e43b3743de546126defc866389c2973628b08ebde0ea6e9f954da22b2",
     "xfo0045|lawful-in-principle-never-in-practice": "1d7c95e66fe5feb53f1b862c7f1340287c8706906c18d2771773c7e70a7d6489",
     "xfo0045|the-magistrate-may-lawfully-use": "ebac531d4fbeff9490b0b6779b8ad0b4959de2c420cba68a4e036341fdb78ac2",
@@ -1728,6 +1736,7 @@
     "xfo0061|universal-restoration": "656a92811754f8b9eee1f1b1e7117577bf7a92e64a0a1407c41f456a4bd61934",
     "xfo0061|annihilation": "e94f29e65c5d6a021549a4cf9e0eaa23099267246a6a57fd616faad2cc0e1308",
     "xfo0062|heaven-and-the-new-creation": "9d6d02c0cc016e2dc0edfecfef97e250670fc7a08fd9f3f16e0473487d822eb6",
+    "xfo0062|heaven-as-escape": "c1ae16347322a15ac98fe4bc58a2fb65c06ad77023303236a30a84911216c037",
     "xfo0063|purification-before-heaven": "07a42367429c6e1c104ece2efd5d3292857ba9904f8e1376ab0511906bf2caa8",
     "xfo0063|foretaste-awaiting-resurrection": "5a0b0db0ee8508de7e4ab899c072b27bffd4c27b8dcad7d3de4164b03135837b",
     "xfo0063|heaven-or-hell-immediately": "f68603facdfc216cf96bbbb9ff179e1efdfe0e4c6caa93f41eb525478a7f002e",
@@ -1736,16 +1745,7 @@
     "xfo0110|not-possible": "8d87c37e60ce0da0338dc7577077d3177236453dc0a676c38b37601f69b04002",
     "xfo0110|theosis-deification-by-grace": "daf19f2eb156be3328d365b234be835e88fd2c2c1713b22deeba96068fc4e680",
     "xfo0115|only-144000": "649dd739ce0e24f98e4b3647377b08ccf26e7a8db625012f01062de2041f136e",
-    "xfo0115|open-to-all": "b324b7ae22eb0240ccb54d651dc6c16944002d3dc3f9e7c2d0011ae693b56e91",
-    "xfo0013|open-theism": "8f52dd1bebf4b7f8798d0526bb85e34562c1f99bf14c073e8ef3b43e5969c7d6",
-    "xfo0034|restorative-no-formal-discipline": "0db8885746e9d28e6b62ac082bfa62c364565f6730b90f3f0737247fcecb4603",
-    "xfo0044|sanctity-of-life": "ef397752f9b6f28a92999fbaef0646f87284c582fc245f6168da0262cdad1a76",
-    "xfo0057|simple-commemoration": "30acf0885694ca5e940dba1bd33a6c4eefcf983608f2dc9e625edd05e09794ea",
-    "xfo0062|heaven-as-escape": "c1ae16347322a15ac98fe4bc58a2fb65c06ad77023303236a30a84911216c037",
-    "xfo0064|natural-knowledge-sufficient": "43720e5f39f9875b01177c344aa2245ff498ab836f7bcda66764fe46f89c2c30",
-    "xfo0065|infrequent-celebration": "3f54e04c108b6fa8161e045dcc8a20c46f810c7adf087192a2518d3130b4bd92",
-    "xfo0072|sharia-personal-conscience": "a1957531fa44828f1766771e582ee597a6b75586b9be2fa6329038bf7b359a95",
-    "xfo0119|ordained-only-presidency": "ba59bc3bd534ff6da467931c101f938cc261addeafbbd3e7f69372546d17682d"
+    "xfo0115|open-to-all": "b324b7ae22eb0240ccb54d651dc6c16944002d3dc3f9e7c2d0011ae693b56e91"
    }
   },
   "linguacapades": {
@@ -2503,6 +2503,10 @@
     "/home/hatch/workspace/reasonlist-all-skins-2026-12-06/SkinsWT/praxicapades.json"
    ],
    "poles": {
+    "xpr0069|clean-mathematical-idealization": "6706259d145cffcfca65198ec9eef8a63591288a07fe3f663f228beb02f4f81e",
+    "xpr0069|interactive-computational-prototyping": "492c3720392fd85d214f4a67e263c00f89f9600e99c96ac7dfde1d7ada0707d0",
+    "xpr0069|messy-raw-data-wrangling": "6d001360faa317eb0feeb3d99532a5316a450d4b9ff5851ded53fcc99bed8d1e",
+    "xpr0069|pen-and-paper-analysis": "7c34a04d73807ab48ae2e4048b1c363b8860c3ac4b8d66393d9744e0c0206855",
     "xpr0001|generality": "f448c4a1decf3806187088bee4425f3e151c3654443b056b5efc535813e4c5ed",
     "xpr0001|realism": "ae611e056d152dbdbf555b824fee666cebe2fa71761e197779270ee3ced3e6f4",
     "xpr0001|precision": "3e787276afbe136154a076bd0caa617723c43bbca60a1c73632be377e8f1380b",
@@ -2730,11 +2734,7 @@
     "xpr0072|sharp-minimax-optimality": "525898ddacf05ec02ab0423a026cac52eeb8bea305e981bc5992e25298a2cfc5",
     "xpr0072|causal-identification-clarity": "52a2f7e8371cfbc804b71986dbc6295f5a19f1676fc045cc46ec3674aee83f26",
     "xpr0072|decisive-out-of-sample-calibration": "8d25a7596c5580b68511d3ba69a53c090b4755337d6873ee60a3b1298dc000af",
-    "xpr0072|societal-engineering-impact": "d16b98cca4a5aab27de1c0cd7f4e60fee3c54aa847d58dc5052c9a6a29d6d7ba",
-    "xpr0069|clean-mathematical-idealization": "6706259d145cffcfca65198ec9eef8a63591288a07fe3f663f228beb02f4f81e",
-    "xpr0069|interactive-computational-prototyping": "47877e16f7209417ffd656dc3a33592289b6b117545a5d5cabaf8251e2be389a",
-    "xpr0069|messy-raw-data-wrangling": "6d001360faa317eb0feeb3d99532a5316a450d4b9ff5851ded53fcc99bed8d1e",
-    "xpr0069|pen-and-paper-analysis": "76c92adb6a14867a29f90386c3de3fd94ce890ef710ce0f6e6671dd3cd41ddbb"
+    "xpr0072|societal-engineering-impact": "d16b98cca4a5aab27de1c0cd7f4e60fee3c54aa847d58dc5052c9a6a29d6d7ba"
    }
   },
   "quantacapades": {
@@ -2745,6 +2745,10 @@
     "/home/hatch/workspace/reasonlist-all-skins-2026-12-06/SkinsWT/quantacapades.json"
    ],
    "poles": {
+    "xqa0065|computer-algebra-numerical": "1065bac81676812fd24a5ef2a4ce998f9b66ae0c34aeaf692bd7548bf76cf297",
+    "xqa0065|pen-and-paper-analytical": "bc6ed07835b02878bde080b985535c5dcd5ae261642b4509234b16ba86ed27b8",
+    "xqa0065|realistic-messy-systems": "83614e8cce41c836d5f240f0bf63ab361a03de52f0e2c5769b097cdea3c6d2ba",
+    "xqa0065|solvable-toy-models": "990bf347e4be579b3bf0b8505f339cd402050392919171b7a2eb738134a7edad",
     "xqa0001|copenhagen-epistemic-orthodox": "c9498bd89b7539b98b3a20f6b95d0dc2ae6df9670a628c9a97e6dff629e94413",
     "xqa0001|many-worlds-everettian": "6b312a4e57664449c9e526ea7ccc6f4a7a31ca3740611af338f98bd22bfbbde3",
     "xqa0001|de-broglie-bohm-pilot-wave": "3be9e39c4ec330c02e116d1bedfda12e04f8d4ca0f2e87551edc4a1b190bd5d4",
@@ -2823,6 +2827,7 @@
     "xqa0041|deep-clue-needing-ds-breakthrough": "9cd727026538665b4d51420a3d327ab0b8552f9eb5fbb64409f71d06b6c09f92",
     "xqa0041|universal-principle-of-real-quantum-gravity": "5195c29f022ba75983f704295d1e7a7b76fed28e302709bf9dec3f90c52cc05e",
     "xqa0042|strict-non-perturbative-background-independence": "42ff0840170aee9a05fea9d62dc43a1cede849ad9b250b875f2a46f81073de09",
+    "xqa0042|background-dependent-emergent": "bfa9c344adb8e6290bd5d76055158c7cfddb7ccb1c497b068cbd90da7d9bd088",
     "xqa0043|arbitrary-gate-set-metaphor": "24fc4296b24800a1b7cb2e3cca1cabbb8a2ff34d4083907d9bcd20927ecbca3f",
     "xqa0043|promising-semiclassical-clue": "d58cecac2beed4af19c014ba0f0bf29e2fd862278f23b3ffbebb27336a966448",
     "xqa0043|circuit-complexity-drives-spacetime-growth": "f24d8fd33abd86648ddde707953e9bbfdec533e196917becd431c813225c73b7",
@@ -2874,6 +2879,8 @@
     "xqa0050|wimps-and-thermal-dark-sectors": "bec4e473fea0512f217f2f0796bed57fc701118180d8b8396f4aae147f49f94d",
     "xqa0050|primordial-black-holes-pbhs": "cc6e900066f6b32e143c9775492eaac9b1916b85555fd4f92d0b69bcab60e92c",
     "xqa0050|self-interacting-complex-dark-sectors": "933ef4f2e999965afc5cd56d965bf8cc87536c2a0eaf553a3e3565e960ae52f0",
+    "xqa0050|fuzzy-dark-matter": "98f6b5f312a895fa48916764518e8b70dda04ce74692b949ad20e970b2596aed",
+    "xqa0050|qcd-axion": "92ed382fa2663c413f603b90579986a249d127de38f7155891dc78524315a263",
     "xqa0019|fundamental-reductionism": "72cf240014178c40361ddf786622dbece44c750504bfc6c74b33fa93d428ba51",
     "xqa0019|autonomous-emergence": "98756ee36deafbcd7aa87bf3211f84ba9f03ed47435f9780d22aa375cbcdc664",
     "xqa0019|duality-equivalence": "aae224a9374389daf0115875d67acf5ffd766a5366fd42f06593a4e2cf7999a0",
@@ -2900,6 +2907,7 @@
     "xqa0023|naturalness-dogma": "a0ec49a296239a318e8656daece900a3cfffbbdfe608cf1494b0696d02b92ade",
     "xqa0023|naturalness-as-a-heuristic": "bab517558a76e3a7fb2fc0a2e0894ef17b2129f76ade26ff015aab83879d3d6c",
     "xqa0023|acceptance-of-fine-tuning": "04b2bf547a1fb941ca5f5b990f174c9cdcdf049a349daff81db0a061e8c3e77b",
+    "xqa0023|n-naturalness": "afdcdea032a79d04b3e4992721474c88206132e2f419b5e951c44c8d2d266116",
     "xqa0024|accept": "19c720b056969da30abbf5340c9fed9b1ea7795034e674aaf2151b3d8e73e05e",
     "xqa0024|weak-anthropic-only": "47d9d4038b9ebffb5c165926db3c6ad4ac81f83bca3c84c583a582959ae1986c",
     "xqa0024|reject": "74e3cb1043baa60c3cda6a5717e8c7455734278d6040e09a931e09c03251bb75",
@@ -2962,15 +2970,7 @@
     "xqa0066|sharp-experimental-predictivity": "cf610c53cc8061f9a30655c476c2c6e79d53f53bbf0383cc4913aebe6ed53199",
     "xqa0067|advance-dominant-mainstream-program": "6df26c7f3b0022d5a067ad4b8d0851735afdca6a31ebef2ef876d6133f141050",
     "xqa0067|mainstream-core-plus-contrarian-bets": "55a77a13b90b2fdfacffa729eaee2e29edf74bcb840555cef5969c3de56126f6",
-    "xqa0067|independent-unorthodox-foundations": "f6abc5b4022e66e443db359314684dc2c383c86867ee609dbbfb57e6251dbc41",
-    "xqa0023|n-naturalness": "afdcdea032a79d04b3e4992721474c88206132e2f419b5e951c44c8d2d266116",
-    "xqa0042|background-dependent-emergent": "bfa9c344adb8e6290bd5d76055158c7cfddb7ccb1c497b068cbd90da7d9bd088",
-    "xqa0050|fuzzy-dark-matter": "e12b4b2436daccb6b17a9e7369875679b700bb23ee94dc429c61dcceffdd0f84",
-    "xqa0050|qcd-axion": "92ed382fa2663c413f603b90579986a249d127de38f7155891dc78524315a263",
-    "xqa0065|computer-algebra-numerical-assist": "1065bac81676812fd24a5ef2a4ce998f9b66ae0c34aeaf692bd7548bf76cf297",
-    "xqa0065|pen-and-paper-analytical": "b5d2bb96af3097753f457f7e74c0071a137ca1d514b8e2fddbaad6dfbe9407b9",
-    "xqa0065|realistic-messy-systems": "f6735b8248439ecce4ce0c48215914b3afee681fdde023c527653e60e05024d1",
-    "xqa0065|solvable-toy-models": "990bf347e4be579b3bf0b8505f339cd402050392919171b7a2eb738134a7edad"
+    "xqa0067|independent-unorthodox-foundations": "f6abc5b4022e66e443db359314684dc2c383c86867ee609dbbfb57e6251dbc41"
    }
   },
   "questcapades": {
@@ -3328,6 +3328,10 @@
     "/home/hatch/workspace/reasonlist-all-skins-2026-12-06/SkinsWT/simulcapades.json"
    ],
    "poles": {
+    "xsi0074|bespoke-from-scratch-code": "03360a8cf8d5d60f415a34bc588089c50b0541abb948d28482efded8da349c69",
+    "xsi0074|community-flagship-code": "c9bd0ac82623b6cab9fed97d26c631c0aecc70690deaf9568cf9e8e106650824",
+    "xsi0074|production-software-engineering": "d182611027aa4fb270c9a61ce3331b1d455bb6271fac2cda0c46172e4409fdd0",
+    "xsi0074|rapid-exploratory-prototyping": "0c180acc66a4c945052b6206a2515a06fd300da261f075471ba6ed22912a1d1a",
     "xsi0001|virtual-experiment": "313b97ea2eeac5b96402932f6b0170ca78c9276a8493e9b725053c525542195d",
     "xsi0001|extended-theory-numerical-calculation": "e6b5522c0fa782171436803831854cd946ac3e7f746c44ad79839bcd5286fb89",
     "xsi0001|distinct-third-pillar-of-science": "4c714d82ce4908f34d24c015722f3ccbb7f620a9095da4ede1ad5b8dcc06c95b",
@@ -3562,11 +3566,7 @@
     "xsi0077|exact-conservation-and-clean-convergence": "31f59a62b3d6fffe4d8c64ff7e9867c73dfb8c099907da806018c06ce9c3d0d8",
     "xsi0077|breathtaking-emergent-realism": "cc448e1d824fed05f6cf1b6bd735f82322ea664808c22019c58ee35cc3bce02c",
     "xsi0077|blazing-exascale-throughput": "e2bcd122665268d93ad8e47b07cff9210370004bd63ea529d61e2c744a7aae20",
-    "xsi0077|minimal-toy-code-capturing-essence": "f20ae785692c1b2fcbd2828763e487047c49c0744a51438dc88e032275004137",
-    "xsi0074|bespoke-from-scratch-code": "e44d3cc1603faa7e77316590146e1d8b792e8d6e519ac81ac2ef726b018e87f4",
-    "xsi0074|community-flagship-code": "808cf211cf9a0f541df16609cca560901a52b4d6232de31190d4815990c88ae2",
-    "xsi0074|production-software-engineering": "822db899b3bca13ed03889f2bcbfaed5177b6baee893e377e2a72000d0a735ed",
-    "xsi0074|rapid-exploratory-prototyping": "578786c88a7b4769966ba3c8364e26db3551709eab7ea99e9ba02220f96b62b6"
+    "xsi0077|minimal-toy-code-capturing-essence": "f20ae785692c1b2fcbd2828763e487047c49c0744a51438dc88e032275004137"
    }
   },
   "techcapades": {
@@ -3700,6 +3700,10 @@
     "/home/hatch/workspace/reasonlist-all-skins-2026-12-06/SkinsWT/theoricapades.json"
    ],
    "poles": {
+    "xth0043|concrete-examples": "74634c73b4fc5021ce61d889d0d2dbbbe9d87a77b38950e6c025f458d726ff72",
+    "xth0043|explicit-computation": "65c809e105ddb7f0ba8163281851555ce03a466a94018a0f3a7a30510374e166",
+    "xth0043|functorial-abstraction": "bd534946c99e2296de73c49ebe459394dd42af82a7c3e7cda6613fd1edeb174c",
+    "xth0043|general-axioms": "a38364746c7857e110c6355fa9d633f78f55f4188f0b92a0891e4787d24a61b8",
     "xth0001|platonism": "200b2afea9a0847315d962dd5511c8e559bb6cdb460bd75cf4c613c78c74765a",
     "xth0001|formalism": "43b0ee6183a823c8ff3bc9e9a204622c953b730000c539aa76dd0535eeb2356d",
     "xth0001|intuitionism": "62ebfd6896952a6b49a5283158b6108cd96df99e0c20e2079a70826516425dcf",
@@ -3745,6 +3749,7 @@
     "xth0071|technical-limit-work-goes-on": "49d8b57562de1d0bc4907102863c7025f00b78ed542cd744610f1716e27b5fa1",
     "xth0071|truth-is-provability-with-witness": "8a1631c5644c8df9ca7448131c2ccfe603a084e98d461669b7df47605998e780",
     "xth0038|value-of-finding-exact-minimal-axioms": "2a737008a906845da56c04ab33dd2dd980d98acd1ff13788788b70f9b3891012",
+    "xth0038|strong-systems-first": "99b1df2f31acc94f7cf2bd991ae0b6515ce666874eaa5beeb668aa251f811338",
     "xth0007|the-rising-sea": "3cd2da8e1eb1083ea6796b21be31d4a22d06d653ef8a3f5a35ef216bba8f14bf",
     "xth0007|the-hammer-chisel": "c470b05a2af276ab75d47e7e02bcb112d6f9019a48ada5e023c45a092ba0b7d2",
     "xth0008|extreme-structural-abstraction": "364fef4f407f22927ebdbe62d7863d8142908fbf2c325b1393e6af2d05dd9470",
@@ -3780,6 +3785,7 @@
     "xth0013|analysis-continua": "a691837528b3cd17ad2818146a896e928b7c125e1fa300a5317175519e3622c0",
     "xth0013|number-theory-arithmetic": "d74d99651299c4187e009787763895eb8a55c0a9c82a01f4e0674f7f183a6c78",
     "xth0014|affinity-for-discrete-mathematics-combinatorics": "4f295f28e1b140375488d66c587baafb2dbd8e297f0859ba1b97496a47b773ff",
+    "xth0014|affinity-for-continuous": "7b119a0c4f6c86fa4b08513a066aafd457b33931cba47e100c85deca9eed415e",
     "xth0015|discrete": "71d565a51fe89b59ed082640ca0f708127df350c47da35b6d2d6460b562d9591",
     "xth0015|continuous": "e18383e1953bbe7d8472a027f2c5ec65ca69a0242f25d64385a842fc2eff40cc",
     "xth0016|pure": "5391c06f4a79cfca337b8fa12da67d8dbbd34e7d688a1cfddb663e36f673e418",
@@ -3801,6 +3807,7 @@
     "xth0058|lie-and-algebraic-group-symmetry": "f0a6d9bd73da6e226fbbcd62cdb8a284f6f8f354c1dadd882f1bb349a9655b44",
     "xth0058|infinite-geometric-and-hyperbolic-groups": "080d3977fcf38e9fb4d0c9b92345a1208dab44f1f61e185fbb9c8d6ad8c78fd2",
     "xth0059|centrality-of-cohomological-and-homological-machinery": "a573afef24b60618f4c6b77fed36afcf63657cae89f2c2be615625dd1b1c44f0",
+    "xth0059|cohomology-one-tool-among-many": "cc498fe03892e30d5761e35b7704f6b467b744474adcd0a180d4e80425ec37ad",
     "xth0060|soft-banach-hilbert-and-operator-algebras": "ce8456fc91940a22a955d151be15fc3dc18dda2f278b46d42acfa98efee43ac4",
     "xth0060|dual-soft-hard-synthesis": "d4c25960e94855a689b6007a21e60a8328826f9691129fbd2a7cb0a1d8906f50",
     "xth0060|hard-oscillatory-integrals-and-quantitative-pdes": "174594cd9f5c863fd0437842cc2774635f29b8993b1a12306c325edc9b6bea33",
@@ -3831,6 +3838,7 @@
     "xth0069|regularity-and-pseudorandomness-bridge": "7931ccf3d21e13e5efbb0b818bb75e35f565477086eabfc3e69a910b1e139015",
     "xth0069|structural-minors-and-decomposition-theory": "2509c700b30c8058d4b184dd6f08fc9089c31bb9905f33b00efdf6bd939de044",
     "xth0070|commitment-to-categorification-numbers-vector-spaces-categories": "b9e628f3e60145519350473466d48a25aa1fbfde5930989ad351e35ee490f460",
+    "xth0070|equations-and-sets-suffice": "2d2029f5bff0442e7a3bb67dda7508bbc07d916c7f09ddab43571af8f195440b",
     "xth0017|accept": "265962dad8b4f1edbc48fb4e0e541f089441500e3e9839b36f52f641f92803b8",
     "xth0017|accept-with-audit": "9819210deb31bb5f13abd93867d6875dc1c7c5997ff203509d0c3acb781c87c2",
     "xth0017|reject": "ef70a95c7127839a4d7012be1ceeb5b24d9edf71b965ca8bec6063436989f321",
@@ -3856,6 +3864,7 @@
     "xth0041|clearly-flagged-conjectural-program": "25f5005fd0864f82cd691f7b3becb6ae2824a83061e04aac42ba9c08ab8ef02a",
     "xth0041|bold-speculative-synthesis-leads-the-way": "f9f1331e61cfe28951f33ddc34127563459d836cbeb1fadb118341745261e247",
     "xth0042|strict-line-by-line-public-verifiability-before-acceptance": "87a646811bd18a6b2e6f48bee3d131e755637a8423c259c0207b98990430f1d0",
+    "xth0042|trust-and-post-publication-review": "fedf4b5c63b734c4258887acd2e3c390d057175334c97c00178bf3f81f8c8bce",
     "xth0074|broadly-reliable-refereed-canon": "e18e7623f661f679a881141f5a1e56153591ded0c12df13d698f7b6faee11260",
     "xth0074|trust-but-audit-landmarks": "b90b73b372a270ab87181e62d7ceb1eee606a62d023a0547fbc3cb727c93b988",
     "xth0074|systematically-unreliable-until-formalized": "7b7f844e2f6a59d09e526b3ef58e9d60f6b0f458647aac69df680d25c12dd8f2",
@@ -3909,16 +3918,7 @@
     "xth0052|clean-axiomatic-rigor-from-day-one": "9f1be6f58bc13afb5e29855ee74362658879151e3ce1ac385d0d49fcfcde22aa",
     "xth0053|preserve-classical-historical-names": "edab85bb2c17b3c6711f4d8c75b11392463b5579f202289e9aea8662f3c88fba",
     "xth0053|pragmatic-clarifying-tweaks": "bd55fa0d301877d7d432ef508152ffa130265646e3aadb9ed6e112e95c823db9",
-    "xth0053|systematic-structural-refactoring": "cc316ccc6396717a35f56737e86723971f3c578f87df3d10b10a8ea175a03714",
-    "xth0014|affinity-for-continuous": "7b119a0c4f6c86fa4b08513a066aafd457b33931cba47e100c85deca9eed415e",
-    "xth0038|strong-systems-first": "99b1df2f31acc94f7cf2bd991ae0b6515ce666874eaa5beeb668aa251f811338",
-    "xth0042|trust-and-post-publication-review": "fedf4b5c63b734c4258887acd2e3c390d057175334c97c00178bf3f81f8c8bce",
-    "xth0043|concrete-examples": "78a89bd1c40dc9e2060ab6fc4f8552dd0adbd4eb3e5e98281feec6bf752bd5c1",
-    "xth0043|explicit-computation": "028f17b381a67b4a9876f7816f9d1499895962277c1978fe87b8767b945734af",
-    "xth0043|functorial-abstraction": "28de5a91ad030339403ab00b79ade6355c65402471477b9a997f26c374d96590",
-    "xth0043|general-axioms": "b91358ca76d0736eaae376a1ef4fe21a8dbbaf00e04bf56dcf2ed6cc42a0c84b",
-    "xth0059|cohomology-one-tool-among-many": "cc498fe03892e30d5761e35b7704f6b467b744474adcd0a180d4e80425ec37ad",
-    "xth0070|equations-and-sets-suffice": "2d2029f5bff0442e7a3bb67dda7508bbc07d916c7f09ddab43571af8f195440b"
+    "xth0053|systematic-structural-refactoring": "cc316ccc6396717a35f56737e86723971f3c578f87df3d10b10a8ea175a03714"
    }
   },
   "vocapades": {

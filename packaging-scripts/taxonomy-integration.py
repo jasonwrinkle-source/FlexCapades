@@ -54,28 +54,6 @@ RENAMES = {
     },
 }
 EDITED_SKINS = tuple(dict.fromkeys((*REASON_SKINS, *RENAMES)))
-# Geometry splits/merges (Jason approved 2026-12-16): carried reasons keep
-# their IDs verbatim under the new end/survivor pole, so a carried ID names
-# the retired axis pole (splits) or retired topic (Sex merges). Fresh
-# reasons use the canonical new-pole ID. Nothing is renumbered.
-GEOMETRY_SPLIT_TOPICS = {
-    "xpr0069", "xsi0074", "xqa0065", "xqa0050",
-    "xch0075", "xch0047", "xth0043",
-}
-GEOMETRY_MERGED_INTO = {"t0155": "t0154", "t0312": "t0089"}
-
-
-def carried_reason_id_ok(topic_id, pole_key, rid):
-    if re.fullmatch(rf"R:{re.escape(topic_id)}:{re.escape(pole_key)}#(LT)?\d+", rid):
-        return True
-    if topic_id in GEOMETRY_SPLIT_TOPICS and re.fullmatch(
-            rf"R:{re.escape(topic_id)}:[a-z0-9-]+#\d+", rid):
-        return True
-    return any(
-        survivor == topic_id and re.fullmatch(
-            rf"R:{retired}:{re.escape(pole_key)}#\d+", rid)
-        for retired, survivor in GEOMETRY_MERGED_INTO.items()
-    )
 
 
 def load_json(path: pathlib.Path):
@@ -310,13 +288,22 @@ def validate(skins_root, base_ref, strict_source):
 
         seen_ids = set()
         exact = prefix = divergent = reconciled = 0
+        # Geometry merges (Jason approved 2026-12-16, recorded under
+        # record.geometryMerges20261216): retired topics are absent, the
+        # survivor stands (never averaged), and carried reason IDs keep
+        # their original topic prefix verbatim.
+        merge_rec = record.get("geometryMerges20261216", {})
+        merges = merge_rec.get("merges", []) if merge_rec.get("skin") == skin else []
+        retired_topics = {m["retired"] for m in merges}
+        survivor_retired = {m["survivor"]: m["retired"] for m in merges}
         for topic_id, poles in mapping[skin].items():
+            if topic_id in retired_topics:
+                if topic_id in topics:
+                    errors.append(f"{skin} retired merged topic {topic_id} still present")
+                continue
             topic = topics.get(topic_id)
             if not topic:
-                # Geometry merges retire the topic into its survivor;
-                # its reasons live on there with IDs verbatim.
-                if topic_id not in GEOMETRY_MERGED_INTO:
-                    errors.append(f"{skin} missing topic {topic_id}")
+                errors.append(f"{skin} missing topic {topic_id}")
                 continue
             pole_keys = {
                 pole.get("key")
@@ -360,7 +347,12 @@ def validate(skins_root, base_ref, strict_source):
                         # added reasons continue the numbering; IDs need not
                         # be positional, but must be well-formed and unique.
                         rid = reason.get("id", "")
-                        if not carried_reason_id_ok(topic_id, pole_key, rid):
+                        id_topics = [topic_id]
+                        if topic_id in survivor_retired:
+                            id_topics.append(survivor_retired[topic_id])
+                        if not re.fullmatch(
+                            rf"R:(?:{'|'.join(re.escape(t) for t in id_topics)}):{re.escape(pole_key)}#\d+", rid
+                        ):
                             errors.append(f"{skin} bad reason id {rid}")
                     elif reason.get("id") != expected_id:
                         errors.append(f"{skin} bad reason id {reason.get('id')} != {expected_id}")
@@ -879,6 +871,12 @@ def _strip_reasonlists(data):
 def validate23(skins_root, base_ref, only):
     errors = []
     snapshot = load_json(SNAPSHOT23)
+    # Geometry splits (Jason approved 2026-12-16): split-carried reasons
+    # keep original reason IDs verbatim, including the original pole key
+    # in the ID, under the new end poles. Recorded map only.
+    record23 = load_json(RECORD23) if RECORD23.exists() else {}
+    carried_id_poles = record23.get(
+        "geometrySplitsMergesCarry20261217", {}).get("carriedReasonIdPoles", {})
     excluded_by_pole = _excluded_spans_by_pole()
     for skin in SKINS23:
         if only and skin not in only:
@@ -921,7 +919,11 @@ def validate23(skins_root, base_ref, only):
                         seen_lt = True
                     elif seen_lt:
                         errors.append(f"{skin} {key} canonical id after long-tail id {rid}")
-                    if not carried_reason_id_ok(topic_id, pole_key, rid):
+                    id_poles = [pole_key] + carried_id_poles.get(
+                        f"{skin}|{topic_id}|{pole_key}", [])
+                    if not re.fullmatch(
+                        rf"R:{re.escape(topic_id)}:(?:{'|'.join(re.escape(x) for x in id_poles)})#(LT)?\d+", rid
+                    ):
                         errors.append(f"{skin} {key} bad id {rid}")
                     if reason.get("source") != "research":
                         errors.append(f"{skin} {key} bad source in {reason.get('id')}")
