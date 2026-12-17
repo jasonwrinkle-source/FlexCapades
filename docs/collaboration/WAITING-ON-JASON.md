@@ -21,3 +21,5 @@ Last updated: 2026-12-16 (Clawdia). 26 of 27 skins research-grounded and integra
 
 - Collaborator coordination — the shared inboxes (`INBOX/`) carry it now.
 - Routine merges and record-keeping — delegated (D010).
+
+- 2026-12-16 21:44 CST (Clawdia): Jason ruled leave Wave 2 deck opt-in, decide later — no probe, no retire, no flip; classic default. Fresh-branch merge of Oikos guard/MetaIndaba shell auto-sync/geometry scripts/deck proposal/Anti-B record landing; geometry splits/merges (7 splits, 2 Sex merges, approved 10:36) implement next, oversize-six carry by YoBiche from scripts now in repo. Appropriateness Batch 1 Sex validation queued Clawdia, check 2026-12-19, no skin edits until Jason rules.
