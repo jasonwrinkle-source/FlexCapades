@@ -151,6 +151,7 @@ for e in cops:
             src=om[carry['from_topic']]
             old={r['id']:r for v in src['research'].values() for r in v['reasonList']}
             to=carry.get('to_pole') or carry.get('to') or 'give'
+            if surv.get('type')=='give_receive' and to=='self': to='give'  # merged carry lands on become arm, never stray self pole
             if to not in surv['research']:
                 surv['research'][to]=reasons_entry(surv['id'],to,["placeholder one","placeholder two"])
                 surv['research'][to]['reasonList']=[]
@@ -158,7 +159,9 @@ for e in cops:
             for rid in carry['reason_ids']:
                 if rid not in have: surv['research'][to]['reasonList'].append(copy.deepcopy(old[rid])); have.add(rid)
         # new reasons appended (fresh ids continuing sequence)
-        for pole,rs in (e.get('new_reasons') or {}).items():
+        nr=dict(e.get('new_reasons') or {})
+        if surv.get('type')=='give_receive' and 'self' in nr: nr['give']=nr.pop('self')
+        for pole,rs in nr.items():
             if pole not in surv['research']: continue
             rl=surv['research'][pole]['reasonList']
             n=len(rl)
@@ -207,6 +210,18 @@ for e in dops:
     elif e['op']=='new':
         ch=e['topics'][0]; t=make_topic(ch); insert_topic(t,ch.get('category_hint'))
         log.append(f"D new {t['id']} {t['name']}")
+
+# dedupe: 22 same-pole compressed restatements retired (Jason 2026-12-17), keep carried/original IDs
+DEDUPE_RETIRE={"R:t0245:give#5","R:t0245:receive#5","R:t0246:give#5","R:t0266:receive#5","R:t0371:receive#5","R:t0379:give#5","R:t0167:give#5","R:t0167:receive#5","R:t0384:self#2","R:t0142:give#4","R:t0246:receive#5","R:t0371:give#6","R:t0122:receive#5","R:t0142:receive#4","R:t0142:give#3","R:t0246:give#6","R:t0142:receive#3","R:t0266:give#5","R:t0121:give#6","R:t0167:give#6","R:t0082:give#5","R:t0129:give#6"}
+removed=0
+for t in tmap(skin).values():
+    for v in t['research'].values():
+        before=len(v['reasonList'])
+        v['reasonList']=[r for r in v['reasonList'] if r['id'] not in DEDUPE_RETIRE]
+        removed+=before-len(v['reasonList'])
+        v['reasons']="; ".join(r['text'] for r in v['reasonList'])
+assert removed==22,removed
+log.append(f"dedupe retired {removed} duplicate reasons")
 
 # samples: archived/removed ratings dropped
 live={t['id'] for t in tmap(skin).values()}

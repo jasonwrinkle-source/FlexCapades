@@ -1044,12 +1044,12 @@
       "R:t0140:self#1",
       "R:t0140:self#2"
      ],
-     "to_pole": "self",
-     "note": "if Batch B directional arms land on t0379 first, map to the become/creature arm"
+     "to_pole": "give",
+     "note": "Batch B directional arms landed first; mapped to give (becomes the creature) arm"
     }
    ],
    "new_reasons": {
-    "self": [
+    "give": [
      {
       "text": "Becoming the creature lets me leave human scripts behind: a different body, instincts and appetites, played by a consenting adult through costume, voice and imagination — no real animal involved.",
       "sources": [
