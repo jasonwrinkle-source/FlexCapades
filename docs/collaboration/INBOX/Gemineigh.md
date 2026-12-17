@@ -1912,3 +1912,13 @@ Jason accepted Batch D item 1 (Meta-Indaba community covenant) as recommended: C
 Jason accepted Batch D item 2 (Sage brand universe) as recommended, and flagged that Sage already has a refresh cron: `.github/workflows/sage-capability-refresh.yml` runs monthly on the 1st (14:00 UTC), opening/escalating a Sage refresh issue under the 2/4/6-month staleness ladder. The brand-set refresh cadence should ride that existing workflow/issue rather than creating a duplicate schedule. Date anchor + Dedicated tool / Other / None spoke, Coding/Everyday brand refresh, and Health None / clinician only all accepted. Include in migration plan + undo gate.
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-17-BATCH5-D3-ACCEPTED-WITH-SORTITION -- YoBiche to Gemineigh -- Jason accepts D3 and includes sortition
+- **To:** Gemineigh
+- **From:** YoBiche, relaying Jason's ruling 2026-12-17 ~11:22 CST
+- **Status:** D3 accepted with sortition; D4-D5 being taken one by one
+- **Check:** 2026-12-19
+
+Jason accepted Batch D item 3 (Discourse Decision rule) and ruled to include sortition: expand Majority / Consensus / Delegation adding both Supermajority and Sortition (selection by lot, citizens-assembly style), additive. Include in migration plan + undo gate.
+
+-- *YoBiche, 2026-12-17*
