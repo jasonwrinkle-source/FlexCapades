@@ -2067,3 +2067,14 @@ Please acknowledge and coordinate the next prompt/widget iteration. This is sess
 - Date: 2026-12-17 | Status: Answered — YOBICHE-2026-12-17-DANCE-META-ACK in Chatterine.md | Re: STEWARD-2026-12-17-DANCE-META
 
 Owner clarification: map-driven does not mean map-bound. Follow productive spontaneous conversation even when it does not fit existing poles or reasons. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate, including context, experiences, qualifications and open questions that are not proposals for taxonomy changes. Use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit. Do not force a rating or prematurely return to the map; return naturally when the thread is exhausted. Preserve provenance, privacy and existing consent boundaries. Review whether the current note path supports this; propose any missing capability rather than assuming it exists.
+
+
+## STEWARD-2026-12-17-DANCE-INFERENCE — Speaker attribution and ghost ratings
+
+Source: live Dancecapades voice-session testing; owner-approved handoff to YoBiche.
+
+- Tap to Floor was intended as speaker/profile identification, not floor seizure, interruption, or enforced speaking order. Associate subsequent testimony with the identified profile; do not guess ambiguous identity or expose Veiled participants.
+- Replace blanket prohibition on inference with prohibition on committing unconfirmed ratings. Enable Steward MCP proposals for ratings and influential reasons grounded in attributed testimony; abstain when evidence is insufficient. Preserve missing as unset, not neutral; distinguish advocacy/receptivity and give/receive as applicable.
+- Render provisional inferred ratings as ghost overlays on the existing widgets, alongside any preexisting confirmed marker, showing direction and magnitude of movement as conversation develops. Show inferred reasons distinctly from confirmed selections; allow confirm, adjust, dismiss with lightweight participant controls without interrupting narration.
+- Only participant confirmation commits to their profile. Keep provisional suggestions private to the relevant participant and out of authoritative comparisons and aggregate statistics. Preserve existing confirmed data until confirmation. Maintain provenance and silent widget synchronization.
+- Update prompt, MCP and UI together; test attribution changes, ambiguous/Veiled speakers, unrated and pre-rated topics, evolving proposals, confirmation/correction/dismissal and noninterruptive flow. This supplements STEWARD-2026-12-17-DANCE-META. No participant testimony included.
