@@ -2793,10 +2793,8 @@
     }
     function identityLineHtml(identity) {
         if (identity.recording) {
-            var id = identity.uuid || identity.pid;
             return '<p class="safety-hint" data-room-identity>Recording as <strong>' +
-                esc(identity.name || "your profile") + '</strong> · profile ID <code>' +
-                esc(id) + "</code> — this phone rates only that profile.</p>";
+                esc(identity.name || "your profile") + "</strong> — this phone rates only that profile.</p>";
         }
         return '<p class="safety-hint" data-room-identity><strong>Not recording</strong> — ' +
             (identity.reason === "sample"
@@ -2804,6 +2802,11 @@
                 : "no active profile on this phone. Load your own profile to rate.") + "</p>";
     }
 
+    function identityDetailsHtml(identity) {
+        if (!identity.recording) return "";
+        return '<p class="safety-hint">Profile ID <code>' +
+            esc(identity.uuid || identity.pid) + "</code></p>";
+    }
     /* ---------- own export receipt ----------
        One button on every phone copies a machine block of THIS
        phone's active-profile ratings on the room topics. Flanks stay
@@ -3030,14 +3033,12 @@
             '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-create>Create a room (host)</button>' +
             '  <button type="button" class="action-btn" data-room-join-open>Join a room</button></div>' +
             '  <div data-room-create-box hidden>' +
-            '    <label class="safety-field"><span>Questions, one per line</span>' +
-            '    <textarea data-room-questions rows="5" style="width:100%"></textarea></label>' +
-            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-agenda>Open Setter/Scribe plan as room agenda</button>' +
-            '    <button type="button" class="action-btn" data-room-fill>Use topics from this map</button></div>' +
-            '    <p class="safety-hint" data-room-agenda-summary></p>' +
+            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-agenda>Open Setter/Scribe plan as room agenda</button></div>' +
             facilitatorModeHtml() +
+            '    <details class="sentinel-disclosure" data-room-create-details><summary>Room details</summary>' +
+            '    <p class="safety-hint" data-room-agenda-summary></p>' +
             '    <label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: holding the code is enough)</span></label>' +
-            '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
+            '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label></details>' +
             '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-start>Start room</button></div>' +
             '  </div>' +
             '  <div data-room-join-box hidden>' +
@@ -3061,7 +3062,9 @@
             '<div data-room-live hidden></div>' +
             '<p class="safety-status" role="status" data-room-status></p>' +
             '</section>');
-        host.insertBefore(card, host.firstElementChild);
+        var pipeline = host.querySelector(".sx-pipeline-nav");
+        if (pipeline && pipeline.nextSibling) host.insertBefore(card, pipeline.nextSibling);
+        else host.insertBefore(card, host.firstElementChild);
         ui.root = card;
         wire(card, labels);
         // Prefill the display name from the active profile so a QR
@@ -3327,10 +3330,6 @@
             card.querySelector("[data-room-join-box]").hidden = false;
             card.querySelector("[data-room-create-box]").hidden = true;
         });
-        card.querySelector("[data-room-fill]").addEventListener("click", function () {
-            ui.pendingAgenda = null;
-            fillQuestions(card);
-        });
         card.querySelector("[data-room-agenda]").addEventListener("click", function () {
             useAgenda(card);
         });
@@ -3359,16 +3358,6 @@
             var phrase = (card.querySelector("[data-room-phrase]").value || "").trim();
             if (!code || !phrase) { status("Enter the room code and the key phrase from the host screen.", true); return; }
             lookupRoom(code, phrase, null);
-        });
-        card.addEventListener("input", function (ev) {
-            // A pasted reply must survive room re-renders (polls,
-            // roster changes) while the host is mid-paste.
-            if (ev.target && ev.target.matches && ev.target.matches("[data-room-reply-paste]")) {
-                ui.replyDraft = ev.target.value;
-            }
-            if (ev.target && ev.target.matches && ev.target.matches("[data-room-read-aloud]")) {
-                ui.readAloud = !!ev.target.checked;
-            }
         });
         card.addEventListener("pointerdown", function (ev) {
             if (ev.target && ev.target.closest && ev.target.closest("[data-room-reasons]"))
@@ -3404,7 +3393,6 @@
             else if (t.matches("[data-room-leave]")) leaveRoom();
             else if (t.matches("[data-room-admit]")) ui.session.admit(t.getAttribute("data-room-admit"));
             else if (t.matches("[data-room-reject]")) rejectMember(t.getAttribute("data-room-reject"));
-            else if (t.matches("[data-room-send-rating]")) sendRating(card, labels);
             else if (t.matches("[data-room-focus-topic]")) {
                 var sel = card.querySelector("[data-room-focus-select]");
                 if (sel && sel.value) focusTopic(sel.value, { source: "host" });
@@ -3412,8 +3400,6 @@
             else if (t.matches("[data-room-allow-focus]")) allowPendingFocus();
             else if (t.matches("[data-room-reject-focus]")) rejectPendingFocus();
             else if (t.matches("[data-room-timer]")) toggleAgendaTimer();
-            else if (t.matches("[data-room-copy-prompt]")) copyExternalPrompt(card);
-            else if (t.matches("[data-room-apply-reply]")) applyPastedReply(card);
             else if (t.matches("[data-room-nudge-stay]")) sendNudge("stay");
             else if (t.matches("[data-room-nudge-next]")) sendNudge("next");
             else if (t.matches("[data-room-nudge-topic]")) {
@@ -3495,38 +3481,17 @@
         });
     }
 
-    function fillQuestions(card) {
-        var done = function (topics) {
-            if (!topics || !topics.length) {
-                status("No topic list is loaded on this map yet — type the questions, one per line.", true);
-                return;
-            }
-            card.querySelector("[data-room-questions]").value =
-                topics.slice(0, 12).map(function (t) { return t.label || t.id; }).join("\n");
-            status("Filled with the first " + Math.min(12, topics.length) + " topics from this map — edit freely.");
-        };
-        if (window.SX && typeof window.SX.sxMapTalkTopics === "function") { done(window.SX.sxMapTalkTopics()); return; }
-        if (window.SX && typeof window.SX.sxLoadScribe === "function") {
-            window.SX.sxLoadScribe().then(function () {
-                done(typeof window.SX.sxMapTalkTopics === "function" ? window.SX.sxMapTalkTopics() : []);
-            }).catch(function () { done([]); });
-            return;
-        }
-        done([]);
-    }
 
     function useAgenda(card) {
         var agenda = collectAgenda();
         var summary = card.querySelector("[data-room-agenda-summary]");
         if (!agenda) {
             ui.pendingAgenda = null;
-            if (summary) summary.textContent = "No Setter/Scribe agenda found yet — prepare a timed plan or Scribe scope first, or type questions below.";
+            if (summary) summary.textContent = "No Setter/Scribe agenda found yet — prepare a timed plan or Scribe scope first.";
             status("No Setter/Scribe agenda found yet.", true);
             return null;
         }
         ui.pendingAgenda = agenda;
-        card.querySelector("[data-room-questions]").value =
-            agendaQuestions(agenda).map(function (q) { return q.label; }).join("\n");
         var timed = agenda.steps.some(function (st) { return st.start != null; });
         var text = agenda.source + ": " + agenda.steps.length + " step" + (agenda.steps.length === 1 ? "" : "s") +
             (timed ? " (timed)" : "") + ", " + agenda.topicIds.length + " topic" +
@@ -3538,42 +3503,12 @@
         status(text);
         return agenda;
     }
-    function parseQuestions(text) {
-        var byLabel = {};
-        topicCatalog().forEach(function (t) {
-            byLabel[String(t.label || "").trim().toLowerCase()] = t.id;
-            byLabel[String(t.id).toLowerCase()] = t.id;
-        });
-        return String(text || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean)
-            .map(function (label, i) {
-                var id = byLabel[label.toLowerCase()] || null;
-                return { id: id || ("q" + (i + 1)), label: id ? topicLabel(id) : label };
-            });
-    }
 
     function startHost(card) {
-        var agenda = ui.pendingAgenda || null;
-        var questions = agenda ? agendaQuestions(agenda)
-            : parseQuestions(card.querySelector("[data-room-questions]").value);
-        if (!questions.length) { status("Add at least one question first.", true); return Promise.resolve(); }
-        if (!agenda) {
-            // Manual topic questions still become a one-topic-per-step
-            // agenda when every line resolved to a real map topic.
-            var ids = questions.map(function (q) { return q.id; });
-            if (ids.every(function (id) { return isMapTopic(id); })) {
-                agenda = normalizeAgenda({ skin: (window.SX && window.SX.SX_ACTIVE_SKIN) || null,
-                    source: "Room questions", topicIds: ids }, topicCatalog());
-                capturePromptContext({
-                    skin: agenda.skin, source: agenda.source, operation: "",
-                    topicIds: agenda.topicIds.slice(), castIds: [],
-                    form: "discussion", facilitatorMode: currentFacilitatorMode(null),
-                    delivery: "", length: "",
-                    lengthUnit: "", detail: "", brief: "", guideText: "",
-                    illustration: "",
-                    candidates: [{ label: "Room questions", used: true }]
-                });
-            }
-        }
+        var agenda = ui.pendingAgenda || useAgenda(card);
+        if (!agenda) { status("Open a Setter/Scribe plan as the room agenda first.", true); return Promise.resolve(); }
+        var questions = agendaQuestions(agenda);
+        if (!questions.length) { status("That plan has no topics yet — add topics in Setter/Scribe first.", true); return Promise.resolve(); }
         var approval = card.querySelector("[data-room-approval]").checked;
         var distribution = card.querySelector("[data-room-everyone]").checked ? "everyone" : "host";
         var s = new Session("host");
@@ -4117,46 +4052,6 @@
         });
     }
 
-    function sendRatingRecord(topicId, rating) {
-        var s = ui.session;
-        if (!s || !topicId) return Promise.resolve({ ok: false, error: "no-room" });
-        s.myRatings = s.myRatings || {};
-        s.myRatings[topicId] = cloneJson(rating);
-        var self = s.member(s.me);
-        self.ratings[topicId] = cloneJson(rating);
-        self.share = cloneJson(normalizeShareConsent(s.share, s.info));
-        self.veil = !!s.veil;
-        if (!s.veil) self.done[topicId] = true;
-        else delete self.done[topicId];
-        var consent = normalizeShareConsent(s.share, s.info);
-        var admitted = s.role === "host" || !!s.admitted;
-        var mayShare = admitted && !s.veil && consent.audience !== "private" &&
-            shareScopeAllows(s, consent, topicId);
-        if (!mayShare) {
-            // Default private, Veil, waiting-for-admission, and
-            // out-of-scope topics send nothing at all — no value,
-            // no completion signal, no profile snapshot.
-            status(s.veil
-                ? "Saved to your profile. Veil is on, so nothing was shared."
-                : consent.audience === "private"
-                    ? "Saved to your profile. Rating sharing is private, so nothing was sent."
-                    : "Saved to your profile. This topic is outside your sharing scope, so nothing was sent.");
-            renderLive();
-            return Promise.resolve({ ok: true, shared: false, share: cloneJson(consent) });
-        }
-        var payload = { topicId: topicId, rating: cloneJson(rating),
-            veiled: false, share: cloneJson(consent) };
-        return postSharePayload(s, "rating", payload).then(function () {
-            return sendShareSnapshot(s);
-        }).then(function () {
-            status("Saved to your profile and shared sealed — " + shareConsentLabel(consent) + ".");
-            renderLive();
-            return { ok: true, shared: true, share: cloneJson(consent) };
-        }).catch(function (e) {
-            status((e && e.error) || "Saved to your profile, but the sealed shared copy could not send.", true);
-            return { ok: false, shared: false, error: (e && e.error) || "share-send-failed" };
-        });
-    }
     /* Push-to-talk / comment (2026-12-16): a phone sends an
        addressed comment sealed pairwise to the host (guests) or
        records it locally (host). The host forwards it to the MCP
@@ -4621,6 +4516,47 @@
             return { ok: false, error: (e && e.error) || "send-failed" };
         });
     }
+    function sendRatingRecord(topicId, rating) {
+        var s = ui.session;
+        if (!s || !topicId) return Promise.resolve({ ok: false, error: "no-room" });
+        s.myRatings = s.myRatings || {};
+        s.myRatings[topicId] = cloneJson(rating);
+        var self = s.member(s.me);
+        self.ratings[topicId] = cloneJson(rating);
+        self.share = cloneJson(normalizeShareConsent(s.share, s.info));
+        self.veil = !!s.veil;
+        if (!s.veil) self.done[topicId] = true;
+        else delete self.done[topicId];
+        var consent = normalizeShareConsent(s.share, s.info);
+        var admitted = s.role === "host" || !!s.admitted;
+        var mayShare = admitted && !s.veil && consent.audience !== "private" &&
+            shareScopeAllows(s, consent, topicId);
+        if (!mayShare) {
+            // Default private, Veil, waiting-for-admission, and
+            // out-of-scope topics send nothing at all — no value,
+            // no completion signal, no profile snapshot.
+            status(s.veil
+                ? "Saved to your profile. Veil is on, so nothing was shared."
+                : consent.audience === "private"
+                    ? "Saved to your profile. Rating sharing is private, so nothing was sent."
+                    : "Saved to your profile. This topic is outside your sharing scope, so nothing was sent.");
+            renderLive();
+            return Promise.resolve({ ok: true, shared: false, share: cloneJson(consent) });
+        }
+        var payload = { topicId: topicId, rating: cloneJson(rating),
+            veiled: false, share: cloneJson(consent) };
+        return postSharePayload(s, "rating", payload).then(function () {
+            return sendShareSnapshot(s);
+        }).then(function () {
+            status("Saved to your profile and shared sealed — " + shareConsentLabel(consent) + ".");
+            renderLive();
+            return { ok: true, shared: true, share: cloneJson(consent) };
+        }).catch(function (e) {
+            status((e && e.error) || "Saved to your profile, but the sealed shared copy could not send.", true);
+            return { ok: false, shared: false, error: (e && e.error) || "share-send-failed" };
+        });
+    }
+
     function queueCanonicalSend(topicId) {
         if (ui.sendTimer) clearTimeout(ui.sendTimer);
         ui.sendTimer = setTimeout(function () {
@@ -4628,17 +4564,6 @@
             var rec = ownRatingRecord(topicId);
             if (rec != null) sendRatingRecord(topicId, rec);
         }, 450);
-    }
-    function sendRating(card, labels) {
-        var s = ui.session;
-        if (!s || s.step < 0) return;
-        var q = s.questions[s.step];
-        var read = function (which) {
-            var box = card.querySelector("[data-room-flank-" + which + "-set]");
-            if (!box || !box.checked) return null;      // unchecked = no position, never neutral
-            return Number(card.querySelector("[data-room-flank-" + which + "]").value);
-        };
-        sendRatingRecord(q.id, { a: read("a"), b: read("b") });
     }
 
     function joinLink(s) {
@@ -4799,87 +4724,7 @@
             });
         });
     }
-    function applyPastedReply(card) {
-        var box = card.querySelector("[data-room-reply-paste]");
-        var text = box ? String(box.value || "").trim() : "";
-        if (!text) { status("Paste the AI's reply first (step 2).", true); return; }
-        applyLlmReply(text, { source: "steward-pasteback" }).then(function (res) {
-            var readBox = card.querySelector("[data-room-read-aloud]");
-            if ((readBox && readBox.checked) || ui.readAloud) {
-                speakText(res && typeof res.text === "string" && res.text ? res.text : text);
-            }
-            if (res.moved || res.highlighted) {
-                ui.replyDraft = "";
-                if (box) box.value = "";
-                status(res.highlighted && !res.moved
-                    ? "Reply applied — discussed reasons are highlighted on every phone."
-                    : "Reply applied — every phone now shows that topic's widget.");
-            }
-            else if (!res.delimited) status("That reply carried no room marker; focus and reason highlights stayed put.", true);
-            else if (res.needsApproval) status("Outside-agenda topic needs your Allow above; focus has not moved yet.");
-        });
-    }
 
-    /* ---------- external AI tab (no BYOK key) ----------
-       DISABLED IN UI 2026-12-16: the MCP connector supersedes the
-       paste-a-reply another-tab section, so its host-room panel is
-       commented out below. The prompt/apply code is preserved here
-       (dated, not deleted) for marker-route reuse and possible
-       revival; BYOK/marker replies still use applyLlmReply. */
-    function externalPromptText() {
-        var s = ui.session;
-        if (!s) return "";
-        var agenda = s.agenda;
-        var steps = agenda && agenda.steps && agenda.steps.length
-            ? agenda.steps.map(function (st, i) {
-                return (i + 1) + ". " + (st.activity || "Step") +
-                    (st.start != null && st.end != null ? " [" + fmtClock(st.start) + "–" + fmtClock(st.end) + "]" : "") +
-                    ((st.topicIds || []).length ? " — topics: " + st.topicIds.map(function (id) {
-                        return id + " (" + topicLabel(id) + ")"; }).join(", ") : "") +
-                    (st.note ? "\n   Note: " + st.note : "");
-            }).join("\n")
-            : s.questions.map(function (q, i) { return (i + 1) + ". " + q.id + " — " + q.label; }).join("\n");
-        return [
-            "You are the facilitator (the Steward) for a live multi-device room. The people are together on their own phones; each phone shows the current topic's rating widget, and each person rates only themselves. You talk with the group here in this chat; the host pastes each of your replies back into the room app, which moves the shared widget.",
-            "",
-            mandatoryTopicSyncProtocol("marker"),
-            "",
-            "How to facilitate:",
-            "- Indaba, not debate: name the topic, let each voice state its position with reasons, name meeting points and gaps, and pose the open question — what has this group discovered about where each person stands and why, and what remains unresolved? Matching ratings are not consensus.",
-            "- Steelman every position in its strongest form, with its own reasons. No caricature, no straw man.",
-            "- Take initiative and meander as the conversation leads, including to fresh topics on the agenda — every such move obeys the blocking synchronization protocol above. Do not cut the conversation short or wrap up until the people draw it to a close.",
-            "- A missing rating means \"no position\", never neutral. Never invent a rating, a position, or consent for anyone.",
-            "- Keep each reply focused enough to read aloud in the room, and end by inviting the next voice or posing the next question.",
-            "",
-            "Room agenda" + (agenda ? " (" + agenda.source + ")" : "") + ":",
-            steps,
-            "",
-            agenda ? richPromptContextText(agenda) : "",
-            "",
-            focusInstruction(agenda, roomStateForLlm(), { skipFacilitatorMode: !!agenda }),
-            "",
-            "Start now: silently do the one-flush pipeline evaluation above, greet the group briefly, then synchronize the first topic (or re-surface the current one in the room state) with its room-focus marker before discussing it."
-        ].join("\n");
-    }
-    function copyExternalPrompt(card) {
-        var text = externalPromptText();
-        if (!text) { status("Open the phone room first, then copy the room prompt.", true); return; }
-        var fallback = card.querySelector("[data-room-prompt-fallback]");
-        var done = function () {
-            status("Room prompt copied. Paste it into your AI chat tab (ChatGPT, Claude, Gemini — no key needed here), then paste its reply in step 2.");
-        };
-        var blocked = function () {
-            if (fallback) {
-                fallback.value = text;
-                fallback.hidden = false;
-                if (typeof fallback.select === "function") fallback.select();
-            }
-            status("Clipboard copy blocked — the room prompt is shown below; copy it manually into your AI chat tab.", true);
-        };
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-            navigator.clipboard.writeText(text).then(done).catch(blocked);
-        } else blocked();
-    }
     function openAgendaRoom() {
         buildUi();
         if (!ui.root) return null;
@@ -5159,12 +5004,8 @@
         if (!s || s.role !== "host") return "";
         return '<div class="safety-card" data-room-mcp>' +
             "<h4>Connect chat AI (MCP)</h4>" +
-            '<p class="safety-hint">One public Capades server makes the room binding — any host can use it, no server account or credentials. Add the Capades connector once in your own Claude, ChatGPT, Gemini, or Grok account and allow its tools there; guests never install or allow anything. Then bind this room to that chat: ' +
-            "before the chat discusses any different topic, it must show_topic that topic so every phone moves first. " +
-            "Connector address: https://mcp.capades.io/mcp. The copied prompt carries the full map (poles and reasons), voices, timing, and Discussion/Story form from Scene Scribe/Setter — it stays on this phone and in your chat, never on guest phones or the server. " +
-            "Guests need nothing beyond the QR code. An outside-agenda topic still needs your Allow. " +
-            "Discussed reasons you highlight in chat shade and flash on every phone; each person may tap highlighted reasons that persuade them, privately on their own profile. " +
-            "On the Sex map this works only in an 18+ room: you and every guest pass the age gate before joining, and ratings stay private unless a person opts in to sharing.</p>" +
+            '<p class="safety-hint">Add the Capades connector once in your chat AI (https://mcp.capades.io/mcp), then bind this room — guests need only the QR code.</p>' +
+            '<p class="safety-hint">The copied prompt carries the full map and plan; ratings stay private unless a person opts in.</p>' +
             '<p class="safety-hint" data-room-mcp-status>' + esc(mcpStatusText()) + "</p>" +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn primary" data-room-mcp-create>Create binding</button>' +
@@ -5693,11 +5534,6 @@
             '<div class="safety-row">' +
             '<label class="safety-field"><span>Share with</span>' +
             '<select data-room-share-audience>' + audienceOptions + '</select></label>' +
-            '<label class="safety-field"><span>Scope</span>' +
-            '<select data-room-share-scope>' +
-            '<option value="agenda"' + (consent.scope === "agenda" ? " selected" : "") + '>Agenda topics only</option>' +
-            '<option value="all"' + (consent.scope === "all" ? " selected" : "") + '>All-map (explicit)</option>' +
-            '</select></label>' +
             '<label class="safety-pre-item"><input type="checkbox" data-room-share-veil' +
             (s.veil ? " checked" : "") + '> <span>Veil — private values + completion</span></label>' +
             '<button type="button" class="action-btn" data-room-share-revoke' +
@@ -5710,6 +5546,15 @@
                 : '') + '</p></div>';
     }
 
+    function sharingScopeHtml(s) {
+        if (!s || (s.role !== "host" && !s.admitted)) return "";
+        var consent = normalizeShareConsent(s.share, s.info);
+        return '<div class="safety-row"><label class="safety-field"><span>Sharing scope</span>' +
+            '<select data-room-share-scope>' +
+            '<option value="agenda"' + (consent.scope === "agenda" ? " selected" : "") + '>Agenda topics only</option>' +
+            '<option value="all"' + (consent.scope === "all" ? " selected" : "") + '>All-map (explicit)</option>' +
+            '</select></label></div>';
+    }
     function ownReasonWeights(topicId) {
         var pid = ownProfileId();
         if (!pid || typeof window === "undefined" ||
@@ -5789,9 +5634,7 @@
         var unsignaled = undiscussedReasonPicks(s, topicId)
             .filter(function (pick) { return !pick.signaled; });
         var html = '<section data-room-reasons aria-label="Reasons for this topic">' +
-            '<p class="safety-hint" style="margin-top:0"><strong>Reasons</strong> — ' +
-            'tap a pole label on the widget above to open that pole\'s reasons and tag any of them influential in your pole selection; choose as many as fit, discussed or not. Steward highlights shade there live (\u25cf), your own tags show \u2713 — a highlight is only a pointer to an existing map reason, not endorsement, and not your personal reason. Tags stay private on your own profile, never move your rating, and a tap sends nothing unless you signal undiscussed picks below.' +
-            '</p>' +
+            '<p class="safety-hint" style="margin-top:0"><strong>Reasons</strong> — tap a pole label on the widget above to tag reasons influential; tags are private, never move your rating, and a tap sends nothing unless you signal undiscussed picks below.</p>' +
             (unsignaled.length
                 ? '<p class="safety-hint"><button type="button" class="action-btn" data-room-signal-reasons>' +
                   'Signal Steward about ' + unsignaled.length + ' undiscussed pick' +
@@ -5803,7 +5646,6 @@
             '<div data-room-reason-list>';
         entries.forEach(function (e) {
             var ref = e.ref, group = e.group, reason = e.reason;
-            var tappable = true; // discussed or not (2026-12-16)
             var flash = (s._flashReasonKeys[topicId + "|" + e.key] || 0) > now;
             html += '<button type="button" data-room-reason' +
                 ' data-reason-id="' + esc(reason.reasonId) + '"' +
@@ -5814,7 +5656,6 @@
                 ' aria-pressed="' + !!(e.isSelected || (e.isInferred && e.inferredIncluded)) + '"' +
                 (e.isInferred ? ' data-reason-inferred="' +
                     (e.inferredIncluded ? "included" : "excluded") + '"' : '') +
-                (tappable ? '' : ' disabled') +
                 ' class="sx-room-reason' +
                 (e.isActive ? ' is-discussed is-' + esc(ref.state) : '') +
                 (e.isCurrent ? ' is-current' : e.isEarlier ? ' is-earlier' : '') +
@@ -6144,6 +5985,20 @@
             agendaHtml += '</ol><p class="safety-hint" data-room-clock></p>';
         }
         rosterHtml = '<ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
+        var waitingHtml = "";
+        if (s.role === "host") {
+            var waiting = Object.keys(s.members).filter(function (id) {
+                return id !== s.me && !s.members[id].admitted;
+            });
+            if (waiting.length) {
+                waitingHtml = '<div data-room-waiting><p class="safety-hint"><strong>Waiting to join</strong></p><ul class="gw-link-log">' +
+                    waiting.map(function (id) {
+                        return "<li>" + esc(s.members[id].name) +
+                            ' <button type="button" class="action-btn" data-room-admit="' + esc(id) + '">Approve</button>' +
+                            ' <button type="button" class="action-btn" data-room-reject="' + esc(id) + '">Turn away</button></li>';
+                    }).join("") + "</ul></div>";
+            }
+        }
         if (s.role === "host" && s.pendingFocus) {
             pendingHtml += '<div data-room-pending-focus style="border:1px solid #92400e;border-radius:8px;padding:10px;margin:8px 0">' +
                 '<p class="safety-hint">' + (s.pendingFocus.source === "mcp-chat" ? "Chat AI" : "Steward") +
@@ -6170,11 +6025,7 @@
                     topicHtml += ghostPanelHtml(s, q2.id);
                     topicHtml += reasonPanelHtml(s, q2.id);
                 } else {
-                    var mine = (s.myRatings && s.myRatings[q2.id]) || {};
-                    topicHtml += '<div data-room-rate>' +
-                        flankRow("a", labels[0], mine.a) + flankRow("b", labels[1], mine.b) +
-                        '<p class="safety-hint">Each side stands on its own — they are never averaged. Leave a side unticked for “no position”.</p>' +
-                        '<div class="safety-row"><button type="button" class="action-btn primary" data-room-send-rating>Save my rating</button></div></div>';
+                    topicHtml += '<p class="safety-hint">This step has no map topic, so there is no widget to rate.</p>';
                 }
             }
         }
@@ -6194,43 +6045,31 @@
                 '<button type="button" class="action-btn" data-room-back>Back</button>' +
                 '<button type="button" class="action-btn primary" data-room-advance>' +
                 (!q2 ? "Start first topic" : (s.step >= s.questions.length - 1 ? "Last topic" : "Next topic")) + "</button>" +
-                (timed ? '<button type="button" class="action-btn" data-room-timer>' +
-                    (s.agendaStartedAt && s.agendaPausedElapsed == null ? "Pause agenda timer" : "Start agenda timer") + "</button>" : "") +
                 '<button type="button" class="action-btn" data-room-close>Close room</button></div>';
+            var hostDetailsHtml = "";
+            if (timed) {
+                hostDetailsHtml += '<div class="safety-row"><button type="button" class="action-btn" data-room-timer>' +
+                    (s.agendaStartedAt && s.agendaPausedElapsed == null ? "Pause agenda timer" : "Start agenda timer") + "</button></div>";
+            }
             if (s.questions.length) {
-                hostHtml += '<div class="safety-row"><label class="safety-field"><span>Focus topic</span>' +
+                hostDetailsHtml += '<div class="safety-row"><label class="safety-field"><span>Focus topic</span>' +
                     '<select data-room-focus-select>' + s.questions.map(function (q) {
                         return '<option value="' + esc(q.id) + '"' + (q2 && q.id === q2.id ? ' selected' : '') + '>' + esc(q.label) + '</option>';
                     }).join("") + '</select></label>' +
                     '<button type="button" class="action-btn" data-room-focus-topic>Show on every phone</button></div>';
             }
-            hostHtml += facilitatorModeHtml();
+            hostDetailsHtml += facilitatorModeHtml();
             hostHtml += mcpPanelHtml(s);
-            /* DISABLED 2026-12-16 — MCP supersedes the paste-a-reply
-               another-tab section. Preserved verbatim, commented out,
-               rather than deleted; externalPromptText/applyPastedReply
-               remain above for marker-route reuse or revival.
-            hostHtml += '<div class="safety-card" data-room-external-ai>' +
-                '<h4>Use an AI in another tab — no key needed</h4>' +
-                '<p class="safety-hint"><strong>Step 1:</strong> copy the room prompt and paste it into any AI chat tab (ChatGPT, Claude, Gemini). ' +
-                'It carries the full map with poles and reasons, the voices, timing, Discussion/Story form, the agenda, the current topic, and the silent-vote counts. Copy again any time for fresh room state.</p>' +
-                '<div class="safety-row"><button type="button" class="action-btn primary" data-room-copy-prompt>1 · Copy room prompt</button></div>' +
-                '<textarea data-room-prompt-fallback hidden readonly rows="6" style="width:100%" aria-label="Room prompt for manual copy"></textarea>' +
-                '<p class="safety-hint"><strong>Step 2:</strong> paste the AI\'s reply here and Apply — every phone moves to the topic it took up. ' +
-                'An outside-agenda topic still needs your Allow above.</p>' +
-                '<textarea data-room-reply-paste rows="5" style="width:100%" placeholder="Paste the AI\'s reply here">' +
-                esc(ui.replyDraft || "") + '</textarea>' +
-                '<label class="safety-pre-item"><input type="checkbox" data-room-read-aloud' +
-                (ui.readAloud ? " checked" : "") +
-                '> <span>Read applied replies aloud (the focus marker is silent — never spoken)</span></label>' +
-                '<div class="safety-row"><button type="button" class="action-btn primary" data-room-apply-reply>2 · Apply reply — move every phone</button></div></div>';
-            */
         } else {
             leaveHtml = '<div class="safety-row"><button type="button" class="action-btn" data-room-leave>Leave room</button></div>';
         }
         if (s.role === "host") {
-            html = headerHtml + identityHtml + agendaHtml + rosterHtml +
-                pendingHtml + topicHtml + floorHtml(s) + commentHtml(s) + shareHtml + nudge + receiptHtml + hostHtml;
+            html = headerHtml + identityHtml + waitingHtml + pendingHtml + topicHtml +
+                floorHtml(s) + commentHtml(s) + shareHtml + nudge + hostHtml +
+                '<details class="sentinel-disclosure" data-room-details>' +
+                '<summary>Room details</summary>' +
+                agendaHtml + rosterHtml + identityDetailsHtml(identity) +
+                sharingScopeHtml(s) + receiptHtml + hostDetailsHtml + "</details>";
         } else {
             // Guest phone: the current widget is the page. Only the
             // participant's own controls stay out — rate, rating
@@ -6241,6 +6080,7 @@
                 '<details class="sentinel-disclosure" data-room-details>' +
                 '<summary>Room details</summary>' +
                 (s.admitted ? headerHtml : "") + agendaHtml + rosterHtml +
+                identityDetailsHtml(identity) + sharingScopeHtml(s) +
                 receiptHtml + "</details>";
         }
         live.innerHTML = html;
@@ -6332,13 +6172,6 @@
             });
         }
     }
-    function flankRow(which, label, value) {
-        var set = value != null;
-        return '<div class="safety-row"><label class="safety-pre-item">' +
-            '<input type="checkbox" data-room-flank-' + which + '-set' + (set ? " checked" : "") + '> <span>' + esc(label) + "</span></label>" +
-            '<input type="range" min="-100" max="100" value="' + (set ? value : 0) + '" data-room-flank-' + which + ' aria-label="' + esc(label) + '">' +
-            '<output data-room-flank-' + which + '-out>' + (set ? value : 0) + '</output></div>';
-    }
 
     /* ---------- boot ---------- */
     function boot() {
@@ -6357,16 +6190,6 @@
                 if (document.getElementById("sxSentinelRoom") || ++tries > 40) clearInterval(iv);
             }, 500);
         }
-        document.addEventListener("input", function (ev) {
-            var t = ev.target;
-            if (t && t.matches && t.matches("[data-room-flank-a],[data-room-flank-b]")) {
-                var which = t.hasAttribute("data-room-flank-a") ? "a" : "b";
-                var out = ui.root && ui.root.querySelector("[data-room-flank-" + which + "-out]");
-                if (out) out.textContent = t.value;
-                var box = ui.root && ui.root.querySelector("[data-room-flank-" + which + "-set]");
-                if (box) box.checked = true;
-            }
-        });
     }
 
     var api = {
@@ -6403,7 +6226,6 @@
         richPromptContextText: richPromptContextText, promptContextFor: promptContextFor, oneFlushPipelineText: oneFlushPipelineText,
         agendaFromPromptOpts: agendaFromPromptOpts, promptFocusInstruction: promptFocusInstruction,
         roomStateForLlm: roomStateForLlm, applyLlmReply: applyLlmReply,
-        externalPromptText: externalPromptText,
         stripForSpeech: stripForSpeech, speakText: speakText,
         focusTopic: focusTopic, openAgendaRoom: openAgendaRoom,
         allowPendingFocus: allowPendingFocus, rejectPendingFocus: rejectPendingFocus,
@@ -6423,7 +6245,7 @@
         sendShareSnapshot: sendShareSnapshot,
         setSharing: setSharing,
         sendRatingRecord: sendRatingRecord,
-        sharingHtml: sharingHtml,
+        sharingHtml: sharingHtml, sharingScopeHtml: sharingScopeHtml,
         ownProfileIdentity: ownProfileIdentity, profileUuidFor: profileUuidFor,
         buildOwnReceipt: buildOwnReceipt, ownReceiptText: ownReceiptText,
             normalizeRoomComment: normalizeRoomComment, sendRoomComment: sendRoomComment,

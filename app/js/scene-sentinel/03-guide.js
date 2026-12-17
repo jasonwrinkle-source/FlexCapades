@@ -740,35 +740,11 @@
   if (stewardHotSwapBtn) stewardHotSwapBtn.addEventListener("click", function () { applyStewardImport(true); });
   if (stewardReplaceBtn) stewardReplaceBtn.addEventListener("click", function () { applyStewardImport(false); });
 
-  var gwCopyStewardBtn = SexcapadesRuntime.DOM.byId("gwCopyStewardBtn"),
-      gwImportStewardBtn = SexcapadesRuntime.DOM.byId("gwImportStewardBtn"),
+  var gwImportStewardBtn = SexcapadesRuntime.DOM.byId("gwImportStewardBtn"),
       gwStewardDisclosure = SexcapadesRuntime.DOM.byId("gwStewardDisclosure");
-  if (gwCopyStewardBtn) gwCopyStewardBtn.addEventListener("click", function () {
-    if (typeof window.SX.sxBuildSceneStewardPrompt !== "function") return;
-    var setterTa = SexcapadesRuntime.DOM.byId("setterPlayGuideText");
-    var includeExclEl = SexcapadesRuntime.DOM.byId("setterStewardIncludeExcl");
-    var opts = {
-      guideText: state.guide.text || (gwGuideInput && gwGuideInput.value) || (setterTa && setterTa.value) || "",
-      includeHardExcluded: !!(includeExclEl && includeExclEl.checked),
-      rev: (+state.guide.revision || 0) + 1
-    };
-    var prompt = window.SX.sxBuildSceneStewardPrompt(opts);
-    var disc = typeof window.SX.sxSceneStewardDisclosure === "function" ? window.SX.sxSceneStewardDisclosure(opts) : "";
-    if (gwStewardDisclosure) { gwStewardDisclosure.hidden = false; gwStewardDisclosure.textContent = disc; }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(prompt).then(function () {
-        if (gwGuideStatus) gwGuideStatus.textContent = "Scene Steward prompt copied for Muse / ChatGPT. " + disc;
-      }).catch(function () {
-        if (gwGuideStatus) gwGuideStatus.textContent = "Clipboard blocked — copy from Scene Setter instead.";
-      });
-    }
-  });
   if (gwImportStewardBtn) gwImportStewardBtn.addEventListener("click", openStewardImportDialog);
 
   /* ---------------- Close button + timers ---------------- */
-  var closeSafety = SexcapadesRuntime.DOM.byId("closeSafetyButton");
-  if (closeSafety) closeSafety.addEventListener("click", function () { closeDialog(safetyDlg); syncBtn(); });
-
   var lastMissBuzz = 0;
   SexcapadesRuntime.TimerManager.setInterval(function () {
     var ci = state.checkin, n = nowMs(), changed = false;

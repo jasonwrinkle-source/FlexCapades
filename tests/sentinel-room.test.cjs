@@ -572,7 +572,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "R:xqu0076:telegraphed-fair-lethality#1",
     "R:xqu0076:plot-armored-arcs#2"], "current, earlier reverse-chronological");
   assert.match(orderPanel, /data-reason-bucket="current"/);
-  assert.match(orderPanel, /not endorsement, and not your personal reason/);
+  assert.match(orderPanel, /tags are private and never move your rating/);
   // this-appeals alias canonicalizes to stored self pole.
   assert.strictEqual(room.validateReasonHighlights({ topicId: "xqu0076", reasons: [
     { reasonId: "R:xqu0076:plot-armored-arcs#1", poleKey: "this-appeals",
@@ -754,20 +754,15 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(richPrompt, /ONE-FLUSH PIPELINE EVALUATION/);
   assert.match(richPrompt, /silently do the one-flush pipeline evaluation/);
 
-  // External paste route carries the same rich block + focus marker.
+  // External paste-a-reply route deleted 2026-12-17 (Sentinel
+  // cleanup ruling); paste-back receipts remain.
   const extHost = new room.Session("host");
   extHost.agenda = scribeAgenda;
   extHost.questions = room.agendaQuestions(scribeAgenda);
   extHost.info = { distribution: "host" };
   extHost.member(extHost.me).admitted = true;
   room._ui.session = extHost;
-  const extPrompt = room.externalPromptText();
-  assert.match(extPrompt, /FULL MAP APPENDIX/);
-  assert.match(extPrompt, /FORM — Story/);
-  assert.match(extPrompt, /ROOM_FOCUS/);
-  assert.match(extPrompt, /ROOM_REASONS/);
-  assert.match(extPrompt, /DISCUSSED-REASON HIGHLIGHTS/);
-  assert.match(extPrompt, /ONE-FLUSH PIPELINE EVALUATION/);
+  assert.strictEqual(room.externalPromptText, undefined);
 
   // MCP create payload: exact lean keys, no prompt material leaks.
   extHost.code = "K7QX"; extHost.hostId = extHost.me; extHost.name = "Host Person";
@@ -825,12 +820,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       skin + ": weaker synchronization wording replaced");
   }
   for (const re of syncScenarios) {
-    assert.match(extPrompt, re, "external paste prompt: " + re);
     assert.match(room.focusInstruction(agenda, "Current step: 1"), re,
       "marker/BYOK focus instruction: " + re);
   }
-  assert.ok(extPrompt.indexOf("MANDATORY TOPIC") < extPrompt.indexOf("How to facilitate"),
-    "external prompt: protocol before facilitation/form material");
   assert.match(room.mandatoryTopicSyncProtocol("mcp", "questcapades", "BIND"),
     /room_sync\.confirmed_topic_id is the actual room state/);
   const byokSrc = require("node:fs").readFileSync(
@@ -876,8 +868,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.match(roomSrc, /data-room-details/);
   assert.match(roomSrc, /sx-room-guest-focus/);
-  assert.ok(roomSrc.indexOf("topicHtml + identityHtml") <
-    roomSrc.indexOf("data-room-details"),
+  const guestHtmlAt = roomSrc.indexOf("topicHtml + identityHtml");
+  assert.ok(guestHtmlAt > -1 && guestHtmlAt <
+    roomSrc.indexOf("data-room-details", guestHtmlAt),
     "guest topic/widget renders before Room details disclosure");
   assert.match(cssSrc, /body\.sx-room-guest-focus #safetyDialog \.safety-sections>\*:not\(#sxSentinelRoom\)\{display:none!important\}/);
 
@@ -1086,8 +1079,10 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(guestControls, /Private — share nothing \(default\)/);
   assert.match(guestControls, /Host only/);
   assert.match(guestControls, /Whole group/);
-  assert.match(guestControls, /Agenda topics only/);
-  assert.match(guestControls, /All-map \(explicit\)/);
+  // Scope select lives in Room details since 2026-12-17 cleanup.
+  assert.ok(!guestControls.includes("data-room-share-scope"));
+  assert.match(room.sharingScopeHtml(sender), /Agenda topics only/);
+  assert.match(room.sharingScopeHtml(sender), /All-map \(explicit\)/);
   assert.match(guestControls, /Veil overrides sharing/);
   assert.match(guestControls, /Revoke sharing/);
   sender.info = { distribution: "host" };

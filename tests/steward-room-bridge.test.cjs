@@ -256,11 +256,10 @@ const tick = () => new Promise(r => setImmediate(r));
         assert.match(roomSrc, /Not recording/);
         assert.match(roomSrc, /data-room-own-receipt/);
         assert.match(roomSrc, /Copy my room receipt/);
-        // Paste-a-reply another-tab section disabled 2026-12-16:
-        // MCP supersedes it; code preserved commented out, dated.
-        assert.match(roomSrc, /DISABLED 2026-12-16 — MCP supersedes the paste-a-reply/);
-        assert.match(roomSrc, /Preserved verbatim, commented out/);
-        assert.match(roomSrc, /data-room-external-ai/);
+        // Paste-a-reply another-tab section deleted 2026-12-17
+        // (Sentinel cleanup ruling); receipts remain.
+        assert.doesNotMatch(roomSrc, /Use an AI in another tab/); // deleted 2026-12-17 Sentinel cleanup
+        assert.doesNotMatch(roomSrc, /data-room-external-ai/);
         assert.match(roomSrc, /highlight_reasons/);
         assert.match(roomSrc, /data-room-reasons/);
     }
