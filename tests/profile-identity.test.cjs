@@ -288,14 +288,14 @@ function makeCtx(skin) {
     Object.assign(ctx, { Vw: {}, sxClampVeilLevel: (x) => x || 0, sxNormalizeTimers: () => ({}) });
     vm.runInContext(qr.slice(start, end), ctx);
     const decoded = ctx.sxDecodeQrProfile(
-        { n: "Ada of Sex", g: ["woman"], p: "She/Her", b: "sex about", r: [[0, 80, 90]], pi: [ID_A, "Ada", "Default about"], sk: "sexcapades", tv: "2026-12-16.1" },
+        { n: "Ada of Sex", g: ["woman"], p: "She/Her", b: "sex about", r: [[0, 80, 90]], pi: [ID_A, "Ada", "Default about"], sk: "sexcapades", tv: "2026-12-17" },
         ["t0001"]);
     assert.equal(decoded.skin, "sexcapades", "compact carries home map");
     assert.equal(decoded.profileUuid, ID_A);
     assert.deepEqual(JSON.parse(JSON.stringify(decoded.identity)),
         { id: ID_A, defaultName: "Ada", defaultAbout: "Default about", gender: ["woman"], pronouns: "She/Her" });
     const blind = ctx.sxDecodeQrProfile(
-        { k: 1, n: "Shared profile", r: [[0, 80, 90]], pi: [ID_A, "Ada", "Default about"], sk: "sexcapades", tv: "2026-12-16.1" },
+        { k: 1, n: "Shared profile", r: [[0, 80, 90]], pi: [ID_A, "Ada", "Default about"], sk: "sexcapades", tv: "2026-12-17" },
         ["t0001"]);
     assert.equal(blind.blind, true);
     assert.equal(blind.identity, undefined, "blind compact never links to roster identity");

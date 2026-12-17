@@ -1283,7 +1283,7 @@ function cap_ratings_file(): string {
    or an older one) must never be read back or exported as if it meant
    the new question. The row stays in the private file as archive;
    reads skip it. New rows stamp the current taxonomy version. */
-const CAP_TAXONOMY_VERSION = '2026-12-16.1';
+const CAP_TAXONOMY_VERSION = '2026-12-17';
 const CAP_NOUS_ARCHIVED_TOPICS = [
     'xno0002' => true, 'xno0008' => true, 'xno0010' => true,
     'xno0030' => true, 'xno0035' => true, 'xno0040' => true,
@@ -1318,7 +1318,54 @@ function cap_is_archived_geometry_row(array $row): bool {
     $skin = (string)($row['skin'] ?? '');
     if (!isset(CAP_GEOMETRY_ARCHIVED_TOPICS[$skin][(string)($row['topic_id'] ?? '')])) return false;
     $version = $row['taxonomy_version'] ?? '';
-    return !is_string($version) || $version < CAP_TAXONOMY_VERSION;
+    return !is_string($version) || $version < '2026-12-16.1';
+}
+
+/* Polis unified integration (2026-12-17): changed-meaning Polis
+   topics (re-poled, split/refocused, merged survivors, retired)
+   archive pre-integration rows the same way; reads/exports skip
+   them, nothing is averaged or invented. */
+const CAP_POLIS_ARCHIVED_TOPICS = [
+    'xpo0013' => true,
+    'xpo0015' => true,
+    'xpo0017' => true,
+    'xpo0022' => true,
+    'xpo0023' => true,
+    'xpo0028' => true,
+    'xpo0032' => true,
+    'xpo0036' => true,
+    'xpo0040' => true,
+    'xpo0042' => true,
+    'xpo0044' => true,
+    'xpo0045' => true,
+    'xpo0054' => true,
+    'xpo0056' => true,
+    'xpo0057' => true,
+    'xpo0058' => true,
+    'xpo0063' => true,
+    'xpo0066' => true,
+    'xpo0068' => true,
+    'xpo0069' => true,
+    'xpo0074' => true,
+    'xpo0081' => true,
+    'xpo0083' => true,
+    'xpo0090' => true,
+    'xpo0091' => true,
+    'xpo0098' => true,
+    'xpo0099' => true,
+    'xpo0102' => true,
+    'xpo0103' => true,
+    'xpo0107' => true,
+    'xpo0109' => true,
+    'xpo0110' => true,
+    'xpo0111' => true
+];
+
+function cap_is_archived_polis_row(array $row): bool {
+    if (($row['skin'] ?? null) !== 'poliscapades') return false;
+    if (!isset(CAP_POLIS_ARCHIVED_TOPICS[(string)($row['topic_id'] ?? '')])) return false;
+    $version = $row['taxonomy_version'] ?? '';
+    return !is_string($version) || $version < '2026-12-17';
 }
 
 function cap_record_rating_row(array $args, ?string $profileUuid): array {
@@ -1347,6 +1394,7 @@ function cap_read_ratings(?string $profileUuid, int $limit = 200): array {
         if ($rowProfile !== $profileUuid) continue;
         if (cap_is_archived_nous_row($row)) continue;
         if (cap_is_archived_geometry_row($row)) continue;
+        if (cap_is_archived_polis_row($row)) continue;
         $out[] = $row;
     }
     return $limit > 0 ? array_slice($out, -$limit) : $out;

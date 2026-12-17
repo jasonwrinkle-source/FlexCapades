@@ -133,7 +133,7 @@ test("tools: securitySchemes oauth2 + annotations per fixture", () => {
     assert.ok(mcp.includes("'securitySchemes' => tool_security"), "top-level + _meta mirror");
     for (const [tool, ann] of Object.entries(TOOL_ANNOTATIONS)) {
         const at = mcp.indexOf(`'name' => '${tool}'`);
-        const slice = mcp.slice(at, at + 4000);
+        const slice = mcp.slice(at, at + 9000); // window covers long tool descriptions
         for (const [k, v] of Object.entries(ann)) {
             assert.ok(slice.includes(`'${k}' => ${v}`), `${tool} annotation ${k}=${v}`);
         }

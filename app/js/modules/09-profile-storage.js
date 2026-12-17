@@ -7,7 +7,7 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 10;
+  var PROFILE_STORAGE_VERSION = 11;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -581,6 +581,102 @@ window.SX.sxInit(function () {
           prof.taxonomyVersion = "2026-12-16.1";
         });
         payload.v = 10;
+      }
+      if (v === 10) {
+        // v10 -> v11: Polis unified integration (2026-12-17).
+        // Changed-meaning Polis topics archive exact old ratings
+        // in droppedKeys and return unrated; never averaged or
+        // invented. Import path: sxMigratePolisUnified,
+        // taxonomyVersion 2026-12-17.
+        var polisArchive = {
+          xpo0013: "Minimum wage",
+          xpo0015: "Income tax rates",
+          xpo0017: "Federal Spending",
+          xpo0022: "Economic rivalry",
+          xpo0023: "Monetary Policy",
+          xpo0028: "Housing affordability",
+          xpo0032: "Behavioral Health",
+          xpo0036: "Climate Change",
+          xpo0040: "Electric vehicles",
+          xpo0042: "Land stewardship",
+          xpo0044: "Border Enforcement",
+          xpo0045: "Deportation",
+          xpo0054: "Voting Systems",
+          xpo0056: "Political status",
+          xpo0057: "Supreme Court",
+          xpo0058: "Judicial appointments",
+          xpo0063: "Free Speech",
+          xpo0066: "Reproductive Care",
+          xpo0068: "LGBTQ+ rights",
+          xpo0069: "Religious liberty",
+          xpo0074: "Drug Policy",
+          xpo0081: "Curriculum",
+          xpo0083: "College Affordability",
+          xpo0090: "The Middle East",
+          xpo0091: "Foreign Aid",
+          xpo0098: "The income tax",
+          xpo0099: "Section 230 and platform liability",
+          xpo0102: "The monetary standard",
+          xpo0103: "International institutions",
+          xpo0107: "Term limits for Congress",
+          xpo0109: "Net neutrality",
+          xpo0110: "Federal funding of abortion",
+          xpo0111: "Proportional representation"
+        };
+        var polisSections = ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"];
+        var profiles11 = payload.profiles || {};
+        Object.keys(profiles11).forEach(function (pid) {
+          var entry = profiles11[pid];
+          var prof = entry && typeof entry === "object" && entry.data && typeof entry.data === "object"
+            ? entry.data : entry;
+          if (!prof || typeof prof !== "object" || prof.sampleProfile) return;
+          if (typeof prof.taxonomyVersion === "string" && prof.taxonomyVersion >= "2026-12-17") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          if (skin && skin !== "poliscapades") return;
+          if (!skin && !(prof.ratings && Object.keys(prof.ratings).some(function (k) { return /^xpo\d+$/.test(k); }))) return;
+          if (!Array.isArray(prof.droppedKeys)) prof.droppedKeys = [];
+          Object.keys(polisArchive).forEach(function (tid) {
+            polisSections.forEach(function (section) {
+              var map = prof[section];
+              if (!map || typeof map !== "object" || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+              var rec = { key: tid, section: section, value: map[tid],
+                kind: "retired", label: polisArchive[tid] };
+              var exists = prof.droppedKeys.some(function (old) {
+                return old && old.key === rec.key && old.section === rec.section &&
+                  JSON.stringify(old.value) === JSON.stringify(rec.value);
+              });
+              if (!exists) prof.droppedKeys.push(rec);
+              delete map[tid];
+            });
+          });
+          var history11 = prof.conversationHistory;
+          if (history11 && typeof history11 === "object") {
+            [ "entries", "futureQuestions" ].forEach(function (section) {
+              if (!Array.isArray(history11[section])) return;
+              var kept11 = [];
+              history11[section].forEach(function (entry) {
+                var tid = entry && entry.topic;
+                if (tid && Object.prototype.hasOwnProperty.call(polisArchive, tid)) {
+                  var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: polisArchive[tid] };
+                  var exists = prof.droppedKeys.some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                      JSON.stringify(old.value) === JSON.stringify(rec.value);
+                  });
+                  if (!exists) prof.droppedKeys.push(rec);
+                } else kept11.push(entry);
+              });
+              history11[section] = kept11;
+            });
+            if (history11.fatigue && typeof history11.fatigue === "object") {
+              Object.keys(polisArchive).forEach(function (tid) { delete history11.fatigue[tid]; });
+            }
+          }
+          if (prof.conversationFatigue && typeof prof.conversationFatigue === "object" && prof.conversationFatigue.topics) {
+            Object.keys(polisArchive).forEach(function (tid) { delete prof.conversationFatigue.topics[tid]; });
+          }
+          prof.taxonomyVersion = "2026-12-17";
+        });
+        payload.v = 11;
       }
       v = payload.v;
     }

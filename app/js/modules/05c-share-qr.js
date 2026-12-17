@@ -397,6 +397,11 @@
                 ["praxicapades", "simulcapades", "quantacapades", "chemcapades", "theoricapades", "sexcapades"].includes(e.sk)) {
                 throw new Error("This QR card was printed before those map topics were split and merged, so its ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
             }
+            // Polis unified integration (2026-12-17) changed Polis
+            // topic indices and meanings (111 -> 117 topics).
+            if (sxTaxonomyVersion < "2026-12-17" && e.sk === "poliscapades") {
+                throw new Error("This QR card was printed before the Polis map was rebuilt, so its Polis ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
+            }
             return (e.t || []).forEach(e => {
                 const t = r(e[0]);
                 t && (d[t] = [ String(e[1] || "") ], dShared[t] = !0);

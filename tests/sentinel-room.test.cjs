@@ -314,7 +314,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(prompt, /participant-authored\/personal reason/);
   assert.match(prompt, /never invent testimony/);
   assert.match(prompt, /connect successive topics through the conversation/);
-  assert.match(prompt, /Every reason is tappable, multi-select — discussed or not/);
+  assert.match(prompt, /Every reason is tappable in its pole tip, multi-select/);
   assert.match(prompt, /Signal Steward about undiscussed picks/);
   assert.match(prompt, /unanimous assent with an influential reason underneath is noteworthy/);
   assert.match(prompt, /same-rating, different-reasons/);

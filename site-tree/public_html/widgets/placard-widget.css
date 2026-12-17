@@ -87,7 +87,7 @@
 .pw button.pw-meta-trigger{min-height:30px;padding:4px 8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb,var(--ink) 66%,transparent)}
 .pw-meta-trigger:after{content:"\25be";font-size:10px}
 .pw-receipt{white-space:pre-wrap;background:var(--paper-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;margin:0}
-.pw-tip{position:absolute;z-index:50;display:none;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name value" "definition definition";gap:3px 12px;width:max-content;max-width:min(340px,calc(100% - 24px));padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper-2);color:var(--ink);box-shadow:0 8px 22px #0000006b;font-size:12px;line-height:1.3;pointer-events:none;font-family:"Source Sans 3",sans-serif}
+.pw-tip{position:absolute;z-index:50;display:none;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name close" "definition definition" "reasons reasons";gap:3px 12px;width:max-content;max-width:min(340px,calc(100% - 24px));padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper-2);color:var(--ink);box-shadow:0 8px 22px #0000006b;font-size:12px;line-height:1.3;pointer-events:none;font-family:"Source Sans 3",sans-serif}
 .pw-tip-name{grid-area:name;min-width:0;font-weight:800}
 .pw-tip-def{grid-area:definition;color:var(--muted);font-weight:550;white-space:pre-line}
 
@@ -180,6 +180,27 @@
 .pw-tip-reasons-list{display:grid;gap:4px;max-height:min(30vh,240px);overflow-y:auto;scrollbar-width:thin}
 .pw-tip-reason{display:block;width:100%;text-align:left;padding:5px 8px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.35;cursor:default}
 .pw-tip-reason.selected{background:var(--focus,#d7bd55);color:#10131a;font-weight:650}
+.pw-tip-close{grid-area:close;justify-self:end;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;font-size:16px;line-height:1}
+.pw-tip-reasons-slot{grid-area:reasons;min-width:0}
+.pw-tip-reasons-slot:empty{display:none}
+.pw-tip-flanks{display:flex;gap:6px;margin:0 0 6px}
+.pw button.pw-tip-flank{flex:1;min-height:36px;padding:6px 8px;font-size:12px}
+.pw button.pw-tip-flank[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 23%,transparent);box-shadow:inset 0 0 0 1px currentColor}
+.pw-tip-reasons-flank{font-weight:800;font-size:11px;margin-bottom:5px}
+.pw-tip-reasons-legend{font-size:11px;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.pw button.pw-tip-reason{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 6px;align-items:start;justify-content:start;width:100%;min-height:44px;text-align:left;padding:8px 9px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.35;cursor:pointer;font-weight:550}
+.pw-tip-reason-mark{grid-row:1/3;text-align:center;font-size:14px;line-height:1.2}
+.pw-tip-reason-meta{grid-column:2;font-size:11px;color:var(--muted);font-weight:600}
+.pw button.pw-tip-reason.is-highlighted-prompted{background:color-mix(in srgb,var(--curious) 16%,transparent);border-color:var(--curious)}
+.pw button.pw-tip-reason.is-highlighted-discussed{background:color-mix(in srgb,var(--curious) 34%,transparent);border-color:var(--curious)}
+.pw button.pw-tip-reason.is-current{box-shadow:inset 0 0 0 1px var(--curious)}
+.pw button.pw-tip-reason.is-earlier{opacity:.88}
+.pw button.pw-tip-reason.is-selected{border-color:var(--focus);box-shadow:inset 0 0 0 2px var(--focus)}
+.pw button.pw-tip-reason.is-selected .pw-tip-reason-mark{color:var(--focus);font-weight:900}
+.pw button.pw-tip-reason.is-flash{animation:pw-tip-reason-flash 1.2s ease-in-out 2}
+@keyframes pw-tip-reason-flash{0%,100%{filter:brightness(1)}50%{filter:brightness(1.65)}}
+.pw-pole[data-tip-pole],.pw-corner[data-tip-pole],.pw-pole-slider-name[data-tip-pole]{cursor:pointer}
+
 
 /* Disabled embed (no recording profile): visible, inert, dimmed. */
 .pw-disabled{opacity:.55}

@@ -224,6 +224,7 @@
             sxMigrateQuestCoherenceShapes(e, r);
             sxMigrateNousArchitectureBatch(e, r, parked, dropped);
             sxMigrateGeometrySplitsMerges(e, r, parked, dropped);
+            sxMigratePolisUnified(e, r, parked, dropped);
             sxMigrateWidgetFitShapes(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
@@ -536,6 +537,101 @@
                 }
             }
             e.taxonomyVersion = "2026-12-16.1";
+        }
+
+// Polis unified integration (2026-12-17): grounding +
+        // geometry landed on main (111 -> 117 topics). Re-poled,
+        // split/refocused, merged-survivor, unflattened, and retired
+        // Polis topics changed meaning, so a pre-integration rating
+        // archives in droppedKeys (kind "retired", old label kept)
+        // and the topic returns unrated — never averaged, never
+        // invented, survivor ratings included (sample ratings on
+        // these topics were archived in the skin the same way).
+        // taxonomyVersion 2026-12-17 marks post-integration exports.
+        // Storage runs the same archive as v10 -> v11.
+        function sxMigratePolisUnified(e, r, parked, dropped) {
+            if (!e || e.sampleProfile || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (skin && skin !== "poliscapades") return;
+            if (!skin && !Object.keys(e.ratings).some(function (k) { return /^xpo\d+$/.test(k); })) return;
+            var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
+            if (taxonomyVersion >= "2026-12-17") return;
+            var archive = {
+                xpo0013: "Minimum wage",
+                xpo0015: "Income tax rates",
+                xpo0017: "Federal Spending",
+                xpo0022: "Economic rivalry",
+                xpo0023: "Monetary Policy",
+                xpo0028: "Housing affordability",
+                xpo0032: "Behavioral Health",
+                xpo0036: "Climate Change",
+                xpo0040: "Electric vehicles",
+                xpo0042: "Land stewardship",
+                xpo0044: "Border Enforcement",
+                xpo0045: "Deportation",
+                xpo0054: "Voting Systems",
+                xpo0056: "Political status",
+                xpo0057: "Supreme Court",
+                xpo0058: "Judicial appointments",
+                xpo0063: "Free Speech",
+                xpo0066: "Reproductive Care",
+                xpo0068: "LGBTQ+ rights",
+                xpo0069: "Religious liberty",
+                xpo0074: "Drug Policy",
+                xpo0081: "Curriculum",
+                xpo0083: "College Affordability",
+                xpo0090: "The Middle East",
+                xpo0091: "Foreign Aid",
+                xpo0098: "The income tax",
+                xpo0099: "Section 230 and platform liability",
+                xpo0102: "The monetary standard",
+                xpo0103: "International institutions",
+                xpo0107: "Term limits for Congress",
+                xpo0109: "Net neutrality",
+                xpo0110: "Federal funding of abortion",
+                xpo0111: "Proportional representation"
+            };
+            var alreadyParked = function (rec) {
+                return (parked || []).concat(dropped || []).some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                        JSON.stringify(old.value) === JSON.stringify(rec.value);
+                });
+            };
+            Object.keys(archive).forEach(function (tid) {
+                ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+                    var map = e[section];
+                    if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                    var rec = { key: tid, section: section, value: map[tid],
+                        kind: "retired", label: archive[tid] };
+                    if (!alreadyParked(rec)) dropped.push(rec);
+                    delete map[tid];
+                });
+            });
+            var history = e.conversationHistory;
+            if (history && "object" == typeof history) {
+                [ "entries", "futureQuestions" ].forEach(function (section) {
+                    if (!Array.isArray(history[section])) return;
+                    var kept = [];
+                    history[section].forEach(function (entry) {
+                        var tid = entry && entry.topic;
+                        if (tid && Object.prototype.hasOwnProperty.call(archive, tid)) {
+                            var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: archive[tid] };
+                            if (!alreadyParked(rec)) dropped.push(rec);
+                        } else kept.push(entry);
+                    });
+                    history[section] = kept;
+                });
+                if (history.fatigue && "object" == typeof history.fatigue) {
+                    Object.keys(archive).forEach(function (tid) { delete history.fatigue[tid]; });
+                }
+            }
+            if (e.conversationFatigue && "object" == typeof e.conversationFatigue && e.conversationFatigue.topics) {
+                Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
+            }
+            e.taxonomyVersion = "2026-12-17";
         }
 
         // Widget-fit shape migration (owner rulings, 2026-11-30):

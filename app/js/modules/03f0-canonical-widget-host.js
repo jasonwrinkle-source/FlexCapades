@@ -326,7 +326,8 @@
             return (r && (typeof r === "object" || typeof r === "number")) ? r : {};
         }
         /* Mount the canonical widget for one topic into container.
-           opts: { compact, hideTitle, disabled, onRelease, onWrite }.
+           opts: { compact, hideTitle, disabled, onRelease, onWrite,
+           getReasonState, onReasonToggle }.
            No recording profile: visible, inert, dimmed, never writes.
            Returns true when mounted. */
         function sxMountCanonicalWidget(container, topicId, profileId, opts) {
@@ -355,6 +356,35 @@
             wopts.onRelease = function(detail) {
                 if (typeof opts.onRelease === "function") opts.onRelease(detail);
             };
+            /* Pole-tip influential reasons (2026-12-17): the tip is
+               the primary reason-selection surface. Default storage
+               is the person's own profile manual weight on the named
+               flank — a tap sends nothing and never moves a rating.
+               A host (Sentinel room) may override both hooks to add
+               live Steward highlights and Signal Steward consent. */
+            wopts.getReasonState = typeof opts.getReasonState === "function"
+                ? opts.getReasonState
+                : function(reasonId, poleKey, flank) {
+                    if (!pid || typeof window.__sxGetReasonWeights !== "function") return {};
+                    var w = (window.__sxGetReasonWeights(pid, topicId) || {})[reasonId];
+                    return { selected: !!(w && w.source === "manual" &&
+                        Number(w.weight) > 0 && (!w.flank || w.flank === flank)) };
+                };
+            wopts.onReasonToggle = typeof opts.onReasonToggle === "function"
+                ? opts.onReasonToggle
+                : function(ref) {
+                    if (!pid || wopts.disabled) return false;
+                    var w = typeof window.__sxGetReasonWeights === "function"
+                        ? (window.__sxGetReasonWeights(pid, topicId) || {})[ref.reasonId] : null;
+                    var selected = !!(w && w.source === "manual" &&
+                        Number(w.weight) > 0 && (!w.flank || w.flank === ref.flank));
+                    if (selected) {
+                        return typeof window.__sxClearReasonWeight === "function" &&
+                            window.__sxClearReasonWeight(pid, topicId, ref.reasonId);
+                    }
+                    return typeof window.__sxSetReasonWeight === "function" &&
+                        window.__sxSetReasonWeight(pid, topicId, ref.reasonId, 100, "manual", ref.flank);
+                };
             container.innerHTML = "";
             var hostEl = document.createElement("div");
             hostEl.className = "sx-canonical-host";
@@ -362,6 +392,10 @@
             container.appendChild(hostEl);
             window.SXPlacardWidget.mount(hostEl, wopts);
             container.__sxCanonical = { topicId: topicId, profileId: pid, snap: snap, info: info };
+            container.__sxRefreshPoleTipReasons = function() {
+                return typeof hostEl.__sxRefreshPoleTipReasons === "function"
+                    ? hostEl.__sxRefreshPoleTipReasons() : false;
+            };
             return true;
         }
         /* Clear both flanks of a topic through the same paths the

@@ -180,7 +180,7 @@ function oldProfile(extra = {}) {
 
 // Remembered-profile storage migration: real wrapper shape {data, savedAt}.
 const storage = readFileSync(join(root, "app/js/modules/09-profile-storage.js"), "utf8");
-assert.match(storage, /PROFILE_STORAGE_VERSION = 10/);
+assert.match(storage, /PROFILE_STORAGE_VERSION = 11/);
 const migStart = storage.indexOf("function migrateStoredProfilePayload");
 const migEnd = storage.indexOf("\n  function readStoredProfilePayload", migStart);
 assert.ok(migStart >= 0 && migEnd > migStart, "storage migration present");
@@ -219,7 +219,7 @@ assert.ok(record.nousArchitectureBatch20261216.removedPoles
 {
   const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
   const sync = readFileSync(join(root, "app/js/modules/06c0-sync-card.js"), "utf8");
-  assert.match(sync, /tv: "2026-12-16.1"/, "compact encoder stamps taxonomy version");
+  assert.match(sync, /tv: "2026-12-17"/, "compact encoder stamps taxonomy version");
   const start = share.indexOf("function sxDecodeQrProfile");
   const end = share.indexOf("\n        async function sxRenderSyncCard", start);
   assert.ok(start >= 0 && end > start, "QR decoder located");
@@ -247,7 +247,7 @@ assert.ok(record.nousArchitectureBatch20261216.removedPoles
 // archived by omission from reads/exports; new rows stamp the version.
 {
   const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8");
-  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-16.1'/);
+  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-17'/);
   assert.match(lib, /'taxonomy_version' => CAP_TAXONOMY_VERSION/);
   assert.match(lib, /cap_is_archived_nous_row\(\$row\)/);
   for (const id of ["xno0002", "xno0008", "xno0040", "xno0048", "xno0055"]) {

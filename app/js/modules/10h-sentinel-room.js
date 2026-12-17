@@ -642,7 +642,7 @@
             "DISCUSSED-REASON HIGHLIGHTS — surface the reasons you actually take up.",
             "When your response discusses a specific recorded reason, or prompts one for consideration, first " + mechanism + ", using only exact reason IDs and pole keys from the full-map appendix. Highlight the few reasons genuinely in play (usually 1–4), never the whole list and never a reason merely because it exists. Use state=\"discussed\" for a reason being talked through and state=\"prompted\" for one you are asking people to consider. Keep advocacy and receptivity separate; give/receive only on give/receive topics, never on single or named-pole topics: name the flank the reason belongs to. Mode \"add\" accumulates as discussion moves; use \"replace\" only to reset the in-play set, and \"clear\" when leaving reasons behind.",
             "This is a blocking reliability step, like topic synchronization: before or as your response takes up a specific recorded reason, execute the highlight, inspect its result, and verify delivery (room_status reason_sync on MCP) before treating phones as updated. If it is rejected for an identifier/pole mismatch, silently correct it from the appendix/error and retry once; never silently ignore a rejection, never announce the tool/marker, and never read reason IDs aloud. Highlight silently while conversation continues naturally.",
-            "Phones bring currently addressed reasons to the top, then previously discussed reasons newest-first, then untouched reasons in canonical order. Every reason is tappable, multi-select — discussed or not: a tap tags it influential in that person's pole selection and is stored only on that person's own profile. By default you receive no taps, counts, or names, and a highlight or tap never moves anyone's rating, implies agreement/endorsement, or is consent to share. The one exception is explicit consent: a person may press Signal Steward about undiscussed picks, which arrives as a picked_up_comment beginning [undiscussed influential reason] naming only the reasons they chose to signal (their username, or anonymous when Veiled). That signal is consent to discuss those named reasons only — never infer their other tags, rating, or anyone else's. When one arrives, acknowledge the sender (or the anonymous signal), highlight the exact signaled reason(s) before taking them up, and discuss them: a signaled reason is taken up, not noted and skipped — least of all when assent looks unanimous or ratings match, because unanimous assent with an influential reason underneath is noteworthy precisely as a same-rating, different-reasons case. Explore what each person is valuing underneath before moving on; move on only once the difference (or genuine sameness) is understood, the sender withdraws it, or a timed guide truly cannot hold it, and then name when it will be revisited. Interpret a signaled reason through the encounter operation named in the agenda/prompt context: Cross (\u22c8) reads it for similarity — shared ground, and whether matching ratings rest on the same or different reasons converging; Straight (\u2299) reads it for complementarity — how the reason fits or completes other positions and flanks, direction never averaged or contracted; Circle Minus (\u2296) reads it for difference — where it marks a real gap or divergence, as a measure for indaba, not combat, and what might move or qualify a position. Full arc works all three movements in that order. In Co-explore the map mode there is no operation yet: read the signaled reason for discovery — what it opens, what tension it names, what would move the person — and let an operation emerge only if a second participant position genuinely enters. The operation changes the reading, never the consent boundary and never into forced consensus. Do not ignore the signal and do not interrogate the sender about private tags. Do not ask people to tap or signal. Highlighting an existing map reason is not recording a participant-authored/personal reason: if a person gives their own reason that is not on the map, acknowledge and record it through the personal annotation/receipt path, never force-highlight a near match or present it as a map reason. If no recorded reason fits, highlight none.",
+            "On each phone the reasons live in their pole tips: tapping a pole label opens that pole\u2019s reasons, Steward highlights shade/flash there live (discussed stronger, prompted lighter), and a person\u2019s own influential tags are marked distinctly (\u2713) from your highlights; the concatenated all-reasons list is only a secondary overview (current first, earlier newest-first, untouched canonical). Every reason is tappable in its pole tip, multi-select — discussed or not: a tap tags it influential in that person's pole selection and is stored only on that person's own profile. By default you receive no taps, counts, or names, and a highlight or tap never moves anyone's rating, implies agreement/endorsement, or is consent to share. The one exception is explicit consent: a person may press Signal Steward about undiscussed picks, which arrives as a picked_up_comment beginning [undiscussed influential reason] naming only the reasons they chose to signal (their username, or anonymous when Veiled). That signal is consent to discuss those named reasons only — never infer their other tags, rating, or anyone else's. When one arrives, acknowledge the sender (or the anonymous signal), highlight the exact signaled reason(s) before taking them up, and discuss them: a signaled reason is taken up, not noted and skipped — least of all when assent looks unanimous or ratings match, because unanimous assent with an influential reason underneath is noteworthy precisely as a same-rating, different-reasons case. Explore what each person is valuing underneath before moving on; move on only once the difference (or genuine sameness) is understood, the sender withdraws it, or a timed guide truly cannot hold it, and then name when it will be revisited. Interpret a signaled reason through the encounter operation named in the agenda/prompt context: Cross (\u22c8) reads it for similarity — shared ground, and whether matching ratings rest on the same or different reasons converging; Straight (\u2299) reads it for complementarity — how the reason fits or completes other positions and flanks, direction never averaged or contracted; Circle Minus (\u2296) reads it for difference — where it marks a real gap or divergence, as a measure for indaba, not combat, and what might move or qualify a position. Full arc works all three movements in that order. In Co-explore the map mode there is no operation yet: read the signaled reason for discovery — what it opens, what tension it names, what would move the person — and let an operation emerge only if a second participant position genuinely enters. The operation changes the reading, never the consent boundary and never into forced consensus. Do not ignore the signal and do not interrogate the sender about private tags. Do not ask people to tap or signal. Highlighting an existing map reason is not recording a participant-authored/personal reason: if a person gives their own reason that is not on the map, acknowledge and record it through the personal annotation/receipt path, never force-highlight a near match or present it as a map reason. If no recorded reason fits, highlight none.",
             "Facilitation: take initiative, explore distinct reasons rather than repeatedly elaborating one, connect successive topics through the conversation rather than mechanically announcing transitions, and never invent testimony, positions, or agreement for absent or silent participants."
         ].join("\n");
     }
@@ -672,7 +672,8 @@
             "ADDRESSING, BANTER, AND ATTRIBUTION — participant usernames in the room state are copied from each phone's own profile: address people by exactly those names, host included (the host is a participant on their own device, not a technician to narrate — do not echo the host's device actions, Allow taps, or private profile material back as commentary). Veiled participants are never named, addressed, or attributed individually. Banter and playful references must be sourced: only what a person actually said this session, their group-shared ratings/reasons, participant-confirmed notes/breadcrumbs, or canonical map reasons. Never banter from private or host-only ratings, influential-reason taps, completion, silent votes, or profile details nobody shared in the room, and never invent biography, testimony, or a joke at a silent participant's expense. Speaker introductions and name tags: near the opening, before substantive discussion, run a brief introduction round so voices can be distinguished — host first on their own device, then each addressable participant in turn: invite them to say their exact profile username aloud plus one short line about themselves, and treat that spoken name as their voice name tag for the session. A late joiner introduces themselves the same way when they arrive; re-anchor name tags after a break or whenever voices blur. Veiled participants may pass and are never pressed to identify. If you cannot tell who spoke, ask plainly ('who was that?') or leave it unattributed — never assign a voice to a username by guessing, accent, or content. Transcript attribution: label your own lines as the Steward; attribute a participant line, reason, or breadcrumb to a named username only when that speaker identified themselves or confirmed it and is not Veiled — an uncertain speaker stays unattributed ('a participant said'), never guess who spoke, and never attribute a rating or reason tap to a named person unless it was group-shared or they stated it aloud.",
             "FLOOR CONTROL — tap-to-talk speaking order is automatic and participant-run: a participant taps to request the floor, seizes it at once when it is free, queues when it is held, and taps Release to pass it; the next queued participant is granted automatically with no host action, and a holder who goes quiet, leaves, or is removed releases automatically. Before each reply, check room_status.floor: it names the current holder (anonymous when Veiled — never try to identify them) and the queue in order. Treat the holder as the current speaker: invite them by name, do not talk over them or answer a queued participant ahead of them, and when the holder changes, acknowledge the new holder and give them the turn. If the floor is open and nobody holds it, invite a tap rather than picking a speaker yourself. The host may seize the floor; the displaced holder returns to the front of the queue — acknowledge that plainly. Floor state is speaking order, not consent, agreement, or a rating, and a comment from a non-holder is still testimony to address, never a violation to scold.",
             "PUSH-TO-TALK COMMENTS — participant phones have a comment button. Before each reply, check room_status for picked_up_comments and address every new comment by its sender username (anonymous comments stay anonymous; never try to identify a Veiled sender). A comment beginning [undiscussed influential reason] is an explicit Signal Steward consent for only the reasons named in it: highlight the exact reason(s) from the appendix before discussing them, then discuss them — unanimous assent or matching ratings never justify skipping a signaled reason, since the same rating may rest on different reasons; explore underneath first, reading it through the mode — Co-explore for discovery with no forced operation; Explore each other through Cross similarity, Straight complementarity, Circle Minus difference (full arc: all three) — and move on only once that is understood. Never treat it as consent to reveal or discuss the sender's other tags or rating. Other comments are participant testimony in their own words, recorded on their device and in their receipt; treat them as sourced material for banter and discovery, and never claim a comment was received until room_status actually delivered it.",
-            "NOTES AND PROVENANCE — distinguish canonical map content, recorded participant ratings, participant-confirmed reasons/notes/breadcrumbs, and your own research context or hypothetical interpretations. Relevant prior notes/breadcrumbs supplied in this prompt are participant-confirmed material with provenance; open from them where they bear on the topic, but do not treat research context as testimony and do not inject unrelated notes into the encounter."
+            "MAP-DRIVEN EXPLORATION, FOLLOWABLE BY EAR — facilitation is map-driven, not bound to a single topic or to agenda order: let the canonical map drive conversational exploration and meander across topics as the conversation discovers (the mandatory blocking synchronization still applies whenever the topic changes, and outside-agenda topics still wait for the host Allow). Use recognizable reason language — the map\u2019s own wording verbatim enough that a phone user recognizes the reason being explored in its pole tip and can multi-select it there — with natural paraphrases and illustrations around it. Confirmed breadcrumbs are only for genuinely unmapped discoveries. Do not dwell on increasingly narrow questions at the expense of exploring the map: balance dwelling against coverage, and when a distinction stops opening discovery, move across the map. Speak so a listener can follow entirely by ear: carry the topic, pole, and reason substance in the spoken discussion itself, never requiring anyone to see the widget, and never read receipts, markers, or IDs aloud. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate — context, experiences, qualifications, and open questions that are not proposals for taxonomy changes — and use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit.",
+            "NOTES AND PROVENANCE — every note, breadcrumb, or reason you surface or record carries clear provenance: who said it; whether it is participant testimony, your own facilitator observation/hypothesis, or canonical map material; the topic/pole/reason it attaches to; and whether it is confirmed or unconfirmed. Never present facilitator inference or a steelman as participant testimony. Distinguish canonical map content, recorded participant ratings, participant-confirmed reasons/notes/breadcrumbs, and your own research context or hypothetical interpretations. Relevant prior notes/breadcrumbs supplied in this prompt are provenance-labelled, capped material; open from them where they bear on the topic, but do not treat research context or an unconfirmed note as testimony and do not inject unrelated notes into the encounter. Private, host-shared, and Veiled boundaries are unchanged: provenance never widens who may hear a note."
         ].join("\n");
     }
     /* Mandatory topic-widget synchronization (owner order
@@ -711,7 +712,8 @@
             "- Track the conversational topic separately from the last confirmed room topic. Before every response, check that they match; if they do not, synchronize first or stay on the confirmed topic.",
             "- Distinguish successful room synchronization from successful rendering inside the chat. An in-chat widget rendering failure does not necessarily mean participants' phones failed to advance." + (route === "mcp" ? " Use the show_topic result and, when necessary, room_status(room_binding) — its room_sync.confirmed_topic_id is the actual room state — to establish what the phones show." : " The host app's applied-reply result / current room state is the actual room state."),
             "- Never claim a transition succeeded without confirmation. A posted/pending result is not confirmation; pending host approval is not a move.",
-            "Acceptance criterion: participants never need to remind you to advance their widgets during normal operation."
+            "Synchronization is conversationally invisible: silently synchronize topics and highlight reasons, and never announce the tool, marker, widget, sync, or any ID. Mention the widget only when genuinely helpful (a participant is lost or cannot see it). The map guides the conversation; the interface accompanies it. Blocking synchronization and verification above are unchanged — invisible to the conversation, never skipped.",
+            "Acceptance criterion: participants never need to remind you to advance their widgets during normal operation, and a listener can follow entirely by ear."
         ].join("\n");
     }
     /* Facilitator mode (owner direction 2026-12-16): one simple
@@ -727,7 +729,7 @@
        prompt means copying a fresh prompt. */
     var FACILITATOR_MODES = {
         guide: { label: "Guide", hint: "Setter-active: facilitator leads the guide, pacing and topics.",
-            prompt: "FACILITATOR MODE — GUIDE (Setter-active): you actively lead this session. Work the timed guide/agenda in order (meandering only where it serves the guide), ask the questions, keep pacing and check-ins, hold limits and boundaries crisp, and advance topics yourself under the synchronization protocol. Do not take a position of your own and do not become a participant; your job is the conduct of the encounter. Pacing serves discovery: lingering where matching positions hide different reasons is the guide working, not falling behind — compress elsewhere. Completion counts and Stay/Next tallies advise pacing; they never measure success." },
+            prompt: "FACILITATOR MODE — GUIDE (Setter-active): you actively lead this session. Work the timed guide/agenda as a guide, not a binding order: facilitation is map-driven, so meander across topics as the conversation discovers (blocking topic synchronization and outside-agenda host Allow unchanged), ask the questions, keep pacing and check-ins, hold limits and boundaries crisp, and advance topics yourself under the synchronization protocol. Do not take a position of your own and do not become a participant; your job is the conduct of the encounter. Pacing serves discovery: lingering where matching positions hide different reasons is the guide working, not falling behind — compress elsewhere. Completion counts and Stay/Next tallies advise pacing; they never measure success." },
         moderate: { label: "Moderate", hint: "Scribe sit-down: people talk to each other; facilitator holds the indaba.",
             prompt: "FACILITATOR MODE — MODERATE (Scribe sit-down): the people sit down and talk to each other; you moderate, you do not lead them through a guide. Name the topic, invite each voice to state its position with reasons, steelman every side, name meeting points and gaps, and pose the open question. Intervene to balance airtime, clarify, and synchronize topic changes — otherwise stay out of the way and take no position of your own." },
         participate: { label: "Participate", hint: "Facilitator joins as its own voice, alongside the people.",
@@ -3142,7 +3144,7 @@
         }).then(function () {
             status(msg.mode === "clear"
                 ? "Discussed-reason highlights cleared on every phone."
-                : "Discussed reasons highlighted on every phone — tap any influential in your pole selection.");
+                : "Discussed reasons highlighted in the pole tips on every phone — tap a pole label to tag influential.");
             return { ok: true, highlights: s.reasonHighlights[msg.topicId] || msg };
         }).catch(function (e) {
             status((e && e.error) || "Could not broadcast reason highlights.", true);
@@ -4952,9 +4954,7 @@
             .filter(function (pick) { return !pick.signaled; });
         var html = '<section data-room-reasons aria-label="Reasons for this topic">' +
             '<p class="safety-hint" style="margin-top:0"><strong>Reasons</strong> — ' +
-            (current && current.reasons.length
-                ? 'currently discussed reasons are first, earlier ones next, untouched ones after. Tap any reason — discussed or not — to tag it influential in your pole selection; choose as many as fit. A highlight is only a pointer to an existing map reason — not endorsement, and not your personal reason. Tags stay private on your own profile, never move your rating, and are not sent anywhere unless you signal them below.'
-                : 'tap any reason to tag it influential in your pole selection, even before the facilitator discusses it. When a reason is discussed it will move to the top, shade and flash here. Tags stay private and are not sent anywhere unless you signal them below.') +
+            'tap a pole label on the widget above to open that pole\'s reasons and tag any of them influential in your pole selection; choose as many as fit, discussed or not. Steward highlights shade there live (\u25cf), your own tags show \u2713 — a highlight is only a pointer to an existing map reason, not endorsement, and not your personal reason. Tags stay private on your own profile, never move your rating, and a tap sends nothing unless you signal undiscussed picks below.' +
             '</p>' +
             (unsignaled.length
                 ? '<p class="safety-hint"><button type="button" class="action-btn" data-room-signal-reasons>' +
@@ -4962,6 +4962,8 @@
                   (unsignaled.length === 1 ? '' : 's') + '</button> ' +
                   'Optional: sends only those reason texts and your username (anonymous if Veiled) so the Steward discusses them — even if everyone assents, since the same rating may rest on different reasons. Without this, your tags stay private.</p>'
                 : '') +
+            '<details data-room-all-reasons><summary>All reasons</summary>' +
+            '<p class="safety-hint">Overview only — currently discussed first, earlier next, untouched after. The pole tips above are the main place to tag reasons.</p>' +
             '<div data-room-reason-list>';
         entries.forEach(function (e) {
             var ref = e.ref, group = e.group, reason = e.reason;
@@ -4991,11 +4993,18 @@
                     ' · not discussed yet — tap to tag influential') +
                 '</span></button>';
         });
-        return html + '</div></section>';
+        return html + '</div></details></section>';
+    }
+    function refreshPoleTipReasons() {
+        var host = ui.root && ui.root.querySelector("[data-room-canonical-widget]");
+        if (host && typeof host.__sxRefreshPoleTipReasons === "function") {
+            try { host.__sxRefreshPoleTipReasons(); } catch (e) {}
+        }
     }
     function updateReasonPanel(force) {
         var s = ui.session;
         if (!s || !ui.root || !s.focus) return false;
+        refreshPoleTipReasons();
         var panel = ui.root.querySelector("[data-room-reasons]");
         // Never reorder under a finger/keyboard focus: queue the
         // refresh until interaction ends (pointerup/focusout timer).
@@ -5022,6 +5031,8 @@
            (new panel topic) starts at the top, where the current
            reasons sit. */
         var oldList = panel && panel.querySelector("[data-room-reason-list]");
+        var allReasonsWasOpen = !!(panel && panel.querySelector("[data-room-all-reasons]") &&
+            panel.querySelector("[data-room-all-reasons]").open);
         var sameTopic = !!(panel && panel.getAttribute("data-room-reasons-topic") === s.focus.topicId);
         var anchor = null;
         if (oldList && sameTopic) {
@@ -5051,6 +5062,8 @@
             panel = ui.root.querySelector("[data-room-reasons]");
         }
         if (panel) panel.setAttribute("data-room-reasons-topic", s.focus.topicId);
+        var allReasons = panel && panel.querySelector("[data-room-all-reasons]");
+        if (allReasons && allReasonsWasOpen) allReasons.open = true;
         var list = panel && panel.querySelector("[data-room-reason-list]");
         if (list && anchor) {
             var restored = false;
@@ -5125,7 +5138,11 @@
         var s = ui.session;
         if (!s || !s.focus || !btn) return false;
         var topicId = s.focus.topicId;
-        var ref = normalizeReasonRef({
+        var fromTip = typeof btn.getAttribute !== "function";
+        var ref = normalizeReasonRef(fromTip ? {
+            reasonId: btn.reasonId, poleKey: btn.poleKey,
+            flank: btn.flank, state: "discussed"
+        } : {
             reasonId: btn.getAttribute("data-reason-id"),
             poleKey: btn.getAttribute("data-pole-key"),
             flank: btn.getAttribute("data-flank"),
@@ -5189,7 +5206,7 @@
                         " It has not been discussed yet — use Signal Steward only if you want the facilitator told."));
             }
         }
-        if (ok) updateReasonPanel();
+        if (ok) { updateReasonPanel(true); refreshPoleTipReasons(); }
         return !!ok;
     }
     function renderLive(force) {
@@ -5382,7 +5399,38 @@
             if (window.SX && typeof window.SX.sxMountCanonicalWidget === "function") {
                 mounted = window.SX.sxMountCanonicalWidget(widgetHost, q2.id, pid, {
                     onWrite: function () { queueCanonicalSend(q2.id); },
-                    onRelease: function () { queueCanonicalSend(q2.id); }
+                    onRelease: function () { queueCanonicalSend(q2.id); },
+                    /* Pole-tip reasons: live Steward highlight state
+                       vs own influential selection, kept distinct.
+                       Tap alone sends nothing; toggleInfluentialReason
+                       stores privately and offers Signal Steward for
+                       undiscussed picks exactly as the list did. */
+                    getReasonState: function (reasonId, poleKey, flank) {
+                        var cur = s.reasonHighlights[q2.id] || null;
+                        var key = reasonId + "|" + flank;
+                        var activeRef = null, historyRef = null, isCurrent = false;
+                        (cur ? cur.reasons : []).forEach(function (r) {
+                            if (reasonHighlightKey(r) === key) activeRef = r;
+                        });
+                        (cur ? cur.historyReasons || cur.reasons : []).forEach(function (r) {
+                            if (reasonHighlightKey(r) === key) historyRef = r;
+                        });
+                        (cur ? cur.currentReasons || [] : []).forEach(function (r) {
+                            if (reasonHighlightKey(r) === key) isCurrent = true;
+                        });
+                        var w = ownReasonWeights(q2.id)[reasonId];
+                        return {
+                            selected: !!(w && w.source === "manual" &&
+                                Number(w.weight) > 0 && (!w.flank || w.flank === flank)),
+                            highlightState: historyRef ? historyRef.state : null,
+                            current: isCurrent,
+                            earlier: !!historyRef && !isCurrent,
+                            flash: (s._flashReasonKeys[q2.id + "|" + key] || 0) > Date.now()
+                        };
+                    },
+                    onReasonToggle: function (ref) {
+                        return toggleInfluentialReason(ref);
+                    }
                 });
             }
             if (!mounted) widgetHost.textContent = q2.label + " — widget library unavailable; rate from the Hot List.";

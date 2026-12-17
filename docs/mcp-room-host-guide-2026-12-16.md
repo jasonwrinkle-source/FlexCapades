@@ -69,10 +69,28 @@ controls in Advanced options.
    `highlight_reasons` with exact reason IDs/pole keys and the
    correct flank (advocacy/receptivity separate; give/receive on
    activity maps). The host phone validates and broadcasts the
-   highlight sealed; phones shade/flash those entries in the
-   current topic's reason list. Every reason is tappable,
-   multi-select, discussed or not, to tag influential reasons in
-   your pole selection. Taps store a manual reason weight only on
+   highlight sealed; phones shade/flash those entries live in
+   their pole tips — tap a pole label to open that pole's reasons
+   (the all-reasons list is a secondary overview). Every reason
+   is tappable in its pole tip, multi-select, discussed or not,
+   to tag influential reasons in your pole selection; Steward
+   highlights and your own tags are marked distinctly.
+   Synchronization is conversationally invisible: the facilitator
+   silently synchronizes topics and highlights reasons, mentions
+   the widget only when genuinely helpful, and speaks so a
+   listener can follow entirely by ear. Facilitation is
+   map-driven, not bound to a single topic or agenda order — it
+   may meander across topics as the conversation discovers
+   (blocking topic synchronization on every change; outside-agenda
+   topics still wait for host Allow), using recognizable reason
+   language with natural paraphrase around it and not dwelling on
+   increasingly narrow questions at the expense of the map.
+   Notes, breadcrumbs, and reasons carry provenance — who said
+   it, participant testimony vs facilitator observation/hypothesis
+   vs canonical map material, topic/pole/reason, confirmed vs
+   unconfirmed; facilitator inference is never participant
+   testimony, and private/host-shared/Veiled boundaries are
+   unchanged. Taps store a manual reason weight only on
    that person's own profile, never move the rating puck, and by
    default are never sent to the room, host, server, or
    facilitator — no taps, counts, or names return. The explicit
