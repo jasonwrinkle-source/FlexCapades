@@ -334,8 +334,8 @@
        "label": "Recognition first"
       },
       {
-       "key": "no-fixed-sequence",
-       "label": "No fixed sequence"
+       "key": "challenge-first",
+       "label": "Challenge first"
       }
      ],
      "hovertip": {
@@ -346,8 +346,8 @@
         "text": "establish that the speaker has been heard before challenging the claim"
        },
        {
-        "label": "No fixed sequence",
-        "text": "immediate criticism can itself demonstrate serious engagement"
+        "label": "Challenge first",
+        "text": "challenge the claim directly; immediate criticism itself shows the speaker is taken seriously"
        }
       ]
      },
@@ -376,24 +376,24 @@
         }
        ]
       },
-      "no-fixed-sequence": {
-       "reasons": "immediate, serious criticism is itself a form of respect — it treats the claim as worth answering; ritual recognition can become a toll speakers learn to perform and hearers learn to discount; different claims and relationships need different orders, and a fixed rule flattens both.",
+      "challenge-first": {
+       "reasons": "immediate, serious criticism is itself a form of recognition — it treats the claim as worth answering now, not after a ceremony; ritual recognition before every challenge becomes a toll speakers learn to perform and hearers learn to discount; where trust already exists, delaying the challenge for a recognition preamble reads as condescension, not respect.",
        "statistic": "No reliable statistic found.",
-       "move": "evidence that a fixed recognition-first rule outperforms flexible sequencing across settings, including among peers who already trust each other.",
+       "move": "evidence that recognition-first openings reliably produce more hearing of the challenge that follows, even among peers who already trust each other.",
        "reasonList": [
         {
-         "id": "R:xmi0005:no-fixed-sequence#1",
-         "text": "immediate, serious criticism is itself a form of respect — it treats the claim as worth answering",
+         "id": "R:xmi0005:challenge-first#1",
+         "text": "immediate, serious criticism is itself a form of recognition — it treats the claim as worth answering now, not after a ceremony",
          "source": "research"
         },
         {
-         "id": "R:xmi0005:no-fixed-sequence#2",
-         "text": "ritual recognition can become a toll speakers learn to perform and hearers learn to discount",
+         "id": "R:xmi0005:challenge-first#2",
+         "text": "ritual recognition before every challenge becomes a toll speakers learn to perform and hearers learn to discount",
          "source": "research"
         },
         {
-         "id": "R:xmi0005:no-fixed-sequence#3",
-         "text": "different claims and relationships need different orders, and a fixed rule flattens both.",
+         "id": "R:xmi0005:challenge-first#3",
+         "text": "where trust already exists, delaying the challenge for a recognition preamble reads as condescension, not respect",
          "source": "research"
         }
        ]
@@ -1514,8 +1514,8 @@
      "widget": "xy-switchbox",
      "poles": [
       {
-       "key": "voluntary-public-explanation-encouraged",
-       "label": "Voluntary public explanation encouraged"
+       "key": "explanation-expected",
+       "label": "Explanation expected"
       },
       {
        "key": "private-revision-respected",
@@ -1526,8 +1526,8 @@
       "issue": "When a participant changes a view, should they explain the change?",
       "poles": [
        {
-        "label": "Voluntary public explanation encouraged",
-        "text": "When a participant changes a view, they are encouraged to explain the change publicly, so the reasons can support shared learning."
+        "label": "Explanation expected",
+        "text": "when a participant changes a view, an explanation is expected, so the reasons can support shared learning"
        },
        {
         "label": "Private revision respected",
@@ -1538,24 +1538,24 @@
      "risk": false,
      "source": "independent-research/meta-indaba-2026-11-30 (I20)",
      "research": {
-      "voluntary-public-explanation-encouraged": {
-       "reasons": "an explained change teaches the whole community what moving actually looks like; public reasons let others test whether the change was evidence or fashion; normalising explanation lowers the embarrassment that keeps people frozen in views they no longer hold.",
+      "explanation-expected": {
+       "reasons": "a community that cannot see why its members move cannot learn from their movement; an expected explanation normalises changing one's mind, lowering the embarrassment that keeps people frozen in views they no longer hold; public reasons let others test whether the change was evidence or fashion, which is the community's whole method.",
        "statistic": "No survey measures public explanation of changed views; the nearest measure is the backfire literature — Nyhan & Reifler (Political Behavior, 2010) found corrections could entrench: conservatives agreeing Iraq had WMD rose from 32% to 64% when given a correction (a small subgroup: 33 conservatives among 130 undergraduates; later work across 52 issues and 10,100+ subjects found no general correction backfire, Wood & Porter 2019) — public explanation can entrench rather than teach, though the effect is not general.",
-       "move": "evidence that encouraged public explanation reliably becomes expected, then required, and starts punishing the private revisers it claimed to protect.",
+       "move": "evidence that expecting explanation reliably drives revision underground, so fewer views change at all than under respected privacy.",
        "reasonList": [
         {
-         "id": "R:xmi0020:voluntary-public-explanation-encouraged#1",
-         "text": "an explained change teaches the whole community what moving actually looks like",
+         "id": "R:xmi0020:explanation-expected#1",
+         "text": "a community that cannot see why its members move cannot learn from their movement",
          "source": "research"
         },
         {
-         "id": "R:xmi0020:voluntary-public-explanation-encouraged#2",
-         "text": "public reasons let others test whether the change was evidence or fashion",
+         "id": "R:xmi0020:explanation-expected#2",
+         "text": "an expected explanation normalises changing one's mind, lowering the embarrassment that keeps people frozen in views they no longer hold",
          "source": "research"
         },
         {
-         "id": "R:xmi0020:voluntary-public-explanation-encouraged#3",
-         "text": "normalising explanation lowers the embarrassment that keeps people frozen in views they no longer hold.",
+         "id": "R:xmi0020:explanation-expected#3",
+         "text": "public reasons let others test whether the change was evidence or fashion, which is the community's whole method",
          "source": "research"
         }
        ]
@@ -1901,27 +1901,27 @@
     {
      "id": "xmi0025",
      "name": "Consent",
-     "question": "How should a receptivity rating — expressed openness to something unfamiliar — be read by others?",
-     "widget": "xy-switchbox",
+     "question": "How should a receptivity rating — expressed openness to something unfamiliar — be read, and what does acting on it require?",
+     "widget": "linear-sliders",
      "poles": [
       {
        "key": "invitation-permitted",
-       "label": "Invitation permitted"
+       "label": "Reading receptivity as invitation"
       },
       {
        "key": "explicit-authorization-required",
-       "label": "Explicit authorization required"
+       "label": "Explicit authorization"
       }
      ],
      "hovertip": {
-      "issue": "How should a receptivity rating — expressed openness to something unfamiliar — be read by others?",
+      "issue": "How should a receptivity rating — expressed openness to something unfamiliar — be read, and what does acting on it require?",
       "poles": [
        {
-        "label": "Invitation permitted",
+        "label": "Reading receptivity as invitation",
         "text": "receptivity records an opportunity for exploration: expressed openness can justify an invitation, within agreed boundaries"
        },
        {
-        "label": "Explicit authorization required",
+        "label": "Explicit authorization",
         "text": "a rating is never consent: openness is not permission, and consent itself must be explicit, specific, ongoing and revocable"
        }
       ]
@@ -2609,76 +2609,153 @@
      }
     },
     {
-     "id": "xmi0052",
-     "name": "The promise",
+     "id": "xmi0058",
+     "name": "Welcome on Arrival",
      "question": "What should someone who arrives here be able to count on, before they have earned anything?",
      "widget": "xy-switchbox",
      "poles": [
       {
-       "key": "welcome-as-you-are",
-       "label": "Welcome as you are"
+       "key": "unconditional-welcome",
+       "label": "Unconditional welcome"
       },
       {
-       "key": "belonging-is-earned",
-       "label": "Belonging is earned"
+       "key": "vetted-entry",
+       "label": "Vetted entry"
       }
      ],
      "hovertip": {
       "issue": "What should someone who arrives here be able to count on, before they have earned anything?",
       "poles": [
        {
-        "label": "Welcome as you are",
-        "text": "You are welcome as you are, free to become something different; nothing must be performed first."
+        "label": "Unconditional welcome",
+        "text": "you are welcome as you are; nothing must be performed or proven first"
        },
        {
-        "label": "Belonging is earned",
-        "text": "Welcome is real when it is grown into; what is given unearned is not yet belonging."
+        "label": "Vetted entry",
+        "text": "entry is vetted, so the welcome inside can be kept"
        }
       ]
      },
      "risk": false,
-     "source": "gap fill 2026-11-30, owner-ordered; no source-package topic",
+     "source": "split from xmi0052 The promise (Batch 5, 2026-12-17); gap fill 2026-11-30, owner-ordered; no source-package topic",
      "research": {
-      "welcome-as-you-are": {
-       "reasons": "belonging that must be earned first is a job interview, not a welcome; the promise — welcome as you are, free to become something different — is what lets a person risk honesty before they have any standing to protect; acceptance precedes growth because safety is growth's precondition.",
+      "unconditional-welcome": {
+       "reasons": "belonging that must be earned before arrival is a job interview, not a welcome; welcome as you are, free to become something different, is what lets a person risk honesty before they have any standing to protect; acceptance precedes growth because safety is growth's precondition.",
        "statistic": "No survey measures unconditional welcome; the nearest measure is a belonging intervention — Walton & Cohen (Science, 2011) found a 1-hour social-belonging intervention (N=92) halved the Black–White achievement gap over 3 years, cutting it by 79% by senior year, by treating belonging as given rather than earned.",
        "move": "evidence that unconditional welcome reliably attracts conduct that makes the space unusable for the very people the welcome was meant to include.",
        "reasonList": [
         {
-         "id": "R:xmi0052:welcome-as-you-are#1",
-         "text": "belonging that must be earned first is a job interview, not a welcome",
+         "id": "R:xmi0058:unconditional-welcome#1",
+         "text": "belonging that must be earned before arrival is a job interview, not a welcome",
          "source": "research"
         },
         {
-         "id": "R:xmi0052:welcome-as-you-are#2",
-         "text": "the promise — welcome as you are, free to become something different — is what lets a person risk honesty before they have any standing to protect",
+         "id": "R:xmi0058:unconditional-welcome#2",
+         "text": "welcome as you are, free to become something different, is what lets a person risk honesty before they have any standing to protect",
          "source": "research"
         },
         {
-         "id": "R:xmi0052:welcome-as-you-are#3",
-         "text": "acceptance precedes growth because safety is growth's precondition.",
+         "id": "R:xmi0058:unconditional-welcome#3",
+         "text": "acceptance precedes growth because safety is growth's precondition",
          "source": "research"
         }
        ]
       },
-      "belonging-is-earned": {
+      "vetted-entry": {
+       "reasons": "a room that admits everyone unconditionally cannot promise its members anything about who will be in it; light vetting at the door protects the very openness inside that unconditional entry puts at risk; being asked something at arrival is not rejection; it is the community taking its own welcome seriously enough to guard it.",
+       "statistic": "No reliable statistic found.",
+       "move": "evidence that vetted entry reliably screens out exactly the tentative newcomers the welcome was designed for, while adding no real safety.",
+       "reasonList": [
+        {
+         "id": "R:xmi0058:vetted-entry#1",
+         "text": "a room that admits everyone unconditionally cannot promise its members anything about who will be in it",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0058:vetted-entry#2",
+         "text": "light vetting at the door protects the very openness inside that unconditional entry puts at risk",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0058:vetted-entry#3",
+         "text": "being asked something at arrival is not rejection; it is the community taking its own welcome seriously enough to guard it",
+         "source": "research"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xmi0059",
+     "name": "Belonging Over Time",
+     "question": "After arrival, how does belonging form — given whole at once, or grown into over time?",
+     "widget": "xy-switchbox",
+     "poles": [
+      {
+       "key": "immediate-full-belonging",
+       "label": "Immediate full belonging"
+      },
+      {
+       "key": "earned-trust-and-belonging",
+       "label": "Earned trust and belonging"
+      }
+     ],
+     "hovertip": {
+      "issue": "After arrival, how does belonging form — given whole at once, or grown into over time?",
+      "poles": [
+       {
+        "label": "Immediate full belonging",
+        "text": "belonging is full from arrival, not probationary"
+       },
+       {
+        "label": "Earned trust and belonging",
+        "text": "trust and belonging are earned over time through contribution and kept faith"
+       }
+      ]
+     },
+     "risk": false,
+     "source": "split from xmi0052 The promise (Batch 5, 2026-12-17); gap fill 2026-11-30, owner-ordered; no source-package topic",
+     "research": {
+      "immediate-full-belonging": {
+       "reasons": "belonging given whole is what lets a newcomer speak as a member rather than audition as a guest; half-belonging held over people until they prove themselves reproduces the exclusions the community exists to escape; people grow into what they are already treated as being.",
+       "statistic": "No survey measures immediate full belonging; the nearest measure is a belonging intervention — Walton & Cohen (Science, 2011) found a 1-hour social-belonging intervention (N=92) halved the Black–White achievement gap over 3 years, cutting it by 79% by senior year, by treating belonging as given rather than earned.",
+       "move": "evidence that immediate full belonging reliably attracts conduct that makes the space unusable for the members who built it.",
+       "reasonList": [
+        {
+         "id": "R:xmi0059:immediate-full-belonging#1",
+         "text": "belonging given whole is what lets a newcomer speak as a member rather than audition as a guest",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0059:immediate-full-belonging#2",
+         "text": "half-belonging held over people until they prove themselves reproduces the exclusions the community exists to escape",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0059:immediate-full-belonging#3",
+         "text": "people grow into what they are already treated as being",
+         "source": "research"
+        }
+       ]
+      },
+      "earned-trust-and-belonging": {
        "reasons": "welcome given without any growing-into is a courtesy, and calling it belonging inflates the word; real belonging is mutual — it forms as a person contributes, keeps faith and becomes known; unearned belonging asks nothing and therefore, in the end, means little.",
        "statistic": "No survey measures earned belonging; the nearest measure is the same Walton & Cohen intervention (Science, 2011) as counter-evidence — it worked precisely by treating belonging as given, framing adversity as common and transient, not by making students earn it first: African-American students' GPAs rose 0.30 points relative to controls, and the minority achievement gap closed from 0.29 to 0.14 GPA points, a 52% reduction (79% by senior year).",
        "move": "evidence that earned-belonging communities reliably reproduce the exclusions of the wider world, screening out exactly the tentative newcomers welcome was designed for.",
        "reasonList": [
         {
-         "id": "R:xmi0052:belonging-is-earned#1",
+         "id": "R:xmi0059:earned-trust-and-belonging#1",
          "text": "welcome given without any growing-into is a courtesy, and calling it belonging inflates the word",
          "source": "research"
         },
         {
-         "id": "R:xmi0052:belonging-is-earned#2",
+         "id": "R:xmi0059:earned-trust-and-belonging#2",
          "text": "real belonging is mutual — it forms as a person contributes, keeps faith and becomes known",
          "source": "research"
         },
         {
-         "id": "R:xmi0052:belonging-is-earned#3",
-         "text": "unearned belonging asks nothing and therefore, in the end, means little.",
+         "id": "R:xmi0059:earned-trust-and-belonging#3",
+         "text": "unearned belonging asks nothing and therefore, in the end, means little",
          "source": "research"
         }
        ]
@@ -3012,23 +3089,23 @@
      "widget": "xy-switchbox",
      "poles": [
       {
-       "key": "founder-accountability",
-       "label": "Founder accountability"
+       "key": "founder-decides-answerably",
+       "label": "Founder decides, answerably"
       },
       {
        "key": "shared-authority",
-       "label": "Shared authority"
+       "label": "Shared / member authority"
       }
      ],
      "hovertip": {
       "issue": "How should a founder-led philosophical community resolve contested editorial direction?",
       "poles": [
        {
-        "label": "Founder accountability",
-        "text": "retain identifiable responsibility for coherent direction"
+        "label": "Founder decides, answerably",
+        "text": "the founder decides contested direction and must answer for it in the open"
        },
        {
-        "label": "Shared authority",
+        "label": "Shared / member authority",
         "text": "distribute decision power to those affected by the community's commitments"
        }
       ]
@@ -3036,29 +3113,24 @@
      "risk": false,
      "source": "independent-research/meta-indaba-2026-11-30 (I38)",
      "research": {
-      "founder-accountability": {
-       "reasons": "a named, accountable author gives a community someone who must answer, explain and own consequences; coherent direction needs a decider; diffused authority often means unowned decisions; intellectual equality does not require equal editorial authority.",
+      "founder-decides-answerably": {
+       "reasons": "coherent direction needs a decider, and a named founder who must answer for decisions is more accountable than a diffuse process no one owns; members joined a direction someone articulated; dissolving the decider dissolves the thing they joined; answerability is the real check: the founder must explain, in the open, and bear the reputational cost of being wrong.",
        "statistic": "No reliable statistic found.",
-       "move": "evidence that founder-retained authority reliably decays into unaccountability, with challenge welcomed in words and routed around in practice.",
+       "move": "evidence that founder-retained decision authority reliably decays into unaccountability, with challenge welcomed in words and routed around in practice.",
        "reasonList": [
         {
-         "id": "R:xmi0038:founder-accountability#1",
-         "text": "a named, accountable author gives a community someone who must answer, explain and own consequences",
+         "id": "R:xmi0038:founder-decides-answerably#1",
+         "text": "coherent direction needs a decider, and a named founder who must answer for decisions is more accountable than a diffuse process no one owns",
          "source": "research"
         },
         {
-         "id": "R:xmi0038:founder-accountability#2",
-         "text": "coherent direction needs a decider",
+         "id": "R:xmi0038:founder-decides-answerably#2",
+         "text": "members joined a direction someone articulated; dissolving the decider dissolves the thing they joined",
          "source": "research"
         },
         {
-         "id": "R:xmi0038:founder-accountability#3",
-         "text": "diffused authority often means unowned decisions",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0038:founder-accountability#4",
-         "text": "intellectual equality does not require equal editorial authority.",
+         "id": "R:xmi0038:founder-decides-answerably#3",
+         "text": "answerability is the real check: the founder must explain, in the open, and bear the reputational cost of being wrong",
          "source": "research"
         }
        ]
@@ -3089,7 +3161,7 @@
     },
     {
      "id": "xmi0039",
-     "name": "Criticism",
+     "name": "Founding criticism",
      "question": "What makes criticism meaningful when members cannot directly amend the foundation?",
      "widget": "xy-switchbox",
      "poles": [
@@ -3245,88 +3317,6 @@
        ]
       }
      }
-    },
-    {
-     "id": "xmi0056",
-     "name": "The name",
-     "question": "What does carrying the name Indaba ask of this community?",
-     "widget": "xy-switchbox",
-     "poles": [
-      {
-       "key": "answer-to-its-tradition",
-       "label": "Answer to its tradition"
-      },
-      {
-       "key": "make-it-our-own",
-       "label": "Make it our own"
-      }
-     ],
-     "hovertip": {
-      "issue": "What does carrying the name Indaba ask of this community?",
-      "poles": [
-       {
-        "label": "Answer to its tradition",
-        "text": "The name is borrowed, not owned; the community answers to the tradition it comes from and invites its challenge."
-       },
-       {
-        "label": "Make it our own",
-        "text": "A living community makes the name mean what its own practice makes it mean."
-       }
-      ]
-     },
-     "risk": false,
-     "source": "gap fill 2026-11-30, owner-ordered; no source-package topic",
-     "research": {
-      "answer-to-its-tradition": {
-       "reasons": "the name Indaba carries real linguistic and cultural roots in isiZulu and isiXhosa practice, and borrowing it creates obligations, not just associations; a community preaching openness must invite challenge from the tradition's own practitioners and scholars, early and genuinely; answering to the tradition is the name's price, and paying it is itself an indaba virtue.",
-       "statistic": "No survey measures answering to a borrowed name's tradition; the nearest measure is a learned society's own name debate — in ASOR's 2020 member survey (over 400 responses), 45.3% agreed with keeping the name 'American Schools of Oriental Research' and 40.9% disagreed with keeping it, while 70.3% said the name should reflect the geographical scope of the work: a name's tradition is contested, not settled.",
-       "move": "evidence that the consultation the holder demands was carried out in good faith and concluded the use was acceptable — at which point continued self-accusation would be its own kind of performance.",
-       "reasonList": [
-        {
-         "id": "R:xmi0056:answer-to-its-tradition#1",
-         "text": "the name Indaba carries real linguistic and cultural roots in isiZulu and isiXhosa practice, and borrowing it creates obligations, not just associations",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0056:answer-to-its-tradition#2",
-         "text": "a community preaching openness must invite challenge from the tradition's own practitioners and scholars, early and genuinely",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0056:answer-to-its-tradition#3",
-         "text": "answering to the tradition is the name's price, and paying it is itself an indaba virtue.",
-         "source": "research"
-        }
-       ]
-      },
-      "make-it-our-own": {
-       "reasons": "a living community's practice, not etymology, is what a name comes to mean among its members; this project does not claim to reproduce the traditional practice; honest contemporary use is not impersonation; every borrowed word in every language was made its borrowers' own by use.",
-       "statistic": "No survey measures making a borrowed name one's own; the nearest measure is the same ASOR survey (2020) — only 45.3% wanted to keep the historical name and 13.8% were undecided: use alone does not settle what a name means; the community stays split.",
-       "move": "evidence from Zulu and Xhosa practitioners and scholars that the use, however honestly intended, is experienced as appropriation — which the holder's own principles would require answering.",
-       "reasonList": [
-        {
-         "id": "R:xmi0056:make-it-our-own#1",
-         "text": "a living community's practice, not etymology, is what a name comes to mean among its members",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0056:make-it-our-own#2",
-         "text": "this project does not claim to reproduce the traditional practice",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0056:make-it-our-own#3",
-         "text": "honest contemporary use is not impersonation",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0056:make-it-our-own#4",
-         "text": "every borrowed word in every language was made its borrowers' own by use.",
-         "source": "research"
-        }
-       ]
-      }
-     }
     }
    ]
   },
@@ -3366,7 +3356,7 @@
      "source": "independent-research/meta-indaba-2026-11-30 (I41)",
      "research": {
       "revision-channels": {
-       "reasons": "no taxonomy is a neutral mirror — its categories decide in advance what counts as a legible disagreement; a view that does not fit the poles is data about the map, not noise about the person; revision channels make contesting the map a first-class form of participation.",
+       "reasons": "no taxonomy is a neutral mirror — its categories decide in advance what counts as a legible disagreement; a view that does not fit the poles is data about the map, not noise about the person; revision channels make contesting the map a first-class form of participation. the map is a claim about how positions divide, not a fact of nature, and claims in this community are contestable; a participant misdescribed by the categories is wronged by the instrument, not merely inconvenienced; the ability to challenge and change the categories is the map submitting to the method it serves.",
        "statistic": "No reliable statistic found.",
        "move": "evidence that open revision channels reliably fragment a shared vocabulary faster than the community can rebuild comparability.",
        "reasonList": [
@@ -3384,11 +3374,26 @@
          "id": "R:xmi0041:revision-channels#3",
          "text": "revision channels make contesting the map a first-class form of participation.",
          "source": "research"
+        },
+        {
+         "id": "R:xmi0057:contest-and-revise#1",
+         "text": "the map is a claim about how positions divide, not a fact of nature, and claims in this community are contestable",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0057:contest-and-revise#2",
+         "text": "a participant misdescribed by the categories is wronged by the instrument, not merely inconvenienced",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0057:contest-and-revise#3",
+         "text": "the ability to challenge and change the categories is the map submitting to the method it serves.",
+         "source": "research"
         }
        ]
       },
       "stable-common-vocabulary": {
-       "reasons": "comparison across people and time — the map's whole use — requires categories that hold still; endless revision makes every profile speak a private language; external commentary can carry the misfit without breaking the instrument everyone shares.",
+       "reasons": "comparison across people and time — the map's whole use — requires categories that hold still; endless revision makes every profile speak a private language; external commentary can carry the misfit without breaking the instrument everyone shares. a shared map works only if most argument happens within it — a community perpetually redesigning its instrument never gets to use it; the categories embody accumulated editorial judgment that individual misfit does not automatically defeat; trust, with revision channels for real failures, is what makes a common language common.",
        "statistic": "No reliable statistic found.",
        "move": "evidence that frozen categories reliably misdescribe a growing share of participants until the map describes its authors better than its users.",
        "reasonList": [
@@ -3405,6 +3410,21 @@
         {
          "id": "R:xmi0041:stable-common-vocabulary#3",
          "text": "external commentary can carry the misfit without breaking the instrument everyone shares.",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0057:trust-the-map#1",
+         "text": "a shared map works only if most argument happens within it — a community perpetually redesigning its instrument never gets to use it",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0057:trust-the-map#2",
+         "text": "the categories embody accumulated editorial judgment that individual misfit does not automatically defeat",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0057:trust-the-map#3",
+         "text": "trust, with revision channels for real failures, is what makes a common language common.",
          "source": "research"
         }
        ]
@@ -3495,23 +3515,23 @@
      "widget": "xy-switchbox",
      "poles": [
       {
-       "key": "optional-narrative",
-       "label": "Optional narrative"
+       "key": "reasons-expected",
+       "label": "Reasons expected"
       },
       {
        "key": "rating-only-option",
-       "label": "Rating-only option"
+       "label": "Rating-only respected"
       }
      ],
      "hovertip": {
       "issue": "How should a profile convey the reasons behind positions?",
       "poles": [
        {
-        "label": "Optional narrative",
-        "text": "offer context controlled by the participant"
+        "label": "Reasons expected",
+        "text": "participants are expected to give the reasons behind their positions"
        },
        {
-        "label": "Rating-only option",
+        "label": "Rating-only respected",
         "text": "preserve privacy and avoid requiring explanations"
        }
       ]
@@ -3519,24 +3539,24 @@
      "risk": false,
      "source": "independent-research/meta-indaba-2026-11-30 (I43)",
      "research": {
-      "optional-narrative": {
-       "reasons": "reasons are where a position becomes understandable, and a participant-controlled narrative carries them without surrendering privacy; optional context lets the willing teach and the unwilling abstain; narrative is the difference between a profile and a person.",
-       "statistic": "No survey measures optional narratives on a profile; the nearest measure is survey comments — in a study of 589 hospital inpatients, nearly 20% wrote comments on their satisfaction surveys, and those comments carried information the numbers missed: patients who wrote negative comments scored the hospital significantly lower than their numeric ratings alone would predict (Huppertz & Smith, 2014).",
-       "move": "evidence that optional narratives reliably become effectively compulsory, with blank profiles read as evasive.",
+      "reasons-expected": {
+       "reasons": "a rating without reasons cannot be argued with, learned from, or trusted — the reasons are where the position becomes a person; expecting reasons is what separates a map of convictions from a poll of moods; the expectation need not be an essay: a sentence of why is enough to make a position answerable.",
+       "statistic": "No survey measures expecting reasons on a profile; the nearest measure is survey comments — in a study of 589 hospital inpatients, nearly 20% wrote comments on their satisfaction surveys, and those comments carried information the numbers missed: patients who wrote negative comments scored the hospital significantly lower than their numeric ratings alone would predict (Huppertz & Smith, 2014).",
+       "move": "evidence that expecting reasons reliably taxes the inarticulate into silence, skewing the map toward the fluent.",
        "reasonList": [
         {
-         "id": "R:xmi0043:optional-narrative#1",
-         "text": "reasons are where a position becomes understandable, and a participant-controlled narrative carries them without surrendering privacy",
+         "id": "R:xmi0043:reasons-expected#1",
+         "text": "a rating without reasons cannot be argued with, learned from, or trusted — the reasons are where the position becomes a person",
          "source": "research"
         },
         {
-         "id": "R:xmi0043:optional-narrative#2",
-         "text": "optional context lets the willing teach and the unwilling abstain",
+         "id": "R:xmi0043:reasons-expected#2",
+         "text": "expecting reasons is what separates a map of convictions from a poll of moods",
          "source": "research"
         },
         {
-         "id": "R:xmi0043:optional-narrative#3",
-         "text": "narrative is the difference between a profile and a person.",
+         "id": "R:xmi0043:reasons-expected#3",
+         "text": "the expectation need not be an essay: a sentence of why is enough to make a position answerable",
          "source": "research"
         }
        ]
@@ -3722,74 +3742,74 @@
     {
      "id": "xmi0046",
      "name": "Longitudinal records",
-     "question": "Who should determine whether changes in a profile are meaningful?",
+     "question": "What should a longitudinal record display when a profile changes?",
      "widget": "xy-switchbox",
      "poles": [
       {
-       "key": "participant-interpretation",
-       "label": "Participant interpretation"
+       "key": "participants-reading-attached",
+       "label": "Participant's reading attached"
       },
       {
-       "key": "analytical-restraint",
-       "label": "Analytical restraint"
+       "key": "descriptive-delta-only",
+       "label": "Descriptive delta only"
       }
      ],
      "hovertip": {
-      "issue": "Who should determine whether changes in a profile are meaningful?",
+      "issue": "What should a longitudinal record display when a profile changes?",
       "poles": [
        {
-        "label": "Participant interpretation",
-        "text": "changes acquire meaning from the person's own account"
+        "label": "Participant's reading attached",
+        "text": "the participant's own reading of a change is attached to the record"
        },
        {
-        "label": "Analytical restraint",
-        "text": "report changes descriptively without assigning personal meaning"
+        "label": "Descriptive delta only",
+        "text": "the record displays the change itself, descriptively, and assigns it no personal meaning"
        }
       ]
      },
      "risk": false,
      "source": "independent-research/meta-indaba-2026-11-30 (I46)",
      "research": {
-      "participant-interpretation": {
-       "reasons": "a change in a profile means what it means in the life of the person whose profile it is; only the participant knows whether a shift was conviction, mood, experiment or error; assigning meaning from outside manufactures a narrative the data do not contain.",
+      "participants-reading-attached": {
+       "reasons": "a change in a profile means what it means in the life of the person whose profile it is, and the record should carry that reading with it; only the participant knows whether a shift was conviction, mood, experiment or error; attaching the participant's own account keeps the record from manufacturing a narrative the data do not contain.",
        "statistic": "No survey measures interpretation of longitudinal records; the nearest measure is relationship-satisfaction trajectories — in a 2.5-year study of 395 newlywed couples, most showed high satisfaction that declined slowly (86% of wives) or held steady (78% of husbands); only about 14% of husbands and 10% of wives showed the steep 'honeymoon effect' decline (Lorber et al., Prevention Science, 2015) — most records show stability, not collapse.",
-       "move": "evidence that participant interpretation is so routinely self-serving that descriptive records, plainly read, tell a truer story than their owners' accounts.",
+       "move": "evidence that attached participant readings are so routinely self-serving that they mislead more than the bare record would.",
        "reasonList": [
         {
-         "id": "R:xmi0046:participant-interpretation#1",
-         "text": "a change in a profile means what it means in the life of the person whose profile it is",
+         "id": "R:xmi0046:participants-reading-attached#1",
+         "text": "a change in a profile means what it means in the life of the person whose profile it is, and the record should carry that reading with it",
          "source": "research"
         },
         {
-         "id": "R:xmi0046:participant-interpretation#2",
+         "id": "R:xmi0046:participants-reading-attached#2",
          "text": "only the participant knows whether a shift was conviction, mood, experiment or error",
          "source": "research"
         },
         {
-         "id": "R:xmi0046:participant-interpretation#3",
-         "text": "assigning meaning from outside manufactures a narrative the data do not contain.",
+         "id": "R:xmi0046:participants-reading-attached#3",
+         "text": "attaching the participant's own account keeps the record from manufacturing a narrative the data do not contain",
          "source": "research"
         }
        ]
       },
-      "analytical-restraint": {
-       "reasons": "reporting changes descriptively — what moved, by how much, without progress or regression labels — keeps the record honest; restraint protects participants from being narrated by their own data exhaust; a difference between snapshots establishes a difference in ratings, not a story about a soul.",
+      "descriptive-delta-only": {
+       "reasons": "the record should show what moved and by how much, without progress or regression labels the data cannot support; descriptive restraint protects participants from being narrated by their own data exhaust; a difference between snapshots establishes a difference in ratings, not a story about a soul.",
        "statistic": "No survey measures analytical restraint on longitudinal records; the nearest measure is the same satisfaction study — only about 14% of husbands and 10% of wives showed the steep decline; the rest were stable or slowly declining (Lorber et al., Prevention Science, 2015) — the numbers warn against over-reading a decline in any single record.",
-       "move": "evidence that pure description without interpretation reliably leaves participants unable to learn anything from their own longitudinal record.",
+       "move": "evidence that purely descriptive records reliably leave participants unable to learn anything from their own longitudinal record.",
        "reasonList": [
         {
-         "id": "R:xmi0046:analytical-restraint#1",
-         "text": "reporting changes descriptively — what moved, by how much, without progress or regression labels — keeps the record honest",
+         "id": "R:xmi0046:descriptive-delta-only#1",
+         "text": "the record should show what moved and by how much, without progress or regression labels the data cannot support",
          "source": "research"
         },
         {
-         "id": "R:xmi0046:analytical-restraint#2",
-         "text": "restraint protects participants from being narrated by their own data exhaust",
+         "id": "R:xmi0046:descriptive-delta-only#2",
+         "text": "descriptive restraint protects participants from being narrated by their own data exhaust",
          "source": "research"
         },
         {
-         "id": "R:xmi0046:analytical-restraint#3",
-         "text": "a difference between snapshots establishes a difference in ratings, not a story about a soul.",
+         "id": "R:xmi0046:descriptive-delta-only#3",
+         "text": "a difference between snapshots establishes a difference in ratings, not a story about a soul",
          "source": "research"
         }
        ]
@@ -3963,70 +3983,70 @@
      "widget": "xy-switchbox",
      "poles": [
       {
-       "key": "revise-practices-and-hypotheses",
-       "label": "Revise practices and hypotheses"
+       "key": "founding-aspiration-revisable",
+       "label": "Founding aspiration itself revisable on evidence"
       },
       {
-       "key": "retain-normative-commitment",
-       "label": "Retain normative commitment"
+       "key": "normative-aspiration-held",
+       "label": "Normative aspiration held while practices adapt"
       }
      ],
      "hovertip": {
       "issue": "What should happen when evidence challenges the founding aspiration?",
       "poles": [
        {
-        "label": "Revise practices and hypotheses",
-        "text": "negative findings should alter expectations"
+        "label": "Founding aspiration itself revisable on evidence",
+        "text": "if the evidence goes against it, the founding aspiration itself is up for revision"
        },
        {
-        "label": "Retain normative commitment",
-        "text": "distinguish an ethical aspiration from current empirical feasibility"
+        "label": "Normative aspiration held while practices adapt",
+        "text": "the normative aspiration is held; practices and expectations adapt around it"
        }
       ]
      },
      "risk": false,
      "source": "independent-research/meta-indaba-2026-11-30 (I49)",
      "research": {
-      "revise-practices-and-hypotheses": {
-       "reasons": "a founding aspiration stated as a testable assumption must be allowed to fail its test; negative findings that change nothing are decoration on an unfalsifiable creed; revising practices — and, if needed, the hypothesis that openness and belonging together build capacity — is the project being scientific about itself.",
+      "founding-aspiration-revisable": {
+       "reasons": "a founding aspiration stated as a claim about what openness and belonging build must be allowed to fail its test; negative findings that cannot touch the aspiration itself are decoration on an unfalsifiable creed; revising the aspiration on evidence is the project being scientific about itself, not betraying itself.",
        "statistic": "When the Open Science Collaboration re-ran 100 psychology studies, only 36% reproduced a significant result, against 97% of the originals — and the replication effects were half the magnitude (Open Science Collaboration, Science, 2015).",
-       "move": "evidence that the negative findings trace to fixable implementation failures rather than the aspiration itself, making revision of the hypothesis premature.",
+       "move": "evidence that the negative findings trace to fixable implementation failures rather than the aspiration itself, making revision premature.",
        "reasonList": [
         {
-         "id": "R:xmi0049:revise-practices-and-hypotheses#1",
-         "text": "a founding aspiration stated as a testable assumption must be allowed to fail its test",
+         "id": "R:xmi0049:founding-aspiration-revisable#1",
+         "text": "a founding aspiration stated as a claim about what openness and belonging build must be allowed to fail its test",
          "source": "research"
         },
         {
-         "id": "R:xmi0049:revise-practices-and-hypotheses#2",
-         "text": "negative findings that change nothing are decoration on an unfalsifiable creed",
+         "id": "R:xmi0049:founding-aspiration-revisable#2",
+         "text": "negative findings that cannot touch the aspiration itself are decoration on an unfalsifiable creed",
          "source": "research"
         },
         {
-         "id": "R:xmi0049:revise-practices-and-hypotheses#3",
-         "text": "revising practices — and, if needed, the hypothesis that openness and belonging together build capacity — is the project being scientific about itself.",
+         "id": "R:xmi0049:founding-aspiration-revisable#3",
+         "text": "revising the aspiration on evidence is the project being scientific about itself, not betraying itself",
          "source": "research"
         }
        ]
       },
-      "retain-normative-commitment": {
+      "normative-aspiration-held": {
        "reasons": "an ethical aspiration is not refuted by evidence that it is currently hard to achieve; confusing what ought to be with what presently works abandons values at the first difficulty; the commitment can stand while every practice serving it is rebuilt.",
        "statistic": "No survey measures retaining a normative commitment directly; the nearest measure is researchers' own stance toward work that fails to reproduce: in Baker's Nature survey of 1,576 researchers (2016), more than 70% had tried and failed to reproduce another researcher's experiments and more than half had failed to reproduce their own, and 52% agreed there is a significant crisis of reproducibility — yet less than 31% thought failure to reproduce means the result is probably wrong, and 73% thought at least half the papers in their field could be trusted — so retaining trust while rebuilding practices is the majority posture, not an exception (Baker, Nature, 2016).",
        "move": "evidence accumulating that pursuing the aspiration as stated reliably produces the opposite of its aim — at which point retention becomes harm, not fidelity.",
        "reasonList": [
         {
-         "id": "R:xmi0049:retain-normative-commitment#1",
+         "id": "R:xmi0049:normative-aspiration-held#1",
          "text": "an ethical aspiration is not refuted by evidence that it is currently hard to achieve",
          "source": "research"
         },
         {
-         "id": "R:xmi0049:retain-normative-commitment#2",
+         "id": "R:xmi0049:normative-aspiration-held#2",
          "text": "confusing what ought to be with what presently works abandons values at the first difficulty",
          "source": "research"
         },
         {
-         "id": "R:xmi0049:retain-normative-commitment#3",
-         "text": "the commitment can stand while every practice serving it is rebuilt.",
+         "id": "R:xmi0049:normative-aspiration-held#3",
+         "text": "the commitment can stand while every practice serving it is rebuilt",
          "source": "research"
         }
        ]
@@ -4142,8 +4162,8 @@
      "source": "independent-research/meta-indaba-2026-11-30 (I51)",
      "research": {
       "consultation-led-reconsideration": {
-       "reasons": "concerns about a borrowed name are not public-relations problems but questions from the people the name belongs to; consultation that cannot change anything is endorsement-seeking in disguise; letting affected communities' perspectives warrant real reconsideration — including renaming — is the project's openness applied to itself.",
-       "statistic": "No reliable statistic found.",
+       "reasons": "concerns about a borrowed name are not public-relations problems but questions from the people the name belongs to; consultation that cannot change anything is endorsement-seeking in disguise; letting affected communities' perspectives warrant real reconsideration — including renaming — is the project's openness applied to itself. the name Indaba carries real linguistic and cultural roots in isiZulu and isiXhosa practice, and borrowing it creates obligations, not just associations; a community preaching openness must invite challenge from the tradition's own practitioners and scholars, early and genuinely; answering to the tradition is the name's price, and paying it is itself an indaba virtue.",
+       "statistic": "No survey measures answering to a borrowed name's tradition; the nearest measure is a learned society's own name debate — in ASOR's 2020 member survey (over 400 responses), 45.3% agreed with keeping the name 'American Schools of Oriental Research' and 40.9% disagreed with keeping it, while 70.3% said the name should reflect the geographical scope of the work: a name's tradition is contested, not settled.",
        "move": "evidence that the consultation was genuine, broadly based and concluded in acceptance of the use — after which reconsideration has been honestly completed, not evaded.",
        "reasonList": [
         {
@@ -4160,12 +4180,27 @@
          "id": "R:xmi0051:consultation-led-reconsideration#3",
          "text": "letting affected communities' perspectives warrant real reconsideration — including renaming — is the project's openness applied to itself.",
          "source": "research"
+        },
+        {
+         "id": "R:xmi0056:answer-to-its-tradition#1",
+         "text": "the name Indaba carries real linguistic and cultural roots in isiZulu and isiXhosa practice, and borrowing it creates obligations, not just associations",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0056:answer-to-its-tradition#2",
+         "text": "a community preaching openness must invite challenge from the tradition's own practitioners and scholars, early and genuinely",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0056:answer-to-its-tradition#3",
+         "text": "answering to the tradition is the name's price, and paying it is itself an indaba virtue.",
+         "source": "research"
         }
        ]
       },
       "contextual-justification": {
-       "reasons": "concerns deserve evaluation on their merits, history and evidence, not a predetermined outcome in either direction; automatic concession is no more thoughtful than automatic dismissal; a community may explain its use, its affinities and its limits, and let that justification be judged.",
-       "statistic": "No reliable statistic found.",
+       "reasons": "concerns deserve evaluation on their merits, history and evidence, not a predetermined outcome in either direction; automatic concession is no more thoughtful than automatic dismissal; a community may explain its use, its affinities and its limits, and let that justification be judged. a living community's practice, not etymology, is what a name comes to mean among its members; this project does not claim to reproduce the traditional practice; honest contemporary use is not impersonation; every borrowed word in every language was made its borrowers' own by use.",
+       "statistic": "No survey measures making a borrowed name one's own; the nearest measure is the same ASOR survey (2020) — only 45.3% wanted to keep the historical name and 13.8% were undecided: use alone does not settle what a name means; the community stays split.",
        "move": "evidence that contextual justification in such cases reliably functions as a rationale prepared in advance for keeping what was always going to be kept.",
        "reasonList": [
         {
@@ -4182,6 +4217,26 @@
          "id": "R:xmi0051:contextual-justification#3",
          "text": "a community may explain its use, its affinities and its limits, and let that justification be judged.",
          "source": "research"
+        },
+        {
+         "id": "R:xmi0056:make-it-our-own#1",
+         "text": "a living community's practice, not etymology, is what a name comes to mean among its members",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0056:make-it-our-own#2",
+         "text": "this project does not claim to reproduce the traditional practice",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0056:make-it-our-own#3",
+         "text": "honest contemporary use is not impersonation",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0056:make-it-our-own#4",
+         "text": "every borrowed word in every language was made its borrowers' own by use.",
+         "source": "research"
         }
        ]
       }
@@ -4191,11 +4246,15 @@
      "id": "xmi0053",
      "name": "Broadcast",
      "question": "Should what happens here be made into episodes for people who are not in the room?",
-     "widget": "xy-switchbox",
+     "widget": "triangle",
      "poles": [
       {
        "key": "make-it-public",
        "label": "Make it public"
+      },
+      {
+       "key": "consented-edited-episodes",
+       "label": "Consented / edited episodes"
       },
       {
        "key": "keep-it-in-the-room",
@@ -4208,6 +4267,10 @@
        {
         "label": "Make it public",
         "text": "The encounter is for more than its participants; an audience is part of the point."
+       },
+       {
+        "label": "Consented / edited episodes",
+        "text": "episodes are made public only with participants' consent and editing"
        },
        {
         "label": "Keep it in the room",
@@ -4240,6 +4303,28 @@
         }
        ]
       },
+      "consented-edited-episodes": {
+       "reasons": "consent and editing are how a room's candour survives publication: participants speak freely because nothing leaves unreviewed; an edited episode can carry the encounter to people who were not there without exposing what was said in trust; opt-in publication respects both the audience's claim to witness and the participants' claim to their own words.",
+       "statistic": "No reliable statistic found.",
+       "move": "evidence that consented, edited episodes reliably chill the room anyway, or that editing reliably distorts the encounter beyond recognition.",
+       "reasonList": [
+        {
+         "id": "R:xmi0053:consented-edited-episodes#1",
+         "text": "consent and editing are how a room's candour survives publication: participants speak freely because nothing leaves unreviewed",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0053:consented-edited-episodes#2",
+         "text": "an edited episode can carry the encounter to people who were not there without exposing what was said in trust",
+         "source": "research"
+        },
+        {
+         "id": "R:xmi0053:consented-edited-episodes#3",
+         "text": "opt-in publication respects both the audience's claim to witness and the participants' claim to their own words",
+         "source": "research"
+        }
+       ]
+      },
       "keep-it-in-the-room": {
        "reasons": "candour depends on the room being the room; recording converts witnesses of each other's vulnerability into content; what is said in an indaba belongs to those who said it, and broadcasting it without remainder changes what can be said at all.",
        "statistic": "No reliable statistic found.",
@@ -4267,74 +4352,74 @@
     {
      "id": "xmi0054",
      "name": "The audience",
-     "question": "What are listeners who never join?",
+     "question": "What is owed to listeners who never join?",
      "widget": "xy-switchbox",
      "poles": [
       {
-       "key": "co-creators",
-       "label": "Co-creators"
+       "key": "audience-owed-voice",
+       "label": "Audience owed voice / feedback"
       },
       {
-       "key": "witnesses",
-       "label": "Witnesses"
+       "key": "audience-owed-only-the-work",
+       "label": "Audience owed only the work as witness"
       }
      ],
      "hovertip": {
-      "issue": "What are listeners who never join?",
+      "issue": "What is owed to listeners who never join?",
       "poles": [
        {
-        "label": "Co-creators",
-        "text": "Listeners shape what the community becomes; the audience is a participant at one remove."
+        "label": "Audience owed voice / feedback",
+        "text": "listeners are owed voice and feedback channels, not just the finished work"
        },
        {
-        "label": "Witnesses",
-        "text": "Listeners witness and judge, but the community is made by those who enter the encounter."
+        "label": "Audience owed only the work as witness",
+        "text": "listeners are owed the work as witnesses; voice belongs to those in the room"
        }
       ]
      },
      "risk": false,
      "source": "gap fill 2026-11-30, owner-ordered; no source-package topic",
      "research": {
-      "co-creators": {
-       "reasons": "listeners who respond, contribute and eventually speak shape what the community becomes, not merely receive it; the feedback loop from audience to gathering is where new topics and corrections enter; treating the audience as participants at one remove honours the work they actually do.",
+      "audience-owed-voice": {
+       "reasons": "listeners who respond, contribute and eventually speak shape what the community becomes, and are owed a channel for that shaping; the feedback loop from audience to gathering is where new topics and corrections enter; treating the audience as participants at one remove honours the work they actually do.",
        "statistic": "No reliable statistic found.",
-       "move": "evidence that audience co-creation reliably steers a community toward its most reactive listeners and away from its considered purposes.",
+       "move": "evidence that audience voice reliably steers a community toward its most reactive listeners and away from its considered purposes.",
        "reasonList": [
         {
-         "id": "R:xmi0054:co-creators#1",
-         "text": "listeners who respond, contribute and eventually speak shape what the community becomes, not merely receive it",
+         "id": "R:xmi0054:audience-owed-voice#1",
+         "text": "listeners who respond, contribute and eventually speak shape what the community becomes, and are owed a channel for that shaping",
          "source": "research"
         },
         {
-         "id": "R:xmi0054:co-creators#2",
+         "id": "R:xmi0054:audience-owed-voice#2",
          "text": "the feedback loop from audience to gathering is where new topics and corrections enter",
          "source": "research"
         },
         {
-         "id": "R:xmi0054:co-creators#3",
-         "text": "treating the audience as participants at one remove honours the work they actually do.",
+         "id": "R:xmi0054:audience-owed-voice#3",
+         "text": "treating the audience as participants at one remove honours the work they actually do",
          "source": "research"
         }
        ]
       },
-      "witnesses": {
-       "reasons": "witnessing is a real role — listeners judge, carry and testify to what happened without needing to steer it; the community is made by those who enter the encounter and accept its risks; blurring the line flatters the audience while diluting what participation means.",
+      "audience-owed-only-the-work": {
+       "reasons": "witnessing is a real role — listeners judge, carry and testify to what happened without needing to steer it; the community is made by those who enter the encounter and accept its risks; the audience is owed the work, honestly made; blurring the line flatters the audience while diluting what participation means.",
        "statistic": "No reliable statistic found.",
        "move": "evidence that witness-only audiences reliably disengage and vanish, taking the community's public demonstration with them.",
        "reasonList": [
         {
-         "id": "R:xmi0054:witnesses#1",
+         "id": "R:xmi0054:audience-owed-only-the-work#1",
          "text": "witnessing is a real role — listeners judge, carry and testify to what happened without needing to steer it",
          "source": "research"
         },
         {
-         "id": "R:xmi0054:witnesses#2",
-         "text": "the community is made by those who enter the encounter and accept its risks",
+         "id": "R:xmi0054:audience-owed-only-the-work#2",
+         "text": "the community is made by those who enter the encounter and accept its risks; the audience is owed the work, honestly made",
          "source": "research"
         },
         {
-         "id": "R:xmi0054:witnesses#3",
-         "text": "blurring the line flatters the audience while diluting what participation means.",
+         "id": "R:xmi0054:audience-owed-only-the-work#3",
+         "text": "blurring the line flatters the audience while diluting what participation means",
          "source": "research"
         }
        ]
@@ -4348,152 +4433,70 @@
      "widget": "xy-switchbox",
      "poles": [
       {
-       "key": "it-is-alive",
-       "label": "It is alive"
+       "key": "unintended-evolution-is-success",
+       "label": "Unintended evolution is success"
       },
       {
-       "key": "it-has-drifted",
-       "label": "It has drifted"
+       "key": "evolution-must-be-ratified",
+       "label": "Evolution must be examined and ratified to count"
       }
      ],
      "hovertip": {
       "issue": "When the community becomes something its founders did not intend, what has happened?",
       "poles": [
        {
-        "label": "It is alive",
-        "text": "A community that can surprise its founders has become its own thing; that is the success."
+        "label": "Unintended evolution is success",
+        "text": "unintended evolution is the success: the community has become its own thing"
        },
        {
-        "label": "It has drifted",
-        "text": "Unintended change is drift until the community has examined and owned it."
+        "label": "Evolution must be examined and ratified to count",
+        "text": "evolution counts only once the community has examined and ratified it"
        }
       ]
      },
      "risk": false,
      "source": "gap fill 2026-11-30, owner-ordered; no source-package topic",
      "research": {
-      "it-is-alive": {
+      "unintended-evolution-is-success": {
        "reasons": "a community that can surprise its founders has escaped being their instrument and become its own thing; unintended growth is the founders' philosophy succeeding beyond their imagination, not failing within it; aliveness is measured by exactly this capacity for owned surprise.",
        "statistic": "No reliable statistic found.",
        "move": "evidence that the surprise consists of the community abandoning the commitments that made it worth founding, while calling the abandonment growth.",
        "reasonList": [
         {
-         "id": "R:xmi0055:it-is-alive#1",
+         "id": "R:xmi0055:unintended-evolution-is-success#1",
          "text": "a community that can surprise its founders has escaped being their instrument and become its own thing",
          "source": "research"
         },
         {
-         "id": "R:xmi0055:it-is-alive#2",
+         "id": "R:xmi0055:unintended-evolution-is-success#2",
          "text": "unintended growth is the founders' philosophy succeeding beyond their imagination, not failing within it",
          "source": "research"
         },
         {
-         "id": "R:xmi0055:it-is-alive#3",
-         "text": "aliveness is measured by exactly this capacity for owned surprise.",
+         "id": "R:xmi0055:unintended-evolution-is-success#3",
+         "text": "aliveness is measured by exactly this capacity for owned surprise",
          "source": "research"
         }
        ]
       },
-      "it-has-drifted": {
+      "evolution-must-be-ratified": {
        "reasons": "not every change is growth; founders' intent is evidence about what the community is for; unintended change is drift until the community has examined it and chosen it knowingly; naming drift is not nostalgia — it is the self-examination the project promises itself.",
        "statistic": "No reliable statistic found. No survey measures a project's drift from its own intent; a widely repeated claim that 52% of nonprofits modified programs to fit funding (attributed to the Nonprofit Finance Fund, 2023) could not be traced to a primary source — the fund's verified 52% figure concerns nonprofits holding three months or less of cash — so the number is dropped rather than repeated.",
-       "move": "evidence that the examined community, given the choice openly, endorses the new direction — at which point calling it drift is the founders refusing their own community's verdict.",
+       "move": "evidence that the examined community, given the choice openly, endorses the new direction — at which point refusing ratification is the founders rejecting their own community's verdict.",
        "reasonList": [
         {
-         "id": "R:xmi0055:it-has-drifted#1",
-         "text": "not every change is growth",
+         "id": "R:xmi0055:evolution-must-be-ratified#1",
+         "text": "not every change is growth; founders' intent is evidence about what the community is for",
          "source": "research"
         },
         {
-         "id": "R:xmi0055:it-has-drifted#2",
-         "text": "founders' intent is evidence about what the community is for",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0055:it-has-drifted#3",
+         "id": "R:xmi0055:evolution-must-be-ratified#2",
          "text": "unintended change is drift until the community has examined it and chosen it knowingly",
          "source": "research"
         },
         {
-         "id": "R:xmi0055:it-has-drifted#4",
-         "text": "naming drift is not nostalgia — it is the self-examination the project promises itself.",
-         "source": "research"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "id": "xmi0057",
-     "name": "The map itself",
-     "question": "What should a participant be able to do about the categories they are rated under?",
-     "widget": "xy-switchbox",
-     "poles": [
-      {
-       "key": "contest-and-revise",
-       "label": "Contest and revise them"
-      },
-      {
-       "key": "trust-the-map",
-       "label": "Trust the map"
-      }
-     ],
-     "hovertip": {
-      "issue": "What should a participant be able to do about the categories they are rated under?",
-      "poles": [
-       {
-        "label": "Contest and revise them",
-        "text": "The map is a claim, not a fact; participants must be able to challenge and change its categories."
-       },
-       {
-        "label": "Trust the map",
-        "text": "A shared map only works if participants mostly argue within it, not about it."
-       }
-      ]
-     },
-     "risk": false,
-     "source": "gap fill 2026-11-30, owner-ordered; no source-package topic",
-     "research": {
-      "contest-and-revise": {
-       "reasons": "the map is a claim about how positions divide, not a fact of nature, and claims in this community are contestable; a participant misdescribed by the categories is wronged by the instrument, not merely inconvenienced; the ability to challenge and change the categories is the map submitting to the method it serves.",
-       "statistic": "No reliable statistic found.",
-       "move": "evidence that participant revision of categories reliably destroys the comparability that makes the map useful to the very participants demanding revision.",
-       "reasonList": [
-        {
-         "id": "R:xmi0057:contest-and-revise#1",
-         "text": "the map is a claim about how positions divide, not a fact of nature, and claims in this community are contestable",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0057:contest-and-revise#2",
-         "text": "a participant misdescribed by the categories is wronged by the instrument, not merely inconvenienced",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0057:contest-and-revise#3",
-         "text": "the ability to challenge and change the categories is the map submitting to the method it serves.",
-         "source": "research"
-        }
-       ]
-      },
-      "trust-the-map": {
-       "reasons": "a shared map works only if most argument happens within it — a community perpetually redesigning its instrument never gets to use it; the categories embody accumulated editorial judgment that individual misfit does not automatically defeat; trust, with revision channels for real failures, is what makes a common language common.",
-       "statistic": "No reliable statistic found.",
-       "move": "evidence that a substantial share of participants are systematically misdescribed by the categories, so that arguing within the map means arguing in someone else's terms.",
-       "reasonList": [
-        {
-         "id": "R:xmi0057:trust-the-map#1",
-         "text": "a shared map works only if most argument happens within it — a community perpetually redesigning its instrument never gets to use it",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0057:trust-the-map#2",
-         "text": "the categories embody accumulated editorial judgment that individual misfit does not automatically defeat",
-         "source": "research"
-        },
-        {
-         "id": "R:xmi0057:trust-the-map#3",
-         "text": "trust, with revision channels for real failures, is what makes a common language common.",
+         "id": "R:xmi0055:evolution-must-be-ratified#3",
+         "text": "naming drift is not nostalgia — it is the self-examination the project promises itself",
          "source": "research"
         }
        ]
@@ -4507,7 +4510,7 @@
   "meta-indaba-examiner": {
    "name": "Critical examiner",
    "kind": "archetype",
-   "count": 57,
+   "count": 44,
    "about": "Popper and Nyaya: rigorous testing, candor, justified steadiness; connection is welcome but not a test of truth.",
    "links": [],
    "skin": "metaindabacapades",
@@ -4570,18 +4573,6 @@
        "personal-significance": 16,
        "propositional-content": 38,
        "intensity": 38
-      }
-     },
-     "xmi0005": {
-      "advocacy": {
-       "recognition-first": 40,
-       "no-fixed-sequence": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "recognition-first": 18,
-       "no-fixed-sequence": 32,
-       "intensity": 32
       }
      },
      "xmi0006": {
@@ -4752,18 +4743,6 @@
        "intensity": 38
       }
      },
-     "xmi0020": {
-      "advocacy": {
-       "voluntary-public-explanation-encouraged": 65,
-       "private-revision-respected": 50,
-       "intensity": 65
-      },
-      "receptivity": {
-       "voluntary-public-explanation-encouraged": 29,
-       "private-revision-respected": 22,
-       "intensity": 29
-      }
-     },
      "xmi0021": {
       "advocacy": {
        "understanding-sufficient": 25,
@@ -4810,18 +4789,6 @@
        "voluntary-accommodation": 22,
        "preference-integrity": 29,
        "intensity": 29
-      }
-     },
-     "xmi0025": {
-      "advocacy": {
-       "invitation-permitted": 55,
-       "explicit-authorization-required": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "invitation-permitted": 25,
-       "explicit-authorization-required": 27,
-       "intensity": 27
       }
      },
      "xmi0026": {
@@ -4968,18 +4935,6 @@
        "intensity": 29
       }
      },
-     "xmi0038": {
-      "advocacy": {
-       "founder-accountability": 75,
-       "shared-authority": 40,
-       "intensity": 75
-      },
-      "receptivity": {
-       "founder-accountability": 34,
-       "shared-authority": 18,
-       "intensity": 34
-      }
-     },
      "xmi0039": {
       "advocacy": {
        "reasoned-responsiveness": 55,
@@ -5028,18 +4983,6 @@
        "intensity": 32
       }
      },
-     "xmi0043": {
-      "advocacy": {
-       "optional-narrative": 60,
-       "rating-only-option": 50,
-       "intensity": 60
-      },
-      "receptivity": {
-       "optional-narrative": 27,
-       "rating-only-option": 22,
-       "intensity": 27
-      }
-     },
      "xmi0044": {
       "advocacy": {
        "exploratory-aid": 55,
@@ -5062,18 +5005,6 @@
        "orientation": 22,
        "minimal-reliance": 29,
        "intensity": 29
-      }
-     },
-     "xmi0046": {
-      "advocacy": {
-       "participant-interpretation": 45,
-       "analytical-restraint": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "participant-interpretation": 20,
-       "analytical-restraint": 32,
-       "intensity": 32
       }
      },
      "xmi0047": {
@@ -5100,18 +5031,6 @@
        "intensity": 40
       }
      },
-     "xmi0049": {
-      "advocacy": {
-       "revise-practices-and-hypotheses": 85,
-       "retain-normative-commitment": 30,
-       "intensity": 85
-      },
-      "receptivity": {
-       "revise-practices-and-hypotheses": 38,
-       "retain-normative-commitment": 14,
-       "intensity": 38
-      }
-     },
      "xmi0050": {
       "advocacy": {
        "stable-core": 55,
@@ -5135,78 +5054,6 @@
        "contextual-justification": 22,
        "intensity": 29
       }
-     },
-     "xmi0052": {
-      "advocacy": {
-       "welcome-as-you-are": 45,
-       "belonging-is-earned": 55,
-       "intensity": 55
-      },
-      "receptivity": {
-       "welcome-as-you-are": 20,
-       "belonging-is-earned": 25,
-       "intensity": 25
-      }
-     },
-     "xmi0053": {
-      "advocacy": {
-       "make-it-public": 55,
-       "keep-it-in-the-room": 50,
-       "intensity": 55
-      },
-      "receptivity": {
-       "make-it-public": 25,
-       "keep-it-in-the-room": 22,
-       "intensity": 25
-      }
-     },
-     "xmi0054": {
-      "advocacy": {
-       "co-creators": 40,
-       "witnesses": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "co-creators": 18,
-       "witnesses": 27,
-       "intensity": 27
-      }
-     },
-     "xmi0055": {
-      "advocacy": {
-       "it-is-alive": 45,
-       "it-has-drifted": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "it-is-alive": 20,
-       "it-has-drifted": 27,
-       "intensity": 27
-      }
-     },
-     "xmi0056": {
-      "advocacy": {
-       "answer-to-its-tradition": 65,
-       "make-it-our-own": 45,
-       "intensity": 65
-      },
-      "receptivity": {
-       "answer-to-its-tradition": 29,
-       "make-it-our-own": 20,
-       "intensity": 29
-      }
-     },
-     "xmi0057": {
-      "advocacy": {
-       "contest-and-revise": 80,
-       "trust-the-map": 30,
-       "intensity": 80
-      },
-      "receptivity": {
-       "contest-and-revise": 36,
-       "trust-the-map": 14,
-       "intensity": 36
-      }
      }
     }
    }
@@ -5214,7 +5061,7 @@
   "meta-indaba-dialogist": {
    "name": "Dialogical explorer",
    "kind": "archetype",
-   "count": 57,
+   "count": 44,
    "about": "Buber and Gadamer: encounter and interpretive understanding; accepts unresolved differences without requiring agreement.",
    "links": [],
    "skin": "metaindabacapades",
@@ -5276,18 +5123,6 @@
       "receptivity": {
        "personal-significance": 72,
        "propositional-content": 24,
-       "intensity": 72
-      }
-     },
-     "xmi0005": {
-      "advocacy": {
-       "recognition-first": 90,
-       "no-fixed-sequence": 25,
-       "intensity": 90
-      },
-      "receptivity": {
-       "recognition-first": 72,
-       "no-fixed-sequence": 20,
        "intensity": 72
       }
      },
@@ -5459,18 +5294,6 @@
        "intensity": 48
       }
      },
-     "xmi0020": {
-      "advocacy": {
-       "voluntary-public-explanation-encouraged": 70,
-       "private-revision-respected": 45,
-       "intensity": 70
-      },
-      "receptivity": {
-       "voluntary-public-explanation-encouraged": 56,
-       "private-revision-respected": 36,
-       "intensity": 56
-      }
-     },
      "xmi0021": {
       "advocacy": {
        "understanding-sufficient": 85,
@@ -5517,18 +5340,6 @@
        "voluntary-accommodation": 56,
        "preference-integrity": 36,
        "intensity": 56
-      }
-     },
-     "xmi0025": {
-      "advocacy": {
-       "invitation-permitted": 65,
-       "explicit-authorization-required": 50,
-       "intensity": 65
-      },
-      "receptivity": {
-       "invitation-permitted": 52,
-       "explicit-authorization-required": 40,
-       "intensity": 52
       }
      },
      "xmi0026": {
@@ -5675,18 +5486,6 @@
        "intensity": 52
       }
      },
-     "xmi0038": {
-      "advocacy": {
-       "founder-accountability": 60,
-       "shared-authority": 55,
-       "intensity": 60
-      },
-      "receptivity": {
-       "founder-accountability": 48,
-       "shared-authority": 44,
-       "intensity": 48
-      }
-     },
      "xmi0039": {
       "advocacy": {
        "reasoned-responsiveness": 60,
@@ -5735,18 +5534,6 @@
        "intensity": 52
       }
      },
-     "xmi0043": {
-      "advocacy": {
-       "optional-narrative": 80,
-       "rating-only-option": 30,
-       "intensity": 80
-      },
-      "receptivity": {
-       "optional-narrative": 64,
-       "rating-only-option": 24,
-       "intensity": 64
-      }
-     },
      "xmi0044": {
       "advocacy": {
        "exploratory-aid": 40,
@@ -5769,18 +5556,6 @@
        "orientation": 48,
        "minimal-reliance": 44,
        "intensity": 48
-      }
-     },
-     "xmi0046": {
-      "advocacy": {
-       "participant-interpretation": 65,
-       "analytical-restraint": 50,
-       "intensity": 65
-      },
-      "receptivity": {
-       "participant-interpretation": 52,
-       "analytical-restraint": 40,
-       "intensity": 52
       }
      },
      "xmi0047": {
@@ -5807,18 +5582,6 @@
        "intensity": 72
       }
      },
-     "xmi0049": {
-      "advocacy": {
-       "revise-practices-and-hypotheses": 65,
-       "retain-normative-commitment": 50,
-       "intensity": 65
-      },
-      "receptivity": {
-       "revise-practices-and-hypotheses": 52,
-       "retain-normative-commitment": 40,
-       "intensity": 52
-      }
-     },
      "xmi0050": {
       "advocacy": {
        "stable-core": 60,
@@ -5842,78 +5605,6 @@
        "contextual-justification": 36,
        "intensity": 56
       }
-     },
-     "xmi0052": {
-      "advocacy": {
-       "welcome-as-you-are": 85,
-       "belonging-is-earned": 25,
-       "intensity": 85
-      },
-      "receptivity": {
-       "welcome-as-you-are": 68,
-       "belonging-is-earned": 20,
-       "intensity": 68
-      }
-     },
-     "xmi0053": {
-      "advocacy": {
-       "make-it-public": 75,
-       "keep-it-in-the-room": 35,
-       "intensity": 75
-      },
-      "receptivity": {
-       "make-it-public": 60,
-       "keep-it-in-the-room": 28,
-       "intensity": 60
-      }
-     },
-     "xmi0054": {
-      "advocacy": {
-       "co-creators": 70,
-       "witnesses": 40,
-       "intensity": 70
-      },
-      "receptivity": {
-       "co-creators": 56,
-       "witnesses": 32,
-       "intensity": 56
-      }
-     },
-     "xmi0055": {
-      "advocacy": {
-       "it-is-alive": 80,
-       "it-has-drifted": 30,
-       "intensity": 80
-      },
-      "receptivity": {
-       "it-is-alive": 64,
-       "it-has-drifted": 24,
-       "intensity": 64
-      }
-     },
-     "xmi0056": {
-      "advocacy": {
-       "answer-to-its-tradition": 70,
-       "make-it-our-own": 40,
-       "intensity": 70
-      },
-      "receptivity": {
-       "answer-to-its-tradition": 56,
-       "make-it-our-own": 32,
-       "intensity": 56
-      }
-     },
-     "xmi0057": {
-      "advocacy": {
-       "contest-and-revise": 70,
-       "trust-the-map": 40,
-       "intensity": 70
-      },
-      "receptivity": {
-       "contest-and-revise": 56,
-       "trust-the-map": 32,
-       "intensity": 56
-      }
      }
     }
    }
@@ -5921,7 +5612,7 @@
   "meta-indaba-traditionalist": {
    "name": "Tradition-centered participant",
    "kind": "archetype",
-   "count": 57,
+   "count": 44,
    "about": "MacIntyre and Confucian cultivation: shared commitments sustain meaningful relationships; change may involve renegotiating membership.",
    "links": [],
    "skin": "metaindabacapades",
@@ -5984,18 +5675,6 @@
        "personal-significance": 38,
        "propositional-content": 28,
        "intensity": 38
-      }
-     },
-     "xmi0005": {
-      "advocacy": {
-       "recognition-first": 65,
-       "no-fixed-sequence": 50,
-       "intensity": 65
-      },
-      "receptivity": {
-       "recognition-first": 36,
-       "no-fixed-sequence": 28,
-       "intensity": 36
       }
      },
      "xmi0006": {
@@ -6166,18 +5845,6 @@
        "intensity": 30
       }
      },
-     "xmi0020": {
-      "advocacy": {
-       "voluntary-public-explanation-encouraged": 55,
-       "private-revision-respected": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "voluntary-public-explanation-encouraged": 30,
-       "private-revision-respected": 33,
-       "intensity": 33
-      }
-     },
      "xmi0021": {
       "advocacy": {
        "understanding-sufficient": 60,
@@ -6223,18 +5890,6 @@
       "receptivity": {
        "voluntary-accommodation": 33,
        "preference-integrity": 30,
-       "intensity": 33
-      }
-     },
-     "xmi0025": {
-      "advocacy": {
-       "invitation-permitted": 55,
-       "explicit-authorization-required": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "invitation-permitted": 30,
-       "explicit-authorization-required": 33,
        "intensity": 33
       }
      },
@@ -6382,18 +6037,6 @@
        "intensity": 33
       }
      },
-     "xmi0038": {
-      "advocacy": {
-       "founder-accountability": 45,
-       "shared-authority": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "founder-accountability": 25,
-       "shared-authority": 36,
-       "intensity": 36
-      }
-     },
      "xmi0039": {
       "advocacy": {
        "reasoned-responsiveness": 50,
@@ -6442,18 +6085,6 @@
        "intensity": 33
       }
      },
-     "xmi0043": {
-      "advocacy": {
-       "optional-narrative": 60,
-       "rating-only-option": 50,
-       "intensity": 60
-      },
-      "receptivity": {
-       "optional-narrative": 33,
-       "rating-only-option": 28,
-       "intensity": 33
-      }
-     },
      "xmi0044": {
       "advocacy": {
        "exploratory-aid": 50,
@@ -6475,18 +6106,6 @@
       "receptivity": {
        "orientation": 30,
        "minimal-reliance": 33,
-       "intensity": 33
-      }
-     },
-     "xmi0046": {
-      "advocacy": {
-       "participant-interpretation": 55,
-       "analytical-restraint": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "participant-interpretation": 30,
-       "analytical-restraint": 33,
        "intensity": 33
       }
      },
@@ -6514,18 +6133,6 @@
        "intensity": 33
       }
      },
-     "xmi0049": {
-      "advocacy": {
-       "revise-practices-and-hypotheses": 35,
-       "retain-normative-commitment": 80,
-       "intensity": 80
-      },
-      "receptivity": {
-       "revise-practices-and-hypotheses": 19,
-       "retain-normative-commitment": 44,
-       "intensity": 44
-      }
-     },
      "xmi0050": {
       "advocacy": {
        "stable-core": 85,
@@ -6549,78 +6156,6 @@
        "contextual-justification": 33,
        "intensity": 33
       }
-     },
-     "xmi0052": {
-      "advocacy": {
-       "welcome-as-you-are": 35,
-       "belonging-is-earned": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "welcome-as-you-are": 19,
-       "belonging-is-earned": 38,
-       "intensity": 38
-      }
-     },
-     "xmi0053": {
-      "advocacy": {
-       "make-it-public": 45,
-       "keep-it-in-the-room": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "make-it-public": 25,
-       "keep-it-in-the-room": 33,
-       "intensity": 33
-      }
-     },
-     "xmi0054": {
-      "advocacy": {
-       "co-creators": 35,
-       "witnesses": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "co-creators": 19,
-       "witnesses": 36,
-       "intensity": 36
-      }
-     },
-     "xmi0055": {
-      "advocacy": {
-       "it-is-alive": 25,
-       "it-has-drifted": 80,
-       "intensity": 80
-      },
-      "receptivity": {
-       "it-is-alive": 14,
-       "it-has-drifted": 44,
-       "intensity": 44
-      }
-     },
-     "xmi0056": {
-      "advocacy": {
-       "answer-to-its-tradition": 85,
-       "make-it-our-own": 30,
-       "intensity": 85
-      },
-      "receptivity": {
-       "answer-to-its-tradition": 47,
-       "make-it-our-own": 16,
-       "intensity": 47
-      }
-     },
-     "xmi0057": {
-      "advocacy": {
-       "contest-and-revise": 30,
-       "trust-the-map": 75,
-       "intensity": 75
-      },
-      "receptivity": {
-       "contest-and-revise": 16,
-       "trust-the-map": 41,
-       "intensity": 41
-      }
      }
     }
    }
@@ -6628,7 +6163,7 @@
   "meta-indaba-autonomist": {
    "name": "Autonomy-centered participant",
    "kind": "archetype",
-   "count": 57,
+   "count": 44,
    "about": "Mill and self-determination theory: voluntary discovery, privacy and exit; resists affective obligations.",
    "links": [],
    "skin": "metaindabacapades",
@@ -6691,18 +6226,6 @@
        "personal-significance": 28,
        "propositional-content": 30,
        "intensity": 30
-      }
-     },
-     "xmi0005": {
-      "advocacy": {
-       "recognition-first": 50,
-       "no-fixed-sequence": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "recognition-first": 25,
-       "no-fixed-sequence": 32,
-       "intensity": 32
       }
      },
      "xmi0006": {
@@ -6873,18 +6396,6 @@
        "intensity": 30
       }
      },
-     "xmi0020": {
-      "advocacy": {
-       "voluntary-public-explanation-encouraged": 30,
-       "private-revision-respected": 90,
-       "intensity": 90
-      },
-      "receptivity": {
-       "voluntary-public-explanation-encouraged": 15,
-       "private-revision-respected": 45,
-       "intensity": 45
-      }
-     },
      "xmi0021": {
       "advocacy": {
        "understanding-sufficient": 55,
@@ -6930,18 +6441,6 @@
       "receptivity": {
        "voluntary-accommodation": 15,
        "preference-integrity": 45,
-       "intensity": 45
-      }
-     },
-     "xmi0025": {
-      "advocacy": {
-       "invitation-permitted": 30,
-       "explicit-authorization-required": 90,
-       "intensity": 90
-      },
-      "receptivity": {
-       "invitation-permitted": 15,
-       "explicit-authorization-required": 45,
        "intensity": 45
       }
      },
@@ -7089,18 +6588,6 @@
        "intensity": 45
       }
      },
-     "xmi0038": {
-      "advocacy": {
-       "founder-accountability": 35,
-       "shared-authority": 80,
-       "intensity": 80
-      },
-      "receptivity": {
-       "founder-accountability": 18,
-       "shared-authority": 40,
-       "intensity": 40
-      }
-     },
      "xmi0039": {
       "advocacy": {
        "reasoned-responsiveness": 50,
@@ -7149,18 +6636,6 @@
        "intensity": 30
       }
      },
-     "xmi0043": {
-      "advocacy": {
-       "optional-narrative": 65,
-       "rating-only-option": 45,
-       "intensity": 65
-      },
-      "receptivity": {
-       "optional-narrative": 32,
-       "rating-only-option": 22,
-       "intensity": 32
-      }
-     },
      "xmi0044": {
       "advocacy": {
        "exploratory-aid": 55,
@@ -7183,18 +6658,6 @@
        "orientation": 28,
        "minimal-reliance": 30,
        "intensity": 30
-      }
-     },
-     "xmi0046": {
-      "advocacy": {
-       "participant-interpretation": 40,
-       "analytical-restraint": 75,
-       "intensity": 75
-      },
-      "receptivity": {
-       "participant-interpretation": 20,
-       "analytical-restraint": 38,
-       "intensity": 38
       }
      },
      "xmi0047": {
@@ -7221,18 +6684,6 @@
        "intensity": 32
       }
      },
-     "xmi0049": {
-      "advocacy": {
-       "revise-practices-and-hypotheses": 55,
-       "retain-normative-commitment": 55,
-       "intensity": 55
-      },
-      "receptivity": {
-       "revise-practices-and-hypotheses": 28,
-       "retain-normative-commitment": 28,
-       "intensity": 28
-      }
-     },
      "xmi0050": {
       "advocacy": {
        "stable-core": 50,
@@ -7256,78 +6707,6 @@
        "contextual-justification": 28,
        "intensity": 28
       }
-     },
-     "xmi0052": {
-      "advocacy": {
-       "welcome-as-you-are": 65,
-       "belonging-is-earned": 40,
-       "intensity": 65
-      },
-      "receptivity": {
-       "welcome-as-you-are": 32,
-       "belonging-is-earned": 20,
-       "intensity": 32
-      }
-     },
-     "xmi0053": {
-      "advocacy": {
-       "make-it-public": 35,
-       "keep-it-in-the-room": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "make-it-public": 18,
-       "keep-it-in-the-room": 35,
-       "intensity": 35
-      }
-     },
-     "xmi0054": {
-      "advocacy": {
-       "co-creators": 50,
-       "witnesses": 50,
-       "intensity": 50
-      },
-      "receptivity": {
-       "co-creators": 25,
-       "witnesses": 25,
-       "intensity": 25
-      }
-     },
-     "xmi0055": {
-      "advocacy": {
-       "it-is-alive": 60,
-       "it-has-drifted": 45,
-       "intensity": 60
-      },
-      "receptivity": {
-       "it-is-alive": 30,
-       "it-has-drifted": 22,
-       "intensity": 30
-      }
-     },
-     "xmi0056": {
-      "advocacy": {
-       "answer-to-its-tradition": 35,
-       "make-it-our-own": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "answer-to-its-tradition": 18,
-       "make-it-our-own": 35,
-       "intensity": 35
-      }
-     },
-     "xmi0057": {
-      "advocacy": {
-       "contest-and-revise": 75,
-       "trust-the-map": 35,
-       "intensity": 75
-      },
-      "receptivity": {
-       "contest-and-revise": 38,
-       "trust-the-map": 18,
-       "intensity": 38
-      }
      }
     }
    }
@@ -7335,7 +6714,7 @@
   "meta-indaba-recognizer": {
    "name": "Recognition-centered participant",
    "kind": "archetype",
-   "count": 57,
+   "count": 44,
    "about": "Young and Fricker: attends to credibility, asymmetrical stakes and effective participation.",
    "links": [],
    "skin": "metaindabacapades",
@@ -7397,18 +6776,6 @@
       "receptivity": {
        "personal-significance": 63,
        "propositional-content": 21,
-       "intensity": 63
-      }
-     },
-     "xmi0005": {
-      "advocacy": {
-       "recognition-first": 90,
-       "no-fixed-sequence": 25,
-       "intensity": 90
-      },
-      "receptivity": {
-       "recognition-first": 63,
-       "no-fixed-sequence": 18,
        "intensity": 63
       }
      },
@@ -7580,18 +6947,6 @@
        "intensity": 42
       }
      },
-     "xmi0020": {
-      "advocacy": {
-       "voluntary-public-explanation-encouraged": 60,
-       "private-revision-respected": 55,
-       "intensity": 60
-      },
-      "receptivity": {
-       "voluntary-public-explanation-encouraged": 42,
-       "private-revision-respected": 38,
-       "intensity": 42
-      }
-     },
      "xmi0021": {
       "advocacy": {
        "understanding-sufficient": 75,
@@ -7638,18 +6993,6 @@
        "voluntary-accommodation": 42,
        "preference-integrity": 38,
        "intensity": 42
-      }
-     },
-     "xmi0025": {
-      "advocacy": {
-       "invitation-permitted": 55,
-       "explicit-authorization-required": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "invitation-permitted": 38,
-       "explicit-authorization-required": 46,
-       "intensity": 46
       }
      },
      "xmi0026": {
@@ -7796,18 +7139,6 @@
        "intensity": 42
       }
      },
-     "xmi0038": {
-      "advocacy": {
-       "founder-accountability": 70,
-       "shared-authority": 45,
-       "intensity": 70
-      },
-      "receptivity": {
-       "founder-accountability": 49,
-       "shared-authority": 32,
-       "intensity": 49
-      }
-     },
      "xmi0039": {
       "advocacy": {
        "reasoned-responsiveness": 55,
@@ -7856,18 +7187,6 @@
        "intensity": 42
       }
      },
-     "xmi0043": {
-      "advocacy": {
-       "optional-narrative": 70,
-       "rating-only-option": 40,
-       "intensity": 70
-      },
-      "receptivity": {
-       "optional-narrative": 49,
-       "rating-only-option": 28,
-       "intensity": 49
-      }
-     },
      "xmi0044": {
       "advocacy": {
        "exploratory-aid": 55,
@@ -7889,18 +7208,6 @@
       "receptivity": {
        "orientation": 38,
        "minimal-reliance": 42,
-       "intensity": 42
-      }
-     },
-     "xmi0046": {
-      "advocacy": {
-       "participant-interpretation": 60,
-       "analytical-restraint": 55,
-       "intensity": 60
-      },
-      "receptivity": {
-       "participant-interpretation": 42,
-       "analytical-restraint": 38,
        "intensity": 42
       }
      },
@@ -7928,18 +7235,6 @@
        "intensity": 49
       }
      },
-     "xmi0049": {
-      "advocacy": {
-       "revise-practices-and-hypotheses": 60,
-       "retain-normative-commitment": 50,
-       "intensity": 60
-      },
-      "receptivity": {
-       "revise-practices-and-hypotheses": 42,
-       "retain-normative-commitment": 35,
-       "intensity": 42
-      }
-     },
      "xmi0050": {
       "advocacy": {
        "stable-core": 60,
@@ -7963,78 +7258,6 @@
        "contextual-justification": 21,
        "intensity": 60
       }
-     },
-     "xmi0052": {
-      "advocacy": {
-       "welcome-as-you-are": 90,
-       "belonging-is-earned": 20,
-       "intensity": 90
-      },
-      "receptivity": {
-       "welcome-as-you-are": 63,
-       "belonging-is-earned": 14,
-       "intensity": 63
-      }
-     },
-     "xmi0053": {
-      "advocacy": {
-       "make-it-public": 65,
-       "keep-it-in-the-room": 40,
-       "intensity": 65
-      },
-      "receptivity": {
-       "make-it-public": 46,
-       "keep-it-in-the-room": 28,
-       "intensity": 46
-      }
-     },
-     "xmi0054": {
-      "advocacy": {
-       "co-creators": 65,
-       "witnesses": 45,
-       "intensity": 65
-      },
-      "receptivity": {
-       "co-creators": 46,
-       "witnesses": 32,
-       "intensity": 46
-      }
-     },
-     "xmi0055": {
-      "advocacy": {
-       "it-is-alive": 65,
-       "it-has-drifted": 45,
-       "intensity": 65
-      },
-      "receptivity": {
-       "it-is-alive": 46,
-       "it-has-drifted": 32,
-       "intensity": 46
-      }
-     },
-     "xmi0056": {
-      "advocacy": {
-       "answer-to-its-tradition": 80,
-       "make-it-our-own": 35,
-       "intensity": 80
-      },
-      "receptivity": {
-       "answer-to-its-tradition": 56,
-       "make-it-our-own": 24,
-       "intensity": 56
-      }
-     },
-     "xmi0057": {
-      "advocacy": {
-       "contest-and-revise": 65,
-       "trust-the-map": 45,
-       "intensity": 65
-      },
-      "receptivity": {
-       "contest-and-revise": 46,
-       "trust-the-map": 32,
-       "intensity": 46
-      }
      }
     }
    }
@@ -8042,7 +7265,7 @@
   "meta-indaba-agonist": {
    "name": "Agonistic participant",
    "kind": "archetype",
-   "count": 57,
+   "count": 44,
    "about": "Mouffe: protects meaningful contest and challenges unaccountable foundations.",
    "links": [],
    "skin": "metaindabacapades",
@@ -8104,18 +7327,6 @@
       "receptivity": {
        "personal-significance": 33,
        "propositional-content": 30,
-       "intensity": 33
-      }
-     },
-     "xmi0005": {
-      "advocacy": {
-       "recognition-first": 55,
-       "no-fixed-sequence": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "recognition-first": 30,
-       "no-fixed-sequence": 33,
        "intensity": 33
       }
      },
@@ -8287,18 +7498,6 @@
        "intensity": 30
       }
      },
-     "xmi0020": {
-      "advocacy": {
-       "voluntary-public-explanation-encouraged": 60,
-       "private-revision-respected": 55,
-       "intensity": 60
-      },
-      "receptivity": {
-       "voluntary-public-explanation-encouraged": 33,
-       "private-revision-respected": 30,
-       "intensity": 33
-      }
-     },
      "xmi0021": {
       "advocacy": {
        "understanding-sufficient": 55,
@@ -8345,18 +7544,6 @@
        "voluntary-accommodation": 28,
        "preference-integrity": 36,
        "intensity": 36
-      }
-     },
-     "xmi0025": {
-      "advocacy": {
-       "invitation-permitted": 55,
-       "explicit-authorization-required": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "invitation-permitted": 30,
-       "explicit-authorization-required": 33,
-       "intensity": 33
       }
      },
      "xmi0026": {
@@ -8503,18 +7690,6 @@
        "intensity": 33
       }
      },
-     "xmi0038": {
-      "advocacy": {
-       "founder-accountability": 65,
-       "shared-authority": 50,
-       "intensity": 65
-      },
-      "receptivity": {
-       "founder-accountability": 36,
-       "shared-authority": 28,
-       "intensity": 36
-      }
-     },
      "xmi0039": {
       "advocacy": {
        "reasoned-responsiveness": 30,
@@ -8563,18 +7738,6 @@
        "intensity": 33
       }
      },
-     "xmi0043": {
-      "advocacy": {
-       "optional-narrative": 55,
-       "rating-only-option": 55,
-       "intensity": 55
-      },
-      "receptivity": {
-       "optional-narrative": 30,
-       "rating-only-option": 30,
-       "intensity": 30
-      }
-     },
      "xmi0044": {
       "advocacy": {
        "exploratory-aid": 55,
@@ -8597,18 +7760,6 @@
        "orientation": 30,
        "minimal-reliance": 33,
        "intensity": 33
-      }
-     },
-     "xmi0046": {
-      "advocacy": {
-       "participant-interpretation": 50,
-       "analytical-restraint": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "participant-interpretation": 28,
-       "analytical-restraint": 36,
-       "intensity": 36
       }
      },
      "xmi0047": {
@@ -8635,18 +7786,6 @@
        "intensity": 36
       }
      },
-     "xmi0049": {
-      "advocacy": {
-       "revise-practices-and-hypotheses": 60,
-       "retain-normative-commitment": 50,
-       "intensity": 60
-      },
-      "receptivity": {
-       "revise-practices-and-hypotheses": 33,
-       "retain-normative-commitment": 28,
-       "intensity": 33
-      }
-     },
      "xmi0050": {
       "advocacy": {
        "stable-core": 55,
@@ -8670,78 +7809,6 @@
        "contextual-justification": 28,
        "intensity": 33
       }
-     },
-     "xmi0052": {
-      "advocacy": {
-       "welcome-as-you-are": 55,
-       "belonging-is-earned": 50,
-       "intensity": 55
-      },
-      "receptivity": {
-       "welcome-as-you-are": 30,
-       "belonging-is-earned": 28,
-       "intensity": 30
-      }
-     },
-     "xmi0053": {
-      "advocacy": {
-       "make-it-public": 60,
-       "keep-it-in-the-room": 45,
-       "intensity": 60
-      },
-      "receptivity": {
-       "make-it-public": 33,
-       "keep-it-in-the-room": 25,
-       "intensity": 33
-      }
-     },
-     "xmi0054": {
-      "advocacy": {
-       "co-creators": 55,
-       "witnesses": 50,
-       "intensity": 55
-      },
-      "receptivity": {
-       "co-creators": 30,
-       "witnesses": 28,
-       "intensity": 30
-      }
-     },
-     "xmi0055": {
-      "advocacy": {
-       "it-is-alive": 70,
-       "it-has-drifted": 40,
-       "intensity": 70
-      },
-      "receptivity": {
-       "it-is-alive": 38,
-       "it-has-drifted": 22,
-       "intensity": 38
-      }
-     },
-     "xmi0056": {
-      "advocacy": {
-       "answer-to-its-tradition": 55,
-       "make-it-our-own": 55,
-       "intensity": 55
-      },
-      "receptivity": {
-       "answer-to-its-tradition": 30,
-       "make-it-our-own": 30,
-       "intensity": 30
-      }
-     },
-     "xmi0057": {
-      "advocacy": {
-       "contest-and-revise": 75,
-       "trust-the-map": 40,
-       "intensity": 75
-      },
-      "receptivity": {
-       "contest-and-revise": 41,
-       "trust-the-map": 22,
-       "intensity": 41
-      }
      }
     }
    }
@@ -8749,7 +7816,7 @@
   "meta-indaba-collaborator": {
    "name": "Practical collaborator",
    "kind": "archetype",
-   "count": 57,
+   "count": 44,
    "about": "Dewey and Ostrom: values joint activity and working arrangements without requiring deep mutual understanding.",
    "links": [],
    "skin": "metaindabacapades",
@@ -8812,18 +7879,6 @@
        "personal-significance": 38,
        "propositional-content": 46,
        "intensity": 46
-      }
-     },
-     "xmi0005": {
-      "advocacy": {
-       "recognition-first": 60,
-       "no-fixed-sequence": 55,
-       "intensity": 60
-      },
-      "receptivity": {
-       "recognition-first": 42,
-       "no-fixed-sequence": 38,
-       "intensity": 42
       }
      },
      "xmi0006": {
@@ -8994,18 +8049,6 @@
        "intensity": 49
       }
      },
-     "xmi0020": {
-      "advocacy": {
-       "voluntary-public-explanation-encouraged": 60,
-       "private-revision-respected": 55,
-       "intensity": 60
-      },
-      "receptivity": {
-       "voluntary-public-explanation-encouraged": 42,
-       "private-revision-respected": 38,
-       "intensity": 42
-      }
-     },
      "xmi0021": {
       "advocacy": {
        "understanding-sufficient": 55,
@@ -9052,18 +8095,6 @@
        "voluntary-accommodation": 46,
        "preference-integrity": 35,
        "intensity": 46
-      }
-     },
-     "xmi0025": {
-      "advocacy": {
-       "invitation-permitted": 60,
-       "explicit-authorization-required": 55,
-       "intensity": 60
-      },
-      "receptivity": {
-       "invitation-permitted": 42,
-       "explicit-authorization-required": 38,
-       "intensity": 42
       }
      },
      "xmi0026": {
@@ -9210,18 +8241,6 @@
        "intensity": 42
       }
      },
-     "xmi0038": {
-      "advocacy": {
-       "founder-accountability": 60,
-       "shared-authority": 50,
-       "intensity": 60
-      },
-      "receptivity": {
-       "founder-accountability": 42,
-       "shared-authority": 35,
-       "intensity": 42
-      }
-     },
      "xmi0039": {
       "advocacy": {
        "reasoned-responsiveness": 55,
@@ -9270,18 +8289,6 @@
        "intensity": 46
       }
      },
-     "xmi0043": {
-      "advocacy": {
-       "optional-narrative": 65,
-       "rating-only-option": 45,
-       "intensity": 65
-      },
-      "receptivity": {
-       "optional-narrative": 46,
-       "rating-only-option": 32,
-       "intensity": 46
-      }
-     },
      "xmi0044": {
       "advocacy": {
        "exploratory-aid": 60,
@@ -9304,18 +8311,6 @@
        "orientation": 42,
        "minimal-reliance": 38,
        "intensity": 42
-      }
-     },
-     "xmi0046": {
-      "advocacy": {
-       "participant-interpretation": 55,
-       "analytical-restraint": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "participant-interpretation": 38,
-       "analytical-restraint": 46,
-       "intensity": 46
       }
      },
      "xmi0047": {
@@ -9342,18 +8337,6 @@
        "intensity": 46
       }
      },
-     "xmi0049": {
-      "advocacy": {
-       "revise-practices-and-hypotheses": 70,
-       "retain-normative-commitment": 45,
-       "intensity": 70
-      },
-      "receptivity": {
-       "revise-practices-and-hypotheses": 49,
-       "retain-normative-commitment": 32,
-       "intensity": 49
-      }
-     },
      "xmi0050": {
       "advocacy": {
        "stable-core": 65,
@@ -9377,78 +8360,6 @@
        "contextual-justification": 32,
        "intensity": 46
       }
-     },
-     "xmi0052": {
-      "advocacy": {
-       "welcome-as-you-are": 75,
-       "belonging-is-earned": 35,
-       "intensity": 75
-      },
-      "receptivity": {
-       "welcome-as-you-are": 52,
-       "belonging-is-earned": 24,
-       "intensity": 52
-      }
-     },
-     "xmi0053": {
-      "advocacy": {
-       "make-it-public": 70,
-       "keep-it-in-the-room": 40,
-       "intensity": 70
-      },
-      "receptivity": {
-       "make-it-public": 49,
-       "keep-it-in-the-room": 28,
-       "intensity": 49
-      }
-     },
-     "xmi0054": {
-      "advocacy": {
-       "co-creators": 75,
-       "witnesses": 35,
-       "intensity": 75
-      },
-      "receptivity": {
-       "co-creators": 52,
-       "witnesses": 24,
-       "intensity": 52
-      }
-     },
-     "xmi0055": {
-      "advocacy": {
-       "it-is-alive": 70,
-       "it-has-drifted": 40,
-       "intensity": 70
-      },
-      "receptivity": {
-       "it-is-alive": 49,
-       "it-has-drifted": 28,
-       "intensity": 49
-      }
-     },
-     "xmi0056": {
-      "advocacy": {
-       "answer-to-its-tradition": 60,
-       "make-it-our-own": 50,
-       "intensity": 60
-      },
-      "receptivity": {
-       "answer-to-its-tradition": 42,
-       "make-it-our-own": 35,
-       "intensity": 42
-      }
-     },
-     "xmi0057": {
-      "advocacy": {
-       "contest-and-revise": 55,
-       "trust-the-map": 55,
-       "intensity": 55
-      },
-      "receptivity": {
-       "contest-and-revise": 38,
-       "trust-the-map": 38,
-       "intensity": 38
-      }
      }
     }
    }
@@ -9456,7 +8367,7 @@
   "meta-indaba-skeptic": {
    "name": "Mediation skeptic",
    "kind": "archetype",
-   "count": 57,
+   "count": 44,
    "about": "Glissant and Bowker and Star: values opacity and resists numerical or synthetic representations becoming authoritative.",
    "links": [],
    "skin": "metaindabacapades",
@@ -9519,18 +8430,6 @@
        "personal-significance": 26,
        "propositional-content": 22,
        "intensity": 26
-      }
-     },
-     "xmi0005": {
-      "advocacy": {
-       "recognition-first": 55,
-       "no-fixed-sequence": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "recognition-first": 22,
-       "no-fixed-sequence": 24,
-       "intensity": 24
       }
      },
      "xmi0006": {
@@ -9701,18 +8600,6 @@
        "intensity": 36
       }
      },
-     "xmi0020": {
-      "advocacy": {
-       "voluntary-public-explanation-encouraged": 45,
-       "private-revision-respected": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "voluntary-public-explanation-encouraged": 18,
-       "private-revision-respected": 28,
-       "intensity": 28
-      }
-     },
      "xmi0021": {
       "advocacy": {
        "understanding-sufficient": 60,
@@ -9759,18 +8646,6 @@
        "voluntary-accommodation": 20,
        "preference-integrity": 24,
        "intensity": 24
-      }
-     },
-     "xmi0025": {
-      "advocacy": {
-       "invitation-permitted": 45,
-       "explicit-authorization-required": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "invitation-permitted": 18,
-       "explicit-authorization-required": 28,
-       "intensity": 28
       }
      },
      "xmi0026": {
@@ -9917,18 +8792,6 @@
        "intensity": 28
       }
      },
-     "xmi0038": {
-      "advocacy": {
-       "founder-accountability": 85,
-       "shared-authority": 30,
-       "intensity": 85
-      },
-      "receptivity": {
-       "founder-accountability": 34,
-       "shared-authority": 12,
-       "intensity": 34
-      }
-     },
      "xmi0039": {
       "advocacy": {
        "reasoned-responsiveness": 45,
@@ -9977,18 +8840,6 @@
        "intensity": 36
       }
      },
-     "xmi0043": {
-      "advocacy": {
-       "optional-narrative": 80,
-       "rating-only-option": 25,
-       "intensity": 80
-      },
-      "receptivity": {
-       "optional-narrative": 32,
-       "rating-only-option": 10,
-       "intensity": 32
-      }
-     },
      "xmi0044": {
       "advocacy": {
        "exploratory-aid": 30,
@@ -10010,18 +8861,6 @@
       "receptivity": {
        "orientation": 10,
        "minimal-reliance": 36,
-       "intensity": 36
-      }
-     },
-     "xmi0046": {
-      "advocacy": {
-       "participant-interpretation": 30,
-       "analytical-restraint": 90,
-       "intensity": 90
-      },
-      "receptivity": {
-       "participant-interpretation": 12,
-       "analytical-restraint": 36,
        "intensity": 36
       }
      },
@@ -10049,18 +8888,6 @@
        "intensity": 28
       }
      },
-     "xmi0049": {
-      "advocacy": {
-       "revise-practices-and-hypotheses": 90,
-       "retain-normative-commitment": 15,
-       "intensity": 90
-      },
-      "receptivity": {
-       "revise-practices-and-hypotheses": 36,
-       "retain-normative-commitment": 6,
-       "intensity": 36
-      }
-     },
      "xmi0050": {
       "advocacy": {
        "stable-core": 40,
@@ -10083,78 +8910,6 @@
        "consultation-led-reconsideration": 28,
        "contextual-justification": 16,
        "intensity": 28
-      }
-     },
-     "xmi0052": {
-      "advocacy": {
-       "welcome-as-you-are": 30,
-       "belonging-is-earned": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "welcome-as-you-are": 12,
-       "belonging-is-earned": 26,
-       "intensity": 26
-      }
-     },
-     "xmi0053": {
-      "advocacy": {
-       "make-it-public": 25,
-       "keep-it-in-the-room": 80,
-       "intensity": 80
-      },
-      "receptivity": {
-       "make-it-public": 10,
-       "keep-it-in-the-room": 32,
-       "intensity": 32
-      }
-     },
-     "xmi0054": {
-      "advocacy": {
-       "co-creators": 30,
-       "witnesses": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "co-creators": 12,
-       "witnesses": 28,
-       "intensity": 28
-      }
-     },
-     "xmi0055": {
-      "advocacy": {
-       "it-is-alive": 35,
-       "it-has-drifted": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "it-is-alive": 14,
-       "it-has-drifted": 28,
-       "intensity": 28
-      }
-     },
-     "xmi0056": {
-      "advocacy": {
-       "answer-to-its-tradition": 75,
-       "make-it-our-own": 35,
-       "intensity": 75
-      },
-      "receptivity": {
-       "answer-to-its-tradition": 30,
-       "make-it-our-own": 14,
-       "intensity": 30
-      }
-     },
-     "xmi0057": {
-      "advocacy": {
-       "contest-and-revise": 95,
-       "trust-the-map": 10,
-       "intensity": 95
-      },
-      "receptivity": {
-       "contest-and-revise": 38,
-       "trust-the-map": 4,
-       "intensity": 38
       }
      }
     }
