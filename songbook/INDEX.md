@@ -1,14 +1,14 @@
-# Songbook v5.2
+# Songbook v5.3
 
-**Version:** 5.2
-**Date:** 2026-11-25
+**Version:** 5.3
+**Date:** 2026-12-17
 **Format:** Suno Paste Kit ready (Style Prompt + Lyrics tags)
 **Authors:** Jason Mark Wrinkle & Yolanda Biche et al.
 
 ## Structure
 The songbook follows a two-tier fallback chain for the Flexcapades (flex.capades.io) family. When a skin needs a song:
 1. **Skin-specific track:** Try the `per-skin/` directory for its signature song (e.g. `Poliscapades.md`).
-2. **Universal Set fallback:** Use a song from `universal-set/` (U0–U8) which applies to all maps.
+2. **Universal Set fallback:** Use a song from `universal-set/` (U0–U9) which applies to all maps.
 3. **Engine-level fallback:** The TaxoPolemics album (from v5.0).
 
 ## Universal Set (`universal-set/`)
@@ -21,6 +21,7 @@ The songbook follows a two-tier fallback chain for the Flexcapades (flex.capades
 * U6 — The Meeting After The Meeting (Carried over from Explainer set)
 * U7 — Many Views Under One Roof (The views tour)
 * U8 — Cards, Sheets, Packs & Veils (How hypermaps travel)
+* [U9 — The Shape We Make](universal-set/U9-The-Shape-We-Make.md) (Companion to the flagship)
 
 ## Per-Skin Signature Songs (`per-skin/`)
 * Sexcapades (Desire / Interest)
