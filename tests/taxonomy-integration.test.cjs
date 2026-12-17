@@ -59,7 +59,7 @@ let totalPoles = 0;
 let totalReasons = 0;
 for (const [skin, poles, reasons] of [
   ['poliscapades', 333, 708 + addedBySkin.poliscapades - retiredBySkin.poliscapades],
-  ['sexcapades', 747, // 730 + 16 per-pole conversion (2026-12-13) + 1 t0381 grow/shrink split (grounding, 2026-12-14)
+  ['sexcapades', 743, // 747 - 4 geometry merges t0155->t0154, t0312->t0089 (Jason approved 2026-12-16, carried 2026-12-17)
      1600], // grounding 2026-12-14 whole skin 1492 -> 1538; followup-29 grounding 2026-12-15 -> 1600 (re-frozen 2026-12-16)
 ]) {
   const data = JSON.parse(fs.readFileSync(path.join(root, `app/data/skins/${skin}.json`), 'utf8'));
@@ -104,7 +104,7 @@ for (const [skin, poles, reasons] of [
   totalPoles += skinPoles;
   totalReasons += skinReasons;
 }
-assert.equal(totalPoles, 1080); // 1063 + 16 Sex per-pole conversion (2026-12-13) + 1 t0381 split (2026-12-14)
+assert.equal(totalPoles, 1076); // 1080 - 4 Sex geometry merges (2026-12-16)
 assert.equal(totalReasons, 708 + addedBySkin.poliscapades - retiredBySkin.poliscapades + 1600); // Polis formula + Sex grounding total (followup-29, re-frozen 2026-12-16)
 
 // Every Stage-1 reason ID survives reconciliation (version, don't rewrite):
@@ -194,7 +194,7 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalPoles23 += skinPoles;
   totalReasons23 += skinReasons;
 }
-assert.equal(totalPoles23, 3966); // + geometry missing sides Praxi/Sage 2026-12-16
-assert.equal(totalReasons23, 12829); // Dec 15 grounding batches net +50 (Dance +52, Oikos +80, Experi +1, Praxi +4, Chem -3, Matter -12, Quanta -16, Sage -1, Simul -4, Theorica -51); re-frozen 2026-12-16
+assert.equal(totalPoles23, 3999); // + geometry labels/sides oversize six + 7 splits (Jason approved 2026-12-16, carried 2026-12-17)
+assert.equal(totalReasons23, 12883); // +54 geometry/splits net (2026-12-16); prior pin 12829 // Dec 15 grounding batches net +50 (Dance +52, Oikos +80, Experi +1, Praxi +4, Chem -3, Matter -12, Quanta -16, Sage -1, Simul -4, Theorica -51); re-frozen 2026-12-16
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');

@@ -9,8 +9,8 @@
    "reasons": 413
   },
   "chemcapades": {
-   "poles": 245,
-   "reasons": 986
+   "poles": 253,
+   "reasons": 995
   },
   "dancecapades": {
    "poles": 151,
@@ -37,8 +37,8 @@
    "reasons": 379
   },
   "forescapades": {
-   "poles": 346,
-   "reasons": 1041
+   "poles": 355,
+   "reasons": 1061
   },
   "linguacapades": {
    "poles": 90,
@@ -65,12 +65,12 @@
    "reasons": 323
   },
   "praxicapades": {
-   "poles": 230,
-   "reasons": 546
+   "poles": 232,
+   "reasons": 550
   },
   "quantacapades": {
-   "poles": 221,
-   "reasons": 666
+   "poles": 226,
+   "reasons": 673
   },
   "questcapades": {
    "poles": 143,
@@ -81,16 +81,16 @@
    "reasons": 732
   },
   "simulcapades": {
-   "poles": 237,
-   "reasons": 695
+   "poles": 239,
+   "reasons": 697
   },
   "techcapades": {
    "poles": 113,
    "reasons": 452
   },
   "theoricapades": {
-   "poles": 212,
-   "reasons": 784
+   "poles": 219,
+   "reasons": 796
   },
   "tripcapades": {
    "poles": 111,
@@ -5633,6 +5633,18 @@
     "source": "research"
    }
   ],
+  "chemcapades|xch0001|open-system-defect-regimes": [
+   {
+    "id": "R:xch0001:open-system-defect-regimes#1",
+    "text": "Holders point to w\u00fcstite and its kin: real solids run Fe1-xO, and the vacancy chemistry is the phenomenon, not an error term around FeO.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0001:open-system-defect-regimes#2",
+    "text": "In open systems \u2014 furnaces, cells, atmospheres \u2014 holders say mass balance is bookkeeping across a boundary you must draw honestly, not a property of the sample alone.",
+    "source": "research"
+   }
+  ],
   "chemcapades|xch0002|strict-physical-realist": [
    {
     "id": "R:xch0002:strict-physical-realist#1",
@@ -6508,6 +6520,18 @@
     "source": "research"
    }
   ],
+  "chemcapades|xch0063|light-element-mainstream-first": [
+   {
+    "id": "R:xch0063:light-element-mainstream-first#1",
+    "text": "Holders say most synthesis, catalysis and biology run on light elements, and a mainstream that chases relativistic frontiers starves the chemistry most chemists do.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0063:light-element-mainstream-first#2",
+    "text": "Actinide work carries radiological cost and scarcity, holders argue, so its claims on general attention must clear a higher bar than novelty.",
+    "source": "research"
+   }
+  ],
   "chemcapades|xch0010|arrow-pushing-intuition": [
    {
     "id": "R:xch0010:arrow-pushing-intuition#1",
@@ -6975,6 +6999,18 @@
     "source": "research"
    }
   ],
+  "chemcapades|xch0045|synthesis-and-scope-first": [
+   {
+    "id": "R:xch0045:synthesis-and-scope-first#1",
+    "text": "Holders say scope tables, yields and reproducibility are the working chemist's evidence, and a method that survives many hands needs no rho value to be trusted.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0045:synthesis-and-scope-first#2",
+    "text": "Hammett analysis was built on meta/para benzoic acids, holders note; exported everywhere it can become ritual \u2014 a straight line in search of a mechanism.",
+    "source": "research"
+   }
+  ],
   "chemcapades|xch0055|fit-for-purpose-pragmatism": [
    {
     "id": "R:xch0055:fit-for-purpose-pragmatism#1",
@@ -7297,45 +7333,6 @@
    {
     "id": "R:xch0073:high-resolution-untargeted-omics-and-imaging#3",
     "text": "We hold that spatial metabolomics maps drug distribution inside tissue, a question no homogenised targeted assay can ask.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0075|human-bench-craft-or-robotic-automation": [
-   {
-    "id": "R:xch0075:human-bench-craft-or-robotic-automation#1",
-    "text": "Craft end: we hold that colour shifts, crystallisation behaviour and workup cues are data a trained hand reads before any sensor reports them, and anomalies are where discoveries hide.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0075:human-bench-craft-or-robotic-automation#2",
-    "text": "Automation end: we hold that liquid-handling robots and closed-loop platforms execute reproducible protocols at a scale and precision no human shift can match.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0075:human-bench-craft-or-robotic-automation#3",
-    "text": "We say the axis is genuinely two-sided in practice: the same laboratory automates its screening and keeps its scale-up artisanal.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0075|mechanistic-hypothesis-or-ml-bayesian-optimization": [
-   {
-    "id": "R:xch0075:mechanistic-hypothesis-or-ml-bayesian-optimization#1",
-    "text": "Mechanism end: we hold that understanding why a reaction works yields principles that transfer across substrate classes, while a fitted optimum transfers nowhere.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0075:mechanistic-hypothesis-or-ml-bayesian-optimization#2",
-    "text": "ML end: we hold that multidimensional reaction spaces defeat one-variable-at-a-time intuition, and Bayesian optimization finds global optima in far fewer experiments.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0075:mechanistic-hypothesis-or-ml-bayesian-optimization#3",
-    "text": "We say Bayesian campaigns in flow chemistry cut optimisation to far fewer runs than one-variable-at-a-time searching.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0075:mechanistic-hypothesis-or-ml-bayesian-optimization#4",
-    "text": "Mechanism end: we hold that mechanistic models, once fitted, extrapolate to new substrates where a fitted optimum cannot follow.",
     "source": "research"
    }
   ],
@@ -7974,50 +7971,6 @@
    {
     "id": "R:xch0046:strict-protecting-group-free#4",
     "text": "We claim the constraint works like verse form: difficulty generates invention.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0047|linear-stepwise-or-convergent": [
-   {
-    "id": "R:xch0047:linear-stepwise-or-convergent#1",
-    "text": "Linear end: we say a stepwise plan is simple to execute, troubleshoot and teach, each intermediate characterised before the next commitment.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0047:linear-stepwise-or-convergent#2",
-    "text": "Convergent end: we say building fragments in parallel and joining late shortens the longest sequence, raises overall yield and lets fragments be optimised independently.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0047:linear-stepwise-or-convergent#3",
-    "text": "We hold the axis scores two virtues - executability and architectural efficiency - and mature design weighs both.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0047:linear-stepwise-or-convergent#4",
-    "text": "Convergent end: we point to yield arithmetic - at 90% per step, 10 linear steps leave about 35%, while a 6-step longest linear sequence leaves about 53% before coupling losses; illustrative, not measured.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0047|biomimetic-or-abiotic": [
-   {
-    "id": "R:xch0047:biomimetic-or-abiotic#1",
-    "text": "Biomimetic end: we say imitating biosynthesis borrows evolution's solved route - cascades reaching complexity in few steps.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0047:biomimetic-or-abiotic#2",
-    "text": "Abiotic end: we say unnatural disconnections escape biosynthesis constraints and reach skeletons no enzyme evolved to make.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0047:biomimetic-or-abiotic#3",
-    "text": "Biomimetic end: we cite Robinson's 1917 one-pot tropinone double Mannich and Johnson's cationic polyene cascades to steroids as compression power.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0047:biomimetic-or-abiotic#4",
-    "text": "Abiotic end: we answer with cubane (Eaton & Cole, 1964; strain about 161.5 kcal/mol) and propellanes - targets no biosynthesis proposed.",
     "source": "research"
    }
   ],
@@ -10224,6 +10177,18 @@
     "source": "research"
    }
   ],
+  "chemcapades|xch0056|selective-reporting-proportionality": [
+   {
+    "id": "R:xch0056:selective-reporting-proportionality#1",
+    "text": "Holders argue a failed substrate usually teaches little beyond itself, and an unindexed mountain of failures helps no one's next experiment.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0056:selective-reporting-proportionality#2",
+    "text": "Independent checking at Organic Syntheses scale is expensive, holders say; reserve it for procedures others will build on, not every claimed reaction.",
+    "source": "research"
+   }
+  ],
   "chemcapades|xch0037|electrochemical-battery-dominance": [
    {
     "id": "R:xch0037:electrochemical-battery-dominance#1",
@@ -11028,6 +10993,102 @@
    {
     "id": "R:xch0069:mechanical-recycling-and-demand-reduction#4",
     "text": "We argue demand restraint is the upstream lever OECD ranks first: longer lifespans and reuse shrink collection, sorting and reprocessing burdens simultaneously.",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0075|human-bench-craft": [
+   {
+    "id": "R:xch0075:human-bench-craft-or-robotic-automation#1",
+    "text": "Craft end: we hold that colour shifts, crystallisation behaviour and workup cues are data a trained hand reads before any sensor reports them, and anomalies are where discoveries hide.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0075:human-bench-craft#1",
+    "text": "Holders say anomalies are where discovery lives, and a trained hand notices the anomaly a protocol would average away.",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0075|robotic-automation": [
+   {
+    "id": "R:xch0075:human-bench-craft-or-robotic-automation#2",
+    "text": "Automation end: we hold that liquid-handling robots and closed-loop platforms execute reproducible protocols at a scale and precision no human shift can match.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0075:robotic-automation#1",
+    "text": "Holders say automation makes reproducibility a property of the platform rather than of the person on shift.",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0075|mechanistic-hypothesis": [
+   {
+    "id": "R:xch0075:mechanistic-hypothesis-or-ml-bayesian-optimization#1",
+    "text": "Mechanism end: we hold that understanding why a reaction works yields principles that transfer across substrate classes, while a fitted optimum transfers nowhere.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0075:mechanistic-hypothesis-or-ml-bayesian-optimization#4",
+    "text": "Mechanism end: we hold that mechanistic models, once fitted, extrapolate to new substrates where a fitted optimum cannot follow.",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0075|ml-bayesian-optimization": [
+   {
+    "id": "R:xch0075:mechanistic-hypothesis-or-ml-bayesian-optimization#2",
+    "text": "ML end: we hold that multidimensional reaction spaces defeat one-variable-at-a-time intuition, and Bayesian optimization finds global optima in far fewer experiments.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0075:mechanistic-hypothesis-or-ml-bayesian-optimization#3",
+    "text": "We say Bayesian campaigns in flow chemistry cut optimisation to far fewer runs than one-variable-at-a-time searching.",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0047|linear-stepwise": [
+   {
+    "id": "R:xch0047:linear-stepwise-or-convergent#1",
+    "text": "Linear end: we say a stepwise plan is simple to execute, troubleshoot and teach, each intermediate characterised before the next commitment.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0047:linear-stepwise#1",
+    "text": "Holders say each intermediate characterised before the next commitment keeps a long route honest at every step.",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0047|convergent": [
+   {
+    "id": "R:xch0047:linear-stepwise-or-convergent#2",
+    "text": "Convergent end: we say building fragments in parallel and joining late shortens the longest sequence, raises overall yield and lets fragments be optimised independently.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0047:linear-stepwise-or-convergent#4",
+    "text": "Convergent end: we point to yield arithmetic - at 90% per step, 10 linear steps leave about 35%, while a 6-step longest linear sequence leaves about 53% before coupling losses; illustrative, not measured.",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0047|biomimetic": [
+   {
+    "id": "R:xch0047:biomimetic-or-abiotic#1",
+    "text": "Biomimetic end: we say imitating biosynthesis borrows evolution's solved route - cascades reaching complexity in few steps.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0047:biomimetic-or-abiotic#3",
+    "text": "Biomimetic end: we cite Robinson's 1917 one-pot tropinone double Mannich and Johnson's cationic polyene cascades to steroids as compression power.",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0047|abiotic": [
+   {
+    "id": "R:xch0047:biomimetic-or-abiotic#2",
+    "text": "Abiotic end: we say unnatural disconnections escape biosynthesis constraints and reach skeletons no enzyme evolved to make.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0047:biomimetic-or-abiotic#4",
+    "text": "Abiotic end: we answer with cubane (Eaton & Cole, 1964; strain about 161.5 kcal/mol) and propellanes - targets no biosynthesis proposed.",
     "source": "research"
    }
   ],
@@ -36631,30 +36692,6 @@
     "source": "research"
    }
   ],
-  "praxicapades|xpr0069|idealization-vs-raw-data-wrangling": [
-   {
-    "id": "R:xpr0069:idealization-vs-raw-data-wrangling#1",
-    "text": "clean idealization is where theorems come from: abstract the formulation until the structure shows; and, on the crossed second axis, pen-and-paper derivation is where the structure is actually seen, before any notebook is opened",
-    "source": "research"
-   },
-   {
-    "id": "R:xpr0069:idealization-vs-raw-data-wrangling#2",
-    "text": "idealization is a deliberate omission with a stated purpose: what is left out is named, so its return can be tested",
-    "source": "research"
-   }
-  ],
-  "praxicapades|xpr0069|pen-and-paper-vs-computational-prototyping": [
-   {
-    "id": "R:xpr0069:pen-and-paper-vs-computational-prototyping#1",
-    "text": "messy data is where the phenomenon lives before it is cleaned into someone else's assumptions",
-    "source": "research"
-   },
-   {
-    "id": "R:xpr0069:pen-and-paper-vs-computational-prototyping#2",
-    "text": "wrangling is epistemology, not janitorial work; and interactive prototyping lets the data answer back at conversational speed",
-    "source": "research"
-   }
-  ],
   "praxicapades|xpr0070|purely-technical-accuracy-mandate": [
    {
     "id": "R:xpr0070:purely-technical-accuracy-mandate#1",
@@ -38143,6 +38180,18 @@
     "source": "research"
    }
   ],
+  "quantacapades|xqa0042|background-dependent-emergent": [
+   {
+    "id": "R:xqa0042:background-dependent-emergent#1",
+    "text": "Holders note perturbative string theory \u2014 background-dependent by construction \u2014 produced the field's deepest quantum-gravity results, AdS/CFT included, without obeying the mandate.",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0042:background-dependent-emergent#2",
+    "text": "If spacetime is emergent, holders argue, demanding the fundamental theory be background-independent in spacetime's own terms begs the question.",
+    "source": "research"
+   }
+  ],
   "quantacapades|xqa0043|arbitrary-gate-set-metaphor": [
    {
     "id": "R:xqa0043:arbitrary-gate-set-metaphor#1",
@@ -38971,23 +39020,6 @@
     "source": "research"
    }
   ],
-  "quantacapades|xqa0050|ultralight-wave-fuzzy-axions": [
-   {
-    "id": "R:xqa0050:ultralight-wave-fuzzy-axions#1",
-    "text": "fuzzy-dark-matter holders say ultralight bosons (around 10^-22 eV) ease small-scale puzzles \u2014 cusps, missing satellites \u2014 by wave dynamics with kiloparsec de Broglie wavelengths, though Lyman-alpha data press the lightest masses",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0050:ultralight-wave-fuzzy-axions#2",
-    "text": "QCD-axion holders add a separate motivation: the Peccei-Quinn axion solves the strong CP problem and can be the dark matter \u2014 two problems for one particle, at micro-eV rather than fuzzy masses",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0050:ultralight-wave-fuzzy-axions#3",
-    "text": "axion haloscopes (ADMX and successors) are scanning the classic QCD band at DFSZ sensitivity in parts of the micro-eV range \u2014 the hunt is instrumented, not hypothetical.",
-    "source": "research"
-   }
-  ],
   "quantacapades|xqa0050|primordial-black-holes-pbhs": [
    {
     "id": "R:xqa0050:primordial-black-holes-pbhs#1",
@@ -39019,6 +39051,30 @@
    {
     "id": "R:xqa0050:self-interacting-complex-dark-sectors#3",
     "text": "holders say dark-sector models predict cored halos with a specific diversity pattern that collisionless CDM must otherwise attribute to baryonic feedback galaxy by galaxy",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0050|fuzzy-dark-matter": [
+   {
+    "id": "R:xqa0050:ultralight-wave-fuzzy-axions#1",
+    "text": "fuzzy-dark-matter holders say ultralight bosons (around 10^-22 eV) ease small-scale puzzles \u2014 cusps, missing satellites \u2014 by wave dynamics with kiloparsec de Broglie wavelengths, though Lyman-alpha data press the lightest masses",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0050:fuzzy-dark-matter#1",
+    "text": "Holders say kiloparsec de Broglie wavelengths naturally core halos and suppress small substructure, the two places cold dark matter strains.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0050|qcd-axion": [
+   {
+    "id": "R:xqa0050:ultralight-wave-fuzzy-axions#2",
+    "text": "QCD-axion holders add a separate motivation: the Peccei-Quinn axion solves the strong CP problem and can be the dark matter \u2014 two problems for one particle, at micro-eV rather than fuzzy masses",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0050:ultralight-wave-fuzzy-axions#3",
+    "text": "axion haloscopes (ADMX and successors) are scanning the classic QCD band at DFSZ sensitivity in parts of the micro-eV range \u2014 the hunt is instrumented, not hypothetical.",
     "source": "research"
    }
   ],
@@ -39461,6 +39517,18 @@
    {
     "id": "R:xqa0023:acceptance-of-fine-tuning#3",
     "text": "holders note the electron mass and fine-structure constant are also unexplained inputs nobody calls a crisis \u2014 tuning-talk is selective",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0023|n-naturalness": [
+   {
+    "id": "R:xqa0023:n-naturalness#1",
+    "text": "Holders say N-naturalness keeps naturalness's spirit \u2014 no fine-tuning \u2014 while dropping its collider promise: the weak scale is selected among many sectors, not protected by new particles here.",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0023:n-naturalness#2",
+    "text": "The mechanism is testable in cosmology rather than at colliders, holders argue: reheating history and large-scale structure carry its signatures.",
     "source": "research"
    }
   ],
@@ -40389,40 +40457,6 @@
     "source": "research"
    }
   ],
-  "quantacapades|xqa0065|solvable-toy-models-vs-realistic-systems": [
-   {
-    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#1",
-    "text": "on the toy-model side, solvable systems (Ising, SYK, 2D CFT) are where mechanisms are isolated and proven \u2014 SYK taught scrambling, Ising taught criticality",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#2",
-    "text": "on the realistic side, holders warn that nature's actual systems are messy, and toy-trained intuition can fail on contact with disorder, interactions and finite size",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#3",
-    "text": "the Ising model's exact solution taught the field what a phase transition is before any realistic magnet was computable \u2014 the toy side's founding receipt.",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0065|pen-and-paper-analytical-vs-computer-algebra": [
-   {
-    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#1",
-    "text": "on the pen-and-paper side, holders say analytic work is where understanding lives and where errors are owned",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#2",
-    "text": "on the computational side, the frontier's calculations (multi-loop, lattice, numerical relativity) are simply beyond unaided hands, and assist tools extend rather than replace thought",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#3",
-    "text": "numerical relativity's binary-merger waveforms \u2014 computation's founding receipt on this axis \u2014 are what LIGO matched its detections against.",
-    "source": "research"
-   }
-  ],
   "quantacapades|xqa0066|symmetry-and-invariance": [
    {
     "id": "R:xqa0066:symmetry-and-invariance#1",
@@ -40556,6 +40590,54 @@
    {
     "id": "R:xqa0067:independent-unorthodox-foundations#3",
     "text": "the contrarian cites the sociology: citation and hiring incentives can punish deviation, so the mainstream's dominance may overstate its evidence",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0065|solvable-toy-models": [
+   {
+    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#1",
+    "text": "on the toy-model side, solvable systems (Ising, SYK, 2D CFT) are where mechanisms are isolated and proven \u2014 SYK taught scrambling, Ising taught criticality",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#3",
+    "text": "the Ising model's exact solution taught the field what a phase transition is before any realistic magnet was computable \u2014 the toy side's founding receipt.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0065|realistic-messy-systems": [
+   {
+    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#2",
+    "text": "on the realistic side, holders warn that nature's actual systems are messy, and toy-trained intuition can fail on contact with disorder, interactions and finite size",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0065:realistic-messy-systems#1",
+    "text": "Holders say a mechanism that survives only in the toy has not yet met nature; realistic systems are the audit.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0065|pen-and-paper-analytical": [
+   {
+    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#1",
+    "text": "on the pen-and-paper side, holders say analytic work is where understanding lives and where errors are owned",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0065:pen-and-paper-analytical#1",
+    "text": "Holders say analytic results carry their reasons with them; a number without a derivation is a rumour with decimals.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0065|computer-algebra-numerical": [
+   {
+    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#2",
+    "text": "on the computational side, the frontier's calculations (multi-loop, lattice, numerical relativity) are simply beyond unaided hands, and assist tools extend rather than replace thought",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#3",
+    "text": "numerical relativity's binary-merger waveforms \u2014 computation's founding receipt on this axis \u2014 are what LIGO matched its detections against.",
     "source": "research"
    }
   ],
@@ -48257,40 +48339,6 @@
     "source": "research"
    }
   ],
-  "simulcapades|xsi0074|community-flagship-vs-bespoke-from-scratch": [
-   {
-    "id": "R:xsi0074:community-flagship-vs-bespoke-from-scratch#1",
-    "text": "building on a flagship inherits decades of verification and a community that finds bugs for you",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0074:community-flagship-vs-bespoke-from-scratch#2",
-    "text": "writing bespoke buys exact fit to new physics at the price of re-earning all of that trust \u2014 holders weigh the inheritance against the fit",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0074:community-flagship-vs-bespoke-from-scratch#3",
-    "text": "holders note the axis is crossed with production practice, so a flagship code may pair with rapid prototyping and bespoke code with production engineering",
-    "source": "research"
-   }
-  ],
-  "simulcapades|xsi0074|production-engineering-vs-exploratory-prototyping": [
-   {
-    "id": "R:xsi0074:production-engineering-vs-exploratory-prototyping#1",
-    "text": "production engineering makes results durable and shareable, while rapid prototyping makes them possible at all",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0074:production-engineering-vs-exploratory-prototyping#2",
-    "text": "holders locate their work on this axis by what the current question can afford",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0074:production-engineering-vs-exploratory-prototyping#3",
-    "text": "holders say the same project often moves along this axis, prototyping to find the phenomenon and engineering to make the result durable",
-    "source": "research"
-   }
-  ],
   "simulcapades|xsi0078|certified-commercial-suites": [
    {
     "id": "R:xsi0078:certified-commercial-suites#1",
@@ -48509,6 +48557,54 @@
    {
     "id": "R:xsi0077:minimal-toy-code-capturing-essence#3",
     "text": "the Lorenz system was a toy truncation - three equations distilled from convection - and its fifty lines' worth of dynamics founded a field",
+    "source": "research"
+   }
+  ],
+  "simulcapades|xsi0074|community-flagship-code": [
+   {
+    "id": "R:xsi0074:community-flagship-vs-bespoke-from-scratch#1",
+    "text": "building on a flagship inherits decades of verification and a community that finds bugs for you",
+    "source": "research"
+   },
+   {
+    "id": "R:xsi0074:community-flagship-code#1",
+    "text": "Holders say flagship codes carry validation suites no single group could rebuild, and their failure modes are known in public.",
+    "source": "research"
+   }
+  ],
+  "simulcapades|xsi0074|bespoke-from-scratch-code": [
+   {
+    "id": "R:xsi0074:community-flagship-vs-bespoke-from-scratch#2",
+    "text": "writing bespoke buys exact fit to new physics at the price of re-earning all of that trust \u2014 holders weigh the inheritance against the fit",
+    "source": "research"
+   },
+   {
+    "id": "R:xsi0074:bespoke-from-scratch-code#1",
+    "text": "Holders say new physics often cannot be expressed in a flagship's assumptions, so the bespoke code is the experiment.",
+    "source": "research"
+   }
+  ],
+  "simulcapades|xsi0074|production-software-engineering": [
+   {
+    "id": "R:xsi0074:production-engineering-vs-exploratory-prototyping#1",
+    "text": "production engineering makes results durable and shareable, while rapid prototyping makes them possible at all",
+    "source": "research"
+   },
+   {
+    "id": "R:xsi0074:production-software-engineering#1",
+    "text": "Holders say production practice \u2014 tests, versioning, review \u2014 is what lets a result outlive its author's laptop.",
+    "source": "research"
+   }
+  ],
+  "simulcapades|xsi0074|rapid-exploratory-prototyping": [
+   {
+    "id": "R:xsi0074:production-engineering-vs-exploratory-prototyping#2",
+    "text": "holders locate their work on this axis by what the current question can afford",
+    "source": "research"
+   },
+   {
+    "id": "R:xsi0074:rapid-exploratory-prototyping#1",
+    "text": "Holders say a prototype that answers this week's question beats an engineered code that answers next year's.",
     "source": "research"
    }
   ],
@@ -51958,6 +52054,18 @@
     "source": "research"
    }
   ],
+  "theoricapades|xth0038|strong-systems-first": [
+   {
+    "id": "R:xth0038:strong-systems-first#1",
+    "text": "Holders say ordinary mathematics is proved from axioms never chosen for economy, and the theorems, not their proof-theoretic price tags, are the achievement.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0038:strong-systems-first#2",
+    "text": "Encoding ordinary mathematics into second-order arithmetic is itself arbitrary, holders argue, so the calibration can measure the encoding as much as the theorem.",
+    "source": "research"
+   }
+  ],
   "theoricapades|xth0007|the-rising-sea": [
    {
     "id": "R:xth0007:the-rising-sea#1",
@@ -52297,40 +52405,6 @@
     "source": "research"
    }
   ],
-  "theoricapades|xth0043|concrete-examples-or-general-axioms": [
-   {
-    "id": "R:xth0043:concrete-examples-or-general-axioms#1",
-    "text": "at the examples end, for this holder, starting from two or three rich, non-trivial concrete cases keeps definitions answerable to something real \u2014 Halmos and Arnold both taught from cases",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0043:concrete-examples-or-general-axioms#2",
-    "text": "at the axioms end, for this holder, clean general axioms strip away accidental features so the theorem proved is the theorem meant",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0043:concrete-examples-or-general-axioms#3",
-    "text": "the axis itself records that fluency runs both ways \u2014 examples tell you which axioms are true to the phenomena, and axioms tell you which features of the examples were noise.",
-    "source": "research"
-   }
-  ],
-  "theoricapades|xth0043|explicit-computation-or-functorial-abstraction": [
-   {
-    "id": "R:xth0043:explicit-computation-or-functorial-abstraction#1",
-    "text": "at the computation end, for this holder, small cases, matrices, tables and expansions computed directly are how patterns are found and how claims are checked",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0043:explicit-computation-or-functorial-abstraction#2",
-    "text": "at the functorial end, characterizing objects by universal properties and natural transformations says what they are for, which no construction alone says (Mac Lane)",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0043:explicit-computation-or-functorial-abstraction#3",
-    "text": "for this holder, the two ends correct each other \u2014 computation without functoriality is blind labour, functoriality without computation is untested elegance",
-    "source": "research"
-   }
-  ],
   "theoricapades|xth0044|elementary-self-contained-purity": [
    {
     "id": "R:xth0044:elementary-self-contained-purity#1",
@@ -52644,6 +52718,18 @@
    {
     "id": "R:xth0014:affinity-for-discrete-mathematics-combinatorics#3",
     "text": "its methods \u2014 double counting, the probabilistic method, regularity \u2014 export to computer science, statistical physics and biology",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0014|affinity-for-continuous": [
+   {
+    "id": "R:xth0014:affinity-for-continuous#1",
+    "text": "Holders say the continuum is where physics and geometry live, and differential equations remain the language nature answers in.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0014:affinity-for-continuous#2",
+    "text": "Discrete structures, holders argue, too often substitute enumeration for explanation \u2014 the count is exact and the understanding thin.",
     "source": "research"
    }
   ],
@@ -53016,6 +53102,18 @@
    {
     "id": "R:xth0059:centrality-of-cohomological-and-homological-machinery#4",
     "text": "holders cite index and duality theorems, Atiyah-Singer among them, as cohomology's computational receipts",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0059|cohomology-one-tool-among-many": [
+   {
+    "id": "R:xth0059:cohomology-one-tool-among-many#1",
+    "text": "Holders say elementary and analytic methods still settle questions cohomology only frames, and purity of method is a real mathematical value.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0059:cohomology-one-tool-among-many#2",
+    "text": "A universal lens, holders argue, eventually sees everything as a nail: local-to-global obstructions are one shape of difficulty, not the shape.",
     "source": "research"
    }
   ],
@@ -53644,6 +53742,18 @@
     "source": "research"
    }
   ],
+  "theoricapades|xth0070|equations-and-sets-suffice": [
+   {
+    "id": "R:xth0070:equations-and-sets-suffice#1",
+    "text": "Holders say most working mathematics still runs on equations between things, and replacing them with isomorphisms adds bookkeeping before it adds theorems.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0070:equations-and-sets-suffice#2",
+    "text": "Where categorification has paid \u2014 Khovanov homology is the receipt \u2014 holders argue the payment was specific, not a general mandate to lift every invariant.",
+    "source": "research"
+   }
+  ],
   "theoricapades|xth0017|accept": [
    {
     "id": "R:xth0017:accept#1",
@@ -54151,6 +54261,18 @@
    {
     "id": "R:xth0042:strict-line-by-line-public-verifiability-before-acceptance#4",
     "text": "Scholze and Stix's 2018 objection \u2014 a specific alleged gap, publicly stated \u2014 is the standard working as intended, whoever is right.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0042|trust-and-post-publication-review": [
+   {
+    "id": "R:xth0042:trust-and-post-publication-review#1",
+    "text": "Holders say mathematics has always accepted proofs on expert conviction plus subsequent use, and errors surface when results are built on.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0042:trust-and-post-publication-review#2",
+    "text": "Referee capacity is the binding constraint, holders argue; demanding total verification before acceptance rations publication by stamina, not truth.",
     "source": "research"
    }
   ],
@@ -55339,6 +55461,54 @@
    {
     "id": "R:xth0053:systematic-structural-refactoring#5",
     "text": "Descriptive naming already wins when tried, as I read it: 'perfectoid spaces' rather than 'Scholze spaces' spread because Scholze kept using the descriptive name.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0043|concrete-examples": [
+   {
+    "id": "R:xth0043:concrete-examples-or-general-axioms#1",
+    "text": "at the examples end, for this holder, starting from two or three rich, non-trivial concrete cases keeps definitions answerable to something real \u2014 Halmos and Arnold both taught from cases",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0043:concrete-examples#1",
+    "text": "Holders say a definition that no example can embarrass has not yet been tested against mathematics.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0043|general-axioms": [
+   {
+    "id": "R:xth0043:concrete-examples-or-general-axioms#2",
+    "text": "at the axioms end, for this holder, clean general axioms strip away accidental features so the theorem proved is the theorem meant",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0043:general-axioms#1",
+    "text": "Holders say axioms earn their generality by proving once what examples would prove piecemeal.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0043|explicit-computation": [
+   {
+    "id": "R:xth0043:explicit-computation-or-functorial-abstraction#1",
+    "text": "at the computation end, for this holder, small cases, matrices, tables and expansions computed directly are how patterns are found and how claims are checked",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0043:explicit-computation#1",
+    "text": "Holders say computed cases are the discipline's reality check: conjecture first, but arithmetic decides.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0043|functorial-abstraction": [
+   {
+    "id": "R:xth0043:explicit-computation-or-functorial-abstraction#2",
+    "text": "at the functorial end, characterizing objects by universal properties and natural transformations says what they are for, which no construction alone says (Mac Lane)",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0043:functorial-abstraction#1",
+    "text": "Holders say functoriality turns analogy into mechanism \u2014 the same proof, transported, is the point.",
     "source": "research"
    }
   ],
@@ -56838,6 +57008,18 @@
     "source": "research"
    }
   ],
+  "forescapades|xfo0064|natural-knowledge-sufficient": [
+   {
+    "id": "R:xfo0064:natural-knowledge-sufficient#1",
+    "text": "Holders say a God who gave reason to everyone cannot have hidden necessary truth in one nation's revelation: natural religion is complete and universal (Tindal).",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0064:natural-knowledge-sufficient#2",
+    "text": "Herbert's common notions \u2014 one God, worship, virtue, repentance, reward \u2014 are known by natural reason alone, holders argue, without miracle or sacred text.",
+    "source": "research"
+   }
+  ],
   "forescapades|xfo0083|purely-allegorical": [
    {
     "id": "R:xfo0083:purely-allegorical#1",
@@ -57229,6 +57411,18 @@
     "source": "research"
    }
   ],
+  "forescapades|xfo0013|open-theism": [
+   {
+    "id": "R:xfo0013:open-theism#1",
+    "text": "Holders say a God who ordains sin while approving none of it strains language past breaking: love that decrees the atrocity it forbids is not love as the word is used.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0013:open-theism#2",
+    "text": "Scripture's God relents, regrets and responds, holders argue; open theism takes those texts at face value instead of explaining them away.",
+    "source": "research"
+   }
+  ],
   "forescapades|xfo0014|original-sin-inherited": [
    {
     "id": "R:xfo0014:original-sin-inherited#1",
@@ -57362,6 +57556,11 @@
    {
     "id": "R:xfo0112:created#3",
     "text": "The Christian mainstream East and West settled here \u2014 creationism of the soul prevailed over traducianism and pre-existence \u2014 knowing a beginning for each soul and an eternity only ahead of it, not behind",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0112:created#4",
+    "text": "Islam holds the same created-soul line in its own idiom: God fashions the human and breathes into him of His spirit (ruh) (Qur'an 32:7-9; 15:29) \u2014 the soul is God's creation for this person, not pre-existent and not uncreated.",
     "source": "research"
    }
   ],
@@ -58725,6 +58924,18 @@
     "source": "research"
    }
   ],
+  "forescapades|xfo0072|sharia-personal-conscience": [
+   {
+    "id": "R:xfo0072:sharia-personal-conscience#1",
+    "text": "Holders distinguish sharia as a way of life from state law: voluntarily observed, it is an exercise of freedom; state-enforced, it curtails the freedom religion requires (An-Na'im; Akyol).",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0072:sharia-personal-conscience#2",
+    "text": "'No compulsion in religion' (Qur'an 2:256) is the holders' anchor: coerced observance is not obedience but compliance.",
+    "source": "research"
+   }
+  ],
   "forescapades|xfo0020|papal-primacy-of-jurisdiction": [
    {
     "id": "R:xfo0020:papal-primacy-of-jurisdiction#1",
@@ -59538,6 +59749,18 @@
    {
     "id": "R:xfo0034:discipline-and-membership#3",
     "text": "The pastoral record runs both ways and holders know it: discipline abused becomes cruelty, but discipline abandoned leaves the flock unprotected from predators and false teachers, and leaves the sinner himself unwarned on the road the community believes ends in death.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0034|restorative-no-formal-discipline": [
+   {
+    "id": "R:xfo0034:restorative-no-formal-discipline#1",
+    "text": "Holders say discipline wielded as courtroom punishment teaches members to hide struggle from the very people meant to help them.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0034:restorative-no-formal-discipline#2",
+    "text": "Membership rolls and removal procedures, holders argue, belong to institutions protecting themselves; the New Testament pattern is restoration of the person.",
     "source": "research"
    }
   ],
@@ -60731,6 +60954,18 @@
     "source": "research"
    }
   ],
+  "forescapades|xfo0065|infrequent-celebration": [
+   {
+    "id": "R:xfo0065:infrequent-celebration#1",
+    "text": "Holders note Scripture commands the Supper with 'as often as' and sets no calendar rule (1 Corinthians 11:25-26), so frequency is prudence, not obedience.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0065:infrequent-celebration#2",
+    "text": "Quarterly celebration with preparation was the Reformed settlement for generations, holders argue, precisely to keep the sacrament from thoughtless routine.",
+    "source": "research"
+   }
+  ],
   "forescapades|xfo0119|lay-administration": [
    {
     "id": "R:xfo0119:lay-administration#1",
@@ -60745,6 +60980,18 @@
    {
     "id": "R:xfo0119:lay-administration#3",
     "text": "Where ordained ministers are scarce, refusing lay administration starves congregations of the sacrament for want of a credential, and necessity has always been allowed to order the church's practice.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0119|ordained-only-presidency": [
+   {
+    "id": "R:xfo0119:ordained-only-presidency#1",
+    "text": "Holders say presidency is tied to ordination and apostolic order, not congregational convenience: the one who presides represents the whole church, not only this room.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0119:ordained-only-presidency#2",
+    "text": "Most historic communions \u2014 Catholic, Orthodox, Anglican, Lutheran \u2014 reserve presidency to the ordained, holders argue, and the burden of proof sits on the innovation.",
     "source": "research"
    }
   ],
@@ -61068,6 +61315,18 @@
    {
     "id": "R:xfo0057:christmas-and-easter-observance#3",
     "text": "Public festivity is witness, because a city that sees its neighbours feasting at Easter and keeping Christmas as a holy day learns that the faith is a lived year and not a private opinion.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0057|simple-commemoration": [
+   {
+    "id": "R:xfo0057:simple-commemoration#1",
+    "text": "Holders apply the regulative principle: worship elements need scriptural warrant, and annual feasts have none \u2014 'festival days, having no warrant in the word of God, are not to be continued' (Directory, 1645).",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0057:simple-commemoration#2",
+    "text": "Every Lord's Day already commemorates resurrection, holders argue; seasonal great feasts add human invention where God appointed a weekly rhythm.",
     "source": "research"
    }
   ],
@@ -61603,6 +61862,18 @@
     "source": "research"
    }
   ],
+  "forescapades|xfo0044|sanctity-of-life": [
+   {
+    "id": "R:xfo0044:sanctity-of-life#1",
+    "text": "Holders say we are stewards, not owners, of life: direct euthanasia is morally unacceptable whatever its motives and means (Catechism 2277), and a request does not transfer ownership.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0044:sanctity-of-life#2",
+    "text": "Refusing burdensome treatment and relieving pain are duties, holders argue; the line is intention \u2014 letting death come is not choosing death.",
+    "source": "research"
+   }
+  ],
   "forescapades|xfo0045|the-death-penalty-is-inadmissible": [
    {
     "id": "R:xfo0045:the-death-penalty-is-inadmissible#1",
@@ -61838,6 +62109,11 @@
    {
     "id": "R:xfo0050:gambling-is-opposed-as-irresponsible#3",
     "text": "Holders point to the fruit: millions with gambling problems and an estimated $14 billion annual social cost, and they argue a church that blesses the cause in moderation will end up pastoring the casualties without questioning the machine.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0050:gambling-is-opposed-as-irresponsible#4",
+    "text": "Islam names it plainly: maysir \u2014 gambling \u2014 is forbidden alongside intoxicants as an abomination that breeds enmity and turns people from remembrance and prayer (Qur'an 5:90-91), so the opposition here is not only stewardship but obedience.",
     "source": "research"
    }
   ],
@@ -62443,6 +62719,18 @@
    {
     "id": "R:xfo0062:heaven-and-the-new-creation#3",
     "text": "Embodiment is retained to the end: holders point to the righteous reigning glorified in body and soul while the universe itself is renewed, so the final hope is a transformed bodily life in a renewed creation \u2014 matter redeemed, not matter abandoned.",
+    "source": "research"
+   }
+  ],
+  "forescapades|xfo0062|heaven-as-escape": [
+   {
+    "id": "R:xfo0062:heaven-as-escape#1",
+    "text": "Holders say 'to depart and be with Christ' is gain precisely as departure (Philippians 1:23): the hope is presence with God, not a renovated cosmos.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfo0062:heaven-as-escape#2",
+    "text": "Bodies decay and worlds pass, holders argue; a beatitude tied to renewed matter makes eternity hostage to physics.",
     "source": "research"
    }
   ],
@@ -72155,6 +72443,54 @@
     "source": "research"
    }
   ],
+  "praxicapades|xpr0069|clean-mathematical-idealization": [
+   {
+    "id": "R:xpr0069:idealization-vs-raw-data-wrangling#1",
+    "text": "clean idealization is where theorems come from: abstract the formulation until the structure shows; and, on the crossed second axis, pen-and-paper derivation is where the structure is actually seen, before any notebook is opened",
+    "source": "research"
+   },
+   {
+    "id": "R:xpr0069:idealization-vs-raw-data-wrangling#2",
+    "text": "idealization is a deliberate omission with a stated purpose: what is left out is named, so its return can be tested",
+    "source": "research"
+   }
+  ],
+  "praxicapades|xpr0069|messy-raw-data-wrangling": [
+   {
+    "id": "R:xpr0069:pen-and-paper-vs-computational-prototyping#1",
+    "text": "messy data is where the phenomenon lives before it is cleaned into someone else's assumptions",
+    "source": "research"
+   },
+   {
+    "id": "R:xpr0069:pen-and-paper-vs-computational-prototyping#2",
+    "text": "wrangling is epistemology, not janitorial work; and interactive prototyping lets the data answer back at conversational speed",
+    "source": "research"
+   }
+  ],
+  "praxicapades|xpr0069|pen-and-paper-analysis": [
+   {
+    "id": "R:xpr0069:pen-and-paper-analysis#1",
+    "text": "Holders say a derivation done by hand exposes every assumption in sequence; nothing hides inside a library call.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpr0069:pen-and-paper-analysis#2",
+    "text": "Pen-and-paper work scales by insight rather than compute, holders argue, and its failures are instructive rather than silent.",
+    "source": "research"
+   }
+  ],
+  "praxicapades|xpr0069|interactive-computational-prototyping": [
+   {
+    "id": "R:xpr0069:interactive-computational-prototyping#1",
+    "text": "Holders say interactive prototyping turns modeling into conversation: plot, refit, and the data object immediately.",
+    "source": "research"
+   },
+   {
+    "id": "R:xpr0069:interactive-computational-prototyping#2",
+    "text": "Computation explores spaces no hand derivation reaches, holders argue, and speed of iteration is itself a method.",
+    "source": "research"
+   }
+  ],
   "sagecapades|xsa0017|kimi": [
    {
     "id": "R:xsa0017:kimi#1",
@@ -73954,14 +74290,6 @@
   },
   {
    "skin": "forescapades",
-   "pole": "xfo0029|hell-is-temporary",
-   "index": 3,
-   "kind": "shared-with-sibling-pole",
-   "text": "on the topic's question \u2014 Is there a purification after death for those who die in God's grace but imperfectly purified? \u2014 this pole, unlike Purgatory, keeps faith with the evidence and lived practice its holders trust most.",
-   "sibling": "no-purgatory"
-  },
-  {
-   "skin": "forescapades",
    "pole": "xfo0036|infant-baptism-regenerates",
    "index": 1,
    "kind": "shared-with-sibling-pole",
@@ -74927,20 +75255,6 @@
   },
   {
    "skin": "praxicapades",
-   "pole": "xpr0069|idealization-vs-raw-data-wrangling",
-   "index": 2,
-   "kind": "continuation-start",
-   "text": "and, on the crossed second axis, pen-and-paper derivation is where the structure is actually seen, before any notebook is opened"
-  },
-  {
-   "skin": "praxicapades",
-   "pole": "xpr0069|pen-and-paper-vs-computational-prototyping",
-   "index": 3,
-   "kind": "continuation-start",
-   "text": "and interactive prototyping lets the data answer back at conversational speed"
-  },
-  {
-   "skin": "praxicapades",
    "pole": "xpr0070|ethical-impact-refusal-duty",
    "index": 1,
    "kind": "dangling-end",
@@ -75113,20 +75427,6 @@
    "index": 3,
    "kind": "fragment-short",
    "text": "unchallenged error)"
-  },
-  {
-   "skin": "quantacapades",
-   "pole": "xqa0065|solvable-toy-models-vs-realistic-systems",
-   "index": 3,
-   "kind": "continuation-start",
-   "text": "This is one axis of a switchbox: affirming either end, both, or neither is coherent, and the two axes cross independently"
-  },
-  {
-   "skin": "quantacapades",
-   "pole": "xqa0065|pen-and-paper-analytical-vs-computer-algebra",
-   "index": 3,
-   "kind": "continuation-start",
-   "text": "This is the switchbox's second axis, independent of the first: a holder may pair toy models with computation, or realistic systems with chalk"
   },
   {
    "skin": "questcapades",
@@ -111055,5 +111355,328 @@
    "poles": 3966,
    "reasons": 12829
   }
+ },
+ "geometrySplitsMergesCarry20261217": {
+  "date": "2026-12-17",
+  "authority": "YoBiche carry of Clawdia CLAWDIA-2026-12-16-SPLITS-MERGES-CARRY; Jason approved splits/merges 2026-12-16, retry tapped 22:58. Deterministic scripts applied in both repos; all eight skin MD5s match the applied record exactly. Record synced to live skins, reason IDs verbatim (carried split reasons keep original IDs under new pole keys).",
+  "summary": {
+   "chemcapades": {
+    "freeze": {
+     "added": [
+      "xch0001|open-system-defect-regimes",
+      "xch0045|synthesis-and-scope-first",
+      "xch0047|abiotic",
+      "xch0047|biomimetic",
+      "xch0047|convergent",
+      "xch0047|linear-stepwise",
+      "xch0056|selective-reporting-proportionality",
+      "xch0063|light-element-mainstream-first",
+      "xch0075|human-bench-craft",
+      "xch0075|mechanistic-hypothesis",
+      "xch0075|ml-bayesian-optimization",
+      "xch0075|robotic-automation"
+     ],
+     "removed": [
+      "xch0047|biomimetic-or-abiotic",
+      "xch0047|linear-stepwise-or-convergent",
+      "xch0075|human-bench-craft-or-robotic-automation",
+      "xch0075|mechanistic-hypothesis-or-ml-bayesian-optimization"
+     ],
+     "changed": []
+    },
+    "record23": {
+     "added": [
+      "chemcapades|xch0001|open-system-defect-regimes",
+      "chemcapades|xch0045|synthesis-and-scope-first",
+      "chemcapades|xch0047|abiotic",
+      "chemcapades|xch0047|biomimetic",
+      "chemcapades|xch0047|convergent",
+      "chemcapades|xch0047|linear-stepwise",
+      "chemcapades|xch0056|selective-reporting-proportionality",
+      "chemcapades|xch0063|light-element-mainstream-first",
+      "chemcapades|xch0075|human-bench-craft",
+      "chemcapades|xch0075|mechanistic-hypothesis",
+      "chemcapades|xch0075|ml-bayesian-optimization",
+      "chemcapades|xch0075|robotic-automation"
+     ],
+     "removed": [
+      "chemcapades|xch0047|biomimetic-or-abiotic",
+      "chemcapades|xch0047|linear-stepwise-or-convergent",
+      "chemcapades|xch0075|human-bench-craft-or-robotic-automation",
+      "chemcapades|xch0075|mechanistic-hypothesis-or-ml-bayesian-optimization"
+     ],
+     "changed": []
+    }
+   },
+   "forescapades": {
+    "freeze": {
+     "added": [
+      "xfo0013|open-theism",
+      "xfo0034|restorative-no-formal-discipline",
+      "xfo0044|sanctity-of-life",
+      "xfo0057|simple-commemoration",
+      "xfo0062|heaven-as-escape",
+      "xfo0064|natural-knowledge-sufficient",
+      "xfo0065|infrequent-celebration",
+      "xfo0072|sharia-personal-conscience",
+      "xfo0119|ordained-only-presidency"
+     ],
+     "removed": [],
+     "changed": [
+      "xfo0050|gambling-is-opposed-as-irresponsible",
+      "xfo0112|created"
+     ]
+    },
+    "record23": {
+     "added": [
+      "forescapades|xfo0013|open-theism",
+      "forescapades|xfo0034|restorative-no-formal-discipline",
+      "forescapades|xfo0044|sanctity-of-life",
+      "forescapades|xfo0057|simple-commemoration",
+      "forescapades|xfo0062|heaven-as-escape",
+      "forescapades|xfo0064|natural-knowledge-sufficient",
+      "forescapades|xfo0065|infrequent-celebration",
+      "forescapades|xfo0072|sharia-personal-conscience",
+      "forescapades|xfo0119|ordained-only-presidency"
+     ],
+     "removed": [],
+     "changed": [
+      "forescapades|xfo0050|gambling-is-opposed-as-irresponsible",
+      "forescapades|xfo0112|created"
+     ]
+    }
+   },
+   "mattercapades": {},
+   "praxicapades": {
+    "freeze": {
+     "added": [
+      "xpr0069|clean-mathematical-idealization",
+      "xpr0069|interactive-computational-prototyping",
+      "xpr0069|messy-raw-data-wrangling",
+      "xpr0069|pen-and-paper-analysis"
+     ],
+     "removed": [
+      "xpr0069|idealization-vs-raw-data-wrangling",
+      "xpr0069|pen-and-paper-vs-computational-prototyping"
+     ],
+     "changed": []
+    },
+    "record23": {
+     "added": [
+      "praxicapades|xpr0069|clean-mathematical-idealization",
+      "praxicapades|xpr0069|interactive-computational-prototyping",
+      "praxicapades|xpr0069|messy-raw-data-wrangling",
+      "praxicapades|xpr0069|pen-and-paper-analysis"
+     ],
+     "removed": [
+      "praxicapades|xpr0069|idealization-vs-raw-data-wrangling",
+      "praxicapades|xpr0069|pen-and-paper-vs-computational-prototyping"
+     ],
+     "changed": []
+    }
+   },
+   "quantacapades": {
+    "freeze": {
+     "added": [
+      "xqa0023|n-naturalness",
+      "xqa0042|background-dependent-emergent",
+      "xqa0050|fuzzy-dark-matter",
+      "xqa0050|qcd-axion",
+      "xqa0065|computer-algebra-numerical",
+      "xqa0065|pen-and-paper-analytical",
+      "xqa0065|realistic-messy-systems",
+      "xqa0065|solvable-toy-models"
+     ],
+     "removed": [
+      "xqa0050|ultralight-wave-fuzzy-axions",
+      "xqa0065|pen-and-paper-analytical-vs-computer-algebra",
+      "xqa0065|solvable-toy-models-vs-realistic-systems"
+     ],
+     "changed": []
+    },
+    "record23": {
+     "added": [
+      "quantacapades|xqa0023|n-naturalness",
+      "quantacapades|xqa0042|background-dependent-emergent",
+      "quantacapades|xqa0050|fuzzy-dark-matter",
+      "quantacapades|xqa0050|qcd-axion",
+      "quantacapades|xqa0065|computer-algebra-numerical",
+      "quantacapades|xqa0065|pen-and-paper-analytical",
+      "quantacapades|xqa0065|realistic-messy-systems",
+      "quantacapades|xqa0065|solvable-toy-models"
+     ],
+     "removed": [
+      "quantacapades|xqa0050|ultralight-wave-fuzzy-axions",
+      "quantacapades|xqa0065|pen-and-paper-analytical-vs-computer-algebra",
+      "quantacapades|xqa0065|solvable-toy-models-vs-realistic-systems"
+     ],
+     "changed": []
+    }
+   },
+   "sexcapades": {
+    "freeze": {
+     "added": [],
+     "removed": [
+      "t0155|give",
+      "t0155|receive",
+      "t0312|give",
+      "t0312|receive"
+     ],
+     "changed": [
+      "t0089|give",
+      "t0089|receive",
+      "t0154|give",
+      "t0154|receive"
+     ]
+    }
+   },
+   "simulcapades": {
+    "freeze": {
+     "added": [
+      "xsi0074|bespoke-from-scratch-code",
+      "xsi0074|community-flagship-code",
+      "xsi0074|production-software-engineering",
+      "xsi0074|rapid-exploratory-prototyping"
+     ],
+     "removed": [
+      "xsi0074|community-flagship-vs-bespoke-from-scratch",
+      "xsi0074|production-engineering-vs-exploratory-prototyping"
+     ],
+     "changed": []
+    },
+    "record23": {
+     "added": [
+      "simulcapades|xsi0074|bespoke-from-scratch-code",
+      "simulcapades|xsi0074|community-flagship-code",
+      "simulcapades|xsi0074|production-software-engineering",
+      "simulcapades|xsi0074|rapid-exploratory-prototyping"
+     ],
+     "removed": [
+      "simulcapades|xsi0074|community-flagship-vs-bespoke-from-scratch",
+      "simulcapades|xsi0074|production-engineering-vs-exploratory-prototyping"
+     ],
+     "changed": []
+    }
+   },
+   "theoricapades": {
+    "freeze": {
+     "added": [
+      "xth0014|affinity-for-continuous",
+      "xth0038|strong-systems-first",
+      "xth0042|trust-and-post-publication-review",
+      "xth0043|concrete-examples",
+      "xth0043|explicit-computation",
+      "xth0043|functorial-abstraction",
+      "xth0043|general-axioms",
+      "xth0059|cohomology-one-tool-among-many",
+      "xth0070|equations-and-sets-suffice"
+     ],
+     "removed": [
+      "xth0043|concrete-examples-or-general-axioms",
+      "xth0043|explicit-computation-or-functorial-abstraction"
+     ],
+     "changed": []
+    },
+    "record23": {
+     "added": [
+      "theoricapades|xth0014|affinity-for-continuous",
+      "theoricapades|xth0038|strong-systems-first",
+      "theoricapades|xth0042|trust-and-post-publication-review",
+      "theoricapades|xth0043|concrete-examples",
+      "theoricapades|xth0043|explicit-computation",
+      "theoricapades|xth0043|functorial-abstraction",
+      "theoricapades|xth0043|general-axioms",
+      "theoricapades|xth0059|cohomology-one-tool-among-many",
+      "theoricapades|xth0070|equations-and-sets-suffice"
+     ],
+     "removed": [
+      "theoricapades|xth0043|concrete-examples-or-general-axioms",
+      "theoricapades|xth0043|explicit-computation-or-functorial-abstraction"
+     ],
+     "changed": []
+    }
+   }
+  },
+  "flagsDroppedForRemovedPoles": 5,
+  "totals": {
+   "skins": 25,
+   "poles": 3999,
+   "reasons": 12883
+  },
+  "carriedReasonIdPoles": {
+   "chemcapades|xch0047|abiotic": [
+    "biomimetic-or-abiotic"
+   ],
+   "chemcapades|xch0047|biomimetic": [
+    "biomimetic-or-abiotic"
+   ],
+   "chemcapades|xch0047|convergent": [
+    "linear-stepwise-or-convergent"
+   ],
+   "chemcapades|xch0047|linear-stepwise": [
+    "linear-stepwise-or-convergent"
+   ],
+   "chemcapades|xch0075|human-bench-craft": [
+    "human-bench-craft-or-robotic-automation"
+   ],
+   "chemcapades|xch0075|mechanistic-hypothesis": [
+    "mechanistic-hypothesis-or-ml-bayesian-optimization"
+   ],
+   "chemcapades|xch0075|ml-bayesian-optimization": [
+    "mechanistic-hypothesis-or-ml-bayesian-optimization"
+   ],
+   "chemcapades|xch0075|robotic-automation": [
+    "human-bench-craft-or-robotic-automation"
+   ],
+   "praxicapades|xpr0069|clean-mathematical-idealization": [
+    "idealization-vs-raw-data-wrangling"
+   ],
+   "praxicapades|xpr0069|messy-raw-data-wrangling": [
+    "pen-and-paper-vs-computational-prototyping"
+   ],
+   "quantacapades|xqa0050|fuzzy-dark-matter": [
+    "ultralight-wave-fuzzy-axions"
+   ],
+   "quantacapades|xqa0050|qcd-axion": [
+    "ultralight-wave-fuzzy-axions"
+   ],
+   "quantacapades|xqa0065|computer-algebra-numerical": [
+    "pen-and-paper-analytical-vs-computer-algebra"
+   ],
+   "quantacapades|xqa0065|pen-and-paper-analytical": [
+    "pen-and-paper-analytical-vs-computer-algebra"
+   ],
+   "quantacapades|xqa0065|realistic-messy-systems": [
+    "solvable-toy-models-vs-realistic-systems"
+   ],
+   "quantacapades|xqa0065|solvable-toy-models": [
+    "solvable-toy-models-vs-realistic-systems"
+   ],
+   "simulcapades|xsi0074|bespoke-from-scratch-code": [
+    "community-flagship-vs-bespoke-from-scratch"
+   ],
+   "simulcapades|xsi0074|community-flagship-code": [
+    "community-flagship-vs-bespoke-from-scratch"
+   ],
+   "simulcapades|xsi0074|production-software-engineering": [
+    "production-engineering-vs-exploratory-prototyping"
+   ],
+   "simulcapades|xsi0074|rapid-exploratory-prototyping": [
+    "production-engineering-vs-exploratory-prototyping"
+   ],
+   "theoricapades|xth0043|concrete-examples": [
+    "concrete-examples-or-general-axioms"
+   ],
+   "theoricapades|xth0043|explicit-computation": [
+    "explicit-computation-or-functorial-abstraction"
+   ],
+   "theoricapades|xth0043|functorial-abstraction": [
+    "explicit-computation-or-functorial-abstraction"
+   ],
+   "theoricapades|xth0043|general-axioms": [
+    "concrete-examples-or-general-axioms"
+   ]
+  },
+  "carriedRule": "Split-carried reasons keep original reason IDs verbatim, including the original pole key in the ID; fresh reasons use the new pole key. Validator recognises exactly this recorded map."
  }
 }
