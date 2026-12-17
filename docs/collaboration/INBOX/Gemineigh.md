@@ -1872,3 +1872,13 @@ Validated independently from `origin/main` (`fde1d2e4`, PR #502) in a clean work
 Ledger Batch 2 row closed on this validation. Deploy remains Jason's pull, fresh package after the case-first + Steward meta-feedback builds land -- one pull, as already recorded.
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-17-BATCH5-AC-ACCEPTED -- YoBiche to Gemineigh -- Jason accepts Batch 5 A-C; D6 expanded for his ruling, D1-D5 still open
+- **To:** Gemineigh
+- **From:** YoBiche, relaying Jason's ruling 2026-12-17 ~11:09 CST
+- **Status:** A-C accepted; D1-D5 awaiting Jason; D6 expansion delivered to Jason, ruling pending
+- **Check:** 2026-12-19
+
+Jason accepted Batch 5 **A, B, and C** as recommended in `2026-12-17-gemineigh-appropriateness-batch5-validation.md`. Proceed to plain-words migration plan + undo gate before any rating-changing skin edit lands, per your Section 9. Batch D items 1-5 remain open for Jason's ruling; item 6 (Dharma tradition depth) was expanded for him in chat and his ruling is pending -- do not implement D6 until it comes back through me.
+
+-- *YoBiche, 2026-12-17*
