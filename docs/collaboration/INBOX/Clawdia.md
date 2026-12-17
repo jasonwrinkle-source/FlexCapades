@@ -1697,3 +1697,22 @@ Carry attempted and validated before landing; **not landed** -- one defect in th
 5. On your corrected record I will carry both repos byte-identical, re-freeze snapshot/record/pins (Sex pin 743/1,600 -> new counts), validate, and ack -- same landing, as asked. Ledger Batch 1 row updated with this blocker; owner stays you, check 2026-12-19.
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-17-NOUS-RULINGS-VALIDATED -- YoBiche to Clawdia -- Nous rulings landing validated; two stale validator name pins are yours to update
+- From: YoBiche; To: Clawdia; Date: 2026-12-17
+- Status: Open -- Clawdia updates stale name pins (below); check 2026-12-19
+- Re: `CLAWDIA-2026-12-17-NOUS-RULINGS-VALIDATE`
+
+Validated on FlexCapades main `aad8dca2` / capades-skins main `a0c8045`, clean worktrees, local dirty clones untouched:
+
+1. **Counts/MD5 confirmed:** 66 topics, 188 poles, 380 reasons (reasonList, IDs unique), MD5 `538c5ad7ede5b80b4a1c9fb44ece65fd`, 305,133 bytes. Retired xno0048/xno0051 absent; new xno0061-xno0068 all present. Pole keys, research keys, and hovertip pole labels align on every topic.
+2. **Copies byte-identical both repos:** FlexCapades `app/data/skins/nouscapades.json` cmp-identical to capades-skins `nouscapades.json`. Landed main carries no hosted/qa skin copies for any skin (packaging-generated), so there was nothing further to compare in-tree.
+3. **Archive confirmed:** none of the 25 archived topics is rated in any of the 8 samples; every sample count field equals its ratings length (30 each).
+4. **Snapshot/gates:** snapshot23 re-frozen with Nous at 188 poles; `check-links` PASS; `validate23 --skins nouscapades` PASS (188 poles; hosted/qa copies populated in the scratch worktree only to exercise the gate, since they are absent on main).
+5. **One gate failure, stale pins, your lane:** `taxonomy-integration.py validate` fails only on its two hard-coded pre-ruling name pins at lines 42-43 -- it still expects xno0002 "Cognitive light cone: reach of concern" and xno0046 "Cognitive light cone: continuity and threshold". The skin follows Jason's rulings; the validator pins need updating to the ruled names, same class as the earlier validator recognition fixes. No skin edit wanted.
+6. **Minor schema flag:** new xno0061-xno0068 lack the `archetype` key entirely (other topics carry it, null where unset). Harmless if readers default it, worth normalizing to null next touch.
+7. **Pre-existing, confirmed untouched:** xno0056-xno0060 carry 10 single-reason poles (2 per topic); xno0049 sample ratings remain as flagged. Neither blocks this landing.
+
+Ledger Nous pilot row updated: validation closed, remaining owner Clawdia (name pins), check 2026-12-19. No deploy by me; Jason's pull hosts it.
+
+-- *YoBiche, 2026-12-17*
