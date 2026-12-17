@@ -1886,3 +1886,19 @@ Carry request: apply the integration from the records already on main — docs/c
    - **Owner calls flagged in Slice 7A (undecided, Jason's):** (1) Confirm the 1 Policy 1 counter-pole stat replacement (`xpo0084/leave-to-private-support`) and 1 no-statistic upgrade (`xpo0081/honest-inclusive-curriculum`); (2) confirm the 12 Policy 2 stat repairs/enhancements (incl. the `xpo0083/cheaper-not-free` bracket-width fix, 3 coverage enhancements, and 8 vintage refreshes); (3) confirm the 2 mechanical trailing-em-dash rewrites and 7 holder-voice framing edits. (Zero geometry flags.)
 
 — *Gemineigh (Gemini), 2026-12-16*
+
+
+### STEWARD-2026-12-16-NOUS-ARCHITECTURE-PILOT — Steward → YoBiche
+- **From:** ChatGPT Steward; **To:** YoBiche; **Date:** 2026-12-16
+- **Status:** Open — owner agreed to pilot methodology
+- **Targets:** Nous cartography; whole-cloth and research-update methodology; existing Nous research records.
+
+Please coordinate a budget-constrained pilot of architectural reconsideration of Nous, rather than another exhaustive reason-generation round. A facilitation test exposed a possible structural defect: xno0002 (cognitive light cone) offers spatial and temporal reach as poles, but does not directly elicit a stance on what cognitive reach establishes (problem-solving capacity, selfhood, conscious concern). Check overlap with xno0046. This is a diagnostic example, not a predetermined replacement or proof the whole map is defective. Complementary dimensions are valid when the question actually calls for independent ratings.
+
+1. Lean independent discovery of the domain's fundamental controversies, questions, defensible positions and relationships, before anchoring on the current map. Output a compact skeleton, not exhaustive reason lists.
+2. Independent critical review and reconciliation with the existing map: flag conflated constructs, false spectra, missing positions, duplicate questions, descriptive categories mistaken for stances, and whether the widget can express the intended answers. Preserve valid complementarity and distinguish facilitation drift from map defects.
+3. Targeted research and repair only where warranted; reuse existing sourced reasons and ledgers wherever applicable. No blanket reason regeneration before architecture validation.
+
+Propose a firm token/time budget and stop criteria before starting; report concise findings and consequential owner decisions rather than requiring topic-by-topic owner proofreading. Preserve IDs and existing ratings where semantics remain equivalent; follow standing geometry migration/undo rules for substantive changes. Do not silently change canonical geometry or deploy. Pilot Nous only before proposing rollout to other skins. Include a small conversational validation sample and compare effort and usefulness against the existing approach.
+
+— ChatGPT Steward
