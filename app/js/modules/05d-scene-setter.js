@@ -854,6 +854,18 @@
             }
             var n;
             const i = sxSceneCastPrefs(t), a = `${i.length || "5"} ${unitWord(i.length || "5", i.lengthUnit)}`, r = "concise" === i.detail ? "Concise: use short phase notes and only essential check-ins." : "detailed" === i.detail ? "High detail: include specific phase timing, transitions, role cues, check-ins, stop options, and aftercare steps." : "Balanced detail: include enough timing, transitions, role cues, check-ins, and aftercare to follow without over-scripting.";
+            // Pipeline carry (2026-12-17 bug): the Sex/activity branch
+            // never stored an encounter plan, so Sentinel's
+            // collectAgenda saw no Setter topics and the Room step
+            // reported "nothing carried" / no agenda. Store the same
+            // plan shape the moderation branch stores.
+            try {
+                const enc = sxEncounterPlan(t, sxSetterOperation(t), { length: i.length, unit: i.lengthUnit, detail: i.detail });
+                const encTopics = [...(enc.established || []), ...(enc.curious || [])].map(x => x.id).filter(Boolean);
+                if (encTopics.length) {
+                    e.byId("negotiationPanel").dataset.encounterPlan = JSON.stringify({ version: 1, ids: t.slice(), operation: enc.operation || sxSetterOperation(t), topicIds: [...new Set(encTopics)] });
+                }
+            } catch (_) { /* carry is best-effort; guide still stores below */ }
             e.byId("negotiationPanel").dataset.copy = [ "AI STORY-GUIDE REQUEST", `Create or randomize a practical scene guide targeting approximately ${a}. ${r} Use STORY GUIDE DATA as inspiration while treating NEGOTIATION CHECKLIST DATA as binding. Keep every hard limit completely out. Treat every red topic as a no for that person. Mention each discuss-first clash only as an explicit negotiation point, never as assumed consent or planned action. Work the agreed safewords and stop signals naturally into the guide, and build the aftercare section from every participant’s stated aftercare needs. If a field is not filled out, leave a clear pre-scene decision point instead of inventing an answer.`, "", sxPlayGuideSourceText(n = precomputed || sxSceneNegotiationData(t)), "", sxNegotiationChecklistText(n), "", sxRolesBlock(n.ids, n.names), "", sxCastBlock(n.ids, n.names), "", sxTermsBlock(n.ids, n.names), "", sxAgeBlock(n.ids, n.names), "", `HARD-EXCLUDED FROM SCENE GENERATION ${n.excluded.length ? n.excluded.map(e => `- ${e}`).join(" ") : n.mutuals.length ? "- no marked limits; mutual deep-red exclusions follow" : n.terms && n.terms.some(Boolean) ? "- no marked limits or mutual deep-red exclusions; limits named in the Terms above still apply" : "- none marked"}${n.mutuals.length ? ` MUTUAL EXCLUSIONS — BOTH PARTNERS RATED DEEP-RED ${n.mutuals.map(e => `- ${e}`).join(" ")}` : ""}` ].join(" "), e.byId("negotiationPanel").dataset.playGuide = e.byId("negotiationPanel").dataset.copy, sxStoreNegotiationGuide(n);
         }
 
@@ -1026,6 +1038,20 @@
             if (panel) {
                 panel.dataset.copy = copy;
                 panel.dataset.playGuide = copy;
+                // Pipeline carry (2026-12-17 bug): store the outline's
+                // encounter topics so Sentinel collects a doorway
+                // agenda, not the whole-map map-talk selection.
+                try {
+                    var mod = sxMapTalkModerationData(skinId, topicIds, archetypeIds, op);
+                    var encTopics = [...(mod.encounter.established || []), ...(mod.encounter.curious || [])]
+                        .map(function (x) { return x.id; }).filter(Boolean);
+                    if (encTopics.length) {
+                        panel.dataset.encounterPlan = JSON.stringify({
+                            version: 1, ids: [], materialIds: (archetypeIds || []).slice(),
+                            operation: op, topicIds: [...new Set(encTopics)].slice(0, 24)
+                        });
+                    }
+                } catch (_) { /* outline copy above still carries */ }
             }
             // A new outline voids any suggestions pasted for the old
             // one: clear them (the person pastes again for this

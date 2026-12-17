@@ -85,7 +85,8 @@ test("Scribe sync: sparse defaults co-explore, operations gated", () => {
 
 test("sparse Scribe carries into the room with exploration doorways", () => {
     assert.doesNotMatch(SCRIBE, /if \(ids\.length < 2\) return null;\s*\n\s*const raw = sxScribeMatchData/);
-    assert.match(SCRIBE, /if \(!ids\.length\) return null;/);
+    assert.match(SCRIBE, /if \(!ids\.length\) \{/); // zero-cast with built prompt/brief carries; bare zero-cast returns null below
+    assert.match(SCRIBE, /zeroDoorwayIds/);
     assert.match(SCRIBE, /explorationDoorway: true/);
     assert.match(SCRIBE, /topics\.length < 8/);
     assert.match(SCRIBE, /mode: mode, topicIds/);

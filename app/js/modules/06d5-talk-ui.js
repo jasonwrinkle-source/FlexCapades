@@ -122,7 +122,9 @@
                         state.setterTopics = encounter.topicIds.length;
                     }
                 } catch (err) { /* status only; never block navigation */ }
-                state.setterGuide = !!fieldText("setterPlayGuideText");
+                state.setterGuide = !!fieldText("setterPlayGuideText") ||
+                    !!(byId("negotiationPanel") && byId("negotiationPanel").dataset &&
+                        (byId("negotiationPanel").dataset.copy || byId("negotiationPanel").dataset.encounterPlan));
                 var form = document.querySelector
                     ? document.querySelector('input[name="scribeForm"]:checked') : null;
                 state.scribeForm = form ? String(form.value || "") : "";

@@ -2513,6 +2513,14 @@
         } catch (e) { play = null; }
         var guideEl = typeof document !== "undefined" && document.getElementById("setterPlayGuideText");
         var guideText = guideEl ? String(guideEl.value || "") : "";
+        // Setter material also lives in negotiationPanel dataset
+        // (Sex/activity + map-talk outline store the prompt there,
+        // not in the BYOK guide textarea). Recognize it as carried
+        // without embedding the whole prompt (it carries the full
+        // map appendix; the room prompt adds its own).
+        var setterPanel = typeof document !== "undefined" && document.getElementById("negotiationPanel");
+        var setterPromptBuilt = !!(setterPanel && setterPanel.dataset &&
+            (setterPanel.dataset.copy || setterPanel.dataset.playGuide));
         var guideSteps = guideText.trim() ? parseGuideSteps(guideText) : [];
         var mt = window.SX && window.SX.sxMapTalkContext;
         var steps = [], sourceParts = [], topicIds = [], operation = "";
@@ -2535,10 +2543,11 @@
         } else if (play && Array.isArray(play.steps) && play.steps.length) {
             candidates.push({ label: "Scene Sentinel timed plan", used: false });
         }
-        if (guideSteps.length || setterGuideText) {
-            candidates.push({ label: "Scene Setter timed plan", used: guideUsed || !!setterGuideText });
-            stages.push({ stage: "Scene Setter", status: guideUsed ? "guide + timing carried" : "guide carried", detail: guideSteps.length ? guideSteps.length + " steps" : "guide text" });
+        if (guideSteps.length || setterGuideText || setterPromptBuilt) {
+            candidates.push({ label: "Scene Setter timed plan", used: guideUsed || !!setterGuideText || setterPromptBuilt });
+            stages.push({ stage: "Scene Setter", status: guideUsed ? "guide + timing carried" : "guide carried", detail: guideSteps.length ? guideSteps.length + " steps" : setterGuideText ? "guide text" : "locally built Setter prompt" });
             if (guideUsed) { steps = guideSteps; sourceParts.push("Scene Setter timed plan"); }
+            else if (setterPromptBuilt && !setterGuideText) sourceParts.push("Scene Setter plan");
         }
         var encounterPresent = !!(encounter && Array.isArray(encounter.topicIds) && encounter.topicIds.length);
         if (encounterPresent) {
@@ -2547,6 +2556,7 @@
             operation = encounter.operation || operation;
             sourceParts.push("Setter encounter topics");
             castIds = uniq(castIds.concat(encounter.ids || []));
+            materialIds = uniq(materialIds.concat(encounter.materialIds || []));
             form = "setter-discussion";
             if (!stages.some(function (st) { return st.stage === "Scene Setter"; })) {
                 stages.push({ stage: "Scene Setter", status: "encounter carried", detail: encounter.topicIds.length + " topics" });
@@ -2575,7 +2585,26 @@
         var mtPresent = !!(mt && Array.isArray(mt.topicIds) && mt.topicIds.length);
         if (mtPresent) {
             candidates.push({ label: "Map talk selection", used: true });
-            topicIds = uniq(topicIds.concat(mt.topicIds));
+            // Whole-map default selection (390 topics on Sex) is a
+            // talk scope, not a room agenda: carry doorway topics
+            // only when nothing narrower was collected. The full
+            // map still rides in the facilitator prompt appendix.
+            var mtTopics = mt.topicIds;
+            if (mtTopics.length > 24 && !topicIds.length) {
+                var ladderIds = [];
+                try {
+                    var ladder = window.SX && typeof window.SX.SX_GUIDED_LADDER === "function"
+                        ? window.SX.SX_GUIDED_LADDER() : null;
+                    if (ladder && ladder.phases && ladder.phases[0]) ladderIds = ladder.phases[0].ids || [];
+                } catch (e) { ladderIds = []; }
+                var mtSet = {};
+                mtTopics.forEach(function (tid) { mtSet[tid] = true; });
+                var doorway = ladderIds.filter(function (tid) { return mtSet[tid]; }).slice(0, 12);
+                mtTopics = doorway.length ? doorway : mtTopics.slice(0, 12);
+            } else if (mtTopics.length > 24) {
+                mtTopics = [];
+            }
+            topicIds = uniq(topicIds.concat(mtTopics));
             if (!operation) operation = mt.operation || "";
             sourceParts.push("Map talk selection");
             // Archetype voices are material, never cast/participants.
@@ -2629,6 +2658,7 @@
             guideText: guideParts.join("\n\n"), illustration: illustration,
             setterGuideText: setterGuideText, scribeScopeText: scribeScopeText,
             scribePromptBuilt: !!(scribe && scribe.promptText),
+            setterPromptBuilt: setterPromptBuilt,
             facilitatorMode: currentFacilitatorMode({
                 setterGuideText: setterGuideText, scribeScopeText: scribeScopeText,
                 form: form, source: agenda.source }),

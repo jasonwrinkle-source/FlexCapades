@@ -249,6 +249,18 @@ assert.match(VIEWS, /Continue to Room/);
 assert.match(VIEWS, /Back to Scene Scribe/);
 assert.match(VIEWS, /Open Setter\/Scribe plan as room agenda/);
 assert.match(VIEWS, /You do not submit this prompt to an AI here/);
+// Pipeline carry regression (2026-12-17): Sex Setter + map-talk
+// outline store encounter plans; zero-cast Scribe built prompt
+// returns context; carry status reads Setter dataset material.
+{
+    const SETTER = readFileSync("app/js/modules/05d-scene-setter.js", "utf8");
+    const SCRIBE = readFileSync("app/js/modules/05b-scribe.js", "utf8");
+    assert.ok((SETTER.match(/dataset\.encounterPlan = JSON\.stringify/g) || []).length >= 3,
+        "moderation, Sex, and map-talk Setter all store encounter plans");
+    assert.match(SCRIBE, /zero cast used to[\s\S]*?return null|Pipeline carry \(2026-12-17 bug\): zero cast/);
+    assert.match(SCRIBE, /zeroDoorwayIds = ladderIds\.filter/);
+    assert.match(SRC, /negotiationPanel"\)\.dataset/);
+}
 // Regression: pipeline bar must get its own grid row in Setter/Scribe
 // views (head + bar + scrolling body), with an opaque background —
 // otherwise it overflows as a transparent non-scrolling overlay.

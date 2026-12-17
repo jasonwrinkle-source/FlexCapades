@@ -754,6 +754,37 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(richPrompt, /ONE-FLUSH PIPELINE EVALUATION/);
   assert.match(richPrompt, /silently do the one-flush pipeline evaluation/);
 
+  // Pipeline carry regression (2026-12-17): whole-map map-talk
+  // selection is scope, not a 390-step room agenda; doorway topics
+  // carry instead. Encounter materialIds stay material, not cast.
+  window.SX.sxSetterEncounterPlan = () => ({
+    topicIds: ["xqu0001"], ids: [], materialIds: ["adam"], operation: "exploration",
+  });
+  window.SX.sxScribeStewardContext = () => ({
+    topicIds: ["xqu0010"], castIds: [], operation: "exploration",
+    form: "story", delivery: "", length: 5, lengthUnit: "paragraphs",
+    detail: "balanced", brief: "", guideText: "", promptText: "built",
+  });
+  window.SX.sxMapTalkContext = {
+    topicIds: Array.from({ length: 100 }, (_, i) => "t" + i),
+    archetypeIds: ["eve"], operation: "exploration", kind: "discussion",
+  };
+  window.SX.SX_GUIDED_LADDER = () => ({ phases: [{ ids: ["t5", "t6", "t7"] }] });
+  const carryAgenda = room.collectAgenda();
+  assert.deepStrictEqual(carryAgenda.topicIds, ["xqu0001", "xqu0010"],
+    "whole-map selection does not flood a Setter/Scribe agenda");
+  const carryCtx = room.promptContextFor(carryAgenda);
+  assert.strictEqual(carryCtx.form, "story", "zero-cast Scribe story form carries");
+  assert.deepStrictEqual(carryCtx.materialIds, ["adam", "eve"]);
+  assert.deepStrictEqual(carryCtx.castIds, []);
+  window.SX.sxSetterEncounterPlan = () => null;
+  window.SX.sxScribeStewardContext = () => null;
+  const doorwayAgenda = room.collectAgenda();
+  assert.deepStrictEqual(doorwayAgenda.topicIds, ["t5", "t6", "t7"],
+    "whole-map alone carries ladder doorway topics, capped");
+  delete window.SX.sxMapTalkContext;
+  delete window.SX.SX_GUIDED_LADDER;
+
   // External paste-a-reply route deleted 2026-12-17 (Sentinel
   // cleanup ruling); paste-back receipts remain.
   const extHost = new room.Session("host");

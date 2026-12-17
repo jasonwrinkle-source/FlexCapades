@@ -906,9 +906,49 @@
             // Exploration continuity (2026-12-16): a single-rating
             // or blank profile carries into the room exactly as a
             // rich one does — same journey, ratings influencing the
-            // route. Zero cast still returns null here; the room's
-            // own host profile is that explorer.
-            if (!ids.length) return null;
+            // route.
+            // Pipeline carry (2026-12-17 bug): zero cast used to
+            // return null even after a story/discussion prompt was
+            // built locally, so the Room step found no Scribe
+            // material. A built prompt (or brief) is material:
+            // carry form/brief/length with doorway topics from the
+            // map-talk selection / guided ladder, capped — the
+            // whole map is scope, not an agenda.
+            if (!ids.length) {
+                var briefText = String(scribeGuideBriefText || "").trim();
+                var promptBuilt = !!String(scribePromptCache || "").trim();
+                var mtCtx = window.SX && window.SX.sxMapTalkContext;
+                if (!promptBuilt && !briefText && !mtCtx) return null;
+                var scopeIds = [];
+                try {
+                    scopeIds = Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x => x.value);
+                } catch (_) { scopeIds = []; }
+                var zeroDoorwayIds = scopeIds.slice();
+                if (!zeroDoorwayIds.length || zeroDoorwayIds.length > 24) {
+                    var ladderIds = [];
+                    try {
+                        var ladder = window.SX && typeof window.SX.SX_GUIDED_LADDER === "function"
+                            ? window.SX.SX_GUIDED_LADDER() : null;
+                        if (ladder && ladder.phases && ladder.phases[0]) ladderIds = ladder.phases[0].ids || [];
+                    } catch (_) { ladderIds = []; }
+                    var pool = (mtCtx && Array.isArray(mtCtx.topicIds) && mtCtx.topicIds.length)
+                        ? mtCtx.topicIds : zeroDoorwayIds;
+                    var poolSet = new Set(pool);
+                    zeroDoorwayIds = ladderIds.filter(id => poolSet.has(id)).slice(0, 12);
+                    if (!zeroDoorwayIds.length) zeroDoorwayIds = pool.slice(0, 12);
+                }
+                if (!zeroDoorwayIds.length) return null;
+                return { castIds: [], operation: "exploration", mode: "co_explore",
+                    topicIds: zeroDoorwayIds,
+                    guideText: "UNTIMED CONVERSATIONAL SCOPE — not a scene guide, not consent to activities.\nMode: Co-explore the map — recorded ratings are doorways that influence the route, never the boundary of the talk.",
+                    illustration: sxGetScribeIllustration(),
+                    promptText: String(scribePromptCache || ""),
+                    form: sxScribeForm(), delivery: sxScribeDelivery(),
+                    length: scribeLengthValue, lengthUnit: scribeLengthUnit,
+                    detail: scribeDetailLevel, brief: briefText,
+                    isModeration: sxScribeIsDiscussion(), rev: 1,
+                    includeHardExcluded: false, discussionOnly: true };
+            }
             const raw = sxScribeMatchData(ids, ids.length < 2);
             const plan = sxEncounterPlan(ids, scribeOperation, {
                 match: raw, length: scribeLengthValue, unit: scribeLengthUnit, detail: scribeDetailLevel,
