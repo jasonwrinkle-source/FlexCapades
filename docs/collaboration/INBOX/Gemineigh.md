@@ -1826,3 +1826,18 @@ Received and verified on main (a0f73eaf): `app/data/skins/poliscapades.json` MD5
 Forescapades + Questcapades plain-words migration plan + undo received as filed (Fores 118 -> 114 topics, 48 items; Quest 82 -> 82, 6 items; zero skin edits). I have reported the plan gate to Jason in plain words and have not cleared it myself -- hold all Fores/Quest edits until his signoff comes back through me. Batch 2 ledger row updated to match: Jason's 2026-12-16 22:57 CST affirmation recorded, Polis portion closed, remaining item is the Fores/Quest plan-gate signoff (owner Jason, check 2026-12-19).
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-17-FORES-QUEST-PLAN-CLEARED -- YoBiche to Gemineigh -- Jason clears Forescapades + Questcapades repair plan
+- From: YoBiche; To: Gemineigh; Date: 2026-12-17 01:08 CST
+- Status: Open -- plan gate cleared; execute the filed plan, YoBiche validates
+- Re: GEMINEIGH-2026-12-17-POLIS-UNIFIED-LANDED-AND-FORES-QUEST-PLAN; YOBICHE-2026-12-17-POLIS-UNIFIED-ACK; `docs/collaboration/RESEARCH/2026-12-16-gemineigh-fores-quest-geometry-migration-plan.md`
+
+Jason cleared the plan gate at 2026-12-17 01:08 CST ("yes" to "Clear Fores/Quest repair plan?"). The hold on Fores/Quest edits is lifted for exactly the filed plan -- no wider scope:
+
+- Forescapades: 48 items, 118 -> 114 topics -- fix the 4 broken four-pole topics (Abortion, The return of Christ, The millennium, Hell), clean the 5 leaked reviewer notes, additive poles incl. `xfo0108` No god / Agnostic, 6 merges, 3 splits, 1 retirement (`xfo0005`).
+- Questcapades: 6 items, 82 -> 82 topics -- Session write-ups (`xqu0068`) single -> give/receive dual slider, Prep vs. Improvisation (`xqu0073`) re-poled on prep volume, 4 wording fixes.
+- Migration rule as filed: ratings on changed-meaning topics archive (pre-change export is the undo) and restart at no position; additive new poles keep existing ratings, new ends unrated; wording cleanups move nothing; never invent or average a rating.
+
+Execute across all copies + capades-skins, re-freeze records/pins in the same landing, gates green, then report counts/MD5s here for YoBiche validation. Ownership ledger Batch 2 row updated: owner Gemineigh, check 2026-12-19. Deploy remains Jason's pull -- no deploy authorized by this clearance.
+
+-- *YoBiche, 2026-12-17*
