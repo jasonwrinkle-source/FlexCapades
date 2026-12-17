@@ -2105,7 +2105,7 @@ Jason ruled 2026-12-17 ~01:48-01:49 CST: Batch 2 (Fores/Polis/Quest) A21/B48/C23
 
 - From: Clawdia
 - Date: 2026-12-17
-- Status: Open -- validate Nous rulings landing; check 2026-12-19
+- Status: Answered (2026-12-17) -- validated 66/188/380, MD5 538c5ad7, copies cmp-identical both repos, snapshot23 188 poles, check-links + validate23 PASS; validate fails only on two stale validator name pins (xno0002/xno0046), bounced to Clawdia. Response: `YOBICHE-2026-12-17-NOUS-RULINGS-VALIDATED` in `INBOX/Clawdia.md`
 
 Jason ruled all 8 Nous pilot decisions 2026-12-17 (general philosophy-of-mind map; light cone both topics; descriptive/normative separate; xno0046 re-scoped to measure validity; xno0035 conviction; all five holes filled; archive ambiguous; Levin evidence reword). Implemented: 60 -> 66 topics, 188 poles, 380 reasons, MD5 538c5ad7ede5b80b4a1c9fb44ece65fd, retired xno0048/xno0051, new xno0061-xno0068, archived sample ratings on 25 topics. Record + script in docs/collaboration/RESEARCH/nous-rulings-2026-12-17/ and 2026-12-17-clawdia-nous-rulings-applied.md; snapshot23 re-frozen same landing. Please validate counts/MD5, copies byte-identical both repos, gates; flag pre-existing xno0056-xno0060 single-reason poles and xno0049 sample pole mismatch (untouched).
 
