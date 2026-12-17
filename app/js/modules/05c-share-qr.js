@@ -408,6 +408,13 @@
             if (sxTaxonomyVersion < "2026-12-17.3" && e.sk === "sexcapades") {
                 throw new Error("This QR card was printed before the Sex map was rebuilt, so its Sex ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
             }
+
+            // Batch 5 appropriateness (2026-12-17.4) changed topic
+            // indices/meanings on six maps.
+            if (sxTaxonomyVersion < "2026-12-17.4" &&
+                ["metaindabacapades","sagecapades","discoursecapades","aesthcapades","biocapades","dharmacapades"].includes(e.sk)) {
+                throw new Error("This QR card was printed before those maps were rebuilt, so its ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
+            }
             return (e.t || []).forEach(e => {
                 const t = r(e[0]);
                 t && (d[t] = [ String(e[1] || "") ], dShared[t] = !0);

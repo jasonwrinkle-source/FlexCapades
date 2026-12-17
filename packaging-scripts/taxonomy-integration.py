@@ -941,6 +941,11 @@ def validate23(skins_root, base_ref, only):
     record23 = load_json(RECORD23) if RECORD23.exists() else {}
     carried_id_poles = record23.get(
         "geometrySplitsMergesCarry20261217", {}).get("carriedReasonIdPoles", {})
+    # Batch 5 merges (Jason rulings 2026-12-17): merged-away topics'
+    # reasons preserved verbatim with original IDs under survivors;
+    # exact recorded allowlist only.
+    carried_reason_ids = record23.get(
+        "batch5Appropriateness20261217", {}).get("carriedReasonIds", {})
     excluded_by_pole = _excluded_spans_by_pole()
     for skin in SKINS23:
         if only and skin not in only:
@@ -985,7 +990,7 @@ def validate23(skins_root, base_ref, only):
                         errors.append(f"{skin} {key} canonical id after long-tail id {rid}")
                     id_poles = [pole_key] + carried_id_poles.get(
                         f"{skin}|{topic_id}|{pole_key}", [])
-                    if not re.fullmatch(
+                    if rid not in carried_reason_ids.get(f"{skin}|{topic_id}|{pole_key}", []) and not re.fullmatch(
                         rf"R:{re.escape(topic_id)}:(?:{'|'.join(re.escape(x) for x in id_poles)})#(LT)?\d+", rid
                     ):
                         errors.append(f"{skin} {key} bad id {rid}")

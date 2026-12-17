@@ -1819,7 +1819,7 @@ function cap_ratings_file(): string {
    or an older one) must never be read back or exported as if it meant
    the new question. The row stays in the private file as archive;
    reads skip it. New rows stamp the current taxonomy version. */
-const CAP_TAXONOMY_VERSION = '2026-12-17.3';
+const CAP_TAXONOMY_VERSION = '2026-12-17.4';
 const CAP_NOUS_ARCHIVED_TOPICS = [
     'xno0002' => true, 'xno0008' => true, 'xno0010' => true,
     'xno0030' => true, 'xno0035' => true, 'xno0040' => true,
@@ -2030,6 +2030,26 @@ function cap_is_archived_sex_labels_row(array $row): bool {
     return !is_string($version) || $version < '2026-12-17.3';
 }
 
+
+/* Batch 5 appropriateness (2026-12-17.4): re-pole/split/merge
+   topics across six maps; pre-batch rows archive (read-skip). */
+const CAP_BATCH5_ARCHIVED_TOPICS = [
+    'metaindabacapades' => ['xmi0005', 'xmi0020', 'xmi0025', 'xmi0038', 'xmi0043', 'xmi0046', 'xmi0049', 'xmi0052', 'xmi0053', 'xmi0054', 'xmi0055', 'xmi0056', 'xmi0057'],
+    'discoursecapades' => ['xdi0015', 'xdi0017', 'xdi0019', 'xdi0023', 'xdi0045', 'xdi0047', 'xdi0049', 'xdi0050', 'xdi0051'],
+    'sagecapades' => ['xsa0006', 'xsa0010', 'xsa0014', 'xsa0015', 'xsa0016', 'xsa0022', 'xsa0030', 'xsa0031', 'xsa0036'],
+    'aesthcapades' => ['xae0008', 'xae0009', 'xae0011', 'xae0013', 'xae0028', 'xae0036', 'xae0038', 'xae0041', 'xae0046', 'xae0047', 'xae0048'],
+    'biocapades' => ['xbi0002', 'xbi0003', 'xbi0004', 'xbi0005', 'xbi0009', 'xbi0010', 'xbi0011', 'xbi0023', 'xbi0028', 'xbi0031', 'xbi0036', 'xbi0038', 'xbi0041', 'xbi0046'],
+    'dharmacapades' => ['xdh0001', 'xdh0011', 'xdh0022', 'xdh0028', 'xdh0029', 'xdh0038', 'xdh0041'],
+];
+
+function cap_is_archived_batch5_row(array $row): bool {
+    $skin = (string)($row['skin'] ?? '');
+    if (!isset(CAP_BATCH5_ARCHIVED_TOPICS[$skin])) return false;
+    if (!in_array((string)($row['topic_id'] ?? ''), CAP_BATCH5_ARCHIVED_TOPICS[$skin], true)) return false;
+    $version = $row['taxonomy_version'] ?? '';
+    return !is_string($version) || $version < '2026-12-17.4';
+}
+
 function cap_record_rating_row(array $args, ?string $profileUuid): array {
     $entry = [
         'at' => gmdate('c'),
@@ -2060,6 +2080,7 @@ function cap_read_ratings(?string $profileUuid, int $limit = 200): array {
         if (cap_is_archived_polis_row($row)) continue;
         if (cap_is_archived_sex_batch1_row($row)) continue;
         if (cap_is_archived_sex_labels_row($row)) continue;
+        if (cap_is_archived_batch5_row($row)) continue;
         $out[] = $row;
     }
     return $limit > 0 ? array_slice($out, -$limit) : $out;

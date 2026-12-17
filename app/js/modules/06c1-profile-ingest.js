@@ -227,6 +227,7 @@
             sxMigratePolisUnified(e, r, parked, dropped);
             sxMigrateSexBatch1(e, r, parked, dropped);
             sxMigrateSexProfileLabels(e, r, parked, dropped);
+            sxMigrateBatch5(e, r, parked, dropped);
             sxMigrateWidgetFitShapes(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
@@ -887,6 +888,161 @@
                 Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
             }
             e.taxonomyVersion = "2026-12-17.3";
+        }
+
+
+        // Batch 5 appropriateness (2026-12-17.4, Jason rulings
+        // 2026-12-17): Meta/Sage/Discourse/Aesth/Bio/Dharma re-poles,
+        // splits, merges archive exact old ratings, never averaged;
+        // additive/wording topics keep ratings. Sage brand poles that
+        // left (xsa0002 deepseek/grok, xsa0005 grok) archive pole-level,
+        // staying brand poles keep ratings. Storage v14 -> v15 same.
+        function sxMigrateBatch5(e, r, parked, dropped) {
+            if (!e || e.sampleProfile || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            var all = {
+                "metaindabacapades": {
+                                "xmi0005": "Sequence",
+                                "xmi0020": "Revision disclosure",
+                                "xmi0025": "Consent",
+                                "xmi0038": "Authority",
+                                "xmi0043": "Reasons",
+                                "xmi0046": "Longitudinal records",
+                                "xmi0049": "Failure",
+                                "xmi0052": "The promise",
+                                "xmi0053": "Broadcast",
+                                "xmi0054": "The audience",
+                                "xmi0055": "Surprised by itself",
+                                "xmi0056": "The name",
+                                "xmi0057": "The map itself"
+                },
+                "discoursecapades": {
+                                "xdi0015": "Emotion",
+                                "xdi0017": "Silence",
+                                "xdi0019": "Speaking opportunity",
+                                "xdi0023": "Transparency",
+                                "xdi0045": "Reconciliation",
+                                "xdi0047": "Exclusion",
+                                "xdi0049": "When dialogue should stop",
+                                "xdi0050": "Bad faith",
+                                "xdi0051": "Reading a departure"
+                },
+                "sagecapades": {
+                                "xsa0006": "Best model for images (and media)",
+                                "xsa0010": "Free-tier limits",
+                                "xsa0014": "API versus chat",
+                                "xsa0015": "Open weights",
+                                "xsa0016": "Running models locally",
+                                "xsa0022": "Hallucinations",
+                                "xsa0030": "Switching cost",
+                                "xsa0031": "Ecosystem lock-in",
+                                "xsa0036": "Model memory"
+                },
+                "aesthcapades": {
+                                "xae0008": "Fiction",
+                                "xae0009": "Story focus",
+                                "xae0011": "Enhancement",
+                                "xae0013": "Fashion",
+                                "xae0028": "Keto",
+                                "xae0036": "Surface vs. Depth",
+                                "xae0038": "Truth to Materials",
+                                "xae0041": "Ambiguity vs. Closure",
+                                "xae0046": "What art knows",
+                                "xae0047": "Craft and the useful arts",
+                                "xae0048": "Can taste be learned?"
+                },
+                "biocapades": {
+                                "xbi0002": "Origin of life",
+                                "xbi0003": "Viruses & borderline entities",
+                                "xbi0004": "Extremophiles",
+                                "xbi0005": "Synthetic life",
+                                "xbi0009": "Contingency vs. convergence",
+                                "xbi0010": "The pace of change",
+                                "xbi0011": "Genetic drift",
+                                "xbi0023": "Why sex exists",
+                                "xbi0028": "Synthetic biology & mirror life",
+                                "xbi0031": "Cloning",
+                                "xbi0036": "Keystone species",
+                                "xbi0038": "Life's probability",
+                                "xbi0041": "Finding life changes us",
+                                "xbi0046": "Is evolution going anywhere?"
+                },
+                "dharmacapades": {
+                                "xdh0001": "Karma",
+                                "xdh0011": "Selfhood",
+                                "xdh0022": "Ahimsa: Three Schools",
+                                "xdh0028": "Way of life",
+                                "xdh0029": "Innate Purity vs. Gradual Purification",
+                                "xdh0038": "Liberation for whom?",
+                                "xdh0041": "Women's spiritual equality"
+                }
+};
+            if (!skin) {
+                var prefixes = {xmi:"metaindabacapades",xdi:"discoursecapades",xsa:"sagecapades",xae:"aesthcapades",xbi:"biocapades",xdh:"dharmacapades"};
+                Object.keys(e.ratings).some(function (k) { var p=prefixes[k.slice(0,3)]; if (p) { skin=p; return true; } return false; });
+            }
+            var archive = all[skin];
+            if (!archive) return;
+            var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
+            if (taxonomyVersion >= "2026-12-17.4") return;
+            var alreadyParked = function (rec) {
+                return (parked || []).concat(dropped || []).some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                        JSON.stringify(old.value) === JSON.stringify(rec.value);
+                });
+            };
+            Object.keys(archive).forEach(function (tid) {
+                ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+                    var map = e[section];
+                    if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                    var rec = { key: tid, section: section, value: map[tid], kind: "retired", label: archive[tid] };
+                    if (!alreadyParked(rec)) dropped.push(rec);
+                    delete map[tid];
+                });
+            });
+            if (skin === "sagecapades") {
+                [["xsa0002",["deepseek","grok"]],["xsa0005",["grok"]]].forEach(function (pair) {
+                    var tid=pair[0];
+                    ["ratings","actualRatings"].forEach(function (section) {
+                        var rec0=e[section] && e[section][tid];
+                        if (!rec0 || "object" != typeof rec0) return;
+                        ["advocacy","receptivity"].forEach(function (flank) {
+                            var bag=rec0[flank]; if (!bag || "object" != typeof bag) return;
+                            pair[1].forEach(function (pole) {
+                                if (!Object.prototype.hasOwnProperty.call(bag,pole)) return;
+                                var rec={key:tid,section:section+"."+flank+"."+pole,value:bag[pole],kind:"retired",label:tid+" "+pole};
+                                if (!alreadyParked(rec)) dropped.push(rec);
+                                delete bag[pole];
+                            });
+                        });
+                    });
+                });
+            }
+            var history = e.conversationHistory;
+            if (history && "object" == typeof history) {
+                [ "entries", "futureQuestions" ].forEach(function (section) {
+                    if (!Array.isArray(history[section])) return;
+                    var kept = [];
+                    history[section].forEach(function (entry) {
+                        var tid = entry && entry.topic;
+                        if (tid && Object.prototype.hasOwnProperty.call(archive, tid)) {
+                            var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: archive[tid] };
+                            if (!alreadyParked(rec)) dropped.push(rec);
+                        } else kept.push(entry);
+                    });
+                    history[section] = kept;
+                });
+                if (history.fatigue && "object" == typeof history.fatigue) {
+                    Object.keys(archive).forEach(function (tid) { delete history.fatigue[tid]; });
+                }
+            }
+            if (e.conversationFatigue && "object" == typeof e.conversationFatigue && e.conversationFatigue.topics) {
+                Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
+            }
+            e.taxonomyVersion = "2026-12-17.4";
         }
 
         // Widget-fit shape migration (owner rulings, 2026-11-30):

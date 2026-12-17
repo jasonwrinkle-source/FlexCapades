@@ -165,7 +165,7 @@
         var ap = poleSeed(advBag), rp = poleSeed(recBag);
         if (ap) opts.advPoles = ap;
         if (rp) opts.recPoles = rp;
-        var isRadar = ["diamond","star","hexad","heptad","octad","decad"].indexOf(shape) >= 0;
+        var isRadar = ["diamond","star","hexad","heptad","octad","nonad","decad"].indexOf(shape) >= 0;
         if (isRadar) { if (ap) opts.advApp = 100; if (rp) opts.recApp = 100; }
         // Snapshot what the widget will REPORT for the seed, so an
         // untouched flank diffs clean and is never rewritten:
@@ -263,7 +263,7 @@
         if (!poleKeys.length) { actions.push({ kind: "clear", flank: flank }); return; }
         var bag = {};
         snap.keys.forEach(function(k) { bag[k] = liveClamp(rawFlank[k]); });
-        var isRadar = ["diamond","star","hexad","heptad","octad","decad"].indexOf(snap.shape) >= 0;
+        var isRadar = ["diamond","star","hexad","heptad","octad","nonad","decad"].indexOf(snap.shape) >= 0;
         if (isRadar || snap.shape === "sliders" || snap.shape === "monopole") {
           var best = 0, bestAbs = -1;
           snap.keys.forEach(function(k) { if (Math.abs(bag[k]) > bestAbs) { bestAbs = Math.abs(bag[k]); best = bag[k]; } });

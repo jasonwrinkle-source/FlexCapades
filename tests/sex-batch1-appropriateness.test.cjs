@@ -77,12 +77,12 @@ for (const sample of Object.values(skin.samples || {})) {
 // Storage v12 -> v13 runs the same archive.
 {
   const storage = readFileSync(join(root, "app/js/modules/09-profile-storage.js"), "utf8");
-  assert.match(storage, /PROFILE_STORAGE_VERSION = 14/);
+  assert.match(storage, /PROFILE_STORAGE_VERSION = 15/);
   const start = storage.indexOf("function migrateStoredProfilePayload");
   const end = storage.indexOf("\n  function readStoredProfilePayload", start);
   const ctx = { console };
   vm.createContext(ctx);
-  vm.runInContext("var PROFILE_STORAGE_VERSION = 14;\n" + storage.slice(start, end), ctx);
+  vm.runInContext("var PROFILE_STORAGE_VERSION = 15;\n" + storage.slice(start, end), ctx);
   const out = ctx.migrateStoredProfilePayload({
     v: 12,
     profiles: {
@@ -91,7 +91,7 @@ for (const sample of Object.values(skin.samples || {})) {
       p2: { data: { skin: "nouscapades", ratings: { xno0001: { advocacy: { line: 1 } } } }, savedAt: 2 },
     },
   });
-  assert.equal(out.v, 14); // v12 -> v13 Batch 1 -> v14 profile labels
+  assert.equal(out.v, 15); // v12 -> v13 Batch 1 -> v14 profile labels
   assert.deepEqual(Object.keys(out.profiles.p1.data.ratings), ["t0001"]);
   assert.equal(out.profiles.p1.data.droppedKeys.length, 1);
   assert.equal(out.profiles.p1.data.taxonomyVersion, "2026-12-17.3");
@@ -103,7 +103,7 @@ for (const sample of Object.values(skin.samples || {})) {
   const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
   assert.match(share, /sxTaxonomyVersion < "2026-12-17\.3" && e\.sk === "sexcapades"/);
   const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8");
-  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-17\.3'/);
+  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-17\.4'/);
   assert.match(lib, /cap_is_archived_sex_batch1_row\(\$row\)/);
   for (const tid of archive)
     assert.ok(lib.includes(`'${tid}' => true`), `${tid} in MCP archive list`);

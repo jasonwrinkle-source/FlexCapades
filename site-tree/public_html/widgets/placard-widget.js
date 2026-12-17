@@ -36,7 +36,7 @@
    pole corners in the app's triad colours; dragging a puck off
    the triangle and releasing resets that flank to unrated, the
    puck itself never leaves the triangle while dragging), the
-   radar family (diamond/star/hexad/heptad/octad/decad), quad
+   radar family (diamond/star/hexad/heptad/octad/nonad/decad), quad
    compass, per-pole sliders (linear/trilinear/quad), monopole
    and single sliders, and the cross-sliders for line and pair
    topics. A declaration this library cannot render faithfully
@@ -152,9 +152,10 @@ var SHAPE_COLORS = {
   "hexad-radar": ["#22c55e", "#06b6d4", "#6366f1", "#ef4444", "#f97316", "#eab308"],
   "heptad-radar": ["#22c55e", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"],
   "octad-radar": ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316"],
+  "nonad-radar": ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316", "#f59e0b"],
   "decad-radar": ["#22c55e", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#f97316", "#f59e0b", "#14b8a6"]
 };
-var RADAR_SHAPES = ["diamond", "star-radar", "hexad-radar", "heptad-radar", "octad-radar", "decad-radar"];
+var RADAR_SHAPES = ["diamond", "star-radar", "hexad-radar", "heptad-radar", "octad-radar", "nonad-radar", "decad-radar"];
 
 /* Which library rendering a topic gets, from its own declaration —
    the same dispatch the app placard makes on topic.widget. */

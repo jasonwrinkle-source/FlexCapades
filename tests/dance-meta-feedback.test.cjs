@@ -130,19 +130,19 @@ vm.runInContext(ingest.slice(fnStart, fnEnd), ctx);
 }
 // Storage v10 -> v11.
 const storage = read("app/js/modules/09-profile-storage.js");
-assert.match(storage, /PROFILE_STORAGE_VERSION = 14/);
+assert.match(storage, /PROFILE_STORAGE_VERSION = 15/);
 const migStart = storage.indexOf("function migrateStoredProfilePayload");
 const migEnd = storage.indexOf("\n  function readStoredProfilePayload", migStart);
 const sctx = { console };
 vm.createContext(sctx);
-vm.runInContext("var PROFILE_STORAGE_VERSION = 14;\n" + storage.slice(migStart, migEnd), sctx);
+vm.runInContext("var PROFILE_STORAGE_VERSION = 15;\n" + storage.slice(migStart, migEnd), sctx);
 {
   const out = sctx.migrateStoredProfilePayload({ v: 10, profiles: {
     p1: { data: { skin: "poliscapades", taxonomyVersion: "2026-12-16.1",
       ratings: { xpo0023: { advocacy: { "independent-central-bank": 30 } },
                  xpo0001: { advocacy: { line: 5 } } } }, savedAt: 1 },
   } });
-  assert.equal(out.v, 14);
+  assert.equal(out.v, 15);
   assert.deepEqual(Object.keys(out.profiles.p1.data.ratings), ["xpo0001"]);
   assert.equal(out.profiles.p1.data.droppedKeys.length, 1);
   assert.equal(out.profiles.p1.data.taxonomyVersion, "2026-12-17");

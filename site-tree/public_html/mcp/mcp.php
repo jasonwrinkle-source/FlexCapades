@@ -636,7 +636,7 @@ function ghost_topic_kind(array $topic): string {
     if (in_array($widget, ['triangle', 'quad-compass', 'linear-sliders',
             'trilinear-sliders', 'quad-sliders', 'monopole-slider',
             'diamond', 'star-radar', 'hexad-radar', 'heptad-radar',
-            'octad-radar', 'decad-radar'], true)) return 'shape';
+            'octad-radar', 'nonad-radar', 'decad-radar'], true)) return 'shape';
     return 'cross';
 }
 

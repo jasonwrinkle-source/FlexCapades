@@ -224,6 +224,8 @@
       if (poles.length === 6) cfg.hexad = true;
       if (poles.length === 7) cfg.heptad = true;
       if (poles.length === 8) cfg.octad = true;
+      if (poles.length === 9) cfg.nonad = true;
+      if (poles.length === 10) cfg.decad = true;
     }
     return cfg;
   }

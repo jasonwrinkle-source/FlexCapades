@@ -7,7 +7,7 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 14;
+  var PROFILE_STORAGE_VERSION = 15;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -982,6 +982,151 @@ window.SX.sxInit(function () {
           prof.taxonomyVersion = "2026-12-17.3";
         });
         payload.v = 14;
+      }
+      if (v === 14) {
+        // v14 -> v15: Batch 5 appropriateness (2026-12-17.4).
+        // Archive exact old ratings on re-pole/split/merge topics
+        // across Meta/Sage/Discourse/Aesth/Bio/Dharma; additive and
+        // wording topics keep ratings; Sage departing brand poles
+        // archive pole-level. Import: sxMigrateBatch5.
+        var batch5Archive = {
+                "metaindabacapades": {
+                                "xmi0005": "Sequence",
+                                "xmi0020": "Revision disclosure",
+                                "xmi0025": "Consent",
+                                "xmi0038": "Authority",
+                                "xmi0043": "Reasons",
+                                "xmi0046": "Longitudinal records",
+                                "xmi0049": "Failure",
+                                "xmi0052": "The promise",
+                                "xmi0053": "Broadcast",
+                                "xmi0054": "The audience",
+                                "xmi0055": "Surprised by itself",
+                                "xmi0056": "The name",
+                                "xmi0057": "The map itself"
+                },
+                "discoursecapades": {
+                                "xdi0015": "Emotion",
+                                "xdi0017": "Silence",
+                                "xdi0019": "Speaking opportunity",
+                                "xdi0023": "Transparency",
+                                "xdi0045": "Reconciliation",
+                                "xdi0047": "Exclusion",
+                                "xdi0049": "When dialogue should stop",
+                                "xdi0050": "Bad faith",
+                                "xdi0051": "Reading a departure"
+                },
+                "sagecapades": {
+                                "xsa0006": "Best model for images (and media)",
+                                "xsa0010": "Free-tier limits",
+                                "xsa0014": "API versus chat",
+                                "xsa0015": "Open weights",
+                                "xsa0016": "Running models locally",
+                                "xsa0022": "Hallucinations",
+                                "xsa0030": "Switching cost",
+                                "xsa0031": "Ecosystem lock-in",
+                                "xsa0036": "Model memory"
+                },
+                "aesthcapades": {
+                                "xae0008": "Fiction",
+                                "xae0009": "Story focus",
+                                "xae0011": "Enhancement",
+                                "xae0013": "Fashion",
+                                "xae0028": "Keto",
+                                "xae0036": "Surface vs. Depth",
+                                "xae0038": "Truth to Materials",
+                                "xae0041": "Ambiguity vs. Closure",
+                                "xae0046": "What art knows",
+                                "xae0047": "Craft and the useful arts",
+                                "xae0048": "Can taste be learned?"
+                },
+                "biocapades": {
+                                "xbi0002": "Origin of life",
+                                "xbi0003": "Viruses & borderline entities",
+                                "xbi0004": "Extremophiles",
+                                "xbi0005": "Synthetic life",
+                                "xbi0009": "Contingency vs. convergence",
+                                "xbi0010": "The pace of change",
+                                "xbi0011": "Genetic drift",
+                                "xbi0023": "Why sex exists",
+                                "xbi0028": "Synthetic biology & mirror life",
+                                "xbi0031": "Cloning",
+                                "xbi0036": "Keystone species",
+                                "xbi0038": "Life's probability",
+                                "xbi0041": "Finding life changes us",
+                                "xbi0046": "Is evolution going anywhere?"
+                },
+                "dharmacapades": {
+                                "xdh0001": "Karma",
+                                "xdh0011": "Selfhood",
+                                "xdh0022": "Ahimsa: Three Schools",
+                                "xdh0028": "Way of life",
+                                "xdh0029": "Innate Purity vs. Gradual Purification",
+                                "xdh0038": "Liberation for whom?",
+                                "xdh0041": "Women's spiritual equality"
+                }
+};
+        var batch5Sections = ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"];
+        var profiles15 = payload.profiles || {};
+        Object.keys(profiles15).forEach(function (pid) {
+          var entry = profiles15[pid];
+          var prof = entry && typeof entry === "object" && entry.data && typeof entry.data === "object" ? entry.data : entry;
+          if (!prof || typeof prof !== "object" || prof.sampleProfile) return;
+          if (typeof prof.taxonomyVersion === "string" && prof.taxonomyVersion >= "2026-12-17.4") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          if (!skin && prof.ratings) {
+            var prefixes = {xmi:"metaindabacapades",xdi:"discoursecapades",xsa:"sagecapades",xae:"aesthcapades",xbi:"biocapades",xdh:"dharmacapades"};
+            Object.keys(prof.ratings).some(function (k) { var p=prefixes[k.slice(0,3)]; if (p) { skin=p; return true; } return false; });
+          }
+          var archive = batch5Archive[skin];
+          if (!archive) return;
+          if (!Array.isArray(prof.droppedKeys)) prof.droppedKeys = [];
+          var pushRec = function (rec) {
+            var exists = prof.droppedKeys.some(function (old) { return old && old.key === rec.key && old.section === rec.section && JSON.stringify(old.value) === JSON.stringify(rec.value); });
+            if (!exists) prof.droppedKeys.push(rec);
+          };
+          Object.keys(archive).forEach(function (tid) {
+            batch5Sections.forEach(function (section) {
+              var map = prof[section];
+              if (!map || typeof map !== "object" || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+              pushRec({ key: tid, section: section, value: map[tid], kind: "retired", label: archive[tid] });
+              delete map[tid];
+            });
+          });
+          if (skin === "sagecapades") {
+            [["xsa0002",["deepseek","grok"]],["xsa0005",["grok"]]].forEach(function (pair) {
+              ["ratings","actualRatings"].forEach(function (section) {
+                var rec0 = prof[section] && prof[section][pair[0]];
+                if (!rec0 || typeof rec0 !== "object") return;
+                ["advocacy","receptivity"].forEach(function (flank) {
+                  var bag = rec0[flank]; if (!bag || typeof bag !== "object") return;
+                  pair[1].forEach(function (pole) {
+                    if (!Object.prototype.hasOwnProperty.call(bag,pole)) return;
+                    pushRec({key:pair[0],section:section+"."+flank+"."+pole,value:bag[pole],kind:"retired",label:pair[0]+" "+pole});
+                    delete bag[pole];
+                  });
+                });
+              });
+            });
+          }
+          var history15 = prof.conversationHistory;
+          if (history15 && typeof history15 === "object") {
+            [ "entries", "futureQuestions" ].forEach(function (section) {
+              if (!Array.isArray(history15[section])) return;
+              var kept15 = [];
+              history15[section].forEach(function (entry) {
+                var tid = entry && entry.topic;
+                if (tid && Object.prototype.hasOwnProperty.call(archive, tid)) pushRec({ key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: archive[tid] });
+                else kept15.push(entry);
+              });
+              history15[section] = kept15;
+            });
+            if (history15.fatigue && typeof history15.fatigue === "object") Object.keys(archive).forEach(function (tid) { delete history15.fatigue[tid]; });
+          }
+          if (prof.conversationFatigue && typeof prof.conversationFatigue === "object" && prof.conversationFatigue.topics) Object.keys(archive).forEach(function (tid) { delete prof.conversationFatigue.topics[tid]; });
+          prof.taxonomyVersion = "2026-12-17.4";
+        });
+        payload.v = 15;
       }
       v = payload.v;
     }
