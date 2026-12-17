@@ -1560,7 +1560,31 @@
                 const t = sxCreateImportedTopic(a, e.label, e.parentId);
                 if (!t || e.id !== t.id) throw new Error("This profile uses an unknown imported-topic ID.");
             });
-            const r = new Set([ ...Ke, ...Object.keys(a) ]);
+            // LLM-proposed local topics in the file (Tiers 1+2):
+            // importing someone else's local topic is opt-in per
+            // topic. Declined topics' ratings park as dropped keys,
+            // never silently absorbed. Quiet/restore imports keep
+            // already-promoted topics without re-asking.
+            const sxAcceptedLocalIds = [];
+            if (Array.isArray(e.localTopics) && e.localTopics.length &&
+                window.SX && typeof window.SX.sxRegisterRoomTopic === "function") {
+                e.localTopics.forEach(t => {
+                    const rec = window.SX.sxNormalizeLocalTopic ? window.SX.sxNormalizeLocalTopic(t) : null;
+                    if (!rec) return;
+                    const already = window.SX.sxIsPromotedLocalTopic && window.SX.sxIsPromotedLocalTopic(rec.id);
+                    const accept = already || (n && n.quiet && n.rememberRestore) ||
+                        (typeof window.confirm === "function" && window.confirm(
+                            "This profile carries a local topic its owner kept in their own map: \u201c" +
+                            rec.name + "\u201d — " + rec.question +
+                            " Import it into your local skin too? Cancel leaves it out; its rating will not be absorbed."));
+                    if (accept) {
+                        window.SX.sxRegisterRoomTopic(rec);
+                        if (window.SX.sxPromoteLocalTopic) window.SX.sxPromoteLocalTopic(rec.id, {});
+                        sxAcceptedLocalIds.push(rec.id);
+                    }
+                });
+            }
+            const r = new Set([ ...Ke, ...Object.keys(a), ...sxAcceptedLocalIds ]);
             // F3(a): dropped/parked/retired bookkeeping lives in
             // importDropBookkeeping (above rk); noteDropped stays in
             // scope here for the section ingestions below.

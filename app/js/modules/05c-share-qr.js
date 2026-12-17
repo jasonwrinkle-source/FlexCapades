@@ -802,6 +802,18 @@
                 const label = topicLabelById[k];
                 "string" == typeof label && label && (names[k] = label);
             }), out.taxonomyVersion = TAXONOMY_VERSION, out.topicNames = names;
+            // LLM-proposed local topics (Tiers 1+2, 2026-12-17):
+            // promoted topics travel explicitly labelled yours/local;
+            // import is opt-in per topic, never silent.
+            try {
+                if (window.SX && typeof window.SX.sxLocalTopicsForExport === "function") {
+                    const locals = window.SX.sxLocalTopicsForExport(contained);
+                    if (locals.length) {
+                        out.localTopics = locals;
+                        locals.forEach(t => { names[t.id] = t.name; });
+                    }
+                }
+            } catch (e) { /* local topics stay on this device */ }
             // Pair identity, INTERIM (split-center stage, 2026-10-27):
             // a pair profile's kind and operation ride in the profile
             // payload, so an exported or device-remembered pair still

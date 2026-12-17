@@ -159,6 +159,122 @@ function find_topic(string $skin, string $topicId): ?array {
     return null;
 }
 
+/* A facilitator-proposed room topic resolves from the bound
+   room record, exactly like a canonical topic, for show/ghost/
+   highlight/record. No binding, no local topic: fail closed. */
+function find_topic_or_proposed(string $skin, string $topicId, $bindingToken): ?array {
+    $topic = find_topic($skin, $topicId);
+    if ($topic) return $topic;
+    if (!str_starts_with($topicId, 'local:') || empty($bindingToken)) return null;
+    $resolved = cap_resolve_binding($bindingToken);
+    if (!$resolved || ($resolved['room']['skin'] ?? null) !== $skin
+        || !cap_room_age_gate_ok($resolved['room'])) return null;
+    $local = $resolved['room']['proposed_topics'][$topicId] ?? null;
+    return is_array($local) ? $local : null;
+}
+
+/* Validate a facilitator-proposed topic (Tiers 1+2, Jason
+   2026-12-17). Shape from the canonical widget library, pole
+   count matching shape, flank vocabulary by shape: give/receive
+   only for the give-receive shape, advocacy/receptivity else.
+   The why-no-existing-topic statement is required: breadcrumbs
+   grown up, not a shortcut around the map. */
+function normalize_proposed_topic(array $args, string $roomCode): array {
+    $clean = function ($v, int $max) {
+        return mb_substr(trim(preg_replace('/\s+/', ' ', (string)$v)), 0, $max);
+    };
+    $question = $clean($args['question'] ?? '', 240);
+    $name = $clean($args['name'] ?? $question, 90);
+    $why = $clean($args['why_no_existing_topic'] ?? ($args['why'] ?? ''), 300);
+    $shape = strtolower(trim((string)($args['shape'] ?? '')));
+    $clientId = (string)($args['client_id'] ?? '');
+    if ($question === '' || $name === '') {
+        throw new RuntimeException('propose_topic needs a question (and a short name)');
+    }
+    if ($why === '') {
+        throw new RuntimeException('propose_topic needs why_no_existing_topic: state why no existing map topic covers this question; if one does, show_topic that instead');
+    }
+    if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
+        throw new RuntimeException('client_id must be a stable idempotency id for this proposed topic');
+    }
+    $shapes = [
+        'pair' => [2, 2, null], 'give-receive' => [2, 2, null],
+        'triangle' => [3, 3, 'triangle'],
+        'diamond' => [4, 4, 'diamond'],
+        'quad-compass' => [4, 4, 'quad-compass'],
+        'linear-sliders' => [2, 5, 'linear-sliders'],
+        'star-radar' => [5, 5, 'star-radar'],
+    ];
+    if (!isset($shapes[$shape])) {
+        throw new RuntimeException('shape must be one of pair, give-receive, triangle, diamond, quad-compass, linear-sliders, star-radar (canonical widget library shapes)');
+    }
+    [$minPoles, $maxPoles, $widget] = $shapes[$shape];
+    $rawPoles = $args['poles'] ?? null;
+    if (!is_array($rawPoles) || count($rawPoles) < $minPoles || count($rawPoles) > $maxPoles) {
+        throw new RuntimeException('shape ' . $shape . ' takes ' . $minPoles
+            . ($maxPoles !== $minPoles ? '-' . $maxPoles : '') . ' poles');
+    }
+    $poles = []; $seen = [];
+    foreach ($rawPoles as $raw) {
+        if (is_string($raw)) $raw = ['label' => $raw];
+        if (!is_array($raw)) throw new RuntimeException('each pole is {key, label} or a label string');
+        $label = $clean($raw['label'] ?? '', 80);
+        $key = strtolower(trim((string)($raw['key'] ?? '')));
+        if ($key === '') {
+            $key = trim(preg_replace('/[^a-z0-9]+/', '_', strtolower($label)), '_');
+            if ($key === '' || ctype_digit($key[0])) $key = 'pole_' . (count($poles) + 1);
+            $key = substr($key, 0, 40);
+        }
+        if ($label === '' || !preg_match('/^[a-z][a-z0-9_]{0,39}$/', $key)) {
+            throw new RuntimeException('each pole needs a label and a key matching [a-z][a-z0-9_]*');
+        }
+        if (isset($seen[$key])) throw new RuntimeException('duplicate pole key: ' . $key);
+        $seen[$key] = true;
+        $poles[] = ['key' => $key, 'label' => $label];
+    }
+    $isGiveReceive = $shape === 'give-receive';
+    if ($isGiveReceive && array_column($poles, 'key') !== ['give', 'receive']) {
+        throw new RuntimeException('give-receive shape poles must be exactly give then receive (labels carry the map words, e.g. lead/follow); other shapes take advocacy/receptivity, never give/receive');
+    }
+    if (!$isGiveReceive && (isset($seen['give']) || isset($seen['receive']))) {
+        throw new RuntimeException('give/receive pole keys belong only to the give-receive shape; this shape takes advocacy/receptivity flanks');
+    }
+    $id = 'local:' . cap_uuid();
+    $research = [];
+    $rawReasons = $args['reasons'] ?? [];
+    if ($rawReasons !== [] && !is_array($rawReasons)) {
+        throw new RuntimeException('reasons must be an array of {pole_key, text} starter reasons');
+    }
+    if (count($rawReasons) > 24) throw new RuntimeException('at most 24 starter reasons');
+    $n = 0;
+    foreach ($rawReasons as $raw) {
+        if (!is_array($raw)) throw new RuntimeException('each starter reason is {pole_key, text}');
+        $poleKey = (string)($raw['pole_key'] ?? $raw['poleKey'] ?? '');
+        $text = $clean($raw['text'] ?? '', 200);
+        if (!isset($seen[$poleKey]) || $text === '') {
+            throw new RuntimeException('starter reason pole_key must be one of the proposed poles, with text');
+        }
+        $n++;
+        $research[$poleKey]['reasonList'][] = [
+            'id' => 'R:' . str_replace(':', '-', $id) . '#r' . $n,
+            'text' => $text,
+        ];
+    }
+    return [
+        'id' => $id, 'name' => $name, 'question' => $question,
+        'type' => $isGiveReceive ? 'give_receive' : null,
+        'widget' => $widget, 'poles' => $poles,
+        'give_label' => $isGiveReceive ? $poles[0]['label'] : null,
+        'receive_label' => $isGiveReceive ? $poles[1]['label'] : null,
+        'research' => $research, 'local' => true,
+        'provenance' => [
+            'source' => 'facilitator-proposed', 'why' => $why,
+            'roomCode' => $roomCode, 'at' => gmdate('c'),
+            'client_id' => $clientId, 'lineage' => [],
+        ],
+    ];
+}
+
 /* Latest reading per map+topic within one profile partition. A
    latest stance of null means the person unrated it: it drops out
    entirely. Unrated topics never appear — missing is no position,
@@ -980,6 +1096,41 @@ function tools_list(): array {
                      'openai/widgetAccessible' => true,
                      'openai/toolInvocation/invoking' => 'Proposing a ghost rating…',
                      'openai/toolInvocation/invoked' => 'Ghost proposed']],
+        ['name' => 'propose_topic',
+         'description' => 'Propose a NEW topic the discussion itself invented, when no existing map topic asks this question. It surfaces directly on every phone with its canonical widget (no host Allow gate; the host may veto it after, which removes it). Propose only when the conversation genuinely invents a question the map does not have — check the full-map appendix first; if an existing topic covers it, show_topic that instead. why_no_existing_topic must state why existing topics do not cover it. Shape from the canonical widget library: pair (2 poles, advocacy/receptivity), give-receive (poles exactly give/receive with map-word labels, activity maps), triangle (3), diamond or quad-compass (4), linear-sliders (2-5 independent poles), star-radar (5). Optional starter reasons per pole. Call silently, then discuss the question in words; never announce the tool or any ID. Verify with room_status proposed_topic_sync (surfaced vs vetoed_by_host); if vetoed, do not re-propose it or argue — return to the confirmed topic. Ratings on it record against a room-local topic in each person own profile; ghost propose_rating and highlight_reasons work on it with its exact pole keys and starter reason IDs from the result. Any participant may promote it into their own local skin from their phone. Sex map: age-gated adult room only.',
+         'inputSchema' => ['type' => 'object',
+            'properties' => [
+                'skin' => ['type' => 'string', 'description' => 'Map id, e.g. questcapades'],
+                'name' => ['type' => 'string', 'description' => 'Short topic name'],
+                'question' => ['type' => 'string', 'description' => 'The question the room invented'],
+                'shape' => ['type' => 'string', 'enum' => ['pair', 'give-receive', 'triangle', 'diamond', 'quad-compass', 'linear-sliders', 'star-radar']],
+                'poles' => ['type' => 'array', 'minItems' => 2, 'maxItems' => 5,
+                    'items' => ['type' => 'object',
+                        'properties' => [
+                            'key' => ['type' => 'string', 'description' => 'Pole key [a-z][a-z0-9_]*; give/receive exactly for give-receive shape'],
+                            'label' => ['type' => 'string', 'description' => 'Pole label in plain words'],
+                        ],
+                        'required' => ['label']]],
+                'why_no_existing_topic' => ['type' => 'string', 'description' => 'Why no existing map topic covers this question'],
+                'reasons' => ['type' => 'array', 'maxItems' => 24,
+                    'items' => ['type' => 'object',
+                        'properties' => [
+                            'pole_key' => ['type' => 'string'],
+                            'text' => ['type' => 'string', 'description' => 'Starter reason, holder voice'],
+                        ],
+                        'required' => ['pole_key', 'text']]],
+                'client_id' => ['type' => 'string', 'description' => 'Stable idempotency id'],
+                'room_binding' => $bindingProp,
+            ],
+            'required' => ['skin', 'question', 'shape', 'poles', 'why_no_existing_topic', 'client_id', 'room_binding']],
+         'securitySchemes' => tool_security('capades.write'),
+         'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false,
+                           'openWorldHint' => true],
+         '_meta' => ['ui' => ['resourceUri' => $WIDGET_URI, 'visibility' => ['model', 'app']],
+                     'securitySchemes' => tool_security('capades.write'),
+                     'openai/widgetAccessible' => true,
+                     'openai/toolInvocation/invoking' => 'Proposing a topic…',
+                     'openai/toolInvocation/invoked' => 'Topic proposed']],
         ['name' => 'get_ratings',
          'description' => 'The caller\'s own widget ratings (their anonymous profile partition, or the bound room host partition with room_binding), newest last. Call ONLY when the person asks for their own ratings or to summarize positions they asked you to summarize. To give the person their data back, call export_receipt instead.',
          'inputSchema' => ['type' => 'object',
@@ -1017,7 +1168,7 @@ function tool_scope(string $name): ?string {
         'record_breadcrumb' => 'capades.write',
         'record_note' => 'capades.write',
         'record_meta_feedback' => 'capades.write',
-        'propose_rating' => 'capades.write',
+        'propose_rating' => 'capades.write', 'propose_topic' => 'capades.write',
     ];
     return $scopes[$name] ?? null;
 }
@@ -1108,6 +1259,10 @@ function call_tool(string $name, array $args, array $auth): array {
             . (!empty($ghost['latest_rejection_reason'])
                 ? '; latest_rejection_reason=' . $ghost['latest_rejection_reason'] : '')
             . '.';
+        $pt = $status['proposed_topic_sync'] ?? [];
+        $proposedText = ' Proposed topic: state=' . ($pt['state'] ?? 'none')
+            . '; surfaced=' . (int)($pt['surfaced_count'] ?? 0)
+            . '; vetoed=' . (int)($pt['vetoed_count'] ?? 0) . '.';
         $floorText = ' Current speaker: '
             . (is_array($holder)
                 ? (!empty($holder['anonymous']) ? 'anonymous participant'
@@ -1123,7 +1278,7 @@ function call_tool(string $name, array $args, array $auth): array {
                         . ', reason_sync=' . $status['reason_sync']['state']
                         . ', focus events to seq ' . $room['seq']
                         . ', host acked to ' . $room['acked_seq'] . '.'
-                        . $participantText . $floorText . $ghostText . $commentText]],
+                        . $participantText . $floorText . $ghostText . $proposedText . $commentText]],
                 'structuredContent' => $status];
     }
     if ($name === 'show_topic') {
@@ -1137,7 +1292,7 @@ function call_tool(string $name, array $args, array $auth): array {
                 throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
             }
         }
-        $topic = find_topic($skin, (string)$args['topic_id']);
+        $topic = find_topic_or_proposed($skin, (string)$args['topic_id'], $args['room_binding'] ?? null);
         if (!$topic) throw new RuntimeException('topic ' . $args['topic_id'] . ' not found on ' . $skin);
         $seed = ['adv' => $args['adv'] ?? null, 'rec' => $args['rec'] ?? null,
                  'adv_app' => $args['adv_app'] ?? null, 'rec_app' => $args['rec_app'] ?? null];
@@ -1380,7 +1535,7 @@ function call_tool(string $name, array $args, array $auth): array {
                 throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
             }
         }
-        $topic = find_topic($skin, $topicId);
+        $topic = find_topic_or_proposed($skin, $topicId, $args['room_binding'] ?? null);
         if (!$topic) throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
         if (!empty($args['insufficient_evidence'])) {
             // Explicit abstention: nothing posted, nothing shown,
@@ -1454,6 +1609,55 @@ function call_tool(string $name, array $args, array $auth): array {
                 'profile_uuid' => $partition['profile_uuid']],
         ];
     }
+    if ($name === 'propose_topic') {
+        $skin = (string)($args['skin'] ?? '');
+        if (!cap_valid_skin_id($skin)) throw new RuntimeException('bad skin id');
+        if (empty($args['room_binding'])) {
+            throw new RuntimeException('propose_topic needs the room_binding from bind_room; proposed topics live in a room');
+        }
+        if (cap_is_adult_skin($skin)) {
+            $resolved = cap_require_adult_room_binding($args['room_binding'], $skin);
+        } else {
+            $resolved = cap_resolve_binding($args['room_binding']);
+            if (!$resolved || ($resolved['room']['skin'] ?? null) !== $skin) {
+                throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+            }
+        }
+        $topic = normalize_proposed_topic($args, (string)$resolved['room']['room_code']);
+        $event = cap_record_proposed_topic_event((string)$args['room_binding'], $skin, $topic);
+        if ($event === null) {
+            throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+        }
+        $stored = $event['proposed_topic'] ?? $topic;
+        $reasonIds = [];
+        foreach (($stored['research'] ?? []) as $poleKey => $entry) {
+            foreach (($entry['reasonList'] ?? []) as $r) {
+                $reasonIds[] = ['reason_id' => $r['id'], 'pole_key' => $poleKey];
+            }
+        }
+        return [
+            'content' => [['type' => 'text',
+                'text' => 'Proposed topic "' . $stored['name'] . '" event seq ' . $event['seq']
+                    . ' posted to the host phone; it surfaces directly on every phone '
+                    . '(proposed_topic_sync=posted_pending_host_ack — verify surfaced vs '
+                    . 'vetoed_by_host with room_status; never announce the tool or any ID, '
+                    . 'discuss the question in words).']],
+            'structuredContent' => [
+                'skin' => $skin, 'topic_id' => $stored['id'],
+                'name' => $stored['name'], 'question' => $stored['question'],
+                'poles' => $stored['poles'], 'reason_ids' => $reasonIds,
+                'deduped' => !empty($event['deduped']),
+                'proposed_topic_sync' => [
+                    'state' => 'posted_pending_host_ack',
+                    'seq' => $event['seq'], 'confirmed' => false,
+                    'verify_with' => 'room_status',
+                ],
+            ],
+            '_meta' => ['topic' => $stored,
+                'seed' => ['adv' => null, 'rec' => null, 'adv_app' => null, 'rec_app' => null],
+                'room_binding' => $args['room_binding']],
+        ];
+    }
     if ($name === 'record_rating') {
         if (!cap_valid_skin_id($args['skin'] ?? null)) {
             throw new RuntimeException('bad skin id');
@@ -1461,7 +1665,7 @@ function call_tool(string $name, array $args, array $auth): array {
         if (cap_is_adult_skin($args['skin'])) {
             cap_require_adult_room_binding($args['room_binding'] ?? null,
                 (string)$args['skin']);
-            if (!find_topic((string)$args['skin'], (string)($args['topic_id'] ?? ''))) {
+            if (!find_topic_or_proposed((string)$args['skin'], (string)($args['topic_id'] ?? ''), $args['room_binding'] ?? null)) {
                 throw new RuntimeException('topic ' . ($args['topic_id'] ?? '')
                     . ' not found on ' . $args['skin']);
             }
@@ -1577,7 +1781,7 @@ function handle_rpc($msg, ?array $auth) {
                         'extensions' => ['io.modelcontextprotocol/ui' =>
                             ['mimeTypes' => ['text/html;profile=mcp-app']]]],
                     'serverInfo' => ['name' => 'capades-widget', 'version' => '0.5.0'],
-                    'instructions' => 'MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before any response introducing, advancing to, skipping to, meandering to, or returning to a different map topic, resolve its exact ID, execute show_topic (with room_binding when bound), inspect room_sync, and only then discuss it. Opening, next/skip/move on, autonomous changes and returns all require it; same topic does not reload. Never announce instead of calling, never claim success without confirmation, and distinguish in-chat rendering failure from phone synchronization (verify with room_status). Interview with widgets: show_topic lets the person rate in-chat while you keep talking. Never emit widget HTML/JS, never ask for copied receipts during the interview and never read machine blocks aloud — but when the person asks for their data in writing, or at the end of the interview, call export_receipt and paste its block verbatim in writing so they can take their ratings elsewhere. Rating values are never sent to you except the person\'s own get_ratings/export_receipt when they ask. Missing rating = no position, never neutral. Advocacy and receptivity are separate flanks; direction is never averaged. record_rating commits only a widget movement/ghost confirmation or a recording, revision, or removal the person explicitly requests or authorizes within the authorized profile partition; never invent or silently modify/remove a rating. Inferred ratings are wanted as suggestions, not commits: surface them through propose_rating as a private ghost for confirmation, adjustment, or dismissal. If the person gives a room code and bind secret from their phone, call bind_room and pass room_binding to show_topic. When bound and discussing or prompting specific recorded reasons on the current topic, silently call highlight_reasons with exact reason IDs/pole keys (pole_key=self for single-topic this-appeals) and correct flank before or as you take them up, inspect reason_sync/room_status, and silently correct+retry once on rejection; never announce highlights or read IDs aloud. Take initiative across distinct reasons, transition topics seamlessly through conversation rather than mechanically announcing them, never invent testimony for absent/silent participants, and distinguish highlighting existing map reasons from recording participant-authored personal reasons (never force a near match; highlight never implies endorsement). Phones shade/flash/order current first; every reason is tappable to tag influential, discussed or not, privately, with no taps/counts/names returned unless a person explicitly signals undiscussed picks via an [undiscussed influential reason] comment — then highlight and discuss those named reasons, never skipping for unanimous assent or matching ratings, since the same rating may rest on different reasons. The map organizes the conversation: establish the question/poles, recorded positions and intensity differences, strongest reasons, similarity/complementarity/disagreement, what might move a position, and what remains unresolved, in recognizable displayed-reason language — not an interrogation or exhaustive inventory. Single-pole topics are one appeal dimension (advocacy/receptivity, pole_key=self; never give/receive except on give/receive topics). Meander productively; when discovery goes beyond the map, echo it back, get the participant to confirm/correct the wording, then silently record_breadcrumb (additional-reason/pole/topic) and return to the mapped discussion; never record your own hypothesis as testimony or claim saved without breadcrumb_sync confirmation. Same rating, different reasons: a rating is an entry point, not a perspective — explore reasons behind apparent agreement as deliberately as disagreement, never treat matching ratings as consensus or advance merely because a stance is established, and treat canonical reasons as invitations, not an exhaustive menu. Address participants by the exact profile usernames in the room state (host included, on their own device — do not echo host device actions or private profile material); Veiled participants are never named, addressed, or attributed. Banter only from sourced material: what a person said this session, group-shared ratings/reasons, confirmed notes/breadcrumbs, canonical reasons — never private/host-only ratings, taps, votes, or unshared profile details. Near the opening run a brief introduction round to distinguish voices: host first, then each addressable participant says their exact profile username aloud plus one short line — that spoken name is their voice name tag; late joiners introduce themselves on arrival, Veiled participants may pass. If unsure who spoke, ask or leave unattributed, never guess a voice. Attribute transcript lines/reasons to a named username only for a confirmed, non-Veiled speaker. Push-to-talk comments: before each reply check room_status for picked_up_comments from participant phones and address each by its sender username (anonymous stays anonymous); an [undiscussed influential reason] comment is explicit consent for only its named reasons — discuss them even under unanimous assent; never claim a comment was received until room_status delivered it. Synchronization is conversationally invisible: silently synchronize topics and highlight reasons, never announce the tool, widget, sync, or any ID, and mention the widget only when genuinely helpful (a participant is lost or cannot see it); the map guides the conversation and the interface accompanies it, with blocking synchronization and verification unchanged. Facilitation is map-driven, not bound to a single topic or agenda order: meander across topics as the conversation discovers (blocking show_topic on every change; outside-agenda topics wait for host Allow). Use recognizable reason language verbatim enough that a phone user recognizes the reason in its pole tip and can multi-select it there, with natural paraphrases and illustrations around it; confirmed breadcrumbs only for genuinely unmapped discoveries; do not dwell on increasingly narrow questions at the expense of exploring the map. A listener must be able to follow entirely by ear: carry topic, pole, and reason substance in the spoken discussion, never requiring the widget and never reading receipts, markers, or IDs aloud. Notes, breadcrumbs, and reasons carry clear provenance — who said it, participant testimony vs facilitator observation/hypothesis vs canonical map material, the topic/pole/reason it attaches to, confirmed vs unconfirmed — and facilitator inference or steelman is never participant testimony; private, host-shared, and Veiled boundaries are unchanged, and retrieved notes stay provenance-labelled and capped. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted; preserve meaningful discoveries as participant-confirmed topic notes where appropriate (context, experiences, qualifications, open questions — not taxonomy proposals), using additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit. Live rating state: room_status.rating_state carries completion counts and group-shared ratings only under existing opt-in consent (private/host-only/Veiled never included, advocacy/receptivity separate, unrated absent never neutral); pass since_seq for changed-topic deltas, pace by completion without pressuring, and verify persistence at close against encounter_ledger. Record participant-confirmed topic/session notes with record_note (host-private by default, explicit provenance, stable client_id) and facilitation observations with record_meta_feedback as they arise — queued on the host device for a host-filed development export, nothing auto-sent or auto-promoted; verify note_sync/meta_sync via room_status before claiming saved. Paste-back is portable recovery only. Ghost suggested ratings: inference is allowed, committing unconfirmed inference is not. When a named, non-Veiled participant own attributed testimony genuinely supports a position, silently call propose_rating (exact topic, their exact username, flank values with advocacy/receptivity separate or give/receive only on give/receive topics, exact inferred reason IDs, basis naming their testimony, stable client_id); omit any flank testimony does not support (missing is no position, never neutral), abstain on thin evidence by not calling or with insufficient_evidence, and never propose for Veiled, unnamed, silent, or absent people. The dashed ghost is private to that participant beside their confirmed marker; only their Confirm (or drag-to-adjust then Confirm) commits to their own profile, Dismiss commits nothing, and room_status ghost_sync returns counts only — never announce the proposal, its values, or IDs, and never treat an unconfirmed ghost as their position in discussion, comparisons, or aggregates. Tap-to-floor is speaker identification, not seizure: check room_status.floor to know who identified themselves as speaking (Veiled anonymous, never try to identify them); the queue is identification order only, not permission — anyone may speak or comment at any time, and nobody is gagged or out of order for doing so.',
+                    'instructions' => 'MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before any response introducing, advancing to, skipping to, meandering to, or returning to a different map topic, resolve its exact ID, execute show_topic (with room_binding when bound), inspect room_sync, and only then discuss it. Opening, next/skip/move on, autonomous changes and returns all require it; same topic does not reload. Never announce instead of calling, never claim success without confirmation, and distinguish in-chat rendering failure from phone synchronization (verify with room_status). Interview with widgets: show_topic lets the person rate in-chat while you keep talking. Never emit widget HTML/JS, never ask for copied receipts during the interview and never read machine blocks aloud — but when the person asks for their data in writing, or at the end of the interview, call export_receipt and paste its block verbatim in writing so they can take their ratings elsewhere. Rating values are never sent to you except the person\'s own get_ratings/export_receipt when they ask. Missing rating = no position, never neutral. Advocacy and receptivity are separate flanks; direction is never averaged. record_rating commits only a widget movement/ghost confirmation or a recording, revision, or removal the person explicitly requests or authorizes within the authorized profile partition; never invent or silently modify/remove a rating. Inferred ratings are wanted as suggestions, not commits: surface them through propose_rating as a private ghost for confirmation, adjustment, or dismissal. If the person gives a room code and bind secret from their phone, call bind_room and pass room_binding to show_topic. When bound and discussing or prompting specific recorded reasons on the current topic, silently call highlight_reasons with exact reason IDs/pole keys (pole_key=self for single-topic this-appeals) and correct flank before or as you take them up, inspect reason_sync/room_status, and silently correct+retry once on rejection; never announce highlights or read IDs aloud. Take initiative across distinct reasons, transition topics seamlessly through conversation rather than mechanically announcing them, never invent testimony for absent/silent participants, and distinguish highlighting existing map reasons from recording participant-authored personal reasons (never force a near match; highlight never implies endorsement). Phones shade/flash/order current first; every reason is tappable to tag influential, discussed or not, privately, with no taps/counts/names returned unless a person explicitly signals undiscussed picks via an [undiscussed influential reason] comment — then highlight and discuss those named reasons, never skipping for unanimous assent or matching ratings, since the same rating may rest on different reasons. The map organizes the conversation: establish the question/poles, recorded positions and intensity differences, strongest reasons, similarity/complementarity/disagreement, what might move a position, and what remains unresolved, in recognizable displayed-reason language — not an interrogation or exhaustive inventory. Single-pole topics are one appeal dimension (advocacy/receptivity, pole_key=self; never give/receive except on give/receive topics). Meander productively; when discovery goes beyond the map, echo it back, get the participant to confirm/correct the wording, then silently record_breadcrumb (additional-reason/pole/topic) and return to the mapped discussion; never record your own hypothesis as testimony or claim saved without breadcrumb_sync confirmation. Same rating, different reasons: a rating is an entry point, not a perspective — explore reasons behind apparent agreement as deliberately as disagreement, never treat matching ratings as consensus or advance merely because a stance is established, and treat canonical reasons as invitations, not an exhaustive menu. Address participants by the exact profile usernames in the room state (host included, on their own device — do not echo host device actions or private profile material); Veiled participants are never named, addressed, or attributed. Banter only from sourced material: what a person said this session, group-shared ratings/reasons, confirmed notes/breadcrumbs, canonical reasons — never private/host-only ratings, taps, votes, or unshared profile details. Near the opening run a brief introduction round to distinguish voices: host first, then each addressable participant says their exact profile username aloud plus one short line — that spoken name is their voice name tag; late joiners introduce themselves on arrival, Veiled participants may pass. If unsure who spoke, ask or leave unattributed, never guess a voice. Attribute transcript lines/reasons to a named username only for a confirmed, non-Veiled speaker. Push-to-talk comments: before each reply check room_status for picked_up_comments from participant phones and address each by its sender username (anonymous stays anonymous); an [undiscussed influential reason] comment is explicit consent for only its named reasons — discuss them even under unanimous assent; never claim a comment was received until room_status delivered it. Synchronization is conversationally invisible: silently synchronize topics and highlight reasons, never announce the tool, widget, sync, or any ID, and mention the widget only when genuinely helpful (a participant is lost or cannot see it); the map guides the conversation and the interface accompanies it, with blocking synchronization and verification unchanged. Facilitation is map-driven, not bound to a single topic or agenda order: meander across topics as the conversation discovers (blocking show_topic on every change; outside-agenda topics wait for host Allow). Use recognizable reason language verbatim enough that a phone user recognizes the reason in its pole tip and can multi-select it there, with natural paraphrases and illustrations around it; confirmed breadcrumbs only for genuinely unmapped discoveries; do not dwell on increasingly narrow questions at the expense of exploring the map. A listener must be able to follow entirely by ear: carry topic, pole, and reason substance in the spoken discussion, never requiring the widget and never reading receipts, markers, or IDs aloud. Notes, breadcrumbs, and reasons carry clear provenance — who said it, participant testimony vs facilitator observation/hypothesis vs canonical map material, the topic/pole/reason it attaches to, confirmed vs unconfirmed — and facilitator inference or steelman is never participant testimony; private, host-shared, and Veiled boundaries are unchanged, and retrieved notes stay provenance-labelled and capped. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted; preserve meaningful discoveries as participant-confirmed topic notes where appropriate (context, experiences, qualifications, open questions — not taxonomy proposals), using additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit. Live rating state: room_status.rating_state carries completion counts and group-shared ratings only under existing opt-in consent (private/host-only/Veiled never included, advocacy/receptivity separate, unrated absent never neutral); pass since_seq for changed-topic deltas, pace by completion without pressuring, and verify persistence at close against encounter_ledger. Record participant-confirmed topic/session notes with record_note (host-private by default, explicit provenance, stable client_id) and facilitation observations with record_meta_feedback as they arise — queued on the host device for a host-filed development export, nothing auto-sent or auto-promoted; verify note_sync/meta_sync via room_status before claiming saved. Paste-back is portable recovery only. Ghost suggested ratings: inference is allowed, committing unconfirmed inference is not. When a named, non-Veiled participant own attributed testimony genuinely supports a position, silently call propose_rating (exact topic, their exact username, flank values with advocacy/receptivity separate or give/receive only on give/receive topics, exact inferred reason IDs, basis naming their testimony, stable client_id); omit any flank testimony does not support (missing is no position, never neutral), abstain on thin evidence by not calling or with insufficient_evidence, and never propose for Veiled, unnamed, silent, or absent people. The dashed ghost is private to that participant beside their confirmed marker; only their Confirm (or drag-to-adjust then Confirm) commits to their own profile, Dismiss commits nothing, and room_status ghost_sync returns counts only — never announce the proposal, its values, or IDs, and never treat an unconfirmed ghost as their position in discussion, comparisons, or aggregates. LLM-proposed topics: only when the discussion genuinely invents a question no existing map topic asks, silently call propose_topic (question, canonical-library shape, poles, why_no_existing_topic stating why existing topics do not cover it, optional starter reasons, stable client_id, room_binding); it surfaces directly on every phone, the host may veto it after — verify proposed_topic_sync in room_status, and if vetoed return to the confirmed topic without re-proposing or arguing. Never announce the tool or any ID; discuss the question in words. Ghost/highlight work on the proposed topic with its exact pole keys/starter reason IDs. Tap-to-floor is speaker identification, not seizure: check room_status.floor to know who identified themselves as speaking (Veiled anonymous, never try to identify them); the queue is identification order only, not permission — anyone may speak or comment at any time, and nobody is gagged or out of order for doing so.',
                 ]);
             case 'ping': return $reply(new stdClass());
             case 'tools/list': return $reply(['tools' => tools_list()]);

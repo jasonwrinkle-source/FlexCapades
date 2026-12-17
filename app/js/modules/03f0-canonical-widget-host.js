@@ -12,7 +12,14 @@
         function sxCanonicalTopicInfo(tid) {
             if (!tid) return null;
             const node = sxNodeRegistry[tid] || sxNodeById(tid);
-            if (!node || node.kind !== "Topic") return null;
+            if (!node || node.kind !== "Topic") {
+                // LLM-proposed / promoted local topic (Tiers 1+2):
+                // same info shape, same widget host path.
+                if (window.SX && typeof window.SX.sxLocalTopicInfo === "function") {
+                    return window.SX.sxLocalTopicInfo(tid);
+                }
+                return null;
+            }
             const w = (typeof sxWidgetConfig === "function") ? sxWidgetConfig(tid) : null;
             const keys = (w && Array.isArray(w.keys)) ? w.keys : [];
             const labels = (w && Array.isArray(w.labels)) ? w.labels : [];

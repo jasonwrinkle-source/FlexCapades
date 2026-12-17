@@ -572,7 +572,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "R:xqu0076:telegraphed-fair-lethality#1",
     "R:xqu0076:plot-armored-arcs#2"], "current, earlier reverse-chronological");
   assert.match(orderPanel, /data-reason-bucket="current"/);
-  assert.match(orderPanel, /tags are private and never move your rating/);
+  assert.match(orderPanel, /tags are private, never move your rating/);
   // this-appeals alias canonicalizes to stored self pole.
   assert.strictEqual(room.validateReasonHighlights({ topicId: "xqu0076", reasons: [
     { reasonId: "R:xqu0076:plot-armored-arcs#1", poleKey: "this-appeals",

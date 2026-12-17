@@ -74,6 +74,7 @@ parts = [
     "03e2-settle-engine.js",
     "03f1-polygon-math.js",
     "03f1-placement-write.js",
+    "03f2-local-topics.js",
     "03f0-canonical-widget-host.js",
     "03f-polygon-widgets.js",
     "03e0-map-renderers.js",

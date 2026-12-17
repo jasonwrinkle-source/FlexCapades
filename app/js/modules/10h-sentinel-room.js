@@ -839,6 +839,7 @@
         var proposal = normalizeGhostProposal(raw);
         if (!proposal) return null;
         if (!topicCatalog().some(function (t) { return t.id === proposal.topicId; }) &&
+            !proposedTopicRecord(proposal.topicId) &&
             !topicReasonGroups(proposal.topicId).length) return null;
         // Shape proposals must name exact poles of this topic.
         try {
@@ -1193,6 +1194,109 @@
             widgetHost.insertAdjacentHTML("afterend", html);
         } else return false;
         return true;
+    }
+
+    /* LLM-proposed topics (Tiers 1+2, Jason 2026-12-17): surface
+       directly on every phone, host veto after; any participant
+       promotes into their own local skin. */
+    function registerProposedTopic(raw) {
+        var rec = null;
+        try {
+            if (window.SX && typeof window.SX.sxRegisterRoomTopic === "function") {
+                rec = window.SX.sxRegisterRoomTopic(raw);
+            }
+        } catch (e) { rec = null; }
+        var s = ui.session;
+        if (rec && s) s.proposedTopics[rec.id] = rec;
+        return rec;
+    }
+    function proposedTopicRecord(topicId) {
+        var s = ui.session;
+        if (s && s.proposedTopics && s.proposedTopics[topicId]) return s.proposedTopics[topicId];
+        try {
+            return window.SX && typeof window.SX.sxLocalTopicRecord === "function"
+                ? window.SX.sxLocalTopicRecord(topicId) : null;
+        } catch (e) { return null; }
+    }
+    function proposedTopicPanelHtml(s, topicId) {
+        var rec = proposedTopicRecord(topicId);
+        if (!rec) return "";
+        var promoted = false;
+        try { promoted = !!(window.SX && window.SX.sxIsPromotedLocalTopic(topicId)); } catch (e) {}
+        return '<section data-room-proposed-topic style="border:1px solid #7c3aed;border-radius:8px;padding:10px;margin:8px 0">' +
+            '<p class="safety-hint"><strong>' + (promoted ? "Your topic (yours)" : "Proposed in this room") +
+            '</strong> — ' + esc(rec.question) + '</p>' +
+            (rec.provenance && rec.provenance.why
+                ? '<p class="safety-hint">Why it is new: ' + esc(rec.provenance.why) + '</p>' : "") +
+            '<div class="safety-row">' +
+            (promoted ? '<span class="safety-hint">Kept in your local skin, marked yours.</span>'
+                : '<button type="button" class="action-btn" data-room-promote-topic>Keep in my map</button>') +
+            (s.role === "host"
+                ? '<button type="button" class="action-btn" data-room-veto-topic>Veto topic</button>' : "") +
+            '</div></section>';
+    }
+    function promoteCurrentProposedTopic() {
+        var s = ui.session;
+        if (!s || !s.focus) return;
+        var rec = proposedTopicRecord(s.focus.topicId);
+        if (!rec || !window.SX || typeof window.SX.sxPromoteLocalTopic !== "function") return;
+        var candidates = [];
+        try { candidates = window.SX.sxLocalDedupCandidates(rec) || []; } catch (e) {}
+        if (candidates.length && typeof window.confirm === "function") {
+            var top = candidates[0];
+            var keep = window.confirm("This looks like “" + top.name + "”" +
+                (top.local ? " (already in your local skin)" : " on this map") +
+                ". Keep the proposed topic as its own topic in your map anyway? " +
+                "Cancel to merge into “" + top.name + "” instead — merging never moves or reinterprets your rating; you re-rate there yourself.");
+            if (!keep) {
+                var merged = window.SX.sxPromoteLocalTopic(rec.id, { mergeInto: top.id });
+                status(merged && merged.ok
+                    ? "Merged into “" + top.name + "”. Your rating was not moved; rate there yourself."
+                    : "Merge failed; the proposed topic is still in the room.", !(merged && merged.ok));
+                renderLive(true);
+                return;
+            }
+        }
+        var res = window.SX.sxPromoteLocalTopic(rec.id, {});
+        status(res && res.ok
+            ? "Kept in your local skin, marked yours. Your rating on it carries with it."
+            : "Could not keep that topic on this device.", !(res && res.ok));
+        renderLive(true);
+    }
+    function vetoCurrentProposedTopic() {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !s.focus) return Promise.resolve(null);
+        var rec = proposedTopicRecord(s.focus.topicId);
+        if (!rec) return Promise.resolve(null);
+        var vetoedId = rec.id;
+        var mcpSeq = s._proposedTopicSeq && s._proposedTopicSeq[vetoedId];
+        var prev = s.previousFocus;
+        delete s.proposedTopics[vetoedId];
+        s.questions = (s.questions || []).filter(function (q) { return q.id !== vetoedId; });
+        if (s.agenda && s.agenda.topicIds) {
+            s.agenda.topicIds = s.agenda.topicIds.filter(function (t) { return t !== vetoedId; });
+        }
+        if (s.ghostProposals) delete s.ghostProposals[vetoedId];
+        status("Proposed topic vetoed: " + rec.name + ". Phones return to the previous topic.");
+        var done = function () {
+            if (mcpSeq != null) ackMcpEvent(mcpSeq, "rejected-by-host-veto");
+            renderLive(true);
+        };
+        if (prev && prev.topicId && prev.topicId !== vetoedId && isMapTopic(prev.topicId)) {
+            return focusTopic(prev.topicId, { source: "host", stepIndex: prev.stepIndex })
+                .then(function (res) {
+                    // Tell guests the veto explicitly too, so a
+                    // phone that missed the focus still drops it.
+                    return s.post("focus", { focus: s.focus, agenda: s.agenda,
+                        questions: s.questions, vetoedTopicId: vetoedId,
+                        proposedTopics: Object.values(s.proposedTopics) })
+                        .catch(function () {}).then(function () { done(); return res; });
+                });
+        }
+        s.focus = null;
+        return s.post("focus", { focus: null, agenda: s.agenda, questions: s.questions,
+            vetoedTopicId: vetoedId, proposedTopics: Object.values(s.proposedTopics) })
+            .catch(function () {}).then(function () { done(); return { ok: true }; });
     }
     function ghostProtocol(route, skin, bindingArg) {
         var mechanism = route === "mcp"
@@ -1653,6 +1757,8 @@
         this.myComments = [];           // own sent comments, recorded on this device
         this.floor = { holder: null, queue: [], seq: 0 }; // tap-to-identify speaker (host arbitrates)
         this.ghostProposals = {};       // topicId -> own unconfirmed ghost (private)
+        this.proposedTopics = {};       // local topicId -> facilitator-proposed record (Tier 1)
+        this.previousFocus = null;      // focus before a proposed topic (host veto returns here)
         this._ghostDispatched = {};     // host: clientId -> routed (dedupe)
         this._ghostStateQueue = [];     // host: confirm/dismiss counts awaiting MCP
         this.info = null;               // {approval, distribution, sharing, skin, hostPub, agenda}
@@ -1767,6 +1873,7 @@
             case "info":
                 if (this.role === "client") {
                     this.info = msg;
+                    (msg.proposedTopics || []).forEach(function (t) { registerProposedTopic(t); });
                     this.agenda = msg.agenda ? normalizeAgenda(msg.agenda) : null;
                     this.questions = msg.questions || agendaQuestions(this.agenda);
                     if (msg.focus) this.applyFocus(msg.focus);
@@ -1835,6 +1942,7 @@
                 break;
             }
             case "step":
+                (msg.proposedTopics || []).forEach(function (t) { registerProposedTopic(t); });
                 if (msg.agenda) this.agenda = normalizeAgenda(msg.agenda);
                 if (msg.questions) this.questions = msg.questions;
                 if (msg.focus) this.applyFocus(msg.focus);
@@ -1851,9 +1959,18 @@
                 if (msg.reasonHighlights) this.applyReasonHighlights(msg.reasonHighlights);
                 break;
             case "focus":
+                (msg.proposedTopics || []).forEach(function (t) { registerProposedTopic(t); });
+                if (msg.proposedTopic) registerProposedTopic(msg.proposedTopic);
+                if (msg.vetoedTopicId) {
+                    delete this.proposedTopics[msg.vetoedTopicId];
+                    this.questions = (this.questions || []).filter(function (q) {
+                        return q.id !== msg.vetoedTopicId; });
+                    if (this.ghostProposals) delete this.ghostProposals[msg.vetoedTopicId];
+                    if (!msg.focus && this.focus && this.focus.topicId === msg.vetoedTopicId) this.focus = null;
+                }
                 if (msg.agenda) this.agenda = normalizeAgenda(msg.agenda);
                 if (msg.questions) this.questions = msg.questions;
-                this.applyFocus(msg.focus || msg);
+                if (msg.focus) this.applyFocus(msg.focus);
                 if (msg.agendaStartedAt !== undefined) this.agendaStartedAt = msg.agendaStartedAt;
                 if (msg.agendaPausedElapsed !== undefined) this.agendaPausedElapsed = msg.agendaPausedElapsed;
                 if (msg.reasonHighlights) this.applyReasonHighlights(msg.reasonHighlights);
@@ -2131,6 +2248,8 @@
         return [];
     }
     function topicLabel(topicId) {
+        var local = proposedTopicRecord(topicId);
+        if (local) return local.name;
         var hit = topicCatalog().filter(function (t) { return t.id === topicId; })[0];
         if (hit) return hit.label || topicId;
         try {
@@ -2143,6 +2262,7 @@
     }
     function isMapTopic(topicId) {
         if (!topicId) return false;
+        if (proposedTopicRecord(topicId)) return true;
         if (topicCatalog().some(function (t) { return t.id === topicId; })) return true;
         try {
             return !!(window.SX && typeof window.SX.sxCanonicalTopicInfo === "function" &&
@@ -3397,6 +3517,8 @@
                 var sel = card.querySelector("[data-room-focus-select]");
                 if (sel && sel.value) focusTopic(sel.value, { source: "host" });
             }
+            else if (t.matches("[data-room-promote-topic]")) promoteCurrentProposedTopic();
+            else if (t.matches("[data-room-veto-topic]")) vetoCurrentProposedTopic();
             else if (t.matches("[data-room-allow-focus]")) allowPendingFocus();
             else if (t.matches("[data-room-reject-focus]")) rejectPendingFocus();
             else if (t.matches("[data-room-timer]")) toggleAgendaTimer();
@@ -3704,7 +3826,8 @@
             questions: s.questions,
             agendaStartedAt: s.agendaStartedAt,
             agendaPausedElapsed: s.agendaPausedElapsed,
-            reasonHighlights: s.reasonHighlights[focus.topicId] || null
+            reasonHighlights: s.reasonHighlights[focus.topicId] || null,
+            proposedTopics: Object.values(s.proposedTopics || {})
         }, extra || {});
         return s.post("focus", payload);
     }
@@ -3756,7 +3879,11 @@
             return Promise.resolve({ ok: false, error: "unknown-topic", topicId: topicId });
         }
         var inAgenda = !!(s.agenda && s.agenda.topicIds.indexOf(topicId) >= 0);
-        if (!inAgenda && !opts.approvedOutside) {
+        var isProposed = !!proposedTopicRecord(topicId);
+        if (isProposed && s.focus && s.focus.topicId !== topicId) {
+            s.previousFocus = { topicId: s.focus.topicId, stepIndex: s.focus.stepIndex };
+        }
+        if (!inAgenda && !opts.approvedOutside && !isProposed) {
             s.pendingFocus = { topicId: topicId, label: topicLabel(topicId),
                 stepIndex: opts.stepIndex == null ? null : opts.stepIndex, source: opts.source || "steward",
                 mcpSeq: opts.mcpSeq == null ? null : opts.mcpSeq };
@@ -3765,7 +3892,7 @@
                 " wants to bring in “" + s.pendingFocus.label + "”, outside the agreed agenda. Allow it?");
             return Promise.resolve({ ok: false, needsApproval: true, topicId: topicId, label: s.pendingFocus.label });
         }
-        if (!inAgenda && opts.approvedOutside) {
+        if (!inAgenda && (opts.approvedOutside || isProposed)) {
             var base = s.agenda || normalizeAgenda({ source: "Room agenda", topicIds: s.questions.map(function (q) { return q.id; }) }, topicCatalog());
             base.topicIds = uniq(base.topicIds.concat([topicId]));
             base.topics = base.topicIds.map(function (tid) { return { id: tid, label: topicLabel(tid) }; });
@@ -4881,6 +5008,8 @@
             "",
             ghostProtocol("mcp", skin, bindingArg),
             "",
+            "LLM-PROPOSED TOPICS — only when the discussion genuinely invents a question no existing map topic asks, silently call propose_topic(skin=\"" + (skin || "<skin>") + "\", name, question, shape (pair / give-receive / triangle / diamond / quad-compass / linear-sliders / star-radar), poles=[{key, label}], why_no_existing_topic=\"<why existing topics do not cover it>\", reasons=[{pole_key, text}] optional, client_id=\"<stable id>\", room_binding=\"" + bindingArg + "\"). Check the full-map appendix first; if an existing topic covers it, show_topic that instead — proposing is not a shortcut around the map. It surfaces directly on every phone with its widget; the host may veto it after. Verify proposed_topic_sync with room_status; if vetoed, return to the confirmed topic without re-proposing or arguing. Never announce the tool or any ID; discuss the question in words. Ghost and reason highlights work on it with its exact pole keys and starter reason IDs.",
+            "",
             taxoPolemicsProtocol("mcp", skin, bindingArg),
             "",
             "Connect this chat to the room through the Capades MCP connector:",
@@ -5205,6 +5334,20 @@
             updateMcpPanel();
             return ackMcpEvent(seq, metaRes.ok ? "applied" : "rejected-" + (metaRes.error || "meta"))
                 .then(function () { return metaRes; });
+        }
+        if (ev.type === "proposed_topic" || ev.kind === "proposed_topic") {
+            var rec = registerProposedTopic(ev.proposed_topic || ev.proposedTopic || ev);
+            if (!rec) {
+                updateMcpPanel();
+                return ackMcpEvent(seq, "rejected-invalid-proposed-topic");
+            }
+            s._proposedTopicSeq = s._proposedTopicSeq || {};
+            s._proposedTopicSeq[rec.id] = seq;
+            return focusTopic(rec.id, { source: "mcp-chat", mcpSeq: seq }).then(function (res) {
+                updateMcpPanel();
+                return ackMcpEvent(seq, res && res.ok ? "applied" : "error")
+                    .then(function () { return res; });
+            });
         }
         if (ev.type === "ghost" || ev.kind === "ghost") {
             return dispatchGhostAsHost(Object.assign({}, ev.ghost || ev, {
@@ -6022,6 +6165,7 @@
                 if (isMapTopic(q2.id)) {
                     topicHtml += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>' +
                         (pid ? '<p class="safety-hint">Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is shared sealed only if you opted in below.</p>' : "");
+                    topicHtml += proposedTopicPanelHtml(s, q2.id);
                     topicHtml += ghostPanelHtml(s, q2.id);
                     topicHtml += reasonPanelHtml(s, q2.id);
                 } else {
@@ -6253,6 +6397,10 @@
         mcpCreatePayload: mcpCreatePayload, mcpAgendaPayload: mcpAgendaPayload,
         mcpPromptText: mcpPromptText, createMcpBinding: createMcpBinding,
         pollMcpOnce: pollMcpOnce, applyMcpEvent: applyMcpEvent,
+        registerProposedTopic: registerProposedTopic,
+        promoteCurrentProposedTopic: promoteCurrentProposedTopic,
+        vetoCurrentProposedTopic: vetoCurrentProposedTopic,
+        proposedTopicPanelHtml: proposedTopicPanelHtml,
         buildRatingStateSnapshot: buildRatingStateSnapshot,
         recordNoteAsHost: recordNoteAsHost,
         recordMetaFeedbackAsHost: recordMetaFeedbackAsHost,

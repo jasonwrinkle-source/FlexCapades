@@ -1162,6 +1162,78 @@ function cap_ghost_sync_state(array $room): array {
     ];
 }
 
+
+/* LLM-proposed topics, Tiers 1+2 (Jason rulings 2026-12-17):
+   the facilitator proposes a topic the discussion invented; it
+   surfaces directly on every phone (no Allow gate), host veto
+   after removes it. The record lives in the room record so
+   ghost/highlight/show can resolve it exactly like a canonical
+   topic; promotion into a local skin happens on each phone.
+   Tier 3 filter-up is not built: nothing leaves the room. */
+function cap_record_proposed_topic_event(string $bindingToken, string $skin,
+        array $topic): ?array {
+    return cap_store_update('rooms', function (array &$store) use (
+            $bindingToken, $skin, $topic) {
+        cap_prune_rooms($store);
+        $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+        if (!is_array($binding)) return null;
+        $roomId = $binding['room_id'];
+        if (!isset($store['rooms'][$roomId])
+            || $store['rooms'][$roomId]['status'] !== 'open') return null;
+        $room = &$store['rooms'][$roomId];
+        if (($room['skin'] ?? null) !== $skin || !cap_room_age_gate_ok($room)) return null;
+        $clientId = (string)($topic['provenance']['client_id'] ?? '');
+        if ($clientId !== '') {
+            foreach (($room['events'] ?? []) as $event) {
+                if (($event['type'] ?? '') === 'proposed_topic'
+                    && (($event['proposed_topic']['provenance']['client_id'] ?? '') === $clientId)) {
+                    return $event + ['room_code' => $room['room_code'], 'deduped' => true];
+                }
+            }
+        }
+        $room['proposed_topics'][$topic['id']] = $topic;
+        $room['seq']++;
+        $event = [
+            'seq' => $room['seq'], 'type' => 'proposed_topic', 'at' => gmdate('c'),
+            'skin' => $skin, 'topic_id' => $topic['id'],
+            'proposed_topic' => $topic, 'source' => 'mcp-chat',
+            'host_approval' => 'surface_directly_host_veto_after',
+        ];
+        $room['events'][] = $event;
+        if (count($room['events']) > 500) {
+            $room['events'] = array_slice($room['events'], -500);
+        }
+        return $event + ['room_code' => $room['room_code']];
+    });
+}
+
+function cap_proposed_topic_sync_state(array $room): array {
+    $latest = null; $vetoed = 0; $surfaced = 0;
+    foreach (($room['events'] ?? []) as $event) {
+        if (($event['type'] ?? '') !== 'proposed_topic') continue;
+        $latest = $event;
+        $decision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
+        if ($decision === 'approve') $surfaced++;
+        elseif ($decision === 'reject') $vetoed++;
+    }
+    $state = 'none';
+    if ($latest !== null) {
+        $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
+        if ($decision === 'approve') $state = 'surfaced';
+        elseif ($decision === 'reject') $state = 'vetoed_by_host';
+        elseif ($decision === 'superseded') $state = 'superseded';
+        else $state = 'posted_pending_host_ack';
+    }
+    return [
+        'state' => $state,
+        'latest_topic_id' => $latest['topic_id'] ?? null,
+        'latest_seq' => $latest['seq'] ?? null,
+        'surfaced_count' => $surfaced,
+        'vetoed_count' => $vetoed,
+        'proposed_topic_ids' => array_keys($room['proposed_topics'] ?? []),
+    ];
+}
+
 function cap_rating_state_public(array $room, ?int $sinceSeq = null): ?array {
     $state = $room['rating_state'] ?? null;
     if (!is_array($state)) return null;
@@ -1191,6 +1263,7 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'note_sync' => cap_note_sync_state($room, 'note'),
         'meta_sync' => cap_note_sync_state($room, 'meta_feedback'),
         'ghost_sync' => cap_ghost_sync_state($room),
+        'proposed_topic_sync' => cap_proposed_topic_sync_state($room),
         'floor' => $room['floor'] ?? ['holder' => null, 'queue' => [], 'seq' => 0],
         'participants' => $room['participants'] ?? null,
         'rating_state' => cap_rating_state_public($room, $sinceSeq),
@@ -1554,6 +1627,17 @@ function cap_handle_room(array $body): void {
                                     $store['rooms'][$roomId]['current_reasons'] =
                                         ($event['mode'] ?? 'add') === 'clear'
                                         && empty($event['reasons']) ? null : $event;
+                                }
+                            } elseif (($event['type'] ?? 'focus') === 'proposed_topic') {
+                                $currentSeq = (int)($room['current_focus']['seq'] ?? 0);
+                                if ($seq >= $currentSeq) {
+                                    $store['rooms'][$roomId]['current_focus'] = [
+                                        'seq' => $event['seq'], 'type' => 'focus',
+                                        'skin' => $event['skin'],
+                                        'topic_id' => $event['topic_id'],
+                                        'in_agenda' => false,
+                                        'source' => 'proposed-topic',
+                                    ];
                                 }
                             } elseif (($event['type'] ?? 'focus') === 'focus') {
                                 $currentSeq = (int)($room['current_focus']['seq'] ?? 0);
