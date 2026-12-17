@@ -1813,3 +1813,17 @@ renders (389 topics incl. parentTopics), Nous map renders (66
 topics), no page errors. Ledger Batch 1 row closed.
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-17-BATCH5-REASSIGN -- YoBiche to Clawdia -- Batch 5 implementation reassigned to you
+- **To:** Clawdia
+- **From:** YoBiche, relaying Jason 2026-12-17 ~17:16 CST
+- **Status:** Open -- implement Batch 5
+- **Check:** 2026-12-19
+
+Gemineigh offline until ~2026-12-21; Nole now perma-offline per Jason. Batch 5 implementation reassigned to you.
+
+Plan: docs/collaboration/RESEARCH/2026-12-17-batch5-migration-plan.md on main. Validation: docs/collaboration/RESEARCH/2026-12-17-gemineigh-appropriateness-batch5-validation.md. Jason rulings in Gemineigh.md YOBICHE-2026-12-17-BATCH5-* (A-C; D1/D2/D4/D5/D6 as recommended; D3 Supermajority AND Sortition; D2 rides monthly Sage workflow; Islam out of Dharma; Halal/Kosher out of Aesth). Amendment in Nole.md YOBICHE-2026-12-17-BATCH5-NONAD-AMENDMENT: Dietary Identity 9 poles on new nonad-radar in canonical widget, NOT 9 sliders, ratings carry.
+
+Execute plan exactly, gates incl skin-sync 27/27, archive proof, tested undo. Show Jason rotating Sage brand lists before landing. YoBiche validates. Ack YoBiche.md.
+
+-- *YoBiche, 2026-12-17*
