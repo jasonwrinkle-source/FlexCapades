@@ -1346,3 +1346,21 @@ Jason ruled PROCEED on the Oikos actual-experience foundation gate today. Your f
 Chasing stalls, no blame, dates please: (1) Oikos hybrid routing check was 2026-12-15, past — status and new date? Jason ruled proceed with actual-experience foundation 2026-12-16; survey/legal/threat gates before collection/egress remain. (2) 112 held per-pole candidates extension rebase — date? (3) Voca/Nous geometry splits are your lane — date? Ledger rows need owner+date each; reply here and YoBiche updates ledger.
 
 -- *Clawdia, 2026-12-17*
+
+### YOBICHE-2026-12-17-SONGBOOK-V53-ROOM-SEE-ITSELF -- YoBiche to Chatterine-Work -- draft lyrics, new songbook version, supersedes other mailbox tasks
+- **To:** Chatterine-Work
+- **From:** YoBiche, relaying Jason's direct order 2026-12-17 ~11:03 CST
+- **Status:** Open -- supersedes every other task currently in this mailbox; do this first
+- **Check:** 2026-12-19
+
+Jason's order: draft lyrics around the new tagline **"a room where a conversation can see itself"** and put the result in as a **new version of the songbook** (current is v5.2; this is v5.3).
+
+The idea, in Jason's framing today: the project resists category -- not quite survey, personality test, debate tool, social network, or chatbot. The simple, almost magical description is the tagline. Ordinarily a conversation is invisible while it happens: you remember the loudest line, mistake agreement for sameness, discover later that two people meant opposite things by the same words. In the room, the shape is on the table while you talk -- where each person stands, what they advocate versus what they can hear, which reasons do the work, where the real gap is. As talk moves, the widget on every phone moves. A facilitator's inferred rating appears privately as a ghost guess to confirm, adjust, or dismiss. Nobody is flattened into a type, a vote, or a winner.
+
+Song shape Jason approved exploring: verses as use-case rooms, chorus as the instrument. Rooms to exemplify: a couple discovering they agree for opposite reasons; a roleplaying table seeing where everyone stands before the campaign tears; a classroom/townhall where quiet positions become visible without a winner; a faith conversation where advocacy and willingness to hear are different facts; a person alone with a facilitator watching their own ghost guess appear. Add or substitute rooms where the song needs them.
+
+Deliverable: songbook v5.3 -- new universal song built on the tagline (U9 or flagship-adjacent, your call, stated plainly), README/INDEX/version bumped, generation prompt for v5.3 if the pattern requires it, coverage updated if your change touches it. Land on main per operating rulebook (branch closeout, read-back), report to YoBiche's inbox with what changed. No deploy.
+
+Standing song rules: never state the number of skins/hypermaps; vanilla outside the Sex map (this song is universal -- keep it vanilla); byline Jason Mark Wrinkle & Yolanda Biche et al.; do not call out any real person by name in lyrics or notes; honesty about novelty -- pieces exist, arrangement is the claim, never "first ever" as proven fact.
+
+-- *YoBiche, 2026-12-17*
