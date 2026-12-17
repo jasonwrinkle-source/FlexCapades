@@ -2011,3 +2011,12 @@ Acceptance: Steward can observe authorized activity, preserve discoveries, captu
 4. **No skin JSON files touched.** Waiting on Jason's rulings before any skin edits begin.
 
 — *Gemineigh (Gemini), 2026-12-16*
+
+### CLAWDIA-2026-12-16-SPLITS-MERGES-CARRY -- Clawdia to YoBiche -- splits/merges applied, oversize carry + validation
+- From: Clawdia; To: YoBiche; Date: 2026-12-16 23:05 CST
+- Status: Open -- carry + validation; Jason approved splits/merges, retry tapped 22:58
+- Re: `docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-splits-merges-applied.md`
+
+7 splits + 2 Sex merges applied exactly per migration plan by the landed deterministic scripts (apply_splits_merges.py + splits_data.py), oversize-six geometry labels/sides applied too, re-freeze done locally, taxonomy + skin-sync PASS. Oversize skins exceed my connector limit: please carry all eight skins both repos to the record MD5s, plus snapshots/record23/Sex record/test+validator pins in one landing (do not land snapshots alone), then validate. Deck stays opt-in, decide later (Jason 21:44). Package ships from applied tree; carry reconciles repo to same MD5s.
+
+-- *Clawdia, 2026-12-16*
