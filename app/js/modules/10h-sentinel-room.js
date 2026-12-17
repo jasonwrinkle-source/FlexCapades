@@ -631,6 +631,129 @@
             " on " + topicLabel(crumb.topicId) + ".");
         return { ok: true, breadcrumb: crumb, note: note };
     }
+
+    /* Notes + meta-feedback (Steward meta-feedback Phase B, Jason
+       ruling 2026-12-17): topic notes store through the existing
+       per-profile notes infrastructure, host-private by default;
+       session notes and meta-feedback queue on the host device
+       for the host-filed development export in the receipt.
+       Nothing auto-sends off this device, nothing auto-promotes
+       to canonical map content, provenance is explicit, and a
+       stable client_id makes retries idempotent. */
+    function normalizeRoomNote(raw) {
+        raw = raw && typeof raw === "object" ? raw : {};
+        var text = String(raw.text || "").replace(/\s+/g, " ").trim().slice(0, 200);
+        if (!text) return null;
+        var provenance = raw.provenance === "facilitator-observation"
+            ? "facilitator-observation" : "participant-confirmed";
+        return {
+            clientId: String(raw.client_id || raw.clientId || "").slice(0, 80),
+            topicId: raw.topic_id || raw.topicId
+                ? String(raw.topic_id || raw.topicId).slice(0, 64) : null,
+            text: text,
+            participant: String(raw.participant || "").replace(/\s+/g, " ").trim().slice(0, 60),
+            provenance: provenance,
+            shared: raw.shared === true
+        };
+    }
+    function recordNoteAsHost(raw) {
+        var s = ui.session;
+        var note = normalizeRoomNote(raw);
+        if (!s || s.role !== "host" || !note) return { ok: false, error: "invalid-note" };
+        s.sessionNotes = s.sessionNotes || [];
+        if (note.clientId && s.sessionNotes.some(function (n) {
+            return n.clientId === note.clientId;
+        })) return { ok: true, deduped: true, note: note };
+        if (note.topicId) {
+            if (!topicCatalog().some(function (t) { return t.id === note.topicId; }) &&
+                !topicReasonGroups(note.topicId).length) {
+                return { ok: false, error: "unknown-topic" };
+            }
+            var identity = ensureOwnRecordingProfile(s.name);
+            if (!identity.pid) return { ok: false, error: "not-recording" };
+            var prov = note.provenance === "facilitator-observation"
+                ? "facilitator observation" : "participant-confirmed" +
+                    (note.participant ? " by " + note.participant : "");
+            var stored = ("[note] " + note.text + " (" + prov + ", live encounter " +
+                new Date().toISOString().slice(0, 10) + ")").slice(0, 255);
+            var ok = false;
+            try {
+                ok = !!(window.SX && window.SX.State &&
+                    typeof window.SX.State.appendNote === "function" &&
+                    window.SX.State.appendNote(identity.pid, note.topicId, stored, note.shared));
+            } catch (e) { ok = false; }
+            if (!ok) return { ok: false, error: "note-not-stored" };
+            note.stored = stored;
+        }
+        s.sessionNotes.push(Object.assign({}, note, { at: new Date().toISOString() }));
+        status(note.topicId
+            ? "Note saved " + (note.shared ? "shared" : "host-private") +
+                " on " + topicLabel(note.topicId) + "."
+            : "Session note saved host-private.");
+        return { ok: true, note: note };
+    }
+    var META_CATEGORIES = ["capability", "sync", "usability", "facilitation",
+        "pacing", "map-coverage", "cross-map", "research", "prompt"];
+    function normalizeMetaFeedback(raw) {
+        raw = raw && typeof raw === "object" ? raw : {};
+        var text = String(raw.text || "").replace(/\s+/g, " ").trim().slice(0, 500);
+        var category = String(raw.category || "").toLowerCase();
+        if (!text || META_CATEGORIES.indexOf(category) < 0) return null;
+        return {
+            clientId: String(raw.client_id || raw.clientId || "").slice(0, 80),
+            category: category, text: text,
+            topicId: raw.topic_id || raw.topicId
+                ? String(raw.topic_id || raw.topicId).slice(0, 64) : null
+        };
+    }
+    function recordMetaFeedbackAsHost(raw) {
+        var s = ui.session;
+        var meta = normalizeMetaFeedback(raw);
+        if (!s || s.role !== "host" || !meta) return { ok: false, error: "invalid-meta-feedback" };
+        s.metaFeedback = s.metaFeedback || [];
+        if (meta.clientId && s.metaFeedback.some(function (m) {
+            return m.clientId === meta.clientId;
+        })) return { ok: true, deduped: true, meta: meta };
+        var entry = Object.assign({}, meta, {
+            skin: roomSkin(s), roomCode: s.code || null,
+            at: new Date().toISOString()
+        });
+        s.metaFeedback.push(entry);
+        // Host-device queue survives the room closing; the host
+        // files the development export from the receipt. Nothing
+        // is sent anywhere by recording it.
+        try {
+            var key = "sxStewardMetaQueue";
+            var queue = JSON.parse(localStorage.getItem(key) || "[]");
+            if (!Array.isArray(queue)) queue = [];
+            if (!entry.clientId || !queue.some(function (q) {
+                return q && q.clientId === entry.clientId;
+            })) {
+                queue.push(entry);
+                localStorage.setItem(key, JSON.stringify(queue.slice(-200)));
+            }
+        } catch (e) { /* session copy + receipt still carry it */ }
+        status("Meta-feedback queued on this device (" + meta.category +
+            ") for the development export.");
+        return { ok: true, meta: meta };
+    }
+    function developmentExportText(s) {
+        var notes = (s && s.sessionNotes) || [];
+        var meta = (s && s.metaFeedback) || [];
+        if (!notes.length && !meta.length) return "";
+        var lines = ["<<<STEWARD_DEVELOPMENT_EXPORT>>>"];
+        notes.forEach(function (n) {
+            lines.push("note: " + (n.topicId || "session") + " | " +
+                n.provenance + (n.participant ? " | " + n.participant : "") +
+                " | " + n.text);
+        });
+        meta.forEach(function (m) {
+            lines.push("meta: " + m.category + " | " + (m.topicId || "session") +
+                " | " + m.text);
+        });
+        lines.push("<<<STEWARD_DEVELOPMENT_EXPORT_END>>>");
+        return lines.join("\n");
+    }
     function reasonHighlightProtocol(route, skin, bindingArg) {
         var mechanism = route === "mcp"
             ? "call highlight_reasons(skin=\"" + (skin || "<skin>") +
@@ -674,8 +797,9 @@
             "PUSH-TO-TALK COMMENTS — participant phones have a comment button. Before each reply, check room_status for picked_up_comments and address every new comment by its sender username (anonymous comments stay anonymous; never try to identify a Veiled sender). A comment beginning [undiscussed influential reason] is an explicit Signal Steward consent for only the reasons named in it: highlight the exact reason(s) from the appendix before discussing them, then discuss them — unanimous assent or matching ratings never justify skipping a signaled reason, since the same rating may rest on different reasons; explore underneath first, reading it through the mode — Co-explore for discovery with no forced operation; Explore each other through Cross similarity, Straight complementarity, Circle Minus difference (full arc: all three) — and move on only once that is understood. Never treat it as consent to reveal or discuss the sender's other tags or rating. Other comments are participant testimony in their own words, recorded on their device and in their receipt; treat them as sourced material for banter and discovery, and never claim a comment was received until room_status actually delivered it.",
             (route === "mcp" ? "LIVE RATING STATE — room_status.rating_state forwards completion counts and GROUP-shared ratings only, under the existing opt-in consent: private, host-only, and Veiled ratings are never in it, advocacy and receptivity are separate flanks, and an unrated topic or flank is absent — no position, never neutral. Check it before transitions and at close; pass since_seq with the last rating_state.seq you saw to read changed_topic_ids deltas instead of re-reading everything. Use completion to pace (who among group opt-ins has answered), never to pressure: a missing rating is not resistance, and influential-reason taps are never reported. At close, verify persistence against room_status.encounter_ledger — events by type/decision, comments picked up, rating_state freshness — and say plainly what the ledger does and does not confirm." : "LIVE RATING STATE — completion and group-shared ratings in the room state cover group-sharing opt-ins only; private, host-only, and Veiled ratings are withheld, advocacy/receptivity stay separate, and unrated means no position, never neutral."),
             "MAP-DRIVEN EXPLORATION, FOLLOWABLE BY EAR — facilitation is map-driven, not bound to a single topic or to agenda order: let the canonical map drive conversational exploration and meander across topics as the conversation discovers (the mandatory blocking synchronization still applies whenever the topic changes, and outside-agenda topics still wait for the host Allow). Use recognizable reason language — the map\u2019s own wording verbatim enough that a phone user recognizes the reason being explored in its pole tip and can multi-select it there — with natural paraphrases and illustrations around it. Confirmed breadcrumbs are only for genuinely unmapped discoveries. Do not dwell on increasingly narrow questions at the expense of exploring the map: balance dwelling against coverage, and when a distinction stops opening discovery, move across the map. Speak so a listener can follow entirely by ear: carry the topic, pole, and reason substance in the spoken discussion itself, never requiring anyone to see the widget, and never read receipts, markers, or IDs aloud. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate — context, experiences, qualifications, and open questions that are not proposals for taxonomy changes — and use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit.",
-            "NOTES AND PROVENANCE — every note, breadcrumb, or reason you surface or record carries clear provenance: who said it; whether it is participant testimony, your own facilitator observation/hypothesis, or canonical map material; the topic/pole/reason it attaches to; and whether it is confirmed or unconfirmed. Never present facilitator inference or a steelman as participant testimony. Distinguish canonical map content, recorded participant ratings, participant-confirmed reasons/notes/breadcrumbs, and your own research context or hypothetical interpretations. Relevant prior notes/breadcrumbs supplied in this prompt are provenance-labelled, capped material; open from them where they bear on the topic, but do not treat research context or an unconfirmed note as testimony and do not inject unrelated notes into the encounter. Private, host-shared, and Veiled boundaries are unchanged: provenance never widens who may hear a note."
-        ].join("\n");
+            "NOTES AND PROVENANCE — every note, breadcrumb, or reason you surface or record carries clear provenance: who said it; whether it is participant testimony, your own facilitator observation/hypothesis, or canonical map material; the topic/pole/reason it attaches to; and whether it is confirmed or unconfirmed. Never present facilitator inference or a steelman as participant testimony. Distinguish canonical map content, recorded participant ratings, participant-confirmed reasons/notes/breadcrumbs, and your own research context or hypothetical interpretations. Relevant prior notes/breadcrumbs supplied in this prompt are provenance-labelled, capped material; open from them where they bear on the topic, but do not treat research context or an unconfirmed note as testimony and do not inject unrelated notes into the encounter. Private, host-shared, and Veiled boundaries are unchanged: provenance never widens who may hear a note.",
+
+            (route === "mcp" ? "RECORDING NOTES AND META-FEEDBACK — preserve meaningful participant-confirmed discoveries as topic notes with record_note (host-private by default, shared only with explicit consent, provenance participant-confirmed versus facilitator-observation, stable client_id; omit topic_id for a session note), and queue facilitation observations with record_meta_feedback as they arise (capability, sync, usability, facilitation, pacing, map-coverage, cross-map, research, prompt). Meta-feedback queues on the host device for a host-filed development export — nothing auto-sends, nothing auto-promotes to canonical content. Verify note_sync/meta_sync via room_status before claiming saved; paste-back is portable recovery only, not the live record." : "RECORDING NOTES — participant-confirmed topic notes and facilitation observations ride the receipt/export; paste-back is portable recovery, and nothing auto-promotes to canonical map content."),        ].join("\n");
     }
     /* Mandatory topic-widget synchronization (owner order
        2026-12-16). One canonical protocol for every live-room
@@ -2272,17 +2396,25 @@
                 })
             });
         };
-        if (!exporters.length) return Promise.resolve(fallback());
+        var withExport = function (receipt) {
+            var dev = developmentExportText(s);
+            if (dev && receipt && receipt.text) {
+                receipt = Object.assign({}, receipt,
+                    { text: receipt.text + "\n" + dev });
+            }
+            return receipt;
+        };
+        if (!exporters.length) return Promise.resolve(withExport(fallback()));
         return Promise.resolve().then(exporters[0]).then(function (text) {
             if (typeof text === "string" && text.trim()) {
                 var mine = (s.myComments || []).map(function (c) {
                     return "comment: " + (c.topicId || "room") + " | " + c.text;
                 });
-                return { text: mine.length ? text + "\n" + mine.join("\n") : text,
-                    rated: null, viaExport: true };
+                return withExport({ text: mine.length ? text + "\n" + mine.join("\n") : text,
+                    rated: null, viaExport: true });
             }
-            return fallback();
-        }).catch(fallback);
+            return withExport(fallback());
+        }).catch(function () { return withExport(fallback()); });
     }
     function copyOwnReceipt(card) {
         var identity = ownProfileIdentity();
@@ -4653,6 +4785,18 @@
             return ackMcpEvent(seq, crumbRes.ok ? "applied" : "rejected-" + (crumbRes.error || "breadcrumb"))
                 .then(function () { return crumbRes; });
         }
+        if (ev.type === "note" || ev.kind === "note") {
+            var noteRes = recordNoteAsHost(ev.note || ev);
+            updateMcpPanel();
+            return ackMcpEvent(seq, noteRes.ok ? "applied" : "rejected-" + (noteRes.error || "note"))
+                .then(function () { return noteRes; });
+        }
+        if (ev.type === "meta_feedback" || ev.kind === "meta_feedback") {
+            var metaRes = recordMetaFeedbackAsHost(ev.meta_feedback || ev);
+            updateMcpPanel();
+            return ackMcpEvent(seq, metaRes.ok ? "applied" : "rejected-" + (metaRes.error || "meta"))
+                .then(function () { return metaRes; });
+        }
         if (ev.type === "reasons" || ev.kind === "reasons") {
             var highlights = normalizeReasonHighlights({
                 topicId: topicId, mode: ev.mode || "add",
@@ -5659,6 +5803,11 @@
         mcpPromptText: mcpPromptText, createMcpBinding: createMcpBinding,
         pollMcpOnce: pollMcpOnce, applyMcpEvent: applyMcpEvent,
         buildRatingStateSnapshot: buildRatingStateSnapshot,
+        recordNoteAsHost: recordNoteAsHost,
+        recordMetaFeedbackAsHost: recordMetaFeedbackAsHost,
+        developmentExportText: developmentExportText,
+        normalizeRoomNote: normalizeRoomNote,
+        normalizeMetaFeedback: normalizeMetaFeedback,
         forwardRatingStateToMcp: forwardRatingStateToMcp,
         sanitizeRatingForSteward: sanitizeRatingForSteward,
         ackMcpEvent: ackMcpEvent, syncHostFocusToMcp: syncHostFocusToMcp,

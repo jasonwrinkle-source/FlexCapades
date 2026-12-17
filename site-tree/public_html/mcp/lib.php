@@ -923,6 +923,84 @@ function cap_encounter_ledger(array $room): array {
 }
 
 
+
+/* Notes + meta-feedback sync (Steward meta-feedback Phase B,
+   Jason ruling 2026-12-17): record_note stores a topic/session
+   note on the host phone, host-private by default;
+   record_meta_feedback queues a development observation on the
+   host device for a host-filed export — nothing auto-sends off
+   the host device, nothing auto-promotes to canonical map
+   content, facilitator interpretation is never stored as
+   testimony (provenance is explicit), and the Sex adult-room
+   gate applies exactly as for breadcrumbs. Stable client_id
+   makes retries idempotent. */
+function cap_record_room_note_event(string $bindingToken, string $skin,
+        string $type, ?string $topicId, array $payload): ?array {
+    return cap_store_update('rooms', function (array &$store) use (
+            $bindingToken, $skin, $type, $topicId, $payload) {
+        cap_prune_rooms($store);
+        $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+        if (!is_array($binding)) return null;
+        $roomId = $binding['room_id'];
+        if (!isset($store['rooms'][$roomId])
+            || $store['rooms'][$roomId]['status'] !== 'open') return null;
+        $room = &$store['rooms'][$roomId];
+        if (($room['skin'] ?? null) !== $skin || !cap_room_age_gate_ok($room)) return null;
+        $clientId = (string)($payload['client_id'] ?? '');
+        if ($clientId !== '') {
+            foreach (($room['events'] ?? []) as $event) {
+                if (($event['type'] ?? '') === $type
+                    && (($event[$type]['client_id'] ?? '') === $clientId)) {
+                    return $event + ['room_code' => $room['room_code'],
+                                     'deduped' => true];
+                }
+            }
+        }
+        $room['seq']++;
+        $event = [
+            'seq' => $room['seq'], 'type' => $type, 'at' => gmdate('c'),
+            'skin' => $skin, 'topic_id' => $topicId,
+            $type => $payload, 'source' => 'mcp-chat',
+            'host_approval' => 'pending_host_ack',
+        ];
+        $room['events'][] = $event;
+        if (count($room['events']) > 500) {
+            $room['events'] = array_slice($room['events'], -500);
+        }
+        return $event + ['room_code' => $room['room_code']];
+    });
+}
+
+function cap_note_sync_state(array $room, string $type): array {
+    $latest = null; $confirmed = null; $confirmedCount = 0;
+    foreach (($room['events'] ?? []) as $event) {
+        if (($event['type'] ?? 'focus') !== $type) continue;
+        $latest = $event;
+        if (($room['decisions'][(string)($event['seq'] ?? '')] ?? null) === 'approve') {
+            $confirmed = $event; $confirmedCount++;
+        }
+    }
+    $state = 'none';
+    if ($latest !== null) {
+        $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
+        if ($decision === 'approve') $state = 'confirmed';
+        elseif ($decision === 'reject' || $decision === 'superseded') {
+            $state = $confirmed !== null ? 'confirmed' : 'rejected';
+        } else $state = 'posted_pending_host_ack';
+    }
+    $pick = function ($e) use ($type) {
+        return $e === null ? null : [
+            'seq' => $e['seq'] ?? null, 'skin' => $e['skin'] ?? null,
+            'topic_id' => $e['topic_id'] ?? null,
+            'client_id' => $e[$type]['client_id'] ?? null,
+            'category' => $e[$type]['category'] ?? null,
+        ];
+    };
+    return ['state' => $state, 'confirmed' => $pick($confirmed),
+            'latest_request' => $pick($latest),
+            'confirmed_count' => $confirmedCount];
+}
+
 function cap_rating_state_public(array $room, ?int $sinceSeq = null): ?array {
     $state = $room['rating_state'] ?? null;
     if (!is_array($state)) return null;
@@ -949,6 +1027,8 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'room_sync' => cap_room_sync_state($room),
         'reason_sync' => cap_reason_sync_state($room),
         'breadcrumb_sync' => cap_breadcrumb_sync_state($room),
+        'note_sync' => cap_note_sync_state($room, 'note'),
+        'meta_sync' => cap_note_sync_state($room, 'meta_feedback'),
         'floor' => $room['floor'] ?? ['holder' => null, 'queue' => [], 'seq' => 0],
         'rating_state' => cap_rating_state_public($room, $sinceSeq),
         'encounter_ledger' => cap_encounter_ledger($room),
