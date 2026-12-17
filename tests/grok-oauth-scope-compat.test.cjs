@@ -10,7 +10,10 @@ const mcp = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
 const guide = readFileSync("docs/mcp-room-host-guide-2026-12-16.md", "utf8");
 
 const CAP_SCOPES = ["capades.read", "capades.write"];
-const CAP_COMPAT_SCOPES = ["openid", "profile", "email", "offline_access"];
+const CAP_COMPAT_SCOPES = ["openid", "profile", "email", "offline_access",
+  "name", "given_name", "family_name", "nickname", "picture",
+  "created_at", "updated_at", "identities", "email_verified",
+  "phone", "address"];
 
 function parseScopes(raw) {
   if (raw == null || String(raw).trim() === "") return CAP_SCOPES;
@@ -40,6 +43,7 @@ test("conventional identity scopes are accepted and stripped, not granted", () =
     "openid profile email offline_access",
     "openid capades.read",
     "capades.write offline_access",
+    "openid profile email name given_name family_name nickname picture created_at identities capades.read capades.write",
   ]) {
     assert.deepEqual(parseScopes(raw), CAP_SCOPES, raw);
   }
@@ -52,7 +56,8 @@ test("unknown scopes still fail closed", () => {
 });
 
 test("PHP implements bundle normalization and compat-scope stripping", () => {
-  assert.ok(lib.includes("const CAP_COMPAT_SCOPES = ['openid', 'profile', 'email', 'offline_access'];"));
+  assert.ok(lib.includes("'name', 'given_name', 'family_name', 'nickname', 'picture'"));
+  assert.ok(lib.includes("'created_at', 'updated_at', 'identities', 'email_verified'"));
   assert.ok(lib.includes("array_merge(CAP_SCOPES, CAP_COMPAT_SCOPES)"));
   assert.ok(lib.includes("Normalize any valid"));
   assert.ok(lib.includes("normalized at authentication and refresh"));
@@ -85,6 +90,24 @@ test("pre-bundle narrow tokens are normalized at authentication and refresh", ()
     "authentication treats any valid token as the bundle");
   assert.ok(!lib.includes("'scopes' => $row['scopes']"),
     "stored narrow scopes never reach enforcement");
-  assert.ok(lib.includes("CAP_SCOPES, $row['family'])"),
+  assert.ok(lib.includes("CAP_SCOPES, $row['family'], $row['aud']"),
     "refresh mints bundle tokens and reports the bundle scope");
+});
+
+test("mcp.capades.io metadata and unauthenticated challenge trigger OAuth", () => {
+  assert.ok(lib.includes("function cap_request_issuer()"));
+  assert.ok(lib.includes("'resource' => cap_request_resource()"));
+  assert.ok(lib.includes("'authorization_servers' => [cap_request_issuer()]"));
+  assert.ok(lib.includes("'issuer' => cap_request_issuer()"));
+  assert.ok(lib.includes("in_array($row['aud'] ?? '', CAP_RESOURCE_ALIASES, true)"));
+  assert.ok(mcp.includes("$HTTP_STATUS = $auth === null ? 401 : 403;"));
+  assert.ok(mcp.includes("cap_send_json($HTTP_STATUS,"));
+});
+
+test("WWW-Authenticate challenge is strict ASCII for reqwest/Grok", () => {
+  const fn = lib.slice(lib.indexOf("function cap_www_authenticate"),
+    lib.indexOf("/* ---------- clients:"));
+  assert.ok(!/[^\x00-\x7F]/.test(fn), "no UTF-8 punctuation in header builder");
+  assert.ok(!fn.includes("error_description="), "minimal challenge only");
+  assert.ok(fn.includes("preg_replace('/[^\\x20-\\x7E]/', '', $v)"));
 });

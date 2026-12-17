@@ -80,6 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         . 'discovery at /.well-known/oauth-protected-resource/mcp']);
 }
 $AUTH = cap_authenticate(); // null = anonymous; tools/call is gated per tool
+$HTTP_STATUS = 200;
 
 function fetch_cached(string $url, string $cacheName, int $ttl): string {
     global $PRIVATE;
@@ -875,7 +876,7 @@ function tools_list(): array {
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.write')]],
         ['name' => 'room_status',
-         'description' => 'Status of a bound room: map, agenda, expiry, room_sync (confirmed_topic_id actually on participants phones versus latest_request), rating_state, and encounter_ledger. Host-phone topic changes update the same state, so check room_status before each transition: if confirmed_topic_id differs from your conversational topic, the host moved the room — follow the phones. rating_state is live completion plus GROUP-shared ratings only (existing opt-in consent; private, host-only and Veiled ratings are never included, advocacy/receptivity separate, unrated absent never neutral); pass since_seq with the last rating_state.seq you saw to get changed_topic_ids deltas. encounter_ledger summarizes the one event ledger (events by type/decision, comments, rating-state freshness) so you can verify persistence at close. Influential-reason taps are never reported. ghost_sync reports ghost proposals as counts only (posted/delivered/confirmed-by-participant/dismissed/rejected; no values, names, reasons, or basis). floor identifies the current speaker (tap-to-identify, not seizure or a gag; queue is identification order, anyone may still speak or comment). Use it to verify synchronization after show_topic, pending host approval, or an in-chat widget rendering failure.',
+         'description' => 'Status of a bound room: map, agenda, expiry, room_sync (confirmed_topic_id actually on participants phones versus latest_request), rating_state, and encounter_ledger. Host-phone topic changes update the same state, so check room_status before each transition: if confirmed_topic_id differs from your conversational topic, the host moved the room — follow the phones. rating_state is live completion plus GROUP-shared ratings only (existing opt-in consent; private, host-only and Veiled ratings are never included, advocacy/receptivity separate, unrated absent never neutral); pass since_seq with the last rating_state.seq you saw to get changed_topic_ids deltas. encounter_ledger summarizes the one event ledger (events by type/decision, comments, rating-state freshness) so you can verify persistence at close. Influential-reason taps are never reported. ghost_sync reports ghost proposals as counts only (posted/delivered/confirmed-by-participant/dismissed/rejected; no values, names, reasons, or basis). participants names the host and addressable admitted participants plus Veiled/pending counts (Veiled people are never named), and floor identifies the current speaker (tap-to-identify, not seizure or a gag; queue is identification order, anyone may still speak or comment); both are repeated in the text result for clients that do not surface structuredContent. Use it to verify synchronization after show_topic, pending host approval, or an in-chat widget rendering failure.',
          'inputSchema' => ['type' => 'object',
             'properties' => [
                 'room_binding' => $bindingProp,
@@ -913,7 +914,7 @@ function tools_list(): array {
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.write')]],
         ['name' => 'propose_rating',
-         'description' => 'Propose a provisional GHOST rating (and inferred influential reasons) for one named participant, grounded in their own attributed testimony. This is the required route for inferred ratings: inference is wanted, but committing unconfirmed inference is not, so this never writes a rating. Use record_rating directly only for a widget movement/ghost confirmation or a change the person explicitly requests or authorizes. The dashed ghost appears privately on that participant phone beside their confirmed marker (movement shown), with lightweight Confirm / drag-to-adjust-then-confirm / Dismiss controls; only their confirmation commits to their own profile, dismiss sends nothing authoritative, and the provisional values stay private to them — excluded from comparisons, aggregates, rating_state, and room_status beyond posted/delivered/confirmed/dismissed counts (no values or names back to you). Call silently when testimony genuinely supports a position; abstain on thin evidence by simply not calling, or pass insufficient_evidence=true to record the abstention without posting anything. Never propose for a Veiled, unnamed, silent, or absent participant (rejected plainly), never average or blend flanks (advocacy/receptivity separate; give/receive only on give/receive topics), never treat a missing flank as neutral (omit it), and never announce the proposal, its values, or any ID. Reasons must be exact recorded reason_id/pole_key/flank from the appendix and render distinctly as inferred (the participant may exclude any before confirming). basis must name the attributed testimony in 1-300 characters and is shown only to that participant as provenance. Supply a stable client_id so retries are idempotent; a newer proposal for the same person/topic replaces the unconfirmed ghost. Verify delivery with room_status ghost_sync (posted_pending_host_ack is not delivery). Without room_binding (solo chat), the same tool renders the ghost in the in-chat widget for the person you are talking with, seeded beside their confirmed marker; their Confirm commits through record_rating, Dismiss commits nothing. Sex map: age-gated adult room only, exactly as show_topic.',
+         'description' => 'Propose a provisional GHOST rating (and inferred influential reasons) for one named participant, grounded in their own attributed testimony. This is the required route for inferred ratings: inference is wanted, but committing unconfirmed inference is not, so this never writes a rating. Use record_rating directly only for a widget movement/ghost confirmation or a change the person explicitly requests or authorizes. The dashed ghost appears privately on that participant phone beside their confirmed marker (movement shown), with lightweight Confirm / drag-to-adjust-then-confirm / Dismiss controls; only their confirmation commits to their own profile, dismiss sends nothing authoritative, and the provisional values stay private to them — excluded from comparisons, aggregates, rating_state, and room_status beyond posted/delivered/confirmed/dismissed counts (no values or names back to you). Call silently when testimony genuinely supports a position; abstain on thin evidence by simply not calling, or pass insufficient_evidence=true to record the abstention without posting anything. Never propose for a Veiled, unnamed, silent, or absent participant (rejected plainly), never average or blend flanks (advocacy/receptivity separate; give/receive only on give/receive topics), never treat a missing flank as neutral (omit it), and never announce the proposal, its values, or any ID. Reasons must be exact recorded reason_id/pole_key/flank from the appendix and render distinctly as inferred (the participant may exclude any before confirming). basis must name the attributed testimony in 1-300 characters and is shown only to that participant as provenance. Supply a stable client_id so retries are idempotent; a newer proposal for the same person/topic replaces the unconfirmed ghost. Shape topics such as triangles take poles with every exact pole_key plus intensity, never leaning/appetite. Verify delivery with room_status ghost_sync (posted_pending_host_ack is not delivery; rejected carries latest_rejection_reason, e.g. participant-ambiguous when the same username is on two devices and tap-to-identify has not named the speaking device). Without room_binding (solo chat), the same tool renders the ghost in the in-chat widget for the person you are talking with, seeded beside their confirmed marker; their Confirm commits through record_rating, Dismiss commits nothing. Sex map: age-gated adult room only, exactly as show_topic.',
          'inputSchema' => ['type' => 'object',
             'properties' => [
                 'skin' => ['type' => 'string', 'description' => 'Map id, e.g. questcapades'],
@@ -1077,6 +1078,43 @@ function call_tool(string $name, array $args, array $auth): array {
                 . ($c['anonymous'] ? ' (anonymous; do not try to identify them)' : '')
                 . ' in your next reply.';
         }
+        $participants = $status['participants'] ?? null;
+        $participantText = ' Participants: not reported by host phone yet.';
+        if (is_array($participants)) {
+            $host = $participants['host'] ?? null;
+            $participantText = ' Participants: host '
+                . (is_array($host) ? ($host['anonymous'] ? 'anonymous' : $host['name']) : 'unknown')
+                . '; addressable: '
+                . (!empty($participants['addressable'])
+                    ? implode(', ', $participants['addressable']) : 'none')
+                . '; veiled_count=' . (int)($participants['veiled_count'] ?? 0)
+                . '; admitted_count=' . (int)($participants['admitted_count'] ?? 0)
+                . '; pending_count=' . (int)($participants['pending_count'] ?? 0) . '.';
+        }
+        $floor = $status['floor'] ?? ['holder' => null, 'queue' => []];
+        $holder = $floor['holder'] ?? null;
+        $queueNames = [];
+        foreach (($floor['queue'] ?? []) as $queued) {
+            $queueNames[] = !empty($queued['anonymous'])
+                ? 'anonymous participant' : (string)($queued['name'] ?? 'a participant');
+        }
+        $ghost = $status['ghost_sync'] ?? [];
+        $ghostText = ' Ghost: state=' . ($ghost['state'] ?? 'none')
+            . '; posted=' . (int)($ghost['posted_count'] ?? 0)
+            . '; delivered=' . (int)($ghost['delivered_count'] ?? 0)
+            . '; confirmed=' . (int)($ghost['confirmed_count'] ?? 0)
+            . '; dismissed=' . (int)($ghost['dismissed_count'] ?? 0)
+            . '; rejected=' . (int)($ghost['rejected_count'] ?? 0)
+            . (!empty($ghost['latest_rejection_reason'])
+                ? '; latest_rejection_reason=' . $ghost['latest_rejection_reason'] : '')
+            . '.';
+        $floorText = ' Current speaker: '
+            . (is_array($holder)
+                ? (!empty($holder['anonymous']) ? 'anonymous participant'
+                    : (string)($holder['name'] ?? 'a participant'))
+                : 'none identified')
+            . '; identification queue: '
+            . ($queueNames ? implode(', ', $queueNames) : 'empty') . '.';
         return ['content' => [['type' => 'text',
                     'text' => 'Room ' . $room['room_code'] . ' on ' . $room['skin']
                         . ': ' . $room['status'] . ', room_sync=' . $status['room_sync']['state']
@@ -1084,7 +1122,8 @@ function call_tool(string $name, array $args, array $auth): array {
                         . ', latest_request=' . ($status['room_sync']['latest_request']['topic_id'] ?? 'none')
                         . ', reason_sync=' . $status['reason_sync']['state']
                         . ', focus events to seq ' . $room['seq']
-                        . ', host acked to ' . $room['acked_seq'] . '.' . $commentText]],
+                        . ', host acked to ' . $room['acked_seq'] . '.'
+                        . $participantText . $floorText . $ghostText . $commentText]],
                 'structuredContent' => $status];
     }
     if ($name === 'show_topic') {
@@ -1547,6 +1586,8 @@ function handle_rpc($msg, ?array $auth) {
                 $scope = tool_scope($name);
                 if ($scope !== null
                     && ($auth === null || !in_array($scope, $auth['scopes'], true))) {
+                    global $HTTP_STATUS;
+                    $HTTP_STATUS = $auth === null ? 401 : 403;
                     header('WWW-Authenticate: '
                         . cap_www_authenticate(implode(' ', CAP_SCOPES), 'insufficient_scope'));
                     return $reply(auth_tool_error($scope));
@@ -1591,4 +1632,4 @@ foreach ($msgs as $m) {
     if ($out !== null) $outs[] = $out;
 }
 if (!$outs) { http_response_code(202); exit; }
-cap_send_json(200, $isBatch ? $outs : $outs[0]);
+cap_send_json($HTTP_STATUS, $isBatch ? $outs : $outs[0]);

@@ -335,3 +335,16 @@ assert.equal(overlay.receptivity, undefined);
   console.error(err);
   process.exit(1);
 });
+
+{
+  const roomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  assert.match(roomSrc, /participant-ambiguous/);
+  assert.match(roomSrc, /m\.id === s\.floor\.holder\.id/);
+  assert.match(roomSrc, /if \(!updateGhostPanel\(\)\) renderLive\(true\)/);
+}
+{
+  const roomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  assert.match(roomSrc, /ensureAddressableRoomName/);
+  assert.match(roomSrc, /"Guest-" \+ seed/);
+  assert.match(roomSrc, /store\.setProfileName\(identity\.pid, handle\)/);
+}

@@ -20,7 +20,17 @@ const CAP_SCOPES = ['capades.read', 'capades.write'];
    even though Capades issues no ID token or identity claims. Accept
    and strip these during authorization instead of failing the whole
    link flow with invalid_scope. They never appear in granted scope. */
-const CAP_COMPAT_SCOPES = ['openid', 'profile', 'email', 'offline_access'];
+const CAP_COMPAT_SCOPES = ['openid', 'profile', 'email', 'offline_access',
+    'name', 'given_name', 'family_name', 'nickname', 'picture',
+    'created_at', 'updated_at', 'identities', 'email_verified',
+    'phone', 'address'];
+function cap_request_issuer(): string {
+    $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+    $host = preg_replace('/:\d+$/', '', $host);
+    return $host === 'mcp.capades.io'
+        ? 'https://mcp.capades.io/mcp' : CAP_ISSUER;
+}
+function cap_request_resource(): string { return cap_request_issuer(); }
 const CAP_ACCESS_TTL = 3600;
 const CAP_REFRESH_TTL = 2592000;      // 30 days, rotated on every use
 const CAP_CODE_TTL = 300;
@@ -168,8 +178,8 @@ function cap_prune_rooms(array &$store): void {
 
 function cap_protected_resource_metadata(): array {
     return [
-        'resource' => CAP_RESOURCE,
-        'authorization_servers' => [CAP_ISSUER],
+        'resource' => cap_request_resource(),
+        'authorization_servers' => [cap_request_issuer()],
         'scopes_supported' => CAP_SCOPES,
         'bearer_methods_supported' => ['header'],
         'resource_name' => 'Capades topic widgets',
@@ -179,10 +189,10 @@ function cap_protected_resource_metadata(): array {
 
 function cap_authorization_server_metadata(): array {
     return [
-        'issuer' => CAP_ISSUER,
-        'authorization_endpoint' => CAP_ISSUER . '/authorize',
-        'token_endpoint' => CAP_ISSUER . '/token',
-        'registration_endpoint' => CAP_ISSUER . '/register',
+        'issuer' => cap_request_issuer(),
+        'authorization_endpoint' => cap_request_issuer() . '/authorize',
+        'token_endpoint' => cap_request_issuer() . '/token',
+        'registration_endpoint' => cap_request_issuer() . '/register',
         'response_types_supported' => ['code'],
         'grant_types_supported' => ['authorization_code', 'refresh_token'],
         'code_challenge_methods_supported' => ['S256'],
@@ -195,12 +205,20 @@ function cap_authorization_server_metadata(): array {
 }
 
 function cap_www_authenticate(string $scope, string $error = ''): string {
-    $challenge = 'Bearer resource_metadata="https://capades.io/.well-known/oauth-protected-resource/mcp"'
-        . ', scope="' . $scope . '"';
-    if ($error !== '') {
-        $challenge .= ', error="' . $error . '"'
-            . ', error_description="Link Capades to continue — no account needed, anonymous profile"';
-    }
+    // Keep this header strictly ASCII and minimal: some MCP clients
+    // (Grok/reqwest) reject a WWW-Authenticate value containing a
+    // UTF-8 em dash in error_description as malformed, which turns a
+    // recoverable 401 re-auth challenge into a transport failure.
+    $quote = function (string $v): string {
+        return '"' . str_replace(['\\', '"'], ['\\\\', '\\"'],
+            preg_replace('/[^\x20-\x7E]/', '', $v)) . '"';
+    };
+    $origin = cap_request_issuer() === 'https://mcp.capades.io/mcp'
+        ? 'https://mcp.capades.io' : 'https://capades.io';
+    $challenge = 'Bearer resource_metadata='
+        . $quote($origin . '/.well-known/oauth-protected-resource/mcp')
+        . ', scope=' . $quote($scope);
+    if ($error !== '') $challenge .= ', error=' . $quote($error);
     return $challenge;
 }
 
@@ -349,8 +367,8 @@ function cap_valid_resource($raw): bool {
     return in_array(rtrim((string)$raw, '/'), CAP_RESOURCE_ALIASES, true);
 }
 
-function cap_authorize_redirect(string $redirectUri, array $params): void {
-    $params['iss'] = CAP_ISSUER; // RFC 9207
+function cap_authorize_redirect(string $redirectUri, array $params, ?string $issuer = null): void {
+    $params['iss'] = $issuer ?? cap_request_issuer(); // RFC 9207
     $sep = strpos($redirectUri, '?') === false ? '?' : '&';
     header('Location: ' . $redirectUri . $sep . http_build_query($params), true, 302);
     exit;
@@ -419,7 +437,7 @@ function cap_handle_authorize(): void {
     $signed = [
         'client_id' => $clientId, 'redirect_uri' => $redirectUri,
         'code_challenge' => $challenge, 'scope' => implode(' ', $scopes),
-        'state' => $state, 'resource' => CAP_RESOURCE,
+        'state' => $state, 'resource' => isset($params['resource']) && (string)$params['resource'] !== '' ? rtrim((string)$params['resource'], '/') : cap_request_resource(),
     ];
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -443,7 +461,7 @@ function cap_handle_authorize(): void {
                 'redirect_uri' => $signed['redirect_uri'],
                 'code_challenge' => $signed['code_challenge'],
                 'subject' => $subject, 'scopes' => $scopes,
-                'resource' => CAP_RESOURCE, 'exp' => time() + CAP_CODE_TTL,
+                'resource' => $signed['resource'], 'iss' => cap_request_issuer(), 'exp' => time() + CAP_CODE_TTL,
             ];
             return null;
         });
@@ -465,7 +483,7 @@ function cap_handle_authorize(): void {
     foreach (['response_type' => 'code', 'client_id' => $clientId,
               'redirect_uri' => $redirectUri, 'code_challenge' => $challenge,
               'code_challenge_method' => 'S256', 'scope' => implode(' ', $scopes),
-              'resource' => CAP_RESOURCE] as $k => $v) {
+              'resource' => $signed['resource']] as $k => $v) {
         $hidden .= '<input type="hidden" name="' . $k . '" value="'
             . htmlspecialchars($v, ENT_QUOTES, 'UTF-8') . '">';
     }
@@ -493,7 +511,7 @@ function cap_handle_authorize(): void {
         . 'your own ratings or an export. The Sex map works only inside an '
         . 'age-gated adult room created by a host who passed the 18+ gate; '
         . 'it is not available as a solo chat map.</p>'
-        . '<form method="post" action="' . CAP_ISSUER . '/authorize">' . $hidden
+        . '<form method="post" action="' . cap_request_issuer() . '/authorize">' . $hidden
         . '<button class="approve" name="decision" value="approve" type="submit">Approve — link anonymously</button>'
         . '<button name="decision" value="deny" type="submit">No thanks</button>'
         . '</form></body></html>';
@@ -503,16 +521,18 @@ function cap_handle_authorize(): void {
 /* ---------- token endpoint ---------- */
 
 function cap_issue_tokens(array &$store, string $subject, string $clientId,
-                          array $scopes, string $family): array {
+                          array $scopes, string $family,
+                          string $resource = CAP_RESOURCE,
+                          string $issuer = CAP_ISSUER): array {
     $access = cap_token(32);
     $refresh = cap_token(32);
     $store['access'][cap_hash($access)] = [
         'subject' => $subject, 'client_id' => $clientId, 'scopes' => $scopes,
-        'aud' => CAP_RESOURCE, 'iss' => CAP_ISSUER, 'exp' => time() + CAP_ACCESS_TTL,
+        'aud' => $resource, 'iss' => $issuer, 'exp' => time() + CAP_ACCESS_TTL,
     ];
     $store['refresh'][cap_hash($refresh)] = [
         'subject' => $subject, 'client_id' => $clientId, 'scopes' => $scopes,
-        'aud' => CAP_RESOURCE, 'family' => $family, 'exp' => time() + CAP_REFRESH_TTL,
+        'aud' => $resource, 'iss' => $issuer, 'family' => $family, 'exp' => time() + CAP_REFRESH_TTL,
     ];
     return [
         'access_token' => $access, 'token_type' => 'Bearer',
@@ -549,7 +569,8 @@ function cap_handle_token(): void {
                 return ['error' => 'invalid_grant', 'error_description' => 'PKCE verification failed'];
             }
             return cap_issue_tokens($store, $row['subject'], $row['client_id'],
-                $row['scopes'], cap_uuid());
+                $row['scopes'], cap_uuid(), $row['resource'] ?? CAP_RESOURCE,
+                $row['iss'] ?? CAP_ISSUER);
         });
         cap_send_json(isset($result['error']) ? 400 : 200, $result);
     }
@@ -577,7 +598,8 @@ function cap_handle_token(): void {
             // mints bundle tokens, and the token response reports the
             // bundle so the client updates its stored scope.
             return cap_issue_tokens($store, $row['subject'], $row['client_id'],
-                CAP_SCOPES, $row['family']);
+                CAP_SCOPES, $row['family'], $row['aud'] ?? CAP_RESOURCE,
+                $row['iss'] ?? CAP_ISSUER);
         });
         cap_send_json(isset($result['error']) ? 400 : 200, $result);
     }
@@ -610,7 +632,8 @@ function cap_authenticate(): ?array {
     $store = cap_store_read('oauth');
     $row = $store['access'][cap_hash($token)] ?? null;
     if (!is_array($row) || ($row['exp'] ?? 0) < time()) return null;
-    if (($row['aud'] ?? '') !== CAP_RESOURCE || ($row['iss'] ?? '') !== CAP_ISSUER) return null;
+    if (!in_array($row['aud'] ?? '', CAP_RESOURCE_ALIASES, true)
+        || !in_array($row['iss'] ?? '', CAP_RESOURCE_ALIASES, true)) return null;
     /* Bundle normalization at enforcement: Capades is one connector
        permission bundle, and every authorization since 2026-12-17
        consents to both scopes on the consent page. A token stored
@@ -1130,6 +1153,10 @@ function cap_ghost_sync_state(array $room): array {
             'topic_id' => $latest['topic_id'] ?? null,
             'client_id' => $latest['ghost']['client_id'] ?? null,
         ],
+        'latest_rejection_reason' => ($latest !== null
+            && is_string($room['decisions'][(string)($latest['seq'] ?? '')] ?? null)
+            && str_starts_with($room['decisions'][(string)($latest['seq'] ?? '')], 'rejected-'))
+            ? substr($room['decisions'][(string)($latest['seq'] ?? '')], 9) : null,
         'values_reported' => false,
         'participant_reported' => false,
     ];
@@ -1165,6 +1192,7 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'meta_sync' => cap_note_sync_state($room, 'meta_feedback'),
         'ghost_sync' => cap_ghost_sync_state($room),
         'floor' => $room['floor'] ?? ['holder' => null, 'queue' => [], 'seq' => 0],
+        'participants' => $room['participants'] ?? null,
         'rating_state' => cap_rating_state_public($room, $sinceSeq),
         'encounter_ledger' => cap_encounter_ledger($room),
         'pending_comments' => array_values(array_filter(
@@ -1398,11 +1426,37 @@ function cap_handle_room(array $body): void {
                     }
                     $queue[] = $qp;
                 }
+                $participants = null;
+                if (is_array($body['participants'] ?? null)) {
+                    $raw = $body['participants'];
+                    $host = $person($raw['host'] ?? null);
+                    $addressable = [];
+                    foreach ((is_array($raw['addressable'] ?? null)
+                        ? $raw['addressable'] : []) as $name) {
+                        $name = trim((string)$name);
+                        if ($name !== '' && mb_strlen($name) <= 80
+                            ) {
+                            $addressable[] = $name;
+                        }
+                        if (count($addressable) >= 20) break;
+                    }
+                    $participants = [
+                        'host' => $host === false ? null : $host,
+                        'addressable' => $addressable,
+                        'veiled_count' => max(0, min(50, (int)($raw['veiled_count'] ?? 0))),
+                        'admitted_count' => max(0, min(50, (int)($raw['admitted_count'] ?? 0))),
+                        'pending_count' => max(0, min(50, (int)($raw['pending_count'] ?? 0))),
+                        'at' => gmdate('c'),
+                    ];
+                }
                 $currentSeq = (int)(($room['floor']['seq'] ?? 0));
                 if ($seq >= $currentSeq) {
                     $store['rooms'][$roomId]['floor'] = [
                         'holder' => $holder, 'queue' => $queue, 'seq' => $seq,
                         'at' => gmdate('c')];
+                    if ($participants !== null) {
+                        $store['rooms'][$roomId]['participants'] = $participants;
+                    }
                 }
                 return cap_room_public($store['rooms'][$roomId]);
             }

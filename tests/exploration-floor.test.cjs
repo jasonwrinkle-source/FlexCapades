@@ -22,6 +22,7 @@ const SETTER = read("app/js/modules/05d-scene-setter.js");
 const ROOM = read("app/js/modules/10h-sentinel-room.js");
 const RELAY = read("site-tree/public_html/hosted/api/relay.php");
 const MCP = read("site-tree/public_html/mcp/lib.php");
+const MCP_PHP = read("site-tree/public_html/mcp/mcp.php");
 
 function loadCore() {
     const window = { SX: { SX_ACTIVE_SKIN: "questcapades", sxErrLog: () => {} } };
@@ -175,4 +176,13 @@ test("floor wiring: relay kind, host arbitration, MCP forward, protocol", () => 
     assert.match(ROOM, /check room_status\.floor/);
     assert.match(MCP, /host_floor/);
     assert.match(MCP, /'floor' => \$room\['floor'\]/);
+});
+
+test("room_status text and structuredContent carry participants + speaker", () => {
+    assert.match(ROOM, /buildParticipantsSnapshot/);
+    assert.match(ROOM, /participants: buildParticipantsSnapshot\(s\)/);
+    assert.match(ROOM, /forwardFloorToMcp\(true\)/);
+    assert.match(MCP_PHP, /Participants: host /);
+    assert.match(MCP_PHP, /Current speaker: /);
+    assert.match(MCP_PHP, /identification queue: /);
 });

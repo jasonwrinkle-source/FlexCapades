@@ -904,7 +904,7 @@
         if (s.focus && s.focus.topicId === proposal.topicId && hadAdjusted) {
             renderLive(true);
         } else if (s.focus && s.focus.topicId === proposal.topicId) {
-            updateGhostPanel();
+            if (!updateGhostPanel()) renderLive(true);
             updateReasonPanel(true);
             status("A ghost suggestion is showing beside your confirmed marker — " +
                 "confirm, drag to adjust then confirm, or dismiss it. Nothing is recorded yet.");
@@ -934,14 +934,23 @@
                 return m && m.admitted && !m.veil &&
                     String(m.name || "").trim().toLowerCase() === wanted;
             });
-        if (matches.length !== 1) {
-            // Veiled, unnamed, absent, not admitted, or ambiguous:
-            // reject plainly, show nothing, name nobody.
+        var member = matches.length === 1 ? matches[0] : null;
+        if (!member && matches.length > 1 && s.floor && s.floor.holder) {
+            // Same username on two devices (host + phone is the
+            // common case): tap-to-identify names the device whose
+            // testimony this is. Without that, ambiguity stays a
+            // plain rejection rather than guessing a recipient.
+            member = matches.filter(function (m) {
+                return m.id === s.floor.holder.id;
+            })[0] || null;
+        }
+        if (!member) {
             status("Ghost proposal could not be delivered — the participant is " +
                 "Veiled, unnamed, not admitted, or ambiguous; nothing was shown.", true);
-            return Promise.resolve({ ok: false, error: "participant-not-addressable" });
+            return Promise.resolve({ ok: false,
+                error: matches.length > 1 ? "participant-ambiguous"
+                    : "participant-not-addressable" });
         }
-        var member = matches[0];
         s._ghostDispatched[proposal.clientId] = true;
         if (member.id === s.me) {
             var local = applyGhostProposalAsParticipant(proposal);
@@ -1195,6 +1204,7 @@
         return [
             "GHOST SUGGESTED RATINGS — inference is wanted; committing unconfirmed inference is not. On MCP, surface inferred ratings through propose_rating as a private ghost for the person to confirm, adjust, or dismiss. Use record_rating directly only for a widget movement/ghost confirmation or when the person explicitly requests or authorizes recording, revising, or removing a rating in the authorized profile; never invent or silently modify/remove one.",
             "When a named, non-Veiled participant's own attributed testimony genuinely supports a position on a topic, silently " + mechanism + ". Ground every value and inferred reason in what that person actually said; abstain on thin, ambiguous, or second-hand evidence (simply do not propose, or insufficient_evidence=true on MCP) and ask instead. Never propose for a Veiled, unnamed, silent, or absent participant, never from another person's testimony, a steelman, or a group-shared rating, and never average or blend flanks: advocacy and receptivity stay separate, give/receive only on give/receive topics, shape topics take exact pole values, and a flank testimony does not support is omitted entirely — missing is no position, never neutral.",
+            "Shape topics (triangle/radar/compass/per-pole sliders) take poles={every exact pole_key: -100..100} plus intensity per flank, never leaning/appetite; line topics take leaning+appetite. If the person explicitly authorizes an exact setting, still surface it as a ghost for their Confirm unless record_rating is authorized for that same profile partition — a guest phone profile is never written directly by the facilitator.",
             "The dashed ghost is private to that participant, beside their confirmed marker with the movement shown; inferred reasons are marked distinctly and they may exclude any. Only their Confirm (or drag-to-adjust then Confirm) commits to their own profile; Dismiss commits nothing; provisional values are excluded from comparisons, aggregates, and rating state, and you learn counts only (room_status ghost_sync on MCP: posted/delivered/confirmed/dismissed/rejected — no values back). Never announce a proposal, its values, or any ID, never treat an unconfirmed ghost as their position in discussion, and never pressure anyone to confirm. A newer proposal for the same person and topic replaces the unconfirmed ghost as testimony develops."
         ].join("\n");
     }
@@ -2729,9 +2739,31 @@
        their OWN blank recording profile (named from the room
        display name) and activate it. An already-active own profile
        is untouched; samples never record and are never converted. */
+    function isGenericRoomName(name) {
+        return ["", "guest", "participant", "anonymous", "veiled",
+            "unknown", "someone", "a participant"].indexOf(
+            String(name || "").trim().toLowerCase()) >= 0;
+    }
+    function ensureAddressableRoomName(identity) {
+        if (!identity || !identity.recording || !isGenericRoomName(identity.name)) {
+            return identity;
+        }
+        var seed = String(identity.uuid || identity.pid || "")
+            .replace(/[^A-Za-z0-9]/g, "").slice(-4).toUpperCase();
+        if (seed.length < 4) seed = (seed + "0000").slice(0, 4);
+        var handle = "Guest-" + seed;
+        try {
+            var store = window.FlexcapadesStore;
+            if (store && typeof store.setProfileName === "function") {
+                store.setProfileName(identity.pid, handle);
+            }
+        } catch (e) { /* identity check below reports the truth */ }
+        var refreshed = ownProfileIdentity();
+        return refreshed && refreshed.recording ? refreshed : identity;
+    }
     function ensureOwnRecordingProfile(nameHint) {
         var identity = ownProfileIdentity();
-        if (identity.recording) return identity;
+        if (identity.recording) return ensureAddressableRoomName(identity);
         var name = String(nameHint || "").trim().replace(/\s+/g, " ").slice(0, 80) || "Guest";
         var createdId = null;
         try {
@@ -2757,7 +2789,7 @@
                 }
             } catch (e) { /* identity check below reports the truth */ }
         }
-        return ownProfileIdentity();
+        return ensureAddressableRoomName(ownProfileIdentity());
     }
     function identityLineHtml(identity) {
         if (identity.recording) {
@@ -4330,21 +4362,50 @@
         return { id: memberId, name: m.veil ? "a participant" : (m.name || "Guest"),
             anonymous: !!m.veil };
     }
-    function forwardFloorToMcp() {
+    function buildParticipantsSnapshot(s) {
+        var admitted = [], pending = 0;
+        Object.keys(s.members || {}).forEach(function (id) {
+            var m = s.members[id];
+            if (!m) return;
+            if (m.admitted) admitted.push({ id: id, member: m });
+            else pending += 1;
+        });
+        return {
+            host: { name: s.veil ? "a participant" : String(s.name || "Host").slice(0, 80),
+                anonymous: !!s.veil },
+            addressable: admitted.filter(function (x) {
+                return x.id !== s.me && !x.member.veil && x.member.name;
+            }).map(function (x) { return String(x.member.name).slice(0, 80); }),
+            veiled_count: admitted.filter(function (x) {
+                return !!x.member.veil; }).length,
+            admitted_count: admitted.length,
+            pending_count: pending
+        };
+    }
+    function forwardFloorToMcp(force) {
         var s = ui.session, m = ui.mcp;
         if (!s || s.role !== "host" || !m || !m.bindingId || m.stopped) {
             return Promise.resolve(null);
         }
         var f = s.floor || { holder: null, queue: [], seq: 0 };
-        return mcpPost({
+        var payload = {
             action: "host_floor", binding_id: m.bindingId, room_id: m.bindingId,
-            host_secret: m.hostSecret, seq: f.seq,
+            host_secret: m.hostSecret, seq: f.seq, seq: f.seq || 0,
             holder: f.holder ? { name: f.holder.name, anonymous: !!f.holder.anonymous } : null,
             queue: (f.queue || []).map(function (q) {
-                return { name: q.name, anonymous: !!q.anonymous }; })
+                return { name: q.name, anonymous: !!q.anonymous }; }),
+            participants: buildParticipantsSnapshot(s)
+        };
+        var signature = JSON.stringify([payload.seq, payload.holder,
+            payload.queue, payload.participants]);
+        if (!force && m.floorSignature === signature) {
+            return Promise.resolve(null);
+        }
+        return mcpPost(payload).then(function (res) {
+            if (res && !res.error) m.floorSignature = signature;
+            return res;
         }).catch(function () { return null; });
     }
-
     /* Live rating state forwarding (Steward meta-feedback Phase A,
        Jason ruling 2026-12-17): the host phone is the privacy
        enforcement point. Only GROUP-sharing opt-ins are named or
@@ -5213,6 +5274,8 @@
             status("Binding created. Copy the prompt into your Claude or ChatGPT chat — it binds itself and must move every phone before discussing a different topic.");
             flushCommentsToMcp();
             flushGhostStatesToMcp();
+            forwardFloorToMcp(true);
+            forwardRatingStateToMcp(true);
             var seed = s.focus ? syncHostFocusToMcp(s.focus, { seed: true })
                 : Promise.resolve(null);
             return seed.then(function () {
@@ -5364,6 +5427,7 @@
         // Rating state rides the poll cycle without blocking it:
         // event application timing must not depend on the forward.
         forwardRatingStateToMcp();
+        forwardFloorToMcp();
         flushGhostStatesToMcp();
         return retryPendingHostFocus().then(function () {
             return mcpPost({

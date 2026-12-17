@@ -65,9 +65,9 @@ test("discovery fixtures: protected-resource + authorization-server metadata", (
     for (const k of Object.keys(AUTH_SERVER_FIXTURE)) {
         assert.ok(lib.includes(`'${k}'`), `lib.php auth-server field ${k}`);
     }
-    assert.ok(lib.includes("CAP_ISSUER . '/authorize'"));
-    assert.ok(lib.includes("CAP_ISSUER . '/token'"));
-    assert.ok(lib.includes("CAP_ISSUER . '/register'"));
+    assert.ok(lib.includes("cap_request_issuer() . '/authorize'"));
+    assert.ok(lib.includes("cap_request_issuer() . '/token'"));
+    assert.ok(lib.includes("cap_request_issuer() . '/register'"));
     // Well-known routes under /mcp/.well-known/... and at docroot.
     for (const doc of ["oauth-protected-resource", "oauth-authorization-server", "openid-configuration"]) {
         assert.ok(mcp.includes(`.well-known/${doc}`), `mcp.php route ${doc}`);
@@ -88,9 +88,9 @@ test("OAuth: DCR + CIMD public clients, code+PKCE S256, iss, resource/audience",
     assert.ok(lib.includes("'S256'"), "PKCE S256 only");
     assert.ok(lib.includes("code_challenge"), "PKCE challenge stored");
     assert.ok(lib.includes("hash('sha256', $verifier, true)"), "PKCE verify");
-    assert.ok(lib.includes("$params['iss'] = CAP_ISSUER"), "RFC 9207 iss");
+    assert.ok(lib.includes("$params['iss'] = $issuer ?? cap_request_issuer()"), "RFC 9207 iss");
     assert.ok(lib.includes("cap_valid_resource"), "resource parameter checked");
-    assert.ok(lib.includes("'aud' => CAP_RESOURCE"), "audience bound to resource");
+    assert.ok(lib.includes("'aud' => $resource"), "audience bound to resource");
     assert.ok(lib.includes("unset($store['codes']"), "codes single-use");
     assert.ok(lib.includes("cap_anon_cookie_subject"), "anonymous subject reuse");
     assert.ok(lib.includes("cap_uuid()"), "opaque anonymous profile UUID minted");
