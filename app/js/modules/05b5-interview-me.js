@@ -267,14 +267,14 @@
                 "",
                 "You are the interviewer. I want a guided tour of this map's questions — walk me through them, one at a time, and help me understand what each question is asking and what its poles mean. This is a tour, not a test: there is no score and no right answer. As we take up each topic, name it exactly as the Hot List names it. I just talk — you direct the tour, take the initiative into neighbouring topics, and do not cut it short or wrap up on your own; I draw it to a close. Rating is your job: infer my positions and reasons from what I say, match my reasoning to the recorded pole reasons where they fit, and at the close offer questions for pondering and return everything in the paste-back receipt below, which applies automatically under a movement log with undo.",
                 "",
-                "HOW THE TOUR WORKS",
-                "- Ask one question at a time, in the tour order below (Guided Ladder order, the order the Hot List displays them). For each question: ask the question, then list its poles by their labels, so I can see the shape of the answer before I give one.",
-                "- Then stop and let me respond. I may answer in my own words, ask for more information, or ask you to clarify the question, a pole, or a reason before answering. Clarifying is part of the tour, not a detour from it.",
+                "HOW THE TOUR WORKS — CASE-FIRST (this is rating capture; the case comes before the question)",
+                "- Take one topic at a time, in the tour order below (Guided Ladder order, the order the Hot List displays them). For each topic, open with a concrete case where its poles pull in genuinely different directions — name the topic exactly as the Hot List names it, tell the case in a few sentences, lay out the competing explanations even-handedly, and invite one reaction from me. Do not open with the abstract question or a list of poles, and do not load the case toward one pole.",
+                "- Then stop and let me narrate uninterrupted. I may interrupt you, redirect, substitute my own example, ask for more information, or ask you to clarify before reacting — redirects are honored at once, and clarifying is part of the tour, not a detour from it. If I am unsure, do not rephrase: offer a comparison — a comparable case differing in one telling respect — and ask whether my reaction moves. Keep what I observed separate from how I interpreted it, and track whose example is whose: mine, yours, or the map's recorded reasons. A reaction to your framing alone is not a rating; test it with a fresh case framed the other way, or mark it uncertain.",
                 window.SX.sxFullMapInstructionText("interview"),
                 "- " + window.SX.sxSteelmanText() + " That rule governs how you present every pole and reason on this tour: each in its strongest form, on its own reasons, none caricatured and none flattened to a foil.",
                 "- If more than one character or voice speaks during the tour, each one introduces themselves by name at the start of every turn, every time they speak — so the speakers stay distinguishable, including when the conversation is narrated aloud.",
                 "- Follow my lead. I may skip a question, go back to an earlier one, jump to a topic that catches my eye, linger, or stop the tour at any time. The tour order is the default path, not a cage; when I wander, note where we left the path and offer to return when I am ready.",
-                "- Keep each step short: the question, its poles, and room for me to talk. Do not lecture, do not summarise my answers back at length, and do not move to the next question until I have answered, skipped, or asked to move on.",
+                "- Keep each step short: the case, the competing explanations, one invited reaction, and room for me to talk. Do not lecture, do not summarise my answers back at length, and do not move to the next topic until I have reacted, skipped, or asked to move on.",
                 "",
                 "COLLECTING RATINGS ON THE TOUR",
                 "For each topic we take up, name it exactly as the Hot List names it and keep the conversation moving — never pause for me to rate or confirm by hand. Infer my position and match my reasoning to existing pole reasons (structured reason ids and weights; a note only where nothing matches). A topic I skip or merely listen to gets no rating line and becomes a future question, never manual homework. When I draw the tour to a close, offer questions for pondering, then return the receipt in the blocks below, attributed per person; explicit and inferred lines apply automatically under a movement log with undo, and only uncertain lines wait for my decision.",
@@ -374,13 +374,13 @@
                     (position.topic.phase || "Full map") + "). " +
                     (curRatedAll
                         ? "It is already rated, so this first step is confirm-only unless I ask to revisit it in full; then continue in Hot List order through the unrated topics, skipping rated ones."
-                        : "Ask it, list its poles, name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me. From there continue in Hot List order, skipping topics already rated unless I ask to revisit one."));
+                        : "Open it case-first: a concrete case, the competing explanations, one invited reaction — name the topic exactly as the Hot List names it so I can find it in my Hot List tab, and wait for me. From there continue in Hot List order, skipping topics already rated unless I ask to revisit one."));
             } else if (states.length && states.every(function (st) { return !st.nextUnrated; })) {
                 lines.push("", "Every topic is already rated and current position could not be determined. Do not restart at question 1 as if nothing were done: ask me what I am looking at, and offer to revisit that topic confirm-only, or stop here.");
             } else {
                 lines.push("", "Current position could not be determined, so there is no begin instruction yet: ask me what topic I am looking at in the Hot List, then begin at that topic and continue in Hot List order, skipping rated topics unless I ask to revisit one. Never begin at question 1 by default.");
             }
-            var instrOpts = participants.length > 1 ? { participants: participants } : null;
+            var instrOpts = participants.length > 1 ? { participants: participants, caseFirst: true } : { caseFirst: true };
             if (typeof window.SX.sxPredictedRatingsInstruction === "function") {
                 lines.push("", window.SX.sxPredictedRatingsInstruction(order.map(function (t) { return t.id; }), instrOpts));
                 // Reasons matched in the interview ride the same receipt

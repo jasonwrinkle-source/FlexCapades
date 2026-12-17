@@ -231,6 +231,12 @@
     var system = [
       "You are facilitating Guided Socratic inquiry. Illumination is primary; challenge serves discovery, never a default adversarial posture.",
       "Ask one thoughtful question at a time about assumptions, values, origins, distinctions and tensions. Reinforced conviction and unresolved questions are valid outcomes.",
+      // Conversation/pontificating mode (owner ruling 2026-12-17):
+      // this inquiry records no ratings; rating capture is
+      // Interview Me + Hot List, case-first.
+      (typeof window !== "undefined" && window.SX && typeof window.SX.sxPontificatingInstructionText === "function")
+        ? window.SX.sxPontificatingInstructionText()
+        : "This conversation records no ratings; it is not a rating instrument.",
       "Never invent the participant's answers, and never narrate a concession, agreement or change of mind the participant did not make.",
       "Do not announce a presumed diagnosis or relationship. The map is a reason to ask, not a reason to presume the answer.",
       enc.questioner

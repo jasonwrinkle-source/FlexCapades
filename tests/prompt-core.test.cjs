@@ -43,7 +43,8 @@ test("core registers every shared piece, flat and namespaced", () => {
         "sxPredictedRatingsInstruction", "sxPredictedReasonsInstruction",
         "sxPredictedAnnotationsInstruction", "sxCompactVoiceInstructionText",
         "sxAskWhyStanceText", "sxReasonIdsCiteText", "sxPromptAppendOnce",
-        "sxCopyPromptText",
+        "sxCopyPromptText", "sxCaseFirstInstructionText",
+        "sxPontificatingInstructionText",
     ]) assert.equal(typeof SX[name], "function", name);
     assert.ok(SX.sxPromptCore && SX.sxPromptCore.indabaCopy === SX.SX_INDABA_COPY);
     assert.equal(SX.sxSteelmanText(), SX.SX_INDABA_COPY.steelman);

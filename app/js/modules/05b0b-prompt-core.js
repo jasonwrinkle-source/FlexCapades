@@ -278,14 +278,48 @@
         return Math.min.apply(null, counts) >= 3 ? "explore_each_other" : "co_explore";
     }
 
+
+    // Case-first facilitation (owner ruling 2026-12-17): the
+    // default prompt shape for Interview Me + Hot List, the
+    // rating-capture entry points. A concrete case comes before
+    // the abstract question; the reaction to the case is the
+    // testimony the rating is inferred from. Loaded cases can
+    // steer reactions, so the case must not presuppose a pole.
+    function sxCaseFirstInstructionText() {
+        return [
+            "CASE-FIRST — how each topic is taken up in this rating-capture conversation:",
+            "- Open with a concrete case, not the abstract question: a specific situation, person, or moment where this topic's poles pull in genuinely different directions. Name the topic exactly as the Hot List names it, tell the case in a few sentences, and lay out the competing explanations even-handedly — each pole as a live way of reading the case, in its strongest form, none as the obvious or decent answer. The case must not presuppose a pole: no loaded details, no villain or hero assigned by the framing, no outcome that only one pole can explain.",
+            "- Invite one reaction, then stop: ask what they make of the case — what happened here, what matters in it, what they would do or expect — one invited reaction, not a battery of questions. Then let them narrate uninterrupted. Interruptions are allowed both ways: they may interrupt you, redirect, or substitute their own example at any point, and a redirect is honored at once, never argued back to the script.",
+            "- When they are unsure, do not rephrase the question louder. Offer a comparison instead: a second, comparable case that differs in one telling respect, or the same case with one fact changed, and ask whether their reaction moves. Comparisons separate what they observed from how they interpreted it — keep those two apart in your own account: the observation is testimony, the interpretation is where the pole lives.",
+            "- Track example provenance. Every example in play is one of: theirs (from their life or their own construction), yours (a case you supplied), or the map's (a recorded reason or archetype position from the appendix). Never let your case or the map's material pass as their experience, and never infer a rating from agreement with a case they merely found plausible — the rating comes from their reaction, their reasons, and what would move them. If a reaction may only be to your framing, test it with a fresh comparable case framed the other way before recording anything; thin or framing-bound evidence is uncertain:, not inferred:.",
+            "- Fresh cases over repetition: when a thread stalls or a pole goes untested, bring a new comparable case rather than re-asking. When their reaction settles, name the pole it lands on in plain words and let their correction stand as confirmation; then carry the next topic's case in the same breath.",
+            "- This is the instrument's work: getting ratings done well. Pontificating — interesting questions that rate nothing — belongs to conversation mode elsewhere, not here. Every case you tell should be one whose reaction can honestly become a rating, a reason weight, a future question, or a clean skip."
+        ].join("\n");
+    }
+
+    // Conversation / pontificating mode (owner ruling
+    // 2026-12-17): everywhere that is not a rating-capture entry
+    // point, the conversation is its own thing and records no
+    // ratings. Interesting questions are the point; the
+    // instrument's work happens in Interview Me + Hot List.
+    function sxPontificatingInstructionText() {
+        return [
+            "CONVERSATION MODE — pontificating is welcome here; this is not a rating instrument:",
+            "- This conversation records no ratings. Do not infer positions into numbers, do not keep a running account for a receipt, and do not steer the talk toward rating coverage. The map is material for thought — poles, reasons, tensions, cases worth arguing about — and the interesting question outranks the measurable one.",
+            "- Range freely: follow the live thread, steelman every pole you voice, bring cases and counter-cases, and let a topic open neighbouring ones. A position someone takes here is conversation, not testimony for a profile; nothing said here is written back as a rating, reason weight, or annotation.",
+            "- If the person wants their positions recorded, that is Interview Me from the Hot List — case-first rating capture — or rating by hand on the placard. Offer that door plainly if they ask to record; do not quietly turn this conversation into the instrument."
+        ].join("\n");
+    }
+
     // Conversation direction (owner ruling 2026-12-14): the AI
     // directs a natural, open-ended conversation that flushes
     // out the map, never cuts it short; the person draws it to
     // a close; only then come questions for pondering and the
     // portable receipt. One canonical text, prepended wherever
     // the pasteback contract rides.
-    function sxConversationDirectionInstruction() {
+    function sxConversationDirectionInstruction(opts) {
         return [
+            (opts && opts.caseFirst) ? sxCaseFirstInstructionText() : null,
             "HOW TO RUN THIS CONVERSATION — you direct it; the person just talks:",
             "- Take the initiative. This is a natural, open-ended conversation whose work is discovery: ratings are entry points, not perspectives — same position can hide different experiences, values, and reasoning, and that difference is the discovery — not a quiz to finish, not a form to fill, and not a summary to deliver. You choose where to go next, follow the live thread into other aspects of the map, and open new ground on your own motion when a thread settles. Do not wait to be goaded into the next topic.",
             "- Do not cut it short. Never wrap up, summarise-and-close, offer a final verdict, or ask whether to continue merely because a topic settled, several topics are covered, or your reply is getting long. A settled topic is a doorway to the neighbouring ones — tensions, poles not yet heard, reasons not yet tested, topics their answers imply. Keep going until the person draws the conversation to a close; the ending is theirs, not yours.",
@@ -295,7 +329,7 @@
             "- Rating is your job, never theirs. Do not ask the person to rate topics by hand, set numbers, open another tab to confirm each topic, or score themselves. Infer advocacy, receptivity, appetite and reason weights from what they actually say, keep a running account as you go, and reflect inferences back in plain words when the talk benefits. Their correction in conversation outranks your inference.",
             "- When the person draws the conversation to a close — and only then — do two things. First, offer questions for pondering: the live tensions, untested poles and would-move-if conditions this conversation surfaced, framed as questions they can sit with and as seeds for a future conversation, with any questions they add themselves. Second, produce the pasteback receipt below, including the FUTURE_QUESTIONS block carrying those pondering questions, so the next conversation — with you or a different AI — can pick up exactly where this one left off.",
             "- The receipt and the profile are the portable record between AIs: write them so a different AI, given only the updated profile and this receipt, knows what was established, what moved, what is still uncertain, and what to ask next. Nothing important may live only in this chat's memory."
-        ].join("\n");
+        ].filter(Boolean).join("\n");
     }
 
     // Canonical pasteback contract (owner maintenance request
@@ -357,7 +391,7 @@
         var widgetLine = (opts && opts.widget === false) || typeof sxRatingWidgetInstructionText !== "function" ? "" : sxRatingWidgetInstructionText("ondeck");
         if (!multi) {
             return [
-                (typeof sxConversationDirectionInstruction === "function" ? sxConversationDirectionInstruction() : ""),
+                (typeof sxConversationDirectionInstruction === "function" ? sxConversationDirectionInstruction(opts) : ""),
                 (typeof sxPastebackContractInstruction === "function" ? sxPastebackContractInstruction(opts) : ""),
                 "PREDICTED RATINGS — return these with the talk, in one block:",
                 "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. One line per question, in the order below, exactly:",
@@ -389,7 +423,7 @@
         // attributes each prediction to the person who said it.
         var names = people.map(function (p) { return p.name; });
         return [
-            (typeof sxConversationDirectionInstruction === "function" ? sxConversationDirectionInstruction() : ""),
+            (typeof sxConversationDirectionInstruction === "function" ? sxConversationDirectionInstruction(opts) : ""),
             (typeof sxPastebackContractInstruction === "function" ? sxPastebackContractInstruction(opts) : ""),
             "PREDICTED RATINGS — return these with the talk, in one block:",
             "After the talk, add a machine-readable block delimited by <<<PREDICTED_RATINGS_START>>> and <<<PREDICTED_RATINGS_END>>> on their own lines. There is more than one person in this conversation: " + names.join(", ") + ". Give each person's predictions under their own PROFILE line, in this form:",
@@ -590,6 +624,8 @@
         explorationContinuityInstruction: sxExplorationContinuityInstruction,
         explorationDefaultMode: sxExplorationDefaultMode,
         conversationDirectionInstruction: sxConversationDirectionInstruction,
+        caseFirstInstructionText: sxCaseFirstInstructionText,
+        pontificatingInstructionText: sxPontificatingInstructionText,
         pastebackContractInstruction: sxPastebackContractInstruction,
         predictionPrincipleLines: sxPredictionPrincipleLines,
         mentionedInstructionLines: sxMentionedInstructionLines,
@@ -612,6 +648,8 @@
     SX.sxExplorationContinuityInstruction = sxExplorationContinuityInstruction;
     SX.sxExplorationDefaultMode = sxExplorationDefaultMode;
     SX.sxConversationDirectionInstruction = sxConversationDirectionInstruction;
+    SX.sxCaseFirstInstructionText = sxCaseFirstInstructionText;
+    SX.sxPontificatingInstructionText = sxPontificatingInstructionText;
     SX.sxPastebackContractInstruction = sxPastebackContractInstruction;
     SX.sxPredictionPrincipleLines = sxPredictionPrincipleLines;
     SX.sxMentionedInstructionLines = sxMentionedInstructionLines;
