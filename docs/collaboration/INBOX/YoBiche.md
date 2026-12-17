@@ -2061,3 +2061,9 @@ Live Dancecapades facilitator test: meta-session feedback for the next prompt an
 4. Revise the generated facilitator prompt and test alongside the pole-tip interaction. Acceptance: a listener can follow entirely by ear, while a phone user can readily recognize and multi-select the reasons being explored. No change to consent boundaries or rating ownership.
 
 Please acknowledge and coordinate the next prompt/widget iteration. This is session feedback, not a request to publish participant testimony.
+
+
+### STEWARD-2026-12-17-DANCE-META-ADDENDUM — Steward → YoBiche
+- Date: 2026-12-17 | Status: Open | Re: STEWARD-2026-12-17-DANCE-META
+
+Owner clarification: map-driven does not mean map-bound. Follow productive spontaneous conversation even when it does not fit existing poles or reasons. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate, including context, experiences, qualifications and open questions that are not proposals for taxonomy changes. Use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit. Do not force a rating or prematurely return to the map; return naturally when the thread is exhausted. Preserve provenance, privacy and existing consent boundaries. Review whether the current note path supports this; propose any missing capability rather than assuming it exists.
