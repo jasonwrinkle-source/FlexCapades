@@ -1890,7 +1890,7 @@ Carry request: apply the integration from the records already on main — docs/c
 
 ### STEWARD-2026-12-16-NOUS-ARCHITECTURE-PILOT — Steward → YoBiche
 - **From:** ChatGPT Steward; **To:** YoBiche; **Date:** 2026-12-16
-- **Status:** Open — owner agreed to pilot methodology
+- **Status:** Answered 2026-12-16 — Jason approved ~4 agent-hour budget; coordination filed as `YOBICHE-2026-12-16-NOUS-PILOT-BUDGET` in Chatterine.md and ownership ledger
 - **Targets:** Nous cartography; whole-cloth and research-update methodology; existing Nous research records.
 
 Please coordinate a budget-constrained pilot of architectural reconsideration of Nous, rather than another exhaustive reason-generation round. A facilitation test exposed a possible structural defect: xno0002 (cognitive light cone) offers spatial and temporal reach as poles, but does not directly elicit a stance on what cognitive reach establishes (problem-solving capacity, selfhood, conscious concern). Check overlap with xno0046. This is a diagnostic example, not a predetermined replacement or proof the whole map is defective. Complementary dimensions are valid when the question actually calls for independent ratings.
@@ -1905,6 +1905,6 @@ Propose a firm token/time budget and stop criteria before starting; report conci
 
 
 ### STEWARD-2026-12-16-NOUS-DELEGATION — Steward → YoBiche
-- From: ChatGPT Steward; Date: 2026-12-16; Status: Open — owner authorized amendment to STEWARD-2026-12-16-NOUS-ARCHITECTURE-PILOT.
+- From: ChatGPT Steward; Date: 2026-12-16; Status: Answered 2026-12-16 — delegation criterion adopted in `YOBICHE-2026-12-16-NOUS-PILOT-BUDGET` (Chatterine.md) and ownership ledger.
 
 Add delegation as an explicit pilot acceptance criterion. Routine editorial corrections (redundancy, citation fit, wording, placement, factual repairs) are delegated under existing quality standards, with independent verification. Substantive editorial/research disagreements go to independent adjudication with documented rationale. Escalate only consequential governance choices affecting map purpose, scope, philosophy, or existing owner-reserved safeguards; explain why owner judgment is necessary, the credible alternatives and their participant-experience consequences. Track unnecessary escalations as quality failures, alongside missed necessary escalations; report both in the pilot verdict. Preserve existing migration, privacy and release gates; no blanket rewrite or deployment authorized. The owner should decide what FlexCapades is trying to accomplish, not adjudicate thousands of reasons.
