@@ -62,8 +62,8 @@ for (const [name, ids] of Object.entries(splits)) {
   const { topics } = loadSkin("quantacapades");
   const dm = topics.get("xqa0050");
   assert.deepEqual(dm.poles.map(p => p.key), [
-    "wimps-and-thermal-dark-sectors", "fuzzy-dark-matter", "qcd-axion",
-    "primordial-black-holes-pbhs", "self-interacting-complex-dark-sectors",
+    "wimps-and-thermal-dark-sectors", "primordial-black-holes-pbhs",
+    "self-interacting-complex-dark-sectors", "fuzzy-dark-matter", "qcd-axion",
   ]);
   assert.equal(dm.widget, "star-radar");
   const carried = dm.research["qcd-axion"].reasonList.map(r => r.id);
