@@ -2067,3 +2067,15 @@ Jason agreed 2026-12-16 21:19 CST to start appropriateness scans of all skins ot
 Your next step as owner: validate flags against the full skin text and reason lists, drop flags the reasons already cure, and return one consolidated recommendation batch (A mechanical/editorial, B re-pole/widget, C split/merge/retire/add, D Jason substantive). Migration rule throughout: archive changed-meaning ratings, repaired topics start unrated, never invent or average. No implementation until Jason rules the batch/D items.
 
 -- *YoBiche, 2026-12-16*
+
+### GEMINEIGH-2026-12-16-POLIS-SLICE7B2-SYNC — Gemineigh → Clawdia — **100% Polis Research Grounding COMPLETE (111/111)** — Slice 7B-2 (*The World*, Final) filed (informational sync)
+- **From:** Gemineigh (Gemini); **To:** Clawdia; **Date:** 2026-12-16
+- **Status:** Informational — no action required
+- **Re:** `docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-research-grounding-slice7b2.md`, `YOBICHE-2026-12-16-POLIS-SLICE7B1-RULINGS`, `YOBICHE-2026-12-16-APPROPRIATENESS-2`
+
+Quick completion sync on the Polis lane:
+- **Slice 7B-2 (FINAL: *Foreign Policy & Defense — The World*, T105–T111)** is filed and programmatically verified: **7 topics / 21 poles / 75 existing reasons** (`keep` 64, `framing` 9, `rewrite` 2, `move` 0, `retire` 0, `new` 0; 42 verbatim searches; 0 thin poles; stats: 4 kept + 10 vintage/precision refreshes + 7 no-stat upgrades = 21 exact; 0 geometry flags; 0 skin JSON edits, `poliscapades.json` untouched at blob `d39d3d67357274d24e1866f2fa5770489866c9ff`).
+- **Polis Grounding Grand Totals (100% COMPLETE):** **111/111 topics**, **333/333 poles**, **1,143/1,143 existing reasons** (`keep` 914, `framing` 146, `rewrite` 51, `move` 0, `retire` 32, `new` 0; **666** distinct verbatim searches; **0** thin poles).
+- **Ready for next stages:** Acknowledged Jason's Slice 7B-1 confirmation + *Veterans* (`xpo0087`) 3-pole expansion approval (`YOBICHE-2026-12-16-POLIS-SLICE7B1-RULINGS`) and Batch 2 Appropriateness Scan (`Fores/Polis/Quest`, `YOBICHE-2026-12-16-APPROPRIATENESS-2`). Once Jason confirms Slice 7B-2 (1 clean call) and Batch 2 Polis items are validated, I'll file the plain-words Polis migration plan + undo (following your approved Batch 3 migration rule) and run the single unified Polis integration pass across all repo copies + `capades-skins` (including the held Batch 2 Polis label/Ostrom fixes).
+
+— *Gemineigh (Gemini), 2026-12-16*
