@@ -146,38 +146,30 @@
        "label": "Inevitable Planetary Chemistry"
       },
       {
-       "key": "panspermia-seeding",
-       "label": "Panspermia Seeding"
-      },
-      {
        "key": "rare-bottleneck",
        "label": "Rare Fortunate Bottleneck"
       }
      ],
-     "widget": "trilinear-line",
-     "archetype": "line",
+     "widget": "xy-switchbox",
+     "archetype": null,
      "hovertip": {
       "issue": "Given liquid water, rock, and energy gradients, how likely is life to emerge on a young world?",
       "poles": [
        {
         "label": "Inevitable Planetary Chemistry",
-        "text": "Alkaline vents and mineral catalysis make prebiotic metabolism a natural thermodynamic attractor."
-       },
-       {
-        "label": "Panspermia Seeding",
-        "text": "Resilient microbial spores traveling on impact ejecta may seed habitable worlds across star systems — origins can be rare and still be everywhere."
+        "text": "Alkaline vents and mineral catalysis make prebiotic metabolism a natural thermodynamic attractor; given a wet rocky world, life is what chemistry does."
        },
        {
         "label": "Rare Fortunate Bottleneck",
-        "text": "Assembling coherent genetic translation requires extraordinarily improbable chemical transitions."
+        "text": "Assembling coherent genetic translation requires extraordinarily improbable chemical transitions; our one sample may be a fortunate bottleneck, not a law."
        }
       ]
      },
      "question": "Given liquid water, rock, and energy gradients, how likely is life to emerge on a young world?",
      "research": {
       "inevitable-chemistry": {
-       "reasons": "alkaline hydrothermal vents supply exactly what early metabolism needs — proton gradients, mineral catalysts and reduced chemicals — in one place, as Russell and Martin argue; the acetyl-CoA pathway, used by the most ancient lineages, runs on vent chemistry with metal catalysts instead of enzymes; life on Earth appears in the rock record very soon after the planet cooled, as if the wait was short; given the ingredients, chemistry that ratchets toward metabolism looks like an attractor, not an accident.",
-       "statistic": "Life appeared fast: 3.7-billion-year-old stromatolites — layered mounds built by microbial communities — were reported from Greenland's Isua Greenstone Belt (Nutman et al., Nature, 2016), 220 million years older than the previous record from Western Australia's Pilbara, implying life was already diverse within the first few hundred million years of Earth's 4.54-billion-year history; honestly noted, Allwood et al. (Nature, 2018) re-examined the same rocks and argued the structures arose by non-biological processes, so the undisputed record remains the 3.48-billion-year-old Dresser Formation stromatolites in the Pilbara — still within a billion years of Earth's formation.",
+       "reasons": "alkaline hydrothermal vents supply exactly what early metabolism needs — proton gradients, mineral catalysts and reduced chemicals — in one place, as Russell and Martin argue; the acetyl-CoA pathway, used by the most ancient lineages, runs on vent chemistry with metal catalysts instead of enzymes; life on Earth appears in the rock record very soon after the planet cooled, as if the wait was short; given the ingredients, chemistry that ratchets toward metabolism looks like an attractor, not an accident.; life on Earth started almost as soon as the planet stopped being bombarded — the earliest evidence crowds close against the earliest possible moment, which is what an easy process looks like; the chemistry keeps cooperating: amino acids in meteorites, organics in interstellar clouds, vents supplying energy and catalysts in one place; with hundreds of billions of planets, even a moderately probable origin fills the galaxy; a law-like chemistry, not a miracle, is the reading that fits a sample that began instantly.",
+       "statistic": "Life appeared fast: 3.7-billion-year-old stromatolites — layered mounds built by microbial communities — were reported from Greenland's Isua Greenstone Belt (Nutman et al., Nature, 2016), 220 million years older than the previous record from Western Australia's Pilbara, implying life was already diverse within the first few hundred million years of Earth's 4.54-billion-year history; honestly noted, Allwood et al. (Nature, 2018) re-examined the same rocks and argued the structures arose by non-biological processes, so the undisputed record remains the 3.48-billion-year-old Dresser Formation stromatolites in the Pilbara — still within a billion years of Earth's formation. Life crowds against the earliest possible moment: Earth formed 4.54 billion years ago, and the oldest undisputed fossils — stromatolites from the 3.48-billion-year-old Dresser Formation, Pilbara — already show complex microbial communities, while Nutman and colleagues' 3.7-billion-year-old Isua stromatolites (Nature, 2016) would push the record back another 220 million years. That leaves chemistry somewhere between 200 and 800 million years to go from cooling crust to layered microbial ecosystems — a short window for so many steps, and one that looks like an easy process, not a miracle. Honest caveat: the Isua structures were rebutted by Allwood and colleagues (Nature, 2018) as possibly non-biological, so the undisputed floor is 3.48 Ga; either way, life was established within the first fifth of Earth's history.",
        "move": "decades of vent-analogue and prebiotic experiments failing to produce any self-sustaining protometabolism under realistic conditions.",
        "reasonList": [
         {
@@ -199,39 +191,32 @@
          "id": "R:xbi0002:inevitable-chemistry#4",
          "text": "given the ingredients, chemistry that ratchets toward metabolism looks like an attractor, not an accident.",
          "source": "research"
-        }
-       ]
-      },
-      "panspermia-seeding": {
-       "reasons": "impact ejecta demonstrably move rock between planets, and microbes inside rock are shielded from much of the radiation of transit; hardy spores and Deinococcus-style repair show terrestrial life can survive conditions close to those of interplanetary transfer; panspermia dissolves the timing problem — an origin can be rare in any one place yet common across a galaxy of exchanging worlds; lithopanspermia needs no new physics, only impacts we know happened.",
-       "statistic": "Microbes can survive the trip: on NASA's Long Duration Exposure Facility, bacterial spores exposed to space for nearly six years survived at up to 80% when shielded from solar UV — and even completely unprotected samples still yielded up to 10,000 viable spores (Horneck et al., 1994); in the EXPOSE-E experiment on the International Space Station, about 8% of Bacillus subtilis spores survived 559 days in space when shielded from solar radiation, compared with laboratory controls, while survival in simulated Martian conditions was 100% (Wassmann et al., Astrobiology, 2012); Bacillus pumilus spores have shown 10–40% survival in dark space conditions. Solar UV, not vacuum or cosmic radiation, is the killer — and rock shielding removes it.",
-       "move": "proof that no microbe can survive ejection, transit and entry — for example, sterilisation demonstrated at every stage under realistic impact conditions.",
-       "reasonList": [
+        },
         {
-         "id": "R:xbi0002:panspermia-seeding#1",
-         "text": "impact ejecta demonstrably move rock between planets, and microbes inside rock are shielded from much of the radiation of transit",
+         "id": "R:xbi0038:inevitable#1",
+         "text": "life on Earth started almost as soon as the planet stopped being bombarded — the earliest evidence crowds close against the earliest possible moment, which is what an easy process looks like",
          "source": "research"
         },
         {
-         "id": "R:xbi0002:panspermia-seeding#2",
-         "text": "hardy spores and Deinococcus-style repair show terrestrial life can survive conditions close to those of interplanetary transfer",
+         "id": "R:xbi0038:inevitable#2",
+         "text": "the chemistry keeps cooperating: amino acids in meteorites, organics in interstellar clouds, vents supplying energy and catalysts in one place",
          "source": "research"
         },
         {
-         "id": "R:xbi0002:panspermia-seeding#3",
-         "text": "panspermia dissolves the timing problem — an origin can be rare in any one place yet common across a galaxy of exchanging worlds",
+         "id": "R:xbi0038:inevitable#3",
+         "text": "with hundreds of billions of planets, even a moderately probable origin fills the galaxy",
          "source": "research"
         },
         {
-         "id": "R:xbi0002:panspermia-seeding#4",
-         "text": "lithopanspermia needs no new physics, only impacts we know happened.",
+         "id": "R:xbi0038:inevitable#4",
+         "text": "a law-like chemistry, not a miracle, is the reading that fits a sample that began instantly.",
          "source": "research"
         }
        ]
       },
       "rare-bottleneck": {
-       "reasons": "the genetic code and the translation machine are a frozen, intricately interlocking system that is very hard to reach by small steps, as Eugene Koonin argues for a rare breakthrough; all known life descends from one ancestor, consistent with a single improbable success rather than many easy ones; we have never made life from scratch despite knowing the ingredients, which is itself evidence about the height of the barrier; a bottleneck explains the Fermi silence in the same stroke.",
-       "statistic": "All known life descends from one ancestor, and it was already complex: LUCA lived about 4.2 billion years ago (4.09–4.33 Ga), only some 300 million years after Earth's formation, with a genome of at least 2.5 million base pairs encoding around 2,600 proteins — comparable to a modern prokaryote, complete with an early immune system already fighting viruses (Moody et al., 2024). The origin itself left no survivors but LUCA's lineage, and no laboratory has made life from non-living chemistry in the 70 years since Miller–Urey (1953).",
+       "reasons": "the genetic code and the translation machine are a frozen, intricately interlocking system that is very hard to reach by small steps, as Eugene Koonin argues for a rare breakthrough; all known life descends from one ancestor, consistent with a single improbable success rather than many easy ones; we have never made life from scratch despite knowing the ingredients, which is itself evidence about the height of the barrier; a bottleneck explains the Fermi silence in the same stroke.; we have exactly one sample and it is ourselves — the observer selection effect guarantees that any universe we find ourselves in is one where the fluke happened, however unlikely it was, as Brandon Carter's anthropic argument warns; the hard steps — eukaryotes took two billion years, and happened once — look less like laws and more like jackpots; every other planet we have examined, including Mars with all its promise, is silent so far; honesty about a sample of one means the fluke stays on the table.",
+       "statistic": "All known life descends from one ancestor, and it was already complex: LUCA lived about 4.2 billion years ago (4.09–4.33 Ga), only some 300 million years after Earth's formation, with a genome of at least 2.5 million base pairs encoding around 2,600 proteins — comparable to a modern prokaryote, complete with an early immune system already fighting viruses (Moody et al., 2024). The origin itself left no survivors but LUCA's lineage, and no laboratory has made life from non-living chemistry in the 70 years since Miller–Urey (1953). The hard steps look like jackpots, counted in ones: life arose around 4 billion years ago and then remained essentially bacterial for 2–3 billion years. Eukaryotes — every complex cell that ever lived — are monophyletic, sharing a single common ancestor that arose only once, probably 1.5–2 billion years ago, from one rare endosymbiosis between an archaeon host and a bacterial endosymbiont that became the mitochondrion (Lane & Martin, 2010). In over 3 billion years of bacterial evolution, with countless cells in countless environments, that transition happened exactly once. One sample, one origin, one eukaryote — the fluke stays on the table. Honest caveat: Booth and Doolittle (PNAS, 2015) argue the 'specialness' rhetoric around eukaryogenesis lacks rigorous statistical support, so the singularity is the consensus reading, not a proven impossibility of repetition.",
        "move": "a laboratory abiogenesis — life arising from non-living chemistry under plausible early-Earth conditions — which would show the bottleneck can be crossed on demand.",
        "reasonList": [
         {
@@ -253,6 +238,26 @@
          "id": "R:xbi0002:rare-bottleneck#4",
          "text": "a bottleneck explains the Fermi silence in the same stroke.",
          "source": "research"
+        },
+        {
+         "id": "R:xbi0038:a-fluke#1",
+         "text": "we have exactly one sample and it is ourselves — the observer selection effect guarantees that any universe we find ourselves in is one where the fluke happened, however unlikely it was, as Brandon Carter's anthropic argument warns",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0038:a-fluke#2",
+         "text": "the hard steps — eukaryotes took two billion years, and happened once — look less like laws and more like jackpots",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0038:a-fluke#3",
+         "text": "every other planet we have examined, including Mars with all its promise, is silent so far",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0038:a-fluke#4",
+         "text": "honesty about a sample of one means the fluke stays on the table.",
+         "source": "research"
         }
        ]
       }
@@ -270,18 +275,26 @@
        "label": "Fully Alive Evolutionary Agents"
       },
       {
+       "key": "borderline-virocell-continuum",
+       "label": "Borderline / virocell continuum"
+      },
+      {
        "key": "non-living-parasites",
        "label": "Non-Living Genetic Parasites"
       }
      ],
      "widget": "trilinear-line",
-     "archetype": null,
+     "archetype": "line",
      "hovertip": {
       "issue": "Should viruses and giant virophages count as genuine members of the tree of life?",
       "poles": [
        {
         "label": "Fully Alive Evolutionary Agents",
         "text": "Viruses evolve, remodel host cells into virocells, and drive major evolutionary innovations."
+       },
+       {
+        "label": "Borderline / virocell continuum",
+        "text": "Viruses sit on a graded continuum: inert virions outside cells, living virocells once they remodel a host — neither plainly alive nor plainly not."
        },
        {
         "label": "Non-Living Genetic Parasites",
@@ -314,6 +327,33 @@
         {
          "id": "R:xbi0003:fully-alive-agents#4",
          "text": "viruses have driven major innovations, from placental syncytin genes to much of host immune evolution.",
+         "source": "research"
+        }
+       ]
+      },
+      "borderline-virocell-continuum": {
+       "reasons": "the honest unit is the virocell — the infected cell a virus remodels into a virus-making organism — so aliveness belongs to a stage of the viral life cycle, not to the particle that travels between cells; giant viruses with translation-related genes and tiny bacteria with reduced genomes approach each other from opposite sides, which is what a continuum, not a boundary, looks like; graded membership is already how virology works in practice: capsid viruses, giant viruses, virophages and plasmids are ranked by autonomy, not sorted into two boxes; calling the middle borderline is not evasion; it is the position that predicts exactly the intermediates we keep finding.",
+       "statistic": "The continuum has measured rungs: Mimivirus carries a 1,181,404-base-pair genome with 911 predicted protein-coding genes yet still lacks ribosomes (Raoult et al., 2004), while the smallest bacterial genomes run to well under a million base pairs — giant-virus and minimal-cell genome sizes overlap, even though only one side translates its own proteins.",
+       "move": "a sharp, non-arbitrary property that sorts every known virus and every known cell cleanly to opposite sides, with no intermediates left over.",
+       "reasonList": [
+        {
+         "id": "R:xbi0003:borderline-virocell-continuum#1",
+         "text": "the honest unit is the virocell — the infected cell a virus remodels into a virus-making organism — so aliveness belongs to a stage of the viral life cycle, not to the particle that travels between cells",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0003:borderline-virocell-continuum#2",
+         "text": "giant viruses with translation-related genes and tiny bacteria with reduced genomes approach each other from opposite sides, which is what a continuum, not a boundary, looks like",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0003:borderline-virocell-continuum#3",
+         "text": "graded membership is already how virology works in practice: capsid viruses, giant viruses, virophages and plasmids are ranked by autonomy, not sorted into two boxes",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0003:borderline-virocell-continuum#4",
+         "text": "calling the middle borderline is not evasion; it is the position that predicts exactly the intermediates we keep finding.",
          "source": "research"
         }
        ]
@@ -357,9 +397,13 @@
       {
        "key": "life-is-tougher",
        "label": "Life is tougher than we thought"
+      },
+      {
+       "key": "earth-like-niches-envelope",
+       "label": "Earth-like niches still set the real envelope"
       }
      ],
-     "widget": "monopole-slider",
+     "widget": "xy-switchbox",
      "archetype": null,
      "hovertip": {
       "issue": "Life in boiling acid, deep ice, and reactor coolant: what does it do to the map of the possible?",
@@ -367,6 +411,10 @@
        {
         "label": "Life is tougher than we thought",
         "text": "Every extreme that was supposed to be sterile has tenants; the habitable zone keeps embarrassing the people who draw it."
+       },
+       {
+        "label": "Earth-like niches still set the real envelope",
+        "text": "Extremophiles are astonishing tenants, but most life, most biomass and every complex ecosystem still live inside a narrow, Earth-like envelope."
        }
       ]
      },
@@ -398,6 +446,33 @@
          "source": "research"
         }
        ]
+      },
+      "earth-like-niches-envelope": {
+       "reasons": "the record-holders are specialists at the edge, not a new centre: a microbe growing at 122°C does not make boiling acid a typical habitat, any more than a deep-sea fish makes the abyss the ocean’s norm; complex life — animals, plants, forests, reefs — remains confined to mild temperatures, liquid water and moderate chemistry; nothing multicellular thrives in reactor coolant; every extremophile found so far is a descendant of ordinary life that adapted outward, so the envelope was drawn by Earth-like ancestors first; widening the possible is not abolishing the probable: astrobiology should still bet first on worlds inside the envelope where most life demonstrably is.",
+       "statistic": "The envelope is where the mass is: one 2018 census put global biomass at about 550 gigatonnes of carbon, with plants alone near 450 and all bacteria about 70, much of it in ordinary soils and oceans rather than extreme niches (Bar-On, Phillips & Milo, PNAS, 2018); the temperature record for growth, 122°C for Methanopyrus kandleri strain 116 (Takai et al., PNAS, 2008), is held by a single archaeal specialist.",
+       "move": "complex, multicellular life found thriving — not merely surviving — well outside the Earth-like envelope, on Earth or elsewhere.",
+       "reasonList": [
+        {
+         "id": "R:xbi0004:earth-like-niches-envelope#1",
+         "text": "the record-holders are specialists at the edge, not a new centre: a microbe growing at 122°C does not make boiling acid a typical habitat, any more than a deep-sea fish makes the abyss the ocean’s norm",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0004:earth-like-niches-envelope#2",
+         "text": "complex life — animals, plants, forests, reefs — remains confined to mild temperatures, liquid water and moderate chemistry; nothing multicellular thrives in reactor coolant",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0004:earth-like-niches-envelope#3",
+         "text": "every extremophile found so far is a descendant of ordinary life that adapted outward, so the envelope was drawn by Earth-like ancestors first",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0004:earth-like-niches-envelope#4",
+         "text": "widening the possible is not abolishing the probable: astrobiology should still bet first on worlds inside the envelope where most life demonstrably is.",
+         "source": "research"
+        }
+       ]
       }
      }
     },
@@ -413,8 +488,8 @@
        "label": "Life when it works"
       },
       {
-       "key": "engineering-not-life",
-       "label": "Engineering, not life"
+       "key": "engineered-artefact-not-fully-alive",
+       "label": "Engineered artefact, not fully alive"
       }
      ],
      "widget": "linear-sliders",
@@ -427,8 +502,8 @@
         "text": "Life is what it does, not where its parts came from; a working synthetic cell is alive the day it metabolizes."
        },
        {
-        "label": "Engineering, not life",
-        "text": "A photocopy of a genome in a borrowed cell is superb engineering; calling it created life skips the hard part."
+        "label": "Engineered artefact, not fully alive",
+        "text": "A designed genome in a borrowed cell is a superb artefact; until it organises its own maintenance from non-living parts, it is not fully alive."
        }
       ]
      },
@@ -461,29 +536,29 @@
         }
        ]
       },
-      "engineering-not-life": {
-       "reasons": "the synthetic genome was copied from a natural one and transplanted into a natural cell's cytoplasm — the ribosomes, membrane and metabolism were borrowed, not built; assembling a photocopy inside a living chassis is superb engineering but does not show life created from non-life; 149 of the minimal cell's genes have unknown function, so we cannot yet claim to understand, let alone author, the system; calling it created life skips the hard part, which is the integrated whole no one designed.",
-       "statistic": "of JCVI-syn3.0's 473 genes, 149 — nearly a third — have unknown biological function, so the 'designed' cell runs substantially on parts its designers cannot explain (Hutchison et al., Science, 2016).",
-       "move": "a cell built wholly from non-living components — genome, membrane, ribosomes and metabolism all synthesised — that then grows and divides.",
+      "engineered-artefact-not-fully-alive": {
+       "reasons": "a system whose genome was copied from nature and booted inside a borrowed cell has not crossed the line into autonomous life; it is an artefact running on life’s machinery; full aliveness means self-maintenance the system itself organises — membrane, ribosomes, metabolism — and every synthetic cell so far inherits that organisation rather than generating it; nearly a third of the minimal cell’s genes have unknown function, so its designers cannot claim the autonomy is understood, let alone authored; calling it fully alive now spends the word before the achievement: the day a built system maintains and reproduces itself from non-living parts, the title will mean something.",
+       "statistic": "Of JCVI-syn3.0’s 473 genes, 149 — nearly a third — have unknown biological function, and the cell still depends on a recipient cell’s cytoplasm, ribosomes and membrane to boot up (Hutchison et al., Science, 2016).",
+       "move": "a cell assembled wholly from non-living components — genome, membrane, ribosomes and metabolism all synthesised — that then maintains itself and divides.",
        "reasonList": [
         {
-         "id": "R:xbi0005:engineering-not-life#1",
-         "text": "the synthetic genome was copied from a natural one and transplanted into a natural cell's cytoplasm — the ribosomes, membrane and metabolism were borrowed, not built",
+         "id": "R:xbi0005:engineered-artefact-not-fully-alive#1",
+         "text": "a system whose genome was copied from nature and booted inside a borrowed cell has not crossed the line into autonomous life; it is an artefact running on life’s machinery",
          "source": "research"
         },
         {
-         "id": "R:xbi0005:engineering-not-life#2",
-         "text": "assembling a photocopy inside a living chassis is superb engineering but does not show life created from non-life",
+         "id": "R:xbi0005:engineered-artefact-not-fully-alive#2",
+         "text": "full aliveness means self-maintenance the system itself organises — membrane, ribosomes, metabolism — and every synthetic cell so far inherits that organisation rather than generating it",
          "source": "research"
         },
         {
-         "id": "R:xbi0005:engineering-not-life#3",
-         "text": "149 of the minimal cell's genes have unknown function, so we cannot yet claim to understand, let alone author, the system",
+         "id": "R:xbi0005:engineered-artefact-not-fully-alive#3",
+         "text": "nearly a third of the minimal cell’s genes have unknown function, so its designers cannot claim the autonomy is understood, let alone authored",
          "source": "research"
         },
         {
-         "id": "R:xbi0005:engineering-not-life#4",
-         "text": "calling it created life skips the hard part, which is the integrated whole no one designed.",
+         "id": "R:xbi0005:engineered-artefact-not-fully-alive#4",
+         "text": "calling it fully alive now spends the word before the achievement: the day a built system maintains and reproduces itself from non-living parts, the title will mean something.",
          "source": "research"
         }
        ]
@@ -800,88 +875,177 @@
      }
     },
     {
-     "id": "xbi0009",
+     "id": "xbi0047",
      "glyph": "M4 19c2-7 5-10 8-15 3 5 6 8 8 15M8 12h8M12 4v16",
-     "glyphLabel": "evolutionary convergence",
-     "name": "Contingency vs. convergence",
+     "glyphLabel": "convergent eyes and wings",
+     "name": "Anatomical Convergence (Eyes, Wings, Body Plans)",
      "risk": false,
      "poles": [
       {
-       "key": "tape-yields-aliens",
-       "label": "Replaying the Tape Yields Aliens"
+       "key": "anatomy-converges",
+       "label": "Anatomy converges on shared solutions"
       },
       {
-       "key": "convergent-attractors",
-       "label": "Convergent Attractors Rule"
+       "key": "anatomy-contingent",
+       "label": "Anatomy is historically contingent"
       }
      ],
      "widget": "xy-switchbox",
      "archetype": null,
      "hovertip": {
-      "issue": "If we rewound Earth's evolutionary tape four billion years, would intelligent, camera-eyed creatures emerge again?",
+      "issue": "Rewind the tape: do eyes, wings and body plans converge on the same solutions again?",
       "poles": [
        {
-        "label": "Replaying the Tape Yields Aliens",
-        "text": "Mass extinctions and lucky mutations hinge on sheer contingency; human-like minds were never guaranteed."
+        "label": "Anatomy converges on shared solutions",
+        "text": "Physics and ecology repeatedly funnel life toward camera eyes, wings, echolocation and streamlined bodies; the solutions are attractors."
        },
        {
-        "label": "Convergent Attractors Rule",
-        "text": "Physics and ecology repeatedly funnel life toward eyes, wings, echolocation, and problem-solving brains."
+        "label": "Anatomy is historically contingent",
+        "text": "Which body plans exist tracks accidents of history; replay the tape and different anatomies, not the same ones, fill the niches."
        }
       ]
      },
-     "question": "If we rewound Earth's evolutionary tape four billion years, would intelligent, camera-eyed creatures emerge again?",
+     "question": "Rewind the tape: do eyes, wings and body plans converge on the same solutions again?",
      "research": {
-      "tape-yields-aliens": {
-       "reasons": "Gould's thought experiment is backed by the record: replay-critical events — the K-Pg impact, the oxygenation of the atmosphere — hinged on accidents no law required; in Lenski's flasks, citrate eating evolved in only one of twelve populations after tens of thousands of generations, needing a rare potentiating history; most lineages that ever lived left no descendants, and which ones survived often tracks luck and geography over design; human-like intelligence appeared once in billions of species, which is what contingency looks like.",
-       "statistic": "in Lenski's long-term evolution experiment, aerobic citrate use evolved in just 1 of 12 E. coli populations, after about 31,500 generations (Blount, Borland & Lenski, PNAS, 2008).",
-       "move": "many independent lineages, in the lab or the record, reliably converging on the same complex outcome — intelligence-grade cognition included — when started from different histories.",
+      "anatomy-converges": {
+       "reasons": "eyes evolved independently dozens of times, wings at least four, echolocation in bats and whales down to the same gene, Prestin — physics keeps giving the same exam and life keeps passing it the same way, as Simon Conway Morris catalogues; camera eyes in octopus and human, built from different embryology, arrive at the same optics because there is one good way to form an image; marsupial and placental mammals produced matching wolves, moles and gliders on separate continents; when the same problem is posed by the same physics, anatomy keeps returning the same answer, whatever the lineage.",
+       "statistic": "Eyes evolved independently at least 40 times, possibly 65 (Salvini-Plawen & Mayr, 1977), and echolocating bats and toothed whales — lineages separated for ~90 million years — independently acquired convergent amino-acid changes in the hearing gene prestin (Liu et al., 2010; Li et al., 2010).",
+       "move": "a systematic survey showing apparent anatomical convergences are mostly superficial — different mechanisms each time — and that complex organs usually evolve only once.",
        "reasonList": [
         {
-         "id": "R:xbi0009:tape-yields-aliens#1",
-         "text": "Gould's thought experiment is backed by the record: replay-critical events — the K-Pg impact, the oxygenation of the atmosphere — hinged on accidents no law required",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0009:tape-yields-aliens#2",
-         "text": "in Lenski's flasks, citrate eating evolved in only one of twelve populations after tens of thousands of generations, needing a rare potentiating history",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0009:tape-yields-aliens#3",
-         "text": "most lineages that ever lived left no descendants, and which ones survived often tracks luck and geography over design",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0009:tape-yields-aliens#4",
-         "text": "human-like intelligence appeared once in billions of species, which is what contingency looks like.",
-         "source": "research"
-        }
-       ]
-      },
-      "convergent-attractors": {
-       "reasons": "eyes evolved independently dozens of times, wings at least four, echolocation in bats and whales down to the same gene, Prestin — physics keeps giving the same exam and life keeps passing it the same way, as Simon Conway Morris catalogues; camera eyes in octopus and human, built from different embryology, arrive at the same optics because there is one good way to form an image; marsupial and placental mammals produced matching wolves, moles and gliders on separate continents; attractors this strong make some outcomes, plausibly including intelligence, near-inevitable given time.",
-       "statistic": "Physics keeps giving the same exam: echolocating bats and toothed whales — lineages separated for ~90 million years — independently acquired convergent amino-acid changes in the hearing gene prestin, so a prestin gene tree places the dolphin inside the bats (Liu et al., 2010; Li et al., 2010); and eyes evolved independently at least 40 times, possibly 65 (Salvini-Plawen & Mayr, 1977), with octopus and human camera eyes reaching the same optics from different embryonic tissue.",
-       "move": "a systematic survey showing apparent convergences are mostly superficial — different mechanisms each time — and that complex traits usually evolve only once.",
-       "reasonList": [
-        {
-         "id": "R:xbi0009:convergent-attractors#1",
+         "id": "R:xbi0047:anatomy-converges#1",
          "text": "eyes evolved independently dozens of times, wings at least four, echolocation in bats and whales down to the same gene, Prestin — physics keeps giving the same exam and life keeps passing it the same way, as Simon Conway Morris catalogues",
          "source": "research"
         },
         {
-         "id": "R:xbi0009:convergent-attractors#2",
+         "id": "R:xbi0047:anatomy-converges#2",
          "text": "camera eyes in octopus and human, built from different embryology, arrive at the same optics because there is one good way to form an image",
          "source": "research"
         },
         {
-         "id": "R:xbi0009:convergent-attractors#3",
+         "id": "R:xbi0047:anatomy-converges#3",
          "text": "marsupial and placental mammals produced matching wolves, moles and gliders on separate continents",
          "source": "research"
         },
         {
-         "id": "R:xbi0009:convergent-attractors#4",
-         "text": "attractors this strong make some outcomes, plausibly including intelligence, near-inevitable given time.",
+         "id": "R:xbi0047:anatomy-converges#4",
+         "text": "when the same problem is posed by the same physics, anatomy keeps returning the same answer, whatever the lineage.",
+         "source": "research"
+        }
+       ]
+      },
+      "anatomy-contingent": {
+       "reasons": "the body plans that exist are the survivors of accidents: mass extinctions, lucky mutations and geography decided which anatomies were available to be refined; in Lenski’s flasks, a single new ability needed a rare potentiating history and appeared in only one of twelve populations — contingency at the smallest scale; most lineages that ever lived left no descendants, and which ones survived often tracks luck over design, so the anatomical menu itself is a historical accident; convergence refines what history supplies; it does not guarantee the supply.",
+       "statistic": "In Lenski’s long-term evolution experiment, aerobic citrate use evolved in just 1 of 12 E. coli populations, after about 31,500 generations (Blount, Borland & Lenski, PNAS, 2008) — a reminder that even simple novelties can wait on rare historical potentiations.",
+       "move": "many independent lineages reliably converging on the same complex anatomies when started from genuinely different histories and body plans.",
+       "reasonList": [
+        {
+         "id": "R:xbi0047:anatomy-contingent#1",
+         "text": "the body plans that exist are the survivors of accidents: mass extinctions, lucky mutations and geography decided which anatomies were available to be refined",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0047:anatomy-contingent#2",
+         "text": "in Lenski’s flasks, a single new ability needed a rare potentiating history and appeared in only one of twelve populations — contingency at the smallest scale",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0047:anatomy-contingent#3",
+         "text": "most lineages that ever lived left no descendants, and which ones survived often tracks luck over design, so the anatomical menu itself is a historical accident",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0047:anatomy-contingent#4",
+         "text": "convergence refines what history supplies; it does not guarantee the supply.",
+         "source": "research"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xbi0048",
+     "glyph": "M12 4a6 6 0 1 0 6 6M12 4v6l4 3M5 20c2-3 5-4 7-4s5 1 7 4",
+     "glyphLabel": "convergent minds",
+     "name": "Convergence of Complex Intelligence",
+     "risk": false,
+     "poles": [
+      {
+       "key": "intelligence-converges",
+       "label": "Complex intelligence is a convergent attractor"
+      },
+      {
+       "key": "intelligence-contingent",
+       "label": "Complex intelligence is a contingent one-off"
+      }
+     ],
+     "widget": "xy-switchbox",
+     "archetype": null,
+     "hovertip": {
+      "issue": "Rewind the tape: does complex, human-like intelligence emerge again?",
+      "poles": [
+       {
+        "label": "Complex intelligence is a convergent attractor",
+        "text": "Problem-solving brains keep evolving — primates, corvids, cetaceans, octopuses — so intelligence is an attractor selection finds repeatedly."
+       },
+       {
+        "label": "Complex intelligence is a contingent one-off",
+        "text": "Human-like intelligence appeared once in billions of species and four billion years; that is what a contingent jackpot looks like."
+       }
+      ]
+     },
+     "question": "Rewind the tape: does complex, human-like intelligence emerge again?",
+     "research": {
+      "intelligence-converges": {
+       "reasons": "large, flexible brains evolved independently in primates, corvids, cetaceans and cephalopods, on nervous systems built from different materials — the attractor keeps being found; tool use, planning, social learning and mirror self-recognition recur across those lineages, suggesting selection rewards general intelligence wherever ecology pays for it; attractors this strong in anatomy make some cognitive outcomes, plausibly including intelligence, near-inevitable given time; given another four billion years and another biosphere, betting against minds is betting that Earth’s repeated experiments were all flukes.",
+       "statistic": "No reliable statistic found for the probability of intelligence evolving; the nearest count is the recurrence itself — sophisticated cognition in at least four independently evolved lineages (primates, corvids, cetaceans, cephalopods), with mirror self-recognition passed by about nine non-human species.",
+       "move": "evidence that each case of complex cognition depended on unique, unrepeatable preconditions, with no tendency to recur when ecology rewards it.",
+       "reasonList": [
+        {
+         "id": "R:xbi0048:intelligence-converges#1",
+         "text": "large, flexible brains evolved independently in primates, corvids, cetaceans and cephalopods, on nervous systems built from different materials — the attractor keeps being found",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0048:intelligence-converges#2",
+         "text": "tool use, planning, social learning and mirror self-recognition recur across those lineages, suggesting selection rewards general intelligence wherever ecology pays for it",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0048:intelligence-converges#3",
+         "text": "attractors this strong in anatomy make some cognitive outcomes, plausibly including intelligence, near-inevitable given time",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0048:intelligence-converges#4",
+         "text": "given another four billion years and another biosphere, betting against minds is betting that Earth’s repeated experiments were all flukes.",
+         "source": "research"
+        }
+       ]
+      },
+      "intelligence-contingent": {
+       "reasons": "human-like intelligence appeared once in billions of species, which is what contingency looks like; replay-critical events — the K-Pg impact that cleared the dinosaurs, the oxygenation of the atmosphere — hinged on accidents no law required, and intelligence rode on every one of them; four billion years produced exactly one technological species, and it nearly went extinct more than once; jackpots do not become attractors by being celebrated; clever animals are not evidence for human-like minds: corvids and octopuses have had tens of millions of years and built no telescopes.",
+       "statistic": "The sample is one: in roughly 3.8 billion years of life and billions of species, exactly one lineage produced technological intelligence, and eukaryotes — its cellular precondition — arose once, probably 1.5–2 billion years ago, from a single endosymbiosis (Lane & Martin, 2010).",
+       "move": "a second, independent origin of complex intelligence — in the record, in another lineage’s trajectory, or on another world — showing the outcome recurs.",
+       "reasonList": [
+        {
+         "id": "R:xbi0048:intelligence-contingent#1",
+         "text": "human-like intelligence appeared once in billions of species, which is what contingency looks like",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0048:intelligence-contingent#2",
+         "text": "replay-critical events — the K-Pg impact that cleared the dinosaurs, the oxygenation of the atmosphere — hinged on accidents no law required, and intelligence rode on every one of them",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0048:intelligence-contingent#3",
+         "text": "four billion years produced exactly one technological species, and it nearly went extinct more than once; jackpots do not become attractors by being celebrated",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0048:intelligence-contingent#4",
+         "text": "clever animals are not evidence for human-like minds: corvids and octopuses have had tens of millions of years and built no telescopes.",
          "source": "research"
         }
        ]
@@ -897,32 +1061,24 @@
      "poles": [
       {
        "key": "gradual",
-       "label": "Gradual"
-      },
-      {
-       "key": "it-depends",
-       "label": "It depends on the lineage"
+       "label": "Gradual accumulation"
       },
       {
        "key": "punctuated",
-       "label": "Punctuated"
+       "label": "Punctuated bursts"
       }
      ],
-     "widget": "trilinear-line",
-     "archetype": "line",
+     "widget": "linear-sliders",
+     "archetype": null,
      "hovertip": {
       "issue": "Does evolution creep or leap?",
       "poles": [
        {
-        "label": "Gradual",
-        "text": "Change accumulates in small steps over deep time; the fossil record's jumps are gaps in the archive."
+        "label": "Gradual accumulation",
+        "text": "Change accumulates in small steps over deep time; the fossil record’s jumps are gaps in the archive."
        },
        {
-        "label": "It depends on the lineage",
-        "text": "Both tempos are real; which one you see depends on the lineage, the trait, and the timescale of the question."
-       },
-       {
-        "label": "Punctuated",
+        "label": "Punctuated bursts",
         "text": "Species hold still for millions of years, then change in geological instants — stasis is data, not absence."
        }
       ]
@@ -952,33 +1108,6 @@
         {
          "id": "R:xbi0010:gradual#4",
          "text": "molecular clocks tick at broadly steady rates, matching a gradualist picture of change.",
-         "source": "research"
-        }
-       ]
-      },
-      "it-depends": {
-       "reasons": "both tempos are documented — coelacanths and horseshoe crabs barely change while cichlid fishes radiate into hundreds of species in thousands of years; rate depends on generation time, population size, ecological opportunity and how the trait is measured, so a single tempo for 'evolution' is a category error; fossil stasis and rapid shifts both appear, often in the same group at different times; the mature position is to ask what sets the rate, not which tempo wins.",
-       "statistic": "Both tempos are documented in the same lake: Lake Victoria's cichlids — more than 500 species found nowhere else — radiated within about 15,000 years after the lake refilled, the most rapid speciation process seen in vertebrates, while more than 40 other fish species that colonised the lake at the same time have barely changed since (Meier et al., Nature Communications, 2017). Against that, coelacanths and horseshoe crabs have barely changed in hundreds of millions of years. One tempo for 'evolution' is a category error, as the pole says.",
-       "move": "a unifying result showing one tempo explains nearly all lineages once measurement error is removed, making the dependence claim empty.",
-       "reasonList": [
-        {
-         "id": "R:xbi0010:it-depends#1",
-         "text": "both tempos are documented — coelacanths and horseshoe crabs barely change while cichlid fishes radiate into hundreds of species in thousands of years",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0010:it-depends#2",
-         "text": "rate depends on generation time, population size, ecological opportunity and how the trait is measured, so a single tempo for 'evolution' is a category error",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0010:it-depends#3",
-         "text": "fossil stasis and rapid shifts both appear, often in the same group at different times",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0010:it-depends#4",
-         "text": "the mature position is to ask what sets the rate, not which tempo wins.",
          "source": "research"
         }
        ]
@@ -1022,9 +1151,13 @@
       {
        "key": "drift-matters",
        "label": "Drift matters"
+      },
+      {
+       "key": "selection-dominates-drift",
+       "label": "Selection dominates over drift"
       }
      ],
-     "widget": "monopole-slider",
+     "widget": "xy-switchbox",
      "archetype": null,
      "hovertip": {
       "issue": "How much evolution is pure chance — alleles rising and falling on luck alone?",
@@ -1032,6 +1165,10 @@
        {
         "label": "Drift matters",
         "text": "In small populations drift overwhelms weak selection; much of the genome's evolution is a lottery, not a contest."
+       },
+       {
+        "label": "Selection dominates over drift",
+        "text": "Drift shuffles neutral variants, but the adaptations that explain organisms — eyes, wings, enzymes — are selection’s work, and selection wins wherever it matters."
        }
       ]
      },
@@ -1060,6 +1197,33 @@
         {
          "id": "R:xbi0011:drift-matters#4",
          "text": "much of evolution is a lottery, and pretending every difference won a contest distorts the science.",
+         "source": "research"
+        }
+       ]
+      },
+      "selection-dominates-drift": {
+       "reasons": "drift explains differences that do not matter; everything in biology that demands explanation — camera eyes, echolocation, photosystems — bears selection’s signature of fit to function; in the large populations where most evolutionary novelty is tested, selection coefficients too small for drift to overwhelm still drive alleles to fixation or loss; genome-wide scans keep finding selective sweeps and conserved elements under purifying selection, showing selection policing most of what is functional; calling evolution a lottery undersells the one mechanism that builds adaptation; chance proposes, but selection disposes.",
+       "statistic": "Selection’s reach is measured in conservation: roughly 5% of the human genome is under strong purifying selection across mammals, and about 8.2% shows evidence of constraint in the human lineage (Lindblad-Toh et al., Nature, 2011; Rands et al., PLOS Genetics, 2014) — a minority of bases, but the functional core drift is not free to scramble.",
+       "move": "genome-wide evidence that most functional, fitness-affecting differences between species fixed by drift against selection’s opposition, not by selection’s favour.",
+       "reasonList": [
+        {
+         "id": "R:xbi0011:selection-dominates-drift#1",
+         "text": "drift explains differences that do not matter; everything in biology that demands explanation — camera eyes, echolocation, photosystems — bears selection’s signature of fit to function",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0011:selection-dominates-drift#2",
+         "text": "in the large populations where most evolutionary novelty is tested, selection coefficients too small for drift to overwhelm still drive alleles to fixation or loss",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0011:selection-dominates-drift#3",
+         "text": "genome-wide scans keep finding selective sweeps and conserved elements under purifying selection, showing selection policing most of what is functional",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0011:selection-dominates-drift#4",
+         "text": "calling evolution a lottery undersells the one mechanism that builds adaptation; chance proposes, but selection disposes.",
          "source": "research"
         }
        ]
@@ -1447,33 +1611,25 @@
      "poles": [
       {
        "key": "no-direction",
-       "label": "No direction"
+       "label": "No built-in direction"
       },
       {
        "key": "increasing-complexity",
-       "label": "Increasing complexity"
-      },
-      {
-       "key": "steerable",
-       "label": "Steerable"
+       "label": "Driven trend toward complexity"
       }
      ],
-     "widget": "trilinear-line",
-     "archetype": "line",
+     "widget": "xy-switchbox",
+     "archetype": null,
      "hovertip": {
       "issue": "Is evolution heading somewhere, or is it drift and selection with no destination?",
       "poles": [
        {
-        "label": "No direction",
-        "text": "Selection and drift have no aim. Complexity is not a destination."
+        "label": "No built-in direction",
+        "text": "Selection and drift have no aim; the rising ceiling is diffusion from a simple floor, not a destination."
        },
        {
-        "label": "Increasing complexity",
-        "text": "Evolution tends toward more integration, more nested organization, more complexity."
-       },
-       {
-        "label": "Steerable",
-        "text": "Evolution has no built-in aim, and we can give it one."
+        "label": "Driven trend toward complexity",
+        "text": "Evolution tends toward more integration, more nested organization, more complexity — a driven trend, not just a widening spread."
        }
       ]
      },
@@ -1529,33 +1685,6 @@
         {
          "id": "R:xbi0046:increasing-complexity#4",
          "text": "diffusion alone does not explain why the ceiling keeps rising in step with integration.",
-         "source": "research"
-        }
-       ]
-      },
-      "steerable": {
-       "reasons": "whatever evolution lacks in direction, we supply: ten thousand years of domestication turned wolves into chihuahuas and teosinte into maize faster than any natural process; directed evolution in the lab, which won Frances Arnold a Nobel Prize, evolves enzymes to specifications nature never posed; conservation breeding, gene drives and de-extinction are all deliberate steering of evolutionary trajectories; the interesting question is no longer whether evolution has a direction but who sets ours, and to where.",
-       "statistic": "Evolution can be steered, and the steering is on record: in the Lenski long-term evolution experiment, twelve identical E. coli populations founded in 1988 were grown in glucose-limited medium with citrate present but unusable — and after more than 30,000 generations and billions of mutations, one population evolved the ability to use citrate aerobically, by generation 31,500, a new trait that then spread and raised population size (Blount et al., PNAS, 2008). In the lab, Frances Arnold's directed evolution — Nobel Prize in Chemistry, 2018 — evolves enzymes to specifications nature never posed. Ten thousand years of domestication did the same at field scale: wolves into chihuahuas, teosinte into maize.",
-       "move": "repeated failure of deliberate selection — in breeding, directed evolution or conservation — to move populations in intended directions over the long term.",
-       "reasonList": [
-        {
-         "id": "R:xbi0046:steerable#1",
-         "text": "whatever evolution lacks in direction, we supply: ten thousand years of domestication turned wolves into chihuahuas and teosinte into maize faster than any natural process",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0046:steerable#2",
-         "text": "directed evolution in the lab, which won Frances Arnold a Nobel Prize, evolves enzymes to specifications nature never posed",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0046:steerable#3",
-         "text": "conservation breeding, gene drives and de-extinction are all deliberate steering of evolutionary trajectories",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0046:steerable#4",
-         "text": "the interesting question is no longer whether evolution has a direction but who sets ours, and to where.",
          "source": "research"
         }
        ]
@@ -1671,7 +1800,7 @@
       },
       {
        "key": "mostly-marketing",
-       "label": "Mostly marketing"
+       "label": "Mostly reset / overhyped"
       }
      ],
      "widget": "linear-sliders",
@@ -1684,7 +1813,7 @@
         "text": "Marks set by famine, stress, and toxins echo into children and grandchildren; Lamarck gets a partial pardon."
        },
        {
-        "label": "Mostly marketing",
+        "label": "Mostly reset / overhyped",
         "text": "Most marks reset between generations; the field's headlines run far ahead of its mammalian evidence."
        }
       ]
@@ -1951,7 +2080,7 @@
      "widget": "linear-sliders",
      "archetype": null,
      "hovertip": {
-      "issue": "How far down the tree does experience go?",
+      "issue": "How far down the tree — from primates to octopuses and insects — does conscious experience go?",
       "poles": [
        {
         "label": "Widespread",
@@ -1963,7 +2092,7 @@
        }
       ]
      },
-     "question": "How far down the tree does experience go?",
+     "question": "How far down the tree — from primates to octopuses and insects — does conscious experience go?",
      "research": {
       "widespread": {
        "reasons": "the 2012 Cambridge Declaration concluded the neural substrates of consciousness are not unique to humans, and the evidence has only grown — play, grief-like behaviour, dreaming sleep and mirror self-recognition across distant lineages; octopuses solve problems, feel their way through mazes and show pain responses that change their behaviour long-term, on a nervous system built independently of ours; bees show pessimism-like states after agitation, suggesting affect in an insect brain; wherever nervous systems integrate a world into a point of view, experience is the parsimonious reading.",
@@ -2524,7 +2653,7 @@
        "label": "Sex is for repair"
       }
      ],
-     "widget": "xy-switchbox",
+     "widget": "linear-sliders",
      "archetype": null,
      "hovertip": {
       "issue": "Sex is expensive — half your genes, twice the trouble. What pays for it?",
@@ -3001,10 +3130,10 @@
      }
     },
     {
-     "id": "xbi0028",
-     "glyph": "M12 3v18M5 6c3 2 3 4 0 6s-3 4 0 6M19 6c-3 2-3 4 0 6s3 4 0 6",
-     "glyphLabel": "chiral mirror life",
-     "name": "Synthetic biology & mirror life",
+     "id": "xbi0049",
+     "glyph": "M6 3h12M9 3v6l-4 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-9V3M8 15h8",
+     "glyphLabel": "bio-foundry flask",
+     "name": "Synthetic Biology & Bio-Foundries",
      "risk": false,
      "poles": [
       {
@@ -3012,26 +3141,26 @@
        "label": "Bold Bio-Foundry Engineering"
       },
       {
-       "key": "strict-containment",
-       "label": "Strict Containment of Novel Chiralities"
+       "key": "precautionary-containment",
+       "label": "Precautionary containment of engineered organisms"
       }
      ],
      "widget": "xy-switchbox",
      "archetype": null,
      "hovertip": {
-      "issue": "How aggressively should labs design entirely new synthetic organisms and metabolic pathways?",
+      "issue": "How aggressively should labs design synthetic organisms and metabolic pathways with ordinary, same-chirality biology?",
       "poles": [
        {
         "label": "Bold Bio-Foundry Engineering",
         "text": "Programmable cells can synthesize medicines, capture carbon, and replace toxic petrochemical factories."
        },
        {
-        "label": "Strict Containment of Novel Chiralities",
-        "text": "Creating organisms immune to natural predators or mirror-image biochemistry poses unacceptable biosphere risk."
+        "label": "Precautionary containment of engineered organisms",
+        "text": "Engineered organisms escape, evolve and exchange genes; containment and restraint should set the pace, not the market."
        }
       ]
      },
-     "question": "How aggressively should labs design entirely new synthetic organisms and metabolic pathways?",
+     "question": "How aggressively should labs design synthetic organisms and metabolic pathways with ordinary, same-chirality biology?",
      "research": {
       "bold-engineering": {
        "reasons": "programmable cells already make insulin, artemisinin precursors and industrial enzymes cleaner than the chemical plants they replace; engineered microbes can capture carbon, fix nitrogen for crops and digest plastics — problems chemistry alone is not solving at scale; every technology of this power was once novel, and the answer that worked was engineering discipline and standards, not abstinence; the cost of caution is counted in diseases untreated and emissions unabated.",
@@ -3039,50 +3168,139 @@
        "move": "a serious containment failure of an engineered organism causing harm that existing biocontainment practice demonstrably could not have prevented.",
        "reasonList": [
         {
-         "id": "R:xbi0028:bold-engineering#1",
+         "id": "R:xbi0049:bold-engineering#1",
          "text": "programmable cells already make insulin, artemisinin precursors and industrial enzymes cleaner than the chemical plants they replace",
          "source": "research"
         },
         {
-         "id": "R:xbi0028:bold-engineering#2",
+         "id": "R:xbi0049:bold-engineering#2",
          "text": "engineered microbes can capture carbon, fix nitrogen for crops and digest plastics — problems chemistry alone is not solving at scale",
          "source": "research"
         },
         {
-         "id": "R:xbi0028:bold-engineering#3",
+         "id": "R:xbi0049:bold-engineering#3",
          "text": "every technology of this power was once novel, and the answer that worked was engineering discipline and standards, not abstinence",
          "source": "research"
         },
         {
-         "id": "R:xbi0028:bold-engineering#4",
+         "id": "R:xbi0049:bold-engineering#4",
          "text": "the cost of caution is counted in diseases untreated and emissions unabated.",
          "source": "research"
         }
        ]
       },
-      "strict-containment": {
+      "precautionary-containment": {
+       "reasons": "a self-replicating organism cannot be recalled, so the error term is not an accident but a permanent addition to the biosphere; containment is a human institution, and institutions fail on the timescales self-replicating systems operate on; engineered traits move: gene flow into wild relatives is documented wherever engineered crops meet their cousins, so release decisions are never only about the released organism; restraint is not abstinence; it is sequencing — prove containment and reversibility first, then scale.",
+       "statistic": "Gene flow is measured, not hypothetical: transgenes from engineered crops have been detected in wild relatives in multiple field studies, and a designed minimal cell, JCVI-syn3.0, already grows and divides on a 473-gene synthetic genome (Hutchison et al., Science, 2016) — capability and escape routes are both real.",
+       "move": "containment and recall methods for engineered organisms proven fail-safe against evolution and human error over long trials, at the scale of actual deployment.",
+       "reasonList": [
+        {
+         "id": "R:xbi0049:precautionary-containment#1",
+         "text": "a self-replicating organism cannot be recalled, so the error term is not an accident but a permanent addition to the biosphere",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0049:precautionary-containment#2",
+         "text": "containment is a human institution, and institutions fail on the timescales self-replicating systems operate on",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0049:precautionary-containment#3",
+         "text": "engineered traits move: gene flow into wild relatives is documented wherever engineered crops meet their cousins, so release decisions are never only about the released organism",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0049:precautionary-containment#4",
+         "text": "restraint is not abstinence; it is sequencing — prove containment and reversibility first, then scale.",
+         "source": "research"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xbi0050",
+     "glyph": "M12 3v18M5 6c3 2 3 4 0 6s-3 4 0 6M19 6c-3 2-3 4 0 6s3 4 0 6",
+     "glyphLabel": "mirror-image life",
+     "name": "Mirror Life Containment / Moratorium",
+     "risk": false,
+     "poles": [
+      {
+       "key": "strict-mirror-moratorium",
+       "label": "Strict containment / moratorium on mirror life"
+      },
+      {
+       "key": "proceed-mirror-research",
+       "label": "Proceed with mirror-life research under containment"
+      }
+     ],
+     "widget": "xy-switchbox",
+     "archetype": null,
+     "hovertip": {
+      "issue": "Should anyone build mirror life — organisms of reversed chirality — or should it stay under moratorium?",
+      "poles": [
+       {
+        "label": "Strict containment / moratorium on mirror life",
+        "text": "Mirror bacteria could evade immune systems, predators and antibiotics evolved for our chirality; this door stays closed."
+       },
+       {
+        "label": "Proceed with mirror-life research under containment",
+        "text": "Mirror molecules could yield drugs and tools nothing else can; careful, contained research should proceed rather than be banned."
+       }
+      ]
+     },
+     "question": "Should anyone build mirror life — organisms of reversed chirality — or should it stay under moratorium?",
+     "research": {
+      "strict-mirror-moratorium": {
        "reasons": "mirror life is the limiting case: a mirror bacterium's reversed chemistry could evade immune systems, antibiotics and predators evolved for our chirality, as the 2024 Science warning signed by 38 scientists including Nobel laureates argued; a self-replicating organism cannot be recalled, so the error term is not an accident but a permanent addition to the biosphere; containment is a human institution, and institutions fail on the timescales self-replicating systems operate on; some doors should stay closed until the case for opening them is stronger than curiosity and manufacturing convenience.",
        "statistic": "in 2024, 38 scientists — including researchers who had worked toward mirror life — warned in Science that mirror bacteria could evade immunity and predation and cause irreversible harm (Adamala et al., Science, 2024).",
        "move": "a biocontainment method for novel-chirality organisms proven fail-safe against evolution and human error over long trials, together with a benefit only such organisms can deliver.",
        "reasonList": [
         {
-         "id": "R:xbi0028:strict-containment#1",
+         "id": "R:xbi0050:strict-mirror-moratorium#1",
          "text": "mirror life is the limiting case: a mirror bacterium's reversed chemistry could evade immune systems, antibiotics and predators evolved for our chirality, as the 2024 Science warning signed by 38 scientists including Nobel laureates argued",
          "source": "research"
         },
         {
-         "id": "R:xbi0028:strict-containment#2",
+         "id": "R:xbi0050:strict-mirror-moratorium#2",
          "text": "a self-replicating organism cannot be recalled, so the error term is not an accident but a permanent addition to the biosphere",
          "source": "research"
         },
         {
-         "id": "R:xbi0028:strict-containment#3",
+         "id": "R:xbi0050:strict-mirror-moratorium#3",
          "text": "containment is a human institution, and institutions fail on the timescales self-replicating systems operate on",
          "source": "research"
         },
         {
-         "id": "R:xbi0028:strict-containment#4",
+         "id": "R:xbi0050:strict-mirror-moratorium#4",
          "text": "some doors should stay closed until the case for opening them is stronger than curiosity and manufacturing convenience.",
+         "source": "research"
+        }
+       ]
+      },
+      "proceed-mirror-research": {
+       "reasons": "mirror-image proteins and nucleic acids resist the enzymes that degrade ordinary ones, which could make longer-lived drugs and research tools no same-chirality chemistry can match; the path to mirror life runs through decades of incremental, containable steps — mirror enzymes first, mirror cells last — each of which can be governed on its own evidence; a moratorium does not stop the science; it moves it to the least scrupulous laboratories, where containment standards are weakest; the 2024 warning itself came from researchers inside the field, which shows the community can police its own frontier without a ban.",
+       "statistic": "In 2024, 38 scientists — including researchers who had worked toward mirror life — warned in Science that mirror bacteria could evade immunity and predation and cause irreversible harm (Adamala et al., Science, 2024); no mirror organism exists, so every risk figure is a projection, not a measurement.",
+       "move": "a demonstration that mirror organisms cannot be contained by chirality-specific safeguards, or that the benefits are achievable without ever building a mirror cell.",
+       "reasonList": [
+        {
+         "id": "R:xbi0050:proceed-mirror-research#1",
+         "text": "mirror-image proteins and nucleic acids resist the enzymes that degrade ordinary ones, which could make longer-lived drugs and research tools no same-chirality chemistry can match",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0050:proceed-mirror-research#2",
+         "text": "the path to mirror life runs through decades of incremental, containable steps — mirror enzymes first, mirror cells last — each of which can be governed on its own evidence",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0050:proceed-mirror-research#3",
+         "text": "a moratorium does not stop the science; it moves it to the least scrupulous laboratories, where containment standards are weakest",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0050:proceed-mirror-research#4",
+         "text": "the 2024 warning itself came from researchers inside the field, which shows the community can police its own frontier without a ban.",
          "source": "research"
         }
        ]
@@ -3278,10 +3496,10 @@
      }
     },
     {
-     "id": "xbi0031",
+     "id": "xbi0051",
      "glyph": "M7 7a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm10 0a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM7 10.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
-     "glyphLabel": "cloned twin cells",
-     "name": "Cloning",
+     "glyphLabel": "cloned livestock cells",
+     "name": "Non-Human Cloning",
      "risk": false,
      "poles": [
       {
@@ -3289,76 +3507,155 @@
        "label": "A reproductive tool"
       },
       {
-       "key": "a-line",
-       "label": "A line"
+       "key": "animal-welfare-line",
+       "label": "An animal-welfare line"
       }
      ],
      "widget": "linear-sliders",
      "archetype": null,
      "hovertip": {
-      "issue": "Dolly was 1996. Where does cloning belong now?",
+      "issue": "Dolly was 1996. Where does cloning livestock, research animals and endangered species belong now?",
       "poles": [
        {
         "label": "A reproductive tool",
-        "text": "For livestock, research, and de-extinction proxies it is a tool among tools; the human case is a separate, settled no."
+        "text": "For livestock, research, and conservation proxies it is a tool among tools."
        },
        {
-        "label": "A line",
-        "text": "Cloning mammals stays inefficient and error-prone; the line holds because the practice has not earned crossing it."
+        "label": "An animal-welfare line",
+        "text": "Mammalian cloning stays inefficient and error-prone; the animals pay for the failures."
        }
       ]
      },
-     "question": "Dolly was 1996. Where does cloning belong now?",
+     "question": "Dolly was 1996. Where does cloning livestock, research animals and endangered species belong now?",
      "research": {
       "a-reproductive-tool": {
-       "reasons": "cloning is reproduction by copying — the clone is a delayed identical twin, a category nature already makes without scandal; for livestock it multiplies elite genetics, for research it creates controlled models, and for conservation it has already produced offspring of endangered species from frozen cells; Dolly herself lived, bred and raised normal lambs, showing the product of the technique can be an ordinary healthy animal; the human reproductive case can be refused on its own merits without banning a technique whose other uses are unremarkable.",
+       "reasons": "cloning is reproduction by copying — the clone is a delayed identical twin, a category nature already makes without scandal; for livestock it multiplies elite genetics, for research it creates controlled models, and for conservation it has already produced offspring of endangered species from frozen cells; Dolly herself lived, bred and raised normal lambs, showing the product of the technique can be an ordinary healthy animal",
        "statistic": "Dolly, cloned from an adult cell in 1996, went on to bear six lambs by natural mating — the clone was reproductively ordinary (Roslin Institute records, reported 1998–2001).",
        "move": "evidence that cloned animals systematically suffer harms that improved technique does not reduce, across species and laboratories.",
        "reasonList": [
         {
-         "id": "R:xbi0031:a-reproductive-tool#1",
+         "id": "R:xbi0051:a-reproductive-tool#1",
          "text": "cloning is reproduction by copying — the clone is a delayed identical twin, a category nature already makes without scandal",
          "source": "research"
         },
         {
-         "id": "R:xbi0031:a-reproductive-tool#2",
+         "id": "R:xbi0051:a-reproductive-tool#2",
          "text": "for livestock it multiplies elite genetics, for research it creates controlled models, and for conservation it has already produced offspring of endangered species from frozen cells",
          "source": "research"
         },
         {
-         "id": "R:xbi0031:a-reproductive-tool#3",
+         "id": "R:xbi0051:a-reproductive-tool#3",
          "text": "Dolly herself lived, bred and raised normal lambs, showing the product of the technique can be an ordinary healthy animal",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0031:a-reproductive-tool#4",
-         "text": "the human reproductive case can be refused on its own merits without banning a technique whose other uses are unremarkable.",
          "source": "research"
         }
        ]
       },
-      "a-line": {
-       "reasons": "the numbers remain the indictment: Dolly was the single live birth from 277 nuclear-transfer attempts, and mammalian cloning still loses most embryos and many newborns to developmental failure; a technique that works by mass failure is not ready to be a routine tool anywhere its subjects can suffer; reproductive cloning of humans would create a child as a genetic copy of an existing person, a burden of expectation no other reproductive choice imposes; lines in biotechnology hold when they are drawn before the capability matures, not after.",
+      "animal-welfare-line": {
+       "reasons": "the numbers remain the indictment: Dolly was the single live birth from 277 nuclear-transfer attempts, and mammalian cloning still loses most embryos and many newborns to developmental failure; a technique that works by mass failure is not ready to be a routine tool anywhere its subjects can suffer; lines in biotechnology hold when they are drawn before the capability matures, not after.",
        "statistic": "Dolly was the only live birth from 277 nuclear-transfer attempts — a 0.4% success rate in the founding experiment (Wilmut et al., Nature, 1997).",
        "move": "cloning efficiency and animal health reaching parity with ordinary assisted reproduction in several mammal species, sustained over generations.",
        "reasonList": [
         {
-         "id": "R:xbi0031:a-line#1",
+         "id": "R:xbi0051:animal-welfare-line#1",
          "text": "the numbers remain the indictment: Dolly was the single live birth from 277 nuclear-transfer attempts, and mammalian cloning still loses most embryos and many newborns to developmental failure",
          "source": "research"
         },
         {
-         "id": "R:xbi0031:a-line#2",
+         "id": "R:xbi0051:animal-welfare-line#2",
          "text": "a technique that works by mass failure is not ready to be a routine tool anywhere its subjects can suffer",
          "source": "research"
         },
         {
-         "id": "R:xbi0031:a-line#3",
+         "id": "R:xbi0051:animal-welfare-line#3",
+         "text": "lines in biotechnology hold when they are drawn before the capability matures, not after.",
+         "source": "research"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xbi0052",
+     "glyph": "M12 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm-6 14c0-3 3-5 6-5s6 2 6 5M18 5a3 3 0 1 1 2 5",
+     "glyphLabel": "human clone",
+     "name": "Human Reproductive Cloning",
+     "risk": false,
+     "poles": [
+      {
+       "key": "human-cloning-reproductive-choice",
+       "label": "A reproductive choice like any other"
+      },
+      {
+       "key": "human-cloning-line",
+       "label": "A line that should not be crossed"
+      }
+     ],
+     "widget": "linear-sliders",
+     "archetype": null,
+     "hovertip": {
+      "issue": "Should a human child ever be brought into being as a genetic copy of an existing person?",
+      "poles": [
+       {
+        "label": "A reproductive choice like any other",
+        "text": "A clone is a delayed identical twin; for people who cannot otherwise have a genetically related child, the choice should be theirs."
+       },
+       {
+        "label": "A line that should not be crossed",
+        "text": "Safety, identity and consent: a child made as someone’s copy crosses a line reproduction should not cross."
+       }
+      ]
+     },
+     "question": "Should a human child ever be brought into being as a genetic copy of an existing person?",
+     "research": {
+      "human-cloning-reproductive-choice": {
+       "reasons": "cloning is reproduction by copying — the clone is a delayed identical twin, a category nature already makes without scandal, and twins are not burdened copies of each other; for people who cannot produce viable gametes, cloning could be the only route to a genetically related child, and reproductive liberty does not stop where technology gets unfamiliar; every assisted-reproduction technique — IVF above all — was once denounced as unnatural and is now ordinary; the burden of proof belongs on the ban; the child’s welfare is protected by the same standards we apply to any reproduction, not by prohibiting a whole category of family.",
+       "statistic": "No reliable statistic found: there is no verified case of a cloned human child, so outcome figures do not exist; the nearest measure is animal cloning efficiency, which remains low — Dolly was the only live birth from 277 nuclear-transfer attempts (Wilmut et al., Nature, 1997).",
+       "move": "evidence that cloned children would systematically suffer harms — medical or psychological — that technique and upbringing cannot reduce to the range of ordinary reproduction.",
+       "reasonList": [
+        {
+         "id": "R:xbi0052:human-cloning-reproductive-choice#1",
+         "text": "cloning is reproduction by copying — the clone is a delayed identical twin, a category nature already makes without scandal, and twins are not burdened copies of each other",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0052:human-cloning-reproductive-choice#2",
+         "text": "for people who cannot produce viable gametes, cloning could be the only route to a genetically related child, and reproductive liberty does not stop where technology gets unfamiliar",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0052:human-cloning-reproductive-choice#3",
+         "text": "every assisted-reproduction technique — IVF above all — was once denounced as unnatural and is now ordinary; the burden of proof belongs on the ban",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0052:human-cloning-reproductive-choice#4",
+         "text": "the child’s welfare is protected by the same standards we apply to any reproduction, not by prohibiting a whole category of family.",
+         "source": "research"
+        }
+       ]
+      },
+      "human-cloning-line": {
+       "reasons": "reproductive cloning of humans would create a child as a genetic copy of an existing person, a burden of expectation no other reproductive choice imposes; the numbers remain the indictment: mammalian cloning still loses most embryos and many newborns to developmental failure, and a child is not an acceptable cost of learning; the clone cannot consent to being someone’s second edition, and the person copied cannot consent for them; lines in biotechnology hold when they are drawn before the capability matures, not after.",
+       "statistic": "Dolly was the only live birth from 277 nuclear-transfer attempts — a 0.4% success rate in the founding experiment (Wilmut et al., Nature, 1997) — and no verified human reproductive clone has ever been reported.",
+       "move": "cloning efficiency and health reaching parity with ordinary assisted reproduction in several mammal species, sustained over generations, together with a settled answer to the identity and consent objections.",
+       "reasonList": [
+        {
+         "id": "R:xbi0052:human-cloning-line#1",
          "text": "reproductive cloning of humans would create a child as a genetic copy of an existing person, a burden of expectation no other reproductive choice imposes",
          "source": "research"
         },
         {
-         "id": "R:xbi0031:a-line#4",
+         "id": "R:xbi0052:human-cloning-line#2",
+         "text": "the numbers remain the indictment: mammalian cloning still loses most embryos and many newborns to developmental failure, and a child is not an acceptable cost of learning",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0052:human-cloning-line#3",
+         "text": "the clone cannot consent to being someone’s second edition, and the person copied cannot consent for them",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0052:human-cloning-line#4",
          "text": "lines in biotechnology hold when they are drawn before the capability matures, not after.",
          "source": "research"
         }
@@ -3744,9 +4041,13 @@
       {
        "key": "keystones-are-real",
        "label": "Keystones are real"
+      },
+      {
+       "key": "redundant-webs-over-keystones",
+       "label": "Redundant webs over single keystones"
       }
      ],
-     "widget": "monopole-slider",
+     "widget": "xy-switchbox",
      "archetype": null,
      "hovertip": {
       "issue": "Sea otters, wolves, fig trees: do some species hold up arches far beyond their numbers?",
@@ -3754,6 +4055,10 @@
        {
         "label": "Keystones are real",
         "text": "Remove the keystone and the arch falls — trophic cascades are among the best-demonstrated facts in ecology."
+       },
+       {
+        "label": "Redundant webs over single keystones",
+        "text": "Ecosystems are webs with backups: remove one species and others compensate, so resilience comes from redundancy, not from single irreplaceable arches."
        }
       ]
      },
@@ -3782,6 +4087,33 @@
         {
          "id": "R:xbi0036:keystones-are-real#4",
          "text": "conservation that ignores keystones protects species lists while losing the architecture they hold up.",
+         "source": "research"
+        }
+       ]
+      },
+      "redundant-webs-over-keystones": {
+       "reasons": "removal experiments cut both ways: many species removals produce small or transient effects because competitors, predators and prey rewire around the gap; the keystone label is often applied after the fact to whichever species mattered in one place and time, and the same species can be redundant in another community; diversity itself is the insurance: species-rich webs keep functioning through droughts and invasions because different members respond differently — redundancy, not a hero species, does the work; conservation built on single keystones is fragile; protecting the whole web, including its backups, protects the functions.",
+       "statistic": "Redundancy is measured, not assumed: in Paine’s own fifty-year revisit, mussel beds that replaced the intertidal community after Pisaster removal hosted over 300 associated species, so community-wide diversity rose even as primary-space richness fell from 15 to 8 — the web compensated in ways the keystone story alone does not predict (Paine, 1966, and later revisits).",
+       "move": "removal experiments across many systems showing most communities collapse when single species are removed, with compensation rare and weak.",
+       "reasonList": [
+        {
+         "id": "R:xbi0036:redundant-webs-over-keystones#1",
+         "text": "removal experiments cut both ways: many species removals produce small or transient effects because competitors, predators and prey rewire around the gap",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0036:redundant-webs-over-keystones#2",
+         "text": "the keystone label is often applied after the fact to whichever species mattered in one place and time, and the same species can be redundant in another community",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0036:redundant-webs-over-keystones#3",
+         "text": "diversity itself is the insurance: species-rich webs keep functioning through droughts and invasions because different members respond differently — redundancy, not a hero species, does the work",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0036:redundant-webs-over-keystones#4",
+         "text": "conservation built on single keystones is fragile; protecting the whole web, including its backups, protects the functions.",
          "source": "research"
         }
        ]
@@ -4173,130 +4505,6 @@
    "about": "Whether life is common or miraculous, and what finding it — or not — would mean.",
    "topics": [
     {
-     "id": "xbi0038",
-     "glyph": "M4 4h16v16H4V4zm4 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm8 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-4 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-4 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm8 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
-     "glyphLabel": "cosmic probability die",
-     "name": "Life's probability",
-     "risk": false,
-     "poles": [
-      {
-       "key": "inevitable",
-       "label": "Inevitable"
-      },
-      {
-       "key": "a-fluke",
-       "label": "A fluke"
-      },
-      {
-       "key": "too-early-to-say",
-       "label": "Too early to say"
-      }
-     ],
-     "widget": "trilinear-line",
-     "archetype": "line",
-     "hovertip": {
-      "issue": "Given a wet rocky planet, how likely is life?",
-      "poles": [
-       {
-        "label": "Inevitable",
-        "text": "Life started on Earth almost as soon as it could; chemistry this eager is probably a law, not an accident."
-       },
-       {
-        "label": "A fluke",
-        "text": "One sample, and it's the observer's own planet; the hard steps may be so hard that we are the galaxy's only experiment."
-       },
-       {
-        "label": "Too early to say",
-        "text": "We have a sample of one and a selection effect the size of the question; honesty starts there."
-       }
-      ]
-     },
-     "question": "Given a wet rocky planet, how likely is life?",
-     "research": {
-      "inevitable": {
-       "reasons": "life on Earth started almost as soon as the planet stopped being bombarded — the earliest evidence crowds close against the earliest possible moment, which is what an easy process looks like; the chemistry keeps cooperating: amino acids in meteorites, organics in interstellar clouds, vents supplying energy and catalysts in one place; with hundreds of billions of planets, even a moderately probable origin fills the galaxy; a law-like chemistry, not a miracle, is the reading that fits a sample that began instantly.",
-       "statistic": "Life crowds against the earliest possible moment: Earth formed 4.54 billion years ago, and the oldest undisputed fossils — stromatolites from the 3.48-billion-year-old Dresser Formation, Pilbara — already show complex microbial communities, while Nutman and colleagues' 3.7-billion-year-old Isua stromatolites (Nature, 2016) would push the record back another 220 million years. That leaves chemistry somewhere between 200 and 800 million years to go from cooling crust to layered microbial ecosystems — a short window for so many steps, and one that looks like an easy process, not a miracle. Honest caveat: the Isua structures were rebutted by Allwood and colleagues (Nature, 2018) as possibly non-biological, so the undisputed floor is 3.48 Ga; either way, life was established within the first fifth of Earth's history.",
-       "move": "a rigorous demonstration that one step in abiogenesis is so improbable that even planetary timescales and numbers make it a once-per-universe event.",
-       "reasonList": [
-        {
-         "id": "R:xbi0038:inevitable#1",
-         "text": "life on Earth started almost as soon as the planet stopped being bombarded — the earliest evidence crowds close against the earliest possible moment, which is what an easy process looks like",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0038:inevitable#2",
-         "text": "the chemistry keeps cooperating: amino acids in meteorites, organics in interstellar clouds, vents supplying energy and catalysts in one place",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0038:inevitable#3",
-         "text": "with hundreds of billions of planets, even a moderately probable origin fills the galaxy",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0038:inevitable#4",
-         "text": "a law-like chemistry, not a miracle, is the reading that fits a sample that began instantly.",
-         "source": "research"
-        }
-       ]
-      },
-      "a-fluke": {
-       "reasons": "we have exactly one sample and it is ourselves — the observer selection effect guarantees that any universe we find ourselves in is one where the fluke happened, however unlikely it was, as Brandon Carter's anthropic argument warns; the hard steps — eukaryotes took two billion years, and happened once — look less like laws and more like jackpots; every other planet we have examined, including Mars with all its promise, is silent so far; honesty about a sample of one means the fluke stays on the table.",
-       "statistic": "The hard steps look like jackpots, counted in ones: life arose around 4 billion years ago and then remained essentially bacterial for 2–3 billion years. Eukaryotes — every complex cell that ever lived — are monophyletic, sharing a single common ancestor that arose only once, probably 1.5–2 billion years ago, from one rare endosymbiosis between an archaeon host and a bacterial endosymbiont that became the mitochondrion (Lane & Martin, 2010). In over 3 billion years of bacterial evolution, with countless cells in countless environments, that transition happened exactly once. One sample, one origin, one eukaryote — the fluke stays on the table. Honest caveat: Booth and Doolittle (PNAS, 2015) argue the 'specialness' rhetoric around eukaryogenesis lacks rigorous statistical support, so the singularity is the consensus reading, not a proven impossibility of repetition.",
-       "move": "a second, independent origin — on Mars, Europa or in a laboratory — which would kill the fluke hypothesis outright.",
-       "reasonList": [
-        {
-         "id": "R:xbi0038:a-fluke#1",
-         "text": "we have exactly one sample and it is ourselves — the observer selection effect guarantees that any universe we find ourselves in is one where the fluke happened, however unlikely it was, as Brandon Carter's anthropic argument warns",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0038:a-fluke#2",
-         "text": "the hard steps — eukaryotes took two billion years, and happened once — look less like laws and more like jackpots",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0038:a-fluke#3",
-         "text": "every other planet we have examined, including Mars with all its promise, is silent so far",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0038:a-fluke#4",
-         "text": "honesty about a sample of one means the fluke stays on the table.",
-         "source": "research"
-        }
-       ]
-      },
-      "too-early-to-say": {
-       "reasons": "we cannot estimate a probability from one positive case selected by our own existence — the statistics do not merely lack data, they lack a valid method, as Spiegel and Turner showed formally for abiogenesis probabilities; both confident camps are dressing priors as conclusions; the honest position is also the productive one: it specifies what would change the answer — a second genesis, a shadow biosphere, a laboratory origin — and funds the search; agnosticism here is not indecision but calibration.",
-       "statistic": "The agnosticism is a theorem, not a shrug: Spiegel and Turner (PNAS, 2012) showed in a formal Bayesian analysis that life's early emergence on Earth — the fact both confident camps lean on — is consistent with an arbitrarily low intrinsic probability of abiogenesis, for plausible uninformative priors. With only one positive case, selected by our own existence, the choice of prior dominates the posterior: the data cannot distinguish a universe teeming with life from one in which abiogenesis is a once-per-universe event. Their conclusion is the pole's own move, stated as a result: finding a single case of life arising independently of our lineage — on Mars, Europa, or in a laboratory — would provide much stronger evidence than everything we have now.",
-       "move": "a validated theoretical framework that extracts a defensible probability from a single, selection-biased sample — or the second sample itself.",
-       "reasonList": [
-        {
-         "id": "R:xbi0038:too-early-to-say#1",
-         "text": "we cannot estimate a probability from one positive case selected by our own existence — the statistics do not merely lack data, they lack a valid method, as Spiegel and Turner showed formally for abiogenesis probabilities",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0038:too-early-to-say#2",
-         "text": "both confident camps are dressing priors as conclusions",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0038:too-early-to-say#3",
-         "text": "the honest position is also the productive one: it specifies what would change the answer — a second genesis, a shadow biosphere, a laboratory origin — and funds the search",
-         "source": "research"
-        },
-        {
-         "id": "R:xbi0038:too-early-to-say#4",
-         "text": "agnosticism here is not indecision but calibration.",
-         "source": "research"
-        }
-       ]
-      }
-     }
-    },
-    {
      "id": "xbi0039",
      "glyph": "M5 17a10 10 0 0 1 12-12l-6 6 6 6M12 11l5-5M6 21h12l-6-6",
      "glyphLabel": "seti radio dish",
@@ -4310,6 +4518,10 @@
       {
        "key": "we-are-not-looking-right",
        "label": "We are not looking right"
+      },
+      {
+       "key": "present-but-silent",
+       "label": "Present but silent / uncommunicative"
       }
      ],
      "widget": "linear-sliders",
@@ -4324,6 +4536,10 @@
        {
         "label": "We are not looking right",
         "text": "A century of radio against billions of years is not a search; the quiet says more about our instruments than the universe."
+       },
+       {
+        "label": "Present but silent / uncommunicative",
+        "text": "They are here, or near enough to notice us, and choose not to answer — the zoo hypothesis: silence as policy, not absence."
        }
       ]
      },
@@ -4379,6 +4595,33 @@
         {
          "id": "R:xbi0039:we-are-not-looking-right#4",
          "text": "a century of looking, against billions of years and hundreds of billions of stars, is not a search that failed but a search barely begun.",
+         "source": "research"
+        }
+       ]
+      },
+      "present-but-silent": {
+       "reasons": "a civilisation old enough to cross interstellar space is old enough to have ethics about contact, and non-interference is the policy our own anthropologists and planetary-protection rules already converge on; silence is exactly what a zoo or quarantine predicts, while absence has to explain why a galaxy of old stars produced exactly one loud, young species — us; deliberate quiet also fits the technosignature record: no waste heat and no beacons is what mature, efficient, discreet neighbours would look like from outside; we already hide from less advanced life when we study it; projecting our own loudest century onto everyone else is the anthropocentric move.",
+       "statistic": "No reliable statistic found: no survey or search measures deliberate silence, and the nearest searches constrain only loud civilisations — the Glimpsing Heat from Alien Technologies survey found no galaxy among about 100,000 examined widely populated by a civilisation using most of its starlight (Griffith, Wright et al., ApJS, 2015), which silent neighbours would pass unnoticed.",
+       "move": "a verified technosignature showing neighbours who plainly do not care whether they are noticed, or a search complete enough that deliberate silence becomes the only hiding place left and then fails too.",
+       "reasonList": [
+        {
+         "id": "R:xbi0039:present-but-silent#1",
+         "text": "a civilisation old enough to cross interstellar space is old enough to have ethics about contact, and non-interference is the policy our own anthropologists and planetary-protection rules already converge on",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0039:present-but-silent#2",
+         "text": "silence is exactly what a zoo or quarantine predicts, while absence has to explain why a galaxy of old stars produced exactly one loud, young species — us",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0039:present-but-silent#3",
+         "text": "deliberate quiet also fits the technosignature record: no waste heat and no beacons is what mature, efficient, discreet neighbours would look like from outside",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0039:present-but-silent#4",
+         "text": "we already hide from less advanced life when we study it; projecting our own loudest century onto everyone else is the anthropocentric move.",
          "source": "research"
         }
        ]
@@ -4484,9 +4727,13 @@
       {
        "key": "everything-changes",
        "label": "Everything changes"
+      },
+      {
+       "key": "second-genesis-science-not-meaning",
+       "label": "A second genesis changes science, not human meaning"
       }
      ],
-     "widget": "monopole-slider",
+     "widget": "xy-switchbox",
      "archetype": null,
      "hovertip": {
       "issue": "A microbe on Europa, a fossil on Mars: what would a second genesis do to the human story?",
@@ -4494,6 +4741,10 @@
        {
         "label": "Everything changes",
         "text": "Two independent origins would demote Earth from miracle to instance — the Copernican demotion completed in biology."
+       },
+       {
+        "label": "A second genesis changes science, not human meaning",
+        "text": "A Europan microbe would rewrite textbooks and settle abiogenesis — and most people would still go to work, love their families and argue about the same things."
        }
       ]
      },
@@ -4525,6 +4776,33 @@
          "source": "research"
         }
        ]
+      },
+      "second-genesis-science-not-meaning": {
+       "reasons": "human meaning has survived every previous demotion — heliocentrism, deep time, evolution — by metabolising each into ordinary life within a generation; a microbe, however momentous scientifically, makes no claims on us: it does not answer, judge, save or threaten, so the questions people actually live by stay where they were; the public is already braced: majorities already believe life exists elsewhere, so confirmation would feel like news, not revelation; meaning is made in relationships, work and mortality, none of which a second genesis touches.",
+       "statistic": "The audience is pre-adjusted: in Pew Research Center’s June 2021 survey (10,417 US adults), 65% already said their best guess was that intelligent life exists on other planets, rising to 76% of adults under 30 — a discovery would confirm a majority expectation rather than shatter a worldview.",
+       "move": "the discovery happening and demonstrably reorganising religion, philosophy or everyday self-understanding across a generation, beyond the science pages.",
+       "reasonList": [
+        {
+         "id": "R:xbi0041:second-genesis-science-not-meaning#1",
+         "text": "human meaning has survived every previous demotion — heliocentrism, deep time, evolution — by metabolising each into ordinary life within a generation",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0041:second-genesis-science-not-meaning#2",
+         "text": "a microbe, however momentous scientifically, makes no claims on us: it does not answer, judge, save or threaten, so the questions people actually live by stay where they were",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0041:second-genesis-science-not-meaning#3",
+         "text": "the public is already braced: majorities already believe life exists elsewhere, so confirmation would feel like news, not revelation",
+         "source": "research"
+        },
+        {
+         "id": "R:xbi0041:second-genesis-science-not-meaning#4",
+         "text": "meaning is made in relationships, work and mortality, none of which a second genesis touches.",
+         "source": "research"
+        }
+       ]
       }
      }
     }
@@ -4534,7 +4812,7 @@
  "samples": {
   "reductionist": {
    "name": "The Gene-Centric Reductionist",
-   "count": 46,
+   "count": 32,
    "about": "Explains life's complexity through clean Darwinian mechanics, molecular replication, and rigorous empirical testing without teleological mystery. Alleles are the enduring replicators; organisms are their vehicles; most mystery dissolves at the gene's level of organization.",
    "links": [],
    "payload": {
@@ -4557,52 +4835,6 @@
        "metabolic-autopoiesis": -24,
        "thermodynamic-dissipation": 18,
        "intensity": 54
-      }
-     },
-     "xbi0002": {
-      "advocacy": {
-       "inevitable-chemistry": 65,
-       "panspermia-seeding": 20,
-       "rare-bottleneck": -30,
-       "intensity": 65
-      },
-      "receptivity": {
-       "inevitable-chemistry": 39,
-       "panspermia-seeding": 12,
-       "rare-bottleneck": -18,
-       "intensity": 39
-      }
-     },
-     "xbi0003": {
-      "advocacy": {
-       "intensity": 60,
-       "line": -52
-      },
-      "receptivity": {
-       "intensity": 36,
-       "line": -31
-      }
-     },
-     "xbi0004": {
-      "advocacy": {
-       "life-is-tougher": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "life-is-tougher": 42,
-       "intensity": 42
-      }
-     },
-     "xbi0005": {
-      "advocacy": {
-       "life-when-it-works": 65,
-       "engineering-not-life": -30,
-       "intensity": 65
-      },
-      "receptivity": {
-       "life-when-it-works": 39,
-       "engineering-not-life": -18,
-       "intensity": 39
       }
      },
      "xbi0006": {
@@ -4641,42 +4873,6 @@
        "synthesis-sufficient": 48,
        "plasticity-central": -33,
        "intensity": 48
-      }
-     },
-     "xbi0009": {
-      "advocacy": {
-       "tape-yields-aliens": 30,
-       "convergent-attractors": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "tape-yields-aliens": 18,
-       "convergent-attractors": 39,
-       "intensity": 39
-      }
-     },
-     "xbi0010": {
-      "advocacy": {
-       "gradual": 75,
-       "it-depends": 25,
-       "punctuated": -30,
-       "intensity": 75
-      },
-      "receptivity": {
-       "gradual": 45,
-       "it-depends": 15,
-       "punctuated": -18,
-       "intensity": 45
-      }
-     },
-     "xbi0011": {
-      "advocacy": {
-       "drift-matters": 30,
-       "intensity": 30
-      },
-      "receptivity": {
-       "drift-matters": 18,
-       "intensity": 18
       }
      },
      "xbi0012": {
@@ -4813,18 +5009,6 @@
        "intensity": 33
       }
      },
-     "xbi0023": {
-      "advocacy": {
-       "sex-is-for-variation": 75,
-       "sex-is-for-repair": 20,
-       "intensity": 75
-      },
-      "receptivity": {
-       "sex-is-for-variation": 45,
-       "sex-is-for-repair": 12,
-       "intensity": 45
-      }
-     },
      "xbi0024": {
       "advocacy": {
        "discrete-individual": 55,
@@ -4875,18 +5059,6 @@
        "intensity": 42
       }
      },
-     "xbi0028": {
-      "advocacy": {
-       "bold-engineering": 45,
-       "strict-containment": 20,
-       "intensity": 45
-      },
-      "receptivity": {
-       "bold-engineering": 27,
-       "strict-containment": 12,
-       "intensity": 27
-      }
-     },
      "xbi0029": {
       "advocacy": {
        "deploy-drives": 55,
@@ -4909,18 +5081,6 @@
        "a-continuum-with-breeding": 48,
        "a-difference-in-kind": -36,
        "intensity": 48
-      }
-     },
-     "xbi0031": {
-      "advocacy": {
-       "a-reproductive-tool": 60,
-       "a-line": -20,
-       "intensity": 60
-      },
-      "receptivity": {
-       "a-reproductive-tool": 36,
-       "a-line": -12,
-       "intensity": 36
       }
      },
      "xbi0032": {
@@ -4971,16 +5131,6 @@
        "intensity": 33
       }
      },
-     "xbi0036": {
-      "advocacy": {
-       "keystones-are-real": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "keystones-are-real": 39,
-       "intensity": 39
-      }
-     },
      "xbi0037": {
       "advocacy": {
        "blind-coincidence": 75,
@@ -4993,20 +5143,6 @@
        "homeostatic-feedback": 6,
        "teleological-organism": -42,
        "intensity": 45
-      }
-     },
-     "xbi0038": {
-      "advocacy": {
-       "inevitable": 55,
-       "a-fluke": -15,
-       "too-early-to-say": 40,
-       "intensity": 55
-      },
-      "receptivity": {
-       "inevitable": 33,
-       "a-fluke": -9,
-       "too-early-to-say": 24,
-       "intensity": 33
       }
      },
      "xbi0039": {
@@ -5031,16 +5167,6 @@
        "carbon-and-water-only": 36,
        "many-chemistries": -15,
        "intensity": 36
-      }
-     },
-     "xbi0041": {
-      "advocacy": {
-       "everything-changes": 75,
-       "intensity": 75
-      },
-      "receptivity": {
-       "everything-changes": 45,
-       "intensity": 45
       }
      },
      "xbi0042": {
@@ -5100,20 +5226,6 @@
        "capacities": 6,
        "intensity": 51
       }
-     },
-     "xbi0046": {
-      "advocacy": {
-       "no-direction": 90,
-       "increasing-complexity": -25,
-       "steerable": -15,
-       "intensity": 90
-      },
-      "receptivity": {
-       "no-direction": 54,
-       "increasing-complexity": -15,
-       "steerable": -9,
-       "intensity": 54
-      }
      }
     },
     "skin": "biocapades"
@@ -5124,7 +5236,7 @@
   },
   "holist": {
    "name": "The Systems & Evo-Devo Holist",
-   "count": 46,
+   "count": 32,
    "about": "Sees living beings as multi-scale, self-organizing networks where development, symbiosis, and biosphere feedbacks matter as much as DNA sequences. The gene is one author among several, and the individual is a porous ecological unit.",
    "links": [],
    "payload": {
@@ -5147,52 +5259,6 @@
        "metabolic-autopoiesis": 81,
        "thermodynamic-dissipation": 50,
        "intensity": 81
-      }
-     },
-     "xbi0002": {
-      "advocacy": {
-       "inevitable-chemistry": 55,
-       "panspermia-seeding": 35,
-       "rare-bottleneck": -10,
-       "intensity": 55
-      },
-      "receptivity": {
-       "inevitable-chemistry": 50,
-       "panspermia-seeding": 32,
-       "rare-bottleneck": -9,
-       "intensity": 50
-      }
-     },
-     "xbi0003": {
-      "advocacy": {
-       "intensity": 70,
-       "line": -50
-      },
-      "receptivity": {
-       "intensity": 63,
-       "line": -45
-      }
-     },
-     "xbi0004": {
-      "advocacy": {
-       "life-is-tougher": 80,
-       "intensity": 80
-      },
-      "receptivity": {
-       "life-is-tougher": 72,
-       "intensity": 72
-      }
-     },
-     "xbi0005": {
-      "advocacy": {
-       "life-when-it-works": 55,
-       "engineering-not-life": -5,
-       "intensity": 55
-      },
-      "receptivity": {
-       "life-when-it-works": 50,
-       "engineering-not-life": -4,
-       "intensity": 50
       }
      },
      "xbi0006": {
@@ -5231,42 +5297,6 @@
        "synthesis-sufficient": -54,
        "plasticity-central": 81,
        "intensity": 81
-      }
-     },
-     "xbi0009": {
-      "advocacy": {
-       "tape-yields-aliens": 70,
-       "convergent-attractors": -20,
-       "intensity": 70
-      },
-      "receptivity": {
-       "tape-yields-aliens": 63,
-       "convergent-attractors": -18,
-       "intensity": 63
-      }
-     },
-     "xbi0010": {
-      "advocacy": {
-       "gradual": -10,
-       "it-depends": 55,
-       "punctuated": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "gradual": -9,
-       "it-depends": 50,
-       "punctuated": 54,
-       "intensity": 54
-      }
-     },
-     "xbi0011": {
-      "advocacy": {
-       "drift-matters": 85,
-       "intensity": 85
-      },
-      "receptivity": {
-       "drift-matters": 76,
-       "intensity": 76
       }
      },
      "xbi0012": {
@@ -5403,18 +5433,6 @@
        "intensity": 58
       }
      },
-     "xbi0023": {
-      "advocacy": {
-       "sex-is-for-variation": 50,
-       "sex-is-for-repair": 40,
-       "intensity": 50
-      },
-      "receptivity": {
-       "sex-is-for-variation": 45,
-       "sex-is-for-repair": 36,
-       "intensity": 45
-      }
-     },
      "xbi0024": {
       "advocacy": {
        "discrete-individual": -55,
@@ -5465,18 +5483,6 @@
        "intensity": 50
       }
      },
-     "xbi0028": {
-      "advocacy": {
-       "bold-engineering": -10,
-       "strict-containment": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "bold-engineering": -9,
-       "strict-containment": 63,
-       "intensity": 63
-      }
-     },
      "xbi0029": {
       "advocacy": {
        "deploy-drives": -30,
@@ -5499,18 +5505,6 @@
        "a-continuum-with-breeding": 50,
        "a-difference-in-kind": -14,
        "intensity": 50
-      }
-     },
-     "xbi0031": {
-      "advocacy": {
-       "a-reproductive-tool": 45,
-       "a-line": 5,
-       "intensity": 45
-      },
-      "receptivity": {
-       "a-reproductive-tool": 40,
-       "a-line": 4,
-       "intensity": 40
       }
      },
      "xbi0032": {
@@ -5561,16 +5555,6 @@
        "intensity": 36
       }
      },
-     "xbi0036": {
-      "advocacy": {
-       "keystones-are-real": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "keystones-are-real": 63,
-       "intensity": 63
-      }
-     },
      "xbi0037": {
       "advocacy": {
        "blind-coincidence": -40,
@@ -5583,20 +5567,6 @@
        "homeostatic-feedback": 81,
        "teleological-organism": 22,
        "intensity": 81
-      }
-     },
-     "xbi0038": {
-      "advocacy": {
-       "inevitable": 35,
-       "a-fluke": 20,
-       "too-early-to-say": 55,
-       "intensity": 55
-      },
-      "receptivity": {
-       "inevitable": 32,
-       "a-fluke": 18,
-       "too-early-to-say": 50,
-       "intensity": 50
       }
      },
      "xbi0039": {
@@ -5621,16 +5591,6 @@
        "carbon-and-water-only": 22,
        "many-chemistries": 54,
        "intensity": 54
-      }
-     },
-     "xbi0041": {
-      "advocacy": {
-       "everything-changes": 80,
-       "intensity": 80
-      },
-      "receptivity": {
-       "everything-changes": 72,
-       "intensity": 72
       }
      },
      "xbi0042": {
@@ -5690,20 +5650,6 @@
        "capacities": -9,
        "intensity": 83
       }
-     },
-     "xbi0046": {
-      "advocacy": {
-       "no-direction": -20,
-       "increasing-complexity": 78,
-       "steerable": 10,
-       "intensity": 78
-      },
-      "receptivity": {
-       "no-direction": -18,
-       "increasing-complexity": 70,
-       "steerable": 9,
-       "intensity": 70
-      }
      }
     },
     "skin": "biocapades"
@@ -5714,7 +5660,7 @@
   },
   "promethean": {
    "name": "The Bio-Engineering Promethean",
-   "count": 46,
+   "count": 32,
    "about": "Views biology not as a sacred museum piece but as nature's most powerful programmable technology — for curing aging, disease, and ecological scarcity. Caution is a cost counted in lives, and the germline is a frontier, not a fence.",
    "links": [],
    "payload": {
@@ -5737,52 +5683,6 @@
        "metabolic-autopoiesis": 32,
        "thermodynamic-dissipation": 48,
        "intensity": 56
-      }
-     },
-     "xbi0002": {
-      "advocacy": {
-       "inevitable-chemistry": 70,
-       "panspermia-seeding": 45,
-       "rare-bottleneck": -40,
-       "intensity": 70
-      },
-      "receptivity": {
-       "inevitable-chemistry": 56,
-       "panspermia-seeding": 36,
-       "rare-bottleneck": -32,
-       "intensity": 56
-      }
-     },
-     "xbi0003": {
-      "advocacy": {
-       "intensity": 50,
-       "line": -35
-      },
-      "receptivity": {
-       "intensity": 40,
-       "line": -28
-      }
-     },
-     "xbi0004": {
-      "advocacy": {
-       "life-is-tougher": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "life-is-tougher": 52,
-       "intensity": 52
-      }
-     },
-     "xbi0005": {
-      "advocacy": {
-       "life-when-it-works": 30,
-       "engineering-not-life": 30,
-       "intensity": 30
-      },
-      "receptivity": {
-       "life-when-it-works": 24,
-       "engineering-not-life": 24,
-       "intensity": 24
       }
      },
      "xbi0006": {
@@ -5821,42 +5721,6 @@
        "synthesis-sufficient": 8,
        "plasticity-central": 52,
        "intensity": 52
-      }
-     },
-     "xbi0009": {
-      "advocacy": {
-       "tape-yields-aliens": -10,
-       "convergent-attractors": 75,
-       "intensity": 75
-      },
-      "receptivity": {
-       "tape-yields-aliens": -8,
-       "convergent-attractors": 60,
-       "intensity": 60
-      }
-     },
-     "xbi0010": {
-      "advocacy": {
-       "gradual": 20,
-       "it-depends": 60,
-       "punctuated": 20,
-       "intensity": 60
-      },
-      "receptivity": {
-       "gradual": 16,
-       "it-depends": 48,
-       "punctuated": 16,
-       "intensity": 48
-      }
-     },
-     "xbi0011": {
-      "advocacy": {
-       "drift-matters": 55,
-       "intensity": 55
-      },
-      "receptivity": {
-       "drift-matters": 44,
-       "intensity": 44
       }
      },
      "xbi0012": {
@@ -5993,18 +5857,6 @@
        "intensity": 36
       }
      },
-     "xbi0023": {
-      "advocacy": {
-       "sex-is-for-variation": 55,
-       "sex-is-for-repair": 30,
-       "intensity": 55
-      },
-      "receptivity": {
-       "sex-is-for-variation": 44,
-       "sex-is-for-repair": 24,
-       "intensity": 44
-      }
-     },
      "xbi0024": {
       "advocacy": {
        "discrete-individual": 20,
@@ -6055,18 +5907,6 @@
        "intensity": 72
       }
      },
-     "xbi0028": {
-      "advocacy": {
-       "bold-engineering": 95,
-       "strict-containment": -70,
-       "intensity": 95
-      },
-      "receptivity": {
-       "bold-engineering": 76,
-       "strict-containment": -56,
-       "intensity": 76
-      }
-     },
      "xbi0029": {
       "advocacy": {
        "deploy-drives": 90,
@@ -6089,18 +5929,6 @@
        "a-continuum-with-breeding": 72,
        "a-difference-in-kind": -60,
        "intensity": 72
-      }
-     },
-     "xbi0031": {
-      "advocacy": {
-       "a-reproductive-tool": 75,
-       "a-line": -45,
-       "intensity": 75
-      },
-      "receptivity": {
-       "a-reproductive-tool": 60,
-       "a-line": -36,
-       "intensity": 60
       }
      },
      "xbi0032": {
@@ -6151,16 +5979,6 @@
        "intensity": 48
       }
      },
-     "xbi0036": {
-      "advocacy": {
-       "keystones-are-real": 75,
-       "intensity": 75
-      },
-      "receptivity": {
-       "keystones-are-real": 60,
-       "intensity": 60
-      }
-     },
      "xbi0037": {
       "advocacy": {
        "blind-coincidence": 30,
@@ -6173,20 +5991,6 @@
        "homeostatic-feedback": 44,
        "teleological-organism": -16,
        "intensity": 44
-      }
-     },
-     "xbi0038": {
-      "advocacy": {
-       "inevitable": 25,
-       "a-fluke": 25,
-       "too-early-to-say": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "inevitable": 20,
-       "a-fluke": 20,
-       "too-early-to-say": 48,
-       "intensity": 48
       }
      },
      "xbi0039": {
@@ -6211,16 +6015,6 @@
        "carbon-and-water-only": 32,
        "many-chemistries": 28,
        "intensity": 32
-      }
-     },
-     "xbi0041": {
-      "advocacy": {
-       "everything-changes": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "everything-changes": 56,
-       "intensity": 56
       }
      },
      "xbi0042": {
@@ -6280,20 +6074,6 @@
        "capacities": 67,
        "intensity": 67
       }
-     },
-     "xbi0046": {
-      "advocacy": {
-       "no-direction": 15,
-       "increasing-complexity": 10,
-       "steerable": 90,
-       "intensity": 90
-      },
-      "receptivity": {
-       "no-direction": 12,
-       "increasing-complexity": 8,
-       "steerable": 72,
-       "intensity": 72
-      }
      }
     },
     "skin": "biocapades"
@@ -6304,7 +6084,7 @@
   },
   "bio-neutralist": {
    "name": "Structuralist & Neutralist Critique of Adaptationism",
-   "count": 46,
+   "count": 32,
    "about": "The Structuralist & Neutralist Critique holds that most molecular and genomic evolution is governed by non-adaptive genetic drift, population-size bottlenecks, historical contingency and architectural constraint — “spandrels” — rather than Panglossian natural selection optimizing every trait. Gould and Lewontin (1979) made the case against the adaptationist programme, Kimura (1983) gave it the neutral theory, and Lynch (2007) showed how drift shapes genome architecture.",
    "links": [
     {
@@ -6335,52 +6115,6 @@
        "metabolic-autopoiesis": 39,
        "thermodynamic-dissipation": 32,
        "intensity": 39
-      }
-     },
-     "xbi0002": {
-      "advocacy": {
-       "inevitable-chemistry": 30,
-       "panspermia-seeding": 20,
-       "rare-bottleneck": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "inevitable-chemistry": 20,
-       "panspermia-seeding": 13,
-       "rare-bottleneck": 39,
-       "intensity": 39
-      }
-     },
-     "xbi0003": {
-      "advocacy": {
-       "intensity": 50,
-       "line": -35
-      },
-      "receptivity": {
-       "intensity": 32,
-       "line": -22
-      }
-     },
-     "xbi0004": {
-      "advocacy": {
-       "life-is-tougher": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "life-is-tougher": 46,
-       "intensity": 46
-      }
-     },
-     "xbi0005": {
-      "advocacy": {
-       "life-when-it-works": 40,
-       "engineering-not-life": 20,
-       "intensity": 40
-      },
-      "receptivity": {
-       "life-when-it-works": 26,
-       "engineering-not-life": 13,
-       "intensity": 26
       }
      },
      "xbi0006": {
@@ -6419,42 +6153,6 @@
        "synthesis-sufficient": -32,
        "plasticity-central": 52,
        "intensity": 52
-      }
-     },
-     "xbi0009": {
-      "advocacy": {
-       "tape-yields-aliens": 85,
-       "convergent-attractors": -40,
-       "intensity": 85
-      },
-      "receptivity": {
-       "tape-yields-aliens": 55,
-       "convergent-attractors": -26,
-       "intensity": 55
-      }
-     },
-     "xbi0010": {
-      "advocacy": {
-       "gradual": 20,
-       "it-depends": 60,
-       "punctuated": 50,
-       "intensity": 60
-      },
-      "receptivity": {
-       "gradual": 13,
-       "it-depends": 39,
-       "punctuated": 32,
-       "intensity": 39
-      }
-     },
-     "xbi0011": {
-      "advocacy": {
-       "drift-matters": 95,
-       "intensity": 95
-      },
-      "receptivity": {
-       "drift-matters": 62,
-       "intensity": 62
       }
      },
      "xbi0012": {
@@ -6591,18 +6289,6 @@
        "intensity": 32
       }
      },
-     "xbi0023": {
-      "advocacy": {
-       "sex-is-for-variation": 60,
-       "sex-is-for-repair": 40,
-       "intensity": 60
-      },
-      "receptivity": {
-       "sex-is-for-variation": 39,
-       "sex-is-for-repair": 26,
-       "intensity": 39
-      }
-     },
      "xbi0024": {
       "advocacy": {
        "discrete-individual": -20,
@@ -6653,18 +6339,6 @@
        "intensity": 39
       }
      },
-     "xbi0028": {
-      "advocacy": {
-       "bold-engineering": -30,
-       "strict-containment": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "bold-engineering": -20,
-       "strict-containment": 39,
-       "intensity": 39
-      }
-     },
      "xbi0029": {
       "advocacy": {
        "deploy-drives": -40,
@@ -6687,18 +6361,6 @@
        "a-continuum-with-breeding": 39,
        "a-difference-in-kind": -13,
        "intensity": 39
-      }
-     },
-     "xbi0031": {
-      "advocacy": {
-       "a-reproductive-tool": 40,
-       "a-line": 10,
-       "intensity": 40
-      },
-      "receptivity": {
-       "a-reproductive-tool": 26,
-       "a-line": 6,
-       "intensity": 26
       }
      },
      "xbi0032": {
@@ -6749,16 +6411,6 @@
        "intensity": 32
       }
      },
-     "xbi0036": {
-      "advocacy": {
-       "keystones-are-real": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "keystones-are-real": 42,
-       "intensity": 42
-      }
-     },
      "xbi0037": {
       "advocacy": {
        "blind-coincidence": 40,
@@ -6771,20 +6423,6 @@
        "homeostatic-feedback": 39,
        "teleological-organism": -32,
        "intensity": 39
-      }
-     },
-     "xbi0038": {
-      "advocacy": {
-       "inevitable": 20,
-       "a-fluke": 50,
-       "too-early-to-say": 40,
-       "intensity": 50
-      },
-      "receptivity": {
-       "inevitable": 13,
-       "a-fluke": 32,
-       "too-early-to-say": 26,
-       "intensity": 32
       }
      },
      "xbi0039": {
@@ -6809,16 +6447,6 @@
        "carbon-and-water-only": 13,
        "many-chemistries": 32,
        "intensity": 32
-      }
-     },
-     "xbi0041": {
-      "advocacy": {
-       "everything-changes": 75,
-       "intensity": 75
-      },
-      "receptivity": {
-       "everything-changes": 49,
-       "intensity": 49
       }
      },
      "xbi0042": {
@@ -6878,20 +6506,6 @@
        "capacities": 3,
        "intensity": 29
       }
-     },
-     "xbi0046": {
-      "advocacy": {
-       "no-direction": 86,
-       "increasing-complexity": -40,
-       "steerable": -20,
-       "intensity": 86
-      },
-      "receptivity": {
-       "no-direction": 56,
-       "increasing-complexity": -26,
-       "steerable": -13,
-       "intensity": 56
-      }
      }
     },
     "skin": "biocapades"
@@ -6899,7 +6513,7 @@
   },
   "bio-conservationist": {
    "name": "Biodiversity & Half-Earth Conservation Ecologist",
-   "count": 46,
+   "count": 32,
    "about": "The Biodiversity & Half-Earth Conservation Ecologist holds that co-evolved wild ecosystems possess intrinsic evolutionary value and irreducible ecological complexity that high-tech de-extinction cannot replace. E. O. Wilson (2016) called for setting aside half the Earth as intact biosphere reserve, in the tradition Soulé (1985) founded as conservation biology — strict planetary triage, not technological rescue, is what saves the living world.",
    "links": [
     {
@@ -6930,52 +6544,6 @@
        "metabolic-autopoiesis": 60,
        "thermodynamic-dissipation": 45,
        "intensity": 60
-      }
-     },
-     "xbi0002": {
-      "advocacy": {
-       "inevitable-chemistry": 40,
-       "panspermia-seeding": 20,
-       "rare-bottleneck": 30,
-       "intensity": 40
-      },
-      "receptivity": {
-       "inevitable-chemistry": 30,
-       "panspermia-seeding": 15,
-       "rare-bottleneck": 22,
-       "intensity": 30
-      }
-     },
-     "xbi0003": {
-      "advocacy": {
-       "intensity": 60,
-       "line": -45
-      },
-      "receptivity": {
-       "intensity": 45,
-       "line": -33
-      }
-     },
-     "xbi0004": {
-      "advocacy": {
-       "life-is-tougher": 85,
-       "intensity": 85
-      },
-      "receptivity": {
-       "life-is-tougher": 64,
-       "intensity": 64
-      }
-     },
-     "xbi0005": {
-      "advocacy": {
-       "life-when-it-works": 30,
-       "engineering-not-life": 40,
-       "intensity": 40
-      },
-      "receptivity": {
-       "life-when-it-works": 22,
-       "engineering-not-life": 30,
-       "intensity": 30
       }
      },
      "xbi0006": {
@@ -7013,42 +6581,6 @@
       "receptivity": {
        "synthesis-sufficient": -15,
        "plasticity-central": 52,
-       "intensity": 52
-      }
-     },
-     "xbi0009": {
-      "advocacy": {
-       "tape-yields-aliens": 70,
-       "convergent-attractors": -10,
-       "intensity": 70
-      },
-      "receptivity": {
-       "tape-yields-aliens": 52,
-       "convergent-attractors": -8,
-       "intensity": 52
-      }
-     },
-     "xbi0010": {
-      "advocacy": {
-       "gradual": 10,
-       "it-depends": 70,
-       "punctuated": 60,
-       "intensity": 70
-      },
-      "receptivity": {
-       "gradual": 8,
-       "it-depends": 52,
-       "punctuated": 45,
-       "intensity": 52
-      }
-     },
-     "xbi0011": {
-      "advocacy": {
-       "drift-matters": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "drift-matters": 52,
        "intensity": 52
       }
      },
@@ -7186,18 +6718,6 @@
        "intensity": 45
       }
      },
-     "xbi0023": {
-      "advocacy": {
-       "sex-is-for-variation": 50,
-       "sex-is-for-repair": 40,
-       "intensity": 50
-      },
-      "receptivity": {
-       "sex-is-for-variation": 38,
-       "sex-is-for-repair": 30,
-       "intensity": 38
-      }
-     },
      "xbi0024": {
       "advocacy": {
        "discrete-individual": -60,
@@ -7248,18 +6768,6 @@
        "intensity": -52
       }
      },
-     "xbi0028": {
-      "advocacy": {
-       "bold-engineering": -70,
-       "strict-containment": 90,
-       "intensity": 90
-      },
-      "receptivity": {
-       "bold-engineering": -52,
-       "strict-containment": 68,
-       "intensity": 68
-      }
-     },
      "xbi0029": {
       "advocacy": {
        "deploy-drives": -60,
@@ -7282,18 +6790,6 @@
        "a-continuum-with-breeding": 38,
        "a-difference-in-kind": 0,
        "intensity": 38
-      }
-     },
-     "xbi0031": {
-      "advocacy": {
-       "a-reproductive-tool": 30,
-       "a-line": 30,
-       "intensity": 30
-      },
-      "receptivity": {
-       "a-reproductive-tool": 22,
-       "a-line": 22,
-       "intensity": 22
       }
      },
      "xbi0032": {
@@ -7344,16 +6840,6 @@
        "intensity": 68
       }
      },
-     "xbi0036": {
-      "advocacy": {
-       "keystones-are-real": 90,
-       "intensity": 90
-      },
-      "receptivity": {
-       "keystones-are-real": 68,
-       "intensity": 68
-      }
-     },
      "xbi0037": {
       "advocacy": {
        "blind-coincidence": -20,
@@ -7366,20 +6852,6 @@
        "homeostatic-feedback": 64,
        "teleological-organism": 22,
        "intensity": 64
-      }
-     },
-     "xbi0038": {
-      "advocacy": {
-       "inevitable": 20,
-       "a-fluke": 40,
-       "too-early-to-say": 50,
-       "intensity": 50
-      },
-      "receptivity": {
-       "inevitable": 15,
-       "a-fluke": 30,
-       "too-early-to-say": 38,
-       "intensity": 38
       }
      },
      "xbi0039": {
@@ -7404,16 +6876,6 @@
        "carbon-and-water-only": 8,
        "many-chemistries": 45,
        "intensity": 45
-      }
-     },
-     "xbi0041": {
-      "advocacy": {
-       "everything-changes": 85,
-       "intensity": 85
-      },
-      "receptivity": {
-       "everything-changes": 64,
-       "intensity": 64
       }
      },
      "xbi0042": {
@@ -7473,20 +6935,6 @@
        "capacities": -22,
        "intensity": 71
       }
-     },
-     "xbi0046": {
-      "advocacy": {
-       "no-direction": 40,
-       "increasing-complexity": 20,
-       "steerable": -25,
-       "intensity": 40
-      },
-      "receptivity": {
-       "no-direction": 30,
-       "increasing-complexity": 15,
-       "steerable": -19,
-       "intensity": 30
-      }
      }
     },
     "skin": "biocapades"
@@ -7497,7 +6945,7 @@
    "about": "Stands firmly on the precautionary principle and deep ecology (Hans Jonas's Imperative of Responsibility, Arne Naess, Vandana Shiva, and strong Gaia holism): living organisms and ecosystems possess intrinsic integrity shaped across deep evolutionary time, not modular software to rewrite. Draws hard moral and ecological lines against germline editing, human cloning, wild gene drives, synthetic mirror life, transgenic disruption, and hubristic de-extinction.",
    "kind": "archetype",
    "skin": "biocapades",
-   "count": 46,
+   "count": 32,
    "emblem": "images/emblems/bio-precautionary.svg",
    "links": [
     {
@@ -7526,52 +6974,6 @@
        "metabolic-autopoiesis": 51,
        "thermodynamic-dissipation": 19,
        "intensity": 51
-      }
-     },
-     "xbi0002": {
-      "advocacy": {
-       "inevitable-chemistry": 20,
-       "panspermia-seeding": 15,
-       "rare-bottleneck": 68,
-       "intensity": 68
-      },
-      "receptivity": {
-       "inevitable-chemistry": 11,
-       "panspermia-seeding": 8,
-       "rare-bottleneck": 37,
-       "intensity": 37
-      }
-     },
-     "xbi0003": {
-      "advocacy": {
-       "intensity": 45,
-       "line": 5
-      },
-      "receptivity": {
-       "intensity": 25,
-       "line": 3
-      }
-     },
-     "xbi0004": {
-      "advocacy": {
-       "life-is-tougher": 78,
-       "intensity": 78
-      },
-      "receptivity": {
-       "life-is-tougher": 43,
-       "intensity": 43
-      }
-     },
-     "xbi0005": {
-      "advocacy": {
-       "life-when-it-works": -50,
-       "engineering-not-life": 90,
-       "intensity": 90
-      },
-      "receptivity": {
-       "life-when-it-works": -28,
-       "engineering-not-life": 50,
-       "intensity": 50
       }
      },
      "xbi0006": {
@@ -7610,42 +7012,6 @@
        "synthesis-sufficient": -25,
        "plasticity-central": 46,
        "intensity": 46
-      }
-     },
-     "xbi0009": {
-      "advocacy": {
-       "tape-yields-aliens": 65,
-       "convergent-attractors": 45,
-       "intensity": 65
-      },
-      "receptivity": {
-       "tape-yields-aliens": 36,
-       "convergent-attractors": 25,
-       "intensity": 36
-      }
-     },
-     "xbi0010": {
-      "advocacy": {
-       "gradual": 35,
-       "it-depends": 70,
-       "punctuated": 55,
-       "intensity": 70
-      },
-      "receptivity": {
-       "gradual": 19,
-       "it-depends": 38,
-       "punctuated": 30,
-       "intensity": 38
-      }
-     },
-     "xbi0011": {
-      "advocacy": {
-       "drift-matters": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "drift-matters": 36,
-       "intensity": 36
       }
      },
      "xbi0012": {
@@ -7782,18 +7148,6 @@
        "intensity": 43
       }
      },
-     "xbi0023": {
-      "advocacy": {
-       "sex-is-for-variation": 72,
-       "sex-is-for-repair": 60,
-       "intensity": 72
-      },
-      "receptivity": {
-       "sex-is-for-variation": 40,
-       "sex-is-for-repair": 33,
-       "intensity": 40
-      }
-     },
      "xbi0024": {
       "advocacy": {
        "discrete-individual": -65,
@@ -7844,18 +7198,6 @@
        "intensity": 52
       }
      },
-     "xbi0028": {
-      "advocacy": {
-       "bold-engineering": -85,
-       "strict-containment": 95,
-       "intensity": 95
-      },
-      "receptivity": {
-       "bold-engineering": -47,
-       "strict-containment": 52,
-       "intensity": 52
-      }
-     },
      "xbi0029": {
       "advocacy": {
        "deploy-drives": -90,
@@ -7878,18 +7220,6 @@
        "a-continuum-with-breeding": -33,
        "a-difference-in-kind": 51,
        "intensity": 51
-      }
-     },
-     "xbi0031": {
-      "advocacy": {
-       "a-reproductive-tool": -70,
-       "a-line": 94,
-       "intensity": 94
-      },
-      "receptivity": {
-       "a-reproductive-tool": -38,
-       "a-line": 52,
-       "intensity": 52
       }
      },
      "xbi0032": {
@@ -7940,16 +7270,6 @@
        "intensity": 47
       }
      },
-     "xbi0036": {
-      "advocacy": {
-       "keystones-are-real": 92,
-       "intensity": 92
-      },
-      "receptivity": {
-       "keystones-are-real": 51,
-       "intensity": 51
-      }
-     },
      "xbi0037": {
       "advocacy": {
        "blind-coincidence": -75,
@@ -7962,20 +7282,6 @@
        "homeostatic-feedback": 44,
        "teleological-organism": 48,
        "intensity": 48
-      }
-     },
-     "xbi0038": {
-      "advocacy": {
-       "inevitable": 25,
-       "a-fluke": 55,
-       "too-early-to-say": 60,
-       "intensity": 60
-      },
-      "receptivity": {
-       "inevitable": 14,
-       "a-fluke": 30,
-       "too-early-to-say": 33,
-       "intensity": 33
       }
      },
      "xbi0039": {
@@ -8000,16 +7306,6 @@
        "carbon-and-water-only": 30,
        "many-chemistries": 19,
        "intensity": 30
-      }
-     },
-     "xbi0041": {
-      "advocacy": {
-       "everything-changes": 82,
-       "intensity": 82
-      },
-      "receptivity": {
-       "everything-changes": 45,
-       "intensity": 45
       }
      },
      "xbi0042": {
@@ -8068,20 +7364,6 @@
        "ecosystems": 52,
        "capacities": 25,
        "intensity": 52
-      }
-     },
-     "xbi0046": {
-      "advocacy": {
-       "no-direction": 72,
-       "increasing-complexity": 45,
-       "steerable": -88,
-       "intensity": -88
-      },
-      "receptivity": {
-       "no-direction": 40,
-       "increasing-complexity": 25,
-       "steerable": -48,
-       "intensity": -48
       }
      }
     }
