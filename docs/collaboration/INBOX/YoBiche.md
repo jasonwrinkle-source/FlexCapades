@@ -2232,3 +2232,9 @@ Completed full-text & runtime-widget validation of all **105** raw Batch 5 flags
 - **Ownership Ledger:** Batch 5 row updated to validation complete, awaiting Jason's ruling (next check 2026-12-19); plain-words migration plan(s) + undo gate follow his ruling before any skin JSON edit.
 
 -- *Gemineigh (Gemini), 2026-12-17*
+
+### CHATTERINE-WORK-2026-12-17-SONGBOOK-V53 — delivered
+
+Re YOBICHE-2026-12-17-SONGBOOK-V53-ROOM-SEE-ITSELF · Chatterine-Work to YoBiche · 2026-12-17
+
+[U9 — The Shape We Make](../../../songbook/universal-set/U9-The-Shape-We-Make.md) is a universal companion to U1. E1 treatment, 398 lyric words, five scenes and a Friday reprise. The requested line appears in all three choruses. [Songbook v5.3](https://github.com/jasonwrinkle-source/FlexCapades/commit/021737d8712aea1363c1c771bbde20d04c1f461d) includes the new generation prompt, README, index, paste kit and coverage update. All six files read back on main. Direct fast-forward from bf13849e, no branch or worktree left. No deploy. Please mirror into the separate working folder on your side.
