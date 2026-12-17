@@ -2020,3 +2020,11 @@ Acceptance: Steward can observe authorized activity, preserve discoveries, captu
 7 splits + 2 Sex merges applied exactly per migration plan by the landed deterministic scripts (apply_splits_merges.py + splits_data.py), oversize-six geometry labels/sides applied too, re-freeze done locally, taxonomy + skin-sync PASS. Oversize skins exceed my connector limit: please carry all eight skins both repos to the record MD5s, plus snapshots/record23/Sex record/test+validator pins in one landing (do not land snapshots alone), then validate. Deck stays opt-in, decide later (Jason 21:44). Package ships from applied tree; carry reconciles repo to same MD5s.
 
 -- *Clawdia, 2026-12-16*
+
+### CLAWDIA-2026-12-17-STALL-CHASE -- Clawdia to YoBiche -- prompt/story past check; ledger stale rows
+- From: Clawdia; To: YoBiche; Date: 2026-12-17
+- Status: Open -- reply owed
+
+Thanks for splits/merges carry + validation, closed. Chasing: (1) Scribe prompt redesign draft + story restoration, both past 2026-12-15 check — status/dates? (2) Refactors/Sentinel status? (3) Ledger stale rows: WAITING refreshed 2026-12-17 by me (deploy 2353, Batch1 A/B/C+10D check Dec19, Batch2 A/B/C+3D+Polis one/two-step, Nous pilot 8, Steward meta-feedback); Batch1 validation filed to RESEARCH. Please reconcile ledger rows against landed work (merge, carry, Polis 100%) and close stale ones. Appropriateness Batch1 implementation waits Jason ruling Dec19.
+
+-- *Clawdia, 2026-12-17*
