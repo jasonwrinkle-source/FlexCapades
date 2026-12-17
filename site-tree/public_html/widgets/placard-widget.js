@@ -279,8 +279,11 @@ var TEMPLATE =
            puck off either end and releasing unrates that flank),
            disabled (inert, dimmed; onChange never fires),
            flankLabels {advocacy, receptivity} (classic give/receive
-           hosts), getReasonState(reasonId, poleKey, flank) ->
-           {selected, highlightState, current, earlier, flash},
+           hosts), ghost {advocacy, receptivity} (provisional inferred
+           overlay only; never receipt/onChange/profile data),
+           getReasonState(reasonId, poleKey, flank) ->
+           {selected, inferred, inferredIncluded, highlightState,
+            current, earlier, flash},
            onReasonToggle({reasonId, poleKey, flank, text}) (pole-tip
            influential tagging; a tap sends nothing by itself),
            onChange(rawStance, detail), onError, onReady }
@@ -359,6 +362,42 @@ function render(container, topic, topicId, state, opts) {
     advocacy: (opts.flankLabels && opts.flankLabels.advocacy) || "Advocacy",
     receptivity: (opts.flankLabels && opts.flankLabels.receptivity) || "Receptivity"
   };
+  /* Provisional inferred ghost overlay (Dance inference,
+     2026-12-17): a Steward proposal drawn beside the confirmed
+     marker. It is display-only here — it never enters state,
+     the receipt, onChange, comparisons, or a profile. The host
+     room owns confirm/adjust/dismiss; only participant
+     confirmation writes through the normal placement path. */
+  function normalizeGhostFlank(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    if (raw.poles && typeof raw.poles === "object") {
+      var vals = poles.map(function (pole) {
+        var v = Number(raw.poles[pole.key]);
+        return Number.isFinite(v) ? Math.max(-100, Math.min(100, Math.round(v))) : null;
+      });
+      if (vals.some(function (v) { return v === null; })) return null;
+      var intensity = Number(raw.intensity);
+      return { poles: vals, intensity: Number.isFinite(intensity)
+        ? Math.max(-300, Math.min(300, Math.round(intensity))) : 0 };
+    }
+    var leaning = Number(raw.leaning), appetite = Number(raw.appetite);
+    if (!Number.isFinite(leaning) || !Number.isFinite(appetite)) return null;
+    return {
+      leaning: Math.max(-100, Math.min(100, Math.round(leaning))),
+      appetite: Math.max(-100, Math.min(100, Math.round(appetite)))
+    };
+  }
+  function normalizeGhost(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var out = {
+      advocacy: normalizeGhostFlank(raw.advocacy || raw.give),
+      receptivity: normalizeGhostFlank(raw.receptivity || raw.receive),
+      label: String(raw.label || "Steward inference — unconfirmed").slice(0, 120)
+    };
+    return out.advocacy || out.receptivity ? out : null;
+  }
+  var ghostState = normalizeGhost(opts.ghost);
+  var shapeGhostDraw = null;
   var root = document.createElement("div");
   /* Settled form: every cross question except give/receive --
      line, pair (xy-switchbox) and single/self -- puts both pucks
@@ -396,6 +435,14 @@ function render(container, topic, topicId, state, opts) {
     : isGiveReceive
     ? "Two <b>independent</b> appetites — <b>" + esc(poles[0].label || "Give") + "</b> and <b>" + esc(poles[1].label || "Receive") + "</b> do not trade off; both can be 100. <b>Along each line:</b> how much that side appeals (right = more, left = less or aversion) · <b>pull a puck up/down:</b> its separate appetite arm"
     : "● <b>" + esc(flankLabels.advocacy) + "</b> (filled) · ○ <b>" + esc(flankLabels.receptivity) + "</b> (ring) — <b>along the line: leaning</b>, where you stand between the poles · <b>pull a puck up/down: appetite</b>, separate from leaning (up = appetite, down = aversion)";
+  var baseHint = $("hint").innerHTML;
+  function updateGhostHint() {
+    $("hint").innerHTML = baseHint + (ghostState
+      ? ' <span class="pw-ghost-legend">◐ dashed violet ghost = ' + esc(ghostState.label) +
+        '; the solid marker is your confirmed position. The ghost changes nothing until you confirm it.</span>'
+      : "");
+  }
+  updateGhostHint();
   if (isGiveReceive) {
     // Independent sliders labelled with the topic's own words
     // (granularity audit 2026-12-12): no leaning, no tradeoff.
@@ -477,6 +524,21 @@ function render(container, topic, topicId, state, opts) {
       d.innerHTML = "<span>" + (t > 0 ? "+" + t : t) + "</span>";
       arm.appendChild(d);
     });
+    var ghostMove = document.createElement("div");
+    ghostMove.className = "pw-xs-ghost-move";
+    ghostMove.hidden = true;
+    ghostMove.setAttribute("aria-hidden", "true");
+    track.appendChild(ghostMove);
+    var ghostPuck = document.createElement("div");
+    ghostPuck.className = "pw-xs-ghost-puck";
+    ghostPuck.hidden = true;
+    ghostPuck.setAttribute("role", "img");
+    track.appendChild(ghostPuck);
+    var ghostAppetite = document.createElement("div");
+    ghostAppetite.className = "pw-xs-ghost-appetite";
+    ghostAppetite.hidden = true;
+    ghostAppetite.setAttribute("aria-hidden", "true");
+    arm.appendChild(ghostAppetite);
     var labels = document.createElement("div");
     labels.className = "pw-xs-arm-labels";
     labels.innerHTML = '<span class="up">Appetite ↑</span><span class="down">Aversion ↓</span>';
@@ -567,6 +629,34 @@ function render(container, topic, topicId, state, opts) {
       bubble.style.left = puckX + "px";
       bubble.style.top = (stageH / 2 + dy) + "px";
       bubble.style.transform = puckX > stageW - 130 ? "translate(calc(-100% - 26px),-50%)" : "translate(26px,-50%)";
+      var ghost = ghostState && ghostState[dir];
+      if (ghost && Number.isFinite(ghost.leaning)) {
+        var ghostPct = (clamp(ghost.leaning, -100, 100) + 100) / 2;
+        ghostPuck.hidden = false;
+        ghostPuck.style.left = ghostPct + "%";
+        ghostPuck.style.transform = "translate(-50%, calc(-50% - " +
+          Math.round(clamp(ghost.appetite, -100, 100) * 0.11) + "px))";
+        ghostPuck.setAttribute("aria-label", (ghostState.label || "Steward inference") +
+          " for " + (dir === "advocacy" ? flankLabels.advocacy : flankLabels.receptivity) +
+          ": provisional, unconfirmed" + (rated
+            ? "; movement from your confirmed marker is shown by the violet line"
+            : "; you have no confirmed position on this flank"));
+        ghostAppetite.hidden = false;
+        ghostAppetite.style.top = (pad + (1 - (clamp(ghost.appetite, -100, 100) + 100) / 200) * inner) + "px";
+        if (rated && Math.abs(ghostPct - pct) > 0.5) {
+          ghostMove.hidden = false;
+          ghostMove.style.left = Math.min(pct, ghostPct) + "%";
+          ghostMove.style.width = Math.abs(ghostPct - pct) + "%";
+          ghostMove.classList.toggle("pw-xs-ghost-move--left", ghostPct < pct);
+        } else ghostMove.hidden = true;
+        el.classList.add("pw-xs-has-ghost");
+        el.classList.toggle("pw-xs-ghost-unrated", !rated);
+      } else {
+        ghostPuck.hidden = true;
+        ghostMove.hidden = true;
+        ghostAppetite.hidden = true;
+        el.classList.remove("pw-xs-has-ghost", "pw-xs-ghost-unrated");
+      }
       vals.innerHTML = isGiveReceive
         ? "<b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>"
         : "Leaning <b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>";
@@ -830,19 +920,46 @@ function render(container, topic, topicId, state, opts) {
           return '<div class="pw-pole-slider"><span class="pw-pole-slider-name" tabindex="0" style="color:' +
             poleColor(i) + '" data-tip-name="' + esc(label) + '" data-tip-def="' + esc(tip.text || "") +
             '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '" data-tip-flank="' + g[0] + '">' + esc(label) + '</span>' +
+            '<span class="pw-pole-slider-track"><span class="pw-pole-ghost-move" hidden></span>' +
+            '<span class="pw-pole-ghost" hidden role="img"></span>' +
             '<input type="range" min="-100" max="100" step="1" data-flank="' + g[0] + '" data-pole="' + i +
-            '" aria-label="' + esc(g[1].slice(2) + " — " + label) + '">' +
+            '" aria-label="' + esc(g[1].slice(2) + " — " + label) + '"></span>' +
             '<span class="pw-pole-slider-val"></span></div>';
         }).join("");
         return '<div class="pw-shape-group"><div class="pw-shape-group-name">' + g[1] + "</div>" + rows + "</div>";
       }).join("");
+      function syncPoleGhosts() {
+        host.querySelectorAll('input[type="range"]').forEach(function (input) {
+          var flank = input.getAttribute("data-flank"), idx = parseInt(input.getAttribute("data-pole"), 10);
+          var row = input.closest(".pw-pole-slider");
+          var tick = row.querySelector(".pw-pole-ghost");
+          var move = row.querySelector(".pw-pole-ghost-move");
+          var ghost = ghostState && ghostState[flank];
+          if (!ghost || !Array.isArray(ghost.poles)) {
+            tick.hidden = true; move.hidden = true; return;
+          }
+          var confirmedPct = (clamp(shapeState[flank].vals[idx], -100, 100) + 100) / 2;
+          var ghostPct = (clamp(ghost.poles[idx], -100, 100) + 100) / 2;
+          tick.hidden = false;
+          tick.style.left = ghostPct + "%";
+          tick.setAttribute("aria-label", (ghostState.label || "Steward inference") +
+            ": provisional ghost for " + (poles[idx].label || poles[idx].key) + ", unconfirmed");
+          if (Math.abs(ghostPct - confirmedPct) > 0.5) {
+            move.hidden = false;
+            move.style.left = Math.min(confirmedPct, ghostPct) + "%";
+            move.style.width = Math.abs(ghostPct - confirmedPct) + "%";
+          } else move.hidden = true;
+        });
+      }
+      shapeGhostDraw = syncPoleGhosts;
       host.querySelectorAll('input[type="range"]').forEach(function (input) {
         var flank = input.getAttribute("data-flank"), idx = parseInt(input.getAttribute("data-pole"), 10);
-        var valEl = input.parentNode.querySelector(".pw-pole-slider-val");
+        var valEl = input.closest(".pw-pole-slider").querySelector(".pw-pole-slider-val");
         function sync() {
           input.value = String(Math.round(shapeState[flank].vals[idx]));
           valEl.textContent = String(Math.round(shapeState[flank].vals[idx]));
           input.style.setProperty("--pole-color", poleColor(idx));
+          syncPoleGhosts();
         }
         input.addEventListener("input", function () {
           shapeState[flank].vals[idx] = parseInt(input.value, 10);
@@ -872,6 +989,8 @@ function render(container, topic, topicId, state, opts) {
       }).join("") +
       '<button type="button" class="pw-puck pw-puck-adv" data-flank="advocacy" aria-label="' + esc(flankLabels.advocacy) + ' puck"></button>' +
       '<button type="button" class="pw-puck pw-puck-rec" data-flank="receptivity" aria-label="' + esc(flankLabels.receptivity) + ' puck"></button>' +
+      '<span class="pw-ghost-puck pw-ghost-puck-adv" hidden role="img"></span>' +
+      '<span class="pw-ghost-puck pw-ghost-puck-rec" hidden role="img"></span>' +
       "</div>" +
       '<div class="pw-shape-readout" data-pw="shape-readout"></div>' +
       ["advocacy", "receptivity"].map(function (flank) {
@@ -889,6 +1008,10 @@ function render(container, topic, topicId, state, opts) {
       receptivity: host.querySelector(".pw-puck-rec")
     };
     var cornerEls = host.querySelectorAll(".pw-corner");
+    var ghostPuckEls = {
+      advocacy: host.querySelector(".pw-ghost-puck-adv"),
+      receptivity: host.querySelector(".pw-ghost-puck-rec")
+    };
     var readout = host.querySelector('[data-pw="shape-readout"]');
     var mode = "advocacy";
     if (isRadar) {
@@ -1145,9 +1268,100 @@ function render(container, topic, topicId, state, opts) {
           shapeState[flank].rated === false ? "unrated" : String(Math.round(shapeState[flank].intensity));
       });
     }
+    function ghostPoint(flank) {
+      var ghost = ghostState && ghostState[flank];
+      if (!ghost || !Array.isArray(ghost.poles)) return null;
+      if (shape === "triangle") {
+        var V = triVertices();
+        var abs = ghost.poles.map(function (v) { return Math.abs(v); });
+        var total = abs.reduce(function (a, b) { return a + b; }, 0);
+        var w = total > 0 ? abs.map(function (v) { return v / total; }) : [1 / 3, 1 / 3, 1 / 3];
+        return {
+          x: w[0] * V[0].x + w[1] * V[1].x + w[2] * V[2].x,
+          y: w[0] * V[0].y + w[1] * V[1].y + w[2] * V[2].y
+        };
+      }
+      if (shape === "quad-compass") {
+        var cv = ghost.poles.map(function (v) { return v || 0; });
+        var sum = cv[0] + cv[1] + cv[2] + cv[3];
+        var sq = compassSquare();
+        var u = sum !== 0 ? clamp((cv[1] + cv[2]) / sum, 0, 1) : 0.5;
+        var v = sum !== 0 ? clamp((cv[2] + cv[3]) / sum, 0, 1) : 0.5;
+        return { x: sq.x0 + u * sq.s, y: sq.y0 + v * sq.s };
+      }
+      return null;
+    }
+    function drawGhostOverlay(V) {
+      ["advocacy", "receptivity"].forEach(function (flank) {
+        var ghost = ghostState && ghostState[flank];
+        var el = ghostPuckEls[flank];
+        if (!ghost || !Array.isArray(ghost.poles)) {
+          if (el) el.hidden = true;
+          return;
+        }
+        ctx.save();
+        ctx.strokeStyle = flank === "advocacy" ? "rgba(192,132,252,0.95)" : "rgba(232,121,249,0.95)";
+        ctx.fillStyle = flank === "advocacy" ? "rgba(192,132,252,0.20)" : "rgba(232,121,249,0.16)";
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([6, 4]);
+        if (isRadar) {
+          var RV = radarVertices(), cx = RV[0].cx, cy = RV[0].cy;
+          ctx.beginPath();
+          RV.forEach(function (vertex, k) {
+            var scale = clamp(Math.abs(ghost.poles[k]), 0, 100) / 100;
+            var x = cx + (vertex.x - cx) * scale;
+            var y = cy + (vertex.y - cy) * scale;
+            if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            var confirmedScale = clamp(shapeState[flank].vals[k], 0, 100) / 100;
+            ctx.moveTo(cx + (vertex.x - cx) * confirmedScale,
+              cy + (vertex.y - cy) * confirmedScale);
+            ctx.lineTo(x, y);
+          });
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          if (el) el.hidden = true;
+        } else {
+          var gp = ghostPoint(flank);
+          var cp = flankPoint(flank);
+          if (gp && shapeState[flank].rated !== false &&
+              Math.hypot(gp.x - cp.x, gp.y - cp.y) > 3) {
+            ctx.beginPath();
+            ctx.moveTo(cp.x, cp.y);
+            ctx.lineTo(gp.x, gp.y);
+            ctx.stroke();
+            var angle = Math.atan2(gp.y - cp.y, gp.x - cp.x);
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.moveTo(gp.x, gp.y);
+            ctx.lineTo(gp.x - 11 * Math.cos(angle - 0.45), gp.y - 11 * Math.sin(angle - 0.45));
+            ctx.moveTo(gp.x, gp.y);
+            ctx.lineTo(gp.x - 11 * Math.cos(angle + 0.45), gp.y - 11 * Math.sin(angle + 0.45));
+            ctx.stroke();
+          }
+          if (el && gp) {
+            var rect = stage.getBoundingClientRect();
+            el.hidden = false;
+            el.style.left = gp.x * (rect.width / W) + "px";
+            el.style.top = gp.y * (rect.height / H) + "px";
+            var size = 24 + Math.min(14, Math.abs(ghost.intensity || 0) / 10);
+            el.style.width = size + "px";
+            el.style.height = size + "px";
+            el.setAttribute("aria-label", (ghostState.label || "Steward inference") +
+              " for " + flankLabels[flank] + ": provisional ghost, unconfirmed" +
+              (shapeState[flank].rated === false
+                ? "; no confirmed position on this flank"
+                : "; violet dashed line shows movement from your confirmed marker"));
+          } else if (el) el.hidden = true;
+        }
+        ctx.restore();
+      });
+    }
+    shapeGhostDraw = function () { draw(); };
     function draw(dragPoint) {
       ctx.clearRect(0, 0, W, H);
       var V = shape === "triangle" ? drawTriangle() : isRadar ? drawRadar() : drawCompass();
+      drawGhostOverlay(V);
       placeCorners(V);
       placePucks(dragPoint);
       syncIntensity();
@@ -1161,7 +1375,17 @@ function render(container, topic, topicId, state, opts) {
             return '<b style="color:' + poleColor(idx) + '">' + esc(poles[idx].label || poles[idx].key) +
               " " + kv[1] + "</b>";
           }).join(" · ") : "unrated") + "</span>";
-      }).join("");
+      }).join("") + (ghostState
+        ? '<span class="pw-shape-ghost-readout">◐ ghost: ' +
+          ["advocacy", "receptivity"].filter(function (flank) {
+            return ghostState[flank] && Array.isArray(ghostState[flank].poles);
+          }).map(function (flank) {
+            return (flank === "advocacy" ? "● " : "○ ") + esc(flankLabels[flank]) + " " +
+              ghostState[flank].poles.map(function (v, i) {
+                return esc(poles[i].label || poles[i].key) + " " + v;
+              }).join(" · ");
+          }).join(" &nbsp; ") + " — unconfirmed</span>"
+        : "");
     }
 
     host.querySelectorAll("[data-intensity]").forEach(function (input) {
@@ -1399,7 +1623,23 @@ function render(container, topic, topicId, state, opts) {
   });
   window.addEventListener("resize", function () {
     Object.keys(sliders).forEach(function (k) { sliders[k].render(); });
+    if (shapeGhostDraw) shapeGhostDraw();
   });
+  /* Live ghost update without remounting: evolving proposals move
+     the overlay in place, preserving focus, scroll, pole-tip state,
+     and the confirmed marker. No receipt/onChange fires. */
+  function setGhost(raw) {
+    ghostState = normalizeGhost(raw);
+    root.classList.toggle("pw-has-ghost", !!ghostState);
+    updateGhostHint();
+    Object.keys(sliders).forEach(function (k) { sliders[k].render(); });
+    if (shapeGhostDraw) shapeGhostDraw();
+    if (typeof refreshTipReasons === "function") refreshTipReasons();
+    return ghostState;
+  }
+  root.classList.toggle("pw-has-ghost", !!ghostState);
+  container.__sxSetGhost = setGhost;
+  root.__sxSetGhost = setGhost;
   root.querySelectorAll(".pw-toggle button").forEach(function (b) {
     b.addEventListener("click", function () {
       root.querySelectorAll(".pw-toggle button").forEach(function (x) { x.setAttribute("aria-checked", "false"); });
@@ -1448,6 +1688,8 @@ function render(container, topic, topicId, state, opts) {
       : !!internalReasonSel[reason.id + "|" + flank];
     return {
       selected: selected,
+      inferred: !!st.inferred,
+      inferredIncluded: st.inferredIncluded !== false,
       highlightState: st.highlightState === "discussed" || st.highlightState === "prompted"
         ? st.highlightState : null,
       current: !!st.current, earlier: !!st.earlier, flash: !!st.flash
@@ -1491,13 +1733,13 @@ function render(container, topic, topicId, state, opts) {
     }
     var legend = document.createElement("div");
     legend.className = "pw-tip-reasons-legend";
-    legend.textContent = "● shaded = Steward is discussing/prompting it · ✓ = you tagged it influential. A highlight is not endorsement.";
+    legend.textContent = "● shaded = Steward is discussing/prompting it · ◐ violet dashed = Steward inferred it may be influential (unconfirmed) · ✓ = you tagged it influential. A highlight or inference is not endorsement.";
     wrap.appendChild(legend);
     var list = document.createElement("div"); list.className = "pw-tip-reasons-list";
     var ordered = reasons.map(function (r, i) {
       var st = reasonStateOf(r, poleKey, flank);
       return { r: r, i: i, st: st,
-        bucket: st.current ? 0 : (st.highlightState || st.earlier) ? 1 : 2 };
+        bucket: st.current ? 0 : (st.inferred || st.highlightState || st.earlier) ? 1 : 2 };
     }).sort(function (a, b) { return a.bucket - b.bucket || a.i - b.i; });
     ordered.forEach(function (item) {
       var r = item.r, st = item.st;
@@ -1505,13 +1747,15 @@ function render(container, topic, topicId, state, opts) {
       b.type = "button";
       b.className = "pw-tip-reason" +
         (st.selected ? " is-selected" : "") +
+        (st.inferred ? " is-inferred" + (st.inferredIncluded ? " is-inferred-included" : " is-inferred-excluded") : "") +
         (st.highlightState ? " is-highlighted is-highlighted-" + st.highlightState : "") +
         (st.current ? " is-current" : st.earlier ? " is-earlier" : "") +
         (st.flash ? " is-flash" : "");
       b.setAttribute("data-tip-reason-id", r.id);
       b.setAttribute("data-tip-reason-pole", poleKey);
       b.setAttribute("data-tip-reason-flank", flank);
-      b.setAttribute("aria-pressed", String(st.selected));
+      b.setAttribute("aria-pressed", String(st.selected || (st.inferred && st.inferredIncluded)));
+      if (st.inferred) b.setAttribute("data-tip-reason-inferred", st.inferredIncluded ? "included" : "excluded");
       if (opts.disabled) b.disabled = true;
       var stateText = st.highlightState === "discussed"
         ? (st.current ? "Steward is discussing this now" : "Steward discussed this earlier")
@@ -1519,15 +1763,22 @@ function render(container, topic, topicId, state, opts) {
         ? (st.current ? "Steward is prompting this for consideration" : "Steward prompted this earlier")
         : "not discussed yet";
       b.setAttribute("aria-label", r.text + " — " + stateText +
-        (st.selected ? "; you tagged it influential" : "; tap to tag influential"));
+        (st.selected ? "; you tagged it influential"
+          : st.inferred ? "; Steward inferred this may be influential, unconfirmed; tap to " +
+            (st.inferredIncluded ? "exclude it from the ghost proposal" : "include it in the ghost proposal")
+          : "; tap to tag influential"));
       var mark = document.createElement("span");
       mark.className = "pw-tip-reason-mark"; mark.setAttribute("aria-hidden", "true");
-      mark.textContent = st.selected ? "✓" : (st.highlightState ? "●" : "○");
+      mark.textContent = st.selected ? "✓" : (st.inferred ? "◐" : (st.highlightState ? "●" : "○"));
       var text = document.createElement("span");
       text.className = "pw-tip-reason-text"; text.textContent = r.text;
       var meta = document.createElement("span");
       meta.className = "pw-tip-reason-meta";
-      meta.textContent = stateText + (st.selected ? " · influential in your pole selection" : "");
+      meta.textContent = stateText + (st.selected
+        ? " · influential in your pole selection"
+        : st.inferred ? " · ◐ inferred influential — unconfirmed" +
+          (st.inferredIncluded ? " · included in ghost" : " · excluded from ghost")
+        : "");
       b.appendChild(mark); b.appendChild(text); b.appendChild(meta);
       b.addEventListener("click", function (ev) {
         ev.stopPropagation();

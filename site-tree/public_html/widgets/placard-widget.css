@@ -220,3 +220,25 @@
 .pw-xs-unrated{--dir-color:#57534a}
 .pw-xs-unrated .pw-xs-puck{opacity:.55;border-style:dashed}
 .pw-xs-off-end .pw-xs-vals{color:var(--red)}
+
+/* Provisional inferred ghost overlay (Dance inference, 2026-12-17):
+   dashed violet, translucent, beside the confirmed marker. Display
+   only — never a rating until the participant confirms it. */
+.pw-ghost-legend{color:#d8b4fe;font-weight:750}
+.pw-xs-ghost-puck{position:absolute;top:50%;width:30px;height:30px;border-radius:50%;transform:translate(-50%,-50%);background:rgba(192,132,252,.24);border:3px dashed #c084fc;box-shadow:0 0 0 4px rgba(192,132,252,.16);pointer-events:none;z-index:41}
+.pw-xs[data-dir=receptivity] .pw-xs-ghost-puck{background:transparent;border-color:#e879f9;box-shadow:0 0 0 4px rgba(232,121,249,.14)}
+.pw-xs-ghost-move{position:absolute;top:50%;height:5px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#c084fc 0 7px,transparent 7px 12px);border-radius:999px;pointer-events:none;z-index:2;opacity:.95}
+.pw-xs-ghost-move::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:9px solid #c084fc;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.pw-xs-ghost-move--left::after{right:auto;left:-1px;border-left:0;border-right:9px solid #c084fc}
+.pw-xs-ghost-appetite{position:absolute;left:calc(50% - 11px);width:22px;height:3px;background:#c084fc;border-radius:999px;box-shadow:0 0 0 2px rgba(192,132,252,.22);pointer-events:none;z-index:3}
+.pw-xs-ghost-unrated .pw-xs-puck{opacity:.32}
+.pw button.pw-ghost-puck,.pw .pw-ghost-puck{position:absolute;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;transform:translate(-50%,-50%);background:rgba(192,132,252,.22);border:3px dashed #c084fc;box-shadow:0 0 0 5px rgba(192,132,252,.15);pointer-events:none;z-index:4}
+.pw .pw-ghost-puck-rec{background:transparent;border-color:#e879f9;box-shadow:0 0 0 5px rgba(232,121,249,.13)}
+.pw-shape-ghost-readout{color:#d8b4fe;font-weight:700}
+.pw-pole-slider-track{position:relative;flex:1;display:flex;align-items:center;min-width:0}
+.pw-pole-slider-track input{width:100%}
+.pw-pole-ghost{position:absolute;top:50%;width:14px;height:26px;transform:translate(-50%,-50%);border:2px dashed #c084fc;border-radius:999px;background:rgba(192,132,252,.22);pointer-events:none;z-index:2}
+.pw-pole-ghost-move{position:absolute;top:50%;height:4px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#c084fc 0 6px,transparent 6px 10px);pointer-events:none;z-index:1}
+.pw button.pw-tip-reason.is-inferred{border:2px dashed #c084fc;background:rgba(192,132,252,.13)}
+.pw button.pw-tip-reason.is-inferred .pw-tip-reason-mark{color:#d8b4fe;font-weight:900}
+.pw button.pw-tip-reason.is-inferred-excluded{opacity:.62;border-style:dotted}

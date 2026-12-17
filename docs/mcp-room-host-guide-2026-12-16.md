@@ -149,7 +149,17 @@ opt-in sharing and Veil override, exactly as on other maps.
 3. **Grok — surface-dependent.** Grok Bot / Grok Build support remote
    MCP + interactive `ui://` cards with OAuth; ordinary grok.com chat
    widget rendering is not clearly documented. Test on the exact
-   surface before relying on it.
+   surface before relying on it. Capades OAuth is one read/write
+   permission bundle (`capades.read capades.write`): every
+   authorization consents to both scopes on the anonymous consent
+   page, whatever subset the client requested. Tokens issued narrow
+   before the bundle existed are normalized server-side at
+   authentication and refresh, because some clients reuse their
+   refresh token across a disconnect/reconnect cycle without
+   re-running authorization — a stored narrow grant would otherwise
+   keep `bind_room` and the write tools reporting insufficient
+   scope no matter how often the person reconnects. No reconnect is
+   needed for the scope fix itself.
 4. **ChatGPT — hardest today.** Custom MCP servers are web-only;
    full read+write tools are documented for Business/Enterprise/Edu,
    Pro is read/fetch only, Plus/Free not listed. Our tools are writes
@@ -208,7 +218,7 @@ Speaker introductions: near the opening the facilitator runs a brief introductio
 
 Push-to-talk comments: every admitted phone (host included) has a comment box with Hold to talk (speech recognition where the browser offers it; typing always works). Comments are addressed by the sender's copied profile username — Veiled senders anonymous — sealed pairwise to the host, forwarded by the host phone into the MCP room record, and picked up by the facilitator through room_status before its next reply, addressed by name. Each comment is recorded on the sender's own device as a profile note and rides in their own room receipt.
 
-## Exploration modes and floor control (2026-12-16)
+## Exploration modes and speaker identification (2026-12-16; Dance ruling 2026-12-17)
 
 No profile, a blank profile, a single rating, and a rich profile
 are one exploration journey. The control hierarchy is Form
@@ -222,15 +232,67 @@ never as a boundary. A one-person or blank-profile Scribe carries
 into the room with ladder exploration topics topping up the agenda;
 archetype voices are material, never cast or a counterpart.
 
-Floor control is tap-to-talk and participant-run: tap to request
-the floor, seize it at once when free, queue when held, tap
-Release to pass it — the next queued participant is granted
-automatically, no host action needed. The host phone arbitrates
-(guests send sealed tap intents), broadcasts floor state to every
-phone, and forwards it to the MCP room record, so
-`room_status.floor` names the current holder and queue for the
-facilitator (Veiled anonymous). A holder who goes quiet for two
-minutes, leaves, or is removed releases automatically; the host
-may seize, returning the displaced holder to the front of the
-queue. Floor is speaking order, not a gag: comments still send,
-attributed, whoever holds it.
+Tap-to-floor is speaker identification, not seizure: tap to
+identify yourself as speaking so testimony is attributed to the
+right username; queue to identify next when someone else is
+identified; tap Done to clear, and identification passes
+automatically. There is no enforced speaking order and no gag —
+anyone may speak or comment at any time, identified or not. The
+host phone arbitrates identification state (guests send sealed
+tap intents), broadcasts it to every phone, and forwards it to
+the MCP room record, so `room_status.floor` names the identified
+speaker and identification queue for the facilitator (Veiled
+anonymous, never to be identified). A speaker who goes quiet for
+two minutes, leaves, or is removed clears automatically; the
+host identifies themselves the same way.
+
+## Ghost suggested ratings (Dance inference, 2026-12-17)
+
+Inference is allowed; committing unconfirmed inference is not.
+The facilitator may call `propose_rating` with a named,
+non-Veiled participant's exact username, flank values grounded
+in that person's attributed testimony (advocacy/receptivity
+separate; give/receive only on give/receive topics; shape topics
+take exact pole values; an unsupported flank is omitted — missing
+stays unset, never neutral), exact inferred influential reason
+IDs, a basis naming the testimony, and a stable `client_id`
+(idempotent retries). On thin evidence it abstains — by not
+calling, or `insufficient_evidence=true`, which posts nothing.
+
+The host phone routes the proposal sealed pairwise (relay kind
+`ghost`) to that participant only; a Veiled, unnamed, absent, or
+ambiguous participant is rejected plainly and nothing is shown.
+On their phone a dashed violet ghost draws beside their solid
+confirmed marker with the movement shown, inferred reasons are
+marked ◐ (tap pole labels to include/exclude), and a quiet
+inline panel offers Confirm / drag-to-adjust-then-confirm /
+Dismiss — no interruption, no focus steal. Dragging alone
+records nothing. Only Confirm commits, through the existing
+placement path on their own profile (plus included influential
+reasons and a private provenance note); Dismiss commits nothing
+and reverts any adjustment. Provisional values are private to
+that participant: excluded from sharing, comparisons, aggregates,
+and `rating_state`; `room_status.ghost_sync` reports counts only
+(posted / delivered / confirmed-by-participant / dismissed /
+rejected — no values, names, reasons, or basis back to the
+facilitator). A newer proposal for the same person/topic replaces
+the unconfirmed ghost. Sex map: age-gated adult room only.
+
+Solo in-chat, `propose_rating` without `room_binding` renders
+the same ghost in the MCP widget beside the person's confirmed
+marker; Confirm commits through `record_rating`, Dismiss
+commits nothing.
+
+`record_rating` is the commit path for a widget movement or
+ghost confirmation, and the model may also call it when the
+person explicitly requests or authorizes recording, revising, or
+removing a rating in the authorized profile partition
+(`stance=null` removes it). It must never invent a rating or
+silently create, modify, or remove one. Inferred ratings are
+wanted as ghost suggestions through `propose_rating`, not as
+direct commits; a missing rating means no position, never
+neutral.
+
+Changing these tool descriptions changes connector metadata:
+refresh connectors once after hosting so clients pick up the
+current `record_rating` / `propose_rating` boundary.

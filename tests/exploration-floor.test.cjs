@@ -171,7 +171,7 @@ test("floor wiring: relay kind, host arbitration, MCP forward, protocol", () => 
     assert.match(ROOM, /action: "host_floor"/);
     assert.match(ROOM, /data-room-floor-request/);
     assert.match(ROOM, /data-room-floor-release/);
-    assert.match(ROOM, /FLOOR CONTROL — tap-to-talk speaking order is automatic/);
+    assert.match(ROOM, /SPEAKER IDENTIFICATION \(tap-to-floor\) — tapping identifies who is speaking; it is not seizure, permission, or a gag/);
     assert.match(ROOM, /check room_status\.floor/);
     assert.match(MCP, /host_floor/);
     assert.match(MCP, /'floor' => \$room\['floor'\]/);

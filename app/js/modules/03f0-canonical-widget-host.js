@@ -327,7 +327,8 @@
         }
         /* Mount the canonical widget for one topic into container.
            opts: { compact, hideTitle, disabled, onRelease, onWrite,
-           getReasonState, onReasonToggle }.
+           ghost, getReasonState, onReasonToggle }. Ghost is a
+           provisional inferred overlay only; it never writes.
            No recording profile: visible, inert, dimmed, never writes.
            Returns true when mounted. */
         function sxMountCanonicalWidget(container, topicId, profileId, opts) {
@@ -342,12 +343,26 @@
             var seeded = liveWidgetSeed(info, sxCanonicalRecord(pid, topicId));
             var snap = seeded.snap;
             var wopts = seeded.opts;
+            wopts.ghost = opts.ghost || null;
             wopts.compact = !!opts.compact;
             wopts.hideTitle = !!opts.hideTitle;
             wopts.disabled = !!opts.disabled || !pid;
             wopts.onChange = function(raw, detail) {
                 if (!pid || wopts.disabled) return;
                 var actions = liveWidgetWritePlan(info, snap, raw, detail);
+                /* Ghost adjust (2026-12-17): while a provisional
+                   ghost proposal is pending, dragging is an
+                   adjustment candidate, not a commit. The host
+                   room owns Confirm/Dismiss; only Confirm applies
+                   through sxApplyCanonicalCandidate below. */
+                var defer = typeof opts.deferWrites === "function"
+                    ? !!opts.deferWrites() : !!opts.deferWrites;
+                if (defer) {
+                    if (typeof opts.onProvisional === "function") {
+                        opts.onProvisional(raw, detail, actions);
+                    }
+                    return;
+                }
                 if (actions.length) {
                     liveApplyActions(pid, topicId, snap, raw, detail, actions);
                     if (typeof opts.onWrite === "function") opts.onWrite(actions);
@@ -392,12 +407,73 @@
             container.appendChild(hostEl);
             window.SXPlacardWidget.mount(hostEl, wopts);
             container.__sxCanonical = { topicId: topicId, profileId: pid, snap: snap, info: info };
+            container.__sxSetGhost = function(ghost) {
+                return typeof hostEl.__sxSetGhost === "function"
+                    ? hostEl.__sxSetGhost(ghost) : null;
+            };
             container.__sxRefreshPoleTipReasons = function() {
                 return typeof hostEl.__sxRefreshPoleTipReasons === "function"
                     ? hostEl.__sxRefreshPoleTipReasons() : false;
             };
             return true;
         }
+        /* Confirm a ghost candidate (2026-12-17): apply ONLY the
+           proposed/adjusted flanks through the existing placement
+           write path. candidate is either an adjusted drag
+           {raw, detail} or a proposal {flanks: {advocacy|
+           receptivity|give|receive: {leaning, appetite} |
+           {poles: {key: value}, intensity}}}. An unproposed flank
+           keeps its confirmed value exactly (missing stays
+           missing, never neutral); flanks are never blended.
+           Returns the write actions applied (possibly empty when
+           the ghost already matches the confirmed position). */
+        function sxApplyCanonicalCandidate(topicId, profileId, candidate) {
+            if (!topicId || !profileId || !candidate) return null;
+            var info = sxCanonicalTopicInfo(topicId);
+            if (!info) return null;
+            var seeded = liveWidgetSeed(info, sxCanonicalRecord(profileId, topicId));
+            var snap = seeded.snap;
+            var raw = candidate.raw !== undefined ? candidate.raw : null;
+            var detail = candidate.detail || null;
+            if (!candidate.raw && candidate.flanks) {
+                var flanks = candidate.flanks;
+                var adv = flanks.advocacy || flanks.give || null;
+                var rec = flanks.receptivity || flanks.receive || null;
+                if (snap.shape === "cross" || snap.single) {
+                    detail = {
+                        adv: adv ? adv.leaning : (snap.advDetail ? snap.advDetail.lean : null),
+                        advApp: adv ? adv.appetite : (snap.advDetail ? snap.advDetail.app : 0),
+                        rec: rec ? rec.leaning : (snap.recDetail ? snap.recDetail.lean : null),
+                        recApp: rec ? rec.appetite : (snap.recDetail ? snap.recDetail.app : 0)
+                    };
+                    raw = {
+                        advocacy: { intensity: detail.advApp },
+                        receptivity: { intensity: detail.recApp }
+                    };
+                } else {
+                    function shapeRaw(flank, snapRaw) {
+                        if (!flank) return Object.assign({}, snapRaw);
+                        var out = { intensity: flank.intensity == null ? 100 : flank.intensity };
+                        snap.keys.forEach(function(k) {
+                            out[k] = flank.poles && typeof flank.poles[k] === "number"
+                                ? flank.poles[k] : 0;
+                        });
+                        return out;
+                    }
+                    raw = {
+                        advocacy: shapeRaw(adv, snap.advRaw),
+                        receptivity: shapeRaw(rec, snap.recRaw)
+                    };
+                    detail = null;
+                }
+            }
+            var actions = liveWidgetWritePlan(info, snap, raw, detail);
+            if (actions.length) {
+                liveApplyActions(profileId, topicId, snap, raw, detail, actions);
+            }
+            return actions;
+        }
+        window.SX.sxApplyCanonicalCandidate = sxApplyCanonicalCandidate;
         /* Clear both flanks of a topic through the same paths the
            widget writes (placement clearer + flat mirror). */
         function sxClearCanonicalTopic(topicId, profileId) {

@@ -92,6 +92,18 @@
    when Veiled) through the comment channel so the Steward may
    discuss them — unanimous assent does not skip a signaled
    reason, because matching ratings may hide different reasons.
+
+   Ghost suggested ratings (Dance inference, 2026-12-17): the
+   Steward may propose a rating + inferred reasons grounded in a
+   named participant's attributed testimony (MCP propose_rating).
+   The host routes it sealed pairwise to that participant only;
+   Veiled/unnamed proposals are rejected plainly. It draws as a
+   dashed ghost beside the confirmed marker, private to that
+   person, excluded from sharing/comparisons/aggregates. Drag
+   adjusts provisionally; only Confirm commits through the
+   existing placement path; Dismiss commits nothing. The
+   facilitator learns counts only (ghost_sync). Tap-to-floor is
+   speaker identification, not seizure or a gag.
    ================================================================ */
 (function () {
     "use strict";
@@ -737,6 +749,455 @@
             ") for the development export.");
         return { ok: true, meta: meta };
     }
+    /* Ghost suggested ratings (Dance inference ruling, 2026-12-17):
+       inference is allowed, committing unconfirmed inference is
+       not. The Steward may propose a rating + inferred influential
+       reasons grounded in a named participant's attributed
+       testimony. The host phone routes it sealed pairwise to that
+       participant only (Veiled/unnamed cannot be addressed and is
+       rejected plainly); it draws as a dashed ghost beside their
+       confirmed marker, private to them, excluded from sharing,
+       comparisons, aggregates, and rating-state forwarding. Drag
+       adjusts provisionally; only Confirm commits through the
+       existing placement path on their own phone (influential
+       reasons included unless excluded); Dismiss commits nothing.
+       The facilitator learns counts only (ghost_sync). */
+    function normalizeGhostProposal(raw) {
+        raw = raw && typeof raw === "object" ? raw : {};
+        var clientId = String(raw.client_id || raw.clientId || "").trim();
+        var topicId = String(raw.topic_id || raw.topicId || "").trim();
+        var participant = String(raw.participant || "").replace(/\s+/g, " ").trim().slice(0, 80);
+        var basis = String(raw.basis || "").replace(/\s+/g, " ").trim().slice(0, 300);
+        if (!/^[A-Za-z0-9_.:-]{1,80}$/.test(clientId)) return null;
+        if (!/^[A-Za-z0-9_.:-]+$/.test(topicId)) return null;
+        if (!participant || !basis) return null;
+        if (["a participant", "anonymous", "veiled", "guest", "participant",
+             "unknown", "someone"].indexOf(participant.toLowerCase()) >= 0) return null;
+        var rawFlanks = raw.flanks && typeof raw.flanks === "object" ? raw.flanks : raw;
+        var flanks = {}, vocab = null;
+        var ok = true;
+        ["advocacy", "receptivity", "give", "receive"].forEach(function (flank) {
+            if (!ok || rawFlanks[flank] == null) return;
+            var side = (flank === "give" || flank === "receive") ? "give-receive" : "stance";
+            if (vocab && vocab !== side) { ok = false; return; }
+            vocab = side;
+            var value = rawFlanks[flank];
+            if (!value || typeof value !== "object") { ok = false; return; }
+            if (value.poles && typeof value.poles === "object") {
+                var poles = {};
+                Object.keys(value.poles).forEach(function (key) {
+                    var v = Number(value.poles[key]);
+                    if (!/^[A-Za-z0-9_.:-]+$/.test(key) || !Number.isFinite(v) ||
+                        v < -100 || v > 100) { ok = false; return; }
+                    poles[key] = Math.round(v);
+                });
+                var intensity = value.intensity == null ? 100 : Number(value.intensity);
+                if (!Object.keys(poles).length || !Number.isFinite(intensity) ||
+                    intensity < -100 || intensity > 100) { ok = false; return; }
+                flanks[flank] = { poles: poles, intensity: Math.round(intensity) };
+            } else {
+                var leaning = Number(value.leaning), appetite = Number(value.appetite);
+                if (!Number.isFinite(leaning) || !Number.isFinite(appetite) ||
+                    leaning < -100 || leaning > 100 ||
+                    appetite < -100 || appetite > 100) { ok = false; return; }
+                flanks[flank] = { leaning: Math.round(leaning),
+                                  appetite: Math.round(appetite) };
+            }
+        });
+        if (!ok) return null;
+        var reasons = [], seen = {};
+        var rawReasons = Array.isArray(raw.reasons) ? raw.reasons : [];
+        if (rawReasons.length > 24) return null;
+        for (var i = 0; i < rawReasons.length; i++) {
+            var ref = normalizeReasonRef({
+                reasonId: rawReasons[i] && (rawReasons[i].reason_id || rawReasons[i].reasonId),
+                poleKey: rawReasons[i] && (rawReasons[i].pole_key || rawReasons[i].poleKey),
+                flank: rawReasons[i] && rawReasons[i].flank,
+                state: "discussed"
+            });
+            if (!ref) return null;
+            var side2 = (ref.flank === "give" || ref.flank === "receive")
+                ? "give-receive" : "stance";
+            if (vocab && vocab !== side2) return null;
+            vocab = side2;
+            var key = reasonHighlightKey(ref);
+            if (seen[key]) continue;
+            seen[key] = true;
+            reasons.push({ reasonId: ref.reasonId, poleKey: ref.poleKey,
+                           flank: ref.flank, included: true });
+        }
+        if (!Object.keys(flanks).length && !reasons.length) return null;
+        return {
+            clientId: clientId, topicId: topicId, participant: participant,
+            skin: raw.skin ? String(raw.skin).slice(0, 40) : null,
+            flanks: flanks, reasons: reasons, basis: basis,
+            provenance: "facilitator-inference",
+            adjusted: null, at: raw.at || null
+        };
+    }
+    function validateGhostProposal(raw) {
+        var proposal = normalizeGhostProposal(raw);
+        if (!proposal) return null;
+        if (!topicCatalog().some(function (t) { return t.id === proposal.topicId; }) &&
+            !topicReasonGroups(proposal.topicId).length) return null;
+        // Shape proposals must name exact poles of this topic.
+        try {
+            var info = typeof window !== "undefined" && window.SX &&
+                typeof window.SX.sxCanonicalTopicInfo === "function"
+                ? window.SX.sxCanonicalTopicInfo(proposal.topicId) : null;
+            var poleKeys = info && info.topic && Array.isArray(info.topic.poles)
+                ? info.topic.poles.map(function (pole) { return pole.key; }) : [];
+            if (poleKeys.length) {
+                var badPole = false;
+                Object.keys(proposal.flanks).forEach(function (flank) {
+                    var value = proposal.flanks[flank];
+                    if (!value.poles) return;
+                    Object.keys(value.poles).forEach(function (key) {
+                        if (poleKeys.indexOf(key) < 0) badPole = true;
+                    });
+                    poleKeys.forEach(function (key) {
+                        if (!(key in value.poles)) badPole = true;
+                    });
+                });
+                if (badPole) return null;
+            }
+        } catch (e) { /* server validation already ran; host re-check is best-effort */ }
+        if (proposal.reasons.length && !validateReasonHighlights({
+            topicId: proposal.topicId, mode: "add",
+            reasons: proposal.reasons.map(function (r) {
+                return { reasonId: r.reasonId, poleKey: r.poleKey,
+                         flank: r.flank, state: "discussed" };
+            })
+        })) return null;
+        return proposal;
+    }
+    function ownGhostProposal(topicId) {
+        var s = ui.session;
+        if (!s || !topicId) return null;
+        return (s.ghostProposals || {})[topicId] || null;
+    }
+    function ghostWidgetOverlay(proposal) {
+        if (!proposal) return null;
+        var overlay = { label: "Steward inference — unconfirmed" };
+        if (proposal.flanks.advocacy || proposal.flanks.give) {
+            overlay.advocacy = proposal.flanks.advocacy || proposal.flanks.give;
+        }
+        if (proposal.flanks.receptivity || proposal.flanks.receive) {
+            overlay.receptivity = proposal.flanks.receptivity || proposal.flanks.receive;
+        }
+        return overlay.advocacy || overlay.receptivity ? overlay : null;
+    }
+    function applyGhostProposalAsParticipant(raw) {
+        var s = ui.session;
+        var proposal = validateGhostProposal(raw);
+        if (!s || !proposal) return { ok: false, error: "invalid-ghost" };
+        if (s.veil) return { ok: false, error: "veiled" };
+        s.ghostProposals = s.ghostProposals || {};
+        // A newer proposal for the same topic replaces the
+        // unconfirmed ghost in place; the confirmed marker and
+        // profile are untouched until Confirm. If the person had
+        // adjusted the old ghost by dragging, remount so the puck
+        // reverts to the confirmed marker under the new ghost.
+        var hadAdjusted = !!(s.ghostProposals[proposal.topicId] &&
+            s.ghostProposals[proposal.topicId].adjusted);
+        s.ghostProposals[proposal.topicId] = proposal;
+        if (s.focus && s.focus.topicId === proposal.topicId && hadAdjusted) {
+            renderLive(true);
+        } else if (s.focus && s.focus.topicId === proposal.topicId) {
+            updateGhostPanel();
+            updateReasonPanel(true);
+            status("A ghost suggestion is showing beside your confirmed marker — " +
+                "confirm, drag to adjust then confirm, or dismiss it. Nothing is recorded yet.");
+        } else {
+            status("A ghost suggestion arrived for " + topicLabel(proposal.topicId) +
+                "; it will show when that topic is on screen. Nothing is recorded yet.");
+        }
+        return { ok: true, proposal: proposal };
+    }
+    function dispatchGhostAsHost(raw) {
+        var s = ui.session;
+        if (!s || s.role !== "host") {
+            return Promise.resolve({ ok: false, error: "not-host" });
+        }
+        var proposal = validateGhostProposal(raw);
+        if (!proposal) {
+            status("Facilitator ghost proposal was rejected — unknown topic, pole, or reason; nothing was shown.", true);
+            return Promise.resolve({ ok: false, error: "invalid-ghost" });
+        }
+        s._ghostDispatched = s._ghostDispatched || {};
+        if (s._ghostDispatched[proposal.clientId]) {
+            return Promise.resolve({ ok: true, deduped: true, proposal: proposal });
+        }
+        var wanted = proposal.participant.toLowerCase();
+        var matches = Object.keys(s.members).map(function (id) { return s.members[id]; })
+            .filter(function (m) {
+                return m && m.admitted && !m.veil &&
+                    String(m.name || "").trim().toLowerCase() === wanted;
+            });
+        if (matches.length !== 1) {
+            // Veiled, unnamed, absent, not admitted, or ambiguous:
+            // reject plainly, show nothing, name nobody.
+            status("Ghost proposal could not be delivered — the participant is " +
+                "Veiled, unnamed, not admitted, or ambiguous; nothing was shown.", true);
+            return Promise.resolve({ ok: false, error: "participant-not-addressable" });
+        }
+        var member = matches[0];
+        s._ghostDispatched[proposal.clientId] = true;
+        if (member.id === s.me) {
+            var local = applyGhostProposalAsParticipant(proposal);
+            if (!local.ok) delete s._ghostDispatched[proposal.clientId];
+            return Promise.resolve(local.ok
+                ? { ok: true, proposal: proposal, local: true } : local);
+        }
+        if (!member.pub) {
+            delete s._ghostDispatched[proposal.clientId];
+            status("Ghost proposal could not be delivered — that phone has no pairwise key yet; nothing was shown.", true);
+            return Promise.resolve({ ok: false, error: "participant-not-addressable" });
+        }
+        return pairwiseKey(s.pair.privateKey, member.pub).then(function (k) {
+            return s.post("ghost", { action: "ghost-proposal", proposal: proposal },
+                member.id, k);
+        }).then(function () {
+            // Host sees delivery only, never the guest's ghost
+            // values, reasons, or basis on screen.
+            status("Ghost suggestion delivered privately to its participant; " +
+                "nothing is recorded unless they confirm it.");
+            return { ok: true, proposal: proposal };
+        }).catch(function (e) {
+            delete s._ghostDispatched[proposal.clientId];
+            status((e && e.error) || "Ghost suggestion could not be delivered; nothing was shown.", true);
+            return { ok: false, error: (e && e.error) || "ghost-send-failed" };
+        });
+    }
+    function forwardGhostStateToMcp(clientId, state) {
+        var s = ui.session, m = ui.mcp;
+        if (!s || s.role !== "host") return Promise.resolve(null);
+        if (!m || !m.bindingId || m.stopped) {
+            s._ghostStateQueue = s._ghostStateQueue || [];
+            if (!s._ghostStateQueue.some(function (q) { return q.clientId === clientId; })) {
+                s._ghostStateQueue.push({ clientId: clientId, state: state });
+            }
+            return Promise.resolve(null);
+        }
+        return mcpPost({
+            action: "host_ghost_state", binding_id: m.bindingId,
+            room_id: m.bindingId, host_secret: m.hostSecret,
+            client_id: clientId, state: state
+        }).catch(function () {
+            // Queue for the next flush (binding creation / poll)
+            // rather than losing the participant's count.
+            s._ghostStateQueue = s._ghostStateQueue || [];
+            if (!s._ghostStateQueue.some(function (q) { return q.clientId === clientId; })) {
+                s._ghostStateQueue.push({ clientId: clientId, state: state });
+            }
+            return null;
+        });
+    }
+    function flushGhostStatesToMcp() {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !(s._ghostStateQueue || []).length) {
+            return Promise.resolve(null);
+        }
+        var queue = s._ghostStateQueue.slice();
+        s._ghostStateQueue = [];
+        var chain = Promise.resolve(null);
+        queue.forEach(function (q) {
+            chain = chain.then(function () {
+                return forwardGhostStateToMcp(q.clientId, q.state);
+            });
+        });
+        return chain;
+    }
+    function sendGhostState(clientId, state) {
+        var s = ui.session;
+        if (!s) return Promise.resolve(null);
+        if (s.role === "host") return forwardGhostStateToMcp(clientId, state);
+        // Counts only travel back: no values, reasons, or basis.
+        return pairwiseKey(s.pair.privateKey, s.info.hostPub).then(function (k) {
+            return s.post("ghost", { action: "ghost-state",
+                clientId: clientId, state: state }, s.hostId, k);
+        }).catch(function () { return null; });
+    }
+    function toggleGhostReason(ref) {
+        var s = ui.session;
+        if (!s || !s.focus || !ref) return false;
+        var proposal = ownGhostProposal(s.focus.topicId);
+        if (!proposal) return false;
+        var reasonId = ref.reasonId || ref.reason_id;
+        var flank = ref.flank;
+        var found = null;
+        proposal.reasons.forEach(function (r) {
+            if (r.reasonId === reasonId && r.flank === flank) found = r;
+        });
+        if (!found) return false;
+        found.included = found.included === false;
+        status(found.included
+            ? "Inferred reason included in the ghost proposal — still unconfirmed, nothing recorded."
+            : "Inferred reason excluded from the ghost proposal — nothing recorded.");
+        updateGhostPanel();
+        updateReasonPanel(true);
+        refreshPoleTipReasons();
+        return true;
+    }
+    function confirmGhost() {
+        var s = ui.session;
+        if (!s || !s.focus) return { ok: false, error: "no-room" };
+        var topicId = s.focus.topicId;
+        var proposal = ownGhostProposal(topicId);
+        if (!proposal) return { ok: false, error: "no-ghost" };
+        var identity = ensureOwnRecordingProfile(s.name);
+        if (!identity.pid) {
+            status("Not recording — load your own profile before confirming a ghost rating.", true);
+            return { ok: false, error: "not-recording" };
+        }
+        var hasRating = !!proposal.adjusted ||
+            Object.keys(proposal.flanks).length > 0;
+        var actions = [];
+        if (hasRating) {
+            if (typeof window === "undefined" || !window.SX || typeof window.SX.sxApplyCanonicalCandidate !== "function") {
+                status("The rating widget is unavailable; the ghost was not confirmed.", true);
+                return { ok: false, error: "widget-unavailable" };
+            }
+            var candidate = proposal.adjusted
+                ? { raw: proposal.adjusted.raw, detail: proposal.adjusted.detail }
+                : { flanks: proposal.flanks };
+            actions = window.SX.sxApplyCanonicalCandidate(topicId, identity.pid, candidate);
+            if (actions == null) {
+                status("That ghost could not be applied; nothing was confirmed.", true);
+                return { ok: false, error: "apply-failed" };
+            }
+        }
+        var tagged = 0;
+        proposal.reasons.forEach(function (r) {
+            if (r.included === false) return;
+            if (typeof window !== "undefined" &&
+                typeof window.__sxSetReasonWeight === "function" &&
+                window.__sxSetReasonWeight(identity.pid, topicId, r.reasonId,
+                    100, "manual", r.flank)) tagged += 1;
+        });
+        try {
+            if (typeof window !== "undefined" && window.SX && window.SX.State &&
+                typeof window.SX.State.appendNote === "function") {
+                window.SX.State.appendNote(identity.pid, topicId,
+                    ("[ghost confirmed] Steward inference confirmed by participant" +
+                     (proposal.adjusted ? " after adjustment" : "") +
+                     "; basis: " + proposal.basis).slice(0, 255), false);
+            }
+        } catch (e) { /* rating + reasons already committed */ }
+        delete s.ghostProposals[topicId];
+        sendGhostState(proposal.clientId, "confirmed");
+        if (hasRating) queueCanonicalSend(topicId);
+        renderLive(true);
+        status("Ghost confirmed — saved to your own profile" +
+            (tagged ? " with " + tagged + " influential reason" +
+                (tagged === 1 ? "" : "s") : "") +
+            ". Sharing follows your existing opt-in only.");
+        return { ok: true, actions: actions, tagged: tagged };
+    }
+    function dismissGhost() {
+        var s = ui.session;
+        if (!s || !s.focus) return { ok: false, error: "no-room" };
+        var topicId = s.focus.topicId;
+        var proposal = ownGhostProposal(topicId);
+        if (!proposal) return { ok: false, error: "no-ghost" };
+        delete s.ghostProposals[topicId];
+        sendGhostState(proposal.clientId, "dismissed");
+        // Remount reverts any provisional adjustment drag.
+        renderLive(true);
+        status("Ghost dismissed — nothing was recorded.");
+        return { ok: true };
+    }
+    function ghostPanelHtml(s, topicId) {
+        var proposal = s && topicId ? (s.ghostProposals || {})[topicId] : null;
+        if (!proposal || (s.role !== "host" && !s.admitted)) return "";
+        var labels = flankLabels();
+        var flankName = function (flank) {
+            if (flank === "give") return "Give";
+            if (flank === "receive") return "Receive";
+            if (flank === "receptivity") return labels[1];
+            return labels[0];
+        };
+        var flankBits = Object.keys(proposal.flanks).map(function (flank) {
+            var v = proposal.flanks[flank];
+            if (v.poles) {
+                return flankName(flank) + ": " + Object.keys(v.poles).map(function (k) {
+                    return k + " " + v.poles[k];
+                }).join(" · ");
+            }
+            return flankName(flank) + " leaning " + v.leaning +
+                ", appetite " + (v.appetite > 0 ? "+" : "") + v.appetite;
+        });
+        var reasonBits = proposal.reasons.map(function (r) {
+            var text = r.reasonId;
+            topicReasonGroups(topicId).forEach(function (g) {
+                g.reasons.forEach(function (reason) {
+                    if (reason.reasonId === r.reasonId) text = reason.text;
+                });
+            });
+            return "◐ " + text + " (" + flankName(r.flank) + ", " +
+                (r.included === false ? "excluded" : "included") + ")";
+        });
+        return '<section data-room-ghost aria-label="Ghost suggested rating" ' +
+            'style="border:2px dashed #c084fc;border-radius:10px;padding:10px;margin:8px 0">' +
+            '<p class="safety-hint" style="margin-top:0"><strong>◐ Ghost suggestion — unconfirmed.</strong> ' +
+            'The Steward inferred this from what you said: ' + esc(proposal.basis) + '</p>' +
+            (flankBits.length
+                ? '<p class="safety-hint">Suggested: ' + esc(flankBits.join(" · ")) +
+                  '. The dashed violet ghost sits beside your solid confirmed marker; ' +
+                  'the violet line shows the movement. An unsuggested flank stays exactly as it is.</p>'
+                : '') +
+            (reasonBits.length
+                ? '<p class="safety-hint">Inferred influential reasons: ' +
+                  esc(reasonBits.join("; ")) +
+                  '. Tap a pole label to include or exclude any of them before confirming.</p>'
+                : '') +
+            '<p class="safety-hint">' + (proposal.adjusted
+                ? 'Adjusted — Confirm saves your version; Dismiss discards the ghost and the adjustment.'
+                : 'Drag the puck to adjust first if you like — dragging alone records nothing.') +
+            ' Only Confirm records anything, on your own profile.</p>' +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn primary" data-room-ghost-confirm>' +
+            (proposal.adjusted ? "Confirm my adjusted rating" : "Confirm ghost") + '</button>' +
+            '<button type="button" class="action-btn" data-room-ghost-dismiss>Dismiss ghost</button>' +
+            '</div></section>';
+    }
+    function updateGhostPanel() {
+        var s = ui.session;
+        if (!s || !ui.root || !s.focus) return false;
+        var topicId = s.focus.topicId;
+        var proposal = ownGhostProposal(topicId);
+        var widgetHost = ui.root.querySelector("[data-room-canonical-widget]");
+        if (widgetHost && typeof widgetHost.__sxSetGhost === "function") {
+            try { widgetHost.__sxSetGhost(ghostWidgetOverlay(proposal)); } catch (e) {}
+        }
+        var panel = ui.root.querySelector("[data-room-ghost]");
+        var html = ghostPanelHtml(s, topicId);
+        if (!html) {
+            if (panel) panel.remove();
+            return true;
+        }
+        if (panel) {
+            var wrap = document.createElement("div");
+            wrap.innerHTML = html;
+            panel.replaceWith(wrap.firstElementChild);
+        } else if (widgetHost) {
+            widgetHost.insertAdjacentHTML("afterend", html);
+        } else return false;
+        return true;
+    }
+    function ghostProtocol(route, skin, bindingArg) {
+        var mechanism = route === "mcp"
+            ? "call propose_rating(skin=\"" + (skin || "<skin>") +
+              "\", topic_id=\"<exact topic ID>\", participant=\"<exact profile username>\", room_binding=\"" +
+              (bindingArg || "<room_binding token from bind_room>") +
+              "\", advocacy/receptivity or give/receive {leaning, appetite} per supported flank, reasons=[{reason_id, pole_key, flank}], basis=\"<their attributed testimony>\", client_id=\"<stable id>\")"
+            : "there is no ghost channel on this route — do not invent one; discuss positions in words and let people rate on their own phones";
+        return [
+            "GHOST SUGGESTED RATINGS — inference is wanted; committing unconfirmed inference is not. On MCP, surface inferred ratings through propose_rating as a private ghost for the person to confirm, adjust, or dismiss. Use record_rating directly only for a widget movement/ghost confirmation or when the person explicitly requests or authorizes recording, revising, or removing a rating in the authorized profile; never invent or silently modify/remove one.",
+            "When a named, non-Veiled participant's own attributed testimony genuinely supports a position on a topic, silently " + mechanism + ". Ground every value and inferred reason in what that person actually said; abstain on thin, ambiguous, or second-hand evidence (simply do not propose, or insufficient_evidence=true on MCP) and ask instead. Never propose for a Veiled, unnamed, silent, or absent participant, never from another person's testimony, a steelman, or a group-shared rating, and never average or blend flanks: advocacy and receptivity stay separate, give/receive only on give/receive topics, shape topics take exact pole values, and a flank testimony does not support is omitted entirely — missing is no position, never neutral.",
+            "The dashed ghost is private to that participant, beside their confirmed marker with the movement shown; inferred reasons are marked distinctly and they may exclude any. Only their Confirm (or drag-to-adjust then Confirm) commits to their own profile; Dismiss commits nothing; provisional values are excluded from comparisons, aggregates, and rating state, and you learn counts only (room_status ghost_sync on MCP: posted/delivered/confirmed/dismissed/rejected — no values back). Never announce a proposal, its values, or any ID, never treat an unconfirmed ghost as their position in discussion, and never pressure anyone to confirm. A newer proposal for the same person and topic replaces the unconfirmed ghost as testimony develops."
+        ].join("\n");
+    }
     function developmentExportText(s) {
         var notes = (s && s.sessionNotes) || [];
         var meta = (s && s.metaFeedback) || [];
@@ -793,7 +1254,7 @@
             "BREADCRUMBS — discoveries beyond the map. Distinguish: an existing reason (already adequately represented — highlight it, no breadcrumb); an additional reason (a rationale the existing reasons do not capture); an additional pole (a distinct position the topic cannot represent); an additional topic (a question/dimension not represented elsewhere). When conversation moves beyond what the map can represent, briefly echo the discovery back and confirm before recording, for example: \"It sounds like we have discovered a reason that is not represented on this map: you value the continuity of the friendships more than the continuity of the fictional story. Is that a fair description of what you mean?\" Only classify it missing if the map truly has no equivalent. Once the participant confirms or corrects the wording, " + mechanism + ", silently, then return to the mapped discussion. Inspect the result; never claim a breadcrumb was saved unless it confirms" + (route === "mcp" ? " (room_status breadcrumb_sync)" : "") + ". A rejected or corrected breadcrumb is not saved — re-confirm the corrected wording first.",
             "A breadcrumb preserves the participant's confirmed wording, originating topic, pole/flank where applicable, classification, and encounter provenance as a private note on the host profile. It never creates a canonical reason, pole, or topic automatically, never changes a rating, and is not consent to share. Your own steelman, hypothesis, or illustration is not participant testimony and must never be recorded as a breadcrumb. A participant who cannot speak may have their recorded position steelmanned, but never invent their personal reasons or attribute hypothetical reasoning to them.",
             "ADDRESSING, BANTER, AND ATTRIBUTION — participant usernames in the room state are copied from each phone's own profile: address people by exactly those names, host included (the host is a participant on their own device, not a technician to narrate — do not echo the host's device actions, Allow taps, or private profile material back as commentary). Veiled participants are never named, addressed, or attributed individually. Banter and playful references must be sourced: only what a person actually said this session, their group-shared ratings/reasons, participant-confirmed notes/breadcrumbs, or canonical map reasons. Never banter from private or host-only ratings, influential-reason taps, completion, silent votes, or profile details nobody shared in the room, and never invent biography, testimony, or a joke at a silent participant's expense. Speaker introductions and name tags: near the opening, before substantive discussion, run a brief introduction round so voices can be distinguished — host first on their own device, then each addressable participant in turn: invite them to say their exact profile username aloud plus one short line about themselves, and treat that spoken name as their voice name tag for the session. A late joiner introduces themselves the same way when they arrive; re-anchor name tags after a break or whenever voices blur. Veiled participants may pass and are never pressed to identify. If you cannot tell who spoke, ask plainly ('who was that?') or leave it unattributed — never assign a voice to a username by guessing, accent, or content. Transcript attribution: label your own lines as the Steward; attribute a participant line, reason, or breadcrumb to a named username only when that speaker identified themselves or confirmed it and is not Veiled — an uncertain speaker stays unattributed ('a participant said'), never guess who spoke, and never attribute a rating or reason tap to a named person unless it was group-shared or they stated it aloud.",
-            "FLOOR CONTROL — tap-to-talk speaking order is automatic and participant-run: a participant taps to request the floor, seizes it at once when it is free, queues when it is held, and taps Release to pass it; the next queued participant is granted automatically with no host action, and a holder who goes quiet, leaves, or is removed releases automatically. Before each reply, check room_status.floor: it names the current holder (anonymous when Veiled — never try to identify them) and the queue in order. Treat the holder as the current speaker: invite them by name, do not talk over them or answer a queued participant ahead of them, and when the holder changes, acknowledge the new holder and give them the turn. If the floor is open and nobody holds it, invite a tap rather than picking a speaker yourself. The host may seize the floor; the displaced holder returns to the front of the queue — acknowledge that plainly. Floor state is speaking order, not consent, agreement, or a rating, and a comment from a non-holder is still testimony to address, never a violation to scold.",
+            "SPEAKER IDENTIFICATION (tap-to-floor) — tapping identifies who is speaking; it is not seizure, permission, or a gag, and there is no enforced speaking order. A participant taps to identify themselves as the current speaker (or to queue their identification next), and taps again when done; identification passes automatically and a quiet/left identification clears itself. Before each reply, check room_status.floor: it names the identified speaker (anonymous when Veiled — never try to identify them) and who queued identification next. Use it to attribute testimony to the right username and to invite the identified speaker by name — never to silence, scold, or skip anyone: anyone may speak or comment at any time, identified or not, and a comment from a non-identified participant is still testimony to address. The host may identify themselves as speaking the same way. Speaker identification is attribution help, not consent, agreement, or a rating.",
             "PUSH-TO-TALK COMMENTS — participant phones have a comment button. Before each reply, check room_status for picked_up_comments and address every new comment by its sender username (anonymous comments stay anonymous; never try to identify a Veiled sender). A comment beginning [undiscussed influential reason] is an explicit Signal Steward consent for only the reasons named in it: highlight the exact reason(s) from the appendix before discussing them, then discuss them — unanimous assent or matching ratings never justify skipping a signaled reason, since the same rating may rest on different reasons; explore underneath first, reading it through the mode — Co-explore for discovery with no forced operation; Explore each other through Cross similarity, Straight complementarity, Circle Minus difference (full arc: all three) — and move on only once that is understood. Never treat it as consent to reveal or discuss the sender's other tags or rating. Other comments are participant testimony in their own words, recorded on their device and in their receipt; treat them as sourced material for banter and discovery, and never claim a comment was received until room_status actually delivered it.",
             (route === "mcp" ? "LIVE RATING STATE — room_status.rating_state forwards completion counts and GROUP-shared ratings only, under the existing opt-in consent: private, host-only, and Veiled ratings are never in it, advocacy and receptivity are separate flanks, and an unrated topic or flank is absent — no position, never neutral. Check it before transitions and at close; pass since_seq with the last rating_state.seq you saw to read changed_topic_ids deltas instead of re-reading everything. Use completion to pace (who among group opt-ins has answered), never to pressure: a missing rating is not resistance, and influential-reason taps are never reported. At close, verify persistence against room_status.encounter_ledger — events by type/decision, comments picked up, rating_state freshness — and say plainly what the ledger does and does not confirm." : "LIVE RATING STATE — completion and group-shared ratings in the room state cover group-sharing opt-ins only; private, host-only, and Veiled ratings are withheld, advocacy/receptivity stay separate, and unrated means no position, never neutral."),
             "MAP-DRIVEN EXPLORATION, FOLLOWABLE BY EAR — facilitation is map-driven, not bound to a single topic or to agenda order: let the canonical map drive conversational exploration and meander across topics as the conversation discovers (the mandatory blocking synchronization still applies whenever the topic changes, and outside-agenda topics still wait for the host Allow). Use recognizable reason language — the map\u2019s own wording verbatim enough that a phone user recognizes the reason being explored in its pole tip and can multi-select it there — with natural paraphrases and illustrations around it. Confirmed breadcrumbs are only for genuinely unmapped discoveries. Do not dwell on increasingly narrow questions at the expense of exploring the map: balance dwelling against coverage, and when a distinction stops opening discovery, move across the map. Speak so a listener can follow entirely by ear: carry the topic, pole, and reason substance in the spoken discussion itself, never requiring anyone to see the widget, and never read receipts, markers, or IDs aloud. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate — context, experiences, qualifications, and open questions that are not proposals for taxonomy changes — and use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit.",
@@ -937,6 +1398,8 @@
             mandatoryTopicSyncProtocol("marker"),
             "",
             reasonHighlightProtocol("marker"),
+            "",
+            ghostProtocol("marker"),
             "",
             taxoPolemicsProtocol("marker"),
             "",
@@ -1178,7 +1641,10 @@
         this.myNudge = null;
         this.comments = [];             // host: received push-to-talk comments
         this.myComments = [];           // own sent comments, recorded on this device
-        this.floor = { holder: null, queue: [], seq: 0 }; // tap-to-talk floor (host arbitrates)
+        this.floor = { holder: null, queue: [], seq: 0 }; // tap-to-identify speaker (host arbitrates)
+        this.ghostProposals = {};       // topicId -> own unconfirmed ghost (private)
+        this._ghostDispatched = {};     // host: clientId -> routed (dedupe)
+        this._ghostStateQueue = [];     // host: confirm/dismiss counts awaiting MCP
         this.info = null;               // {approval, distribution, sharing, skin, hostPub, agenda}
         this.share = defaultShareConsent(); // own opt-in; private until chosen
         this.shareSeq = 0;
@@ -1259,6 +1725,14 @@
             var m = self.members[env.from];
             if (self.role === "host" && m && m.pub) {
                 return pairwiseKey(self.pair.privateKey, m.pub).then(function (k) { return open(k, env); });
+            }
+            // Host-to-guest pairwise (ghost proposals): only the
+            // addressed guest can open it; other room members
+            // holding the room key cannot.
+            if (self.role === "client" && env.from === self.hostId &&
+                self.info && self.info.hostPub && self.pair) {
+                return pairwiseKey(self.pair.privateKey, self.info.hostPub)
+                    .then(function (k) { return open(k, env); });
             }
             throw new Error("unopenable");
         }).then(function (msg) {
@@ -1489,6 +1963,25 @@
                     handleFloorIntent(String(msg.action || ""), env.from);
                 } else if (env.from === this.hostId && msg.floor) {
                     this.applyFloorState(msg.floor);
+                }
+                break;
+            }
+            case "ghost": {
+                if (msg.action === "ghost-proposal") {
+                    // Only the host may propose, only to the
+                    // addressed phone (relay recipient + pairwise
+                    // seal already enforce the addressee).
+                    if (this.role === "host" || env.from !== this.hostId) break;
+                    if (!this.admitted) break;
+                    applyGhostProposalAsParticipant(msg.proposal);
+                } else if (msg.action === "ghost-state") {
+                    if (this.role !== "host") break;
+                    var gm = this.members[env.from];
+                    if (!gm || !gm.admitted) break;
+                    if (/^[A-Za-z0-9_.:-]{1,80}$/.test(String(msg.clientId || "")) &&
+                        ["confirmed", "dismissed"].indexOf(msg.state) >= 0) {
+                        forwardGhostStateToMcp(String(msg.clientId), msg.state);
+                    }
                 }
                 break;
             }
@@ -2869,6 +3362,8 @@
             if (t.matches("[data-room-confirm-join]")) { confirmJoin(card); return; }
             if (!ui.session) return;
             if (t.matches("[data-room-signal-reasons]")) { signalUndiscussedReasons(); return; }
+            if (t.matches("[data-room-ghost-confirm]")) { confirmGhost(); return; }
+            if (t.matches("[data-room-ghost-dismiss]")) { dismissGhost(); return; }
             var reasonBtn = t.closest ? t.closest("[data-room-reason]") : null;
             if (reasonBtn) { toggleInfluentialReason(reasonBtn); return; }
             if (t.matches("[data-room-advance]")) advance();
@@ -3733,10 +4228,12 @@
         });
     }
 
-    /* Tap-to-talk floor control (2026-12-16): tap to request the
-       floor; a free floor is seized at once, otherwise the tap
-       queues. Tap Release to pass it — the next queued participant
-       is granted automatically, no host action needed. The host
+    /* Tap-to-identify speaker (2026-12-16; Dance ruling
+       2026-12-17: speaker identification, not seizure): tap to
+       identify yourself as speaking; if someone else is identified
+       the tap queues your identification next, and clearing passes
+       identification automatically. No enforced order and no gag —
+       anyone may speak or comment at any time. The host
        phone is the single arbiter: guests send sealed tap intents
        pairwise to the host, the host broadcasts floor state to the
        room and forwards it to the MCP room record, so the
@@ -3744,9 +4241,10 @@
        and queue. Veiled participants hold/queue anonymously. A
        holder who goes quiet for FLOOR_IDLE_MS, leaves, or is
        removed releases automatically to the next in queue. The
-       host may seize the floor (the displaced holder goes to the
-       front of the queue). Floor is speaking order, not a gag:
-       comments still send, attributed, whoever holds the floor. */
+       host may identify themselves as speaking (the previously
+       identified speaker queues first to re-identify). Internal
+       action names (request/release/seize) are kept for wire
+       compatibility; every label and prompt says identification. */
     var FLOOR_IDLE_MS = 120000;
     function normalizeFloorPerson(raw) {
         if (!raw || typeof raw !== "object" || !raw.id) return null;
@@ -3957,9 +4455,9 @@
         if (s.floor.seq !== prevSeq) {
             var holder = s.floor.holder;
             status(holder
-                ? "Floor: " + holder.name + " has the floor" +
-                    (s.floor.queue.length ? "; " + s.floor.queue.length + " waiting." : ".")
-                : "Floor is open — tap to take it.");
+                ? "Speaker identified: " + holder.name + " is speaking" +
+                    (s.floor.queue.length ? "; " + s.floor.queue.length + " queued to identify next." : ".")
+                : "No speaker identified — tap to identify yourself as speaking.");
             broadcastFloor();
             renderLive(true);
         }
@@ -3976,7 +4474,7 @@
         var s = ui.session;
         if (!s) return Promise.resolve({ ok: false, error: "no-room" });
         if (s.role !== "host" && !s.admitted) {
-            status("Wait for host approval before taking the floor.", true);
+            status("Wait for host approval before identifying yourself as speaking.", true);
             return Promise.resolve({ ok: false, error: "not-admitted" });
         }
         if (s.role === "host") {
@@ -3987,12 +4485,12 @@
             return s.post("floor", { action: action }, s.hostId, k);
         }).then(function () {
             status(action === "request"
-                ? "Floor requested — you will be granted automatically when it reaches you."
-                : action === "release" ? "Floor released."
-                : "Floor request cancelled.");
+                ? "Speaker identification sent — this names you as speaking; it never gags anyone else."
+                : action === "release" ? "Speaker identification cleared."
+                : "Queued identification cancelled.");
             return { ok: true };
         }).catch(function (e) {
-            status((e && e.error) || "Floor tap could not send.", true);
+            status((e && e.error) || "Speaker-identification tap could not send.", true);
             return { ok: false, error: (e && e.error) || "send-failed" };
         });
     }
@@ -4003,23 +4501,23 @@
         var mine = holder && holder.id === s.me;
         var queuePos = (f.queue || []).findIndex(function (q) { return q.id === s.me; });
         var line = holder
-            ? (mine ? "You have the floor." : esc(holder.name) + " has the floor.")
-            : "The floor is open.";
+            ? (mine ? "You are identified as speaking." : esc(holder.name) + " is identified as speaking.")
+            : "No speaker is identified right now.";
         if ((f.queue || []).length) {
-            line += " Waiting: " + f.queue.map(function (q) {
+            line += " Queued to identify next: " + f.queue.map(function (q) {
                 return q.id === s.me ? "you" : esc(q.name); }).join(", ") + ".";
         }
         var btn;
-        if (mine) btn = '<button type="button" class="action-btn primary" data-room-floor-release>Release the floor</button>';
-        else if (queuePos >= 0) btn = '<button type="button" class="action-btn" data-room-floor-cancel>Waiting #' +
-            (queuePos + 1) + ' — cancel request</button>';
+        if (mine) btn = '<button type="button" class="action-btn primary" data-room-floor-release>Done speaking — clear my identification</button>';
+        else if (queuePos >= 0) btn = '<button type="button" class="action-btn" data-room-floor-cancel>Queued #' +
+            (queuePos + 1) + ' to identify — cancel</button>';
         else btn = '<button type="button" class="action-btn primary" data-room-floor-request>' +
-            (holder ? "Request the floor" : "Tap to take the floor") + "</button>";
+            (holder ? "Queue to identify as speaking next" : "Tap to identify me as speaking") + "</button>";
         var seize = (s.role === "host" && holder && !mine)
-            ? '<button type="button" class="action-btn" data-room-floor-seize>Seize floor (host)</button>' : "";
+            ? '<button type="button" class="action-btn" data-room-floor-seize>Identify host as speaking</button>' : "";
         return '<div data-room-floor-panel style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong>Floor</strong> — tap to request; a free floor is yours at once, ' +
-            "otherwise you queue and are granted automatically when the holder releases. " + line + "</p>" +
+            '<p class="safety-hint" style="margin-top:0"><strong>Who is speaking</strong> — tap to identify yourself as the speaker so testimony is attributed to the right name. ' +
+            "This is identification only, not seizure or a gag: anyone may speak or comment at any time, and there is no enforced order. " + line + "</p>" +
             '<div class="safety-row">' + btn + seize + "</div></div>";
     }
     function sendNudge(choice, topicId) {
@@ -4475,6 +4973,8 @@
             "",
             reasonHighlightProtocol("mcp", skin, bindingArg),
             "",
+            ghostProtocol("mcp", skin, bindingArg),
+            "",
             taxoPolemicsProtocol("mcp", skin, bindingArg),
             "",
             "Connect this chat to the room through the Capades MCP connector:",
@@ -4549,6 +5049,10 @@
                 }).join(", ")
                 : "none") +
             " (highlight state only; influential-reason tags are private and never reported).");
+        lines.push("Ghost suggestions routed: " +
+            Object.keys(s._ghostDispatched || {}).length +
+            " (counts only; provisional values are private to each participant, " +
+            "never aggregated or reported).");
         lines.push("Silent nudge on current topic: " + nudgeParts.join(", ") +
             " (" + tally.voters + " of " + tally.admitted + " admitted voted; counts only, no names).");
         return lines.join("\n");
@@ -4708,6 +5212,7 @@
             renderLive(true);
             status("Binding created. Copy the prompt into your Claude or ChatGPT chat — it binds itself and must move every phone before discussing a different topic.");
             flushCommentsToMcp();
+            flushGhostStatesToMcp();
             var seed = s.focus ? syncHostFocusToMcp(s.focus, { seed: true })
                 : Promise.resolve(null);
             return seed.then(function () {
@@ -4797,6 +5302,16 @@
             return ackMcpEvent(seq, metaRes.ok ? "applied" : "rejected-" + (metaRes.error || "meta"))
                 .then(function () { return metaRes; });
         }
+        if (ev.type === "ghost" || ev.kind === "ghost") {
+            return dispatchGhostAsHost(Object.assign({}, ev.ghost || ev, {
+                topic_id: topicId, skin: ev.skin || skin
+            })).then(function (res) {
+                updateMcpPanel();
+                return ackMcpEvent(seq, res && res.ok ? "applied"
+                    : "rejected-" + ((res && res.error) || "ghost"))
+                    .then(function () { return res; });
+            });
+        }
         if (ev.type === "reasons" || ev.kind === "reasons") {
             var highlights = normalizeReasonHighlights({
                 topicId: topicId, mode: ev.mode || "add",
@@ -4849,6 +5364,7 @@
         // Rating state rides the poll cycle without blocking it:
         // event application timing must not depend on the forward.
         forwardRatingStateToMcp();
+        flushGhostStatesToMcp();
         return retryPendingHostFocus().then(function () {
             return mcpPost({
             action: "poll", binding_id: m.bindingId, room_id: m.bindingId,
@@ -5147,6 +5663,11 @@
         (current ? current.historyReasons || current.reasons : []).forEach(function (r) { history[reasonHighlightKey(r)] = r; });
         (current ? current.currentReasons || [] : []).forEach(function (r, i) { currentOrder[reasonHighlightKey(r)] = i; });
         var weights = ownReasonWeights(topicId);
+        var ghostProposal = (s.ghostProposals || {})[topicId] || null;
+        var ghostReasons = {};
+        (ghostProposal ? ghostProposal.reasons : []).forEach(function (r) {
+            ghostReasons[reasonHighlightKey(r)] = r;
+        });
         var labels = flankLabels();
         var flankLabel = function (flank) {
             if (flank === "give") return "Give";
@@ -5166,8 +5687,17 @@
                         flank: selected && weight.flank ? weight.flank :
                             (labels[0] === "Give" ? "give" : "advocacy"), state: null }];
                 }
+                Object.keys(ghostReasons).map(function (k) { return ghostReasons[k]; })
+                    .filter(function (r) { return r.reasonId === reason.reasonId; })
+                    .forEach(function (r) {
+                        if (!refs.some(function (x) {
+                            return reasonHighlightKey(x) === reasonHighlightKey(r);
+                        })) refs.push({ reasonId: r.reasonId, poleKey: r.poleKey,
+                                        flank: r.flank, state: null });
+                    });
                 refs.forEach(function (ref) {
                     var key = reasonHighlightKey(ref);
+                    var ghostRef = ghostReasons[key] || null;
                     var isCurrent = Object.prototype.hasOwnProperty.call(currentOrder, key);
                     var isActive = !!active[key];
                     var isEarlier = !!history[key] && !isCurrent;
@@ -5175,7 +5705,9 @@
                     entries.push({ group: group, reason: reason, ref: ref, key: key,
                         original: original++, isCurrent: isCurrent, isActive: isActive,
                         isEarlier: isEarlier, isSelected: isSelected,
-                        bucket: isCurrent ? 0 : (isEarlier || isSelected ? 1 : 2),
+                        isInferred: !!ghostRef,
+                        inferredIncluded: !ghostRef || ghostRef.included !== false,
+                        bucket: isCurrent ? 0 : (isEarlier || isSelected || ghostRef ? 1 : 2),
                         addressedOrder: ref.addressedOrder || 0 });
                 });
             });
@@ -5215,18 +5747,25 @@
                 ' data-flank="' + esc(ref.flank) + '"' +
                 ' data-state="' + esc(ref.state || "") + '"' +
                 ' data-reason-bucket="' + (e.isCurrent ? "current" : e.isEarlier ? "earlier" : "untouched") + '"' +
-                ' aria-pressed="' + !!e.isSelected + '"' +
+                ' aria-pressed="' + !!(e.isSelected || (e.isInferred && e.inferredIncluded)) + '"' +
+                (e.isInferred ? ' data-reason-inferred="' +
+                    (e.inferredIncluded ? "included" : "excluded") + '"' : '') +
                 (tappable ? '' : ' disabled') +
                 ' class="sx-room-reason' +
                 (e.isActive ? ' is-discussed is-' + esc(ref.state) : '') +
                 (e.isCurrent ? ' is-current' : e.isEarlier ? ' is-earlier' : '') +
                 (e.isSelected ? ' is-influential' : '') +
+                (e.isInferred ? ' is-inferred' +
+                    (e.inferredIncluded ? ' is-inferred-included' : ' is-inferred-excluded') : '') +
                 (flash ? ' is-flash' : '') + '">' +
                 '<span data-room-reason-mark aria-hidden="true">' +
-                (e.isSelected ? '✓' : (e.isActive ? '●' : '○')) + '</span>' +
+                (e.isSelected ? '✓' : (e.isInferred ? '◐' : (e.isActive ? '●' : '○'))) + '</span>' +
                 '<span data-room-reason-text>' + esc(reason.text) + '</span>' +
                 '<span data-room-reason-meta>' + esc(group.poleLabel) + ' · ' + esc(flankLabel(ref.flank)) +
                 (e.isSelected ? ' · influential in your pole selection' :
+                    e.isInferred ? ' · ◐ inferred influential — unconfirmed' +
+                        (e.inferredIncluded ? ' · included in ghost — tap to exclude'
+                                            : ' · excluded from ghost — tap to include') :
                     e.isCurrent ? ' · now — tap to tag influential' :
                     e.isEarlier && e.isActive ? ' · earlier — tap to tag influential' :
                     e.isEarlier ? ' · earlier — tap to tag influential' :
@@ -5377,6 +5916,13 @@
     function toggleInfluentialReason(btn) {
         var s = ui.session;
         if (!s || !s.focus || !btn) return false;
+        // Inferred ghost reasons toggle inclusion in the proposal
+        // only — no manual tag is written until Confirm.
+        var ghostRef = typeof btn.getAttribute !== "function" ? btn : {
+            reasonId: btn.getAttribute("data-reason-id"),
+            flank: btn.getAttribute("data-flank")
+        };
+        if (toggleGhostReason(ghostRef)) return true;
         var topicId = s.focus.topicId;
         var fromTip = typeof btn.getAttribute !== "function";
         var ref = normalizeReasonRef(fromTip ? {
@@ -5486,6 +6032,7 @@
             // Rating/completion polls update the roster only; never
             // remount the widget under someone's finger.
             live.querySelector("[data-room-members]").innerHTML = membersHtml(s, labels);
+            updateGhostPanel();
             updateReasonPanel();
             updateNudgePanel();
             updateMcpPanel();
@@ -5556,6 +6103,7 @@
                 if (isMapTopic(q2.id)) {
                     topicHtml += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>' +
                         (pid ? '<p class="safety-hint">Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is shared sealed only if you opted in below.</p>' : "");
+                    topicHtml += ghostPanelHtml(s, q2.id);
                     topicHtml += reasonPanelHtml(s, q2.id);
                 } else {
                     var mine = (s.myRatings && s.myRatings[q2.id]) || {};
@@ -5625,7 +6173,7 @@
             // sharing opt-in, silent nudge, leave. Room code,
             // agenda, roster and receipt wait behind one disclosure.
             html = (s.admitted ? "" : headerHtml) + topicHtml + identityHtml +
-                commentHtml(s) + shareHtml + nudge + leaveHtml +
+                floorHtml(s) + commentHtml(s) + shareHtml + nudge + leaveHtml +
                 '<details class="sentinel-disclosure" data-room-details>' +
                 '<summary>Room details</summary>' +
                 (s.admitted ? headerHtml : "") + agendaHtml + rosterHtml +
@@ -5638,8 +6186,18 @@
             var mounted = false;
             if (window.SX && typeof window.SX.sxMountCanonicalWidget === "function") {
                 mounted = window.SX.sxMountCanonicalWidget(widgetHost, q2.id, pid, {
+                    ghost: ghostWidgetOverlay(ownGhostProposal(q2.id)),
+                    deferWrites: function () { return !!ownGhostProposal(q2.id); },
+                    onProvisional: function (raw, detail) {
+                        var proposal = ownGhostProposal(q2.id);
+                        if (!proposal) return;
+                        proposal.adjusted = { raw: raw, detail: detail };
+                        updateGhostPanel();
+                    },
                     onWrite: function () { queueCanonicalSend(q2.id); },
-                    onRelease: function () { queueCanonicalSend(q2.id); },
+                    onRelease: function () {
+                        if (!ownGhostProposal(q2.id)) queueCanonicalSend(q2.id);
+                    },
                     /* Pole-tip reasons: live Steward highlight state
                        vs own influential selection, kept distinct.
                        Tap alone sends nothing; toggleInfluentialReason
@@ -5659,9 +6217,16 @@
                             if (reasonHighlightKey(r) === key) isCurrent = true;
                         });
                         var w = ownReasonWeights(q2.id)[reasonId];
+                        var proposal = ownGhostProposal(q2.id);
+                        var inferred = null;
+                        (proposal ? proposal.reasons : []).forEach(function (r) {
+                            if (r.reasonId === reasonId && r.flank === flank) inferred = r;
+                        });
                         return {
                             selected: !!(w && w.source === "manual" &&
                                 Number(w.weight) > 0 && (!w.flank || w.flank === flank)),
+                            inferred: !!inferred,
+                            inferredIncluded: !inferred || inferred.included !== false,
                             highlightState: historyRef ? historyRef.state : null,
                             current: isCurrent,
                             earlier: !!historyRef && !isCurrent,
@@ -5808,6 +6373,16 @@
         developmentExportText: developmentExportText,
         normalizeRoomNote: normalizeRoomNote,
         normalizeMetaFeedback: normalizeMetaFeedback,
+        normalizeGhostProposal: normalizeGhostProposal,
+        validateGhostProposal: validateGhostProposal,
+        ghostWidgetOverlay: ghostWidgetOverlay,
+        ghostPanelHtml: ghostPanelHtml,
+        ghostProtocol: ghostProtocol,
+        dispatchGhostAsHost: dispatchGhostAsHost,
+        applyGhostProposalAsParticipant: applyGhostProposalAsParticipant,
+        confirmGhost: confirmGhost, dismissGhost: dismissGhost,
+        toggleGhostReason: toggleGhostReason,
+        ownGhostProposal: ownGhostProposal,
         forwardRatingStateToMcp: forwardRatingStateToMcp,
         sanitizeRatingForSteward: sanitizeRatingForSteward,
         ackMcpEvent: ackMcpEvent, syncHostFocusToMcp: syncHostFocusToMcp,

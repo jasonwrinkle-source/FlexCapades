@@ -16,6 +16,11 @@ const CAP_ISSUER = 'https://capades.io/mcp';
 const CAP_RESOURCE = 'https://capades.io/mcp';
 const CAP_RESOURCE_ALIASES = ['https://capades.io/mcp', 'https://mcp.capades.io/mcp'];
 const CAP_SCOPES = ['capades.read', 'capades.write'];
+/* Some MCP clients (notably Grok) add conventional identity scopes
+   even though Capades issues no ID token or identity claims. Accept
+   and strip these during authorization instead of failing the whole
+   link flow with invalid_scope. They never appear in granted scope. */
+const CAP_COMPAT_SCOPES = ['openid', 'profile', 'email', 'offline_access'];
 const CAP_ACCESS_TTL = 3600;
 const CAP_REFRESH_TTL = 2592000;      // 30 days, rotated on every use
 const CAP_CODE_TTL = 300;
@@ -317,8 +322,26 @@ function cap_resolve_client(string $clientId): ?array {
 function cap_parse_scopes($raw): ?array {
     if ($raw === null || trim((string)$raw) === '') return CAP_SCOPES;
     $scopes = preg_split('/\s+/', trim((string)$raw)) ?: [];
-    if (array_diff($scopes, CAP_SCOPES)) return null;
-    return array_values(array_unique($scopes));
+    $scopes = array_values(array_unique($scopes));
+    if (array_diff($scopes, array_merge(CAP_SCOPES, CAP_COMPAT_SCOPES))) {
+        return null;
+    }
+    /* Capades is one connector permission bundle, not two separately
+       linkable products: showing a topic can move every phone in a
+       bound room, and binding/recording/highlighting/proposing are
+       part of that same host flow. Some clients request only the
+       first/read scope they see, then cannot bind or write and do
+       not perform incremental authorization. Normalize any valid
+       Capades authorization request to both scopes; the consent page
+       lists both before approval, and the token response reports
+       both. Tokens issued narrow before this bundle existed are
+       normalized at authentication and refresh (see
+       cap_authenticate): some clients reuse their refresh token
+       across a disconnect/reconnect cycle without re-running
+       authorization, so a stored narrow grant would otherwise mint
+       narrow tokens forever and bind/write would stay broken no
+       matter how often the person reconnects. */
+    return CAP_SCOPES;
 }
 
 function cap_valid_resource($raw): bool {
@@ -434,8 +457,8 @@ function cap_handle_authorize(): void {
     foreach ($scopes as $scope) {
         $scopeLines .= '<li><code>' . htmlspecialchars($scope, ENT_QUOTES, 'UTF-8') . '</code> — '
             . ($scope === 'capades.write'
-                ? 'record the ratings you set on widgets, and bind to a room you name'
-                : 'show topic widgets and, only when you ask, read back your own ratings')
+                ? 'bind to a room you name; move its topic widget; record ratings you set or confirm; highlight reasons; and record confirmed notes, breadcrumbs, meta-feedback, and private ghost-rating proposals'
+                : 'show and list topic widgets, check room status, and, only when you ask, read back or export your own ratings')
             . '</li>';
     }
     $hidden = '';
@@ -550,8 +573,11 @@ function cap_handle_token(): void {
             if (($row['exp'] ?? 0) < time()) return ['error' => 'invalid_grant'];
             if ($clientId !== '' && $clientId !== $row['client_id']) return ['error' => 'invalid_grant'];
             $store['refresh'][$key]['revoked_at'] = time(); // rotation
+            // Bundle normalization: a pre-bundle narrow refresh token
+            // mints bundle tokens, and the token response reports the
+            // bundle so the client updates its stored scope.
             return cap_issue_tokens($store, $row['subject'], $row['client_id'],
-                $row['scopes'], $row['family']);
+                CAP_SCOPES, $row['family']);
         });
         cap_send_json(isset($result['error']) ? 400 : 200, $result);
     }
@@ -585,7 +611,17 @@ function cap_authenticate(): ?array {
     $row = $store['access'][cap_hash($token)] ?? null;
     if (!is_array($row) || ($row['exp'] ?? 0) < time()) return null;
     if (($row['aud'] ?? '') !== CAP_RESOURCE || ($row['iss'] ?? '') !== CAP_ISSUER) return null;
-    return ['kind' => 'oauth', 'subject' => $row['subject'], 'scopes' => $row['scopes']];
+    /* Bundle normalization at enforcement: Capades is one connector
+       permission bundle, and every authorization since 2026-12-17
+       consents to both scopes on the consent page. A token stored
+       narrow before that (Grok linked read-only, then kept reusing
+       its refresh token through disconnect/reconnect without
+       re-authorizing) is treated as the bundle it would be granted
+       today, so bind/write work without another reconnect cycle.
+       Write tools still require their own person-level authorization
+       semantics (room bind secret, explicit rating authorization,
+       ghost confirmation); the scope is not that gate. */
+    return ['kind' => 'oauth', 'subject' => $row['subject'], 'scopes' => CAP_SCOPES];
 }
 
 /* ---------- rooms: host phone capability endpoints ---------- */
@@ -1001,6 +1037,104 @@ function cap_note_sync_state(array $room, string $type): array {
             'confirmed_count' => $confirmedCount];
 }
 
+
+/* Ghost suggested ratings (Dance inference ruling, 2026-12-17):
+   the facilitator may PROPOSE a rating grounded in attributed
+   testimony; it may never commit an unconfirmed one. A proposal
+   rides the room event ledger to the host phone, which routes it
+   sealed pairwise to the named participant only. The provisional
+   values are private to that participant: they never enter
+   rating_state, comparisons, aggregates, or room_status beyond
+   counts (posted / delivered / confirmed-by-participant /
+   dismissed / rejected). Only the participant's own confirmation
+   on their own phone commits anything, through the normal
+   placement path on that phone. A Veiled or unnamed participant
+   cannot be addressed — the host rejects such a proposal plainly
+   and nothing is shown. Stable client_id makes retries
+   idempotent. */
+function cap_record_ghost_event(string $bindingToken, string $skin,
+        string $topicId, array $payload): ?array {
+    return cap_store_update('rooms', function (array &$store) use (
+            $bindingToken, $skin, $topicId, $payload) {
+        cap_prune_rooms($store);
+        $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+        if (!is_array($binding)) return null;
+        $roomId = $binding['room_id'];
+        if (!isset($store['rooms'][$roomId])
+            || $store['rooms'][$roomId]['status'] !== 'open') return null;
+        $room = &$store['rooms'][$roomId];
+        if (($room['skin'] ?? null) !== $skin || !cap_room_age_gate_ok($room)) return null;
+        $clientId = (string)($payload['client_id'] ?? '');
+        if ($clientId !== '') {
+            foreach (($room['events'] ?? []) as $event) {
+                if (($event['type'] ?? '') === 'ghost'
+                    && (($event['ghost']['client_id'] ?? '') === $clientId)) {
+                    return $event + ['room_code' => $room['room_code'],
+                                     'deduped' => true];
+                }
+            }
+        }
+        $room['seq']++;
+        $event = [
+            'seq' => $room['seq'], 'type' => 'ghost', 'at' => gmdate('c'),
+            'skin' => $skin, 'topic_id' => $topicId,
+            'ghost' => $payload, 'source' => 'mcp-chat',
+            'host_approval' => 'pending_host_ack',
+        ];
+        $room['events'][] = $event;
+        if (count($room['events']) > 500) {
+            $room['events'] = array_slice($room['events'], -500);
+        }
+        return $event + ['room_code' => $room['room_code']];
+    });
+}
+
+/* Counts only, by design: no participant name, no flank values,
+   no reasons, no basis ever return to the facilitator here. The
+   confirmation state is the only participant response reported,
+   and it is reported as a count, not a value. */
+function cap_ghost_sync_state(array $room): array {
+    $posted = 0; $delivered = 0; $rejected = 0; $latest = null;
+    foreach (($room['events'] ?? []) as $event) {
+        if (($event['type'] ?? 'focus') !== 'ghost') continue;
+        $posted++; $latest = $event;
+        $decision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
+        if ($decision === 'approve') $delivered++;
+        elseif ($decision === 'reject' || $decision === 'superseded') $rejected++;
+    }
+    $confirmed = 0; $dismissed = 0;
+    foreach (($room['ghost_states'] ?? []) as $state) {
+        if ($state === 'confirmed') $confirmed++;
+        elseif ($state === 'dismissed') $dismissed++;
+    }
+    $state = 'none';
+    if ($latest !== null) {
+        $latestClient = (string)($latest['ghost']['client_id'] ?? '');
+        $latestState = $room['ghost_states'][$latestClient] ?? null;
+        $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
+        if ($latestState === 'confirmed') $state = 'confirmed_by_participant';
+        elseif ($latestState === 'dismissed') $state = 'dismissed_by_participant';
+        elseif ($decision === 'approve') $state = 'delivered_unconfirmed';
+        elseif ($decision === 'reject' || $decision === 'superseded') $state = 'rejected';
+        else $state = 'posted_pending_host_ack';
+    }
+    return [
+        'state' => $state,
+        'posted_count' => $posted,
+        'delivered_count' => $delivered,
+        'rejected_count' => $rejected,
+        'confirmed_count' => $confirmed,
+        'dismissed_count' => $dismissed,
+        'latest' => $latest === null ? null : [
+            'seq' => $latest['seq'] ?? null,
+            'topic_id' => $latest['topic_id'] ?? null,
+            'client_id' => $latest['ghost']['client_id'] ?? null,
+        ],
+        'values_reported' => false,
+        'participant_reported' => false,
+    ];
+}
+
 function cap_rating_state_public(array $room, ?int $sinceSeq = null): ?array {
     $state = $room['rating_state'] ?? null;
     if (!is_array($state)) return null;
@@ -1029,6 +1163,7 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'breadcrumb_sync' => cap_breadcrumb_sync_state($room),
         'note_sync' => cap_note_sync_state($room, 'note'),
         'meta_sync' => cap_note_sync_state($room, 'meta_feedback'),
+        'ghost_sync' => cap_ghost_sync_state($room),
         'floor' => $room['floor'] ?? ['holder' => null, 'queue' => [], 'seq' => 0],
         'rating_state' => cap_rating_state_public($room, $sinceSeq),
         'encounter_ledger' => cap_encounter_ledger($room),
@@ -1120,7 +1255,7 @@ function cap_handle_room(array $body): void {
         ]);
     }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor', 'host_rating_state'], true)) {
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor', 'host_rating_state', 'host_ghost_state'], true)) {
         $roomId = (string)($body['room_id'] ?? '');
         $secret = (string)($body['host_secret'] ?? '');
         $result = cap_store_update('rooms', function (array &$store) use ($action, $roomId, $secret, $body) {
@@ -1304,6 +1439,46 @@ function cap_handle_room(array $body): void {
                 $store['rooms'][$roomId]['rating_state'] = $incoming;
                 return cap_room_public($store['rooms'][$roomId]);
             }
+            if ($action === 'host_ghost_state') {
+                /* Participant confirm/dismiss, forwarded by the host
+                   phone as a count only: client_id + state, never a
+                   name, value, reason, or basis. Only a delivered
+                   (not rejected) proposal can change state; the first
+                   participant decision wins and retries dedupe. */
+                $clientId = (string)($body['client_id'] ?? '');
+                $ghostState = (string)($body['state'] ?? '');
+                if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)
+                    || !in_array($ghostState, ['confirmed', 'dismissed'], true)) {
+                    return ['_code' => 400, 'error' => 'invalid_ghost_state',
+                        'error_description' => 'host_ghost_state needs client_id and state confirmed or dismissed'];
+                }
+                /* Pending host ack still counts: the participant can
+                   only confirm/dismiss a ghost the host phone
+                   actually delivered, and their answer can race the
+                   ack bookkeeping. A rejected/superseded proposal
+                   was never shown, so its state cannot change. */
+                $delivered = false;
+                foreach (($room['events'] ?? []) as $event) {
+                    if (($event['type'] ?? '') !== 'ghost'
+                        || (($event['ghost']['client_id'] ?? '') !== $clientId)) continue;
+                    $decision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
+                    if ($decision !== 'reject' && $decision !== 'superseded') {
+                        $delivered = true; break;
+                    }
+                }
+                if (!$delivered) {
+                    return ['_code' => 400, 'error' => 'ghost_not_delivered',
+                        'error_description' => 'no delivered ghost proposal with that client_id'];
+                }
+                $prior = $store['rooms'][$roomId]['ghost_states'][$clientId] ?? null;
+                if ($prior !== null && $prior !== $ghostState) {
+                    return ['_code' => 409, 'error' => 'ghost_state_conflict',
+                        'error_description' => 'that ghost proposal already has a participant decision'];
+                }
+                $store['rooms'][$roomId]['ghost_states'][$clientId] = $ghostState;
+                return cap_room_public($store['rooms'][$roomId])
+                    + ['deduped' => $prior !== null];
+            }
             if ($action === 'ack') {
                 $seq = (int)($body['seq'] ?? 0);
                 $decision = ($body['decision'] ?? 'approve') === 'reject' ? 'reject' : 'approve';
@@ -1375,7 +1550,7 @@ function cap_handle_room(array $body): void {
     }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor, host_rating_state or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor, host_rating_state, host_ghost_state or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {
@@ -1606,6 +1781,7 @@ function cap_record_rating_row(array $args, ?string $profileUuid): array {
         'skin' => $args['skin'] ?? null,
         'topic_id' => $args['topic_id'] ?? null,
         'stance' => $args['stance'] ?? null,
+        'detail' => $args['detail'] ?? null,
         'receipt' => $args['receipt'] ?? '',
     ];
     file_put_contents(cap_ratings_file(), json_encode($entry) . "\n",

@@ -243,8 +243,12 @@ function widget_html(): string {
 <title>Capades topic widget</title>
 <style>body{margin:0;padding:12px;font-family:system-ui,sans-serif;background:transparent;color:#888}
 #capades-status{font-size:12px;opacity:.75;min-height:16px;margin-top:8px}
+#capades-ghost{border:2px dashed #c084fc;border-radius:10px;padding:10px;margin-top:10px;color:#e9d5ff;background:rgba(192,132,252,.10);font-size:13px}
+#capades-ghost button{margin:6px 6px 0 0;padding:7px 12px;border-radius:999px;border:1px solid #c084fc;background:transparent;color:#e9d5ff;cursor:pointer}
+#capades-ghost button.primary{background:#7e22ce;color:#fff}
 __CSS__</style></head><body>
 <div id="capades-widget"></div>
+<div id="capades-ghost" hidden></div>
 <div id="capades-status" role="status" aria-live="polite">Loading the Capades widget…</div>
 <script>__JS__</script>
 <script>
@@ -268,23 +272,143 @@ function save(payload){clearTimeout(saveTimer);saveTimer=setTimeout(function(){
      done(true);},function(){done(false);});
  }else{done(false);}
 },350);}
+var ghostBar=document.getElementById('capades-ghost');
+function ghostReasonKey(r){return r.reason_id+'|'+r.flank;}
+function renderGhostBar(){
+ if(!mounted||!mounted.proposal){ghostBar.hidden=true;ghostBar.innerHTML='';return;}
+ var prop=mounted.proposal;
+ ghostBar.hidden=false;ghostBar.innerHTML='';
+ var head=document.createElement('strong');
+ head.textContent='◐ Steward inference — unconfirmed. ';
+ ghostBar.appendChild(head);
+ ghostBar.appendChild(document.createTextNode(
+  'The dashed violet ghost is a suggestion from what you said'+(prop.basis?': '+prop.basis:'')+
+  '. Your solid marker is your confirmed position; nothing is recorded until you confirm. '+
+  'Drag to adjust first if you like, tap pole labels to include or exclude inferred reasons (◐), or dismiss it.'));
+ if(mounted.adjusted){
+  var adj=document.createElement('div');
+  adj.textContent='Adjusted — Confirm saves your version, Dismiss discards both the ghost and the adjustment.';
+  ghostBar.appendChild(adj);
+ }
+ var confirm=document.createElement('button');
+ confirm.type='button';confirm.className='primary';
+ confirm.textContent=mounted.adjusted?'Confirm my adjusted rating':'Confirm ghost rating';
+ confirm.addEventListener('click',confirmGhost);
+ var dismiss=document.createElement('button');
+ dismiss.type='button';dismiss.textContent='Dismiss ghost';
+ dismiss.addEventListener('click',dismissGhost);
+ ghostBar.appendChild(document.createElement('br'));
+ ghostBar.appendChild(confirm);ghostBar.appendChild(dismiss);
+ reportHeight();
+}
+function ghostFlankBag(topic,flank,value){
+ if(value.poles){var bag={intensity:value.intensity==null?100:value.intensity};
+  Object.keys(value.poles).forEach(function(k){bag[k]=value.poles[k];});return bag;}
+ var lean=value.leaning,app=value.appetite;
+ if(flank==='give')return{give:lean,giveIntensity:app,intensity:app};
+ if(flank==='receive')return{receive:lean,receiveIntensity:app,intensity:app};
+ var poles=(topic.poles&&topic.poles.length)?topic.poles:[{key:'self'}];
+ var out={intensity:app};
+ poles.forEach(function(pole,i){
+  var at=poles.length===1?0:-100+200*i/(poles.length-1);
+  var span=poles.length===1?200:200/(poles.length-1);
+  var w=Math.max(0,1-Math.abs(lean-at)/span);
+  out[pole.key]=poles.length===1?lean:Math.round(app*w);
+ });
+ return out;
+}
+function confirmGhost(){
+ if(!mounted||!mounted.proposal)return;
+ var prop=mounted.proposal,stance,detail;
+ if(mounted.adjusted){stance=mounted.adjusted.raw;detail=mounted.adjusted.detail;}
+ else{
+  stance=prop.prior_stance?JSON.parse(JSON.stringify(prop.prior_stance)):{};
+  detail={adv:mounted.seed.adv==null?null:mounted.seed.adv,
+   rec:mounted.seed.rec==null?null:mounted.seed.rec,
+   advApp:mounted.seed.adv_app==null?null:mounted.seed.adv_app,
+   recApp:mounted.seed.rec_app==null?null:mounted.seed.rec_app};
+  Object.keys(prop.flanks||{}).forEach(function(flank){
+   var value=prop.flanks[flank];
+   var bagKey=flank==='give'?'advocacy':flank==='receive'?'receptivity':flank;
+   stance[bagKey]=ghostFlankBag(mounted.topic,flank,value);
+   if(value.leaning!=null){
+    if(bagKey==='advocacy'){detail.adv=value.leaning;detail.advApp=value.appetite;}
+    else{detail.rec=value.leaning;detail.recApp=value.appetite;}
+   }else if(value.intensity!=null){
+    if(bagKey==='advocacy')detail.advApp=value.intensity;else detail.recApp=value.intensity;
+   }
+  });
+ }
+ var included=(prop.reasons||[]).filter(function(r){
+  return mounted.reasonIncluded[ghostReasonKey(r)]!==false;});
+ if(stance&&typeof stance==='object'){
+  if(included.length)stance.influential_reasons=included;
+  stance.ghost_provenance={source:'ghost-confirmed',client_id:prop.client_id,basis:prop.basis};
+ }
+ var payload={skin:mounted.skin,topic_id:mounted.topicId,stance:stance,detail:detail,
+  receipt:'ghost confirmed by participant'};
+ if(mounted.roomBinding)payload.room_binding=mounted.roomBinding;
+ if(mounted.profileUuid)payload.profile_uuid=mounted.profileUuid;
+ mounted.proposal=null;mounted.adjusted=null;renderGhostBar();
+ save(payload);
+ setStatus('Ghost confirmed — saving your rating.');
+}
+function dismissGhost(){
+ if(!mounted||!mounted.proposal)return;
+ var again=mounted.mountArgs;
+ mounted.proposal=null;mounted.adjusted=null;
+ mountFrom({skin:again.skin,topic:again.topic,seed:again.seed,
+  room_binding:again.room_binding,profile_uuid:again.profile_uuid});
+ setStatus('Ghost dismissed — nothing was recorded.');
+}
 function mountFrom(p){if(!p||!p.topic)return;var skin=p.skin||'questcapades',topic=p.topic,seed=p.seed||{};
- mounted={skin:skin,topicId:topic.id,roomBinding:p.room_binding||null,profileUuid:p.profile_uuid||null};
+ mounted={skin:skin,topicId:topic.id,topic:topic,seed:seed,
+  roomBinding:p.room_binding||null,profileUuid:p.profile_uuid||null,
+  proposal:p.proposal||null,adjusted:null,reasonIncluded:{},mountArgs:p};
+ if(mounted.proposal)(mounted.proposal.reasons||[]).forEach(function(r){
+  mounted.reasonIncluded[ghostReasonKey(r)]=true;});
  window.SXPlacardWidget.mount(document.getElementById('capades-widget'),{
   skin:skin,topicId:topic.id,topic:topic,
   adv:seed.adv==null?null:seed.adv,rec:seed.rec==null?null:seed.rec,
   advApp:seed.adv_app==null?null:seed.adv_app,recApp:seed.rec_app==null?null:seed.rec_app,
   advPoles:seed.adv_poles||null,recPoles:seed.rec_poles||null,embed:true,
-  onChange:function(raw){if(!mounted)return;var r=document.querySelector('.pw-receipt');
-   var payload={skin:mounted.skin,topic_id:mounted.topicId,stance:raw,receipt:r?r.textContent:''};
+  ghost:p.ghost||null,
+  getReasonState:function(reasonId,poleKey,flank){
+   if(!mounted||!mounted.proposal)return{};
+   var found=null;
+   (mounted.proposal.reasons||[]).forEach(function(r){
+    if(r.reason_id===reasonId&&r.flank===flank)found=r;});
+   return found?{inferred:true,
+    inferredIncluded:mounted.reasonIncluded[ghostReasonKey(found)]!==false}:{};
+  },
+  onReasonToggle:function(ref){
+   if(!mounted||!mounted.proposal)return false;
+   var key=ref.reasonId+'|'+ref.flank,found=false;
+   (mounted.proposal.reasons||[]).forEach(function(r){
+    if(ghostReasonKey(r)===key)found=true;});
+   if(!found)return false;
+   mounted.reasonIncluded[key]=mounted.reasonIncluded[key]===false;
+   return true;
+  },
+  onChange:function(raw,detail){if(!mounted)return;
+   if(mounted.proposal){
+    /* Adjusting a ghost is provisional too: dragging moves the
+       candidate, Confirm alone commits it. */
+    mounted.adjusted={raw:raw,detail:detail};renderGhostBar();return;
+   }
+   var r=document.querySelector('.pw-receipt');
+   var payload={skin:mounted.skin,topic_id:mounted.topicId,stance:raw,detail:detail,receipt:r?r.textContent:''};
    if(mounted.roomBinding)payload.room_binding=mounted.roomBinding;
    if(mounted.profileUuid)payload.profile_uuid=mounted.profileUuid;
    save(payload);},
   onError:function(m){setStatus(m);}});
- setStatus('');setTimeout(reportHeight,50);setTimeout(reportHeight,350);}
+ renderGhostBar();
+ setStatus(mounted.proposal?'A ghost suggestion is showing — confirm, adjust, or dismiss it.':'');
+ setTimeout(reportHeight,50);setTimeout(reportHeight,350);}
 function tryOpenAi(){if(!window.openai)return false;
  var meta=window.openai.toolResponseMetadata||{},out=window.openai.toolOutput||{};
  if(meta.topic){mountFrom({skin:out.skin,topic:meta.topic,seed:meta.seed,
+   ghost:meta.ghost,proposal:meta.proposal,
    room_binding:meta.room_binding,profile_uuid:meta.profile_uuid});return true;}
  var err=meta.error||out.error;
  if(err){showError(String(err));return true;}return false;}
@@ -299,6 +423,7 @@ window.addEventListener('message',function(ev){var msg=ev.data;
   if(msg.error)p.reject(msg.error);else p.resolve(msg.result);return;}
  if(msg.method==='ui/notifications/tool-result'){var r=msg.params||{},meta=r._meta||{},out=r.structuredContent||{};
   if(meta.topic)mountFrom({skin:out.skin,topic:meta.topic,seed:meta.seed,
+    ghost:meta.ghost,proposal:meta.proposal,
     room_binding:meta.room_binding,profile_uuid:meta.profile_uuid});
   else if(meta.error||out.error)showError(String(meta.error||out.error));}});
 reportHeight();
@@ -375,10 +500,240 @@ function normalize_reason_refs(array $topic, $rawReasons, string $mode): array {
     return $out;
 }
 
+
+/* Ghost suggested ratings (Dance inference ruling, 2026-12-17):
+   inference is allowed, committing unconfirmed inference is not.
+   propose_rating validates a provisional proposal against the
+   topic's actual shape: give/receive only on give/receive topics,
+   advocacy/receptivity elsewhere, the two flanks always separate,
+   a missing flank stays unset (never neutral, never invented),
+   shape topics take exact pole values, and inferred reasons are
+   exact recorded reason IDs on their recorded pole/flank. */
+function ghost_topic_kind(array $topic): string {
+    $widget = (string)($topic['widget'] ?? '');
+    $type = (string)($topic['type'] ?? '');
+    $poles = is_array($topic['poles'] ?? null) ? $topic['poles'] : [];
+    $keys = array_map(function ($pole) { return (string)($pole['key'] ?? ''); }, $poles);
+    if ($type === 'give_receive' || $keys === ['give', 'receive']) return 'give_receive';
+    if ($type === 'single') return 'single';
+    if (in_array($widget, ['triangle', 'quad-compass', 'linear-sliders',
+            'trilinear-sliders', 'quad-sliders', 'monopole-slider',
+            'diamond', 'star-radar', 'hexad-radar', 'heptad-radar',
+            'octad-radar', 'decad-radar'], true)) return 'shape';
+    return 'cross';
+}
+
+function ghost_number($raw, string $what): int {
+    if (is_bool($raw) || !is_numeric($raw) || !is_finite((float)$raw)
+        || (float)$raw < -100 || (float)$raw > 100) {
+        throw new RuntimeException($what . ' must be a number from -100 to 100');
+    }
+    return (int)round((float)$raw);
+}
+
+function normalize_ghost_proposal(array $topic, array $args, bool $roomBound): array {
+    $kind = ghost_topic_kind($topic);
+    $participant = trim(preg_replace('/\s+/', ' ',
+        (string)($args['participant'] ?? '')));
+    $placeholder = in_array(strtolower($participant),
+        ['', 'a participant', 'anonymous', 'veiled', 'guest',
+         'participant', 'unknown', 'someone'], true);
+    if ($roomBound && $placeholder) {
+        throw new RuntimeException('propose_rating needs the exact profile username of a '
+            . 'named, non-Veiled participant; a Veiled or unnamed participant cannot be '
+            . 'addressed and no proposal was posted');
+    }
+    if (!$roomBound && $participant !== '' && $placeholder) {
+        throw new RuntimeException('participant must be a real name or omitted in a solo chat');
+    }
+    if (mb_strlen($participant) > 80) {
+        throw new RuntimeException('participant username is too long');
+    }
+    $clientId = (string)($args['client_id'] ?? '');
+    if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
+        throw new RuntimeException('client_id must be a stable idempotency id for this proposal');
+    }
+    $basis = trim(preg_replace('/\s+/', ' ', (string)($args['basis'] ?? '')));
+    if ($basis === '' || mb_strlen($basis) > 300) {
+        throw new RuntimeException('basis must name the attributed testimony the inference '
+            . 'rests on, 1-300 characters; on thin evidence abstain instead of proposing');
+    }
+    $provenance = strtolower((string)($args['provenance'] ?? 'facilitator-inference'));
+    if ($provenance !== 'facilitator-inference') {
+        throw new RuntimeException('provenance must be facilitator-inference; a proposal is '
+            . 'never participant testimony until the participant confirms it');
+    }
+    $allowed = $kind === 'give_receive' ? ['give', 'receive'] : ['advocacy', 'receptivity'];
+    $forbidden = $kind === 'give_receive' ? ['advocacy', 'receptivity'] : ['give', 'receive'];
+    foreach ($forbidden as $flank) {
+        if (isset($args[$flank])) {
+            throw new RuntimeException($kind === 'give_receive'
+                ? 'this is a give/receive topic: propose give and/or receive, never advocacy/receptivity'
+                : 'this is not a give/receive topic: propose advocacy and/or receptivity, never give/receive');
+        }
+    }
+    $poleKeys = [];
+    foreach (($topic['poles'] ?? []) as $pole) {
+        if (!empty($pole['key'])) $poleKeys[] = (string)$pole['key'];
+    }
+    $flanks = [];
+    foreach ($allowed as $flank) {
+        if (!isset($args[$flank])) continue; // unset flank stays unset
+        $raw = $args[$flank];
+        if (!is_array($raw)) {
+            throw new RuntimeException($flank . ' must be an object with leaning+appetite'
+                . ($kind === 'shape' ? ' or poles+intensity' : ''));
+        }
+        if ($kind === 'shape') {
+            if (isset($raw['leaning']) || isset($raw['appetite'])) {
+                throw new RuntimeException($flank . ' on this shape topic takes poles '
+                    . '(exact pole keys) plus optional intensity, not leaning/appetite');
+            }
+            $rawPoles = $raw['poles'] ?? null;
+            if (!is_array($rawPoles)) {
+                throw new RuntimeException($flank . '.poles must give every pole an exact value');
+            }
+            $poles = [];
+            foreach ($rawPoles as $key => $value) {
+                if (!in_array((string)$key, $poleKeys, true)) {
+                    throw new RuntimeException('unknown pole_key for this topic: ' . $key);
+                }
+                $poles[(string)$key] = ghost_number($value, $flank . ' pole ' . $key);
+            }
+            foreach ($poleKeys as $key) {
+                if (!array_key_exists($key, $poles)) {
+                    throw new RuntimeException($flank . '.poles is missing pole ' . $key
+                        . '; give every pole or omit the flank entirely');
+                }
+            }
+            $flanks[$flank] = ['poles' => $poles,
+                'intensity' => isset($raw['intensity'])
+                    ? ghost_number($raw['intensity'], $flank . ' intensity') : 100];
+        } else {
+            if (isset($raw['poles'])) {
+                throw new RuntimeException($flank . ' on this topic takes leaning+appetite, not poles');
+            }
+            if (!isset($raw['leaning']) || !isset($raw['appetite'])) {
+                throw new RuntimeException($flank . ' needs both leaning and appetite, '
+                    . 'or omit the flank entirely (missing is no position, never neutral)');
+            }
+            $flanks[$flank] = [
+                'leaning' => ghost_number($raw['leaning'], $flank . ' leaning'),
+                'appetite' => ghost_number($raw['appetite'], $flank . ' appetite'),
+            ];
+        }
+    }
+    $reasons = [];
+    if (isset($args['reasons']) && $args['reasons'] !== []) {
+        if (!is_array($args['reasons'])) {
+            throw new RuntimeException('reasons must be an array of {reason_id, pole_key, flank}');
+        }
+        $withState = array_map(function ($r) {
+            if (is_array($r) && !isset($r['state'])) $r['state'] = 'discussed';
+            return $r;
+        }, $args['reasons']);
+        foreach (normalize_reason_refs($topic, $withState, 'add') as $ref) {
+            if (!in_array($ref['flank'], $allowed, true)) {
+                throw new RuntimeException($kind === 'give_receive'
+                    ? 'inferred reasons on this topic take flank give or receive'
+                    : 'inferred reasons on this topic take flank advocacy or receptivity');
+            }
+            $reasons[] = ['reason_id' => $ref['reason_id'],
+                          'pole_key' => $ref['pole_key'],
+                          'flank' => $ref['flank']];
+        }
+    }
+    if (!$flanks && !$reasons) {
+        throw new RuntimeException('propose at least one flank or one inferred reason; '
+            . 'on thin evidence abstain (insufficient_evidence) instead');
+    }
+    return [
+        'client_id' => $clientId,
+        'participant' => $participant !== '' ? $participant : null,
+        'flanks' => $flanks,
+        'reasons' => $reasons,
+        'basis' => $basis,
+        'provenance' => $provenance,
+        'kind' => $kind,
+    ];
+}
+
+/* Solo ghost seed: the person's own latest confirmed reading, so
+   the dashed ghost draws beside their solid marker and confirming
+   one flank never erases the other. Detail (leaning/appetite per
+   flank) rides record_rating going forward; older rows seed from
+   their stance bags best-effort. Widget-only (_meta): rating
+   values never enter the model-visible result. */
+function ghost_solo_seed(array $topic, ?array $row): array {
+    $seed = ['adv' => null, 'rec' => null, 'adv_app' => null, 'rec_app' => null,
+             'adv_poles' => null, 'rec_poles' => null];
+    if (!$row) return $seed;
+    $detail = is_array($row['detail'] ?? null) ? $row['detail'] : null;
+    if ($detail) {
+        $seed['adv'] = $detail['adv'] ?? null;
+        $seed['rec'] = $detail['rec'] ?? null;
+        $seed['adv_app'] = $detail['advApp'] ?? null;
+        $seed['rec_app'] = $detail['recApp'] ?? null;
+        return $seed;
+    }
+    $stance = is_array($row['stance'] ?? null) ? $row['stance'] : [];
+    $kind = ghost_topic_kind($topic);
+    $poleKeys = [];
+    foreach (($topic['poles'] ?? []) as $pole) {
+        if (!empty($pole['key'])) $poleKeys[] = (string)$pole['key'];
+    }
+    foreach (['advocacy' => ['adv', 'adv_app', 'adv_poles'],
+              'receptivity' => ['rec', 'rec_app', 'rec_poles']] as $flank => $fields) {
+        $bag = is_array($stance[$flank] ?? null) ? $stance[$flank] : null;
+        if (!$bag) continue;
+        $poleVals = [];
+        foreach ($bag as $k => $v) {
+            if ($k !== 'intensity' && is_numeric($v)) $poleVals[(string)$k] = (int)round((float)$v);
+        }
+        if (!$poleVals) continue; // intensity-only bag = unrated flank
+        if ($kind === 'shape') {
+            $parts = [];
+            foreach ($poleKeys as $key) {
+                if (isset($poleVals[$key])) $parts[] = $key . ':' . $poleVals[$key];
+            }
+            $seed[$fields[2]] = $parts ? implode(',', $parts) : null;
+            $seed[$fields[1]] = isset($bag['intensity']) ? (int)$bag['intensity'] : 100;
+        } elseif ($kind === 'give_receive') {
+            $own = $flank === 'advocacy' ? 'give' : 'receive';
+            if (isset($poleVals[$own])) {
+                $seed[$fields[0]] = $poleVals[$own];
+                $seed[$fields[1]] = isset($bag['intensity'])
+                    ? (int)$bag['intensity'] : $poleVals[$own];
+            }
+        } else {
+            $app = isset($bag['intensity']) ? (int)$bag['intensity'] : 0;
+            $seed[$fields[1]] = $app;
+            if (isset($poleVals['line'])) {
+                $seed[$fields[0]] = $poleVals['line'];
+            } elseif ($app !== 0 && count($poleKeys) >= 2) {
+                $num = 0.0; $den = 0.0;
+                foreach ($poleKeys as $i => $key) {
+                    $w = max(0.0, ($poleVals[$key] ?? 0) / $app);
+                    $pos = count($poleKeys) === 1 ? 0
+                        : -100 + 200 * $i / (count($poleKeys) - 1);
+                    $num += $w * $pos; $den += $w;
+                }
+                $seed[$fields[0]] = $den > 0 ? (int)round($num / $den) : null;
+            }
+        }
+    }
+    return $seed;
+}
+
 /* Per-tool auth policy: oauth2 securitySchemes (top-level + _meta
-   mirror for back-compat clients) and MCP annotations. */
+   mirror for back-compat clients) and MCP annotations. The argument
+   records the tool's own read/write class for enforcement, but the
+   advertised scheme always carries the full Capades bundle. Some
+   clients derive their authorization request from the first tool
+   they inspect; advertising only capades.read on show_topic made
+   Grok link read-only and then fail bind_room/write tools. */
 function tool_security(string $scope): array {
-    return [['type' => 'oauth2', 'scopes' => [$scope]]];
+    return [['type' => 'oauth2', 'scopes' => CAP_SCOPES]];
 }
 
 function tools_list(): array {
@@ -471,13 +826,17 @@ function tools_list(): array {
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.write')]],
         ['name' => 'record_rating',
-         'description' => 'Called by the widget itself when the person moves a puck. The model should not call this to invent a rating; a missing rating means no position.',
+         'description' => 'Commit a confirmed rating to the authorized profile partition (the caller profile solo, or the bound room host profile with room_binding). Called by the widget when the person moves a puck or confirms a ghost, or by the model only when that person explicitly requests or authorizes recording, revising, or removing their rating. Within that explicit authorization the model may record, revise, or remove the rating (stance=null removes it); preserve every flank and field the person did not authorize changing. Never invent a rating or silently create, modify, or remove one without the person\'s authorization. Inference is wanted, but inferred ratings must not be committed here: surface them with propose_rating as a private ghost suggestion for the person to confirm, adjust, or dismiss. A missing rating means no position, never neutral.',
          'inputSchema' => ['type' => 'object',
             'properties' => [
                 'skin' => ['type' => 'string'],
                 'topic_id' => ['type' => 'string'],
-                'stance' => ['type' => ['object', 'null']],
-                'receipt' => ['type' => 'string'],
+                'stance' => ['type' => ['object', 'null'],
+                    'description' => 'Complete confirmed stance to store as the latest rating, normally supplied by the widget; null explicitly removes/unrates the topic. For a model-called revision, preserve unmodified flanks/fields exactly and never fabricate a missing flank.'],
+                'detail' => ['type' => ['object', 'null'],
+                    'description' => 'Widget leaning/appetite detail (adv, rec, advApp, recApp) when known; omit or null when removing or when the exact detail is not known'],
+                'receipt' => ['type' => 'string',
+                    'description' => 'Short provenance text, e.g. widget movement, ghost confirmed by participant, or explicitly requested by the person'],
                 'room_binding' => $bindingProp,
                 'profile_uuid' => ['type' => 'string',
                     'description' => 'Widget-carried profile UUID from show_topic _meta; server verifies it against the caller/binding, never trusts it alone'],
@@ -516,7 +875,7 @@ function tools_list(): array {
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.write')]],
         ['name' => 'room_status',
-         'description' => 'Status of a bound room: map, agenda, expiry, room_sync (confirmed_topic_id actually on participants phones versus latest_request), rating_state, and encounter_ledger. Host-phone topic changes update the same state, so check room_status before each transition: if confirmed_topic_id differs from your conversational topic, the host moved the room — follow the phones. rating_state is live completion plus GROUP-shared ratings only (existing opt-in consent; private, host-only and Veiled ratings are never included, advocacy/receptivity separate, unrated absent never neutral); pass since_seq with the last rating_state.seq you saw to get changed_topic_ids deltas. encounter_ledger summarizes the one event ledger (events by type/decision, comments, rating-state freshness) so you can verify persistence at close. Influential-reason taps are never reported. Use it to verify synchronization after show_topic, pending host approval, or an in-chat widget rendering failure.',
+         'description' => 'Status of a bound room: map, agenda, expiry, room_sync (confirmed_topic_id actually on participants phones versus latest_request), rating_state, and encounter_ledger. Host-phone topic changes update the same state, so check room_status before each transition: if confirmed_topic_id differs from your conversational topic, the host moved the room — follow the phones. rating_state is live completion plus GROUP-shared ratings only (existing opt-in consent; private, host-only and Veiled ratings are never included, advocacy/receptivity separate, unrated absent never neutral); pass since_seq with the last rating_state.seq you saw to get changed_topic_ids deltas. encounter_ledger summarizes the one event ledger (events by type/decision, comments, rating-state freshness) so you can verify persistence at close. Influential-reason taps are never reported. ghost_sync reports ghost proposals as counts only (posted/delivered/confirmed-by-participant/dismissed/rejected; no values, names, reasons, or basis). floor identifies the current speaker (tap-to-identify, not seizure or a gag; queue is identification order, anyone may still speak or comment). Use it to verify synchronization after show_topic, pending host approval, or an in-chat widget rendering failure.',
          'inputSchema' => ['type' => 'object',
             'properties' => [
                 'room_binding' => $bindingProp,
@@ -553,6 +912,73 @@ function tools_list(): array {
                            'openWorldHint' => true],
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.write')]],
+        ['name' => 'propose_rating',
+         'description' => 'Propose a provisional GHOST rating (and inferred influential reasons) for one named participant, grounded in their own attributed testimony. This is the required route for inferred ratings: inference is wanted, but committing unconfirmed inference is not, so this never writes a rating. Use record_rating directly only for a widget movement/ghost confirmation or a change the person explicitly requests or authorizes. The dashed ghost appears privately on that participant phone beside their confirmed marker (movement shown), with lightweight Confirm / drag-to-adjust-then-confirm / Dismiss controls; only their confirmation commits to their own profile, dismiss sends nothing authoritative, and the provisional values stay private to them — excluded from comparisons, aggregates, rating_state, and room_status beyond posted/delivered/confirmed/dismissed counts (no values or names back to you). Call silently when testimony genuinely supports a position; abstain on thin evidence by simply not calling, or pass insufficient_evidence=true to record the abstention without posting anything. Never propose for a Veiled, unnamed, silent, or absent participant (rejected plainly), never average or blend flanks (advocacy/receptivity separate; give/receive only on give/receive topics), never treat a missing flank as neutral (omit it), and never announce the proposal, its values, or any ID. Reasons must be exact recorded reason_id/pole_key/flank from the appendix and render distinctly as inferred (the participant may exclude any before confirming). basis must name the attributed testimony in 1-300 characters and is shown only to that participant as provenance. Supply a stable client_id so retries are idempotent; a newer proposal for the same person/topic replaces the unconfirmed ghost. Verify delivery with room_status ghost_sync (posted_pending_host_ack is not delivery). Without room_binding (solo chat), the same tool renders the ghost in the in-chat widget for the person you are talking with, seeded beside their confirmed marker; their Confirm commits through record_rating, Dismiss commits nothing. Sex map: age-gated adult room only, exactly as show_topic.',
+         'inputSchema' => ['type' => 'object',
+            'properties' => [
+                'skin' => ['type' => 'string', 'description' => 'Map id, e.g. questcapades'],
+                'topic_id' => ['type' => 'string', 'description' => 'Exact topic id'],
+                'participant' => ['type' => 'string', 'description' => 'Exact profile username of the named, non-Veiled participant (required in a room; omit solo)'],
+                'advocacy' => ['type' => 'object',
+                    'description' => 'One flank only: {leaning, appetite} each -100..100 on line/single/give-receive topics, or {poles: {exact pole_key: -100..100 for every pole}, intensity} on shape topics. Omit a flank entirely when testimony does not support it — missing stays unset, never neutral.',
+                    'properties' => [
+                        'leaning' => ['type' => 'number'],
+                        'appetite' => ['type' => 'number'],
+                        'poles' => ['type' => 'object',
+                            'additionalProperties' => ['type' => 'number']],
+                        'intensity' => ['type' => 'number'],
+                    ]],
+                'receptivity' => ['type' => 'object',
+                    'description' => 'One flank only: {leaning, appetite} each -100..100 on line/single/give-receive topics, or {poles: {exact pole_key: -100..100 for every pole}, intensity} on shape topics. Omit a flank entirely when testimony does not support it — missing stays unset, never neutral.',
+                    'properties' => [
+                        'leaning' => ['type' => 'number'],
+                        'appetite' => ['type' => 'number'],
+                        'poles' => ['type' => 'object',
+                            'additionalProperties' => ['type' => 'number']],
+                        'intensity' => ['type' => 'number'],
+                    ]],
+                'give' => ['type' => 'object',
+                    'description' => 'One flank only: {leaning, appetite} each -100..100 on line/single/give-receive topics, or {poles: {exact pole_key: -100..100 for every pole}, intensity} on shape topics. Omit a flank entirely when testimony does not support it — missing stays unset, never neutral.',
+                    'properties' => [
+                        'leaning' => ['type' => 'number'],
+                        'appetite' => ['type' => 'number'],
+                        'poles' => ['type' => 'object',
+                            'additionalProperties' => ['type' => 'number']],
+                        'intensity' => ['type' => 'number'],
+                    ]],
+                'receive' => ['type' => 'object',
+                    'description' => 'One flank only: {leaning, appetite} each -100..100 on line/single/give-receive topics, or {poles: {exact pole_key: -100..100 for every pole}, intensity} on shape topics. Omit a flank entirely when testimony does not support it — missing stays unset, never neutral.',
+                    'properties' => [
+                        'leaning' => ['type' => 'number'],
+                        'appetite' => ['type' => 'number'],
+                        'poles' => ['type' => 'object',
+                            'additionalProperties' => ['type' => 'number']],
+                        'intensity' => ['type' => 'number'],
+                    ]],
+                'reasons' => ['type' => 'array', 'maxItems' => 24,
+                    'description' => 'Inferred influential reasons, exact IDs only',
+                    'items' => ['type' => 'object',
+                        'properties' => [
+                            'reason_id' => ['type' => 'string'],
+                            'pole_key' => ['type' => 'string'],
+                            'flank' => ['type' => 'string', 'enum' => ['advocacy', 'receptivity', 'give', 'receive']],
+                        ],
+                        'required' => ['reason_id', 'pole_key', 'flank']]],
+                'basis' => ['type' => 'string', 'description' => 'Attributed testimony the inference rests on, 1-300 characters; shown only to that participant'],
+                'provenance' => ['type' => 'string', 'enum' => ['facilitator-inference']],
+                'insufficient_evidence' => ['type' => 'boolean', 'description' => 'True to abstain explicitly: nothing is posted or shown'],
+                'client_id' => ['type' => 'string', 'description' => 'Stable idempotency id for this proposal'],
+                'room_binding' => $bindingProp,
+            ],
+            'required' => ['skin', 'topic_id', 'client_id']],
+         'securitySchemes' => tool_security('capades.write'),
+         'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false,
+                           'openWorldHint' => true],
+         '_meta' => ['ui' => ['resourceUri' => $WIDGET_URI, 'visibility' => ['model', 'app']],
+                     'securitySchemes' => tool_security('capades.write'),
+                     'openai/widgetAccessible' => true,
+                     'openai/toolInvocation/invoking' => 'Proposing a ghost rating…',
+                     'openai/toolInvocation/invoked' => 'Ghost proposed']],
         ['name' => 'get_ratings',
          'description' => 'The caller\'s own widget ratings (their anonymous profile partition, or the bound room host partition with room_binding), newest last. Call ONLY when the person asks for their own ratings or to summarize positions they asked you to summarize. To give the person their data back, call export_receipt instead.',
          'inputSchema' => ['type' => 'object',
@@ -590,6 +1016,7 @@ function tool_scope(string $name): ?string {
         'record_breadcrumb' => 'capades.write',
         'record_note' => 'capades.write',
         'record_meta_feedback' => 'capades.write',
+        'propose_rating' => 'capades.write',
     ];
     return $scopes[$name] ?? null;
 }
@@ -599,10 +1026,10 @@ function tool_scope(string $name): ?string {
 function auth_tool_error(string $scope): array {
     return [
         'content' => [['type' => 'text',
-            'text' => 'Link Capades to continue — no account needed; approving creates an anonymous profile so your ratings stay yours.']],
+            'text' => 'Link Capades to continue — no account needed; approving creates an anonymous profile so your ratings stay yours. Capades is one read/write permission bundle, so a linked connector can bind rooms and use the write tools without reconnecting.']],
         'isError' => true,
         '_meta' => ['mcp/www_authenticate' => [
-            cap_www_authenticate($scope, 'insufficient_scope')]],
+            cap_www_authenticate(implode(' ', CAP_SCOPES), 'insufficient_scope')]],
     ];
 }
 
@@ -900,6 +1327,94 @@ function call_tool(string $name, array $args, array $auth): array {
             ],
         ];
     }
+    if ($name === 'propose_rating') {
+        $skin = (string)($args['skin'] ?? '');
+        $topicId = (string)($args['topic_id'] ?? '');
+        if (!cap_valid_skin_id($skin)) throw new RuntimeException('bad skin id');
+        $roomBound = !empty($args['room_binding']);
+        if (cap_is_adult_skin($skin)) {
+            // Solo Sex proposals stay closed, exactly as show_topic.
+            cap_require_adult_room_binding($args['room_binding'] ?? null, $skin);
+        } elseif ($roomBound) {
+            $boundRoom = cap_resolve_binding($args['room_binding']);
+            if (!$boundRoom || ($boundRoom['room']['skin'] ?? null) !== $skin) {
+                throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+            }
+        }
+        $topic = find_topic($skin, $topicId);
+        if (!$topic) throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
+        if (!empty($args['insufficient_evidence'])) {
+            // Explicit abstention: nothing posted, nothing shown,
+            // nothing committed. Thin evidence is a reason to ask,
+            // not to guess.
+            return [
+                'content' => [['type' => 'text',
+                    'text' => 'Abstained: insufficient evidence for a ghost proposal on '
+                        . $skin . '/' . $topicId . '; nothing was posted or shown.']],
+                'structuredContent' => ['skin' => $skin, 'topic_id' => $topicId,
+                    'abstained' => true,
+                    'ghost_sync' => ['state' => 'abstained_insufficient_evidence',
+                        'posted_count' => 0, 'values_reported' => false]],
+            ];
+        }
+        $proposal = normalize_ghost_proposal($topic, $args, $roomBound);
+        if ($roomBound) {
+            $event = cap_record_ghost_event((string)$args['room_binding'],
+                $skin, $topicId, $proposal);
+            if ($event === null) {
+                throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+            }
+            return [
+                'content' => [['type' => 'text',
+                    'text' => 'Ghost proposal event seq ' . $event['seq']
+                        . ' posted to the host phone for ' . $skin . '/' . $topicId
+                        . ' (ghost_sync=posted_pending_host_ack — verify delivery with '
+                        . 'room_status; the provisional values are private to that '
+                        . 'participant and nothing is committed until they confirm.)']],
+                'structuredContent' => [
+                    'skin' => $skin, 'topic_id' => $topicId,
+                    'client_id' => $proposal['client_id'],
+                    'deduped' => !empty($event['deduped']),
+                    'ghost_sync' => [
+                        'state' => 'posted_pending_host_ack',
+                        'seq' => $event['seq'], 'confirmed' => false,
+                        'verify_with' => 'room_status',
+                        'values_reported' => false,
+                    ],
+                ],
+            ];
+        }
+        // Solo in-chat: render the ghost in the widget beside the
+        // person's confirmed marker. Confirm commits through
+        // record_rating from the widget itself; the model never
+        // commits an unconfirmed inference.
+        $partition = cap_partition_for($auth, null);
+        $prior = null;
+        foreach (latest_ratings($partition['profile_uuid'], $skin) as $row) {
+            if (($row['topic_id'] ?? null) === $topicId) $prior = $row;
+        }
+        $ghost = ['label' => 'Steward inference — unconfirmed'];
+        foreach ($proposal['flanks'] as $flank => $value) $ghost[$flank] = $value;
+        return [
+            'content' => [['type' => 'text',
+                'text' => 'Ghost proposal shown in the widget for "' . ($topic['name'] ?? '')
+                    . '" (' . $skin . '/' . $topicId . '), unconfirmed. The person may '
+                    . 'confirm, drag to adjust then confirm, or dismiss; nothing is '
+                    . 'recorded until they confirm. Do not announce its values.']],
+            'structuredContent' => ['skin' => $skin, 'topic_id' => $topicId,
+                'client_id' => $proposal['client_id'],
+                'ghost_sync' => ['state' => 'shown_in_chat_unconfirmed',
+                    'confirmed' => false, 'values_reported' => false]],
+            '_meta' => ['topic' => $topic,
+                'seed' => ghost_solo_seed($topic, $prior),
+                'ghost' => $ghost,
+                'proposal' => $proposal + [
+                    'prior_stance' => $prior['stance'] ?? null,
+                ],
+                'room_binding' => null,
+                'profile_uuid' => $partition['profile_uuid']],
+        ];
+    }
     if ($name === 'record_rating') {
         if (!cap_valid_skin_id($args['skin'] ?? null)) {
             throw new RuntimeException('bad skin id');
@@ -1023,7 +1538,7 @@ function handle_rpc($msg, ?array $auth) {
                         'extensions' => ['io.modelcontextprotocol/ui' =>
                             ['mimeTypes' => ['text/html;profile=mcp-app']]]],
                     'serverInfo' => ['name' => 'capades-widget', 'version' => '0.5.0'],
-                    'instructions' => 'MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before any response introducing, advancing to, skipping to, meandering to, or returning to a different map topic, resolve its exact ID, execute show_topic (with room_binding when bound), inspect room_sync, and only then discuss it. Opening, next/skip/move on, autonomous changes and returns all require it; same topic does not reload. Never announce instead of calling, never claim success without confirmation, and distinguish in-chat rendering failure from phone synchronization (verify with room_status). Interview with widgets: show_topic lets the person rate in-chat while you keep talking. Never emit widget HTML/JS, never ask for copied receipts during the interview and never read machine blocks aloud — but when the person asks for their data in writing, or at the end of the interview, call export_receipt and paste its block verbatim in writing so they can take their ratings elsewhere. Rating values are never sent to you except the person\'s own get_ratings/export_receipt when they ask. Missing rating = no position, never neutral. Advocacy and receptivity are separate flanks; direction is never averaged. If the person gives a room code and bind secret from their phone, call bind_room and pass room_binding to show_topic. When bound and discussing or prompting specific recorded reasons on the current topic, silently call highlight_reasons with exact reason IDs/pole keys (pole_key=self for single-topic this-appeals) and correct flank before or as you take them up, inspect reason_sync/room_status, and silently correct+retry once on rejection; never announce highlights or read IDs aloud. Take initiative across distinct reasons, transition topics seamlessly through conversation rather than mechanically announcing them, never invent testimony for absent/silent participants, and distinguish highlighting existing map reasons from recording participant-authored personal reasons (never force a near match; highlight never implies endorsement). Phones shade/flash/order current first; every reason is tappable to tag influential, discussed or not, privately, with no taps/counts/names returned unless a person explicitly signals undiscussed picks via an [undiscussed influential reason] comment — then highlight and discuss those named reasons, never skipping for unanimous assent or matching ratings, since the same rating may rest on different reasons. The map organizes the conversation: establish the question/poles, recorded positions and intensity differences, strongest reasons, similarity/complementarity/disagreement, what might move a position, and what remains unresolved, in recognizable displayed-reason language — not an interrogation or exhaustive inventory. Single-pole topics are one appeal dimension (advocacy/receptivity, pole_key=self; never give/receive except on give/receive topics). Meander productively; when discovery goes beyond the map, echo it back, get the participant to confirm/correct the wording, then silently record_breadcrumb (additional-reason/pole/topic) and return to the mapped discussion; never record your own hypothesis as testimony or claim saved without breadcrumb_sync confirmation. Same rating, different reasons: a rating is an entry point, not a perspective — explore reasons behind apparent agreement as deliberately as disagreement, never treat matching ratings as consensus or advance merely because a stance is established, and treat canonical reasons as invitations, not an exhaustive menu. Address participants by the exact profile usernames in the room state (host included, on their own device — do not echo host device actions or private profile material); Veiled participants are never named, addressed, or attributed. Banter only from sourced material: what a person said this session, group-shared ratings/reasons, confirmed notes/breadcrumbs, canonical reasons — never private/host-only ratings, taps, votes, or unshared profile details. Near the opening run a brief introduction round to distinguish voices: host first, then each addressable participant says their exact profile username aloud plus one short line — that spoken name is their voice name tag; late joiners introduce themselves on arrival, Veiled participants may pass. If unsure who spoke, ask or leave unattributed, never guess a voice. Attribute transcript lines/reasons to a named username only for a confirmed, non-Veiled speaker. Push-to-talk comments: before each reply check room_status for picked_up_comments from participant phones and address each by its sender username (anonymous stays anonymous); an [undiscussed influential reason] comment is explicit consent for only its named reasons — discuss them even under unanimous assent; never claim a comment was received until room_status delivered it. Synchronization is conversationally invisible: silently synchronize topics and highlight reasons, never announce the tool, widget, sync, or any ID, and mention the widget only when genuinely helpful (a participant is lost or cannot see it); the map guides the conversation and the interface accompanies it, with blocking synchronization and verification unchanged. Facilitation is map-driven, not bound to a single topic or agenda order: meander across topics as the conversation discovers (blocking show_topic on every change; outside-agenda topics wait for host Allow). Use recognizable reason language verbatim enough that a phone user recognizes the reason in its pole tip and can multi-select it there, with natural paraphrases and illustrations around it; confirmed breadcrumbs only for genuinely unmapped discoveries; do not dwell on increasingly narrow questions at the expense of exploring the map. A listener must be able to follow entirely by ear: carry topic, pole, and reason substance in the spoken discussion, never requiring the widget and never reading receipts, markers, or IDs aloud. Notes, breadcrumbs, and reasons carry clear provenance — who said it, participant testimony vs facilitator observation/hypothesis vs canonical map material, the topic/pole/reason it attaches to, confirmed vs unconfirmed — and facilitator inference or steelman is never participant testimony; private, host-shared, and Veiled boundaries are unchanged, and retrieved notes stay provenance-labelled and capped. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted; preserve meaningful discoveries as participant-confirmed topic notes where appropriate (context, experiences, qualifications, open questions — not taxonomy proposals), using additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit. Live rating state: room_status.rating_state carries completion counts and group-shared ratings only under existing opt-in consent (private/host-only/Veiled never included, advocacy/receptivity separate, unrated absent never neutral); pass since_seq for changed-topic deltas, pace by completion without pressuring, and verify persistence at close against encounter_ledger. Record participant-confirmed topic/session notes with record_note (host-private by default, explicit provenance, stable client_id) and facilitation observations with record_meta_feedback as they arise — queued on the host device for a host-filed development export, nothing auto-sent or auto-promoted; verify note_sync/meta_sync via room_status before claiming saved. Paste-back is portable recovery only.',
+                    'instructions' => 'MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before any response introducing, advancing to, skipping to, meandering to, or returning to a different map topic, resolve its exact ID, execute show_topic (with room_binding when bound), inspect room_sync, and only then discuss it. Opening, next/skip/move on, autonomous changes and returns all require it; same topic does not reload. Never announce instead of calling, never claim success without confirmation, and distinguish in-chat rendering failure from phone synchronization (verify with room_status). Interview with widgets: show_topic lets the person rate in-chat while you keep talking. Never emit widget HTML/JS, never ask for copied receipts during the interview and never read machine blocks aloud — but when the person asks for their data in writing, or at the end of the interview, call export_receipt and paste its block verbatim in writing so they can take their ratings elsewhere. Rating values are never sent to you except the person\'s own get_ratings/export_receipt when they ask. Missing rating = no position, never neutral. Advocacy and receptivity are separate flanks; direction is never averaged. record_rating commits only a widget movement/ghost confirmation or a recording, revision, or removal the person explicitly requests or authorizes within the authorized profile partition; never invent or silently modify/remove a rating. Inferred ratings are wanted as suggestions, not commits: surface them through propose_rating as a private ghost for confirmation, adjustment, or dismissal. If the person gives a room code and bind secret from their phone, call bind_room and pass room_binding to show_topic. When bound and discussing or prompting specific recorded reasons on the current topic, silently call highlight_reasons with exact reason IDs/pole keys (pole_key=self for single-topic this-appeals) and correct flank before or as you take them up, inspect reason_sync/room_status, and silently correct+retry once on rejection; never announce highlights or read IDs aloud. Take initiative across distinct reasons, transition topics seamlessly through conversation rather than mechanically announcing them, never invent testimony for absent/silent participants, and distinguish highlighting existing map reasons from recording participant-authored personal reasons (never force a near match; highlight never implies endorsement). Phones shade/flash/order current first; every reason is tappable to tag influential, discussed or not, privately, with no taps/counts/names returned unless a person explicitly signals undiscussed picks via an [undiscussed influential reason] comment — then highlight and discuss those named reasons, never skipping for unanimous assent or matching ratings, since the same rating may rest on different reasons. The map organizes the conversation: establish the question/poles, recorded positions and intensity differences, strongest reasons, similarity/complementarity/disagreement, what might move a position, and what remains unresolved, in recognizable displayed-reason language — not an interrogation or exhaustive inventory. Single-pole topics are one appeal dimension (advocacy/receptivity, pole_key=self; never give/receive except on give/receive topics). Meander productively; when discovery goes beyond the map, echo it back, get the participant to confirm/correct the wording, then silently record_breadcrumb (additional-reason/pole/topic) and return to the mapped discussion; never record your own hypothesis as testimony or claim saved without breadcrumb_sync confirmation. Same rating, different reasons: a rating is an entry point, not a perspective — explore reasons behind apparent agreement as deliberately as disagreement, never treat matching ratings as consensus or advance merely because a stance is established, and treat canonical reasons as invitations, not an exhaustive menu. Address participants by the exact profile usernames in the room state (host included, on their own device — do not echo host device actions or private profile material); Veiled participants are never named, addressed, or attributed. Banter only from sourced material: what a person said this session, group-shared ratings/reasons, confirmed notes/breadcrumbs, canonical reasons — never private/host-only ratings, taps, votes, or unshared profile details. Near the opening run a brief introduction round to distinguish voices: host first, then each addressable participant says their exact profile username aloud plus one short line — that spoken name is their voice name tag; late joiners introduce themselves on arrival, Veiled participants may pass. If unsure who spoke, ask or leave unattributed, never guess a voice. Attribute transcript lines/reasons to a named username only for a confirmed, non-Veiled speaker. Push-to-talk comments: before each reply check room_status for picked_up_comments from participant phones and address each by its sender username (anonymous stays anonymous); an [undiscussed influential reason] comment is explicit consent for only its named reasons — discuss them even under unanimous assent; never claim a comment was received until room_status delivered it. Synchronization is conversationally invisible: silently synchronize topics and highlight reasons, never announce the tool, widget, sync, or any ID, and mention the widget only when genuinely helpful (a participant is lost or cannot see it); the map guides the conversation and the interface accompanies it, with blocking synchronization and verification unchanged. Facilitation is map-driven, not bound to a single topic or agenda order: meander across topics as the conversation discovers (blocking show_topic on every change; outside-agenda topics wait for host Allow). Use recognizable reason language verbatim enough that a phone user recognizes the reason in its pole tip and can multi-select it there, with natural paraphrases and illustrations around it; confirmed breadcrumbs only for genuinely unmapped discoveries; do not dwell on increasingly narrow questions at the expense of exploring the map. A listener must be able to follow entirely by ear: carry topic, pole, and reason substance in the spoken discussion, never requiring the widget and never reading receipts, markers, or IDs aloud. Notes, breadcrumbs, and reasons carry clear provenance — who said it, participant testimony vs facilitator observation/hypothesis vs canonical map material, the topic/pole/reason it attaches to, confirmed vs unconfirmed — and facilitator inference or steelman is never participant testimony; private, host-shared, and Veiled boundaries are unchanged, and retrieved notes stay provenance-labelled and capped. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted; preserve meaningful discoveries as participant-confirmed topic notes where appropriate (context, experiences, qualifications, open questions — not taxonomy proposals), using additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit. Live rating state: room_status.rating_state carries completion counts and group-shared ratings only under existing opt-in consent (private/host-only/Veiled never included, advocacy/receptivity separate, unrated absent never neutral); pass since_seq for changed-topic deltas, pace by completion without pressuring, and verify persistence at close against encounter_ledger. Record participant-confirmed topic/session notes with record_note (host-private by default, explicit provenance, stable client_id) and facilitation observations with record_meta_feedback as they arise — queued on the host device for a host-filed development export, nothing auto-sent or auto-promoted; verify note_sync/meta_sync via room_status before claiming saved. Paste-back is portable recovery only. Ghost suggested ratings: inference is allowed, committing unconfirmed inference is not. When a named, non-Veiled participant own attributed testimony genuinely supports a position, silently call propose_rating (exact topic, their exact username, flank values with advocacy/receptivity separate or give/receive only on give/receive topics, exact inferred reason IDs, basis naming their testimony, stable client_id); omit any flank testimony does not support (missing is no position, never neutral), abstain on thin evidence by not calling or with insufficient_evidence, and never propose for Veiled, unnamed, silent, or absent people. The dashed ghost is private to that participant beside their confirmed marker; only their Confirm (or drag-to-adjust then Confirm) commits to their own profile, Dismiss commits nothing, and room_status ghost_sync returns counts only — never announce the proposal, its values, or IDs, and never treat an unconfirmed ghost as their position in discussion, comparisons, or aggregates. Tap-to-floor is speaker identification, not seizure: check room_status.floor to know who identified themselves as speaking (Veiled anonymous, never try to identify them); the queue is identification order only, not permission — anyone may speak or comment at any time, and nobody is gagged or out of order for doing so.',
                 ]);
             case 'ping': return $reply(new stdClass());
             case 'tools/list': return $reply(['tools' => tools_list()]);
@@ -1033,7 +1548,7 @@ function handle_rpc($msg, ?array $auth) {
                 if ($scope !== null
                     && ($auth === null || !in_array($scope, $auth['scopes'], true))) {
                     header('WWW-Authenticate: '
-                        . cap_www_authenticate($scope, 'insufficient_scope'));
+                        . cap_www_authenticate(implode(' ', CAP_SCOPES), 'insufficient_scope'));
                     return $reply(auth_tool_error($scope));
                 }
                 return $reply(call_tool($name, $params['arguments'] ?? [], $auth ?? []));
