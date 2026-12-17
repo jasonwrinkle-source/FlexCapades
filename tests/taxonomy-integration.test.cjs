@@ -195,7 +195,7 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalPoles23 += skinPoles;
   totalReasons23 += skinReasons;
 }
-assert.equal(totalPoles23, 4003); // origin geometry 3999 with pre-rebuild Nous 168; rebuilt Nous 172
-assert.equal(totalReasons23, 12954); // origin geometry 12883 with pre-rebuild Nous 342; rebuilt/grounded Nous 413
+assert.equal(totalPoles23, 4019); // Nous pilot rulings reconciled 188 poles + Dance parent poles, 2026-12-17
+assert.equal(totalReasons23, 13050); // Nous rulings+grounding 509 reasons, 2026-12-17
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');

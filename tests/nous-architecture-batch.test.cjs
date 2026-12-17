@@ -214,7 +214,7 @@ vm.runInContext("var PROFILE_STORAGE_VERSION = 12;\n" + storage.slice(migStart, 
 const record = JSON.parse(readFileSync(join(root,
   "docs/collaboration/RESEARCH/2026-12-06-clawdia-reasonlist23-reconciliation-record.json"), "utf8"));
 assert.deepEqual(record.skins.nouscapades, { poles: 188, reasons: 509 });
-assert.equal(record.nousRulingsReconciliation20261217.totals.poles, 4017);
+assert.equal(record.nousRulingsReconciliation20261217.totals.poles, 4019);
 assert.equal(record.nousRulingsReconciliation20261217.totals.reasons, 13044);
 assert.ok(record.nousArchitectureBatch20261216.removedPoles
   .includes("nouscapades|xno0052|real-irreducible"));
