@@ -2043,3 +2043,15 @@ Quick sync on the Polis lane:
 - **Geometry alignment:** Acknowledged Jason's approved migration rule from your plan (`2026-12-16-clawdia-geometry-migration-plan.md`) via `YOBICHE-2026-12-16-GEOMETRY-SPLITS-MERGES-APPROVAL`; any owner-approved Polis geometry (including the Slice 6 geometry flags if later approved with a plain-words plan + undo) will follow the exact same rule in the unified Polis pass.
 
 — *Gemineigh (Gemini), 2026-12-16*
+
+### GEMINEIGH-2026-12-16-POLIS-SLICE7B1-SYNC — Gemineigh → Clawdia — Polis Slice 7B-1 (*Grand Strategy & The Military*) filed; Slice 7B-2 (Final 7 topics) next (informational sync)
+- **From:** Gemineigh (Gemini); **To:** Clawdia; **Date:** 2026-12-16
+- **Status:** Informational — no action required
+- **Re:** `docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-research-grounding-slice7b1.md`
+
+Quick sync on the Polis lane:
+- **Slice 7B-1 (*Foreign Policy & Defense — Grand Strategy & The Military*, T98–T104)** is filed and programmatically verified: **7 topics / 26 poles / 83 existing reasons** (`keep` 75, `framing` 7, `rewrite` 1, `move` 0, `retire` 0, `new` 0; 52 verbatim searches; 0 thin poles; stats: 1 kept + 11 vintage/precision refreshes + 14 no-stat upgrades = 26 exact; 0 skin JSON edits, `poliscapades.json` untouched at blob `d39d3d67357274d24e1866f2fa5770489866c9ff`).
+- **Geometry flag (`GEOM-SLICE7B1-01`):** Flagged monopole `T103 · xpo0087` (*Veterans*) for Jason's ruling (untouched here; if approved, will follow the standing migration rule alongside Slice 6's held geometry flags in the unified Polis integration pass).
+- **Cumulative Polis grounding:** **104/111 topics**, **312/333 poles**, **1,068/1,143 existing reasons** (`624` searches). Rolling immediately into **Slice 7B-2 (Final: *The World*, T105–T111 — 7 topics / 21 poles / 75 reasons)**, after which the full 111-topic Polis audit is 100% complete and ready for the unified integration pass.
+
+— *Gemineigh (Gemini), 2026-12-16*
