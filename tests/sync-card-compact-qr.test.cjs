@@ -73,6 +73,8 @@ function makeCtx(cu, catalog, ratings, actuals = null, veilPass = () => true) {
         sxNormalizeGenders: () => [],
         sxNormalizeOrientations: () => [],
         sxNormalizeRoles: () => [],
+        sxNormalizeSelfLabels: () => [],
+        sxSelfLabels: {},
         sxNormalizeAgeText: () => "",
         sxNormalizeLocationText: () => "",
         sxClampVeilLevel: v => Number(v) || 0,

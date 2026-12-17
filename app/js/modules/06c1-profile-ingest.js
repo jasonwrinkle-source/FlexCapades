@@ -226,6 +226,7 @@
             sxMigrateGeometrySplitsMerges(e, r, parked, dropped);
             sxMigratePolisUnified(e, r, parked, dropped);
             sxMigrateSexBatch1(e, r, parked, dropped);
+            sxMigrateSexProfileLabels(e, r, parked, dropped);
             sxMigrateWidgetFitShapes(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
@@ -821,6 +822,71 @@
                 Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
             }
             e.taxonomyVersion = "2026-12-17.2";
+        }
+
+        // Sex profile labels + gap topics (2026-12-17.3, Jason
+        // rulings 2026-12-17): BDSM archetypes (t0423), Top /
+        // bottom / side (t0407), and Erotic love styles (t0420)
+        // retired as rated topics; their poles live on as unrated
+        // self-declared "I call myself" profile labels. A
+        // pre-retirement rating archives exact in droppedKeys
+        // (kind "retired", old label kept) and is NEVER silently
+        // converted into a label — the profile editor suggests
+        // labels from the archived rating and the person confirms.
+        // Storage runs the same archive as v13 -> v14.
+        function sxMigrateSexProfileLabels(e, r, parked, dropped) {
+            if (!e || e.sampleProfile || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (skin && skin !== "sexcapades") return;
+            if (!skin && !Object.keys(e.ratings).some(function (k) { return /^t\d{4}$/.test(k); })) return;
+            var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
+            if (taxonomyVersion >= "2026-12-17.3") return;
+            var archive = {
+                t0407: "Top / bottom / side",
+                t0420: "Erotic love styles",
+                t0423: "BDSM archetypes"
+            };
+            var alreadyParked = function (rec) {
+                return (parked || []).concat(dropped || []).some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                        JSON.stringify(old.value) === JSON.stringify(rec.value);
+                });
+            };
+            Object.keys(archive).forEach(function (tid) {
+                ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+                    var map = e[section];
+                    if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                    var rec = { key: tid, section: section, value: map[tid],
+                        kind: "retired", label: archive[tid] };
+                    if (!alreadyParked(rec)) dropped.push(rec);
+                    delete map[tid];
+                });
+            });
+            var history = e.conversationHistory;
+            if (history && "object" == typeof history) {
+                [ "entries", "futureQuestions" ].forEach(function (section) {
+                    if (!Array.isArray(history[section])) return;
+                    var kept = [];
+                    history[section].forEach(function (entry) {
+                        var tid = entry && entry.topic;
+                        if (tid && Object.prototype.hasOwnProperty.call(archive, tid)) {
+                            var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: archive[tid] };
+                            if (!alreadyParked(rec)) dropped.push(rec);
+                        } else kept.push(entry);
+                    });
+                    history[section] = kept;
+                });
+                if (history.fatigue && "object" == typeof history.fatigue) {
+                    Object.keys(archive).forEach(function (tid) { delete history.fatigue[tid]; });
+                }
+            }
+            if (e.conversationFatigue && "object" == typeof e.conversationFatigue && e.conversationFatigue.topics) {
+                Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
+            }
+            e.taxonomyVersion = "2026-12-17.3";
         }
 
         // Widget-fit shape migration (owner rulings, 2026-11-30):
@@ -1793,7 +1859,7 @@
                 return n;
             }(i), c = sxAllocateProfileId(o);
             SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = sxValidProfileUuid(e.identity && e.identity.id) ? String(e.identity.id).toLowerCase() : sxValidProfileUuid(e.profileUuid) ? String(e.profileUuid).toLowerCase() : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(null != e.gender ? e.gender : e.identity && e.identity.gender), pz[c] = String(null != e.pronouns ? e.pronouns : e.identity && e.identity.pronouns || "").trim().slice(0, 60),
-            ot[c] = sxNormalizeOrientations(e.sexuality), st[c] = sxNormalizeRoles(e.roles || e.role), lt[c] = sxNormalizeAgeText(e.age), ct[c] = sxNormalizeLocationText(e.location),
+            ot[c] = sxNormalizeOrientations(e.sexuality), st[c] = sxNormalizeRoles(e.roles || e.role), sxSelfLabels[c] = sxNormalizeSelfLabels(e.selfDeclaredLabels || e.selfLabels), lt[c] = sxNormalizeAgeText(e.age), ct[c] = sxNormalizeLocationText(e.location),
             dt[c] = sxSanitizePhotoRecords(e.photos), ut[c] = sxNormalizeContactRecord(e.contact), nt[c] = String(null != e.aboutMe ? e.aboutMe : e.identity && e.identity.defaultAbout || "").trim().slice(0, 1500),
             it[c] = String(e.termsOfService || "").trim().slice(0, 1500), vpt[c] = sxClampVeilLevel(null != e.veil ? e.veil : e.net),
             vht[c] = Boolean(null != e.veilEnabled ? e.veilEnabled : e.netEnabled), at[c] = a, gt[c] = e.loaderState && "object" == typeof e.loaderState ? e.loaderState : {},

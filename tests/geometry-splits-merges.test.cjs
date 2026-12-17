@@ -168,12 +168,12 @@ vm.runInContext(ingest.slice(fnStart, fnEnd), ctx);
 
 // Storage v9 -> v10.
 const storage = readFileSync(join(root, "app/js/modules/09-profile-storage.js"), "utf8");
-assert.match(storage, /PROFILE_STORAGE_VERSION = 13/);
+assert.match(storage, /PROFILE_STORAGE_VERSION = 14/);
 const migStart = storage.indexOf("function migrateStoredProfilePayload");
 const migEnd = storage.indexOf("\n  function readStoredProfilePayload", migStart);
 const storageCtx = { console };
 vm.createContext(storageCtx);
-vm.runInContext("var PROFILE_STORAGE_VERSION = 13;\n" + storage.slice(migStart, migEnd), storageCtx);
+vm.runInContext("var PROFILE_STORAGE_VERSION = 14;\n" + storage.slice(migStart, migEnd), storageCtx);
 {
   const payload = { v: 9, profiles: {
     p1: { data: { skin: "sexcapades", taxonomyVersion: "2026-12-16",
@@ -182,7 +182,7 @@ vm.runInContext("var PROFILE_STORAGE_VERSION = 13;\n" + storage.slice(migStart, 
       ratings: { xpr0069: { advocacy: { "idealization-vs-raw-data-wrangling": 25 } } } }, savedAt: 2 },
   } };
   const out = storageCtx.migrateStoredProfilePayload(payload);
-  assert.equal(out.v, 13);
+  assert.equal(out.v, 14);
   assert.deepEqual(JSON.parse(JSON.stringify(out.profiles.p1.data.ratings)),
     { t0089: { give: 5, receive: 6 } }, "stored merge carries");
   assert.deepEqual(Object.keys(out.profiles.p2.data.ratings), [], "stored axis archives");
@@ -195,7 +195,7 @@ vm.runInContext("var PROFILE_STORAGE_VERSION = 13;\n" + storage.slice(migStart, 
   const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
   assert.match(share, /printed before those map topics were split and merged/);
   const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8");
-  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-17.2'/);
+  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-17.3'/);
   assert.match(lib, /cap_is_archived_geometry_row\(\$row\)/);
   assert.match(lib, /version < '2026-12-17.1'/, "Nous threshold at rulings reconciliation");
   for (const id of ["xpr0069", "xqa0050", "t0155", "t0312"])

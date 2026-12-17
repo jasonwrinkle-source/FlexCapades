@@ -312,6 +312,15 @@ def validate(skins_root, base_ref, strict_source):
             for added_tid in batch1.get("addedTopics", []):
                 if added_tid not in topics:
                     errors.append(f"{skin} added topic {added_tid} missing")
+            # Profile labels + gap topics (2026-12-17.3): retired
+            # identity topics absent, gap topics present.
+            labels_rec = record.get("sexProfileLabels20261217", {})
+            for retired_tid in labels_rec.get("retiredTopics", []):
+                if retired_tid in topics:
+                    errors.append(f"{skin} retired label topic {retired_tid} still present")
+            for added_tid in labels_rec.get("addedTopics", []):
+                if added_tid not in topics:
+                    errors.append(f"{skin} gap topic {added_tid} missing")
             # Live research poles are the Batch-1 truth (give/receive/
             # self and declared multi-pole keys alike); expected
             # reasonLists come from record.poles, re-frozen same landing.

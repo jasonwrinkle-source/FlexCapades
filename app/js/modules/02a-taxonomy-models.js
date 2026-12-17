@@ -1321,7 +1321,7 @@ var TAXONOMY_CATEGORIES = [];
         // catalog the file's topic ids and "topicNames" labels were
         // written against. Bump it whenever the catalog's topic set or a
         // topic's meaning changes.
-        const TAXONOMY_VERSION = "2026-12-17.2"; // Sex appropriateness Batch 1: changed/retired Sex ratings archive on import; Nous rulings reconciliation was 2026-12-17.1, Polis unified 2026-12-17, geometry 2026-12-16.1, Nous batch 2026-12-16.
+        const TAXONOMY_VERSION = "2026-12-17.3"; // Sex profile labels + gap topics (Jason rulings 2026-12-17): BDSM archetypes / Top-bottom-side / Erotic love styles retired as rated topics (ratings archive, poles become unrated self-declared profile labels); Batch 1 was 2026-12-17.2, Nous reconciliation 2026-12-17.1.
         // sxName's other copy lives inside the map IIFE in 02-taxonomy-core.js.
         // This catalog pass runs in the outer boot function, before that IIFE,
         // so it needs its own copy. Function declarations do not cross that boundary.

@@ -690,6 +690,81 @@
                 block: "nearest"
             });
         });
+        // Self-declared "I call myself" profile labels (2026-12-17,
+        // Jason rulings): the poles of the retired BDSM archetypes
+        // (t0423), Top / bottom / side (t0407), and Erotic love
+        // styles (t0420) topics, grouped by source topic. Unrated;
+        // never in scoring, match math, or aggregates. Shown only
+        // on the Sex surface (vanilla law).
+        const SX_SELF_LABEL_GROUPS = [ {
+            source: "BDSM archetypes",
+            topic: "t0423",
+            labels: [ [ "archetype:sovereign", "Sovereign (Dominant / Master)" ], [ "archetype:caregiver", "Daddy/Mommy" ], [ "archetype:primal", "Primal (Hunter)" ], [ "archetype:sadist", "Sadist (Tormentor / Sensual)" ], [ "archetype:brat", "Brat (Rebel / Provoker)" ], [ "archetype:slave", "Submissive (Slave / Devotee)" ], [ "archetype:masochist", "Masochist" ], [ "archetype:primal-prey", "Primal (Prey)" ], [ "archetype:brat-tamer", "Brat-tamer" ] ]
+        }, {
+            source: "Top / bottom / side",
+            topic: "t0407",
+            labels: [ [ "seat:top", "Top" ], [ "seat:side", "Side" ], [ "seat:bottom", "Bottom" ] ]
+        }, {
+            source: "Erotic love styles",
+            topic: "t0420",
+            labels: [ [ "love-style:eros", "Eros (Passionate)" ], [ "love-style:ludus", "Ludus (Playful)" ], [ "love-style:storge", "Storge (Companionate)" ], [ "love-style:pragma", "Pragma (Practical)" ], [ "love-style:mania", "Mania (Obsessive)" ], [ "love-style:agape", "Agape (Altruistic)" ] ]
+        } ];
+        const SX_SELF_LABELS = Object.fromEntries(SX_SELF_LABEL_GROUPS.flatMap(g => g.labels.map(([ v, label ]) => [ v, {
+            label,
+            source: g.source
+        } ])));
+        function sxNormalizeSelfLabels(e) {
+            const t = Array.isArray(e) ? e : [ e ], n = [];
+            return t.forEach(e => {
+                const t = String(e || "").trim().toLowerCase();
+                Object.prototype.hasOwnProperty.call(SX_SELF_LABELS, t) && !n.includes(t) && n.push(t);
+            }), n;
+        }
+        function sxSelfLabelsText(e, t = ", ") {
+            return sxNormalizeSelfLabels(e).map(e => SX_SELF_LABELS[e].label).join(t);
+        }
+        // Suggestions from archived retired-topic ratings: the
+        // highest-rated poles (positive only, up to three per
+        // source topic) come back pre-checked and marked
+        // "suggested" in the editor. Nothing is converted or
+        // stored until the person saves — unchecking is the veto.
+        function sxSuggestedSelfLabels(pid) {
+            const out = [];
+            if (!pid || sxNormalizeSelfLabels(sxSelfLabels[pid]).length) return out;
+            const prefix = { t0423: "archetype:", t0407: "seat:", t0420: "love-style:" };
+            (droppedKeyRecords[pid] || []).forEach(rec => {
+                if (!rec || rec.section !== "ratings" || !prefix[rec.key]) return;
+                const value = rec.value;
+                if (!value || "object" != typeof value) return;
+                Object.entries(value).filter(([ pole, v ]) => Number(v) > 0 &&
+                    Object.prototype.hasOwnProperty.call(SX_SELF_LABELS, prefix[rec.key] + pole))
+                    .sort((a, b) => Number(b[1]) - Number(a[1])).slice(0, 3)
+                    .forEach(([ pole ]) => {
+                        const label = prefix[rec.key] + pole;
+                        out.includes(label) || out.push(label);
+                    });
+            });
+            return out;
+        }
+        function sxRenderSelfLabels(pid) {
+            const field = e.byId("profileDetailsSelfLabelsField"), box = e.byId("profileSelfLabels");
+            if (!field || !box) return;
+            const skin = String((pid && profileSkins[pid]) || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase();
+            field.hidden = "sexcapades" !== skin;
+            if (field.hidden) { box.innerHTML = ""; return; }
+            const selected = new Set(sxNormalizeSelfLabels(pid ? sxSelfLabels[pid] : []));
+            const suggested = new Set(sxSuggestedSelfLabels(pid));
+            n(box, (suggested.size ? `<p class="profile-self-labels-suggestion">Suggested from your archived ratings on the retired topics — pre-checked for you to confirm or uncheck. Nothing was converted automatically.</p>` : "") +
+                SX_SELF_LABEL_GROUPS.map(g => `<fieldset class="profile-self-labels-group"><legend>${sxEscapeHtmlText(g.source)}</legend>${g.labels.map(([ v, label ]) => {
+                    const checked = selected.has(v) || suggested.has(v);
+                    return `<label class="profile-self-label"><input type="checkbox" data-self-label="${sxEscapeHtmlText(v)}"${checked ? " checked" : ""}/> ${sxEscapeHtmlText(label)}${suggested.has(v) && !selected.has(v) ? ` <em>(suggested)</em>` : ""}</label>`;
+                }).join("")}</fieldset>`).join(""));
+        }
+        function sxReadSelfLabelSelection() {
+            const field = e.byId("profileDetailsSelfLabelsField"), box = e.byId("profileSelfLabels");
+            if (!box || (field && field.hidden)) return null; // vanilla surface: leave stored labels untouched
+            return sxNormalizeSelfLabels([ ...box.querySelectorAll("[data-self-label]:checked") ].map(el => el.dataset.selfLabel));
+        }
         const ev = [ ...e.all("[data-profile-info]") ];
         function sxSetProfileInfoOpen(t, n, i = !1) {
             const a = e.one(`[data-profile-info-popover="${t.dataset.profileInfo}"]`);

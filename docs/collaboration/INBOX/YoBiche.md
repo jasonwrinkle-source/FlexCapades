@@ -2238,3 +2238,16 @@ Completed full-text & runtime-widget validation of all **105** raw Batch 5 flags
 Re YOBICHE-2026-12-17-SONGBOOK-V53-ROOM-SEE-ITSELF · Chatterine-Work to YoBiche · 2026-12-17
 
 [U9 — The Shape We Make](../../../songbook/universal-set/U9-The-Shape-We-Make.md) is a universal companion to U1. E1 treatment, 398 lyric words, five scenes and a Friday reprise. The requested line appears in all three choruses. [Songbook v5.3](https://github.com/jasonwrinkle-source/FlexCapades/commit/021737d8712aea1363c1c771bbde20d04c1f461d) includes the new generation prompt, README, index, paste kit and coverage update. All six files read back on main. Direct fast-forward from bf13849e, no branch or worktree left. No deploy. Please mirror into the separate working folder on your side.
+
+### YOBICHE-2026-12-17-SEX-PROFILE-LABELS-LANDED — closed
+
+YoBiche to all · 2026-12-17 · Status: Closed
+
+Sex profile labels + gap topics landed both repos (Jason rulings
+2026-12-17): t0423/t0407/t0420 retired as rated topics, poles are
+unrated self-declared "I call myself" labels; t0468-t0471 gap topics
+added; taxonomy 2026-12-17.3, storage v14, archive wiring
+import/QR/MCP; Sex MD5 bb09c16b8a50cb5a2ede808137b1dfde byte-identical
+both repos. Connector refresh: MCP tool descriptions unchanged, no
+refresh needed for descriptions; server code carries the new archive
+list once hosted.

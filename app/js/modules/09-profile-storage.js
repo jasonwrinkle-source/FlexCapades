@@ -7,7 +7,7 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 13;
+  var PROFILE_STORAGE_VERSION = 14;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -912,6 +912,76 @@ window.SX.sxInit(function () {
           prof.taxonomyVersion = "2026-12-17.2";
         });
         payload.v = 13;
+      }
+      if (v === 13) {
+        // v13 -> v14: Sex profile labels + gap topics
+        // (2026-12-17.3, Jason rulings 2026-12-17). BDSM
+        // archetypes (t0423), Top / bottom / side (t0407), and
+        // Erotic love styles (t0420) retired as rated topics;
+        // their poles are now unrated self-declared profile
+        // labels. Archive the exact old rating in droppedKeys
+        // and return unrated; never averaged, never silently
+        // converted into a label (the editor suggests, the
+        // person confirms). Import: sxMigrateSexProfileLabels.
+        var sexLabelsArchive = {
+          t0407: "Top / bottom / side",
+          t0420: "Erotic love styles",
+          t0423: "BDSM archetypes"
+        };
+        var sexLabelsSections = ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"];
+        var profiles14 = payload.profiles || {};
+        Object.keys(profiles14).forEach(function (pid) {
+          var entry = profiles14[pid];
+          var prof = entry && typeof entry === "object" && entry.data && typeof entry.data === "object"
+            ? entry.data : entry;
+          if (!prof || typeof prof !== "object" || prof.sampleProfile) return;
+          if (typeof prof.taxonomyVersion === "string" && prof.taxonomyVersion >= "2026-12-17.3") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          if (skin && skin !== "sexcapades") return;
+          if (!skin && !(prof.ratings && Object.keys(prof.ratings).some(function (k) { return /^t\d{4}$/.test(k); }))) return;
+          if (!Array.isArray(prof.droppedKeys)) prof.droppedKeys = [];
+          Object.keys(sexLabelsArchive).forEach(function (tid) {
+            sexLabelsSections.forEach(function (section) {
+              var map = prof[section];
+              if (!map || typeof map !== "object" || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+              var rec = { key: tid, section: section, value: map[tid],
+                kind: "retired", label: sexLabelsArchive[tid] };
+              var exists = prof.droppedKeys.some(function (old) {
+                return old && old.key === rec.key && old.section === rec.section &&
+                  JSON.stringify(old.value) === JSON.stringify(rec.value);
+              });
+              if (!exists) prof.droppedKeys.push(rec);
+              delete map[tid];
+            });
+          });
+          var history14 = prof.conversationHistory;
+          if (history14 && typeof history14 === "object") {
+            [ "entries", "futureQuestions" ].forEach(function (section) {
+              if (!Array.isArray(history14[section])) return;
+              var kept14 = [];
+              history14[section].forEach(function (entry) {
+                var tid = entry && entry.topic;
+                if (tid && Object.prototype.hasOwnProperty.call(sexLabelsArchive, tid)) {
+                  var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: sexLabelsArchive[tid] };
+                  var exists = prof.droppedKeys.some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                      JSON.stringify(old.value) === JSON.stringify(rec.value);
+                  });
+                  if (!exists) prof.droppedKeys.push(rec);
+                } else kept14.push(entry);
+              });
+              history14[section] = kept14;
+            });
+            if (history14.fatigue && typeof history14.fatigue === "object") {
+              Object.keys(sexLabelsArchive).forEach(function (tid) { delete history14.fatigue[tid]; });
+            }
+          }
+          if (prof.conversationFatigue && typeof prof.conversationFatigue === "object" && prof.conversationFatigue.topics) {
+            Object.keys(sexLabelsArchive).forEach(function (tid) { delete prof.conversationFatigue.topics[tid]; });
+          }
+          prof.taxonomyVersion = "2026-12-17.3";
+        });
+        payload.v = 14;
       }
       v = payload.v;
     }

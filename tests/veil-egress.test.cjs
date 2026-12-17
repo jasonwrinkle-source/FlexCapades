@@ -114,6 +114,8 @@ const ctx = vm.createContext({
     sxNormalizeGenders: () => [],
     sxNormalizeOrientations: () => [],
     sxNormalizeRoles: () => [],
+    sxNormalizeSelfLabels: () => [],
+    sxSelfLabels: {},
     sxNormalizeAgeText: () => "",
     sxNormalizeLocationText: () => "",
     sxClonePhotoRecords: () => [],

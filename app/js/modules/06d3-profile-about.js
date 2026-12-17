@@ -804,7 +804,7 @@
             }
             zy = null, sxCloseAddMenu(), sxCloseSampleSubmenus(), sxCloseModalDialog(kg), Hy = t && vt[t] ? t : null;
             const i = Hy ? sxNormalizeGenders(rt[Hy]) : [];
-            Hg.value = Hy ? wt[Hy] : "", sxApplyGenderSelection(i), sxApplyOrientationSelection(Hy ? ot[Hy] : []), sxApplyRoleSelection(Hy ? st[Hy] : []), Pz.value = Hy ? String(pz[Hy] || "") : "",
+            Hg.value = Hy ? wt[Hy] : "", sxApplyGenderSelection(i), sxApplyOrientationSelection(Hy ? ot[Hy] : []), sxApplyRoleSelection(Hy ? st[Hy] : []), sxRenderSelfLabels(Hy), Pz.value = Hy ? String(pz[Hy] || "") : "",
             Kg.value = Hy ? sxNormalizeAgeText(lt[Hy]) : "", zg.value = Hy ? sxNormalizeLocationText(ct[Hy]) : "", sxFillContactFields(Hy ? ut[Hy] : null),
             im.value = Hy ? String(nt[Hy] || "") : "", rm.value = Hy ? String(it[Hy] || "") : "",
             sxRefreshAboutCounts(), Wy = Hy ? sxClonePhotoRecords(dt[Hy]) : [], lm.value = "", sxRenderPhotoThumbs(), sxRenderTimingSummary(Hy),
@@ -848,7 +848,7 @@
         }
         function sxSaveProfileDetails(e = null, t = "auto") {
             sxScoringProfileIds();
-            const typedName = Hg.value.trim().replace(/\s+/g, " "), n = typedName || "New profile", nameWasBlank = !typedName, i = sxReadGenderSelection(), a = sxReadOrientationSelection(), r = sxReadRoleSelection(), o = sxNormalizeAgeText(Kg.value), s = sxNormalizeLocationText(zg.value), l = Hy, c = sxClonePhotoRecords(Wy), d = l ? sxClampVeilLevel(vpt[l]) : 50, u = readContactBlocks();
+            const typedName = Hg.value.trim().replace(/\s+/g, " "), n = typedName || "New profile", nameWasBlank = !typedName, i = sxReadGenderSelection(), a = sxReadOrientationSelection(), r = sxReadRoleSelection(), sxLabelsRead = sxReadSelfLabelSelection(), sxLabels = null === sxLabelsRead ? sxNormalizeSelfLabels(Hy ? sxSelfLabels[Hy] : []) : sxLabelsRead, o = sxNormalizeAgeText(Kg.value), s = sxNormalizeLocationText(zg.value), l = Hy, c = sxClonePhotoRecords(Wy), d = l ? sxClampVeilLevel(vpt[l]) : 50, u = readContactBlocks();
             if (Kg.value.trim() && !o) return sxMarkFieldInvalid("profileDetailsAgeField", "profileDetailsAgeError", !0, "Enter an age from 18 to 120."),
             sm.textContent = "Check the age and try again." + (jY ? ` Then your ${jY} opens.` : ""), void (Kg.focus(), jY && sm.scrollIntoView({ block: "nearest" }));
             sxMarkFieldInvalid("profileDetailsNameField", "profileDetailsNameError", !1), sxMarkFieldInvalid("profileDetailsGenderField", "profileDetailsGenderError", !1), sxMarkFieldInvalid("profileDetailsSexualityField", "profileDetailsSexualityError", !1);
@@ -866,7 +866,7 @@
                 (_g.open || _g.hasAttribute("open")) && sxCloseModalDialog(_g);
             }), Hy = null, Wy = [], lm.value = "", Uy = "", Gy = [], l) {
                 if (!vt[l]) return;
-                const u = wt[l] !== n || JSON.stringify(sxNormalizeGenders(rt[l])) !== JSON.stringify(i) || JSON.stringify(sxNormalizeOrientations(ot[l])) !== JSON.stringify(a) || JSON.stringify(sxNormalizeRoles(st[l])) !== JSON.stringify(r) || sxNormalizeAgeText(lt[l]) !== o || sxNormalizeLocationText(ct[l]) !== s || JSON.stringify(sxClonePhotoRecords(dt[l])) !== JSON.stringify(c) || JSON.stringify(sxNormalizeContactRecord(ut[l])) !== JSON.stringify(p) || String(nt[l] || "") !== h || String(it[l] || "") !== g || sxClampVeilLevel(vpt[l]) !== d || String(pz[l] || "") !== q;
+                const u = wt[l] !== n || JSON.stringify(sxNormalizeGenders(rt[l])) !== JSON.stringify(i) || JSON.stringify(sxNormalizeOrientations(ot[l])) !== JSON.stringify(a) || JSON.stringify(sxNormalizeRoles(st[l])) !== JSON.stringify(r) || JSON.stringify(sxNormalizeSelfLabels(sxSelfLabels[l])) !== JSON.stringify(sxLabels) || sxNormalizeAgeText(lt[l]) !== o || sxNormalizeLocationText(ct[l]) !== s || JSON.stringify(sxClonePhotoRecords(dt[l])) !== JSON.stringify(c) || JSON.stringify(sxNormalizeContactRecord(ut[l])) !== JSON.stringify(p) || String(nt[l] || "") !== h || String(it[l] || "") !== g || sxClampVeilLevel(vpt[l]) !== d || String(pz[l] || "") !== q;
                 // Identity (2026-12-16): gender/pronouns are identity
                 // defaults and always update; name/about are this
                 // map's overrides and become the cross-map defaults
@@ -880,7 +880,7 @@
                     pronouns: q
                 };
                 const identChanged = !identBefore || JSON.stringify(profileIdentities[l]) !== JSON.stringify(identBefore);
-                return wt[l] = n, rt[l] = i, ot[l] = a, st[l] = r, pz[l] = q, lt[l] = o, ct[l] = s, dt[l] = c,
+                return wt[l] = n, rt[l] = i, ot[l] = a, st[l] = r, sxSelfLabels[l] = sxLabels, pz[l] = q, lt[l] = o, ct[l] = s, dt[l] = c,
                 ut[l] = p, nt[l] = h, it[l] = g, vpt[l] = d, (u || identChanged) && sxTouchProfile(l), sxSendConsentedSurvey("save", l), void requestAnimationFrame(() => {
                     sxRenderProfileTabs(), sxRequestMapPaint({
                         animate: !1
@@ -888,7 +888,7 @@
                 });
             }
             const y = sxAllocateProfileId(n);
-            SX_PROFILE_RECORD_LISTS.forEach(e => e[y] = {}), wt[y] = n, rt[y] = i, ot[y] = a, st[y] = r, pz[y] = q, lt[y] = o, ct[y] = s,
+            SX_PROFILE_RECORD_LISTS.forEach(e => e[y] = {}), wt[y] = n, rt[y] = i, ot[y] = a, st[y] = r, sxSelfLabels[y] = sxLabels, pz[y] = q, lt[y] = o, ct[y] = s,
             dt[y] = c, ut[y] = p, nt[y] = h, it[y] = g, vpt[y] = d, vht[y] = !1, profileUuids[y] = makeProfileUuid(), sampleProfileFlags[y] = !1,
             profileIdentities[y] = { id: profileUuids[y], defaultName: n, defaultAbout: h, gender: i.slice(), pronouns: q },
             sxTouchProfile(y), sxAdoptDraftRatings(y),

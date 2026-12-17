@@ -402,9 +402,10 @@
             if (sxTaxonomyVersion < "2026-12-17" && e.sk === "poliscapades") {
                 throw new Error("This QR card was printed before the Polis map was rebuilt, so its Polis ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
             }
-            // Sex appropriateness Batch 1 (2026-12-17.2) changed Sex
-            // topic indices and meanings (368 -> 377 topics).
-            if (sxTaxonomyVersion < "2026-12-17.2" && e.sk === "sexcapades") {
+            // Sex appropriateness Batch 1 (2026-12-17.2, 368 -> 377
+            // topics) and profile labels + gap topics (2026-12-17.3,
+            // 377 -> 378) changed Sex topic indices and meanings.
+            if (sxTaxonomyVersion < "2026-12-17.3" && e.sk === "sexcapades") {
                 throw new Error("This QR card was printed before the Sex map was rebuilt, so its Sex ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
             }
             return (e.t || []).forEach(e => {
@@ -420,6 +421,7 @@
                 pronouns: e.p || "",
                 sexuality: e.s || [],
                 roles: e.w || [],
+                selfDeclaredLabels: Array.isArray(e.sl) ? e.sl : [],
                 age: e.y || "",
                 location: e.l || "",
                 contact: e.c || {},
@@ -755,6 +757,13 @@
                 pronouns: String(pz[e] || ""),
                 sexuality: sxNormalizeOrientations(ot[e]),
                 roles: sxNormalizeRoles(st[e]),
+                // Self-declared "I call myself" labels (2026-12-17):
+                // unrated, never scored; Sex profiles only, so they
+                // never leak unlabelled into vanilla exports.
+                ...(("sexcapades" === (profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades")) && "function" == typeof sxNormalizeSelfLabels && sxNormalizeSelfLabels(sxSelfLabels[e]).length ? {
+                    selfDeclaredLabels: sxNormalizeSelfLabels(sxSelfLabels[e]),
+                    selfDeclaredLabelsNote: "Self-declared labels (I call myself) — unrated, never used in scoring or matching."
+                } : {}),
                 age: sxNormalizeAgeText(lt[e]),
                 location: sxNormalizeLocationText(ct[e]),
                 photos: sxClonePhotoRecords(dt[e]),

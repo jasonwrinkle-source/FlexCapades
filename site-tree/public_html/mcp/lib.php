@@ -1819,7 +1819,7 @@ function cap_ratings_file(): string {
    or an older one) must never be read back or exported as if it meant
    the new question. The row stays in the private file as archive;
    reads skip it. New rows stamp the current taxonomy version. */
-const CAP_TAXONOMY_VERSION = '2026-12-17.2';
+const CAP_TAXONOMY_VERSION = '2026-12-17.3';
 const CAP_NOUS_ARCHIVED_TOPICS = [
     'xno0002' => true, 'xno0008' => true, 'xno0010' => true,
     'xno0030' => true, 'xno0035' => true, 'xno0040' => true,
@@ -2013,6 +2013,23 @@ function cap_is_archived_sex_batch1_row(array $row): bool {
     return !is_string($version) || $version < '2026-12-17.2';
 }
 
+/* Sex profile labels + gap topics (2026-12-17.3): BDSM archetypes,
+   Top / bottom / side, and Erotic love styles retired as rated
+   topics (poles are now unrated self-declared profile labels);
+   pre-retirement rows archive the same way. */
+const CAP_SEX_LABELS_ARCHIVED_TOPICS = [
+    't0407' => true,
+    't0420' => true,
+    't0423' => true,
+];
+
+function cap_is_archived_sex_labels_row(array $row): bool {
+    if (($row['skin'] ?? null) !== 'sexcapades') return false;
+    if (!isset(CAP_SEX_LABELS_ARCHIVED_TOPICS[(string)($row['topic_id'] ?? '')])) return false;
+    $version = $row['taxonomy_version'] ?? '';
+    return !is_string($version) || $version < '2026-12-17.3';
+}
+
 function cap_record_rating_row(array $args, ?string $profileUuid): array {
     $entry = [
         'at' => gmdate('c'),
@@ -2042,6 +2059,7 @@ function cap_read_ratings(?string $profileUuid, int $limit = 200): array {
         if (cap_is_archived_geometry_row($row)) continue;
         if (cap_is_archived_polis_row($row)) continue;
         if (cap_is_archived_sex_batch1_row($row)) continue;
+        if (cap_is_archived_sex_labels_row($row)) continue;
         $out[] = $row;
     }
     return $limit > 0 ? array_slice($out, -$limit) : $out;

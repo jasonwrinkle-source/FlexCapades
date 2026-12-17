@@ -44,6 +44,11 @@
             checklist: "Yes / No / Maybe"
         };
         const sxActualRatings = Ve.actualRatings || (Ve.actualRatings = Object.create(null));
+        // Self-declared profile labels (2026-12-17, Jason rulings):
+        // "I call myself" labels from the retired BDSM archetypes /
+        // Top-bottom-side / Erotic love styles topics. Unrated,
+        // never in scoring/match math/aggregates; Sex surface only.
+        const sxSelfLabels = Ve.profileSelfLabels && "object" == typeof Ve.profileSelfLabels ? Ve.profileSelfLabels : (Ve.profileSelfLabels = {});
         // Cross-map identity defaults (2026-12-16, Jason): profileIdentities
         // holds, per loaded profile record, the identity that travels
         // between maps — {id, defaultName, defaultAbout, gender, pronouns}.

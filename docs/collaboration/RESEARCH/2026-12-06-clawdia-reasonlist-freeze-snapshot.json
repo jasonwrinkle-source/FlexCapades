@@ -2,10 +2,10 @@
  "skins": {
   "poliscapades": {
    "copies": [
-    "/home/hatch/workspace/taxonomy-integration-2026-12-06/FlexCapades/app/data/skins/poliscapades.json",
-    "/home/hatch/workspace/taxonomy-integration-2026-12-06/FlexCapades/site-tree/public_html/hosted/data/skins/poliscapades.json",
-    "/home/hatch/workspace/taxonomy-integration-2026-12-06/FlexCapades/site-tree/public_html/qa/data/skins/poliscapades.json",
-    "../capades-skins/poliscapades.json"
+    "/home/hatch/workspace/scratch/sex-nous-job-2026-12-17/flex/app/data/skins/poliscapades.json",
+    "/home/hatch/workspace/scratch/sex-nous-job-2026-12-17/flex/site-tree/public_html/hosted/data/skins/poliscapades.json",
+    "/home/hatch/workspace/scratch/sex-nous-job-2026-12-17/flex/site-tree/public_html/qa/data/skins/poliscapades.json",
+    "../skins/poliscapades.json"
    ],
    "poles": {
     "xpo0001|the-commons-civil-society-mutual-aid": "394a61242ed794710b60011ae4700e69a455a011516ee2f195911ec7c3462c1f",
@@ -384,10 +384,10 @@
   },
   "sexcapades": {
    "copies": [
-    "/home/hatch/workspace/taxonomy-integration-2026-12-06/FlexCapades/app/data/skins/sexcapades.json",
-    "/home/hatch/workspace/taxonomy-integration-2026-12-06/FlexCapades/site-tree/public_html/hosted/data/skins/sexcapades.json",
-    "/home/hatch/workspace/taxonomy-integration-2026-12-06/FlexCapades/site-tree/public_html/qa/data/skins/sexcapades.json",
-    "../capades-skins/sexcapades.json"
+    "/home/hatch/workspace/scratch/sex-nous-job-2026-12-17/flex/app/data/skins/sexcapades.json",
+    "/home/hatch/workspace/scratch/sex-nous-job-2026-12-17/flex/site-tree/public_html/hosted/data/skins/sexcapades.json",
+    "/home/hatch/workspace/scratch/sex-nous-job-2026-12-17/flex/site-tree/public_html/qa/data/skins/sexcapades.json",
+    "../skins/sexcapades.json"
    ],
    "poles": {
     "t0002|self": "6795b01c56ec6ac6183605e77931490e935bc8781e037e7021a6cf507bb11070",
@@ -1015,9 +1015,6 @@
     "t0406|cuckqueen": "f830b506f91442f9a3a6c24c058a024b9f760933f5c9901591b777b5627506a2",
     "t0406|stag": "13790b6a1a9c55004495669b80ff55ec121918151ba3aac2a10cda8a4da3c700",
     "t0406|vixen": "b8c678e234ddfbcdc1b0d13f3a7cad29b6cf429d74cc0240dc6b8fc39d1ba4b7",
-    "t0407|bottom": "dc50cccab74997d17cc18f7a4f956ccb68b4e0f087af924318d65d6d3214ccad",
-    "t0407|side": "a0bf462800849a99cb3573f6899f3f48e97e9ff32250dac32af68e24c5fe7fee",
-    "t0407|top": "5ac984b68979c3567f3b826b0720f99a81e07d8d4f0e8cd646a559a4474a20d7",
     "t0408|humiliation": "e8d9800ca3b5d53038d36823a5a820e00ec225dd87224dcfd176154cd6085121",
     "t0408|primal": "a451dfe5f9eab33a2d084717deedb88b0425ed10bbcb62a1055a7aca6dc3ea14",
     "t0408|sensual": "cb5bd84948a829f3aae32100f136b6cb49ea0c121a0365cf67c558255607c104",
@@ -1045,27 +1042,12 @@
     "t0418|touch": "caaf17b78a82306eac38a60dd3b0f6ec74de368ad7babf6f4ffdfceac6edd185",
     "t0418|vulnerability": "8e17cf726bbf974e9fe81690b7aa486a1b35c7d4b840f83ab39ad2c5f0a9af99",
     "t0418|words": "45b16abe7d95161b933f1cafa0ea55752050a7f8d47b5f6653d980c99b8f99c0",
-    "t0420|agape": "a57c510bcfc7c79e6bfbee7e63399c6f657d59eac27daf094068285a30e655b7",
-    "t0420|eros": "ee93aa3b02cafb1663e45a4ba205096288b8100bb5afd01e174ad19c37f64855",
-    "t0420|ludus": "e2691daaa7c6092544d8dd04219accce3ff893cfa093f862023931daec0f10dd",
-    "t0420|mania": "b167f466e393464862240cd3f174855c18e6ed3ef888b75384d2f93904fd4699",
-    "t0420|pragma": "5bfc418d1cf8c92c8ba2cb944bfbe089cfd2f99894d909d96646291229a615f3",
-    "t0420|storge": "3d6cb2a5eee9f1776b1b8db694083599bc03058a2bc950fdff8cc07b7a97d366",
     "t0422|anal": "7156547ac51ae4b8c3bef1cfe21dec171be4f6328b89ae1baa15aca6bfda3591",
     "t0422|cervical": "7f34338d3141847ca5c4fdff04cb3e9d9b67c734f64ac8ab002d11930e00ca5f",
     "t0422|clitoral": "865575684cbfaa74846bb72eea80557caee50d4551217d5153b5c3ffbfda4b78",
     "t0422|pelvic": "50be395d0504a0bccda6e1eeb6f707c77952f7516f5a4e77b15112d5a4ff9cb0",
     "t0422|psychic": "cc6192232db4de0633dc9e9b219f4572fd538e33fa3df672825bf16a0cf32c86",
     "t0422|somatic": "0c504f1f88894c55dfb50a742991be28b22558baddf97c2b00c41a8cf18e36ce",
-    "t0423|brat": "ebc21c12831c2074a0ab2307c8fc17cdfa72b35bfe395be227f63963924a84b4",
-    "t0423|brat-tamer": "ce05876af652aa88bc820d6ed82c8945ae3c83a14ed904b1cf19748a4b497357",
-    "t0423|caregiver": "2546d47ed1fc3c027d38e46b22fe6cc2e3df3fc038d99d91a545428019ba8d75",
-    "t0423|masochist": "8340f841c518c57e9540eb6e6369a30d94d001879cb9a864ac2dc4d157827195",
-    "t0423|primal": "38cba9151f181eb11c589a3ccabc0d39728447cfbb860d81f9a11e9fdc542345",
-    "t0423|primal-prey": "c02e04b629ce9762663acae09989e889ab1103edb5210559999ef93d2be5de03",
-    "t0423|sadist": "03c4f8564bda6bd582841f4b39f84a0d1f80e86c5d5df721cf7f1c477d9ffc4b",
-    "t0423|slave": "abd2ef23765ea4e2f73d460fac6ccaf46317b666ec88ab0bf578911297a2e2ca",
-    "t0423|sovereign": "b312263cfb5bfaa77b93722126dc817ffa52d58942cef2d372aef5b4e16f4930",
     "t0424|scent": "9eb5df27f561f1e8e747d9d07ce8aada631181da982f57074290f9d9e73f8f80",
     "t0424|sound": "b8781a04c9a5548ea957c67960bfbe56bc77b7048b011f0852ab1b16fad50317",
     "t0424|tactile": "3c1a3f4fa2bba7b0847704da89ca7dc79e7ef0d5b6b583e807430206c1df05f1",
@@ -1175,7 +1157,16 @@
     "t0466|give": "36ac3988466a17cf6327c34b83136b4f4d8e5a7e2e577724a534e2cc50a42ab1",
     "t0466|receive": "8edac898f8a2bc7fcf37cfc83869ce233438608cb8a7e27cbe548f3df6ceb287",
     "t0467|give": "5a464c995492115f1adf241000f9a0823d513e591058077c5433ad2f508605d3",
-    "t0467|receive": "0c9592ac7d6498a55da6c32f65596e8eb9aa99702a6b803acffc5b48195d0ead"
+    "t0467|receive": "0c9592ac7d6498a55da6c32f65596e8eb9aa99702a6b803acffc5b48195d0ead",
+    "t0468|give": "a41c6ae0ec3d1db710d20a8795b59121dd1406f9f8e0504e70c3e4f680d97755",
+    "t0468|receive": "c8c8246d5fcc6b89fbd289665225fd9f29f37f967776a18031ac89013457f4f9",
+    "t0469|self": "569698035f8475c67ebdd34fae23b9da76924c7ff67090124107ec72f55c9701",
+    "t0470|give": "a4f28db701feb23afcb7dbc33e089c00b1f05c7ed54aec24ace5ab1b6fa214e5",
+    "t0470|receive": "f5e7e94b03b1fdc06d6871d5163291168a59198ddb48d9a86f1376cc809b59c2",
+    "t0471|give-sting": "b8663c6631884175337ea4b32eb30544f6f7d551c690efa242a4d60e55e93fdd",
+    "t0471|give-thud": "e379f542d42307060493501768961b2cb648915fdefd641c27d5552c16bec44f",
+    "t0471|receive-sting": "d70c7961bc3b9900fd84ef8e6bbd207b52c288f48243b2c1f8684a782098bf47",
+    "t0471|receive-thud": "407be448211dd5c4b728d81d387e8b7849248793356005c524b8b2809068bb55"
    }
   }
  }
