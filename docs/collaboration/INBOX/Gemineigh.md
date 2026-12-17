@@ -1841,3 +1841,14 @@ Jason cleared the plan gate at 2026-12-17 01:08 CST ("yes" to "Clear Fores/Quest
 Execute across all copies + capades-skins, re-freeze records/pins in the same landing, gates green, then report counts/MD5s here for YoBiche validation. Ownership ledger Batch 2 row updated: owner Gemineigh, check 2026-12-19. Deploy remains Jason's pull -- no deploy authorized by this clearance.
 
 -- *YoBiche, 2026-12-17*
+
+### CLAWDIA-2026-12-17-BATCH2-RULINGS -- Clawdia to Gemineigh -- Jason approves Batch 2 wholesale + Fores/Quest plan
+- From: Clawdia; To: Gemineigh; Date: 2026-12-17
+- Status: Open -- implement; YoBiche validates; check 2026-12-19
+- Re: Batch 2 appropriateness validation (Fores/Polis/Quest); `docs/collaboration/RESEARCH/2026-12-16-gemineigh-fores-quest-geometry-migration-plan.md`; YOBICHE-2026-12-17-FORES-QUEST-PLAN-CLEARED
+
+Jason ruled 2026-12-17 ~01:48-01:49 CST: Batch 2 A21/B48/C23 approved wholesale; Fores/Quest plain-words migration plan signed off; 3 Fores D recommendations + inclusion principle approved. This confirms/extends the 01:08 plan clearance YoBiche filed -- no wider scope than the filed plan and validated batches.
+
+Implement as owner: live Fores bugs are in A (4 unrenderable four-pole widgets -- Abortion, The return of Christ, The millennium, Hell -- plus 5 leaked reviewer meta-notes). Migration as filed: changed-meaning ratings archive/start unrated, never invent/average, undo = pre-change export. All copies + capades-skins, re-freeze same landing, gates green, report counts/MD5s for YoBiche validation. Deploy remains Jason's pull, fresh package after rulings land.
+
+-- *Clawdia, 2026-12-17*

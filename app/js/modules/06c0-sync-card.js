@@ -336,7 +336,7 @@
                         return {
                             app: "capades",
                             version: 16,
-                            taxonomyVersion: "2026-12-17", // current TAXONOMY_VERSION; literal keeps extracted decoders self-contained
+                            taxonomyVersion: "2026-12-17.1", // current TAXONOMY_VERSION; literal keeps extracted decoders self-contained
                             profileName: (new TextDecoder).decode(t.slice(9, r)).trim() || "Shared hypermap",
                             ratings: o,
                             annotations: s,
@@ -638,7 +638,7 @@
                         const u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.keys(tt[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => [ l(e), sxNoteStringsFailSafe("sxSharedNoteStrings", pid, e).join(" ") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
                             a: "capades",
                             v: 8,
-                            tv: "2026-12-17",
+                            tv: "2026-12-17.1",
                             n: n ? wt[e] || "Profile" : "Shared profile",
                             r: d
                         };

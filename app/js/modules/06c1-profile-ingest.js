@@ -358,8 +358,32 @@
             if (skin && skin !== "nouscapades") return;
             if (!skin && !Object.keys(e.ratings).some(function (k) { return /^xno\d+$/.test(k); })) return;
             var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
-            if (taxonomyVersion >= "2026-12-16") return;
-            var archive = {
+            if (taxonomyVersion >= "2026-12-17.1") return;
+            // Two-stage archive: pre-2026-12-16 files archive the
+            // original batch list; retained-line files (2026-12-16
+            // through 2026-12-17) archive only topics whose meaning
+            // or ID shifted in the Nous pilot-rulings reconciliation
+            // (xno0061-xno0066 changed meaning between the lines).
+            var archive = taxonomyVersion >= "2026-12-16" ? {
+                xno0002: "How far a self can reach",
+                xno0030: "Should the moral circle keep expanding?",
+                xno0035: "How far should your concern reach?",
+                xno0040: "What is happening inside large language models?",
+                xno0042: "Do plants and fungal networks experience anything?",
+                xno0043: "Would an upload still be you?",
+                xno0046: "Is the cognitive light cone a good measure of a self?",
+                xno0047: "Platonic Space of Patterns",
+                xno0050: "Should we merge our minds with our tools?",
+                xno0053: "Does cognition need feeling?",
+                xno0054: "The combination problem",
+                xno0055: "Free will",
+                xno0061: "Precaution for possible machine sentience",
+                xno0062: "Would you choose to upload?",
+                xno0063: "What is mind, fundamentally?",
+                xno0064: "What makes a being count morally?",
+                xno0065: "Can a collective be a self?",
+                xno0066: "Consent to being reprogrammed"
+            } : {
                 xno0002: "Cognitive light cone: reach of concern",
                 xno0008: "Where a self ends",
                 xno0010: "The size of a self's goals",
@@ -378,7 +402,19 @@
                 xno0052: "Qualia, real or illusion?",
                 xno0053: "Does cognition need feeling?",
                 xno0054: "The combination problem",
-                xno0055: "Free will"
+                xno0055: "Free will",
+                xno0003: "Star radar",
+                xno0016: "Levin evidence",
+                xno0017: "Levin evidence",
+                xno0018: "Levin evidence",
+                xno0019: "Levin evidence",
+                xno0020: "Levin evidence",
+                xno0061: "Precaution for possible machine sentience",
+                xno0062: "Would you choose to upload?",
+                xno0063: "What is mind, fundamentally?",
+                xno0064: "What makes a being count morally?",
+                xno0065: "Can a collective be a self?",
+                xno0066: "Consent to being reprogrammed"
             };
             var alreadyParked = function (rec) {
                 return (parked || []).concat(dropped || []).some(function (old) {
@@ -425,7 +461,10 @@
             if (e.conversationFatigue && "object" == typeof e.conversationFatigue && e.conversationFatigue.topics) {
                 Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
             }
-            e.taxonomyVersion = "2026-12-16";
+            // Pre-batch files stamp 2026-12-16 so geometry/Polis
+            // migrations later in the chain still run; retained-line
+            // files already passed those and stamp current.
+            e.taxonomyVersion = taxonomyVersion >= "2026-12-16" ? "2026-12-17.1" : "2026-12-16";
         }
 
         // Geometry splits/merges (Jason approved 2026-12-16): six

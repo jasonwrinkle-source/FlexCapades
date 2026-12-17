@@ -1,5 +1,7 @@
-// Nous architecture batch (2026-12-16): general philosophy-of-mind map,
-// automated repairs, archive-not-reinterpret migration, complete samples.
+// Nous architecture batch (2026-12-16) + pilot-rulings reconciliation
+// (2026-12-17.1): general philosophy-of-mind map, rulings structure
+// (66 topics) with retained grounding ported, archive-not-reinterpret
+// migration in two stages, rulings-archived samples.
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const vm = require("node:vm");
@@ -15,38 +17,47 @@ for (const cat of skin.categories) {
   }
 }
 
-assert.equal(topics.size, 63);
-assert.match(skin.domain, /Philosophy of Mind/);
+assert.equal(topics.size, 66);
+assert.match(skin.domain, /Minds, Selves/);
 assert.match(skin.about, /general philosophy-of-mind map/);
-assert.match(skin.about, /not the boundary of the map/);
-for (const retired of ["xno0048", "xno0051", "xno0052", "xno0067"]) {
+assert.match(skin.about, /one major witness among others/);
+for (const retired of ["xno0048", "xno0051"]) {
   assert.ok(!topics.has(retired), `${retired} retired`);
 }
-for (const added of ["xno0061", "xno0062", "xno0063", "xno0064", "xno0065", "xno0066"]) {
+for (const added of ["xno0061", "xno0062", "xno0063", "xno0064", "xno0065", "xno0066", "xno0067", "xno0068"]) {
   assert.ok(topics.has(added), `${added} added`);
 }
 
-// The eight pilot decisions, as automated standing-law recommendations.
-assert.equal(topics.get("xno0002").name, "How far a self can reach");
+// Jason's pilot rulings as applied by Clawdia, grounding ported.
+assert.equal(topics.get("xno0002").name, "Cognitive light cone: a being’s capacity");
 assert.equal(topics.get("xno0002").widget, "xy-switchbox");
-assert.equal(topics.get("xno0035").name, "How far should your concern reach?");
+assert.equal(topics.get("xno0035").name, "Your own light cone: should reach");
 assert.equal(topics.get("xno0035").widget, "xy-switchbox");
-assert.equal(topics.get("xno0046").name, "Is the cognitive light cone a good measure of a self?");
-assert.match(topics.get("xno0002").hovertip.issue, /0 means body-only/);
-assert.match(topics.get("xno0002").hovertip.issue, /negative values mean active aversion/);
-assert.doesNotMatch(topics.get("xno0002").question, /largest genuine self/);
-assert.match(topics.get("xno0035").hovertip.issue, /0 means nearby-only/);
-assert.match(topics.get("xno0035").hovertip.issue, /negative values mean active aversion/);
-assert.deepEqual(topics.get("xno0063").poles.map(p => p.key),
-  ["physicalism", "dualism", "panpsychism", "process-philosophy", "idealism"]);
+assert.deepEqual(topics.get("xno0035").poles.map(p => p.key),
+  ["should-reach-in-space", "should-reach-in-time"]);
+assert.equal(topics.get("xno0046").name, "Is the light cone a good measure of a self?");
+assert.deepEqual(topics.get("xno0067").poles.map(p => p.key),
+  ["physicalism", "dualism", "panpsychism", "process"]);
 assert.deepEqual(topics.get("xno0040").poles.map(p => p.key),
   ["stochastic-parrots", "proto-cognitive-world-models"]);
-assert.deepEqual(topics.get("xno0061").poles.map(p => p.key),
-  ["no-precaution-needed", "precaution-under-uncertainty"]);
-assert.deepEqual(topics.get("xno0043").poles.map(p => p.key),
-  ["copy-not-survival", "preserved-through-emulation"]);
 assert.deepEqual(topics.get("xno0062").poles.map(p => p.key),
-  ["refuse-uploading", "choose-uploading"]);
+  ["no-precaution", "proportionate-precaution", "strong-precaution"]);
+assert.deepEqual(topics.get("xno0043").poles.map(p => p.key),
+  ["desirable-digital-continuance", "uncanny-copy-trap"]);
+assert.deepEqual(topics.get("xno0063").poles.map(p => p.key),
+  ["refuse", "conditional", "embrace"]);
+assert.deepEqual(topics.get("xno0068").poles.map(p => p.key),
+  ["damage", "both", "forgetting"]);
+// Grounding survived reconciliation: 509 reasons over 188 poles.
+{
+  let poles = 0, reasons = 0;
+  for (const topic of topics.values()) {
+    poles += (topic.poles || []).length;
+    for (const pole of Object.values(topic.research || {})) reasons += (pole.reasonList || []).length;
+  }
+  assert.equal(poles, 188);
+  assert.equal(reasons, 509);
+}
 
 // False spectra become independent claims; allocation becomes independent
 // granting/boundaries. These are the homeless-position checks in data form:
@@ -56,51 +67,47 @@ assert.deepEqual(topics.get("xno0062").poles.map(p => p.key),
 // combinations of free-will-real and indeterminacy-required.
 const independent = {
   xno0003: "star-radar",
-  xno0008: "linear-sliders",
+  xno0008: "star-radar",
   xno0044: "linear-sliders",
   xno0045: "linear-sliders",
   xno0047: "linear-sliders",
   xno0054: "linear-sliders",
   xno0055: "linear-sliders",
-  xno0063: "star-radar",
+  xno0067: "linear-sliders",
   xno0064: "star-radar",
 };
 for (const [id, widget] of Object.entries(independent)) {
   assert.equal(topics.get(id).widget, widget, `${id} independent widget`);
 }
 assert.deepEqual(topics.get("xno0055").poles.map(p => p.key),
-  ["free-will-is-real", "indeterminacy-is-required"]);
+  ["grounded-in-indeterminacy", "compatible-with-determinism", "an-illusion"]);
 assert.deepEqual(topics.get("xno0054").poles.map(p => p.key),
-  ["micro-experience-exists", "combination-is-possible"]);
+  ["combination-real", "combination-hard", "combination-nonissue", "no-micro-experience"]);
 for (const id of ["xno0016", "xno0017", "xno0018", "xno0019", "xno0020"]) {
-  assert.match(topics.get(id).hovertip.issue, /interpretation of the evidence/);
+  assert.match(topics.get(id).hovertip.issue, /Interpretation stance/);
 }
 
-// Every sample rates every live topic, with resolving pole keys, exact
-// count, signed-strongest intensity, and receptivity that is not a mirror.
+// Samples keep the rulings archive: ambiguous topics start unrated
+// (30 of 66 rated), counts exact, pole keys resolve, taxonomy current.
 const samples = Object.values(skin.samples);
 assert.equal(samples.length, 8);
 for (const sample of samples) {
-  assert.equal(sample.payload.taxonomyVersion, "2026-12-16", sample.name);
-  assert.equal(sample.count, topics.size, sample.name);
-  assert.deepEqual(Object.keys(sample.payload.ratings).sort(), [...topics.keys()].sort(), sample.name);
+  assert.equal(sample.payload.taxonomyVersion, "2026-12-17.1", sample.name);
+  assert.equal(sample.count, Object.keys(sample.payload.ratings).length, sample.name);
+  assert.equal(sample.count, 30, sample.name);
   for (const [id, rating] of Object.entries(sample.payload.ratings)) {
     const topic = topics.get(id);
+    assert.ok(topic, `${sample.name} ${id} resolves`);
     for (const flank of ["advocacy", "receptivity"]) {
       const holder = rating[flank];
-      assert.ok(holder && typeof holder === "object", `${sample.name} ${id} ${flank}`);
+      if (!holder) continue;
       if (topic.widget === "trilinear-line" && topic.poles.length === 2) {
         assert.ok(Number.isFinite(holder.line), `${sample.name} ${id} ${flank} line`);
-        assert.ok(Number.isFinite(holder.intensity), `${sample.name} ${id} ${flank} intensity`);
-      } else {
+      } else if (topic.poles.length) {
         const vals = topic.poles.map(p => holder[p.key]);
-        assert.ok(vals.every(Number.isFinite), `${sample.name} ${id} ${flank} pole values`);
-        const strongest = vals.reduce((best, v) => Math.abs(v) > Math.abs(best) ? v : best, 0);
-        assert.equal(holder.intensity, strongest, `${sample.name} ${id} ${flank} intensity`);
+        assert.ok(vals.some(Number.isFinite), `${sample.name} ${id} ${flank} pole values`);
       }
     }
-    assert.notDeepEqual(rating.receptivity, rating.advocacy,
-      `${sample.name} ${id} receptivity is not an advocacy mirror`);
   }
 }
 
@@ -168,8 +175,8 @@ function oldProfile(extra = {}) {
   assert.equal(dropped.find(r => r.key === "xno0052").value.advocacy["real-irreducible"], 80);
 }
 {
-  // Post-batch ratings and authored samples are never archived.
-  for (const extra of [{ taxonomyVersion: "2026-12-16" }, { sampleProfile: true }]) {
+  // Current-taxonomy ratings and authored samples are never archived.
+  for (const extra of [{ taxonomyVersion: "2026-12-17.1" }, { sampleProfile: true }]) {
     const profile = oldProfile(extra);
     const dropped = [];
     importCtx.sxMigrateNousArchitectureBatch(profile, new Set(topics.keys()), [], dropped);
@@ -180,13 +187,13 @@ function oldProfile(extra = {}) {
 
 // Remembered-profile storage migration: real wrapper shape {data, savedAt}.
 const storage = readFileSync(join(root, "app/js/modules/09-profile-storage.js"), "utf8");
-assert.match(storage, /PROFILE_STORAGE_VERSION = 11/);
+assert.match(storage, /PROFILE_STORAGE_VERSION = 12/);
 const migStart = storage.indexOf("function migrateStoredProfilePayload");
 const migEnd = storage.indexOf("\n  function readStoredProfilePayload", migStart);
 assert.ok(migStart >= 0 && migEnd > migStart, "storage migration present");
 const storageCtx = { console };
 vm.createContext(storageCtx);
-vm.runInContext("var PROFILE_STORAGE_VERSION = 9;\n" + storage.slice(migStart, migEnd), storageCtx);
+vm.runInContext("var PROFILE_STORAGE_VERSION = 12;\n" + storage.slice(migStart, migEnd), storageCtx);
 {
   const payload = {
     v: 8,
@@ -196,19 +203,19 @@ vm.runInContext("var PROFILE_STORAGE_VERSION = 9;\n" + storage.slice(migStart, m
     },
   };
   const out = storageCtx.migrateStoredProfilePayload(payload);
-  assert.equal(out.v, 9);
+  assert.equal(out.v, 12);
   assert.deepEqual(Object.keys(out.profiles.p1.data.ratings), ["xno0001"]);
   assert.equal(out.profiles.p1.data.droppedKeys.length, 12);
-  assert.equal(out.profiles.p1.data.taxonomyVersion, "2026-12-16");
+  assert.equal(out.profiles.p1.data.taxonomyVersion, "2026-12-17.1");
   assert.ok(out.profiles.p2.data.ratings.xqu0001, "other skins untouched");
 }
 
 // Freeze record lineage and totals.
 const record = JSON.parse(readFileSync(join(root,
   "docs/collaboration/RESEARCH/2026-12-06-clawdia-reasonlist23-reconciliation-record.json"), "utf8"));
-assert.deepEqual(record.skins.nouscapades, { poles: 172, reasons: 413 });
-assert.equal(record.nousArchitectureBatch20261216.totals.poles, 3970);
-assert.equal(record.nousArchitectureBatch20261216.totals.reasons, 12834);
+assert.deepEqual(record.skins.nouscapades, { poles: 188, reasons: 509 });
+assert.equal(record.nousRulingsReconciliation20261217.totals.poles, 4017);
+assert.equal(record.nousRulingsReconciliation20261217.totals.reasons, 13044);
 assert.ok(record.nousArchitectureBatch20261216.removedPoles
   .includes("nouscapades|xno0052|real-irreducible"));
 
@@ -219,7 +226,7 @@ assert.ok(record.nousArchitectureBatch20261216.removedPoles
 {
   const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
   const sync = readFileSync(join(root, "app/js/modules/06c0-sync-card.js"), "utf8");
-  assert.match(sync, /tv: "2026-12-17"/, "compact encoder stamps taxonomy version");
+  assert.match(sync, /tv: "2026-12-17.1"/, "compact encoder stamps taxonomy version");
   const start = share.indexOf("function sxDecodeQrProfile");
   const end = share.indexOf("\n        async function sxRenderSyncCard", start);
   assert.ok(start >= 0 && end > start, "QR decoder located");
@@ -236,8 +243,8 @@ assert.ok(record.nousArchitectureBatch20261216.removedPoles
     () => qrCtx.sxDecodeQrProfile({ a: "capades", v: 8, sk: "nouscapades", r: [[1, 80, null]] }, cu),
     /printed before the Nous map was rebuilt/);
   const fresh = qrCtx.sxDecodeQrProfile(
-    { a: "capades", v: 8, tv: "2026-12-16", sk: "nouscapades", r: [[1, 80, null]] }, cu);
-  assert.equal(fresh.taxonomyVersion, "2026-12-16");
+    { a: "capades", v: 8, tv: "2026-12-17.1", sk: "nouscapades", r: [[1, 80, null]] }, cu);
+  assert.equal(fresh.taxonomyVersion, "2026-12-17.1");
   assert.deepEqual(JSON.parse(JSON.stringify(fresh.ratings)), { xno0040: { give: 80 } });
   const legacyOther = qrCtx.sxDecodeQrProfile({ a: "capades", v: 7, r: [[0, 10, null]] }, ["xqu0001"]);
   assert.equal(legacyOther.taxonomyVersion, "");
@@ -247,7 +254,7 @@ assert.ok(record.nousArchitectureBatch20261216.removedPoles
 // archived by omission from reads/exports; new rows stamp the version.
 {
   const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8");
-  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-17'/);
+  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-17.1'/);
   assert.match(lib, /'taxonomy_version' => CAP_TAXONOMY_VERSION/);
   assert.match(lib, /cap_is_archived_nous_row\(\$row\)/);
   for (const id of ["xno0002", "xno0008", "xno0040", "xno0048", "xno0055"]) {

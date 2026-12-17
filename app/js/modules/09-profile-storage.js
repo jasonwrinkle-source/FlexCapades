@@ -7,7 +7,7 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 11;
+  var PROFILE_STORAGE_VERSION = 12;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -677,6 +677,88 @@ window.SX.sxInit(function () {
           prof.taxonomyVersion = "2026-12-17";
         });
         payload.v = 11;
+      }
+      if (v === 11) {
+        // v11 -> v12: Nous pilot-rulings reconciliation
+        // (2026-12-17.1). Topics whose meaning or ID shifted
+        // between the retained Nous line and the rulings line
+        // archive exact old ratings in droppedKeys and return
+        // unrated; never averaged or reinterpreted. Import path:
+        // sxMigrateNousArchitectureBatch retained-line stage.
+        var nousRulingsArchive = {
+          xno0002: "How far a self can reach",
+          xno0030: "Should the moral circle keep expanding?",
+          xno0035: "How far should your concern reach?",
+          xno0040: "What is happening inside large language models?",
+          xno0042: "Do plants and fungal networks experience anything?",
+          xno0043: "Would an upload still be you?",
+          xno0046: "Is the cognitive light cone a good measure of a self?",
+          xno0047: "Platonic Space of Patterns",
+          xno0050: "Should we merge our minds with our tools?",
+          xno0053: "Does cognition need feeling?",
+          xno0054: "The combination problem",
+          xno0055: "Free will",
+          xno0061: "Precaution for possible machine sentience",
+          xno0062: "Would you choose to upload?",
+          xno0063: "What is mind, fundamentally?",
+          xno0064: "What makes a being count morally?",
+          xno0065: "Can a collective be a self?",
+          xno0066: "Consent to being reprogrammed"
+        };
+        var nousSections = ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"];
+        var profiles12 = payload.profiles || {};
+        Object.keys(profiles12).forEach(function (pid) {
+          var entry = profiles12[pid];
+          var prof = entry && typeof entry === "object" && entry.data && typeof entry.data === "object"
+            ? entry.data : entry;
+          if (!prof || typeof prof !== "object" || prof.sampleProfile) return;
+          if (typeof prof.taxonomyVersion === "string" && prof.taxonomyVersion >= "2026-12-17.1") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          if (skin && skin !== "nouscapades") return;
+          if (!skin && !(prof.ratings && Object.keys(prof.ratings).some(function (k) { return /^xno\d+$/.test(k); }))) return;
+          if (!Array.isArray(prof.droppedKeys)) prof.droppedKeys = [];
+          Object.keys(nousRulingsArchive).forEach(function (tid) {
+            nousSections.forEach(function (section) {
+              var map = prof[section];
+              if (!map || typeof map !== "object" || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+              var rec = { key: tid, section: section, value: map[tid],
+                kind: "retired", label: nousRulingsArchive[tid] };
+              var exists = prof.droppedKeys.some(function (old) {
+                return old && old.key === rec.key && old.section === rec.section &&
+                  JSON.stringify(old.value) === JSON.stringify(rec.value);
+              });
+              if (!exists) prof.droppedKeys.push(rec);
+              delete map[tid];
+            });
+          });
+          var history12 = prof.conversationHistory;
+          if (history12 && typeof history12 === "object") {
+            [ "entries", "futureQuestions" ].forEach(function (section) {
+              if (!Array.isArray(history12[section])) return;
+              var kept12 = [];
+              history12[section].forEach(function (entry) {
+                var tid = entry && entry.topic;
+                if (tid && Object.prototype.hasOwnProperty.call(nousRulingsArchive, tid)) {
+                  var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: nousRulingsArchive[tid] };
+                  var exists = prof.droppedKeys.some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                      JSON.stringify(old.value) === JSON.stringify(rec.value);
+                  });
+                  if (!exists) prof.droppedKeys.push(rec);
+                } else kept12.push(entry);
+              });
+              history12[section] = kept12;
+            });
+            if (history12.fatigue && typeof history12.fatigue === "object") {
+              Object.keys(nousRulingsArchive).forEach(function (tid) { delete history12.fatigue[tid]; });
+            }
+          }
+          if (prof.conversationFatigue && typeof prof.conversationFatigue === "object" && prof.conversationFatigue.topics) {
+            Object.keys(nousRulingsArchive).forEach(function (tid) { delete prof.conversationFatigue.topics[tid]; });
+          }
+          prof.taxonomyVersion = "2026-12-17.1";
+        });
+        payload.v = 12;
       }
       v = payload.v;
     }

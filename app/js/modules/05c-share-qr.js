@@ -387,7 +387,7 @@
             // Refuse it loudly rather than silently reinterpreting it;
             // new cards carry tv (taxonomy version).
             const sxTaxonomyVersion = "string" == typeof e.tv ? e.tv : "";
-            if (sxTaxonomyVersion < "2026-12-16" &&
+            if (sxTaxonomyVersion < "2026-12-17.1" &&
                 (e.sk === "nouscapades" || Object.keys(o).some(id => /^xno\d+$/.test(id)))) {
                 throw new Error("This QR card was printed before the Nous map was rebuilt, so its Nous ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
             }

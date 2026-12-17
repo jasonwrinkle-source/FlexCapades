@@ -1283,7 +1283,7 @@ function cap_ratings_file(): string {
    or an older one) must never be read back or exported as if it meant
    the new question. The row stays in the private file as archive;
    reads skip it. New rows stamp the current taxonomy version. */
-const CAP_TAXONOMY_VERSION = '2026-12-17';
+const CAP_TAXONOMY_VERSION = '2026-12-17.1';
 const CAP_NOUS_ARCHIVED_TOPICS = [
     'xno0002' => true, 'xno0008' => true, 'xno0010' => true,
     'xno0030' => true, 'xno0035' => true, 'xno0040' => true,
@@ -1292,13 +1292,20 @@ const CAP_NOUS_ARCHIVED_TOPICS = [
     'xno0048' => true, 'xno0050' => true, 'xno0051' => true,
     'xno0052' => true, 'xno0053' => true, 'xno0054' => true,
     'xno0055' => true,
+    // Nous pilot rulings reconciliation (2026-12-17.1): rulings
+    // archive list plus retained-line shifted IDs xno0061-xno0066.
+    'xno0003' => true, 'xno0016' => true, 'xno0017' => true,
+    'xno0018' => true, 'xno0019' => true, 'xno0020' => true,
+    'xno0049' => true, 'xno0061' => true, 'xno0062' => true,
+    'xno0063' => true, 'xno0064' => true, 'xno0065' => true,
+    'xno0066' => true,
 ];
 
 function cap_is_archived_nous_row(array $row): bool {
     if (($row['skin'] ?? null) !== 'nouscapades') return false;
     if (!isset(CAP_NOUS_ARCHIVED_TOPICS[(string)($row['topic_id'] ?? '')])) return false;
     $version = $row['taxonomy_version'] ?? '';
-    return !is_string($version) || $version < '2026-12-16';
+    return !is_string($version) || $version < '2026-12-17.1';
 }
 
 /* Geometry splits/merges (2026-12-16.1): pre-geometry rows on split
