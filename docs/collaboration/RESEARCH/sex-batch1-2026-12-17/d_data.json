@@ -1,0 +1,1477 @@
+{
+ "slice": "D + scope/coverage additions",
+ "basis": "report.md D list + Jason rulings as dispatched 2026-12-17; fresh skin flex/app/data/skins/sexcapades.json (368 topics) checked for absence",
+ "absence_check": "kissing, non-foot massage (only t0368 Foot Massage), shower/bath, rope/shibari, suspension, blindfold/sensory deprivation, wax, breath restriction, negotiation, safer-sex, privacy, orientation: all absent as topics in fresh skin. Positions (t0318 etc.) and primal (t0358) now exist — skipped per ruling.",
+ "search_log": [
+  {
+   "group": "power/professional",
+   "queries": [
+    "female led relationship female supremacy kink why submissive men want it",
+    "professional dominatrix clients why hire pro domme research",
+    "male dominatrix counterpart professional male dominant clients women hire",
+    "male led relationship dominant husband submissive wife consensual why couples choose"
+   ]
+  },
+  {
+   "group": "race/size",
+   "queries": [
+    "BBC porn fetish racial stereotype size preference research critique",
+    "race play kink consent negotiation why people enjoy research",
+    "interracial dating attraction preference vs fetishization research partners of color",
+    "penis size preference women partners research larger preference study"
+   ]
+  },
+  {
+   "group": "public/edge/liquor",
+   "queries": [
+    "exhibitionism consensual audience sex club vs public sex risk being caught law",
+    "edge play BDSM definition risk aware consensual kink RACK",
+    "alcohol sex consent intoxication capacity research body shots drinking game",
+    "body shots liquor poured skin drinking game party erotic play"
+   ]
+  },
+  {
+   "group": "exclusivity/financial",
+   "queries": [
+    "monogamish open relationship sexually open romantically monogamous polyamory distinction research",
+    "financial domination findom why pay tribute submissive dominatrix research"
+   ]
+  },
+  {
+   "group": "scope",
+   "queries": [
+    "BDSM negotiation consent communication research safeword limits study",
+    "safer sex barriers condoms fluid bonding testing agreements polyamory kink",
+    "kink privacy discretion outing risk photos scene names community norms",
+    "sexual orientation attraction women men nonbinary bisexual pansexual spectrum research"
+   ]
+  },
+  {
+   "group": "coverage acts",
+   "queries": [
+    "kissing making out intimacy arousal research why people kiss",
+    "sensual massage partner intimacy touch relaxation research erotic massage",
+    "shower sex bath intimacy couples washing partner erotic care"
+   ]
+  },
+  {
+   "group": "coverage rope/sensation/breath",
+   "queries": [
+    "shibari rope bondage why people enjoy aesthetics trust nerve injury safety",
+    "rope suspension bondage risks nerve damage safety experienced riggers",
+    "blindfold sensory deprivation kink anticipation heightened sensation trust",
+    "wax play candle kink sensation temperature safety burns low temperature candles",
+    "breath play choking erotic asphyxiation risks death research no safe way"
+   ]
+  }
+ ],
+ "operations": [
+  {
+   "op": "modify",
+   "source_id": "t0017",
+   "ruling": "directional arms anchored: ruling woman vs submitting to her rule; ideology-only seat excluded (rate the seat you would take)",
+   "migration": "archive old ratings, start unrated; never carry/average (arm labels narrowed to seats)",
+   "topics": [
+    {
+     "name": "Female Supremacy",
+     "question": "A woman rules and her partner submits to her authority — are you the woman who rules, or the one who submits to her?",
+     "category_hint": "s0047",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "rule as the woman",
+       "reasons": [
+        {
+         "text": "Holders describe holding control as the point: clarity, responsibility, being listened to and obeyed, and setting the tone instead of accommodating everyone else.",
+         "source": "https://diemer.ai/kinkeria/guide/fetishes/femdom/"
+        },
+        {
+         "text": "For holders who frame it as female supremacy proper, her authority is the organising premise, not a scene costume — women leading is presented as the natural order the dynamic simply names.",
+         "source": "https://www.dominaplanet.com/"
+        },
+        {
+         "text": "Dommes describe enjoying control, creativity, attention and the trust placed in them; the reward is a partner who wants her rule rather than enduring it.",
+         "source": "https://www.kinkmatchmaker.com/guides/female-dominance"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "submit to a woman's rule",
+       "reasons": [
+        {
+         "text": "Submissive men describe relief from performing the lead: handing decisions to a competent woman puts down a script that never asked whether he wanted it.",
+         "source": "https://mistress.to/blog/submissive-men"
+        },
+        {
+         "text": "Structure is its own charge — rules, titles, check-ins and permission give the dynamic a spine, and service under her direction fulfils rather than diminishes.",
+         "source": "https://mistress.to/blog/submissive-men"
+        },
+        {
+         "text": "The inversion itself is erotic: mainstream stories treat a man not in charge as failure, so chosen surrender to her authority breaks that rule on purpose.",
+         "source": "https://ariawilde.com/library/guide/why-are-submissive-men-attracted-to-dominant-women.html"
+        }
+       ]
+      }
+     ],
+     "note": "Seat-anchored: rate ruling-as-the-woman or submitting-to-her. Believing the ideology without taking either seat is not rated here."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "ruling-man counterpart to Female Supremacy (Jason ruling)",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Male Supremacy",
+     "question": "A man rules and his partner submits to his authority — are you the man who rules, or the one who submits to him?",
+     "category_hint": "s0047",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "rule as the man",
+       "reasons": [
+        {
+         "text": "Holders describe leadership as responsibility carried for both: setting structure, making decisions and being accountable for a partner's safety inside agreed bounds.",
+         "source": "https://nclawyersforyou.com/dominance-and-submission-in-marriage/"
+        },
+        {
+         "text": "For traditional-role holders the asymmetry itself is the order they want — his headship and her submission named openly rather than negotiated away.",
+         "source": "https://static1.squarespace.com/static/5a4bef3fa803bb1a5d98b8ac/t/5e4ecf31c06c650359825f31/1582223154160/14-DeGrootCarmackQuinlanDDSexualityCulture.pdf"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "submit to a man's rule",
+       "reasons": [
+        {
+         "text": "Submissive partners describe safety in structure: yielding decisions to a trusted man is experienced as liberation and rest, not loss of agency, because the surrender is chosen.",
+         "source": "https://nclawyersforyou.com/dominance-and-submission-in-marriage/"
+        },
+        {
+         "text": "Clarity of roles removes negotiation over every detail; holders report peace, intimacy and erotic charge in knowing who leads and who follows.",
+         "source": "https://nclawyersforyou.com/dominance-and-submission-in-marriage/"
+        }
+       ]
+      }
+     ],
+     "note": "Counterpart to t0017 Female Supremacy; seat-anchored the same way. Consensual power exchange only — coercion is not this topic."
+    }
+   ]
+  },
+  {
+   "op": "modify",
+   "source_id": "t0021",
+   "ruling": "hire vs be-hired arms made explicit",
+   "migration": "archive old ratings, start unrated; never carry/average (arms re-anchored to hire/be-hired)",
+   "topics": [
+    {
+     "name": "Pro Domme",
+     "question": "Professional domination by a woman, for pay — do you hire her, or are you the domme who is hired?",
+     "category_hint": "s0047",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "be hired as the domme",
+       "reasons": [
+        {
+         "text": "Practitioners describe craft work: reading a client, pacing a scene and holding boundaries is skilled labour, and being paid for dominance itself is the professional identity.",
+         "source": "https://thekinkacademy.com/dictionary/pro-domme/"
+        },
+        {
+         "text": "Research on professional dominatrices finds the work analytical and caring as much as stern — she works out what a client actually needs beneath the fantasy he described.",
+         "source": "https://gigolo-victor.com/en/term/dominatrix/"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "hire a domme",
+       "reasons": [
+        {
+         "text": "Clients describe discretion plus expertise: she has heard the fantasy before, is not shocked, and the session is time-limited with no relationship attached.",
+         "source": "https://thejoyofpain.com/seeing-a-professional-dominant/"
+        },
+        {
+         "text": "Hiring lets a desire be explored without asking an uninterested partner to become someone they are not, and without the social complexity of a personal dynamic.",
+         "source": "https://thejoyofpain.com/seeing-a-professional-dominant/"
+        }
+       ]
+      }
+     ],
+     "note": "Arms are hire / be-hired. Usually no intercourse or genital contact; that boundary is part of the professional frame."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "male professional counterpart to Pro Domme (Jason ruling)",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Pro Dom",
+     "question": "Professional domination by a man, for pay — do you hire him, or are you the dom who is hired?",
+     "category_hint": "s0047",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "be hired as the dom",
+       "reasons": [
+        {
+         "text": "Male professional dominants exist but are rare outside the gay male market, so holders describe a trade built on reputation, screening and agreements fixed beforehand.",
+         "source": "https://gigolo-victor.com/en/term/pro-dom/"
+        },
+        {
+         "text": "Practitioners frame the work as carrying responsibility calmly: taking decisions off a client's hands inside limits she set, without raising his voice.",
+         "source": "https://bdsm-gigolo.com/en/hire-bdsm-gigolo/"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "hire a dom",
+       "reasons": [
+        {
+         "text": "Clients describe the same gain as with a domme — expertise and discretion — with masculine authority specifically what they are booking.",
+         "source": "https://bdsm-gigolo.com/en/hire-bdsm-gigolo/"
+        },
+        {
+         "text": "A professional is accountable in a way an app profile is not: experience, recommendations and settled terms before anyone meets.",
+         "source": "https://bdsm-gigolo.com/en/hire-bdsm-gigolo/"
+        }
+       ]
+      }
+     ],
+     "note": "Counterpart to t0021 Pro Domme; hire / be-hired arms."
+    }
+   ]
+  },
+  {
+   "op": "split",
+   "source_id": "t0230",
+   "ruling": "split size preference from race-specific script",
+   "migration": "archive old ratings, start unrated; never carry/average for both children",
+   "topics": [
+    {
+     "name": "Large cock",
+     "question": "Size itself, whoever it belongs to — do you want a large cock on a partner, or to be wanted for yours?",
+     "category_hint": "s0032",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "want it on a partner",
+       "reasons": [
+        {
+         "text": "Holders describe fullness, stretch and visual scale as the draw; preference research finds women selecting slightly larger than average, with circumference mattering at least as much as length.",
+         "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0133079"
+        },
+        {
+         "text": "For some the charge is symbolic — size read as masculinity and presence — and that reading works regardless of the partner's race.",
+         "source": "https://julietmonroe.com/library/guide/bbc-size-myth.html"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be wanted for mine",
+       "reasons": [
+        {
+         "text": "Being desired for size is experienced as affirmation of masculinity; holders enjoy a partner's appetite for what they have rather than anxiety about it.",
+         "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0133079"
+        },
+        {
+         "text": "Holders describe pride in a partner's reaction — the look, the stretch, being asked for — as the reward, separate from any script about who they are.",
+         "source": "https://julietmonroe.com/library/guide/bbc-size-myth.html"
+        }
+       ]
+      }
+     ],
+     "note": "Size only. Race-specific charge lives in the BBC script topic; do not rate it here.",
+     "statistic": "Prause et al. 2015 (PLoS ONE), 75 women choosing among 33 3D models: preferred 16.0 cm length / 12.2 cm circumference long-term, 16.3 / 12.7 cm one-time — slightly larger than average."
+    },
+    {
+     "name": "BBC script",
+     "question": "The race-specific script itself — a Black man cast as dominant, oversized and taboo — do you want that script aimed at you, or to be cast in it?",
+     "category_hint": "s0032",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "want the script",
+       "reasons": [
+        {
+         "text": "Holders name the bundle honestly: dominance, endurance, interracial taboo and contrast are the charge, not anatomy alone — the script promises a role, not a measurement.",
+         "source": "https://uniqueviolation.substack.com/p/bbc-biology-branding-and-the-making"
+        },
+        {
+         "text": "In cuckold and Queen-of-Spades fantasy the script carries symbolic weight — contrast, being second, being fully taken — as a narrative device holders knowingly use.",
+         "source": "https://julietmonroe.com/library/guide/bbc-size-myth.html"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be cast in the script",
+       "reasons": [
+        {
+         "text": "Some Black men holders enjoy being wanted as powerful and desired, on terms they set — the script is welcome when they control how it is played and can step out of it.",
+         "source": "https://dnbstories.com/2025/12/black-gay-men-bbc-dating-fetish.html"
+        },
+        {
+         "text": "Others describe the same attention as a box: expected to top, dominate and perform a stereotype, with personhood withheld — which is why this seat is rated separately from wanting it.",
+         "source": "https://evolvinghumanities.org/fetishisation-black-bodies-baartman-to-the-apps/"
+        }
+       ]
+      }
+     ],
+     "note": "A named porn-born script, not a biological claim: clinician-measured reviews find no race-linked size difference. Rate the script's appeal, seat by seat.",
+     "statistic": "Veale et al. 2015 reviewed clinician-measured studies of 15,521 men and found no evidence for penis-size differences linked to race; within-population variation dwarfs between-group differences."
+    }
+   ]
+  },
+  {
+   "op": "split",
+   "source_id": "t0269",
+   "ruling": "split consensual exhibition from bystander-risk play",
+   "migration": "archive old ratings, start unrated; never carry/average for both children",
+   "topics": [
+    {
+     "name": "Consensual exhibition",
+     "question": "Being watched by people who came to watch — clubs, events, invited audiences — do you perform, or watch?",
+     "category_hint": "s0051",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "perform for a consenting audience",
+       "reasons": [
+        {
+         "text": "Holders describe the audience's opted-in attention as the charge: exhibitionism inside ethical practice means observers who agreed to witness it.",
+         "source": "https://knowyourkinkcode.com/kink-codex/exhibitionism/"
+        },
+        {
+         "text": "Designated spaces make the thrill lawful and bounded — everyone present chose to be there, so display can be enjoyed without bystander risk.",
+         "source": "https://www.kinkspec.com/entry/public-sex"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "watch a consenting performance",
+       "reasons": [
+        {
+         "text": "Watching holders describe arousal at being trusted with the sight — invited voyeurism rather than peeping, with venue rules defining the distance.",
+         "source": "https://knowyourkinkcode.com/kink-codex/exhibitionism/"
+        },
+        {
+         "text": "The semi-public frame itself appeals: a room where desire is normal and nobody has to pretend not to look.",
+         "source": "https://www.kinkspec.com/entry/public-sex"
+        }
+       ]
+      }
+     ],
+     "note": "Audience consent is the anchor. Risk of being seen by people who did not opt in is the sibling topic."
+    },
+    {
+     "name": "Bystander-risk public play",
+     "question": "The risk of being seen by people who did not agree to watch — is the chance of discovery itself the draw?",
+     "category_hint": "s0051",
+     "risk": true,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "take the risk of being seen",
+       "reasons": [
+        {
+         "text": "Holders describe novelty and the small chance of discovery — a risk of being seen rather than intent to be seen — as the specific thrill.",
+         "source": "https://www.kinkspec.com/entry/public-sex"
+        },
+        {
+         "text": "Transgression is the engine for some: private acts in semi-public places feel electric precisely because a rule is being bent.",
+         "source": "https://www.lovedetour.com/dogging"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be the partner in the risk",
+       "reasons": [
+        {
+         "text": "Partners describe shared secrecy as intimacy — the two of you knowing what almost happened, with the danger held between you.",
+         "source": "https://www.kinkspec.com/entry/public-sex"
+        },
+        {
+         "text": "Others rate it low for the mirror reason: non-consenting bystanders, arrest and non-consensual filming are costs no thrill repays.",
+         "source": "https://www.lovedetour.com/dogging"
+        }
+       ]
+      }
+     ],
+     "note": "Risk-flagged: public indecency is a criminal offence in most jurisdictions and bystanders have not consented. Rating appeal is not endorsement."
+    }
+   ]
+  },
+  {
+   "op": "modify",
+   "source_id": "t0287",
+   "ruling": "anchor own/partner attraction; taboo charge moved to race play t0437",
+   "migration": "archive old ratings, start unrated; never carry/average (single rating becomes directional arms)",
+   "topics": [
+    {
+     "name": "Interracial Sex",
+     "question": "Partners of a different race from your own — do you want that difference in a partner, or to be wanted across it?",
+     "category_hint": "s0055",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "want a partner of another race",
+       "reasons": [
+        {
+         "text": "Holders describe attraction to the person and to difference itself — features, culture, novelty of not mirroring each other — without needing a taboo story.",
+         "source": "https://psycnet.apa.org/psycarticles/2027-12638-001.pdf"
+        },
+        {
+         "text": "For some it is simply where desire lands: their dating pool and fantasies have always crossed race, and sameness holds no pull.",
+         "source": "https://scienceinsights.org/what-is-sexual-racism-how-preference-masks-racial-bias/"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be wanted across race",
+       "reasons": [
+        {
+         "text": "Being desired across race can feel like being seen as desirable full stop, especially where holders' own group is usually desexualised or overlooked.",
+         "source": "https://scienceinsights.org/what-is-sexual-racism-how-preference-masks-racial-bias/"
+        },
+        {
+         "text": "Holders distinguish being wanted as a person from being fetishised: research finds explicit racial preference often read as reduction to race, which cools attraction — the welcome version keeps individuality first.",
+         "source": "https://psycnet.apa.org/psycarticles/2027-12638-001.pdf"
+        }
+       ]
+      }
+     ],
+     "note": "Attraction anchored to own/partner difference. If the charge is taboo, stereotype or racial power, that is t0437 Race play, not this topic."
+    }
+   ]
+  },
+  {
+   "op": "modify",
+   "source_id": "t0334",
+   "ruling": "defined as risk-appetite stance, give/receive kept; acts rated on their own topics",
+   "migration": "archive old ratings, start unrated; never carry/average (meaning narrowed from acts to stance)",
+   "topics": [
+    {
+     "name": "Edge Play",
+     "question": "Play whose risk preparation reduces but cannot remove — do you take a partner to that edge, or go there yourself?",
+     "category_hint": "s0058",
+     "risk": true,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "take a partner to their edge",
+       "reasons": [
+        {
+         "text": "Holders describe responsibility as the charge: naming the real risk, negotiating it in detail and holding the plan if something goes wrong.",
+         "source": "https://kinkchecklist.com/glossary/edge-play"
+        },
+        {
+         "text": "Edge is relative, not a fixed act list — the same practice is ordinary in one circle and edge in another, so the stance is about honest risk accounting (RACK), not bravado.",
+         "source": "https://www.kinkspec.com/entry/edgeplay"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be taken to my edge",
+       "reasons": [
+        {
+         "text": "Receiving holders describe trust at its limit: surrendering to a partner who knows the danger cannot be negotiated away and proceeds only with informed consent.",
+         "source": "https://en.wikipedia.org/wiki/edgeplay"
+        },
+        {
+         "text": "The rush is the nearness itself — almost losing control while knowing the risk was chosen soberly and can be stopped.",
+         "source": "https://kinkchecklist.com/glossary/edge-play"
+        }
+       ]
+      }
+     ],
+     "note": "Stance topic: rate appetite for irreducible risk, not any specific act. Breath, knife, fire etc. keep their own topics."
+    }
+   ]
+  },
+  {
+   "op": "split",
+   "source_id": "t0346",
+   "ruling": "split intoxication appeal from body-shot/mess play",
+   "migration": "archive old ratings, start unrated; never carry/average for both children",
+   "topics": [
+    {
+     "name": "Alcohol & loosening",
+     "question": "Drink as part of the erotic weather — loosening inhibitions, warming the night — do you pour, or drink?",
+     "category_hint": "s0061",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "loosen a partner with drink",
+       "reasons": [
+        {
+         "text": "Holders describe a shared drink as a threshold ritual: the evening shifts gear, talk gets honest, and desire is easier to say out loud.",
+         "source": "https://pubmed.ncbi.nlm.nih.gov/41025565/"
+        },
+        {
+         "text": "Matched drinking is read as mutual: research finds encounters seen as more consensual when both partners drank similar amounts, which is the version holders aim for.",
+         "source": "https://journals.sagepub.com/doi/10.1177/08862605231182378?icid=int.sj-abstract.citing-articles.4&"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be loosened by drink",
+       "reasons": [
+        {
+         "text": "Low levels of alcohol are reported to raise feelings of arousal and desire and make explicit communication easier for some holders.",
+         "source": "https://pubmed.ncbi.nlm.nih.gov/41025565/"
+        },
+        {
+         "text": "Holders describe permission they give themselves: a buzz quiets self-monitoring enough to ask for what they already wanted sober.",
+         "source": "https://pubmed.ncbi.nlm.nih.gov/41025565/"
+        }
+       ]
+      }
+     ],
+     "note": "Consent anchor: incapacitation ends consent; negotiation belongs sober. This rates appeal of loosening, not of anyone being unable to refuse."
+    },
+    {
+     "name": "Body shots & liquor mess",
+     "question": "Liquor on skin — poured, licked, drunk from a body — do you drink from them, or be drunk from?",
+     "category_hint": "s0061",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "drink from a body",
+       "reasons": [
+        {
+         "text": "Holders describe the game structure — salt, shot, lime placed on skin — as an excuse for closeness, laughter and mouths on bodies.",
+         "source": "https://www.leaf.tv/articles/how-to-drink-body-shots/"
+        },
+        {
+         "text": "The mess is part of it: sticky, silly, unpolished play that breaks party formality.",
+         "source": "https://www.drinklab.org/body-shot/"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be drunk from",
+       "reasons": [
+        {
+         "text": "Being the tray is exhibition and service at once: lying still, being looked at, feeling a mouth work across skin.",
+         "source": "https://www.leaf.tv/articles/how-to-drink-body-shots/"
+        },
+        {
+         "text": "Holders describe the vulnerability of being tasted in front of others as the charge, with consent and a clear stop as the frame.",
+         "source": "https://www.drinklab.org/body-shot/"
+        }
+       ]
+      }
+     ],
+     "note": "Mess/body play only; intoxication appeal is the sibling topic."
+    }
+   ]
+  },
+  {
+   "op": "split",
+   "source_id": "t0430",
+   "ruling": "split sexual permeability from romantic polyamory",
+   "migration": "archive old ratings, start unrated; never carry/average for both children",
+   "topics": [
+    {
+     "name": "Sexual exclusivity",
+     "question": "How permeable is the sexual boundary around a partnership, whatever the romantic shape?",
+     "category_hint": "s0054",
+     "risk": false,
+     "type": "triangle",
+     "poles": [
+      {
+       "key": "sexually-exclusive",
+       "label": "Sexually exclusive",
+       "reasons": [
+        {
+         "text": "Holders describe a singular private world: sexual focus kept inside the partnership makes the erotic bond distinct from every other relationship.",
+         "source": "https://www.kinkspec.com/relationship/monogamish"
+        },
+        {
+         "text": "Exclusivity removes comparison and logistics; desire has one address and both partners know it.",
+         "source": "https://www.edgepedia.org/non-monogamy"
+        }
+       ]
+      },
+      {
+       "key": "bounded-exceptions",
+       "label": "Bounded exceptions (monogamish)",
+       "reasons": [
+        {
+         "text": "Monogamish holders want the stability of a primary bond without pretending exceptions never happen: small, named, pre-agreed exceptions inside romantic exclusivity.",
+         "source": "https://www.kinkspec.com/relationship/monogamish"
+        },
+        {
+         "text": "Negotiated specificity is the appeal — a work-trip encounter or shared threesome agreed in advance, not discovered afterwards.",
+         "source": "https://www.kinkspec.com/relationship/monogamish"
+        }
+       ]
+      },
+      {
+       "key": "sexually-open",
+       "label": "Sexually open",
+       "reasons": [
+        {
+         "text": "Open holders describe outside sex as compatible with a primary romantic centre: novelty and autonomy without adding romantic partners.",
+         "source": "https://www.edgepedia.org/non-monogamy"
+        },
+        {
+         "text": "Research finds monogamous and non-monogamous people report similar relationship and sexual satisfaction overall, so holders frame openness as fit, not superiority.",
+         "source": "https://www.edgepedia.org/non-monogamy"
+        }
+       ]
+      }
+     ],
+     "note": "Sexual axis only. Romantic shape is the sibling topic; open-but-romantically-closed lives here.",
+     "statistic": "2025 meta-analysis (Journal of Sex Research), 35 studies, N=24,489: relationship satisfaction g=-0.05 and sexual satisfaction g=0.06 between monogamous and non-monogamous groups — effectively no difference."
+    },
+    {
+     "name": "Romantic exclusivity & polyamory",
+     "question": "How many people can be loved as partners at once, whatever the sexual rules?",
+     "category_hint": "s0054",
+     "risk": false,
+     "type": "triangle",
+     "poles": [
+      {
+       "key": "romantically-exclusive",
+       "label": "Romantically exclusive",
+       "reasons": [
+        {
+         "text": "Holders describe one romantic centre as depth rather than limit: all attachment, planning and future-building invested in a single bond.",
+         "source": "https://www.kinkspec.com/relationship/monogamish"
+        },
+        {
+         "text": "Romantic exclusivity can coexist with sexual exceptions; keeping love singular is the boundary these holders actually care about.",
+         "source": "https://www.kinkspec.com/relationship/monogamish"
+        }
+       ]
+      },
+      {
+       "key": "hierarchical-polyamory",
+       "label": "Hierarchical polyamory",
+       "reasons": [
+        {
+         "text": "Holders describe a primary partnership with secondary loves: hierarchy names real priorities — home, time, crisis — honestly instead of pretending all bonds are identical.",
+         "source": "https://www.edgepedia.org/non-monogamy"
+        },
+        {
+         "text": "Structure is the appeal: agreements about what primacy protects let additional relationships exist without threatening the core.",
+         "source": "https://www.edgepedia.org/non-monogamy"
+        }
+       ]
+      },
+      {
+       "key": "nonhierarchical-polyamory",
+       "label": "Non-hierarchical polyamory",
+       "reasons": [
+        {
+         "text": "Holders reject ranking loves: each relationship finds its own level, and no partner holds veto over another bond's meaning.",
+         "source": "https://www.edgepedia.org/non-monogamy"
+        },
+        {
+         "text": "Autonomy is the point — connections evolve honestly rather than being capped by a primary's permission.",
+         "source": "https://www.edgepedia.org/non-monogamy"
+        }
+       ]
+      }
+     ],
+     "note": "Romantic axis only; sexual permeability is the sibling topic."
+    }
+   ]
+  },
+  {
+   "op": "split",
+   "source_id": "t0435",
+   "ruling": "split directional pay/receive appeal from classification stance",
+   "migration": "archive old ratings, start unrated; never carry/average for both children",
+   "topics": [
+    {
+     "name": "Financial domination",
+     "question": "Money as the medium of power — do you receive tribute, or pay it?",
+     "category_hint": "s0047",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "receive tribute",
+       "reasons": [
+        {
+         "text": "Receiving holders describe control and being served: the submissive's felt loss is the tribute, and commanding it is the dominance.",
+         "source": "https://www.kinkspec.com/entry/findom"
+        },
+        {
+         "text": "For many it is also work on a continuum from lifestyle kink to commercial labour, done from home on their own terms.",
+         "source": "https://www.edgepedia.org/financial-domination"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "pay tribute",
+       "reasons": [
+        {
+         "text": "Paying holders describe surrender through resources: handing over money or financial control is itself the erotic act, with nothing owed back.",
+         "source": "https://www.kinkspec.com/entry/findom"
+        },
+        {
+         "text": "Money stands for status and agency, so giving it up to the point of real sacrifice produces release and humiliation holders seek.",
+         "source": "https://debrakaplancounseling.com/what-is-findom-therapist-perspective/"
+        }
+       ]
+      }
+     ],
+     "note": "Arms named by money direction. Whether findom counts as dominance at all is the sibling stance topic. Threatened exposure for payment is extortion, not this."
+    },
+    {
+     "name": "Findom classification",
+     "question": "What is financial domination, in your view — real dominance, a fetish, or exploitation?",
+     "category_hint": "s0047",
+     "risk": false,
+     "type": "triangle",
+     "poles": [
+      {
+       "key": "real-dominance",
+       "label": "Real dominance",
+       "reasons": [
+        {
+         "text": "Holders argue money is a real lever of power, so surrendering it is power exchange in its most literal form.",
+         "source": "https://www.kinkspec.com/entry/findom"
+        },
+        {
+         "text": "The dynamic has roles, protocol and ongoing control like any D/s, with tribute as service.",
+         "source": "https://www.edgepedia.org/financial-domination"
+        }
+       ]
+      },
+      {
+       "key": "fetish",
+       "label": "Fetish, not dominance",
+       "reasons": [
+        {
+         "text": "Holders argue the charge is the transfer itself, often with no relationship or authority beyond the send — a fetish for giving, not a power-exchange bond.",
+         "source": "https://debrakaplancounseling.com/what-is-findom-therapist-perspective/"
+        },
+        {
+         "text": "Reciprocity is not guaranteed and interaction is platform-mediated, which looks more like a kink transaction than dominance.",
+         "source": "https://www.edgepedia.org/financial-domination"
+        }
+       ]
+      },
+      {
+       "key": "exploitation",
+       "label": "Exploitation",
+       "reasons": [
+        {
+         "text": "Critics point to escalation and financial harm: what begins as occasional tribute can drain people who are not wealthy, whatever the consent frame.",
+         "source": "https://debrakaplancounseling.com/what-is-findom-therapist-perspective/"
+        },
+        {
+         "text": "The boundary with fraud and extortion is thin in practice, and holders of this view refuse the kink framing where real ruin is the product.",
+         "source": "https://www.edgepedia.org/financial-domination"
+        }
+       ]
+      }
+     ],
+     "note": "Classification stance only; pay/receive appeal is the sibling topic."
+    }
+   ]
+  },
+  {
+   "op": "modify",
+   "source_id": "t0437",
+   "ruling": "seats anchored, consent/negotiation explicit in question and note",
+   "migration": "archive old ratings, start unrated; never carry/average (arm labels anchored to negotiated seats)",
+   "topics": [
+    {
+     "name": "Race play",
+     "question": "Race, stereotype or racial role used as erotic material, negotiated in advance — do you direct it at a partner, or have it directed at you?",
+     "category_hint": "s0034",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "direct race play (negotiated)",
+       "reasons": [
+        {
+         "text": "Directing holders describe making power explicit: racial hierarchy already exists unspoken, and the scene stages it inside consent both parties built.",
+         "source": "https://www.moneysexnerd.com/raceplay-explained/"
+        },
+        {
+         "text": "Taboo voltage is the draw for some — among the strongest prohibitions available, eroticised only because a partner explicitly asked for that material.",
+         "source": "https://www.kinkspec.com/entry/race-play"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "receive race play (negotiated)",
+       "reasons": [
+        {
+         "text": "Receiving holders describe reclamation: choosing to be called or cast this way, in a context they control, takes power over dynamics they never chose.",
+         "source": "https://www.moneysexnerd.com/raceplay-explained/"
+        },
+        {
+         "text": "For some it is processing — staging a controlled version of inherited shame or trauma and finding agency inside it, with aftercare planned.",
+         "source": "https://sak.red/encyclopedia/race-play"
+        }
+       ]
+      }
+     ],
+     "note": "Consent anchor: prior explicit negotiation, safeword and aftercare are constitutive — without them it is not this topic. Seats are not symmetrical; who holds which role changes the meaning. Distinct from Interracial Sex (who partners are)."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "scope: negotiation infrastructure belongs on the map (Jason ruling)",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Negotiation style",
+     "question": "How should agreement be built before play — explicit talk, standing agreements, or reading each other in the moment?",
+     "category_hint": "s0045",
+     "risk": false,
+     "type": "triangle",
+     "poles": [
+      {
+       "key": "explicit-negotiation",
+       "label": "Explicit negotiation",
+       "reasons": [
+        {
+         "text": "Holders describe negotiation as intimacy itself: naming desires, limits, triggers, safewords and aftercare before a scene is what makes surrender safe to offer.",
+         "source": "https://www.davidmarius.com/blog/bdsm-negotiation-consent-as-a-contemplative-practice"
+        },
+        {
+         "text": "Explicitness protects the less powerful seat; arrangements must be stated, not tacit, because meanings of words like 'hard' differ.",
+         "source": "https://gigolo-victor.com/en/term/negotiation/"
+        }
+       ]
+      },
+      {
+       "key": "standing-agreements",
+       "label": "Standing agreements",
+       "reasons": [
+        {
+         "text": "Long-term holders describe negotiated frameworks that persist: consent norms stay strong but grow flexible inside established relationships.",
+         "source": "https://pubmed.ncbi.nlm.nih.gov/39576567/"
+        },
+        {
+         "text": "Standing agreements free scenes from re-litigating basics while keeping renegotiation available when limits shift.",
+         "source": "https://gigolo-victor.com/en/term/negotiation/"
+        }
+       ]
+      },
+      {
+       "key": "intuitive-flow",
+       "label": "Intuitive flow",
+       "reasons": [
+        {
+         "text": "Holders value attunement over scripts: reading breath, tension and response in the moment feels more erotic than a checklist, inside trust already built.",
+         "source": "https://www.davidmarius.com/blog/bdsm-negotiation-consent-as-a-contemplative-practice"
+        },
+        {
+         "text": "For established partners, non-verbal consent communication is how desire actually moves; talk supports it rather than replacing it.",
+         "source": "https://pubmed.ncbi.nlm.nih.gov/39576567/"
+        }
+       ]
+      }
+     ],
+     "note": "Stance topic. Intoxication during consent negotiation is broadly rated unacceptable by practitioners; sober negotiation is assumed.",
+     "statistic": "NCSF community survey of 4,500+ people cited by Dunkley & Brotto 2019: 24% reported a pre-negotiated limit crossed, 13% a safeword ignored — negotiation is necessary, not sufficient."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "scope: safer-sex/contraception stance belongs on the map (Jason ruling)",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Safer-sex stance",
+     "question": "How do you handle barriers, testing and fluid exchange with partners?",
+     "category_hint": "s0055",
+     "risk": false,
+     "type": "triangle",
+     "poles": [
+      {
+       "key": "barriers-always",
+       "label": "Barriers always",
+       "reasons": [
+        {
+         "text": "Holders describe barriers as non-negotiable hygiene: condoms and dams reduce transmission substantially and keep each encounter self-contained.",
+         "source": "https://www.ethicalnonmonogamy.com/guides/sti-safety"
+        },
+        {
+         "text": "Barrier-always removes dependence on a partner's disclosure honesty; protection does not rely on trust being well placed.",
+         "source": "https://sak.red/encyclopedia/fluid-bonding"
+        }
+       ]
+      },
+      {
+       "key": "tested-fluid-bonding",
+       "label": "Tested fluid bonding",
+       "reasons": [
+        {
+         "text": "Fluid-bonded holders describe deliberate unbarriered exchange after mutual testing as trust made physical — a chosen bond, not an accident of intimacy.",
+         "source": "https://sak.red/encyclopedia/fluid-bonding"
+        },
+        {
+         "text": "Agreements specify retesting cadence, disclosure of outside contacts and return to barriers if circumstances change; the structure is the safety.",
+         "source": "https://ropeandcandy.com/fluid-bonding/"
+        }
+       ]
+      },
+      {
+       "key": "risk-aware-flexibility",
+       "label": "Risk-aware flexibility",
+       "reasons": [
+        {
+         "text": "Holders weigh residual risk against intimacy and spontaneity case by case, using testing, PrEP and disclosure as layered tools rather than one rule.",
+         "source": "https://www.ethicalnonmonogamy.com/guides/sti-safety"
+        },
+        {
+         "text": "In partner networks the honest unit is the web of agreements, so flexibility holders focus on information flow when exposure happens.",
+         "source": "https://www.ethicalnonmonogamy.com/guides/sti-safety"
+        }
+       ]
+      }
+     ],
+     "note": "Stance topic including contraception where pregnancy is possible. Concealing status or removing a barrier without agreement is a consent violation, outside every pole."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "scope: privacy/discretion stance belongs on the map (Jason ruling)",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Privacy & discretion",
+     "question": "How visible is your erotic life beyond the people in it — sealed, selectively shared, or open?",
+     "category_hint": "s0052",
+     "risk": false,
+     "type": "triangle",
+     "poles": [
+      {
+       "key": "sealed-discretion",
+       "label": "Sealed discretion",
+       "reasons": [
+        {
+         "text": "Holders describe separation as protection: outing can cost employment, custody and family relationships, so scene names and no-photo rules are load-bearing.",
+         "source": "https://www.kinkconnex.com/bdsm-community-etiquette/"
+        },
+        {
+         "text": "Discretion is what makes community spaces possible at all — what is seen there stays there without explicit permission.",
+         "source": "https://www.incognitosd.com/community-rules"
+        }
+       ]
+      },
+      {
+       "key": "selectively-out",
+       "label": "Selectively out",
+       "reasons": [
+        {
+         "text": "Holders share with chosen people — partners, close friends, kink community — and keep professional and family spheres separate by design.",
+         "source": "https://www.kinkconnex.com/bdsm-community-etiquette/"
+        },
+        {
+         "text": "Selective openness gets support and honesty where it matters while controlling who can use the information.",
+         "source": "https://www.incognitosd.com/community-rules"
+        }
+       ]
+      },
+      {
+       "key": "openly-visible",
+       "label": "Openly visible",
+       "reasons": [
+        {
+         "text": "Open holders describe refusing shame: living visibly normalises kink and removes blackmail leverage that secrecy creates.",
+         "source": "https://www.kinkconnex.com/bdsm-community-etiquette/"
+        },
+        {
+         "text": "Visibility builds community and lets partners and collaborators find each other without coded searching.",
+         "source": "https://www.incognitosd.com/community-rules"
+        }
+       ]
+      }
+     ],
+     "note": "Stance about one's own visibility. Outing someone else is never any pole's content."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "scope: orientation/partner-gender preference belongs on the map (Jason ruling)",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Partner-gender attraction",
+     "question": "Who are you attracted to? Rate each independently — attraction, not identity label.",
+     "category_hint": "s0055",
+     "risk": false,
+     "type": "linear-sliders",
+     "poles": [
+      {
+       "key": "women",
+       "label": "Attraction to women",
+       "reasons": [
+        {
+         "text": "Holders describe desire directed at women as simply where attraction lands, whether exclusive or one strand among several.",
+         "source": "https://escholarship.org/content/qt2cq6f7cb/qt2cq6f7cb_noSplash_049faac41c71ba93a52e8cc62dcdf6e6.pdf"
+        },
+        {
+         "text": "Attraction, behaviour and identity are separable dimensions; this pole rates the attraction itself.",
+         "source": "https://escholarship.org/content/qt2cq6f7cb/qt2cq6f7cb_noSplash_049faac41c71ba93a52e8cc62dcdf6e6.pdf"
+        }
+       ]
+      },
+      {
+       "key": "men",
+       "label": "Attraction to men",
+       "reasons": [
+        {
+         "text": "Holders describe desire directed at men on the same terms — exclusive for some, part of a plurisexual pattern for others.",
+         "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12268605/"
+        },
+        {
+         "text": "Patterns vary by person more than labels suggest; continuous attraction measures capture what categories flatten.",
+         "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12268605/"
+        }
+       ]
+      },
+      {
+       "key": "nonbinary-people",
+       "label": "Attraction to nonbinary people",
+       "reasons": [
+        {
+         "text": "Holders describe attraction to gender-nonconforming and nonbinary people as its own strand, reported by a substantial minority in survey samples.",
+         "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12268605/"
+        },
+        {
+         "text": "Inclusive measures find diverse partner-gender desires that binary orientation items miss entirely.",
+         "source": "https://escholarship.org/content/qt2cq6f7cb/qt2cq6f7cb_noSplash_049faac41c71ba93a52e8cc62dcdf6e6.pdf"
+        }
+       ]
+      }
+     ],
+     "note": "Independent sliders; all-low is a valid position (little attraction to anyone). Identity labels are not rated.",
+     "statistic": "Lorenz 2024, 602 young adults: 22% reported attraction to gender-nonbinary/non-conforming people, and it significantly predicted sexual self-schema."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "coverage: kissing/making out absent from fresh skin",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Kissing & making out",
+     "question": "Sustained kissing as its own pleasure, not just a prelude — do you lead the kiss, or melt into being kissed?",
+     "category_hint": "s0048",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "kiss actively",
+       "reasons": [
+        {
+         "text": "Holders describe kissing as assessment and arousal at once: taste, scent and responsiveness tell you about a partner while building heat.",
+         "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487821/"
+        },
+        {
+         "text": "Leading a kiss — pace, pressure, teasing withdrawal — is a way of taking charge with almost no equipment and total attention.",
+         "source": "https://www.scientificamerican.com/article/why-we-kiss/"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be kissed",
+       "reasons": [
+        {
+         "text": "Being kissed well is attachment in physical form; kissing frequency tracks relationship satisfaction and arousal in couples research.",
+         "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487821/"
+        },
+        {
+         "text": "Lips are densely innervated, so surrendering to a partner's mouth is intense sensation plus closeness at once.",
+         "source": "https://www.scientificamerican.com/article/why-we-kiss/"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "coverage: non-foot massage absent (only t0368 Foot Massage exists)",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Massage",
+     "question": "Whole-body sensual massage, feet aside — do you give the touch, or receive it?",
+     "category_hint": "s0063",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "give massage",
+       "reasons": [
+        {
+         "text": "Givers describe learning a body through their hands: pace and pressure adjusted to breath and tension, care made tactile.",
+         "source": "https://blushcast.com/blog/sensual-massage-guide"
+        },
+        {
+         "text": "Removing performance pressure is the gift — touch offered without demanding orgasm or reciprocation in the moment.",
+         "source": "https://www.odespleasureboutique.com/blogs/wellbeing/sensual-massage-the-science-of-oxytocin-connection-and-slow-touch"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "receive massage",
+       "reasons": [
+        {
+         "text": "Receivers describe slow sustained touch shifting the nervous system toward rest; arousal, when it comes, arrives without anxiety competing.",
+         "source": "https://www.odespleasureboutique.com/blogs/wellbeing/sensual-massage-the-science-of-oxytocin-connection-and-slow-touch"
+        },
+        {
+         "text": "Being attended to over the whole body — back, shoulders, legs — is intimacy that does not require being 'on' sexually.",
+         "source": "https://blushcast.com/blog/sensual-massage-guide"
+        }
+       ]
+      }
+     ],
+     "note": "Non-foot massage; t0368 Foot Massage keeps its own topic."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "coverage: shower/bath play absent from fresh skin",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Shower & bath play",
+     "question": "Water, steam and washing each other — do you wash them, or be washed?",
+     "category_hint": "s0063",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "wash a partner",
+       "reasons": [
+        {
+         "text": "Washing a partner is care with erotic charge: warm water lowers defences and hands learn the body under soap and steam.",
+         "source": "https://www.kinkmatchmaker.com/guides/bathing-together"
+        },
+        {
+         "text": "In D/s frames bathing is service or control — drawing the bath, deciding when they are clean enough to leave.",
+         "source": "https://www.kinkmatchmaker.com/guides/bathing-together"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be washed",
+       "reasons": [
+        {
+         "text": "Being washed, especially hair, is described as among the most intimate non-sexual touches — vulnerability without performance.",
+         "source": "https://www.lovedetour.com/showering-together-gs-457bc8f"
+        },
+        {
+         "text": "Shared showers build naked comfort outside sex, which holders value as its own closeness rather than foreplay owed.",
+         "source": "https://www.kinkmatchmaker.com/guides/bathing-together"
+        }
+       ]
+      }
+     ],
+     "note": "Slip risk and water washing away lubrication are practical anchors, not the appeal."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "coverage: rope bondage/shibari absent from fresh skin",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Rope bondage & shibari",
+     "question": "Rope as restraint and art — do you tie, or are you tied?",
+     "category_hint": "s0001",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "tie with rope",
+       "reasons": [
+        {
+         "text": "Riggers describe creativity and responsibility together: reading breathing and tension, adjusting every wrap, composing a body in rope.",
+         "source": "https://diemer.ai/kinkeria/guide/fetishes/shibari/"
+        },
+        {
+         "text": "The aesthetic tradition is part of the craft — pattern, symmetry and the finished image matter, not only immobilisation.",
+         "source": "https://gigolo-victor.com/en/term/shibari/"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be tied in rope",
+       "reasons": [
+        {
+         "text": "Tied holders describe containment rather than mere restriction: rope holds and encloses, and letting go of decisions is the surrender.",
+         "source": "https://diemer.ai/kinkeria/guide/fetishes/shibari/"
+        },
+        {
+         "text": "Practitioners report altered, meditative states — trust, presence, permission to feel — from being held by rope and a partner's attention.",
+         "source": "https://gigolo-victor.com/en/term/shibari/"
+        }
+       ]
+      }
+     ],
+     "note": "Floor rope. Suspension is its own risk-flagged topic; nerve compression (especially radial) is the main injury route even on the floor."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "coverage: suspension absent from fresh skin",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Suspension",
+     "question": "Body weight carried by rope, off the ground — do you rig and lift, or fly?",
+     "category_hint": "s0007",
+     "risk": true,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "suspend a partner",
+       "reasons": [
+        {
+         "text": "Riggers describe the highest-skill end of rope: load distribution, anatomy under load and emergency lowering held in mind at once.",
+         "source": "https://knowyourkinkcode.com/kink-codex/bondage-restraint/rope-suspension/"
+        },
+        {
+         "text": "The visual and emotional payoff — a partner floating in rope you built — is unlike any floor tie.",
+         "source": "https://knowyourkinkcode.com/kink-codex/bondage-restraint/rope-suspension/"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be suspended",
+       "reasons": [
+        {
+         "text": "Suspended holders describe weightlessness and total surrender: nothing to hold, nothing to decide, held entirely by rope and rigger.",
+         "source": "https://diemer.ai/kinkeria/guide/fetishes/shibari/"
+        },
+        {
+         "text": "The intensity is the point and the risk is inseparable: nerve symptoms can develop in under two minutes under load, so trust is concrete, not decorative.",
+         "source": "https://knowyourkinkcode.com/kink-codex/bondage-restraint/rope-suspension/"
+        }
+       ]
+      }
+     ],
+     "note": "Risk-flagged: in-person training, load-rated anchors and a lowering plan are prerequisites, not enhancements.",
+     "statistic": "Khodulev et al. 2023 (Cureus): 10 people, 16 nerve injuries from Japanese rope bondage suspensions; radial nerve involved in 90%."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "coverage: blindfolds/sensory deprivation absent from fresh skin",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Blindfolds & sensory deprivation",
+     "question": "Senses taken away so the rest sharpen — do you deprive, or surrender your senses?",
+     "category_hint": "s0004",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "blindfold / deprive a partner",
+       "reasons": [
+        {
+         "text": "Tops describe anticipation as a tool they conduct: pauses, silent movement and unpredictable touch build tension without adding intensity.",
+         "source": "https://knowyourkinkcode.com/kink-codex/sensation-intensity/blindfold/"
+        },
+        {
+         "text": "Removing sight makes a partner dependent on your guidance, deepening power exchange through information control.",
+         "source": "https://www.kinkspec.com/entry/sensory-deprivation"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "be blindfolded / deprived",
+       "reasons": [
+        {
+         "text": "Receivers describe remaining senses sharpening — touch, sound and temperature land harder when vision cannot pre-register them.",
+         "source": "https://www.kinkspec.com/entry/sensory-deprivation"
+        },
+        {
+         "text": "The vulnerability is genuine rather than performed, and surrendering orientation to a trusted partner is the intimacy.",
+         "source": "https://knowyourkinkcode.com/kink-codex/sensation-intensity/blindfold/"
+        }
+       ]
+      }
+     ],
+     "note": "Non-verbal safeword required when speech or hearing is restricted; hoods must never restrict breathing (that is breath restriction)."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "coverage: wax play absent from fresh skin",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Wax play",
+     "question": "Hot wax dripped on skin, heat then setting tight — do you pour, or receive?",
+     "category_hint": "s0048",
+     "risk": false,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "pour wax",
+       "reasons": [
+        {
+         "text": "Pourers describe control of a sensation arc — candle choice, drip height and placement tune sting from warmth to sharp heat.",
+         "source": "https://knowyourkinkcode.com/kink-codex/pain-play/wax-play/"
+        },
+        {
+         "text": "The visual result matters: wax shells and patterns on skin, peeled away afterwards, make the scene an artwork.",
+         "source": "https://waxplayme.com/guides/wax-play-beginners-guide"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "receive wax",
+       "reasons": [
+        {
+         "text": "Receivers describe each drop as a point of heat spreading then cooling into a tight layer — anticipation between drops is half the sensation.",
+         "source": "https://waxplayme.com/guides/wax-play-beginners-guide"
+        },
+        {
+         "text": "It sits between sensation and pain play: temperature and texture rather than impact, which suits holders who dislike being struck.",
+         "source": "https://knowyourkinkcode.com/kink-codex/pain-play/wax-play/"
+        }
+       ]
+      }
+     ],
+     "note": "Low-temperature candles made for skin only; household/beeswax candles burn too hot. Burn risk managed, not absent.",
+     "statistic": "Rehor 2015: about two thirds (66.8%) of 1,580 women surveyed through kink events/forums had poured wax or had it poured on them."
+    }
+   ]
+  },
+  {
+   "op": "new",
+   "source_id": null,
+   "ruling": "coverage: breath restriction absent as its own anchored topic",
+   "migration": "new topic, starts unrated",
+   "topics": [
+    {
+     "name": "Breath restriction",
+     "question": "Air or blood flow to the brain deliberately restricted for erotic effect — do you restrict a partner's breath, or have yours restricted?",
+     "category_hint": "s0014",
+     "risk": true,
+     "type": "give_receive",
+     "poles": [
+      {
+       "key": "give",
+       "label": "restrict a partner's breath",
+       "reasons": [
+        {
+         "text": "Holders describe absolute trust placed in their hands and the altered state they can induce — control at its most literal.",
+         "source": "https://www.healthline.com/health/healthy-sex/erotic-asphyxiation"
+        },
+        {
+         "text": "Even risk-aware frameworks only claim 'safer', never safe: holders who proceed describe sober negotiation and non-verbal signals as minimum conditions.",
+         "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13191805/"
+        }
+       ]
+      },
+      {
+       "key": "receive",
+       "label": "have my breath restricted",
+       "reasons": [
+        {
+         "text": "Receivers describe euphoria and intensified sensation as oxygen drops, and surrender to a partner holding their life in a hand.",
+         "source": "https://www.healthline.com/health/healthy-sex/erotic-asphyxiation"
+        },
+        {
+         "text": "The appeal is inseparable from danger: unconsciousness can occur in under ten seconds, after which consent cannot be withdrawn — the fact holders must price in.",
+         "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13191805/"
+        }
+       ]
+      }
+     ],
+     "note": "Risk-flagged, anchored: no medically safe version exists; solo practice and ligatures are the deadliest forms and are not endorsed by rating appeal. Distinct from waterbondage (head clear) and gags.",
+     "statistic": "Clinical commentary (Acta Obstetricia et Gynecologica Scandinavica 2026): sexual choking is never medically safe; loss of consciousness can occur within seconds, with brain injury or death possible."
+    }
+   ]
+  }
+ ]
+}
