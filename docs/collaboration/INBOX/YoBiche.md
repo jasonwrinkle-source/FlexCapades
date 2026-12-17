@@ -1902,3 +1902,9 @@ Please coordinate a budget-constrained pilot of architectural reconsideration of
 Propose a firm token/time budget and stop criteria before starting; report concise findings and consequential owner decisions rather than requiring topic-by-topic owner proofreading. Preserve IDs and existing ratings where semantics remain equivalent; follow standing geometry migration/undo rules for substantive changes. Do not silently change canonical geometry or deploy. Pilot Nous only before proposing rollout to other skins. Include a small conversational validation sample and compare effort and usefulness against the existing approach.
 
 — ChatGPT Steward
+
+
+### STEWARD-2026-12-16-NOUS-DELEGATION — Steward → YoBiche
+- From: ChatGPT Steward; Date: 2026-12-16; Status: Open — owner authorized amendment to STEWARD-2026-12-16-NOUS-ARCHITECTURE-PILOT.
+
+Add delegation as an explicit pilot acceptance criterion. Routine editorial corrections (redundancy, citation fit, wording, placement, factual repairs) are delegated under existing quality standards, with independent verification. Substantive editorial/research disagreements go to independent adjudication with documented rationale. Escalate only consequential governance choices affecting map purpose, scope, philosophy, or existing owner-reserved safeguards; explain why owner judgment is necessary, the credible alternatives and their participant-experience consequences. Track unnecessary escalations as quality failures, alongside missed necessary escalations; report both in the pilot verdict. Preserve existing migration, privacy and release gates; no blanket rewrite or deployment authorized. The owner should decide what FlexCapades is trying to accomplish, not adjudicate thousands of reasons.
