@@ -325,7 +325,7 @@
      AND after the app has finished booting, at idle, and stands down on
      constrained connections or once playback has started. State is
      exposed read-only as SX_AVATAR_MUSIC.cue. */
-  var cue = { queued: [], warmed: [], skipped: [], done: false };
+  var cue = { queued: [], warmed: [], skipped: [], done: true }; // audio independence (Jason 2026-12-17): no boot cue, ever
   var cueStarted = false;
 
   function cueOrderedPaths() {
@@ -334,95 +334,16 @@
     return SB().orderedOwnFirst([row && row.slug]);
   }
 
-  function runCue() {
-    if (!SB()) { cue.queued = []; cue.done = true; return; }
-    var urls = cueOrderedPaths().map(function (path) {
-      return SB().songUrl(path);
-    });
-    cue.queued = urls.slice();
-    function finish() { cue.done = true; }
-    if (typeof fetch !== "function") {
-      urls.forEach(function (u) { cue.skipped.push({ url: u, reason: SB().SKIP.NO_FETCH }); });
-      finish();
-      return;
-    }
-    var conn = navigator.connection;
-    if (conn && (conn.saveData || conn.effectiveType === "2g" || conn.effectiveType === "slow-2g")) {
-      urls.forEach(function (u) { cue.skipped.push({ url: u, reason: SB().SKIP.CONNECTION }); });
-      finish();
-      return;
-    }
-    var i = 0;
-    function step() {
-      if (i >= urls.length) { finish(); return; }
-      if (activeBtn) {
-        for (; i < urls.length; i++) cue.skipped.push({ url: urls[i], reason: SB().SKIP.ABORTED });
-        finish();
-        return;
-      }
-      var url = urls[i++];
-      fetch(url).then(function (res) {
-        if (!res || !res.ok) {
-          cue.skipped.push({ url: url, reason: SB().SKIP.HTTP });
-          step();
-          return;
-        }
-        return res.arrayBuffer().then(function () {
-          cue.warmed.push(url);
-          step();
-        }, function () {
-          cue.skipped.push({ url: url, reason: SB().SKIP.BODY });
-          step();
-        });
-      }, function () {
-        cue.skipped.push({ url: url, reason: SB().SKIP.FETCH });
-        step();
-      });
-    }
-    step();
-  }
-
-  /* Boot gate for the cue (boot fix 2026-12-02): keying off window load
-     alone was too early — the boot stream loader's fetch does not hold
-     load, so load (and the idle slot after it) landed mid-boot and the
-     28-song bank warmed DURING the critical boot window, competing with
-     the bundle download. The cue now waits until the boot dialog has
-     dismissed (the app's post-boot signal) before idling in. Surfaces
-     without a boot dialog count as booted; a boot that never settles is
-     capped at 30 s so warming still happens exactly once. Playback is
-     untouched: the cue only warms cache, and runCue still stands down
-     the moment a song is actually playing. */
-  function appBooted() {
-    var dlg = document.getElementById("sxBootDialog");
-    return !dlg || dlg.hidden || dlg.classList.contains("is-done");
-  }
-
-  function scheduleCue() {
-    if (cueStarted) return;
-    cueStarted = true;
-    var afterLoad = function () {
-      var waited = 0;
-      (function whenBooted() {
-        if (appBooted() || waited >= 30000) {
-          if (typeof window.requestIdleCallback === "function") {
-            window.requestIdleCallback(runCue, { timeout: 5000 });
-          } else {
-            setTimeout(runCue, 1500);
-          }
-          return;
-        }
-        waited += 500;
-        setTimeout(whenBooted, 500);
-      })();
-    };
-    if (document.readyState === "complete") afterLoad();
-    else window.addEventListener("load", afterLoad);
-  }
+  function runCue() { cue.done = true; } // retired: audio independence, see boot()
+  function scheduleCue() { cue.done = true; }
 
   function boot() {
     wire();
     watchDisplayChanges();
-    scheduleCue();
+    // Audio independence (Jason, 2026-12-17): audio load is totally
+    // independent of map load. No preload/fetch/decode on boot — the
+    // songbook cue is retired; audio loads lazily on avatar click only,
+    // failure-silent, never blocking or retrying into render.
     new MutationObserver(function () { wire(); }).observe(document.body, { childList: true, subtree: true });
   }
 

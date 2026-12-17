@@ -121,6 +121,15 @@
         // early return skips itself while this is true, so the boot
         // paint always paints the map.
         let sxBootPaint = !1;
+        // Boot-fit pending (map-load race fix, 2026-12-17): the boot opens
+        // on a centre-avatar close-up; the pull-back to full map must
+        // happen after the first SUCCESSFUL paint, even if the armed boot
+        // paint was aborted stale (skin-swap generation bump) and the
+        // paint that lands is an ordinary queued render. Previously fit
+        // required ok && sxBootArm on that same paint, so an aborted boot
+        // paint left the camera stuck on the centre photo with the map
+        // offscreen — Jason's intermittent "map didn't load".
+        let sxBootFitPending = !1;
         // boot, route-entry, and list-close triggers each arm one
         // window flag with a budget; this consumes the first armed
         // flag (boot, then route, then close, so an earlier arm
@@ -452,6 +461,7 @@
             // run in one synchronous task, so it would read the same
             // state.) Later paints keep the early return.
             sxBootPaint = sxBootArm;
+            if (sxBootArm) sxBootFitPending = !0;
             Rn = !0;
             const release = () => {
                 if (Rn = !1, On && !jn) {
@@ -551,6 +561,7 @@
                     try {
                         sxStemFinaliseHook && sxStemFinaliseHook();
                     } catch (_) { window.SX.sxErrLog("03e-map-paint:553", _); }
+                    if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("boot-fit-pending", _); } }
                     return !0;
                 } catch (e) {
                     return sxPauseMapPaint(e), !1;
@@ -575,7 +586,13 @@
             const sxPaintGen = window.SX.SX_PAINT_GEN || 0;
             const p = new Promise(resolve => {
                 const step = () => {
-                    if ((window.SX.SX_PAINT_GEN || 0) !== sxPaintGen) return void resolve(!1);
+                    if ((window.SX.SX_PAINT_GEN || 0) !== sxPaintGen) {
+                        // Stale abort must never strand an empty map: if
+                        // nothing queued behind us, request the repaint
+                        // ourselves (boot-fit pending survives to it).
+                        if (!On) setTimeout(() => { if (!Rn && !jn) sxRequestMapPaint({ animate: !1 }); }, 60);
+                        return void resolve(!1);
+                    }
                     const t0 = performance.now();
                     let s;
                     try {
@@ -612,7 +629,7 @@
                 // A user camera move sets fitSettleUserHold via
                 // noteFitUserCamera(); when it is set, skip the
                 // pull-back and leave the user's camera alone.
-                if (ok && sxBootArm && !fitSettleUserHold) try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03e-map-paint:615", _); }
+                if (ok && (sxBootFitPending || sxBootArm) && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03e-map-paint:615", _); } }
             });
             return window.sxPaintPromise = sxPaintPromise = p, p.then(ok => (release(), sxPaintPromise === p && (window.sxPaintPromise = sxPaintPromise = null), ok), () => (release(), window.sxPaintPromise = null, !1));
         }
