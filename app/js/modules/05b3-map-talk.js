@@ -375,14 +375,15 @@
             && prev.skinId === (ctx.skinId || skin.id || "")
             && (prev.topicIds || []).join("|") === topicIds.join("|")
             && (prev.archetypeIds || []).join("|") === archetypeIds.filter(function (id) { return !!ref.ratings[id]; }).join("|")
-            && prev.operation === (ctx.operation || "cross")
+            && prev.operation === (ctx.operation || "exploration")
             && prev.kind === (ctx.kind || "discussion");
         var context = {
             skinId: ctx.skinId || skin.id || "",
             skinName: ctx.skinName || skin.name || "",
             topicIds: topicIds,
             archetypeIds: archetypeIds.filter(function (id) { return !!ref.ratings[id]; }),
-            operation: ctx.operation || "cross",
+            operation: ctx.operation || "exploration",
+            mode: (ctx.operation && ctx.operation !== "exploration") ? "explore_each_other" : "co_explore",
             kind: ctx.kind || "discussion",
             outline: ctx.outline || (sameSelection && prev ? prev.outline || "" : ""),
             illustration: ctx.illustration || (sameSelection && prev ? prev.illustration || "" : "")
@@ -393,7 +394,7 @@
 
     // Start the default zero-profile selection for direct entry
     // (owner ruling 2026-12-09): the whole map — all the skin's
-    // topics, all the map's archetype voices, operation cross,
+    // topics, all the map's archetype voices, Co-explore mode,
     // discussion plan (play guide on activity skins, owner ruling).
     // No picker: entering a scene view with no profiles opens
     // straight onto the map with this selection already in effect.
@@ -408,7 +409,7 @@
             skinName: skin.name,
             topicIds: topicIds,
             archetypeIds: archetypeIds,
-            operation: "cross",
+            operation: "exploration",
             kind: skin.type === "activity" ? "play" : "discussion"
         });
     }

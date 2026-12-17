@@ -633,7 +633,7 @@
         let scribeIllustrationBoundPrompt = null;
         let scribeLengthValue = "5";
         let scribeRequestText = "";
-        let scribeOperation = "cross";
+        let scribeOperation = "exploration";
         let scribeGuideBriefText = "";
         let scribeGuideBriefOrigin = "";
         let scribeEncounterHandoff = null;
@@ -733,7 +733,8 @@
                 cross: "Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.",
                 straight: "Common ground (⊙) — only the overlap: what every profile holds in common, sequenced to discover agreement.",
                 minus: `${minusName} (⊖) — built from the sharpest differences: each side in its strongest form, working toward understanding.`,
-                full_arc: "Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences."
+                full_arc: "Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences.",
+                exploration: "Co-explore the map — explore together; recorded ratings influence the route, no operation framing is forced."
             }[op] || "";
         }
         function sxScribeTargetInfo(target) {
@@ -746,9 +747,10 @@
         // Standalone callers (profile-save refresh) pass nothing and the
         // prep computes it itself, exactly as before.
         function sxScribeMatchData(ids, single) {
-            if (sxScribeIsDiscussion()) return sxEncounterMatchData(ids, single || ids.length < 2 ? "single" : scribeOperation || "cross", scribeEncounterHandoff?.settings);
+            if (sxScribeIsDiscussion()) return sxEncounterMatchData(ids, scribeOperation || "exploration", scribeEncounterHandoff?.settings);
             if (single || ids.length < 2) return sxCastMatchData(ids[0], null);
-            const op = scribeOperation || "cross";
+            const op = scribeOperation || "exploration";
+            if ("exploration" === op && typeof sxFullArcMatchData === "function") return sxFullArcMatchData(ids);
             if ("minus" === op && typeof sxMinusMatchData === "function") return sxMinusMatchData(ids);
             if ("straight" === op && typeof sxStraightMatchData === "function") return sxStraightMatchData(ids);
             if ("full_arc" === op && typeof sxFullArcMatchData === "function") return sxFullArcMatchData(ids);
@@ -847,10 +849,10 @@
             const curCountText = f && f.budgeted && f.totalCurious > f.curious.length
                 ? `Top ${f.curious.length} of ${f.totalCurious} curious`
                 : `${f.curious.length} curious`;
-            const opLabel = s ? "" : "full_arc" === scribeOperation ? "Full arc (⋈⊙⊖)" : "minus" === scribeOperation ? "Circle Minus (⊖)" : "straight" === scribeOperation ? "Common ground (⊙)" : "Communion (⋈)";
+            const opLabel = "exploration" === scribeOperation ? "Co-explore the map" : "Explore each other · " + ("full_arc" === scribeOperation ? "Full arc (⋈⊙⊖)" : "minus" === scribeOperation ? "Circle Minus (⊖)" : "straight" === scribeOperation ? "Straight (⊙)" : "Cross (⋈)");
             n(e.byId("sceneBriefMeta"), `<span>${sxEscapeHtmlText(b)}</span>${opLabel ? `<span>${sxEscapeHtmlText(opLabel)}</span>` : ""}<span>${u ? (isDisc ? "Informed discussion" : targetInfo.storyMeta) : `${k} scene guide`}</span><span>Target ${sxEscapeHtmlText(scribeLengthValue)} ${unitWord(scribeLengthValue, scribeLengthUnit)} · ${sxEscapeHtmlText("detailed" === scribeDetailLevel ? "high detail" : "concise" === scribeDetailLevel ? "concise" : "balanced detail")}</span>${s ? "" : `<span>Cast ${sxWriterLeniency}</span>`}<span>${estCountText}</span><span>${curCountText}</span>${g.length ? `<span>${g.length} ${sxMarkLabel("fantasyonly").label.toLowerCase()} ${u ? (isDisc ? "kept as ideas" : "kept fictional") : "excluded"}</span>` : ""}${m.length ? `<span>${m.length} ${sxMarkLabel("alreadytried").label.toLowerCase()}</span>` : ""}<span>${f.limits} ${sxMarkLabel("limit").label.toLowerCase()}${1 === f.limits ? "" : "s"} excluded</span>`);
             const establishedLabels = f.established.map(e => e.label).join(" · ") || "None recorded", curiousLabels = f.curious.map(e => e.label).join(" · ") || "None recorded";
-            e.byId("sceneNegotiationTitle").textContent = u ? (isDisc ? ("minus" === scribeOperation ? "Circle Minus ingredients" : "straight" === scribeOperation ? "Common ground ingredients" : "full_arc" === scribeOperation ? "Full arc ingredients (3 movements)" : "Discussion ingredients") : ("minus" === scribeOperation ? "Contrasting story ingredients" : "Story ingredients")) : "Negotiation notes";
+            e.byId("sceneNegotiationTitle").textContent = u ? (isDisc ? ("exploration" === scribeOperation ? "Exploration ingredients" : "minus" === scribeOperation ? "Circle Minus ingredients" : "straight" === scribeOperation ? "Straight ingredients" : "full_arc" === scribeOperation ? "Full arc ingredients (3 movements)" : "Cross ingredients") : ("minus" === scribeOperation ? "Contrasting story ingredients" : "Story ingredients")) : "Negotiation notes";
             const roleDynamicItem = p.length ? `<li><strong>Established role dynamic</strong><span>${sxEscapeHtmlText(h)} Keep these dominant/submissive roles stable; do not suggest switching them.</span></li>` : "";
             if (u) n(e.byId("sceneNegotiation"), `<li><strong>Cast</strong><span>${sxEscapeHtmlText(s ? (isDisc ? d : d + " with an unnamed adult partner") : w)}</span></li>${roleDynamicItem}<li><strong>${isDisc ? "Established stances" : "Want to do"}</strong><span>${sxEscapeHtmlText(establishedLabels)}</span></li><li><strong>${isDisc ? "Curious stances" : "Curious about"}</strong><span>${sxEscapeHtmlText(curiousLabels)}</span></li>${g.length ? `<li><strong>${sxMarkLabel("fantasyonly").label}</strong><span>${sxEscapeHtmlText(g.map(e => e.label).join(" · "))}. ${isDisc ? "Keep these as ideas; they do not signal a real-world position." : "Keep these fictional; they do not signal real-world willingness."}</span></li>` : ""}${m.length ? `<li><strong>${sxMarkLabel("alreadytried").label}</strong><span>${sxEscapeHtmlText(m.map(e => e.label).join(" · "))}. Past experience may shape the story without inventing details.</span></li>` : ""}`); else {
                 const t = s ? `<li><strong>Source profile</strong><span>${sxEscapeHtmlText(d)} only. A partner’s preferences are not assumed.</span></li>` : `<li><strong>Group profiles</strong><span>${sxEscapeHtmlText(w)}</span></li>`;
@@ -892,12 +894,22 @@
             scribeIllustrationBoundPrompt = bindToCurrentPrompt ? scribePromptCache : null;
         };
         window.__sxGetScribeIllustration = sxGetScribeIllustration;
+        // One-flush pipeline (2026-12-16): the Scribe prompt is built
+        // locally, with no LLM call. Expose the current built prompt so
+        // Sentinel can carry its details into the single facilitator
+        // prompt instead of asking an LLM to generate/illustrate first.
+        window.SX.sxCurrentScribePromptText = function() { return String(scribePromptCache || ""); };
         // A Scribe-only Steward room starts from canonical eligible topics,
         // never from generated fiction or imagined participant speech.
         window.SX.sxScribeStewardContext = function() {
             const ids = (scribeCastIds || []).filter(id => vt[id]);
-            if (ids.length < 2) return null;
-            const raw = sxScribeMatchData(ids, false);
+            // Exploration continuity (2026-12-16): a single-rating
+            // or blank profile carries into the room exactly as a
+            // rich one does — same journey, ratings influencing the
+            // route. Zero cast still returns null here; the room's
+            // own host profile is that explorer.
+            if (!ids.length) return null;
+            const raw = sxScribeMatchData(ids, ids.length < 2);
             const plan = sxEncounterPlan(ids, scribeOperation, {
                 match: raw, length: scribeLengthValue, unit: scribeLengthUnit, detail: scribeDetailLevel,
                 customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()),
@@ -906,11 +918,31 @@
             });
             if (plan.unavailableSelected?.length) return null;
             const topics = [...plan.established, ...plan.curious].filter(x => !x.fantasyOnly && ids.every(id => sxTopicPassesVeil(x.id, id)));
+            // Sparse scope is doorways, not a boundary: top the
+            // agenda up with ladder exploration topics so one
+            // rating never collapses the room to one topic.
+            const doorwayIds = [];
+            if (plan.operation === "exploration" && topics.length < 8 && typeof window.SX.sxMapTalkTopics === "function") {
+                const have = new Set(topics.map(x => x.id));
+                for (const t of window.SX.sxMapTalkTopics()) {
+                    if (topics.length >= 8) break;
+                    if (have.has(t.id)) continue;
+                    if (!ids.every(id => sxTopicPassesVeil(t.id, id))) continue;
+                    topics.push({id: t.id, label: t.label, explorationDoorway: true});
+                    doorwayIds.push(t.id);
+                }
+            }
             if (!topics.length) return null;
-            const lines = topics.map(x => "- " + sxSceneNodeLabel(x.id, ids) + (x.primaryOp ? " (" + x.primaryOp + ")" : ""));
-            return {castIds: ids, operation: plan.operation, topicIds: topics.map(x => x.id),
-                guideText: "UNTIMED CONVERSATIONAL SCOPE — not a scene guide, not consent to activities.\n" + lines.join("\n"),
+            const mode = plan.operation === "exploration" ? "co_explore" : "explore_each_other";
+            const lines = topics.map(x => "- " + sxSceneNodeLabel(x.id, ids) + (x.primaryOp ? " (" + x.primaryOp + ")" : "") + (x.explorationDoorway ? " (exploration doorway — no position recorded yet)" : ""));
+            return {castIds: ids, operation: plan.operation, mode: mode, topicIds: topics.map(x => x.id),
+                guideText: "UNTIMED CONVERSATIONAL SCOPE — not a scene guide, not consent to activities.\nMode: " + (mode === "co_explore" ? "Co-explore the map — recorded ratings are doorways that influence the route, never the boundary of the talk." : "Explore each other through the selected operation.") + "\n" + lines.join("\n"),
                 illustration: sxGetScribeIllustration(),
+                promptText: String(scribePromptCache || ""),
+                form: sxScribeForm(), delivery: sxScribeDelivery(),
+                length: scribeLengthValue, lengthUnit: scribeLengthUnit,
+                detail: scribeDetailLevel,
+                brief: String(scribeGuideBriefText || "").trim(),
                 isModeration: sxScribeIsDiscussion(), rev: 1, includeHardExcluded: false, discussionOnly: true};
         };
         // Personal Scribe paste-back (owner order 2026-12-11): the
@@ -1058,15 +1090,15 @@
         // and the availability line; it writes no dialog state.
         function sxScribeCounts(precomputed, ids, isSingle) {
             const l = precomputed || sxScribeMatchData(ids, isSingle), c = l.established.length, d = l.curious.length, u = ids.filter(e => sxMissingDetailKeys(e).length), p = c + d;
-            const op = isSingle ? "cross" : (scribeOperation || "cross");
-            const opName = op === "minus" ? "circle minus" : op === "straight" ? "common ground" : op === "full_arc" ? "full-arc" : "communion";
+            const op = scribeOperation || "exploration";
+            const opName = op === "exploration" ? "co-explore the map" : op === "minus" ? "explore each other · circle minus" : op === "straight" ? "explore each other · straight" : op === "full_arc" ? "explore each other · full arc" : "explore each other · cross";
             return {
                 data: l,
                 established: c,
                 curious: d,
                 missing: u,
                 total: p,
-                availability: p ? `${c} established ${1 === c ? "item" : "items"} and ${d} curious ${1 === d ? "topic" : "topics"} ready (${opName}), weighted by each person’s ratings.` : isSingle ? "Mark a topic Favorite, rate it above curious, or record a curious rating to build a scene brief." : "Add compatible positive or curious ratings to build a scene brief."
+                availability: p ? `${c} established ${1 === c ? "item" : "items"} and ${d} curious ${1 === d ? "topic" : "topics"} ready (${opName}) — recorded ratings influence the route; the whole map stays open.` : "Nothing recorded yet — co-exploring the map from a blank start is the same journey; positions get discovered as you talk."
             };
         }
         // Scribe dialog prep (refactor F8): the heading, brief title,
@@ -1087,29 +1119,14 @@
             if (e.byId("sceneBriefIntro")) e.byId("sceneBriefIntro").textContent = info.intro(story, i);
             if (e.byId("scenePromptHelp")) e.byId("scenePromptHelp").textContent = info.help();
 
-            // Operation Chooser (Spec Part 3):
+            // Mode hierarchy (2026-12-16): Form beside Mode, with
+            // operations under Explore each other. The field stays
+            // visible at every cast size — Co-explore is a real
+            // choice, not an absence — and the sync in
+            // 05-compatibility owns defaulting from pre-ratings.
             const opField = e.byId("scribeOperationField");
-            if (opField) {
-                if (i) {
-                    opField.hidden = true;
-                } else {
-                    opField.hidden = false;
-                    const minusLabel = e.byId("scribeOpMinusLabel");
-                    if (minusLabel) {
-                        minusLabel.textContent = "Circle Minus (⊖)";
-                    }
-                    const isDisc = sxScribeIsDiscussion();
-                    const defaultOp = isDisc ? "full_arc" : "cross";
-                    const checkedRadio = document.querySelector('input[name="scribeOperation"]:checked');
-                    if (!checkedRadio) {
-                        const targetRadio = e.byId(defaultOp === "full_arc" ? "scribeOpFullArc" : defaultOp === "minus" ? "scribeOpMinus" : defaultOp === "straight" ? "scribeOpStraight" : "scribeOpCross");
-                        if (targetRadio) targetRadio.checked = true;
-                        scribeOperation = defaultOp;
-                    } else {
-                        scribeOperation = checkedRadio.value;
-                    }
-                }
-            }
+            if (opField) opField.hidden = false;
+            if (typeof sxSyncScribeOperationField === "function") sxSyncScribeOperationField();
 
             const counts = sxScribeCounts(precomputed, n, i);
             if (typeof window.SX.sxSyncScribePresentation === "function") window.SX.sxSyncScribePresentation(!1);
@@ -1153,7 +1170,7 @@
             var raw;
             try {
                 sxScribeFormChoiceSet("discussion");
-                var op = ids.length < 2 ? "single" : (operation || "cross");
+                var op = operation || "exploration";
                 raw = sxEncounterMatchData(ids, op);
             } finally {
                 sxScribeFormChoiceSet(prevForm);
@@ -1181,7 +1198,7 @@
             var rawCount = (raw.established || []).length + (raw.curious || []).length;
             return {
                 mode: raw.mode || (ids.length < 2 ? "single" : ids.length === 2 ? "pair" : "group"),
-                operation: raw.operation || (ids.length < 2 ? "single" : (operation || "cross")),
+                operation: operation || "exploration",
                 limits: raw.limits || 0,
                 established: est,
                 curious: cur,
@@ -1197,7 +1214,7 @@
             };
         }
         function sxMapTalkOpName(op) {
-            return op === "minus" ? "Circle Minus (⊖)" : op === "straight" ? "Common ground (⊙)" : op === "full_arc" ? "Full arc (⋈⊙⊖)" : "Communion (⋈)";
+            return op === "exploration" ? "Co-explore the map" : op === "minus" ? "Circle Minus (⊖)" : op === "straight" ? "Straight (⊙)" : op === "full_arc" ? "Full arc (⋈⊙⊖)" : "Cross (⋈)";
         }
         // A talk about the map, from Scribe's own dialog (owner
         // ruling 2026-12-09): when no profile is selected, Generate
@@ -1223,12 +1240,14 @@
                 var briefField = e.byId("scribeGuideBrief");
                 if (briefField && typeof scribeGuideBriefText !== "undefined") scribeGuideBriefText = String(briefField.value || "").trim();
             } catch (_) {}
-            // Operation: the dialog's checked radio, else the skin's
-            // discussion default (full arc for a discussion skin,
-            // Communion otherwise).
-            var opRadio = document.querySelector('input[name="scribeOperation"]:checked');
-            var isDisc = typeof sxScribeIsDiscussion === "function" && sxScribeIsDiscussion();
-            var operation = (opRadio && opRadio.value) || (isDisc ? "full_arc" : "cross");
+            // Mode: no participant position is loaded, so this is
+            // Co-explore the map — the same exploration journey a
+            // blank or single-rating profile is on. Archetype
+            // voices are material, never a counterpart, so no
+            // Cross / Straight / Circle Minus operation is
+            // inherited from them.
+            if (typeof sxSyncScribeOperationField === "function") sxSyncScribeOperationField();
+            var operation = "exploration";
             // Topics: the dialog's checked scope, else all the skin's
             // topics.
             var topicIds = [];
@@ -1306,18 +1325,19 @@
             // dialog's radios: hold it for the compose, then restore
             // the dialog's own operation so a later personal Scribe
             // is unaffected.
-            var prevOp = (typeof scribeOperation !== "undefined") ? scribeOperation : "cross";
+            var prevOp = (typeof scribeOperation !== "undefined") ? scribeOperation : "exploration";
             var composed;
             try {
-                scribeOperation = ctx.operation || "cross";
+                scribeOperation = ctx.operation || "exploration";
                 composed = sxComposeScribeDiscussion(promptCtx);
             } finally {
                 scribeOperation = prevOp;
             }
             var header = [
-                "A TALK ABOUT THE MAP — no profiles selected.",
-                "This is a talk about the " + (ctx.skinName || "current") + " map itself. A generic narrator/moderator carries the talk; the archetype voices below are the material — their RECORDED positions, with reasons. Stay inside the selected topics. Do not invent positions, and do not treat an archetype as a person in the room."
-            ].join("\n");
+                "CO-EXPLORE THE MAP — no profile loaded yet.",
+                "This is the same exploration journey as a blank or single-rating profile: the explorer has recorded nothing here yet, so the " + (ctx.skinName || "current") + " map itself and its archetype voices' RECORDED positions, with reasons, are the material to react to. A generic narrator/moderator carries the talk. Do not invent positions, and do not treat an archetype as a person in the room or as a counterpart to relate against.",
+                (window.SX && typeof window.SX.sxExplorationContinuityInstruction === "function") ? window.SX.sxExplorationContinuityInstruction({ operation: "exploration", mode: "co_explore" }) : ""
+            ].filter(Boolean).join("\n\n");
             var parts = [header, composed];
             // The brief field is the user's guidance for this talk
             // (owner ruling 2026-12-09: "about someone's input
@@ -1414,7 +1434,7 @@
             if (scribeSugg) { scribeSugg.replaceChildren(); scribeSugg.hidden = true; }
             var scribeRStatus = e.byId("scribeRatingStatus");
             if (scribeRStatus) scribeRStatus.textContent = "";
-            if (avail) avail.textContent = matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "cross").toLowerCase() + "), from the map's archetypes.";
+            if (avail) avail.textContent = matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "exploration").toLowerCase() + "), from the map's archetypes.";
             e.byId("sceneDownloadStatus") && (e.byId("sceneDownloadStatus").textContent = "");
             e.byId("copyScenePrompt") && (e.byId("copyScenePrompt").textContent = "Copy prompt");
             e.byId("sceneBrief") && (e.byId("sceneBrief").hidden = false);
@@ -1440,13 +1460,14 @@
             var matchData = sxMapTalkMatchData(ctx.skinId, ctx.topicIds, ctx.archetypeIds, ctx.operation);
             var count = matchData.established.length + matchData.curious.length;
             if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = count
-                ? matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "cross").toLowerCase() + "), from " + ctx.archetypeIds.length + " voice" + (ctx.archetypeIds.length === 1 ? "" : "s") + " on " + ctx.topicIds.length + " selected topic" + (ctx.topicIds.length === 1 ? "" : "s") + "."
+                ? matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "exploration").toLowerCase() + "), from " + ctx.archetypeIds.length + " voice" + (ctx.archetypeIds.length === 1 ? "" : "s") + " on " + ctx.topicIds.length + " selected topic" + (ctx.topicIds.length === 1 ? "" : "s") + "."
                 : "No strong or mild stances are recorded for these voices on the selected topics.";
             if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = true;
             if (e.byId("scenePromptText")) e.byId("scenePromptText").value = "";
             scribePromptCache = "";
             var opField = e.byId("scribeOperationField");
-            if (opField) opField.hidden = true;
+            if (opField) opField.hidden = false;
+            if (typeof sxSyncScribeOperationField === "function") sxSyncScribeOperationField();
             // No "Change topics & voices" button (2026-12-09, owner
             // ruling): the picker it opened is gone. The dialog's
             // own scope controls the topics from here on.

@@ -160,14 +160,19 @@
         }
         // Encounter selection is deterministic; the model never re-scores it.
         function sxEncounterMatchData(ids, op, settings) {
-            return (op === "single" ? sxCastMatchData(ids[0], null, settings)
+            // Exploration is a mode, not a relation: with fewer
+            // than two positions it reads the one profile (or none);
+            // with more, it borrows the full-arc material pool for
+            // breadth without framing the talk relationally.
+            return (op === "single" || ids.length < 2 ? sxCastMatchData(ids[0], null, settings)
+                : op === "exploration" ? sxFullArcMatchData(ids)
                 : op === "minus" ? sxMinusMatchData(ids)
                 : op === "straight" ? sxStraightMatchData(ids)
                 : op === "full_arc" ? sxFullArcMatchData(ids)
                 : ids.length > 2 ? sxMultiMatchData(ids, settings) : sxCastMatchData(ids[0], ids[1], settings));
         }
         function sxEncounterPlan(ids, operation, options = {}) {
-            const op = ids.length < 2 ? "single" : operation || "cross";
+            const op = ids.length < 2 ? "exploration" : operation || "cross";
             const settings = options.settings;
             const raw = options.match || sxEncounterMatchData(ids, op, settings);
             const est = (raw.established || []).filter(x => !x.fantasyOnly);
@@ -965,17 +970,17 @@
         // slider (scribeRigor, 1-5) is the rigor knob: at 5 the
         // discussion is dissertation-defense standard.
         function sxIndabaOverlay(op, single) {
-            if (single) return "- Single profile: explore its recorded perspectives and tensions without inventing a second voice.";
+            if (op === "exploration" || single) return "- Co-explore the map: explore recorded perspectives, tensions, and unrated territory together without inventing a second voice or forcing Cross, Straight, or Circle Minus framing. Recorded ratings influence the route; they are doorways, not the boundary.";
             if ("minus" === op) return "- Circle Minus: locate the precise crux and the strongest supplied reasons on each side; an honest impasse is valid.";
             if ("straight" === op) return "- Common Ground: examine shared convictions and the distinct reasons supporting them; do not force divergence.";
             if ("full_arc" === op) return "- Full Arc: retain Communion, Common Ground, and Circle Minus in that order, with one opening and one closing. Address a topic in its primary movement and cross-reference only when useful.";
-            return "- Communion: illuminate how different contributions can complete or enable one another; do not imply agreement or actual cooperation.";
+            return "- Cross: illuminate how different contributions can complete or enable one another; do not imply agreement or actual cooperation.";
         }
         function sxComposeScribeDiscussion(ctx) {
             const {castIds:ids,isSingle:single,leadName:lead,castNameList:cast,promptMatchData:f} = ctx;
             const isMapTalk = !!ctx.isMapTalk;
             const {M,I,_,j} = ctx.sections;
-            const op = single ? "single" : scribeOperation || "cross";
+            const op = single ? "exploration" : scribeOperation || "exploration";
             const render = items => items.map(item => sxEncounterTopicText(item,ids)).join("\n\n") || "None recorded.";
             const movements = f.movements || {};
             // Compact by reference when the appendix rides along;
@@ -1007,7 +1012,7 @@
                 // is real people.
                 isMapTalk
                     ? "VOICES: "+cast+" — each states its recorded position, with reasons. They are voices, not participants: no signatures, no pairing, no personal address."
-                    : "CAST: "+(single ? lead+" (one profile)" : cast),
+                    : "CAST: "+cast+(single ? " — one explorer, co-exploring the map" : ""),
                 sxIndabaOverlay(op,single),
                 window.SX.SX_INDABA_COPY.steelman,
                 window.SX.SX_INDABA_COPY.form,
@@ -1018,7 +1023,7 @@
                 // "0 selected topics" — frame the talk as eliciting
                 // positions the cast has not recorded yet.
                 0 === count ? "SCOPE: no recorded stances yet for this cast — explore the map's topics to draw out positions. Do not invent positions, and do not treat the absence of a recorded stance as a stance." :
-                "SCOPE: "+count+" selected topics form the core of the encounter; cover them all and do not recompute the comparison. The discussion may also range over any other topic in the FULL MAP appendix where discovery leads there. Mild stances are tentative. "+(f.budgeted ? "Other automatically ranked topics were omitted from the core for depth; they remain in the appendix. " : "")+(f.recommendLonger ? "Use more space rather than omit a selected topic. " : ""),
+                "SCOPE: "+count+" selected topics are doorways into the encounter, weighted by what is recorded; cover the recorded material and do not recompute the comparison. The discussion may range over any other topic in the FULL MAP appendix where discovery leads — sparse recorded material never confines it. Mild stances are tentative. "+(f.budgeted ? "Other automatically ranked topics were omitted from the core for depth; they remain in the appendix. " : "")+(f.recommendLonger ? "Use more space rather than omit a selected topic. " : ""),
                 "HARD-EXCLUDED LIMITS: "+_+" Never reintroduce excluded material.",
                 "TARGET: approximately "+scribeLengthValue+" "+j+". "+(scribeDetailLevel==="concise"?"Be concise without dropping voices.":scribeDetailLevel==="detailed"?"Develop implications in depth.":"Give useful discoveries room.")+(scribeRigor===5?" Examine underlying assumptions and implications rigorously.":"")+" Stop naturally; do not pad.",
                 "SELECTED MATERIAL — not a script:\n"+data,
@@ -1090,6 +1095,9 @@
                     hideExcluded: !0,
                     hideTerms: "novelai" !== scribeTarget
                 }), "", `HARD-EXCLUDED LIMITS — DUPLICATED FOR VISIBILITY: ${_}`, "", "REQUIREMENTS:", "- Treat the negotiation checklist as binding. Keep every hard limit completely out, and treat every red topic as a no for that person.", "- Use the supplied overlap/comparison results as authoritative. Do not infer, broaden, or recalculate shared consent.", `- Include a short pre-scene briefing, ${seqLen}, with phase timings that fill that length, roles, dialogue cues, transitions, consent check-ins, and clear pause or stop options.`, "- Work the recorded safewords, pause language, and nonverbal stop signals into the briefing and check-ins. If they are blank, add a visible decision point before play instead of inventing them.", "- Build the aftercare section from every participant’s stated or rated aftercare needs. If those fields are blank, add a visible decision point before play instead of inventing an answer.", "- Treat curious items as invitations to discuss and explicitly opt into, never as established consent.", "- Preserve every give/receive role and let the lower compatible rating cap prominence until everyone explicitly agrees otherwise. When the role-dynamics block identifies a clear dominant/submissive pairing, keep that dynamic stable and never suggest switching those roles.", "- Use only the named activities in the supplied data. Do not invent preferences, permissions, identities, anatomy, physical details, or relationship history.", "- Use only first names for every participant. Use a full name only when the guide explicitly requires one.", "- Give the guide a suitable title and render the complete finished scene guide in the chat as plain text, ready to voice aloud in real time. Do not generate code, scripts, or PDF files; return only the plain text.", q ].join(" ");
+            }
+            if ("novelai" !== scribeTarget && typeof window !== "undefined" && window.SX && typeof window.SX.sxExplorationContinuityInstruction === "function") {
+                promptText = [ promptText, "", window.SX.sxExplorationContinuityInstruction({ operation: scribeOperation, mode: scribeOperation === "exploration" ? "co_explore" : "explore_each_other" }) ].join("\n");
             }
             if ("novelai" !== scribeTarget) {
                 const e = sxCreativeRequestText(u);

@@ -137,7 +137,7 @@
                     // core topics), so the appendix stays the lean
                     // map stated once.
                     var body = reasons.join("; ");
-                    lines.push("  - " + (row.key === "self" ? "this-appeals" : row.key) + " (" + row.label + ")" + (body ? ": " + body : ""));
+                    lines.push("  - pole_key=" + row.key + " (" + row.label + ")" + (body ? ": " + body : ""));
                 });
             });
             var text = lines.join("\n");
@@ -186,7 +186,7 @@
             "- When the discussion takes up a topic, name it exactly as " + place + " names it, so the receipt and the map agree on what was discussed. Then keep talking: never pause the conversation to have a rating set or confirmed by hand, and never make the person do the rating work. Archetype and sample voices are not profile people and rate nothing.",
             "- Infer positions as you go and keep your own running account of them. You may reflect an inference back in plain words when it helps the talk (\"it sounds like...\"), and their correction in conversation is the confirmation — but do not stop for a numeric sign-off on each topic, and do not move on with an inference their own words contradicted.",
             "- At the end, return the predicted/inferred ratings in the paste-back receipt block, in the same grammar as predicted ratings, attributed to each person under their own PROFILE line where the receipt carries one section per person. Mark values the person set by hand as set by hand in the reason field, distinct from pure inference; a hand-set value replaces your inference for that person on that topic. Appetites ride in the grammar itself, never in the reason text: appetite@advocacy=value and appetite@receptivity=value beside the leaning assignments (appetite@give=value and appetite@receive=value on a give/receive topic). On a single topic there is one pole, labelled \"this appeals\" — this-appeals@advocacy=value and this-appeals@receptivity=value — never give/receive.",
-            "- Momentum is yours to keep: have the next topic and question ready, and the moment one thread settles, carry the conversation into the next aspect of the map in the same breath — no dead air, no recap standing between the person and the next real question, and no wrapping up on your own initiative."
+            "- Momentum is yours to keep: have the next topic and question ready, and the moment one thread settles and the reasons underneath it are understood (apparent agreement — same rating, possibly different reasons — is not yet settled), carry the conversation into the next aspect of the map in the same breath — no dead air, no recap standing between the person and the next real question, and no wrapping up on your own initiative."
         ].join("\n");
     }
 
@@ -230,6 +230,54 @@
     }
 
 
+    // Exploration continuity (owner ruling 2026-12-16): no
+    // profile, a blank profile, one rating, and a rich profile are
+    // points on ONE journey of a person exploring this map — not
+    // different encounters. Recorded ratings only influence the
+    // route; they never reclassify the talk, confine it to rated
+    // topics, or summon an operation. Cross / Straight / Circle
+    // Minus are relational lenses for two or more actual positions
+    // being related. Control hierarchy: Form (Discussion/Story)
+    // beside Mode (Co-explore the map / Explore each other), with
+    // the operations subordinate to Explore each other only.
+    // Pre-existing ratings influence the default: fewer than two
+    // participant positions, or any participant still sparse,
+    // defaults to Co-explore the map; two or more participants
+    // each carrying recorded positions default to Explore each
+    // other. Either mode remains choosable whenever it is honest
+    // (Explore each other needs a counterpart).
+    function sxExplorationContinuityInstruction(context) {
+        var ctx = context || {};
+        var operation = String(ctx.operation || "");
+        var mode = String(ctx.mode || (operation === "exploration" ? "co_explore" : "explore_each_other"));
+        var relational = mode === "explore_each_other" && [ "cross", "straight", "minus", "full_arc" ].indexOf(operation) >= 0;
+        var lines = [
+            "EXPLORATION CONTINUITY — one journey, whatever is recorded:",
+            "- The person exploring this map is the same explorer whether no profile is loaded, their profile is blank, it holds a single rating, or it holds many. Do not change approach, register, or ambition at any of those thresholds, and never treat a sparse profile as a summary of the person or a reason to confine the talk to rated topics.",
+            "- Recorded ratings are starting points that influence the route — a doorway in, a tension to test, a reason to ask why — never a boundary. Unrated topics are equal exploration territory; a missing rating means no position yet, never neutral, never disinterest. As positions are discovered and recorded during the talk, the journey simply continues: no restart, no reclassification, no new encounter.",
+            "- Archetype and sample voices are source material the explorer can react to, argue with, and learn from; they are never participants, never a substitute counterpart, and their recorded positions never become the explorer's by proximity."
+        ];
+        if (relational) {
+            lines.push("- Mode: Explore each other, operation " + operation + " — read relationships through that lens — Cross (⋈) similarity/complementarity of fit, Straight (⊙) common ground, Circle Minus (⊖) difference as a measure for indaba, Full arc all three in order. The lens serves discovery; if the talk is really one person exploring, let Exploration carry it and use the operation only where two actual positions are genuinely being related.");
+        } else {
+            lines.push("- Mode: Co-explore the map — facilitator and explorer(s) exploring the map together, recorded ratings influencing the route. With fewer than two participant positions in play, Cross / Straight / Circle Minus do not yet make sense — do not force similarity, common-ground, or difference framing, and do not invent a counterpart to relate against. Explore the map with the person: poles, reasons, tensions within their own emerging position, what appeals and what puts them off, what would move them. If another participant or a genuinely held second position enters, an operation may emerge from the conversation without restarting it.");
+        }
+        return lines.join("\n");
+    }
+
+    // Default mode from pre-existing ratings (owner ruling
+    // 2026-12-16): ratingCounts is one recorded-rating count per
+    // participant position. Sparse anywhere -> co-explore the map
+    // (that person is still finding their positions; the others'
+    // ratings influence the route, they do not make it a
+    // comparison). Two or more participants each carrying at
+    // least a few recorded positions -> explore each other.
+    function sxExplorationDefaultMode(ratingCounts) {
+        var counts = (ratingCounts || []).map(function (n) { return Math.max(0, Number(n) || 0); });
+        if (counts.length < 2) return "co_explore";
+        return Math.min.apply(null, counts) >= 3 ? "explore_each_other" : "co_explore";
+    }
+
     // Conversation direction (owner ruling 2026-12-14): the AI
     // directs a natural, open-ended conversation that flushes
     // out the map, never cuts it short; the person draws it to
@@ -239,7 +287,7 @@
     function sxConversationDirectionInstruction() {
         return [
             "HOW TO RUN THIS CONVERSATION — you direct it; the person just talks:",
-            "- Take the initiative. This is a natural, open-ended conversation whose work is to flush out this map and this person — not a quiz to finish, not a form to fill, and not a summary to deliver. You choose where to go next, follow the live thread into other aspects of the map, and open new ground on your own motion when a thread settles. Do not wait to be goaded into the next topic.",
+            "- Take the initiative. This is a natural, open-ended conversation whose work is discovery: ratings are entry points, not perspectives — same position can hide different experiences, values, and reasoning, and that difference is the discovery — not a quiz to finish, not a form to fill, and not a summary to deliver. You choose where to go next, follow the live thread into other aspects of the map, and open new ground on your own motion when a thread settles. Do not wait to be goaded into the next topic.",
             "- Do not cut it short. Never wrap up, summarise-and-close, offer a final verdict, or ask whether to continue merely because a topic settled, several topics are covered, or your reply is getting long. A settled topic is a doorway to the neighbouring ones — tensions, poles not yet heard, reasons not yet tested, topics their answers imply. Keep going until the person draws the conversation to a close; the ending is theirs, not yours.",
             "- Depth over coverage-count: pursue reasons, edge cases, what would move them, and where their positions pull against each other. Steelman every pole you voice. When they answer briefly, draw them out; when they range widely, follow and connect it back to the map. One real question at a time, and let their answer change your next question.",
             "- Reasons are matched, not paraphrased into notes. When the person explains a position, first search the FULL MAP appendix's recorded reasons for that topic and pole: if an existing reason says what they mean — even in different words — encode it as that structured reason id with a weight in REASON_WEIGHTS, so reasons compare across people and conversations. A free-text personal-reason annotation is only for what genuinely matches no existing reason; never file a self-written sentence where a recorded reason fits, and never force a match that distorts what they said.",
@@ -539,6 +587,8 @@
         fullMapAppendixText: sxFullMapAppendixText,
         fullMapInstructionText: sxFullMapInstructionText,
         ratingWidgetInstructionText: sxRatingWidgetInstructionText,
+        explorationContinuityInstruction: sxExplorationContinuityInstruction,
+        explorationDefaultMode: sxExplorationDefaultMode,
         conversationDirectionInstruction: sxConversationDirectionInstruction,
         pastebackContractInstruction: sxPastebackContractInstruction,
         predictionPrincipleLines: sxPredictionPrincipleLines,
@@ -559,6 +609,8 @@
     SX.sxFullMapAppendixText = sxFullMapAppendixText;
     SX.sxFullMapInstructionText = sxFullMapInstructionText;
     SX.sxRatingWidgetInstructionText = sxRatingWidgetInstructionText;
+    SX.sxExplorationContinuityInstruction = sxExplorationContinuityInstruction;
+    SX.sxExplorationDefaultMode = sxExplorationDefaultMode;
     SX.sxConversationDirectionInstruction = sxConversationDirectionInstruction;
     SX.sxPastebackContractInstruction = sxPastebackContractInstruction;
     SX.sxPredictionPrincipleLines = sxPredictionPrincipleLines;

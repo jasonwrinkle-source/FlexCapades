@@ -149,13 +149,15 @@ assert.equal(SX.sxMapTalkReference.names["pol-republican"], "Republican Party pl
 assert.equal(SX.sxMapTalkHasContext(), true, "context exists after start");
 
 // 4b. Default selection (direct entry, owner ruling 2026-12-09):
-// the whole map — all topics, all archetype voices, Communion,
+// the whole map — all topics, all archetype voices, Co-explore
+// the map (2026-12-16: no operation inherited from archetypes),
 // discussion plan (play guide on activity skins). No picker.
 const def = SX.sxMapTalkStartDefault();
 assert.ok(def, "the default selection starts on a map with voices");
 assert.deepEqual(h(def.topicIds), TOPIC_IDS, "all the skin's topics");
 assert.deepEqual(h(def.archetypeIds), ["pol-democrat", "masochist", "pol-republican", "sadist"], "all the map's archetype voices");
-assert.equal(def.operation, "cross");
+assert.equal(def.operation, "exploration");
+assert.equal(def.mode, "co_explore");
 assert.equal(def.kind, "discussion", "a stance skin gets the discussion plan");
 // (Stub the profile selectors, as section 5 does — the bare
 // context fails closed to "profiles present".)
@@ -1024,6 +1026,7 @@ assert.ok(widgetInstr.includes("appetite@advocacy=value"), "widget instruction c
 assert.ok(widgetInstr.includes("this-appeals@advocacy=value"), "widget instruction carries the this-appeals form");
 assert.ok(!widgetInstr.includes("self@") && !grammarInstr.includes("self@"), "no self@ in taught text");
 assert.ok(widgetInstr.includes("Momentum is yours to keep"), "widget instruction: momentum, no confirm pause");
+assert.ok(widgetInstr.includes("apparent agreement"), "momentum waits for reasons underneath apparent agreement");
 assert.ok(widgetInstr.includes("next topic and question ready"), "widget instruction: next question ready");
 assert.ok(widgetInstr.includes("no dead air"), "widget instruction: no dead air");
 // Appendix marks single topics with the this-appeals grammar and label.

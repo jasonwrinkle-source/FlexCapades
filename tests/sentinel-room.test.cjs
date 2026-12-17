@@ -43,6 +43,24 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(room.keyPhrase(), /^[a-z]+-[a-z]+-[a-z]+-[a-z]+$/);
   assert.strictEqual(room.FREE_JOINERS, 5);
 
+  // Joiner QR capture payload: ordinary Capades join link parses to
+  // code+key for auto-join; foreign/malformed QRs fail closed.
+  const qrKey = "A".repeat(43);
+  assert.deepStrictEqual(
+    room.parseRoomQrPayload("https://quest.capades.io/hosted/app.html?ui=talk#room=K7QX&k=" + qrKey),
+    { code: "K7QX", key: qrKey });
+  assert.deepStrictEqual(room.parseRoomQrPayload("#room=k7qx&k=" + qrKey),
+    { code: "K7QX", key: qrKey });
+  assert.strictEqual(room.parseRoomQrPayload("https://example.com/#room=K7QX&k=" + qrKey), null);
+  assert.strictEqual(room.parseRoomQrPayload("https://quest.capades.io/#room=K7QX"), null);
+  assert.strictEqual(room.parseRoomQrPayload("not a room qr"), null);
+  const qrRoomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  assert.match(qrRoomSrc, /data-room-qr-scan>Scan host QR code/);
+  assert.match(qrRoomSrc, /capture="environment" data-room-qr-file/);
+  assert.match(qrRoomSrc, /getUserMedia\(\{\s*video: \{ facingMode: \{ ideal: "environment" \} \}/);
+  assert.match(qrRoomSrc, /No camera\? Type code \+ key phrase/);
+  assert.match(qrRoomSrc, /lookupRoom\(parsed\.code, null, parsed\.key, \{ autoJoin: true \}\)/);
+
   // Agenda bridge: timed Setter steps keep exact topic IDs; encounter
   // topics spread into steps; questions are unique and in step order.
   const catalog = [
@@ -131,12 +149,17 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   host.focusSeq = 4;
   assert.strictEqual(room.nudgeTally(host).voters, 0, "stale-focus votes must not carry over");
 
-  // Everyone distribution: names allowed, Veiled voter stays unnamed.
+  // Group-sharing room: names only for group opt-ins. Merely
+  // joining a group-configured room names nobody; Veil never names.
   host.focusSeq = 3;
   host.info = { distribution: "everyone" };
   host.apply({ kind: "nudge", from: "guest-ada" }, { choice: "next", focusSeq: 3 });
   tally = room.nudgeTally(host);
-  assert.deepStrictEqual(tally.names.next, ["Ada"]);
+  assert.deepStrictEqual(tally.names.next, [],
+    "private-by-default voter stays unnamed in a group-configured room");
+  ada.share = { audience: "group", scope: "agenda", veiled: false, seq: 1 };
+  tally = room.nudgeTally(host);
+  assert.deepStrictEqual(tally.names.next, ["Ada"], "group opt-in voter may be named");
   assert.deepStrictEqual(tally.names.topics, {}, "Veiled suggestion stays unnamed");
   assert.ok(!room.nudgeSummaryText(host).includes("Bo"));
 
@@ -170,6 +193,35 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       getRating: (pid, tid) => ownRatings[tid] || null,
     },
     location: { hostname: "quest.capades.io" },
+  };
+  const reasonWeights = {};
+  window.SX.sxCanonicalTopicInfo = (tid) => tid !== "xqu0076" ? null : {
+    id: tid, label: "Character Mortality",
+    topic: { id: tid, name: "Character Mortality",
+      poles: [
+        { key: "plot-armored-arcs", label: "Plot-Armored Arcs" },
+        { key: "telegraphed-fair-lethality", label: "Telegraphed Fair Lethality" },
+      ],
+      research: {
+        "plot-armored-arcs": { reasonList: [
+          { id: "R:xqu0076:plot-armored-arcs#1", text: "Plot armour protects investment." },
+          { id: "R:xqu0076:plot-armored-arcs#2", text: "Story is the asset." },
+        ] },
+        "telegraphed-fair-lethality": { reasonList: [
+          { id: "R:xqu0076:telegraphed-fair-lethality#1", text: "Warnings make death fair." },
+        ] },
+      } },
+  };
+  window.__sxGetReasonWeights = (pid, tid) =>
+    JSON.parse(JSON.stringify((reasonWeights[pid] || {})[tid] || {}));
+  window.__sxSetReasonWeight = (pid, tid, rid, weight, source, flank) => {
+    reasonWeights[pid] ||= {}; reasonWeights[pid][tid] ||= {};
+    reasonWeights[pid][tid][rid] = { weight, source, flank };
+    return true;
+  };
+  window.__sxClearReasonWeight = (pid, tid, rid) => {
+    if (reasonWeights[pid] && reasonWeights[pid][tid]) delete reasonWeights[pid][tid][rid];
+    return true;
   };
   room._ui.topicCatalogOverride = catalog.concat([{ id: "xqu9999", label: "Outside Topic" }]);
 
@@ -211,10 +263,15 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       // bind_secret for bind_room, host_secret stays on the phone.
       return { room_id: "bind-1", room_code: "MCP123", skin: "questcapades",
         host_secret: "shh-secret", bind_secret: "bind-secret-42",
-        status: "open", expires_at: "2026-12-16T20:00:00Z" };
+        status: "open", expires_at: "2027-12-16T20:00:00Z" };
     }
     if (body.action === "poll") return pollResponse;
     if (body.action === "ack") return { ok: true };
+    if (body.action === "host_focus") {
+      return room._ui._testHostFocusFail ? { error: "room service down" }
+        : { ok: true, focus_event: { seq: 90, topic_id: body.topic_id, source: body.source },
+            room_sync: { state: "confirmed", confirmed_topic_id: body.topic_id } };
+    }
     return { ok: false, error: "unexpected action" };
   });
   assert.strictEqual(room.MCP_ROOM_URL, "https://capades.io/mcp/room.php");
@@ -225,7 +282,10 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(binding.mcpRoomCode, "MCP123");
   const createBody = mcpBodies.find((b) => b.action === "create");
   assert.deepStrictEqual(Object.keys(createBody).sort(),
-    ["action", "agenda", "agenda_detail", "host_profile_uuid", "room_code", "skin"]);
+    ["action", "age_gate_attested_18_plus", "agenda", "agenda_detail",
+     "host_profile_uuid", "room_code", "skin"]);
+  assert.strictEqual(createBody.age_gate_attested_18_plus, false,
+    "vanilla room carries no age-gate attestation");
   assert.strictEqual(createBody.room_code, "K7QX");
   assert.strictEqual(createBody.skin, "questcapades");
   assert.strictEqual(createBody.host_profile_uuid, HOST_UUID);
@@ -245,12 +305,56 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   const codePrompt = room.mcpPromptText("CODE-42", "questcapades", room.mcpAgendaPayload(mcpHost));
   assert.match(codePrompt, /bind_room with binding_code "CODE-42"/);
   assert.match(codePrompt, /room_binding="CODE-42"/);
-  assert.match(prompt, /meanders to a map topic/);
+  assert.match(prompt, /MANDATORY TOPIC–WIDGET SYNCHRONIZATION/);
   assert.match(prompt, /room_status\(room_binding="<room_binding token from bind_room>"\)/);
   assert.match(prompt, /export_receipt\(room_binding="<room_binding token from bind_room>"\) only when a person asks for a receipt in writing/);
+  assert.match(prompt, /DISCUSSED-REASON HIGHLIGHTS/);
+  assert.match(prompt, /highlight_reasons\(skin="questcapades", topic_id="<current topic ID>", room_binding="<room_binding token from bind_room>"/);
+  assert.match(prompt, /silently correct it from the appendix\/error and retry once/);
+  assert.match(prompt, /participant-authored\/personal reason/);
+  assert.match(prompt, /never invent testimony/);
+  assert.match(prompt, /connect successive topics through the conversation/);
+  assert.match(prompt, /Every reason is tappable, multi-select — discussed or not/);
+  assert.match(prompt, /Signal Steward about undiscussed picks/);
+  assert.match(prompt, /unanimous assent with an influential reason underneath is noteworthy/);
+  assert.match(prompt, /same-rating, different-reasons/);
+  assert.match(prompt, /Cross \(⋈\) reads it for similarity/);
+  assert.match(prompt, /Straight \(⊙\) reads it for complementarity/);
+  assert.match(prompt, /Circle Minus \(⊖\) reads it for difference/);
+  assert.match(prompt, /By default you receive no taps, counts, or names/);
   assert.match(prompt, /never speak a receipt/);
   assert.match(prompt, /xqu0076 — Character Mortality/);
   assert.ok(!prompt.includes("shh-secret"), "host secret never rides in the copied prompt");
+
+  // Sex MCP is adult-room-only: host attestation rides the create
+  // payload only after the age gate, the prompt states the 18+
+  // rule, and a phone without a gate pass is blocked fail-closed.
+  const sexAgenda = room.normalizeAgenda({
+    skin: "sexcapades", source: "Scene Setter timed plan",
+    steps: [{ start: 0, end: 300, activity: "Opening", note: "", topicIds: ["t0001"] }],
+    topicIds: ["t0001"],
+  }, [{ id: "t0001", label: "Topic One" }]);
+  const sexHost = new room.Session("host");
+  sexHost.code = "SEX1"; sexHost.agenda = sexAgenda;
+  sexHost.questions = room.agendaQuestions(sexAgenda);
+  sexHost.info = { skin: "sexcapades", agenda: sexAgenda, questions: sexHost.questions };
+  window.SX.SX_HAS_GATE_PASS = () => true;
+  assert.strictEqual(room.sexRoomGateBlocked("sexcapades"), false);
+  assert.strictEqual(
+    room.mcpCreatePayload(sexHost, HOST_UUID).age_gate_attested_18_plus, true,
+    "age-gated host attests 18+ at Sex room creation");
+  const sexPrompt = room.mcpPromptText("bind-secret-42", "sexcapades",
+    room.mcpAgendaPayload(sexHost), { serverContract: true, roomCode: "MCP123" });
+  assert.match(sexPrompt, /ADULT-ONLY ROOM \(18\+\)/);
+  assert.match(sexPrompt, /show_topic\(skin="sexcapades"/);
+  window.SX.SX_HAS_GATE_PASS = () => false;
+  assert.strictEqual(room.sexRoomGateBlocked("sexcapades"), true,
+    "no gate pass blocks Sex room join/binding");
+  assert.strictEqual(
+    room.mcpCreatePayload(sexHost, HOST_UUID).age_gate_attested_18_plus, false,
+    "unattested Sex payload cannot create a server room");
+  assert.strictEqual(room.sexRoomGateBlocked("questcapades"), false);
+  delete window.SX.SX_HAS_GATE_PASS;
 
   // Let the initial poll settle, then drive events by hand.
   await new Promise((r) => setImmediate(r));
@@ -272,7 +376,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.deepStrictEqual([pollBody.binding_id, pollBody.room_id, pollBody.after_seq, pollBody.since_seq],
     ["bind-1", "bind-1", 0, 0]);
   assert.match(ack.state_text, /aggregate only/);
-  assert.match(ack.state_text, /Answered current topic: 1 of 2/);
+  assert.match(ack.state_text, /Shared answered current topic: 0 of 2/,
+    "private-by-default completion is withheld from aggregate state");
   assert.match(ack.state_text, /Silent nudge/);
   assert.ok(!ack.state_text.includes("Ada"), "ack state carries no names");
   assert.ok(!ack.state_text.includes("99"), "ack state carries no individual ratings");
@@ -291,6 +396,10 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "pending-allow must not ack as approval on the room service");
   await room.allowPendingFocus();
   assert.strictEqual(mcpHost.focus.topicId, "xqu9999");
+  const allowSync = mcpBodies.filter((b) => b.action === "host_focus").at(-1);
+  assert.deepStrictEqual([allowSync.topic_id, allowSync.source],
+    ["xqu9999", "host-allow"],
+    "Allow lands the outside topic in canonical room state");
   ack = acks().at(-1);
   assert.deepStrictEqual([ack.seq, ack.status, ack.decision], [2, "applied", "approve"]);
 
@@ -310,12 +419,213 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   await room.pollMcpOnce();
   assert.strictEqual(acks().length, ackCount, "cursor prevents replay");
 
+  // Host-initiated topic change on the phone writes the same
+  // canonical MCP room state room_status reads (host_focus,
+  // already approved), so the facilitator sees the manual move.
+  await room.focusTopic("xqu0010", { source: "host" });
+  assert.strictEqual(mcpHost.focus.topicId, "xqu0010");
+  let hostSync = mcpBodies.filter((b) => b.action === "host_focus").at(-1);
+  assert.deepStrictEqual(
+    [hostSync.action, hostSync.binding_id, hostSync.room_id, hostSync.host_secret,
+     hostSync.skin, hostSync.topic_id, hostSync.source, hostSync.client_focus_seq],
+    ["host_focus", "bind-1", "bind-1", "shh-secret", "questcapades",
+     "xqu0010", "host", mcpHost.focus.seq]);
+
+  // The host_focus echo in the poll event list must not loop:
+  // cursor advances, focus stays, no ack is sent for our own move.
+  let ackCount2 = acks().length;
+  pollResponse = { ok: true, events: [{ seq: 5, skin: "questcapades",
+    topic_id: "xqu0010", source: "host", decision: "approve" }] };
+  await room.pollMcpOnce();
+  assert.strictEqual(mcpHost.focus.topicId, "xqu0010");
+  assert.strictEqual(room._ui.mcp.afterSeq, 5);
+  assert.strictEqual(acks().length, ackCount2, "own host_focus echo sends no ack");
+
+  // A chat request superseded by the host's manual move must not
+  // drag the phones back when it surfaces in a later poll.
+  pollResponse = { ok: true, events: [{ seq: 6, skin: "questcapades",
+    topic_id: "xqu0001", source: "mcp-chat", decision: "superseded" }] };
+  await room.pollMcpOnce();
+  assert.strictEqual(mcpHost.focus.topicId, "xqu0010",
+    "superseded chat request does not move phones");
+  assert.strictEqual(room._ui.mcp.afterSeq, 6);
+  assert.strictEqual(acks().length, ackCount2);
+
+  // Failed host_focus write queues and retries on the next poll
+  // with the same client_focus_seq (server dedupes a lost reply).
+  room._ui._testHostFocusFail = true;
+  await room.focusTopic("xqu0076", { source: "host" });
+  assert.strictEqual(room._ui.mcp.pendingHostFocus.topicId, "xqu0076");
+  const failedSeq = room._ui.mcp.pendingHostFocus.seq;
+  room._ui._testHostFocusFail = false;
+  pollResponse = { ok: true, events: [] };
+  await room.pollMcpOnce();
+  assert.strictEqual(room._ui.mcp.pendingHostFocus, null, "retry clears the queue");
+  hostSync = mcpBodies.filter((b) => b.action === "host_focus").at(-1);
+  assert.deepStrictEqual([hostSync.topic_id, hostSync.client_focus_seq],
+    ["xqu0076", failedSeq]);
+
   // Stopping ends polling: no further transport traffic.
   room.stopMcpBinding("test stop");
   const bodyCount = mcpBodies.length;
   assert.strictEqual(await room.pollMcpOnce(), null);
   assert.strictEqual(mcpBodies.length, bodyCount);
   assert.strictEqual(room._ui.mcp.timer, null);
+
+  // Binding created after the host already advanced seeds the
+  // current phone topic into the fresh room record.
+  pollResponse = { ok: true, events: [] };
+  const seedBefore = mcpBodies.filter((b) => b.action === "host_focus").length;
+  await room.createMcpBinding();
+  const seedSync = mcpBodies.filter((b) => b.action === "host_focus").at(-1);
+  assert.strictEqual(mcpBodies.filter((b) => b.action === "host_focus").length,
+    seedBefore + 1, "create seeds current focus exactly once");
+  assert.deepStrictEqual([seedSync.topic_id, seedSync.source],
+    ["xqu0076", "host-seed"]);
+
+  // Discussed reasons: MCP event validated, broadcast sealed as
+  // kind=reasons, acked; panel shades/flashes only highlighted
+  // reasons; every reason is tappable, discussed or not. Tap is
+  // local manual multi-select and sends nothing by default.
+  pollResponse = { ok: true, events: [{ seq: 7, type: "reasons",
+    skin: "questcapades", topic_id: "xqu0076", mode: "add",
+    reasons: [
+      { reason_id: "R:xqu0076:plot-armored-arcs#1",
+        pole_key: "plot-armored-arcs", flank: "advocacy", state: "discussed" },
+      { reason_id: "R:xqu0076:telegraphed-fair-lethality#1",
+        pole_key: "telegraphed-fair-lethality", flank: "receptivity", state: "prompted" },
+    ] }] };
+  await room.pollMcpOnce();
+  assert.deepStrictEqual(mcpHost.currentReasonHighlights().reasons.map((r) => r.reasonId),
+    ["R:xqu0076:plot-armored-arcs#1", "R:xqu0076:telegraphed-fair-lethality#1"]);
+  assert.ok(postedKinds.includes("reasons"), "highlight broadcasts sealed to phones");
+  assert.deepStrictEqual([acks().at(-1).seq, acks().at(-1).status, acks().at(-1).decision],
+    [7, "applied", "approve"]);
+  assert.match(acks().at(-1).state_text, /Highlighted discussed reasons:/);
+  assert.match(acks().at(-1).state_text, /influential-reason tags are private and never reported/);
+  let panel = room.reasonPanelHtml(mcpHost, "xqu0076");
+  assert.match(panel, /is-discussed is-discussed is-current is-flash|is-discussed is-prompted is-current is-flash/);
+  assert.match(panel, /data-reason-id="R:xqu0076:plot-armored-arcs#1"[^>]*aria-pressed="false"/);
+  assert.doesNotMatch(panel, /data-reason-id="R:xqu0076:plot-armored-arcs#2"[^>]*disabled/,
+    "undiscussed reason is tappable");
+  assert.match(panel, /not discussed yet — tap to tag influential/);
+  const postsBeforeTap = postedKinds.length;
+  const bodiesBeforeTap = mcpBodies.length;
+  const fakeBtn = (rid, pole, flank, state) => ({
+    getAttribute: (name) => ({ "data-reason-id": rid, "data-pole-key": pole,
+      "data-flank": flank, "data-state": state })[name],
+  });
+  assert.strictEqual(room.toggleInfluentialReason(fakeBtn(
+    "R:xqu0076:plot-armored-arcs#1", "plot-armored-arcs", "advocacy", "discussed")), true);
+  assert.strictEqual(room.toggleInfluentialReason(fakeBtn(
+    "R:xqu0076:telegraphed-fair-lethality#1", "telegraphed-fair-lethality", "receptivity", "prompted")), true,
+    "multi-select across poles/flanks");
+  assert.deepStrictEqual(reasonWeights["p-host"].xqu0076, {
+    "R:xqu0076:plot-armored-arcs#1": { weight: 100, source: "manual", flank: "advocacy" },
+    "R:xqu0076:telegraphed-fair-lethality#1": { weight: 100, source: "manual", flank: "receptivity" },
+  });
+  assert.strictEqual(room.toggleInfluentialReason(fakeBtn(
+    "R:xqu0076:plot-armored-arcs#2", "plot-armored-arcs", "advocacy", "")), true,
+    "undiscussed reason can be tagged influential");
+  assert.strictEqual(reasonWeights["p-host"].xqu0076["R:xqu0076:plot-armored-arcs#2"].weight, 100);
+  assert.strictEqual(postedKinds.length, postsBeforeTap, "tap sends no relay envelope");
+  assert.strictEqual(mcpBodies.length, bodiesBeforeTap,
+    "undiscussed tap alone sends nothing to facilitator/server — private by default");
+  panel = room.reasonPanelHtml(mcpHost, "xqu0076");
+  assert.match(panel, /data-room-signal-reasons/,
+    "explicit Signal Steward consent button offered for undiscussed pick");
+  assert.match(panel, /even if everyone assents, since the same rating may rest on different reasons/);
+  const signalRes = await room.signalUndiscussedReasons();
+  assert.strictEqual(signalRes.ok, true, "signal sends through comment channel");
+  assert.match(signalRes.comment.text, /^\[undiscussed influential reason\]/);
+  assert.match(signalRes.comment.text, /even if assent looks unanimous/);
+  assert.strictEqual(signalRes.comment.anonymous, false);
+  assert.ok(mcpHost.myComments.some((c) => c.text === signalRes.comment.text),
+    "signal recorded on sender device/receipt");
+  assert.ok(!room.reasonPanelHtml(mcpHost, "xqu0076").includes("data-room-signal-reasons"),
+    "signaled pick no longer offers signal button");
+  // Untagging after signal cannot unsend; tag itself clears.
+  assert.strictEqual(room.toggleInfluentialReason(fakeBtn(
+    "R:xqu0076:plot-armored-arcs#2", "plot-armored-arcs", "advocacy", "")), true);
+  assert.ok(!reasonWeights["p-host"].xqu0076["R:xqu0076:plot-armored-arcs#2"]);
+  panel = room.reasonPanelHtml(mcpHost, "xqu0076");
+  assert.match(panel, /influential in your pole selection/);
+  assert.strictEqual(room.toggleInfluentialReason(fakeBtn(
+    "R:xqu0076:plot-armored-arcs#1", "plot-armored-arcs", "advocacy", "discussed")), true);
+  assert.ok(!reasonWeights["p-host"].xqu0076["R:xqu0076:plot-armored-arcs#1"],
+    "tap again clears only that mark");
+
+  // Dynamic ordering: latest addressed first, earlier discussed
+  // newest-first, untouched canonical; selections preserved.
+  const orderGuest = new room.Session("client");
+  orderGuest.me = "guest-o"; orderGuest.hostId = "host-1"; orderGuest.admitted = true;
+  orderGuest.focus = { topicId: "xqu0076", seq: 1 };
+  const hl = (rid, pole) => ({ topicId: "xqu0076", mode: "add", reasons: [
+    { reasonId: rid, poleKey: pole, flank: "advocacy", state: "discussed" }] });
+  orderGuest.applyReasonHighlights(hl("R:xqu0076:plot-armored-arcs#2", "plot-armored-arcs"));
+  orderGuest.applyReasonHighlights(hl("R:xqu0076:telegraphed-fair-lethality#1", "telegraphed-fair-lethality"));
+  orderGuest.applyReasonHighlights(hl("R:xqu0076:plot-armored-arcs#1", "plot-armored-arcs"));
+  let orderPanel = room.reasonPanelHtml(orderGuest, "xqu0076");
+  let ids = [...orderPanel.matchAll(/data-reason-id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepStrictEqual(ids.slice(0, 3), [
+    "R:xqu0076:plot-armored-arcs#1",
+    "R:xqu0076:telegraphed-fair-lethality#1",
+    "R:xqu0076:plot-armored-arcs#2"], "current, earlier reverse-chronological");
+  assert.match(orderPanel, /data-reason-bucket="current"/);
+  assert.match(orderPanel, /not endorsement, and not your personal reason/);
+  // this-appeals alias canonicalizes to stored self pole.
+  assert.strictEqual(room.validateReasonHighlights({ topicId: "xqu0076", reasons: [
+    { reasonId: "R:xqu0076:plot-armored-arcs#1", poleKey: "this-appeals",
+      flank: "advocacy", state: "discussed" }] }), null,
+    "alias only maps to self, never invents a pole match");
+
+  // Unknown reason / wrong pole / wrong topic fail closed.
+  pollResponse = { ok: true, events: [{ seq: 8, type: "reasons",
+    skin: "questcapades", topic_id: "xqu0076", mode: "add",
+    reasons: [{ reason_id: "R:xqu0076:plot-armored-arcs#99",
+      pole_key: "plot-armored-arcs", flank: "advocacy", state: "discussed" }] }] };
+  await room.pollMcpOnce();
+  assert.strictEqual(acks().at(-1).status, "rejected-unknown-reason");
+  assert.strictEqual(room.validateReasonHighlights({ topicId: "xqu0076", reasons: [
+    { reasonId: "R:xqu0076:plot-armored-arcs#1", poleKey: "telegraphed-fair-lethality",
+      flank: "advocacy", state: "discussed" }] }), null);
+  assert.strictEqual((await room.applyReasonHighlightsAsHost({ topicId: "xqu0010", reasons: [
+    { reasonId: "R:xqu0076:plot-armored-arcs#1", poleKey: "plot-armored-arcs",
+      flank: "advocacy", state: "discussed" }] })).error, "unknown-reason");
+
+  // Guest accepts reason highlights only from host identity.
+  const reasonGuest = new room.Session("client");
+  reasonGuest.me = "guest-r"; reasonGuest.hostId = "host-1"; reasonGuest.admitted = true;
+  reasonGuest.focus = { topicId: "xqu0076", seq: 1 };
+  reasonGuest.apply({ kind: "reasons", from: "guest-2" }, { reasonHighlights: {
+    topicId: "xqu0076", mode: "replace", seq: 9, reasons: [
+      { reasonId: "R:xqu0076:plot-armored-arcs#2", poleKey: "plot-armored-arcs",
+        flank: "advocacy", state: "discussed" }] } });
+  assert.strictEqual(reasonGuest.currentReasonHighlights(), null,
+    "non-host reason highlight ignored");
+  reasonGuest.apply({ kind: "reasons", from: "host-1" }, { reasonHighlights: {
+    topicId: "xqu0076", mode: "replace", seq: 9, reasons: [
+      { reasonId: "R:xqu0076:plot-armored-arcs#2", poleKey: "plot-armored-arcs",
+        flank: "advocacy", state: "discussed" }] } });
+  assert.strictEqual(reasonGuest.currentReasonHighlights().reasons[0].reasonId,
+    "R:xqu0076:plot-armored-arcs#2");
+
+  // Marker route: ROOM_REASONS parsed, stripped from speech/text,
+  // applied on current topic; malformed marker fails closed.
+  const marker = room.extractRoomReasons(
+    "Warnings matter.\n<<<ROOM_REASONS>>>\ntopic=xqu0076 | mode=add\n" +
+    "reason=R:xqu0076:telegraphed-fair-lethality#1 | pole=telegraphed-fair-lethality | flank=receptivity | state=discussed\n<<<ROOM_REASONS_END>>>");
+  assert.strictEqual(marker.invalid, false);
+  assert.strictEqual(marker.text, "Warnings matter.");
+  assert.ok(!/ROOM_REASONS|reason=/.test(room.stripForSpeech(
+    "Warnings.\n<<<ROOM_REASONS>>>\ntopic=xqu0076 | mode=add\nreason=R:xqu0076:telegraphed-fair-lethality#1 | pole=x | flank=receptivity | state=discussed\n<<<ROOM_REASONS_END>>>")));
+  const markerApplied = await room.applyLlmReply(
+    "Story is the asset.\n<<<ROOM_REASONS>>>\ntopic=xqu0076 | mode=add\n" +
+    "reason=R:xqu0076:plot-armored-arcs#2 | pole=plot-armored-arcs | flank=advocacy | state=discussed\n<<<ROOM_REASONS_END>>>",
+    { source: "steward-marker" });
+  assert.strictEqual(markerApplied.highlighted, true);
+  assert.strictEqual(markerApplied.text, "Story is the asset.");
+  room.stopMcpBinding("test stop");
 
   // Own receipt: flanks separate, unrated absent, identity named.
   const receipt = await room.ownReceiptText();
@@ -350,6 +660,539 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(mcpBodies.length, bodiesBeforeGate);
   assert.match(room._ui.mcp.error, /Not recording/);
   activePid = "p-host";
+
+
+  // ---- Rich copied prompt: full map, voices, timing, form ----
+  // The copied MCP/external prompt carries the full Scribe/Setter
+  // material; the sealed agenda and MCP create payload stay lean.
+  let compactCall = null;
+  window.SX.sxFullMapAppendixText = () =>
+    "FULL MAP APPENDIX\nxqu0010 Table-fit — poles: fit the table / bend the table; reasons: r-fit-1 holders say so";
+  window.SX.sxCompactVoicePositionsText = (ids, groups) => {
+    compactCall = { ids, groups };
+    return "VOICE POSITIONS for " + ids.join(",");
+  };
+  window.SX.sxSteelmanText = () => "STEELMAN EVERY SIDE";
+  window.SX.sxAskWhyStanceText = () => "ASK WHY";
+  window.SX.sxReasonIdsCiteText = () => "CITE REASON IDS";
+  window.SX.SX_INDABA_COPY = { purpose: "INDABA PURPOSE" };
+  window.SX.sxGetGuidePlayState = () => ({
+    revision: 7,
+    steps: [{ start: 0, end: 300, activity: "Opening", note: "settle in", topicIds: ["xqu0001"] }],
+  });
+  window.SX.sxSetterEncounterPlan = () => ({
+    topicIds: ["xqu0001", "xqu0076"], ids: ["voice-1"], operation: "minus",
+  });
+  window.SX.sxScribeStewardContext = () => ({
+    topicIds: ["xqu0010"], castIds: ["voice-2"], operation: "cross",
+    form: "story", delivery: "installments", length: 3, lengthUnit: "installments",
+    detail: "rich", brief: "BRIEF-SECRET boundaries", illustration: "ILLUSTRATION TEXT",
+    guideText: "[00:00-05:00] Opening — xqu0010",
+  });
+
+  // One-flush accumulation: Setter timing/topics AND Scribe
+  // form/brief/illustration/topics all carry into one prompt.
+  // No intermediate LLM is needed between views.
+  const setterAgenda = room.collectAgenda();
+  assert.deepStrictEqual(setterAgenda.topicIds, ["xqu0001", "xqu0076", "xqu0010"],
+    "Setter topics first, Scribe additions accumulate");
+  const setterCtx = room.promptContextFor(setterAgenda);
+  assert.strictEqual(setterCtx.pipeline.mode, "one-flush");
+  assert.strictEqual(setterCtx.pipeline.intermediateLlm, false);
+  assert.deepStrictEqual(setterCtx.castIds, ["voice-1", "voice-2"]);
+  const setterRich = room.richPromptContextText(setterAgenda);
+  assert.match(setterRich, /One-flush accumulation \(explicit\)/);
+  assert.match(setterRich, /ONE-FLUSH PIPELINE EVALUATION/);
+  assert.match(setterRich, /no intermediate LLM/i);
+  assert.match(setterRich, /Scene Scribe scope \(carried\)/);
+  assert.match(setterRich, /Scene Setter encounter topics \(carried\)/);
+  assert.match(setterRich, /FORM — Story \(installments with prompting\)/,
+    "Scribe form conducts even when Setter supplied timing/topics");
+  assert.match(setterRich, /Opening \[0:00–5:00\]/);
+  assert.match(setterRich, /Note: settle in/);
+  assert.match(setterRich, /VOICE POSITIONS for voice-1,voice-2/);
+  assert.deepStrictEqual(compactCall.ids, ["voice-1", "voice-2"]);
+  assert.strictEqual(compactCall.groups[0].label, "ENCOUNTER CORE");
+  assert.match(setterRich, /FULL MAP APPENDIX/);
+  assert.match(setterRich, /r-fit-1/);
+  assert.match(setterRich, /STEELMAN EVERY SIDE/);
+  assert.ok(setterRich.includes("BRIEF-SECRET"),
+    "Scribe brief rides the accumulated Setter prompt");
+  assert.ok(setterRich.includes("ILLUSTRATION TEXT"),
+    "Scribe illustration rides without an intermediate generation");
+  assert.ok(!JSON.stringify(setterAgenda).includes("BRIEF-SECRET"),
+    "agenda object stays lean for guests/server");
+  assert.ok(!/ignored by precedence|Setter topics outrank/.test(setterRich),
+    "either/or precedence wording is gone");
+
+  // Scribe alone: Story installments, brief, illustration, target.
+  window.SX.sxSetterEncounterPlan = () => null;
+  window.SX.sxGetGuidePlayState = () => null;
+  window.SX.sxScribeStewardContext = () => ({
+    topicIds: ["xqu0010", "xqu0076"], castIds: ["voice-2"], operation: "cross",
+    form: "story", delivery: "installments", length: 3, lengthUnit: "installments",
+    detail: "rich", brief: "BRIEF-SECRET boundaries", illustration: "ILLUSTRATION TEXT",
+    guideText: "[00:00-05:00] Opening — xqu0010\n[05:00-10:00] Mortality — xqu0076",
+  });
+  const scribeAgenda = room.collectAgenda();
+  assert.deepStrictEqual(scribeAgenda.topicIds, ["xqu0010", "xqu0076"]);
+  const scribeCtx = room.promptContextFor(scribeAgenda);
+  assert.ok(scribeCtx && scribeCtx.form === "story");
+  const richPrompt = room.mcpPromptText("CODE-9", "questcapades",
+    { topicIds: scribeAgenda.topicIds, topics: scribeAgenda.topics,
+      steps: scribeAgenda.steps, source: scribeAgenda.source },
+    { promptContext: scribeCtx });
+  assert.match(richPrompt, /bind_room with binding_code "CODE-9"/);
+  assert.match(richPrompt, /MANDATORY TOPIC–WIDGET SYNCHRONIZATION/);
+  assert.match(richPrompt, /FORM — Story \(installments with prompting\)/);
+  assert.match(richPrompt, /Target length: 3 installments; detail: rich/);
+  assert.match(richPrompt, /BRIEF-SECRET boundaries/);
+  assert.match(richPrompt, /ILLUSTRATION TEXT/);
+  assert.match(richPrompt, /VOICE POSITIONS for voice-2/);
+  assert.match(richPrompt, /FULL MAP APPENDIX/);
+  assert.match(richPrompt, /never speak a receipt/);
+  assert.match(richPrompt, /ONE-FLUSH PIPELINE EVALUATION/);
+  assert.match(richPrompt, /silently do the one-flush pipeline evaluation/);
+
+  // External paste route carries the same rich block + focus marker.
+  const extHost = new room.Session("host");
+  extHost.agenda = scribeAgenda;
+  extHost.questions = room.agendaQuestions(scribeAgenda);
+  extHost.info = { distribution: "host" };
+  extHost.member(extHost.me).admitted = true;
+  room._ui.session = extHost;
+  const extPrompt = room.externalPromptText();
+  assert.match(extPrompt, /FULL MAP APPENDIX/);
+  assert.match(extPrompt, /FORM — Story/);
+  assert.match(extPrompt, /ROOM_FOCUS/);
+  assert.match(extPrompt, /ROOM_REASONS/);
+  assert.match(extPrompt, /DISCUSSED-REASON HIGHLIGHTS/);
+  assert.match(extPrompt, /ONE-FLUSH PIPELINE EVALUATION/);
+
+  // MCP create payload: exact lean keys, no prompt material leaks.
+  extHost.code = "K7QX"; extHost.hostId = extHost.me; extHost.name = "Host Person";
+  extHost.info = { approval: false, distribution: "host", skin: "questcapades",
+    agenda: scribeAgenda, questions: extHost.questions };
+  const richBodies = [];
+  room._setMcpTransport(async (body) => {
+    richBodies.push(body);
+    if (body.action === "create") return { room_id: "bind-2", room_code: "MCP456",
+      host_secret: "shh-2", bind_secret: "bind-9", status: "open" };
+    return { ok: true, events: [] };
+  });
+  await room.createMcpBinding();
+  const richCreate = richBodies.find((b) => b.action === "create");
+  assert.deepStrictEqual(Object.keys(richCreate).sort(),
+    ["action", "age_gate_attested_18_plus", "agenda", "agenda_detail",
+     "host_profile_uuid", "room_code", "skin"]);
+  const richCreateJson = JSON.stringify(richCreate);
+  for (const leak of ["BRIEF-SECRET", "FULL MAP APPENDIX", "voice-2", "ILLUSTRATION"]) {
+    assert.ok(!richCreateJson.includes(leak), "create payload must not carry " + leak);
+  }
+  room.stopMcpBinding("test stop");
+
+  // A stale capture from another agenda dresses nothing.
+  assert.strictEqual(room.promptContextFor(setterAgenda, { promptContext: scribeCtx }), null);
+  assert.ok(!room.richPromptContextText(setterAgenda, scribeCtx).includes("BRIEF-SECRET"));
+
+  // ---- Mandatory topic-widget synchronization (2026-12-16) ----
+  // Every live-room route/form/skin carries the blocking protocol
+  // near the beginning; weaker wording is gone.
+  const syncScenarios = [
+    /MANDATORY TOPIC–WIDGET SYNCHRONIZATION — BLOCKING PROTOCOL/,
+    /Before generating any conversational response/,
+    /Resolve the destination topic's exact ID/,
+    /Only then introduce the topic and begin discussing it/,
+    /blocking precondition, not a suggestion/,
+    /Session opening: surface the first topic before discussing it/,
+    /"next", "skip", or "move on": automatically advance/,
+    /independently decide to change topics, including spontaneous meandering/,
+    /Returning to a previously discussed topic: surface its widget again/,
+    /Remaining on the same topic: do not unnecessarily reload/,
+    /Outside-agenda topics preserve host approval/,
+    /Track the conversational topic separately from the last confirmed room topic/,
+    /in-chat widget rendering failure does not necessarily mean participants' phones failed/,
+    /Never claim a transition succeeded without confirmation/,
+    /participants never need to remind you to advance their widgets/,
+  ];
+  for (const skin of ["questcapades", "forescapades", "dancecapades"]) {
+    const p = room.mcpPromptText("CODE-SYNC", skin, room.mcpAgendaPayload(mcpHost));
+    for (const re of syncScenarios) assert.match(p, re, skin + " MCP prompt: " + re);
+    assert.ok(p.indexOf("MANDATORY TOPIC") < p.indexOf("Room agenda topics"),
+      skin + ": protocol prominent near beginning, before agenda/full map");
+    assert.match(p, new RegExp('show_topic\\(skin="' + skin + '"'));
+    assert.ok(!/same breath|surface widgets as you go|whenever the conversation meanders/.test(p),
+      skin + ": weaker synchronization wording replaced");
+  }
+  for (const re of syncScenarios) {
+    assert.match(extPrompt, re, "external paste prompt: " + re);
+    assert.match(room.focusInstruction(agenda, "Current step: 1"), re,
+      "marker/BYOK focus instruction: " + re);
+  }
+  assert.ok(extPrompt.indexOf("MANDATORY TOPIC") < extPrompt.indexOf("How to facilitate"),
+    "external prompt: protocol before facilitation/form material");
+  assert.match(room.mandatoryTopicSyncProtocol("mcp", "questcapades", "BIND"),
+    /room_sync\.confirmed_topic_id is the actual room state/);
+  const byokSrc = require("node:fs").readFileSync(
+    "app/js/modules/10e-setter-ai-byok.js", "utf8");
+  assert.match(byokSrc, /MANDATORY TOPIC–WIDGET SYNCHRONIZATION: before this reply/);
+  assert.ok(!byokSrc.includes("Meander as the conversation leads. End your reply"),
+    "BYOK invite weaker wording replaced");
+
+  // ---- Guest phone widget responsiveness: own profile ----
+  // No profile / sample active used to mount a disabled widget.
+  // ensureOwnRecordingProfile creates+activates an own blank
+  // profile exactly once; an active own profile is untouched.
+  let createdProfiles = [];
+  window.SX.sxCreateBlankProfile = (name) => {
+    createdProfiles.push(name); activePid = "p-guest"; sampleFlags = {};
+    return "p-guest";
+  };
+  window.FlexcapadesStore.setActiveProfileId = (id) => { activePid = id; };
+  window.FlexcapadesStore.getProfileName = () =>
+    activePid === "p-guest" ? "Ada Guest" : "Host Person";
+  activePid = null; sampleFlags = {};
+  let ensured = room.ensureOwnRecordingProfile("Ada Guest");
+  assert.deepStrictEqual([ensured.recording, ensured.pid, ensured.name],
+    [true, "p-guest", "Ada Guest"]);
+  assert.deepStrictEqual(createdProfiles, ["Ada Guest"]);
+  ensured = room.ensureOwnRecordingProfile("Ada Guest");
+  assert.strictEqual(createdProfiles.length, 1, "no duplicate profile per render");
+  activePid = "p-sample"; sampleFlags = { "p-sample": true };
+  ensured = room.ensureOwnRecordingProfile("Ada Guest");
+  assert.strictEqual(ensured.recording, true);
+  assert.strictEqual(ensured.pid, "p-guest", "sample never records; own profile activated");
+  assert.strictEqual(createdProfiles.length, 2);
+  activePid = "p-host"; sampleFlags = {};
+  ensured = room.ensureOwnRecordingProfile("Someone Else");
+  assert.strictEqual(ensured.pid, "p-host", "active own profile untouched");
+  assert.strictEqual(createdProfiles.length, 2);
+
+  // Guest phone: widget primary, details behind one disclosure,
+  // GibberWear/setup cards out of the guest viewport.
+  const fs = require("node:fs");
+  const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  const cssSrc = fs.readFileSync(
+    "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
+  assert.match(roomSrc, /data-room-details/);
+  assert.match(roomSrc, /sx-room-guest-focus/);
+  assert.ok(roomSrc.indexOf("topicHtml + identityHtml") <
+    roomSrc.indexOf("data-room-details"),
+    "guest topic/widget renders before Room details disclosure");
+  assert.match(cssSrc, /body\.sx-room-guest-focus #safetyDialog \.safety-sections>\*:not\(#sxSentinelRoom\)\{display:none!important\}/);
+
+  // ---- Opt-in rating sharing: private default, host/group,
+  // agenda/all-map scope, Veil override, revoke ----
+  assert.deepStrictEqual(room.defaultShareConsent(),
+    { audience: "private", scope: "agenda", veiled: false, seq: 0 });
+  assert.strictEqual(room.roomShareCeiling({ distribution: "host" }), "host");
+  assert.strictEqual(room.roomShareCeiling({ distribution: "everyone" }), "group");
+  assert.deepStrictEqual(
+    room.normalizeShareConsent({ audience: "group", scope: "all", seq: 4 },
+      { distribution: "host" }),
+    { audience: "private", scope: "all", veiled: false, seq: 4 },
+    "group choice fails closed in a host-only room");
+  assert.strictEqual(room.normalizeShareConsent(
+    { audience: "group", scope: "all", veiled: true, seq: 5 },
+    { distribution: "everyone" }).audience, "private", "Veil overrides group sharing");
+
+  const shareAgenda = room.normalizeAgenda({
+    skin: "questcapades", source: "Sharing test agenda",
+    topicIds: ["xqu0001", "xqu0076", "xqu0010"],
+  }, catalog);
+  const shareHost = new room.Session("host");
+  shareHost.hostId = shareHost.me;
+  shareHost.agenda = shareAgenda;
+  shareHost.questions = room.agendaQuestions(shareAgenda);
+  shareHost.info = { distribution: "everyone",
+    sharing: { defaultAudience: "private", maxAudience: "group", scopes: ["agenda", "all"] } };
+  shareHost.member(shareHost.me).admitted = true;
+  const shareGuest = shareHost.member("guest-share");
+  shareGuest.name = "Ada"; shareGuest.admitted = true;
+  // No consent metadata / private consent: nothing is accepted,
+  // even in a room configured for group sharing.
+  shareHost.apply({ kind: "rating", from: "guest-share" },
+    { topicId: "xqu0076", rating: { a: 90, b: 80 } });
+  shareHost.apply({ kind: "rating", from: "guest-share" },
+    { topicId: "xqu0076", rating: { a: 90, b: 80 },
+      share: { audience: "private", scope: "all", seq: 1 } });
+  assert.deepStrictEqual(shareGuest.ratings, {}, "private-by-default rating is not received");
+  assert.deepStrictEqual(shareGuest.done, {}, "private completion is not received");
+  // Host opt-in, agenda scope: agenda topic lands, outside does not.
+  const hostConsent = { audience: "host", scope: "agenda", veiled: false, seq: 2 };
+  shareHost.apply({ kind: "share", from: "guest-share" }, { share: hostConsent });
+  shareHost.apply({ kind: "rating", from: "guest-share" },
+    { topicId: "xqu0076", rating: { a: 65, b: null }, share: hostConsent });
+  shareHost.apply({ kind: "rating", from: "guest-share" },
+    { topicId: "xqu9999", rating: { a: 99, b: 99 }, share: hostConsent });
+  assert.strictEqual(shareGuest.ratings.xqu0076.a, 65);
+  assert.strictEqual(shareGuest.ratings.xqu9999, undefined, "agenda scope excludes outside topic");
+  assert.strictEqual(shareGuest.done.xqu0076, true);
+  // A guest recipient never accepts host-audience payloads.
+  const otherGuest = new room.Session("client");
+  otherGuest.me = "guest-other"; otherGuest.hostId = shareHost.me; otherGuest.admitted = true;
+  otherGuest.agenda = shareAgenda; otherGuest.questions = room.agendaQuestions(shareAgenda);
+  otherGuest.info = shareHost.info;
+  const otherAda = otherGuest.member("guest-share"); otherAda.name = "Ada"; otherAda.admitted = true;
+  otherGuest.apply({ kind: "rating", from: "guest-share" },
+    { topicId: "xqu0076", rating: { a: 65, b: null }, share: hostConsent });
+  assert.deepStrictEqual(otherAda.ratings, {}, "host-only sharing is not group-visible");
+  // Explicit all-map group opt-in: profile snapshot is filtered by
+  // consent scope and establishes the shared copy.
+  const groupAll = { audience: "group", scope: "all", veiled: false, seq: 3 };
+  otherGuest.apply({ kind: "profile", from: "guest-share" }, {
+    name: "Ada", share: groupAll,
+    profile: { name: "Ada", ratings: {
+      xqu0076: { a: 65, b: null }, xqu9999: { a: 44, b: 33 } } },
+  });
+  assert.strictEqual(otherAda.ratings.xqu9999.a, 44, "explicit all-map scope shares outside topic");
+  assert.strictEqual(otherAda.profile.ratings.xqu0076.a, 65);
+  // Agenda-scope profile filters outside topics even if sent.
+  const groupAgenda = { audience: "group", scope: "agenda", veiled: false, seq: 4 };
+  otherGuest.apply({ kind: "profile", from: "guest-share" }, {
+    name: "Ada", share: groupAgenda,
+    profile: { name: "Ada", ratings: {
+      xqu0076: { a: 70, b: 10 }, xqu9999: { a: 99, b: 99 } } },
+  });
+  assert.strictEqual(otherAda.ratings.xqu0076.a, 70);
+  assert.strictEqual(otherAda.ratings.xqu9999, undefined,
+    "narrowing to agenda scope clears previously shared all-map copy");
+  // Revoke clears recipients; a stale pre-revoke rating cannot
+  // resurrect sharing. Veil does the same and marks completion private.
+  otherGuest.apply({ kind: "share", from: "guest-share" },
+    { share: { audience: "private", scope: "agenda", veiled: false, seq: 5 } });
+  assert.deepStrictEqual(otherAda.ratings, {}, "revoke clears shared ratings");
+  assert.deepStrictEqual(otherAda.done, {}, "revoke clears shared completion");
+  assert.strictEqual(otherAda.profile, null, "revoke clears shared profile");
+  otherGuest.apply({ kind: "rating", from: "guest-share" },
+    { topicId: "xqu0076", rating: { a: 70, b: 10 }, share: groupAgenda });
+  assert.deepStrictEqual(otherAda.ratings, {}, "stale consent sequence after revoke is rejected");
+  otherGuest.apply({ kind: "profile", from: "guest-share" }, {
+    name: "Ada", share: { audience: "group", scope: "all", veiled: false, seq: 6 },
+    profile: { name: "Ada", ratings: { xqu0076: { a: 1, b: 2 } } },
+  });
+  assert.strictEqual(otherAda.ratings.xqu0076.a, 1);
+  otherGuest.apply({ kind: "share", from: "guest-share" },
+    { share: { audience: "private", scope: "all", veiled: true, seq: 7 } });
+  assert.deepStrictEqual(otherAda.ratings, {}, "Veil revokes shared values");
+  assert.strictEqual(otherAda.veil, true);
+
+  // Sender side: private sends nothing; host opt-in is pairwise
+  // and agenda-scoped; group/all-map is explicit; Veil/revoke
+  // broadcast metadata only.
+  activePid = "p-host"; sampleFlags = {};
+  window.SX.State.getRatings = () => Object.assign({}, ownRatings,
+    { xqu9999: { a: 44, b: 33 } });
+  const sender = new room.Session("client");
+  sender.me = "guest-share"; sender.hostId = shareHost.me; sender.admitted = true;
+  sender.name = "Ada"; sender.agenda = shareAgenda;
+  sender.questions = room.agendaQuestions(shareAgenda);
+  sender.info = Object.assign({}, shareHost.info, { hostPub });
+  sender.pair = clientPair;
+  sender.member(sender.me).admitted = true;
+  const sent = [];
+  sender.post = async (kind, payload, to, key) => {
+    sent.push({ kind, payload: JSON.parse(JSON.stringify(payload)), to: to || null, pairwise: !!key });
+    return { ok: true };
+  };
+  room._ui.session = sender;
+  let sendResult = await room.sendRatingRecord("xqu0076", { a: 65, b: null });
+  assert.strictEqual(sendResult.shared, false);
+  assert.strictEqual(sent.length, 0, "private default sends no rating/profile/completion");
+  let shareResult = await room.setSharing({ audience: "host", scope: "agenda", veiled: false });
+  assert.strictEqual(shareResult.ok, true);
+  assert.deepStrictEqual(sent.map((x) => x.kind), ["share", "profile"]);
+  assert.ok(sent.every((x) => x.to === shareHost.me && x.pairwise),
+    "host opt-in travels pairwise to the host only");
+  assert.ok(sent[1].payload.profile.ratings.xqu0076, "agenda snapshot includes agenda rating");
+  assert.strictEqual(sent[1].payload.profile.ratings.xqu9999, undefined,
+    "agenda snapshot excludes all-map rating");
+  sent.length = 0;
+  sendResult = await room.sendRatingRecord("xqu9999", { a: 99, b: 99 });
+  assert.strictEqual(sendResult.shared, false);
+  assert.strictEqual(sent.length, 0, "out-of-scope rating sends nothing");
+  shareResult = await room.setSharing({ audience: "group", scope: "all", veiled: false });
+  assert.deepStrictEqual(sent.map((x) => x.kind), ["share", "profile"]);
+  assert.ok(sent.every((x) => x.to === null && !x.pairwise),
+    "group opt-in broadcasts sealed to the room");
+  assert.strictEqual(sent[1].payload.profile.ratings.xqu9999.a, 99,
+    "explicit all-map snapshot includes outside topic");
+  sent.length = 0;
+  shareResult = await room.setSharing({ audience: "group", scope: "all", veiled: true });
+  assert.deepStrictEqual(sent.map((x) => x.kind), ["share"], "Veil sends revoke metadata only");
+  assert.strictEqual(sent[0].payload.share.audience, "private");
+  assert.strictEqual(sent[0].payload.share.veiled, true);
+  sent.length = 0;
+  sendResult = await room.sendRatingRecord("xqu0076", { a: 66, b: null });
+  assert.strictEqual(sendResult.shared, false);
+  assert.strictEqual(sent.length, 0, "Veiled rating sends nothing");
+  shareResult = await room.setSharing({ audience: "private", scope: "agenda", veiled: false });
+  assert.deepStrictEqual(sent.map((x) => x.kind), ["share"], "revoke sends metadata only");
+  assert.strictEqual(sender.share.audience, "private");
+
+  // Host sender: group opt-in broadcasts; "host" audience collapses
+  // to private because the host is the sender.
+  const hostSender = new room.Session("host");
+  hostSender.hostId = hostSender.me; hostSender.name = "Host Person";
+  hostSender.agenda = shareAgenda; hostSender.questions = room.agendaQuestions(shareAgenda);
+  hostSender.info = shareHost.info;
+  hostSender.member(hostSender.me).admitted = true;
+  const hostSent = [];
+  hostSender.post = async (kind, payload, to) => {
+    hostSent.push({ kind, payload: JSON.parse(JSON.stringify(payload)), to: to || null });
+    return { ok: true };
+  };
+  room._ui.session = hostSender;
+  await room.setSharing({ audience: "group", scope: "agenda", veiled: false });
+  assert.deepStrictEqual(hostSent.map((x) => x.kind), ["share", "profile"]);
+  assert.ok(hostSent.every((x) => x.to === null), "host group opt-in broadcasts");
+  hostSent.length = 0;
+  await room.setSharing({ audience: "host", scope: "agenda", veiled: false });
+  assert.strictEqual(hostSender.share.audience, "private");
+  assert.deepStrictEqual(hostSent.map((x) => x.kind), ["share"], "host revoke clears group copy");
+
+  // Facilitator state: only group opt-ins named/valued; private,
+  // host-only and Veiled stay out. Aggregate counts shared only.
+  const llmHost = new room.Session("host");
+  llmHost.hostId = llmHost.me; llmHost.agenda = shareAgenda;
+  llmHost.questions = room.agendaQuestions(shareAgenda);
+  llmHost.info = shareHost.info;
+  llmHost.focus = { topicId: "xqu0076", stepIndex: 1, seq: 8, source: "host" };
+  llmHost.focusSeq = 8;
+  const llmSelf = llmHost.member(llmHost.me); llmSelf.name = "Host"; llmSelf.admitted = true;
+  const mkMember = (id, name, share, veil) => {
+    const m = llmHost.member(id); m.name = name; m.admitted = true;
+    m.share = share; m.veil = !!veil;
+    m.ratings.xqu0076 = { a: 91, b: 92 }; m.done.xqu0076 = true;
+    return m;
+  };
+  mkMember("g-private", "Private Pam", { audience: "private", scope: "all", seq: 1 });
+  mkMember("g-host", "Hostonly Hal", { audience: "host", scope: "all", seq: 1 });
+  mkMember("g-group", "Group Gia", { audience: "group", scope: "agenda", seq: 1 });
+  mkMember("g-veil", "Veiled Val", { audience: "private", scope: "all", veiled: true, seq: 2 }, true);
+  room._ui.session = llmHost;
+  const llmState = room.roomStateForLlm();
+  assert.ok(llmState.includes("Group Gia current rating"), "group opt-in reaches facilitator");
+  for (const hidden of ["Private Pam", "Hostonly Hal", "Veiled Val"]) {
+    assert.ok(!llmState.includes(hidden + " current rating"),
+      hidden + " rating withheld from facilitator");
+    assert.ok(!llmState.includes("Answered current topic (group-sharing opt-ins only): " + hidden),
+      hidden + " completion withheld from facilitator");
+  }
+  assert.match(room.roomStateAggregateText(), /Shared answered current topic: 2 of 5 admitted/);
+
+  // Controls + relay contract.
+  const guestControls = room.sharingHtml(sender);
+  assert.match(guestControls, /Private — share nothing \(default\)/);
+  assert.match(guestControls, /Host only/);
+  assert.match(guestControls, /Whole group/);
+  assert.match(guestControls, /Agenda topics only/);
+  assert.match(guestControls, /All-map \(explicit\)/);
+  assert.match(guestControls, /Veil overrides sharing/);
+  assert.match(guestControls, /Revoke sharing/);
+  sender.info = { distribution: "host" };
+  assert.ok(!room.sharingHtml(sender).includes("Whole group"),
+    "host-only room offers no group audience");
+  assert.match(roomSrc, /private by default/);
+  assert.match(roomSrc, /data-room-share-audience/);
+  const relaySrc = fs.readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
+  assert.match(relaySrc, /'share'/, "relay accepts sealed share/revoke envelopes");
+
+  // Facilitator mode: Guide (Setter-active) / Moderate (Scribe
+  // sit-down) / Participate as explicit prompt state.
+  assert.strictEqual(room.normalizeFacilitatorMode("moderate"), "moderate");
+  assert.strictEqual(room.normalizeFacilitatorMode("bogus"), "guide");
+  assert.strictEqual(room.defaultFacilitatorMode({ scribeScopeText: "scope" }), "moderate",
+    "Scribe-only sit-down defaults to Moderate");
+  assert.strictEqual(room.defaultFacilitatorMode(
+    { setterGuideText: "guide", scribeScopeText: "scope" }), "guide",
+    "Setter guide present defaults to Guide");
+  assert.match(room.facilitatorModeText({ facilitatorMode: "guide" }),
+    /FACILITATOR MODE — GUIDE \(Setter-active\)/);
+  assert.match(room.facilitatorModeText({ facilitatorMode: "moderate" }),
+    /FACILITATOR MODE — MODERATE \(Scribe sit-down\)/);
+  assert.match(room.facilitatorModeText({ facilitatorMode: "participate" }),
+    /facilitator_mode=participate/);
+  assert.match(room.focusInstruction(agenda, ""),
+    /FACILITATOR MODE/, "marker/BYOK prompt carries mode state");
+  assert.ok(!room.focusInstruction(agenda, "", { skipFacilitatorMode: true })
+    .includes("FACILITATOR MODE"), "rich-context route does not duplicate mode");
+  const modeHtml = room.facilitatorModeHtml();
+  for (const label of ["Guide", "Moderate", "Participate"]) {
+    assert.match(modeHtml, new RegExp(">" + label + "</button>"));
+  }
+  assert.match(modeHtml, /data-room-facilitator-mode="guide"/);
+  assert.strictEqual(room.setFacilitatorMode("participate"), "participate");
+  assert.strictEqual(room.currentFacilitatorMode(null), "participate",
+    "button choice is prompt state");
+  room.setFacilitatorMode("guide");
+  assert.match(roomSrc, /data-room-facilitator-mode/,
+    "host button wired in room UI");
+
+
+  // TaxoPolemics structure, breadcrumbs, scroll stability (2026-12-16).
+  assert.match(prompt, /TAXOPOLEMICS STRUCTURE/);
+  assert.match(prompt, /record_breadcrumb\(skin="questcapades"/);
+  assert.match(prompt, /additional-reason/);
+  assert.match(prompt, /Is that a fair description of what you mean\?/);
+  assert.match(prompt, /Single-pole topics/);
+  assert.match(prompt, /Never use give\/receive on a single/);
+  assert.match(prompt, /PRODUCTIVE MEANDERING/);
+  // Same rating, different reasons (2026-12-16 discovery ruling).
+  assert.match(prompt, /SAME RATING, DIFFERENT REASONS/);
+  assert.match(prompt, /rating is an entry point/);
+  assert.match(prompt, /Do not treat matching ratings as consensus/);
+  assert.match(prompt, /invitations to discovery, not an exhaustive menu/);
+  assert.ok(!prompt.includes("reach consensus"),
+    "consensus no longer named as the destination");
+  assert.match(room.focusInstruction(agenda, ""), /SAME RATING, DIFFERENT REASONS/,
+    "marker/BYOK route carries discovery block too");
+  assert.match(roomSrc, /Pacing serves discovery/,
+    "Guide pacing softened for discovery");
+  assert.match(roomSrc, /never measure success/);
+  assert.match(prompt, /ADDRESSING, BANTER, AND ATTRIBUTION/);
+  assert.match(prompt, /copied from each phone's own profile/);
+  assert.match(prompt, /Banter and playful references must be sourced/);
+  assert.match(prompt, /uncertain speaker stays unattributed/);
+  assert.match(prompt, /Speaker introductions and name tags/);
+  assert.match(prompt, /say their exact profile username aloud/);
+  assert.match(prompt, /never assign a voice to a username by guessing/);
+  assert.match(prompt, /PUSH-TO-TALK COMMENTS/);
+  assert.match(prompt, /picked_up_comments/);
+  assert.match(roomSrc, /data-room-push-talk/, "push-to-talk button on phones");
+  assert.match(roomSrc, /data-room-send-comment/);
+  assert.match(roomSrc, /SpeechRecognition/, "voice capture with text fallback");
+  assert.match(roomSrc, /host_comment/, "host forwards comments to MCP record");
+  assert.strictEqual(room.normalizeRoomComment({ text: "  hello   room " }).text, "hello room");
+  assert.strictEqual(room.normalizeRoomComment({ text: " " }), null);
+  const rcpt = room.buildOwnReceipt({ skin: "questcapades", profileName: "Jason",
+    topics: [], comments: [{ topicId: "xqu0068", text: "continuity matters" }] });
+  assert.match(rcpt.text, /comment: xqu0068 \| continuity matters/,
+    "own comments sync into own receipt");
+  assert.match(roomSrc, /Addressable participant usernames/);
+  assert.match(roomSrc, /Veiled participants: /);
+  assert.match(roomSrc, /veil: !!m\.veil/, "roster carries veil flag for attribution privacy");
+  assert.match(roomSrc, /hostIdentity\.name/, "host username copied from profile");
+  assert.match(roomSrc, /joinIdentity\.name/, "guest username copied from profile");
+  assert.match(room.focusInstruction(agenda, ""), /ROOM-BREADCRUMB MARKER/);
+  const crumb = room.extractRoomBreadcrumb(
+    "Nice.\n<<<ROOM_BREADCRUMB>>>\ntopic=xqu0037 | classification=additional-reason | participant=Jason | pole=self | flank=advocacy | wording=continuity of the friendships matters more than the story\n<<<ROOM_BREADCRUMB_END>>>");
+  assert.strictEqual(crumb.invalid, false);
+  assert.strictEqual(crumb.breadcrumb.classification, "additional-reason");
+  assert.strictEqual(crumb.breadcrumb.poleKey, "self");
+  assert.ok(!crumb.text.includes("ROOM_BREADCRUMB"), "marker stripped from speech text");
+  assert.strictEqual(room.extractRoomBreadcrumb(
+    "<<<ROOM_BREADCRUMB>>>topic=xqu0037 | classification=bogus | wording=x<<<ROOM_BREADCRUMB_END>>>").invalid,
+    true, "bad classification fails closed");
+  assert.strictEqual(room.normalizeBreadcrumb({ topicId: "xqu0037",
+    classification: "additional-topic", wording: "x".repeat(181) }), null,
+    "overlong wording rejected, never truncated silently");
+  assert.match(room.breadcrumbNoteText(crumb.breadcrumb),
+    /^\[breadcrumb:additional-reason\] continuity of the friendships.*confirmed by Jason/);
+  assert.ok(!roomSrc.includes("list.scrollTop = 0"),
+    "reason list never force-scrolls to top on refresh/selection");
+  assert.match(roomSrc, /data-room-reasons-topic/,
+    "scroll anchor preserved per topic");
 
   room._setMcpTransport(null);
   room._ui.session = null;

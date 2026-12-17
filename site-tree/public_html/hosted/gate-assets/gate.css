@@ -1575,6 +1575,10 @@
         grid-template-columns: 1fr 1fr;
         column-gap: 2px;
         max-width: min(660px, calc(100vw - 16px));
+        max-height: calc(100dvh - 16px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
         margin: 0;
         padding: 6px;
         list-style: none;

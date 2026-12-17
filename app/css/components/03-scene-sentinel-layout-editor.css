@@ -408,3 +408,47 @@ html.shrink-busy,html.shrink-busy *{cursor:progress!important}
    text — it must never intercept a tap meant for a control beneath it,
    in the Layout Editor or anywhere else. */
 #uiTooltip{pointer-events:none}
+
+/* Guest room focus: a phone that scanned the QR gets the current
+   widget and its own controls only. GibberWear, scene-guide setup,
+   Steward room and every other Sentinel card leave the viewport
+   until the guest leaves; room code/agenda/roster/receipt sit
+   behind the Room details disclosure inside the room card. */
+body.sx-room-guest-focus #safetyDialog .safety-sections>*:not(#sxSentinelRoom){display:none!important}
+body.sx-room-guest-focus #sxSentinelRoom [data-room-intro],body.sx-room-guest-focus #sxSentinelRoom>h3{display:none}
+body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
+#sxSentinelRoom [data-room-step]{font-size:19px;line-height:1.25;margin:4px 0}
+#sxSentinelRoom [data-room-canonical-widget]{width:100%}
+#sxSentinelRoom [data-room-details]{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+#sxSentinelRoom [data-room-details]>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);padding:6px 0}
+@media(max-width:620px){
+  body.sx-room-guest-focus #safetyDialog .safety-sections{padding:6px}
+  #sxSentinelRoom [data-room-step]{font-size:20px}
+}
+
+/* Discussed reasons (2026-12-16): facilitator highlights shade/flash;
+   every reason is tappable to tag influential in pole selection, discussed or not. */
+#sxSentinelRoom [data-room-reasons]{border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0;background:var(--panel)}
+#sxSentinelRoom [data-room-reason-list]{display:grid;gap:8px;max-height:196px;overflow-y:auto;padding-right:2px}
+#sxSentinelRoom [data-room-reason-group]{display:grid;gap:4px}
+#sxSentinelRoom [data-room-reason-pole]{margin:2px 0 0;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+#sxSentinelRoom .sx-room-reason{display:grid;grid-template-columns:20px 1fr;gap:2px 7px;width:100%;min-height:40px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--muted);font:inherit;font-size:13px;line-height:1.35;text-align:left;cursor:pointer}
+#sxSentinelRoom .sx-room-reason [data-room-reason-mark]{grid-row:1/3;text-align:center}
+#sxSentinelRoom .sx-room-reason [data-room-reason-meta]{font-size:11.5px;color:var(--muted)}
+#sxSentinelRoom .sx-room-reason.is-discussed{color:var(--ink);border-color:var(--focus);background:color-mix(in srgb,var(--focus) 14%,var(--panel));cursor:pointer}
+#sxSentinelRoom .sx-room-reason.is-current{border-width:2px;background:color-mix(in srgb,var(--focus) 22%,var(--panel))}
+#sxSentinelRoom .sx-room-reason.is-earlier{opacity:.88;background:color-mix(in srgb,var(--focus) 7%,var(--panel))}
+#sxSentinelRoom .sx-room-reason.is-prompted{border-style:dashed;background:color-mix(in srgb,var(--focus) 8%,var(--panel))}
+#sxSentinelRoom .sx-room-reason.is-influential{border-color:#4caf7d;background:color-mix(in srgb,#4caf7d 18%,var(--panel));color:var(--ink);cursor:pointer}
+#sxSentinelRoom .sx-room-reason.is-flash{animation:sxRoomReasonFlash 1.15s ease-in-out 2}
+#sxSentinelRoom .sx-room-reason:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#sxSentinelRoom .sx-room-reason:disabled{opacity:.72;cursor:default}
+@keyframes sxRoomReasonFlash{50%{background:color-mix(in srgb,var(--focus) 42%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 35%,transparent)}}
+@media (prefers-reduced-motion:reduce){#sxSentinelRoom .sx-room-reason.is-flash{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 35%,transparent)}}
+
+/* Joiner QR capture (2026-12-16): scan inside the app; typed
+   code/key phrase is fallback only. */
+#sxSentinelRoom [data-room-typed-fallback]{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+#sxSentinelRoom [data-room-typed-fallback]>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);padding:4px 0}
+#sxSentinelRoom [data-room-qr-panel]{margin:8px 0}
+#sxSentinelRoom [data-room-qr-video]{width:100%;max-height:46vh;border-radius:9px;background:#000;object-fit:cover}

@@ -44,6 +44,7 @@ const TOOL_SCOPES = {
     room_status: "capades.read", get_ratings: "capades.read",
     export_receipt: "capades.read",
     record_rating: "capades.write", bind_room: "capades.write",
+    highlight_reasons: "capades.write",
 };
 const TOOL_ANNOTATIONS = {
     show_topic: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
@@ -53,6 +54,7 @@ const TOOL_ANNOTATIONS = {
     room_status: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
     get_ratings: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     export_receipt: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    highlight_reasons: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
 };
 
 test("discovery fixtures: protected-resource + authorization-server metadata", () => {
@@ -155,7 +157,7 @@ test("legacy bearer still works; no token/config in the tree", () => {
 });
 
 test("room contract: create/poll/ack/close, hashed secrets, expiry, agenda", () => {
-    for (const action of ["create", "poll", "ack", "close"]) {
+    for (const action of ["create", "poll", "ack", "host_focus", "close"]) {
         assert.ok(lib.includes(`'${action}'`), `room action ${action}`);
     }
     assert.ok(room.includes("cap_handle_room"), "room.php delegates");
@@ -172,7 +174,7 @@ test("room contract: create/poll/ack/close, hashed secrets, expiry, agenda", () 
     assert.ok(lib.includes("function cap_bind_room"), "bind_room logic");
     assert.ok(lib.includes("function cap_record_focus_event"), "focus events");
     assert.ok(lib.includes("'in_agenda'"), "outside-agenda flagged, still an event");
-    assert.ok(lib.includes("'host_approval' => $inAgenda ? 'not_required' : 'pending'"),
+    assert.ok(lib.includes("($inAgenda ? 'not_required' : 'pending')"),
         "host approves outside-agenda focus");
     assert.ok(mcp.includes("cap_record_focus_event((string)$args['room_binding']"),
         "show_topic records focus event when bound");
@@ -206,14 +208,28 @@ test("ratings partitioned by profile_uuid; get/export only own; legacy only lega
     assert.deepEqual(read(null), ["legacy", "pre-partition"]);
 });
 
-test("no ratings to the LLM except own get/export on request; Sex held out", () => {
+test("no ratings to the LLM except own get/export on request; Sex adult-room-only", () => {
     assert.ok(!mcp.includes("'stance' => $entry['stance']"), "record_rating does not echo stance");
     assert.ok(!mcp.includes("JSON.stringify(payload.stance)"),
         "widget model-context carries no stance values");
     assert.ok(mcp.includes("values not shared"), "widget says values not shared");
     assert.ok(mcp.includes("ONLY when the person asks"), "get_ratings on request only");
-    assert.ok(lib.includes("$skin !== 'sexcapades'"), "room/agenda Sex held out");
-    assert.ok(mcp.includes("sexcapades is held out"), "show_topic Sex held out");
+    assert.ok(!lib.includes("$skin !== 'sexcapades'"), "Sex skin no longer blanket-held-out");
+    assert.ok(!mcp.includes("sexcapades is held out"), "no Sex holdout message remains");
+    assert.ok(lib.includes("function cap_require_adult_room_binding"),
+        "adult-room binding gate exists");
+    assert.ok(lib.includes("'age_gate_required'"),
+        "Sex room creation refused without host 18+ attestation");
+    assert.ok(lib.includes("$skin !== $defaultSkin"),
+        "agenda cannot smuggle another map into a room");
+    assert.ok(mcp.includes("cap_require_adult_room_binding($args['room_binding'] ?? null, $skin)"),
+        "show_topic Sex requires attested adult room");
+    assert.ok(mcp.includes("Sex ratings are available only inside an age-gated adult room"),
+        "solo Sex get_ratings closed");
+    assert.ok(mcp.includes("Sex export is available only inside an age-gated adult room"),
+        "solo Sex export closed");
+    assert.ok(mcp.includes("bool $includeAdult = false"),
+        "all-maps export excludes Sex unless adult room bound");
     assert.ok(mcp.includes("export_receipt"), "production export_receipt carried over");
     assert.ok(mcp.includes("BEGIN CAPADES WIDGET EXPORT v1"), "export block format kept");
 });
@@ -255,4 +271,107 @@ test("PHP structure sanity: balanced braces/parens outside strings/heredoc", () 
         }
         assert.ok(text.startsWith("<?php"), `${name} opens with <?php`);
     }
+});
+
+test("ChatGPT timeout fix: single UI registration, never-blank shell, local-first reads", () => {
+    // Dual openai/outputTemplate + ui.resourceUri broke window.openai
+    // hydration in ChatGPT (blank iframe -> "app timed out").
+    assert.ok(!mcp.includes("'openai/outputTemplate' =>"), "no skybridge outputTemplate on tools");
+    assert.ok(mcp.includes("'resourceUri' => $WIDGET_URI"), "MCP Apps resourceUri kept");
+    assert.ok(mcp.includes("text/html+skybridge"), "skybridge resource still listed for older hosts");
+    // Shell is never blank: placeholder, height reporting, globals
+    // polling, plain no-topic message instead of hanging empty.
+    assert.ok(mcp.includes("Loading the Capades widget"), "visible loading placeholder");
+    assert.ok(mcp.includes("notifyIntrinsicHeight"), "ChatGPT height reporting");
+    assert.ok(mcp.includes("ui/notifications/size-changed"), "MCP Apps size reporting");
+    assert.ok(mcp.includes("pollTimer=setInterval"), "host globals polled");
+    assert.ok(mcp.includes("No topic arrived for this widget"), "plain no-topic message");
+    assert.ok(mcp.includes("meta.error||out.error"), "shell displays structured errors");
+    // show_topic errors carry structuredContent/_meta error so the
+    // iframe can say why (age-gated Sex, unknown topic, bad binding).
+    assert.ok(mcp.includes("'error' => $e->getMessage()"), "structured show_topic error");
+    assert.ok(mcp.includes("age-gated or unknown topic"), "Sex age-gate error reaches widget");
+    // Local-first widget/skin reads: no cold-cache self-fetch latency.
+    assert.ok(mcp.includes("function read_local_or_cached"), "local-first helper");
+    assert.ok(mcp.includes("__DIR__ . '/../widgets/placard-widget.js'"), "widget JS local-first");
+    assert.ok(mcp.includes("__DIR__ . '/../hosted/data/skins/'"), "skin JSON local-first");
+    assert.ok(mcp.includes("'timeout' => 5"), "network fallback timeout capped at 5s");
+    assert.ok(!mcp.includes("'timeout' => 15"), "no 15s fetch timeout");
+    // show_topic errors must not carry isError: ChatGPT reads that
+    // as a failed app open and never mounts the error message.
+    assert.ok(!mcp.includes("'_meta' => ['error' => $e->getMessage()],\n            'isError'"),
+        "show_topic error has no isError");
+    // Sliding room expiry: host poll is a heartbeat (relay + MCP).
+    assert.ok(lib.includes("host heartbeat: sliding expiry"), "MCP room sliding expiry");
+});
+
+test("mandatory topic-widget sync + bind_room token in primary text", () => {
+    assert.ok(lib.includes("function cap_room_sync_state"), "room_sync derivation");
+    assert.ok(lib.includes("'confirmed_topic_id'"), "confirmed topic separate from request");
+    assert.ok(lib.includes("'pending_host_approval'"), "pending approval state");
+    assert.ok(lib.includes("'posted_pending_host_ack'"), "posted-not-confirmed state");
+    assert.ok(mcp.includes("MANDATORY TOPIC-WIDGET SYNCHRONIZATION"), "tool/instructions protocol");
+    assert.ok(mcp.includes("'room_sync' => $focus === null ? null"), "show_topic room_sync result");
+    assert.ok(mcp.includes("confirmed_topic_id (the topic actually"), "room_status verification guidance");
+    assert.ok(mcp.includes("'version' => '0.4.6'"), "MCP version bump");
+    assert.ok(!mcp.includes("when the conversation takes up a map topic, call show_topic"),
+        "weaker MCP instruction replaced");
+    // Gemini may surface only content text: exact token there too,
+    // structuredContent and _meta copies retained.
+    assert.ok(mcp.includes("'room_binding=\"' . $bound['room_binding'] . '\" — copy that exact token '"),
+        "bind_room primary text includes exact room_binding token");
+    assert.ok(mcp.includes("'room_binding' => $bound['room_binding'],\n                'room_code'"),
+        "bind_room structuredContent retained");
+    assert.ok(mcp.includes("'_meta' => ['room_binding' => $bound['room_binding']]"),
+        "bind_room _meta retained");
+    // Host-phone topic changes unify into canonical room state:
+    // host_focus writes an approved event + current_focus, a host
+    // move supersedes undecided chat requests, late acks cannot
+    // revert it, and retries dedupe on client_focus_seq.
+    assert.ok(lib.includes("$action === 'host_focus'"), "host_focus endpoint");
+    assert.ok(lib.includes("'current_focus' => null"), "canonical current focus field");
+    assert.ok(lib.includes("$store['rooms'][$roomId]['current_focus'] = $event"),
+        "host_focus sets confirmed topic");
+    assert.ok(lib.includes("'superseded'"), "host move supersedes pending chat requests");
+    assert.ok(lib.includes("$prior !== 'superseded'"), "late ack cannot revert host move");
+    assert.ok(lib.includes("'deduped' => true"), "host_focus retry deduped");
+    assert.ok(lib.includes("'pending_request' => $pick($pending)"),
+        "pending request visible beside confirmed topic");
+    assert.ok(lib.includes("function cap_append_focus_event"),
+        "one append path for chat and host focus events");
+    assert.ok(mcp.includes("Host-phone topic changes update the same state"),
+        "room_status guidance covers manual host moves");
+});
+
+test("discussed-reason highlights: exact IDs, reason_sync, taps never reported", () => {
+    const relay = readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
+    assert.ok(mcp.includes("'name' => 'highlight_reasons'"), "tool listed");
+    assert.ok(mcp.includes("'highlight_reasons' => 'capades.write'"), "write scope");
+    assert.ok(mcp.includes("function normalize_reason_refs"), "exact-ID validation");
+    assert.ok(mcp.includes("unknown reason_id for this topic"), "unknown reason fails whole call");
+    assert.ok(mcp.includes("pole_key mismatch for reason_id") && mcp.includes("expected pole_key=") && mcp.includes("silently correct and retry"), "wrong pole rejected with expected key + silent retry");
+    assert.ok(mcp.includes("['advocacy', 'receptivity', 'give', 'receive']"), "flanks separate");
+    assert.ok(mcp.includes("['discussed', 'prompted']"), "discussed/prompted states");
+    assert.ok(mcp.includes("cap_record_reason_event((string)$args['room_binding']"));
+    assert.ok(lib.includes("function cap_reason_sync_state"), "reason_sync separate from room_sync");
+    assert.ok(lib.includes("'reason_sync' => cap_reason_sync_state($room)"));
+    assert.ok(lib.includes("'taps_reported' => false"), "no tap reporting");
+    assert.ok(lib.includes("'current_reasons'"), "confirmed highlight distinct from pending");
+    assert.ok(lib.includes("($event['type'] ?? 'focus') !== 'focus'"),
+        "room_sync considers focus events only");
+    assert.ok(relay.includes("'reasons'"), "relay accepts sealed reason highlights");
+    assert.ok(!lib.includes("influential_tags"), "server stores no influential tags");
+});
+
+test("breadcrumbs: record_breadcrumb tool, breadcrumb_sync, no focus theft", () => {
+    assert.ok(mcp.includes("'name' => 'record_breadcrumb'"), "tool listed");
+    assert.ok(mcp.includes("'record_breadcrumb' => 'capades.write'"), "write scope");
+    assert.ok(mcp.includes("additional-reason', 'additional-pole', 'additional-topic"),
+        "closed classification vocabulary");
+    assert.ok(mcp.includes("cap_record_breadcrumb_event((string)$args['room_binding']"));
+    assert.ok(lib.includes("function cap_breadcrumb_sync_state"), "breadcrumb_sync state");
+    assert.ok(lib.includes("'breadcrumb_sync' => cap_breadcrumb_sync_state($room)"));
+    assert.ok(lib.includes("($event['type'] ?? 'focus') === 'focus'"),
+        "breadcrumb ack never becomes current_focus");
+    assert.ok(mcp.includes("never record your own steelman/hypothesis as testimony"));
 });

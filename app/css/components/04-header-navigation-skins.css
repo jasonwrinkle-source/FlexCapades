@@ -85,7 +85,9 @@
    is a 2-column grid with a smaller font, so all 15 fit in ~8 rows and
    under 420px tall. Scoped to .skin-menu only — the shared view-nav
    menu and its items are untouched. */
-.skin-menu{display:grid;grid-template-columns:1fr 1fr;column-gap:2px;max-width:min(660px,calc(100vw - 16px))}
+.skin-menu{display:grid;grid-template-columns:1fr 1fr;column-gap:2px;max-width:min(660px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.skin-menu-section-header,.skin-menu-divider{grid-column:1 / -1}
+.skin-menu-section-header{padding:8px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);user-select:none}
 .skin-menu .view-nav-item{white-space:normal;font-size:13.5px;min-height:40px;padding:7px 10px}
 .skin-menu .skin-name{font-size:13.5px;font-weight:600;line-height:1.2}
 .skin-menu .skin-desc{font-size:11.5px;font-weight:400;line-height:1.25;color:var(--muted);white-space:normal}

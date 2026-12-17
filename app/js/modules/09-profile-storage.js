@@ -7,7 +7,7 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 8;
+  var PROFILE_STORAGE_VERSION = 10;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -418,6 +418,169 @@ window.SX.sxInit(function () {
           if (prof.ratings) delete prof.ratings.xfo0118;
         });
         payload.v = 8;
+      }
+      if (v === 8) {
+        // v8 -> v9: Nous architecture batch (2026-12-16). Re-poled,
+        // narrowed, split, and retired Nous topics archive their exact
+        // old rating and provenance in droppedKeys and return unrated;
+        // nothing is averaged or silently reinterpreted. Current saves
+        // wrap each profile as {data: {...}, savedAt}, so unwrap that
+        // shape (and tolerate a bare profile). The import path runs
+        // the same archive in sxMigrateNousArchitectureBatch, keyed by
+        // taxonomyVersion so post-batch ratings are never archived.
+        var nousArchive = {
+          xno0002: "Cognitive light cone: reach of concern",
+          xno0008: "Where a self ends",
+          xno0010: "The size of a self's goals",
+          xno0030: "The expanding moral circle",
+          xno0035: "Your own light cone",
+          xno0040: "Large Language Models",
+          xno0042: "Plants & Fungal Networks",
+          xno0043: "Mind Uploading & Digital Afterlives",
+          xno0044: "Meditation & Pure Awareness",
+          xno0045: "Psychedelics & Ego Dissolution",
+          xno0046: "Cognitive light cone: continuity and threshold",
+          xno0047: "Platonic Space of Patterns",
+          xno0048: "Target Morphology & Anatomical Homeostasis",
+          xno0050: "Redrawing the Human Cognitive Light Cone",
+          xno0051: "Ethics of Synthetic Morphology",
+          xno0052: "Qualia, real or illusion?",
+          xno0053: "Does cognition need feeling?",
+          xno0054: "The combination problem",
+          xno0055: "Free will"
+        };
+        var profiles9 = payload.profiles || {};
+        Object.keys(profiles9).forEach(function (pid) {
+          var entry = profiles9[pid];
+          var prof = entry && typeof entry === "object" && entry.data && typeof entry.data === "object"
+            ? entry.data : entry;
+          if (!prof || typeof prof !== "object" || prof.sampleProfile) return;
+          var skin = String(prof.skin || "").toLowerCase();
+          if (skin && skin !== "nouscapades") return;
+          if (!skin && !(prof.ratings && Object.keys(prof.ratings).some(function (k) { return /^xno\d+$/.test(k); }))) return;
+          if (!Array.isArray(prof.droppedKeys)) prof.droppedKeys = [];
+          Object.keys(nousArchive).forEach(function (tid) {
+            ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+              var map = prof[section];
+              if (!map || typeof map !== "object" || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+              var rec = {
+                key: tid,
+                section: section,
+                value: map[tid],
+                kind: "retired",
+                label: nousArchive[tid]
+              };
+              var exists = prof.droppedKeys.some(function (old) {
+                return old && old.key === rec.key && old.section === rec.section &&
+                  JSON.stringify(old.value) === JSON.stringify(rec.value);
+              });
+              if (!exists) prof.droppedKeys.push(rec);
+              delete map[tid];
+            });
+          });
+          var history9 = prof.conversationHistory;
+          if (history9 && typeof history9 === "object") {
+            [ "entries", "futureQuestions" ].forEach(function (section) {
+              if (!Array.isArray(history9[section])) return;
+              var kept9 = [];
+              history9[section].forEach(function (entry) {
+                var tid = entry && entry.topic;
+                if (tid && Object.prototype.hasOwnProperty.call(nousArchive, tid)) {
+                  var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: nousArchive[tid] };
+                  var exists = prof.droppedKeys.some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                      JSON.stringify(old.value) === JSON.stringify(rec.value);
+                  });
+                  if (!exists) prof.droppedKeys.push(rec);
+                } else kept9.push(entry);
+              });
+              history9[section] = kept9;
+            });
+            if (history9.fatigue && typeof history9.fatigue === "object") {
+              Object.keys(nousArchive).forEach(function (tid) { delete history9.fatigue[tid]; });
+            }
+          }
+          if (prof.conversationFatigue && typeof prof.conversationFatigue === "object" && prof.conversationFatigue.topics) {
+            Object.keys(nousArchive).forEach(function (tid) { delete prof.conversationFatigue.topics[tid]; });
+          }
+          prof.taxonomyVersion = "2026-12-16";
+        });
+        payload.v = 9;
+      }
+      if (v === 9) {
+        // v9 -> v10: geometry splits/merges (Jason approved
+        // 2026-12-16). Crossed-axis ratings archive in droppedKeys
+        // and the four end poles start at no position; the lumped
+        // ultralight pole archives alone, other dark-matter poles
+        // keep theirs; Sex merge ratings carry to the survivor only
+        // when the survivor is unrated, otherwise the retired rating
+        // archives. Never averaged. Import path:
+        // sxMigrateGeometrySplitsMerges, taxonomyVersion 2026-12-16.1.
+        var geoSplits = {
+          praxicapades: { xpr0069: "Cognitive Working Style" },
+          simulcapades: { xsi0074: "Flagship Community Codes vs. Bespoke Research Scripts" },
+          quantacapades: { xqa0065: "Toy Models vs. Realistic Complexity & Analytic vs. Symbolic Tools" },
+          chemcapades: { xch0075: "Human Craftsmanship vs. Automated & ML-Driven Labs", xch0047: "Retrosynthetic Design Philosophy" },
+          theoricapades: { xth0043: "Examples vs. Axioms & Computation vs. Functoriality" }
+        };
+        var geoMerges = { t0155: ["t0154", "Vinyl"], t0312: ["t0089", "Urethral"] };
+        var geoSections = ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"];
+        var profiles10 = payload.profiles || {};
+        Object.keys(profiles10).forEach(function (pid) {
+          var entry = profiles10[pid];
+          var prof = entry && typeof entry === "object" && entry.data && typeof entry.data === "object"
+            ? entry.data : entry;
+          if (!prof || typeof prof !== "object" || prof.sampleProfile) return;
+          if (typeof prof.taxonomyVersion === "string" && prof.taxonomyVersion >= "2026-12-16.1") return;
+          var skin = String(prof.skin || "").toLowerCase();
+          if (!Array.isArray(prof.droppedKeys)) prof.droppedKeys = [];
+          var archive10 = function (tid, section, value, label) {
+            var rec = { key: tid, section: section, value: value, kind: "retired", label: label };
+            var exists = prof.droppedKeys.some(function (old) {
+              return old && old.key === rec.key && old.section === rec.section &&
+                JSON.stringify(old.value) === JSON.stringify(rec.value);
+            });
+            if (!exists) prof.droppedKeys.push(rec);
+          };
+          Object.keys(geoSplits).forEach(function (splitSkin) {
+            if (skin && skin !== splitSkin) return;
+            Object.keys(geoSplits[splitSkin]).forEach(function (tid) {
+              geoSections.forEach(function (section) {
+                var map = prof[section];
+                if (!map || typeof map !== "object" || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                archive10(tid, section, map[tid], geoSplits[splitSkin][tid]);
+                delete map[tid];
+              });
+            });
+          });
+          if (!skin || skin === "quantacapades") {
+            var dm = prof.ratings && prof.ratings.xqa0050;
+            if (dm && typeof dm === "object") {
+              ["advocacy", "receptivity"].forEach(function (flank) {
+                var f = dm[flank];
+                if (f && typeof f === "object" && Object.prototype.hasOwnProperty.call(f, "ultralight-wave-fuzzy-axions")) {
+                  archive10("xqa0050", "ratings." + flank + ".ultralight-wave-fuzzy-axions",
+                    f["ultralight-wave-fuzzy-axions"], "Ultralight Wave / Fuzzy Axions");
+                  delete f["ultralight-wave-fuzzy-axions"];
+                }
+              });
+            }
+          }
+          if (!skin || skin === "sexcapades") {
+            Object.keys(geoMerges).forEach(function (retiredId) {
+              var survivorId = geoMerges[retiredId][0], label = geoMerges[retiredId][1];
+              geoSections.forEach(function (section) {
+                var map = prof[section];
+                if (!map || typeof map !== "object" || !Object.prototype.hasOwnProperty.call(map, retiredId)) return;
+                if (!Object.prototype.hasOwnProperty.call(map, survivorId)) map[survivorId] = map[retiredId];
+                else archive10(retiredId, section, map[retiredId], label);
+                delete map[retiredId];
+              });
+            });
+          }
+          prof.taxonomyVersion = "2026-12-16.1";
+        });
+        payload.v = 10;
       }
       v = payload.v;
     }

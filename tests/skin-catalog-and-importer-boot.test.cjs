@@ -89,4 +89,18 @@ for (const name of ["scribeLengthDisplay", "scribeLengthUnit", "scribeDetailLeve
     assert.ok(scribePack.includes(`${name} = ${name} === __sxPackUnset`), `data-scribe.js must guard ${name} with __sxPackUnset`);
 }
 
-console.log("PASS: skin-catalog early window.SX handoff + core fileInput lazy-load bridge + Scribe shared state");
+// --- 4. Skin picker stays on-screen and scrolls to late skins (Trip) ---
+const pickerMenu = { innerHTML: "" };
+ctx.window.SX.SX_RENDER_SKIN_MENU(pickerMenu, "flexcapades");
+assert.ok(pickerMenu.innerHTML.includes('data-skin="tripcapades"'), "skin picker must render Trip");
+assert.ok(pickerMenu.innerHTML.indexOf("Stance Maps") < pickerMenu.innerHTML.indexOf('data-skin="tripcapades"'), "Trip must render under Stance Maps");
+for (const file of ["app/css/components/04-header-navigation-skins.css", "app/gate-assets/gate.css"]) {
+    const css = readFileSync(file, "utf8");
+    assert.ok(css.includes("max-height:calc(100dvh - 16px)") || css.includes("max-height: calc(100dvh - 16px)"), `${file} skin menu must be viewport-bounded`);
+    assert.ok(css.includes("overflow-y:auto") || css.includes("overflow-y: auto"), `${file} skin menu must scroll internally`);
+    assert.ok(css.includes("overscroll-behavior:contain") || css.includes("overscroll-behavior: contain"), `${file} skin menu scroll must not chain to the page`);
+}
+const skinMenuSrc = readFileSync("app/js/view-nav/03-skin-menu.js", "utf8");
+assert.ok(skinMenuSrc.includes("menu.contains(ev.target)"), "scrolling inside the skin menu must not dismiss it");
+
+console.log("PASS: skin-catalog early window.SX handoff + core fileInput lazy-load bridge + Scribe shared state + bounded scrolling skin picker");

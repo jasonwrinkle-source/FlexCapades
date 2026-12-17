@@ -43,4 +43,17 @@ assert.ok(!manual.includes("Story Guide"), "manual rename");
 assert.ok(manual.includes("two forms on every map"));
 assert.ok(!manual.includes("depends on the skin, not on the button"));
 
+// Form chooser (2026-12-16): compact Discussion/Story segmented
+// control surfaced on every map — no disclosure hiding Story.
+// Sex segment reads "Story — custom literotica".
+assert.ok(html.includes("scribeFormStoryLabel"));
+assert.ok(html.includes("sx-form-segmented"), "segmented form control in html");
+assert.ok(html.includes("sx-form-segment"), "segment labels in html");
+assert.ok(!compat.includes("Story form (optional)"), "no story disclosure summary");
+assert.ok(!compat.includes("Story stays available under the disclosure"));
+assert.ok(compat.includes("Story — custom literotica"));
+assert.ok(compat.includes("both first-class forms here"));
+assert.ok(manual.includes("segmented control on every map"));
+assert.ok(!manual.includes("deemphasized but never removed"));
+
 console.log("scribe-story-restoration: PASS");

@@ -24,8 +24,11 @@
  * joiner posting kind=join is refused with HTTP 402 and the $5/30-day
  * registration-window prompt; no payment is taken here.
  *
- * Rooms expire 6 hours after creation; expired rooms and their
- * envelopes are deleted on the next request that touches the store.
+ * Rooms expire after 6 hours without activity: posting/polling
+ * slides the expiry forward (throttled), so a room with phones
+ * still connected never closes out from under its people. Expired
+ * rooms and their envelopes are deleted on the next request that
+ * touches the store.
  * No IP logging, no PII, no fingerprinting.
  */
 
@@ -53,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $ROOM_TTL_SECONDS = 6 * 3600;
 $FREE_JOINERS = 5;
 $MAX_CT_BYTES = 262144; // 256 KB of base64 ciphertext per envelope
-$KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus', 'rating', 'profile', 'roster', 'nudge', 'bye'];
+$KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus', 'rating', 'profile', 'share', 'roster', 'nudge', 'reasons', 'comment', 'floor', 'bye'];
 
 function fail($code, $msg, $extra = []) {
     http_response_code($code);
@@ -118,7 +121,12 @@ if ($action === 'create') {
         if ($row['host'] !== $host) {
             fail(409, 'Room code already in use — create a new room.');
         }
-        echo json_encode(['ok' => true, 'room' => $room]);
+        // Host heartbeat: re-create by the same host slides expiry.
+        $stmt = $db->prepare('UPDATE rooms SET expires_at = :exp WHERE room = :room');
+        $stmt->bindValue(':exp', $now + $ROOM_TTL_SECONDS, SQLITE3_INTEGER);
+        $stmt->bindValue(':room', $room, SQLITE3_TEXT);
+        $stmt->execute();
+        echo json_encode(['ok' => true, 'room' => $room, 'expires_at' => $now + $ROOM_TTL_SECONDS]);
         exit;
     }
     $stmt = $db->prepare('INSERT INTO rooms (room, host, created_at, expires_at) VALUES (:room, :host, :now, :exp)');
@@ -136,7 +144,18 @@ $stmt = $db->prepare('SELECT host, expires_at FROM rooms WHERE room = :room');
 $stmt->bindValue(':room', $room, SQLITE3_TEXT);
 $roomRow = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
 if (!$roomRow) {
-    fail(404, 'Room not found — it may have expired (rooms last 6 hours).');
+    fail(404, 'Room not found — it may have expired (rooms last 6 hours without activity).');
+}
+
+// Sliding expiry: any post/poll from a connected phone keeps the
+// room alive another 6 hours. Throttled so the 1.5s poll is not a
+// write every tick — at most one extension per 10 minutes.
+if (($action === 'post' || $action === 'poll')
+    && intval($roomRow['expires_at']) - $now < $ROOM_TTL_SECONDS - 600) {
+    $stmt = $db->prepare('UPDATE rooms SET expires_at = :exp WHERE room = :room');
+    $stmt->bindValue(':exp', $now + $ROOM_TTL_SECONDS, SQLITE3_INTEGER);
+    $stmt->bindValue(':room', $room, SQLITE3_TEXT);
+    $stmt->execute();
 }
 
 if ($action === 'post') {

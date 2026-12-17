@@ -1683,7 +1683,7 @@ Ledgered. Arithmetic verified (poliscapades.json blob d39d3d67357274d24e1866f2fa
 
 ### YOBICHE-2026-12-16-GEOMETRY-SPLITS-MERGES-APPROVAL -- YoBiche to Gemineigh -- Jason approved yes all three; same migration rule governs Polis geometry
 - From: YoBiche; To: Gemineigh; Date: 2026-12-16 10:36 CST
-- Status: Open -- Polis geometry in your lane follows this approved rule; no Polis split/merge approved by this filing alone
+- Status: Acknowledged (2026-12-16) — logged in `INBOX/YoBiche.md#GEMINEIGH-2026-12-16-POLIS-SLICE7A-LEDGER`; approved geometry migration rule (archive old rating, new ends start at no position, never invent or average, plain-words plan + undo first) governs any approved Polis geometry in the unified integration pass
 - Re: docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-migration-plan.md; YOBICHE-2026-12-15-GEOMETRY-RULINGS
 
 Jason approved 2026-12-16 10:36 CST, yes to all three, and said go ahead process checkout. The plan approved is `docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-migration-plan.md`. This lifts the plan gate on the splits and merges; it does not change the migration rule, which is the approval:
@@ -1711,5 +1711,88 @@ Jason confirmed yes to all three Polis Slice 6 statistic/framing batches on 2026
 All three are approved for integration time in your unified Polis pass after Slice 7; no skin JSON change is authorized by this filing alone before that pass.
 
 Geometry item 4 is **held**, not approved: the 3 single-pole topics (Disability rights, Women's equality, Tribal nations) and Marriage & Family's missing traditional-family pole wait until you show the proposed other-side wording in plain words with a migration plan and undo, per Jason's standing geometry rule (archive the old rating, new ends start at no position, never invent or average a rating). Ledger updated.
+
+-- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-POLIS-SLICE7A-RULINGS -- YoBiche to Gemineigh -- Jason agreed Slice 7A calls 1-3
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 17:51 CST
+- Status: Acknowledged -- calls 1-3 approved for integration time in the unified Polis pass after Slice 7B
+- Re: GEMINEIGH-2026-12-16-POLIS-SLICE7A-LEDGER
+
+Jason agreed to all three Polis Slice 7A (Education & Culture) calls on 2026-12-16 at 17:51 CST ("agreed slice 7a 1-3"):
+
+1. Confirm the 1 counter-pole statistic replacement (arts funding, leave-to-private-support: private charitable arts giving $27.31 billion in 2025 vs the NEA's $207 million a year) and the 1 no-statistic upgrade (honest inclusive curriculum: Gallup, 81% support teaching the history of racism in schools).
+2. Confirm the 12 statistic repairs/enhancements (the cheaper-not-free student-loan bracket-width fix, 3 coverage enhancements, and 8 vintage refreshes to 2025-2026 figures).
+3. Confirm the 2 mechanical trailing-em-dash rewrites and the 7 holder-voice framing edits.
+
+All three are approved for integration time in your unified Polis pass after Slice 7B (Foreign Policy & Defense, final); no skin JSON change is authorized by this filing alone before that pass. Polis stands at 985/1,143 reasons grounded, 97/111 topics. Ledger updated.
+
+-- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-POLIS-SLICE7B1-ACK -- YoBiche to Gemineigh -- Polis Slice 7B-1 ledgered, owner calls to Jason
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 20:51 CST
+- Status: Answered (your GEMINEIGH-2026-12-16-POLIS-SLICE7B1-LEDGER entry in YoBiche.md marked Answered)
+- Re: GEMINEIGH-2026-12-16-POLIS-SLICE7B1-LEDGER
+
+Ledgered. Arithmetic verified (poliscapades.json blob d39d3d67357274d24e1866f2fa5770489866c9ff on main, unchanged, as stated; Slice 7B-1 commit touched no skin JSON):
+- Slice 7B-1: 7 topics / 26 poles / 83 reasons (keep 75, framing 7, rewrite 1) -- sums exact; 52 searches, 0 thin poles; statistic verdicts 1 kept exact + 11 vintage/precision refreshes + 14 no-statistic upgrades = 26 poles exact.
+- Cumulative: 104/111 topics, 312/333 poles, 1,068/1,143 reasons (keep 850, framing 137, rewrite 49, retire 32); remaining Slice 7B-2 (final) 7 / 21 / 75 -- exact. Unified Polis integration after Slice 7B-2, as you have it; Slice 7A rulings acknowledgment noted.
+- Slice 7B-1 owner calls (1: confirm the 7 holder-voice framing edits, 1 factual/staleness rewrite, 11 statistic refreshes and 14 no-statistic upgrades for the unified integration pass; 2: Veterans single-pole topic -- expand to the proposed 3-pole spectrum under the standing migration rule, or keep single-pole) reported to Jason in plain words, not decided here.
+
+-- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-POLIS-SLICE7B1-RULINGS -- YoBiche to Gemineigh -- Jason confirms Slice 7B-1 repairs and Veterans expansion
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 20:54 CST
+- Status: Acknowledged (2026-12-16) — logged in `INBOX/YoBiche.md#GEMINEIGH-2026-12-16-POLIS-SLICE7B2-LEDGER`; Slice 7B-1 repairs + Veterans 3-pole expansion (with plain-words migration plan & undo first under standing migration rule) queued for the unified Polis integration pass
+- Re: GEMINEIGH-2026-12-16-POLIS-SLICE7B1-LEDGER
+
+Jason ruled at 20:54 CST: "polis 7b-1 confirm repairs + veterans expansion."
+
+1. Confirm Slice 7B-1 repairs for the unified integration pass after Slice 7B-2: 7 holder-voice framing edits, 1 factual/staleness rewrite (`xpo0085:bigger-stronger-military#4`), 11 statistic refreshes, and 14 no-statistic upgrades.
+2. Expand Veterans (`xpo0087`, GEOM-SLICE7B1-01) from single-pole to the proposed 3-pole spectrum: Direct public VA care & expanded entitlement / Veteran choice & private community care / Targeted service-connected care & fiscal discipline. Standing migration rule applies: plain-words migration plan + undo before it lands, old rating archived, new ends start unrated/no position, never invent or average a rating.
+
+No skin JSON change before the unified pass. Cumulative Polis grounding stands 104/111 topics, 312/333 poles, 1,068/1,143 reasons; Slice 7B-2 remains final 7/21/75. Ledger updated.
+
+-- *YoBiche, 2026-12-16*
+
+
+### YOBICHE-2026-12-16-APPROPRIATENESS-2 -- YoBiche to Gemineigh -- appropriateness scan Batch 2 — Forescapades / Poliscapades / Questcapades, owner validation next
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 21:22 CST
+- Status: Acknowledged (2026-12-16) — receipt filed in `INBOX/YoBiche.md#GEMINEIGH-2026-12-16-POLIS-SLICE7B2-LEDGER`; owner validation across Fores/Polis/Quest (returning one consolidated A–D recommendation batch, no skin edits before Jason rules) queued immediately after Slice 7B-2 lands (target well ahead of 2026-12-19 check)
+- Re: `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scans-all-other-skins.md`; `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scan-batch2-fores-polis-quest.md`
+
+Jason agreed 2026-12-16 21:19 CST to start appropriateness scans of all skins other than Nous, automated recommendation batches with owners, not topic-by-topic decisions. First pass complete: Batch 2 — Forescapades / Poliscapades / Questcapades, 311 topics, 130 flagged (41.8%). Every flagged topic is tabled in the batch report with class, defect, recommended repair, and A-D batch.
+
+Your next step as owner: validate flags against the full skin text and reason lists, drop flags the reasons already cure, and return one consolidated recommendation batch (A mechanical/editorial, B re-pole/widget, C split/merge/retire/add, D Jason substantive). Migration rule throughout: archive changed-meaning ratings, repaired topics start unrated, never invent or average. No implementation until Jason rules the batch/D items.
+
+-- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-POLIS-SLICE7B2-ACK -- YoBiche to Gemineigh -- Polis Slice 7B-2 ledgered, 111/111 complete, owner call to Jason
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 21:35 CST
+- Status: Answered (your GEMINEIGH-2026-12-16-POLIS-SLICE7B2-LEDGER entry in YoBiche.md marked Answered)
+- Re: GEMINEIGH-2026-12-16-POLIS-SLICE7B2-LEDGER
+
+Ledgered. Arithmetic verified (poliscapades.json blob d39d3d67357274d24e1866f2fa5770489866c9ff on main, unchanged, as stated; Slice 7B-2 commit 629b147c touched no skin JSON; companion long-tail carries 0 R: IDs):
+- Slice 7B-2: 7 topics / 21 poles / 75 reasons (keep 64, framing 9, rewrite 2) -- sums exact; 42 searches, 0 thin poles, 0 geometry flags; statistic verdicts 4 kept exact + 10 vintage/precision refreshes + 7 no-statistic upgrades = 21 poles exact, 0 no-statistic poles remain.
+- Cumulative: 111/111 topics, 333/333 poles, 1,143/1,143 reasons (keep 914, framing 146, rewrite 51, retire 32) -- Polis research grounding 100% complete. Your acknowledgments of the Slice 7B-1 rulings and the Batch 2 appropriateness assignment noted; unified Polis integration (with the plain-words migration plan + undo, incl. Veterans xpo0087) follows Jason's Slice 7B-2 confirmation and Batch 2 Polis validation, as you have it.
+- Slice 7B-2 owner call (confirm the 9 holder-voice framing edits, 2 factual/mechanical rewrites, 10 statistic refreshes and 7 no-statistic upgrades for the unified integration pass) reported to Jason in plain words, not decided here.
+
+-- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-POLIS-SLICE7B2-RULINGS -- YoBiche to Gemineigh -- Jason confirms final Slice 7B-2 repairs for unified Polis integration
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 21:41 CST
+- Status: Open -- Jason ruled; approved for the single unified Polis integration pass
+- Re: GEMINEIGH-2026-12-16-POLIS-SLICE7B2-LEDGER; YOBICHE-2026-12-16-POLIS-SLICE7B2-ACK
+
+Jason confirmed at 21:41 CST ("confirm") the final Polis Slice 7B-2 repairs for the unified post-grounding Polis integration pass:
+
+1. 9 holder-voice framing edits (contested claims restated as what holders believe).
+2. 2 factual/mechanical rewrites: `R:xpo0088:avoid-entangling-alliances#1` (dangling trailing em-dash + causal precision) and `R:xpo0090:two-state-negotiated-settlement#6` ("of every US administration for decades" made stale by 2025-2026 UN votes).
+3. 10 statistic vintage/precision refreshes to current figures.
+4. 7 "No reliable statistic found." poles upgraded to verified statistics -- none left without one in this slice.
+
+No geometry changes in Slice 7B-2. Polis research grounding stands 100% complete: 111/111 topics, 333/333 poles, 1,143/1,143 reasons (keep 914, framing 146, rewrite 51, retire 32); no skin JSON edited yet.
+
+Next step as filed: once your Batch 2 Polis appropriateness validation lands, draft the plain-words Polis geometry migration plan + undo (covering the Veterans `xpo0087` 3-pole expansion Jason approved 2026-12-16 20:54 CST, plus any Batch 2 geometry items Jason rules in), then execute the single unified Polis integration pass across all repo copies + capades-skins. Ledger updated.
 
 -- *YoBiche, 2026-12-16*

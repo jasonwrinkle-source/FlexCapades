@@ -5,8 +5,9 @@
    mints an opaque profile UUID) or the legacy bearer token from
    mcp-private/config.php (Claude). Widget JS/CSS and skin topic data
    are fetched from the live capades.io site at runtime and cached
-   briefly, so this server never carries a stale fork. Sex map held
-   out pending privacy/age-gate review. Ratings are partitioned by
+   briefly, so this server never carries a stale fork. Sex map is
+   adult-room-only (host attested the 18+ age gate at room
+   creation; solo Sex calls stay closed). Ratings are partitioned by
    profile_uuid in ../../mcp-private/ and are never sent to the LLM
    except the caller's own get_ratings/export_receipt on request. */
 declare(strict_types=1);
@@ -89,8 +90,8 @@ function fetch_cached(string $url, string $cacheName, int $ttl): string {
         $hit = file_get_contents($file);
         if ($hit !== false && $hit !== '') return $hit;
     }
-    $ctx = stream_context_create(['http' => ['timeout' => 15,
-        'header' => "User-Agent: capades-mcp/0.4\r\n"]]);
+    $ctx = stream_context_create(['http' => ['timeout' => 5,
+        'header' => "User-Agent: capades-mcp/0.4.1\r\n"]]);
     $body = @file_get_contents($url, false, $ctx);
     if ($body === false || $body === '') {
         if (is_file($file)) { // stale beats dead
@@ -103,14 +104,30 @@ function fetch_cached(string $url, string $cacheName, int $ttl): string {
     return $body;
 }
 
+/* Local-first reads: on Hostinger this file lives in
+   public_html/mcp/, beside public_html/widgets/ and
+   public_html/hosted/ — the canonical widget and skin JSON are
+   already on disk, so resources/read and show_topic need no
+   self-fetch over the network (a cold-cache self-fetch was a
+   needless latency/timeout risk in ChatGPT). Network fetch with
+   cache remains only as a fallback for other layouts. */
+function read_local_or_cached(array $localPaths, string $url,
+                              string $cacheName, int $ttl): string {
+    foreach ($localPaths as $path) {
+        if (is_file($path)) {
+            $hit = file_get_contents($path);
+            if ($hit !== false && $hit !== '') return $hit;
+        }
+    }
+    return fetch_cached($url, $cacheName, $ttl);
+}
+
 function load_skin(string $skin): array {
     if (!preg_match('/^[a-z]+capades$/', $skin)) {
         throw new RuntimeException('bad skin id: ' . $skin);
     }
-    if ($skin === 'sexcapades') {
-        throw new RuntimeException('sexcapades is held out pending privacy/age-gate review');
-    }
-    $json = fetch_cached(
+    $json = read_local_or_cached(
+        [__DIR__ . '/../hosted/data/skins/' . $skin . '.json'],
         'https://flex.capades.io/hosted/data/skins/' . $skin . '.json',
         $skin . '.json', 3600);
     $data = json_decode($json, true);
@@ -157,8 +174,16 @@ function latest_ratings(?string $profileUuid, ?string $skinFilter): array {
     }));
 }
 
-function export_block(?string $profileUuid, ?string $skinFilter): array {
+function export_block(?string $profileUuid, ?string $skinFilter,
+        bool $includeAdult = false): array {
     $rows = latest_ratings($profileUuid, $skinFilter);
+    if (!$includeAdult) {
+        // Sex readings never leave through an unbound/solo export,
+        // even mixed into an all-maps export.
+        $rows = array_values(array_filter($rows, function ($r) {
+            return !cap_is_adult_skin($r['skin'] ?? null);
+        }));
+    }
     $names = []; // skin => topic_id => name, best effort
     $entries = [];
     foreach ($rows as $r) {
@@ -204,8 +229,10 @@ function export_block(?string $profileUuid, ?string $skinFilter): array {
 }
 
 function widget_html(): string {
-    $css = fetch_cached('https://capades.io/widgets/placard-widget.css', 'placard-widget.css', 3600);
-    $js  = fetch_cached('https://capades.io/widgets/placard-widget.js', 'placard-widget.js', 3600);
+    $css = read_local_or_cached([__DIR__ . '/../widgets/placard-widget.css'],
+        'https://capades.io/widgets/placard-widget.css', 'placard-widget.css', 3600);
+    $js  = read_local_or_cached([__DIR__ . '/../widgets/placard-widget.js'],
+        'https://capades.io/widgets/placard-widget.js', 'placard-widget.js', 3600);
     if (strpos($js, 'SXPlacardWidget') === false) {
         throw new RuntimeException('canonical widget JS not found');
     }
@@ -218,12 +245,16 @@ function widget_html(): string {
 #capades-status{font-size:12px;opacity:.75;min-height:16px;margin-top:8px}
 __CSS__</style></head><body>
 <div id="capades-widget"></div>
-<div id="capades-status" role="status" aria-live="polite"></div>
+<div id="capades-status" role="status" aria-live="polite">Loading the Capades widget…</div>
 <script>__JS__</script>
 <script>
 (function(){'use strict';
 var statusEl=document.getElementById('capades-status'),mounted=null,saveTimer=0,rpcId=0,rpcPending={},mcpReady=false;
-function setStatus(m){statusEl.textContent=m||'';}
+function setStatus(m){statusEl.textContent=m||'';reportHeight();}
+function reportHeight(){var h=Math.max(document.body?document.body.scrollHeight:0,48);
+ try{if(window.openai&&window.openai.notifyIntrinsicHeight)window.openai.notifyIntrinsicHeight(h);}catch(e){}
+ if(mcpReady)rpcNotify('ui/notifications/size-changed',{width:document.body?document.body.scrollWidth:0,height:h});}
+function showError(m){if(mounted)return;setStatus(m);}
 function save(payload){clearTimeout(saveTimer);saveTimer=setTimeout(function(){
  setStatus('Saving…');
  var done=function(ok){setStatus(ok?'Saved.':'Save failed — rating is still on screen; tell the interviewer.');};
@@ -250,11 +281,13 @@ function mountFrom(p){if(!p||!p.topic)return;var skin=p.skin||'questcapades',top
    if(mounted.profileUuid)payload.profile_uuid=mounted.profileUuid;
    save(payload);},
   onError:function(m){setStatus(m);}});
- setStatus('');}
+ setStatus('');setTimeout(reportHeight,50);setTimeout(reportHeight,350);}
 function tryOpenAi(){if(!window.openai)return false;
  var meta=window.openai.toolResponseMetadata||{},out=window.openai.toolOutput||{};
  if(meta.topic){mountFrom({skin:out.skin,topic:meta.topic,seed:meta.seed,
-   room_binding:meta.room_binding,profile_uuid:meta.profile_uuid});return true;}return false;}
+   room_binding:meta.room_binding,profile_uuid:meta.profile_uuid});return true;}
+ var err=meta.error||out.error;
+ if(err){showError(String(err));return true;}return false;}
 window.addEventListener('openai:set_globals',tryOpenAi);
 function rpcSend(m){window.parent.postMessage(m,'*');}
 function rpcCall(method,params){return new Promise(function(res,rej){var id=++rpcId;
@@ -266,17 +299,80 @@ window.addEventListener('message',function(ev){var msg=ev.data;
   if(msg.error)p.reject(msg.error);else p.resolve(msg.result);return;}
  if(msg.method==='ui/notifications/tool-result'){var r=msg.params||{},meta=r._meta||{},out=r.structuredContent||{};
   if(meta.topic)mountFrom({skin:out.skin,topic:meta.topic,seed:meta.seed,
-    room_binding:meta.room_binding,profile_uuid:meta.profile_uuid});}});
+    room_binding:meta.room_binding,profile_uuid:meta.profile_uuid});
+  else if(meta.error||out.error)showError(String(meta.error||out.error));}});
+reportHeight();
 if(!tryOpenAi()&&window.parent!==window){
  rpcCall('ui/initialize',{protocolVersion:'2026-01-26',
-  appInfo:{name:'capades-topic-widget',version:'0.4.0'},appCapabilities:{}})
- .then(function(){mcpReady=true;rpcNotify('ui/notifications/initialized',{});},function(){});
- setTimeout(function(){if(!mounted)setStatus('Waiting for the interviewer to show a topic…');},1500);
+  appInfo:{name:'capades-topic-widget',version:'0.4.2'},appCapabilities:{}})
+ .then(function(){mcpReady=true;rpcNotify('ui/notifications/initialized',{});reportHeight();},function(){});
 }
+/* Host globals can hydrate after this script runs (and a missed
+   set_globals event must not leave a blank iframe the host then
+   reports as "app timed out"): poll briefly, then say plainly
+   what happened instead of hanging empty. */
+var pollTries=0,pollTimer=setInterval(function(){
+ pollTries++;
+ if(mounted||tryOpenAi()){clearInterval(pollTimer);return;}
+ if(pollTries===24)setStatus('Still waiting for a topic from the interviewer…');
+ if(pollTries>=40){clearInterval(pollTimer);
+  if(!mounted)setStatus('No topic arrived for this widget. The interviewer may have hit an age-gated or unknown topic — ask them to show another topic, or tap Try again.');}
+},250);
 })();
 </script></body></html>
 HTML;
     return str_replace(['__CSS__', '__JS__'], [$css, $js], $shell);
+}
+
+/* Validate discussed-reason refs against the topic's recorded
+   reasonList. Exact IDs only; pole must match the reason's pole;
+   flank/state are closed vocabularies. Returns normalized refs
+   (reason_id/pole_key/flank/state) or throws — an unknown reason
+   rejects the whole highlight, never a partial guess. */
+function normalize_reason_refs(array $topic, $rawReasons, string $mode): array {
+    if (!is_array($rawReasons)) {
+        throw new RuntimeException('reasons must be an array of {reason_id, pole_key, flank, state}');
+    }
+    if (count($rawReasons) > 24) {
+        throw new RuntimeException('highlight at most 24 reasons at once');
+    }
+    if ($mode !== 'clear' && count($rawReasons) === 0) {
+        throw new RuntimeException('highlight_reasons needs at least one reason unless mode=clear');
+    }
+    $byId = [];
+    foreach (($topic['research'] ?? []) as $poleKey => $entry) {
+        foreach (($entry['reasonList'] ?? []) as $reason) {
+            if (!empty($reason['id'])) $byId[(string)$reason['id']] = (string)$poleKey;
+        }
+    }
+    if (!$byId) throw new RuntimeException('topic has no recorded reasons to highlight');
+    $out = []; $seen = [];
+    foreach ($rawReasons as $raw) {
+        if (!is_array($raw)) throw new RuntimeException('each reason must be an object');
+        $reasonId = (string)($raw['reason_id'] ?? $raw['reasonId'] ?? $raw['id'] ?? '');
+        $poleKey = (string)($raw['pole_key'] ?? $raw['poleKey'] ?? $raw['pole'] ?? '');
+        if ($poleKey === 'this-appeals') $poleKey = 'self'; // appendix alias; canonical stored key is self
+        $flank = strtolower((string)($raw['flank'] ?? 'advocacy'));
+        $state = strtolower((string)($raw['state'] ?? 'discussed'));
+        if (!isset($byId[$reasonId])) {
+            throw new RuntimeException('unknown reason_id for this topic: ' . $reasonId . '; silently re-check the appendix exact ID/pole_key and retry once, do not announce it');
+        }
+        if ($poleKey !== '' && $poleKey !== $byId[$reasonId]) {
+            throw new RuntimeException('pole_key mismatch for reason_id ' . $reasonId . ': expected pole_key=' . $byId[$reasonId] . '; silently correct and retry highlight_reasons once, do not announce it');
+        }
+        if (!in_array($flank, ['advocacy', 'receptivity', 'give', 'receive'], true)) {
+            throw new RuntimeException('flank must be advocacy, receptivity, give, or receive');
+        }
+        if (!in_array($state, ['discussed', 'prompted'], true)) {
+            throw new RuntimeException('state must be discussed or prompted');
+        }
+        $key = $reasonId . '|' . $flank;
+        if (isset($seen[$key])) continue;
+        $seen[$key] = true;
+        $out[] = ['reason_id' => $reasonId, 'pole_key' => $byId[$reasonId],
+                  'flank' => $flank, 'state' => $state];
+    }
+    return $out;
 }
 
 /* Per-tool auth policy: oauth2 securitySchemes (top-level + _meta
@@ -291,7 +387,7 @@ function tools_list(): array {
         'description' => 'Opaque room_binding from bind_room; when present, ratings read/write the room host profile partition and show_topic posts a focus event to the host phone'];
     return [
         ['name' => 'show_topic',
-         'description' => 'Show the person the rating widget for one map topic, inside this conversation. Call this when the conversation takes up a topic, so they can rate it while you keep talking. The widget renders itself; never describe widget code, never ask the person to copy anything mid-interview, and never read a receipt aloud; if they ask for their data in writing, call export_receipt and paste its block verbatim. Their rating values are not sent to you; only call get_ratings when the person asks for their own ratings. Find topic_id with list_topics. If bound to a room (bind_room), pass room_binding so the host phone sees the focus event; outside-agenda topics still show, flagged for host approval.',
+         'description' => 'Show the person the rating widget for one map topic, inside this conversation. MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before generating any response that introduces, advances to, skips to, meanders to, or returns to a different topic, first resolve its exact ID, execute show_topic with skin, topic_id and the existing room_binding, inspect structuredContent.room_sync, and only then introduce/discuss it. Session opening, a participant saying next/skip/move on, your own decision to change topics, and returning to an earlier topic all require this; remaining on the same topic does not reload. Announcing a topic or promising to surface it is not advancing it. Outside-agenda topics stay pending_host_approval until the host Allows; never claim phones moved without room_sync confirmation (room_status if in doubt; in-chat render failure does not prove phones failed). The widget renders itself; never describe widget code, never ask the person to copy anything mid-interview, and never read a receipt aloud; if they ask for their data in writing, call export_receipt and paste its block verbatim. Their rating values are not sent to you; only call get_ratings when the person asks for their own ratings. Find topic_id with list_topics. If bound to a room (bind_room), pass room_binding so the host phone sees the focus event; outside-agenda topics still show, flagged for host approval.',
          'inputSchema' => ['type' => 'object',
             'properties' => [
                 'skin' => ['type' => 'string', 'description' => 'Map id, e.g. questcapades'],
@@ -306,12 +402,37 @@ function tools_list(): array {
          'securitySchemes' => tool_security('capades.read'),
          'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false,
                            'openWorldHint' => false],
+         /* One UI registration only (MCP Apps ui.resourceUri).
+            Declaring openai/outputTemplate (skybridge) alongside it
+            broke window.openai hydration in ChatGPT, leaving a
+            blank iframe that timed out (OpenAI community report,
+            2026-06; vendor guidance is ui.resourceUri only). The
+            skybridge resource stays listed for older hosts but no
+            tool points at it. */
          '_meta' => ['ui' => ['resourceUri' => $WIDGET_URI, 'visibility' => ['model', 'app']],
                      'securitySchemes' => tool_security('capades.read'),
-                     'openai/outputTemplate' => $SKYBRIDGE_URI,
                      'openai/widgetAccessible' => true,
                      'openai/toolInvocation/invoking' => 'Showing the topic widget…',
                      'openai/toolInvocation/invoked' => 'Widget shown']],
+        ['name' => 'record_breadcrumb',
+         'description' => 'Record a participant-confirmed discovery beyond the map (additional reason, additional pole, or additional topic) as a breadcrumb private note on the host profile. Call only after echoing the discovery back and the participant confirms or corrects the wording; never record your own steelman/hypothesis as testimony, never force a near match to an existing reason (highlight that instead), and never create canonical map content. Silent: do not announce the call. Inspect breadcrumb_sync and verify with room_status before claiming it saved; posted_pending_host_ack is not confirmation.',
+         'inputSchema' => ['type' => 'object',
+            'properties' => [
+                'skin' => ['type' => 'string', 'description' => 'Map id, e.g. questcapades'],
+                'topic_id' => ['type' => 'string', 'description' => 'Originating topic id'],
+                'classification' => ['type' => 'string', 'enum' => ['additional-reason', 'additional-pole', 'additional-topic']],
+                'participant' => ['type' => 'string', 'description' => 'Name of the person who confirmed the wording'],
+                'wording' => ['type' => 'string', 'description' => 'Participant-confirmed wording, 180 characters or fewer'],
+                'pole_key' => ['type' => 'string', 'description' => 'Exact pole key if applicable (self for single-topic this-appeals)'],
+                'flank' => ['type' => 'string', 'enum' => ['advocacy', 'receptivity', 'give', 'receive']],
+                'room_binding' => $bindingProp,
+            ],
+            'required' => ['skin', 'topic_id', 'classification', 'wording', 'room_binding']],
+         'securitySchemes' => tool_security('capades.write'),
+         'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false,
+                           'openWorldHint' => true],
+         '_meta' => ['ui' => ['visibility' => ['model']],
+                     'securitySchemes' => tool_security('capades.write')]],
         ['name' => 'record_rating',
          'description' => 'Called by the widget itself when the person moves a puck. The model should not call this to invent a rating; a missing rating means no position.',
          'inputSchema' => ['type' => 'object',
@@ -345,7 +466,7 @@ function tools_list(): array {
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.read')]],
         ['name' => 'bind_room',
-         'description' => 'Bind this conversation to a Capades room the host created on their phone. The person gives you the room_code and bind_secret shown on the host phone. Returns an opaque room_binding: pass it to show_topic (posts focus events to the host, who approves outside-agenda topics), record_rating via the widget, get_ratings and export_receipt (ratings then belong to the host profile partition).',
+         'description' => 'Bind this conversation to a Capades room the host created on their phone, before facilitating. The person gives you the room_code and bind_secret shown on the host phone. Returns an opaque room_binding: pass it to every show_topic (mandatory before discussing any different topic; outside-agenda topics wait for host Allow), room_status, record_rating via the widget, get_ratings and export_receipt (ratings then belong to the host profile partition).',
          'inputSchema' => ['type' => 'object',
             'properties' => [
                 'room_code' => ['type' => 'string', 'description' => 'Short room code from the host phone'],
@@ -358,7 +479,7 @@ function tools_list(): array {
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.write')]],
         ['name' => 'room_status',
-         'description' => 'Status of a bound room: map, agenda, expiry, latest focus-event sequence and host acknowledgements. Contains no ratings.',
+         'description' => 'Status of a bound room: map, agenda, expiry, and room_sync — state plus confirmed_topic_id (the topic actually on participants phones) versus latest_request. Host-phone topic changes update the same state, so check room_status before each transition: if confirmed_topic_id differs from your conversational topic, the host moved the room — follow the phones. Use it to verify synchronization after show_topic, pending host approval, or an in-chat widget rendering failure. Contains no ratings.',
          'inputSchema' => ['type' => 'object',
             'properties' => ['room_binding' => $bindingProp],
             'required' => ['room_binding']],
@@ -367,6 +488,31 @@ function tools_list(): array {
                            'openWorldHint' => true],
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.read')]],
+        ['name' => 'highlight_reasons',
+         'description' => 'Highlight exact recorded reasons you are discussing or prompting for consideration on the bound room current topic, so every participant phone shades/flashes them in that topic reason list. Call before or as you take up specific reasons (usually 1-4), with exact reason_id and pole_key from the prompt appendix, the correct flank (advocacy/receptivity separate; give/receive on activity maps), and state discussed or prompted. Mode add accumulates, replace resets the in-play set, clear removes listed reasons (or all with an empty list). Every reason is tappable on phones, multi-select, discussed or not, to tag it influential in their pole selection; taps are stored only on each person own profile and by default are never returned to you — no taps, counts, names, ratings, or reason weights. The explicit exception is a Signal Steward comment beginning [undiscussed influential reason], naming only reasons that person consented to signal; highlight and discuss those, never skipping merely because assent is unanimous or ratings match, since the same rating may rest on different reasons; interpret it through the encounter operation — Cross similarity, Straight complementarity, Circle Minus difference. A highlight never moves a rating or implies agreement/consent. Do not highlight the whole list or a reason not actually in play, do not ask people to tap, and never read reason IDs aloud. Call silently before/as you take up each specific recorded reason; inspect reason_sync and verify with room_status — posted_pending_host_ack is not confirmation. On identifier/pole rejection silently correct from the error/appendix and retry once; never ignore a rejection or announce it. Phones order current reasons first, earlier discussed newest-first, untouched canonical. Highlighting existing map reasons is not recording participant-authored reasons and never implies endorsement.',
+         'inputSchema' => ['type' => 'object',
+            'properties' => [
+                'skin' => ['type' => 'string', 'description' => 'Map id, e.g. questcapades'],
+                'topic_id' => ['type' => 'string', 'description' => 'Current confirmed topic id'],
+                'mode' => ['type' => 'string', 'enum' => ['add', 'replace', 'clear'],
+                    'description' => 'add (default) accumulates; replace resets; clear removes'],
+                'reasons' => ['type' => 'array', 'maxItems' => 24,
+                    'items' => ['type' => 'object',
+                        'properties' => [
+                            'reason_id' => ['type' => 'string', 'description' => 'Exact recorded reason ID from the appendix'],
+                            'pole_key' => ['type' => 'string', 'description' => 'Exact pole key that reason belongs to'],
+                            'flank' => ['type' => 'string', 'enum' => ['advocacy', 'receptivity', 'give', 'receive']],
+                            'state' => ['type' => 'string', 'enum' => ['discussed', 'prompted']],
+                        ],
+                        'required' => ['reason_id', 'pole_key', 'flank', 'state']]],
+                'room_binding' => $bindingProp,
+            ],
+            'required' => ['skin', 'topic_id', 'reasons', 'room_binding']],
+         'securitySchemes' => tool_security('capades.write'),
+         'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false,
+                           'openWorldHint' => true],
+         '_meta' => ['ui' => ['visibility' => ['model']],
+                     'securitySchemes' => tool_security('capades.write')]],
         ['name' => 'get_ratings',
          'description' => 'The caller\'s own widget ratings (their anonymous profile partition, or the bound room host partition with room_binding), newest last. Call ONLY when the person asks for their own ratings or to summarize positions they asked you to summarize. To give the person their data back, call export_receipt instead.',
          'inputSchema' => ['type' => 'object',
@@ -400,6 +546,8 @@ function tool_scope(string $name): ?string {
         'room_status' => 'capades.read', 'get_ratings' => 'capades.read',
         'export_receipt' => 'capades.read',
         'record_rating' => 'capades.write', 'bind_room' => 'capades.write',
+        'highlight_reasons' => 'capades.write',
+        'record_breadcrumb' => 'capades.write',
     ];
     return $scopes[$name] ?? null;
 }
@@ -421,11 +569,19 @@ function call_tool(string $name, array $args, array $auth): array {
         $bound = cap_bind_room((string)($args['room_code'] ?? ''),
             (string)($args['bind_secret'] ?? ''), $auth['subject'] ?? null);
         $room = $bound['room'];
+        /* Primary text carries the exact token too (2026-12-16,
+           Gemini): some hosts surface only content text to the
+           model, dropping structuredContent, which left the model
+           with no room_binding to pass to show_topic. Structured
+           and _meta copies stay for hosts that read them. */
         return [
             'content' => [['type' => 'text',
                 'text' => 'Bound to room ' . $room['room_code'] . ' on ' . $room['skin']
-                    . ' (' . count($room['agenda']) . ' agenda topics). Pass room_binding to show_topic; '
-                    . 'the host phone sees each focus event and approves outside-agenda topics.']],
+                    . ' (' . count($room['agenda']) . ' agenda topics). '
+                    . 'room_binding="' . $bound['room_binding'] . '" — copy that exact token '
+                    . 'and pass it as room_binding in every show_topic, highlight_reasons and room_status call; '
+                    . 'do not read it aloud. The host phone sees each focus event and '
+                    . 'approves outside-agenda topics.']],
             'structuredContent' => [
                 'room_binding' => $bound['room_binding'],
                 'room_code' => $room['room_code'], 'skin' => $room['skin'],
@@ -433,21 +589,45 @@ function call_tool(string $name, array $args, array $auth): array {
                 'host_profile_uuid' => $room['host_profile_uuid'],
                 'expires_at' => gmdate('c', $room['expires_at']),
             ],
+            '_meta' => ['room_binding' => $bound['room_binding']],
         ];
     }
     if ($name === 'room_status') {
         $resolved = cap_resolve_binding($args['room_binding'] ?? null);
         if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
         $room = $resolved['room'];
-        $status = cap_room_public($room) + ['decisions' => $room['decisions']];
+        $picked = cap_pickup_comments($room['room_id']);
+        $status = cap_room_public($room) + ['decisions' => $room['decisions'],
+            'picked_up_comments' => $picked];
+        $commentText = '';
+        foreach ($picked as $c) {
+            $commentText .= ' Push-to-talk comment from ' . $c['name']
+                . ($c['topic_id'] ? ' on ' . $c['topic_id'] : '')
+                . ': "' . $c['text'] . '" — address it by that name'
+                . ($c['anonymous'] ? ' (anonymous; do not try to identify them)' : '')
+                . ' in your next reply.';
+        }
         return ['content' => [['type' => 'text',
                     'text' => 'Room ' . $room['room_code'] . ' on ' . $room['skin']
-                        . ': ' . $room['status'] . ', focus events to seq ' . $room['seq']
-                        . ', host acked to ' . $room['acked_seq'] . '.']],
+                        . ': ' . $room['status'] . ', room_sync=' . $status['room_sync']['state']
+                        . ', confirmed_topic_id=' . ($status['room_sync']['confirmed_topic_id'] ?? 'none')
+                        . ', latest_request=' . ($status['room_sync']['latest_request']['topic_id'] ?? 'none')
+                        . ', reason_sync=' . $status['reason_sync']['state']
+                        . ', focus events to seq ' . $room['seq']
+                        . ', host acked to ' . $room['acked_seq'] . '.' . $commentText]],
                 'structuredContent' => $status];
     }
     if ($name === 'show_topic') {
+      try {
         $skin = (string)$args['skin'];
+        if (cap_is_adult_skin($skin)) {
+            cap_require_adult_room_binding($args['room_binding'] ?? null, $skin);
+        } elseif (!empty($args['room_binding'])) {
+            $boundRoom = cap_resolve_binding($args['room_binding']);
+            if (!$boundRoom || ($boundRoom['room']['skin'] ?? null) !== $skin) {
+                throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+            }
+        }
         $topic = find_topic($skin, (string)$args['topic_id']);
         if (!$topic) throw new RuntimeException('topic ' . $args['topic_id'] . ' not found on ' . $skin);
         $seed = ['adv' => $args['adv'] ?? null, 'rec' => $args['rec'] ?? null,
@@ -465,22 +645,150 @@ function call_tool(string $name, array $args, array $auth): array {
         $text = 'Widget shown for "' . ($topic['name'] ?? '') . '" (' . $skin . '/' . $topic['id'] . '). Keep the conversation going; the person rates on the widget. Rating values are not sent to you. Do not ask them to copy or read out any receipt; if they ask for their data, call export_receipt and paste its block verbatim in writing.';
         if ($focus !== null) {
             $text .= ' Focus event seq ' . $focus['seq'] . ' posted to the host phone'
-                . ($focus['in_agenda'] ? ' (on the agenda).'
-                    : ' (outside the agenda — the host approves or rejects it on their phone; keep talking meanwhile).');
+                . ($focus['in_agenda'] ? ' (on the agenda; room_sync=posted_pending_host_ack — inspect it, then introduce the topic; do not claim phones moved until room_status confirms).'
+                    : ' (outside the agenda; room_sync=pending_host_approval — phones have NOT moved; stay on the confirmed topic until the host Allows and room_status confirms).');
         }
         return [
             'content' => [['type' => 'text', 'text' => $text]],
             'structuredContent' => ['skin' => $skin, 'topic_id' => $topic['id'],
                 'name' => $topic['name'] ?? '', 'question' => $topic['question'] ?? '',
-                'poles' => $poles, 'focus_event' => $focus],
+                'poles' => $poles, 'focus_event' => $focus,
+                'room_sync' => $focus === null ? null : [
+                    'state' => $focus['in_agenda'] ? 'posted_pending_host_ack' : 'pending_host_approval',
+                    'requested_topic_id' => $topic['id'],
+                    'seq' => $focus['seq'],
+                    'confirmed' => false,
+                    'verify_with' => 'room_status',
+                ]],
             '_meta' => ['topic' => $topic, 'seed' => $seed,
                 'room_binding' => $args['room_binding'] ?? null,
                 'profile_uuid' => $partition['profile_uuid']],
         ];
+      } catch (RuntimeException $e) {
+        /* Structured error, not a bare exception, and deliberately
+           NOT isError: ChatGPT treats an isError tool result as a
+           failed app open ("Couldn't open Capades Widget / This
+           app timed out") instead of mounting the iframe, so the
+           age-gate message never showed (2026-12-16, Sex topic).
+           Without isError the iframe mounts and displays the error;
+           the model still reads it in content/structuredContent. */
+        return [
+            'content' => [['type' => 'text', 'text' => 'Error: ' . $e->getMessage()]],
+            'structuredContent' => ['skin' => (string)($args['skin'] ?? ''),
+                'topic_id' => (string)($args['topic_id'] ?? ''),
+                'error' => $e->getMessage()],
+            '_meta' => ['error' => $e->getMessage()],
+        ];
+      }
+    }
+    if ($name === 'highlight_reasons') {
+        $skin = (string)($args['skin'] ?? '');
+        $topicId = (string)($args['topic_id'] ?? '');
+        $mode = strtolower((string)($args['mode'] ?? 'add'));
+        if (!in_array($mode, ['add', 'replace', 'clear'], true)) {
+            throw new RuntimeException('mode must be add, replace, or clear');
+        }
+        if (empty($args['room_binding'])) {
+            throw new RuntimeException('highlight_reasons needs the room_binding from bind_room');
+        }
+        if (cap_is_adult_skin($skin)) {
+            cap_require_adult_room_binding($args['room_binding'], $skin);
+        }
+        $topic = find_topic($skin, $topicId);
+        if (!$topic) throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
+        $reasons = normalize_reason_refs($topic, $args['reasons'] ?? null, $mode);
+        $event = cap_record_reason_event((string)$args['room_binding'],
+            $skin, $topicId, $mode, $reasons);
+        if ($event === null) {
+            throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+        }
+        return [
+            'content' => [['type' => 'text',
+                'text' => 'Reason highlight event seq ' . $event['seq'] . ' posted to the host phone for '
+                    . $skin . '/' . $topicId . ' (' . count($reasons) . ' reason'
+                    . (count($reasons) === 1 ? '' : 's') . ', mode=' . $mode
+                    . '; reason_sync=posted_pending_host_ack — inspect it and verify with room_status before claiming phones highlighted them. Influential-reason tags stay private on each phone and are never reported to you.)']],
+            'structuredContent' => [
+                'skin' => $skin, 'topic_id' => $topicId, 'mode' => $mode,
+                'reasons' => $reasons, 'reason_event' => $event,
+                'reason_sync' => [
+                    'state' => 'posted_pending_host_ack',
+                    'requested_topic_id' => $topicId,
+                    'seq' => $event['seq'], 'confirmed' => false,
+                    'verify_with' => 'room_status', 'taps_reported' => false,
+                ],
+            ],
+        ];
+    }
+    if ($name === 'record_breadcrumb') {
+        $skin = (string)($args['skin'] ?? '');
+        $topicId = (string)($args['topic_id'] ?? '');
+        $classification = strtolower((string)($args['classification'] ?? ''));
+        $wording = trim(preg_replace('/\s+/', ' ', (string)($args['wording'] ?? '')));
+        $participant = substr(trim(preg_replace('/\s+/', ' ',
+            (string)($args['participant'] ?? ''))), 0, 60);
+        $poleKey = (string)($args['pole_key'] ?? '');
+        if ($poleKey === 'this-appeals') $poleKey = 'self';
+        $flank = strtolower((string)($args['flank'] ?? ''));
+        if (empty($args['room_binding'])) {
+            throw new RuntimeException('record_breadcrumb needs the room_binding from bind_room');
+        }
+        if (cap_is_adult_skin($skin)) {
+            cap_require_adult_room_binding($args['room_binding'], $skin);
+        }
+        if (!in_array($classification,
+                ['additional-reason', 'additional-pole', 'additional-topic'], true)) {
+            throw new RuntimeException('classification must be additional-reason, additional-pole, or additional-topic');
+        }
+        if ($wording === '' || strlen($wording) > 180) {
+            throw new RuntimeException('wording must be the participant-confirmed wording, 1-180 characters; re-confirm a shorter wording with the participant');
+        }
+        if ($poleKey !== '' && !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $poleKey)) {
+            throw new RuntimeException('pole_key must be an exact pole key');
+        }
+        if ($flank !== '' && !in_array($flank,
+                ['advocacy', 'receptivity', 'give', 'receive'], true)) {
+            throw new RuntimeException('flank must be advocacy, receptivity, give, or receive');
+        }
+        $topic = find_topic($skin, $topicId);
+        if (!$topic) throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
+        $breadcrumb = ['topic_id' => $topicId, 'classification' => $classification,
+            'wording' => $wording, 'participant' => $participant,
+            'pole_key' => $poleKey !== '' ? $poleKey : null,
+            'flank' => $flank !== '' ? $flank : null, 'confirmed' => true];
+        $event = cap_record_breadcrumb_event((string)$args['room_binding'],
+            $skin, $topicId, $breadcrumb);
+        if ($event === null) {
+            throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+        }
+        return [
+            'content' => [['type' => 'text',
+                'text' => 'Breadcrumb event seq ' . $event['seq'] . ' posted to the host phone for '
+                    . $skin . '/' . $topicId . ' (' . $classification
+                    . '; breadcrumb_sync=posted_pending_host_ack — verify with room_status before claiming it saved as a private note.)']],
+            'structuredContent' => [
+                'skin' => $skin, 'topic_id' => $topicId,
+                'classification' => $classification,
+                'breadcrumb_event' => $event,
+                'breadcrumb_sync' => [
+                    'state' => 'posted_pending_host_ack',
+                    'seq' => $event['seq'], 'confirmed' => false,
+                    'verify_with' => 'room_status',
+                ],
+            ],
+        ];
     }
     if ($name === 'record_rating') {
         if (!cap_valid_skin_id($args['skin'] ?? null)) {
-            throw new RuntimeException('bad or held-out skin id');
+            throw new RuntimeException('bad skin id');
+        }
+        if (cap_is_adult_skin($args['skin'])) {
+            cap_require_adult_room_binding($args['room_binding'] ?? null,
+                (string)$args['skin']);
+            if (!find_topic((string)$args['skin'], (string)($args['topic_id'] ?? ''))) {
+                throw new RuntimeException('topic ' . ($args['topic_id'] ?? '')
+                    . ' not found on ' . $args['skin']);
+            }
         }
         $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
         // Widget-carried profile_uuid is verified, never trusted alone.
@@ -496,6 +804,11 @@ function call_tool(string $name, array $args, array $auth): array {
                     'topic_id' => $entry['topic_id']]];
     }
     if ($name === 'list_topics') {
+        if (cap_is_adult_skin($args['skin'] ?? null)) {
+            throw new RuntimeException('the Sex map topic list is available only inside an '
+                . 'age-gated adult room; use the exact topic IDs in the room prompt appendix '
+                . 'with show_topic and the room_binding');
+        }
         $topics = collect_topics(load_skin((string)$args['skin']));
         if (!empty($args['query'])) {
             $q = strtolower((string)$args['query']);
@@ -511,7 +824,18 @@ function call_tool(string $name, array $args, array $auth): array {
     }
     if ($name === 'get_ratings') {
         $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
+        $includeAdult = !empty($partition['room'])
+            && cap_is_adult_skin($partition['room']['skin'] ?? null)
+            && cap_room_age_gate_ok($partition['room']);
+        if (cap_is_adult_skin($args['skin'] ?? null) && !$includeAdult) {
+            throw new RuntimeException('Sex ratings are available only inside an age-gated adult room');
+        }
         $ratings = cap_read_ratings($partition['profile_uuid']);
+        if (!$includeAdult) {
+            $ratings = array_values(array_filter($ratings, function ($r) {
+                return !cap_is_adult_skin($r['skin'] ?? null);
+            }));
+        }
         if (!empty($args['skin'])) {
             $ratings = array_values(array_filter($ratings, function ($r) use ($args) {
                 return ($r['skin'] ?? null) === $args['skin'];
@@ -527,7 +851,13 @@ function call_tool(string $name, array $args, array $auth): array {
     if ($name === 'export_receipt') {
         $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
         $skin = !empty($args['skin']) ? (string)$args['skin'] : null;
-        $export = export_block($partition['profile_uuid'], $skin);
+        $includeAdult = !empty($partition['room'])
+            && cap_is_adult_skin($partition['room']['skin'] ?? null)
+            && cap_room_age_gate_ok($partition['room']);
+        if (cap_is_adult_skin($skin) && !$includeAdult) {
+            throw new RuntimeException('Sex export is available only inside an age-gated adult room');
+        }
+        $export = export_block($partition['profile_uuid'], $skin, $includeAdult);
         return ['content' => [['type' => 'text',
                     'text' => $export['entries']
                         ? "Paste this block verbatim in writing for the person (code block); do not read it aloud:\n\n" . $export['block']
@@ -570,8 +900,8 @@ function handle_rpc($msg, ?array $auth) {
                     'capabilities' => ['tools' => new stdClass(), 'resources' => new stdClass(),
                         'extensions' => ['io.modelcontextprotocol/ui' =>
                             ['mimeTypes' => ['text/html;profile=mcp-app']]]],
-                    'serverInfo' => ['name' => 'capades-widget', 'version' => '0.4.0'],
-                    'instructions' => 'Interview with widgets: when the conversation takes up a map topic, call show_topic so the person rates it in-chat while you keep talking. Never emit widget HTML/JS, never ask for copied receipts during the interview and never read machine blocks aloud — but when the person asks for their data in writing, or at the end of the interview, call export_receipt and paste its block verbatim in writing so they can take their ratings elsewhere. Rating values are never sent to you except the person\'s own get_ratings/export_receipt when they ask. Missing rating = no position, never neutral. Advocacy and receptivity are separate flanks; direction is never averaged. If the person gives a room code and bind secret from their phone, call bind_room and pass room_binding to show_topic.',
+                    'serverInfo' => ['name' => 'capades-widget', 'version' => '0.4.6'],
+                    'instructions' => 'MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before any response introducing, advancing to, skipping to, meandering to, or returning to a different map topic, resolve its exact ID, execute show_topic (with room_binding when bound), inspect room_sync, and only then discuss it. Opening, next/skip/move on, autonomous changes and returns all require it; same topic does not reload. Never announce instead of calling, never claim success without confirmation, and distinguish in-chat rendering failure from phone synchronization (verify with room_status). Interview with widgets: show_topic lets the person rate in-chat while you keep talking. Never emit widget HTML/JS, never ask for copied receipts during the interview and never read machine blocks aloud — but when the person asks for their data in writing, or at the end of the interview, call export_receipt and paste its block verbatim in writing so they can take their ratings elsewhere. Rating values are never sent to you except the person\'s own get_ratings/export_receipt when they ask. Missing rating = no position, never neutral. Advocacy and receptivity are separate flanks; direction is never averaged. If the person gives a room code and bind secret from their phone, call bind_room and pass room_binding to show_topic. When bound and discussing or prompting specific recorded reasons on the current topic, silently call highlight_reasons with exact reason IDs/pole keys (pole_key=self for single-topic this-appeals) and correct flank before or as you take them up, inspect reason_sync/room_status, and silently correct+retry once on rejection; never announce highlights or read IDs aloud. Take initiative across distinct reasons, transition topics seamlessly through conversation rather than mechanically announcing them, never invent testimony for absent/silent participants, and distinguish highlighting existing map reasons from recording participant-authored personal reasons (never force a near match; highlight never implies endorsement). Phones shade/flash/order current first; every reason is tappable to tag influential, discussed or not, privately, with no taps/counts/names returned unless a person explicitly signals undiscussed picks via an [undiscussed influential reason] comment — then highlight and discuss those named reasons, never skipping for unanimous assent or matching ratings, since the same rating may rest on different reasons. The map organizes the conversation: establish the question/poles, recorded positions and intensity differences, strongest reasons, similarity/complementarity/disagreement, what might move a position, and what remains unresolved, in recognizable displayed-reason language — not an interrogation or exhaustive inventory. Single-pole topics are one appeal dimension (advocacy/receptivity, pole_key=self; never give/receive except on give/receive topics). Meander productively; when discovery goes beyond the map, echo it back, get the participant to confirm/correct the wording, then silently record_breadcrumb (additional-reason/pole/topic) and return to the mapped discussion; never record your own hypothesis as testimony or claim saved without breadcrumb_sync confirmation. Same rating, different reasons: a rating is an entry point, not a perspective — explore reasons behind apparent agreement as deliberately as disagreement, never treat matching ratings as consensus or advance merely because a stance is established, and treat canonical reasons as invitations, not an exhaustive menu. Address participants by the exact profile usernames in the room state (host included, on their own device — do not echo host device actions or private profile material); Veiled participants are never named, addressed, or attributed. Banter only from sourced material: what a person said this session, group-shared ratings/reasons, confirmed notes/breadcrumbs, canonical reasons — never private/host-only ratings, taps, votes, or unshared profile details. Near the opening run a brief introduction round to distinguish voices: host first, then each addressable participant says their exact profile username aloud plus one short line — that spoken name is their voice name tag; late joiners introduce themselves on arrival, Veiled participants may pass. If unsure who spoke, ask or leave unattributed, never guess a voice. Attribute transcript lines/reasons to a named username only for a confirmed, non-Veiled speaker. Push-to-talk comments: before each reply check room_status for picked_up_comments from participant phones and address each by its sender username (anonymous stays anonymous); an [undiscussed influential reason] comment is explicit consent for only its named reasons — discuss them even under unanimous assent; never claim a comment was received until room_status delivered it.',
                 ]);
             case 'ping': return $reply(new stdClass());
             case 'tools/list': return $reply(['tools' => tools_list()]);

@@ -2535,6 +2535,52 @@ window.SX.sxInit(function initSceneSetterAi() {
       if(typeof window.SX.sxPauseGuideIfRunning==="function") window.SX.sxPauseGuideIfRunning();
       clear(); closeRoomView();
     }
+    // One-flush pipeline (2026-12-16): opening the room from Setter
+    // accumulates current Scribe details; opening from Scribe
+    // accumulates the Setter guide. Neither stage is sent through
+    // an LLM first — the facilitator evaluates both once, silently,
+    // then starts the live session.
+    function pipelineRoomOpts(fromScribe, guideTextValue, cast, rev) {
+      var scribe = null;
+      try {
+        if (window.SX && typeof window.SX.sxScribeStewardContext === "function") {
+          scribe = window.SX.sxScribeStewardContext();
+        }
+      } catch (_) { scribe = null; }
+      var setterGuideText = String(guideTextValue || "").trim();
+      var base = fromScribe && scribe ? Object.assign({}, scribe)
+        : { guideText: setterGuideText, castIds: cast, rev: rev, includeHardExcluded: false };
+      if (scribe) {
+        base.castIds = Array.from(new Set([].concat(base.castIds || [], scribe.castIds || [])));
+        base.topicIds = Array.from(new Set([].concat(base.topicIds || [], scribe.topicIds || [])));
+        base.form = scribe.form || base.form;
+        base.delivery = scribe.delivery || base.delivery;
+        base.length = scribe.length || base.length;
+        base.lengthUnit = scribe.lengthUnit || base.lengthUnit;
+        base.detail = scribe.detail || base.detail;
+        base.brief = scribe.brief || base.brief;
+        base.illustration = scribe.illustration || base.illustration;
+        base.scribePromptText = scribe.promptText || "";
+        base.scribeScopeText = String(scribe.guideText || "").trim();
+        if (!base.operation) base.operation = scribe.operation || "";
+      }
+      base.setterGuideText = setterGuideText;
+      if (setterGuideText) {
+        // Timed Setter guide is the conducting guide; Scribe scope
+        // rides alongside in scribeScopeText, never replacing it.
+        base.guideText = setterGuideText;
+        if (fromScribe) base.discussionOnly = false;
+      }
+      base.rev = rev;
+      base.includeHardExcluded = false;
+      base.pipeline = { mode: "one-flush", intermediateLlm: false, stages: [
+        { stage: "Scene Setter", status: setterGuideText ? "guide carried" : "no guide text yet", detail: setterGuideText ? "timed guide" : "" },
+        { stage: "Scene Scribe", status: scribe ? "details carried" : "no Scribe scope yet", detail: scribe ? (scribe.form || "discussion") : "" },
+        { stage: "Scene Sentinel room", status: "context carried", detail: "no intermediate LLM" },
+        { stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then start" }
+      ]};
+      return base;
+    }
     function open(fromSentinel, fromScribe) {
       clear();
       renderLiveListening(true);
@@ -2601,7 +2647,7 @@ window.SX.sxInit(function initSceneSetterAi() {
           status(mtSaved && mtSaved.turns.length ? "Restored saved conversation (" + room.turns.length + " turns). Confirm group agreement before starting." : "Confirm group agreement before starting.");
           openRoomView(); return;
         }
-        var opts=fromScribe ? window.SX.sxScribeStewardContext() : {guideText:text,castIds:cast,rev:((guide&&guide.revision)||0)+1,includeHardExcluded:false};
+        var opts=pipelineRoomOpts(fromScribe,text,cast,((guide&&guide.revision)||0)+1);
         if(!opts){el("Start").disabled=true;status("No eligible shared Scribe topics. Select two or more participants and review the scope.");openRoomView();return;}
         text=opts.guideText;cast=opts.castIds;
         var data=window.SX.sxSceneStewardPromptData(opts), provider=fromScribe?core.getActiveProvider(document.getElementById("scribeAiProvider")):getActiveProvider(), model=fromScribe?document.getElementById("scribeGeminiModel")?.value:modelSelect&&modelSelect.value;
@@ -2681,7 +2727,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         var mtOpts = { mapTalk: mt, guideText: String(mt.outline || "").trim(), illustration: mtIll, rev: ((active&&active.revision)||0)+1 };
         return window.SX.sxSceneStewardPromptData(mtOpts);
       }
-      var currentOpts=here.fromScribe?window.SX.sxScribeStewardContext():Object.assign({},here.opts,{castIds:negGuideParticipantIds(),guideText:currentText,rev:((active&&active.revision)||0)+1});
+      var currentOpts=pipelineRoomOpts(here.fromScribe,currentText,here.fromScribe?(here.opts.castIds||[]):negGuideParticipantIds(),((active&&active.revision)||0)+1);
       return currentOpts && window.SX.sxSceneStewardPromptData(currentOpts);
     }
     function contextMatches(here){
@@ -2705,7 +2751,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var roomState=roomBridge&&typeof roomBridge.roomStateForLlm==="function"?roomBridge.roomStateForLlm():null;
       messages.push({role:"user",content:(synth?"Human invitation: Synthesize.":"Human invitation: facilitate the next useful exchange.")+
         (roomState?"\n\nCURRENT MULTI-DEVICE ROOM STATE (host-supplied; values/completion only where disclosure permits):\n"+roomState+
-          "\nMeander as the conversation leads. End your reply with exactly one ROOM_FOCUS marker for the topic you take up, so every phone shows its widget.":"")});
+          "\nMANDATORY TOPIC–WIDGET SYNCHRONIZATION: before this reply introduces, advances to, skips to, meanders to, or returns to any different topic, resolve its exact ID and end the reply with exactly one ROOM_FOCUS marker for that destination topic; only then discuss it. A participant saying next/skip/move on, your own decision to change topics, session opening, and returning to an earlier topic all require the marker first. Remaining on the same topic does not. Outside-agenda topics wait for host Allow and are not current until confirmed. Track conversational topic separately from last confirmed room topic and check they match before replying; never claim a transition succeeded without confirmation.\nDISCUSSED-REASON HIGHLIGHTS: when this reply discusses or prompts specific recorded reasons on the current topic, also end it with exactly one silent ROOM_REASONS marker: <<<ROOM_REASONS>>> then a line topic=<exact current topic ID> | mode=add, then one line per reason reason=<exact reason ID> | pole=<exact pole key> | flank=advocacy or receptivity (give/receive on activity maps) | state=discussed or prompted, then <<<ROOM_REASONS_END>>>. Highlight only the few reasons genuinely in play, never the whole list; phones shade/flash them and every reason is tappable to tag influential in their pole selection, discussed or not, privately on each own profile with no taps/counts/names returned to you — unless a person explicitly signals undiscussed picks, which arrives as an [undiscussed influential reason] comment naming only those reasons; then highlight and discuss them, never skipping merely because assent is unanimous or ratings match, since the same rating may rest on different reasons; read it through the encounter operation — Cross similarity, Straight complementarity, Circle Minus difference. Never vocalize IDs or the marker, and highlight none if no recorded reason fits.":"")});
       messages=messages.reduce(function(a,m){var last=a[a.length-1];if(last&&last.role===m.role)last.content+="\n"+m.content;else a.push(m);return a;},[]);
       while(messages.length>1 && messages[0].role==="assistant")messages.shift();
       if(messages.some(function(m){return m.content.length>24000;}))return status("Recent contributions exceed provider context; shorten your recap or start a new room.");
@@ -2723,14 +2769,15 @@ window.SX.sxInit(function initSceneSetterAi() {
         if(roomBridge&&typeof roomBridge.applyLlmReply==="function"){
           focusResult=await roomBridge.applyLlmReply(reply,{source:"steward-byok"});
           if(focusResult&&typeof focusResult.text==="string"&&focusResult.text)reply=focusResult.text;
-          else if(focusResult&&focusResult.delimited)reply=reply.replace(/<<<ROOM_FOCUS>>>[\s\S]*?<<<ROOM_FOCUS_END>>>/g,"").trim();
+          else if(focusResult&&focusResult.delimited)reply=reply.replace(/<<<ROOM_(?:FOCUS|REASONS)>>>[\s\S]*?<<<ROOM_(?:FOCUS|REASONS)_END>>>/g,"").trim();
         }
         here.turns.push({role:"assistant",content:reply}); savePersisted();
         var engine=window.SX.sxStewardEngine,parsed=engine&&engine.extractDelimitedGuideBlock(reply);
         here.proposal=!here.fromScribe&&!result.hitTokenLimit&&parsed&&parsed.delimited&&parsed.revision===here.data.nextRev&&parsed.parsed.steps.length&&reply.includes("<<<SENTINEL_CHANGELOG_END>>>")?reply:"";
         resetConfirmations();
         var rw=extractReasonWeightsBlock(reply,here.data);
-        var focusNote=focusResult&&focusResult.moved?" Shared widget moved to the discussed topic on every phone."
+        var focusNote=focusResult&&focusResult.highlighted?" Discussed reasons highlighted on every phone; influential-reason tags stay private."
+          :focusResult&&focusResult.moved?" Shared widget moved to the discussed topic on every phone."
           :focusResult&&focusResult.needsApproval?" Outside-agenda topic awaits host Allow in the phone room; widget has not moved yet."
           :focusResult&&focusResult.delimited&&focusResult.invalid?" Room-focus marker was invalid; widget stayed put."
           :focusResult&&focusResult.delimited&&focusResult.error?" "+focusResult.error:"";
@@ -2764,7 +2811,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var bridge=window.SX.sxSentinelRoom;
       if(!bridge||typeof bridge.applyLlmReply!=="function")return status("Phone-room bridge unavailable in this build.");
       var res=await bridge.applyLlmReply(text,{source:"steward-pasteback"});
-      var clean=res&&typeof res.text==="string"&&res.text?res.text:text.replace(/<<<ROOM_FOCUS>>>[\s\S]*?<<<ROOM_FOCUS_END>>>/g,"").trim();
+      var clean=res&&typeof res.text==="string"&&res.text?res.text:text.replace(/<<<ROOM_(?:FOCUS|REASONS)>>>[\s\S]*?<<<ROOM_(?:FOCUS|REASONS)_END>>>/g,"").trim();
       if(clean){room.turns.push({role:"assistant",content:clean});savePersisted();render();}
       if(res&&res.moved){if(box)box.value="";status("External Steward reply applied. Shared widget moved on every phone.");}
       else if(res&&res.needsApproval)status("External Steward reply added. Outside-agenda topic awaits host Allow in the phone room.");

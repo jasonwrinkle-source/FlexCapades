@@ -243,7 +243,11 @@ window.SX.sxInit(function () {
        gesture. Never suppressed when the skin menu is closed. */
     if (menuOpen()) ev.preventDefault();
   });
-  window.addEventListener("scroll", function () { if (menuOpen()) closeMenu(); }, true);
+  window.addEventListener("scroll", function (ev) {
+    /* Scrolling inside the bounded skin menu is how late-alphabet skins
+       (Trip, Voca) are reached; only outside/page scroll dismisses it. */
+    if (menuOpen() && !(ev.target && menu.contains(ev.target))) closeMenu();
+  }, true);
   document.addEventListener("click", function (ev) {
     if (!menuOpen()) return;
     var t = ev.target;

@@ -9936,6 +9936,16 @@
     "id": "R:t0154:give#2",
     "text": "Its stiffness restricts how they can move, which changes the scene's tempo; watching for heat and knowing it comes off fast is part of my side of it.",
     "source": "research"
+   },
+   {
+    "id": "R:t0155:give#1",
+    "text": "Vinyl is cheap-and-cheerful gloss: I can choose a simple piece, hear it rustle on my partner, and get the transformation without latex's cost, care or allergy worries",
+    "source": "research"
+   },
+   {
+    "id": "R:t0155:give#2",
+    "text": "The bold, mirror-shine look reads as a persona my partner steps into \u2014 accessible enough that trying it is easy, striking enough that it still feels like an event.",
+    "source": "research"
    }
   ],
   "t0154|receive": [
@@ -9948,21 +9958,7 @@
     "id": "R:t0154:receive#2",
     "text": "The restriction and warmth build the headspace, and I like that it is honest about its limits \u2014 breaks for heat, and off quickly when I need out.",
     "source": "research"
-   }
-  ],
-  "t0155|give": [
-   {
-    "id": "R:t0155:give#1",
-    "text": "Vinyl is cheap-and-cheerful gloss: I can choose a simple piece, hear it rustle on my partner, and get the transformation without latex's cost, care or allergy worries",
-    "source": "research"
    },
-   {
-    "id": "R:t0155:give#2",
-    "text": "The bold, mirror-shine look reads as a persona my partner steps into \u2014 accessible enough that trying it is easy, striking enough that it still feels like an event.",
-    "source": "research"
-   }
-  ],
-  "t0155|receive": [
    {
     "id": "R:t0155:receive#1",
     "text": "Vinyl against skin is cool, smooth and glossy, then warm \u2014 a fabric-backed shine that feels bolder than ordinary clothes without latex's sealed-in intensity",
@@ -13310,30 +13306,6 @@
     "source": "research"
    }
   ],
-  "t0312|give": [
-   {
-    "id": "R:t0312:give#1",
-    "text": "Holders say the giving is precision work at the edge of the taboo \u2014 a partner trusting them with one of the body's most sensitive and forbidden places, and the care that trust demands",
-    "source": "research"
-   },
-   {
-    "id": "R:t0312:give#2",
-    "text": "Holders say they are drawn by the strangeness of the intensity they can give \u2014 a sensation unlike ordinary touch, produced slowly and only inside scrupulous cleanliness and consent.",
-    "source": "research"
-   }
-  ],
-  "t0312|receive": [
-   {
-    "id": "R:t0312:receive#1",
-    "text": "Holders say the sensation is like nothing else \u2014 fullness and pressure in a place that is not supposed to be touched, with an initial sting and urge that for some settles into strange intensity",
-    "source": "research"
-   },
-   {
-    "id": "R:t0312:receive#2",
-    "text": "Holders say the taboo is part of the draw, and so is the vulnerability: handing a meticulous partner control over something this intimate, with the right to stop at any moment.",
-    "source": "research"
-   }
-  ],
   "t0313|give": [
    {
     "id": "R:t0313:give#1",
@@ -13368,6 +13340,16 @@
     "id": "R:t0089:give#2",
     "text": "Holders say the slow slide is the shared focus \u2014 meticulous sterility and gradual progression making the giving feel precise and deliberate rather than a gamble.",
     "source": "research"
+   },
+   {
+    "id": "R:t0312:give#1",
+    "text": "Holders say the giving is precision work at the edge of the taboo \u2014 a partner trusting them with one of the body's most sensitive and forbidden places, and the care that trust demands",
+    "source": "research"
+   },
+   {
+    "id": "R:t0312:give#2",
+    "text": "Holders say they are drawn by the strangeness of the intensity they can give \u2014 a sensation unlike ordinary touch, produced slowly and only inside scrupulous cleanliness and consent.",
+    "source": "research"
    }
   ],
   "t0089|receive": [
@@ -13379,6 +13361,16 @@
    {
     "id": "R:t0089:receive#2",
     "text": "Holders say the transgression and the trust are inseparable: surrendering depth control to a sterile, responsive partner, with consent specific and reversible throughout.",
+    "source": "research"
+   },
+   {
+    "id": "R:t0312:receive#1",
+    "text": "Holders say the sensation is like nothing else \u2014 fullness and pressure in a place that is not supposed to be touched, with an initial sting and urge that for some settles into strange intensity",
+    "source": "research"
+   },
+   {
+    "id": "R:t0312:receive#2",
+    "text": "Holders say the taboo is part of the draw, and so is the vulnerability: handing a meticulous partner control over something this intimate, with the right to stop at any moment.",
     "source": "research"
    }
   ],
@@ -20708,5 +20700,9 @@
     "note": "Per-pole conversion #1/#2 entries removed from added: followup grounding appended #3, so Stage-1 numbering check (added beyond old count) no longer describes them; IDs/texts remain in poles."
    }
   }
+ },
+ "geometryMerges20261216": {
+  "date": "2026-12-16",
+  "note": "PVC t0154 + Vinyl t0155 -> PVC / vinyl; Sounding t0089 + Urethral t0312 -> Sounding / urethral play; reasons carried IDs verbatim, never averaged; re-frozen same landing."
  }
 }

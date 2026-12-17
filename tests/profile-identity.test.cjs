@@ -261,6 +261,18 @@ function makeCtx(skin) {
     assert.match(fields, /profileUuids, profileIdentities, sampleProfileFlags/, "identity defaults ride the canonical field list");
     const about = read("app/js/modules/06d3-profile-about.js");
     assert.match(about, /profileDetailsIdentityPromote/, "editor promote-to-defaults wired");
+    // Regression 2026-12-16: sxSaveProfileDetails' first parameter is
+    // named e (converter kind), shadowing the DOM helper; reading the
+    // promote box via e.byId threw on every Save, so renaming the
+    // auto-created Guest profile silently did nothing.
+    const saveFn = about.slice(about.indexOf("function sxSaveProfileDetails("));
+    assert.match(saveFn, /promoteBox = document\.getElementById\("profileDetailsIdentityPromote"\)/,
+        "promote box read without the shadowed helper");
+    assert.doesNotMatch(saveFn.slice(0, saveFn.indexOf("\n        function ", 10) > 0
+        ? saveFn.indexOf("\n        function ", 10) : undefined),
+        /[^.]e\.byId\(/, "no shadowed-helper call inside save");
+    assert.match(saveFn, /sxMarkFieldInvalid\("profileDetailsNameField", "profileDetailsNameError", !0, `\$\{n\} already has a profile\.`\)/,
+        "duplicate-name error surfaces at the name field, not only below the fold");
     assert.match(about, /identity: payload\.identity/, "roster/local-sample entries carry identity");
     const html = read("app/html/04-profile.html");
     assert.match(html, /profileDetailsIdentityPromote/, "editor identity UI present");
@@ -276,14 +288,14 @@ function makeCtx(skin) {
     Object.assign(ctx, { Vw: {}, sxClampVeilLevel: (x) => x || 0, sxNormalizeTimers: () => ({}) });
     vm.runInContext(qr.slice(start, end), ctx);
     const decoded = ctx.sxDecodeQrProfile(
-        { n: "Ada of Sex", g: ["woman"], p: "She/Her", b: "sex about", r: [[0, 80, 90]], pi: [ID_A, "Ada", "Default about"], sk: "sexcapades" },
+        { n: "Ada of Sex", g: ["woman"], p: "She/Her", b: "sex about", r: [[0, 80, 90]], pi: [ID_A, "Ada", "Default about"], sk: "sexcapades", tv: "2026-12-16.1" },
         ["t0001"]);
     assert.equal(decoded.skin, "sexcapades", "compact carries home map");
     assert.equal(decoded.profileUuid, ID_A);
     assert.deepEqual(JSON.parse(JSON.stringify(decoded.identity)),
         { id: ID_A, defaultName: "Ada", defaultAbout: "Default about", gender: ["woman"], pronouns: "She/Her" });
     const blind = ctx.sxDecodeQrProfile(
-        { k: 1, n: "Shared profile", r: [[0, 80, 90]], pi: [ID_A, "Ada", "Default about"], sk: "sexcapades" },
+        { k: 1, n: "Shared profile", r: [[0, 80, 90]], pi: [ID_A, "Ada", "Default about"], sk: "sexcapades", tv: "2026-12-16.1" },
         ["t0001"]);
     assert.equal(blind.blind, true);
     assert.equal(blind.identity, undefined, "blind compact never links to roster identity");

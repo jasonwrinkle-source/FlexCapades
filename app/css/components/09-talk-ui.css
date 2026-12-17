@@ -1,0 +1,240 @@
+/* Talk/Room/Map/People A/B regroup (?ui=talk), 2026-12-16.
+   Talk-mode menu rules are scoped under body.sx-talk-mode, which only
+   06d5-talk-ui.js adds in Talk mode. The A/B switch link and the
+   Setter -> Scribe -> Room pipeline bar appear in both layouts:
+   classic stays the default interface, but the next step and the
+   prompt-carry state are obvious either way. */
+.sx-ui-switch-item {
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  opacity: 0.85;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+#viewNavMenu {
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+body.sx-talk-mode .sx-talk-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+body.sx-talk-mode .sx-talk-group-hint {
+  font-weight: 400;
+  opacity: 0.7;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Setter -> Scribe -> Room pipeline.
+   Setter/Scribe views are grids with head + body rows; inserting the
+   pipeline bar makes three children, so views containing it need an
+   explicit third row. Without this the bar is squeezed into the
+   flexible row and its contents overflow as a transparent,
+   non-scrolling layer over the scrolling dialog body. */
+#negotiationDialog.sx-app-view[open]:not([hidden]):has(> .sx-pipeline-nav),
+#scribeChoiceDialog.sx-app-view[open]:not([hidden]):has(> .sx-pipeline-nav) {
+  grid-template-rows: auto auto minmax(0, 1fr) !important;
+}
+.sx-pipeline-nav {
+  box-sizing: border-box;
+  margin: 8px 16px 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(103, 232, 249, 0.35);
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+.safety-sections > .sx-pipeline-nav {
+  margin: 8px 0 0;
+}
+.sx-pipeline-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sx-pipeline-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.sx-pipeline-step span {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.25);
+  font-size: 11px;
+  font-weight: 700;
+}
+.sx-pipeline-step.is-current {
+  border-color: rgba(103, 232, 249, 0.9);
+  background: rgba(8, 145, 178, 0.35);
+  font-weight: 700;
+}
+.sx-pipeline-step.is-current span {
+  background: rgba(103, 232, 249, 0.35);
+}
+.sx-pipeline-arrow {
+  opacity: 0.75;
+  font-weight: 700;
+}
+.sx-pipeline-status {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.sx-pipeline-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.sx-pipeline-actions .action-btn {
+  min-height: 30px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.sx-pipeline-note {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+@media (max-width: 560px) {
+  .sx-pipeline-nav {
+    margin: 6px 8px 0;
+    padding: 7px 8px;
+  }
+  .sx-pipeline-step {
+    padding: 3px 7px;
+    font-size: 11.5px;
+  }
+  .sx-pipeline-actions .action-btn {
+    flex: 1 1 140px;
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 12.5px;
+  }
+}
+
+/* Copy prompt sits beside the closed manual-path disclosure, never
+   behind its triangle. The disclosure keeps only prompt text /
+   download. */
+.sx-manual-prompt-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sx-manual-prompt-row > details {
+  flex: 1 1 260px;
+}
+.sx-manual-prompt-row > .sx-copy-prompt-surfaced {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+/* General rule: primary action surfaced beside its disclosure,
+   never only behind the closed triangle. */
+.sx-disclosure-primary-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sx-disclosure-primary-row > details {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.sx-disclosure-primary-row > .sx-primary-surfaced {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  position: sticky;
+  top: 8px;
+}
+.sx-length-preset-label,
+.sx-phase-preset-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.sx-length-preset-label select,
+.sx-phase-preset-label select {
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* Scribe Discussion/Story segmented control (2026-12-16): both forms
+   surfaced compactly on every map; no disclosure hiding Story. */
+.sx-form-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--paper-2, rgba(128, 128, 128, 0.18));
+  flex-wrap: wrap;
+}
+.sx-form-segment {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted, #94a3b8);
+}
+.sx-form-segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.sx-form-segment:has(input:checked) {
+  background: var(--panel, rgba(103, 232, 249, 0.16));
+  color: var(--ink, #e2e8f0);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
+}
+.sx-form-segment:has(input:focus-visible) {
+  outline: 2px solid rgba(103, 232, 249, 0.8);
+  outline-offset: 1px;
+}
+
+/* Mode hierarchy (2026-12-16): Form (Discussion/Story) beside
+   Mode (Co-explore the map / Explore each other); operations
+   Cross/Straight/Circle Minus subordinate to Explore each other. */
+.sx-mode-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.sx-mode-legend,
+.sx-operation-legend {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #94a3b8);
+}
+.sx-operation-legend { margin-top: 8px; }
+.sx-form-segment:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

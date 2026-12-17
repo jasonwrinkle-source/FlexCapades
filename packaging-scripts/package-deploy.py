@@ -31,6 +31,8 @@ BUMP_SCRIPT = os.path.join(ROOT_DIR, "packaging-scripts", "bump-build.py")
 STAMP_SCRIPT = os.path.join(ROOT_DIR, "packaging-scripts", "stamp-asset-versions.py")
 BUILD_BUNDLE = os.path.join(ROOT_DIR, "app", "data", "build-bundle.py")
 SKIN_CHECK = os.path.join(ROOT_DIR, "packaging-scripts", "check-skin-sync.py")
+METAINDABA_SHELL_SYNC = os.path.join(
+    ROOT_DIR, "packaging-scripts", "sync-metaindaba-shell.py")
 
 EXPECTED_MANIFEST_FILES = [
     "app.css",
@@ -528,6 +530,37 @@ def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
         raise AssertionError("app.css lacks canonical placard-widget.css verbatim")
 
 
+def verify_talk_pipeline(tar, app_html):
+    """Regression gate (2026-12-17): Talk A/B + Setter/Scribe/Room
+    pipeline must survive merges and packaging. The retained line
+    once carried these only as uncommitted/untracked work while
+    origin/main advanced, and classic mode appended its switch once
+    with no rebuild guard; Jason saw the toggle vanish. Verify the
+    packaged bytes, not just source files."""
+    boot = tar.extractfile(
+        "capades.io/public_html/hosted/app-assets/data-bootstrap.js"
+    ).read().decode("utf-8")
+    for needle in ("06d5-talk-ui", "Try Talk layout", "Back to classic",
+                   "sxTalkUi", "data-pipeline-current",
+                   "Prompt carry:", "Continue to Scene Scribe",
+                   "Continue to Room"):
+        if needle not in boot and needle not in app_html:
+            raise AssertionError(
+                f"Talk/pipeline regression: packaged app lacks {needle}")
+    for current in ("setter", "scribe", "room"):
+        if f'data-pipeline-current="{current}"' not in app_html:
+            raise AssertionError(
+                f"Talk/pipeline regression: app.html lacks {current} pipeline bar")
+    app_css = tar.extractfile(
+        "capades.io/public_html/hosted/app-assets/app.css"
+    ).read().decode("utf-8")
+    for needle in (".sx-ui-switch-item", ".sx-pipeline-nav",
+                   "body.sx-talk-mode"):
+        if needle not in app_css:
+            raise AssertionError(
+                f"Talk/pipeline regression: app.css lacks {needle}")
+
+
 def verify_mcp(tar, names):
     """Gate (2026-12-16): the MCP widget server ships in deploy-all
     from the canonical site tree — endpoint, shared OAuth/room
@@ -554,16 +587,20 @@ def verify_mcp(tar, names):
     for needle in ("export_receipt", "bind_room", "room_status",
                    "securitySchemes", "mcp/www_authenticate",
                    "oauth-protected-resource", "capades.read",
-                   "capades.write", "sexcapades is held out"):
+                   "capades.write", "cap_require_adult_room_binding",
+                   "age-gated adult room"):
         if needle not in mcp_php:
             raise AssertionError(f"mcp.php lacks {needle}")
     lib_php = tar.extractfile(
         "capades.io/public_html/mcp/lib.php").read().decode("utf-8")
     for needle in ("https://capades.io/mcp", "code_challenge",
                    "refresh_token", "client_id_metadata_document_supported",
-                   "profile_uuid", "host_secret", "bind_secret"):
+                   "profile_uuid", "host_secret", "bind_secret",
+                   "age_gate_attested_18_plus", "age_gate_required"):
         if needle not in lib_php:
             raise AssertionError(f"mcp/lib.php lacks {needle}")
+    if "sexcapades is held out" in mcp_php or "sexcapades is held out" in lib_php:
+        raise AssertionError("Sex MCP holdout wording remains; adult-room gate expected")
     for label, text in (("mcp.php", mcp_php), ("mcp/lib.php", lib_php)):
         if re.search(r"Bearer (?![a-z_]+=)[A-Za-z0-9_\-]{24,}", text):
             raise AssertionError(f"{label} appears to embed a bearer token")
@@ -628,6 +665,7 @@ def verify_app_tarball(tar_path, build_num):
         with open(os.path.join(ROOT_DIR, "site-tree/public_html/widgets/placard-widget.css"), "rb") as fh:
             _ccss = fh.read()
         _verify_canonical_widget(tar, names, _cjs, _ccss)
+        verify_talk_pipeline(tar, app_html)
 
     print("All verification gates passed for app package.")
 
@@ -707,6 +745,7 @@ def verify_all_tarball(tar_path, build_num):
             raise AssertionError(f"version-manifest.json invalid: {man}")
 
         _verify_canonical_widget(tar, names)
+        verify_talk_pipeline(tar, app_html)
 
         # Broker: every catalog origin allowlisted + cache-stamped script
         verify_broker(tar, build_num)
@@ -778,7 +817,7 @@ def verify_all_tarball(tar_path, build_num):
         if f"v={build_num}" not in picker_html:
             raise AssertionError("picker.html lacks build-stamped asset URL")
 
-    print("All 15 verification gates passed for deploy-all package.")
+    print("All 16 verification gates passed for deploy-all package.")
 
 
 def deploy_to_hostinger(tar_path):
@@ -818,6 +857,13 @@ def main():
         print("1.5. Checking skin sync across repos (check-skin-sync.py)...")
         out = run_command([sys.executable, SKIN_CHECK])
         print("    " + out.strip().splitlines()[-1] if out.strip() else "    [SkinSync] OK")
+
+        # Jason 2026-12-16: the indaba.capades.io MetaIndaba shell tracks the
+        # app skin's questions automatically — regenerate before staging so a
+        # package can never ship a drifted shell.
+        print("1.6. Syncing MetaIndaba shell questions from the app skin...")
+        out = run_command([sys.executable, METAINDABA_SHELL_SYNC])
+        print("    " + out.strip().splitlines()[-1] if out.strip() else "    [MetaIndabaShell] OK")
 
     print(f"2. Bumping build to timestamp: {ts}...")
     run_command([sys.executable, BUMP_SCRIPT, ts])

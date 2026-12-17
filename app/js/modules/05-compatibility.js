@@ -95,33 +95,78 @@
         // radios are free. Reads the cast from scribeCastIds /
         // scribeLeadId (set on every Scribe open) and the shared
         // handoff binding.
+        // Mode hierarchy (owner ruling 2026-12-16): Form
+        // (Discussion/Story) beside Mode (Co-explore the map /
+        // Explore each other); Cross / Straight / Circle Minus are
+        // subordinate to Explore each other only. Pre-existing
+        // ratings influence the default mode: no profile, blank,
+        // single-rating, or any sparse participant defaults to
+        // Co-explore the map — the same exploration journey at
+        // every sparsity. Two or more participants each carrying
+        // recorded positions default to Explore each other. An
+        // explicit mode choice stands until Scribe is reopened on
+        // a cast; a Setter handoff carrying an operation locks
+        // Explore each other with that operation.
+        function sxScribeRatingCounts(ids) {
+            return (ids || []).map(function (id) {
+                var ratings = vt[id] || {};
+                return Object.keys(ratings).filter(function (k) { return ratings[k] != null; }).length;
+            });
+        }
+        function sxScribeMode() {
+            var checked = document.querySelector('input[name="scribeMode"]:checked');
+            return checked ? checked.value : (window.SX.__sxScribeMode || "co_explore");
+        }
+        window.SX.sxScribeMode = sxScribeMode;
         function sxSyncScribeOperationField() {
             const opField = e.byId("scribeOperationField");
             if (!opField) return;
             const handoffOp = (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation)) ? scribeEncounterHandoff.operation : null;
             const opHelpEl = e.byId("scribeOperationHelp");
+            const modeHelpEl = e.byId("scribeModeHelp");
             opField.hidden = false;
-            // Owner ruling 2026-12-09 (confirmed twice on the call):
-            // the operation is active ONLY when there are two or
-            // more voices to work with. Fewer than two -> greyed
-            // out. The voices are the selected personal profiles;
-            // a talk about the map has none, so the operation is
-            // greyed out there too — the map's archetypes do NOT
-            // count as voices for the operation. A Scene Setter
-            // handoff ALSO locks the radios to the piped operation.
-            // (The 1218 build read the 12:10 "only when set in
-            // Setter" as the whole rule and dropped the count rule -
-            // that was a misreading; the count rule was never lifted.)
-            var voiceCount = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(function (x) { return vt[x]; }).length;
-            const active = voiceCount >= 2 && !handoffOp;
-            if (!active) {
-                opField.style.opacity = "0.55";
-                document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = true; });
-                if (opHelpEl) opHelpEl.textContent = handoffOp ? "Operation set in Scene Setter — change it there, or Disconnect from Setter below to set it here." : "Operation applies to two or more voices — with fewer than two there is no operation to choose.";
+            var voiceIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(function (x) { return vt[x]; });
+            var voiceCount = voiceIds.length;
+            var mode = sxScribeMode();
+            if (handoffOp) mode = "explore_each_other";
+            else if (!window.SX.__sxScribeModeExplicit) {
+                mode = (typeof window.SX.sxExplorationDefaultMode === "function")
+                    ? window.SX.sxExplorationDefaultMode(sxScribeRatingCounts(voiceIds))
+                    : (voiceCount >= 2 ? "explore_each_other" : "co_explore");
+            }
+            if (voiceCount < 2) mode = "co_explore";
+            window.SX.__sxScribeMode = mode;
+            document.querySelectorAll('input[name="scribeMode"]').forEach(r => {
+                r.checked = r.value === mode;
+                r.disabled = Boolean(handoffOp) || (r.value === "explore_each_other" && voiceCount < 2);
+            });
+            if (modeHelpEl) modeHelpEl.textContent = handoffOp
+                ? "Mode set by the Scene Setter handoff — Disconnect from Setter to choose here."
+                : voiceCount < 2
+                    ? "Co-explore the map: no profile, a blank profile, and a single rating are the same exploration journey — ratings influence the route. Explore each other needs a second participant."
+                    : mode === "co_explore"
+                        ? "Co-explore the map together; recorded ratings influence the route. Switch to Explore each other to read one another through Cross, Straight, or Circle Minus."
+                        : "Explore each other through the operation below. Co-explore the map stays available whenever discovery matters more than comparison.";
+            const opsActive = mode === "explore_each_other" && voiceCount >= 2 && !handoffOp;
+            opField.style.opacity = mode === "explore_each_other" ? "" : "0.55";
+            document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = !opsActive; });
+            if (mode === "explore_each_other") {
+                const checked = document.querySelector('input[name="scribeOperation"]:checked');
+                if (handoffOp) {
+                    const target = document.querySelector(`input[name="scribeOperation"][value="${handoffOp}"]`);
+                    if (target) target.checked = true;
+                    scribeOperation = handoffOp;
+                } else if (checked) scribeOperation = checked.value;
+                else {
+                    const isDisc = typeof sxScribeIsDiscussion === "function" && sxScribeIsDiscussion();
+                    scribeOperation = isDisc ? "full_arc" : "cross";
+                    const target = document.querySelector(`input[name="scribeOperation"][value="${scribeOperation}"]`);
+                    if (target) target.checked = true;
+                }
+                if (opHelpEl) opHelpEl.textContent = handoffOp ? "Operation set in Scene Setter — change it there, or Disconnect from Setter below to set it here." : "";
             } else {
-                opField.style.opacity = "";
-                document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = false; });
-                if (opHelpEl) opHelpEl.textContent = "";
+                scribeOperation = "exploration";
+                if (opHelpEl) opHelpEl.textContent = "Operations live under Explore each other — Co-explore the map forces no Cross, Straight, or Circle Minus framing.";
             }
         }
         function sxDropScribeHandoff() {
@@ -164,15 +209,53 @@
             document.querySelectorAll('input[name="scribeDelivery"]').forEach(r => { r.checked = r.value === delivery; });
             const wrap = e.byId("scribeDeliveryWrap");
             if (wrap) wrap.hidden = "story" !== form;
+            // Form chooser (owner direction 2026-12-16): Discussion
+            // and Story are one compact segmented control on every
+            // map — no disclosure triangle hiding Story (it hid less
+            // than it took). On Sex the Story segment reads
+            // "Story — custom literotica"; both forms first-class.
+            const isSex = typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling();
+            const storyLabel = e.byId("scribeFormStoryLabel");
+            const storyText = e.byId("scribeFormStoryText");
+            if (storyText) storyText.textContent = isSex ? "Story — custom literotica" : "Story";
+            if (storyLabel) storyLabel.title = isSex
+                ? "Story — custom literotica built from the map: ratings as narrative weight, limits excluded."
+                : "Story — narrative fiction built from the map: stances lived by characters, reasons as motivation.";
+            const formHelp = e.byId("scribeFormHelp");
+            if (formHelp) formHelp.textContent = isSex
+                ? "Discussion and Story — custom literotica — are both first-class forms here."
+                : "Two forms on every map — the map only sets the default.";
+            // Restore the segments if an older build's disclosure
+            // moved them, and drop that disclosure for good.
+            const formField = e.byId("scribeFormField");
+            const discLabel = e.byId("scribeFormDiscussionLabel");
+            const controls = (discLabel && discLabel.parentElement) ||
+                (formField && formField.querySelector(".sx-form-segmented"));
+            if (controls && storyLabel && storyLabel.parentElement !== controls) {
+                controls.appendChild(storyLabel);
+            }
+            if (wrap && formField && wrap.parentElement !== formField) formField.appendChild(wrap);
+            const storyDisc = e.byId("scribeStoryDisclosure");
+            if (storyDisc) storyDisc.remove();
             const desc = e.byId("scribeModeDescription");
             if (desc) desc.textContent = "discussion" === form
-                ? "Discussion (indaba): voices state their positions with reasons, meeting points and gaps are named, toward consensus. On this map too — reasons people hold their stances, in the open."
+                ? "Discussion (indaba): voices state their positions with reasons, meeting points and gaps are named — same position, different reasons is itself a discovery. On this map too — reasons people hold their stances, in the open."
                 : (typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()
                     ? "Story: custom literotica built from the map — ratings as narrative weight, limits excluded, fantasy-only as fantasy. One-shot whole, or installments with prompting where you take part."
                     : "Story: narrative fiction built from this map — stances lived by characters, reasons as motivation. One-shot whole, or installments with prompting where you take part.");
             const scope = e.byId("scribeEncounterScope");
             if (scope) scope.hidden = "discussion" !== form || Boolean(scribeEncounterHandoff);
         }
+        document.querySelectorAll('input[name="scribeMode"]').forEach(r => {
+            r.addEventListener("change", () => {
+                if (!r.checked) return;
+                window.SX.__sxScribeMode = r.value;
+                window.SX.__sxScribeModeExplicit = true;
+                sxSyncScribeOperationField();
+                const scope = e.byId("scribeEncounterScope");
+                if (scope && scope.open && typeof sxRefreshScribeScope === "function") sxRefreshScribeScope();
+            });
+        });
         document.querySelectorAll('input[name="scribeForm"], input[name="scribeDelivery"]').forEach(r => {
             r.addEventListener("change", () => {
                 if (!r.checked) return;
@@ -186,6 +269,7 @@
         });
         function sxOpenScribeChoice(t, handoff = null) {
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
+            if (!handoff || ![ "cross", "straight", "minus", "full_arc", "exploration" ].includes(handoff.operation || "")) window.SX.__sxScribeModeExplicit = false;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
             if (!handoff) {
                 const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; }
@@ -320,8 +404,8 @@
             const scope = e.byId("scribeEncounterScope");
             if (!scope || scope.hidden) return;
             scope.querySelectorAll("label,p").forEach(x=>x.remove());
-            const op = document.querySelector('input[name="scribeOperation"]:checked')?.value || "cross";
-            const raw = sxEncounterMatchData(scribeCastIds,scribeCastIds.length === 1 ? "single" : op);
+            sxSyncScribeOperationField();
+            const raw = sxEncounterMatchData(scribeCastIds, scribeOperation);
             const intro = document.createElement("p"); intro.textContent = "Leave all unchecked for automatic selection. Checked topics are included even if the length target is short.";
             scope.append(intro);
             raw.established.concat(raw.curious).filter(x=>!x.fantasyOnly).forEach(x=>{
@@ -357,7 +441,7 @@
             }
             const ta = e.byId("scribeGuideBrief");
             ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
-            const bd = e.byId("scribeBriefDetails");
+            const bd = e.byId("scribeAdvancedDetails");
             bd && (bd.open = true);
             // Carry Scene Setter's talk-type chips and details into
             // Scribe's details box so Scribe honors Setter's framing
@@ -392,6 +476,11 @@
             if ([ "cross", "straight", "minus", "full_arc" ].includes(operation || "")) {
                 const radio = document.querySelector(`input[name="scribeOperation"][value="${operation}"]`);
                 radio && (radio.checked = !0);
+                window.SX.__sxScribeMode = "explore_each_other";
+                window.SX.__sxScribeModeExplicit = true;
+            } else if (operation === "exploration") {
+                window.SX.__sxScribeMode = "co_explore";
+                window.SX.__sxScribeModeExplicit = true;
             }
             const nd = e.byId("negotiationDialog");
             nd && sxCloseModalDialog(nd);
@@ -919,8 +1008,7 @@
                 // explicit) are Sexcapades-only and never apply to a
                 // discussion.
                 if (sxScribeIsDiscussion()) scribeRigor = Math.min(5, Math.max(1, Number(e.byId("scribeExplicitness")?.value) || 4));
-                const opInput = document.querySelector('input[name="scribeOperation"]:checked');
-                if (opInput) scribeOperation = opInput.value;
+                sxSyncScribeOperationField();
                 // Handoff coherence: a piped-in operation binds Scribe
                 // to it — but only when it is one of the four operation
                 // radios. A single-profile encounter carries operation
@@ -1044,7 +1132,7 @@
             const ids = String(e.byId("negotiationDialog")?.dataset.participants || "").split(",").filter(Boolean);
             if (ids.length < 1) return;
             const st = sxSceneCastPrefs(ids), tg = ev.target, isNegotiationLength = "setterNegotiationLength" === tg.id || "setterNegotiationLengthUnit" === tg.id;
-            if ("setterLength" === tg.id) st.length = String(tg.value || "5").trim() || "5"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "paragraphs"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else if ("setterOperation" === tg.name) st.operation = String(tg.value || ""); else return;
+            if ("setterLength" === tg.id) st.length = String(tg.value || "5").trim() || "5"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "paragraphs"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else if ("setterOperation" === tg.name) st.operation = String(tg.value || ""); else if ("setterMode" === tg.name) st.operation = tg.value === "co_explore" ? "exploration" : (typeof sxSetterOperationDefault === "function" ? sxSetterOperationDefault() : "cross"); else return;
             sxStoreSceneGuide(ids), isNegotiationLength ? e.byId("negotiationGuideStatus") && (e.byId("negotiationGuideStatus").textContent = sxSetterIsModeration() ? "Discussion agreement length saved." : "Negotiation guide length saved.") : e.byId("negotiationCopyStatus") && (e.byId("negotiationCopyStatus").textContent = sxSetterIsModeration() ? "Scene guide settings saved." : "Scene guide settings saved.");
         }), 
         e.byId("copyScenePrompt") && e.byId("copyScenePrompt").addEventListener("click", async function() {

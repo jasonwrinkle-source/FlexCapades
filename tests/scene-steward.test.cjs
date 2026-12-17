@@ -156,7 +156,7 @@ const scenarios = [
     ["stop during revision", "A unilateral stop takes effect immediately", "without requiring justification or group approval"],
     ["unapproved expansion", "Never originate expansion proposals from undisclosed or out-of-scope material", "fresh per-profile e-signing"],
     ["export not applied", "Do not claim a revision has been applied in Sentinel", "cumulative accepted-change log"],
-    ["operation fidelity", "Preserve the selected operation", "Operation: cross"],
+    ["operation fidelity", "Preserve the selected mode and operation", "Operation: cross"],
     ["honest disagreement", "Honest impasse is valid", "no compulsory agreement or rating movement"]
 ];
 for (const [scenario, ...requirements] of scenarios) {

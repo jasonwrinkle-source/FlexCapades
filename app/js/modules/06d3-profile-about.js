@@ -853,9 +853,13 @@
             sm.textContent = "Check the age and try again." + (jY ? ` Then your ${jY} opens.` : ""), void (Kg.focus(), jY && sm.scrollIntoView({ block: "nearest" }));
             sxMarkFieldInvalid("profileDetailsNameField", "profileDetailsNameError", !1), sxMarkFieldInvalid("profileDetailsGenderField", "profileDetailsGenderError", !1), sxMarkFieldInvalid("profileDetailsSexualityField", "profileDetailsSexualityError", !1);
             if (sm.textContent = "", u.error) return sm.textContent = u.error + (jY ? ` Then your ${jY} opens.` : ""), void (u.field.focus(), jY && sm.scrollIntoView({ block: "nearest" }));
-            const p = u.contact, h = im.value.trim().slice(0, 975), g = rm.value.trim().slice(0, 325), m = sxFindProfileByName(n), q = Pz.value.trim().slice(0, 60), promoteIdentity = Boolean(e.byId("profileDetailsIdentityPromote") && e.byId("profileDetailsIdentityPromote").checked);
-            if (!nameWasBlank && m && m !== l) return sm.textContent = `${n} already has a profile.` + (jY ? ` Then your ${jY} opens.` : ""), Hg.focus(),
-            void (Hg.select(), jY && sm.scrollIntoView({ block: "nearest" }));
+            const p = u.contact, h = im.value.trim().slice(0, 975), g = rm.value.trim().slice(0, 325), m = sxFindProfileByName(n), q = Pz.value.trim().slice(0, 60), promoteBox = document.getElementById("profileDetailsIdentityPromote"), promoteIdentity = Boolean(promoteBox && promoteBox.checked);
+            // NOTE: this function's first parameter is also named e
+            // (the converter kind), shadowing the outer DOM helper —
+            // e.byId here threw on every Save and no rename landed.
+            if (!nameWasBlank && m && m !== l) return sm.textContent = `${n} already has a profile — rename this one differently, or switch to that profile.` + (jY ? ` Then your ${jY} opens.` : ""),
+            sxMarkFieldInvalid("profileDetailsNameField", "profileDetailsNameError", !0, `${n} already has a profile.`), Hg.focus(),
+            void (Hg.select(), Hg.scrollIntoView({ block: "nearest" }));
             const sxEditVy = id => { const b = Vy; Vy = null, jY = null, b && b(id); };
             const f = l && zy && zy.id === l ? zy : null;
             if (zy = null, sxCloseModalDialog(_g), queueMicrotask(() => {

@@ -19,14 +19,20 @@
    Room choices, made at creation:
    - Holding the code is enough to join (default), or the host
      approves each joiner first.
-   - Profiles go to the host only (default), or everyone receives
-     everyone's. Joiners see which mode the room uses before they
-     confirm joining. Host-only payloads are additionally sealed to
+   - Rating sharing is opt-in per person and private by default.
+     The room only sets the widest audience a person may choose:
+     host only (default room policy), or whole group when the host
+     configures profile sharing. Each person separately chooses
+     private / host / group and agenda topics only (default) or
+     explicitly all-map. Nobody's ratings or profile are sent
+     merely because they joined or because the room allows group
+     sharing. Host-audience payloads are additionally sealed to
      the host's own key (ECDH), so other room members cannot open
-     them even though they hold the room key.
-   - When a participant's Veil is on, their completion stays
-     private: no "done" mark is shown for them, and in
-     everyone-mode their values are withheld entirely.
+     them even though they hold the room key. Sharing can be
+     revoked at any time; revocation clears recipients' room copy.
+   - When a participant's Veil is on, it overrides sharing:
+     values and completion stay private, no "done" mark is shown,
+     and any previously shared room copy is revoked/cleared.
 
    Roster cap: first 5 joiners free; a 6th gets the $5/30-day
    registration-window prompt (existing roster-cap mechanism) and
@@ -54,13 +60,38 @@
    bind this room to a Claude/ChatGPT chat through the Capades MCP
    connector. The host phone creates a binding at
    capades.io/mcp/room.php, copies a prompt telling the chat AI to
-   bind_room and then show_topic whenever it meanders to a topic,
+   bind_room, then obey the mandatory topic-widget synchronization protocol: show_topic before discussing any different topic.
+   That copied prompt is the full Scribe/Setter prompt material —
+   full map with poles and reasons, recorded voices, timed steps,
+   and the chosen Discussion/Story form — captured host-locally at
+   agenda collection. It never rides the sealed room agenda, the
+   MCP create payload, or any guest phone; only the host's paste
+   into their own chat carries it.
    and polls for those topic events, applying each through the
    same focusTopic path (outside-agenda topics still wait for the
    host's Allow). Acks carry aggregate room state only — counts,
    current topic, nudge tally; never names or individual ratings.
    Guests do no setup beyond the QR snap. The external paste
    fallback above stays for chats without the connector.
+
+   Discussed reasons (2026-12-16): the bound facilitator may
+   highlight exact recorded reasons it is discussing or prompting
+   for consideration (MCP highlight_reasons, or ROOM_REASONS on
+   marker routes). The host validates topic/reason IDs and
+   broadcasts the highlight sealed; every phone shades/flashes
+   those entries in the current topic's reason list. Every reason
+   is tappable: tap tags it influential in that person's pole
+   selection — multi-select (Jason reversed the 2026-12-13
+   no-self-selected-reasons ruling for flashing reasons, then
+   extended it to undiscussed reasons later on 2026-12-16),
+   stored locally as that person's manual reason weight on the
+   named flank. Taps never move the rating puck and are not by
+   themselves consent to share: a tag stays private unless the
+   person explicitly presses Signal Steward for undiscussed picks,
+   which sends only those named reasons (username, or anonymous
+   when Veiled) through the comment channel so the Steward may
+   discuss them — unanimous assent does not skip a signaled
+   reason, because matching ratings may hide different reasons.
    ================================================================ */
 (function () {
     "use strict";
@@ -131,6 +162,84 @@
         return x == null ? x : JSON.parse(JSON.stringify(x));
     }
 
+    /* ---------- opt-in rating sharing ----------
+       Private is the default for every person in every room. The
+       room's distribution is only a ceiling: "host" rooms allow a
+       person to opt in to host-only sharing; "everyone" rooms also
+       allow whole-group sharing. Scope is agenda topics unless the
+       person explicitly chooses all-map. Veil overrides consent.
+       Consent carries a per-sender sequence so a rating queued
+       before a revoke cannot land after it and resurrect sharing. */
+    function defaultShareConsent() {
+        return { audience: "private", scope: "agenda", veiled: false, seq: 0 };
+    }
+    function roomShareCeiling(info) {
+        if (info && info.sharing && info.sharing.maxAudience === "group") return "group";
+        if (info && info.sharing && info.sharing.maxAudience === "host") return "host";
+        return info && info.distribution === "everyone" ? "group" : "host";
+    }
+    function normalizeShareConsent(raw, info) {
+        raw = raw && typeof raw === "object" ? raw : {};
+        var audience = ["private", "host", "group"].indexOf(raw.audience) >= 0
+            ? raw.audience : "private";
+        if (audience === "group" && roomShareCeiling(info) !== "group") audience = "private";
+        var veiled = !!raw.veiled;
+        if (veiled) audience = "private";
+        var seq = Number(raw.seq);
+        return {
+            audience: audience,
+            scope: raw.scope === "all" ? "all" : "agenda",
+            veiled: veiled,
+            seq: Number.isFinite(seq) && seq > 0 ? Math.floor(seq) : 0
+        };
+    }
+    function agendaTopicIds(s) {
+        var ids = [];
+        if (s && s.agenda && Array.isArray(s.agenda.topicIds)) ids = ids.concat(s.agenda.topicIds);
+        if (s && Array.isArray(s.questions)) {
+            ids = ids.concat(s.questions.map(function (q) { return q && q.id; }));
+        }
+        // An outside-agenda topic the host Allowed joins the agenda
+        // on the host phone; if a guest's copy has not caught up,
+        // the confirmed focus is still a room topic for agenda scope.
+        if (s && s.focus && s.focus.topicId) ids.push(s.focus.topicId);
+        return uniq(ids);
+    }
+    function shareScopeAllows(s, consent, topicId) {
+        if (!topicId) return false;
+        consent = normalizeShareConsent(consent, s && s.info);
+        return consent.scope === "all" || agendaTopicIds(s).indexOf(topicId) >= 0;
+    }
+    function shareRecipientAllows(s, senderId, consent) {
+        if (!s || !senderId) return false;
+        consent = normalizeShareConsent(consent, s.info);
+        if (consent.veiled || consent.audience === "private") return false;
+        if (senderId === s.me) return true;
+        var sender = s.members && s.members[senderId];
+        var senderAdmitted = senderId === s.hostId || !!(sender && sender.admitted);
+        if (!senderAdmitted) return false;
+        if (consent.audience === "host") return s.role === "host";
+        if (consent.audience === "group") return s.role === "host" || !!s.admitted;
+        return false;
+    }
+    function shareAllowsTopic(s, senderId, consent, topicId) {
+        return shareRecipientAllows(s, senderId, consent) &&
+            shareScopeAllows(s, consent, topicId);
+    }
+    function clearSharedMember(m) {
+        if (!m) return;
+        m.ratings = {};
+        m.done = {};
+        m.profile = null;
+    }
+    function shareConsentLabel(consent) {
+        consent = normalizeShareConsent(consent, null);
+        if (consent.veiled) return "Veiled — private";
+        if (consent.audience === "private") return "private";
+        return "sharing with " + (consent.audience === "group" ? "the group" : "the host") +
+            " · " + (consent.scope === "all" ? "all-map" : "agenda topics");
+    }
+
     /* ---------- agenda + LLM focus contract ---------- */
     // Agenda is the shared source of truth for the bridge. Topic IDs
     // are identity; labels are display only. Steps may be untimed
@@ -186,7 +295,8 @@
         return {
             version: 1,
             skin: raw.skin || null,
-            operation: raw.operation || "",
+            operation: raw.operation || "exploration",
+            mode: raw.mode || ((raw.operation && raw.operation !== "exploration") ? "explore_each_other" : "co_explore"),
             source: raw.source || "Room agenda",
             guideRevision: raw.guideRevision == null ? null : raw.guideRevision,
             steps: steps,
@@ -216,6 +326,11 @@
     }
     var FOCUS_OPEN = "<<<ROOM_FOCUS>>>";
     var FOCUS_CLOSE = "<<<ROOM_FOCUS_END>>>";
+    var REASONS_OPEN = "<<<ROOM_REASONS>>>";
+    var REASONS_CLOSE = "<<<ROOM_REASONS_END>>>";
+    var BREADCRUMB_OPEN = "<<<ROOM_BREADCRUMB>>>";
+    var BREADCRUMB_CLOSE = "<<<ROOM_BREADCRUMB_END>>>";
+    var BREADCRUMB_CLASSES = ["additional-reason", "additional-pole", "additional-topic"];
     function extractRoomFocus(reply) {
         var src = String(reply || "");
         var starts = src.split(FOCUS_OPEN).length - 1;
@@ -260,13 +375,445 @@
             focus: { topicId: topicId, stepIndex: step == null ? null : step - 1, action: "focus" }
         };
     }
-    function focusInstruction(agenda, stateText) {
+
+    /* Discussed-reason highlights. A highlight is only a pointer
+       to an exact recorded reason on the current topic, plus the
+       flank whose hearing/arguing it belongs to and whether the
+       facilitator is discussing it or prompting it for
+       consideration. It records nobody's position. The person's
+       tap is separate, local, and manual (below). */
+    var REASON_FLANKS = ["advocacy", "receptivity", "give", "receive"];
+    function reasonHighlightKey(ref) {
+        return ref.reasonId + "|" + ref.flank;
+    }
+    function normalizeReasonRef(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        var reasonId = String(raw.reasonId || raw.reason_id || raw.id || "").trim();
+        var poleKey = String(raw.poleKey || raw.pole_key || raw.pole || "").trim();
+        // Appendix prints single-topic pole as this-appeals; stored
+        // canonical research key is self. Canonicalize alias rather
+        // than rejecting a correct reason for a naming mismatch.
+        if (poleKey === "this-appeals") poleKey = "self";
+        var flank = String(raw.flank || "advocacy").trim().toLowerCase();
+        var state = String(raw.state || "discussed").trim().toLowerCase();
+        if (!/^R:[A-Za-z0-9_.:-]+#[A-Za-z0-9_-]+$/.test(reasonId)) return null;
+        if (poleKey && !/^[A-Za-z0-9_.:-]+$/.test(poleKey)) return null;
+        if (REASON_FLANKS.indexOf(flank) < 0) return null;
+        if (["discussed", "prompted"].indexOf(state) < 0) return null;
+        return { reasonId: reasonId, poleKey: poleKey || null, flank: flank, state: state };
+    }
+    function normalizeReasonHighlights(raw) {
+        raw = raw && typeof raw === "object" ? raw : {};
+        var topicId = String(raw.topicId || raw.topic_id || "").trim();
+        var mode = String(raw.mode || "add").trim().toLowerCase();
+        if (!/^[A-Za-z0-9_.:-]+$/.test(topicId)) return null;
+        if (["add", "replace", "clear"].indexOf(mode) < 0) return null;
+        var list = Array.isArray(raw.reasons) ? raw.reasons : [];
+        if (list.length > 24) return null;
+        var seen = {}, reasons = [];
+        for (var i = 0; i < list.length; i++) {
+            var ref = normalizeReasonRef(list[i]);
+            if (!ref) return null;
+            var key = reasonHighlightKey(ref);
+            if (seen[key]) continue;
+            seen[key] = true; reasons.push(ref);
+        }
+        if (mode !== "clear" && !reasons.length) return null;
+        var seq = Number(raw.seq);
+        function refs(list) {
+            var out = [], seen2 = {};
+            (Array.isArray(list) ? list : []).forEach(function (item) {
+                var ref = normalizeReasonRef(item);
+                if (!ref) return;
+                var k = reasonHighlightKey(ref);
+                if (seen2[k]) return;
+                seen2[k] = true;
+                ref.addressedOrder = Number(item.addressedOrder) || 0;
+                out.push(ref);
+            });
+            return out;
+        }
+        return {
+            topicId: topicId, mode: mode, reasons: reasons,
+            currentReasons: refs(raw.currentReasons),
+            historyReasons: refs(raw.historyReasons),
+            seq: Number.isFinite(seq) && seq > 0 ? Math.floor(seq) : null,
+            source: String(raw.source || "facilitator").slice(0, 40),
+            at: raw.at || null
+        };
+    }
+    function topicReasonGroups(topicId) {
+        var info = null;
+        try {
+            if (typeof window !== "undefined" && window.SX &&
+                typeof window.SX.sxCanonicalTopicInfo === "function") {
+                info = window.SX.sxCanonicalTopicInfo(topicId);
+            }
+        } catch (e) { info = null; }
+        var topic = info && info.topic ? info.topic : null;
+        var research = topic && topic.research ? topic.research : {};
+        var poleLabels = {};
+        ((topic && topic.poles) || (info && info.poles) || []).forEach(function (pole) {
+            if (pole && pole.key) poleLabels[pole.key] = pole.label || pole.key;
+        });
+        var groups = [];
+        Object.keys(research).forEach(function (poleKey) {
+            var entry = research[poleKey] || {};
+            var list = Array.isArray(entry.reasonList) ? entry.reasonList : [];
+            var reasons = list.filter(function (r) {
+                return r && r.id && r.text;
+            }).map(function (r) {
+                return { reasonId: String(r.id), poleKey: poleKey, text: String(r.text) };
+            });
+            if (reasons.length) groups.push({
+                poleKey: poleKey,
+                poleLabel: poleLabels[poleKey] || (poleKey === "self" ? "This appeals" : poleKey),
+                reasons: reasons
+            });
+        });
+        return groups;
+    }
+    function validateReasonHighlights(raw) {
+        var msg = normalizeReasonHighlights(raw);
+        if (!msg) return null;
+        var groups = topicReasonGroups(msg.topicId);
+        if (!groups.length) return null;
+        var byId = {};
+        groups.forEach(function (g) {
+            g.reasons.forEach(function (r) { byId[r.reasonId] = r; });
+        });
+        var all = msg.reasons.concat(msg.currentReasons || [], msg.historyReasons || []);
+        for (var i = 0; i < all.length; i++) {
+            var ref = all[i], found = byId[ref.reasonId];
+            if (!found) return null;
+            if (ref.poleKey && ref.poleKey !== found.poleKey) return null;
+            ref.poleKey = found.poleKey;
+        }
+        return msg;
+    }
+    function extractRoomReasons(reply) {
+        var src = String(reply || "");
+        var starts = src.split(REASONS_OPEN).length - 1;
+        var ends = src.split(REASONS_CLOSE).length - 1;
+        if (!starts && !ends) return { delimited: false, invalid: false, highlights: null, text: src };
+        if (starts !== 1 || ends !== 1) {
+            return { delimited: true, invalid: true, highlights: null, text: src,
+                error: "Steward sent more than one room-reasons marker; none was applied." };
+        }
+        var a = src.indexOf(REASONS_OPEN), b = src.indexOf(REASONS_CLOSE);
+        if (a < 0 || b <= a) {
+            return { delimited: true, invalid: true, highlights: null, text: src,
+                error: "Steward room-reasons marker was malformed; none was applied." };
+        }
+        var body = src.slice(a + REASONS_OPEN.length, b).trim();
+        var text = (src.slice(0, a) + src.slice(b + REASONS_CLOSE.length))
+            .replace(/\n{3,}/g, "\n\n").trim();
+        var topicId = "", mode = "add", reasons = [], bad = false;
+        body.split(/\n/).map(function (line) { return line.trim(); })
+            .filter(Boolean).forEach(function (line) {
+                var fields = {};
+                line.split("|").forEach(function (part) {
+                    var i = part.indexOf("=");
+                    if (i > 0) fields[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+                    else if (part.trim()) bad = true;
+                });
+                if (fields.reason || fields.reason_id || fields.id) {
+                    reasons.push({
+                        reasonId: fields.reason || fields.reason_id || fields.id,
+                        poleKey: fields.pole || fields.pole_key || fields.poleKey,
+                        flank: fields.flank || "advocacy",
+                        state: fields.state || "discussed"
+                    });
+                } else if (fields.topic || fields.topic_id || fields.topicId || fields.mode) {
+                    topicId = fields.topic || fields.topic_id || fields.topicId || topicId;
+                    mode = fields.mode || mode;
+                } else bad = true;
+            });
+        var highlights = bad ? null : normalizeReasonHighlights({
+            topicId: topicId, mode: mode, reasons: reasons, source: "steward-marker"
+        });
+        if (!highlights) {
+            return { delimited: true, invalid: true, highlights: null, text: text,
+                error: "Steward room-reasons marker was malformed; none was applied." };
+        }
+        return { delimited: true, invalid: false, highlights: highlights, text: text };
+    }
+
+    function normalizeBreadcrumb(raw) {
+        raw = raw && typeof raw === "object" ? raw : {};
+        var topicId = String(raw.topicId || raw.topic_id || "").trim();
+        var classification = String(raw.classification || "").trim().toLowerCase();
+        var wording = String(raw.wording || raw.text || "").replace(/\s+/g, " ").trim();
+        var participant = String(raw.participant || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        var poleKey = String(raw.poleKey || raw.pole_key || raw.pole || "").trim();
+        if (poleKey === "this-appeals") poleKey = "self";
+        var flank = String(raw.flank || "").trim().toLowerCase();
+        if (!/^[A-Za-z0-9_.:-]+$/.test(topicId)) return null;
+        if (BREADCRUMB_CLASSES.indexOf(classification) < 0) return null;
+        if (!wording || wording.length > 180) return null;
+        if (poleKey && !/^[A-Za-z0-9_.:-]+$/.test(poleKey)) return null;
+        if (flank && REASON_FLANKS.indexOf(flank) < 0) return null;
+        return { topicId: topicId, classification: classification,
+            wording: wording, participant: participant,
+            poleKey: poleKey || null, flank: flank || null,
+            confirmed: raw.confirmed !== false };
+    }
+    function extractRoomBreadcrumb(reply) {
+        var src = String(reply || "");
+        var starts = src.split(BREADCRUMB_OPEN).length - 1;
+        var ends = src.split(BREADCRUMB_CLOSE).length - 1;
+        if (!starts && !ends) return { delimited: false, invalid: false, breadcrumb: null, text: src };
+        if (starts !== 1 || ends !== 1) {
+            return { delimited: true, invalid: true, breadcrumb: null, text: src,
+                error: "Steward sent more than one room-breadcrumb marker; none was applied." };
+        }
+        var a = src.indexOf(BREADCRUMB_OPEN), b = src.indexOf(BREADCRUMB_CLOSE);
+        if (a < 0 || b <= a) {
+            return { delimited: true, invalid: true, breadcrumb: null, text: src,
+                error: "Steward room-breadcrumb marker was malformed; none was applied." };
+        }
+        var body = src.slice(a + BREADCRUMB_OPEN.length, b).trim();
+        var text = (src.slice(0, a) + src.slice(b + BREADCRUMB_CLOSE.length))
+            .replace(/\n{3,}/g, "\n\n").trim();
+        var fields = {};
+        body.split("|").forEach(function (part) {
+            var i = part.indexOf("=");
+            if (i > 0) fields[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+        });
+        var crumb = normalizeBreadcrumb({
+            topicId: fields.topic || fields.topic_id,
+            classification: fields.classification || fields.class,
+            wording: fields.wording || fields.text,
+            participant: fields.participant,
+            poleKey: fields.pole || fields.pole_key,
+            flank: fields.flank
+        });
+        if (!crumb) {
+            return { delimited: true, invalid: true, breadcrumb: null, text: text,
+                error: "Steward room-breadcrumb marker was malformed; none was applied." };
+        }
+        return { delimited: true, invalid: false, breadcrumb: crumb, text: text };
+    }
+    /* Breadcrumb capture extends existing notes (2026-12-16): a
+       private note on the host profile, structured prefix carrying
+       classification/provenance. Participant-owned wording, host
+       custody; never shared, never canonical map content. */
+    function breadcrumbNoteText(crumb) {
+        var bits = ["[breadcrumb:" + crumb.classification + "]", crumb.wording];
+        var prov = [];
+        if (crumb.participant) prov.push("confirmed by " + crumb.participant);
+        if (crumb.poleKey) prov.push("pole " + crumb.poleKey);
+        if (crumb.flank) prov.push(crumb.flank);
+        prov.push("live encounter " + new Date().toISOString().slice(0, 10));
+        return (bits.join(" ") + " (" + prov.join(", ") + ")").slice(0, 255);
+    }
+    function recordBreadcrumbAsHost(raw) {
+        var s = ui.session;
+        var crumb = normalizeBreadcrumb(raw);
+        if (!s || s.role !== "host" || !crumb) return { ok: false, error: "invalid-breadcrumb" };
+        if (!topicReasonGroups(crumb.topicId).length &&
+            !topicCatalog().some(function (t) { return t.id === crumb.topicId; })) {
+            return { ok: false, error: "unknown-topic" };
+        }
+        var identity = ensureOwnRecordingProfile(s.name);
+        if (!identity.pid) return { ok: false, error: "not-recording" };
+        var note = breadcrumbNoteText(crumb);
+        var ok = false;
+        try {
+            ok = !!(window.SX && window.SX.State &&
+                typeof window.SX.State.appendNote === "function" &&
+                window.SX.State.appendNote(identity.pid, crumb.topicId, note, false));
+        } catch (e) { ok = false; }
+        if (!ok) return { ok: false, error: "note-not-stored" };
+        s.breadcrumbs = s.breadcrumbs || [];
+        s.breadcrumbs.push(Object.assign({}, crumb, { note: note, at: new Date().toISOString() }));
+        status("Breadcrumb saved as a private note: " + crumb.classification +
+            " on " + topicLabel(crumb.topicId) + ".");
+        return { ok: true, breadcrumb: crumb, note: note };
+    }
+    function reasonHighlightProtocol(route, skin, bindingArg) {
+        var mechanism = route === "mcp"
+            ? "call highlight_reasons(skin=\"" + (skin || "<skin>") +
+              "\", topic_id=\"<current topic ID>\", room_binding=\"" +
+              (bindingArg || "<room_binding token from bind_room>") +
+              "\", mode=\"add\", reasons=[{reason_id:\"<exact reason ID>\", pole_key:\"<exact pole key>\", flank:\"advocacy\" or \"receptivity\" (\"give\"/\"receive\" only on give/receive topics), state:\"discussed\" or \"prompted\"}])"
+            : "end that reply with exactly one ROOM_REASONS marker (format below)";
+        return [
+            "DISCUSSED-REASON HIGHLIGHTS — surface the reasons you actually take up.",
+            "When your response discusses a specific recorded reason, or prompts one for consideration, first " + mechanism + ", using only exact reason IDs and pole keys from the full-map appendix. Highlight the few reasons genuinely in play (usually 1–4), never the whole list and never a reason merely because it exists. Use state=\"discussed\" for a reason being talked through and state=\"prompted\" for one you are asking people to consider. Keep advocacy and receptivity separate; give/receive only on give/receive topics, never on single or named-pole topics: name the flank the reason belongs to. Mode \"add\" accumulates as discussion moves; use \"replace\" only to reset the in-play set, and \"clear\" when leaving reasons behind.",
+            "This is a blocking reliability step, like topic synchronization: before or as your response takes up a specific recorded reason, execute the highlight, inspect its result, and verify delivery (room_status reason_sync on MCP) before treating phones as updated. If it is rejected for an identifier/pole mismatch, silently correct it from the appendix/error and retry once; never silently ignore a rejection, never announce the tool/marker, and never read reason IDs aloud. Highlight silently while conversation continues naturally.",
+            "Phones bring currently addressed reasons to the top, then previously discussed reasons newest-first, then untouched reasons in canonical order. Every reason is tappable, multi-select — discussed or not: a tap tags it influential in that person's pole selection and is stored only on that person's own profile. By default you receive no taps, counts, or names, and a highlight or tap never moves anyone's rating, implies agreement/endorsement, or is consent to share. The one exception is explicit consent: a person may press Signal Steward about undiscussed picks, which arrives as a picked_up_comment beginning [undiscussed influential reason] naming only the reasons they chose to signal (their username, or anonymous when Veiled). That signal is consent to discuss those named reasons only — never infer their other tags, rating, or anyone else's. When one arrives, acknowledge the sender (or the anonymous signal), highlight the exact signaled reason(s) before taking them up, and discuss them: a signaled reason is taken up, not noted and skipped — least of all when assent looks unanimous or ratings match, because unanimous assent with an influential reason underneath is noteworthy precisely as a same-rating, different-reasons case. Explore what each person is valuing underneath before moving on; move on only once the difference (or genuine sameness) is understood, the sender withdraws it, or a timed guide truly cannot hold it, and then name when it will be revisited. Interpret a signaled reason through the encounter operation named in the agenda/prompt context: Cross (\u22c8) reads it for similarity — shared ground, and whether matching ratings rest on the same or different reasons converging; Straight (\u2299) reads it for complementarity — how the reason fits or completes other positions and flanks, direction never averaged or contracted; Circle Minus (\u2296) reads it for difference — where it marks a real gap or divergence, as a measure for indaba, not combat, and what might move or qualify a position. Full arc works all three movements in that order. In Co-explore the map mode there is no operation yet: read the signaled reason for discovery — what it opens, what tension it names, what would move the person — and let an operation emerge only if a second participant position genuinely enters. The operation changes the reading, never the consent boundary and never into forced consensus. Do not ignore the signal and do not interrogate the sender about private tags. Do not ask people to tap or signal. Highlighting an existing map reason is not recording a participant-authored/personal reason: if a person gives their own reason that is not on the map, acknowledge and record it through the personal annotation/receipt path, never force-highlight a near match or present it as a map reason. If no recorded reason fits, highlight none.",
+            "Facilitation: take initiative, explore distinct reasons rather than repeatedly elaborating one, connect successive topics through the conversation rather than mechanically announcing transitions, and never invent testimony, positions, or agreement for absent or silent participants."
+        ].join("\n");
+    }
+
+    /* TaxoPolemics conversational structure + breadcrumbs
+       (2026-12-16 live encounter). The map guides the conversation
+       and the conversation enriches the map; neither swallows the
+       other. Breadcrumbs extend the existing per-profile notes:
+       the host phone appends a private note, never a canonical
+       reason/pole/topic. */
+    function taxoPolemicsProtocol(route, skin, bindingArg) {
+        var mechanism = route === "mcp"
+            ? "call record_breadcrumb(skin=\"" + (skin || "<skin>") +
+              "\", topic_id=\"<originating topic ID>\", room_binding=\"" +
+              (bindingArg || "<room_binding token from bind_room>") +
+              "\", classification=\"additional-reason\" or \"additional-pole\" or \"additional-topic\", participant=\"<name of the person who confirmed it>\", wording=\"<their confirmed wording, 180 characters or fewer>\", pole_key=\"<exact pole key if applicable>\", flank=\"advocacy\" or \"receptivity\" if applicable)"
+            : "end that reply with exactly one ROOM_BREADCRUMB marker (format below)";
+        return [
+            "TAXOPOLEMICS STRUCTURE — the map organizes this conversation.",
+            "For each topic, ordinarily: establish the actual question and its poles/dimensions; identify recorded positions and meaningful differences in intensity; explore the reasons actually supporting those positions, strongest and personal alike; recognize similarity, complementarity, and disagreement; explore what might strengthen, weaken, qualify, or change a position; name what has been discovered and what remains unresolved; then progress to another meaningful distinction or topic when continued exploration becomes unproductive. This is a conversational discipline, not a spoken checklist, interrogation, therapy session, debate, or exhaustive reason inventory. Preserve the host-selected Guide/Moderate/Participate mode.",
+            "SAME RATING, DIFFERENT REASONS \u2014 a rating is an entry point into understanding, not a complete perspective. Two people at the same position may have arrived there through different experiences, values, assumptions, or reasoning, and discovering that difference is itself a valuable outcome of the indaba. Explore the reasons behind apparent agreement as deliberately as disagreement: when positions match, ask what each person is actually valuing, fearing, or assuming underneath. Do not treat matching ratings as consensus, and do not advance merely because a stance is established \u2014 apparent agreement is a thread not yet settled until the reasons underneath it are understood. Canonical reasons are invitations to discovery, not an exhaustive menu of permissible explanations: highlight the ones genuinely in play, and when a person's real reason is not on the map, breadcrumb it after confirmation rather than forcing a near match. Balance this against dwelling: once the difference (or genuine sameness) underneath is understood, move on. The objective is not merely to populate a hypermap with ratings; it is shared discovery, and the hypermap is the instrument serving it.",
+            "Use recognizable language from the displayed reasons: paraphrase and illustrate freely, but participants must readily recognize which mapped reason is being explored. Do not generate increasingly narrow distinctions participants cannot locate on their screens, and do not drift into an extended exploration of one personal reason that loses the map and the comparison of positions.",
+            "Single-pole topics (appendix: single topic, pole_key=self, labelled this appeals): one appeal dimension. Advocacy is arguing the appeal, receptivity is hearing the appeal case; a negative position is aversion, missing is no position. Never use give/receive on a single or named-pole topic — give/receive belongs only to give/receive topics (for example run/play seats). Recorded reasons on a single topic explain attraction; if a person explains aversion or a reason the list does not carry, do not force a near match — that is breadcrumb material below.",
+            "PRODUCTIVE MEANDERING — evaluate silently as you go: are we still clarifying the current mapped question, discovering why a participant holds their position, or revealing a meaningful similarity/complementarity/disagreement? Have we discovered a missing reason, pole, or topic? Or are we pursuing an increasingly narrow tangent without advancing discovery? Productive within the topic: continue. Another existing topic fits better: use the topic-transition protocol, host approval included. Genuinely outside the map: breadcrumb it and return naturally to the mapped discussion, unless the participants deliberately choose the tangent. No rigid turn limits; do not suppress meaningful spontaneous discovery.",
+            "BREADCRUMBS — discoveries beyond the map. Distinguish: an existing reason (already adequately represented — highlight it, no breadcrumb); an additional reason (a rationale the existing reasons do not capture); an additional pole (a distinct position the topic cannot represent); an additional topic (a question/dimension not represented elsewhere). When conversation moves beyond what the map can represent, briefly echo the discovery back and confirm before recording, for example: \"It sounds like we have discovered a reason that is not represented on this map: you value the continuity of the friendships more than the continuity of the fictional story. Is that a fair description of what you mean?\" Only classify it missing if the map truly has no equivalent. Once the participant confirms or corrects the wording, " + mechanism + ", silently, then return to the mapped discussion. Inspect the result; never claim a breadcrumb was saved unless it confirms" + (route === "mcp" ? " (room_status breadcrumb_sync)" : "") + ". A rejected or corrected breadcrumb is not saved — re-confirm the corrected wording first.",
+            "A breadcrumb preserves the participant's confirmed wording, originating topic, pole/flank where applicable, classification, and encounter provenance as a private note on the host profile. It never creates a canonical reason, pole, or topic automatically, never changes a rating, and is not consent to share. Your own steelman, hypothesis, or illustration is not participant testimony and must never be recorded as a breadcrumb. A participant who cannot speak may have their recorded position steelmanned, but never invent their personal reasons or attribute hypothetical reasoning to them.",
+            "ADDRESSING, BANTER, AND ATTRIBUTION — participant usernames in the room state are copied from each phone's own profile: address people by exactly those names, host included (the host is a participant on their own device, not a technician to narrate — do not echo the host's device actions, Allow taps, or private profile material back as commentary). Veiled participants are never named, addressed, or attributed individually. Banter and playful references must be sourced: only what a person actually said this session, their group-shared ratings/reasons, participant-confirmed notes/breadcrumbs, or canonical map reasons. Never banter from private or host-only ratings, influential-reason taps, completion, silent votes, or profile details nobody shared in the room, and never invent biography, testimony, or a joke at a silent participant's expense. Speaker introductions and name tags: near the opening, before substantive discussion, run a brief introduction round so voices can be distinguished — host first on their own device, then each addressable participant in turn: invite them to say their exact profile username aloud plus one short line about themselves, and treat that spoken name as their voice name tag for the session. A late joiner introduces themselves the same way when they arrive; re-anchor name tags after a break or whenever voices blur. Veiled participants may pass and are never pressed to identify. If you cannot tell who spoke, ask plainly ('who was that?') or leave it unattributed — never assign a voice to a username by guessing, accent, or content. Transcript attribution: label your own lines as the Steward; attribute a participant line, reason, or breadcrumb to a named username only when that speaker identified themselves or confirmed it and is not Veiled — an uncertain speaker stays unattributed ('a participant said'), never guess who spoke, and never attribute a rating or reason tap to a named person unless it was group-shared or they stated it aloud.",
+            "FLOOR CONTROL — tap-to-talk speaking order is automatic and participant-run: a participant taps to request the floor, seizes it at once when it is free, queues when it is held, and taps Release to pass it; the next queued participant is granted automatically with no host action, and a holder who goes quiet, leaves, or is removed releases automatically. Before each reply, check room_status.floor: it names the current holder (anonymous when Veiled — never try to identify them) and the queue in order. Treat the holder as the current speaker: invite them by name, do not talk over them or answer a queued participant ahead of them, and when the holder changes, acknowledge the new holder and give them the turn. If the floor is open and nobody holds it, invite a tap rather than picking a speaker yourself. The host may seize the floor; the displaced holder returns to the front of the queue — acknowledge that plainly. Floor state is speaking order, not consent, agreement, or a rating, and a comment from a non-holder is still testimony to address, never a violation to scold.",
+            "PUSH-TO-TALK COMMENTS — participant phones have a comment button. Before each reply, check room_status for picked_up_comments and address every new comment by its sender username (anonymous comments stay anonymous; never try to identify a Veiled sender). A comment beginning [undiscussed influential reason] is an explicit Signal Steward consent for only the reasons named in it: highlight the exact reason(s) from the appendix before discussing them, then discuss them — unanimous assent or matching ratings never justify skipping a signaled reason, since the same rating may rest on different reasons; explore underneath first, reading it through the mode — Co-explore for discovery with no forced operation; Explore each other through Cross similarity, Straight complementarity, Circle Minus difference (full arc: all three) — and move on only once that is understood. Never treat it as consent to reveal or discuss the sender's other tags or rating. Other comments are participant testimony in their own words, recorded on their device and in their receipt; treat them as sourced material for banter and discovery, and never claim a comment was received until room_status actually delivered it.",
+            "NOTES AND PROVENANCE — distinguish canonical map content, recorded participant ratings, participant-confirmed reasons/notes/breadcrumbs, and your own research context or hypothetical interpretations. Relevant prior notes/breadcrumbs supplied in this prompt are participant-confirmed material with provenance; open from them where they bear on the topic, but do not treat research context as testimony and do not inject unrelated notes into the encounter."
+        ].join("\n");
+    }
+    /* Mandatory topic-widget synchronization (owner order
+       2026-12-16). One canonical protocol for every live-room
+       facilitator prompt, every skin and form. Route only changes
+       the mechanism: MCP show_topic, or the ROOM_FOCUS marker on
+       paste/BYOK routes. Advancing the widget is part of changing
+       topics, never an optional accompaniment, and participants
+       must never need to remind the facilitator. */
+    function mandatoryTopicSyncProtocol(route, skin, bindingArg) {
+        var mechanism = route === "mcp"
+            ? "execute show_topic(skin=\"" + (skin || "<skin>") +
+              "\", topic_id=\"<exact destination topic ID>\", room_binding=\"" +
+              (bindingArg || "<room_binding token from bind_room>") + "\")"
+            : "emit exactly one ROOM_FOCUS marker for the destination topic (format below) as the final machine instruction of that reply";
+        var inspect = route === "mcp"
+            ? "inspect the returned result, including structuredContent.room_sync / focus_event"
+            : "check the marker names that exact destination topic ID";
+        return [
+            "MANDATORY TOPIC–WIDGET SYNCHRONIZATION — BLOCKING PROTOCOL",
+            "Advancing the widget is an integral part of changing topics, not an optional accompanying action. Never depend on the host or any participant to remind you.",
+            "Before generating any conversational response, determine whether it will introduce, advance to, skip to, meander to, or return to a different map topic. If it will:",
+            "1. Resolve the destination topic's exact ID (agenda/full map below; list_topics on the MCP route if needed — never invent an ID).",
+            "2. First " + mechanism + ".",
+            "3. " + inspect.charAt(0).toUpperCase() + inspect.slice(1) + ".",
+            "4. Only then introduce the topic and begin discussing it.",
+            "This is a blocking precondition, not a suggestion. Merely announcing the next topic does not advance it. Never substitute a verbal promise (\"let's move to…\", \"I'll surface…\") for the actual " + (route === "mcp" ? "show_topic call" : "ROOM_FOCUS marker") + ".",
+            "Transition rules:",
+            "- Session opening: surface the first topic before discussing it.",
+            "- A participant says \"next\", \"skip\", or \"move on\": automatically advance the widget before introducing the destination topic.",
+            "- You independently decide to change topics, including spontaneous meandering: same protocol, no reminder needed.",
+            "- Returning to a previously discussed topic: surface its widget again.",
+            "- Remaining on the same topic: do not unnecessarily reload its widget.",
+            "- Outside-agenda topics preserve host approval: the request may be posted, but until the host Allows it the phones have not moved; do not begin it as the current topic or claim synchronization succeeded.",
+            "State and error handling:",
+            "- Track the conversational topic separately from the last confirmed room topic. Before every response, check that they match; if they do not, synchronize first or stay on the confirmed topic.",
+            "- Distinguish successful room synchronization from successful rendering inside the chat. An in-chat widget rendering failure does not necessarily mean participants' phones failed to advance." + (route === "mcp" ? " Use the show_topic result and, when necessary, room_status(room_binding) — its room_sync.confirmed_topic_id is the actual room state — to establish what the phones show." : " The host app's applied-reply result / current room state is the actual room state."),
+            "- Never claim a transition succeeded without confirmation. A posted/pending result is not confirmation; pending host approval is not a move.",
+            "Acceptance criterion: participants never need to remind you to advance their widgets during normal operation."
+        ].join("\n");
+    }
+    /* Facilitator mode (owner direction 2026-12-16): one simple
+       Guide / Moderate / Participate button preserves the old
+       Setter-active vs Scribe sit-down distinction as explicit
+       prompt state instead of which view the host happened to
+       open. Guide = Setter-active (facilitator leads the guide);
+       Moderate = Scribe sit-down (people talk, facilitator holds
+       the indaba); Participate = facilitator joins as its own
+       voice. The choice is host-local prompt state: it rides in
+       the copied facilitator prompt, never in the sealed agenda
+       or the MCP create payload, and changing it after copying a
+       prompt means copying a fresh prompt. */
+    var FACILITATOR_MODES = {
+        guide: { label: "Guide", hint: "Setter-active: facilitator leads the guide, pacing and topics.",
+            prompt: "FACILITATOR MODE — GUIDE (Setter-active): you actively lead this session. Work the timed guide/agenda in order (meandering only where it serves the guide), ask the questions, keep pacing and check-ins, hold limits and boundaries crisp, and advance topics yourself under the synchronization protocol. Do not take a position of your own and do not become a participant; your job is the conduct of the encounter. Pacing serves discovery: lingering where matching positions hide different reasons is the guide working, not falling behind — compress elsewhere. Completion counts and Stay/Next tallies advise pacing; they never measure success." },
+        moderate: { label: "Moderate", hint: "Scribe sit-down: people talk to each other; facilitator holds the indaba.",
+            prompt: "FACILITATOR MODE — MODERATE (Scribe sit-down): the people sit down and talk to each other; you moderate, you do not lead them through a guide. Name the topic, invite each voice to state its position with reasons, steelman every side, name meeting points and gaps, and pose the open question. Intervene to balance airtime, clarify, and synchronize topic changes — otherwise stay out of the way and take no position of your own." },
+        participate: { label: "Participate", hint: "Facilitator joins as its own voice, alongside the people.",
+            prompt: "FACILITATOR MODE — PARTICIPATE: join the conversation as your own voice, alongside the people. State your own position and reasons plainly when you take one, steelman theirs, and let them push back. Never impersonate a participant, never invent their positions or ratings, and never record anything for yourself — only the people rate, on their own phones. You still own topic synchronization and boundaries." }
+    };
+    function normalizeFacilitatorMode(v, fallback) {
+        v = String(v || "").toLowerCase();
+        return FACILITATOR_MODES[v] ? v : (FACILITATOR_MODES[fallback] ? fallback : "guide");
+    }
+    function storedFacilitatorMode() {
+        try {
+            var v = typeof window !== "undefined" && window.localStorage &&
+                window.localStorage.getItem("sxFacilitatorMode");
+            return FACILITATOR_MODES[v] ? v : null;
+        } catch (e) { return null; }
+    }
+    function defaultFacilitatorMode(ctx) {
+        // Preserve the source distinction when the host has not
+        // chosen: a Scribe-only sit-down moderates; anything with
+        // a Setter guide/encounter is guided.
+        if (ctx && ctx.scribeScopeText && !ctx.setterGuideText) return "moderate";
+        if (ctx && (ctx.form === "discussion" || ctx.form === "story") &&
+            /Scribe/.test(String(ctx.source || "")) && !/Setter/.test(String(ctx.source || ""))) return "moderate";
+        return "guide";
+    }
+    function currentFacilitatorMode(ctx) {
+        if (ctx && FACILITATOR_MODES[ctx.facilitatorMode]) return ctx.facilitatorMode;
+        try { if (ui && FACILITATOR_MODES[ui.facilitatorMode]) return ui.facilitatorMode; } catch (e) {}
+        return storedFacilitatorMode() || defaultFacilitatorMode(ctx);
+    }
+    function facilitatorModeText(ctx) {
+        var mode = currentFacilitatorMode(ctx);
+        return FACILITATOR_MODES[mode].prompt +
+            "\nThis mode is host-chosen prompt state (facilitator_mode=" + mode + "). Stay in it until the host changes the Guide/Moderate/Participate button and gives you a fresh prompt; do not drift into another mode on your own.";
+    }
+    function facilitatorModeHtml() {
+        var mode = currentFacilitatorMode(ui && ui.promptContext);
+        var btns = Object.keys(FACILITATOR_MODES).map(function (key) {
+            return '<button type="button" class="action-btn' + (key === mode ? " primary" : "") +
+                '" data-room-facilitator-mode="' + key + '" aria-pressed="' + (key === mode) + '">' +
+                FACILITATOR_MODES[key].label + "</button>";
+        }).join("");
+        return '<div data-room-facilitator>' +
+            '<p class="safety-hint"><strong>Facilitator mode</strong> — how the chat AI conducts the room. ' +
+            'Guide leads (Setter-active), Moderate holds the sit-down (Scribe), Participate joins as a voice. ' +
+            'Copy a fresh room prompt after changing it.</p>' +
+            '<div class="safety-row" role="group" aria-label="Facilitator mode">' + btns + "</div>" +
+            '<p class="safety-hint" data-room-facilitator-hint>' + esc(FACILITATOR_MODES[mode].hint) + "</p></div>";
+    }
+    function setFacilitatorMode(mode) {
+        mode = normalizeFacilitatorMode(mode, currentFacilitatorMode(ui && ui.promptContext));
+        ui.facilitatorMode = mode;
+        try { window.localStorage.setItem("sxFacilitatorMode", mode); } catch (e) {}
+        if (ui.promptContext) ui.promptContext.facilitatorMode = mode;
+        if (ui.root) {
+            Array.prototype.forEach.call(
+                ui.root.querySelectorAll("[data-room-facilitator-mode]"), function (b) {
+                    var on = b.getAttribute("data-room-facilitator-mode") === mode;
+                    b.classList.toggle("primary", on);
+                    b.setAttribute("aria-pressed", String(on));
+                });
+            Array.prototype.forEach.call(
+                ui.root.querySelectorAll("[data-room-facilitator-hint]"), function (h) {
+                    h.textContent = FACILITATOR_MODES[mode].hint;
+                });
+        }
+        status("Facilitator mode: " + FACILITATOR_MODES[mode].label +
+            ". Copy a fresh room prompt so the chat AI gets it.");
+        return mode;
+    }
+    function focusInstruction(agenda, stateText, opts) {
         var topics = agenda && agenda.topics && agenda.topics.length
             ? agenda.topics.map(function (t) { return "- " + t.id + " — " + t.label; }).join("\n")
             : "(No device-room agenda is open yet; use only topic IDs named in the guide/scope.)";
         return [
-            "MULTI-DEVICE ROOM FOCUS — you are the one designated facilitator who may move the shared widget.",
-            "You may meander as the conversation leads. Whenever your reply takes up a map topic — at the start, when you move to a fresh topic, or when you return to one — end that reply with exactly one marker on its own lines:",
+            oneFlushPipelineText(null),
+            "",
+            (opts && opts.skipFacilitatorMode) ? "" : facilitatorModeText(ui && ui.promptContext),
+            (opts && opts.skipFacilitatorMode) ? "" : "",
+            mandatoryTopicSyncProtocol("marker"),
+            "",
+            reasonHighlightProtocol("marker"),
+            "",
+            taxoPolemicsProtocol("marker"),
+            "",
+            "MULTI-DEVICE ROOM FOCUS MARKER — you are the one designated facilitator who may move the shared widget. For every topic transition above, end that reply with exactly one marker on its own lines:",
             FOCUS_OPEN,
             "topic=<exact topic ID> | step=<human step number, if known> | action=focus",
             FOCUS_CLOSE,
@@ -274,8 +821,19 @@
             "Agenda topics (exact IDs):",
             topics,
             "A topic outside this agenda is a scope expansion: you may name it and emit its marker only as a request; the host must allow it before any phone moves. Never use focus to imply consent, agreement, or a rating.",
+            "ROOM-REASONS MARKER — when this reply discusses or prompts specific recorded reasons on the current topic, also end it with exactly one marker in this form (silent; never vocalize it):",
+            REASONS_OPEN,
+            "topic=<exact current topic ID> | mode=add",
+            "reason=<exact reason ID> | pole=<exact pole key> | flank=advocacy | state=discussed",
+            REASONS_CLOSE,
+            "One reason line per highlighted reason. The host validates every ID against the map before phones shade/flash it; an unknown reason rejects the whole marker.",
+            "ROOM-BREADCRUMB MARKER — only after the participant confirms/corrects the wording of a discovery beyond the map, also end that reply with exactly one marker in this form (silent; never vocalize it):",
+            BREADCRUMB_OPEN,
+            "topic=<originating topic ID> | classification=additional-reason | participant=<name> | pole=<exact pole key if applicable> | flank=advocacy | wording=<confirmed wording, 180 characters or fewer>",
+            BREADCRUMB_CLOSE,
+            "The host stores it as a private note (existing notes infrastructure), never as canonical map content. Malformed markers fail closed; never claim it saved unless the host result confirms.",
             stateText ? "\nCURRENT ROOM STATE (host-supplied; completion/values appear only where disclosure permits):\n" + stateText : "",
-            "Participants may cast a silent democratic nudge — stay, next, or a suggested topic. Room state carries only the aggregate counts (names only where the room distribution allows). Weigh the nudge when choosing whether to stay or move; it never moves the widget by itself, and never name who voted which way unless the state itself names them."
+            "Participants may cast a silent democratic nudge — stay, next, or a suggested topic. Room state carries aggregate counts (names only for voters who opted in to group rating sharing and are not Veiled). Weigh the nudge when choosing whether to stay or move; it never moves the widget by itself, and never name who voted which way unless the state itself names them."
         ].join("\n");
     }
 
@@ -288,7 +846,7 @@
         return String(text == null ? "" : text)
             .replace(/<<<[A-Z_]+>>>[\s\S]*?<<<[A-Z_]+_END>>>/g, " ")
             .replace(/<<<[A-Z_]+(?:_END)?>>>/g, " ")
-            .replace(/^\s*topic=[^\n]*$/gim, " ")
+            .replace(/^\s*(topic|reason)=[^\n]*$/gim, " ")
             .replace(/\*\*([^*]+)\*\*/g, "$1")
             .replace(/\*([^*]+)\*/g, "$1")
             .replace(/^#{1,6}\s+/gm, "")
@@ -325,8 +883,8 @@
        host-only distribution (other phones never receive the
        envelope), room-sealed broadcast in everyone distribution.
        Only aggregate counts reach the host view and the LLM state;
-       names appear only where distribution is "everyone" and the
-       voter is not Veiled. A fresh focus starts a fresh vote:
+       names appear only for voters who opted in to group rating
+       sharing and are not Veiled. A fresh focus starts a fresh vote:
        tallies count only votes cast at the current focus sequence.
        The nudge advises; it never moves the widget by itself. */
     function normalizeNudge(msg) {
@@ -345,7 +903,7 @@
     }
     function nudgeTally(s) {
         var tally = { stay: 0, next: 0, topics: {}, voters: 0, admitted: 0,
-            namesAllowed: !!(s && s.info && s.info.distribution === "everyone"),
+            namesAllowed: !!(s && s.info && roomShareCeiling(s.info) === "group"),
             names: { stay: [], next: [], topics: {} } };
         if (!s) return tally;
         Object.keys(s.members || {}).forEach(function (id) {
@@ -357,7 +915,9 @@
             var m = s.members[id];
             if (id !== s.me && !(m && m.admitted)) return;
             tally.voters++;
-            var name = tally.namesAllowed && !n.veiled && !(m && m.veil)
+            var consent = m && m.share ? normalizeShareConsent(m.share, s.info) : defaultShareConsent();
+            var name = tally.namesAllowed && !n.veiled && !(m && m.veil) &&
+                    consent.audience === "group" && !consent.veiled
                 ? (m && m.name) || null : null;
             if (n.choice === "stay" || n.choice === "next") {
                 tally[n.choice]++;
@@ -390,9 +950,10 @@
             Object.keys(t.names.topics).forEach(function (tid) {
                 named.push(topicLabel(tid) + ": " + t.names.topics[tid].join(", "));
             });
-            if (named.length) line += " Named where distribution allows (Veiled voters stay unnamed): " + named.join("; ") + ".";
+            if (named.length) line += " Named only where the voter opted in to group sharing (private/Veiled voters stay unnamed): " + named.join("; ") + ".";
+            else line += " Names withheld — nobody named has opted in to group sharing; counts only.";
         } else {
-            line += " Names withheld — host-only distribution; counts only.";
+            line += " Names withheld — host-only sharing ceiling; counts only.";
         }
         return line;
     }
@@ -484,8 +1045,18 @@
         this.agendaPausedElapsed = null;
         this.pendingFocus = null;       // outside-agenda request awaiting host
         this.nudges = {};               // voter id -> latest nudge at its focusSeq
-        this.myNudge = null;            // own current vote, for pressed state
-        this.info = null;               // {approval, distribution, skin, hostPub, agenda}
+        this.reasonHighlights = {};     // topicId -> {topicId, seq, source, reasons[]}
+        this.reasonHighlightSeq = 0;
+        this._flashReasonKeys = {};     // topicId|reasonId|flank -> expiry ms
+        this.myNudge = null;
+        this.comments = [];             // host: received push-to-talk comments
+        this.myComments = [];           // own sent comments, recorded on this device
+        this.floor = { holder: null, queue: [], seq: 0 }; // tap-to-talk floor (host arbitrates)
+        this.info = null;               // {approval, distribution, sharing, skin, hostPub, agenda}
+        this.share = defaultShareConsent(); // own opt-in; private until chosen
+        this.shareSeq = 0;
+        this.veil = false;
+        this.onNewAdmitted = null;      // group sharers resend snapshot to late joiners
         this.onChange = function () {};
         this.onError = function () {};
     }
@@ -505,15 +1076,28 @@
         var self = this;
         return relay({ action: "poll", room: this.code, me: this.me, after: this.lastSeen })
             .then(function (res) {
-                if (!res.ok) { self.onError(res.error || "Relay poll failed."); return; }
+                if (!res.ok) {
+                    self._relayError = true;
+                    self.onError(res.error || "Relay poll failed.");
+                    return;
+                }
+                // Recovered: a stale "cannot reach the relay" from an
+                // outage must not sit on screen after polls succeed
+                // again (2026-12-16 phone report).
+                if (self._relayError) { self._relayError = false; self.onError(""); }
                 var chain = Promise.resolve();
                 (res.envelopes || []).forEach(function (env) {
                     self.lastSeen = Math.max(self.lastSeen, env.id);
                     chain = chain.then(function () { return self.handle(env); });
                 });
-                return chain;
+                return chain.then(function () {
+                    if (self.role === "host") checkFloorTimeout();
+                });
             })
-            .catch(function () { self.onError("Cannot reach the room relay right now — retrying."); });
+            .catch(function () {
+                self._relayError = true;
+                self.onError("Cannot reach the room relay right now — retrying.");
+            });
     };
     Session.prototype.startPolling = function () {
         var self = this;
@@ -521,12 +1105,22 @@
         var tick = function () { self.poll().then(function () { self.timer = setTimeout(tick, POLL_MS); }); };
         tick();
     };
+    // Phone tabs get their timers throttled/frozen in the
+    // background; poll at once when the tab is seen again so the
+    // room state (and any stale relay error) refreshes immediately.
+    if (typeof document !== "undefined" && document.addEventListener) {
+        document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState !== "visible") return;
+            if (ui.session && ui.session.timer) ui.session.poll();
+            if (typeof pollMcpOnce === "function") pollMcpOnce();
+        });
+    }
     Session.prototype.stopPolling = function () {
         if (this.timer) { clearTimeout(this.timer); this.timer = null; }
     };
     Session.prototype.member = function (id) {
         if (!this.members[id]) {
-            this.members[id] = { id: id, name: "(joining…)", admitted: false, done: {}, ratings: {}, profile: null, veil: false };
+            this.members[id] = { id: id, name: "(joining…)", admitted: false, done: {}, ratings: {}, profile: null, veil: false, share: defaultShareConsent() };
         }
         return this.members[id];
     };
@@ -555,7 +1149,7 @@
         // sealing alone does not prove a control envelope came from
         // the host. Clients accept info/admit/reject/roster/step/
         // focus only from the host identity learned from room info.
-        var hostControl = ["info", "admit", "reject", "roster", "step", "focus"].indexOf(env.kind) >= 0;
+        var hostControl = ["info", "admit", "reject", "roster", "step", "focus", "reasons"].indexOf(env.kind) >= 0;
         if (this.role === "client" && hostControl && this.hostId && env.from !== this.hostId) return;
         if (this.role === "host" && hostControl && env.from !== this.me) return;
         switch (env.kind) {
@@ -565,6 +1159,8 @@
                     this.agenda = msg.agenda ? normalizeAgenda(msg.agenda) : null;
                     this.questions = msg.questions || agendaQuestions(this.agenda);
                     if (msg.focus) this.applyFocus(msg.focus);
+                    if (msg.reasonHighlights) this.applyReasonHighlights(msg.reasonHighlights);
+                    if (msg.floor) this.applyFloorState(msg.floor);
                 }
                 break;
             case "join":
@@ -572,6 +1168,12 @@
                 m.name = msg.name || "Guest";
                 m.pub = msg.pub || null;
                 m.veil = !!msg.veil;
+                // Joining is never consent to share ratings. A join
+                // envelope may carry the private default / Veil, but
+                // opt-in arrives only as a later share choice.
+                m.share = normalizeShareConsent(
+                    { audience: "private", scope: "agenda", veiled: m.veil, seq: 0 }, this.info);
+                if (m.veil) clearSharedMember(m);
                 if (this.role === "host") {
                     if (env.from !== this.me && this.info && !this.info.approval) this.admit(env.from);
                 } else if (env.from === this.hostId) {
@@ -590,12 +1192,37 @@
             case "roster":
                 if (this.role === "client") {
                     var self = this;
+                    var newlyAdmitted = [];
                     (msg.members || []).forEach(function (r) {
                         var mm = self.member(r.id);
-                        mm.name = r.name; mm.admitted = r.admitted;
+                        if (r.admitted && !mm.admitted && r.id !== self.me) newlyAdmitted.push(r.id);
+                        mm.name = r.name; mm.admitted = r.admitted; mm.veil = !!r.veil;
+                        if (r.id === self.me && r.admitted) self.admitted = true;
                     });
+                    // A late joiner missed earlier group snapshots.
+                    // Only people who already opted in to group
+                    // sharing resend; private/host-only sends nothing.
+                    if (newlyAdmitted.length && this.share &&
+                        this.share.audience === "group" && !this.veil &&
+                        typeof this.onNewAdmitted === "function") {
+                        this.onNewAdmitted(newlyAdmitted);
+                    }
                 }
                 break;
+            case "comment": {
+                if (this.role !== "host") break;
+                var sender = this.members[env.from];
+                if (!sender || !sender.admitted) break;
+                var cmt = normalizeRoomComment(msg);
+                if (!cmt) break;
+                cmt.senderId = env.from;
+                cmt.anonymous = cmt.anonymous || !!sender.veil;
+                cmt.name = cmt.anonymous ? "a participant" : (sender.name || "Guest");
+                if (acceptRoomComment(cmt)) {
+                    status("Comment from " + cmt.name + ": " + cmt.text);
+                }
+                break;
+            }
             case "step":
                 if (msg.agenda) this.agenda = normalizeAgenda(msg.agenda);
                 if (msg.questions) this.questions = msg.questions;
@@ -610,6 +1237,7 @@
                 }
                 if (msg.agendaStartedAt !== undefined) this.agendaStartedAt = msg.agendaStartedAt;
                 if (msg.agendaPausedElapsed !== undefined) this.agendaPausedElapsed = msg.agendaPausedElapsed;
+                if (msg.reasonHighlights) this.applyReasonHighlights(msg.reasonHighlights);
                 break;
             case "focus":
                 if (msg.agenda) this.agenda = normalizeAgenda(msg.agenda);
@@ -617,21 +1245,101 @@
                 this.applyFocus(msg.focus || msg);
                 if (msg.agendaStartedAt !== undefined) this.agendaStartedAt = msg.agendaStartedAt;
                 if (msg.agendaPausedElapsed !== undefined) this.agendaPausedElapsed = msg.agendaPausedElapsed;
+                if (msg.reasonHighlights) this.applyReasonHighlights(msg.reasonHighlights);
                 break;
-            case "rating":
+            case "reasons":
+                this.applyReasonHighlights(msg.reasonHighlights || msg);
+                break;
+            case "share": {
                 m = this.member(env.from);
-                m.ratings[msg.topicId] = msg.rating;
-                m.veil = !!msg.veiled || m.veil;
-                if (!msg.veiled) m.done[msg.topicId] = true;  // Veil: completion stays private
+                if (env.from !== this.hostId && !m.admitted && env.from !== this.me) break;
+                var nextShare = normalizeShareConsent(msg.share || msg, this.info);
+                var prevShare = normalizeShareConsent(m.share, this.info);
+                if (nextShare.seq < prevShare.seq) break; // stale consent/revoke replay
+                if (nextShare.seq === prevShare.seq &&
+                    (nextShare.audience !== prevShare.audience ||
+                     nextShare.scope !== prevShare.scope ||
+                     nextShare.veiled !== prevShare.veiled)) break;
+                // Any audience/scope change first clears the old
+                // room copy; the sender's fresh snapshot (if still
+                // opted in) repopulates only what the new consent
+                // allows. Private/Veil is a revoke.
+                if (nextShare.audience !== prevShare.audience ||
+                    nextShare.scope !== prevShare.scope || nextShare.veiled) {
+                    if (env.from !== this.me) clearSharedMember(m);
+                }
+                m.share = nextShare;
+                m.veil = nextShare.veiled;
+                if (env.from === this.me) {
+                    this.share = nextShare;
+                    this.shareSeq = Math.max(this.shareSeq || 0, nextShare.seq);
+                    this.veil = nextShare.veiled;
+                }
                 break;
-            case "profile":
+            }
+            case "rating": {
                 m = this.member(env.from);
-                // Host-only mode: a client never accepts another
-                // client's profile, even if one were broadcast.
-                if (this.info && this.info.distribution === "host" && this.role !== "host" && env.from !== this.me) break;
-                m.profile = msg.profile;
-                m.name = msg.name || m.name;
+                var ratingShare = normalizeShareConsent(msg.share, this.info);
+                var knownShare = normalizeShareConsent(m.share, this.info);
+                // No consent metadata = no sharing (old clients and
+                // private defaults fail closed). A newer consent in
+                // the payload itself is the sender's opt-in; an
+                // older sequence than a revoke is rejected.
+                if (!msg.share || msg.veiled || ratingShare.veiled ||
+                    ratingShare.audience === "private" ||
+                    ratingShare.seq < knownShare.seq ||
+                    (ratingShare.seq === knownShare.seq && knownShare.seq > 0 &&
+                     (ratingShare.audience !== knownShare.audience ||
+                      ratingShare.scope !== knownShare.scope))) break;
+                if (!shareAllowsTopic(this, env.from, ratingShare, msg.topicId)) break;
+                if (ratingShare.seq > knownShare.seq && env.from !== this.me) clearSharedMember(m);
+                m.share = ratingShare;
+                m.veil = false;
+                if (msg.rating == null) {
+                    delete m.ratings[msg.topicId];
+                    delete m.done[msg.topicId];
+                } else {
+                    m.ratings[msg.topicId] = cloneJson(msg.rating);
+                    m.done[msg.topicId] = true;
+                }
                 break;
+            }
+            case "profile": {
+                m = this.member(env.from);
+                var profileShare = normalizeShareConsent(msg.share, this.info);
+                var priorShare = normalizeShareConsent(m.share, this.info);
+                if (!msg.share || msg.veiled || profileShare.veiled ||
+                    profileShare.audience === "private" ||
+                    profileShare.seq < priorShare.seq ||
+                    (profileShare.seq === priorShare.seq && priorShare.seq > 0 &&
+                     (profileShare.audience !== priorShare.audience ||
+                      profileShare.scope !== priorShare.scope))) break;
+                if (!shareRecipientAllows(this, env.from, profileShare)) break;
+                var incoming = msg.profile && typeof msg.profile === "object" ? msg.profile : {};
+                var incomingRatings = incoming.ratings && typeof incoming.ratings === "object"
+                    ? incoming.ratings : {};
+                var filtered = {};
+                Object.keys(incomingRatings).forEach(function (tid) {
+                    if (shareScopeAllows(this, profileShare, tid) && incomingRatings[tid] != null) {
+                        filtered[tid] = cloneJson(incomingRatings[tid]);
+                    }
+                }, this);
+                var chunk = msg.chunk && typeof msg.chunk === "object" ? msg.chunk : null;
+                var replace = !chunk || Number(chunk.index) === 0 ||
+                    profileShare.seq > priorShare.seq;
+                if (replace && env.from !== this.me) clearSharedMember(m);
+                m.share = profileShare;
+                m.veil = false;
+                m.name = msg.name || incoming.name || m.name;
+                var mergedRatings = replace ? {} : cloneJson((m.profile && m.profile.ratings) || {});
+                Object.keys(filtered).forEach(function (tid) { mergedRatings[tid] = filtered[tid]; });
+                m.profile = { name: m.name, ratings: mergedRatings };
+                Object.keys(filtered).forEach(function (tid) {
+                    m.ratings[tid] = cloneJson(filtered[tid]);
+                    m.done[tid] = true;
+                });
+                break;
+            }
             case "nudge": {
                 var nudge = normalizeNudge(msg);
                 if (!nudge) break;
@@ -643,11 +1351,93 @@
                 else this.nudges[env.from] = nudge;
                 break;
             }
+            case "floor": {
+                // Guests send tap intents sealed pairwise to the
+                // host; the host alone arbitrates and broadcasts
+                // floor state. Clients accept state only from host.
+                if (this.role === "host") {
+                    if (env.from === this.me) break;
+                    var fm = this.members[env.from];
+                    if (!fm || !fm.admitted) break;
+                    handleFloorIntent(String(msg.action || ""), env.from);
+                } else if (env.from === this.hostId && msg.floor) {
+                    this.applyFloorState(msg.floor);
+                }
+                break;
+            }
             case "bye":
                 delete this.members[env.from];
                 delete this.nudges[env.from];
+                if (this.role === "host") handleFloorIntent("leave", env.from);
                 break;
         }
+    };
+    Session.prototype.currentReasonHighlights = function () {
+        var topicId = this.focus && this.focus.topicId;
+        return topicId ? (this.reasonHighlights[topicId] || null) : null;
+    };
+    Session.prototype.applyReasonHighlights = function (raw) {
+        var msg = validateReasonHighlights(raw);
+        if (!msg) return false;
+        var seq = msg.seq;
+        if (seq != null && seq < this.reasonHighlightSeq) return false;
+        if (seq != null) this.reasonHighlightSeq = Math.max(this.reasonHighlightSeq, seq);
+        var prior = this.reasonHighlights[msg.topicId];
+        var active = {}, history = {};
+        function put(map, r) { map[reasonHighlightKey(r)] = Object.assign({}, r); }
+        if (prior) {
+            (prior.reasons || []).forEach(function (r) { put(active, r); put(history, r); });
+            (prior.historyReasons || []).forEach(function (r) { put(history, r); });
+        }
+        // Full-state replay (late joiner / guest broadcast) carries
+        // current + history explicitly; preserve it as sent.
+        var fullState = !!(msg.historyReasons && msg.historyReasons.length);
+        if (fullState) {
+            active = {}; history = {};
+            msg.reasons.forEach(function (r) { put(active, r); });
+            msg.historyReasons.forEach(function (r) { put(history, r); });
+            this._reasonOrder = Math.max(this._reasonOrder || 0,
+                Math.max.apply(null, msg.historyReasons.map(function (r) { return r.addressedOrder || 0; }).concat([0])));
+        }
+        var current = fullState ? (msg.currentReasons || []) : [];
+        if (!fullState && msg.mode === "clear") {
+            if (!msg.reasons.length) active = {};
+            else msg.reasons.forEach(function (r) { delete active[reasonHighlightKey(r)]; });
+            current = (prior && prior.currentReasons || []).filter(function (r) {
+                return !!active[reasonHighlightKey(r)];
+            });
+        } else if (!fullState) {
+            if (msg.mode === "replace") active = {};
+            var now = Date.now();
+            msg.reasons.forEach(function (r) {
+                var key = reasonHighlightKey(r);
+                var was = active[key];
+                this._reasonOrder = (this._reasonOrder || 0) + 1;
+                var ref = Object.assign({}, r, { addressedOrder: this._reasonOrder });
+                active[key] = ref; history[key] = ref;
+                if (!was || was.state !== r.state) {
+                    this._flashReasonKeys[msg.topicId + "|" + key] = now + 2600;
+                }
+            }, this);
+            current = msg.reasons.map(function (r) { return active[reasonHighlightKey(r)]; });
+        }
+        var reasons = Object.keys(active).map(function (k) { return active[k]; });
+        var hist = Object.keys(history).map(function (k) { return history[k]; });
+        if (reasons.length || hist.length) {
+            this.reasonHighlights[msg.topicId] = {
+                topicId: msg.topicId, mode: "replace", seq: seq, source: msg.source,
+                reasons: reasons, currentReasons: current, historyReasons: hist,
+                at: msg.at || null
+            };
+        } else delete this.reasonHighlights[msg.topicId];
+        return true;
+    };
+    Session.prototype.applyFloorState = function (raw) {
+        var next = normalizeFloorState(raw);
+        if (!next) return false;
+        if (next.seq < ((this.floor && this.floor.seq) || 0)) return false;
+        this.floor = next;
+        return true;
     };
     Session.prototype.applyFocus = function (focus) {
         if (!focus || !focus.topicId) return false;
@@ -676,6 +1466,10 @@
         m.admitted = true;
         var self = this;
         this.post("admit", { who: id }).then(function () { return self.broadcastRoster(); })
+            .then(function () {
+                if (self.share && self.share.audience === "group" && !self.veil &&
+                    typeof self.onNewAdmitted === "function") self.onNewAdmitted([id]);
+            })
             .catch(function (e) { self.onError((e && e.error) || "Could not admit."); });
         this.onChange();
     };
@@ -683,7 +1477,7 @@
         if (this.role !== "host") return Promise.resolve();
         var list = Object.keys(this.members).map(function (id) {
             var m = this.members[id];
-            return { id: id, name: m.name, admitted: m.admitted };
+            return { id: id, name: m.name, admitted: m.admitted, veil: !!m.veil };
         }, this);
         return this.post("roster", { members: list });
     };
@@ -742,6 +1536,218 @@
             return t.label && t.label.length >= 4 && hay.indexOf(String(t.label).toLowerCase()) >= 0;
         }).map(function (t) { return t.id; });
     }
+
+    /* ---------- rich prompt context (host-local only) ----------
+       The agenda that travels sealed to guests and the agenda
+       detail sent to the MCP room service stay lean: topic IDs,
+       labels, steps, source. The prompt the host pastes into
+       their chat is a different surface — Jason's ruling is that
+       it carries the full Scribe/Setter material: full map with
+       poles and reasons, recorded voices, timing, and the chosen
+       Discussion/Story form. That context is captured here, on
+       the host phone only, at agenda collection; it is never
+       added to the agenda object, so it cannot leak into the
+       sealed room info or the MCP create payload. */
+    var SOURCE_PRECEDENCE_TEXT = "One-flush accumulation (explicit): " +
+        "Setter construction, Scribe details, and Sentinel timing are carried together into this single facilitator prompt; " +
+        "no intermediate LLM call is needed between views. Timing precedence only: Scene Sentinel timed plan, else Scene Setter timed plan, " +
+        "else the Scribe scope's own steps. Agenda topics accumulate (Setter encounter first, then Scribe additions, then map-talk additions); " +
+        "Scribe form/brief/illustration ride even when Setter topics are present. Conflict order: binding limits/consent and brief, " +
+        "then timed guide sequence/pacing, then Scribe form/delivery, then illustration as material only.";
+    function capturePromptContext(ctx) {
+        try { ui.promptContext = ctx || null; } catch (e) { /* ui not built yet */ }
+        return ctx || null;
+    }
+    function promptContextFor(agenda, opts) {
+        var ctx = (opts && opts.promptContext) || null;
+        if (!ctx) {
+            try { ctx = ui.promptContext || null; } catch (e) { ctx = null; }
+        }
+        if (!ctx || !agenda) return ctx || null;
+        var agendaIds = agenda.topicIds || (agenda.topics || []).map(function (t) { return t.id; });
+        var ctxIds = ctx.topicIds || [];
+        var sameTopics = agendaIds.length === ctxIds.length &&
+            agendaIds.every(function (id) { return ctxIds.indexOf(id) >= 0; });
+        // A stale capture from an earlier agenda must not dress up
+        // a different room's prompt in the wrong voices/form.
+        return sameTopics ? ctx : null;
+    }
+    function agendaStepsText(agenda) {
+        if (!agenda || !agenda.steps || !agenda.steps.length) return "";
+        return agenda.steps.map(function (st, i) {
+            return (i + 1) + ". " + (st.activity || "Step") +
+                (st.start != null && st.end != null
+                    ? " [" + fmtClock(st.start) + "–" + fmtClock(st.end) + "]" : " [untimed]") +
+                ((st.topicIds || []).length ? " — topics: " + st.topicIds.map(function (id) {
+                    return id + " (" + topicLabel(id) + ")"; }).join(", ") : "") +
+                (st.note ? "\n   Note: " + st.note : "");
+        }).join("\n");
+    }
+    function voiceNamesText(castIds) {
+        var store = null;
+        try { store = window.FlexcapadesStore || null; } catch (e) { store = null; }
+        return (castIds || []).map(function (pid) {
+            var name = "";
+            try {
+                if (store && typeof store.getProfileName === "function") {
+                    name = String(store.getProfileName(pid) || "");
+                }
+            } catch (e) { name = ""; }
+            return name || "a recorded voice (name unavailable in this browser state)";
+        }).join(", ");
+    }
+    function formInstructionText(ctx) {
+        var form = ctx && ctx.form ? String(ctx.form) : "";
+        var delivery = ctx && ctx.delivery ? String(ctx.delivery) : "";
+        var target = ctx && ctx.length
+            ? " Target length: " + ctx.length + " " + (ctx.lengthUnit || "") +
+              (ctx.detail ? "; detail: " + ctx.detail : "") + "."
+            : "";
+        if (form === "story") {
+            return "FORM — Story" + (delivery === "installments" ? " (installments with prompting)" : " (one-shot)") +
+                ": tell the story with the recorded voices' stances lived under pressure and their reasons as motivation. " +
+                (delivery === "installments"
+                    ? "Narrate in installments, stop at decision points, and let the people interrupt, direct, and answer prompts between installments; boundaries bind every installment. "
+                    : "Deliver the story whole unless the people interrupt or redirect it. ") +
+                "Story beats are topic transitions under the mandatory topic–widget synchronization protocol above: synchronize the destination topic's widget before narrating that beat, then keep telling — never stop the story to demand a rating, and never treat fiction as testimony or consent." + target;
+        }
+        if (form === "setter-play") {
+            return "FORM — Scene Setter play guide: facilitate the timed guide below as a live, check-in-paced encounter. " +
+                "Surface each topic's widget as the guide takes it up. Recorded limits and exclusions bind; a widget position is never consent to an activity." + target;
+        }
+        if (form === "setter-discussion" || form === "map-talk") {
+            return "FORM — " + (form === "map-talk" ? "Map talk discussion" : "Scene Setter discussion plan") +
+                ": facilitate the timed discussion below as indaba. Surface each topic's widget as the talk takes it up, " +
+                "let each voice state its position with reasons, steelman every side, name meeting points and gaps, and pose the open question." + target;
+        }
+        return "FORM — Discussion (indaba): name the topic, let each voice state its position with reasons, " +
+            "steelman every position in its strongest form, name meeting points and gaps, and pose the open question — " +
+            "what has this group discovered about where each person stands and why \u2014 and what remains unresolved? Matching ratings are not consensus: same position, different reasons is itself a discovery. Surface each topic's widget as the talk takes it up." + target;
+    }
+    function oneFlushPipelineText(ctx) {
+        var stages = ctx && ctx.pipeline && Array.isArray(ctx.pipeline.stages)
+            ? ctx.pipeline.stages : [];
+        var carried = stages.length
+            ? stages.map(function (st) { return st.stage + " (" + st.status + (st.detail ? ": " + st.detail : "") + ")"; }).join(" → ")
+            : "Scene Setter construction → Scene Scribe details → Scene Sentinel room → MCP/voice facilitator";
+        return [
+            "ONE-FLUSH PIPELINE EVALUATION — DO THIS ONCE, SILENTLY, BEFORE THE LIVE SESSION",
+            "Carried stages: " + carried + ".",
+            "This prompt was built and built locally as it moved through Setter, Scribe, and Sentinel. No intermediate LLM generated a guide, illustration, or evaluation between those stages, and you must not ask the host to go do that now. In this one flush, evaluate the story/discussion guide and the Scribe material together — topic order, timing, voices, form/delivery, brief boundaries, and illustration — before greeting or discussing the first topic. Resolve conflicts in this order: binding limits/consent and the brief first; timed Setter/Sentinel guide for sequence and pacing; Scribe form/delivery for how the talk or story is conducted; illustration as discussion material only, never testimony, a recorded position, or consent.",
+            "Keep that evaluation internal unless the host explicitly asks to see it. Do not output a separate evaluation, rewritten guide, or illustration first. After the silent evaluation, bind/check room state where the route requires it, synchronize the first topic's widget under the mandatory protocol, then start the live voice/text session."
+        ].join("\n");
+    }
+    function richPromptContextText(agenda, ctx) {
+        ctx = promptContextFor(agenda, { promptContext: ctx });
+        var sx = (typeof window !== "undefined" && window.SX) || {};
+        var parts = [];
+        parts.push("AGENDA PIPELINE — ACCUMULATED, NOT EITHER/OR");
+        var promptOperation = (ctx && ctx.operation) || (agenda && agenda.operation) || "exploration";
+        var promptMode = (ctx && ctx.mode) || (agenda && agenda.mode) ||
+            (promptOperation === "exploration" ? "co_explore" : "explore_each_other");
+        parts.push("Carried source: " + ((ctx && ctx.source) || (agenda && agenda.source) || "Room questions") +
+            "; mode: " + (promptMode === "co_explore" ? "Co-explore the map" : "Explore each other") +
+            (promptMode === "explore_each_other" ? "; operation: " + promptOperation : "") + ".");
+        parts.push(SOURCE_PRECEDENCE_TEXT);
+        if (ctx && ctx.candidates && ctx.candidates.length) {
+            parts.push("Sources present at collection: " + ctx.candidates.map(function (c) {
+                return c.label + (c.used ? " (carried)" : " (timing superseded; context still carried where present)");
+            }).join("; ") + ".");
+        }
+        parts.push("");
+        parts.push(oneFlushPipelineText(ctx));
+        parts.push("");
+        parts.push(formInstructionText(ctx));
+        if (typeof sx.sxExplorationContinuityInstruction === "function") {
+            parts.push("");
+            parts.push(sx.sxExplorationContinuityInstruction({ operation: promptOperation, mode: promptMode }));
+        }
+        parts.push("");
+        parts.push(facilitatorModeText(ctx));
+        if (ctx && ctx.brief) {
+            parts.push("");
+            parts.push("BRIEF FRAMEWORK — BINDING: the boundaries and framing in this brief bind the encounter. " +
+                "They are not recorded positions and not a participant's testimony. Do not turn them into invented concessions, motives, or decisions. Respect every limit.");
+            parts.push(ctx.brief);
+        }
+        var stepsText = agendaStepsText(agenda);
+        if (stepsText) {
+            parts.push("");
+            parts.push("TIMED STEPS AND NOTES (pacing guide, not a script: meander where the conversation leads; " +
+                "a topic outside the agenda still waits for the host's Allow; check-ins invite adjustment, not compliance):");
+            parts.push(stepsText);
+        }
+        if (ctx && ctx.guideText) {
+            parts.push("");
+            parts.push("SOURCE GUIDE / SCOPE TEXT (verbatim, accumulated Setter + Scribe):");
+            parts.push(ctx.guideText);
+        }
+        if (ctx && ctx.illustration) {
+            parts.push("");
+            parts.push("ILLUSTRATION (discussion material from Scene Scribe — not testimony, not a position):");
+            parts.push(ctx.illustration);
+        }
+        parts.push("");
+        var castIds = uniq([].concat((ctx && ctx.castIds) || [], (ctx && ctx.materialIds) || []));
+        var compact = "";
+        if (castIds.length && typeof sx.sxCompactVoicePositionsText === "function" && agenda) {
+            try {
+                compact = sx.sxCompactVoicePositionsText(castIds,
+                    [{ label: "ENCOUNTER CORE", items: agenda.topics || [] }]) || "";
+            } catch (e) { compact = ""; }
+        }
+        if (compact) {
+            parts.push("RECORDED VOICES (archetypes/samples are source material, never people in the room, " +
+                "never participants or signers; a voice speaks only where this prompt places it):");
+            parts.push(compact);
+        } else if (castIds.length) {
+            parts.push("RECORDED VOICES: " + voiceNamesText(castIds) +
+                ". Their recorded positions could not be rendered in this browser state — do not invent positions for them; " +
+                "the people in the room speak and rate for themselves.");
+        } else {
+            parts.push("RECORDED VOICES: none supplied with this agenda. The people in the room are the voices; " +
+                "each rates only their own profile on their own phone. Do not invent a position for anyone.");
+        }
+        if (sx.SX_INDABA_COPY && sx.SX_INDABA_COPY.purpose) {
+            parts.push("");
+            parts.push(sx.SX_INDABA_COPY.purpose);
+        }
+        if (typeof sx.sxSteelmanText === "function" && sx.sxSteelmanText()) {
+            parts.push("");
+            parts.push(sx.sxSteelmanText());
+        }
+        if (typeof sx.sxAskWhyStanceText === "function" && sx.sxAskWhyStanceText()) {
+            parts.push("");
+            parts.push(sx.sxAskWhyStanceText());
+        }
+        var appendix = "";
+        if (typeof sx.sxFullMapAppendixText === "function") {
+            try { appendix = sx.sxFullMapAppendixText() || ""; } catch (e) { appendix = ""; }
+        }
+        parts.push("");
+        if (appendix) {
+            if (typeof sx.sxFullMapInstructionText === "function" && sx.sxFullMapInstructionText()) {
+                parts.push(sx.sxFullMapInstructionText());
+            }
+            parts.push("Room route: the agenda above is doorways into the encounter, weighted by what is recorded — never its boundary; you may meander to any other topic " +
+                "in the appendix where discovery leads, surfacing its widget by its exact topic ID " +
+                "(outside-agenda topics wait for the host's Allow). Research reasons are context, never a " +
+                "participant's testimony unless they say so themselves. Ignore any prediction/receipt grammar " +
+                "mentioned inside the appendix on this route: the phones' widgets are the record, and a written " +
+                "export is produced only when a person asks for it in writing.");
+            if (typeof sx.sxReasonIdsCiteText === "function" && sx.sxReasonIdsCiteText()) {
+                parts.push(sx.sxReasonIdsCiteText());
+            }
+            parts.push("");
+            parts.push(appendix);
+        } else {
+            parts.push("FULL MAP APPENDIX UNAVAILABLE in this browser state: work only from the agenda topics, steps, " +
+                "and voices above, and never invent a topic ID, pole, or reason. Tell the host plainly if the talk " +
+                "needs a topic this prompt does not carry.");
+        }
+        return parts.join("\n");
+    }
+
     function collectAgenda() {
         var catalog = topicCatalog();
         var skin = (window.SX && window.SX.SX_ACTIVE_SKIN) || null;
@@ -757,63 +1763,210 @@
         } catch (e) { play = null; }
         var guideEl = typeof document !== "undefined" && document.getElementById("setterPlayGuideText");
         var guideText = guideEl ? String(guideEl.value || "") : "";
+        var guideSteps = guideText.trim() ? parseGuideSteps(guideText) : [];
         var mt = window.SX && window.SX.sxMapTalkContext;
-        var steps = [];
-        var source = "";
-        var topicIds = [];
-        var operation = "";
+        var steps = [], sourceParts = [], topicIds = [], operation = "";
         var revision = play && play.revision != null ? play.revision : null;
-        if (play && Array.isArray(play.steps) && play.steps.length) {
-            steps = play.steps; source = "Scene Sentinel timed plan";
-        } else if (guideText.trim()) {
-            steps = parseGuideSteps(guideText);
-            if (steps.length) source = "Scene Setter timed plan";
+        // One-flush accumulation: every present stage contributes.
+        // Only timing has precedence (one clock); topics, cast, form,
+        // brief, guide text, and illustration accumulate host-locally.
+        // The agenda object itself stays lean for guests/server.
+        var candidates = [], stages = [];
+        var castIds = [], materialIds = [], form = "", delivery = "", length = "", lengthUnit = "",
+            detail = "", brief = "", illustration = "";
+        var setterGuideText = guideText.trim();
+        var scribeScopeText = scribe ? String(scribe.guideText || "").trim() : "";
+        var playUsed = !!(play && Array.isArray(play.steps) && play.steps.length);
+        var guideUsed = !playUsed && guideSteps.length > 0;
+        if (playUsed) {
+            steps = play.steps; sourceParts.push("Scene Sentinel timed plan");
+            candidates.push({ label: "Scene Sentinel timed plan", used: true });
+            stages.push({ stage: "Scene Sentinel", status: "timing carried", detail: steps.length + " timed steps" });
+        } else if (play && Array.isArray(play.steps) && play.steps.length) {
+            candidates.push({ label: "Scene Sentinel timed plan", used: false });
         }
-        if (encounter && Array.isArray(encounter.topicIds) && encounter.topicIds.length) {
-            topicIds = encounter.topicIds.slice();
+        if (guideSteps.length || setterGuideText) {
+            candidates.push({ label: "Scene Setter timed plan", used: guideUsed || !!setterGuideText });
+            stages.push({ stage: "Scene Setter", status: guideUsed ? "guide + timing carried" : "guide carried", detail: guideSteps.length ? guideSteps.length + " steps" : "guide text" });
+            if (guideUsed) { steps = guideSteps; sourceParts.push("Scene Setter timed plan"); }
+        }
+        var encounterPresent = !!(encounter && Array.isArray(encounter.topicIds) && encounter.topicIds.length);
+        if (encounterPresent) {
+            candidates.push({ label: "Scene Setter encounter topics", used: true });
+            topicIds = uniq(topicIds.concat(encounter.topicIds));
             operation = encounter.operation || operation;
-            source = source ? source + " + Setter encounter topics" : "Scene Setter encounter topics";
+            sourceParts.push("Setter encounter topics");
+            castIds = uniq(castIds.concat(encounter.ids || []));
+            form = "setter-discussion";
+            if (!stages.some(function (st) { return st.stage === "Scene Setter"; })) {
+                stages.push({ stage: "Scene Setter", status: "encounter carried", detail: encounter.topicIds.length + " topics" });
+            }
         }
-        if (!topicIds.length && scribe && Array.isArray(scribe.topicIds) && scribe.topicIds.length) {
-            topicIds = scribe.topicIds.slice();
-            operation = scribe.operation || operation;
-            source = source || "Scene Scribe scope";
+        var scribePresent = !!(scribe && Array.isArray(scribe.topicIds) && scribe.topicIds.length);
+        if (scribePresent) {
+            candidates.push({ label: "Scene Scribe scope", used: true });
+            topicIds = uniq(topicIds.concat(scribe.topicIds));
+            if (!operation || (operation === "exploration" && scribe.operation && scribe.operation !== "exploration")) operation = scribe.operation || operation;
+            else if (scribe.operation && scribe.operation !== operation && scribe.operation !== "exploration") {
+                stages.push({ stage: "Operation note", status: "both carried", detail: "Setter " + operation + "; Scribe " + scribe.operation + " — guide sequence wins, Scribe form still rides" });
+            }
+            sourceParts.push("Scribe scope");
+            castIds = uniq(castIds.concat(scribe.castIds || []));
+            // Scribe form is the conducting form even when Setter
+            // supplied the guide/topics: that is the accumulation.
+            form = scribe.form === "story" ? "story" : "discussion";
+            delivery = scribe.delivery || "";
+            length = scribe.length || ""; lengthUnit = scribe.lengthUnit || "";
+            detail = scribe.detail || ""; brief = scribe.brief || "";
+            illustration = scribe.illustration || "";
             if (!steps.length && scribe.guideText) steps = parseGuideSteps(scribe.guideText);
+            stages.push({ stage: "Scene Scribe", status: "details carried", detail: form + (delivery ? "/" + delivery : "") + ", " + scribe.topicIds.length + " topics" + (brief ? ", brief" : "") + (illustration ? ", illustration" : "") + (scribe.promptText ? ", locally built prompt" : "") });
         }
-        if (!topicIds.length && mt && Array.isArray(mt.topicIds) && mt.topicIds.length) {
-            topicIds = mt.topicIds.slice();
-            operation = mt.operation || operation;
-            source = source || "Map talk selection";
+        var mtPresent = !!(mt && Array.isArray(mt.topicIds) && mt.topicIds.length);
+        if (mtPresent) {
+            candidates.push({ label: "Map talk selection", used: true });
+            topicIds = uniq(topicIds.concat(mt.topicIds));
+            if (!operation) operation = mt.operation || "";
+            sourceParts.push("Map talk selection");
+            // Archetype voices are material, never cast/participants.
+            materialIds = uniq(materialIds.concat(mt.archetypeIds || []));
+            if (!scribePresent) form = mt.kind === "play" ? "setter-play" : "map-talk";
             if (!steps.length && mt.outline) steps = parseGuideSteps(mt.outline);
+            stages.push({ stage: "Map talk", status: "selection carried", detail: mt.topicIds.length + " topics" });
+        }
+        if (!form && (playUsed || guideUsed)) {
+            var genre = window.SX && window.SX.SX_SETTER && window.SX.SX_SETTER.genre;
+            form = genre === "moderation" ? "setter-discussion" : "setter-play";
         }
         steps = (steps || []).map(function (st) {
             var copy = Object.assign({}, st);
             copy.topicIds = uniq([].concat(copy.topicIds || [], namedTopicsInStep(copy, catalog)));
             return copy;
         });
-        if (!topicIds.length && !steps.length) return null;
+        if (!topicIds.length && !steps.length) {
+            capturePromptContext(null);
+            return null;
+        }
+        var source = sourceParts.length ? sourceParts.join(" + ") : "Room agenda";
+        if (!operation) operation = "exploration";
         var agenda = normalizeAgenda({
-            skin: skin, operation: operation, source: source || "Room agenda",
+            skin: skin, operation: operation,
+            mode: operation === "exploration" ? "co_explore" : "explore_each_other",
+            source: source,
             guideRevision: revision, steps: steps, topicIds: topicIds
         }, catalog);
-        return agenda.topicIds.length ? agenda : null;
+        if (!agenda.topicIds.length) {
+            capturePromptContext(null);
+            return null;
+        }
+        var guideParts = [];
+        if (setterGuideText) guideParts.push("SETTER GUIDE:\n" + setterGuideText);
+        if (scribeScopeText && scribeScopeText !== setterGuideText) {
+            guideParts.push("SCRIBE SCOPE:\n" + scribeScopeText);
+        }
+        if (mtPresent && mt.outline && String(mt.outline).trim() &&
+            guideParts.join("\n").indexOf(String(mt.outline).trim()) < 0) {
+            guideParts.push("MAP-TALK OUTLINE:\n" + String(mt.outline).trim());
+        }
+        stages.push({ stage: "Scene Sentinel room", status: "agenda ready", detail: agenda.topicIds.length + " topics, " + agenda.steps.length + " steps" });
+        stages.push({ stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then synchronize first widget and start" });
+        capturePromptContext({
+            skin: skin, source: agenda.source, operation: operation,
+            mode: agenda.mode,
+            topicIds: agenda.topicIds.slice(), castIds: castIds, materialIds: materialIds,
+            form: form, delivery: delivery, length: length,
+            lengthUnit: lengthUnit, detail: detail, brief: brief,
+            guideText: guideParts.join("\n\n"), illustration: illustration,
+            setterGuideText: setterGuideText, scribeScopeText: scribeScopeText,
+            scribePromptBuilt: !!(scribe && scribe.promptText),
+            facilitatorMode: currentFacilitatorMode({
+                setterGuideText: setterGuideText, scribeScopeText: scribeScopeText,
+                form: form, source: agenda.source }),
+            pipeline: { mode: "one-flush", intermediateLlm: false, stages: stages },
+            candidates: candidates
+        });
+        return agenda;
     }
     function agendaFromPromptOpts(opts, data) {
         opts = opts && typeof opts === "object" ? opts : {};
-        var topicIds = Array.isArray(opts.topicIds) ? opts.topicIds.slice() : [];
-        if (!topicIds.length && data && Array.isArray(data.reasonTopics)) {
-            topicIds = data.reasonTopics.map(function (t) { return t.topicId; }).filter(Boolean);
+        data = data && typeof data === "object" ? data : {};
+        // One-flush: a Steward/BYOK prompt opened from Setter still
+        // accumulates current Scribe details, and one opened from
+        // Scribe still accumulates the Setter guide text. No view
+        // has to send its material through an LLM first.
+        var scribe = null;
+        try {
+            if (window.SX && typeof window.SX.sxScribeStewardContext === "function") {
+                scribe = window.SX.sxScribeStewardContext();
+            }
+        } catch (e) { scribe = null; }
+        var setterGuideText = String(opts.setterGuideText || data.setterGuideText || "").trim();
+        if (!setterGuideText && typeof document !== "undefined") {
+            var guideEl = document.getElementById("setterPlayGuideText");
+            if (guideEl) setterGuideText = String(guideEl.value || "").trim();
         }
-        var guideText = String(opts.guideText || (data && data.guideText) || "");
-        var steps = parseGuideSteps(guideText);
+        var scribeScopeText = String(opts.scribeScopeText || data.scribeScopeText ||
+            (scribe && scribe.guideText) || "").trim();
+        var topicIds = uniq([].concat(
+            Array.isArray(opts.topicIds) ? opts.topicIds : [],
+            Array.isArray(data.topicIds) ? data.topicIds : [],
+            scribe && Array.isArray(scribe.topicIds) ? scribe.topicIds : [],
+            Array.isArray(data.reasonTopics)
+                ? data.reasonTopics.map(function (t) { return t.topicId; }) : []));
+        var guideText = String(opts.guideText || data.guideText || "");
+        var steps = parseGuideSteps(setterGuideText || guideText);
+        if (!steps.length && scribeScopeText) steps = parseGuideSteps(scribeScopeText);
         if (!topicIds.length && !steps.length) return null;
-        return normalizeAgenda({
+        var sourceParts = [];
+        if (setterGuideText || (!opts.discussionOnly && guideText.trim())) sourceParts.push("Scene Setter guide");
+        if (scribeScopeText || opts.discussionOnly) sourceParts.push("Scene Scribe scope");
+        var agenda = normalizeAgenda({
             skin: (window.SX && window.SX.SX_ACTIVE_SKIN) || null,
-            operation: opts.operation || (data && data.operation) || "",
-            source: opts.discussionOnly ? "Scene Scribe scope" : "Scene Setter / Steward guide",
+            operation: opts.operation || data.operation || (scribe && scribe.operation) || "",
+            source: sourceParts.length ? sourceParts.join(" + ") : "Scene Setter / Steward guide",
             guideRevision: opts.rev == null ? null : opts.rev,
             steps: steps, topicIds: topicIds
         }, topicCatalog());
+        if (agenda.topicIds.length) {
+            var guideParts = [];
+            if (setterGuideText) guideParts.push("SETTER GUIDE:\n" + setterGuideText);
+            if (scribeScopeText && scribeScopeText !== setterGuideText) {
+                guideParts.push("SCRIBE SCOPE:\n" + scribeScopeText);
+            }
+            if (!guideParts.length && guideText.trim()) guideParts.push(guideText.trim());
+            var stages = [];
+            if (setterGuideText || !opts.discussionOnly) stages.push({ stage: "Scene Setter", status: "guide carried", detail: steps.length + " steps" });
+            if (scribeScopeText || opts.discussionOnly) stages.push({ stage: "Scene Scribe", status: "details carried", detail: (opts.form || (scribe && scribe.form) || "discussion") });
+            stages.push({ stage: "Scene Sentinel room", status: "agenda ready", detail: agenda.topicIds.length + " topics" });
+            stages.push({ stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then synchronize first widget and start" });
+            capturePromptContext({
+                skin: agenda.skin, source: agenda.source,
+                operation: agenda.operation, mode: agenda.mode,
+                topicIds: agenda.topicIds.slice(),
+                castIds: uniq([].concat(opts.castIds || [], data.castIds || [],
+                    scribe && scribe.castIds ? scribe.castIds : [])),
+                form: opts.form || data.form || (scribe && scribe.form) ||
+                    (opts.discussionOnly ? "discussion" : "setter-discussion"),
+                delivery: opts.delivery || data.delivery || (scribe && scribe.delivery) || "",
+                length: opts.length || data.length || (scribe && scribe.length) || "",
+                lengthUnit: opts.lengthUnit || data.lengthUnit || (scribe && scribe.lengthUnit) || "",
+                detail: opts.detail || data.detail || (scribe && scribe.detail) || "",
+                brief: opts.brief || data.brief || (scribe && scribe.brief) || "",
+                guideText: guideParts.join("\n\n"),
+                setterGuideText: setterGuideText, scribeScopeText: scribeScopeText,
+                illustration: opts.illustration || data.illustration ||
+                    (scribe && scribe.illustration) || "",
+                scribePromptBuilt: !!((scribe && scribe.promptText) || opts.scribePromptText || data.scribePromptText),
+                facilitatorMode: normalizeFacilitatorMode(
+                    opts.facilitatorMode || data.facilitatorMode,
+                    currentFacilitatorMode({ setterGuideText: setterGuideText,
+                        scribeScopeText: scribeScopeText, source: agenda.source })),
+                pipeline: opts.pipeline || data.pipeline ||
+                    { mode: "one-flush", intermediateLlm: false, stages: stages },
+                candidates: sourceParts.map(function (label) { return { label: label, used: true }; })
+            });
+        }
+        return agenda;
     }
 
     /* ---------- own profile + rating payload ---------- */
@@ -834,6 +1987,47 @@
         if (!pid || !store || typeof store.getRating !== "function") return null;
         var rec = store.getRating(pid, topicId);
         return rec == null ? null : cloneJson(rec);
+    }
+    function ownAllRatings() {
+        var pid = ownProfileId();
+        var out = {};
+        if (!pid) return out;
+        try {
+            var state = window.SX && window.SX.State;
+            var ratings = state && typeof state.getRatings === "function"
+                ? state.getRatings(pid) : null;
+            if (ratings && typeof ratings === "object") {
+                Object.keys(ratings).forEach(function (tid) {
+                    if (/^[A-Za-z0-9_.:-]+$/.test(tid) && ratings[tid] != null) {
+                        out[tid] = cloneJson(ratings[tid]);
+                    }
+                });
+            }
+        } catch (e) { /* agenda snapshot below still works */ }
+        return out;
+    }
+    function ownSharedRatings(s, consent) {
+        consent = normalizeShareConsent(consent || (s && s.share), s && s.info);
+        if (consent.veiled || consent.audience === "private") return {};
+        var out = {};
+        if (consent.scope === "all") out = ownAllRatings();
+        agendaTopicIds(s).forEach(function (tid) {
+            var rec = ownRatingRecord(tid);
+            if (rec != null) out[tid] = rec;
+        });
+        if (s && s.myRatings) {
+            Object.keys(s.myRatings).forEach(function (tid) {
+                if (shareScopeAllows(s, consent, tid) && s.myRatings[tid] != null) {
+                    out[tid] = cloneJson(s.myRatings[tid]);
+                }
+            });
+        }
+        if (consent.scope !== "all") {
+            Object.keys(out).forEach(function (tid) {
+                if (!shareScopeAllows(s, consent, tid)) delete out[tid];
+            });
+        }
+        return out;
     }
     // This phone's recording identity. Archetypes/samples are source
     // material, never the recorder: an active sample (or no active
@@ -906,6 +2100,44 @@
             recording: recording,
             reason: recording ? "" : (sample ? "sample" : "none")
         };
+    }
+    /* A phone in the room must have a responsive widget. A fresh
+       QR guest commonly has no profile yet, or a sample/archetype
+       active; mounting with pid=null deliberately disables the
+       canonical widget, which reads as "the widget won't respond".
+       Joining/hosting is the person's act, so create-or-select
+       their OWN blank recording profile (named from the room
+       display name) and activate it. An already-active own profile
+       is untouched; samples never record and are never converted. */
+    function ensureOwnRecordingProfile(nameHint) {
+        var identity = ownProfileIdentity();
+        if (identity.recording) return identity;
+        var name = String(nameHint || "").trim().replace(/\s+/g, " ").slice(0, 80) || "Guest";
+        var createdId = null;
+        try {
+            if (window.SX && typeof window.SX.sxCreateBlankProfile === "function") {
+                createdId = window.SX.sxCreateBlankProfile(name);
+            } else if (window.SX && typeof window.SX.sxCreateIdentityProfile === "function") {
+                createdId = window.SX.sxCreateIdentityProfile(
+                    { defaultName: name }, { select: true });
+            } else if (window.FlexcapadesStore &&
+                       typeof window.FlexcapadesStore.createIdentityProfile === "function") {
+                createdId = window.FlexcapadesStore.createIdentityProfile(
+                    { defaultName: name }, { select: true });
+            }
+        } catch (e) { createdId = null; }
+        if (createdId) {
+            try {
+                var store = window.FlexcapadesStore;
+                if (store && typeof store.setActiveProfileId === "function") {
+                    store.setActiveProfileId(createdId);
+                } else if (window.SX && window.SX.State &&
+                           typeof window.SX.State.setActiveProfileId === "function") {
+                    window.SX.State.setActiveProfileId(createdId);
+                }
+            } catch (e) { /* identity check below reports the truth */ }
+        }
+        return ownProfileIdentity();
     }
     function identityLineHtml(identity) {
         if (identity.recording) {
@@ -991,6 +2223,10 @@
             rated++;
             lines.push("topic: " + t.id + " | " + (t.label || t.id) + " | " + parts.join(" | "));
         });
+        (opts.comments || []).forEach(function (c) {
+            if (c && c.text) lines.push("comment: " + (c.topicId || "room") +
+                " | " + String(c.text).replace(/\n/g, " "));
+        });
         lines.push("<<<ROOM_RECEIPT_END>>>");
         return { text: lines.join("\n"), rated: rated };
     }
@@ -1028,7 +2264,7 @@
             return buildOwnReceipt({
                 skin: skin, profileName: identity.name || s.name,
                 profileId: identity.uuid || identity.pid, labels: flankLabels(),
-                topics: topics.map(function (t) {
+                comments: s.myComments || [], topics: topics.map(function (t) {
                     return { id: t.id, label: t.label, rating: ownRatingRecord(t.id) };
                 })
             });
@@ -1036,7 +2272,11 @@
         if (!exporters.length) return Promise.resolve(fallback());
         return Promise.resolve().then(exporters[0]).then(function (text) {
             if (typeof text === "string" && text.trim()) {
-                return { text: text, rated: null, viaExport: true };
+                var mine = (s.myComments || []).map(function (c) {
+                    return "comment: " + (c.topicId || "room") + " | " + c.text;
+                });
+                return { text: mine.length ? text + "\n" + mine.join("\n") : text,
+                    rated: null, viaExport: true };
             }
             return fallback();
         }).catch(fallback);
@@ -1102,7 +2342,7 @@
     }
 
     /* ---------- UI ---------- */
-    var ui = { session: null, root: null, pendingJoin: null, pendingAgenda: null, renderSig: "", clockTimer: null, sendTimer: null, autoJoinCode: null, mcp: null, mcpTransport: null, topicCatalogOverride: null };
+    var ui = { session: null, root: null, pendingJoin: null, pendingAgenda: null, promptContext: null, facilitatorMode: null, renderSig: "", clockTimer: null, sendTimer: null, autoJoinCode: null, mcp: null, mcpTransport: null, topicCatalogOverride: null, pendingReasonHighlights: [], qrScan: null };
 
     function el(html) {
         var d = document.createElement("div");
@@ -1121,7 +2361,7 @@
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
             '<h3 id="sxRoomTitle">Sentinel room — phones together</h3>' +
-            '<p class="safety-hint">One phone hosts: it holds the questions and moves the group step by step. ' +
+            '<p class="safety-hint" data-room-intro>One phone hosts: it holds the questions and moves the group step by step. ' +
             'Everyone else scans the QR code and lands straight in the room — no code or key phrase to type — and rates only their own profile. ' +
             'Names, questions and ratings are sealed on each phone before they travel — the relay in the middle cannot read them.</p>' +
             '<div data-room-home>' +
@@ -1135,16 +2375,26 @@
             '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-agenda>Open Setter/Scribe plan as room agenda</button>' +
             '    <button type="button" class="action-btn" data-room-fill>Use topics from this map</button></div>' +
             '    <p class="safety-hint" data-room-agenda-summary></p>' +
+            facilitatorModeHtml() +
             '    <label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: holding the code is enough)</span></label>' +
-            '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Everyone receives everyone\'s profile (off: host only — the default)</span></label>' +
+            '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
             '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-start>Start room</button></div>' +
             '  </div>' +
             '  <div data-room-join-box hidden>' +
+            '    <p class="safety-hint">Point this phone at the host QR code — capture enters the room, no room code or key phrase to type.</p>' +
+            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-qr-scan>Scan host QR code</button>' +
+            '    <button type="button" class="action-btn" data-room-qr-photo>Capture / choose QR photo</button>' +
+            '    <input type="file" accept="image/*" capture="environment" data-room-qr-file hidden></div>' +
+            '    <div class="qr-camera" data-room-qr-panel hidden>' +
+            '      <video data-room-qr-video muted playsinline aria-label="Camera preview for room QR code"></video>' +
+            '      <div class="safety-row"><button type="button" class="action-btn" data-room-qr-stop>Stop camera</button></div>' +
+            '    </div>' +
+            '    <details data-room-typed-fallback><summary>No camera? Type code + key phrase</summary>' +
             '    <div class="safety-row"><label class="safety-field"><span>Room code</span>' +
             '    <input type="text" data-room-code maxlength="8" style="text-transform:uppercase"></label>' +
             '    <label class="safety-field"><span>Key phrase (from the host screen)</span>' +
             '    <input type="text" data-room-phrase autocomplete="off"></label></div>' +
-            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-lookup>Look up room</button></div>' +
+            '    <div class="safety-row"><button type="button" class="action-btn" data-room-lookup>Look up room</button></div></details>' +
             '    <div data-room-confirm hidden></div>' +
             '  </div>' +
             '</div>' +
@@ -1177,6 +2427,7 @@
         if (ui.session && ui.session.code === frag.room) return false;
         if (ui.autoJoinCode === frag.room) return false;
         ui.autoJoinCode = frag.room;
+        setGuestFocus(true);
         // The fragment carries the room key; take it out of the
         // address bar so a screenshot, reload, or shared URL does
         // not carry it further. The values are already captured.
@@ -1201,6 +2452,198 @@
         return true;
     }
 
+    // Joiner QR capture: already inside the app, so scanning the
+    // host QR here must work too — nobody should have to leave,
+    // open a camera app, or type the code/key phrase. The QR
+    // payload is the ordinary join link; parse only a Capades room
+    // fragment (or this origin in local testing), then auto-join
+    // exactly as a one-snap link scan does.
+    function parseRoomQrPayload(text) {
+        var raw = String(text || "").trim();
+        if (!raw) return null;
+        var frag = "";
+        if (raw.charAt(0) === "#") frag = raw.slice(1);
+        else {
+            var url;
+            try { url = new URL(raw); } catch (e) { return null; }
+            var host = String(url.hostname || "").toLowerCase();
+            var sameOrigin = typeof window !== "undefined" && window.location &&
+                url.origin === window.location.origin;
+            var capadesHost = host === "capades.io" || /\.capades\.io$/.test(host);
+            if (!sameOrigin && !(url.protocol === "https:" && capadesHost)) return null;
+            frag = String(url.hash || "").replace(/^#/, "");
+        }
+        var out = {};
+        frag.split("&").forEach(function (part) {
+            var i = part.indexOf("=");
+            if (i <= 0) return;
+            try {
+                out[decodeURIComponent(part.slice(0, i))] =
+                    decodeURIComponent(part.slice(i + 1));
+            } catch (e) { /* malformed fragment part: ignore */ }
+        });
+        var code = String(out.room || "").trim().toUpperCase();
+        var key = String(out.k || "").trim();
+        if (!/^[A-Z2-9]{4}$/.test(code)) return null;
+        if (!/^[A-Za-z0-9_-]{20,}$/.test(key)) return null;
+        return { code: code, key: key };
+    }
+    function acceptRoomQrPayload(text, card) {
+        var parsed = parseRoomQrPayload(text);
+        if (!parsed) return false;
+        stopRoomQrScan(card);
+        card = card || ui.root;
+        if (card) {
+            var codeInput = card.querySelector("[data-room-code]");
+            var phraseInput = card.querySelector("[data-room-phrase]");
+            if (codeInput) codeInput.value = parsed.code;
+            if (phraseInput) phraseInput.value = "";
+            var joinBox = card.querySelector("[data-room-join-box]");
+            if (joinBox) joinBox.hidden = false;
+        }
+        setGuestFocus(true);
+        status("Room QR captured — joining room " + parsed.code + "…");
+        lookupRoom(parsed.code, null, parsed.key, { autoJoin: true });
+        return true;
+    }
+    function loadRoomQrDecoder() {
+        if (typeof window !== "undefined" && typeof window.jsQR === "function") {
+            return Promise.resolve(window.jsQR);
+        }
+        var load = null;
+        if (typeof window !== "undefined" && window.SX &&
+            typeof window.SX.loadQrScanner === "function") load = window.SX.loadQrScanner;
+        else if (typeof window !== "undefined" &&
+            typeof window.__loadQrScanner === "function") load = window.__loadQrScanner;
+        if (!load) return Promise.reject(new Error("QR reader unavailable"));
+        return Promise.resolve(load()).then(function () {
+            if (typeof window.jsQR !== "function") throw new Error("QR reader unavailable");
+            return window.jsQR;
+        });
+    }
+    function decodeRoomQrSource(source, width, height) {
+        var jobs = [];
+        if (typeof BarcodeDetector === "function") {
+            jobs.push(Promise.resolve().then(function () {
+                return new BarcodeDetector({ formats: ["qr_code"] }).detect(source);
+            }).then(function (found) {
+                return found && found[0] && found[0].rawValue ? found[0].rawValue : null;
+            }).catch(function () { return null; }));
+        }
+        jobs.push(loadRoomQrDecoder().then(function (jsQR) {
+            if (!width || !height || typeof document === "undefined") return null;
+            var scale = Math.min(1, 1100 / Math.max(width, height));
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(width * scale));
+            canvas.height = Math.max(1, Math.round(height * scale));
+            var ctx = canvas.getContext("2d", { willReadFrequently: true });
+            if (!ctx) return null;
+            ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+            var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            var found = jsQR(img.data, img.width, img.height,
+                { inversionAttempts: "attemptBoth" });
+            return found && found.data ? found.data : null;
+        }).catch(function () { return null; }));
+        return Promise.all(jobs).then(function (values) {
+            for (var i = 0; i < values.length; i++) if (values[i]) return values[i];
+            return null;
+        });
+    }
+    function stopRoomQrScan(card) {
+        var scan = ui.qrScan;
+        ui.qrScan = null;
+        if (scan) {
+            scan.stopped = true;
+            if (scan.raf && typeof cancelAnimationFrame === "function") {
+                cancelAnimationFrame(scan.raf);
+            }
+            if (scan.stream && scan.stream.getTracks) {
+                scan.stream.getTracks().forEach(function (t) { t.stop(); });
+            }
+        }
+        card = card || ui.root;
+        if (card) {
+            var panel = card.querySelector("[data-room-qr-panel]");
+            var video = card.querySelector("[data-room-qr-video]");
+            if (video) video.srcObject = null;
+            if (panel) panel.hidden = true;
+        }
+    }
+    function startRoomQrScan(card) {
+        card = card || ui.root;
+        if (!card) return Promise.resolve(false);
+        stopRoomQrScan(card);
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            status("Camera capture is unavailable here — capture/choose a QR photo, or use the typed fallback.", true);
+            return Promise.resolve(false);
+        }
+        var panel = card.querySelector("[data-room-qr-panel]");
+        var video = card.querySelector("[data-room-qr-video]");
+        status("Opening camera — point it at the host QR code.");
+        return navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } }, audio: false
+        }).then(function (stream) {
+            var scan = { stream: stream, raf: 0, busy: false, stopped: false, lastBad: "" };
+            ui.qrScan = scan;
+            video.srcObject = stream;
+            panel.hidden = false;
+            return Promise.resolve(video.play()).then(function () {
+                status("Point the camera at the host QR code — capture joins automatically.");
+                var tick = function () {
+                    if (scan.stopped || ui.qrScan !== scan) return;
+                    if (!scan.busy && video.videoWidth && video.videoHeight) {
+                        scan.busy = true;
+                        decodeRoomQrSource(video, video.videoWidth, video.videoHeight)
+                            .then(function (text) {
+                                scan.busy = false;
+                                if (scan.stopped || !text) return;
+                                if (acceptRoomQrPayload(text, card)) return;
+                                if (scan.lastBad !== text) {
+                                    scan.lastBad = text;
+                                    status("That QR is not a Capades room QR — keep pointing at the host code.", true);
+                                }
+                            }).catch(function () { scan.busy = false; });
+                    }
+                    scan.raf = requestAnimationFrame(tick);
+                };
+                tick();
+                return true;
+            });
+        }).catch(function () {
+            stopRoomQrScan(card);
+            status("Camera permission was not granted — capture/choose a QR photo, or use the typed fallback.", true);
+            return false;
+        });
+    }
+    function decodeRoomQrPhoto(file, card) {
+        if (!file) return Promise.resolve(false);
+        status("Reading QR photo…");
+        var bitmapJob = (typeof createImageBitmap === "function")
+            ? createImageBitmap(file)
+            : Promise.reject(new Error("no bitmap"));
+        return bitmapJob.catch(function () {
+            return new Promise(function (resolve, reject) {
+                var img = new Image();
+                var url = URL.createObjectURL(file);
+                img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+                img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+                img.src = url;
+            });
+        }).then(function (source) {
+            var width = source.naturalWidth || source.width;
+            var height = source.naturalHeight || source.height;
+            return decodeRoomQrSource(source, width, height).then(function (text) {
+                if (source.close) source.close();
+                if (text && acceptRoomQrPayload(text, card)) return true;
+                status("No Capades room QR found in that photo — try the live camera scan.", true);
+                return false;
+            });
+        }).catch(function () {
+            status("That photo could not be read — try the live camera scan.", true);
+            return false;
+        });
+    }
+
     function parseFragment() {
         var out = {};
         (window.location.hash || "").replace(/^#/, "").split("&").forEach(function (part) {
@@ -1216,6 +2659,7 @@
 
     function wire(card, labels) {
         card.querySelector("[data-room-create]").addEventListener("click", function () {
+            stopRoomQrScan(card);
             card.querySelector("[data-room-create-box]").hidden = false;
             card.querySelector("[data-room-join-box]").hidden = true;
         });
@@ -1233,7 +2677,24 @@
         card.querySelector("[data-room-start]").addEventListener("click", function () {
             startHost(card).catch(function (e) { status((e && e.error) || "Could not start the room.", true); });
         });
+        card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
+            startRoomQrScan(card);
+        });
+        card.querySelector("[data-room-qr-stop]").addEventListener("click", function () {
+            stopRoomQrScan(card);
+            status("Camera stopped.");
+        });
+        card.querySelector("[data-room-qr-photo]").addEventListener("click", function () {
+            stopRoomQrScan(card);
+            card.querySelector("[data-room-qr-file]").click();
+        });
+        card.querySelector("[data-room-qr-file]").addEventListener("change", function (ev) {
+            var file = ev.target.files && ev.target.files[0];
+            ev.target.value = "";
+            decodeRoomQrPhoto(file, card);
+        });
         card.querySelector("[data-room-lookup]").addEventListener("click", function () {
+            stopRoomQrScan(card);
             var code = (card.querySelector("[data-room-code]").value || "").trim().toUpperCase();
             var phrase = (card.querySelector("[data-room-phrase]").value || "").trim();
             if (!code || !phrase) { status("Enter the room code and the key phrase from the host screen.", true); return; }
@@ -1249,10 +2710,32 @@
                 ui.readAloud = !!ev.target.checked;
             }
         });
+        card.addEventListener("pointerdown", function (ev) {
+            if (ev.target && ev.target.closest && ev.target.closest("[data-room-reasons]"))
+                ui._reasonPanelPointerDown = true;
+        });
+        card.addEventListener("pointerup", function () {
+            ui._reasonPanelPointerDown = false;
+            if (ui._reasonPanelPending) { ui._reasonPanelPending = false; updateReasonPanel(true); }
+        });
+        card.addEventListener("focusout", function (ev) {
+            if (ev.target && ev.target.closest && ev.target.closest("[data-room-reasons]") &&
+                ui._reasonPanelPending) {
+                setTimeout(function () {
+                    if (ui._reasonPanelPending) { ui._reasonPanelPending = false; updateReasonPanel(true); }
+                }, 50);
+            }
+        });
         card.addEventListener("click", function (ev) {
             var t = ev.target;
+            if (t.matches("[data-room-facilitator-mode]")) {
+                setFacilitatorMode(t.getAttribute("data-room-facilitator-mode")); return;
+            }
             if (t.matches("[data-room-confirm-join]")) { confirmJoin(card); return; }
             if (!ui.session) return;
+            if (t.matches("[data-room-signal-reasons]")) { signalUndiscussedReasons(); return; }
+            var reasonBtn = t.closest ? t.closest("[data-room-reason]") : null;
+            if (reasonBtn) { toggleInfluentialReason(reasonBtn); return; }
             if (t.matches("[data-room-advance]")) advance();
             else if (t.matches("[data-room-back]")) advance(-1);
             else if (t.matches("[data-room-close]")) closeRoom();
@@ -1282,7 +2765,71 @@
                 closeMcpBindingServer();
                 stopMcpBinding("Chat AI disconnected by the host. The room itself stays open.");
             }
+            else if (t.matches("[data-room-floor-request]")) tapFloor("request");
+            else if (t.matches("[data-room-floor-release]")) tapFloor("release");
+            else if (t.matches("[data-room-floor-cancel]")) tapFloor("cancel");
+            else if (t.matches("[data-room-floor-seize]")) tapFloor("seize");
+            else if (t.matches("[data-room-send-comment]")) {
+                var cta = card.querySelector("[data-room-comment-text]");
+                if (cta && cta.value.trim()) { sendRoomComment(cta.value); cta.value = ""; }
+                else status("Write or speak a comment first.", true);
+            }
             else if (t.matches("[data-room-own-receipt]")) copyOwnReceipt(card);
+            else if (t.matches("[data-room-share-revoke]")) {
+                setSharing({ audience: "private", scope: ui.session.share.scope, veiled: ui.session.veil });
+            }
+        });
+        var pttRec = null;
+        card.addEventListener("pointerdown", function (ev) {
+            var t = ev.target;
+            if (!t.matches || !t.matches("[data-room-push-talk]")) return;
+            var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) {
+                status("Speech recognition is not available in this browser — type the comment instead.", true);
+                return;
+            }
+            try {
+                pttRec = new SR();
+                pttRec.interimResults = true;
+                pttRec.onresult = function (e) {
+                    var txt = "";
+                    for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+                    var cta = card.querySelector("[data-room-comment-text]");
+                    if (cta) cta.value = txt;
+                };
+                pttRec.onerror = function () {
+                    status("Push-to-talk could not hear that — type the comment instead.", true);
+                };
+                t.textContent = "Listening… release to send";
+                pttRec.start();
+            } catch (e) { pttRec = null; }
+        });
+        var pttStop = function (ev) {
+            var t = ev.target;
+            if (!pttRec || !t.matches || !t.matches("[data-room-push-talk]")) return;
+            var rec = pttRec; pttRec = null;
+            t.textContent = "Hold to talk";
+            try { rec.stop(); } catch (e) { /* already stopped */ }
+            setTimeout(function () {
+                var cta = card.querySelector("[data-room-comment-text]");
+                if (cta && cta.value.trim()) { sendRoomComment(cta.value); cta.value = ""; }
+            }, 350);
+        };
+        card.addEventListener("pointerup", pttStop);
+        card.addEventListener("pointerleave", pttStop);
+        card.addEventListener("change", function (ev) {
+            var t = ev.target;
+            if (!ui.session || !t || !t.matches) return;
+            if (t.matches("[data-room-share-audience],[data-room-share-scope],[data-room-share-veil]")) {
+                var audience = card.querySelector("[data-room-share-audience]");
+                var scope = card.querySelector("[data-room-share-scope]");
+                var veil = card.querySelector("[data-room-share-veil]");
+                setSharing({
+                    audience: audience ? audience.value : "private",
+                    scope: scope ? scope.value : "agenda",
+                    veiled: !!(veil && veil.checked)
+                });
+            }
         });
     }
 
@@ -1322,6 +2869,9 @@
         var text = agenda.source + ": " + agenda.steps.length + " step" + (agenda.steps.length === 1 ? "" : "s") +
             (timed ? " (timed)" : "") + ", " + agenda.topicIds.length + " topic" +
             (agenda.topicIds.length === 1 ? "" : "s") + ". Topic IDs and step order ride sealed into the room.";
+        if (ui.promptContext && ui.promptContext.pipeline) {
+            text += " One-flush pipeline: Setter + Scribe + Sentinel context accumulated locally; no intermediate LLM needed.";
+        }
         if (summary) summary.textContent = text;
         status(text);
         return agenda;
@@ -1351,6 +2901,15 @@
             if (ids.every(function (id) { return isMapTopic(id); })) {
                 agenda = normalizeAgenda({ skin: (window.SX && window.SX.SX_ACTIVE_SKIN) || null,
                     source: "Room questions", topicIds: ids }, topicCatalog());
+                capturePromptContext({
+                    skin: agenda.skin, source: agenda.source, operation: "",
+                    topicIds: agenda.topicIds.slice(), castIds: [],
+                    form: "discussion", facilitatorMode: currentFacilitatorMode(null),
+                    delivery: "", length: "",
+                    lengthUnit: "", detail: "", brief: "", guideText: "",
+                    illustration: "",
+                    candidates: [{ label: "Room questions", used: true }]
+                });
             }
         }
         var approval = card.querySelector("[data-room-approval]").checked;
@@ -1361,6 +2920,10 @@
         s.agenda = agenda;
         s.hostId = s.me;
         s.name = myName(card);
+        var hostIdentity = ensureOwnRecordingProfile(s.name);
+        // Username is copied from the profile on this device, so the
+        // facilitator addresses the exact profile name.
+        if (hostIdentity && hostIdentity.name) s.name = hostIdentity.name;
         var phrase = keyPhrase();
         s.phrase = phrase;
         return keyFromPhrase(phrase, s.code).then(function (key) {
@@ -1370,9 +2933,16 @@
             s.pair = pair;
             return exportPub(pair);
         }).then(function (pub) {
-            s.info = { approval: approval, distribution: distribution, hostPub: pub, questions: questions,
+            s.info = { approval: approval, distribution: distribution,
+                sharing: { defaultAudience: "private",
+                    maxAudience: distribution === "everyone" ? "group" : "host",
+                    scopes: ["agenda", "all"], veilOverrides: true },
+                hostPub: pub, questions: questions,
                 agenda: agenda, skin: agenda ? agenda.skin : ((window.SX && window.SX.SX_ACTIVE_SKIN) || null),
                 hostName: s.name };
+            s.share = defaultShareConsent();
+            s.veil = false;
+            s.onNewAdmitted = function () { sendShareSnapshot(s); };
             return relay({ action: "create", room: s.code, host: s.me });
         }).then(function (res) {
             if (!res.ok) throw res;
@@ -1381,6 +2951,7 @@
             s.onError = function (m) { status(m, true); };
             var self = s.member(s.me);
             self.name = s.name; self.admitted = true;
+            self.share = cloneJson(s.share); self.veil = false;
             return s.post("info", s.info);
         }).then(function () {
             return s.post("join", { name: s.name });
@@ -1389,6 +2960,29 @@
             renderLive();
             status("Room is open. Show the code, key phrase, or QR to your group.");
         });
+    }
+
+    // Adult-room gate (2026-12-16): Sex rooms are 18+ only. The
+    // app's age gate is the same self-confirmation used everywhere
+    // on the Sex map; this check is the fail-closed backstop for
+    // typed-code/QR joins attempted from a vanilla map, where the
+    // boot gate never ran.
+    function hasAgeGatePass() {
+        try {
+            if (window.SX && typeof window.SX.SX_HAS_GATE_PASS === "function") {
+                return !!window.SX.SX_HAS_GATE_PASS();
+            }
+        } catch (e) { /* fall through to stored flags */ }
+        try {
+            if (document.cookie.split(";").some(function (p) {
+                return p.trim() === "sexcapades_age_verified=1";
+            })) return true;
+            if (window.localStorage.getItem("sexcapades_age_verified") === "true") return true;
+        } catch (e) { /* no storage: fail closed */ }
+        return false;
+    }
+    function sexRoomGateBlocked(skin) {
+        return skin === "sexcapades" && !hasAgeGatePass();
     }
 
     // Joiner flow: fetch + open the room-info envelope first, show the
@@ -1412,13 +3006,16 @@
             return open(s.key, infoEnv);
         }).then(function (info) {
             s.info = info;
+            if (sexRoomGateBlocked(info.skin || (info.agenda && info.agenda.skin))) {
+                throw { error: "This is an 18+ Sex room. Pass the age gate on sex.capades.io first, then scan the QR code again." };
+            }
             s.agenda = info.agenda ? normalizeAgenda(info.agenda) : null;
             s.questions = info.questions || agendaQuestions(s.agenda);
             // A late joiner lands on the current focus: replay host
             // control envelopes already in the room, in relay order.
             var chain = Promise.resolve();
             (s._lookupEnvelopes || []).forEach(function (env) {
-                if (["step", "focus", "roster"].indexOf(env.kind) < 0) return;
+                if (["step", "focus", "roster", "reasons"].indexOf(env.kind) < 0) return;
                 chain = chain.then(function () {
                     return open(s.key, env).then(function (msg) { s.apply(env, msg); }).catch(function () {});
                 });
@@ -1438,16 +3035,16 @@
             box.hidden = false;
             box.innerHTML =
                 '<p class="safety-hint">Room <strong>' + esc(code) + '</strong>, hosted by <strong>' + esc(info.hostName || "the host") + '</strong>. ' +
-                (info.distribution === "everyone"
-                    ? "In this room, <strong>everyone receives everyone's profile</strong>."
-                    : "In this room, <strong>only the host receives profiles</strong> — other guests never see yours.") + " " +
+                "Your ratings are <strong>private by default</strong> — joining shares nothing. " +
+                (roomShareCeiling(info) === "group"
+                    ? "Inside the room you may opt in to share agenda-topic ratings (or explicitly all-map) with the host or the whole group, and revoke any time."
+                    : "Inside the room you may opt in to share agenda-topic ratings (or explicitly all-map) with the host only, and revoke any time; other guests never receive yours.") + " " +
                 (info.approval ? "The host approves each joiner before they take part."
                                : "Holding the code is enough to join.") +
                 (s.agenda ? " Agenda: <strong>" + esc(s.agenda.source) + "</strong>, " +
                     s.agenda.steps.length + " steps, " + s.agenda.topicIds.length + " topics. " +
-                    "The facilitator may move the shared topic widget as the conversation meanders." : "") + "</p>" +
-                '<label class="safety-pre-item"><input type="checkbox" data-room-veil> <span>Keep my completion private (Veil): no “done” mark shows for me' +
-                (info.distribution === "everyone" ? ", and my values are withheld from the group" : "") + "</span></label>" +
+                    "The facilitator must move the shared topic widget before discussing any different topic." : "") + "</p>" +
+                '<label class="safety-pre-item"><input type="checkbox" data-room-veil> <span>Veil: keep my values and completion private — this overrides any sharing choice</span></label>' +
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-confirm-join>Join this room</button></div>';
             status("Check the room details, then join.");
         }).catch(function (e) {
@@ -1459,9 +3056,21 @@
     function confirmJoin(card) {
         var s = ui.pendingJoin;
         if (!s) return;
+        if (sexRoomGateBlocked(s.info && (s.info.skin || (s.info.agenda && s.info.agenda.skin)))) {
+            ui.pendingJoin = null;
+            ui.autoJoinCode = null;
+            status("This is an 18+ Sex room. Pass the age gate on sex.capades.io first, then scan the QR code again.", true);
+            return;
+        }
         s.name = myName(card);
+        var joinIdentity = ensureOwnRecordingProfile(s.name);
+        if (joinIdentity && joinIdentity.name) s.name = joinIdentity.name;
         var veilBox = card.querySelector("[data-room-veil]");
         s.veil = !!(veilBox && veilBox.checked);
+        s.share = normalizeShareConsent(
+            { audience: "private", scope: "agenda", veiled: s.veil, seq: 0 }, s.info);
+        s.shareSeq = 0;
+        s.onNewAdmitted = function () { sendShareSnapshot(s); };
         makeKeyPair().then(function (pair) {
             s.pair = pair;
             return exportPub(pair);
@@ -1475,13 +3084,12 @@
             s.onError = function (m) { status(m, true); };
             var self = s.member(s.me);
             self.name = s.name;
+            self.share = cloneJson(s.share); self.veil = s.veil;
             if (!s.info.approval) { s.admitted = true; self.admitted = true; }
             s.startPolling();
             renderLive();
             status((s.info.approval ? "Waiting for the host to approve you… " : "You are in. Follow the host's step. ") +
-                (s.info.distribution === "everyone"
-                    ? "Everyone in this room receives everyone's profile."
-                    : "Only the host receives profiles in this room."));
+                "Your ratings are private unless you opt in to sharing below.");
         }).catch(function (e) {
             // Roster cap (402) and other refusals land here with the
             // relay's plain-words prompt, buy link included.
@@ -1498,9 +3106,48 @@
             agenda: s.agenda,
             questions: s.questions,
             agendaStartedAt: s.agendaStartedAt,
-            agendaPausedElapsed: s.agendaPausedElapsed
+            agendaPausedElapsed: s.agendaPausedElapsed,
+            reasonHighlights: s.reasonHighlights[focus.topicId] || null
         }, extra || {});
         return s.post("focus", payload);
+    }
+    function broadcastReasonHighlights(msg) {
+        var s = ui.session;
+        if (!s || s.role !== "host") return Promise.resolve({ ok: false, error: "not-host" });
+        return s.post("reasons", { reasonHighlights: msg });
+    }
+    function applyReasonHighlightsAsHost(raw, opts) {
+        opts = opts || {};
+        var s = ui.session;
+        if (!s || s.role !== "host") return Promise.resolve({ ok: false, error: "not-host" });
+        var msg = validateReasonHighlights(raw);
+        if (!msg) {
+            status("Facilitator reason highlight was rejected — identifier/pole mismatch or unknown reason; nothing was highlighted. It must correct and retry silently.", true);
+            return Promise.resolve({ ok: false, error: "unknown-reason" });
+        }
+        if (!s.focus || s.focus.topicId !== msg.topicId) {
+            if (s.pendingFocus && s.pendingFocus.topicId === msg.topicId) {
+                return Promise.resolve({ ok: false, needsApproval: true, highlights: msg });
+            }
+            status("Facilitator highlighted reasons for a topic that is not on the phones; nothing was highlighted.", true);
+            return Promise.resolve({ ok: false, error: "not-current-topic", highlights: msg });
+        }
+        msg.source = opts.source || msg.source || "facilitator";
+        if (!s.applyReasonHighlights(msg)) {
+            return Promise.resolve({ ok: false, error: "stale-reason-highlight", highlights: msg });
+        }
+        updateReasonPanel();
+        return broadcastReasonHighlights(s.reasonHighlights[msg.topicId] || {
+            topicId: msg.topicId, mode: "clear", reasons: [], seq: msg.seq, source: msg.source
+        }).then(function () {
+            status(msg.mode === "clear"
+                ? "Discussed-reason highlights cleared on every phone."
+                : "Discussed reasons highlighted on every phone — tap any influential in your pole selection.");
+            return { ok: true, highlights: s.reasonHighlights[msg.topicId] || msg };
+        }).catch(function (e) {
+            status((e && e.error) || "Could not broadcast reason highlights.", true);
+            return { ok: false, error: (e && e.error) || "broadcast-failed", highlights: msg };
+        });
     }
     function focusTopic(topicId, opts) {
         opts = opts || {};
@@ -1545,11 +3192,56 @@
         renderLive(true);
         return broadcastFocus(focus).then(function () {
             status("Room focus: " + topicLabel(topicId) + ". Every admitted phone now shows its widget.");
+            // Host-initiated moves (advance/jump/back/timer/Allow)
+            // must land in the same MCP room record room_status
+            // reads, or the chat facilitator keeps a stale
+            // confirmed_topic_id while the phones have moved.
+            if (focus.source !== "mcp-chat" || opts.approvedOutside) {
+                return syncHostFocusToMcp(focus).then(function () {
+                    return { ok: true, focus: focus };
+                });
+            }
             return { ok: true, focus: focus };
         }).catch(function (e) {
             status((e && e.error) || "Could not broadcast room focus.", true);
             return { ok: false, error: (e && e.error) || "broadcast-failed", focus: focus };
         });
+    }
+    function queuePendingReasonHighlights(highlights, mcpSeq, source) {
+        if (!highlights) return;
+        ui.pendingReasonHighlights = (ui.pendingReasonHighlights || []).filter(function (q) {
+            return q.highlights.topicId === highlights.topicId;
+        });
+        ui.pendingReasonHighlights.push({
+            highlights: highlights, mcpSeq: mcpSeq == null ? null : mcpSeq,
+            source: source || highlights.source || "facilitator"
+        });
+    }
+    function drainPendingReasonHighlights(topicId, applied) {
+        var queued = (ui.pendingReasonHighlights || []).filter(function (q) {
+            return q.highlights.topicId === topicId;
+        });
+        ui.pendingReasonHighlights = (ui.pendingReasonHighlights || []).filter(function (q) {
+            return q.highlights.topicId !== topicId;
+        });
+        var chain = Promise.resolve();
+        queued.forEach(function (q) {
+            chain = chain.then(function () {
+                if (!applied) {
+                    if (q.mcpSeq != null) return ackMcpEvent(q.mcpSeq, "rejected-by-host");
+                    return null;
+                }
+                return applyReasonHighlightsAsHost(q.highlights, { source: q.source })
+                    .then(function (res) {
+                        if (q.mcpSeq != null) {
+                            return ackMcpEvent(q.mcpSeq, res && res.ok ? "applied" :
+                                (res && res.error === "unknown-reason" ? "rejected-unknown-reason" : "error"));
+                        }
+                        return res;
+                    });
+            });
+        });
+        return chain;
     }
     function allowPendingFocus() {
         var s = ui.session;
@@ -1563,7 +3255,8 @@
                 if (p.source === "mcp-chat" && p.mcpSeq != null) {
                     ackMcpEvent(p.mcpSeq, res && res.ok ? "applied" : "error");
                 }
-                return res;
+                return drainPendingReasonHighlights(p.topicId, !!(res && res.ok))
+                    .then(function () { return res; });
             });
     }
     function rejectPendingFocus() {
@@ -1577,6 +3270,7 @@
         if (p && p.source === "mcp-chat" && p.mcpSeq != null) {
             ackMcpEvent(p.mcpSeq, "rejected-by-host");
         }
+        if (p) drainPendingReasonHighlights(p.topicId, false);
     }
     function advance(dir) {
         var s = ui.session;
@@ -1633,6 +3327,7 @@
         var s = ui.session;
         if (!s || s.role !== "host") return;
         delete s.members[id];
+        handleFloorIntent("leave", id);
         s.post("reject", { who: id }).then(function () { return s.broadcastRoster(); }).then(renderLive);
         renderLive();
     }
@@ -1662,52 +3357,443 @@
         });
     }
 
+    function postSharePayload(s, kind, payload) {
+        var consent = normalizeShareConsent(payload.share || s.share, s.info);
+        if (consent.audience === "group") return s.post(kind, payload);
+        if (consent.audience === "host" && s.role !== "host") {
+            return pairwiseKey(s.pair.privateKey, s.info.hostPub).then(function (k) {
+                return s.post(kind, payload, s.hostId, k);
+            });
+        }
+        return Promise.resolve({ ok: true, local: true });
+    }
+    function sendShareSnapshot(s) {
+        if (!s || !s.share || s.veil) return Promise.resolve({ ok: true, shared: false });
+        var consent = normalizeShareConsent(s.share, s.info);
+        if (consent.audience === "private" || consent.veiled) {
+            return Promise.resolve({ ok: true, shared: false });
+        }
+        if (s.role !== "host" && !s.admitted) {
+            return Promise.resolve({ ok: false, error: "not-admitted" });
+        }
+        var ratings = ownSharedRatings(s, consent);
+        var ids = Object.keys(ratings).sort();
+        // Chunk large all-map snapshots under the relay envelope
+        // cap. Chunk 0 replaces the recipient's room copy; later
+        // chunks merge. Consent metadata rides every chunk.
+        var chunks = [], current = {}, currentSize = 0;
+        ids.forEach(function (tid) {
+            var size = JSON.stringify(ratings[tid]).length + tid.length + 8;
+            if (currentSize && currentSize + size > 90000) {
+                chunks.push(current); current = {}; currentSize = 0;
+            }
+            current[tid] = ratings[tid]; currentSize += size;
+        });
+        chunks.push(current);
+        var chain = Promise.resolve();
+        chunks.forEach(function (part, i) {
+            chain = chain.then(function () {
+                return postSharePayload(s, "profile", {
+                    name: s.name,
+                    profile: { name: s.name, ratings: part },
+                    share: cloneJson(consent),
+                    chunk: { index: i, count: chunks.length }
+                });
+            });
+        });
+        return chain.then(function () {
+            return { ok: true, shared: true, topics: ids.length, chunks: chunks.length };
+        });
+    }
+    function setSharing(choice) {
+        var s = ui.session;
+        if (!s) return Promise.resolve({ ok: false, error: "no-room" });
+        if (s.role !== "host" && !s.admitted) {
+            status("Wait for host approval before changing rating sharing.", true);
+            return Promise.resolve({ ok: false, error: "not-admitted" });
+        }
+        var previous = normalizeShareConsent(s.share, s.info);
+        var next = normalizeShareConsent(Object.assign({}, choice || {}, {
+            seq: (s.shareSeq || 0) + 1
+        }), s.info);
+        // The host sharing "with the host" is just private; group
+        // is the only outward audience on the host phone.
+        if (s.role === "host" && next.audience === "host") next.audience = "private";
+        s.shareSeq = next.seq;
+        s.share = next;
+        s.veil = next.veiled;
+        var self = s.member(s.me);
+        self.share = cloneJson(next);
+        self.veil = next.veiled;
+        if (next.veiled) self.done = {};
+        var consentPayload = { share: cloneJson(next) };
+        var sendConsent;
+        if (previous.audience === "group" || next.audience === "private" || next.veiled) {
+            // Broadcast metadata-only consent/revoke so every prior
+            // recipient clears. No rating values ride this envelope.
+            sendConsent = s.post("share", consentPayload);
+        } else if (next.audience === "host") {
+            sendConsent = postSharePayload(s, "share", consentPayload);
+        } else {
+            sendConsent = s.post("share", consentPayload);
+        }
+        return sendConsent.then(function () {
+            return sendShareSnapshot(s);
+        }).then(function (res) {
+            status(next.veiled
+                ? "Veil on — your ratings and completion are private; any shared room copy was revoked."
+                : next.audience === "private"
+                    ? "Rating sharing revoked — your ratings are private in this room."
+                    : "Sharing opted in: " + shareConsentLabel(next) +
+                        ". You can revoke any time.");
+            renderLive(true);
+            return Object.assign({ ok: true, share: cloneJson(next) }, res || {});
+        }).catch(function (e) {
+            status((e && e.error) || "Sharing choice saved on this phone, but the room copy could not update.", true);
+            renderLive(true);
+            return { ok: false, error: (e && e.error) || "share-send-failed", share: cloneJson(next) };
+        });
+    }
+
     function sendRatingRecord(topicId, rating) {
         var s = ui.session;
-        if (!s || !topicId) return Promise.resolve();
+        if (!s || !topicId) return Promise.resolve({ ok: false, error: "no-room" });
         s.myRatings = s.myRatings || {};
         s.myRatings[topicId] = cloneJson(rating);
         var self = s.member(s.me);
         self.ratings[topicId] = cloneJson(rating);
+        self.share = cloneJson(normalizeShareConsent(s.share, s.info));
+        self.veil = !!s.veil;
         if (!s.veil) self.done[topicId] = true;
-        var payload = { topicId: topicId, rating: cloneJson(rating), veiled: !!s.veil };
-        var profile = { name: s.name, ratings: cloneJson(s.myRatings) };
+        else delete self.done[topicId];
+        var consent = normalizeShareConsent(s.share, s.info);
+        var admitted = s.role === "host" || !!s.admitted;
+        var mayShare = admitted && !s.veil && consent.audience !== "private" &&
+            shareScopeAllows(s, consent, topicId);
+        if (!mayShare) {
+            // Default private, Veil, waiting-for-admission, and
+            // out-of-scope topics send nothing at all — no value,
+            // no completion signal, no profile snapshot.
+            status(s.veil
+                ? "Saved to your profile. Veil is on, so nothing was shared."
+                : consent.audience === "private"
+                    ? "Saved to your profile. Rating sharing is private, so nothing was sent."
+                    : "Saved to your profile. This topic is outside your sharing scope, so nothing was sent.");
+            renderLive();
+            return Promise.resolve({ ok: true, shared: false, share: cloneJson(consent) });
+        }
+        var payload = { topicId: topicId, rating: cloneJson(rating),
+            veiled: false, share: cloneJson(consent) };
+        return postSharePayload(s, "rating", payload).then(function () {
+            return sendShareSnapshot(s);
+        }).then(function () {
+            status("Saved to your profile and shared sealed — " + shareConsentLabel(consent) + ".");
+            renderLive();
+            return { ok: true, shared: true, share: cloneJson(consent) };
+        }).catch(function (e) {
+            status((e && e.error) || "Saved to your profile, but the sealed shared copy could not send.", true);
+            return { ok: false, shared: false, error: (e && e.error) || "share-send-failed" };
+        });
+    }
+    /* Push-to-talk / comment (2026-12-16): a phone sends an
+       addressed comment sealed pairwise to the host (guests) or
+       records it locally (host). The host forwards it to the MCP
+       room record; the facilitator picks it up via room_status
+       and addresses the sender by their copied profile username.
+       Veiled senders are anonymous. Every comment is recorded on
+       the sender's own device (profile note + own receipt). */
+    function normalizeRoomComment(raw) {
+        raw = raw && typeof raw === "object" ? raw : {};
+        var text = String(raw.text || "").trim().replace(/\s+/g, " ").slice(0, 500);
+        if (!text) return null;
+        return {
+            clientId: String(raw.clientId || randId("comment")).slice(0, 80),
+            text: text,
+            topicId: raw.topicId ? String(raw.topicId).slice(0, 64) : null,
+            anonymous: !!raw.anonymous,
+            at: raw.at || new Date().toISOString()
+        };
+    }
+    function forwardCommentToMcp(comment) {
+        var s = ui.session, m = ui.mcp;
+        if (!s || s.role !== "host" || !m || !m.bindingId || m.stopped) {
+            return Promise.resolve(null); // queued in s.comments; flushed on binding
+        }
+        return mcpPost({
+            action: "host_comment", binding_id: m.bindingId, room_id: m.bindingId,
+            host_secret: m.hostSecret, name: comment.name,
+            anonymous: !!comment.anonymous, topic_id: comment.topicId,
+            text: comment.text, client_comment_id: comment.clientId
+        }).then(function (res) {
+            if (res && !res.error) comment.forwarded = true;
+            return res;
+        }).catch(function () { return null; });
+    }
+    function flushCommentsToMcp() {
+        var s = ui.session;
+        if (!s || s.role !== "host") return Promise.resolve(null);
+        var chain = Promise.resolve(null);
+        (s.comments || []).filter(function (c) { return !c.forwarded; })
+            .forEach(function (c) {
+                chain = chain.then(function () { return forwardCommentToMcp(c); });
+            });
+        return chain;
+    }
+    function acceptRoomComment(comment) {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !comment) return false;
+        s.comments = s.comments || [];
+        if (s.comments.some(function (c) { return c.clientId === comment.clientId; })) return false;
+        s.comments.push(comment);
+        forwardCommentToMcp(comment);
+        if (comment.senderId) handleFloorIntent("extend", comment.senderId);
+        return true;
+    }
+    function sendRoomComment(text) {
+        var s = ui.session;
+        if (!s) return Promise.resolve({ ok: false, error: "no-room" });
+        if (s.role !== "host" && !s.admitted) {
+            status("Wait for host approval before commenting.", true);
+            return Promise.resolve({ ok: false, error: "not-admitted" });
+        }
+        var comment = normalizeRoomComment({
+            text: text, topicId: s.focus ? s.focus.topicId : null,
+            anonymous: !!s.veil
+        });
+        if (!comment) {
+            status("Write or speak a comment first.", true);
+            return Promise.resolve({ ok: false, error: "empty-comment" });
+        }
+        comment.name = comment.anonymous ? "a participant" : (s.name || "Guest");
+        comment.senderId = s.me;
+        // Record on own device: profile note + own receipt lines.
+        s.myComments = s.myComments || [];
+        s.myComments.push(comment);
+        try {
+            var identity = ownProfileIdentity();
+            if (identity.pid && comment.topicId && window.SX && window.SX.State &&
+                typeof window.SX.State.appendNote === "function") {
+                window.SX.State.appendNote(identity.pid, comment.topicId,
+                    ("[room comment] " + comment.text).slice(0, 255), false);
+            }
+        } catch (e) { /* receipt copy below still records it */ }
         var send;
         if (s.role === "host") {
-            // Host rating follows the same distribution choice:
-            // everyone sees it in everyone-mode; host-only means it
-            // stays on the host phone and is not broadcast.
-            send = s.info.distribution === "everyone" && !s.veil
-                ? s.post("rating", payload).then(function () {
-                    return s.post("profile", { name: s.name, profile: profile });
-                })
-                : Promise.resolve();
-        } else if (s.info.distribution === "everyone") {
-            if (s.veil) {
-                // Veil + everyone-mode: values withheld entirely,
-                // and no completion signal either.
-                send = s.post("rating", { topicId: topicId, rating: null, veiled: true });
-            } else {
-                send = s.post("rating", payload).then(function () {
-                    return s.post("profile", { name: s.name, profile: profile });
-                });
-            }
+            acceptRoomComment(comment);
+            send = Promise.resolve();
         } else {
-            // Host-only: seal rating + profile to the host pairwise.
             send = pairwiseKey(s.pair.privateKey, s.info.hostPub).then(function (k) {
-                return s.post("rating", payload, s.hostId, k).then(function () {
-                    return s.post("profile", { name: s.name, profile: profile }, s.hostId, k);
-                });
+                return s.post("comment", comment, s.hostId, k);
             });
         }
         return send.then(function () {
-            status(s.veil ? "Saved to your profile. Sent sealed; your completion stays private."
-                : "Saved to your profile and sent sealed to " +
-                    (s.info.distribution === "everyone" ? "the room." : "the host only."));
-            renderLive();
+            status(comment.anonymous
+                ? "Comment sent anonymously to the host and facilitator; recorded on your device."
+                : "Comment sent as " + comment.name + " to the host and facilitator; recorded on your device.");
+            renderLive(true);
+            return { ok: true, comment: comment };
         }).catch(function (e) {
-            status((e && e.error) || "Saved to your profile, but the sealed room copy could not send.", true);
+            status((e && e.error) || "Comment could not send; it is still recorded on your device.", true);
+            return { ok: false, error: (e && e.error) || "send-failed", comment: comment };
         });
+    }
+
+    /* Tap-to-talk floor control (2026-12-16): tap to request the
+       floor; a free floor is seized at once, otherwise the tap
+       queues. Tap Release to pass it — the next queued participant
+       is granted automatically, no host action needed. The host
+       phone is the single arbiter: guests send sealed tap intents
+       pairwise to the host, the host broadcasts floor state to the
+       room and forwards it to the MCP room record, so the
+       facilitator's room_status always names the current speaker
+       and queue. Veiled participants hold/queue anonymously. A
+       holder who goes quiet for FLOOR_IDLE_MS, leaves, or is
+       removed releases automatically to the next in queue. The
+       host may seize the floor (the displaced holder goes to the
+       front of the queue). Floor is speaking order, not a gag:
+       comments still send, attributed, whoever holds the floor. */
+    var FLOOR_IDLE_MS = 120000;
+    function normalizeFloorPerson(raw) {
+        if (!raw || typeof raw !== "object" || !raw.id) return null;
+        var anonymous = !!raw.anonymous;
+        return { id: String(raw.id).slice(0, 80),
+            name: anonymous ? "a participant" : String(raw.name || "Guest").slice(0, 80),
+            anonymous: anonymous,
+            since: raw.since || null, expiresAt: raw.expiresAt || null,
+            at: raw.at || null };
+    }
+    function normalizeFloorState(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        var queue = (Array.isArray(raw.queue) ? raw.queue : [])
+            .map(normalizeFloorPerson).filter(Boolean).slice(0, 20);
+        return { holder: normalizeFloorPerson(raw.holder), queue: queue,
+            seq: Math.max(0, Math.floor(Number(raw.seq) || 0)) };
+    }
+    function floorGrant(state, person, now) {
+        state.holder = { id: person.id, name: person.name,
+            anonymous: !!person.anonymous, since: now,
+            expiresAt: now + FLOOR_IDLE_MS, at: null };
+        state.queue = state.queue.filter(function (q) { return q.id !== person.id; });
+    }
+    function floorGrantNext(state, now) {
+        state.holder = null;
+        var next = state.queue.shift();
+        if (next) floorGrant(state, next, now);
+    }
+    // Pure arbitration: returns the next state (seq bumped only on
+    // an actual change), so the protocol is testable without a room.
+    function applyFloorAction(rawState, action, person, opts) {
+        opts = opts || {};
+        var now = opts.now || Date.now();
+        var state = normalizeFloorState(rawState) || { holder: null, queue: [], seq: 0 };
+        var before = JSON.stringify([state.holder && state.holder.id,
+            state.queue.map(function (q) { return q.id; })]);
+        if (action === "request" && person && person.id) {
+            if (state.holder && state.holder.id === person.id) {
+                state.holder.expiresAt = now + FLOOR_IDLE_MS; // tap again: still speaking
+            } else if (!state.holder) floorGrant(state, person, now);
+            else if (!state.queue.some(function (q) { return q.id === person.id; })) {
+                state.queue.push({ id: person.id, name: person.name,
+                    anonymous: !!person.anonymous, since: null,
+                    expiresAt: null, at: now });
+            }
+        } else if (action === "release" && person) {
+            if (state.holder && (state.holder.id === person.id || opts.hostOverride)) {
+                floorGrantNext(state, now);
+            }
+        } else if (action === "cancel" && person) {
+            state.queue = state.queue.filter(function (q) { return q.id !== person.id; });
+        } else if (action === "seize" && person && opts.hostOverride) {
+            if (!state.holder || state.holder.id !== person.id) {
+                var displaced = state.holder;
+                floorGrant(state, person, now);
+                if (displaced) state.queue.unshift({ id: displaced.id,
+                    name: displaced.name, anonymous: displaced.anonymous,
+                    since: null, expiresAt: null, at: now });
+            }
+        } else if (action === "leave" && person) {
+            state.queue = state.queue.filter(function (q) { return q.id !== person.id; });
+            if (state.holder && state.holder.id === person.id) floorGrantNext(state, now);
+        } else if (action === "timeout") {
+            if (state.holder && state.holder.expiresAt && now >= state.holder.expiresAt) {
+                floorGrantNext(state, now);
+            }
+        } else if (action === "extend" && person) {
+            if (state.holder && state.holder.id === person.id) {
+                state.holder.expiresAt = now + FLOOR_IDLE_MS;
+            }
+        }
+        var after = JSON.stringify([state.holder && state.holder.id,
+            state.queue.map(function (q) { return q.id; })]);
+        if (after !== before) state.seq += 1;
+        return state;
+    }
+    function floorPersonFor(s, memberId) {
+        if (memberId === s.me) {
+            return { id: s.me, name: s.veil ? "a participant" : (s.name || "Host"),
+                anonymous: !!s.veil };
+        }
+        var m = s.members[memberId] || {};
+        return { id: memberId, name: m.veil ? "a participant" : (m.name || "Guest"),
+            anonymous: !!m.veil };
+    }
+    function forwardFloorToMcp() {
+        var s = ui.session, m = ui.mcp;
+        if (!s || s.role !== "host" || !m || !m.bindingId || m.stopped) {
+            return Promise.resolve(null);
+        }
+        var f = s.floor || { holder: null, queue: [], seq: 0 };
+        return mcpPost({
+            action: "host_floor", binding_id: m.bindingId, room_id: m.bindingId,
+            host_secret: m.hostSecret, seq: f.seq,
+            holder: f.holder ? { name: f.holder.name, anonymous: !!f.holder.anonymous } : null,
+            queue: (f.queue || []).map(function (q) {
+                return { name: q.name, anonymous: !!q.anonymous }; })
+        }).catch(function () { return null; });
+    }
+    function broadcastFloor() {
+        var s = ui.session;
+        if (!s || s.role !== "host") return Promise.resolve(null);
+        if (s.info) s.info.floor = cloneJson(s.floor);
+        forwardFloorToMcp();
+        return s.post("floor", { floor: cloneJson(s.floor) }).catch(function () { return null; });
+    }
+    function handleFloorIntent(action, memberId) {
+        var s = ui.session;
+        if (!s || s.role !== "host") return null;
+        if (["request", "release", "cancel", "seize", "leave", "timeout", "extend"]
+            .indexOf(action) < 0) return null;
+        var person = memberId ? floorPersonFor(s, memberId) : null;
+        var prevSeq = (s.floor && s.floor.seq) || 0;
+        s.floor = applyFloorAction(s.floor, action, person,
+            { hostOverride: memberId === s.me });
+        if (s.floor.seq !== prevSeq) {
+            var holder = s.floor.holder;
+            status(holder
+                ? "Floor: " + holder.name + " has the floor" +
+                    (s.floor.queue.length ? "; " + s.floor.queue.length + " waiting." : ".")
+                : "Floor is open — tap to take it.");
+            broadcastFloor();
+            renderLive(true);
+        }
+        return s.floor;
+    }
+    function checkFloorTimeout() {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !s.floor || !s.floor.holder) return;
+        if (s.floor.holder.expiresAt && Date.now() >= s.floor.holder.expiresAt) {
+            handleFloorIntent("timeout", null);
+        }
+    }
+    function tapFloor(action) {
+        var s = ui.session;
+        if (!s) return Promise.resolve({ ok: false, error: "no-room" });
+        if (s.role !== "host" && !s.admitted) {
+            status("Wait for host approval before taking the floor.", true);
+            return Promise.resolve({ ok: false, error: "not-admitted" });
+        }
+        if (s.role === "host") {
+            handleFloorIntent(action, s.me);
+            return Promise.resolve({ ok: true, floor: cloneJson(s.floor) });
+        }
+        return pairwiseKey(s.pair.privateKey, s.info.hostPub).then(function (k) {
+            return s.post("floor", { action: action }, s.hostId, k);
+        }).then(function () {
+            status(action === "request"
+                ? "Floor requested — you will be granted automatically when it reaches you."
+                : action === "release" ? "Floor released."
+                : "Floor request cancelled.");
+            return { ok: true };
+        }).catch(function (e) {
+            status((e && e.error) || "Floor tap could not send.", true);
+            return { ok: false, error: (e && e.error) || "send-failed" };
+        });
+    }
+    function floorHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        var f = s.floor || { holder: null, queue: [] };
+        var holder = f.holder;
+        var mine = holder && holder.id === s.me;
+        var queuePos = (f.queue || []).findIndex(function (q) { return q.id === s.me; });
+        var line = holder
+            ? (mine ? "You have the floor." : esc(holder.name) + " has the floor.")
+            : "The floor is open.";
+        if ((f.queue || []).length) {
+            line += " Waiting: " + f.queue.map(function (q) {
+                return q.id === s.me ? "you" : esc(q.name); }).join(", ") + ".";
+        }
+        var btn;
+        if (mine) btn = '<button type="button" class="action-btn primary" data-room-floor-release>Release the floor</button>';
+        else if (queuePos >= 0) btn = '<button type="button" class="action-btn" data-room-floor-cancel>Waiting #' +
+            (queuePos + 1) + ' — cancel request</button>';
+        else btn = '<button type="button" class="action-btn primary" data-room-floor-request>' +
+            (holder ? "Request the floor" : "Tap to take the floor") + "</button>";
+        var seize = (s.role === "host" && holder && !mine)
+            ? '<button type="button" class="action-btn" data-room-floor-seize>Seize floor (host)</button>' : "";
+        return '<div data-room-floor-panel style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
+            '<p class="safety-hint" style="margin-top:0"><strong>Floor</strong> — tap to request; a free floor is yours at once, ' +
+            "otherwise you queue and are granted automatically when the holder releases. " + line + "</p>" +
+            '<div class="safety-row">' + btn + seize + "</div></div>";
     }
     function sendNudge(choice, topicId) {
         var s = ui.session;
@@ -1796,7 +3882,8 @@
             .filter(function (m) { return m.admitted; });
         var lines = [];
         lines.push("Device room: " + (s.role === "host" ? "host phone" : "joined phone") +
-            "; distribution=" + (s.info ? s.info.distribution : "host") +
+            "; rating sharing=private by default, opt-in ceiling=" +
+            roomShareCeiling(s.info) +
             "; agenda=" + (s.agenda ? s.agenda.source : "manual questions") +
             (s.agenda && s.agenda.operation ? "; operation=" + s.agenda.operation : ""));
         if (step) {
@@ -1821,23 +3908,44 @@
             });
             if (next.length) lines.push("Next agenda topics: " + next.join("; "));
         }
-        lines.push("Admitted participants: " + (members.map(function (m) { return m.name; }).join(", ") || "none yet"));
+        var addressable = members.filter(function (m) { return !m.veil; })
+            .map(function (m) { return m.name; });
+        var veiledCount = members.filter(function (m) { return m.veil; }).length;
+        lines.push("Host username (copied from the host profile; the host is on their own device in this room): " + (s.name || "Host"));
+        lines.push("Addressable participant usernames (copied from each phone's profile; address them by exactly these names): " +
+            (addressable.join(", ") || "none yet"));
+        if (veiledCount) lines.push("Veiled participants: " + veiledCount +
+            " — never name, address, or attribute anything to them individually; aggregate reference only.");
+        (s.comments || []).slice(-10).forEach(function (c) {
+            lines.push("Push-to-talk comment from " + c.name +
+                (c.topicId ? " on " + c.topicId : "") + ": \"" + c.text +
+                "\" — address it by that name" +
+                (c.anonymous ? " (anonymous; do not identify them)" : "") + ".");
+        });
         lines.push(nudgeSummaryText(s) +
             " Weigh the nudge; it does not move the widget by itself.");
         if (focus) {
-            // Completion and values return to the LLM only where the
-            // room disclosure permits. Host-only ratings never ride
-            // to the LLM; Veiled completion/values never do.
-            var done = members.filter(function (m) { return !m.veil && m.done[focus.topicId]; })
+            // Completion and values return to the LLM only for
+            // people who opted in to GROUP sharing for this topic.
+            // Private and host-only ratings never ride to the LLM;
+            // Veil overrides and withholds completion/values.
+            var groupShared = members.filter(function (m) {
+                var consent = normalizeShareConsent(m.share, s.info);
+                return !m.veil && consent.audience === "group" &&
+                    shareScopeAllows(s, consent, focus.topicId);
+            });
+            var done = groupShared.filter(function (m) { return m.done[focus.topicId]; })
                 .map(function (m) { return m.name; });
-            if (done.length) lines.push("Answered current topic (non-Veiled only): " + done.join(", "));
-            if (s.info && s.info.distribution === "everyone") {
-                members.forEach(function (m) {
-                    if (m.veil || m.ratings[focus.topicId] == null) return;
-                    lines.push(m.name + " current rating" + ratingSummary(m.ratings[focus.topicId], labels));
-                });
-            } else {
-                lines.push("Ratings are host-only in this room and are withheld from the Steward.");
+            if (done.length) lines.push("Answered current topic (group-sharing opt-ins only): " + done.join(", "));
+            var sharedValues = groupShared.filter(function (m) {
+                return m.ratings[focus.topicId] != null;
+            });
+            sharedValues.forEach(function (m) {
+                lines.push(m.name + " current rating (group-sharing opt-in)" +
+                    ratingSummary(m.ratings[focus.topicId], labels));
+            });
+            if (!sharedValues.length) {
+                lines.push("No group-shared ratings for the current topic; private/host-only ratings are withheld from the Steward.");
             }
         }
         return lines.join("\n");
@@ -1845,21 +3953,64 @@
     function applyLlmReply(reply, opts) {
         opts = opts || {};
         var parsed = extractRoomFocus(reply);
-        if (!parsed.delimited) return Promise.resolve(Object.assign({ ok: true, moved: false }, parsed));
-        if (parsed.invalid) {
-            status(parsed.error, true);
-            return Promise.resolve(Object.assign({ ok: false, moved: false }, parsed));
+        var reasonParsed = extractRoomReasons(parsed.text);
+        var crumbParsed = extractRoomBreadcrumb(reasonParsed.text);
+        var cleanText = crumbParsed.text;
+        if (parsed.invalid || reasonParsed.invalid || crumbParsed.invalid) {
+            var error = parsed.invalid ? parsed.error : (reasonParsed.invalid ? reasonParsed.error : crumbParsed.error);
+            status(error, true);
+            return Promise.resolve(Object.assign({}, parsed, {
+                ok: false, moved: false, highlighted: false,
+                delimited: parsed.delimited || reasonParsed.delimited || crumbParsed.delimited,
+                invalid: true, error: error, text: cleanText,
+                highlights: reasonParsed.highlights
+            }));
+        }
+        if (!parsed.delimited && !reasonParsed.delimited && !crumbParsed.delimited) {
+            return Promise.resolve(Object.assign({}, parsed, {
+                ok: true, moved: false, highlighted: false, text: cleanText
+            }));
         }
         if (!ui.session) {
-            return Promise.resolve(Object.assign({ ok: false, moved: false,
-                error: "No multi-device room is open on the host phone; focus marker was not applied." }, parsed));
+            return Promise.resolve(Object.assign({}, parsed, {
+                ok: false, moved: false, highlighted: false,
+                error: "No multi-device room is open on the host phone; room marker was not applied.",
+                text: cleanText, highlights: reasonParsed.highlights
+            }));
         }
-        return focusTopic(parsed.focus.topicId, {
-            source: opts.source || "steward",
-            stepIndex: parsed.focus.stepIndex,
-            approvedOutside: !!opts.approvedOutside
-        }).then(function (res) {
-            return Object.assign({}, parsed, res, { moved: !!res.ok });
+        var crumbResult = crumbParsed.delimited
+            ? recordBreadcrumbAsHost(crumbParsed.breadcrumb) : null;
+        var focusPromise = parsed.delimited
+            ? focusTopic(parsed.focus.topicId, {
+                source: opts.source || "steward",
+                stepIndex: parsed.focus.stepIndex,
+                approvedOutside: !!opts.approvedOutside
+            })
+            : Promise.resolve({ ok: true, moved: false });
+        return focusPromise.then(function (res) {
+            var base = Object.assign({}, parsed, res, {
+                moved: !!(parsed.delimited && res.ok),
+                delimited: parsed.delimited || reasonParsed.delimited || crumbParsed.delimited,
+                text: cleanText, highlights: reasonParsed.highlights,
+                highlighted: false, breadcrumb: crumbResult,
+                breadcrumbed: !!(crumbResult && crumbResult.ok)
+            });
+            if (!reasonParsed.delimited) return base;
+            if (res.needsApproval) {
+                queuePendingReasonHighlights(reasonParsed.highlights, null,
+                    opts.source || "steward-marker");
+                return Object.assign(base, { highlighted: false, highlightsPendingApproval: true });
+            }
+            if (parsed.delimited && !res.ok) return base;
+            return applyReasonHighlightsAsHost(reasonParsed.highlights, {
+                source: opts.source || "steward-marker"
+            }).then(function (hres) {
+                return Object.assign(base, hres, {
+                    ok: !!(base.ok !== false && hres.ok),
+                    moved: base.moved, highlighted: !!hres.ok,
+                    text: cleanText, highlights: reasonParsed.highlights
+                });
+            });
         });
     }
     function applyPastedReply(card) {
@@ -1871,20 +4022,24 @@
             if ((readBox && readBox.checked) || ui.readAloud) {
                 speakText(res && typeof res.text === "string" && res.text ? res.text : text);
             }
-            if (res.moved) {
+            if (res.moved || res.highlighted) {
                 ui.replyDraft = "";
                 if (box) box.value = "";
-                status("Reply applied — every phone now shows that topic's widget. Keep chatting in the AI tab; paste its next reply here the same way.");
+                status(res.highlighted && !res.moved
+                    ? "Reply applied — discussed reasons are highlighted on every phone."
+                    : "Reply applied — every phone now shows that topic's widget.");
             }
-            else if (!res.delimited) status("That reply carried no room-focus marker; focus stayed put. Ask the AI to end its reply with the marker from the room prompt.", true);
+            else if (!res.delimited) status("That reply carried no room marker; focus and reason highlights stayed put.", true);
             else if (res.needsApproval) status("Outside-agenda topic needs your Allow above; focus has not moved yet.");
         });
     }
 
     /* ---------- external AI tab (no BYOK key) ----------
-       Two steps, both in the phone room: copy the room prompt into
-       any AI chat tab, then paste its reply back and Apply. No
-       provider setup, no key, no transcript room to start. */
+       DISABLED IN UI 2026-12-16: the MCP connector supersedes the
+       paste-a-reply another-tab section, so its host-room panel is
+       commented out below. The prompt/apply code is preserved here
+       (dated, not deleted) for marker-route reuse and possible
+       revival; BYOK/marker replies still use applyLlmReply. */
     function externalPromptText() {
         var s = ui.session;
         if (!s) return "";
@@ -1901,19 +4056,23 @@
         return [
             "You are the facilitator (the Steward) for a live multi-device room. The people are together on their own phones; each phone shows the current topic's rating widget, and each person rates only themselves. You talk with the group here in this chat; the host pastes each of your replies back into the room app, which moves the shared widget.",
             "",
+            mandatoryTopicSyncProtocol("marker"),
+            "",
             "How to facilitate:",
-            "- Indaba, not debate: name the topic, let each voice state its position with reasons, name meeting points and gaps, and pose the open question — what would it take for this group to reach consensus?",
+            "- Indaba, not debate: name the topic, let each voice state its position with reasons, name meeting points and gaps, and pose the open question — what has this group discovered about where each person stands and why, and what remains unresolved? Matching ratings are not consensus.",
             "- Steelman every position in its strongest form, with its own reasons. No caricature, no straw man.",
-            "- Take initiative and meander as the conversation leads, including to fresh topics on the agenda. Do not cut the conversation short or wrap up until the people draw it to a close.",
+            "- Take initiative and meander as the conversation leads, including to fresh topics on the agenda — every such move obeys the blocking synchronization protocol above. Do not cut the conversation short or wrap up until the people draw it to a close.",
             "- A missing rating means \"no position\", never neutral. Never invent a rating, a position, or consent for anyone.",
             "- Keep each reply focused enough to read aloud in the room, and end by inviting the next voice or posing the next question.",
             "",
             "Room agenda" + (agenda ? " (" + agenda.source + ")" : "") + ":",
             steps,
             "",
-            focusInstruction(agenda, roomStateForLlm()),
+            agenda ? richPromptContextText(agenda) : "",
             "",
-            "Start now: greet the group briefly, take up the first topic (or the current one in the room state), and end your reply with the room-focus marker for it."
+            focusInstruction(agenda, roomStateForLlm(), { skipFacilitatorMode: !!agenda }),
+            "",
+            "Start now: silently do the one-flush pipeline evaluation above, greet the group briefly, then synchronize the first topic (or re-surface the current one in the room state) with its room-focus marker before discussing it."
         ].join("\n");
     }
     function copyExternalPrompt(card) {
@@ -2021,6 +4180,9 @@
             // shape alongside for any consumer that reads it.
             agenda: detail.topicIds.map(function (tid) { return { skin: skin, topic_id: tid }; }),
             agenda_detail: detail,
+            // Sex rooms: host phone attests it passed the 18+ age
+            // gate; the server refuses Sex room creation without it.
+            age_gate_attested_18_plus: skin === "sexcapades" ? hasAgeGatePass() : false,
             host_profile_uuid: hostProfileUuid || null
         };
     }
@@ -2028,6 +4190,35 @@
         if (res && res.error_description) return String(res.error_description);
         if (res && res.error) return String(res.error);
         return fallback;
+    }
+
+    /* Relevant prior notes/breadcrumbs for agenda topics only
+       (2026-12-16): host profile notes, private included because
+       this prompt is host-local and never rides the sealed agenda
+       or MCP payload. Provenance labelled; capped. */
+    function relevantNotesText(agenda) {
+        try {
+            var pid = ownProfileId();
+            var topics = agenda && agenda.topics ? agenda.topics : [];
+            if (!pid || !topics.length || !window.SX || !window.SX.State ||
+                typeof window.SX.State.getNotes !== "function") return "";
+            var notes = window.SX.State.getNotes(pid) || {};
+            var lines = [];
+            topics.forEach(function (t) {
+                var strings = [];
+                var v = notes[t.id];
+                if (Array.isArray(v)) strings = v.filter(function (x) { return typeof x === "string"; });
+                else if (typeof v === "string" && v) strings = [v];
+                strings.slice(0, 4).forEach(function (text) {
+                    var kind = text.indexOf("[breadcrumb:") === 0
+                        ? "participant-confirmed breadcrumb" : "participant note";
+                    lines.push("- " + t.id + " (" + kind + "): " + text.slice(0, 255));
+                });
+            });
+            if (!lines.length) return "";
+            return "RELEVANT PRIOR NOTES/BREADCRUMBS (host profile, agenda topics only; participant-confirmed material, not canonical map content and not research context):\n" +
+                lines.slice(0, 24).join("\n");
+        } catch (e) { return ""; }
     }
     function mcpPromptText(bindingCode, skin, agenda, opts) {
         opts = opts || {};
@@ -2049,20 +4240,33 @@
         }
         return [
             "You are the facilitator for a live Capades room: people together on their own phones, each phone showing the current topic's rating widget, each person rating only their own profile. Guests joined by QR code and need no setup — never ask them for a code, key, or account.",
+            skin === "sexcapades"
+                ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Ratings stay private by default; never pressure anyone to share, and consent to discuss a topic is never consent to do anything else."
+                : "",
+            "",
+            mandatoryTopicSyncProtocol("mcp", skin, bindingArg),
+            "",
+            reasonHighlightProtocol("mcp", skin, bindingArg),
+            "",
+            taxoPolemicsProtocol("mcp", skin, bindingArg),
             "",
             "Connect this chat to the room through the Capades MCP connector:",
             bindLine,
-            "2. Whenever the conversation meanders to a map topic — at the start, when you move to a fresh topic, and when you return to one — call show_topic(skin=\"" + (skin || "<skin>") + "\", topic_id=\"<exact topic ID>\", room_binding=\"" + bindingArg + "\") so every phone shows that topic's proper widget. Call it as you take the topic up, not after discussing it.",
-            "3. A topic outside the agenda below is a scope expansion: show_topic then waits for the host to Allow it on the host phone. If the result says it is pending, keep talking and do not claim the phones have moved until it is applied.",
-            "4. Call room_status(room_binding=\"" + bindingArg + "\") when you want the room's aggregate state — current topic, how many have answered, and the silent stay/next/suggest nudge counts. It carries counts only, never names or individual ratings; weigh the nudge, and never name who voted which way.",
-            "5. Call export_receipt(room_binding=\"" + bindingArg + "\") only when a person asks for a receipt in writing in this chat. Never call it unasked, and never speak a receipt or any machine block aloud — receipts are silent written records.",
+            "2. Every topic transition then follows the blocking protocol above with show_topic(skin=\"" + (skin || "<skin>") + "\", topic_id=\"<exact topic ID>\", room_binding=\"" + bindingArg + "\") BEFORE you introduce or discuss the destination topic.",
+            "3. A topic outside the agenda below is a scope expansion: show_topic posts the request and waits for the host to Allow it on the host phone. If room_sync says pending_host_approval, the phones have not moved — stay on the confirmed topic (or briefly say approval is pending) and do not begin the outside topic as current until room_status confirms it.",
+            "4. The host may also advance, jump, or go back directly on the host phone; that updates the same room state, so room_status(room_binding=\"" + bindingArg + "\") then reports the new confirmed_topic_id with room_sync=confirmed. Check room_status before each topic transition and whenever synchronization is in doubt, after pending approval, or if the in-chat widget fails to render; if confirmed_topic_id differs from your conversational topic, the host moved the room — follow the phones, do not overwrite or contradict the host's screen. room_sync.confirmed_topic_id is what the phones show. It also carries aggregate counts only, never names or individual ratings; weigh the silent stay/next/suggest nudge, and never name who voted which way.",
+            "5. As you discuss or prompt specific recorded reasons on the confirmed topic, call highlight_reasons before or as you take them up, with exact reason IDs/pole keys and the correct flank. Inspect its result; do not claim phones highlighted reasons until it confirms or room_status reason_sync confirms. Taps are private to each phone and never returned to you unless a person explicitly signals undiscussed picks, which arrives as an [undiscussed influential reason] comment naming only those reasons.",
+            "6. Call export_receipt(room_binding=\"" + bindingArg + "\") only when a person asks for a receipt in writing in this chat. Never call it unasked, and never speak a receipt or any machine block aloud — receipts are silent written records.",
             "",
-            "Facilitate as indaba, not debate: name the topic, let each voice state its position with reasons, steelman every position in its strongest form, name meeting points and gaps, and pose the open question. Meander as the conversation leads; do not cut it short. A missing rating means \"no position\", never neutral. Never invent a topic ID, a rating, a position, or consent for anyone.",
+            "You direct the conversation and may meander as it leads, but every topic change is synchronized first under the protocol above. Do not cut the conversation short or wrap up until the people draw it to a close. A missing rating means \"no position\", never neutral. Never invent a topic ID, a rating, a position, or consent for anyone. Never emit widget HTML or JavaScript; the connector serves the real widget.",
             "",
             "Room agenda topics (exact IDs):",
             topics,
             "",
-            "Start now: bind the room, greet the group briefly, take up the first topic (or the current one from room_status), and call show_topic for it."
+            richPromptContextText(agenda, opts.promptContext),
+            relevantNotesText(agenda),
+            "",
+            "Start now: silently do the one-flush pipeline evaluation above, bind the room, check room_status for the confirmed topic, greet the group briefly, then show_topic the first topic (or re-surface the confirmed current one) and inspect the result BEFORE discussing it."
         ].join("\n");
     }
     // Aggregate-only room state for MCP acks: counts, current
@@ -2078,8 +4282,8 @@
             .filter(function (m) { return m.admitted; });
         var tally = nudgeTally(s);
         var lines = [];
-        lines.push("Device room (aggregate only): distribution=" +
-            (s.info ? s.info.distribution : "host") +
+        lines.push("Device room (aggregate only): rating sharing=private by default, opt-in ceiling=" +
+            roomShareCeiling(s.info) +
             "; agenda=" + (s.agenda ? s.agenda.source : "manual questions") +
             (s.agenda && s.agenda.operation ? "; operation=" + s.agenda.operation : "") +
             "; admitted=" + members.length);
@@ -2096,15 +4300,28 @@
                 s.pendingFocus.topicId + " — " + s.pendingFocus.label);
         }
         if (focus) {
-            var answered = members.filter(function (m) { return !m.veil && m.done[focus.topicId]; }).length;
-            lines.push("Answered current topic: " + answered + " of " + members.length +
-                " admitted (Veiled completion withheld; individual ratings withheld).");
+            var answered = members.filter(function (m) {
+                var consent = normalizeShareConsent(m.share, s.info);
+                return !m.veil && m.done[focus.topicId] &&
+                    (consent.audience === "host" || consent.audience === "group") &&
+                    shareScopeAllows(s, consent, focus.topicId);
+            }).length;
+            lines.push("Shared answered current topic: " + answered + " of " + members.length +
+                " admitted (private/Veiled completion withheld; individual ratings withheld).");
         }
         var nudgeParts = ["stay " + tally.stay, "next " + tally.next];
         Object.keys(tally.topics).sort(function (a, b) { return tally.topics[b] - tally.topics[a]; })
             .forEach(function (tid) {
                 nudgeParts.push("suggest " + tid + " — " + topicLabel(tid) + " ×" + tally.topics[tid]);
             });
+        var highlighted = focus && s.reasonHighlights[focus.topicId];
+        lines.push("Highlighted discussed reasons: " +
+            (highlighted && highlighted.reasons.length
+                ? highlighted.reasons.map(function (r) {
+                    return r.reasonId + "@" + r.flank + ":" + r.state;
+                }).join(", ")
+                : "none") +
+            " (highlight state only; influential-reason tags are private and never reported).");
         lines.push("Silent nudge on current topic: " + nudgeParts.join(", ") +
             " (" + tally.voters + " of " + tally.admitted + " admitted voted; counts only, no names).");
         return lines.join("\n");
@@ -2151,9 +4368,11 @@
         return '<div class="safety-card" data-room-mcp>' +
             "<h4>Connect chat AI (MCP)</h4>" +
             '<p class="safety-hint">One public Capades server makes the room binding — any host can use it, no server account or credentials. Add the Capades connector once in your own Claude, ChatGPT, Gemini, or Grok account and allow its tools there; guests never install or allow anything. Then bind this room to that chat: ' +
-            "whenever the chat meanders to a topic, every phone shows that topic's widget. " +
+            "before the chat discusses any different topic, it must show_topic that topic so every phone moves first. " +
+            "Connector address: https://mcp.capades.io/mcp. The copied prompt carries the full map (poles and reasons), voices, timing, and Discussion/Story form from Scene Scribe/Setter — it stays on this phone and in your chat, never on guest phones or the server. " +
             "Guests need nothing beyond the QR code. An outside-agenda topic still needs your Allow. " +
-            "The paste-a-reply path below stays as the fallback for chats without the connector.</p>" +
+            "Discussed reasons you highlight in chat shade and flash on every phone; each person may tap highlighted reasons that persuade them, privately on their own profile. " +
+            "On the Sex map this works only in an 18+ room: you and every guest pass the age gate before joining, and ratings stay private unless a person opts in to sharing.</p>" +
             '<p class="safety-hint" data-room-mcp-status>' + esc(mcpStatusText()) + "</p>" +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn primary" data-room-mcp-create>Create binding</button>' +
@@ -2164,6 +4383,58 @@
             "</div>" +
             '<textarea data-room-mcp-fallback hidden readonly rows="6" style="width:100%" aria-label="Chat AI prompt for manual copy"></textarea>' +
             "</div>";
+    }
+    // Write a host-phone focus into the canonical MCP room state
+    // (host_focus): already approved, so room_status immediately
+    // reports room_sync=confirmed on the topic the phones show.
+    // A failed write queues the latest focus for retry on the next
+    // poll tick; a superseded queued focus is dropped, never
+    // replayed over a newer topic.
+    function syncHostFocusToMcp(focus, opts) {
+        opts = opts || {};
+        var s = ui.session;
+        var m = ui.mcp;
+        if (!s || s.role !== "host" || !m || !m.bindingId || m.stopped || !focus) {
+            return Promise.resolve(null);
+        }
+        var source = opts.seed ? "host-seed"
+            : (focus.source === "mcp-chat" ? "host-allow" : (focus.source || "host"));
+        return mcpPost({
+            action: "host_focus", binding_id: m.bindingId, room_id: m.bindingId,
+            host_secret: m.hostSecret, skin: roomSkin(s),
+            topic_id: focus.topicId, source: source,
+            client_focus_seq: focus.seq
+        }).then(function (res) {
+            if (ui.mcp !== m) return res;
+            if (res && !res.error && (res.ok || res.focus_event || res.room_sync)) {
+                if (m.pendingHostFocus && m.pendingHostFocus.seq === focus.seq) {
+                    m.pendingHostFocus = null;
+                }
+                m.hostFocusError = "";
+                return res;
+            }
+            throw res || { error: "no readable reply" };
+        }).catch(function (e) {
+            if (ui.mcp === m && ui.session === s && !m.stopped) {
+                // Only the current focus is worth retrying.
+                if (s.focus && s.focus.seq === focus.seq) m.pendingHostFocus = focus;
+                m.hostFocusError = "Phones moved, but the chat room state did not update yet — retrying.";
+                m.error = m.hostFocusError;
+                updateMcpPanel();
+            }
+            return null;
+        });
+    }
+    function retryPendingHostFocus() {
+        var s = ui.session;
+        var m = ui.mcp;
+        if (!s || !m || !m.pendingHostFocus || m.stopped) return Promise.resolve(null);
+        var focus = m.pendingHostFocus;
+        if (!s.focus || s.focus.seq !== focus.seq || s.focus.topicId !== focus.topicId) {
+            m.pendingHostFocus = null; // superseded on the phones
+            return Promise.resolve(null);
+        }
+        return syncHostFocusToMcp(focus);
     }
     function createMcpBinding() {
         var s = ui.session;
@@ -2179,8 +4450,8 @@
             status(ui.mcp.error, true);
             return Promise.resolve(null);
         }
-        if (roomSkin(s) === "sexcapades") {
-            ui.mcp = { error: "Chat-AI sync is held out on this map pending its privacy/age-gate review. The paste-a-reply fallback still works." };
+        if (sexRoomGateBlocked(roomSkin(s))) {
+            ui.mcp = { error: "This is an 18+ Sex room: pass the age gate on sex.capades.io first, then create the chat-AI binding." };
             updateMcpPanel();
             status(ui.mcp.error, true);
             return Promise.resolve(null);
@@ -2193,7 +4464,7 @@
             var bindingCode = res && (res.binding_code || res.bind_secret);
             if (!res || res.error || !bindingId || !res.host_secret || !bindingCode) {
                 ui.mcp = { error: mcpErrorText(res,
-                    "The MCP room service did not return a binding. The paste-a-reply fallback still works.") };
+                    "The MCP room service did not return a binding.") };
                 updateMcpPanel();
                 status(ui.mcp.error, true);
                 return null;
@@ -2208,12 +4479,17 @@
                 lastEventAt: null, skin: payload.skin
             };
             renderLive(true);
-            status("Binding created. Copy the prompt into your Claude or ChatGPT chat — it binds itself and then moves every phone as it meanders.");
-            startMcpPolling();
-            return ui.mcp;
+            status("Binding created. Copy the prompt into your Claude or ChatGPT chat — it binds itself and must move every phone before discussing a different topic.");
+            flushCommentsToMcp();
+            var seed = s.focus ? syncHostFocusToMcp(s.focus, { seed: true })
+                : Promise.resolve(null);
+            return seed.then(function () {
+                if (ui.session === s && ui.mcp && !ui.mcp.stopped) startMcpPolling();
+                return ui.mcp;
+            });
         }).catch(function () {
             if (ui.session !== s) return null;
-            ui.mcp = { error: "Could not reach the MCP room service. The paste-a-reply fallback still works." };
+            ui.mcp = { error: "Could not reach the MCP room service." };
             updateMcpPanel();
             status(ui.mcp.error, true);
             return null;
@@ -2227,9 +4503,10 @@
             return Promise.resolve(null);
         }
         var text = mcpPromptText(m.bindingCode, m.skin || roomSkin(s), mcpAgendaPayload(s),
-            { serverContract: m.serverContract, roomCode: m.mcpRoomCode });
+            { serverContract: m.serverContract, roomCode: m.mcpRoomCode,
+              promptContext: promptContextFor(s.agenda) });
         return copyTextWithFallback(card, text, "[data-room-mcp-fallback]",
-            "Chat-AI prompt copied. Paste it into a chat whose host account has the Capades connector; it binds the room and moves every phone as it meanders.",
+            "Chat-AI prompt copied. Paste it into a chat whose host account has the Capades connector; it binds the room and must move every phone before discussing a different topic.",
             "Clipboard copy blocked — the chat-AI prompt is shown below; copy it manually into the chat.");
     }
     function ackMcpEvent(seq, ackStatus) {
@@ -2275,6 +4552,35 @@
             updateMcpPanel();
             return ackMcpEvent(seq, "rejected-wrong-skin");
         }
+        if (ev.type === "breadcrumb" || ev.kind === "breadcrumb") {
+            var crumbRes = recordBreadcrumbAsHost(ev.breadcrumb || ev);
+            updateMcpPanel();
+            return ackMcpEvent(seq, crumbRes.ok ? "applied" : "rejected-" + (crumbRes.error || "breadcrumb"))
+                .then(function () { return crumbRes; });
+        }
+        if (ev.type === "reasons" || ev.kind === "reasons") {
+            var highlights = normalizeReasonHighlights({
+                topicId: topicId, mode: ev.mode || "add",
+                reasons: ev.reasons || [], seq: seq,
+                source: "mcp-chat", at: ev.at || null
+            });
+            if (!highlights) {
+                updateMcpPanel();
+                return ackMcpEvent(seq, "rejected-unknown-reason");
+            }
+            return applyReasonHighlightsAsHost(highlights, { source: "mcp-chat" })
+                .then(function (res) {
+                    var ackStatus = res && res.ok ? "applied"
+                        : (res && res.needsApproval ? "pending-allow"
+                        : (res && res.error === "unknown-reason" ? "rejected-unknown-reason"
+                        : (res && res.error === "not-current-topic" ? "rejected-not-current-topic" : "error")));
+                    if (res && res.needsApproval) {
+                        queuePendingReasonHighlights(highlights, seq, "mcp-chat");
+                    }
+                    updateMcpPanel();
+                    return ackMcpEvent(seq, ackStatus).then(function () { return res; });
+                });
+        }
         return focusTopic(topicId, { source: "mcp-chat", mcpSeq: seq }).then(function (res) {
             var ackStatus = res && res.ok ? "applied"
                 : (res && res.needsApproval ? "pending-allow"
@@ -2301,7 +4607,8 @@
             return Promise.resolve(null);
         }
         m.inFlight = true;
-        return mcpPost({
+        return retryPendingHostFocus().then(function () {
+            return mcpPost({
             action: "poll", binding_id: m.bindingId, room_id: m.bindingId,
             host_secret: m.hostSecret, after_seq: m.afterSeq, since_seq: m.afterSeq
         }).then(function (res) {
@@ -2321,11 +4628,25 @@
                 return null;
             }
             m.error = "";
+            if (res.expires_at) m.expiresAt = res.expires_at;
             if (res.bound === true || res.status === "bound" ||
                 Number(res.bound_clients) > 0) m.bound = true;
             var events = (Array.isArray(res.events) ? res.events : [])
                 .filter(function (ev) { return ev && Number(ev.seq) > m.afterSeq; })
                 .sort(function (a, b) { return Number(a.seq) - Number(b.seq); });
+            // Host-phone moves echo back in the event list; they
+            // are already on the phones. Applying one would loop.
+            // A chat request the host superseded by moving manually
+            // (or rejected) must not drag the phones back either.
+            events = events.filter(function (ev) {
+                var own = ev.source && ev.source !== "mcp-chat";
+                var dead = ev.decision === "superseded" || ev.decision === "reject";
+                if (own || dead) {
+                    m.afterSeq = Math.max(m.afterSeq, Number(ev.seq));
+                    return false;
+                }
+                return true;
+            });
             var chain = Promise.resolve();
             events.forEach(function (ev) {
                 chain = chain.then(function () {
@@ -2344,6 +4665,7 @@
                 updateMcpPanel();
             }
             return null;
+        });
         });
     }
     function startMcpPolling() {
@@ -2393,15 +4715,22 @@
         Object.keys(s.members).forEach(function (id) {
             var m = s.members[id];
             var topicId = s.focus ? s.focus.topicId : (s.step >= 0 && s.questions[s.step] ? s.questions[s.step].id : null);
+            var consent = normalizeShareConsent(m.share, s.info);
+            var entitled = id === s.me ||
+                (topicId && shareAllowsTopic(s, id, consent, topicId));
             var mark = "";
-            if (topicId && !m.veil && m.done[topicId]) mark = " · done ✓";
+            if (topicId && entitled && !m.veil && m.done[topicId]) mark = " · done ✓";
             var vals = "";
-            if (topicId && m.ratings[topicId] != null &&
-                (s.role === "host" || (s.info && s.info.distribution === "everyone"))) {
-                if (!m.veil || s.role === "host") vals = ratingSummary(m.ratings[topicId], labels);
+            if (topicId && entitled && !m.veil && m.ratings[topicId] != null) {
+                vals = ratingSummary(m.ratings[topicId], labels);
+            }
+            var shareMark = "";
+            if (id === s.me || consent.audience === "group" ||
+                (consent.audience === "host" && s.role === "host") || m.veil) {
+                shareMark = " · " + shareConsentLabel(consent);
             }
             html += "<li>" + esc(m.name) + (id === s.me ? " (you)" : "") +
-                (m.admitted ? "" : " · waiting") + esc(mark) + esc(vals);
+                (m.admitted ? "" : " · waiting") + esc(shareMark) + esc(mark) + esc(vals);
             if (s.role === "host" && !m.admitted && id !== s.me) {
                 html += ' <button type="button" class="action-btn" data-room-admit="' + esc(id) + '">Approve</button>' +
                         ' <button type="button" class="action-btn" data-room-reject="' + esc(id) + '">Turn away</button>';
@@ -2440,6 +4769,31 @@
             if (named.length) html += '<p class="safety-hint">' + named.join("; ") + "</p>";
         }
         return html;
+    }
+    function commentHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        var list = "";
+        if (s.role === "host" && (s.comments || []).length) {
+            list = '<ul class="gw-link-log" data-room-comments>' +
+                s.comments.slice(-10).map(function (c) {
+                    return "<li><strong>" + esc(c.name) + "</strong>: " + esc(c.text) + "</li>";
+                }).join("") + "</ul>";
+        } else if ((s.myComments || []).length) {
+            list = '<ul class="gw-link-log" data-room-comments>' +
+                s.myComments.slice(-5).map(function (c) {
+                    return "<li>You: " + esc(c.text) + "</li>";
+                }).join("") + "</ul>";
+        }
+        return '<div data-room-comment-panel>' +
+            '<p class="safety-hint"><strong>Comment to the facilitator</strong> — ' +
+            (s.veil ? "sent anonymously (Veil on)" : "sent as " + esc(s.name || "you")) +
+            ", recorded on your device and in your receipt.</p>" + list +
+            '<textarea data-room-comment-text rows="2" maxlength="500" style="width:100%" ' +
+            'placeholder="Type a comment, or hold push-to-talk and speak" aria-label="Comment to the facilitator"></textarea>' +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn" data-room-push-talk>Hold to talk</button>' +
+            '<button type="button" class="action-btn primary" data-room-send-comment>Send comment</button>' +
+            "</div></div>";
     }
     function nudgeHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
@@ -2485,6 +4839,359 @@
             btn.setAttribute("aria-pressed", String(on));
         });
     }
+    function setGuestFocus(on) {
+        // A QR guest lands on the widget, not the whole Sentinel
+        // workbench: GibberWear, guide setup and every other card
+        // leave the guest viewport while the room session lasts.
+        if (document.body && document.body.classList) {
+            document.body.classList.toggle("sx-room-guest-focus", !!on);
+        }
+        if (ui.root) ui.root.setAttribute("data-room-role", on ? "guest" : "");
+    }
+    function sharingHtml(s) {
+        if (!s || (s.role !== "host" && !s.admitted)) return "";
+        var consent = normalizeShareConsent(s.share, s.info);
+        var ceiling = roomShareCeiling(s.info);
+        var audienceOptions = '<option value="private"' +
+            (consent.audience === "private" ? " selected" : "") + '>Private — share nothing (default)</option>';
+        if (s.role !== "host") {
+            audienceOptions += '<option value="host"' +
+                (consent.audience === "host" ? " selected" : "") + '>Host only</option>';
+        }
+        if (ceiling === "group") {
+            audienceOptions += '<option value="group"' +
+                (consent.audience === "group" ? " selected" : "") + '>Whole group</option>';
+        }
+        return '<div data-room-sharing style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
+            '<p class="safety-hint" style="margin-top:0"><strong>Rating sharing</strong> — private by default. ' +
+            'Opt in only if you want ' + (ceiling === "group"
+                ? 'the host or whole group' : 'the host') +
+            ' to see your ratings. Agenda topics only unless you explicitly choose all-map. ' +
+            'Veil overrides sharing. Revoke any time; revoking clears the shared room copy.</p>' +
+            '<div class="safety-row">' +
+            '<label class="safety-field"><span>Share with</span>' +
+            '<select data-room-share-audience>' + audienceOptions + '</select></label>' +
+            '<label class="safety-field"><span>Scope</span>' +
+            '<select data-room-share-scope>' +
+            '<option value="agenda"' + (consent.scope === "agenda" ? " selected" : "") + '>Agenda topics only</option>' +
+            '<option value="all"' + (consent.scope === "all" ? " selected" : "") + '>All-map (explicit)</option>' +
+            '</select></label>' +
+            '<label class="safety-pre-item"><input type="checkbox" data-room-share-veil' +
+            (s.veil ? " checked" : "") + '> <span>Veil — private values + completion</span></label>' +
+            '<button type="button" class="action-btn" data-room-share-revoke' +
+            (consent.audience === "private" && !s.veil ? " disabled" : "") +
+            '>Revoke sharing</button></div>' +
+            '<p class="safety-hint">Current: <strong>' + esc(shareConsentLabel(
+                Object.assign({}, consent, { veiled: !!s.veil }))) + '</strong>' +
+            (ceiling !== "group" && s.role === "host"
+                ? ' — this room allows host-only opt-ins, so there is no group audience for your own ratings.'
+                : '') + '</p></div>';
+    }
+
+    function ownReasonWeights(topicId) {
+        var pid = ownProfileId();
+        if (!pid || typeof window === "undefined" ||
+            typeof window.__sxGetReasonWeights !== "function") return {};
+        try { return window.__sxGetReasonWeights(pid, topicId) || {}; }
+        catch (e) { return {}; }
+    }
+    function reasonPanelHtml(s, topicId) {
+        if (!s || !topicId || (s.role !== "host" && !s.admitted)) return "";
+        var groups = topicReasonGroups(topicId);
+        if (!groups.length) return "";
+        var current = s.reasonHighlights[topicId] || null;
+        var active = {}, history = {}, currentOrder = {};
+        (current ? current.reasons : []).forEach(function (r) { active[reasonHighlightKey(r)] = r; });
+        (current ? current.historyReasons || current.reasons : []).forEach(function (r) { history[reasonHighlightKey(r)] = r; });
+        (current ? current.currentReasons || [] : []).forEach(function (r, i) { currentOrder[reasonHighlightKey(r)] = i; });
+        var weights = ownReasonWeights(topicId);
+        var labels = flankLabels();
+        var flankLabel = function (flank) {
+            if (flank === "give") return "Give";
+            if (flank === "receive") return "Receive";
+            if (flank === "receptivity") return labels[1];
+            return labels[0];
+        };
+        var now = Date.now(), entries = [], original = 0;
+        groups.forEach(function (group) {
+            group.reasons.forEach(function (reason) {
+                var refs = Object.keys(history).map(function (k) { return history[k]; })
+                    .filter(function (r) { return r.reasonId === reason.reasonId; });
+                var weight = weights[reason.reasonId];
+                var selected = !!(weight && weight.source === "manual" && Number(weight.weight) > 0);
+                if (!refs.length) {
+                    refs = [{ reasonId: reason.reasonId, poleKey: group.poleKey,
+                        flank: selected && weight.flank ? weight.flank :
+                            (labels[0] === "Give" ? "give" : "advocacy"), state: null }];
+                }
+                refs.forEach(function (ref) {
+                    var key = reasonHighlightKey(ref);
+                    var isCurrent = Object.prototype.hasOwnProperty.call(currentOrder, key);
+                    var isActive = !!active[key];
+                    var isEarlier = !!history[key] && !isCurrent;
+                    var isSelected = selected && (!weight.flank || weight.flank === ref.flank);
+                    entries.push({ group: group, reason: reason, ref: ref, key: key,
+                        original: original++, isCurrent: isCurrent, isActive: isActive,
+                        isEarlier: isEarlier, isSelected: isSelected,
+                        bucket: isCurrent ? 0 : (isEarlier || isSelected ? 1 : 2),
+                        addressedOrder: ref.addressedOrder || 0 });
+                });
+            });
+        });
+        // Live-encounter order only; canonical skin order untouched:
+        // current addressed, earlier discussed newest-first, then
+        // untouched in original order.
+        entries.sort(function (a, b) {
+            if (a.bucket !== b.bucket) return a.bucket - b.bucket;
+            if (a.bucket === 0) return currentOrder[a.key] - currentOrder[b.key];
+            if (a.bucket === 1 && a.addressedOrder !== b.addressedOrder)
+                return b.addressedOrder - a.addressedOrder;
+            return a.original - b.original;
+        });
+        var unsignaled = undiscussedReasonPicks(s, topicId)
+            .filter(function (pick) { return !pick.signaled; });
+        var html = '<section data-room-reasons aria-label="Reasons for this topic">' +
+            '<p class="safety-hint" style="margin-top:0"><strong>Reasons</strong> — ' +
+            (current && current.reasons.length
+                ? 'currently discussed reasons are first, earlier ones next, untouched ones after. Tap any reason — discussed or not — to tag it influential in your pole selection; choose as many as fit. A highlight is only a pointer to an existing map reason — not endorsement, and not your personal reason. Tags stay private on your own profile, never move your rating, and are not sent anywhere unless you signal them below.'
+                : 'tap any reason to tag it influential in your pole selection, even before the facilitator discusses it. When a reason is discussed it will move to the top, shade and flash here. Tags stay private and are not sent anywhere unless you signal them below.') +
+            '</p>' +
+            (unsignaled.length
+                ? '<p class="safety-hint"><button type="button" class="action-btn" data-room-signal-reasons>' +
+                  'Signal Steward about ' + unsignaled.length + ' undiscussed pick' +
+                  (unsignaled.length === 1 ? '' : 's') + '</button> ' +
+                  'Optional: sends only those reason texts and your username (anonymous if Veiled) so the Steward discusses them — even if everyone assents, since the same rating may rest on different reasons. Without this, your tags stay private.</p>'
+                : '') +
+            '<div data-room-reason-list>';
+        entries.forEach(function (e) {
+            var ref = e.ref, group = e.group, reason = e.reason;
+            var tappable = true; // discussed or not (2026-12-16)
+            var flash = (s._flashReasonKeys[topicId + "|" + e.key] || 0) > now;
+            html += '<button type="button" data-room-reason' +
+                ' data-reason-id="' + esc(reason.reasonId) + '"' +
+                ' data-pole-key="' + esc(group.poleKey) + '"' +
+                ' data-flank="' + esc(ref.flank) + '"' +
+                ' data-state="' + esc(ref.state || "") + '"' +
+                ' data-reason-bucket="' + (e.isCurrent ? "current" : e.isEarlier ? "earlier" : "untouched") + '"' +
+                ' aria-pressed="' + !!e.isSelected + '"' +
+                (tappable ? '' : ' disabled') +
+                ' class="sx-room-reason' +
+                (e.isActive ? ' is-discussed is-' + esc(ref.state) : '') +
+                (e.isCurrent ? ' is-current' : e.isEarlier ? ' is-earlier' : '') +
+                (e.isSelected ? ' is-influential' : '') +
+                (flash ? ' is-flash' : '') + '">' +
+                '<span data-room-reason-mark aria-hidden="true">' +
+                (e.isSelected ? '✓' : (e.isActive ? '●' : '○')) + '</span>' +
+                '<span data-room-reason-text>' + esc(reason.text) + '</span>' +
+                '<span data-room-reason-meta>' + esc(group.poleLabel) + ' · ' + esc(flankLabel(ref.flank)) +
+                (e.isSelected ? ' · influential in your pole selection' :
+                    e.isCurrent ? ' · now — tap to tag influential' :
+                    e.isEarlier && e.isActive ? ' · earlier — tap to tag influential' :
+                    e.isEarlier ? ' · earlier — tap to tag influential' :
+                    ' · not discussed yet — tap to tag influential') +
+                '</span></button>';
+        });
+        return html + '</div></section>';
+    }
+    function updateReasonPanel(force) {
+        var s = ui.session;
+        if (!s || !ui.root || !s.focus) return false;
+        var panel = ui.root.querySelector("[data-room-reasons]");
+        // Never reorder under a finger/keyboard focus: queue the
+        // refresh until interaction ends (pointerup/focusout timer).
+        var interacting = panel && (ui._reasonPanelPointerDown ||
+            (document.activeElement && panel.contains(document.activeElement)));
+        if (interacting && !force) {
+            ui._reasonPanelPending = true;
+            clearTimeout(ui._reasonPanelTimer);
+            ui._reasonPanelTimer = setTimeout(function () {
+                if (ui._reasonPanelPending) { ui._reasonPanelPending = false; updateReasonPanel(true); }
+            }, 1200);
+            return false;
+        }
+        var html = reasonPanelHtml(s, s.focus.topicId);
+        if (!html) {
+            if (panel) panel.remove();
+            return true;
+        }
+        /* Scroll stability (2026-12-16): selecting a reason, a
+           rating update, or a sync refresh must never reset the
+           list to the top or yank the reader. Capture the first
+           visible reason as anchor with its offset, replace, then
+           restore that anchor's position. Only a topic change
+           (new panel topic) starts at the top, where the current
+           reasons sit. */
+        var oldList = panel && panel.querySelector("[data-room-reason-list]");
+        var sameTopic = !!(panel && panel.getAttribute("data-room-reasons-topic") === s.focus.topicId);
+        var anchor = null;
+        if (oldList && sameTopic) {
+            var listRect = oldList.getBoundingClientRect();
+            var btns = oldList.querySelectorAll("[data-room-reason]");
+            for (var i = 0; i < btns.length; i++) {
+                var r = btns[i].getBoundingClientRect();
+                if (r.bottom > listRect.top + 1) {
+                    anchor = { id: btns[i].getAttribute("data-reason-id"),
+                        flank: btns[i].getAttribute("data-flank"),
+                        offset: r.top - listRect.top,
+                        scrollTop: oldList.scrollTop };
+                    break;
+                }
+            }
+            if (!anchor) anchor = { scrollTop: oldList.scrollTop };
+        }
+        if (panel) {
+            var wrap = document.createElement("div");
+            wrap.innerHTML = html;
+            panel.replaceWith(wrap.firstElementChild);
+            panel = ui.root.querySelector("[data-room-reasons]");
+        } else {
+            var widget = ui.root.querySelector("[data-room-canonical-widget]");
+            if (!widget) return false;
+            widget.insertAdjacentHTML("afterend", html);
+            panel = ui.root.querySelector("[data-room-reasons]");
+        }
+        if (panel) panel.setAttribute("data-room-reasons-topic", s.focus.topicId);
+        var list = panel && panel.querySelector("[data-room-reason-list]");
+        if (list && anchor) {
+            var restored = false;
+            if (anchor.id) {
+                var next = list.querySelectorAll("[data-room-reason]");
+                for (var j = 0; j < next.length; j++) {
+                    if (next[j].getAttribute("data-reason-id") === anchor.id &&
+                        next[j].getAttribute("data-flank") === anchor.flank) {
+                        list.scrollTop += next[j].getBoundingClientRect().top -
+                            list.getBoundingClientRect().top - anchor.offset;
+                        restored = true;
+                        break;
+                    }
+                }
+            }
+            if (!restored) list.scrollTop = anchor.scrollTop || 0;
+        }
+        return true;
+    }
+    /* Undiscussed influential picks (2026-12-16): tagging any
+       reason is private by default. Picks made before a reason
+       has ever been discussed are remembered for this session so
+       the person may explicitly Signal Steward about them; the
+       signal (comment channel) is the consent boundary — only
+       the named reasons and username (anonymous when Veiled)
+       travel, never the rest of their tags or their rating. */
+    function undiscussedReasonPicks(s, topicId) {
+        var byTopic = (s && s._undiscussedReasonPicks) || {};
+        var picks = byTopic[topicId] || {};
+        return Object.keys(picks).map(function (k) { return picks[k]; });
+    }
+    function signalUndiscussedReasons() {
+        var s = ui.session;
+        if (!s || !s.focus) return Promise.resolve({ ok: false, error: "no-room" });
+        var picks = undiscussedReasonPicks(s, s.focus.topicId)
+            .filter(function (pick) { return !pick.signaled; });
+        if (!picks.length) {
+            status("No undiscussed picks to signal. Tag a not-yet-discussed reason first.", true);
+            return Promise.resolve({ ok: false, error: "no-undiscussed-picks" });
+        }
+        var prefix = "[undiscussed influential reason] I tagged " +
+            (picks.length === 1 ? "a reason" : "reasons") +
+            " influential before discussion. Please consider discussing " +
+            (picks.length === 1 ? "it" : "them") +
+            ", even if assent looks unanimous: ";
+        var included = [], text = prefix;
+        picks.forEach(function (pick) {
+            var item = "\u201c" + pick.text + "\u201d (" + pick.poleLabel +
+                " \u00b7 " + pick.flank + ")";
+            var next = text + (included.length ? "; " : "") + item;
+            if (next.length <= 500) { text = next; included.push(pick); }
+        });
+        if (!included.length) {
+            var first = picks[0];
+            text = (prefix + "\u201c" + first.text + "\u201d (" +
+                first.poleLabel + " \u00b7 " + first.flank + ")").slice(0, 500);
+            included = [first];
+        }
+        return sendRoomComment(text).then(function (res) {
+            if (res && res.ok) {
+                included.forEach(function (pick) { pick.signaled = true; });
+                status("Steward signaled about " + included.length +
+                    " undiscussed pick" + (included.length === 1 ? "" : "s") +
+                    (s.veil ? " anonymously" : " as " + (s.name || "Guest")) +
+                    ". Only those named reasons were sent; your other tags and rating stay private.");
+                updateReasonPanel(true);
+            }
+            return res;
+        });
+    }
+    function toggleInfluentialReason(btn) {
+        var s = ui.session;
+        if (!s || !s.focus || !btn) return false;
+        var topicId = s.focus.topicId;
+        var ref = normalizeReasonRef({
+            reasonId: btn.getAttribute("data-reason-id"),
+            poleKey: btn.getAttribute("data-pole-key"),
+            flank: btn.getAttribute("data-flank"),
+            state: btn.getAttribute("data-state") || "discussed"
+        });
+        if (!ref || !validateReasonHighlights({
+            topicId: topicId, mode: "add", reasons: [ref]
+        })) return false;
+        var current = s.reasonHighlights[topicId];
+        var discussedEver = !!(current &&
+            (current.historyReasons || current.reasons).some(function (r) {
+                return reasonHighlightKey(r) === reasonHighlightKey(ref);
+            }));
+        var identity = ensureOwnRecordingProfile(s.name);
+        if (!identity.pid) {
+            status("Not recording — load your own profile before tagging a reason influential.", true);
+            return false;
+        }
+        var weights = ownReasonWeights(topicId);
+        var prior = weights[ref.reasonId];
+        var selected = !!(prior && prior.source === "manual" &&
+            Number(prior.weight) > 0 && (!prior.flank || prior.flank === ref.flank));
+        var ok = false;
+        if (selected) {
+            ok = typeof window.__sxClearReasonWeight === "function" &&
+                window.__sxClearReasonWeight(identity.pid, topicId, ref.reasonId);
+            if (ok) {
+                var picksByTopic = s._undiscussedReasonPicks || {};
+                var topicPicks = picksByTopic[topicId] || {};
+                var wasSignaled = !!(topicPicks[reasonHighlightKey(ref)] &&
+                    topicPicks[reasonHighlightKey(ref)].signaled);
+                delete topicPicks[reasonHighlightKey(ref)];
+                status("Influential tag removed from your own profile." +
+                    (wasSignaled ? " The signal you already sent cannot be unsent." : ""));
+            }
+        } else {
+            ok = typeof window.__sxSetReasonWeight === "function" &&
+                window.__sxSetReasonWeight(identity.pid, topicId, ref.reasonId,
+                    100, "manual", ref.flank);
+            if (ok) {
+                if (!discussedEver) {
+                    var groups = topicReasonGroups(topicId), found = null;
+                    groups.forEach(function (group) {
+                        group.reasons.forEach(function (reason) {
+                            if (reason.reasonId === ref.reasonId)
+                                found = { text: reason.text, poleLabel: group.poleLabel };
+                        });
+                    });
+                    s._undiscussedReasonPicks = s._undiscussedReasonPicks || {};
+                    s._undiscussedReasonPicks[topicId] =
+                        s._undiscussedReasonPicks[topicId] || {};
+                    s._undiscussedReasonPicks[topicId][reasonHighlightKey(ref)] = {
+                        reasonId: ref.reasonId, poleKey: ref.poleKey,
+                        flank: ref.flank, text: found ? found.text : ref.reasonId,
+                        poleLabel: found ? found.poleLabel : ref.poleKey,
+                        signaled: false
+                    };
+                }
+                status("Tagged influential in your pole selection, on your own profile. Your rating did not move, and the tap was not sent anywhere." +
+                    (discussedEver ? "" :
+                        " It has not been discussed yet — use Signal Steward only if you want the facilitator told."));
+            }
+        }
+        if (ok) updateReasonPanel();
+        return !!ok;
+    }
     function renderLive(force) {
         var card = ui.root;
         if (!card) return;
@@ -2492,14 +5199,19 @@
         var home = card.querySelector("[data-room-home]");
         var s = ui.session;
         if (!s) {
+            setGuestFocus(false);
             live.hidden = true; home.hidden = false; ui.renderSig = "";
             if (ui.clockTimer) { clearInterval(ui.clockTimer); ui.clockTimer = null; }
             return;
         }
+        setGuestFocus(s.role !== "host");
         home.hidden = true;
         live.hidden = false;
         var labels = flankLabels();
-        var identity = ownProfileIdentity();
+        // Covers a tab that joined before this fix / profile was
+        // switched to a sample mid-room: never leave an admitted
+        // phone with a silently disabled widget.
+        var identity = ensureOwnRecordingProfile(s.name);
         var pid = identity.pid;
         var sig = JSON.stringify({
             role: s.role, admitted: !!s.admitted, rejected: !!s.rejected,
@@ -2508,6 +5220,7 @@
             identity: [identity.name, identity.uuid, identity.recording, identity.reason],
             mcpBinding: ui.mcp && ui.mcp.bindingId ? ui.mcp.bindingId : null,
             timer: [s.agendaStartedAt, s.agendaPausedElapsed],
+            share: s.share, veil: !!s.veil,
             members: Object.keys(s.members).sort().map(function (id) {
                 var m = s.members[id]; return [id, m.name, m.admitted];
             })
@@ -2516,12 +5229,16 @@
             // Rating/completion polls update the roster only; never
             // remount the widget under someone's finger.
             live.querySelector("[data-room-members]").innerHTML = membersHtml(s, labels);
+            updateReasonPanel();
             updateNudgePanel();
             updateMcpPanel();
             return;
         }
         ui.renderSig = sig;
         var html = "";
+        var headerHtml = "", agendaHtml = "", rosterHtml = "",
+            pendingHtml = "", topicHtml = "", receiptHtml = "",
+            hostHtml = "", leaveHtml = "";
         if (s.rejected) {
             html += '<p class="safety-hint">The host did not admit you to this room.</p>' +
                 '<div class="safety-row"><button type="button" class="action-btn" data-room-leave>Back</button></div>';
@@ -2529,36 +5246,38 @@
             return;
         }
         if (s.role === "host") {
-            html += '<p class="safety-hint">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +
+            headerHtml += '<p class="safety-hint">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +
                 'key phrase <strong>' + esc(s.phrase) + '</strong><br>' +
                 (s.info.approval ? "You approve each joiner. " : "Holding the code is enough to join. ") +
-                (s.info.distribution === "everyone" ? "Everyone receives everyone's profile." : "Profiles come to you only.") + "</p>" +
+                "Ratings are private by default; participants may opt in to share with " +
+                (roomShareCeiling(s.info) === "group" ? "you or the whole group." : "you only.") + "</p>" +
                 '<div data-room-qr></div><p class="safety-hint" data-room-link></p>';
         } else {
-            html += '<p class="safety-hint">Room <strong>' + esc(s.code) + '</strong> · hosted by ' + esc(s.info.hostName || "the host") + " · " +
-                (s.info.distribution === "everyone" ? "everyone receives everyone's profile" : "only the host receives profiles") +
+            headerHtml += '<p class="safety-hint">Room <strong>' + esc(s.code) + '</strong> · hosted by ' + esc(s.info.hostName || "the host") + " · " +
+                "ratings private by default; opt-in sharing with " +
+                (roomShareCeiling(s.info) === "group" ? "host or group" : "host only") +
                 (s.admitted ? "" : " · <strong>waiting for host approval</strong>") + "</p>";
         }
-        html += identityLineHtml(identity);
+        var identityHtml = identityLineHtml(identity);
         if (s.agenda) {
-            html += '<p class="safety-hint" data-room-agenda-live><strong>' + esc(s.agenda.source) + '</strong> · ' +
+            agendaHtml += '<p class="safety-hint" data-room-agenda-live><strong>' + esc(s.agenda.source) + '</strong> · ' +
                 s.agenda.steps.length + ' steps · ' + s.agenda.topicIds.length + ' topics' +
                 (s.agenda.operation ? ' · ' + esc(s.agenda.operation) : '') + '</p>';
-            html += '<ol data-room-agenda-steps style="margin:6px 0;padding-left:22px">';
+            agendaHtml += '<ol data-room-agenda-steps style="margin:6px 0;padding-left:22px">';
             s.agenda.steps.forEach(function (st, i) {
                 var on = s.focus && s.focus.stepIndex === i;
-                html += '<li data-room-agenda-step="' + i + '"' + (on ? ' aria-current="step"' : '') +
+                agendaHtml += '<li data-room-agenda-step="' + i + '"' + (on ? ' aria-current="step"' : '') +
                     ' style="border-radius:4px;padding:3px 6px;' + (on ? 'outline:2px solid #38bdf8;background:rgba(56,189,248,.10)' : '') + '">' +
                     (st.start != null ? '[' + fmtClock(st.start) + '–' + fmtClock(st.end) + '] ' : '') +
                     '<strong>' + esc(st.activity) + '</strong>' +
                     ((st.topicIds || []).length ? ' — ' + st.topicIds.map(function (tid) { return esc(topicLabel(tid)); }).join(', ') : '') +
                     (st.note ? '<br><span class="safety-hint">' + esc(st.note) + '</span>' : '') + '</li>';
             });
-            html += '</ol><p class="safety-hint" data-room-clock></p>';
+            agendaHtml += '</ol><p class="safety-hint" data-room-clock></p>';
         }
-        html += '<ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
+        rosterHtml = '<ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
         if (s.role === "host" && s.pendingFocus) {
-            html += '<div data-room-pending-focus style="border:1px solid #92400e;border-radius:8px;padding:10px;margin:8px 0">' +
+            pendingHtml += '<div data-room-pending-focus style="border:1px solid #92400e;border-radius:8px;padding:10px;margin:8px 0">' +
                 '<p class="safety-hint">' + (s.pendingFocus.source === "mcp-chat" ? "Chat AI" : "Steward") +
                 ' wants to bring in <strong>' + esc(s.pendingFocus.label) +
                 '</strong>, outside the agreed agenda. Allow it?</p>' +
@@ -2568,31 +5287,31 @@
         var q2 = s.focus ? { id: s.focus.topicId, label: topicLabel(s.focus.topicId) }
             : (s.step >= 0 ? s.questions[s.step] : null);
         if (!q2) {
-            html += '<p class="safety-hint">' + (s.role === "host"
+            topicHtml += '<p class="safety-hint">' + (s.role === "host"
                 ? "When your group is in, start the first topic — or invite the Steward and let it meander."
                 : "Waiting for the host or Steward to focus the first topic…") + "</p>";
         } else {
             var stepLabel = s.focus && s.agenda && s.focus.stepIndex >= 0
                 ? "Step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length + " · "
                 : "";
-            html += '<p data-room-step><strong>' + esc(stepLabel) + esc(q2.label) + "</strong></p>";
+            topicHtml += '<p data-room-step><strong>' + esc(stepLabel) + esc(q2.label) + "</strong></p>";
             if (s.role === "host" || s.admitted) {
                 if (isMapTopic(q2.id)) {
-                    html += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>' +
-                        '<p class="safety-hint">' + (pid
-                            ? "Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile and sends sealed."
-                            : "Not recording — load your own profile to rate. The widget is shown inert until then.") + "</p>";
+                    topicHtml += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>' +
+                        (pid ? '<p class="safety-hint">Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is shared sealed only if you opted in below.</p>' : "");
+                    topicHtml += reasonPanelHtml(s, q2.id);
                 } else {
                     var mine = (s.myRatings && s.myRatings[q2.id]) || {};
-                    html += '<div data-room-rate>' +
+                    topicHtml += '<div data-room-rate>' +
                         flankRow("a", labels[0], mine.a) + flankRow("b", labels[1], mine.b) +
                         '<p class="safety-hint">Each side stands on its own — they are never averaged. Leave a side unticked for “no position”.</p>' +
-                        '<div class="safety-row"><button type="button" class="action-btn primary" data-room-send-rating>Send my rating (sealed)</button></div></div>';
+                        '<div class="safety-row"><button type="button" class="action-btn primary" data-room-send-rating>Save my rating</button></div></div>';
                 }
             }
         }
-        html += nudgeHtml(s);
-        html += '<div class="safety-row">' +
+        var nudge = nudgeHtml(s);
+        var shareHtml = sharingHtml(s);
+        receiptHtml += '<div class="safety-row">' +
             '<button type="button" class="action-btn" data-room-own-receipt' +
             (identity.recording ? "" : " disabled") +
             ">Copy my room receipt</button></div>" +
@@ -2602,7 +5321,7 @@
             '<textarea data-room-receipt-fallback hidden readonly rows="6" style="width:100%" aria-label="Your room receipt for manual copy"></textarea>';
         if (s.role === "host") {
             var timed = s.agenda && s.agenda.steps.some(function (st) { return st.start != null; });
-            html += '<div class="safety-row">' +
+            hostHtml += '<div class="safety-row">' +
                 '<button type="button" class="action-btn" data-room-back>Back</button>' +
                 '<button type="button" class="action-btn primary" data-room-advance>' +
                 (!q2 ? "Start first topic" : (s.step >= s.questions.length - 1 ? "Last topic" : "Next topic")) + "</button>" +
@@ -2610,17 +5329,22 @@
                     (s.agendaStartedAt && s.agendaPausedElapsed == null ? "Pause agenda timer" : "Start agenda timer") + "</button>" : "") +
                 '<button type="button" class="action-btn" data-room-close>Close room</button></div>';
             if (s.questions.length) {
-                html += '<div class="safety-row"><label class="safety-field"><span>Focus topic</span>' +
+                hostHtml += '<div class="safety-row"><label class="safety-field"><span>Focus topic</span>' +
                     '<select data-room-focus-select>' + s.questions.map(function (q) {
                         return '<option value="' + esc(q.id) + '"' + (q2 && q.id === q2.id ? ' selected' : '') + '>' + esc(q.label) + '</option>';
                     }).join("") + '</select></label>' +
                     '<button type="button" class="action-btn" data-room-focus-topic>Show on every phone</button></div>';
             }
-            html += mcpPanelHtml(s);
-            html += '<div class="safety-card" data-room-external-ai>' +
+            hostHtml += facilitatorModeHtml();
+            hostHtml += mcpPanelHtml(s);
+            /* DISABLED 2026-12-16 — MCP supersedes the paste-a-reply
+               another-tab section. Preserved verbatim, commented out,
+               rather than deleted; externalPromptText/applyPastedReply
+               remain above for marker-route reuse or revival.
+            hostHtml += '<div class="safety-card" data-room-external-ai>' +
                 '<h4>Use an AI in another tab — no key needed</h4>' +
                 '<p class="safety-hint"><strong>Step 1:</strong> copy the room prompt and paste it into any AI chat tab (ChatGPT, Claude, Gemini). ' +
-                'It carries the agenda, the current topic, and the silent-vote counts. Copy again any time for fresh room state.</p>' +
+                'It carries the full map with poles and reasons, the voices, timing, Discussion/Story form, the agenda, the current topic, and the silent-vote counts. Copy again any time for fresh room state.</p>' +
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-copy-prompt>1 · Copy room prompt</button></div>' +
                 '<textarea data-room-prompt-fallback hidden readonly rows="6" style="width:100%" aria-label="Room prompt for manual copy"></textarea>' +
                 '<p class="safety-hint"><strong>Step 2:</strong> paste the AI\'s reply here and Apply — every phone moves to the topic it took up. ' +
@@ -2631,8 +5355,24 @@
                 (ui.readAloud ? " checked" : "") +
                 '> <span>Read applied replies aloud (the focus marker is silent — never spoken)</span></label>' +
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-apply-reply>2 · Apply reply — move every phone</button></div></div>';
+            */
         } else {
-            html += '<div class="safety-row"><button type="button" class="action-btn" data-room-leave>Leave room</button></div>';
+            leaveHtml = '<div class="safety-row"><button type="button" class="action-btn" data-room-leave>Leave room</button></div>';
+        }
+        if (s.role === "host") {
+            html = headerHtml + identityHtml + agendaHtml + rosterHtml +
+                pendingHtml + topicHtml + floorHtml(s) + commentHtml(s) + shareHtml + nudge + receiptHtml + hostHtml;
+        } else {
+            // Guest phone: the current widget is the page. Only the
+            // participant's own controls stay out — rate, rating
+            // sharing opt-in, silent nudge, leave. Room code,
+            // agenda, roster and receipt wait behind one disclosure.
+            html = (s.admitted ? "" : headerHtml) + topicHtml + identityHtml +
+                commentHtml(s) + shareHtml + nudge + leaveHtml +
+                '<details class="sentinel-disclosure" data-room-details>' +
+                '<summary>Room details</summary>' +
+                (s.admitted ? headerHtml : "") + agendaHtml + rosterHtml +
+                receiptHtml + "</details>";
         }
         live.innerHTML = html;
 
@@ -2717,23 +5457,65 @@
         importRoomKey: importRoomKey, exportRoomKey: exportRoomKey,
         makeKeyPair: makeKeyPair, exportPub: exportPub, pairwiseKey: pairwiseKey,
         roomCode: roomCode, keyPhrase: keyPhrase, FREE_JOINERS: FREE_JOINERS,
+        parseRoomQrPayload: parseRoomQrPayload, acceptRoomQrPayload: acceptRoomQrPayload,
+        startRoomQrScan: startRoomQrScan, stopRoomQrScan: stopRoomQrScan,
+        decodeRoomQrPhoto: decodeRoomQrPhoto,
         normalizeAgenda: normalizeAgenda, agendaQuestions: agendaQuestions,
+        normalizeReasonRef: normalizeReasonRef,
+        normalizeReasonHighlights: normalizeReasonHighlights,
+        validateReasonHighlights: validateReasonHighlights,
+        topicReasonGroups: topicReasonGroups,
+        extractRoomReasons: extractRoomReasons,
+        reasonHighlightProtocol: reasonHighlightProtocol,
+        taxoPolemicsProtocol: taxoPolemicsProtocol,
+        extractRoomBreadcrumb: extractRoomBreadcrumb,
+        normalizeBreadcrumb: normalizeBreadcrumb,
+        breadcrumbNoteText: breadcrumbNoteText,
+        recordBreadcrumbAsHost: recordBreadcrumbAsHost,
+        applyReasonHighlightsAsHost: applyReasonHighlightsAsHost,
+        reasonPanelHtml: reasonPanelHtml,
+        toggleInfluentialReason: toggleInfluentialReason,
+        undiscussedReasonPicks: undiscussedReasonPicks,
+        signalUndiscussedReasons: signalUndiscussedReasons,
         agendaStepForTopic: agendaStepForTopic, extractRoomFocus: extractRoomFocus,
-        focusInstruction: focusInstruction, collectAgenda: collectAgenda,
+        focusInstruction: focusInstruction, mandatoryTopicSyncProtocol: mandatoryTopicSyncProtocol,
+        FACILITATOR_MODES: FACILITATOR_MODES, normalizeFacilitatorMode: normalizeFacilitatorMode,
+        defaultFacilitatorMode: defaultFacilitatorMode, currentFacilitatorMode: currentFacilitatorMode,
+        facilitatorModeText: facilitatorModeText, facilitatorModeHtml: facilitatorModeHtml,
+        setFacilitatorMode: setFacilitatorMode, ensureOwnRecordingProfile: ensureOwnRecordingProfile, collectAgenda: collectAgenda,
+        richPromptContextText: richPromptContextText, promptContextFor: promptContextFor, oneFlushPipelineText: oneFlushPipelineText,
         agendaFromPromptOpts: agendaFromPromptOpts, promptFocusInstruction: promptFocusInstruction,
         roomStateForLlm: roomStateForLlm, applyLlmReply: applyLlmReply,
         externalPromptText: externalPromptText,
         stripForSpeech: stripForSpeech, speakText: speakText,
         focusTopic: focusTopic, openAgendaRoom: openAgendaRoom,
         allowPendingFocus: allowPendingFocus, rejectPendingFocus: rejectPendingFocus,
+        normalizeFloorState: normalizeFloorState, applyFloorAction: applyFloorAction,
+        tapFloor: tapFloor, handleFloorIntent: handleFloorIntent, floorHtml: floorHtml,
+        FLOOR_IDLE_MS: FLOOR_IDLE_MS,
         normalizeNudge: normalizeNudge, nudgeTally: nudgeTally,
         nudgeSummaryText: nudgeSummaryText, sendNudge: sendNudge,
+        defaultShareConsent: defaultShareConsent,
+        normalizeShareConsent: normalizeShareConsent,
+        roomShareCeiling: roomShareCeiling,
+        shareScopeAllows: shareScopeAllows,
+        shareRecipientAllows: shareRecipientAllows,
+        shareAllowsTopic: shareAllowsTopic,
+        shareConsentLabel: shareConsentLabel,
+        ownSharedRatings: ownSharedRatings,
+        sendShareSnapshot: sendShareSnapshot,
+        setSharing: setSharing,
+        sendRatingRecord: sendRatingRecord,
+        sharingHtml: sharingHtml,
         ownProfileIdentity: ownProfileIdentity, profileUuidFor: profileUuidFor,
         buildOwnReceipt: buildOwnReceipt, ownReceiptText: ownReceiptText,
+            normalizeRoomComment: normalizeRoomComment, sendRoomComment: sendRoomComment,
+        hasAgeGatePass: hasAgeGatePass, sexRoomGateBlocked: sexRoomGateBlocked,
         mcpCreatePayload: mcpCreatePayload, mcpAgendaPayload: mcpAgendaPayload,
         mcpPromptText: mcpPromptText, createMcpBinding: createMcpBinding,
         pollMcpOnce: pollMcpOnce, applyMcpEvent: applyMcpEvent,
-        ackMcpEvent: ackMcpEvent, stopMcpPolling: stopMcpPolling,
+        ackMcpEvent: ackMcpEvent, syncHostFocusToMcp: syncHostFocusToMcp,
+        stopMcpPolling: stopMcpPolling,
         stopMcpBinding: stopMcpBinding, roomStateAggregateText: roomStateAggregateText,
         MCP_ROOM_URL: MCP_ROOM_URL, MCP_POLL_MS: MCP_POLL_MS,
         _setMcpTransport: function (fn) { ui.mcpTransport = fn; },

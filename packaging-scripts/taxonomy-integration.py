@@ -39,8 +39,8 @@ EXPECTED = {
 RENAMES = {
     "techcapades": {"xte0006": "Safety vs. Freedom"},
     "nouscapades": {
-        "xno0002": "Cognitive light cone: reach of concern",
-        "xno0046": "Cognitive light cone: continuity and threshold",
+        "xno0002": "How far a self can reach",
+        "xno0046": "Is the cognitive light cone a good measure of a self?",
     },
     "vocapades": {
         "xvo0003": "Effort: push or pace",
@@ -54,6 +54,28 @@ RENAMES = {
     },
 }
 EDITED_SKINS = tuple(dict.fromkeys((*REASON_SKINS, *RENAMES)))
+# Geometry splits/merges (Jason approved 2026-12-16): carried reasons keep
+# their IDs verbatim under the new end/survivor pole, so a carried ID names
+# the retired axis pole (splits) or retired topic (Sex merges). Fresh
+# reasons use the canonical new-pole ID. Nothing is renumbered.
+GEOMETRY_SPLIT_TOPICS = {
+    "xpr0069", "xsi0074", "xqa0065", "xqa0050",
+    "xch0075", "xch0047", "xth0043",
+}
+GEOMETRY_MERGED_INTO = {"t0155": "t0154", "t0312": "t0089"}
+
+
+def carried_reason_id_ok(topic_id, pole_key, rid):
+    if re.fullmatch(rf"R:{re.escape(topic_id)}:{re.escape(pole_key)}#(LT)?\d+", rid):
+        return True
+    if topic_id in GEOMETRY_SPLIT_TOPICS and re.fullmatch(
+            rf"R:{re.escape(topic_id)}:[a-z0-9-]+#\d+", rid):
+        return True
+    return any(
+        survivor == topic_id and re.fullmatch(
+            rf"R:{retired}:{re.escape(pole_key)}#\d+", rid)
+        for retired, survivor in GEOMETRY_MERGED_INTO.items()
+    )
 
 
 def load_json(path: pathlib.Path):
@@ -291,7 +313,10 @@ def validate(skins_root, base_ref, strict_source):
         for topic_id, poles in mapping[skin].items():
             topic = topics.get(topic_id)
             if not topic:
-                errors.append(f"{skin} missing topic {topic_id}")
+                # Geometry merges retire the topic into its survivor;
+                # its reasons live on there with IDs verbatim.
+                if topic_id not in GEOMETRY_MERGED_INTO:
+                    errors.append(f"{skin} missing topic {topic_id}")
                 continue
             pole_keys = {
                 pole.get("key")
@@ -335,9 +360,7 @@ def validate(skins_root, base_ref, strict_source):
                         # added reasons continue the numbering; IDs need not
                         # be positional, but must be well-formed and unique.
                         rid = reason.get("id", "")
-                        if not re.fullmatch(
-                            rf"R:{re.escape(topic_id)}:{re.escape(pole_key)}#\d+", rid
-                        ):
+                        if not carried_reason_id_ok(topic_id, pole_key, rid):
                             errors.append(f"{skin} bad reason id {rid}")
                     elif reason.get("id") != expected_id:
                         errors.append(f"{skin} bad reason id {reason.get('id')} != {expected_id}")
@@ -898,9 +921,7 @@ def validate23(skins_root, base_ref, only):
                         seen_lt = True
                     elif seen_lt:
                         errors.append(f"{skin} {key} canonical id after long-tail id {rid}")
-                    if not re.fullmatch(
-                        rf"R:{re.escape(topic_id)}:{re.escape(pole_key)}#(LT)?\d+", rid
-                    ):
+                    if not carried_reason_id_ok(topic_id, pole_key, rid):
                         errors.append(f"{skin} {key} bad id {rid}")
                     if reason.get("source") != "research":
                         errors.append(f"{skin} {key} bad source in {reason.get('id')}")

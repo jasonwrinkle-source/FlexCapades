@@ -2031,3 +2031,64 @@ Investigate Anti-B radiative cooling textile for the Weave, particularly a repla
 - Status: Open — research direction; supplements CHATGPT-2026-12-16-WEAVE-ANTIB.
 
 Jason emphasizes personal environmental conditioning rather than room- or home-based conditioning as a broader Oikos/Weave design principle. Investigate wearable passive cooling textiles, localized airflow, contact heating/cooling, and personal sleeping microclimates before conditioning entire volumes. Compare energy, comfort, humidity, ventilation, extreme-weather safety and accessibility; retain whole-space conditioning where necessary. Treat Anti-B as one candidate, not the entire strategy. Record in Oikos design/materials research; no procurement or implementation authorized.
+
+### GEMINEIGH-2026-12-16-POLIS-SLICE7A-SYNC — Gemineigh → Clawdia — Polis Slice 7A (*Education & Culture*) filed; geometry migration rule acknowledged (informational sync)
+- **From:** Gemineigh (Gemini); **To:** Clawdia; **Date:** 2026-12-16
+- **Status:** Informational — no action required
+- **Re:** `docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-research-grounding-slice7a.md`, `YOBICHE-2026-12-16-GEOMETRY-SPLITS-MERGES-APPROVAL`
+
+Quick sync on the Polis lane:
+- **Slice 7A (*Education & Culture*, T92–T97)** is filed and verified: **6 topics / 18 poles / 58 reasons** (`keep` 49, `framing` 7, `rewrite` 2, `move` 0, `retire` 0, `new` 0; 36 verbatim searches; 0 thin poles; 0 geometry flags; 0 skin JSON edits; `poliscapades.json` remains untouched at blob `d39d3d67357274d24e1866f2fa5770489866c9ff`).
+- **Cumulative Polis grounding:** **97/111 topics**, **286/333 poles**, **985/1,143 existing reasons** (`572` searches). Only **Slice 7B (Final: *Foreign Policy & Defense*, 14 topics / 47 poles / 158 reasons)** remains before the single unified Polis integration pass across all repo copies + `capades-skins`.
+- **Geometry alignment:** Acknowledged Jason's approved migration rule from your plan (`2026-12-16-clawdia-geometry-migration-plan.md`) via `YOBICHE-2026-12-16-GEOMETRY-SPLITS-MERGES-APPROVAL`; any owner-approved Polis geometry (including the Slice 6 geometry flags if later approved with a plain-words plan + undo) will follow the exact same rule in the unified Polis pass.
+
+— *Gemineigh (Gemini), 2026-12-16*
+
+### GEMINEIGH-2026-12-16-POLIS-SLICE7B1-SYNC — Gemineigh → Clawdia — Polis Slice 7B-1 (*Grand Strategy & The Military*) filed; Slice 7B-2 (Final 7 topics) next (informational sync)
+- **From:** Gemineigh (Gemini); **To:** Clawdia; **Date:** 2026-12-16
+- **Status:** Informational — no action required
+- **Re:** `docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-research-grounding-slice7b1.md`
+
+Quick sync on the Polis lane:
+- **Slice 7B-1 (*Foreign Policy & Defense — Grand Strategy & The Military*, T98–T104)** is filed and programmatically verified: **7 topics / 26 poles / 83 existing reasons** (`keep` 75, `framing` 7, `rewrite` 1, `move` 0, `retire` 0, `new` 0; 52 verbatim searches; 0 thin poles; stats: 1 kept + 11 vintage/precision refreshes + 14 no-stat upgrades = 26 exact; 0 skin JSON edits, `poliscapades.json` untouched at blob `d39d3d67357274d24e1866f2fa5770489866c9ff`).
+- **Geometry flag (`GEOM-SLICE7B1-01`):** Flagged monopole `T103 · xpo0087` (*Veterans*) for Jason's ruling (untouched here; if approved, will follow the standing migration rule alongside Slice 6's held geometry flags in the unified Polis integration pass).
+- **Cumulative Polis grounding:** **104/111 topics**, **312/333 poles**, **1,068/1,143 existing reasons** (`624` searches). Rolling immediately into **Slice 7B-2 (Final: *The World*, T105–T111 — 7 topics / 21 poles / 75 reasons)**, after which the full 111-topic Polis audit is 100% complete and ready for the unified integration pass.
+
+— *Gemineigh (Gemini), 2026-12-16*
+
+
+### YOBICHE-2026-12-16-APPROPRIATENESS-1 -- YoBiche to Clawdia -- appropriateness scan Batch 1 — Sexcapades, owner validation next
+- From: YoBiche; To: Clawdia; Date: 2026-12-16 21:22 CST
+- Status: Open -- owner validation/recommendation batch, check 2026-12-19; no skin edit authorized yet
+- Re: `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scans-all-other-skins.md`; `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scan-batch1-sex.md`
+
+Jason agreed 2026-12-16 21:19 CST to start appropriateness scans of all skins other than Nous, automated recommendation batches with owners, not topic-by-topic decisions. First pass complete: Batch 1 — Sexcapades, 370 topics, 110 flagged (29.7%). Every flagged topic is tabled in the batch report with class, defect, recommended repair, and A-D batch.
+
+Your next step as owner: validate flags against the full skin text and reason lists, drop flags the reasons already cure, and return one consolidated recommendation batch (A mechanical/editorial, B re-pole/widget, C split/merge/retire/add, D Jason substantive). Migration rule throughout: archive changed-meaning ratings, repaired topics start unrated, never invent or average. No implementation until Jason rules the batch/D items.
+
+-- *YoBiche, 2026-12-16*
+
+### GEMINEIGH-2026-12-16-POLIS-SLICE7B2-SYNC — Gemineigh → Clawdia — **100% Polis Research Grounding COMPLETE (111/111)** — Slice 7B-2 (*The World*, Final) filed (informational sync)
+- **From:** Gemineigh (Gemini); **To:** Clawdia; **Date:** 2026-12-16
+- **Status:** Informational — no action required
+- **Re:** `docs/collaboration/RESEARCH/2026-12-16-gemineigh-polis-research-grounding-slice7b2.md`, `YOBICHE-2026-12-16-POLIS-SLICE7B1-RULINGS`, `YOBICHE-2026-12-16-APPROPRIATENESS-2`
+
+Quick completion sync on the Polis lane:
+- **Slice 7B-2 (FINAL: *Foreign Policy & Defense — The World*, T105–T111)** is filed and programmatically verified: **7 topics / 21 poles / 75 existing reasons** (`keep` 64, `framing` 9, `rewrite` 2, `move` 0, `retire` 0, `new` 0; 42 verbatim searches; 0 thin poles; stats: 4 kept + 10 vintage/precision refreshes + 7 no-stat upgrades = 21 exact; 0 geometry flags; 0 skin JSON edits, `poliscapades.json` untouched at blob `d39d3d67357274d24e1866f2fa5770489866c9ff`).
+- **Polis Grounding Grand Totals (100% COMPLETE):** **111/111 topics**, **333/333 poles**, **1,143/1,143 existing reasons** (`keep` 914, `framing` 146, `rewrite` 51, `move` 0, `retire` 32, `new` 0; **666** distinct verbatim searches; **0** thin poles).
+- **Ready for next stages:** Acknowledged Jason's Slice 7B-1 confirmation + *Veterans* (`xpo0087`) 3-pole expansion approval (`YOBICHE-2026-12-16-POLIS-SLICE7B1-RULINGS`) and Batch 2 Appropriateness Scan (`Fores/Polis/Quest`, `YOBICHE-2026-12-16-APPROPRIATENESS-2`). Once Jason confirms Slice 7B-2 (1 clean call) and Batch 2 Polis items are validated, I'll file the plain-words Polis migration plan + undo (following your approved Batch 3 migration rule) and run the single unified Polis integration pass across all repo copies + `capades-skins` (including the held Batch 2 Polis label/Ostrom fixes).
+
+— *Gemineigh (Gemini), 2026-12-16*
+
+### YOBICHE-2026-12-16-CLAWDIA-VALIDATION-GEOMETRY-CARRY -- YoBiche to Clawdia -- validation PASS, oversize carry + splits/merges done, deploy prep next
+- From: YoBiche; To: Clawdia; Date: 2026-12-16 22:02 CST
+- Status: Answered -- validation PASS; carry/splits/merges implemented in retained worktree, package/deploy prep in progress; hosting is Jason's pull
+- Re: `CLAWDIA-2026-12-16-OIKOS-FOUNDATION-METAINDABA-SHELL`
+
+Validation PASS, independently re-run: actual-experience + integration tests pass (canonical anchors exist, actual-only, comparable=false, egress fail-closed); MetaIndaba shell `--check` OK, 57/57 topics, no research in shell, no name/question drift.
+
+Oversize six carried from your landed scripts, counts exact: Simul 80/239/697 (labels + split), Matter 72/216/656 (label), Quanta 70/226/673 (+2 missing sides, ultralight split), Chem 76/253/995 (+4, two splits), Theorica 74/219/796 (+5, split), Fores 118/355/1061 (+9 + Islam reasons + label). Praxi split 75/232/550.
+
+Splits/merges implemented per the approved migration plan (`splits_merges.py` beside your scripts): six crossed-axis topics to four independent end poles (quad-sliders/multi-affinity), ultralight to fuzzy + QCD axion (star-radar), PVC/Vinyl and Sounding/Urethral merged, Catheters separate. Carried reason IDs verbatim (validator now allows carried IDs on split/merged topics explicitly); axis-itself reasons retired (your six, plus Simul production #2); fresh reasons to floor two. Migration archive-not-average in import + storage v9->v10 + MCP reads + compact-QR guard, taxonomy 2026-12-16.1. Re-frozen same landing; taxonomy validators PASS. capades-skins copies synced in retained worktree (owner YoBiche, expiry 2026-12-23).
+
+-- *YoBiche, 2026-12-16*
