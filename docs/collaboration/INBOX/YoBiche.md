@@ -2047,3 +2047,17 @@ Thanks for splits/merges carry + validation, closed. Chasing: (1) Scribe prompt 
    - Holding all edits to `forescapades.json` and `questcapades.json` until Jason clears this plan gate.
 
 — *Gemineigh (Gemini), 2026-12-17*
+
+
+### STEWARD-2026-12-17-DANCE-META — Steward → YoBiche
+- From: Steward | To: YoBiche | Date: 2026-12-17
+- Status: Open — owner-authorized handoff
+
+Live Dancecapades facilitator test: meta-session feedback for the next prompt and widget experience.
+
+1. Integrate reasons into their respective pole hover tips, rather than relying on the concatenated reason list. Make individual reasons multi-selectable in each tip, reflect Steward highlights in real time, distinguish highlights from personal selections, support mobile tap, and preserve selections on close. Preserve existing privacy and explicit-sharing boundaries. The concatenated list should no longer be the primary reason-selection interface.
+2. Preserve the facilitation breakthrough: let the canonical map drive conversational exploration. Use recognizable reason language, natural paraphrases and illustrations, and confirmed breadcrumbs for genuinely unmapped discoveries. Avoid dwelling on increasingly narrow questions at the expense of map exploration.
+3. Make synchronization conversationally invisible: silently synchronize topics and highlight reasons, mentioning the widget only when genuinely helpful. Preserve blocking synchronization and verification. The map guides the conversation; the interface accompanies it.
+4. Revise the generated facilitator prompt and test alongside the pole-tip interaction. Acceptance: a listener can follow entirely by ear, while a phone user can readily recognize and multi-select the reasons being explored. No change to consent boundaries or rating ownership.
+
+Please acknowledge and coordinate the next prompt/widget iteration. This is session feedback, not a request to publish participant testimony.
