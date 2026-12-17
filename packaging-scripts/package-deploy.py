@@ -31,6 +31,8 @@ BUMP_SCRIPT = os.path.join(ROOT_DIR, "packaging-scripts", "bump-build.py")
 STAMP_SCRIPT = os.path.join(ROOT_DIR, "packaging-scripts", "stamp-asset-versions.py")
 BUILD_BUNDLE = os.path.join(ROOT_DIR, "app", "data", "build-bundle.py")
 SKIN_CHECK = os.path.join(ROOT_DIR, "packaging-scripts", "check-skin-sync.py")
+METAINDABA_SHELL_SYNC = os.path.join(
+    ROOT_DIR, "packaging-scripts", "sync-metaindaba-shell.py")
 
 EXPECTED_MANIFEST_FILES = [
     "app.css",
@@ -818,6 +820,13 @@ def main():
         print("1.5. Checking skin sync across repos (check-skin-sync.py)...")
         out = run_command([sys.executable, SKIN_CHECK])
         print("    " + out.strip().splitlines()[-1] if out.strip() else "    [SkinSync] OK")
+
+        # Jason 2026-12-16: the indaba.capades.io MetaIndaba shell tracks the
+        # app skin's questions automatically — regenerate before staging so a
+        # package can never ship a drifted shell.
+        print("1.6. Syncing MetaIndaba shell questions from the app skin...")
+        out = run_command([sys.executable, METAINDABA_SHELL_SYNC])
+        print("    " + out.strip().splitlines()[-1] if out.strip() else "    [MetaIndabaShell] OK")
 
     print(f"2. Bumping build to timestamp: {ts}...")
     run_command([sys.executable, BUMP_SCRIPT, ts])

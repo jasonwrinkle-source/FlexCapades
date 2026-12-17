@@ -37,4 +37,15 @@ ctx.sxActualPlacard(topic,[]);area.children[2].children[3].onclick();assert.equa
 assert.equal(api.normalizeMap({xoi0006:{anchorVersion:'actual-v1',position:{line:0}}},anchors.catalog).xoi0006,undefined);
 assert.equal(api.compare({anchorVersion:'actual-v1',position:{line:-100}},{anchorVersion:'actual-v1',position:{line:100}},anchors.catalog.xoi0006,true),null);
 assert.equal(Object.values(anchors.catalog).every(x=>!x.comparable),true);
+// Foundation gate (Jason proceed, 2026-12-16): every pilot anchor names a
+// canonical topic in its skin, stays actual-only (never comparable), and
+// carries its own prompt — anchors never borrow desired-rating wording.
+for(const [id,spec] of Object.entries(anchors.catalog)){
+  const skin=JSON.parse(fs.readFileSync(`app/data/skins/${spec.skin}.json`,'utf8'));
+  const ids=new Set(skin.categories.flatMap(c=>c.topics.map(t=>t.id)));
+  assert.equal(ids.has(id),true,`${id} must exist in ${spec.skin}`);
+  assert.equal(spec.comparable,false,`${id} stays actual-only`);
+  assert.equal(typeof spec.prompt,'string');assert.ok(spec.prompt.length>0);
+}
+assert.equal(Object.keys(anchors.forSkin('oikoscapades')).length,6);
 console.log('PASS actual placard switch, independent edit, clear, stale profile guard, local restore, Veil, scope and transport guards');
