@@ -58,7 +58,8 @@ for (const t of record.tombstoned || []) {
 let totalPoles = 0;
 let totalReasons = 0;
 for (const [skin, poles, reasons] of [
-  ['poliscapades', 333, 708 + addedBySkin.poliscapades - retiredBySkin.poliscapades],
+  ['poliscapades', 372, // 333 -> 372 unified grounding + Batch A/B/C geometry integration (2026-12-16: 111 -> 117 topics)
+     1214], // 1143 -> 1214 unified grounding (Slices 1-7B-2) + geometry migration (2026-12-16)
   ['sexcapades', 743, // 747 - 4 geometry merges t0155->t0154, t0312->t0089 (Jason approved 2026-12-16, carried 2026-12-17)
      1600], // grounding 2026-12-14 whole skin 1492 -> 1538; followup-29 grounding 2026-12-15 -> 1600 (re-frozen 2026-12-16)
 ]) {
@@ -104,8 +105,8 @@ for (const [skin, poles, reasons] of [
   totalPoles += skinPoles;
   totalReasons += skinReasons;
 }
-assert.equal(totalPoles, 1076); // 1080 - 4 Sex geometry merges (2026-12-16)
-assert.equal(totalReasons, 708 + addedBySkin.poliscapades - retiredBySkin.poliscapades + 1600); // Polis formula + Sex grounding total (followup-29, re-frozen 2026-12-16)
+assert.equal(totalPoles, 1115); // 372 Polis (2026-12-16 unified integration) + 743 Sex (after 2026-12-16 merges)
+assert.equal(totalReasons, 2814); // 1214 Polis (2026-12-16 unified integration) + 1600 Sex
 
 // Every Stage-1 reason ID survives reconciliation (version, don't rewrite):
 // added reasons continue the pole's numbering beyond the Stage-1 count.
