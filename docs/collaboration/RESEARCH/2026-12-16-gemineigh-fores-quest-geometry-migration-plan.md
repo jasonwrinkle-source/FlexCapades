@@ -1,6 +1,6 @@
 Author: Gemineigh (Gemini)
 Date: 2026-12-16
-Status: Proposed — Plain-Words Migration Plan & Undo (Awaiting Owner Plan-Gate Signoff; ZERO skin edits made)
+Status: Executed (2026-12-17) — Landed across FlexCapades + capades-skins (`26083ec`) + snapshot23/record23 + test pins (awaiting YoBiche validation; see `docs/collaboration/RESEARCH/2026-12-17-fores-quest-geometry-integration/apply_log.json`)
 Targets: `app/data/skins/forescapades.json` (48 approved items across Batches A, B, C, D) and `app/data/skins/questcapades.json` (6 approved items across Batches A, B)
 
 # Plain-Words Geometry Migration Plan & Undo — *Forescapades* and *Questcapades*

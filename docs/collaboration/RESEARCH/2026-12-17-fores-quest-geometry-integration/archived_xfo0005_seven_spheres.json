@@ -1,0 +1,247 @@
+{
+  "archetype": "simplex",
+  "hovertip": {
+    "issue": "Which of the seven archangels and planetary spheres governs your spiritual life?",
+    "poles": [
+      {
+        "label": "Raphael (Sun)",
+        "text": "Healing of God, divine physician, psychopomp."
+      },
+      {
+        "label": "Haniel (Venus)",
+        "text": "Angel of grace, sacred beauty, divine harmony."
+      },
+      {
+        "label": "Camael (Mars)",
+        "text": "Severity, divine justice, righteous wrath."
+      },
+      {
+        "label": "Zadkiel (Jupiter)",
+        "text": "Boundless mercy, righteousness, celestial benevolence."
+      },
+      {
+        "label": "Zaphkiel (Saturn)",
+        "text": "Contemplation of God, holy silence, hidden wisdom, time."
+      },
+      {
+        "label": "Gabriel (Moon)",
+        "text": "Annunciation, prophetic dreams, messenger of revelation."
+      },
+      {
+        "label": "Michael (Mercury)",
+        "text": "Prince of the Heavenly Host, warrior of light."
+      }
+    ]
+  },
+  "id": "xfo0005",
+  "glyph": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z",
+  "glyphLabel": "seven cosmic spheres",
+  "name": "The Seven Spheres",
+  "poles": [
+    {
+      "key": "sun-sol",
+      "label": "Raphael (Sun / Sol)"
+    },
+    {
+      "key": "venus",
+      "label": "Haniel (Venus)"
+    },
+    {
+      "key": "mars",
+      "label": "Camael (Mars)"
+    },
+    {
+      "key": "jupiter",
+      "label": "Zadkiel (Jupiter)"
+    },
+    {
+      "key": "saturn",
+      "label": "Zaphkiel (Saturn)"
+    },
+    {
+      "key": "moon-luna",
+      "label": "Gabriel (Moon / Luna)"
+    },
+    {
+      "key": "mercury",
+      "label": "Michael (Mercury)"
+    }
+  ],
+  "question": "Which of the seven archangels and planetary spheres governs your spiritual life?",
+  "risk": false,
+  "source": "BRIEFING_FORESCAPADES_TAXONOMY.md §3.4.1",
+  "widget": "heptad-radar",
+  "communities": [
+    {
+      "network": "Reddit",
+      "name": "r/religion",
+      "url": "https://www.reddit.com/r/religion/"
+    },
+    {
+      "network": "Reddit",
+      "name": "r/DebateReligion",
+      "url": "https://www.reddit.com/r/DebateReligion/"
+    },
+    {
+      "network": "Reddit",
+      "name": "r/theology",
+      "url": "https://www.reddit.com/r/theology/"
+    }
+  ],
+  "research": {
+    "sun-sol": {
+      "reasons": "Raphael's name is his office: \"God heals\" — the angel who guided Tobias, bound the demon and restored Tobit's sight is the patron of a spiritual life centred on medicine of body and soul; Agrippa sets Raphael over the Sun among the seven who stand before God, and Tobit shows him as the companion on the road: patron of travellers and of the sick, he accompanies the journey rather than merely announcing its end.; Healing is a sign of the kingdom in every Gospel: a devotion ordered by Raphael keeps the faith's promise that God mends what is broken, rather than merely judging or enduring it.",
+      "statistic": "No reliable statistic found.",
+      "move": "An experience of healing that never came, making Raphael's governance feel hollow — or a case that the seven archangels are a post-biblical elaboration with no scriptural footing.",
+      "reasonList": [
+        {
+          "id": "R:xfo0005:sun-sol#1",
+          "text": "Raphael's name is his office: \"God heals\" — the angel who guided Tobias, bound the demon and restored Tobit's sight is the patron of a spiritual life centred on medicine of body and soul",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:sun-sol#2",
+          "text": "Agrippa sets Raphael over the Sun among the seven who stand before God, and Tobit shows him as the companion on the road: patron of travellers and of the sick, he accompanies the journey rather than merely announcing its end.",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:sun-sol#3",
+          "text": "Healing is a sign of the kingdom in every Gospel: a devotion ordered by Raphael keeps the faith's promise that God mends what is broken, rather than merely judging or enduring it.",
+          "source": "research"
+        }
+      ]
+    },
+    "venus": {
+      "reasons": "Haniel — read as grace or glory of God, the Hebrew spelling varies — is set over Venus by Agrippa and over Netzach in the sefirotic tables, the sphere of love, beauty, harmony and desire; behind the attribution stands an older confession that beauty is a divine name, not a distraction, since created beauty participates in the Beauty that causes it.; Modern devotion calls on Haniel for grace, joy and emotional steadiness, and the Netzach tables place emotion, art, nature and desire under this sphere: a life governed here is ordered by attraction and harmony rather than by fear.; In Agrippa's sefirotic scheme Haniel is intelligence of Netzach, 'triumph and victory', working through the Principalities into the sphere of Venus — endurance won through feeling and attraction rather than force.",
+      "statistic": "No reliable statistic found.",
+      "move": "An encounter with divine severity or justice (Camael's sphere) that displaced grace as the governing reality, or a scholarly case that the planetary attributions are arbitrary.",
+      "reasonList": [
+        {
+          "id": "R:xfo0005:venus#1",
+          "text": "Haniel — read as grace or glory of God, the Hebrew spelling varies — is set over Venus by Agrippa and over Netzach in the sefirotic tables, the sphere of love, beauty, harmony and desire; behind the attribution stands an older confession that beauty is a divine name, not a distraction, since created beauty participates in the Beauty that causes it.",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:venus#2",
+          "text": "Modern devotion calls on Haniel for grace, joy and emotional steadiness, and the Netzach tables place emotion, art, nature and desire under this sphere: a life governed here is ordered by attraction and harmony rather than by fear.",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:venus#4",
+          "text": "In Agrippa's sefirotic scheme Haniel is intelligence of Netzach, 'triumph and victory', working through the Principalities into the sphere of Venus — endurance won through feeling and attraction rather than force.",
+          "source": "research"
+        }
+      ]
+    },
+    "mars": {
+      "reasons": "God's severity is as scriptural as his mercy — a consuming fire (Hebrews 12:29), wrath revealed against ungodliness (Romans 1:18), a flaming sword at Eden's gate (Genesis 3:24) — and in Agrippa's tables that severity has a named governor: Camael over Mars, seated at Geburah, strength and severity.; Geburah is the counterweight to Chesed's mercy: judgment, restraint and the necessary cutting away of what is corrupt, without which mercy dissolves into indulgence — a spiritual life under Mars keeps discipline and repentance inside love, not outside it.; Righteous wrath is love's other face toward what destroys the beloved: the holder under Camael learns to hate evil in proportion as grace has taught him to love the good it threatens.",
+      "statistic": "No reliable statistic found.",
+      "move": "An experience of boundless mercy (Zadkiel's sphere) that made severity feel like a distortion of God, or a showing that righteous wrath belongs to human projection rather than to heaven.",
+      "reasonList": [
+        {
+          "id": "R:xfo0005:mars#1",
+          "text": "God's severity is as scriptural as his mercy — a consuming fire (Hebrews 12:29), wrath revealed against ungodliness (Romans 1:18), a flaming sword at Eden's gate (Genesis 3:24) — and in Agrippa's tables that severity has a named governor: Camael over Mars, seated at Geburah, strength and severity.",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:mars#2",
+          "text": "Geburah is the counterweight to Chesed's mercy: judgment, restraint and the necessary cutting away of what is corrupt, without which mercy dissolves into indulgence — a spiritual life under Mars keeps discipline and repentance inside love, not outside it.",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:mars#3",
+          "text": "Righteous wrath is love's other face toward what destroys the beloved: the holder under Camael learns to hate evil in proportion as grace has taught him to love the good it threatens.",
+          "source": "research"
+        }
+      ]
+    },
+    "jupiter": {
+      "reasons": "Agrippa seats Zadkiel at Chesed, clemency and goodness, through the sphere of Jupiter 'bestowing clemency and pacifying justice on all', and names him ruler of Abraham; later tradition, not Genesis itself, credits Zadkiel with staying Abraham's hand on Moriah — mercy intervening at the knife's edge.; Jupiter is the greater benefic of the old astrology and Chesed the sphere of mercy, loving-kindness and generosity: governance here images greatness shown in clemency, the open hand balancing Geburah's sword.; Mercy is the attribute God proclaims of himself to Moses — 'merciful and gracious, slow to anger, and abounding in steadfast love' (Exodus 34:6) — and a life governed by that attribute imitates divine kingship as clemency rather than fear.",
+      "statistic": "No reliable statistic found.",
+      "move": "A confrontation with divine judgment that mercy alone could not answer, or a case that the seven-sphere system maps astrology onto angelology without warrant.",
+      "reasonList": [
+        {
+          "id": "R:xfo0005:jupiter#1",
+          "text": "Agrippa seats Zadkiel at Chesed, clemency and goodness, through the sphere of Jupiter 'bestowing clemency and pacifying justice on all', and names him ruler of Abraham; later tradition, not Genesis itself, credits Zadkiel with staying Abraham's hand on Moriah — mercy intervening at the knife's edge.",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:jupiter#2",
+          "text": "Jupiter is the greater benefic of the old astrology and Chesed the sphere of mercy, loving-kindness and generosity: governance here images greatness shown in clemency, the open hand balancing Geburah's sword.",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:jupiter#3",
+          "text": "Mercy is the attribute God proclaims of himself to Moses — 'merciful and gracious, slow to anger, and abounding in steadfast love' (Exodus 34:6) — and a life governed by that attribute imitates divine kingship as clemency rather than fear.",
+          "source": "research"
+        }
+      ]
+    },
+    "saturn": {
+      "reasons": "Zaphkiel's name is his office — the contemplation of God: the spiritual life at its deepest is not action or feeling but beholding, and the Saturn sphere governs that beholding, hidden and slow; Silence is contemplation's element: Moses on the mountain, Elijah at Horeb, Jesus in the wilderness and the desert fathers after him all met God away from speech and from the crowd, in the hidden life this sphere rules; Saturn in the tables is limit, time and form, and Binah the understanding that gives the boundless a vessel: practitioners read this sphere as patience with slow formation — grief and limitation worked through over years rather than evaded.",
+      "statistic": "No reliable statistic found.",
+      "move": "An experience of God's nearness in joy or action that made solitude and silence feel like absence rather than depth, or a demonstration that the Saturn attribution is a medieval invention.",
+      "reasonList": [
+        {
+          "id": "R:xfo0005:saturn#1",
+          "text": "Zaphkiel's name is his office — the contemplation of God: the spiritual life at its deepest is not action or feeling but beholding, and the Saturn sphere governs that beholding, hidden and slow",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:saturn#2",
+          "text": "Silence is contemplation's element: Moses on the mountain, Elijah at Horeb, Jesus in the wilderness and the desert fathers after him all met God away from speech and from the crowd, in the hidden life this sphere rules",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:saturn#3",
+          "text": "Saturn in the tables is limit, time and form, and Binah the understanding that gives the boundless a vessel: practitioners read this sphere as patience with slow formation — grief and limitation worked through over years rather than evaded.",
+          "source": "research"
+        }
+      ]
+    },
+    "moon-luna": {
+      "reasons": "Gabriel is the messenger of the decisive moments: explaining visions to Daniel, announcing John to Zechariah and Jesus to Mary, and in Islam Jibril, who brought the revelation down to Muhammad (Qur'an 2:97) — a spiritual life lived in expectation of God's word arriving.; Agrippa sets Gabriel over the Moon, and Luke shows the posture this sphere governs in Mary's fiat: receiving a word she did not author — 'let it be done to me according to your word' (Luke 1:38) — questioning honestly, then consenting and carrying it to term.; Annunciation is a pattern of vocation: God speaks first through his messenger, the creature consents, and history turns — governance by message and response rather than by power.",
+      "statistic": "No reliable statistic found.",
+      "move": "A Michaelic experience of protection in battle that displaced Gabriel's annunciation as the governing sphere, or a showing that the lunar attribution confuses Gabriel with lunar deities.",
+      "reasonList": [
+        {
+          "id": "R:xfo0005:moon-luna#1",
+          "text": "Gabriel is the messenger of the decisive moments: explaining visions to Daniel, announcing John to Zechariah and Jesus to Mary, and in Islam Jibril, who brought the revelation down to Muhammad (Qur'an 2:97) — a spiritual life lived in expectation of God's word arriving.",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:moon-luna#2",
+          "text": "Agrippa sets Gabriel over the Moon, and Luke shows the posture this sphere governs in Mary's fiat: receiving a word she did not author — 'let it be done to me according to your word' (Luke 1:38) — questioning honestly, then consenting and carrying it to term.",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:moon-luna#3",
+          "text": "Annunciation is a pattern of vocation: God speaks first through his messenger, the creature consents, and history turns — governance by message and response rather than by power.",
+          "source": "research"
+        }
+      ]
+    },
+    "mercury": {
+      "reasons": "Michael is the only angel scripture names an archangel, the great prince who stands for God's people (Daniel 12:1) and leads heaven's armies against the dragon (Revelation 12:7): governance by Michael is governance by God's own defender; In Agrippa's first list Michael, not Raphael, is set over Mercury, and the Golden Dawn seats him at Hod, splendour — intellect, language and communication: the defender's warfare in this sphere is waged with word and discernment as well as sword. (Agrippa's second list and the weekday scheme give Mercury to Raphael and the Sun to Michael; the pole follows the first list.); Devotion to Michael is ancient and wide: the Michaelion at Sosthenion was among the empire's earliest sanctuaries to him, Monte Gargano has been venerated since the late fifth century, and Leo XIII's 1886 prayer for his defence in battle is still prayed after Mass in many parishes — a long weight of practice testifying to real patronage.",
+      "statistic": "No reliable statistic found.",
+      "move": "A direct experience of another archangel's governance — Gabriel's annunciation, Raphael's healing — that felt more immediate than Michael's, or a showing that the seven-sphere scheme is a later esoteric synthesis rather than an ancient tradition.",
+      "reasonList": [
+        {
+          "id": "R:xfo0005:mercury#1",
+          "text": "Michael is the only angel scripture names an archangel, the great prince who stands for God's people (Daniel 12:1) and leads heaven's armies against the dragon (Revelation 12:7): governance by Michael is governance by God's own defender",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:mercury#2",
+          "text": "In Agrippa's first list Michael, not Raphael, is set over Mercury, and the Golden Dawn seats him at Hod, splendour — intellect, language and communication: the defender's warfare in this sphere is waged with word and discernment as well as sword. (Agrippa's second list and the weekday scheme give Mercury to Raphael and the Sun to Michael; the pole follows the first list.)",
+          "source": "research"
+        },
+        {
+          "id": "R:xfo0005:mercury#3",
+          "text": "Devotion to Michael is ancient and wide: the Michaelion at Sosthenion was among the empire's earliest sanctuaries to him, Monte Gargano has been venerated since the late fifth century, and Leo XIII's 1886 prayer for his defence in battle is still prayed after Mass in many parishes — a long weight of practice testifying to real patronage.",
+          "source": "research"
+        }
+      ]
+    }
+  }
+}
