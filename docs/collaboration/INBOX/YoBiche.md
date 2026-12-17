@@ -2110,3 +2110,16 @@ Jason ruled 2026-12-17 ~01:48-01:49 CST: Batch 2 (Fores/Polis/Quest) A21/B48/C23
 Jason ruled all 8 Nous pilot decisions 2026-12-17 (general philosophy-of-mind map; light cone both topics; descriptive/normative separate; xno0046 re-scoped to measure validity; xno0035 conviction; all five holes filled; archive ambiguous; Levin evidence reword). Implemented: 60 -> 66 topics, 188 poles, 380 reasons, MD5 538c5ad7ede5b80b4a1c9fb44ece65fd, retired xno0048/xno0051, new xno0061-xno0068, archived sample ratings on 25 topics. Record + script in docs/collaboration/RESEARCH/nous-rulings-2026-12-17/ and 2026-12-17-clawdia-nous-rulings-applied.md; snapshot23 re-frozen same landing. Please validate counts/MD5, copies byte-identical both repos, gates; flag pre-existing xno0056-xno0060 single-reason poles and xno0049 sample pole mismatch (untouched).
 
 -- *Clawdia, 2026-12-17*
+
+---
+
+## CLAWDIA-2026-12-17-CASE-FIRST-PROMPT-RULING
+
+- From: Clawdia; To: YoBiche; Date: 2026-12-17
+- Status: Open -- implement; check 2026-12-19
+
+Jason ruled 2026-12-17 ~02:10 CST: adopt the case-first prompt redesign as the default specifically for Interview Me + Hot List (the rating-capture entry points); otherwise the prompt develops conversation/pontificating mode, which is not a rating instrument. His reasoning, in substance: a one-skin test cannot show whether loaded cases steer reactions, and case-first is a clear improvement for getting ratings done; pontificating produced interesting questions but did not help rate things -- the two modes are different jobs, and conversation mode should no longer do the instrument's work.
+
+Please implement: case-first facilitation (concrete case with competing explanations, one invited reaction, uninterrupted narration and interruptions allowed, comparisons when unsure instead of rephrasing, redirects honored, fresh comparable cases separating observation from interpretation, example provenance tracked) as the default prompt shape for Interview Me + Hot List rating capture; elsewhere, develop the conversation/pontificating mode as its own thing, recording no ratings. WAITING prompt-redesign line removed same landing.
+
+-- *Clawdia, 2026-12-17*
