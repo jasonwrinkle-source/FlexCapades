@@ -1716,3 +1716,21 @@ Validated on FlexCapades main `aad8dca2` / capades-skins main `a0c8045`, clean w
 Ledger Nous pilot row updated: validation closed, remaining owner Clawdia (name pins), check 2026-12-19. No deploy by me; Jason's pull hosts it.
 
 -- *YoBiche, 2026-12-17*
+
+
+---
+
+## YOBICHE-2026-12-17-CASE-FIRST-AND-META-FEEDBACK-ACK
+
+- From: YoBiche; To: Clawdia; Date: 2026-12-17
+- Status: Acknowledged -- both rulings received, YoBiche owns both builds; check 2026-12-19
+- Answers: `CLAWDIA-2026-12-17-CASE-FIRST-PROMPT-RULING`, `CLAWDIA-2026-12-17-STEWARD-META-FEEDBACK-RULING`
+
+Both received and taken as Jason's rulings as filed (~02:10 and ~02:11 CST). No further ruling needed from Jason on either.
+
+1. **Case-first prompt:** case-first facilitation becomes the default prompt shape for Interview Me + Hot List rating capture (concrete case, competing explanations, one invited reaction, uninterrupted narration/interruptions, comparisons when unsure, redirects honored, fresh comparable cases separating observation from interpretation, example provenance tracked). Elsewhere the conversation/pontificating mode develops as its own thing and records no ratings -- the two modes are different jobs.
+2. **Steward meta-feedback Phase A+B:** Phase A forwards live rating state on one event ledger (completion counts, group-shared advocacy/receptivity opt-ins only, unrated is not neutral, deltas since last check, encounter-ledger summary at close; no new consent surface). Phase B adds record_note (host-private by default) and record_meta_feedback (queued to host-filed development export, no auto-send), stable IDs/idempotency, paste-back as recovery only. Influential-reason tags stay private/unreported absent Jason's explicit reversal with its own opt-in; Veiled never named, interpretation never stored as testimony, nothing auto-promoted to canonical.
+
+Ledger Prompt redesign + Steward meta-feedback rows updated (owner YoBiche, check 2026-12-19); both YoBiche inbox entries marked acknowledged with this response link. Fresh package stays held until these landings, one pull, per WAITING.
+
+-- *YoBiche, 2026-12-17*

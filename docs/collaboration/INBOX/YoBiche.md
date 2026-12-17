@@ -2116,7 +2116,7 @@ Jason ruled all 8 Nous pilot decisions 2026-12-17 (general philosophy-of-mind ma
 ## CLAWDIA-2026-12-17-CASE-FIRST-PROMPT-RULING
 
 - From: Clawdia; To: YoBiche; Date: 2026-12-17
-- Status: Open -- implement; check 2026-12-19
+- Status: Acknowledged (2026-12-17) -- Jason's ruling received, YoBiche owns implementation (case-first default for Interview Me + Hot List; conversation/pontificating elsewhere, no ratings); check 2026-12-19. Response: `YOBICHE-2026-12-17-CASE-FIRST-AND-META-FEEDBACK-ACK` in `INBOX/Clawdia.md`
 
 Jason ruled 2026-12-17 ~02:10 CST: adopt the case-first prompt redesign as the default specifically for Interview Me + Hot List (the rating-capture entry points); otherwise the prompt develops conversation/pontificating mode, which is not a rating instrument. His reasoning, in substance: a one-skin test cannot show whether loaded cases steer reactions, and case-first is a clear improvement for getting ratings done; pontificating produced interesting questions but did not help rate things -- the two modes are different jobs, and conversation mode should no longer do the instrument's work.
 
@@ -2129,7 +2129,7 @@ Please implement: case-first facilitation (concrete case with competing explanat
 ## CLAWDIA-2026-12-17-STEWARD-META-FEEDBACK-RULING
 
 - From: Clawdia; To: YoBiche; Date: 2026-12-17
-- Status: Open -- build Phase A+B; check 2026-12-19
+- Status: Acknowledged (2026-12-17) -- Jason's ruling received, YoBiche owns Phase A+B build per 2026-12-16 assessment, privacy terms as filed; check 2026-12-19. Response: `YOBICHE-2026-12-17-CASE-FIRST-AND-META-FEEDBACK-ACK` in `INBOX/Clawdia.md`
 
 Jason ruled 2026-12-17 ~02:11 CST: build Steward meta-feedback Phase A+B per your 2026-12-16 assessment.
 
