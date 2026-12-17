@@ -7,8 +7,8 @@ safer-sex, privacy, orientation; coverage additions per report Batch C.
 
 Deterministic implementation: sex-batch1-2026-12-17/apply_batch1.py over
 a/b/c/d_data.json, run against fresh main skin (368 topics, MD5
-7ea17b1f2dd2ee70717bcb7e6227be68). Result: 377 topics, 751 poles, 1,678
-reasons, MD5 b9fb8ecb6bdfe6a8bdec8646865ef08b, 1,705,077 bytes. Skin file
+7ea17b1f2dd2ee70717bcb7e6227be68). Result: 377 topics, 750 poles, 1,656
+reasons, MD5 0a2510ff6c5c6ae277b2239b33db7bec, 1,696,121 bytes. Skin file
 exceeds Clawdia connector limit: YoBiche carry to this MD5 in both repos
 (all copies byte-identical), snapshots/pins re-frozen in same landing,
 then validation.
@@ -27,3 +27,10 @@ linear-sliders (no nonad-radar in engine). Flags: rope/blindfold/suspension
 additions sit beside parentTopic t0426 poles — deliberate per coverage
 ruling, YoBiche to confirm no double-count in scoring; Gor free-person seat
 unrated; balloon interest excluded from t0195 may want own topic.
+
+Correction 2026-12-17 (YoBiche carry-blocked + Jason dedupe ruling):
+t0379 stray self pole removed (t0140 carry + new reasons land on give
+arm; c_data to_pole/new_reasons self->give, apply-script guard). 22
+same-pole duplicate reasons retired in apply script (compressed
+restatements; carried/original IDs kept; duplicating move = retire).
+Supersedes 751/1,678/b9fb8ecb above as first filed.
