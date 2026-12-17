@@ -296,7 +296,28 @@ def validate(skins_root, base_ref, strict_source):
         merges = merge_rec.get("merges", []) if merge_rec.get("skin") == skin else []
         retired_topics = {m["retired"] for m in merges}
         survivor_retired = {m["survivor"]: m["retired"] for m in merges}
-        for topic_id, poles in mapping[skin].items():
+        polis_unified = (
+            skin == "poliscapades"
+            and isinstance(record.get("polisUnifiedIntegration20261216"), dict)
+        )
+        if polis_unified:
+            geom = record["polisUnifiedIntegration20261216"].get("geometry", {})
+            for retired_tid in geom.get("retiredTopics", []):
+                if retired_tid in topics:
+                    errors.append(f"{skin} retired topic {retired_tid} still present")
+            for added_tid in geom.get("addedTopics", []):
+                if added_tid not in topics:
+                    errors.append(f"{skin} added topic {added_tid} missing")
+            topic_pole_iter = [
+                (
+                    tid,
+                    [p["key"] for p in t.get("poles", []) if isinstance(p, dict) and "key" in p],
+                )
+                for tid, t in topics.items()
+            ]
+        else:
+            topic_pole_iter = list(mapping[skin].items())
+        for topic_id, poles in topic_pole_iter:
             if topic_id in retired_topics:
                 if topic_id in topics:
                     errors.append(f"{skin} retired merged topic {topic_id} still present")
