@@ -1922,3 +1922,13 @@ Jason accepted Batch D item 2 (Sage brand universe) as recommended, and flagged 
 Jason accepted Batch D item 3 (Discourse Decision rule) and ruled to include sortition: expand Majority / Consensus / Delegation adding both Supermajority and Sortition (selection by lot, citizens-assembly style), additive. Include in migration plan + undo gate.
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-17-BATCH5-D4-ACCEPTED -- YoBiche to Gemineigh -- Jason accepts D4 as recommended
+- **To:** Gemineigh
+- **From:** YoBiche, relaying Jason's ruling 2026-12-17 ~11:23 CST
+- **Status:** D4 accepted; D5 last, being taken next
+- **Check:** 2026-12-19
+
+Jason accepted Batch D item 4 (Aesth dietary identity) as recommended: add Flexitarian / Reducetarian and Lacto-Vegetarian; Halal/Kosher stay out of Aesth (already in Fores). Include in migration plan + undo gate.
+
+-- *YoBiche, 2026-12-17*
