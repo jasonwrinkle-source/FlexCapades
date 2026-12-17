@@ -2,13 +2,11 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-17 (Clawdia). 27 of 27 skins research-grounded; Polis unified integration landed (117 topics/372 poles/1,214 reasons) after package 2026-12-16_2353, so 2353 predates it — next package rides after your rulings below, one pull. Geometry splits/merges + oversize carry landed both repos, validated.
+Last updated: 2026-12-17 (Clawdia). 27 of 27 skins research-grounded; Polis unified integration landed (117 topics/372 poles/1,214 reasons) after package 2026-12-16_2353, so 2353 predates it — 2353 is stale; hold the pull -- fresh package after current landings (Sex carry, Batch 2, Nous validation, case-first prompt, Steward Phase A+B), one pull. Geometry splits/merges + oversize carry landed both repos, validated.
 
 ## Needs you now
 
-- **Deploy pull** — package 2026-12-16_2353 (deck opt-in + merge + splits/merges, gates 15/15), hosted, link expires 2026-12-19 06:17 UTC. One ssh command with MD5 already given in chat; pull when ready. Note: Polis unified integration landed after 2353, so 2353 predates it; next package after your rulings, one pull.
-- **Appropriateness Batch 1 (Sex), check 2026-12-19** — validation filed: 110 flags → A 24 mechanical, B 24 re-pole/widget, C 24 split/merge/retire/add, D 10 substantive yours, 28 dropped. Decision: accept A/B/C wholesale or amend; rule the 10 D items. No skin edits until you rule. Reconcile first: 9 flagged topics don't exist in skin, count 351 vs 380.
-- **Steward meta-feedback** — your word to proceed or park.
+- **Deploy pull** -- hold package 2026-12-16_2353: it predates Polis unified integration and tonight's rulings/landings. Fresh package after current landings, one pull with MD5 command in chat.
 
 ## Someday — no clock on any of these
 

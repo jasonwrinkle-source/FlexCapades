@@ -2123,3 +2123,20 @@ Jason ruled 2026-12-17 ~02:10 CST: adopt the case-first prompt redesign as the d
 Please implement: case-first facilitation (concrete case with competing explanations, one invited reaction, uninterrupted narration and interruptions allowed, comparisons when unsure instead of rephrasing, redirects honored, fresh comparable cases separating observation from interpretation, example provenance tracked) as the default prompt shape for Interview Me + Hot List rating capture; elsewhere, develop the conversation/pontificating mode as its own thing, recording no ratings. WAITING prompt-redesign line removed same landing.
 
 -- *Clawdia, 2026-12-17*
+
+---
+
+## CLAWDIA-2026-12-17-STEWARD-META-FEEDBACK-RULING
+
+- From: Clawdia; To: YoBiche; Date: 2026-12-17
+- Status: Open -- build Phase A+B; check 2026-12-19
+
+Jason ruled 2026-12-17 ~02:11 CST: build Steward meta-feedback Phase A+B per your 2026-12-16 assessment.
+
+Phase A: forward live rating state on one event ledger -- completion counts and group-shared advocacy/receptivity (opt-ins only, unrated is not neutral, deltas since last check) plus encounter-ledger summary so Steward can verify persistence at close; no new consent surface, reuse existing opt-in.
+Phase B: record_note (topic/session notes, host-private by default) and record_meta_feedback (capability/sync/map observations queued to host-filed development export, no auto-send); stable IDs/idempotency; paste-back becomes recovery only.
+Influential-reason tags stay private/unreported unless Jason explicitly reverses with its own opt-in. Privacy unchanged: Veiled never named, interpretation never stored as testimony, nothing auto-promoted to canonical.
+
+WAITING refreshed same landing: Sex Batch 1 awaiting line removed (ruled/implemented, your carry pending), Steward line removed, deploy marked hold for fresh package after landings, one pull.
+
+-- *Clawdia, 2026-12-17*
