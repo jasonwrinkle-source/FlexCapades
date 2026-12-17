@@ -561,7 +561,7 @@
                     try {
                         sxStemFinaliseHook && sxStemFinaliseHook();
                     } catch (_) { window.SX.sxErrLog("03e-map-paint:553", _); }
-                    if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("boot-fit-pending", _); } }
+                    if (!window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) {} } if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("boot-fit-pending", _); } }
                     return !0;
                 } catch (e) {
                     return sxPauseMapPaint(e), !1;
@@ -629,7 +629,7 @@
                 // A user camera move sets fitSettleUserHold via
                 // noteFitUserCamera(); when it is set, skip the
                 // pull-back and leave the user's camera alone.
-                if (ok && (sxBootFitPending || sxBootArm) && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03e-map-paint:615", _); } }
+                if (ok && !window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) {} } if (ok && (sxBootFitPending || sxBootArm) && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03e-map-paint:615", _); } }
             });
             return window.sxPaintPromise = sxPaintPromise = p, p.then(ok => (release(), sxPaintPromise === p && (window.sxPaintPromise = sxPaintPromise = null), ok), () => (release(), window.sxPaintPromise = null, !1));
         }

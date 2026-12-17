@@ -8,9 +8,12 @@ assert(paint.includes('if (sxBootArm) sxBootFitPending = !0;'),'armed on boot pa
 assert((paint.match(/sxBootFitPending = !1/g)||[]).length>=2,'fit applied on chunked + ordinary success');
 // stale abort repaints instead of stranding empty map
 assert(paint.includes('Stale abort must never strand'),'stale abort repaint');
-// audio totally independent: no boot fetch/cue
-assert(!music.includes('fetch(url)'),'no audio fetch cue');
-assert(!/boot\(\) \{[^}]*scheduleCue\(\)/.test(music),'boot does not schedule audio cue');
-assert(music.includes('audio independence'),'ruling recorded in code');
+// audio independent but warming kept (Jason correction 2026-12-17):
+// cue runs only after first map paint, idle, existing tracks only
+assert(music.includes('sx:first-map-paint'),'cue waits for first map paint');
+assert(music.includes('requestIdleCallback'),'cue at idle');
+assert(music.includes('SB().VERSES'),'cue filters to existing verses');
+assert(paint.includes('sx:first-map-paint'),'paint emits first-paint signal');
+assert(music.includes('Audio independence'),'ruling recorded in code');
 assert(music.includes('audio.preload = "none"'),'lazy audio element');
 console.log('map-load-race: ok');

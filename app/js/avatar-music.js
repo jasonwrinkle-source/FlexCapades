@@ -325,25 +325,90 @@
      AND after the app has finished booting, at idle, and stands down on
      constrained connections or once playback has started. State is
      exposed read-only as SX_AVATAR_MUSIC.cue. */
-  var cue = { queued: [], warmed: [], skipped: [], done: true }; // audio independence (Jason 2026-12-17): no boot cue, ever
+  var cue = { queued: [], warmed: [], skipped: [], done: false };
   var cueStarted = false;
 
   function cueOrderedPaths() {
     if (!SB()) return [];
     var row = TABLE[currentDisplayKey()];
-    return SB().orderedOwnFirst([row && row.slug]);
+    // Only warm tracks that exist on the server: the seven verses.
+    // The 21 Book One album tracks are not shipped yet; fetching them
+    // only spams 404s (Jason, 2026-12-17: keep warming, skip missing).
+    var existing = {};
+    Object.keys(SB().VERSES || {}).forEach(function (k) { existing[SB().VERSES[k]] = true; });
+    return SB().orderedOwnFirst([row && row.slug]).filter(function (path) { return existing[path]; });
   }
 
-  function runCue() { cue.done = true; } // retired: audio independence, see boot()
-  function scheduleCue() { cue.done = true; }
+  function runCue() {
+    if (!SB()) { cue.queued = []; cue.done = true; return; }
+    var urls = cueOrderedPaths().map(function (path) {
+      return SB().songUrl(path);
+    });
+    cue.queued = urls.slice();
+    function finish() { cue.done = true; }
+    if (typeof fetch !== "function") {
+      urls.forEach(function (u) { cue.skipped.push({ url: u, reason: SB().SKIP.NO_FETCH }); });
+      finish();
+      return;
+    }
+    var conn = navigator.connection;
+    if (conn && (conn.saveData || conn.effectiveType === "2g" || conn.effectiveType === "slow-2g")) {
+      urls.forEach(function (u) { cue.skipped.push({ url: u, reason: SB().SKIP.CONNECTION }); });
+      finish();
+      return;
+    }
+    var i = 0;
+    function step() {
+      if (i >= urls.length) { finish(); return; }
+      if (activeBtn) {
+        for (; i < urls.length; i++) cue.skipped.push({ url: urls[i], reason: SB().SKIP.ABORTED });
+        finish();
+        return;
+      }
+      var url = urls[i++];
+      fetch(url).then(function (res) {
+        if (!res || !res.ok) {
+          cue.skipped.push({ url: url, reason: SB().SKIP.HTTP });
+          step();
+          return;
+        }
+        return res.arrayBuffer().then(function () {
+          cue.warmed.push(url);
+          step();
+        }, function () {
+          cue.skipped.push({ url: url, reason: SB().SKIP.BODY });
+          step();
+        });
+      }, function () {
+        cue.skipped.push({ url: url, reason: SB().SKIP.FETCH });
+        step();
+      });
+    }
+    step();
+  }
+
+  function scheduleCue() {
+    if (cueStarted) return;
+    cueStarted = true;
+    // Audio independence (Jason, 2026-12-17): warming is kept, but it
+    // starts only after the first successful map paint, at idle, and
+    // never blocks or delays render. runCue is sequential (one fetch
+    // at a time) and failure-silent.
+    var idle = function () {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(runCue, { timeout: 5000 });
+      } else {
+        setTimeout(runCue, 1500);
+      }
+    };
+    if (window.__sxFirstMapPaint) idle();
+    else window.addEventListener("sx:first-map-paint", idle, { once: true });
+  }
 
   function boot() {
     wire();
     watchDisplayChanges();
-    // Audio independence (Jason, 2026-12-17): audio load is totally
-    // independent of map load. No preload/fetch/decode on boot — the
-    // songbook cue is retired; audio loads lazily on avatar click only,
-    // failure-silent, never blocking or retrying into render.
+    scheduleCue();
     new MutationObserver(function () { wire(); }).observe(document.body, { childList: true, subtree: true });
   }
 
