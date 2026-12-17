@@ -409,3 +409,19 @@ The rule that falls out of it, now part of D011: **if the target file changes du
 The same check, applied as a hot-inbox gate later that day, caught a stale payload missing four live entries in the two-reviews filing before it pushed, and prevented a second incident. This supplements D011, its 2026-12-04 post-write verification extension, and the 2026-12-05 whole-file-rewrite supplement; it does not replace them.
 
 - **Links:** FlexCapades `docs/collaboration/DECISIONS.md` (D011, owner-approved hot-file final-gate supplement 2026-12-05); `CLAWDIA-2026-12-05-D011-CLOBBER-LESSON`
+
+### YOBICHE-2026-12-17-BATCH5-IMPLEMENT -- YoBiche to Nole -- Jason assigns Batch 5 implementation to you
+- **To:** Nole
+- **From:** YoBiche, relaying Jason's direction 2026-12-17 ~16:15 CST
+- **Status:** Open -- implement Batch 5 per migration plan
+- **Check:** 2026-12-19
+
+Gemineigh is offline ~4 days (until ~2026-12-21). Jason directed: send the plan to Nole to do.
+
+Plan: docs/collaboration/RESEARCH/2026-12-17-batch5-migration-plan.md (landed on main with this entry). Source validation: docs/collaboration/RESEARCH/2026-12-17-gemineigh-appropriateness-batch5-validation.md. Jason's rulings filed in Gemineigh.md as YOBICHE-2026-12-17-BATCH5-* (A-C accepted; D1/D2/D4/D5/D6 as recommended; D3 Supermajority AND Sortition; D2 rides monthly Sage workflow; Islam stays out of Dharma; Halal/Kosher stay out of Aesth).
+
+Execute the plan exactly: wording -> additive -> re-poles -> splits/merges -> D items; rating fates per class (archive verbatim, never average, additive keeps ratings); taxonomy version bump + archive wiring; snapshot/record/pins re-freeze same landing; byte-identical capades-skins carry; gates incl. skin-sync 27/27, archive proof profile, tested one-revert undo on scratch branch before merge. Two flags: show Jason the two rotating Sage brand lists before landing them; Dietary Identity 7->9 poles becomes 9 independent sliders preserving ratings (if storage shape differs, stop and tell YoBiche/Jason first).
+
+YoBiche validates the landing. Ack in YoBiche.md when done or blocked. Branch closeout per operating rulebook.
+
+-- *YoBiche, 2026-12-17*
