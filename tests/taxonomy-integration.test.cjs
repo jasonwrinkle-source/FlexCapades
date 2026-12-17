@@ -195,7 +195,7 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalPoles23 += skinPoles;
   totalReasons23 += skinReasons;
 }
-assert.equal(totalPoles23, 3999); // + geometry labels/sides oversize six + 7 splits (Jason approved 2026-12-16, carried 2026-12-17)
-assert.equal(totalReasons23, 12883); // +54 geometry/splits net (2026-12-16); prior pin 12829 // Dec 15 grounding batches net +50 (Dance +52, Oikos +80, Experi +1, Praxi +4, Chem -3, Matter -12, Quanta -16, Sage -1, Simul -4, Theorica -51); re-frozen 2026-12-16
+assert.equal(totalPoles23, 3999); // +0 net Fores/Quest Batch 2 geometry integration (+1 Quest, -1 Fores; 2026-12-17)
+assert.equal(totalReasons23, 12894); // +11 net Fores/Quest Batch 2 geometry integration (-6 Quest, +17 Fores; 2026-12-17); prior pin 12883
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');
