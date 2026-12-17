@@ -785,6 +785,37 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   delete window.SX.sxMapTalkContext;
   delete window.SX.SX_GUIDED_LADDER;
 
+  // Pre-1705 stored state regression (Jason screenshot 17:10):
+  // Setter guide + Scribe story prompt built under 1644 — dataset
+  // copy and prompt text present, NO encounter plan, NO scribe
+  // context, no map-talk. Room must synthesize a doorway agenda
+  // and carry guide + story, without forcing a rebuild.
+  window.SX.sxSetterEncounterPlan = () => null;
+  window.SX.sxScribeStewardContext = () => null;
+  window.SX.SX_GUIDED_LADDER = () => ({ phases: [{ ids: ["xqu0001", "xqu0010"] }] });
+  global.document = {
+    getElementById: (id) => ({
+      setterPlayGuideText: { value: "" },
+      negotiationPanel: { dataset: { copy: "SETTER GUIDE BODY limits bind" } },
+      scenePromptText: { value: "SCRIBE STORY PROMPT BODY" },
+    }[id] || null),
+    querySelector: (sel) => sel.includes("scribeForm") ? { value: "story" } : null,
+  };
+  const recoveredAgenda = room.collectAgenda();
+  assert.ok(recoveredAgenda, "pre-1705 built material yields an agenda, not null");
+  assert.deepStrictEqual(recoveredAgenda.topicIds, ["xqu0001", "xqu0010"],
+    "doorway topics synthesized from ladder/catalog");
+  const recoveredCtx = room.promptContextFor(recoveredAgenda);
+  assert.strictEqual(recoveredCtx.form, "story");
+  assert.strictEqual(recoveredCtx.setterPromptBuilt, true);
+  assert.strictEqual(recoveredCtx.scribePromptBuilt, true);
+  const recoveredRich = room.richPromptContextText(recoveredAgenda);
+  assert.ok(recoveredRich.includes("SETTER GUIDE BODY"), "guide carries into prompt copy");
+  assert.ok(recoveredRich.includes("SCRIBE STORY PROMPT BODY"), "story prompt carries into prompt copy");
+  assert.match(recoveredRich, /FORM — Story/);
+  delete global.document;
+  delete window.SX.SX_GUIDED_LADDER;
+
   // External paste-a-reply route deleted 2026-12-17 (Sentinel
   // cleanup ruling); paste-back receipts remain.
   const extHost = new room.Session("host");

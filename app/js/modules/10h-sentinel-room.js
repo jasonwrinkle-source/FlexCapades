@@ -2519,8 +2519,20 @@
         // without embedding the whole prompt (it carries the full
         // map appendix; the room prompt adds its own).
         var setterPanel = typeof document !== "undefined" && document.getElementById("negotiationPanel");
-        var setterPromptBuilt = !!(setterPanel && setterPanel.dataset &&
-            (setterPanel.dataset.copy || setterPanel.dataset.playGuide));
+        var setterPromptText = setterPanel && setterPanel.dataset
+            ? String(setterPanel.dataset.copy || setterPanel.dataset.playGuide || "") : "";
+        var setterPromptBuilt = !!setterPromptText.trim();
+        // Pre-1705 state: guide/story were built before encounter
+        // plan/context storage existed. The built texts themselves
+        // are the material — recover from them, never force rebuild.
+        var scribePromptEl = typeof document !== "undefined" && document.getElementById("scenePromptText");
+        var scribePromptText = scribePromptEl ? String(scribePromptEl.value || "") : "";
+        if (!scribePromptText.trim() && window.SX && typeof window.SX.sxCurrentScribePromptText === "function") {
+            try { scribePromptText = String(window.SX.sxCurrentScribePromptText() || ""); } catch (e) { scribePromptText = ""; }
+        }
+        var scribeFormEl = typeof document !== "undefined" && document.querySelector
+            ? document.querySelector('input[name="scribeForm"]:checked') : null;
+        var recoveredScribeForm = scribeFormEl ? String(scribeFormEl.value || "") : "";
         var guideSteps = guideText.trim() ? parseGuideSteps(guideText) : [];
         var mt = window.SX && window.SX.sxMapTalkContext;
         var steps = [], sourceParts = [], topicIds = [], operation = "";
@@ -2617,6 +2629,38 @@
             var genre = window.SX && window.SX.SX_SETTER && window.SX.SX_SETTER.genre;
             form = genre === "moderation" ? "setter-discussion" : "setter-play";
         }
+        // Recovered-state synthesis: built Setter guide and/or
+        // Scribe prompt present, but no topics/steps collected
+        // (state built before plan/context storage). Synthesize a
+        // doorway agenda from the guided ladder / catalog so Open
+        // plan works; guide + story texts ride in guideParts below.
+        var recoveredBuiltMaterial = !topicIds.length && !steps.length &&
+            (setterPromptBuilt || setterGuideText || scribePromptText.trim());
+        if (recoveredBuiltMaterial) {
+            var catalogIds = (catalog || []).map(function (t) { return t && t.id; }).filter(Boolean);
+            var ladderDoorway = [];
+            try {
+                var recLadder = window.SX && typeof window.SX.SX_GUIDED_LADDER === "function"
+                    ? window.SX.SX_GUIDED_LADDER() : null;
+                if (recLadder && recLadder.phases && recLadder.phases[0]) ladderDoorway = recLadder.phases[0].ids || [];
+            } catch (e) { ladderDoorway = []; }
+            var catalogSet = {};
+            catalogIds.forEach(function (tid) { catalogSet[tid] = true; });
+            topicIds = ladderDoorway.filter(function (tid) { return catalogSet[tid]; }).slice(0, 12);
+            if (!topicIds.length) topicIds = catalogIds.slice(0, 12);
+            if (topicIds.length) {
+                if (!form) form = scribePromptText.trim()
+                    ? (recoveredScribeForm === "story" ? "story" : "discussion")
+                    : "setter-play";
+                if (setterPromptBuilt && sourceParts.indexOf("Scene Setter plan") < 0) sourceParts.push("Scene Setter plan");
+                if (scribePromptText.trim() && !scribePresent) {
+                    sourceParts.push("Scribe scope");
+                    candidates.push({ label: "Scene Scribe scope", used: true });
+                    stages.push({ stage: "Scene Scribe", status: "built prompt recovered", detail: form + " prompt built locally" });
+                }
+                stages.push({ stage: "Recovered built material", status: "agenda synthesized", detail: topicIds.length + " doorway topics" });
+            }
+        }
         steps = (steps || []).map(function (st) {
             var copy = Object.assign({}, st);
             copy.topicIds = uniq([].concat(copy.topicIds || [], namedTopicsInStep(copy, catalog)));
@@ -2640,6 +2684,13 @@
         }
         var guideParts = [];
         if (setterGuideText) guideParts.push("SETTER GUIDE:\n" + setterGuideText);
+        else if (recoveredBuiltMaterial && setterPromptText.trim()) {
+            guideParts.push("SETTER GUIDE (built locally, recovered):\n" + setterPromptText.trim());
+        }
+        if (recoveredBuiltMaterial && scribePromptText.trim() && !scribePresent) {
+            guideParts.push("SCRIBE " + (form === "story" ? "STORY" : "DISCUSSION") +
+                " PROMPT (built locally, recovered):\n" + scribePromptText.trim());
+        }
         if (scribeScopeText && scribeScopeText !== setterGuideText) {
             guideParts.push("SCRIBE SCOPE:\n" + scribeScopeText);
         }
@@ -2657,7 +2708,7 @@
             lengthUnit: lengthUnit, detail: detail, brief: brief,
             guideText: guideParts.join("\n\n"), illustration: illustration,
             setterGuideText: setterGuideText, scribeScopeText: scribeScopeText,
-            scribePromptBuilt: !!(scribe && scribe.promptText),
+            scribePromptBuilt: !!((scribe && scribe.promptText) || scribePromptText.trim()),
             setterPromptBuilt: setterPromptBuilt,
             facilitatorMode: currentFacilitatorMode({
                 setterGuideText: setterGuideText, scribeScopeText: scribeScopeText,

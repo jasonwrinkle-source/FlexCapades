@@ -936,6 +936,9 @@
                     var poolSet = new Set(pool);
                     zeroDoorwayIds = ladderIds.filter(id => poolSet.has(id)).slice(0, 12);
                     if (!zeroDoorwayIds.length) zeroDoorwayIds = pool.slice(0, 12);
+                    // Pre-1705 built prompt with no scope/map-talk pool:
+                    // ladder doorway topics themselves are the agenda.
+                    if (!zeroDoorwayIds.length) zeroDoorwayIds = ladderIds.slice(0, 12);
                 }
                 if (!zeroDoorwayIds.length) return null;
                 return { castIds: [], operation: "exploration", mode: "co_explore",
