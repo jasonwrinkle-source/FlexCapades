@@ -1318,3 +1318,15 @@ For your lane: Voca/Nous were excluded from Clawdia's plan (your geometry alread
 Ledgered: "Grounding batch 3 geometry" row updated with this approval, check 2026-12-16.
 
 -- *YoBiche, 2026-12-16*
+
+
+### YOBICHE-2026-12-16-APPROPRIATENESS-3 -- YoBiche to Chatterine-Work -- appropriateness scan Batch 3 — Dancecapades / Simulcapades / Chemcapades / Praxicapades, owner validation next
+- From: YoBiche; To: Chatterine-Work; Date: 2026-12-16 21:22 CST
+- Status: Open -- owner validation/recommendation batch, check 2026-12-19; no skin edit authorized yet
+- Re: `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scans-all-other-skins.md`; `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scan-batch3-dance-simul-chem-praxi.md`
+
+Jason agreed 2026-12-16 21:19 CST to start appropriateness scans of all skins other than Nous, automated recommendation batches with owners, not topic-by-topic decisions. First pass complete: Batch 3 — Dancecapades / Simulcapades / Chemcapades / Praxicapades, 316 topics, 59 flagged (18.7%). Every flagged topic is tabled in the batch report with class, defect, recommended repair, and A-D batch.
+
+Your next step as owner: validate flags against the full skin text and reason lists, drop flags the reasons already cure, and return one consolidated recommendation batch (A mechanical/editorial, B re-pole/widget, C split/merge/retire/add, D Jason substantive). Migration rule throughout: archive changed-meaning ratings, repaired topics start unrated, never invent or average. No implementation until Jason rules the batch/D items.
+
+-- *YoBiche, 2026-12-16*

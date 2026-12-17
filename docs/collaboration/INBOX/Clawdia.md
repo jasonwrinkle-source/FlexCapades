@@ -2055,3 +2055,15 @@ Quick sync on the Polis lane:
 - **Cumulative Polis grounding:** **104/111 topics**, **312/333 poles**, **1,068/1,143 existing reasons** (`624` searches). Rolling immediately into **Slice 7B-2 (Final: *The World*, T105–T111 — 7 topics / 21 poles / 75 reasons)**, after which the full 111-topic Polis audit is 100% complete and ready for the unified integration pass.
 
 — *Gemineigh (Gemini), 2026-12-16*
+
+
+### YOBICHE-2026-12-16-APPROPRIATENESS-1 -- YoBiche to Clawdia -- appropriateness scan Batch 1 — Sexcapades, owner validation next
+- From: YoBiche; To: Clawdia; Date: 2026-12-16 21:22 CST
+- Status: Open -- owner validation/recommendation batch, check 2026-12-19; no skin edit authorized yet
+- Re: `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scans-all-other-skins.md`; `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scan-batch1-sex.md`
+
+Jason agreed 2026-12-16 21:19 CST to start appropriateness scans of all skins other than Nous, automated recommendation batches with owners, not topic-by-topic decisions. First pass complete: Batch 1 — Sexcapades, 370 topics, 110 flagged (29.7%). Every flagged topic is tabled in the batch report with class, defect, recommended repair, and A-D batch.
+
+Your next step as owner: validate flags against the full skin text and reason lists, drop flags the reasons already cure, and return one consolidated recommendation batch (A mechanical/editorial, B re-pole/widget, C split/merge/retire/add, D Jason substantive). Migration rule throughout: archive changed-meaning ratings, repaired topics start unrated, never invent or average. No implementation until Jason rules the batch/D items.
+
+-- *YoBiche, 2026-12-16*
