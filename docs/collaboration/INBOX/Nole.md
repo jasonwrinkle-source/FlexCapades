@@ -434,3 +434,7 @@ YoBiche validates the landing. Ack in YoBiche.md when done or blocked. Branch cl
 Jason: do NOT convert Dietary Identity to 9 sliders. Extend the widget library with a 9-pole radar (nonad-radar, between existing octad-radar and decad-radar in canonical placard-widget.js/.css) and keep Dietary Identity on radar at 9 poles. Canonical widget source is the library page files, inlined verbatim into app bundle — extend there, regenerate, verify rendered. Ratings preservation question unchanged: existing 7 pole ratings carry, Flexitarian/Lacto-Vegetarian start no position; if storage shape forces archive class, stop and tell YoBiche/Jason first.
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-17-BATCH5-REASSIGNED-AWAY -- Batch 5 moved to Clawdia
+Jason reports Nole perma-offline 2026-12-17. Batch 5 implementation reassigned to Clawdia; YOBICHE-2026-12-17-BATCH5-IMPLEMENT and NONAD amendment superseded as assignments (plan/rulings unchanged).
+-- *YoBiche, 2026-12-17*
