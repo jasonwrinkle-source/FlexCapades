@@ -129,7 +129,7 @@ assert.equal(hctx.sxHistoryRestore("restored", backup, false), true);
 assert.equal(hctx.window.__sxConversationHistory.restored.futureQuestions.length, 1);
 
 // Source wiring: direction rides predicted instruction; no manual-rating demand remains in interview prompt
-assert.ok(src.includes("sxConversationDirectionInstruction() : \"\""), "direction prepended");
+assert.ok(src.includes("sxConversationDirectionInstruction(opts) : \"\""), "direction prepended");
 const interview = readFileSync("app/js/modules/05b5-interview-me.js", "utf8");
 assert.ok(!interview.includes("wait for me to set or confirm my rating"), "interview no manual confirm");
 assert.ok(interview.includes("I draw it to a close"), "interview person closes");

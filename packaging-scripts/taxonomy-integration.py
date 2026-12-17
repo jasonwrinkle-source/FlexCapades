@@ -39,8 +39,8 @@ EXPECTED = {
 RENAMES = {
     "techcapades": {"xte0006": "Safety vs. Freedom"},
     "nouscapades": {
-        "xno0002": "How far a self can reach",
-        "xno0046": "Is the cognitive light cone a good measure of a self?",
+        "xno0002": "Cognitive light cone: a being’s capacity",
+        "xno0046": "Is the light cone a good measure of a self?",
     },
     "vocapades": {
         "xvo0003": "Effort: push or pace",

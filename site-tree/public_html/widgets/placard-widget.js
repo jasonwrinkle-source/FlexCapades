@@ -162,7 +162,7 @@ function shapeOf(topic) {
   var w = (topic && topic.widget) || "";
   var n = (topic && Array.isArray(topic.poles)) ? topic.poles.length : 0;
   if (w === "triangle") return n === 3 ? "triangle" : "notice";
-  if (RADAR_SHAPES.indexOf(w) >= 0) return n >= 4 ? w : "notice";
+  if (RADAR_SHAPES.indexOf(w) >= 0) return n >= 3 ? w : "notice"; // 3-pole star-radar (Nous xno0008) renders as a 3-axis radar
   if (w === "quad-compass") return n === 4 ? w : "notice";
   if (w === "linear-sliders" || w === "trilinear-sliders" || w === "quad-sliders") {
     return n >= 2 ? "sliders" : "notice";

@@ -68,7 +68,7 @@ test("prompt carries instructions, ordered questions, and the appendix", () => {
     const prompt = SX.sxInterviewMePromptText();
     assert.ok(prompt.includes("INTERVIEW ME — A GUIDED TOUR OF THE QUESTCAPADES MAP"));
     assert.ok(prompt.includes("one at a time"));
-    assert.ok(prompt.includes("list its poles"));
+    assert.ok(prompt.includes("CASE-FIRST"));
     assert.ok(prompt.includes("clarify"));
     assert.ok(prompt.includes("research context"));
     assert.ok(prompt.includes("STEELMAN — BINDING"));

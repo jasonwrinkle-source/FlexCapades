@@ -48,7 +48,7 @@ assert.ok(topics > 1900, "census covers the corpus");
 assert.equal(Object.keys(census).filter(k => k.endsWith("-> notice")).length, 0,
   "no declared shape falls back to the notice");
 assert.equal(census["triangle -> triangle"], 226); // Polis unified 227, Nous xno0008 -> sliders on retained line, merged 2026-12-17
-assert.equal(census["trilinear-line -> cross"], 718); // Polis unified 723, Quanta xqa0023 -> diamond on retained line, merged 2026-12-17
+assert.equal(census["trilinear-line -> cross"], 720); // Nous pilot rulings reconciled 2026-12-17 (66 topics)
 
 // Quest anchors stay triangle, pole order unchanged.
 const quest = JSON.parse(readFileSync(join(root, "app/data/skins/questcapades.json"), "utf8"));
