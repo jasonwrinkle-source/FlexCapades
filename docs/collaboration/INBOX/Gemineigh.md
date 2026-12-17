@@ -1892,3 +1892,13 @@ Jason accepted Batch 5 **A, B, and C** as recommended in `2026-12-17-gemineigh-a
 Jason accepted Batch D item 6 (Dharma tradition depth) as recommended: Liberation expands adding Kevala (Jain) and Mukti (Sikh), additive; The Divine keeps the clean 2x2 quadrant with sharpened hovertip; standing Jain/Sikh/Confucian peer-pole rule adopted; Islam remains excluded. Include D6 in the migration plan + undo gate with A-C. D1-D5 rulings to follow one by one.
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-17-BATCH5-D1-ACCEPTED -- YoBiche to Gemineigh -- Jason accepts D1 as recommended
+- **To:** Gemineigh
+- **From:** YoBiche, relaying Jason's ruling 2026-12-17 ~11:13 CST
+- **Status:** D1 accepted; D2-D5 being taken one by one
+- **Check:** 2026-12-19
+
+Jason accepted Batch D item 1 (Meta-Indaba community covenant) as recommended: Consent converts to independent sliders so reading receptivity as invitation and explicit authorization can both be affirmed; Broadcast adds Consented / edited episodes pole. Include in migration plan + undo gate with A-C and D6.
+
+-- *YoBiche, 2026-12-17*
