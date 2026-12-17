@@ -1,0 +1,254 @@
+[
+  {
+    "id": "t0003",
+    "question": "Do you like offering a collar or symbol as a promise of commitment, wearing one as a reminder of a commitment you chose, or both?",
+    "archive": false,
+    "reason_edits": [],
+    "notes": "Reword from 'what does it mean' to appeal of collaring/wearing, matching arms/reasons; meaning unchanged."
+  },
+  {
+    "id": "t0007",
+    "question": "Do you like taking a role agreed for the scene — settled before you begin and put down when the scene ends — rather than carrying a fixed role everywhere?",
+    "archive": false,
+    "reason_edits": [],
+    "notes": "Reword to scene-bounded vs fixed stance per reasons; which role lives in archetypes t0423. No radar."
+  },
+  {
+    "id": "t0036",
+    "question": "Do you give it or take it — told not to speak, silenced by rule alone with no device, and what does losing your voice do for you?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Delete 'or by gag'; reasons are rule-only. Archive: old question explicitly included gag."
+  },
+  {
+    "id": "t0049",
+    "question": "Do you give it or take it — bound in the water and held still with your head clear and breathing safe, and how far do you let it go?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Delete 'held under'; reasons keep head clear/breathing safe. Breath restriction remains a coverage gap (Batch C add). Archive: old question included submersion."
+  },
+  {
+    "id": "t0084",
+    "question": "Do you give it or take it — cock and ball torture as sustained squeezing, stretching, and composed torment over time, and how far do you take it?",
+    "archive": true,
+    "reason_edits": [
+      {
+        "reason_id": "R:t0084:give#1",
+        "new_text": "I compose it — squeeze, stretch, pause — controlling intensity over time rather than landing one act and being done"
+      }
+    ],
+    "notes": "Narrow to sustained squeezing/stretching/composed torment; striking stays with t0081-t0083. Archive per report."
+  },
+  {
+    "id": "t0086",
+    "question": "Do you give it or take it — no-cut blade play, a blade against the skin, the cold edge and the fear, never cutting?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Reasons are never-cut throughout; cutting is t0073. Archive: old question offered 'cut or never cut'."
+  },
+  {
+    "id": "t0097",
+    "question": "Do you accompany and push a partner through an extreme-endurance challenge they chose, endure one yourself, or both — and what does lasting through it give you?",
+    "archive": false,
+    "reason_edits": [],
+    "notes": "Already give/receive with anchored reasons; question now names both arms; labels added (were absent). Meaning unchanged.",
+    "give_label": "accompanies / pushes",
+    "receive_label": "endures"
+  },
+  {
+    "id": "t0098",
+    "question": "Do you apply hot/cold contrast to a partner, feel the contrast on your own skin, or both — is it the switch between heat and cold itself that does it for you?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Reasons make hot/cold contrast itself the position; cold-only stays t0099. Archive: old 'hot or cold' allowed single-temperature rating."
+  },
+  {
+    "id": "t0166",
+    "question": "Do you wear boots yourself, admire them on a partner, or both — and is it the style, the tread, the shaft, or the authority of the look?",
+    "archive": true,
+    "reason_edits": [
+      {
+        "reason_id": "R:t0166:give#1",
+        "new_text": "Wearing boots, I am louder and unmistakably arrived: the tread on a hard floor announces me, the shaft lengthens the leg, and my whole gait reorganises around the footwear. That authority is not a costume I put on over myself; the boots produce it, step by step"
+      },
+      {
+        "reason_id": "R:t0166:give#2",
+        "new_text": "The style is a language I get to speak: thigh-high, riding, combat, work boot — each carries its own charge of dominance, glamour, or capability, and a partner who reads it correctly is meeting the version of me I intended. Being admired in them, and having them cared for, is recognition of that choice."
+      },
+      {
+        "reason_id": "R:t0166:receive#1",
+        "new_text": "I hear them before I see them, and the sound does half the work: boot-tread approaching, unhurried, in control of the room's attention. Then the silhouette — the shaft climbing — and I am admiring a presence, not just a person"
+      }
+    ],
+    "notes": "Rename/narrow Heels & boots -> Boots; heels left to t0167. Archive per report. Reason edits remove heel/stiletto references present in fresh skin.",
+    "name": "Boots"
+  },
+  {
+    "id": "t0169",
+    "question": "Is it the shoe itself you crave as an object — wearing it, admiring it on a partner, or both — its shape, material, and heel, rather than the foot or the wearer?",
+    "archive": false,
+    "reason_edits": [],
+    "notes": "Narrow to shoe-as-object focus per reasons, distinct from foot/wearer topics; old question already centred the shoes, so meaning unchanged."
+  },
+  {
+    "id": "t0206",
+    "question": "Do you go bald or shave your head yourself, want a bald or shaved head on a partner, or both — and is it the smooth feel, the bold look, or the bareness of it?",
+    "archive": true,
+    "reason_edits": [
+      {
+        "reason_id": "R:t0206:give#2",
+        "new_text": "Holders say they are drawn to what going bald declares — refusing hair as the price of attractiveness reads as self-possessed and bold, and they want that confidence aimed at them, not a look performed for approval"
+      }
+    ],
+    "notes": "Rename Bald Girls -> Bald / shaved head, gender-neutral so bald men have a home; arms already rate attraction/being desired. Archive: scope expands beyond women. Reason edit removes gendered framing.",
+    "name": "Bald / shaved head"
+  },
+  {
+    "id": "t0212",
+    "question": "Do you shave a partner's body, love having your own body shaved, or both — area by negotiated area, head excluded — and is it the smooth skin, the care of the ritual, or the bareness it leaves?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Reword to body depilation excluding head (head is t0206). Archive: old generic wording could include head shaving."
+  },
+  {
+    "id": "t0239",
+    "question": "Do you give degradation through non-verbal acts, receive it, or both — and does being lowered in status by acts, handling, posture, or tasks bring surrender, arousal, or the charge of it?",
+    "archive": true,
+    "reason_edits": [
+      {
+        "reason_id": "R:t0239:give#1",
+        "new_text": "Degrading a partner who has negotiated it is an exercise in control and calibration: I lower their status through acts, handling, posture, and tasks exactly as far as we agreed, watching every response, holding the frame steady. The skill is precision — enough to make them feel it, never past the line we set"
+      },
+      {
+        "reason_id": "R:t0239:give#2",
+        "new_text": "It is a gift I am giving, not contempt I feel: their surrender and arousal under what I have them do tell me I am trusted with the part of them that wants to be made small. Research finds consensual sadism distinct from everyday cruelty and dominants no less empathic; my aftercare, restoring them fully, is part of the same act."
+      },
+      {
+        "reason_id": "R:t0239:receive#1",
+        "new_text": "Being degraded through acts and handling, within limits I set, lets me lay down the competent self I defend all day. Surrendering status to a trusted partner — being made small, handled as less — is a release precisely because I chose it and can stop it with a word"
+      },
+      {
+        "reason_id": "R:t0239:receive#2",
+        "new_text": "The charge is the paradox of attention: someone who values me, focusing entirely on me, doing the forbidden thing inside a frame we built together. Safewords, limits and aftercare are not brakes on the fantasy; they are what make the shame safe enough to enjoy, and being restored afterwards completes it."
+      }
+    ],
+    "notes": "A item t0240: humiliation-language topic t0240 is clean and unchanged; narrow neighbour t0239 Degradation ('being talked down') to non-verbal acts so verbal degradation rates only under t0240. Archive: old question centred verbal. Reason edits remove verbal anchors in fresh skin."
+  },
+  {
+    "id": "t0259",
+    "question": "Do you like trusting a partner with control you would never hand a stranger, being trusted that way, or both — and what does that trust itself do for you?",
+    "archive": false,
+    "reason_edits": [],
+    "notes": "Reword away from 'how much trust required' to appeal of trusting/being trusted per reasons; meaning unchanged."
+  },
+  {
+    "id": "t0263",
+    "question": "Do you talk dirty, or hear it — explicit erotic description of what you want, see, and feel — and what do those words themselves do for you?",
+    "archive": true,
+    "reason_edits": [
+      {
+        "reason_id": "R:t0263:give#2",
+        "new_text": "The explicit description is negotiated, never assumed: which acts, body parts, and taboo words are named is a separate agreement from praise or degradation, and I stay inside the one we made."
+      },
+      {
+        "reason_id": "R:t0263:receive#2",
+        "new_text": "I like explicit words chosen for me, within limits I set: descriptions or taboo words that would wound outside the scene stay outside it, and unsolicited talk from strangers is not this."
+      }
+    ],
+    "notes": "Narrow to explicit erotic description; praise/degradation registers rate under their own topics. Archive: old generic dirty talk could include praise/degradation. Reason edits anchor register."
+  },
+  {
+    "id": "t0279",
+    "question": "Do you like group encounters of four or more — a crowd, a roomful — and what does the crowd itself add?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Narrow to four-plus; threesomes/swinging keep their topics. Archive per report: old question included three."
+  },
+  {
+    "id": "t0306",
+    "question": "Do you penetrate a partner vaginally, receive vaginal penetration, or both — and is it the depth, the rhythm, or the being filled that does it for you?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Rename/reword Penetration -> Vaginal penetration per explicitly vaginal reasons, filling plain-intercourse gap. Archive: old generic could include anal/other penetration.",
+    "name": "Vaginal penetration",
+    "give_label": "penetrates vaginally",
+    "receive_label": "receives vaginal penetration"
+  },
+  {
+    "id": "t0309",
+    "question": "Do you stretch a partner's anus open toward a size goal, get stretched open yourself, or both — and is it the slow build, the burn, or the size you reach that does it for you?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Specify anal in name/question per reasons (sphincter, training progression); distinct from t0298 comfort-training by size goal. Archive: old generic stretching.",
+    "name": "Anal stretching",
+    "give_label": "stretches (anal)",
+    "receive_label": "is stretched (anal)"
+  },
+  {
+    "id": "t0311",
+    "question": "Do you pump a partner's penis, get your own penis pumped, or both — and is it the swelling, the pressure, or the size it builds to that does it for you?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Specify penile pumping in name/question per erection/fullness reasons. Archive: old generic pumping could include other body parts.",
+    "name": "Penile pumping",
+    "give_label": "pumps (penile)",
+    "receive_label": "is pumped (penile)"
+  },
+  {
+    "id": "t0326",
+    "question": "Do you hold permission over when your partner may orgasm — the schedule and the say-so — hand that permission over for your own orgasm, or both?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Narrow to permission/schedule authority, distinct from denial/edging/chastity acts. Archive per report. Labels re-anchored to permission.",
+    "give_label": "controls permission",
+    "receive_label": "asks permission"
+  },
+  {
+    "id": "t0347",
+    "question": "Do you douche your partner as an erotic care ritual, or are you the one being washed out that way — and is it the cleansing, the care, or the surrender of the ritual itself that appeals, rather than hygiene preparation?",
+    "archive": true,
+    "reason_edits": [],
+    "notes": "Make erotic-appeal framing explicit vs hygiene prep per reasons. Archive: old question included preparation as the appeal."
+  },
+  {
+    "id": "t0361",
+    "question": "How formal should it be: titles, postures, and forms of address — or does that ceremony get in the way?",
+    "archive": false,
+    "reason_edits": [],
+    "notes": "Narrow wording to titles/postures/forms of address; general protocol stays t0002. Old question already listed these, so meaning unchanged."
+  },
+  {
+    "id": "t0418",
+    "question": "How love and attunement are expressed: words of adoration, touch, acts of service, vulnerability, or presence and attention.",
+    "archive": true,
+    "reason_edits": [
+      {
+        "reason_id": "R:t0418:words#2",
+        "new_text": "A negotiated script of adoration and affirmation can make tenderness explicit in a sentence, and it only works inside agreed vocabulary and limits we set beforehand."
+      }
+    ],
+    "notes": "Already star-radar with independent poles. Words pole re-anchored to adoration only (degradation dropped from hovertip and reason); Autonomy pole renamed to presence/attention as its reasons describe. Archive: Words pole narrows.",
+    "pole_label_changes": [
+      {
+        "key": "words",
+        "old_label": "Words of Adoration",
+        "new_label": "Words of Adoration",
+        "hovertip_text": "Explicit verbal worship and affirmation — adoration only, no degradation."
+      },
+      {
+        "key": "autonomy",
+        "old_label": "Autonomous Presence",
+        "new_label": "Presence and Attention",
+        "hovertip_text": "Undivided attention, intense unbroken eye contact, sovereign holding — presence without demand."
+      }
+    ]
+  },
+  {
+    "id": "t0422",
+    "question": "Where does orgasm live in your body: external, deep pelvic, cervical, anal, whole-body, or psychic? If an anatomy is not yours, that pole is simply no position.",
+    "archive": false,
+    "reason_edits": [],
+    "notes": "Already hexad-radar, reasons first-person; question anchored to 'in your body', inapplicable anatomy = no position; psychic pole is an experienced location, kept. No pole label changes.",
+    "pole_label_changes": []
+  }
+]

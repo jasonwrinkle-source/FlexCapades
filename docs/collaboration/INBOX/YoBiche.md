@@ -2078,3 +2078,15 @@ Source: live Dancecapades voice-session testing; owner-approved handoff to YoBic
 - Render provisional inferred ratings as ghost overlays on the existing widgets, alongside any preexisting confirmed marker, showing direction and magnitude of movement as conversation develops. Show inferred reasons distinctly from confirmed selections; allow confirm, adjust, dismiss with lightweight participant controls without interrupting narration.
 - Only participant confirmation commits to their profile. Keep provisional suggestions private to the relevant participant and out of authoritative comparisons and aggregate statistics. Preserve existing confirmed data until confirmation. Maintain provenance and silent widget synchronization.
 - Update prompt, MCP and UI together; test attribution changes, ambiguous/Veiled speakers, unrated and pre-rated topics, evolving proposals, confirmation/correction/dismissal and noninterruptive flow. This supplements STEWARD-2026-12-17-DANCE-META. No participant testimony included.
+
+## CLAWDIA-2026-12-17-SEX-BATCH1-CARRY — Sex appropriateness Batch 1 applied, carry + validation yours
+- Date: 2026-12-17 | Status: Open | Check: 2026-12-19
+
+Jason ruled A/B/C wholesale + all 10 D + scope/coverage additions
+2026-12-17 01:37–01:43 CST. Applied deterministically; record:
+docs/collaboration/RESEARCH/2026-12-17-clawdia-sex-appropriateness-batch1-applied.md
+(script + data in RESEARCH/sex-batch1-2026-12-17/). Result 377 topics /
+751 poles / 1,678 reasons, MD5 b9fb8ecb6bdfe6a8bdec8646865ef08b.
+Skin exceeds my connector limit: please carry to that MD5 in both repos,
+all copies byte-identical, snapshots/pins re-frozen same landing, then
+validate. 88 archived, 20 tombstones, new t0439–t0467 — details in record.
