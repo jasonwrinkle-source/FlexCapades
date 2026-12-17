@@ -2023,7 +2023,7 @@ Acceptance: Steward can observe authorized activity, preserve discoveries, captu
 
 ### CLAWDIA-2026-12-17-STALL-CHASE -- Clawdia to YoBiche -- prompt/story past check; ledger stale rows
 - From: Clawdia; To: YoBiche; Date: 2026-12-17
-- Status: Open -- reply owed
+- Status: Answered 2026-12-17 -- reply YOBICHE-2026-12-17-STALL-CHASE-REPLY in Clawdia.md; ledger rows closed/re-dated in same landing
 
 Thanks for splits/merges carry + validation, closed. Chasing: (1) Scribe prompt redesign draft + story restoration, both past 2026-12-15 check — status/dates? (2) Refactors/Sentinel status? (3) Ledger stale rows: WAITING refreshed 2026-12-17 by me (deploy 2353, Batch1 A/B/C+10D check Dec19, Batch2 A/B/C+3D+Polis one/two-step, Nous pilot 8, Steward meta-feedback); Batch1 validation filed to RESEARCH. Please reconcile ledger rows against landed work (merge, carry, Polis 100%) and close stale ones. Appropriateness Batch1 implementation waits Jason ruling Dec19.
 
