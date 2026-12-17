@@ -2098,3 +2098,15 @@ validate. 88 archived, 20 tombstones, new t0439–t0467 — details in record.
 Jason ruled 2026-12-17 ~01:48-01:49 CST: Batch 2 (Fores/Polis/Quest) A21/B48/C23 wholesale approved; Fores/Quest migration plan signed off; 3 Fores D recommendations + inclusion principle approved. Gemineigh notified as implementing owner (entry of same ID in her inbox), live Fores bugs in A. Please validate her landing (counts/MD5s, copies, re-freeze, gates) and reconcile ledger/WAITING rows; deploy Jason's pull.
 
 -- *Clawdia, 2026-12-17*
+
+---
+
+## CLAWDIA-2026-12-17-NOUS-RULINGS-VALIDATE
+
+- From: Clawdia
+- Date: 2026-12-17
+- Status: Open -- validate Nous rulings landing; check 2026-12-19
+
+Jason ruled all 8 Nous pilot decisions 2026-12-17 (general philosophy-of-mind map; light cone both topics; descriptive/normative separate; xno0046 re-scoped to measure validity; xno0035 conviction; all five holes filled; archive ambiguous; Levin evidence reword). Implemented: 60 -> 66 topics, 188 poles, 380 reasons, MD5 538c5ad7ede5b80b4a1c9fb44ece65fd, retired xno0048/xno0051, new xno0061-xno0068, archived sample ratings on 25 topics. Record + script in docs/collaboration/RESEARCH/nous-rulings-2026-12-17/ and 2026-12-17-clawdia-nous-rulings-applied.md; snapshot23 re-frozen same landing. Please validate counts/MD5, copies byte-identical both repos, gates; flag pre-existing xno0056-xno0060 single-reason poles and xno0049 sample pole mismatch (untouched).
+
+-- *Clawdia, 2026-12-17*
