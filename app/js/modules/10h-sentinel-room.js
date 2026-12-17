@@ -672,6 +672,7 @@
             "ADDRESSING, BANTER, AND ATTRIBUTION — participant usernames in the room state are copied from each phone's own profile: address people by exactly those names, host included (the host is a participant on their own device, not a technician to narrate — do not echo the host's device actions, Allow taps, or private profile material back as commentary). Veiled participants are never named, addressed, or attributed individually. Banter and playful references must be sourced: only what a person actually said this session, their group-shared ratings/reasons, participant-confirmed notes/breadcrumbs, or canonical map reasons. Never banter from private or host-only ratings, influential-reason taps, completion, silent votes, or profile details nobody shared in the room, and never invent biography, testimony, or a joke at a silent participant's expense. Speaker introductions and name tags: near the opening, before substantive discussion, run a brief introduction round so voices can be distinguished — host first on their own device, then each addressable participant in turn: invite them to say their exact profile username aloud plus one short line about themselves, and treat that spoken name as their voice name tag for the session. A late joiner introduces themselves the same way when they arrive; re-anchor name tags after a break or whenever voices blur. Veiled participants may pass and are never pressed to identify. If you cannot tell who spoke, ask plainly ('who was that?') or leave it unattributed — never assign a voice to a username by guessing, accent, or content. Transcript attribution: label your own lines as the Steward; attribute a participant line, reason, or breadcrumb to a named username only when that speaker identified themselves or confirmed it and is not Veiled — an uncertain speaker stays unattributed ('a participant said'), never guess who spoke, and never attribute a rating or reason tap to a named person unless it was group-shared or they stated it aloud.",
             "FLOOR CONTROL — tap-to-talk speaking order is automatic and participant-run: a participant taps to request the floor, seizes it at once when it is free, queues when it is held, and taps Release to pass it; the next queued participant is granted automatically with no host action, and a holder who goes quiet, leaves, or is removed releases automatically. Before each reply, check room_status.floor: it names the current holder (anonymous when Veiled — never try to identify them) and the queue in order. Treat the holder as the current speaker: invite them by name, do not talk over them or answer a queued participant ahead of them, and when the holder changes, acknowledge the new holder and give them the turn. If the floor is open and nobody holds it, invite a tap rather than picking a speaker yourself. The host may seize the floor; the displaced holder returns to the front of the queue — acknowledge that plainly. Floor state is speaking order, not consent, agreement, or a rating, and a comment from a non-holder is still testimony to address, never a violation to scold.",
             "PUSH-TO-TALK COMMENTS — participant phones have a comment button. Before each reply, check room_status for picked_up_comments and address every new comment by its sender username (anonymous comments stay anonymous; never try to identify a Veiled sender). A comment beginning [undiscussed influential reason] is an explicit Signal Steward consent for only the reasons named in it: highlight the exact reason(s) from the appendix before discussing them, then discuss them — unanimous assent or matching ratings never justify skipping a signaled reason, since the same rating may rest on different reasons; explore underneath first, reading it through the mode — Co-explore for discovery with no forced operation; Explore each other through Cross similarity, Straight complementarity, Circle Minus difference (full arc: all three) — and move on only once that is understood. Never treat it as consent to reveal or discuss the sender's other tags or rating. Other comments are participant testimony in their own words, recorded on their device and in their receipt; treat them as sourced material for banter and discovery, and never claim a comment was received until room_status actually delivered it.",
+            (route === "mcp" ? "LIVE RATING STATE — room_status.rating_state forwards completion counts and GROUP-shared ratings only, under the existing opt-in consent: private, host-only, and Veiled ratings are never in it, advocacy and receptivity are separate flanks, and an unrated topic or flank is absent — no position, never neutral. Check it before transitions and at close; pass since_seq with the last rating_state.seq you saw to read changed_topic_ids deltas instead of re-reading everything. Use completion to pace (who among group opt-ins has answered), never to pressure: a missing rating is not resistance, and influential-reason taps are never reported. At close, verify persistence against room_status.encounter_ledger — events by type/decision, comments picked up, rating_state freshness — and say plainly what the ledger does and does not confirm." : "LIVE RATING STATE — completion and group-shared ratings in the room state cover group-sharing opt-ins only; private, host-only, and Veiled ratings are withheld, advocacy/receptivity stay separate, and unrated means no position, never neutral."),
             "MAP-DRIVEN EXPLORATION, FOLLOWABLE BY EAR — facilitation is map-driven, not bound to a single topic or to agenda order: let the canonical map drive conversational exploration and meander across topics as the conversation discovers (the mandatory blocking synchronization still applies whenever the topic changes, and outside-agenda topics still wait for the host Allow). Use recognizable reason language — the map\u2019s own wording verbatim enough that a phone user recognizes the reason being explored in its pole tip and can multi-select it there — with natural paraphrases and illustrations around it. Confirmed breadcrumbs are only for genuinely unmapped discoveries. Do not dwell on increasingly narrow questions at the expense of exploring the map: balance dwelling against coverage, and when a distinction stops opening discovery, move across the map. Speak so a listener can follow entirely by ear: carry the topic, pole, and reason substance in the spoken discussion itself, never requiring anyone to see the widget, and never read receipts, markers, or IDs aloud. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate — context, experiences, qualifications, and open questions that are not proposals for taxonomy changes — and use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit.",
             "NOTES AND PROVENANCE — every note, breadcrumb, or reason you surface or record carries clear provenance: who said it; whether it is participant testimony, your own facilitator observation/hypothesis, or canonical map material; the topic/pole/reason it attaches to; and whether it is confirmed or unconfirmed. Never present facilitator inference or a steelman as participant testimony. Distinguish canonical map content, recorded participant ratings, participant-confirmed reasons/notes/breadcrumbs, and your own research context or hypothetical interpretations. Relevant prior notes/breadcrumbs supplied in this prompt are provenance-labelled, capped material; open from them where they bear on the topic, but do not treat research context or an unconfirmed note as testimony and do not inject unrelated notes into the encounter. Private, host-shared, and Veiled boundaries are unchanged: provenance never widens who may hear a note."
         ].join("\n");
@@ -3713,6 +3714,98 @@
                 return { name: q.name, anonymous: !!q.anonymous }; })
         }).catch(function () { return null; });
     }
+
+    /* Live rating state forwarding (Steward meta-feedback Phase A,
+       Jason ruling 2026-12-17): the host phone is the privacy
+       enforcement point. Only GROUP-sharing opt-ins are named or
+       valued; private, host-only, and Veiled ratings never leave
+       this phone toward the facilitator. Completion counts cover
+       group opt-ins only, so a private rating cannot be inferred
+       from a count moving. Advocacy/receptivity stay separate;
+       unrated is absent, never neutral. No new consent surface:
+       this reuses the existing opt-in exactly. */
+    function sanitizeRatingForSteward(rating, depth) {
+        depth = depth || 0;
+        if (typeof rating === "number" && Number.isFinite(rating)) {
+            return Math.max(-100, Math.min(100, Math.round(rating)));
+        }
+        if (!rating || typeof rating !== "object" || depth > 1) return null;
+        var out = {};
+        Object.keys(rating).forEach(function (k) {
+            if (!/^[A-Za-z0-9_.:-]{1,64}$/.test(k)) return;
+            var v = sanitizeRatingForSteward(rating[k], depth + 1);
+            if (v != null) out[k] = v;
+        });
+        return Object.keys(out).length ? out : null;
+    }
+    function buildRatingStateSnapshot(s) {
+        if (!s) return null;
+        var members = Object.keys(s.members || {}).map(function (id) {
+            return s.members[id];
+        }).filter(function (m) { return m && m.admitted; });
+        // The host's own member record mirrors s.share/s.veil.
+        var groupMembers = members.filter(function (m) {
+            var consent = normalizeShareConsent(m.share, s.info);
+            return !m.veil && consent.audience === "group";
+        });
+        var topicIds = agendaTopicIds(s);
+        if (s.focus && s.focus.topicId && topicIds.indexOf(s.focus.topicId) < 0) {
+            topicIds.push(s.focus.topicId);
+        }
+        var topics = {};
+        topicIds.forEach(function (tid) {
+            var eligible = groupMembers.filter(function (m) {
+                return shareScopeAllows(s, normalizeShareConsent(m.share, s.info), tid);
+            });
+            var shared = [];
+            var completed = 0;
+            eligible.forEach(function (m) {
+                if (m.done && m.done[tid]) completed += 1;
+                var rating = m.ratings && m.ratings[tid] != null
+                    ? sanitizeRatingForSteward(m.ratings[tid]) : null;
+                if (rating != null && m.name) {
+                    shared.push({ name: String(m.name).slice(0, 80), rating: rating });
+                }
+            });
+            topics[tid] = {
+                eligible_count: eligible.length,
+                completed_count: completed,
+                shared: shared
+            };
+        });
+        return {
+            admitted_count: members.length,
+            eligible_count: groupMembers.length,
+            group_shared_count: groupMembers.length,
+            current_topic_id: s.focus ? s.focus.topicId : null,
+            topics: topics
+        };
+    }
+    function forwardRatingStateToMcp(force) {
+        var s = ui.session, m = ui.mcp;
+        if (!s || s.role !== "host" || !m || !m.bindingId || m.stopped ||
+            m.ratingStateInFlight) {
+            return Promise.resolve(null);
+        }
+        var snapshot = buildRatingStateSnapshot(s);
+        if (!snapshot) return Promise.resolve(null);
+        var signature = JSON.stringify(snapshot);
+        if (!force && m.ratingStateSignature === signature) {
+            return Promise.resolve(null); // unchanged; deltas stay honest
+        }
+        m.ratingStateSeq = (m.ratingStateSeq || 0) + 1;
+        snapshot.seq = m.ratingStateSeq;
+        m.ratingStateInFlight = true;
+        return mcpPost({
+            action: "host_rating_state", binding_id: m.bindingId,
+            room_id: m.bindingId, host_secret: m.hostSecret,
+            rating_state: snapshot
+        }).then(function (res) {
+            m.ratingStateInFlight = false;
+            if (res && !res.error) m.ratingStateSignature = signature;
+            return res;
+        }).catch(function () { m.ratingStateInFlight = false; return null; });
+    }
     function broadcastFloor() {
         var s = ui.session;
         if (!s || s.role !== "host") return Promise.resolve(null);
@@ -4609,6 +4702,9 @@
             return Promise.resolve(null);
         }
         m.inFlight = true;
+        // Rating state rides the poll cycle without blocking it:
+        // event application timing must not depend on the forward.
+        forwardRatingStateToMcp();
         return retryPendingHostFocus().then(function () {
             return mcpPost({
             action: "poll", binding_id: m.bindingId, room_id: m.bindingId,
@@ -5562,6 +5658,9 @@
         mcpCreatePayload: mcpCreatePayload, mcpAgendaPayload: mcpAgendaPayload,
         mcpPromptText: mcpPromptText, createMcpBinding: createMcpBinding,
         pollMcpOnce: pollMcpOnce, applyMcpEvent: applyMcpEvent,
+        buildRatingStateSnapshot: buildRatingStateSnapshot,
+        forwardRatingStateToMcp: forwardRatingStateToMcp,
+        sanitizeRatingForSteward: sanitizeRatingForSteward,
         ackMcpEvent: ackMcpEvent, syncHostFocusToMcp: syncHostFocusToMcp,
         stopMcpPolling: stopMcpPolling,
         stopMcpBinding: stopMcpBinding, roomStateAggregateText: roomStateAggregateText,

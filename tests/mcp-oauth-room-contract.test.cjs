@@ -312,8 +312,8 @@ test("mandatory topic-widget sync + bind_room token in primary text", () => {
     assert.ok(lib.includes("'posted_pending_host_ack'"), "posted-not-confirmed state");
     assert.ok(mcp.includes("MANDATORY TOPIC-WIDGET SYNCHRONIZATION"), "tool/instructions protocol");
     assert.ok(mcp.includes("'room_sync' => $focus === null ? null"), "show_topic room_sync result");
-    assert.ok(mcp.includes("confirmed_topic_id (the topic actually"), "room_status verification guidance");
-    assert.ok(mcp.includes("'version' => '0.4.6'"), "MCP version bump");
+    assert.ok(mcp.includes("confirmed_topic_id actually on participants phones"), "room_status verification guidance");
+    assert.ok(mcp.includes("'version' => '0.5.0'"), "MCP version bump");
     assert.ok(!mcp.includes("when the conversation takes up a map topic, call show_topic"),
         "weaker MCP instruction replaced");
     // Gemini may surface only content text: exact token there too,

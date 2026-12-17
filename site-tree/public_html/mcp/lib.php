@@ -829,7 +829,115 @@ function cap_breadcrumb_sync_state(array $room): array {
             'latest_request' => $pick($latest)];
 }
 
-function cap_room_public(array $room): array {
+
+/* Live rating state (Steward meta-feedback Phase A, Jason ruling
+   2026-12-17): the host phone forwards completion counts and
+   GROUP-shared ratings only, reusing the existing opt-in consent
+   exactly — private, host-only, and Veiled ratings never enter
+   this record, and no new consent surface exists. Advocacy and
+   receptivity stay separate flanks; an unrated topic/flank is
+   absent, never neutral. The server sanitizes every value: names,
+   topic/pole keys, and numbers only, clamped to the rating range. */
+function cap_sanitize_rating_value($raw, int $depth = 0) {
+    if (is_int($raw) || is_float($raw)) {
+        if (!is_finite((float)$raw)) return null;
+        return max(-100, min(100, (int)round((float)$raw)));
+    }
+    if (!is_array($raw) || $depth > 1) return null;
+    $out = [];
+    foreach ($raw as $k => $v) {
+        if (!is_string($k) || !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $k)) continue;
+        $clean = cap_sanitize_rating_value($v, $depth + 1);
+        if ($clean !== null) $out[$k] = $clean;
+        if (count($out) >= 24) break;
+    }
+    return $out === [] ? null : $out;
+}
+
+function cap_sanitize_rating_state($raw): ?array {
+    if (!is_array($raw)) return null;
+    $seq = (int)($raw['seq'] ?? 0);
+    if ($seq < 0) return null;
+    $topicsRaw = is_array($raw['topics'] ?? null) ? $raw['topics'] : [];
+    if (count($topicsRaw) > 200) return null;
+    $topics = [];
+    foreach ($topicsRaw as $tid => $entry) {
+        if (!is_string($tid) || !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $tid)
+            || !is_array($entry)) continue;
+        $shared = [];
+        foreach ((is_array($entry['shared'] ?? null) ? $entry['shared'] : []) as $person) {
+            if (!is_array($person)) continue;
+            $name = trim((string)($person['name'] ?? ''));
+            if ($name === '' || mb_strlen($name) > 80) continue;
+            $rating = cap_sanitize_rating_value($person['rating'] ?? null);
+            if ($rating === null) continue;
+            $shared[] = ['name' => $name, 'rating' => $rating];
+            if (count($shared) >= 20) break;
+        }
+        $topics[$tid] = [
+            'eligible_count' => max(0, min(50, (int)($entry['eligible_count'] ?? 0))),
+            'completed_count' => max(0, min(50, (int)($entry['completed_count'] ?? 0))),
+            'shared' => $shared,
+        ];
+    }
+    return [
+        'seq' => $seq,
+        'admitted_count' => max(0, min(50, (int)($raw['admitted_count'] ?? 0))),
+        'eligible_count' => max(0, min(50, (int)($raw['eligible_count'] ?? 0))),
+        'group_shared_count' => max(0, min(50, (int)($raw['group_shared_count'] ?? 0))),
+        'current_topic_id' => is_string($raw['current_topic_id'] ?? null)
+            && preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $raw['current_topic_id'])
+            ? $raw['current_topic_id'] : null,
+        'topics' => $topics,
+    ];
+}
+
+/* Encounter ledger summary: one event ledger the facilitator can
+   check at close to verify what persisted — focus/reason/
+   breadcrumb/note/meta events by type and decision, comments
+   picked up vs pending, rating-state freshness. Counts only;
+   no private values, no Veiled identities. */
+function cap_encounter_ledger(array $room): array {
+    $byType = []; $byDecision = [];
+    foreach (($room['events'] ?? []) as $event) {
+        $type = (string)($event['type'] ?? 'focus');
+        $byType[$type] = ($byType[$type] ?? 0) + 1;
+        $decision = $room['decisions'][(string)($event['seq'] ?? '')] ?? 'pending';
+        $byDecision[$decision] = ($byDecision[$decision] ?? 0) + 1;
+    }
+    $pendingComments = 0; $pickedComments = 0;
+    foreach (($room['comments'] ?? []) as $c) {
+        if (!empty($c['picked_up'])) $pickedComments++; else $pendingComments++;
+    }
+    return [
+        'latest_seq' => $room['seq'] ?? 0,
+        'acked_seq' => $room['acked_seq'] ?? 0,
+        'events_by_type' => $byType,
+        'events_by_decision' => $byDecision,
+        'comments_pending' => $pendingComments,
+        'comments_picked_up' => $pickedComments,
+        'rating_state_seq' => $room['rating_state']['seq'] ?? null,
+        'rating_state_at' => $room['rating_state']['at'] ?? null,
+        'status' => $room['status'] ?? null,
+    ];
+}
+
+
+function cap_rating_state_public(array $room, ?int $sinceSeq = null): ?array {
+    $state = $room['rating_state'] ?? null;
+    if (!is_array($state)) return null;
+    if ($sinceSeq !== null) {
+        $changed = [];
+        foreach (($state['topic_changed_seq'] ?? []) as $tid => $seq) {
+            if ((int)$seq > $sinceSeq) $changed[] = $tid;
+        }
+        $state['changed_since_seq'] = $sinceSeq;
+        $state['changed_topic_ids'] = $changed;
+    }
+    return $state;
+}
+
+function cap_room_public(array $room, ?int $sinceSeq = null): array {
     return [
         'room_id' => $room['room_id'], 'room_code' => $room['room_code'],
         'skin' => $room['skin'], 'agenda' => $room['agenda'],
@@ -842,6 +950,8 @@ function cap_room_public(array $room): array {
         'reason_sync' => cap_reason_sync_state($room),
         'breadcrumb_sync' => cap_breadcrumb_sync_state($room),
         'floor' => $room['floor'] ?? ['holder' => null, 'queue' => [], 'seq' => 0],
+        'rating_state' => cap_rating_state_public($room, $sinceSeq),
+        'encounter_ledger' => cap_encounter_ledger($room),
         'pending_comments' => array_values(array_filter(
             $room['comments'] ?? [],
             function ($c) { return empty($c['picked_up']); })),
@@ -930,7 +1040,7 @@ function cap_handle_room(array $body): void {
         ]);
     }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor'], true)) {
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor', 'host_rating_state'], true)) {
         $roomId = (string)($body['room_id'] ?? '');
         $secret = (string)($body['host_secret'] ?? '');
         $result = cap_store_update('rooms', function (array &$store) use ($action, $roomId, $secret, $body) {
@@ -1081,6 +1191,39 @@ function cap_handle_room(array $body): void {
                 }
                 return cap_room_public($store['rooms'][$roomId]);
             }
+
+            if ($action === 'host_rating_state') {
+                $incoming = cap_sanitize_rating_state($body['rating_state'] ?? null);
+                if ($incoming === null) {
+                    return ['_code' => 400, 'error' => 'invalid_rating_state',
+                        'error_description' => 'host_rating_state needs rating_state {seq, admitted_count, eligible_count, group_shared_count, topics}'];
+                }
+                $current = $room['rating_state'] ?? null;
+                if (is_array($current) && $incoming['seq'] <= (int)($current['seq'] ?? 0)) {
+                    return cap_room_public($room) + ['deduped' => true];
+                }
+                // Per-topic change seqs power room_status deltas:
+                // a topic whose entry differs from the previous
+                // snapshot changed at this seq; unchanged topics
+                // keep their earlier change seq.
+                $changedSeq = is_array($current['topic_changed_seq'] ?? null)
+                    ? $current['topic_changed_seq'] : [];
+                $prevTopics = is_array($current['topics'] ?? null) ? $current['topics'] : [];
+                foreach ($incoming['topics'] as $tid => $entry) {
+                    if (($prevTopics[$tid] ?? null) !== $entry) {
+                        $changedSeq[$tid] = $incoming['seq'];
+                    }
+                }
+                foreach (array_keys($prevTopics) as $tid) {
+                    if (!isset($incoming['topics'][$tid])) {
+                        $changedSeq[$tid] = $incoming['seq'];
+                    }
+                }
+                $incoming['topic_changed_seq'] = $changedSeq;
+                $incoming['at'] = gmdate('c');
+                $store['rooms'][$roomId]['rating_state'] = $incoming;
+                return cap_room_public($store['rooms'][$roomId]);
+            }
             if ($action === 'ack') {
                 $seq = (int)($body['seq'] ?? 0);
                 $decision = ($body['decision'] ?? 'approve') === 'reject' ? 'reject' : 'approve';
@@ -1152,7 +1295,7 @@ function cap_handle_room(array $body): void {
     }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor, host_rating_state or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {
