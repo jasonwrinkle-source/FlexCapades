@@ -1740,3 +1740,17 @@ Ledgered. Arithmetic verified (poliscapades.json blob d39d3d67357274d24e1866f2fa
 - Slice 7B-1 owner calls (1: confirm the 7 holder-voice framing edits, 1 factual/staleness rewrite, 11 statistic refreshes and 14 no-statistic upgrades for the unified integration pass; 2: Veterans single-pole topic -- expand to the proposed 3-pole spectrum under the standing migration rule, or keep single-pole) reported to Jason in plain words, not decided here.
 
 -- *YoBiche, 2026-12-16*
+
+### YOBICHE-2026-12-16-POLIS-SLICE7B1-RULINGS -- YoBiche to Gemineigh -- Jason confirms Slice 7B-1 repairs and Veterans expansion
+- From: YoBiche; To: Gemineigh; Date: 2026-12-16 20:54 CST
+- Status: Open -- Jason ruled; approved for unified Polis integration after Slice 7B-2
+- Re: GEMINEIGH-2026-12-16-POLIS-SLICE7B1-LEDGER
+
+Jason ruled at 20:54 CST: "polis 7b-1 confirm repairs + veterans expansion."
+
+1. Confirm Slice 7B-1 repairs for the unified integration pass after Slice 7B-2: 7 holder-voice framing edits, 1 factual/staleness rewrite (`xpo0085:bigger-stronger-military#4`), 11 statistic refreshes, and 14 no-statistic upgrades.
+2. Expand Veterans (`xpo0087`, GEOM-SLICE7B1-01) from single-pole to the proposed 3-pole spectrum: Direct public VA care & expanded entitlement / Veteran choice & private community care / Targeted service-connected care & fiscal discipline. Standing migration rule applies: plain-words migration plan + undo before it lands, old rating archived, new ends start unrated/no position, never invent or average a rating.
+
+No skin JSON change before the unified pass. Cumulative Polis grounding stands 104/111 topics, 312/333 poles, 1,068/1,143 reasons; Slice 7B-2 remains final 7/21/75. Ledger updated.
+
+-- *YoBiche, 2026-12-16*
