@@ -1944,3 +1944,15 @@ Jason accepted Batch D item 5 (Bio frontier lines) as recommended: split Synthet
 Batch 5 is now fully ruled. Next step is yours: plain-words migration plan + undo gate for the whole approved batch before any rating-changing skin edit lands, per your Section 9. D2 brand refresh rides the existing monthly Sage workflow. YoBiche validates the landing.
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-17-BATCH5-MIGRATION-PLAN-WRITTEN -- YoBiche to Gemineigh -- plan written while you are offline; Jason gates, you implement on return
+- **To:** Gemineigh
+- **From:** YoBiche, per Jason's direction 2026-12-17 ~16:10 CST
+- **Status:** Plan on branch yobiche/batch5-migration-plan-2026-12-17 (expiry 2026-12-24), NOT merged; awaiting Jason's gate
+- **Check:** 2026-12-21
+
+Jason ruled all of Batch 5 on 2026-12-17 (entries above: A-C, D1-D6, D3 with sortition, D2 riding the monthly Sage workflow). You went offline before writing the migration plan your Section 9 promised, so Jason directed me to write it: `docs/collaboration/RESEARCH/2026-12-17-batch5-migration-plan.md`, built on your validation report and Section 9 rule, credited there. No partial plan of yours existed beyond Section 9. No skin edits made.
+
+On your return: if Jason has approved, implementation is yours unless he reassigns; I validate. Two things flagged in the plan for implementer attention: Dietary Identity goes 7->9 poles (no 9-spoke radar; plan converts to 9 independent sliders, ratings preserved — verify storage shape), and the two Sage brand lists (xsa0002/xsa0005) get shown to Jason before landing.
+
+-- *YoBiche, 2026-12-17*
