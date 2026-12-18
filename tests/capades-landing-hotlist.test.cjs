@@ -1,0 +1,62 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'site-tree/public_html/engine.html'), 'utf8');
+
+// The flip-card planned path is gone; the landing is an appeal Hot List.
+for (const gone of ['id="book"', 'class="leaf"', 'Follow a path', 'Make a path',
+  'Walk my path', 'guided path', 'cross-map Hot List</h2>']) {
+  assert.ok(!html.includes(gone), `planned-path remnant removed: ${gone}`);
+}
+for (const present of ['Does this question appeal?', 'This appeals',
+  'Copy prompt for chat AI', 'Appeal is interest, not a position',
+  'Nothing here plans your route']) {
+  assert.ok(html.includes(present), `landing carries: ${present}`);
+}
+
+// Seeds: one vanilla topic per map, exact against skin data.
+const seedJson = html.match(/const SEEDS = (\[[\s\S]*?\n\]);/)[1];
+const seeds = JSON.parse(seedJson);
+assert.equal(seeds.length, 26);
+assert.equal(new Set(seeds.map(s => s.skin)).size, 26);
+assert.ok(!seeds.some(s => s.skin === 'sexcapades'), 'adult map excluded from vanilla landing');
+for (const seed of seeds) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'app/data/skins', seed.skin + '.json'), 'utf8'));
+  const rows = [];
+  (function visit(group) {
+    rows.push(...(group.topics || []));
+    for (const child of [...(group.categories || []), ...(group.subcategories || [])]) visit(child);
+  })(data);
+  const topic = rows.find(t => t.id === seed.topic);
+  assert.ok(topic, `${seed.skin}/${seed.topic} exists`);
+  assert.equal(seed.name, topic.name);
+  assert.equal(seed.question, topic.question);
+  const poles = (topic.poles || []).map(p => p.label).filter(Boolean);
+  assert.deepEqual(seed.poles, poles.length ? poles : [topic.give_label, topic.receive_label]);
+}
+
+// Prompt builder: appeal only, sorted, hands off early, no planned route.
+const builder = html.match(/\/\* LANDING-PROMPT-BEGIN \*\/([\s\S]*?)\/\* LANDING-PROMPT-END \*\//)[1];
+const context = {};
+vm.runInNewContext(builder + '\nthis.buildPrompt = buildPrompt;', context);
+const named = seeds.map(s => ({...s, map: s.skin}));
+const prompt = context.buildPrompt(named, {
+  'poliscapades/xpo0072': 20,
+  'questcapades/xqu0072': 95
+});
+assert.ok(prompt.indexOf('Appeal 95/100') < prompt.indexOf('Appeal 20/100'), 'strongest appeal first');
+for (const phrase of ['Appeal is interest, not a position',
+  'Do not plan the walk in advance', 'not a route',
+  'list_topics', 'show_topic before introducing',
+  'Fetch reasons only for the topic at hand', 'never invent an ID',
+  'missing rating means no position, never neutral',
+  'never average directions']) {
+  assert.ok(prompt.includes(phrase), `prompt carries: ${phrase}`);
+}
+const empty = context.buildPrompt(named, {});
+assert.ok(empty.includes('Ask what kind of question pulls at me'), 'zero-mark handoff still starts');
+
+console.log('capades landing hotlist: appeal-only seeds, early LLM handoff, no planned walk');

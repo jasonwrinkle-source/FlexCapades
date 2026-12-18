@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Capades.io — Explore maps and build paths</title>
-<meta name="description" content="Explore a map, follow a guided path or build a cross-map Hot List." />
-<meta property="og:title" content="Capades.io — Explore maps and build paths" />
-<meta property="og:description" content="Explore a map, follow a guided path or build a cross-map Hot List." />
+<title>Capades.io — Which questions pull at you?</title>
+<meta name="description" content="Mark which cross-map questions appeal to you, then hand the walk to a chat AI. No route is planned in advance." />
+<meta property="og:title" content="Capades.io — Which questions pull at you?" />
+<meta property="og:description" content="A cross-map Hot List: mark appeal only, copy one prompt, and let a chat AI guide the walk." />
 <meta property="og:url" content="https://capades.io/" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://sexcapades.io/hosted/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Capades.io — Explore maps and build paths" />
-<meta name="twitter:description" content="Explore a map, follow a guided path or build a cross-map Hot List." />
+<meta name="twitter:title" content="Capades.io — Which questions pull at you?" />
+<meta name="twitter:description" content="Mark appeal only. Hand the walk to a chat AI early." />
 <meta name="twitter:image" content="https://sexcapades.io/hosted/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,389 +22,503 @@
 <link rel="manifest" href="/manifest.json" />
 <meta name="theme-color" content="#0b1014" />
 <style>
-  :root {
-    --bg: #0b1014;
-    --surface: #191d21;
-    --surface-raised: #20252a;
-    --text: #f4f5f6;
-    --muted: #9aa3a8;
-    --line: #343a40;
-    --link: #65d7dc;
-    --accent: #ff4d64;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "IBM Plex Sans", system-ui, sans-serif;
-    line-height: 1.5;
-    min-height: 100dvh;
-  }
-  main { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
-  header { margin-bottom: 32px; }
-  h1 {
-    font-family: "Barlow Condensed", "IBM Plex Sans", sans-serif;
-    font-size: clamp(2.6rem, 7vw, 4rem);
-    line-height: 1;
-    margin: 0 0 8px;
-    letter-spacing: .02em;
-  }
-  .tagline { font-size: 1.15rem; color: var(--text); margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0; }
-  section { margin-bottom: 32px; }
-  h2 {
-    font-family: "Barlow Condensed", "IBM Plex Sans", sans-serif;
-    font-size: 1.9rem;
-    line-height: 1.1;
-    margin: 0 0 10px;
-    letter-spacing: .01em;
-  }
-  section p { margin: 0 0 12px; }
-  section p:last-child { margin-bottom: 0; }
-  .measures { margin: 0 0 12px; }
-  .measures dt {
-    font-family: "Barlow Condensed", "IBM Plex Sans", sans-serif;
-    font-size: 1.35rem;
-    line-height: 1.2;
-    margin-top: 10px;
-  }
-  .measures dd { margin: 2px 0 0; color: var(--muted); }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 14px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .card {
-    display: block;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 18px 20px;
-    color: var(--text);
-    text-decoration: none;
-  }
-  .card:hover, .card:focus-visible { border-color: var(--link); background: var(--surface-raised); outline: none; }
-  .card-name {
-    font-family: "Barlow Condensed", "IBM Plex Sans", sans-serif;
-    font-size: 1.5rem;
-    line-height: 1.1;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .card-desc { color: var(--muted); margin: 6px 0 0; }
-  .badge {
-    font-family: "IBM Plex Sans", system-ui, sans-serif;
-    font-size: .7rem;
-    font-weight: 700;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    padding: 1px 8px;
-    letter-spacing: .04em;
-  }
-  .pick { font-size: 1.25rem; font-weight: 600; }
-  .pick a { color: var(--link); text-decoration: none; }
-  .pick a:hover, .pick a:focus-visible { text-decoration: underline; outline: none; }
-  .signoff { font-size: 1.15rem; margin-top: 8px; }
-  footer { margin-top: 40px; color: var(--muted); font-size: .9rem; }
-  footer a { color: var(--link); }
-#ways {display:flex;gap:10px;flex-wrap:wrap}
-#ways a,button,#paths input,#paths select {font:inherit;border:1px solid #455661;border-radius:9px;background:var(--surface-raised);color:var(--text);padding:11px 15px;max-width:100%;margin:3px 3px 3px 0}
-button,#ways a {cursor:pointer}
-button:hover,#ways a:hover {border-color:var(--link)}
-#ways a,:is(#stage,.leaf) button:last-child {background:var(--link);color:var(--bg);font-weight:bold}
-:is(#stage,.leaf):not(:empty),#builder {background:linear-gradient(115deg,#162d34,#151c24);padding:clamp(14px,4vw,32px);border-radius:16px;margin:16px 0 24px}
-:is(#stage,.leaf) strong,:is(#stage,.leaf) a {color:var(--link)}
-:is(#stage,.leaf) a {display:inline-block;padding:12px}
-:is(#stage,.leaf) h3 {font-size:1.55rem;margin:12px 0}
-blockquote {margin:18px 0;padding:6px 16px;border-left:3px solid #fbbc77;color:#ffdbaf}
-#choices {max-height:320px;overflow:auto;margin-top:14px}
-#choices button {width:100%;text-align:left}
-#choices small {display:block;color:#c1cdd3}
-#builder label {display:inline-grid;max-width:100%;margin-right:10px}
-#notice {position:sticky;bottom:0;background:var(--bg);color:var(--link)}
-#notice:not(:empty){padding:10px}
-#list {padding-left:24px}
-#book {position:relative;isolation:isolate;perspective:1600px;margin:18px 0;overflow:clip;border-radius:14px}
-#book :is(#stage,.leaf):not(:empty){margin:0;border-left:5px double #597881;box-shadow:inset 14px 0 22px -18px #000,inset -5px 0 #405863}
-#book .leaf {position:absolute;inset:0;z-index:2;pointer-events:none;backface-visibility:hidden;transform-origin:left center;animation:turn .48s ease-in-out both}
-#book .leaf.reverse {transform-origin:right center;animation-name:turnBack}
-@keyframes turn {to{transform:rotateY(-100deg);filter:brightness(.55)}}
-@keyframes turnBack {to{transform:rotateY(100deg);filter:brightness(.55)}}
-@media (prefers-reduced-motion:reduce){#book .leaf{display:none;animation:none}}
+  :root{--bg:#0b1014;--surface:#191d21;--raised:#20252a;--text:#f4f5f6;--muted:#aeb8be;--line:#343a40;--link:#65d7dc;--accent:#ff4d64;--warm:#fbbc77}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;min-height:100dvh}
+  main{max-width:1040px;margin:0 auto;padding:42px 20px 120px}header{margin-bottom:24px}
+  h1,h2,.card h3{font-family:"Barlow Condensed","IBM Plex Sans",sans-serif;line-height:1.05}
+  h1{font-size:clamp(2.8rem,7vw,4.4rem);margin:0 0 8px}h2{font-size:2rem;margin:0 0 10px}
+  .tagline{font-size:1.25rem;margin:0 0 6px}.sub{color:var(--muted);max-width:44rem}
+  a{color:var(--link)}button{font:inherit;border:1px solid #455661;border-radius:9px;background:var(--raised);color:var(--text);padding:10px 14px;cursor:pointer}
+  button:hover,button:focus-visible{border-color:var(--link);outline:none}.primary{background:var(--link);color:var(--bg);font-weight:700}
+  #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:20px 0}
+  .card{background:linear-gradient(145deg,#17262d,var(--surface));border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card.marked{border-color:var(--warm)}.map{color:var(--link);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .card h3{font-size:1.65rem;margin:5px 0}.question{color:#d8e0e4;min-height:4.5em}.poles{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .pole{border:1px solid #40525c;border-radius:999px;padding:2px 9px;color:#c9d5da;font-size:.82rem}
+  .appeal{margin-top:16px}.appeal-head{display:flex;justify-content:space-between;gap:10px;font-weight:600}.appeal output{color:var(--warm)}
+  input[type=range]{width:100%;accent-color:var(--accent);height:36px}.card:not(.marked) input[type=range]{opacity:.45}.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.quick button{padding:7px 11px}.open{display:inline-block;margin-top:12px}
+  #handoff{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(11,16,20,.96);border-top:1px solid var(--line);padding:12px 16px}
+  #handoff-inner{max-width:1040px;margin:auto;display:flex;align-items:center;gap:14px;justify-content:space-between}#handoff p{margin:0}
+  details{margin:18px 0}summary{cursor:pointer;color:var(--link);font-weight:600}textarea{width:100%;margin-top:10px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+  section{margin:34px 0}.measures dt{font-family:"Barlow Condensed",sans-serif;font-size:1.35rem;margin-top:10px}.measures dd{margin:2px 0;color:var(--muted)}
+  footer{color:var(--muted);font-size:.9rem;margin-top:40px}@media(max-width:560px){#handoff-inner{align-items:stretch;flex-direction:column}#handoff button{width:100%}}
 </style>
 </head>
 <body>
 <main>
   <header>
-  <h1>Capades<span style="color:var(--link)">.io</span></h1>
-  <p class="tagline">Where does one question lead?</p>
-  <p>Explore a subject in depth or follow a question across maps. <a href="#method">How TaxoPolemics works</a></p>
-  <nav id="ways"><a href="/picker.html">Explore a map ↗</a><button id="follow">Follow a path</button><button id="make">Make a path</button></nav>
-</header>
-<section id="paths">
-  <h2 id="heading">Who gets to decide?</h2>
-  <p id="intro">A guided path from the gaming table to the courtroom.</p>
-  <div id="book"><div id="stage" aria-live="polite"></div></div>
-  <div id="builder" hidden>
-    <label>Map <select id="map"></select></label>
-    <label>Find a question <input id="filter" type="search" placeholder="Search this map"></label>
-    <div id="choices" aria-live="polite"></div>
-  </div>
-  <h2>My cross-map Hot List</h2>
-  <p id="storage">Saved in this browser. Only topic references are kept. Ratings and notes stay on each map.</p>
-  <ol id="list"></ol>
-  <button id="resume" hidden>Walk my path</button>
-  <p id="notice" role="status"></p>
-</section>
-<script src="/hosted/app-assets/skin-catalog.js"></script>
-<script>
-(() => {
-  document.title = 'Capades.io — Explore maps and build paths';
-  const el = id => document.getElementById(id);
-  const maps = Object.values(window.__SX_SKINS || {}).filter(m => !m.isAdult && m.prefix !== 'sex')
-    .sort((a,b) => a.name.localeCompare(b.name));
-  const byId = new Map(maps.map(m => [m.id,m]));
-  const demo = [['questcapades','xqu0072'],['nouscapades','xno0055'],['poliscapades','xpo0072']];
-  const bridges = ['A player tries something the rules never anticipated. Who decides what happens next?',
-    'Now imagine the player could never have chosen otherwise. What would it mean to hold them responsible?',
-    'When the consequences include years in prison, what should a sentence accomplish?'];
-  const key = 'capades.path.v1';
-  const valid = x => Array.isArray(x) && x.length === 2 && byId.has(x[0]) && typeof x[1] === 'string' && /^[\w.-]+$/.test(x[1]);
-  let path = [], mode = 'demo', step = 0, generation = 0;
-  const warn = () => el('storage').textContent = 'Storage unavailable. Changes may only last until you leave.';
-  try { path = JSON.parse(localStorage.getItem(key) || '[]').filter(valid); } catch { warn(); }
-  const cache = new Map();
-  function topics(id) {
-    if (!cache.has(id)) cache.set(id, fetch('/hosted/data/skins/' + id + '.json')
-      .then(r => { if (!r.ok) throw Error(); return r.json(); })
-      .then(data => {
-        const rows = [];
-        function visit(group) {
-          for (const t of group.topics || []) {
-            if (t.id && t.name) rows.push({id:t.id,name:t.name,issue:t.hovertip?.issue || t.question || ''});
-          }
-          for (const child of [...(group.categories || []), ...(group.subcategories || [])]) visit(child);
-        }
-        visit(data);
-        if (!rows.length) throw Error();
-        return rows;
-      }).catch(err => { cache.delete(id); throw err; }));
-    return cache.get(id);
-  }
-  function node(tag,text) {
-    const n = document.createElement(tag);
-    n.textContent = text;
-    return n;
-  }
-  function button(label,fn) {
-    const b = node('button',label);
-    b.onclick = fn;
-    return b;
-  }
-  function save() {
-    try { localStorage.setItem(key,JSON.stringify(path)); } catch { warn(); }
-    renderList();
-  }
-  function add(pair) {
-    if (path.some(p => p[0] === pair[0] && p[1] === pair[1])) {
-      el('notice').textContent = 'Already on your path.';
-      return;
-    }
-    path.push(pair);
-    save();
-    el('notice').textContent = 'Added to your Hot List · ' + path.length + ' stops';
-  }
-  function renderList() {
-    el('list').replaceChildren();
-    el('resume').hidden = !path.length;
-    path.forEach(([id,tid],i) => {
-      const li = node('li','');
-      const title = button(byId.get(id).name,() => show('mine',i));
-      topics(id).then(rows => {
-        title.textContent += ' · ' + (rows.find(t => t.id === tid)?.name || 'Topic unavailable');
-      }).catch(() => title.textContent += ' · Offline');
-      li.append(title);
-      function change(j) {
-        const [item] = path.splice(i,1);
-        if (j >= 0) path.splice(j,0,item);
-        if (mode === 'mine') show('build');
-        el('notice').textContent = '';
-        save();
-      }
-      if (i) li.append(button('↑ Earlier',() => change(i-1)));
-      if (i+1 < path.length) li.append(button('↓ Later',() => change(i+1)));
-      li.append(button('Remove',() => change(-1)));
-      el('list').append(li);
-    });
-  }
-  async function browse() {
-    const id = el('map').value, results = el('choices');
-    results.textContent = 'Loading questions…';
-    try {
-      if (!id) { results.textContent = 'Choose a map to see its questions.'; return; }
-      const rows = await topics(id);
-      if (el('map').value !== id) return;
-      const query = el('filter').value.trim().toLowerCase();
-      results.replaceChildren();
-      for (const t of rows.filter(t => (t.name+' '+t.issue).toLowerCase().includes(query))) {
-        const b = button('+ '+t.name,() => add([id,t.id]));
-        b.append(node('small',t.issue));
-        results.append(b);
-      }
-      if (!results.children.length) results.textContent = 'No matches. Try another word.';
-    } catch { if (el('map').value === id) results.replaceChildren(button('Retry map',browse)); }
-  }
-  async function show(next,index=0,origin=null) {
-    const token = ++generation;
-    const from = step, previous = mode;
-    const page = el('stage');
-    el('book').querySelector?.('.leaf')?.remove();
-    const leaf = previous === next && index !== from && page.querySelector?.('h3') &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? page.cloneNode(true) : null;
-    mode = next;
-    step = index;
-    const stage = el('stage');
-    el('builder').hidden = mode !== 'build';
-    el('heading').textContent = mode === 'demo' ? 'Who gets to decide?' : mode === 'mine' ? 'My path' : 'Make a path';
-    el('intro').textContent = mode === 'build' ? 'Add questions in any order. Switch maps whenever the conversation takes a turn.' :
-      mode === 'demo' ? 'A guided path from the gaming table to the courtroom.' : 'Select any stop below to revisit it.';
-    if (mode === 'build' && !origin) { stage.replaceChildren(); return browse(); }
-    const sheet = node('div','');
-    const route = origin ? [origin] : mode === 'demo' ? demo : path;
-    const [id,tid] = route[step], map = byId.get(id);
-    el('map').value = id;
-    el('filter').value = '';
-    sheet.append(node('strong',(origin ? 'Starting in ' : (step+1)+' / '+route.length+' · ')+map.name));
-    try {
-      const t = (await topics(id)).find(t => t.id === tid);
-      if (token !== generation) return;
-      if (!t) throw Error();
-      sheet.append(node('h3',t.name),node('p',t.issue));
-      if (mode === 'demo') sheet.append(node('blockquote',bridges[step]));
-      if (mode !== 'mine') sheet.append(button('+ Add to Hot List',() => add([id,tid])));
-    } catch {
-      if (token !== generation) return;
-      sheet.append(button('Retry topic',() => show(next,index,origin)));
-    }
-    const link = node('a','Open '+map.name+' ↗');
-    link.href = 'https://'+map.prefix+'.capades.io/';
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    sheet.append(link);
-    if (step) sheet.append(button('Back',() => show(mode,step-1)));
-    if (step+1 < route.length) sheet.append(button('Next → '+byId.get(route[step+1][0]).name,() => show(mode,step+1)));
-    else if (!origin) sheet.append(button('Continue building',() => show('build')));
-    stage.replaceChildren(...sheet.children);
-    if (leaf && route[from]?.[0] !== id) {
-      leaf.removeAttribute('id');
-      leaf.removeAttribute('aria-live');
-      leaf.setAttribute('aria-hidden','true');
-      leaf.inert = true;
-      leaf.className = index < from ? 'leaf reverse' : 'leaf';
-      leaf.addEventListener('animationend',() => leaf.remove(),{once:true});
-      el('book').append(leaf);
-      setTimeout(() => leaf.remove(),650);
-    }
-    if (origin) browse();
-  }
-  if (!maps.length) {
-    el('paths').textContent = 'Map catalog unavailable. Use Explore a map or reload to retry.';
-    el('follow').hidden = el('make').hidden = true;
-    return;
-  }
-  el("map").add(new Option("Choose a map",""));
-  maps.forEach(m => el('map').add(new Option(m.name,m.id)));
-  el('map').onchange = () => { el('filter').value = ''; browse(); };
-  el('filter').oninput = browse;
-  el('follow').onclick = () => show('demo');
-  el('make').onclick = () => { el('filter').value = ''; el('map').value = ''; show('build'); };
-  el('resume').onclick = () => show('mine');
-  renderList();
-  const origin = location.hash.slice(1).split('/');
-  if (origin[0] === 'path' && valid(origin.slice(1))) show('build',0,origin.slice(1));
-  else show('demo');
-})();
-</script>
-<section id="method">
-  <h2>TaxoPolemics</h2>
-  <p>Each map groups related questions and lays out the reasons people give for different answers. A path lets you follow an idea as it changes from one setting to another.</p>
-</section>
-<section>
-    <h2>The idea: an indaba, drawn as a map</h2>
-    <p>A hard talk is a dialectic — positions in tension, each with something true in it. The engine treats it as an <strong>indaba</strong>: in isiZulu and isiXhosa, a matter of importance, and the gathering called to talk it through — until everyone has been heard and a common mind emerges.</p>
-    <p>The usual way to have a hard talk is to argue until somebody wins. This is the other way: draw the positions out, stand in yours, and look at the whole picture together.</p>
-    <p>What you get is a hypermap — the whole indaba on one picture, every position drawn out, so you can stand in yours and see the rest.</p>
-    <p>Nothing here is a test. There is no scorecard and no winner. The map shows where people stand — not who is right.</p>
+    <h1>Capades<span style="color:var(--link)">.io</span></h1>
+    <p class="tagline">Which questions pull at you?</p>
+    <p class="sub">This is a cross-map Hot List. Do not decide where you stand yet — mark only whether a question appeals. As soon as one catches, hand the walk to a chat AI and let the conversation find its own way.</p>
+    <p><a href="/picker.html">Explore one map instead →</a> · <a href="#method">How TaxoPolemics works</a></p>
+  </header>
+
+  <section aria-labelledby="hotlist-heading">
+    <h2 id="hotlist-heading">Hot List</h2>
+    <p>Appeal is interest, not a position. A low mark means “not now,” not disagreement. Nothing here plans your route.</p>
+    <div id="cards" aria-live="polite"></div>
+    <button id="more" type="button">More questions</button>
+    <button id="clear" type="button">Clear marks</button>
+    <details>
+      <summary>Preview the prompt</summary>
+      <textarea id="prompt" rows="14" readonly aria-label="Prompt for a chat AI"></textarea>
+    </details>
+    <p id="notice" role="status"></p>
+  </section>
+
+  <section id="method">
+    <h2>TaxoPolemics</h2>
+    <p>Each map groups related questions and lays out the reasons people give for different answers. The walk can cross from one map to another as the talk itself discovers the connection.</p>
+    <p>An <strong>indaba</strong> is a matter of importance, and the gathering called to talk it through. A hypermap draws that gathering: every position visible, so you can stand in yours and see the rest. Nothing here is a test, and there is no winner.</p>
   </section>
   <section>
     <h2>The poles</h2>
-    <p>Every hard question has poles: the places to stand on it. A yes-or-no has two. Some questions have three, or five, or eight. The engine counts the poles and asks them all — every side of the question, not just the two loudest.</p>
-    <p>You say where you stand on each pole. The map draws it: branches on a wheel, every spoke a question, every color how you feel about it.</p>
+    <p>Every hard question has poles: the places to stand on it. A yes-or-no has two. Some questions have three, or five, or eight. The engine asks every side, not just the two loudest.</p>
   </section>
   <section>
     <h2>What it measures</h2>
     <dl class="measures">
-      <dt>Depth Factor</dt>
-      <dd>How deep you stand in what you believe. The roots underneath, not the volume on top.</dd>
-      <dt>Charted</dt>
-      <dd>How much of the map you have walked. The ground your feet have been.</dd>
-      <dt>Crossmatch</dt>
-      <dd>Lay two maps together, every topic crossed, and see where they overlap. Where our maps overlap, that is common ground. The Match Score counts it.</dd>
+      <dt>Depth Factor</dt><dd>How deep you stand in what you believe. The roots underneath, not the volume on top.</dd>
+      <dt>Charted</dt><dd>How much of the map you have walked. The ground your feet have been.</dd>
+      <dt>Crossmatch</dt><dd>Lay two maps together and see where they overlap. That overlap is common ground.</dd>
     </dl>
-    <p>None of it is a grade. It is a mirror, held up to what you know — and a way to find the ground you share before you argue about the ground you don't.</p>
-  </section>
-  <section>
-    <p class="pick"><a href="/picker.html">Pick a map →</a></p>
   </section>
   <section>
     <h2>Who it is for</h2>
     <p>Two people at a table. Friends who disagree. A group that wants to know itself. Anyone with a talk they have been putting off.</p>
-    <p>Pull up a chair, put the kettle on. No test, no scorecard — just "what do you think?" and "tell me more."</p>
     <p class="signoff">— Jason</p>
   </section>
-  <footer>
-    <p><a href="https://patreon.com/FlexCapadesIO">Support Flexcapades on Patreon</a> · <a href="/sitemap.html">Sitemap</a> · <a href="/hosted/privacy.html">Privacy Policy</a></p>
-  </footer>
+  <footer><p><a href="https://patreon.com/FlexCapadesIO">Support Flexcapades on Patreon</a> · <a href="/sitemap.html">Sitemap</a> · <a href="/hosted/privacy.html">Privacy Policy</a></p></footer>
 </main>
+
+<div id="handoff">
+  <div id="handoff-inner">
+    <p id="handoff-text">Mark one question, or hand off now and start from curiosity.</p>
+    <button id="copy" class="primary" type="button">Copy prompt for chat AI</button>
+  </div>
+</div>
+
+<script src="/hosted/app-assets/skin-catalog.js"></script>
 <script>
-/* Engine landing ping: counts capades.io visits in the shared analytics.
-   One engine_landing event per load, fire-and-forget. The page renders
-   whether the ping succeeds or not. UUID is per-load (same as the app —
-   the app keeps no stored UUID key). */
+(() => {
+  'use strict';
+  const SEEDS = [
+  {
+    "skin": "aesthcapades",
+    "topic": "xae0001",
+    "name": "Depiction",
+    "question": "How much do you want art to look like the world vs. depart from it?",
+    "poles": [
+      "Representational",
+      "Stylized",
+      "Abstract"
+    ]
+  },
+  {
+    "skin": "biocapades",
+    "topic": "xbi0001",
+    "name": "Essence of being alive",
+    "question": "What is the single most fundamental hallmark distinguishing living systems from complex chemistry?",
+    "poles": [
+      "Self-Replicating Information",
+      "Metabolic Autopoiesis",
+      "Thermodynamic Dissipation"
+    ]
+  },
+  {
+    "skin": "chemcapades",
+    "topic": "xch0001",
+    "name": "Conservation of Matter",
+    "question": "How strongly do you anchor chemical reasoning in strict stoichiometric conservation versus approximate, open-system, or non-stoichiometric defect regimes?",
+    "poles": [
+      "Unconditional Mass/Atom Conservation",
+      "Open-System & Defect Regimes (Composition Varies)"
+    ]
+  },
+  {
+    "skin": "dancecapades",
+    "topic": "xda0002",
+    "name": "Close embrace",
+    "question": "The close embrace as a role: chest to chest, one shared axis — do you lead it, follow it, or melt between the two? (How close the embrace itself should be is the neighbouring Embrace Distance stance.)",
+    "poles": [
+      "lead",
+      "follow"
+    ]
+  },
+  {
+    "skin": "dharmacapades",
+    "topic": "xdh0001",
+    "name": "Karma",
+    "question": "How do you understand karma?",
+    "poles": [
+      "Literal",
+      "Psychological",
+      "No Karma"
+    ]
+  },
+  {
+    "skin": "discoursecapades",
+    "topic": "xdi0001",
+    "name": "Truth and understanding",
+    "question": "When factual inquiry and mutual understanding compete for limited time, which should take priority?",
+    "poles": [
+      "Truth",
+      "Understanding"
+    ]
+  },
+  {
+    "skin": "expericapades",
+    "topic": "xex0001",
+    "name": "Discovery strategy",
+    "question": "Do you design experiments to test theories or to explore the unknown?",
+    "poles": [
+      "Theory-Driven Testing",
+      "Test, then explore",
+      "Discovery-Driven Exploration"
+    ]
+  },
+  {
+    "skin": "fastcapades",
+    "topic": "xfa0001",
+    "name": "Primary purpose",
+    "question": "What is the highest, most legitimate purpose of voluntary abstention from food?",
+    "poles": [
+      "Metabolic & Longevity Repair",
+      "Sacred Devotion & Obedience",
+      "Mental Clarity & Detachment",
+      "Moral Protest & Solidarity"
+    ]
+  },
+  {
+    "skin": "flexcapades",
+    "topic": "xfl0001",
+    "name": "Where you rate",
+    "question": "Where do you do your rating — on the sheet that opens when you tap a topic, on the map itself, or from the shortlist?",
+    "poles": [
+      "The placard",
+      "The map",
+      "The hot list"
+    ]
+  },
+  {
+    "skin": "forescapades",
+    "topic": "xfo0007",
+    "name": "The Trinity",
+    "question": "Is God one being in three persons, one indivisible God, or three separate embodied beings?",
+    "poles": [
+      "One God, indivisible",
+      "Modalism",
+      "One God in three persons",
+      "Three separate beings; the Father has a body"
+    ]
+  },
+  {
+    "skin": "linguacapades",
+    "topic": "xli0001",
+    "name": "Prescriptivism",
+    "question": "Are grammar rules timeless guardrails against decay, or merely snapshots of how prestige groups happen to speak?",
+    "poles": [
+      "Classical Standard Care",
+      "Contextual Register Mastery",
+      "Pure Usage Descriptivism"
+    ]
+  },
+  {
+    "skin": "mattercapades",
+    "topic": "xma0001",
+    "name": "Applied goal",
+    "question": "Is the goal of applied physics microscopic understanding or record-breaking device performance?",
+    "poles": [
+      "Fundamental Physical Mechanism First",
+      "Mechanism in service of the metric",
+      "Device Figure of Merit First"
+    ]
+  },
+  {
+    "skin": "metaindabacapades",
+    "topic": "xmi0001",
+    "name": "Difference",
+    "question": "When a disagreement has no immediate practical consequences, what makes further engagement worthwhile?",
+    "poles": [
+      "Discovery through difference",
+      "Selective engagement"
+    ]
+  },
+  {
+    "skin": "nouscapades",
+    "topic": "xno0055",
+    "name": "Free will",
+    "question": "Is free will real — and if so, does it need quantum randomness, or just the right kind of physical process?",
+    "poles": [
+      "Real, grounded in indeterminacy",
+      "Compatible with determinism",
+      "An illusion"
+    ]
+  },
+  {
+    "skin": "oikoscapades",
+    "topic": "xoi0001",
+    "name": "Tenure",
+    "question": "For your preferred way of living, where do you stand on tenure?",
+    "poles": [
+      "Own (title)",
+      "Rent (lease)"
+    ]
+  },
+  {
+    "skin": "philoscapades",
+    "topic": "xph0001",
+    "name": "The Agrippan Trilemma",
+    "question": "How is a belief justified — what stops the regress?",
+    "poles": [
+      "Foundationalism",
+      "Coherentism",
+      "Infinitism"
+    ]
+  },
+  {
+    "skin": "poliscapades",
+    "topic": "xpo0072",
+    "name": "Criminal Justice",
+    "question": "Whether the justice system should be reformed, and how harshly crimes should be punished.",
+    "poles": [
+      "Reform, reduce incarceration",
+      "Firm and fair",
+      "Tougher enforcement & sentencing"
+    ]
+  },
+  {
+    "skin": "praxicapades",
+    "topic": "xpr0001",
+    "name": "Levins' Grand Model Trilemma",
+    "question": "Which vertex of the modeling trilemma do you prioritize when building a model? (Levins' tradeoff read as practical manageability — what a working modeler can handle at once — not a necessary law; Orzack & Sober 1993 vs Levins's reply.)",
+    "poles": [
+      "Generality",
+      "Realism",
+      "Precision"
+    ]
+  },
+  {
+    "skin": "quantacapades",
+    "topic": "xqa0001",
+    "name": "Quantum Interpretations",
+    "question": "What is the true nature of the quantum state?",
+    "poles": [
+      "Copenhagen / Epistemic (Orthodox)",
+      "Many-Worlds / Everettian",
+      "De Broglie-Bohm / Pilot Wave",
+      "QBism / Agent-Centred Bayesianism",
+      "GRW / Objective Collapse",
+      "Relational Quantum Mechanics (RQM)"
+    ]
+  },
+  {
+    "skin": "questcapades",
+    "topic": "xqu0072",
+    "name": "Rulings vs. Rules",
+    "question": "When an unusual action comes up, should the table improvise a bespoke ruling or look up exact mechanics?",
+    "poles": [
+      "GM Fiat & Common Sense",
+      "Consistent Written Precedent"
+    ]
+  },
+  {
+    "skin": "sagecapades",
+    "topic": "xsa0001",
+    "name": "Best model for writing",
+    "question": "Which model do you reach for when the writing has to be good?",
+    "poles": [
+      "Claude",
+      "ChatGPT",
+      "Gemini",
+      "Grok"
+    ]
+  },
+  {
+    "skin": "simulcapades",
+    "topic": "xsi0001",
+    "name": "The Three Pillars: What Is a Simulation?",
+    "question": "What is a simulation in the taxonomy of science — a kind of theory, a kind of experiment, or a third pillar of its own? (Whether a given run counts as an experiment is the neighbouring Computational experiment stance.)",
+    "poles": [
+      "Virtual Experiment",
+      "Extended Theory / Numerical Calculation",
+      "Distinct Third Pillar of Science"
+    ]
+  },
+  {
+    "skin": "techcapades",
+    "topic": "xte0001",
+    "name": "AI Impact",
+    "question": "Where do you see AI's impact landing?",
+    "poles": [
+      "Post-Scarcity Flourishing",
+      "Corporate / Algorithmic Feudalism",
+      "Labor & Cognitive Atrophy",
+      "Existential Misalignment",
+      "Epistemic Fragmentation"
+    ]
+  },
+  {
+    "skin": "theoricapades",
+    "topic": "xth0001",
+    "name": "Foundations of Mathematics: schools",
+    "question": "What is mathematics, at bottom — how strongly does each of these accounts speak to you?",
+    "poles": [
+      "Platonism",
+      "Formalism",
+      "Intuitionism",
+      "Logicism",
+      "Structuralism",
+      "Quine–Putnam Indispensability"
+    ]
+  },
+  {
+    "skin": "tripcapades",
+    "topic": "xtr0001",
+    "name": "Do I exist?",
+    "question": "Do I exist?",
+    "poles": [
+      "A witness remains",
+      "No one remains — experience without an experiencer",
+      "The self is real, but not what you thought it was"
+    ]
+  },
+  {
+    "skin": "vocapades",
+    "topic": "xvo0001",
+    "name": "Vocation",
+    "question": "Is your work a calling, a career, or a job?",
+    "poles": [
+      "Calling",
+      "Career",
+      "Job"
+    ]
+  }
+];
+  /* LANDING-PROMPT-BEGIN */
+  function buildPrompt(seeds, marks) {
+    const marked = seeds
+      .filter(seed => Number.isFinite(marks[seed.skin + '/' + seed.topic]))
+      .sort((a, b) => marks[b.skin + '/' + b.topic] - marks[a.skin + '/' + a.topic]);
+    const lines = marked.map(seed => {
+      const appeal = Math.round(marks[seed.skin + '/' + seed.topic]);
+      return '- Appeal ' + appeal + '/100 · ' + seed.map + ' (' + seed.skin + ' / ' + seed.topic + ') · ' +
+        seed.name + ': ' + seed.question + ' Poles: ' + seed.poles.join(' · ');
+    });
+    return [
+      'Guide me on a cross-map Capades walk, starting now.',
+      '',
+      'I marked only whether these questions appeal to me. Appeal is interest, not a position: a high mark does not say where I stand, and a low mark means “not now,” not disagreement. Unmarked questions carry no meaning.',
+      '',
+      lines.length ? 'My marked starting seeds, strongest appeal first:' : 'I have not marked a seed yet. Ask what kind of question pulls at me, then begin.',
+      ...lines,
+      '',
+      'Do not plan the walk in advance and do not march through the seeds in order. They are starting points, not a route. Pick up the strongest live thread — or ask me which one pulls hardest — then guide one question at a time and follow the energy of the conversation. Wander to another map whenever the talk itself makes that turn; skip, return, or leave the seeds behind freely.',
+      '',
+      'Start with a concrete case before abstractions. Steelman every pole in its strongest form, with its own reasons. Ask where I stand only after I have had room to react; a missing rating means no position, never neutral. Keep advocacy (what I argue) and receptivity (what I can hear) separate, and never average directions together.',
+      '',
+      'If the Capades connector is available to you (https://mcp.capades.io/mcp), use it as you wander: query list_topics for a map when you need its topic names and exact IDs, then show_topic before introducing or changing to that topic. Fetch reasons only for the topic at hand; never invent an ID. If no connector is available, simply guide the conversation from these seeds — do not stop to make me set one up.',
+      '',
+      'This landing deliberately excludes the adult-only map; keep this walk on the maps represented here unless I explicitly take it elsewhere. When I ask to close, summarize where I landed, the reasons that mattered, and what remains unresolved.'
+    ].join('\n');
+  }
+  /* LANDING-PROMPT-END */
+
+  const el = id => document.getElementById(id);
+  const catalog = window.__SX_SKINS || {};
+  const seeds = SEEDS.filter(seed => catalog[seed.skin] && !catalog[seed.skin].isAdult)
+    .map(seed => ({...seed, map: catalog[seed.skin].name, prefix: catalog[seed.skin].prefix}));
+  const key = 'capades.appeal.v1';
+  let marks = {};
+  try { marks = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch { marks = {}; }
+  const markedFirst = [...seeds].sort((a, b) => {
+    const am = Number.isFinite(marks[a.skin + '/' + a.topic]) ? 0 : 1;
+    const bm = Number.isFinite(marks[b.skin + '/' + b.topic]) ? 0 : 1;
+    return am - bm || Math.random() - .5;
+  });
+  let shown = Math.min(8, markedFirst.length);
+
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(marks)); } catch {}
+    refreshPrompt();
+  }
+  function refreshPrompt() {
+    el('prompt').value = buildPrompt(seeds, marks);
+    const count = Object.keys(marks).filter(k => Number.isFinite(marks[k])).length;
+    el('handoff-text').textContent = count
+      ? count + (count === 1 ? ' question' : ' questions') + ' marked. Enough — hand it off whenever you are ready.'
+      : 'Mark one question, or hand off now and start from curiosity.';
+  }
+  function card(seed) {
+    const id = seed.skin + '/' + seed.topic;
+    const article = document.createElement('article');
+    article.className = 'card' + (Number.isFinite(marks[id]) ? ' marked' : '');
+    const map = document.createElement('div'); map.className = 'map'; map.textContent = seed.map;
+    const title = document.createElement('h3'); title.textContent = seed.name;
+    const question = document.createElement('p'); question.className = 'question'; question.textContent = seed.question;
+    const poles = document.createElement('div'); poles.className = 'poles';
+    seed.poles.forEach(label => { const p = document.createElement('span'); p.className = 'pole'; p.textContent = label; poles.append(p); });
+
+    const appeal = document.createElement('div'); appeal.className = 'appeal';
+    const head = document.createElement('div'); head.className = 'appeal-head';
+    const label = document.createElement('label'); label.textContent = 'Does this question appeal?';
+    const output = document.createElement('output');
+    const slider = document.createElement('input');
+    slider.type = 'range'; slider.min = '0'; slider.max = '100'; slider.step = '1';
+    slider.value = Number.isFinite(marks[id]) ? marks[id] : 50;
+    slider.setAttribute('aria-label', 'Appeal of ' + seed.name);
+    label.htmlFor = slider.id = 'appeal-' + id.replace(/[^a-z0-9]+/gi, '-');
+    const ends = document.createElement('div'); ends.className = 'ends';
+    ends.innerHTML = '<span>Less</span><span>This appeals</span>';
+    function paint() {
+      output.textContent = Number.isFinite(marks[id]) ? Math.round(marks[id]) + '/100' : 'Not marked';
+      article.classList.toggle('marked', Number.isFinite(marks[id]));
+    }
+    function set(value) { marks[id] = value; slider.value = value; paint(); save(); }
+    slider.addEventListener('input', () => set(Number(slider.value)));
+    const quick = document.createElement('div'); quick.className = 'quick';
+    [['Not now', 0], ['Curious', 55], ['Hot', 90]].forEach(([text, value]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = text;
+      b.onclick = () => set(value); quick.append(b);
+    });
+    head.append(label, output); appeal.append(head, slider, ends, quick);
+    const open = document.createElement('a'); open.className = 'open';
+    open.href = 'https://' + seed.prefix + '.capades.io/'; open.textContent = 'Open ' + seed.map + ' ↗';
+    article.append(map, title, question, poles, appeal, open);
+    paint();
+    return article;
+  }
+  function render() {
+    el('cards').replaceChildren(...markedFirst.slice(0, shown).map(card));
+    el('more').hidden = shown >= markedFirst.length;
+    refreshPrompt();
+  }
+  el('more').onclick = () => { shown = Math.min(markedFirst.length, shown + 8); render(); };
+  el('clear').onclick = () => { marks = {}; save(); render(); el('notice').textContent = 'Marks cleared.'; };
+  el('copy').onclick = async () => {
+    const text = buildPrompt(seeds, marks);
+    el('prompt').value = text;
+    try {
+      await navigator.clipboard.writeText(text);
+      el('notice').textContent = 'Prompt copied. Paste it into your chat AI — the walk starts there.';
+    } catch {
+      const details = el('prompt').closest('details'); if (details) details.open = true;
+      el('prompt').focus(); el('prompt').select();
+      el('notice').textContent = 'Copy was blocked, so the prompt is selected for manual copying.';
+    }
+  };
+  if (!seeds.length) el('cards').textContent = 'The Hot List could not load. Explore one map instead.';
+  render();
+})();
+</script>
+<script>
 (function () {
   try {
-    var uuid = '';
-    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-      uuid = window.crypto.randomUUID();
-    } else {
-      var b = new Uint8Array(16);
-      if (window.crypto && typeof window.crypto.getRandomValues === 'function') { window.crypto.getRandomValues(b); }
-      else { for (var i = 0; i < 16; i++) { b[i] = Math.floor(Math.random() * 256); } }
-      b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
-      uuid = Array.from(b, function (v, n) { return (n === 4 || n === 6 || n === 8 || n === 10 ? '-' : '') + v.toString(16).padStart(2, '0'); }).join('');
-    }
-    var utm = '';
-    try { utm = (new URLSearchParams(location.search).get('utm_source') || '').slice(0, 128); } catch (e) { utm = ''; }
-    var skin = 'flexcapades';
-    try {
-      var q = new URLSearchParams(location.search).get('skin');
-      if (q) skin = q.toLowerCase();
-      else if (/\.capades\.io$/i.test(location.hostname)) skin = location.hostname.split('.')[0].toLowerCase();
-    } catch (e) {}
-    var payload = JSON.stringify({ action: 'event', uuid: uuid, event_type: 'engine_landing', utm_source: utm, skin: skin });
-    var endpoint = '/hosted/api/collect.php';
-    if (navigator.sendBeacon) {
-      try { if (navigator.sendBeacon(endpoint, new Blob([payload], { type: 'application/json' }))) return; } catch (e) { /* fall through to fetch */ }
-    }
-    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
-  } catch (e) { /* Tracking must never break the page. */ }
+    var uuid = window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+    var payload = JSON.stringify({action:'event',uuid:uuid,event_type:'engine_landing',utm_source:'',skin:'flexcapades'});
+    if (navigator.sendBeacon) navigator.sendBeacon('/hosted/api/collect.php', new Blob([payload], {type:'application/json'}));
+  } catch (e) {}
 })();
 </script>
 </body>
