@@ -50,7 +50,7 @@
                 "Scene Sentinel": "Room",
                 "Scene Setter": "Talk · Prepare",
                 "Scene Scribe": "Talk · Prepare",
-                "Group Builder": "People",
+                "Scene Stager": "People",
                 "Scene Scout": "People",
                 "Compare": "People · Compare"
             };
@@ -102,7 +102,7 @@
                     : "Room — not opened yet";
                 var shell = state.roomShell
                     ? "Room shell ✓ " + state.roomShell + " (lobby open)"
-: "Room shell — optional (Group Builder or Room)";
+: "Room shell — optional (Scene Stager or Room)";
                 var group = state.groupCount > 0
                     ? "Group ✓ " + state.groupCount + " preregistered"
                     : "Group — casting optional";

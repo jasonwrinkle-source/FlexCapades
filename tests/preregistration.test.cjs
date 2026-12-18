@@ -1,4 +1,4 @@
-/* Room preregistration + Group Builder + identity clarity (2026-12-17).
+/* Room preregistration + Scene Stager + identity clarity (2026-12-17).
    Run: node tests/preregistration.test.cjs */
 "use strict";
 const assert = require("node:assert");
@@ -87,7 +87,7 @@ assert.match(line, /Recording as: <strong>Alex<\/strong>/);
 assert.ok(line.includes(U1));
 assert.match(room.identityLineHtml({ recording: false, reason: "sample" }), /Not recording/);
 
-// Source-level UI contract: Group Builder naming, hypermap link,
+// Source-level UI contract: Scene Stager naming, hypermap link,
 // planning summaries, widget badge, join seat select.
 const views = fs.readFileSync("app/html/03-views.html", "utf8");
 const tail = fs.readFileSync("app/html/09-tail.html", "utf8");
@@ -96,11 +96,11 @@ const group = fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "ut
 const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 const widgetHost = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
 assert.match(views, /Create the room and show its QR, build the preregistered expected group/);
-assert.match(views, /<h2 id="sceneScoutTitle">Group Builder<\/h2>/);
-assert.match(tail, /<strong>Group Builder<\/strong><small>Room, casting &amp; profiles<\/small>/);
-assert.match(tail, /id="groupBuilderQuickOpen"[^>]*>[\s\S]*?Open Group Builder \+ room QR/);
+assert.match(views, /<h2 id="sceneScoutTitle">Scene Stager<\/h2>/);
+assert.match(tail, /<strong>Scene Stager<\/strong><small>Room, casting &amp; profiles<\/small>/);
+assert.match(tail, /id="groupBuilderQuickOpen"[^>]*>[\s\S]*?Open Scene Stager \+ room QR/);
 assert.ok(!/Cast builder|Cast a compatible/.test(views + tail), "no visible Cast Builder naming");
-assert.match(head, /id="groupBuilderLink"[^>]*>Group Builder</);
+assert.match(head, /id="groupBuilderLink"[^>]*>Scene Stager</);
 assert.match(group, /id = "groupBuilderPanel"|groupBuilderPanel/);
 assert.match(group, /data-group-add-placeholder/);
 assert.match(group, /data-group-preregister/);
@@ -126,8 +126,8 @@ assert.match(group, /Room creation lives here/);
 assert.match(sentinel, /data-room-lobby/);
 assert.match(sentinel, /data-room-bind-agenda/);
 assert.match(sentinel, /adoptPreregisteredForRoom/);
-assert.match(views, /<span>0<\/span>Room \+ Group Builder/);
-assert.match(views, /Group Builder<\/button>/);
+assert.match(views, /<span>0<\/span>Room \+ Scene Stager/);
+assert.match(views, /Scene Stager<\/button>/);
 assert.match(views, /Room — bind agenda/);
 const shellEntries = room.normalizePreregistered([
   { entryId: "e-room", name: "Roomy", source: "placeholder", roomCode: "k7qx" },
@@ -135,11 +135,11 @@ const shellEntries = room.normalizePreregistered([
 assert.strictEqual(shellEntries[0].roomCode, "K7QX");
 console.log("room-shell-first assertions passed");
 
-// Group Builder own view + one-click room QR (2026-12-18).
+// Scene Stager own view + one-click room QR (2026-12-18).
 const viewMenu = fs.readFileSync("app/js/view-nav/02-view-menu.js", "utf8");
 assert.match(viewMenu, /sxOpenGroupBuilderWithRoom/);
 assert.match(viewMenu, /groupBuilderQuickOpen/);
-assert.match(viewMenu, /return "Group Builder"/);
+assert.match(viewMenu, /return "Scene Stager"/);
 assert.match(group, /openRoomWithQr/);
 assert.match(group, /data-group-room-qr/);
 assert.match(group, /Guests scan to join room/);

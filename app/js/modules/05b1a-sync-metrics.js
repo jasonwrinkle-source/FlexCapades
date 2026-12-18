@@ -850,7 +850,7 @@
             return {kept:allowed.size,discarded:candidates.size-allowed.size,groupSize:ids.length,failed};
         }
 
-        // Group Builder Evaluate host bridge (2026-12-05; HOLD repairs):
+        // Scene Stager Evaluate host bridge (2026-12-05; HOLD repairs):
         // window-mediated feature pack cannot see IIFE state, so scoped
         // canonical pair evidence is exposed read-only. Pair evidence is
         // computed ONLY from profile copies filtered to the authorized

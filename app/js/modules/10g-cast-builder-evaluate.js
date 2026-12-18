@@ -1,5 +1,5 @@
 /* ================================================================
-   10g-cast-builder-evaluate.js — Group Builder, Evaluate stage
+   10g-cast-builder-evaluate.js — Scene Stager, Evaluate stage
    (2026-12-05, owner-authorized initial technical stage).
 
    Transient eligible pair/reference recommendations only. This is
@@ -264,10 +264,10 @@
         };
     }
 
-    /* ---------- Group Builder: preregistration + profiles ----------
-       (2026-12-17) Group Builder is the primary group/roster/
+    /* ---------- Scene Stager: preregistration + profiles ----------
+       (2026-12-17) Scene Stager is the primary group/roster/
        profile selection-management interface. The hypermap keeps
-       the active-profile tabs (switch) and a Group Builder link.
+       the active-profile tabs (switch) and a Scene Stager link.
        Expected group persists via the Sentinel preregistration
        store (same localStorage record the room reads). */
     function preregStore() {
@@ -298,7 +298,7 @@
         var panel = document.createElement("section");
         panel.id = "groupBuilderPanel";
         panel.innerHTML =
-            "<h3>Group Builder — expected group &amp; profiles</h3>" +
+            "<h3>Scene Stager — expected group &amp; profiles</h3>" +
             '<p data-group-recording-as></p>' +
             '<p data-group-room-shell></p>' +
             '<div data-group-room-qr></div>' +
@@ -473,7 +473,7 @@
             var action = t.getAttribute("data-group-action");
             if (action) {
                 var target = document.getElementById(action);
-                if (target) { target.click(); status("Opened " + t.textContent + " — the profile lands back here in Group Builder."); }
+                if (target) { target.click(); status("Opened " + t.textContent + " — the profile lands back here in Scene Stager."); }
                 else status(t.textContent + " is unavailable in this view; use the hypermap profile menu.");
                 return;
             }
@@ -559,7 +559,7 @@
             " · Preregistered expected group: " +
             (list.length ? list.map(function (e) {
                 return e.name + (e.boundSeatId ? " [bound live]" : " [expected]");
-            }).join(", ") : "nobody yet — build it in Group Builder (Scene Scout)") +
+            }).join(", ") : "nobody yet — build it in Scene Stager") +
             (contributed.length
                 ? " · Contributed topics (group-shared, Veil-allowed, host-local): " +
                   contributed.map(function (c) { return c.topicId; }).join(", ")
@@ -894,7 +894,7 @@
         });
     }
 
-    /* One click (2026-12-18): open Group Builder with the room
+    /* One click (2026-12-18): open Scene Stager with the room
        already open and its join QR displayed. Creates the shell
        when none exists; casting below stays optional. */
     function openRoomWithQr() {

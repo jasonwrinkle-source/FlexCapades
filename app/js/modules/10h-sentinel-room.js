@@ -2680,7 +2680,7 @@
             var genre = window.SX && window.SX.SX_SETTER && window.SX.SX_SETTER.genre;
             form = genre === "moderation" ? "setter-discussion" : "setter-play";
         }
-        // Preregistered group (Group Builder, before planning):
+        // Preregistered group (Scene Stager, before planning):
         // expected profiles are available to Setter/Scribe
         // planning, and group-shared, Veil-allowed rated topics
         // from host-local profiles contribute to topic selection
@@ -2691,7 +2691,7 @@
         var contributed = preregisteredContributedTopics(preregistered, defaultPreregBridge());
         if (preregistered.length) {
             candidates.push({ label: "Preregistered group", used: true });
-            stages.push({ stage: "Group Builder preregistration", status: "expected group carried",
+            stages.push({ stage: "Scene Stager preregistration", status: "expected group carried",
                 detail: preregistered.length + " expected, " + contributed.length + " contributed topics" });
             sourceParts.push("Preregistered group");
         }
@@ -3115,7 +3115,7 @@
             .map(function (u) { return { profileUuid: u, seats: byUuid[u] }; });
     }
     /* ---------- room preregistration (2026-12-17) ----------
-       The host builds the expected group in Group Builder BEFORE
+       The host builds the expected group in Scene Stager BEFORE
        Setter/Scribe planning, so profiles are available when the
        plan is organized and group-shared rated topics can
        contribute to topic selection. Settled model: no accounts,
@@ -3305,7 +3305,7 @@
                 liveByEntry[m.prereg.entryId] = m;
             }
         });
-        return "PREREGISTERED expected group (built by the host in Group Builder before planning; " +
+        return "PREREGISTERED expected group (built by the host in Scene Stager before planning; " +
             "an expected person is NOT a live participant until their seat is bound live below — " +
             "never attribute testimony or a rating to an expected-but-absent person): " +
             list.map(function (e) {
@@ -3578,7 +3578,7 @@
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
             '<h3 id="sxRoomTitle">Sentinel room — phones together</h3>' +
-            '<p class="safety-hint" data-room-intro>Straight to a room here — casting is optional. For the full path, Group Builder is home: create the room there, preregister the expected group into it, plan in Setter/Scribe, then bind and start. Guests may join the lobby early either way. ' +
+            '<p class="safety-hint" data-room-intro>Straight to a room here — casting is optional. For the full path, Scene Stager is home: create the room there, preregister the expected group into it, plan in Setter/Scribe, then bind and start. Guests may join the lobby early either way. ' +
             'Everyone else scans the QR code and lands straight in the room — no code or key phrase to type — and rates only their own profile. ' +
             'Names, questions and ratings are sealed on each phone before they travel — the relay in the middle cannot read them.</p>' +
             '<div data-room-home>' +
@@ -4199,7 +4199,7 @@
             s.startPolling();
             renderLive();
             status(opts.shellOnly
-                ? "Room created — code and QR are live. Guests may join the lobby now; casting in Group Builder and planning in Setter/Scribe are optional depth, bind an agenda whenever ready."
+                ? "Room created — code and QR are live. Guests may join the lobby now; casting in Scene Stager and planning in Setter/Scribe are optional depth, bind an agenda whenever ready."
                 : "Room is open. Show the code, key phrase, or QR to your group.");
             return s;
         });
@@ -6759,11 +6759,11 @@
         var lobbyHtml = isLobby
             ? '<div data-room-lobby><p class="safety-hint"><strong>Room lobby</strong> — the room shell exists before the plan. ' +
               (s.role === "host"
-                  ? "Preregister the expected group into this room in Group Builder, plan in Setter/Scribe with their profiles/topics, then bind the agenda. Guests who scan the QR wait here and bind their expected seat."
+                  ? "Preregister the expected group into this room in Scene Stager, plan in Setter/Scribe with their profiles/topics, then bind the agenda. Guests who scan the QR wait here and bind their expected seat."
                   : "You are in early. Bind your expected seat below; the host is assembling the group and planning — the agenda binds after planning, then the first topic appears here.") +
               "</p>" +
               (s.role === "host"
-                  ? '<div class="safety-row"><button type="button" class="action-btn" data-room-go-group>2 · Group Builder — preregister into this room</button>' +
+                  ? '<div class="safety-row"><button type="button" class="action-btn" data-room-go-group>2 · Scene Stager — preregister into this room</button>' +
                     '<button type="button" class="action-btn" data-room-refresh-expected>Send expected group to room</button>' +
                     '<button type="button" class="action-btn primary" data-room-bind-agenda>Bind Setter/Scribe plan as agenda</button></div>'
                   : "") +
