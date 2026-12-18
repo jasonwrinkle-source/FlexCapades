@@ -1518,6 +1518,8 @@ function cap_handle_room(array $body): void {
                         'addressable' => $addressable,
                         'veiled_count' => max(0, min(50, (int)($raw['veiled_count'] ?? 0))),
                         'admitted_count' => max(0, min(50, (int)($raw['admitted_count'] ?? 0))),
+                        'distinct_profile_count' => max(0, min(50, (int)($raw['distinct_profile_count'] ?? 0))),
+                        'duplicate_profile_seats' => max(0, min(50, (int)($raw['duplicate_profile_seats'] ?? 0))),
                         'pending_count' => max(0, min(50, (int)($raw['pending_count'] ?? 0))),
                         'at' => gmdate('c'),
                     ];

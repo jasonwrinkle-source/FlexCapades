@@ -933,7 +933,8 @@
         var matches = Object.keys(s.members).map(function (id) { return s.members[id]; })
             .filter(function (m) {
                 return m && m.admitted && !m.veil &&
-                    String(m.name || "").trim().toLowerCase() === wanted;
+                    (String(m.name || "").trim().toLowerCase() === wanted ||
+                     memberLabel(s, m).trim().toLowerCase() === wanted);
             });
         var member = matches.length === 1 ? matches[0] : null;
         if (!member && matches.length > 1 && s.floor && s.floor.holder) {
@@ -1881,23 +1882,31 @@
                     if (msg.floor) this.applyFloorState(msg.floor);
                 }
                 break;
-            case "join":
+            case "join": {
                 m = this.member(env.from);
-                m.name = msg.name || "Guest";
-                m.pub = msg.pub || null;
+                var rejoin = !!m.admitted || !!m._joinedOnce;
+                m._joinedOnce = true;
+                m.name = msg.name || m.name || "Guest";
+                if (msg.pub) m.pub = msg.pub;
+                if (msg.profileUuid) m.profileUuid = String(msg.profileUuid);
                 m.veil = !!msg.veil;
-                // Joining is never consent to share ratings. A join
-                // envelope may carry the private default / Veil, but
-                // opt-in arrives only as a later share choice.
-                m.share = normalizeShareConsent(
-                    { audience: "private", scope: "agenda", veiled: m.veil, seq: 0 }, this.info);
+                if (!rejoin) {
+                    // Joining is never consent to share ratings.
+                    m.share = normalizeShareConsent(
+                        { audience: "private", scope: "agenda", veiled: m.veil, seq: 0 }, this.info);
+                }
+                // Rejoin of the same seat resumes admission and the
+                // person's existing sharing choice; it never resets
+                // consent and never creates a second member.
                 if (m.veil) clearSharedMember(m);
                 if (this.role === "host") {
                     if (env.from !== this.me && this.info && !this.info.approval) this.admit(env.from);
                 } else if (env.from === this.hostId) {
                     m.admitted = true;
                 }
+                if (this.role === "host" && env.from !== this.me) this.broadcastRoster();
                 break;
+            }
             case "admit":
                 m = this.member(msg.who);
                 m.admitted = true;
@@ -1915,6 +1924,7 @@
                         var mm = self.member(r.id);
                         if (r.admitted && !mm.admitted && r.id !== self.me) newlyAdmitted.push(r.id);
                         mm.name = r.name; mm.admitted = r.admitted; mm.veil = !!r.veil;
+                        if (r.profileUuid) mm.profileUuid = r.profileUuid;
                         if (r.id === self.me && r.admitted) self.admitted = true;
                     });
                     // A late joiner missed earlier group snapshots.
@@ -2224,7 +2234,8 @@
         if (this.role !== "host") return Promise.resolve();
         var list = Object.keys(this.members).map(function (id) {
             var m = this.members[id];
-            return { id: id, name: m.name, admitted: m.admitted, veil: !!m.veil };
+            return { id: id, name: m.name, admitted: m.admitted, veil: !!m.veil,
+                profileUuid: m.veil ? null : (m.profileUuid || null) };
         }, this);
         return this.post("roster", { members: list });
     };
@@ -2992,10 +3003,87 @@
         }
         return ensureAddressableRoomName(ownProfileIdentity());
     }
+    /* Room identity continuity (2026-12-17 live failure: three
+       admitted profiles for two people). A seat is one browser +
+       one profile in one room, persisted locally: reloading or
+       re-scanning the QR rejoins the SAME admitted seat instead
+       of minting a new admitted member. The same profile on a
+       second device is a second seat, labelled distinctly --
+       never silently merged, ratings never transferred. */
+    function roomSeatStore() {
+        try {
+            var raw = window.localStorage.getItem("sxRoomSeats");
+            var obj = raw ? JSON.parse(raw) : {};
+            return obj && typeof obj === "object" ? obj : {};
+        } catch (e) { return {}; }
+    }
+    function seatIdFor(role, roomCode, identity) {
+        var who = (identity && (identity.uuid || identity.pid)) || "guest";
+        var key = String(roomCode || "") + "|" + who;
+        var store = roomSeatStore();
+        if (store[key]) return { id: store[key], resumed: true };
+        var id = randId(role === "host" ? "host" : "guest");
+        store[key] = id;
+        try { window.localStorage.setItem("sxRoomSeats", JSON.stringify(store)); } catch (e) {}
+        return { id: id, resumed: false };
+    }
+    function memberLabel(s, m) {
+        if (!m) return "Guest";
+        if (m.veil) return "a participant";
+        var name = String(m.name || "Guest");
+        var dup = Object.keys(s.members || {}).some(function (id) {
+            var o = s.members[id];
+            return o && o !== m && o.admitted && !o.veil &&
+                String(o.name || "").trim().toLowerCase() === name.trim().toLowerCase();
+        });
+        if (!dup) return name;
+        var tag = String(m.id || "").replace(/[^A-Za-z0-9]/g, "").slice(-4).toUpperCase();
+        return name + " (seat " + tag + ")";
+    }
+    function duplicateProfileSeats(s) {
+        var byUuid = {};
+        Object.keys(s.members || {}).forEach(function (id) {
+            var m = s.members[id];
+            if (m && m.admitted && m.profileUuid) {
+                (byUuid[m.profileUuid] = byUuid[m.profileUuid] || []).push(id);
+            }
+        });
+        return Object.keys(byUuid).filter(function (u) { return byUuid[u].length > 1; })
+            .map(function (u) { return { profileUuid: u, seats: byUuid[u] }; });
+    }
+    /* Recording identity and comment identity are one identity:
+       if the active profile changed after joining, the room name
+       follows it (announced, re-posted as the same seat) instead
+       of comments going out under the stale join-time name while
+       ratings record to the new profile. No ratings move. */
+    function syncOwnIdentity(s) {
+        if (!s) return ownProfileIdentity();
+        var identity = ensureOwnRecordingProfile(s.name);
+        if (identity.recording && identity.name &&
+            (identity.name !== s.name || (identity.uuid && identity.uuid !== s.profileUuid))) {
+            var was = s.name;
+            s.name = identity.name;
+            s.profileUuid = identity.uuid || s.profileUuid || null;
+            var self = s.members[s.me];
+            if (self) { self.name = s.name; self.profileUuid = s.profileUuid; }
+            if (s.key && s.code) {
+                s.post("join", { name: s.name, pub: s.pub || null, veil: !!s.veil,
+                    profileUuid: s.profileUuid, identityUpdate: true }).catch(function () {});
+            }
+            if (was && was !== s.name) {
+                status("Room identity updated: you now record and comment as " + s.name +
+                    ". Ratings already made stay on the profile that made them.");
+            }
+        } else if (identity.uuid && !s.profileUuid) {
+            s.profileUuid = identity.uuid;
+        }
+        return identity;
+    }
     function identityLineHtml(identity) {
         if (identity.recording) {
-            return '<p class="safety-hint" data-room-identity>Recording as <strong>' +
-                esc(identity.name || "your profile") + "</strong> — this phone rates only that profile.</p>";
+            return '<p class="safety-hint" data-room-identity>You are <strong>' +
+                esc(identity.name || "your profile") + "</strong> in this room — recording, commenting, " +
+                "and speaker identification all use this name; this phone rates only that profile.</p>";
         }
         return '<p class="safety-hint" data-room-identity><strong>Not recording</strong> — ' +
             (identity.reason === "sample"
@@ -3721,9 +3809,10 @@
         s.hostId = s.me;
         s.name = myName(card);
         var hostIdentity = ensureOwnRecordingProfile(s.name);
-        // Username is copied from the profile on this device, so the
-        // facilitator addresses the exact profile name.
         if (hostIdentity && hostIdentity.name) s.name = hostIdentity.name;
+        s.profileUuid = hostIdentity && hostIdentity.uuid || null;
+        s.me = seatIdFor("host", s.code, hostIdentity).id;
+        s.hostId = s.me;
         var phrase = keyPhrase();
         s.phrase = phrase;
         return keyFromPhrase(phrase, s.code).then(function (key) {
@@ -3750,11 +3839,11 @@
             s.onChange = renderLive;
             s.onError = function (m) { status(m, true); };
             var self = s.member(s.me);
-            self.name = s.name; self.admitted = true;
+            self.name = s.name; self.admitted = true; self.profileUuid = s.profileUuid;
             self.share = cloneJson(s.share); self.veil = false;
             return s.post("info", s.info);
         }).then(function () {
-            return s.post("join", { name: s.name });
+            return s.post("join", { name: s.name, profileUuid: s.profileUuid });
         }).then(function () {
             s.startPolling();
             renderLive();
@@ -3833,8 +3922,13 @@
             }
             var box = ui.root.querySelector("[data-room-confirm]");
             box.hidden = false;
+            var joinIdentityPreview = ownProfileIdentity();
             box.innerHTML =
                 '<p class="safety-hint">Room <strong>' + esc(code) + '</strong>, hosted by <strong>' + esc(info.hostName || "the host") + '</strong>. ' +
+                (joinIdentityPreview.recording
+                    ? "You will join, record, and comment as <strong>" + esc(joinIdentityPreview.name) +
+                      "</strong> — the profile active on this phone. Switch profiles first if that is not you. "
+                    : "No own profile is active on this phone; joining creates your own blank profile to record into. ") +
                 "Your ratings are <strong>private by default</strong> — joining shares nothing. " +
                 (roomShareCeiling(info) === "group"
                     ? "Inside the room you may opt in to share agenda-topic ratings (or explicitly all-map) with the host or the whole group, and revoke any time."
@@ -3865,6 +3959,9 @@
         s.name = myName(card);
         var joinIdentity = ensureOwnRecordingProfile(s.name);
         if (joinIdentity && joinIdentity.name) s.name = joinIdentity.name;
+        s.profileUuid = joinIdentity && joinIdentity.uuid || null;
+        var seat = seatIdFor("client", s.code, joinIdentity);
+        s.me = seat.id; s.resumedSeat = seat.resumed;
         var veilBox = card.querySelector("[data-room-veil]");
         s.veil = !!(veilBox && veilBox.checked);
         s.share = normalizeShareConsent(
@@ -3876,19 +3973,21 @@
             return exportPub(pair);
         }).then(function (pub) {
             s.pub = pub;
-            return s.post("join", { name: s.name, pub: pub, veil: s.veil });
+            return s.post("join", { name: s.name, pub: pub, veil: s.veil,
+                profileUuid: s.profileUuid, resumed: !!s.resumedSeat });
         }).then(function () {
             ui.session = s;
             ui.pendingJoin = null;
             s.onChange = renderLive;
             s.onError = function (m) { status(m, true); };
             var self = s.member(s.me);
-            self.name = s.name;
+            self.name = s.name; self.profileUuid = s.profileUuid;
             self.share = cloneJson(s.share); self.veil = s.veil;
             if (!s.info.approval) { s.admitted = true; self.admitted = true; }
             s.startPolling();
             renderLive();
-            status((s.info.approval ? "Waiting for the host to approve you… " : "You are in. Follow the host's step. ") +
+            status((s.resumedSeat ? "Welcome back — same seat resumed as " + s.name + ". " : "") +
+                (s.info.approval && !s.admitted ? "Waiting for the host to approve you… " : "You are in. Follow the host's step. ") +
                 "Your ratings are private unless you opt in to sharing below.");
         }).catch(function (e) {
             // Roster cap (402) and other refusals land here with the
@@ -4317,6 +4416,7 @@
     function sendRoomComment(text) {
         var s = ui.session;
         if (!s) return Promise.resolve({ ok: false, error: "no-room" });
+        syncOwnIdentity(s); // comment name == recording profile, always
         if (s.role !== "host" && !s.admitted) {
             status("Wait for host approval before commenting.", true);
             return Promise.resolve({ ok: false, error: "not-admitted" });
@@ -4462,7 +4562,7 @@
                 anonymous: !!s.veil };
         }
         var m = s.members[memberId] || {};
-        return { id: memberId, name: m.veil ? "a participant" : (m.name || "Guest"),
+        return { id: memberId, name: m.veil ? "a participant" : memberLabel(s, m),
             anonymous: !!m.veil };
     }
     function buildParticipantsSnapshot(s) {
@@ -4478,7 +4578,12 @@
                 anonymous: !!s.veil },
             addressable: admitted.filter(function (x) {
                 return x.id !== s.me && !x.member.veil && x.member.name;
-            }).map(function (x) { return String(x.member.name).slice(0, 80); }),
+            }).map(function (x) { return memberLabel(s, x.member).slice(0, 80); }),
+            distinct_profile_count: Object.keys(admitted.reduce(function (acc, x) {
+                if (x.member.profileUuid) acc[x.member.profileUuid] = true;
+                return acc;
+            }, {})).length,
+            duplicate_profile_seats: duplicateProfileSeats(s).length,
             veiled_count: admitted.filter(function (x) {
                 return !!x.member.veil; }).length,
             admitted_count: admitted.length,
@@ -4828,11 +4933,12 @@
             if (next.length) lines.push("Next agenda topics: " + next.join("; "));
         }
         var addressable = members.filter(function (m) { return !m.veil; })
-            .map(function (m) { return m.name; });
+            .map(function (m) { return memberLabel(s, m); });
         var veiledCount = members.filter(function (m) { return m.veil; }).length;
         lines.push("Host username (copied from the host profile; the host is on their own device in this room): " + (s.name || "Host"));
-        lines.push("Addressable participant usernames (copied from each phone's profile; address them by exactly these names): " +
+        lines.push("LIVE participants (actual joined seats; address them by exactly these names; a seat suffix means the same name/profile is joined on more than one device — use the full label so ghosts and comments land on the right phone): " +
             (addressable.join(", ") || "none yet"));
+        lines.push("Source profiles named in the Setter/Scribe plan are material, not live participants, unless they also appear in the LIVE list above. Never attribute testimony, a ghost, or a rating to a source profile that has not joined.");
         if (veiledCount) lines.push("Veiled participants: " + veiledCount +
             " — never name, address, or attribute anything to them individually; aggregate reference only.");
         (s.comments || []).slice(-10).forEach(function (c) {
@@ -5616,8 +5722,12 @@
                 (consent.audience === "host" && s.role === "host") || m.veil) {
                 shareMark = " · " + shareConsentLabel(consent);
             }
-            html += "<li>" + esc(m.name) + (id === s.me ? " (you)" : "") +
+            html += "<li>" + esc(memberLabel(s, m)) + (id === s.me ? " (you)" : "") +
                 (m.admitted ? "" : " · waiting") + esc(shareMark) + esc(mark) + esc(vals);
+            if (s.role === "host" && m.admitted && id !== s.me) {
+                html += ' <button type="button" class="action-btn" data-room-reject="' + esc(id) +
+                    '" title="Remove this seat (for a stale duplicate); their profile and ratings are untouched">Remove seat</button>';
+            }
             if (s.role === "host" && !m.admitted && id !== s.me) {
                 html += ' <button type="button" class="action-btn" data-room-admit="' + esc(id) + '">Approve</button>' +
                         ' <button type="button" class="action-btn" data-room-reject="' + esc(id) + '">Turn away</button>';
@@ -6143,7 +6253,7 @@
         // Covers a tab that joined before this fix / profile was
         // switched to a sample mid-room: never leave an admitted
         // phone with a silently disabled widget.
-        var identity = ensureOwnRecordingProfile(s.name);
+        var identity = syncOwnIdentity(s);
         var pid = identity.pid;
         var sig = JSON.stringify({
             role: s.role, admitted: !!s.admitted, rejected: !!s.rejected,
@@ -6208,7 +6318,12 @@
             });
             agendaHtml += '</ol><p class="safety-hint" data-room-clock></p>';
         }
-        rosterHtml = '<ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
+        var dupSeats = duplicateProfileSeats(s);
+        rosterHtml = '<p class="safety-hint"><strong>Live in this room</strong> — actual joined seats. ' +
+            'Profiles named in the Setter/Scribe plan are source material, not participants, until that person joins here.' +
+            (dupSeats.length ? ' <strong>Same profile on ' + (dupSeats[0].seats.length) +
+                ' seats</strong> — labelled by seat; remove a stale seat if one is a leftover. Nothing is merged.' : '') +
+            '</p><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
         var waitingHtml = "";
         if (s.role === "host") {
             var waiting = Object.keys(s.members).filter(function (id) {
@@ -6472,6 +6587,9 @@
         sendRatingRecord: sendRatingRecord,
         sharingHtml: sharingHtml, sharingScopeHtml: sharingScopeHtml,
         ownProfileIdentity: ownProfileIdentity, profileUuidFor: profileUuidFor,
+        seatIdFor: seatIdFor, memberLabel: memberLabel,
+        duplicateProfileSeats: duplicateProfileSeats, syncOwnIdentity: syncOwnIdentity,
+        buildParticipantsSnapshot: buildParticipantsSnapshot,
         buildOwnReceipt: buildOwnReceipt, ownReceiptText: ownReceiptText,
             normalizeRoomComment: normalizeRoomComment, sendRoomComment: sendRoomComment,
         hasAgeGatePass: hasAgeGatePass, sexRoomGateBlocked: sexRoomGateBlocked,

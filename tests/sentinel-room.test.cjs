@@ -1226,7 +1226,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     topics: [], comments: [{ topicId: "xqu0068", text: "continuity matters" }] });
   assert.match(rcpt.text, /comment: xqu0068 \| continuity matters/,
     "own comments sync into own receipt");
-  assert.match(roomSrc, /Addressable participant usernames/);
+  assert.match(roomSrc, /LIVE participants/);
   assert.match(roomSrc, /Veiled participants: /);
   assert.match(roomSrc, /veil: !!m\.veil/, "roster carries veil flag for attribution privacy");
   assert.match(roomSrc, /hostIdentity\.name/, "host username copied from profile");
@@ -1250,6 +1250,49 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "reason list never force-scrolls to top on refresh/selection");
   assert.match(roomSrc, /data-room-reasons-topic/,
     "scroll anchor preserved per topic");
+
+  // ---- Room identity continuity (2026-12-17 live failure) ----
+  const seatStore = {};
+  window.localStorage = {
+    getItem: (k) => seatStore[k] || null,
+    setItem: (k, v) => { seatStore[k] = v; },
+  };
+  const idA = { uuid: "aaaaaaaa-1111-4111-8111-111111111111", pid: "p-a", name: "Jason" };
+  const seat1 = room.seatIdFor("client", "ROOM1", idA);
+  const seat2 = room.seatIdFor("client", "ROOM1", idA);
+  assert.strictEqual(seat1.id, seat2.id, "rejoin same browser+profile resumes same seat");
+  assert.strictEqual(seat2.resumed, true);
+  const seatOtherRoom = room.seatIdFor("client", "ROOM2", idA);
+  assert.notStrictEqual(seatOtherRoom.id, seat1.id, "seat is per-room");
+
+  const hostId = new room.Session("host");
+  hostId.code = "ROOM1"; hostId.hostId = hostId.me; hostId.name = "Host";
+  hostId.info = { approval: false, distribution: "host" };
+  hostId.post = async () => ({ ok: true });
+  const selfM = hostId.member(hostId.me); selfM.name = "Host"; selfM.admitted = true;
+  const joinEnv = { from: seat1.id, kind: "join" };
+  hostId.apply(joinEnv, { name: "Jason", pub: { kty: "EC" }, profileUuid: idA.uuid });
+  assert.strictEqual(hostId.members[seat1.id].admitted, true, "auto-admit no-approval room");
+  hostId.members[seat1.id].share = { audience: "group", scope: "agenda", veiled: false, seq: 3 };
+  // Reload/rejoin: same seat, consent and admission preserved, no third member.
+  hostId.apply(joinEnv, { name: "Jason", pub: { kty: "EC" }, profileUuid: idA.uuid, resumed: true });
+  assert.strictEqual(Object.keys(hostId.members).length, 2, "rejoin creates no duplicate member");
+  assert.strictEqual(hostId.members[seat1.id].share.audience, "group", "rejoin never resets consent");
+  // Same profile, second device: second seat, labelled, never merged.
+  hostId.apply({ from: "guest-second-device", kind: "join" },
+    { name: "Jason", pub: { kty: "EC" }, profileUuid: idA.uuid });
+  assert.strictEqual(Object.keys(hostId.members).length, 3, "second device is a visible second seat");
+  assert.strictEqual(room.duplicateProfileSeats(hostId).length, 1, "duplicate profile seats detected");
+  const label1 = room.memberLabel(hostId, hostId.members[seat1.id]);
+  const label2 = room.memberLabel(hostId, hostId.members["guest-second-device"]);
+  assert.notStrictEqual(label1, label2, "duplicate names get distinct seat labels");
+  assert.match(label1, /^Jason \(seat [A-Z0-9]{4}\)$/);
+  const snap = room.buildParticipantsSnapshot(hostId);
+  assert.strictEqual(snap.admitted_count, 3);
+  assert.strictEqual(snap.distinct_profile_count, 1, "host has no uuid here; guest profile counted once");
+  assert.strictEqual(snap.duplicate_profile_seats, 1);
+  assert.ok(snap.addressable.includes(label1) && snap.addressable.includes(label2),
+    "facilitator sees seat labels, so ghosts can address the right phone");
 
   room._setMcpTransport(null);
   room._ui.session = null;

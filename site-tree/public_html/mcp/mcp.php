@@ -1240,7 +1240,9 @@ function call_tool(string $name, array $args, array $auth): array {
                     ? implode(', ', $participants['addressable']) : 'none')
                 . '; veiled_count=' . (int)($participants['veiled_count'] ?? 0)
                 . '; admitted_count=' . (int)($participants['admitted_count'] ?? 0)
-                . '; pending_count=' . (int)($participants['pending_count'] ?? 0) . '.';
+                . '; pending_count=' . (int)($participants['pending_count'] ?? 0)
+                . '; distinct_profile_count=' . (int)($participants['distinct_profile_count'] ?? 0)
+                . '; duplicate_profile_seats=' . (int)($participants['duplicate_profile_seats'] ?? 0) . '.';
         }
         $floor = $status['floor'] ?? ['holder' => null, 'queue' => []];
         $holder = $floor['holder'] ?? null;
