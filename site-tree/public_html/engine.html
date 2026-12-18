@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TaxoPolemics — the engine underneath the maps</title>
-<meta name="description" content="One engine. Eighteen hypermaps. The hard conversations, mapped." />
-<meta property="og:title" content="TaxoPolemics — the engine underneath the maps" />
-<meta property="og:description" content="One engine. Eighteen hypermaps. The hard conversations, mapped." />
+<title>Capades.io — Explore maps and build paths</title>
+<meta name="description" content="Explore a map, follow a guided path or build a cross-map Hot List." />
+<meta property="og:title" content="Capades.io — Explore maps and build paths" />
+<meta property="og:description" content="Explore a map, follow a guided path or build a cross-map Hot List." />
 <meta property="og:url" content="https://capades.io/" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://sexcapades.io/hosted/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="TaxoPolemics — the engine underneath the maps" />
-<meta name="twitter:description" content="One engine. Eighteen hypermaps. The hard conversations, mapped." />
+<meta name="twitter:title" content="Capades.io — Explore maps and build paths" />
+<meta name="twitter:description" content="Explore a map, follow a guided path or build a cross-map Hot List." />
 <meta name="twitter:image" content="https://sexcapades.io/hosted/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -114,26 +114,206 @@
   .signoff { font-size: 1.15rem; margin-top: 8px; }
   footer { margin-top: 40px; color: var(--muted); font-size: .9rem; }
   footer a { color: var(--link); }
+#ways {display:flex;gap:10px;flex-wrap:wrap}
+#ways a,button,#paths input,#paths select {font:inherit;border:1px solid #455661;border-radius:9px;background:var(--surface-raised);color:var(--text);padding:11px 15px;max-width:100%;margin:3px 3px 3px 0}
+button,#ways a {cursor:pointer}
+button:hover,#ways a:hover {border-color:var(--link)}
+#ways a,#stage button:last-child {background:var(--link);color:var(--bg);font-weight:bold}
+#stage:not(:empty),#builder {background:linear-gradient(115deg,#162d34,#151c24);padding:clamp(14px,4vw,32px);border-radius:16px;margin:16px 0 24px}
+#stage strong,#stage a {color:var(--link)}
+#stage a {display:inline-block;padding:12px}
+#stage h3 {font-size:1.55rem;margin:12px 0}
+blockquote {margin:18px 0;padding:6px 16px;border-left:3px solid #fbbc77;color:#ffdbaf}
+#choices {max-height:320px;overflow:auto;margin-top:14px}
+#choices button {width:100%;text-align:left}
+#choices small {display:block;color:#c1cdd3}
+#builder label {display:inline-grid;max-width:100%;margin-right:10px}
+#notice {position:sticky;bottom:0;background:var(--bg);color:var(--link)}
+#notice:not(:empty){padding:10px}
+#list {padding-left:24px}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>TaxoPolemics</h1>
-    <p class="tagline">One engine. Eighteen hypermaps. The hard conversations, mapped.</p>
-  </header>
-  <section>
-    <p>Some questions have two sides. Some have eight. The talks that matter most are the ones we keep dodging — politics at the table, faith, the big questions. This is a way to have them.</p>
-  </section>
-  <section>
-    <p><strong>capade</strong> — <em>noun.</em> An adventure; an exhibition. (From <em>Ice Capades</em>, itself a pun on <em>escapade</em>: a daring undertaking that goes against convention.) Each map here is a capade in both senses — an adventure in a contested subject, and an exhibition of where people stand on it. TaxoPolemics is the engine that builds them.</p>
-  </section>
-  <section>
-    <h2>How to enter</h2>
-    <p>Pick a map. Each map opens on its own gate page — the front door for that conversation. From the gate, open the hypermap to walk the map, or the Hot List to see what is hot. That is the whole flow: picker, gate, hypermap or Hot List.</p>
-    <p>Only one map is adults-only. Sexcapades asks you to confirm you are 18 or older before it lets you in. The other fifteen open straight through.</p>
-  </section>
-  <section>
+  <h1>Capades<span style="color:var(--link)">.io</span></h1>
+  <p class="tagline">Where does one question lead?</p>
+  <p>Explore a subject in depth or follow a question across maps. <a href="#method">How TaxoPolemics works</a></p>
+  <nav id="ways"><a href="/picker.html">Explore a map ↗</a><button id="follow">Follow a path</button><button id="make">Make a path</button></nav>
+</header>
+<section id="paths">
+  <h2 id="heading">Who gets to decide?</h2>
+  <p id="intro">A guided path from the gaming table to the courtroom.</p>
+  <div id="stage" aria-live="polite"></div>
+  <div id="builder" hidden>
+    <label>Map <select id="map"></select></label>
+    <label>Find a question <input id="filter" type="search" placeholder="Search this map"></label>
+    <div id="choices" aria-live="polite"></div>
+  </div>
+  <h2>My cross-map Hot List</h2>
+  <p id="storage">Saved in this browser. Only topic references are kept. Ratings and notes stay on each map.</p>
+  <ol id="list"></ol>
+  <button id="resume" hidden>Walk my path</button>
+  <p id="notice" role="status"></p>
+</section>
+<script src="/hosted/app-assets/skin-catalog.js"></script>
+<script>
+(() => {
+  document.title = 'Capades.io — Explore maps and build paths';
+  const el = id => document.getElementById(id);
+  const maps = Object.values(window.__SX_SKINS || {}).filter(m => !m.isAdult && m.prefix !== 'sex')
+    .sort((a,b) => a.name.localeCompare(b.name));
+  const byId = new Map(maps.map(m => [m.id,m]));
+  const demo = [['questcapades','xqu0072'],['nouscapades','xno0055'],['poliscapades','xpo0072']];
+  const bridges = ['A player tries something the rules never anticipated. Who decides what happens next?',
+    'Now imagine the player could never have chosen otherwise. What would it mean to hold them responsible?',
+    'When the consequences include years in prison, what should a sentence accomplish?'];
+  const key = 'capades.path.v1';
+  const valid = x => Array.isArray(x) && x.length === 2 && byId.has(x[0]) && typeof x[1] === 'string' && /^[\w.-]+$/.test(x[1]);
+  let path = [], mode = 'demo', step = 0, generation = 0;
+  const warn = () => el('storage').textContent = 'Storage unavailable. Changes may only last until you leave.';
+  try { path = JSON.parse(localStorage.getItem(key) || '[]').filter(valid); } catch { warn(); }
+  const cache = new Map();
+  function topics(id) {
+    if (!cache.has(id)) cache.set(id, fetch('/hosted/data/skins/' + id + '.json')
+      .then(r => { if (!r.ok) throw Error(); return r.json(); })
+      .then(data => {
+        const rows = [];
+        function visit(group) {
+          for (const t of group.topics || []) {
+            if (t.id && t.name) rows.push({id:t.id,name:t.name,issue:t.hovertip?.issue || t.question || ''});
+          }
+          for (const child of [...(group.categories || []), ...(group.subcategories || [])]) visit(child);
+        }
+        visit(data);
+        if (!rows.length) throw Error();
+        return rows;
+      }).catch(err => { cache.delete(id); throw err; }));
+    return cache.get(id);
+  }
+  function node(tag,text) {
+    const n = document.createElement(tag);
+    n.textContent = text;
+    return n;
+  }
+  function button(label,fn) {
+    const b = node('button',label);
+    b.onclick = fn;
+    return b;
+  }
+  function save() {
+    try { localStorage.setItem(key,JSON.stringify(path)); } catch { warn(); }
+    renderList();
+  }
+  function add(pair) {
+    if (path.some(p => p[0] === pair[0] && p[1] === pair[1])) {
+      el('notice').textContent = 'Already on your path.';
+      return;
+    }
+    path.push(pair);
+    save();
+    el('notice').textContent = 'Added to your Hot List · ' + path.length + ' stops';
+  }
+  function renderList() {
+    el('list').replaceChildren();
+    el('resume').hidden = !path.length;
+    path.forEach(([id,tid],i) => {
+      const li = node('li','');
+      const title = button(byId.get(id).name,() => show('mine',i));
+      topics(id).then(rows => {
+        title.textContent += ' · ' + (rows.find(t => t.id === tid)?.name || 'Topic unavailable');
+      }).catch(() => title.textContent += ' · Offline');
+      li.append(title);
+      function change(j) {
+        const [item] = path.splice(i,1);
+        if (j >= 0) path.splice(j,0,item);
+        if (mode === 'mine') show('build');
+        el('notice').textContent = '';
+        save();
+      }
+      if (i) li.append(button('↑ Earlier',() => change(i-1)));
+      if (i+1 < path.length) li.append(button('↓ Later',() => change(i+1)));
+      li.append(button('Remove',() => change(-1)));
+      el('list').append(li);
+    });
+  }
+  async function browse() {
+    const id = el('map').value, results = el('choices');
+    results.textContent = 'Loading questions…';
+    try {
+      if (!id) { results.textContent = 'Choose a map to see its questions.'; return; }
+      const rows = await topics(id);
+      if (el('map').value !== id) return;
+      const query = el('filter').value.trim().toLowerCase();
+      results.replaceChildren();
+      for (const t of rows.filter(t => (t.name+' '+t.issue).toLowerCase().includes(query))) {
+        const b = button('+ '+t.name,() => add([id,t.id]));
+        b.append(node('small',t.issue));
+        results.append(b);
+      }
+      if (!results.children.length) results.textContent = 'No matches. Try another word.';
+    } catch { if (el('map').value === id) results.replaceChildren(button('Retry map',browse)); }
+  }
+  async function show(next,index=0,origin=null) {
+    const token = ++generation;
+    mode = next;
+    step = index;
+    const stage = el('stage');
+    el('builder').hidden = mode !== 'build';
+    el('heading').textContent = mode === 'demo' ? 'Who gets to decide?' : mode === 'mine' ? 'My path' : 'Make a path';
+    el('intro').textContent = mode === 'build' ? 'Add questions in any order. Switch maps whenever the conversation takes a turn.' :
+      mode === 'demo' ? 'A guided path from the gaming table to the courtroom.' : 'Select any stop below to revisit it.';
+    stage.replaceChildren();
+    if (mode === 'build' && !origin) return browse();
+    const route = origin ? [origin] : mode === 'demo' ? demo : path;
+    const [id,tid] = route[step], map = byId.get(id);
+    el('map').value = id;
+    el('filter').value = '';
+    stage.append(node('strong',(origin ? 'Starting in ' : (step+1)+' / '+route.length+' · ')+map.name));
+    try {
+      const t = (await topics(id)).find(t => t.id === tid);
+      if (token !== generation) return;
+      if (!t) throw Error();
+      stage.append(node('h3',t.name),node('p',t.issue));
+      if (mode === 'demo') stage.append(node('blockquote',bridges[step]));
+      if (mode !== 'mine') stage.append(button('+ Add to Hot List',() => add([id,tid])));
+    } catch {
+      if (token !== generation) return;
+      stage.append(button('Retry topic',() => show(next,index,origin)));
+    }
+    const link = node('a','Open '+map.name+' ↗');
+    link.href = 'https://'+map.prefix+'.capades.io/';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    stage.append(link);
+    if (step) stage.append(button('Back',() => show(mode,step-1)));
+    if (step+1 < route.length) stage.append(button('Next → '+byId.get(route[step+1][0]).name,() => show(mode,step+1)));
+    else if (!origin) stage.append(button('Continue building',() => show('build')));
+    if (origin) browse();
+  }
+  if (!maps.length) {
+    el('paths').textContent = 'Map catalog unavailable. Use Explore a map or reload to retry.';
+    el('follow').hidden = el('make').hidden = true;
+    return;
+  }
+  el("map").add(new Option("Choose a map",""));
+  maps.forEach(m => el('map').add(new Option(m.name,m.id)));
+  el('map').onchange = () => { el('filter').value = ''; browse(); };
+  el('filter').oninput = browse;
+  el('follow').onclick = () => show('demo');
+  el('make').onclick = () => { el('filter').value = ''; el('map').value = ''; show('build'); };
+  el('resume').onclick = () => show('mine');
+  renderList();
+  const origin = location.hash.slice(1).split('/');
+  if (origin[0] === 'path' && valid(origin.slice(1))) show('build',0,origin.slice(1));
+  else show('demo');
+})();
+</script>
+<section id="method">
+  <h2>TaxoPolemics</h2>
+  <p>Each map groups related questions and lays out the reasons people give for different answers. A path lets you follow an idea as it changes from one setting to another.</p>
+</section>
+<section>
     <h2>The idea: an indaba, drawn as a map</h2>
     <p>A hard talk is a dialectic — positions in tension, each with something true in it. The engine treats it as an <strong>indaba</strong>: in isiZulu and isiXhosa, a matter of importance, and the gathering called to talk it through — until everyone has been heard and a common mind emerges.</p>
     <p>The usual way to have a hard talk is to argue until somebody wins. This is the other way: draw the positions out, stand in yours, and look at the whole picture together.</p>
@@ -156,35 +336,6 @@
       <dd>Lay two maps together, every topic crossed, and see where they overlap. Where our maps overlap, that is common ground. The Match Score counts it.</dd>
     </dl>
     <p>None of it is a grade. It is a mirror, held up to what you know — and a way to find the ground you share before you argue about the ground you don't.</p>
-  </section>
-  <section>
-    <h2>One engine, >20 maps</h2>
-    <p>The engine is the same underneath. The subject changes. Each map opens a different hard conversation:</p>
-    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;margin:18px 0 10px;color:var(--text);letter-spacing:.01em;">Activity Maps</h3>
-    <ul class="grid">
-      <li><a class="card" href="/hosted/gate.html?skin=dance"><span class="card-name">Dance.capades.io</span><p class="card-desc">Lead, follow, and move together.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=quest"><span class="card-name">Quest.capades.io</span><p class="card-desc">The tales a table tells.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=sex"><span class="card-name">Sex.capades.io <span class="badge">18+</span></span><p class="card-desc">The bedroom talk, the first map, where it all started.</p></a></li>
-    </ul>
-    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;margin:24px 0 10px;color:var(--text);letter-spacing:.01em;">Stance Maps</h3>
-    <ul class="grid">
-      <li><a class="card" href="/hosted/gate.html?skin=aesth"><span class="card-name">Aesth.capades.io</span><p class="card-desc">Beauty.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=chem"><span class="card-name">Chem.capades.io</span><p class="card-desc">How molecules combine.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=dharma"><span class="card-name">Dharma.capades.io</span><p class="card-desc">How we walk the earth.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=experi"><span class="card-name">Experi.capades.io</span><p class="card-desc">How experiments are done.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=fores"><span class="card-name">Fores.capades.io</span><p class="card-desc">Abrahamic faith.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=matter"><span class="card-name">Matter.capades.io</span><p class="card-desc">Stuff and energy.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=nous"><span class="card-name">Nous.capades.io</span><p class="card-desc">What counts as a mind.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=philo"><span class="card-name">Philo.capades.io</span><p class="card-desc">How we know.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=polis"><span class="card-name">Polis.capades.io</span><p class="card-desc">Power and the vote.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=praxi"><span class="card-name">Praxi.capades.io</span><p class="card-desc">What we do.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=quanta"><span class="card-name">Quanta.capades.io</span><p class="card-desc">The small and strange.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=sage"><span class="card-name">Sage.capades.io</span><p class="card-desc">The AI models themselves.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=simul"><span class="card-name">Simul.capades.io</span><p class="card-desc">Copies, what's real and what is show.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=tech"><span class="card-name">Tech.capades.io</span><p class="card-desc">What we build.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=theori"><span class="card-name">Theori.capades.io</span><p class="card-desc">The big picture.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=voca"><span class="card-name">Voca.capades.io</span><p class="card-desc">Work and worth.</p></a></li>
-    </ul>
   </section>
   <section>
     <p class="pick"><a href="/picker.html">Pick a map →</a></p>
