@@ -118,11 +118,11 @@
 #ways a,button,#paths input,#paths select {font:inherit;border:1px solid #455661;border-radius:9px;background:var(--surface-raised);color:var(--text);padding:11px 15px;max-width:100%;margin:3px 3px 3px 0}
 button,#ways a {cursor:pointer}
 button:hover,#ways a:hover {border-color:var(--link)}
-#ways a,#stage button:last-child {background:var(--link);color:var(--bg);font-weight:bold}
-#stage:not(:empty),#builder {background:linear-gradient(115deg,#162d34,#151c24);padding:clamp(14px,4vw,32px);border-radius:16px;margin:16px 0 24px}
-#stage strong,#stage a {color:var(--link)}
-#stage a {display:inline-block;padding:12px}
-#stage h3 {font-size:1.55rem;margin:12px 0}
+#ways a,:is(#stage,.leaf) button:last-child {background:var(--link);color:var(--bg);font-weight:bold}
+:is(#stage,.leaf):not(:empty),#builder {background:linear-gradient(115deg,#162d34,#151c24);padding:clamp(14px,4vw,32px);border-radius:16px;margin:16px 0 24px}
+:is(#stage,.leaf) strong,:is(#stage,.leaf) a {color:var(--link)}
+:is(#stage,.leaf) a {display:inline-block;padding:12px}
+:is(#stage,.leaf) h3 {font-size:1.55rem;margin:12px 0}
 blockquote {margin:18px 0;padding:6px 16px;border-left:3px solid #fbbc77;color:#ffdbaf}
 #choices {max-height:320px;overflow:auto;margin-top:14px}
 #choices button {width:100%;text-align:left}
@@ -131,6 +131,13 @@ blockquote {margin:18px 0;padding:6px 16px;border-left:3px solid #fbbc77;color:#
 #notice {position:sticky;bottom:0;background:var(--bg);color:var(--link)}
 #notice:not(:empty){padding:10px}
 #list {padding-left:24px}
+#book {position:relative;isolation:isolate;perspective:1600px;margin:18px 0;overflow:clip;border-radius:14px}
+#book :is(#stage,.leaf):not(:empty){margin:0;border-left:5px double #597881;box-shadow:inset 14px 0 22px -18px #000,inset -5px 0 #405863}
+#book .leaf {position:absolute;inset:0;z-index:2;pointer-events:none;backface-visibility:hidden;transform-origin:left center;animation:turn .48s ease-in-out both}
+#book .leaf.reverse {transform-origin:right center;animation-name:turnBack}
+@keyframes turn {to{transform:rotateY(-100deg);filter:brightness(.55)}}
+@keyframes turnBack {to{transform:rotateY(100deg);filter:brightness(.55)}}
+@media (prefers-reduced-motion:reduce){#book .leaf{display:none;animation:none}}
 </style>
 </head>
 <body>
@@ -144,7 +151,7 @@ blockquote {margin:18px 0;padding:6px 16px;border-left:3px solid #fbbc77;color:#
 <section id="paths">
   <h2 id="heading">Who gets to decide?</h2>
   <p id="intro">A guided path from the gaming table to the courtroom.</p>
-  <div id="stage" aria-live="polite"></div>
+  <div id="book"><div id="stage" aria-live="polite"></div></div>
   <div id="builder" hidden>
     <label>Map <select id="map"></select></label>
     <label>Find a question <input id="filter" type="search" placeholder="Search this map"></label>
@@ -256,6 +263,11 @@ blockquote {margin:18px 0;padding:6px 16px;border-left:3px solid #fbbc77;color:#
   }
   async function show(next,index=0,origin=null) {
     const token = ++generation;
+    const from = step, previous = mode;
+    const page = el('stage');
+    el('book').querySelector?.('.leaf')?.remove();
+    const leaf = previous === next && index !== from && page.querySelector?.('h3') &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? page.cloneNode(true) : null;
     mode = next;
     step = index;
     const stage = el('stage');
@@ -263,32 +275,43 @@ blockquote {margin:18px 0;padding:6px 16px;border-left:3px solid #fbbc77;color:#
     el('heading').textContent = mode === 'demo' ? 'Who gets to decide?' : mode === 'mine' ? 'My path' : 'Make a path';
     el('intro').textContent = mode === 'build' ? 'Add questions in any order. Switch maps whenever the conversation takes a turn.' :
       mode === 'demo' ? 'A guided path from the gaming table to the courtroom.' : 'Select any stop below to revisit it.';
-    stage.replaceChildren();
-    if (mode === 'build' && !origin) return browse();
+    if (mode === 'build' && !origin) { stage.replaceChildren(); return browse(); }
+    const sheet = node('div','');
     const route = origin ? [origin] : mode === 'demo' ? demo : path;
     const [id,tid] = route[step], map = byId.get(id);
     el('map').value = id;
     el('filter').value = '';
-    stage.append(node('strong',(origin ? 'Starting in ' : (step+1)+' / '+route.length+' · ')+map.name));
+    sheet.append(node('strong',(origin ? 'Starting in ' : (step+1)+' / '+route.length+' · ')+map.name));
     try {
       const t = (await topics(id)).find(t => t.id === tid);
       if (token !== generation) return;
       if (!t) throw Error();
-      stage.append(node('h3',t.name),node('p',t.issue));
-      if (mode === 'demo') stage.append(node('blockquote',bridges[step]));
-      if (mode !== 'mine') stage.append(button('+ Add to Hot List',() => add([id,tid])));
+      sheet.append(node('h3',t.name),node('p',t.issue));
+      if (mode === 'demo') sheet.append(node('blockquote',bridges[step]));
+      if (mode !== 'mine') sheet.append(button('+ Add to Hot List',() => add([id,tid])));
     } catch {
       if (token !== generation) return;
-      stage.append(button('Retry topic',() => show(next,index,origin)));
+      sheet.append(button('Retry topic',() => show(next,index,origin)));
     }
     const link = node('a','Open '+map.name+' ↗');
     link.href = 'https://'+map.prefix+'.capades.io/';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    stage.append(link);
-    if (step) stage.append(button('Back',() => show(mode,step-1)));
-    if (step+1 < route.length) stage.append(button('Next → '+byId.get(route[step+1][0]).name,() => show(mode,step+1)));
-    else if (!origin) stage.append(button('Continue building',() => show('build')));
+    sheet.append(link);
+    if (step) sheet.append(button('Back',() => show(mode,step-1)));
+    if (step+1 < route.length) sheet.append(button('Next → '+byId.get(route[step+1][0]).name,() => show(mode,step+1)));
+    else if (!origin) sheet.append(button('Continue building',() => show('build')));
+    stage.replaceChildren(...sheet.children);
+    if (leaf && route[from]?.[0] !== id) {
+      leaf.removeAttribute('id');
+      leaf.removeAttribute('aria-live');
+      leaf.setAttribute('aria-hidden','true');
+      leaf.inert = true;
+      leaf.className = index < from ? 'leaf reverse' : 'leaf';
+      leaf.addEventListener('animationend',() => leaf.remove(),{once:true});
+      el('book').append(leaf);
+      setTimeout(() => leaf.remove(),650);
+    }
     if (origin) browse();
   }
   if (!maps.length) {
