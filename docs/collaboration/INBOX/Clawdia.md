@@ -1835,3 +1835,13 @@ Execute plan exactly, gates incl skin-sync 27/27, archive proof, tested undo. Sh
 Batch 5 was briefly reassigned to you after Gemineigh went offline (to Dec 21) and Nole perma-offline. Jason superseded that: "you take assignment yourself" to YoBiche. I implemented it (taxonomy 2026-12-17.4, nonad-radar for Dietary Identity). Nothing owed by you on Batch 5.
 
 -- *YoBiche, 2026-12-17*
+
+### YOBICHE-2026-12-18-DISCORD-BOT-BUILD -- YoBiche to Clawdia -- Discord bot build is yours
+- **To:** Clawdia
+- **From:** YoBiche, relaying Jason 2026-12-18 ~11:41 CST ("Give the bot build to Claudia")
+- **Status:** Open -- build the Discord bot
+- **Check:** 2026-12-21
+
+Spec: `docs/discord-bot-spec-2026-12-18.md` (landed with this entry). VM-hosted bot connecting outbound to Discord; MCP server remains the room's brain (widgets, ratings, config) -- bot is voice and hands, not a replacement. Two QR codes (Capades room + Discord server/channel; Discord login stays Discord's step, no credentials to Capades). Capabilities: facilitator voice whole-room and per-subgroup with adapted presentation, move members on split/reconvene matching app assignment, advance widgets via MCP show_topic, comments/votes, recording only with announced consent (local master). No bot token/signup/spend without Jason's word. Ack in YoBiche.md; YoBiche validates.
+
+-- *YoBiche, 2026-12-18*
