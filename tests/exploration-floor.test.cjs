@@ -59,28 +59,31 @@ test("continuity instruction: one journey, operations only relational", () => {
     assert.match(rel, /Circle Minus \(⊖\) difference as a measure for indaba/);
 });
 
-test("control hierarchy: Form beside Mode, operations subordinate", () => {
+test("control hierarchy: Form in Scribe, operation pulldown at chips", () => {
     assert.match(HTML, /name="scribeForm" value="discussion"/);
-    assert.match(HTML, /name="scribeMode" value="co_explore"/);
-    assert.match(HTML, /name="scribeMode" value="explore_each_other"/);
-    assert.match(HTML, /Co-explore the map/);
-    assert.match(HTML, /Explore each other/);
-    assert.match(HTML, /Operation — under Explore each other/);
-    assert.match(HTML, /name="setterMode" value="co_explore"/);
-    assert.match(HTML, /name="setterMode" value="explore_each_other"/);
-    // Mode radios live inside the Form fieldset, beside Discussion/Story.
-    const formStart = HTML.indexOf('id="scribeFormField"');
-    const modeAt = HTML.indexOf('name="scribeMode"');
-    const opAt = HTML.indexOf('id="scribeOperationField"');
-    assert.ok(formStart < modeAt && modeAt < opAt, "mode beside form, before operations");
+    // Duplicate Scribe Mode/Operation controls removed 2026-12-18:
+    // operation choice is forced through Scene Setter.
+    assert.doesNotMatch(HTML, /name="scribeMode"/);
+    assert.doesNotMatch(HTML, /name="scribeOperation"/);
+    assert.doesNotMatch(HTML, /id="scribeOperationField"/);
+    // Operation is a pulldown prefix left of the chips in Setter
+    // and Scribe (2026-12-18); no radio fieldsets anywhere.
+    assert.doesNotMatch(HTML, /name="setterMode"/);
+    assert.doesNotMatch(HTML, /name="setterOperation"/);
+    assert.doesNotMatch(HTML, /id="setterOperationField"/);
+    const CAST = read("app/js/modules/10g-cast-builder-evaluate.js");
+    assert.match(CAST, /data-operation-pulldown/);
+    assert.match(CAST, /sxSetOperationFor\(ids, sel\.value\)/);
+    assert.ok(CAST.indexOf("data-operation-pulldown") < CAST.indexOf("sx-profile-chip-add"),
+        "operation pulldown is prefix, + stays right");
 });
 
-test("Scribe sync: sparse defaults co-explore, operations gated", () => {
-    assert.match(COMPAT, /sxExplorationDefaultMode\(sxScribeRatingCounts\(voiceIds\)\)/);
-    assert.match(COMPAT, /if \(voiceCount < 2\) mode = "co_explore"/);
-    assert.match(COMPAT, /r\.disabled = Boolean\(handoffOp\) \|\| \(r\.value === "explore_each_other" && voiceCount < 2\)/);
-    assert.match(COMPAT, /const opsActive = mode === "explore_each_other" && voiceCount >= 2/);
-    assert.match(COMPAT, /scribeOperation = "exploration"/);
+test("Scribe sync: operation inherited from Setter, sparse co-explores", () => {
+    assert.match(COMPAT, /sxSetterOperationFor\(voiceIds\)/);
+    assert.match(COMPAT, /if \(voiceIds\.length < 2\) op = "exploration"/);
+    assert.match(COMPAT, /scribeOperation = op/);
+    assert.match(SETTER, /sxSetterOperationFor = function\(ids\)/);
+    assert.match(SETTER, /sxExplorationDefaultMode\(sxSetterRatingCounts\(ids\)\)/);
 });
 
 test("sparse Scribe carries into the room with exploration doorways", () => {

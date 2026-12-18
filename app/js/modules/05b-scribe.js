@@ -1167,8 +1167,6 @@
             // visible at every cast size — Co-explore is a real
             // choice, not an absence — and the sync in
             // 05-compatibility owns defaulting from pre-ratings.
-            const opField = e.byId("scribeOperationField");
-            if (opField) opField.hidden = false;
             if (typeof sxSyncScribeOperationField === "function") sxSyncScribeOperationField();
 
             const counts = sxScribeCounts(precomputed, n, i);
@@ -1508,8 +1506,6 @@
             if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = true;
             if (e.byId("scenePromptText")) e.byId("scenePromptText").value = "";
             scribePromptCache = "";
-            var opField = e.byId("scribeOperationField");
-            if (opField) opField.hidden = false;
             if (typeof sxSyncScribeOperationField === "function") sxSyncScribeOperationField();
             // No "Change topics & voices" button (2026-12-09, owner
             // ruling): the picker it opened is gone. The dialog's
@@ -1526,8 +1522,7 @@
         // to restore them — the personal prep itself is never
         // modified.
         function sxRestoreScribeChrome() {
-            var opField = e.byId("scribeOperationField");
-            if (opField) opField.hidden = false;
+            // Mode & operation live in Scene Setter; nothing to restore.
         }
         // Open the standard Scribe dialog with no profile loaded.
         // Awaits the pack (the Option B gate pattern) so the prep is

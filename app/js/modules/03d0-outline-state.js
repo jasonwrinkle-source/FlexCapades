@@ -899,10 +899,28 @@
             const ids = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !cur || profileSkins[e] === cur)));
             const from = ids.indexOf(id), to = ids.indexOf(targetId);
             if (from < 0 || to < 0 || from === to) return;
+            const beforeHostId = ids[0];
             ids.splice(to, 0, ids.splice(from, 1)[0]);
             // Preserve stored ids for other skins after this skin's order.
             const rest = sxProfileTabOrderStored().filter(x => !ids.includes(x));
             sxSaveProfileTabOrder(ids.concat(rest));
+            /* Top is Host, and the host profile is the recording
+               profile (Jason, 2026-12-18): a drag that changes the
+               top profile — dragging someone to the top, or dragging
+               the Host away from it — hands Host to the new top and
+               activates them. Without this, the old active profile
+               stayed recording while no longer on top, and the next
+               Stager render dragged them back to the top, so the
+               reorder visibly snapped back within a second. A drag
+               that leaves the top alone changes order only; clicking
+               a profile never reorders (see Stager render). */
+            if (ids[0] && ids[0] !== beforeHostId && ids[0] !== Mt &&
+                "function" == typeof sxActivateProfile) {
+                sxActivateProfile(ids[0]);
+                if ("function" == typeof sxShowStatusToast)
+                    sxShowStatusToast("Host changed: " + (wt[ids[0]] || ids[0]) +
+                        " is now top — Host · Recording as " + (wt[ids[0]] || ids[0]) + ".");
+            }
             if ("function" == typeof sxRenderProfileTabs) sxRenderProfileTabs();
             sxRenderOutlineProfileTabs(Mt || Go);
         }

@@ -687,36 +687,8 @@
                 stageOn: !1
             });
         }
-        function sxMatchIconsVisible() {
-            if (sxListLiveSelections().length >= 2) return !0;
-            const c = sxActiveGroupRecord();
-            return !!c && Array.isArray(c.sourceIds) && c.sourceIds.length >= 2;
-        }
-        function sxMatchIconsHtml() {
-            if (!sxMatchIconsVisible()) return "";
-            /* Legend of operations lives in the hover tip (owner,
-               2026-12-12): the 44px icon buttons carry the glyph only.
-               Full label text at 20px overflowed the button and mashed
-               into "StraightCrossCircle" with the second line clipped.
-               Name + one-line meaning ride the shared ui-tooltip
-               (hover, focus, and touch-down; the tap still opens). */
-            const reg = sxTabsReg(), activeTab = reg.stageOn && reg.active ? reg.tabs.get(reg.active) : null,
-                grp = sxActiveGroupRecord(),
-                activeKind = activeTab ? activeTab.kind : grp ? "straight" === grp.pairOp ? "circledot" : "minus" === grp.pairOp ? "circleminus" : "bowtie" : "";
-            return [ "circledot", "bowtie", "circleminus" ].map(kind => {
-                const m = sxMatchKindMeta(kind), term = m.term ? ` data-sx-term="${m.term}"` : "",
-                    active = kind === activeKind,
-                    tip = typeof sxTooltipAttrs === "function" ? sxTooltipAttrs(`${m.glyph} ${m.label}`, m.meaning, "", { hoverOnly: !1 }) : ` data-ui-tooltip="${sxEscapeHtmlText(m.meaning)}" data-tooltip-name="${sxEscapeHtmlText(m.glyph + " " + m.label)}" data-tooltip-definition="${sxEscapeHtmlText(m.meaning)}"`;
-                return `<button type="button" class="profile-match-btn${active ? " is-active" : ""}" data-sx-match-open="${kind}" aria-label="Open ${sxEscapeHtmlText(m.label)} for the selected profiles" aria-pressed="${active}"${term}${tip}><span aria-hidden="true">${m.glyph}</span></button>`;
-            }).join("");
-        }
-        function sxMatchTabsHtml() {
-            const reg = sxTabsReg();
-            return [ ...reg.tabs.values() ].map(tab => {
-                const active = reg.stageOn && reg.active === tab.key, m = sxMatchKindMeta(tab.kind), term = m.term ? ` data-sx-term="${m.term}"` : "";
-                return `<span class="sx-match-tab${active ? " is-active" : ""}" data-sx-match-kind="${tab.kind}"><button type="button" role="tab" class="profile-tab-button sx-match-tab-btn${active ? " is-active" : ""}" data-sx-match-tab-btn="${sxEscapeHtmlText(tab.key)}" aria-selected="${active}" aria-label="${m.label} match tab"${term}><span aria-hidden="true">${m.glyph}</span> ${m.label}</button><button type="button" class="profile-tab-close" data-sx-match-close="${sxEscapeHtmlText(tab.key)}" aria-label="Close ${m.label} tab"${term}>×</button></span>`;
-            }).join("");
-        }
+        // Operation icons/match tabs beside the hypermap profile tabs
+        // removed 2026-12-18: operations are chosen in Scene Setter only.
         function sxCurrentTab() {
             const reg = sxTabsReg();
             return reg.stageOn && reg.active ? reg.tabs.get(reg.active) || null : null;

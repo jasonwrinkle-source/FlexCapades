@@ -114,61 +114,31 @@
             });
         }
         function sxScribeMode() {
-            var checked = document.querySelector('input[name="scribeMode"]:checked');
-            return checked ? checked.value : (window.SX.__sxScribeMode || "co_explore");
+            return window.SX.__sxScribeMode || "co_explore";
         }
         window.SX.sxScribeMode = sxScribeMode;
+        // Mode & operation live in Scene Setter only (2026-12-18,
+        // owner ruling): Scribe carries no duplicate Mode/Operation
+        // controls and the hypermap carries no operation icons.
+        // Scribe follows the Setter operation stored for its cast
+        // (sparse casts default Co-explore there); a Setter handoff
+        // operation wins while the brief is connected. The Scribe
+        // panel shows the inherited setting read-only.
         function sxSyncScribeOperationField() {
-            const opField = e.byId("scribeOperationField");
-            if (!opField) return;
-            const handoffOp = (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation)) ? scribeEncounterHandoff.operation : null;
-            const opHelpEl = e.byId("scribeOperationLegend");
-            const modeHelpEl = e.byId("scribeModeLegend");
-            opField.hidden = false;
+            const handoffOp = (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc", "exploration" ].includes(scribeEncounterHandoff.operation)) ? scribeEncounterHandoff.operation : null;
             var voiceIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(function (x) { return vt[x]; });
-            var voiceCount = voiceIds.length;
-            var mode = sxScribeMode();
-            if (handoffOp) mode = "explore_each_other";
-            else if (!window.SX.__sxScribeModeExplicit) {
-                mode = (typeof window.SX.sxExplorationDefaultMode === "function")
-                    ? window.SX.sxExplorationDefaultMode(sxScribeRatingCounts(voiceIds))
-                    : (voiceCount >= 2 ? "explore_each_other" : "co_explore");
-            }
-            if (voiceCount < 2) mode = "co_explore";
-            window.SX.__sxScribeMode = mode;
-            document.querySelectorAll('input[name="scribeMode"]').forEach(r => {
-                r.checked = r.value === mode;
-                r.disabled = Boolean(handoffOp) || (r.value === "explore_each_other" && voiceCount < 2);
-            });
-            if (modeHelpEl) modeHelpEl.title = modeHelpEl.dataset.uiTooltip = handoffOp
-                ? "Mode set by the Scene Setter handoff — Disconnect from Setter to choose here."
-                : voiceCount < 2
-                    ? "Co-explore the map: no profile, a blank profile, and a single rating are the same exploration journey — ratings influence the route. Explore each other needs a second participant."
-                    : mode === "co_explore"
-                        ? "Co-explore the map together; recorded ratings influence the route. Switch to Explore each other to read one another through Cross, Straight, or Circle Minus."
-                        : "Explore each other through the operation below. Co-explore the map stays available whenever discovery matters more than comparison.";
-            const opsActive = mode === "explore_each_other" && voiceCount >= 2 && !handoffOp;
-            opField.style.opacity = mode === "explore_each_other" ? "" : "0.55";
-            document.querySelectorAll('input[name="scribeOperation"]').forEach(r => { r.disabled = !opsActive; });
-            if (mode === "explore_each_other") {
-                const checked = document.querySelector('input[name="scribeOperation"]:checked');
-                if (handoffOp) {
-                    const target = document.querySelector(`input[name="scribeOperation"][value="${handoffOp}"]`);
-                    if (target) target.checked = true;
-                    scribeOperation = handoffOp;
-                } else if (checked) scribeOperation = checked.value;
-                else {
-                    const isDisc = typeof sxScribeIsDiscussion === "function" && sxScribeIsDiscussion();
-                    scribeOperation = isDisc ? "full_arc" : "cross";
-                    const target = document.querySelector(`input[name="scribeOperation"][value="${scribeOperation}"]`);
-                    if (target) target.checked = true;
-                }
-                if (opHelpEl) opHelpEl.title = opHelpEl.dataset.uiTooltip = handoffOp ? "Operation set in Scene Setter — change it there, or Disconnect from Setter below to set it here." : "Operations live under Explore each other.";
-            } else {
-                scribeOperation = "exploration";
-                if (opHelpEl) opHelpEl.title = opHelpEl.dataset.uiTooltip = "Operations live under Explore each other — Co-explore the map forces no Cross, Straight, or Circle Minus framing.";
+            var op = handoffOp || (typeof window.SX.sxSetterOperationFor === "function"
+                ? window.SX.sxSetterOperationFor(voiceIds) : "exploration");
+            if (voiceIds.length < 2) op = "exploration";
+            scribeOperation = op;
+            window.SX.__sxScribeMode = op === "exploration" ? "co_explore" : "explore_each_other";
+            const label = e.byId("scribeOperationFromSetter");
+            if (label) {
+                const opName = { exploration: "Co-explore the map", cross: "Explore each other · Communion (⋈)", straight: "Explore each other · Common ground (⊙)", minus: "Explore each other · Circle Minus (⊖)", full_arc: "Explore each other · Full arc (⋈⊙⊖)" }[op] || op;
+                label.textContent = "Mode & operation (Scene Setter): " + opName;
             }
         }
+        window.SX.sxSyncScribeOperationField = sxSyncScribeOperationField;
         function sxDropScribeHandoff() {
             scribeEncounterHandoff = null;
             const ta = e.byId("scribeGuideBrief");
@@ -256,16 +226,6 @@
             const scope = e.byId("scribeEncounterScope");
             if (scope) scope.hidden = "discussion" !== form || Boolean(scribeEncounterHandoff);
         }
-        document.querySelectorAll('input[name="scribeMode"]').forEach(r => {
-            r.addEventListener("change", () => {
-                if (!r.checked) return;
-                window.SX.__sxScribeMode = r.value;
-                window.SX.__sxScribeModeExplicit = true;
-                sxSyncScribeOperationField();
-                const scope = e.byId("scribeEncounterScope");
-                if (scope && scope.open && typeof sxRefreshScribeScope === "function") sxRefreshScribeScope();
-            });
-        });
         document.querySelectorAll('input[name="scribeForm"], input[name="scribeDelivery"]').forEach(r => {
             r.addEventListener("change", () => {
                 if (!r.checked) return;
@@ -311,31 +271,7 @@
             }
             scribePartnerId = 2 === t.length ? t[1] : null;
             const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
-            const opField = e.byId("scribeOperationField");
-            // The default operation radio is set for a multi-profile
-            // cast only. With fewer than two profiles the radios are
-            // greyed out by sxSyncScribeOperationField — a talk about
-            // the map has no profiles, so no default is set there.
-            if (opField && a) {
-                opField.hidden = false;
-                const minusLabel = e.byId("scribeOpMinusLabel");
-                if (minusLabel) {
-                    minusLabel.textContent = "Circle Minus (⊖)";
-                }
-                const isDisc = typeof sxScribeIsDiscussion === "function" && sxScribeIsDiscussion();
-                const defaultOp = isDisc ? "full_arc" : "cross";
-                const curRadio = document.querySelector('input[name="scribeOperation"]:checked');
-                if (!curRadio) {
-                    const targetRadio = e.byId(defaultOp === "full_arc" ? "scribeOpFullArc" : defaultOp === "minus" ? "scribeOpMinus" : defaultOp === "straight" ? "scribeOpStraight" : "scribeOpCross");
-                    if (targetRadio) targetRadio.checked = true;
-                    scribeOperation = defaultOp;
-                } else {
-                    scribeOperation = curRadio.value;
-                }
-            }
-            // The operation section state (greyed out for one profile,
-            // locked when a handoff pipes an operation in, free
-            // otherwise) is synced from the cast and handoff.
+            // Mode & operation come from Scene Setter only.
             sxSyncScribeOperationField();
             // The Disconnect button shows whenever a handoff is active,
             // legacy or not — the piped brief is what it drops.
@@ -392,7 +328,7 @@
                 // 2026-12-06).
                 (l.closest(".action-row") || l).insertAdjacentElement("beforebegin", scope);
                 scope.addEventListener("toggle", () => { if (scope.open) sxRefreshScribeScope(); });
-                document.querySelectorAll('input[name="scribeOperation"]').forEach(r => r.addEventListener("change", () => { if (scope.open) sxRefreshScribeScope(); }));
+                document.querySelectorAll('input[name="setterOperation"], input[name="setterMode"]').forEach(r => r.addEventListener("change", () => { sxSyncScribeOperationField(); if (scope.open) sxRefreshScribeScope(); }));
             }
             if (scope && l && scope.parentElement === l.closest(".action-row")) l.closest(".action-row").insertAdjacentElement("beforebegin", scope);
             if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p").forEach(x=>x.remove()); }
@@ -479,19 +415,7 @@
                     sd.dispatchEvent(new Event("input", { bubbles: true }));
                 }
             }
-            // Handoff coherence (2026-11-29, Jason's ruling): the
-            // Setter's operation pre-selects the same operation in
-            // Scribe. Checking the radio before sxOpenScribeChoice is
-            // enough - it adopts the checked radio as its operation.
-            if ([ "cross", "straight", "minus", "full_arc" ].includes(operation || "")) {
-                const radio = document.querySelector(`input[name="scribeOperation"][value="${operation}"]`);
-                radio && (radio.checked = !0);
-                window.SX.__sxScribeMode = "explore_each_other";
-                window.SX.__sxScribeModeExplicit = true;
-            } else if (operation === "exploration") {
-                window.SX.__sxScribeMode = "co_explore";
-                window.SX.__sxScribeModeExplicit = true;
-            }
+            // Handoff operation rides the encounter; Scribe sync adopts it.
             const nd = e.byId("negotiationDialog");
             nd && sxCloseModalDialog(nd);
             return sxOpenScribeChoice(t, encounter || {operation:operation, topicIds:null, legacy:true}), !0;
@@ -1074,27 +998,16 @@
                 if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "The prompt could not be generated — this page may be running mixed app files after an update. Reload the page, then click Prompt again.";
             }
         }), e.byId("scribeExplicitness") && e.byId("scribeExplicitness").addEventListener("input", t => { const n = Math.min(5, Math.max(1, Number(t.currentTarget.value) || 4)), i = e.byId("scribeExplicitnessLabel"), lv = window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.explicitness && window.SX.SX_SCRIBE.explicitness.levels ? window.SX.SX_SCRIBE.explicitness.levels : [ "Tame", "Suggestive", "Explicit", "Uninhibited", "Extreme" ]; i && (i.textContent = `${n} · ${lv[n - 1] || ""}`); }), e.byId("scribePageCount") && e.byId("scribePageCount").addEventListener("input", e => e.currentTarget.setCustomValidity("")),
-        document.querySelectorAll('input[name="scribeOperation"]').forEach(r => {
+        document.querySelectorAll('input[name="setterOperation"], input[name="setterMode"]').forEach(r => {
             r.addEventListener("change", () => {
-                if (r.checked) {
-                    if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation) && scribeEncounterHandoff.operation !== r.value) {
-                        const prev = document.querySelector(`input[name="scribeOperation"][value="${scribeEncounterHandoff.operation}"]`);
-                        if (prev) prev.checked = !0;
-                        scribeOperation = scribeEncounterHandoff.operation;
-                        alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it.");
-                        return;
-                    }
-                    scribeOperation = r.value;
-                    const scope = e.byId("scribeEncounterScope");
-                    if (scope && !scope.hidden && !scope.open) scope.querySelectorAll("label,p").forEach(x => x.remove());
-                    const briefEl = e.byId("sceneBrief");
-                    if (briefEl && !briefEl.hidden) {
-                        const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]);
-                        if (sxSharedIds.length) {
-                            sxPrepScribeDialog(null, true);
-                            sxBuildScribePrompt();
-                        }
-                    }
+                if (!r.checked) return;
+                sxSyncScribeOperationField();
+                const scope = e.byId("scribeEncounterScope");
+                if (scope && !scope.hidden && !scope.open) scope.querySelectorAll("label,p").forEach(x => x.remove());
+                const briefEl = e.byId("sceneBrief");
+                if (briefEl && !briefEl.hidden) {
+                    const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]);
+                    if (sxSharedIds.length) { sxPrepScribeDialog(null, true); sxBuildScribePrompt(); }
                 }
             });
         }),
