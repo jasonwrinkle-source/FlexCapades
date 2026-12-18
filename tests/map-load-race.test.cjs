@@ -22,3 +22,17 @@ assert((songbook.match(/<audio /g)||[]).length===7,'songbook page carries seven 
 assert(songbook.includes('requestIdleCallback'),'warming at idle on songbook page');
 assert(songbook.includes('preload="none"'),'tracks lazy until play/warm');
 console.log('map-load-race: ok');
+// watchdog + node-less cache guards (Jason 2026-12-17 profile-pic-only)
+const vault=fs.readFileSync('app/js/modules/03c-map-vault.js','utf8');
+assert(paint.includes('sxMapWatchdogArm'),'map watchdog');
+assert(paint.includes('SX_FORCE_UNRATED_TREE = !0'),'watchdog recovery bypasses early return');
+assert(vault.includes('sxMapMarkupHasNodes'),'node-less markup guard');
+assert(vault.includes('markupSnapshot'),'warmboot captures validated markup at schedule time');
+assert(vault.includes('Poisoned cache'),'warmboot rejects avatar-only cache');
+// picker mojibake: CSS content glyphs escaped + @charset first bytes
+const skinsCss=fs.readFileSync('app/css/components/04-header-navigation-skins.css','utf8');
+assert(skinsCss.includes('content:"\\2713 "'),'checkmark escaped in CSS');
+assert(!/content:"[^"]*[^\x00-\x7f]/.test(skinsCss),'no raw non-ascii CSS content');
+const buildCss=fs.readFileSync('packaging-scripts/build-css.py','utf8');
+assert(buildCss.includes('@charset "UTF-8"'),'css bundle declares charset');
+console.log('map-watchdog+mojibake: ok');

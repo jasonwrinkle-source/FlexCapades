@@ -130,6 +130,42 @@
         // paint left the camera stuck on the centre photo with the map
         // offscreen — Jason's intermittent "map didn't load".
         let sxBootFitPending = !1;
+        // Map watchdog (2026-12-17, Jason: profile-pic-only can still
+        // strand): for the first ~20s and after every paint request,
+        // verify nodes actually exist in the layer. Avatar-only/empty
+        // with a loaded taxonomy and no intentional filter state gets
+        // a forced recovery paint (unrated tree bypasses the
+        // no-profile early return); repeated failure surfaces the
+        // explicit pause error instead of a silent stranded avatar.
+        let sxWatchdogTimer = 0, sxWatchdogUntil = 0, sxWatchdogAttempts = 0;
+        function sxMapWatchdogArm() {
+            sxWatchdogUntil = Math.max(sxWatchdogUntil, performance.now() + 20000);
+            if (sxWatchdogTimer) return;
+            const tick = () => {
+                sxWatchdogTimer = 0;
+                try {
+                    const topics = (typeof h !== "undefined" && h) ? h.reduce((n, c) => n + ((c.topics || []).length), 0) : 0;
+                    const nodes = In ? In.querySelectorAll(".node-group:not(.layout-exit-clone)").length : 0;
+                    if (nodes > 0) {
+                        sxWatchdogAttempts = 0;
+                        if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) {} }
+                    } else if (topics > 0 && !jn && !Rn && !(typeof dkCtx !== "undefined" && dkCtx)
+                        && (typeof Pt === "undefined" || "all" === Pt)
+                        && (typeof Sn === "undefined" || "all" === Sn)
+                        && !(typeof $n !== "undefined" && $n && $n.size)
+                        && !(In && In.querySelector("[data-center-branch-toggle]"))) {
+                        if (++sxWatchdogAttempts > 5) { sxPauseMapPaint(new Error("Map nodes did not render"), "rendering problem"); return; }
+                        window.SX.SX_FORCE_UNRATED_TREE = !0;
+                        sxBootFitPending = !0;
+                        sxRequestMapPaint({ animate: !1, forceRepaint: !0, recovery: !0 });
+                    }
+                } catch (_) { window.SX.sxErrLog("map-watchdog", _); }
+                if (performance.now() < sxWatchdogUntil) sxWatchdogTimer = setTimeout(tick, 700);
+            };
+            sxWatchdogTimer = setTimeout(tick, 700);
+        }
+        window.SX.sxMapWatchdogArm = sxMapWatchdogArm;
+        try { sxMapWatchdogArm(); } catch (_) {}
         // boot, route-entry, and list-close triggers each arm one
         // window flag with a budget; this consumes the first armed
         // flag (boot, then route, then close, so an earlier arm
@@ -434,6 +470,7 @@
         // so a burst of Mr calls inside one frame draws once, latest.
         let sxInterimPaintPending = !1, sxInterimPaintGeo = null;
         function sxRequestMapPaint(e = {}) {
+            try { sxMapWatchdogArm(); } catch (_) {}
             sxInvalidatePairs(), layoutAutoSync(), refreshCenterRing(), sxSyncRailPx(), sxSyncMapFontBase();
             if (jn && !e.recovery) return !1;
             if (Rn) return On = {
@@ -590,7 +627,7 @@
                         // Stale abort must never strand an empty map: if
                         // nothing queued behind us, request the repaint
                         // ourselves (boot-fit pending survives to it).
-                        if (!On) setTimeout(() => { if (!Rn && !jn) sxRequestMapPaint({ animate: !1 }); }, 60);
+                        if (!On) { let sxRetry = 0; const sxRetryPaint = () => { if (jn) return; if (!Rn) { sxRequestMapPaint({ animate: !1 }); return; } if (++sxRetry < 40) setTimeout(sxRetryPaint, 150); }; setTimeout(sxRetryPaint, 60); }
                         return void resolve(!1);
                     }
                     const t0 = performance.now();

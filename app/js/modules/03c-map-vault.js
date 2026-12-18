@@ -18,8 +18,17 @@
             return `${mode}|det:${detail}|cat:${cat}|srch:${search}|sn:${rated}|veil:${v}|blind:${blind}|fp:${fp}`;
         }
 
+        // Node-less markup guard (map race, 2026-12-17): centre-avatar-only
+        // or empty markup must never enter vault/WarmBoot or be restored
+        // from them — that strands the profile pic with no map.
+        function sxMapMarkupHasNodes(markup) {
+            return typeof markup === "string" && markup.includes("node-group");
+        }
+        function sxMapLayerHasNodes() {
+            try { return !!(In && In.querySelector(".node-group")); } catch (_) { return !1; }
+        }
         function sxVaultCaptureCurrent() {
-            if (!sxActiveVaultKey || !In || In.childNodes.length === 0) return;
+            if (!sxActiveVaultKey || !In || In.childNodes.length === 0 || !sxMapLayerHasNodes()) return;
             const frag = document.createDocumentFragment();
             while (In.firstChild) {
                 frag.appendChild(In.firstChild);
@@ -39,6 +48,7 @@
             const key = sxGetMapVaultKey(profileId);
             const cachedFrag = sxPlaneVault.get(key);
             if (!cachedFrag || cachedFrag.childNodes.length === 0) return false;
+            if (!cachedFrag.querySelector || !cachedFrag.querySelector(".node-group")) { sxPlaneVault.delete(key); return false; }
 
             sxVaultCaptureCurrent();
             if (typeof In.replaceChildren === "function") {
@@ -306,21 +316,27 @@
         let sxWarmBootSaveTimer = null;
         function sxSaveWarmBootCache(profileId) {
             if ((typeof dkCtx !== "undefined" && dkCtx) || window.SX.sxAnnealActive || window.SX.sxAnnealRunning || (typeof deknotterRunning !== "undefined" && deknotterRunning)) return;
+            // Capture markup NOW, validated: reading In 3s later can catch
+            // a cleared/avatar-only layer mid-paint and poison the cache.
+            if (!sxMapLayerHasNodes()) return;
+            const markupSnapshot = In.innerHTML;
+            if (!sxMapMarkupHasNodes(markupSnapshot)) return;
             if (sxWarmBootSaveTimer) clearTimeout(sxWarmBootSaveTimer);
             sxWarmBootSaveTimer = setTimeout(() => {
                 sxWarmBootSaveTimer = null;
-                sxExecuteSaveWarmBootCache(profileId);
+                sxExecuteSaveWarmBootCache(profileId, markupSnapshot);
             }, 3000);
         }
 
-        async function sxExecuteSaveWarmBootCache(profileId) {
+        async function sxExecuteSaveWarmBootCache(profileId, markupSnapshot) {
             if (!In || In.childNodes.length === 0) return;
             if ((typeof dkCtx !== "undefined" && dkCtx) || window.SX.sxAnnealActive || window.SX.sxAnnealRunning || (typeof deknotterRunning !== "undefined" && deknotterRunning)) return;
             const profId = profileId || "__default__";
             const skin = sxWarmBootSkin();
             try {
                 const key = sxGetMapVaultKey(profId);
-                const markupStr = In.innerHTML;
+                const markupStr = markupSnapshot || In.innerHTML;
+                if (!sxMapMarkupHasNodes(markupStr)) return;
                 const compressed = await sxCompressSvg(markupStr);
                 const payload = {
                     v: SX_WARM_BOOT_VER,
@@ -363,6 +379,13 @@
                     const isDirty = Boolean(typeof yt !== "undefined" && yt[currentTargetId]);
                     if (!isDirty) {
                         const markup = cached.compressed ? await sxDecompressSvg(cached.compressed) : cached.markup;
+                        if (markup && !sxMapMarkupHasNodes(markup)) {
+                            // Poisoned cache (avatar-only): drop it, fall
+                            // through to a real paint instead of stranding.
+                            sxWarmBootCachedObj = null;
+                            sxIdbDelete(sxWarmBootStorageKey(currentSkin)).catch(() => {});
+                            return false;
+                        }
                         if (markup) {
                             n(In, markup);
                             sxWireMapListeners();
