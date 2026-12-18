@@ -2167,3 +2167,4 @@ path.rating-track-hit:not(.map-line-ring-hit).active-rating{pointer-events:strok
 .sx-profile-chip-close{background:none;border:0;color:inherit;cursor:pointer;font-size:16px;line-height:1;padding:2px 5px}
 .sx-profile-chip-add{border:1px dashed var(--border,#334155);border-radius:999px;background:none;color:inherit;cursor:pointer;width:28px;height:28px;font-size:16px;line-height:1}
 .sx-profile-chip.is-multiselected{opacity:1;border-color:var(--focus,#38bdf8);box-shadow:inset 0 0 0 1px var(--focus,#38bdf8)}
+.sx-operation-pulldown{border:1px solid var(--border,#334155);border-radius:999px;background:var(--panel,transparent);color:inherit;cursor:pointer;padding:4px 8px;font:inherit;font-size:13px}
