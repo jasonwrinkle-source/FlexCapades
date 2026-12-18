@@ -35,6 +35,7 @@ body.sx-talk-mode .sx-talk-group-hint {
    flexible row and its contents overflow as a transparent,
    non-scrolling layer over the scrolling dialog body. */
 #negotiationDialog.sx-app-view[open]:not([hidden]):has(> .sx-pipeline-nav),
+#sceneScoutDialog.sx-app-view[open]:not([hidden]):has(> .sx-pipeline-nav),
 #scribeChoiceDialog.sx-app-view[open]:not([hidden]):has(> .sx-pipeline-nav) {
   grid-template-rows: auto auto minmax(0, 1fr) !important;
 }
@@ -48,6 +49,25 @@ body.sx-talk-mode .sx-talk-group-hint {
 }
 .safety-sections > .sx-pipeline-nav {
   margin: 8px 0 0;
+  grid-column: 1 / -1;
+  width: 100%;
+}
+/* Sentinel room layout (Jason, 2026-12-18): flow bar full width
+   across the top; left pane squished narrow (GibberWear/safety),
+   room card takes the wide right pane so the topic widget uses
+   the width instead of leaving a blank half. */
+@media (min-width: 901px) {
+  .safety-sections {
+    grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+    grid-auto-flow: dense;
+    align-items: start;
+  }
+  #sxSentinelRoom { grid-column: 2; }
+}
+#sxSentinelRoom [data-room-topic-widget],
+#sxSentinelRoom .sx-placard-widget {
+  margin-inline: auto;
+  width: 100%;
 }
 .sx-pipeline-steps {
   display: flex;
@@ -164,7 +184,6 @@ body.sx-talk-mode .sx-talk-group-hint {
   position: sticky;
   top: 8px;
 }
-.sx-length-preset-label,
 .sx-phase-preset-label {
   display: flex;
   align-items: center;
@@ -173,7 +192,6 @@ body.sx-talk-mode .sx-talk-group-hint {
   margin-top: 8px;
   font-size: 13px;
 }
-.sx-length-preset-label select,
 .sx-phase-preset-label select {
   padding: 6px 8px;
   border-radius: 6px;
@@ -238,3 +256,34 @@ body.sx-talk-mode .sx-talk-group-hint {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Story sub-options (Jason, 2026-12-18): presentation, delivery,
+   and the one nuanced length control sit indented under Story,
+   visible only when Story is chosen. Compact: no explanatory
+   body text — the length explanation is the legend's hover tip. */
+.sx-story-suboptions {
+  margin: 8px 0 2px 18px;
+  padding: 8px 0 2px 14px;
+  border-left: 2px solid var(--line, rgba(148, 163, 184, 0.35));
+  display: grid;
+  gap: 6px;
+}
+.sx-story-suboptions[hidden] { display: none; }
+.sx-story-suboptions-label {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #94a3b8);
+}
+.sx-story-suboptions .scribe-length-field {
+  padding: 6px 10px 8px;
+  gap: 4px;
+}
+.sx-story-suboptions .scribe-length-controls {
+  grid-template-columns: 72px minmax(110px, auto) minmax(120px, auto);
+  justify-content: start;
+}
+.sx-story-suboptions .scribe-length-field input,
+.sx-story-suboptions .scribe-length-field select { height: 32px; }

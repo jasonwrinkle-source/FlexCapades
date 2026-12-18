@@ -1592,6 +1592,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         typedInput.placeholder = "Type full name to sign";
         typedInput.value = (prev[name] && prev[name].typed) || "";
         typedInput.autocomplete = "off";
+        typedInput.name = "capades-signature-typed-name";
         typedInput.style.cssText = "flex: 1 1 160px; min-width: 140px; padding: 6px 10px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-size: 13px;";
         row.appendChild(typedInput);
         var dateInput = document.createElement("input");
@@ -1934,7 +1935,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       el("Transcript").textContent = room ? room.turns.map(function(t) {
         return (t.role === "assistant" ? "Steward: " : "") + t.content;
       }).join("\n\n") : "";
-      el("Review").disabled = !room || !room.proposal || !!pending || room.confirmed.size !== roomHumanNames(room).length;
+      var reviewBtn = el("Review"); if (reviewBtn) reviewBtn.disabled = !room || !room.proposal || !!pending || room.confirmed.size !== roomHumanNames(room).length; /* Review revised guide commented out 2026-12-18, dormant */
       el("CopyRoomPrompt").disabled = !room;
       ["Send","Pass","Ask","Synthesize"].forEach(function(k){el(k).disabled=!!pending;});
     }
@@ -2819,15 +2820,9 @@ window.SX.sxInit(function initSceneSetterAi() {
       else if(res&&!res.delimited)status("External Steward reply added, but it carried no room-focus marker; widget stayed put.");
       else status((res&&res.error)||"External Steward reply added; widget stayed put.");
     };
-    var openDeviceRoomBtn=el("OpenDeviceRoom");
-    if(openDeviceRoomBtn)openDeviceRoomBtn.onclick=function(){
-      var bridge=window.SX.sxSentinelRoom;
-      if(!bridge||typeof bridge.openAgendaRoom!=="function")return status("Phone-room bridge unavailable in this build.");
-      var agenda=bridge.openAgendaRoom();
-      status(agenda?"Setter/Scribe agenda loaded into the phone room below. Start the room to get its code and QR."
-        :"No Setter/Scribe agenda found yet — prepare a timed plan or Scribe scope first.");
-    };
-    el("Review").onclick=function(){
+    /* Open-plan-as-phone-room button removed 2026-12-18: the agenda
+       loads by default on entering Sentinel (10h auto-agenda). */
+    if (el("Review")) el("Review").onclick=function(){ /* dormant: button commented out 2026-12-18 */
       if(!room||!room.proposal||pending||room.confirmed.size!==room.data.names.length)return;
       if(!contextMatches(room))return rejectContext("Disclosure changed or could not be verified; reopen and renew agreement.");
       var proposal=room.proposal;
@@ -2984,16 +2979,8 @@ window.SX.sxInit(function initSceneSetterAi() {
     // Sentinel. Prefers a guide queued in Scene Sentinel, falls
     // back to the Scene Setter's guide text.
     window.SX.sxOpenStewardRoom = function() { open(true); };
-    // No-guide path: leave Sentinel for the Setter. The Setter
-    // entry (openNegotiation) carries its own pack gate.
-    var pg = document.getElementById("stewardRoomPrepareGuide");
-    if (pg) pg.onclick = function() {
-      closeRoomView();
-      if (window.SX.sxDialog) { try { window.SX.sxDialog.closeById("safetyDialog"); } catch (_) {} }
-      var nb = document.getElementById("openNegotiation");
-      if (nb) nb.click();
-      else if (window.SX.sxDialog) { try { window.SX.sxDialog.openById("negotiationDialog"); } catch (_) {} }
-    };
+    /* Prepare-a-guide button removed 2026-12-18: it only pointed
+       back to Scene Setter, which the flow bar already carries. */
   })();
 
   // Negotiation guide panel init: default provider to the scene guide

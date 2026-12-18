@@ -1,0 +1,167 @@
+/* Room preregistration + Scene Stager + identity clarity (2026-12-17).
+   Run: node tests/preregistration.test.cjs */
+"use strict";
+const assert = require("node:assert");
+const fs = require("node:fs");
+const room = require("../app/js/modules/10h-sentinel-room.js");
+
+const U1 = "11111111-1111-4111-8111-111111111111";
+const U2 = "22222222-2222-4222-8222-222222222222";
+
+// Normalize: dedupe by profile ID (never merge), placeholder kept,
+// bogus UUID dropped to no-ID, sharing defaults private.
+const entries = room.normalizePreregistered([
+  { entryId: "e-alex", name: "Alex", profileUuid: U1, profileLocalId: "p1", source: "existing", sharingScope: "group" },
+  { entryId: "e-alex2", name: "Alex Again", profileUuid: U1, profileLocalId: "p9", source: "existing" },
+  { entryId: "e-bea", name: "Bea", profileUuid: "not-a-uuid", source: "placeholder" },
+  { entryId: "e-cy", name: "Cy", profileUuid: U2, profileLocalId: "p2", source: "existing" },
+  { name: "   " },
+]);
+assert.strictEqual(entries.length, 3, "duplicate profile ID dropped, not merged");
+assert.strictEqual(entries[1].profileUuid, null);
+assert.strictEqual(entries[2].sharingScope, "private", "private by default");
+
+// Public expected group carries name + profile ID only.
+const pub = room.publicExpectedGroup(entries);
+assert.deepStrictEqual(Object.keys(pub[0]).sort(), ["entryId", "name", "profileUuid", "source"]);
+assert.ok(!JSON.stringify(pub).includes("p1"), "host-local profile id never rides to guests");
+// localOnly listed-profile entries: contribute topics, never public/bound.
+const localEntries = room.normalizePreregistered([
+  { entryId: "listed-alex", name: "Alex", profileUuid: U1, profileLocalId: "p1",
+    source: "existing", sharingScope: "group", localOnly: true },
+]);
+assert.strictEqual(localEntries[0].localOnly, true);
+assert.deepStrictEqual(room.publicExpectedGroup(localEntries), [],
+  "localOnly profiles never ride to guests as expected seats");
+assert.strictEqual(room.matchPreregistration(localEntries,
+  { entryId: "listed-alex", confirmed: true, profileUuid: U1 }).status, "mismatch",
+  "localOnly entry cannot be claimed as a seat");
+assert.strictEqual(room.preregisteredRosterText(localEntries, {}), "");
+
+// Contributed topics: group-shared + Veil-allowed + rated only.
+// Private profile (Cy) and placeholder (Bea) contribute nothing;
+// Veiled topic t-veiled excluded even though rated.
+const bridge = {
+  veilAllowedTopicIds: (id) => (id === "p1" ? ["t-a", "t-b"] : ["t-a", "t-c"]),
+  ratedTopicIds: (id) => (id === "p1" ? ["t-a", "t-veiled"] : ["t-c"]),
+  topicLabel: (t) => "Label " + t,
+};
+const contributed = room.preregisteredContributedTopics(entries, bridge);
+assert.deepStrictEqual(contributed.map((c) => c.topicId), ["t-a"]);
+assert.deepStrictEqual(contributed[0].from, ["Alex"]);
+assert.match(contributed[0].source, /host-local profile, group-shared opt-in/);
+// Fail-closed without bridge scope.
+assert.deepStrictEqual(room.preregisteredContributedTopics(entries, null), []);
+
+// Binding: confirmed match binds; unconfirmed match does not;
+// confirmed wrong profile ID mismatches with warning, no merge.
+assert.strictEqual(room.matchPreregistration(pub,
+  { entryId: "e-alex", confirmed: true, profileUuid: U1, name: "Alex" }).status, "bound");
+assert.strictEqual(room.matchPreregistration(pub,
+  { profileUuid: U1, name: "Alex" }).status, "match-unconfirmed",
+  "profile-ID match alone never binds silently");
+const mismatch = room.matchPreregistration(pub,
+  { entryId: "e-alex", confirmed: true, profileUuid: U2, name: "Alex" });
+assert.strictEqual(mismatch.status, "mismatch");
+assert.match(mismatch.warning, /Nothing was merged/);
+assert.strictEqual(room.matchPreregistration(pub,
+  { entryId: "e-bea", confirmed: true, profileUuid: U2, name: "Bea" }).status, "bound",
+  "placeholder without profile ID binds on participant confirmation");
+assert.strictEqual(room.matchPreregistration(pub,
+  { profileUuid: "33333333-3333-4333-8333-333333333333", name: "Alex" }).status, "mismatch",
+  "same name, different profile ID warns even without a claim");
+assert.strictEqual(room.matchPreregistration(pub,
+  { profileUuid: "33333333-3333-4333-8333-333333333333", name: "Dee" }).status, "unregistered");
+
+// Session join applies binding; mismatch seat is marked, not merged.
+const client = new room.Session("client");
+client.me = "guest-9"; client.hostId = "host-1";
+client.info = { expectedGroup: pub };
+client.apply({ kind: "join", from: "guest-1" },
+  { name: "Alex", profileUuid: U2, preregEntryId: "e-alex", preregConfirmed: true });
+assert.strictEqual(client.members["guest-1"].prereg.status, "mismatch");
+client.apply({ kind: "join", from: "guest-2" },
+  { name: "Alex", profileUuid: U1, preregEntryId: "e-alex", preregConfirmed: true });
+assert.strictEqual(client.members["guest-2"].prereg.status, "bound");
+
+// Roster text distinguishes preregistered vs live vs source material.
+const roster = room.preregisteredRosterText(pub, {
+  "guest-2": { admitted: true, name: "Alex", prereg: { status: "bound", entryId: "e-alex" } },
+});
+assert.match(roster, /PREREGISTERED expected group/);
+assert.match(roster, /Alex \[live as Alex\]/);
+assert.match(roster, /Bea \[expected, not yet live\] \(invite placeholder\)/);
+assert.match(roster, /never attribute testimony/);
+
+// Identity clarity: Recording as + profile ID; not-recording plain.
+const line = room.identityLineHtml({ recording: true, name: "Alex", uuid: U1 });
+assert.match(line, /Recording as: <strong>Alex<\/strong>/);
+assert.ok(line.includes(U1));
+assert.match(room.identityLineHtml({ recording: false, reason: "sample" }), /Not recording/);
+
+// Source-level UI contract: Scene Stager naming, hypermap link,
+// planning summaries, widget badge, join seat select.
+const views = fs.readFileSync("app/html/03-views.html", "utf8");
+const tail = fs.readFileSync("app/html/09-tail.html", "utf8");
+const head = fs.readFileSync("app/html/00-head.html", "utf8");
+const group = fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const widgetHost = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
+assert.match(views, /Create the room and show its QR, arrange the profiles \(top is Host\)/);
+assert.match(views, /<h2 id="sceneScoutTitle">Scene Stager<\/h2>/);
+assert.match(tail, /<strong>Scene Stager<\/strong><small>Room opens, QR to join · casting &amp; profiles<\/small>/);
+assert.doesNotMatch(tail, /groupBuilderQuickOpen/); // single Scene Stager selector entry (Jason 2026-12-18)
+assert.ok(!/Cast builder|Cast a compatible/.test(views + tail), "no visible Cast Builder naming");
+assert.doesNotMatch(head, /groupBuilderLink/); // tab-row button removed 2026-12-18: selector only
+assert.match(group, /id = "groupBuilderPanel"|groupBuilderPanel/);
+assert.doesNotMatch(group, /data-group-add-placeholder|data-group-preregister|Preregistered expected group/,
+  "expected-group panel removed 2026-12-18; profiles list is the group");
+assert.match(group, /sxProfileDisplayOrderIds/, "Stager profiles in hypermap tab order");
+assert.match(group, /draggable="true"/, "profile names drag to reorder");
+assert.match(group, /Host changed: /, "dragging to top announces host change");
+assert.match(group, /localOnly: true/, "listed-profile sharing scope stays host-local");
+assert.match(views, /data-pipeline-current="scout"/, "pipeline flow bar in Scene Stager");
+assert.doesNotMatch(views, /sceneScoutToSetter|sceneScoutToScribe/,
+  "bottom Continue buttons removed; flow bar carries navigation");
+assert.match(group, /data-prereg-planning-summary/);
+assert.match(group, /Recording as:/);
+assert.match(sentinel, /data-room-prereg-entry/);
+assert.match(sentinel, /data-room-prereg-warning/);
+assert.match(sentinel, /data-room-prereg-confirm/);
+assert.match(sentinel, /expectedGroup: publicExpectedGroup\(adoptPreregisteredForRoom\(s\.code\)\)/);
+assert.match(sentinel, /ROSTER DISTINCTION: LIVE participants/);
+assert.match(widgetHost, /data-recording-as/);
+assert.match(widgetHost, /Recording as: /);
+
+console.log("preregistration.test.cjs: all assertions passed");
+
+// Room-shell-first sequence (2026-12-17 refinement).
+assert.match(sentinel, /data-room-shell>Create room now \(code \+ QR, casting optional\)/);
+assert.match(sentinel, /roomShellState: roomShellState/);
+assert.match(group, /data-group-create-room>Create room here/);
+assert.ok(!group.includes("data-group-bind"), "no Bind button in Scene Stager; auto-bind");
+assert.match(group, /data-group-open-room>Open room/);
+assert.match(group, /Room creation lives here/);
+assert.match(sentinel, /data-room-lobby/);
+assert.ok(!sentinel.includes("data-room-bind-agenda"), "no Bind button in Sentinel; auto-bind");
+assert.match(sentinel, /bindAgendaToRoom\(\{ quiet: true \}\)/, "auto-bind on entry/start");
+assert.match(sentinel, /adoptPreregisteredForRoom/);
+assert.match(views, /<span>0<\/span>Room \+ Scene Stager/);
+assert.match(views, /Scene Stager<\/button>/);
+assert.match(views, /Room — start/);
+const shellEntries = room.normalizePreregistered([
+  { entryId: "e-room", name: "Roomy", source: "placeholder", roomCode: "k7qx" },
+]);
+assert.strictEqual(shellEntries[0].roomCode, "K7QX");
+console.log("room-shell-first assertions passed");
+
+// Scene Stager own view + one-click room QR (2026-12-18).
+const viewMenu = fs.readFileSync("app/js/view-nav/02-view-menu.js", "utf8");
+assert.match(viewMenu, /sxOpenGroupBuilderWithRoom/);
+assert.match(viewMenu, /v === "scout"\) goGroupBuilderWithRoom/);
+assert.match(viewMenu, /return "Scene Stager"/);
+assert.match(group, /openRoomWithQr/);
+assert.match(group, /data-group-room-qr/);
+assert.match(group, /Guests scan to join room/);
+assert.match(sentinel, /hostJoinLink: hostJoinLink/);
+console.log("group-builder-view + one-click QR assertions passed");

@@ -531,19 +531,28 @@ def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
 
 
 def verify_talk_pipeline(tar, app_html):
-    """Regression gate (2026-12-17): Talk A/B + Setter/Scribe/Room
-    pipeline must survive merges and packaging. The retained line
-    once carried these only as uncommitted/untracked work while
-    origin/main advanced, and classic mode appended its switch once
-    with no rebuild guard; Jason saw the toggle vanish. Verify the
-    packaged bytes, not just source files."""
+    """Regression gate (2026-12-17, Talk-only 2026-12-18): Talk
+    layout + Setter/Scribe/Room pipeline must survive merges and
+    packaging; classic layout is retired, so the packaged bytes
+    must carry no layout toggle. Verify packaged bytes, not just
+    source files."""
     boot = tar.extractfile(
         "capades.io/public_html/hosted/app-assets/data-bootstrap.js"
     ).read().decode("utf-8")
-    for needle in ("06d5-talk-ui", "Try Talk layout", "Back to classic",
-                   "sxTalkUi", "data-pipeline-current",
-                   "Prompt carry:", "Continue to Scene Scribe",
-                   "Continue to Room"):
+    for needle in ("06d5-talk-ui", "sxTalkUi", "data-pipeline-current",
+                   "Prompt carry:", "Scene Stager", "Scene Setter",
+                   "Scene Scribe", "Scene Sentinel"):
+        if needle not in boot and needle not in app_html:
+            raise AssertionError(
+                f"Talk/pipeline regression: packaged app lacks {needle}")
+    # Flow bar is the only pipeline navigation (2026-12-18): duplicate
+    # Continue/Skip/Back buttons must not return.
+    for retired in ("Try Talk layout", "Back to classic",
+                    "Continue to Scene Scribe", "Continue to Room"):
+        if retired in boot or retired in app_html:
+            raise AssertionError(
+                f"Classic layout retired but packaged app still carries {retired}")
+    for needle in ():
         if needle not in boot and needle not in app_html:
             raise AssertionError(
                 f"Talk/pipeline regression: packaged app lacks {needle}")
@@ -554,8 +563,7 @@ def verify_talk_pipeline(tar, app_html):
     app_css = tar.extractfile(
         "capades.io/public_html/hosted/app-assets/app.css"
     ).read().decode("utf-8")
-    for needle in (".sx-ui-switch-item", ".sx-pipeline-nav",
-                   "body.sx-talk-mode"):
+    for needle in (".sx-pipeline-nav", "body.sx-talk-mode"):
         if needle not in app_css:
             raise AssertionError(
                 f"Talk/pipeline regression: app.css lacks {needle}")
@@ -611,6 +619,37 @@ def verify_mcp(tar, names):
         if needle not in root_ht:
             raise AssertionError(f"root .htaccess lacks MCP route {needle}")
 
+
+def verify_songbook(tar, names, app_html):
+    """Gate (2026-12-17, Jason): songbook demoted to its own page —
+    culture, not manual. The standalone page ships with the seven
+    existing tracks and the idle cache-warming; the app boot path
+    carries no player, no cueing, no audio — only the avatar's plain
+    /songbook/ link. Intro leads the front door."""
+    page = "capades.io/public_html/songbook/index.html"
+    if page not in names:
+        raise AssertionError(f"Missing songbook page: {page}")
+    sb = tar.extractfile(page).read().decode("utf-8")
+    if sb.count("<audio ") != 7:
+        raise AssertionError("songbook page must carry the seven existing tracks")
+    for needle in ("a room where a conversation can see itself",
+                   "The Shape We Make", "requestIdleCallback",
+                   'preload="none"', "https://flex.capades.io/"):
+        if needle not in sb:
+            raise AssertionError(f"songbook page lacks {needle}")
+    if 'href="/songbook/"' not in app_html:
+        raise AssertionError("app.html avatar lacks plain /songbook/ link")
+    for banned in ("avatar-music.js", "sx-songbook.js", "Play the verse"):
+        if banned in app_html:
+            raise AssertionError(f"app.html still surfaces songbook player: {banned}")
+    qs = tar.extractfile(
+        "capades.io/public_html/hosted/quickstart.html").read().decode("utf-8")
+    if "A room that remembers" not in qs or 'href="/songbook/"' not in qs:
+        raise AssertionError("quickstart lacks room-that-remembers lead / songbook link")
+    comp = tar.extractfile(
+        "capades.io/public_html/hosted/companion.html").read().decode("utf-8")
+    if "A room that remembers" not in comp or 'href="/songbook/"' not in comp:
+        raise AssertionError("companion lacks room-that-remembers lead / songbook link")
 
 def verify_app_tarball(tar_path, build_num):
     print("Verifying app tarball...")
@@ -752,6 +791,9 @@ def verify_all_tarball(tar_path, build_num):
 
         # MCP widget server: canonical tree present, no secrets aboard
         verify_mcp(tar, names)
+
+        # Songbook demotion: own page, plain link, intro leads
+        verify_songbook(tar, names, app_html)
 
         # Check .htaccess no-cache rule
         f_ht = tar.extractfile("capades.io/public_html/.htaccess")

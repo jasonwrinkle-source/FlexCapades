@@ -439,6 +439,8 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
   }
 
   function scribeOpenAiPanel() {
+    var aiDetails = document.getElementById("scribeAiDetails");
+    if (aiDetails) aiDetails.open = true;
     if (scribeAiPanel) {
       try { scribeAiPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("02a-scribe-story-gen:302", _); }
     }

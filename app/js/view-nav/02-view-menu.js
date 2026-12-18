@@ -2,7 +2,7 @@
 window.SX.sxInit(function () {
 /* View navigation dropdown: the view selector is the app's main
    navigation — a pull-down menu (not a modal) listing the six views
-   in owner-ruled order: Hot List, Hypermap, Scene Scout,
+   in owner-ruled order: Hot List, Hypermap, Scene Stager,
    Scene Setter, Scene Scribe, Scene Sentinel. (Scene Steward merged
    into Scene Sentinel 2026-12-12: the room and live-listening form
    live inside Sentinel.) Scan or
@@ -268,7 +268,7 @@ window.SX.sxInit(function () {
     }
   })();
 
-  /* Scene Scout (owner ruling, 2026-12-07): dedicated cast-builder view
+  /* Scene Scout (owner ruling, 2026-12-07): dedicated Scene Stager view
      (Evaluate stage today; Complete/Build room ahead). Lives in the lazy
      features pack (10g-cast-builder-evaluate.js), so opening the view
      awaits __sxLoadFeatures() and mounts the panel inside #sceneScoutDialog
@@ -282,7 +282,7 @@ window.SX.sxInit(function () {
     if (scoutDlg) openDialog(scoutDlg);
     var st = SexcapadesRuntime.DOM.byId("sceneScoutStatus");
     if (window.__sxLoadFeatures && !document.getElementById("castBuilderEvaluatePanel")) {
-      if (st) st.textContent = "Loading Scene Scout…";
+      if (st) st.textContent = "Loading Scene Stager…";
       try {
         await window.__sxLoadFeatures();
         if (window.__sxCastBuilder && typeof window.__sxCastBuilder.mountPanel === "function") {
@@ -291,7 +291,7 @@ window.SX.sxInit(function () {
         if (st) st.textContent = "";
       } catch (err) {
         if (window.SX.sxErrLog) window.SX.sxErrLog("scout-view-load", err);
-        if (st) st.textContent = "Scene Scout could not be loaded — check your connection, then reopen this view to retry.";
+        if (st) st.textContent = "Scene Stager could not be loaded — check your connection, then reopen this view to retry.";
       }
     } else if (window.__sxCastBuilder && typeof window.__sxCastBuilder.mountPanel === "function") {
       window.__sxCastBuilder.mountPanel();
@@ -300,6 +300,16 @@ window.SX.sxInit(function () {
     syncBtn();
   }
   window.SX.sxOpenScout = goScout;
+  /* One click (2026-12-18): Scene Stager view + room open + QR
+     displayed, casting below optional. */
+  async function goGroupBuilderWithRoom() {
+    await goScout();
+    if (window.__sxCastBuilder && typeof window.__sxCastBuilder.openRoomWithQr === "function") {
+      await window.__sxCastBuilder.openRoomWithQr();
+    }
+    syncBtn();
+  }
+  window.SX.sxOpenGroupBuilderWithRoom = goGroupBuilderWithRoom;
   (function bindSceneScoutHandoffs() {
     var toSetter = SexcapadesRuntime.DOM.byId("sceneScoutToSetter");
     if (toSetter) toSetter.addEventListener("click", function () { goSetter(); });
@@ -436,7 +446,7 @@ window.SX.sxInit(function () {
     var v = it.getAttribute("data-view-target");
     if (v === "map") goMap();
     else if (v === "list") goList();
-    else if (v === "scout") goScout();
+    else if (v === "scout") goGroupBuilderWithRoom(); // single Scene Stager path: view + room + QR (Jason 2026-12-18)
     else if (v === "setter") goSetter();
     else if (v === "safety") goSafety();
     else if (v === "scribe") goScribe();
@@ -531,7 +541,7 @@ window.SX.sxInit(function () {
     return "Hot List";
   }
   function currentLabel() {
-    if (scoutDlg && scoutDlg.open) return "Scene Scout";
+    if (scoutDlg && scoutDlg.open) return "Scene Stager";
     if (setterDlg && setterDlg.open) return "Scene Setter";
     if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "Scene Scribe";
     if (safetyDlg && safetyDlg.open) return "Scene Sentinel";

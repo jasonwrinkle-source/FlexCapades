@@ -22,7 +22,10 @@ if os.path.exists(app_css_dir):
     with open(widget_css, encoding="utf-8") as f:
         css_code.append("/* --- Canonical widget library: site-tree/public_html/widgets/placard-widget.css (verbatim) --- */\n" + f.read())
     if css_code:
-        full_css = "\n".join(css_code)
+        # @charset must be the very first bytes: served text/css carries
+        # no charset header, and without this the checkmark etc. render
+        # as mojibake (Jason, 2026-12-17 picker "âœ“").
+        full_css = '@charset "UTF-8";\n' + "\n".join(css_code)
         with open(app_css_out, "w", encoding="utf-8") as out:
             out.write(full_css)
 

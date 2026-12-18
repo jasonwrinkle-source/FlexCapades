@@ -18,8 +18,7 @@
 </div>
 <script src="js/shell-overlay.js"></script>
 <div class="map-compare-empty" hidden="" id="mapCompareEmpty">
-<p class="map-compare-empty-title">Find where your profiles overlap</p>
-<p class="map-compare-empty-hint">Compare two or more profiles to reveal shared interests, mismatches, and blind spots. Hold a profile tab to add it; on a computer, Ctrl+click (Cmd+click on Mac) also works.</p>
+<p class="map-compare-empty-title" title="Compare two or more profiles to reveal shared interests, mismatches, and blind spots. Hold a profile tab to add it; on a computer, Ctrl+click (Cmd+click on Mac) also works." data-ui-tooltip="Hold a profile tab to add it to the comparison; Ctrl/Cmd+click also works.">Find where your profiles overlap</p>
 </div>
 <section aria-live="polite" class="blind-mode-summary" hidden="" id="blindModeSummary">
 <div><h2 id="blindModeHeading">You match on 0 topics</h2><p>Only topics qualifying for the selected encounter operation are visible. Individual ratings stay hidden in this local view.</p></div>
@@ -136,7 +135,7 @@
 <div aria-labelledby="hankyChartTitle" aria-modal="true" class="hanky-chart-lightbox" hidden="" id="hankyChartLightbox" role="dialog">
 <div class="hanky-chart-panel">
 <div class="hanky-chart-head">
-<h3 id="hankyChartTitle">Hanky code chart</h3>
+<h3 id="hankyChartTitle" title="Pinch or use +/− to zoom · drag or scroll to move" data-ui-tooltip="Pinch or +/− to zoom; drag or scroll to move.">Hanky code chart</h3>
 <div aria-label="Chart zoom controls" class="hanky-chart-zoom">
 <button aria-label="Zoom out" id="hankyChartZoomOut" type="button">−</button>
 <button class="hanky-chart-fit" id="hankyChartFit" type="button">Fit</button>
@@ -144,8 +143,7 @@
 </div>
 <button aria-label="Close hanky code chart" class="hanky-chart-close" id="hankyChartClose" type="button">×</button>
 </div>
-<p class="hanky-chart-hint" id="hankyChartGestureHint">Pinch or use +/− to zoom · drag or scroll to move</p>
-<div aria-describedby="hankyChartGestureHint" aria-label="Zoomed hanky code chart. Drag or scroll to pan; pinch or use the controls to zoom." class="hanky-chart-viewport" id="hankyChartViewport" tabindex="0">
+<div aria-label="Zoomed hanky code chart. Drag or scroll to pan; pinch or use the controls to zoom." class="hanky-chart-viewport" id="hankyChartViewport" tabindex="0">
 <div class="hanky-chart-stage" id="hankyChartStage"><img alt="Hanky code color chart showing colors and their meanings for left and right placement" class="hanky-chart-image" decoding="async" id="hankyChartImage" loading="lazy" src="images/hanky-chart.jpg"/></div>
 </div>
 </div>

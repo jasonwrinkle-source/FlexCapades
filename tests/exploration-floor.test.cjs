@@ -124,46 +124,38 @@ function loadFloor() {
 }
 const person = (id, anonymous) => ({ id, name: anonymous ? "a participant" : id, anonymous: !!anonymous });
 
-test("floor: tap seizes a free floor, queues when held, release auto-grants", () => {
-    const { applyFloorAction } = loadFloor();
-    let st = { holder: null, queue: [], seq: 0 };
-    st = applyFloorAction(st, "request", person("a"), { now: 1000 });
-    assert.equal(st.holder.id, "a", "free floor seized at once");
-    st = applyFloorAction(st, "request", person("b"), { now: 2000 });
-    st = applyFloorAction(st, "request", person("c"), { now: 3000 });
-    assert.deepEqual(st.queue.map((q) => q.id), ["b", "c"]);
-    st = applyFloorAction(st, "request", person("b"), { now: 4000 });
-    assert.deepEqual(st.queue.map((q) => q.id), ["b", "c"],
-        "duplicate tap does not re-queue");
-    st = applyFloorAction(st, "release", person("a"), { now: 5000 });
-    assert.equal(st.holder.id, "b", "next granted automatically");
-    assert.deepEqual(st.queue.map((q) => q.id), ["c"]);
-    st = applyFloorAction(st, "cancel", person("c"), { now: 6000 });
-    assert.deepEqual(st.queue, []);
-    st = applyFloorAction(st, "release", person("b"), { now: 7000 });
-    assert.equal(st.holder, null, "floor opens");
-});
-
-test("floor: host seize displaces to front; leave/timeout auto-release; Veiled anonymous", () => {
+test("floor: hold toggle — claim steals, release clears, legacy tap toggles", () => {
     const { applyFloorAction, FLOOR_IDLE_MS } = loadFloor();
     let st = { holder: null, queue: [], seq: 0 };
-    st = applyFloorAction(st, "request", person("veil1", true), { now: 0 });
-    assert.equal(st.holder.name, "a participant");
-    assert.equal(st.holder.anonymous, true);
-    st = applyFloorAction(st, "request", person("b"), { now: 1 });
-    st = applyFloorAction(st, "seize", person("host"), { now: 2, hostOverride: true });
-    assert.equal(st.holder.id, "host");
-    assert.deepEqual(st.queue.map((q) => q.id), ["veil1", "b"],
-        "displaced holder returns to front");
-    st = applyFloorAction(st, "seize", person("b"), { now: 3 });
-    assert.equal(st.holder.id, "host", "non-host seize refused");
-    st = applyFloorAction(st, "leave", person("host"), { now: 4 });
-    assert.equal(st.holder.id, "veil1", "leave auto-grants next");
-    st = applyFloorAction(st, "timeout", null, { now: 4 + FLOOR_IDLE_MS + 1 });
-    assert.equal(st.holder.id, "b", "idle holder auto-releases to next");
+    st = applyFloorAction(st, "claim", person("a"), { now: 1000 });
+    assert.equal(st.holder.id, "a", "press claims");
+    st = applyFloorAction(st, "claim", person("b"), { now: 1500 });
+    assert.equal(st.holder.id, "b", "press by another steals at once");
+    st = applyFloorAction(st, "claim", person("b"), { now: 1600 });
+    assert.equal(st.holder.id, "b", "claim by holder does not toggle off");
+    st = applyFloorAction(st, "release", person("a"), { now: 1700 });
+    assert.equal(st.holder.id, "b", "stolen-from release does not clear stealer");
+    st = applyFloorAction(st, "release", person("b"), { now: 1800 });
+    assert.equal(st.holder, null, "release clears");
+    st = applyFloorAction(st, "request", person("a"), { now: 1900 });
+    assert.equal(st.holder.id, "a");
+    st = applyFloorAction(st, "request", person("b"), { now: 2000 });
+    assert.equal(st.holder.id, "b", "tap by another transfers at once, no queue");
+    assert.equal(st.queue.length, 0);
+    st = applyFloorAction(st, "request", person("b"), { now: 3000 });
+    assert.equal(st.holder, null, "tap self releases");
+    st = applyFloorAction(st, "request", person("veil1", true), { now: 4000 });
+    assert.equal(st.holder.name, "a participant"); assert.equal(st.holder.anonymous, true);
+    st = applyFloorAction(st, "seize", person("host"), { now: 5000, hostOverride: true });
+    assert.equal(st.holder.id, "host", "host tap transfers like anyone");
+    st = applyFloorAction(st, "leave", person("host"), { now: 6000 });
+    assert.equal(st.holder, null, "leave clears, no auto-grant");
+    st = applyFloorAction(st, "request", person("a"), { now: 7000 });
+    st = applyFloorAction(st, "timeout", null, { now: 7000 + FLOOR_IDLE_MS + 1 });
+    assert.equal(st.holder, null, "idle clears");
     const seq = st.seq;
     st = applyFloorAction(st, "release", person("nobody"), { now: 999999 });
-    assert.equal(st.seq, seq, "no-op release does not bump seq");
+    assert.equal(st.seq, seq, "no-op does not bump seq");
 });
 
 test("floor wiring: relay kind, host arbitration, MCP forward, protocol", () => {
@@ -171,9 +163,13 @@ test("floor wiring: relay kind, host arbitration, MCP forward, protocol", () => 
     assert.match(ROOM, /case "floor":/);
     assert.match(ROOM, /handleFloorIntent\(String\(msg\.action/);
     assert.match(ROOM, /action: "host_floor"/);
-    assert.match(ROOM, /data-room-floor-request/);
-    assert.match(ROOM, /data-room-floor-release/);
-    assert.match(ROOM, /SPEAKER IDENTIFICATION \(tap-to-floor\) — tapping identifies who is speaking; it is not seizure, permission, or a gag/);
+    assert.match(ROOM, /data-room-talk/);
+    assert.ok(!ROOM.includes("data-room-floor-request"), "no separate identify button");
+    assert.ok(!ROOM.includes("data-room-push-talk"), "no duplicate hold-to-talk button");
+    assert.match(ROOM, /tapFloor\("claim"\)/);
+    assert.match(ROOM, /tapFloor\("release"\)/);
+    assert.match(ROOM, /aria-pressed/); assert.ok(!ROOM.includes("Queue to identify"), "no queue UI");
+    assert.match(ROOM, /SPEAKER IDENTIFICATION \(hold-to-talk\) — holding the one Hold to talk control identifies who is speaking/);
     assert.match(ROOM, /check room_status\.floor/);
     assert.match(MCP, /host_floor/);
     assert.match(MCP, /'floor' => \$room\['floor'\]/);

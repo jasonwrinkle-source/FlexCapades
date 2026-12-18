@@ -312,7 +312,7 @@ html.deknotter-busy,html.deknotter-busy *{cursor:progress!important}
 .le-receipt-node{margin:0}
 .le-receipt-node>summary{display:flex;align-items:flex-start;gap:7px;min-height:44px;padding:9px 8px 9px 2px;border-radius:6px;cursor:pointer;list-style:none;color:var(--muted)}
 .le-receipt-node>summary::-webkit-details-marker{display:none}
-.le-receipt-node>summary::before{content:"▸";flex:0 0 auto;width:1em;color:var(--focus);font-weight:700;line-height:1.45;text-align:center;transition:transform .15s ease}
+.le-receipt-node>summary::before{content:"\25B8 ";flex:0 0 auto;width:1em;color:var(--focus);font-weight:700;line-height:1.45;text-align:center;transition:transform .15s ease}
 .le-receipt-node[open]>summary::before{transform:rotate(90deg)}
 .le-receipt-node>summary:hover{background:var(--paper-2)}
 .le-receipt-node>summary:focus-visible{outline:2px solid var(--focus);outline-offset:1px}

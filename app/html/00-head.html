@@ -6,9 +6,9 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="The Sexcapades hypermap: rate 400+ kinks across 18 categories on the visual map or in the Hot list, compare profiles with a partner, and generate stories and scene guides." name="description"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="2026-12-17_1727" name="sexcapades-build"/>
-<meta content="release-5.0-1217-1727" name="sexcapades-build-tag"/>
-<!-- BUILD-MANIFEST {"build": "2026-12-17_1727", "version": "5.0", "channel": "release"} -->
+<meta content="2026-12-18_1010" name="sexcapades-build"/>
+<meta content="release-5.0-1218-1010" name="sexcapades-build-tag"/>
+<!-- BUILD-MANIFEST {"build": "2026-12-18_1010", "version": "5.0", "channel": "release"} -->
 <link href="/hosted/favicon.ico" rel="icon"/>
 <title>Sex.Capades.IO</title>
 <script src="js/skin-catalog.js"></script>
@@ -47,7 +47,7 @@
 <button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" data-ui-tooltip="Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Scene Setter for agreements and scene guides, Scene Sentinel for the live plan, response form, room, safe signals and check-ins, or Scene Scribe for Literotica-style stories." id="mapListViewButton" type="button">Hypermap ▾</button>
 <div class="header-center">
 <div class="header-search-row">
-<label class="search"><input aria-controls="searchDropdown" aria-expanded="false" aria-label="Find a topic" autocomplete="off" id="searchInput" placeholder="Find a topic" role="combobox"/><span>⌕</span><div class="topic-dropdown search-dropdown" hidden="" id="searchDropdown" role="listbox"></div></label>
+<label class="search"><input name="capades-search-input" type="search" aria-controls="searchDropdown" aria-expanded="false" aria-label="Find a topic" autocomplete="off" id="searchInput" placeholder="Find a topic" role="combobox"/><span>⌕</span><div class="topic-dropdown search-dropdown" hidden="" id="searchDropdown" role="listbox"></div></label>
 <div class="topic-picker">
 <select aria-label="Choose a topic" autocomplete="off" id="topicPicker"><option value="">Choose a topic…</option></select>
 <button aria-controls="topicPickerMenu" aria-expanded="false" aria-haspopup="listbox" aria-label="Choose a topic" id="topicPickerButton" role="combobox" type="button"><span class="topic-picker-label">Choose a topic…</span></button>
@@ -56,11 +56,11 @@
 </div>
 </div>
 <div class="guide-cluster" id="guideCluster">
-<!-- AVATAR-MUSIC: avatar is the music button; Horizon ring keeps its overlay seat; the guide text is its own door -->
+<!-- Avatar is a plain link to the songbook (demoted 2026-12-17: culture, not manual); Horizon ring keeps its overlay seat; the guide text is its own door -->
 <span class="guide-avatar-wrap">
-<button aria-label="Play the verse for this display" aria-pressed="false" class="avatar-music-btn" id="sxAvatarMusicBtn" type="button">
+<a aria-label="Songbook — songs from the room" class="avatar-music-btn" href="/songbook/" id="sxAvatarMusicBtn" title="Songbook">
 <img alt='Yolanda "Yo" Biche — close-up of her smiling face, one paw raised in a wave' decoding="async" src="images/img-0.webp"/>
-</button>
+</a>
 <svg aria-label="Open Charted details" class="horizon-ring horizon-ring-interactive" id="headerHorizonRing" role="button" tabindex="0" viewbox="0 0 108 108">
 <g transform="rotate(-90 54 54)"><circle class="horizon-ring-track" cx="54" cy="54" pathlength="100" r="46"></circle><circle class="horizon-ring-value" cx="54" cy="54" id="headerHorizonValue" pathlength="100" r="46"></circle><circle class="horizon-ring-track" cx="54" cy="54" pathlength="100" r="29"></circle><circle class="horizon-ring-value horizon-ring-value-inner" cx="54" cy="54" id="headerPersonalValue" pathlength="100" r="29"></circle></g>
 <circle aria-label="Outer ring: Charted" class="horizon-ring-hit" cx="54" cy="54" id="headerHorizonControl" r="46" role="button" tabindex="0"></circle><circle aria-label="Inner ring: Personal Depth Factor" class="horizon-ring-hit" cx="54" cy="54" id="headerPersonalControl" r="29" role="button" tabindex="0"></circle>
@@ -96,9 +96,8 @@
 <p hidden="" id="glanceSummary"></p>
 </div>
 <div aria-label="At a glance rating totals and guide" class="glance-numbers-popover" hidden="" id="glanceNumbersPopover" role="dialog">
-<div class="glance-popover-head"><strong>At a glance</strong><button aria-label="Close at a glance" class="glance-popover-close" id="closeGlanceNumbers" type="button">×</button></div>
+<div class="glance-popover-head"><strong title="Touch a number for the full topic list." data-ui-tooltip="Touch a number for the full topic list.">At a glance</strong><button aria-label="Close at a glance" class="glance-popover-close" id="closeGlanceNumbers" type="button">×</button></div>
 <div class="glance-ring-summary" id="glanceRingSummary"></div>
-<p class="glance-ring-note" id="glanceRingNote">Touch a number for the full topic list.</p>
 <a class="glance-guide-link" href="/hosted/companion.html" rel="noopener" target="_blank">Open the Capades Companion</a>
 </div>
 <div aria-label="Rating details" class="glance-tooltip" hidden="" id="glanceTooltip" role="dialog"><div class="glance-popover-head"><strong id="glanceTooltipTitle"></strong><button aria-label="Close rating details" class="glance-popover-close" id="closeGlanceTooltip" type="button">×</button></div><div class="glance-tooltip-text" id="glanceTooltipText"></div><div class="glance-tooltip-copy"><button class="action-btn" id="copyGlanceTopics" type="button">Copy green-branch summary</button><span aria-live="polite" class="copy-status" id="glanceCopyStatus" role="status"></span></div></div>

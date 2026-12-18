@@ -331,7 +331,12 @@
   function cueOrderedPaths() {
     if (!SB()) return [];
     var row = TABLE[currentDisplayKey()];
-    return SB().orderedOwnFirst([row && row.slug]);
+    // Only warm tracks that exist on the server: the seven verses.
+    // The 21 Book One album tracks are not shipped yet; fetching them
+    // only spams 404s (Jason, 2026-12-17: keep warming, skip missing).
+    var existing = {};
+    Object.keys(SB().VERSES || {}).forEach(function (k) { existing[SB().VERSES[k]] = true; });
+    return SB().orderedOwnFirst([row && row.slug]).filter(function (path) { return existing[path]; });
   }
 
   function runCue() {
@@ -382,41 +387,22 @@
     step();
   }
 
-  /* Boot gate for the cue (boot fix 2026-12-02): keying off window load
-     alone was too early — the boot stream loader's fetch does not hold
-     load, so load (and the idle slot after it) landed mid-boot and the
-     28-song bank warmed DURING the critical boot window, competing with
-     the bundle download. The cue now waits until the boot dialog has
-     dismissed (the app's post-boot signal) before idling in. Surfaces
-     without a boot dialog count as booted; a boot that never settles is
-     capped at 30 s so warming still happens exactly once. Playback is
-     untouched: the cue only warms cache, and runCue still stands down
-     the moment a song is actually playing. */
-  function appBooted() {
-    var dlg = document.getElementById("sxBootDialog");
-    return !dlg || dlg.hidden || dlg.classList.contains("is-done");
-  }
-
   function scheduleCue() {
     if (cueStarted) return;
     cueStarted = true;
-    var afterLoad = function () {
-      var waited = 0;
-      (function whenBooted() {
-        if (appBooted() || waited >= 30000) {
-          if (typeof window.requestIdleCallback === "function") {
-            window.requestIdleCallback(runCue, { timeout: 5000 });
-          } else {
-            setTimeout(runCue, 1500);
-          }
-          return;
-        }
-        waited += 500;
-        setTimeout(whenBooted, 500);
-      })();
+    // Audio independence (Jason, 2026-12-17): warming is kept, but it
+    // starts only after the first successful map paint, at idle, and
+    // never blocks or delays render. runCue is sequential (one fetch
+    // at a time) and failure-silent.
+    var idle = function () {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(runCue, { timeout: 5000 });
+      } else {
+        setTimeout(runCue, 1500);
+      }
     };
-    if (document.readyState === "complete") afterLoad();
-    else window.addEventListener("load", afterLoad);
+    if (window.__sxFirstMapPaint) idle();
+    else window.addEventListener("sx:first-map-paint", idle, { once: true });
   }
 
   function boot() {

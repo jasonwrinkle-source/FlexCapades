@@ -30,8 +30,8 @@
 <div class="prepared-image-viewport" id="preparedImageViewport">
 <div class="prepared-image-stage" id="preparedImageStage"><img alt="" class="prepared-image" draggable="false" id="preparedImage"/></div>
 </div>
-<div class="prepared-image-actions"><button class="action-btn primary" disabled="" id="preparedImageLink" type="button">Download</button><button class="action-btn" disabled="" hidden="" id="ninjaTransferLink" type="button">Ninja Transfers</button></div>
-<p class="ninja-transfer-hint" hidden="" id="ninjaTransferHint">Make a shirt: download the PNG, then upload it on the Ninja Transfers page.</p>
+<div class="prepared-image-actions"><button class="action-btn primary" disabled="" id="preparedImageLink" type="button">Download</button><button class="action-btn" disabled="" hidden="" id="ninjaTransferLink" type="button" title="Make a shirt: download the PNG, then upload it on the Ninja Transfers page." data-ui-tooltip="Download the PNG, then upload it on Ninja Transfers to make a shirt.">Ninja Transfers</button></div>
+<p class="ninja-transfer-hint" hidden="" id="ninjaTransferHint"></p>
 <div class="secondary-file" hidden="" id="secondaryFile"><p class="prepared-image-label">Back preview</p><img alt="" class="secondary-file-preview" draggable="false" id="secondaryImage"/><strong id="secondaryFileName"></strong><button class="action-btn" disabled="" id="secondaryFileLink" type="button">Download back PNG</button></div>
 </div>
 <div class="status" id="fileStatus" role="status">Building…</div>
@@ -58,9 +58,9 @@
 <label class="pp-field" for="ppKind"><span>Use it as</span><select id="ppKind"><option value="broadcast">Broadcast pitch — a post for a community</option><option value="opener">Directed opener — one-to-one, for a specific person</option></select></label>
 <label class="pp-field" for="ppType"><span>Pitch type</span><select id="ppType"><option value="Magnetic">Magnetic — names top kinks outright</option><option selected="" value="Gestured">Gestured — hints without naming</option><option value="SFW">SFW — the communication tool only</option></select></label>
 <label class="pp-field" for="ppTone"><span>Tone</span><select id="ppTone"><option value="playful">Playful</option><option selected="" value="sincere">Sincere</option><option value="bold">Bold</option></select></label>
-<label class="pp-field" for="ppLookingFor"><span>Looking for <small>Optional</small></span><input autocomplete="off" id="ppLookingFor" maxlength="60" placeholder="e.g. a partner, conversation, play partners" type="text"/></label>
-<label class="pp-field" for="ppWords"><span>Your own one-liner <small>Optional</small></span><input autocomplete="off" id="ppWords" maxlength="120" placeholder="A line in your own words, appended where the pitch leaves room" type="text"/></label>
-<label class="pp-field" for="ppName" hidden="" id="ppNameRow"><span>Their name <small>For a directed opener</small></span><input autocomplete="off" id="ppName" maxlength="40" placeholder="Who is this opener for?" type="text"/></label>
+<label class="pp-field" for="ppLookingFor"><span>Looking for <small>Optional</small></span><input name="capades-pp-looking-for" autocomplete="off" id="ppLookingFor" maxlength="60" placeholder="e.g. a partner, conversation, play partners" type="text"/></label>
+<label class="pp-field" for="ppWords"><span>Your own one-liner <small>Optional</small></span><input name="capades-pp-words" autocomplete="off" id="ppWords" maxlength="120" placeholder="A line in your own words, appended where the pitch leaves room" type="text"/></label>
+<label class="pp-field" for="ppName" hidden="" id="ppNameRow"><span>Their name <small>For a directed opener</small></span><input name="capades-pp-name" autocomplete="off" id="ppName" maxlength="40" placeholder="Who is this opener for?" type="text"/></label>
 </div>
 <label for="ppMessage">Pitch</label>
 <textarea class="message-preview" id="ppMessage" readonly="" rows="6"></textarea>
@@ -142,7 +142,7 @@
 </ol>
 <p class="references-note">Full source list: <a data-open-references="" href="#references">External References</a> · <a href="https://fetlife.com" rel="noopener noreferrer" target="_blank">FetLife</a></p>
 </details>
-<div class="action-row" hidden="" id="fetlifeMapRow"><button class="action-btn" id="openFetlifeMap" type="button">Open FetLife mapping editor</button><span class="fetlife-map-hint">or press Ctrl+Shift+M</span></div>
+<div class="action-row" hidden="" id="fetlifeMapRow"><button class="action-btn" id="openFetlifeMap" type="button" title="Or press Ctrl+Shift+M" data-ui-tooltip="Shortcut: Ctrl+Shift+M">Open FetLife mapping editor</button></div>
 <label class="survey-consent import-survey-consent"><input checked="" data-survey-consent="" type="checkbox"/><span>Share anonymous ratings with community statistics<small>On by default — uncheck to opt out. Only non-Veiled ratings and an anonymous profile identifier are sent; topics hidden by Veil are excluded.</small></span></label>
 <div aria-label="How to load results" class="converter-mode" id="converterMode" role="group">
 <button aria-pressed="false" class="action-btn primary" id="takeConverterTest" type="button">Take test</button>
@@ -189,8 +189,8 @@
 <div class="dialog-body fetlife-map-body">
 <div class="fetlife-map-topbar">
 <div class="fetlife-map-searchrow">
-<label class="fetlife-map-field" for="fetlifeMapChoose"><span>Find a FetLife fetish</span><input autocomplete="off" id="fetlifeMapChoose" placeholder="Type a FetLife fetish name — e.g. Boot licking" spellcheck="false" type="text"/></label>
-<label class="fetlife-map-field" for="fetlifeMapSearch"><span>Search the table</span><input autocomplete="off" id="fetlifeMapSearch" placeholder="Filter by FetLife name or Sexcapades topic…" spellcheck="false" type="text"/></label>
+<label class="fetlife-map-field" for="fetlifeMapChoose"><span>Find a FetLife fetish</span><input name="capades-fetlife-map-choose" autocomplete="off" id="fetlifeMapChoose" placeholder="Type a FetLife fetish name — e.g. Boot licking" spellcheck="false" type="text"/></label>
+<label class="fetlife-map-field" for="fetlifeMapSearch"><span>Search the table</span><input name="capades-fetlife-map-search" autocomplete="off" id="fetlifeMapSearch" placeholder="Filter by FetLife name or Sexcapades topic…" spellcheck="false" type="search"/></label>
 <div class="fetlife-map-topbar-actions">
 <button class="action-btn" disabled="" id="fetlifeMapDownload" type="button">Download edits</button>
 <button class="action-btn" disabled="" id="fetlifeMapReset" type="button">Reset all edits</button>
@@ -206,8 +206,8 @@
 <div class="fetlife-map-addrow" hidden="" id="fetlifeMapAddRow"><span id="fetlifeMapAddText"></span><button class="action-btn" id="fetlifeMapAddBtn" type="button">Add a mapping for it</button></div>
 <section aria-label="Edit mapping" class="fetlife-map-edit" hidden="" id="fetlifeMapEdit">
 <h3 id="fetlifeMapEditTitle">Edit mapping</h3>
-<label class="share-section" for="fetlifeMapEditName"><span>FetLife fetish name</span><input autocomplete="off" id="fetlifeMapEditName" spellcheck="false" type="text"/></label>
-<label class="share-section" for="fetlifeMapEditTargetSearch"><span>Maps to — search categories, subcategories, and topics</span><input autocomplete="off" id="fetlifeMapEditTargetSearch" placeholder="Filter targets — e.g. Fluids, Oral, Service…" spellcheck="false" type="text"/></label>
+<label class="share-section" for="fetlifeMapEditName"><span>FetLife fetish name</span><input name="capades-fetlife-map-edit-name" autocomplete="off" id="fetlifeMapEditName" spellcheck="false" type="text"/></label>
+<label class="share-section" for="fetlifeMapEditTargetSearch"><span>Maps to — search categories, subcategories, and topics</span><input name="capades-fetlife-map-edit-target-search" autocomplete="off" id="fetlifeMapEditTargetSearch" placeholder="Filter targets — e.g. Fluids, Oral, Service…" spellcheck="false" type="search"/></label>
 <label class="share-section" for="fetlifeMapEditTarget"><span>Target</span><select id="fetlifeMapEditTarget" size="8"></select></label>
 <p class="fetlife-map-target-path" id="fetlifeMapEditTargetPath"></p>
 <label class="share-section" for="fetlifeMapEditSide"><span>Rates</span><select id="fetlifeMapEditSide"><option value="both">give + receive</option><option value="give">give only</option><option value="receive">receive only</option></select></label>

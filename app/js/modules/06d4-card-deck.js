@@ -4,7 +4,7 @@
            deleted, gutted, or rewritten -- #outlineDialog and
            .view-nav-menu stay exactly as shipped), and every style rule
            lives in 08-card-deck.css scoped under body.sx-deck-mode /
-           #sxDeckRoot. ?ui=classic (or no ui param) returns before any
+           #sxDeckRoot. no ui=deck returns before any
            DOM or class is added, so the classic UI is byte-for-byte the
            shipped one. Removing this module + its CSS component + its
            one line in build-bundle.py parts removes the deck entirely.
@@ -234,7 +234,7 @@
             function buildSheet() {
                 var items = [
                     ["Hot List", "Rate topic by topic (classic list)", function () { goClassicView("list"); }],
-                    ["Scene Scout", "Cast a compatible group", function () { goClassicView("scout"); }],
+                    ["Scene Stager", "Scene Stager — build a compatible group", function () { goClassicView("scout"); }],
                     ["Scene Setter", "Agreements & scene guides", function () { goClassicView("setter"); }],
                     ["Scene Scribe", "Stories from your profiles", function () { goClassicView("scribe"); }],
                     ["Scene Sentinel", "Plan, room, signals & check-ins", function () { goClassicView("safety"); }],
@@ -265,9 +265,9 @@
                     var u = new URL(window.location.href);
                     u.searchParams.set("ui", "classic");
                     classic.href = u.pathname + u.search + u.hash;
-                } catch (err) { classic.href = "?ui=classic"; }
+                } catch (err) { classic.href = "?ui=talk"; }
                 classic.append(el("strong", "", "Classic UI"),
-                    el("small", "", "Leave the deck (?ui=classic)"));
+                    el("small", "", "Leave the deck"));
                 sheetEl.append(classic);
             }
             function toggleSheet() {

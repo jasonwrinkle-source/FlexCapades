@@ -310,9 +310,9 @@ assert.equal(overlay.receptivity, undefined);
     "sxApplyCanonicalCandidate",
     "GHOST SUGGESTED RATINGS — inference is wanted; committing unconfirmed inference is not",
     "Use record_rating directly only for a widget movement/ghost confirmation or when the person explicitly requests or authorizes recording, revising, or removing a rating in the authorized profile; never invent or silently modify/remove one.",
-    "SPEAKER IDENTIFICATION (tap-to-floor)",
-    "Tap to identify me as speaking",
-    "Identify host as speaking",
+    "SPEAKER IDENTIFICATION (hold-to-talk)",
+    "Hold to talk",
+    "transfers from", // toggle steals immediately, no queue/host-seize button
   ]) assert.ok(client.includes(needle), `client carries ${needle}`);
   assert.ok(!client.includes("Seize floor (host)"), "no seizure label remains");
   for (const needle of [

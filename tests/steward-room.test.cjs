@@ -161,14 +161,9 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.equal(node('safetyDialog').hasAttribute('open'), true);
  assert.equal(node('stewardRoomSectionDisclosure').open, true);
 
- // The Prepare-a-guide button leaves Sentinel for the Setter.
- assert.equal(typeof node('stewardRoomPrepareGuide').onclick, 'function');
- let setterClicked = false;
- node('openNegotiation').onclick = () => { setterClicked = true; };
- node('stewardRoomPrepareGuide').onclick();
- assert.equal(node('safetyDialog').hasAttribute('open'), false);
- assert.equal(node('stewardRoomSectionDisclosure').open, false);
- assert.equal(setterClicked, true);
+ // Prepare-a-guide / Open-plan buttons removed (flow bar + auto-agenda).
+ assert.equal(node('stewardRoomPrepareGuide').onclick, undefined);
+ assert.equal(node('stewardRoomOpenDeviceRoom').onclick, undefined);
 
  // A single participant is enough for the Steward room: it opens,
  // Start enables, and one voice can contribute and Ask.

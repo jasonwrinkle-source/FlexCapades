@@ -1,6 +1,6 @@
 <dialog aria-labelledby="profileExportTitle" id="profileExportDialog">
 <div class="dialog-head">
-<div><h2 id="profileExportTitle">Capture profile</h2><p id="profileExportSubtitle">Choose an image layout.</p><p class="export-data-note" id="profileExportDataNote">Exports what's currently visible on your map.</p></div>
+<div><h2 id="profileExportTitle" title="Choose an image layout. Exports what is currently visible on your map. Re-importable files include an anonymous profile identifier so updates to the same profile can be matched; it is not your name or contact information." data-ui-tooltip="Exports what is visible; re-importable files carry an anonymous profile identifier, not your name.">Capture profile</h2><p id="profileExportSubtitle" hidden>Choose an image layout.</p><p class="export-data-note" id="profileExportDataNote" hidden>Exports what's currently visible on your map.</p></div>
 <button aria-label="Close export choices" class="close-btn" id="closeProfileExport" type="button">×</button>
 </div>
 <div class="dialog-body">
@@ -13,7 +13,6 @@
 </section>
 <p class="export-consent-reminder" hidden="" id="exportComparisonConsentNote"><strong>Consent reminder:</strong> Permission to compare maps is not permission to publish or share another person’s map. Share only with their clear agreement.</p>
 <label class="contact-export-optin"><input id="includeContactInfo" type="checkbox"/><span>Include profile info (name, contact)<small id="includeContactInfoHelp">Off by default. Shared exports contain ratings and markers without your name or contact details.</small></span></label>
-<p class="export-sharing-note"><strong>Export data:</strong> Re-importable files include an anonymous profile identifier so updates to the same profile can be matched. It is not your name or contact information.</p>
 <section aria-labelledby="exportPhotoHeading" class="export-photo-picker" id="exportPhotoPicker">
 <div class="export-photo-picker-head"><div><strong id="exportPhotoHeading">Pictures</strong><small>The avatar is always included. Choose any additional pictures to attach when profile info is included.</small></div><div><button class="action-btn compact" id="selectAllExportPhotos" type="button">All</button><button class="action-btn compact" id="clearExportPhotos" type="button">Avatar only</button></div></div>
 <div class="lowres-photo-grid" id="exportPhotoGrid"></div>

@@ -408,6 +408,26 @@
                         window.__sxSetReasonWeight(pid, topicId, ref.reasonId, 100, "manual", ref.flank);
                 };
             container.innerHTML = "";
+            // Identity clarity (2026-12-17): every host widget
+            // states which profile it records into, in every view
+            // (Sentinel host/guest, Hot List, placard, map). A
+            // sample/archetype or missing profile says Not
+            // recording instead of silently writing nowhere.
+            if (!opts.hideIdentity) {
+                var badge = document.createElement("p");
+                badge.className = "sx-widget-identity safety-hint";
+                badge.setAttribute("data-recording-as", "");
+                var store0 = window.FlexcapadesStore;
+                var pname = pid && store0 && typeof store0.getProfileName === "function"
+                    ? String(store0.getProfileName(pid) || "") : "";
+                var puuid = pid && store0 && typeof store0.getProfileUuid === "function"
+                    ? store0.getProfileUuid(pid) : null;
+                badge.textContent = pid
+                    ? "Recording as: " + (pname || "your profile") +
+                      (puuid ? " · profile " + puuid : "")
+                    : "Not recording — no own profile is active for this widget.";
+                container.appendChild(badge);
+            }
             var hostEl = document.createElement("div");
             hostEl.className = "sx-canonical-host";
             hostEl.setAttribute("data-canonical-topic", topicId);

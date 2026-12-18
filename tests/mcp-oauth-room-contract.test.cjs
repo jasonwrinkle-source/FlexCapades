@@ -174,8 +174,8 @@ test("room contract: create/poll/ack/close, hashed secrets, expiry, agenda", () 
     assert.ok(lib.includes("function cap_bind_room"), "bind_room logic");
     assert.ok(lib.includes("function cap_record_focus_event"), "focus events");
     assert.ok(lib.includes("'in_agenda'"), "outside-agenda flagged, still an event");
-    assert.ok(lib.includes("($inAgenda ? 'not_required' : 'pending')"),
-        "host approves outside-agenda focus");
+    assert.ok(lib.includes("'host_approval' => $source === 'mcp-chat'\n            ? 'not_required'"),
+        "outside-agenda focus needs no host Allow (Jason 2026-12-18)");
     assert.ok(mcp.includes("cap_record_focus_event((string)$args['room_binding']"),
         "show_topic records focus event when bound");
 });
@@ -374,4 +374,42 @@ test("breadcrumbs: record_breadcrumb tool, breadcrumb_sync, no focus theft", () 
     assert.ok(lib.includes("($event['type'] ?? 'focus') === 'focus'"),
         "breadcrumb ack never becomes current_focus");
     assert.ok(mcp.includes("never record your own steelman/hypothesis as testimony"));
+});
+
+test("live room config Tier 1+2+3: one typed tool, Allow gates, consent keys impossible", () => {
+    assert.ok(mcp.includes("'name' => 'update_room_config'"), "tool listed");
+    assert.ok(mcp.includes("'update_room_config' => 'capades.write'"), "write scope");
+    for (const field of ["facilitator_mode", "form", "operation", "mode", "delivery",
+            "presentation", "length_unit", "detail", "explicitness", "timing_steps",
+            "agenda_topic_ids", "agenda_add_topic_ids", "agenda_remove_topic_ids",
+            "guide_text", "brief"]) {
+        assert.ok(lib.includes(`'${field}'`), "allowlisted field " + field);
+        assert.ok(mcp.includes(`'${field}' =>`), "typed schema field " + field);
+    }
+    // Consent/identity are not configuration: no such keys anywhere
+    // in the allowlist, unknown keys reject the whole update.
+    assert.ok(lib.includes("unknown config field"), "unknown keys reject");
+    assert.ok(lib.includes("sharing, Veil, admission, identity and e-sign are never live-configurable"));
+    const allowlist = lib.slice(lib.indexOf("const CAP_CONFIG_KEYS"), lib.indexOf("function cap_config_topic_ids"));
+    for (const banned of ["sharing", "veil", "admission", "e_sign", "profile"]) {
+        assert.ok(!allowlist.includes(banned), "no consent key " + banned);
+    }
+    // Host session only: binding required, age gate enforced,
+    // agenda IDs must be real topics on the room map.
+    assert.ok(mcp.includes("only the host session connected chat AI may write config"));
+    assert.ok(mcp.includes("cap_room_age_gate_ok($room)"), "Sex gate on config");
+    assert.ok(mcp.includes("find_topic_or_proposed($room['skin'], $tid"), "topic IDs validated");
+    assert.ok(lib.includes("function cap_record_config_event"));
+    assert.ok(lib.includes("function cap_config_needs_allow"));
+    assert.ok(lib.includes("'host_approval' => $needsAllow ? 'pending' : 'pending_host_ack'"));
+    // room_status carries config + seq + ack state.
+    assert.ok(lib.includes("'config_sync' => cap_config_sync_state($room)"));
+    assert.ok(lib.includes("'config_seq' => $room['config_seq'] ?? 0"));
+    assert.ok(mcp.includes("config_sync=pending_host_approval"), "pending is not applied");
+    // Host forward + create carry config; guide/brief bodies scrubbed.
+    assert.ok(lib.includes("$action === 'host_config'"));
+    assert.ok(lib.includes("cap_config_public($ev2['config'])"), "bodies scrubbed after ruling");
+    assert.ok(lib.includes("guide/brief bodies stay on the host"));
+    // A host focus move must not supersede a pending config request.
+    assert.ok(lib.includes("if (($event['type'] ?? 'focus') !== 'focus') continue;"));
 });

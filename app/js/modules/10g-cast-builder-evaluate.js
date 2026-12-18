@@ -1,9 +1,9 @@
 /* ================================================================
-   10g-cast-builder-evaluate.js — Cast Builder, Evaluate stage
+   10g-cast-builder-evaluate.js — Scene Stager, Evaluate stage
    (2026-12-05, owner-authorized initial technical stage).
 
    Transient eligible pair/reference recommendations only. This is
-   NOT Complete or Build: no search over casts, no automatic
+   NOT Complete or Build: no search over groups, no automatic
    additions, no saved cast, no inferred consent. Manual selection
    is always possible — every candidate is returned selectable,
    qualified or not.
@@ -26,7 +26,7 @@
      productive tension (Circle Minus, mutual receptivity required;
      zero/missing receptivity never qualifies), coverage of the
      explicit topic set. No weighted score, no group metric, no
-     combined Cast Score is invented; unsupported metrics are
+     combined Group Score is invented; unsupported metrics are
      reported unavailable. Unscoped canonical pair aggregates are
      never passed through; canonical scores show unavailable here
      rather than leaking hidden-topic influence.
@@ -242,7 +242,7 @@
                     uncoveredTopicIds: authorizedExplicit.filter(function (t) { return coveredExplicit.indexOf(t) < 0; }) } : null,
                 unknownTopicIds: unknown,
                 canonicalScores: null,
-                unavailableMetrics: ["group metrics", "weighted cast score", "canonical pair scores (no scoped aggregate)"],
+                unavailableMetrics: ["group metrics", "weighted group score", "canonical pair scores (no scoped aggregate)"],
                 rationale: rationale
             });
         });
@@ -264,11 +264,380 @@
         };
     }
 
+    /* ---------- Scene Stager: preregistration + profiles ----------
+       (2026-12-17) Scene Stager is the primary group/roster/
+       profile selection-management interface. The hypermap keeps
+       the active-profile tabs (switch) and a Scene Stager link.
+       Expected group persists via the Sentinel preregistration
+       store (same localStorage record the room reads). */
+    function preregStore() {
+        var api = window.SX && window.SX.sxSentinelRoom;
+        if (api && api.loadPreregistered) return api;
+        return {
+            loadPreregistered: function () {
+                try {
+                    var o = JSON.parse(window.localStorage.getItem("sxPreregisteredGroup.v1") || "null");
+                    return (o && o.entries) || [];
+                } catch (e) { return []; }
+            },
+            savePreregistered: function (entries) {
+                try { window.localStorage.setItem("sxPreregisteredGroup.v1",
+                    JSON.stringify({ version: 1, entries: entries })); } catch (e) {}
+                return entries;
+            },
+            preregisteredContributedTopics: function () { return []; }
+        };
+    }
+    function escHtml(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+    }
+    function mountGroupBuilder(host) {
+        if (!host || document.getElementById("groupBuilderPanel")) return;
+        var panel = document.createElement("section");
+        panel.id = "groupBuilderPanel";
+        panel.innerHTML =
+            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut. The profiles listed here are the group, in hypermap tab order; the top profile is the host. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start. Steps past creating the room are optional; listed profiles are the group, top is Host.">Scene Stager — room &amp; profiles</h3>' +
+            '<p data-group-recording-as></p>' +
+            '<p data-group-room-shell></p>' +
+            '<div data-group-room-qr></div>' +
+            '<h4 title="Same order as the hypermap tabs. Drag a name to reorder — the top profile is the Host. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Same order as the hypermap tabs. Drag to reorder — top is Host. Double-click to edit.">Profiles on this device</h4>' +
+            '<ul data-group-profiles style="list-style:none;padding-left:0"></ul>' +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn" data-group-add-profile aria-haspopup="true" aria-expanded="false" aria-label="Add a profile">+</button>' +
+            '<span data-group-add-menu hidden>' +
+            '<button type="button" class="action-btn" data-group-action="newBlankProfile">New profile</button> ' +
+            '<button type="button" class="action-btn" data-group-action="importProfileChoice">Scan or Import</button> ' +
+            '<button type="button" class="action-btn" data-group-action="loadSavedProfileChoice">Load saved profile\u2026</button> ' +
+            '<button type="button" class="action-btn" data-group-action="loadSampleProfileChoice">Samples\u2026</button>' +
+            "</span></div>" +
+            '<p data-group-contributed></p>' +
+            '<p data-group-status role="status"></p>';
+        host.insertBefore(panel, host.firstChild);
+        function status(msg) {
+            var el = panel.querySelector("[data-group-status]");
+            if (el) el.textContent = msg;
+        }
+        function entries() { return preregStore().loadPreregistered(); }
+        function save(list) {
+            preregStore().savePreregistered(list); render(); renderPlanningSummaries();
+            var api = window.SX && window.SX.sxSentinelRoom;
+            if (api && api.refreshExpectedGroupToRoom) {
+                api.refreshExpectedGroupToRoom().catch(function () {});
+            }
+        }
+        function roomShell() {
+            var api = window.SX && window.SX.sxSentinelRoom;
+            var sess = api && api._ui && api._ui.session;
+            return sess && sess.role === "host" ? sess : null;
+        }
+        var qrForCode = null;
+        function renderRoomQr(shell) {
+            var slot = panel.querySelector("[data-group-room-qr]");
+            if (!slot) return;
+            if (!shell) { slot.innerHTML = ""; qrForCode = null; return; }
+            if (qrForCode === shell.code && slot.querySelector("img")) return;
+            qrForCode = shell.code;
+            slot.innerHTML = '<p><strong>Guests scan to join room ' + escHtml(shell.code) + ':</strong></p>' +
+                '<div data-group-qr-img aria-label="QR code to join this room"></div>' +
+                '<p data-group-join-link style="word-break:break-all"></p>';
+            var api = window.SX && window.SX.sxSentinelRoom;
+            if (!api || !api.hostJoinLink) return;
+            api.hostJoinLink().then(function (link) {
+                if (!link || qrForCode !== shell.code) return;
+                var linkEl = slot.querySelector("[data-group-join-link]");
+                if (linkEl) linkEl.textContent = "Join link: " + link;
+                var imgSlot = slot.querySelector("[data-group-qr-img]");
+                if (imgSlot && window.QRCode && typeof window.QRCode.toDataURL === "function") {
+                    window.QRCode.toDataURL(link, { width: 240, margin: 2 }).then(function (url) {
+                        if (qrForCode === shell.code)
+                            imgSlot.innerHTML = '<img alt="QR code to join this room" width="240" height="240" src="' + url + '">';
+                    }).catch(function () { /* link + code still work */ });
+                }
+            }).catch(function () {});
+        }
+        function render() {
+            var shell = roomShell();
+            renderRoomQr(shell);
+            panel.querySelector("[data-group-room-shell]").innerHTML = shell
+                ? "Room: <strong>" + escHtml(shell.code) + "</strong>" +
+                  (shell.agenda ? " · agenda loaded" : " · lobby (plan loads automatically on entry/start)") +
+                  " — guests may already be waiting in its lobby. " +
+                  '<button type="button" class="action-btn" data-group-plan="setter">Plan in Scene Setter</button> ' +
+                  '<button type="button" class="action-btn" data-group-plan="scribe">Plan in Scene Scribe</button> ' +
+                  '<button type="button" class="action-btn primary" data-group-open-room>Open room (QR + start)</button>'
+                : 'No room yet — <button type="button" class="action-btn primary" data-group-create-room>Create room here (code + QR)</button> ' +
+                  "then arrange the profiles below.";
+            var b = window.__sxCastBuilderHost || null;
+            var profiles = b && b.profiles ? b.profiles() : [];
+            var store = window.FlexcapadesStore;
+            var activeId = store && store.getActiveProfileId ? store.getActiveProfileId() : null;
+            var active = profiles.filter(function (p) { return p.id === activeId; })[0];
+            panel.querySelector("[data-group-recording-as]").innerHTML = active
+                ? "Recording as: <strong>" + escHtml(active.name) + "</strong>" +
+                  (active.uuid ? " · profile <code>" + escHtml(active.uuid) + "</code>" : "")
+                : "Not recording — no own profile is active. Create or load one below.";
+            /* Tab order is the group order (Jason, 2026-12-18):
+               profiles show in hypermap tab order, each listed
+               profile has a hypermap tab, names drag to reorder,
+               and the top profile is the host. Host profile IS
+               the active Recording-as profile, so if tab order
+               and active disagree on entry, active moves to top. */
+            var orderedIds = typeof window.sxProfileDisplayOrderIds === "function"
+                ? window.sxProfileDisplayOrderIds(profiles.map(function (p) { return p.id; }))
+                : profiles.map(function (p) { return p.id; });
+            var byId = {};
+            profiles.forEach(function (p) { byId[p.id] = p; });
+            var orderedProfiles = orderedIds.map(function (id) { return byId[id]; }).filter(Boolean);
+            if (active && orderedProfiles.length && orderedProfiles[0].id !== active.id &&
+                typeof window.sxMoveProfileTab === "function") {
+                window.sxMoveProfileTab(active.id, orderedProfiles[0].id);
+                orderedIds = window.sxProfileDisplayOrderIds(profiles.map(function (p) { return p.id; }));
+                orderedProfiles = orderedIds.map(function (id) { return byId[id]; }).filter(Boolean);
+            }
+            var hostId = orderedProfiles.length ? orderedProfiles[0].id : null;
+            /* Contributed topics ride listed profiles directly
+               (expected-group panel removed 2026-12-18): per-profile
+               sharing scope persists as localOnly entries — never
+               sent to guests as expected seats. */
+            var prior = entries();
+            var priorByLocal = {};
+            prior.forEach(function (e) { if (e.profileLocalId) priorByLocal[e.profileLocalId] = e; });
+            var list = orderedProfiles.filter(function (p) {
+                return p.id !== hostId && p.sourceClass !== "derived-group";
+            }).map(function (p) {
+                var old = priorByLocal[p.id] || {};
+                return { entryId: old.entryId || ("listed-" + (p.uuid || p.id)),
+                    name: p.name, profileUuid: p.uuid || null,
+                    profileLocalId: p.id, source: "existing",
+                    sharingScope: old.sharingScope === "group" ? "group" : "private",
+                    roomCode: shell ? shell.code : (old.roomCode || null),
+                    localOnly: true };
+            });
+            var keptExpected = prior.filter(function (e) { return !e.localOnly && e.source === "placeholder"; });
+            var merged = keptExpected.concat(list);
+            if (JSON.stringify(merged) !== JSON.stringify(prior)) {
+                preregStore().savePreregistered(merged);
+            }
+            var scopeByLocal = {};
+            list.forEach(function (e) { scopeByLocal[e.profileLocalId] = e.sharingScope; });
+            panel.querySelector("[data-group-profiles]").innerHTML = orderedProfiles.length
+                ? orderedProfiles.map(function (p, idx) {
+                    var isHost = idx === 0;
+                    return '<li data-group-profile-id="' + escHtml(p.id) + '" draggable="true" ' +
+                        'title="Drag to reorder — top is Host. Double-click to edit">' +
+                        '<button type="button" class="action-btn" data-group-close-profile="' + escHtml(p.id) +
+                        '" aria-label="Close out ' + escHtml(p.name) + '" title="Close out this profile">\u00d7</button> ' +
+                        '<strong data-group-profile-name>' + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +
+                        (p.uuid ? " · <code>" + escHtml(p.uuid) + "</code>" : "") +
+                        (isHost ? " · <strong>Host · Recording as</strong>" :
+                            ' <label>Topic sharing <select data-group-scope-profile="' + escHtml(p.id) + '">' +
+                            '<option value="private"' + (scopeByLocal[p.id] !== "group" ? " selected" : "") + ">private</option>" +
+                            '<option value="group"' + (scopeByLocal[p.id] === "group" ? " selected" : "") + ">group-shared opt-in</option>" +
+                            "</select></label>") +
+                        "</li>";
+                }).join("")
+                : "<li>No profiles opened yet.</li>";
+            var api = preregStore();
+            var contributed = api.preregisteredContributedTopics && b
+                ? api.preregisteredContributedTopics(list, {
+                    veilAllowedTopicIds: function (id) { return b.veilAllowedTopicIds(id); },
+                    ratedTopicIds: function (id) { return b.targetRatedTopicIds("opened:" + id); },
+                    topicLabel: function (tid) { return tid; }
+                }) : [];
+            panel.querySelector("[data-group-contributed]").textContent = contributed.length
+                ? "Contributed planning topics (group-shared, Veil-allowed, host-local source): " +
+                  contributed.map(function (c) { return c.topicId + " (from " + c.from.join(", ") + ")"; }).join("; ")
+                : "No contributed topics yet — set a listed profile to group-shared opt-in and its Veil-allowed rated topics will contribute.";
+        }
+        panel.addEventListener("click", function (ev) {
+            var t = ev.target;
+            if (!t || !t.getAttribute) return;
+            if (t.hasAttribute && t.hasAttribute("data-group-create-room")) {
+                var roomApi = window.SX && window.SX.sxSentinelRoom;
+                if (!roomApi || !roomApi.createRoomShell) { status("Room tools are still loading — try again in a moment."); return; }
+                t.disabled = true; status("Creating room…");
+                roomApi.createRoomShell().then(function (sess) {
+                    render();
+                    status("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Arrange the profiles below or plan when ready; both optional.");
+                }).catch(function (e) {
+                    t.disabled = false;
+                    status((e && e.error) || "Could not create the room.", true);
+                });
+                return;
+            }
+            var planTarget = t.getAttribute && t.getAttribute("data-group-plan");
+            if (planTarget) {
+                var item = document.querySelector('#viewNavMenu [data-view-target="' + planTarget + '"]');
+                if (item) item.click();
+                else status("That planner is unavailable in this view.");
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-open-room")) {
+                var openRoom = function () {
+                    if (window.SX && typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
+                    else { var ri = document.querySelector('#viewNavMenu [data-view-target="safety"]'); if (ri) ri.click(); }
+                };
+                var roomApi2 = window.SX && window.SX.sxSentinelRoom;
+                if (roomApi2 && roomApi2.bindAgendaToRoom)
+                    roomApi2.bindAgendaToRoom({ quiet: true }).then(openRoom, openRoom);
+                else openRoom();
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-go-sentinel")) {
+                if (window.SX && typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
+                else { var si = document.querySelector('#viewNavMenu [data-view-target="safety"]'); if (si) si.click(); }
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-add-profile")) {
+                var menu = panel.querySelector("[data-group-add-menu]");
+                if (menu) {
+                    menu.hidden = !menu.hidden;
+                    t.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+                }
+                return;
+            }
+            var closeProfile = t.getAttribute("data-group-close-profile");
+            if (closeProfile) {
+                var closeBtn = document.querySelector(
+                    '#profileTabs [data-close-profile="' + closeProfile + '"]');
+                if (closeBtn) { closeBtn.click(); status("Profile closed out."); }
+                else status("That profile has no open tab to close.");
+                setTimeout(render, 300);
+                return;
+            }
+            var action = t.getAttribute("data-group-action");
+            if (action) {
+                var target = document.getElementById(action);
+                if (target) { target.click(); status("Opened " + t.textContent + " — the profile lands back here in Scene Stager."); }
+                else status(t.textContent + " is unavailable in this view; use the hypermap profile menu.");
+                return;
+            }
+        });
+        var dragProfileId = null;
+        panel.addEventListener("dragstart", function (ev) {
+            var li = ev.target && ev.target.closest
+                ? ev.target.closest("[data-group-profile-id]") : null;
+            if (!li || (ev.target.closest && ev.target.closest("button,select,input"))) return;
+            dragProfileId = li.getAttribute("data-group-profile-id");
+            if (ev.dataTransfer) {
+                ev.dataTransfer.setData("text/plain", dragProfileId);
+                ev.dataTransfer.effectAllowed = "move";
+            }
+        });
+        panel.addEventListener("dragover", function (ev) {
+            var li = ev.target && ev.target.closest
+                ? ev.target.closest("[data-group-profile-id]") : null;
+            if (li && dragProfileId) ev.preventDefault();
+        });
+        panel.addEventListener("drop", function (ev) {
+            var li = ev.target && ev.target.closest
+                ? ev.target.closest("[data-group-profile-id]") : null;
+            if (!li) return;
+            ev.preventDefault();
+            var id = dragProfileId ||
+                (ev.dataTransfer && ev.dataTransfer.getData("text/plain"));
+            var targetId = li.getAttribute("data-group-profile-id");
+            dragProfileId = null;
+            if (!id || id === targetId || typeof window.sxMoveProfileTab !== "function") return;
+            var beforeTop = panel.querySelector("[data-group-profile-id]");
+            var beforeHostId = beforeTop && beforeTop.getAttribute("data-group-profile-id");
+            window.sxMoveProfileTab(id, targetId);
+            var b = window.__sxCastBuilderHost || null;
+            var profs = b && b.profiles ? b.profiles() : [];
+            var order = typeof window.sxProfileDisplayOrderIds === "function"
+                ? window.sxProfileDisplayOrderIds(profs.map(function (x) { return x.id; })) : [];
+            var newHost = profs.filter(function (x) { return x.id === order[0]; })[0];
+            if (newHost && newHost.id !== beforeHostId) {
+                var tab = document.querySelector('#profileTabs button[data-view="' + newHost.id + '"]');
+                if (tab) tab.click();
+                else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(newHost.id);
+                status("Host changed: " + newHost.name + " is now top — Host \u00b7 Recording as " +
+                    newHost.name + (roomShell()
+                        ? ". The open room announces the host-profile change; ratings already made stay on the profile that made them."
+                        : "."));
+            } else {
+                status("Profile order updated — hypermap tabs follow the same order.");
+            }
+            render();
+        });
+        panel.addEventListener("dragend", function () { dragProfileId = null; });
+        panel.addEventListener("dblclick", function (ev) {
+            var li = ev.target && ev.target.closest
+                ? ev.target.closest("[data-group-profile-id]") : null;
+            if (!li) return;
+            var pid = li.getAttribute("data-group-profile-id");
+            var tab = document.querySelector('#profileTabs button[data-view="' + pid + '"]');
+            if (tab) tab.click();
+            else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(pid);
+            var edit = document.getElementById("editCenterProfile");
+            if (edit) { edit.click(); status("Editing profile — it is now active, so it moves to the top as Host."); }
+            else status("Profile editor is unavailable in this view.");
+            render();
+        });
+        panel.addEventListener("change", function (ev) {
+            var t = ev.target;
+            var profileId = t && t.getAttribute && t.getAttribute("data-group-scope-profile");
+            if (!profileId) return;
+            save(entries().map(function (e) {
+                if (e.profileLocalId === profileId) e.sharingScope = t.value === "group" ? "group" : "private";
+                return e;
+            }));
+            status(t.value === "group"
+                ? "Group-shared opt-in set: Veil-allowed rated topics from this host-local profile now contribute to planning."
+                : "Private: this profile contributes no topics to planning.");
+        });
+        render();
+        panel.__sxRenderGroup = render;
+        return panel;
+    }
+    /* Setter/Scribe planning sees the listed Stager profiles. */
+    function renderPlanningSummaries() {
+        var list = preregStore().loadPreregistered();
+        var b = window.__sxCastBuilderHost || null;
+        var api = preregStore();
+        var contributed = api.preregisteredContributedTopics && b
+            ? api.preregisteredContributedTopics(list, {
+                veilAllowedTopicIds: function (id) { return b.veilAllowedTopicIds(id); },
+                ratedTopicIds: function (id) { return b.targetRatedTopicIds("opened:" + id); },
+                topicLabel: function (tid) { return tid; }
+            }) : [];
+        var store = window.FlexcapadesStore;
+        var activeId = store && store.getActiveProfileId ? store.getActiveProfileId() : null;
+        var activeName = activeId && store.getProfileName ? store.getProfileName(activeId) : "";
+        var text = "Recording as: " + (activeName || "no own profile active") +
+            " · Scene Stager profiles: " +
+            (list.length ? list.map(function (e) {
+                return e.name + (e.localOnly ? "" : e.boundSeatId ? " [live]" : " [expected]");
+            }).join(", ") : "none listed yet") +
+            (contributed.length
+                ? " · Contributed topics (group-shared, Veil-allowed, host-local): " +
+                  contributed.map(function (c) { return c.topicId; }).join(", ")
+                : " · No contributed topics (private/Veiled excluded)");
+        [["negotiationDialog", "setterPreregSummary"],
+         ["scribeChoiceDialog", "scribePreregSummary"]].forEach(function (pair) {
+            var dlg = document.getElementById(pair[0]);
+            if (!dlg) return;
+            var el = document.getElementById(pair[1]);
+            if (!el) {
+                el = document.createElement("p");
+                el.id = pair[1];
+                el.className = "safety-hint";
+                el.setAttribute("data-prereg-planning-summary", "");
+                var head = dlg.querySelector(".dialog-head") || dlg;
+                head.appendChild(el);
+            }
+            if (el.textContent !== text) el.textContent = text;
+        });
+    }
     // --- Panel (mounts in Scene Scout view when present; falls back to
     // Scribe dialog for legacy/unit-test harnesses without #sceneScoutDialog) ---
     function mountPanel() {
         var view = document.getElementById("sceneScoutDialog") || document.getElementById("scribeChoiceDialog");
         var host = (view && view.querySelector && view.querySelector(".dialog-body")) || view;
+        try { mountGroupBuilder(host); renderPlanningSummaries(); }
+        catch (e) { /* legacy harness without full DOM: Evaluate still mounts */ }
         if (!host || document.getElementById("castBuilderEvaluatePanel")) return;
         var panel = document.createElement("section");
         panel.id = "castBuilderEvaluatePanel";
@@ -503,7 +872,16 @@
         // user interacted) and clears stale results on scope change;
         // refresh() is a no-op rebuild-wise when the signature holds.
         if (typeof setInterval === "function") {
-            setInterval(function () { refresh(); }, 1000);
+            setInterval(function () {
+                refresh();
+                var gp = document.getElementById("groupBuilderPanel");
+                if (gp && gp.__sxRenderGroup &&
+                    !(document.activeElement && gp.contains(document.activeElement) &&
+                      /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) {
+                    gp.__sxRenderGroup();
+                }
+                renderPlanningSummaries();
+            }, 1000);
         }
         refresh();
         panel.querySelector("#castBuilderRun").addEventListener("click", function () {
@@ -567,7 +945,30 @@
         });
     }
 
-    window.__sxCastBuilder = { evaluate: evaluate, ROLES: ROLES, version: 2, mountPanel: mountPanel };
+    /* One click (2026-12-18): open Scene Stager with the room
+       already open and its join QR displayed. Creates the shell
+       when none exists; casting below stays optional. */
+    function openRoomWithQr() {
+        mountPanel();
+        var panel = document.getElementById("groupBuilderPanel");
+        var statusEl = panel && panel.querySelector("[data-group-status]");
+        function say(msg) { if (statusEl) statusEl.textContent = msg; }
+        var api = window.SX && window.SX.sxSentinelRoom;
+        if (!api || !api.createRoomShell) { say("Room tools are still loading — try again in a moment."); return Promise.resolve(null); }
+        say("Opening room…");
+        return api.createRoomShell().then(function (sess) {
+            if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
+            say("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Arrange the profiles below or plan when ready; both optional.");
+            if (panel && panel.scrollIntoView) panel.scrollIntoView({ block: "start" });
+            return sess;
+        }).catch(function (e) {
+            say((e && e.error) || "Could not open the room.");
+            return null;
+        });
+    }
+    window.__sxCastBuilder = { evaluate: evaluate, ROLES: ROLES, version: 2, mountPanel: mountPanel,
+        mountGroupBuilder: mountGroupBuilder, renderPlanningSummaries: renderPlanningSummaries,
+        openRoomWithQr: openRoomWithQr };
     if (typeof document !== "undefined") {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPanel);
         else mountPanel();

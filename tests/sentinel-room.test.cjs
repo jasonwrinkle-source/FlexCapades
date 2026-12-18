@@ -55,7 +55,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(room.parseRoomQrPayload("https://quest.capades.io/#room=K7QX"), null);
   assert.strictEqual(room.parseRoomQrPayload("not a room qr"), null);
   const qrRoomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
-  assert.match(qrRoomSrc, /data-room-qr-scan>Scan host QR code/);
+  assert.match(qrRoomSrc, /data-room-qr-scan[^>]*>Scan host QR code/);
   assert.match(qrRoomSrc, /capture="environment" data-room-qr-file/);
   assert.match(qrRoomSrc, /getUserMedia\(\{\s*video: \{ facingMode: \{ ideal: "environment" \} \}/);
   assert.match(qrRoomSrc, /No camera\? Type code \+ key phrase/);
@@ -282,8 +282,13 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(binding.mcpRoomCode, "MCP123");
   const createBody = mcpBodies.find((b) => b.action === "create");
   assert.deepStrictEqual(Object.keys(createBody).sort(),
-    ["action", "age_gate_attested_18_plus", "agenda", "agenda_detail",
+    ["action", "age_gate_attested_18_plus", "agenda", "agenda_detail", "config",
      "host_profile_uuid", "room_code", "skin"]);
+  assert.strictEqual(createBody.config.facilitator_mode, "guide",
+    "initial live config rides the create payload");
+  assert.deepStrictEqual(createBody.config.agenda_topic_ids, agenda.topicIds);
+  assert.ok(!("guide_text" in createBody.config) && !("brief" in createBody.config),
+    "host guide/brief bodies never upload at create");
   assert.strictEqual(createBody.age_gate_attested_18_plus, false,
     "vanilla room carries no age-gate attestation");
   assert.strictEqual(createBody.room_code, "K7QX");
@@ -324,6 +329,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(prompt, /By default you receive no taps, counts, or names/);
   assert.match(prompt, /never speak a receipt/);
   assert.match(prompt, /xqu0076 — Character Mortality/);
+  assert.match(prompt, /LIVE ROOM CONFIGURATION/);
+  assert.match(prompt, /update_room_config\(room_binding=/);
+  assert.match(prompt, /pending_host_approval is NOT applied/);
   assert.ok(!prompt.includes("shh-secret"), "host secret never rides in the copied prompt");
 
   // Sex MCP is adult-room-only: host attestation rides the create
@@ -382,24 +390,17 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.ok(!ack.state_text.includes("Ada"), "ack state carries no names");
   assert.ok(!ack.state_text.includes("99"), "ack state carries no individual ratings");
 
-  // Outside-agenda topic waits for the host's Allow. The room
-  // service's ack IS the decision, so no ack is sent while pending;
-  // the Allow sends the applied/approve ack for the same seq.
-  const acksBeforePending = acks().length;
+  // Outside-agenda topic moves freely, no host Allow tap (Jason
+  // 2026-12-18): facilitator explores any map topic, it joins the
+  // agenda, host vetoes after by moving back. Ack applied/approve.
   pollResponse = { ok: true,
     events: [{ seq: 2, skin: "questcapades", topic_id: "xqu9999", at: "2026-12-16T18:56:00Z" }] };
   await room.pollMcpOnce();
-  assert.strictEqual(mcpHost.focus.topicId, "xqu0076", "outside-agenda MCP topic must not move phones yet");
-  assert.strictEqual(mcpHost.pendingFocus.topicId, "xqu9999");
-  assert.strictEqual(mcpHost.pendingFocus.source, "mcp-chat");
-  assert.strictEqual(acks().length, acksBeforePending,
-    "pending-allow must not ack as approval on the room service");
-  await room.allowPendingFocus();
-  assert.strictEqual(mcpHost.focus.topicId, "xqu9999");
-  const allowSync = mcpBodies.filter((b) => b.action === "host_focus").at(-1);
-  assert.deepStrictEqual([allowSync.topic_id, allowSync.source],
-    ["xqu9999", "host-allow"],
-    "Allow lands the outside topic in canonical room state");
+  assert.strictEqual(mcpHost.focus.topicId, "xqu9999",
+    "outside-agenda MCP topic moves phones without Allow");
+  assert.strictEqual(mcpHost.pendingFocus, null);
+  assert.ok(mcpHost.agenda.topicIds.includes("xqu9999"),
+    "explored topic joins the agenda");
   ack = acks().at(-1);
   assert.deepStrictEqual([ack.seq, ack.status, ack.decision], [2, "applied", "approve"]);
 
@@ -840,7 +841,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   await room.createMcpBinding();
   const richCreate = richBodies.find((b) => b.action === "create");
   assert.deepStrictEqual(Object.keys(richCreate).sort(),
-    ["action", "age_gate_attested_18_plus", "agenda", "agenda_detail",
+    ["action", "age_gate_attested_18_plus", "agenda", "agenda_detail", "config",
      "host_profile_uuid", "room_code", "skin"]);
   const richCreateJson = JSON.stringify(richCreate);
   for (const leak of ["BRIEF-SECRET", "FULL MAP APPENDIX", "voice-2", "ILLUSTRATION"]) {
@@ -930,7 +931,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.match(roomSrc, /data-room-details/);
   assert.match(roomSrc, /sx-room-guest-focus/);
-  const guestHtmlAt = roomSrc.indexOf("topicHtml + identityHtml");
+  const guestHtmlAt = roomSrc.indexOf("identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s) + topicHtml");
   assert.ok(guestHtmlAt > -1 && guestHtmlAt <
     roomSrc.indexOf("data-room-details", guestHtmlAt),
     "guest topic/widget renders before Room details disclosure");
@@ -938,6 +939,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 
   // ---- Opt-in rating sharing: private default, host/group,
   // agenda/all-map scope, Veil override, revoke ----
+  assert.match(roomSrc, /title="Private by default\. Opt in only if you want/, "rating-sharing explanation lives in tooltip");
+  assert.ok(!roomSrc.includes("<strong>Rating sharing</strong> — private by default"), "no rating-sharing explanation in body");
+  assert.match(roomSrc, /data-room-share-audience/, "sharing controls stay visible");
   assert.deepStrictEqual(room.defaultShareConsent(),
     { audience: "private", scope: "agenda", veiled: false, seq: 0 });
   assert.strictEqual(room.roomShareCeiling({ distribution: "host" }), "host");
@@ -1187,6 +1191,103 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "host button wired in room UI");
 
 
+
+  // Live room configuration Tier 1+2+3 (2026-12-18): one typed
+  // config both directions, Allow gates, consent keys impossible.
+  {
+    const cfgHost = new room.Session("host");
+    cfgHost.code = "CFG1"; cfgHost.hostId = cfgHost.me; cfgHost.name = "Host Person";
+    cfgHost.agenda = room.normalizeAgenda({
+      skin: "questcapades", operation: "exploration", mode: "co_explore",
+      source: "Scribe scope",
+      steps: [{ start: 0, end: 300, activity: "Open", note: "", topicIds: ["xqu0076"] },
+              { start: 300, end: 600, activity: "Next", note: "", topicIds: ["xqu0010"] }],
+      topicIds: ["xqu0076", "xqu0010"],
+    }, catalog);
+    cfgHost.questions = room.agendaQuestions(cfgHost.agenda);
+    cfgHost.info = { approval: false, distribution: "host", skin: "questcapades",
+      agenda: cfgHost.agenda, questions: cfgHost.questions };
+    const cfgSelf = cfgHost.member(cfgHost.me);
+    cfgSelf.name = "Host Person"; cfgSelf.admitted = true;
+    const cfgPosts = [];
+    cfgHost.post = async (kind) => { cfgPosts.push(kind); return { ok: true }; };
+    const prevSession = room._ui.session, prevCtx = room._ui.promptContext;
+    room._ui.session = cfgHost;
+    room._ui.promptContext = { form: "discussion", operation: "exploration",
+      mode: "co_explore", explicitness: 2, topicIds: ["xqu0076", "xqu0010"],
+      brief: "Original brief. Limits bind." };
+    // Allowlist: consent/identity keys reject the whole update.
+    assert.strictEqual(room.normalizeRoomConfig({ sharing: "group" }), null);
+    assert.strictEqual(room.normalizeRoomConfig({ veil: false }), null);
+    assert.strictEqual(room.normalizeRoomConfig({ facilitator_mode: "bogus" }), null);
+    assert.strictEqual(room.normalizeRoomConfig({ explicitness: 9 }), null);
+    assert.deepStrictEqual(room.normalizeRoomConfig({ form: "story" }), { form: "story" });
+    // Conduct changes apply without Allow; scope/boundary waits.
+    assert.strictEqual(room.configNeedsAllow({ facilitator_mode: "moderate" }), false);
+    assert.strictEqual(room.configNeedsAllow({ agenda_topic_ids: ["xqu0010", "xqu0076"] }), false,
+      "reorder is conduct");
+    assert.strictEqual(room.configNeedsAllow({ agenda_remove_topic_ids: ["xqu0010"] }), false);
+    assert.strictEqual(room.configNeedsAllow({ agenda_add_topic_ids: ["xqu9999"] }), false,
+      "agenda adds never need an Allow tap");
+    assert.strictEqual(room.configNeedsAllow({ guide_text: "new" }), true);
+    assert.strictEqual(room.configNeedsAllow({ brief: "new" }), true);
+    assert.strictEqual(room.configNeedsAllow({ explicitness: 3 }), true, "raising waits");
+    assert.strictEqual(room.configNeedsAllow({ explicitness: 1 }), false, "lowering applies");
+    // Auto-apply conduct + reorder + timing, regenerated locally.
+    let res = await room.applyRoomConfig({
+      facilitator_mode: "moderate", form: "story", operation: "cross",
+      mode: "explore_each_other", delivery: "installments",
+      presentation: "dramatized", length: "5-7", length_unit: "pages",
+      detail: "detailed", agenda_topic_ids: ["xqu0010", "xqu0076"],
+      timing_steps: [{ start: 0, end: 600, activity: "Story", note: "",
+        topic_ids: ["xqu0010", "xqu0076"] }],
+    });
+    assert.strictEqual(res.ok, true);
+    assert.strictEqual(room.currentFacilitatorMode(null), "moderate");
+    assert.deepStrictEqual(cfgHost.agenda.topicIds, ["xqu0010", "xqu0076"]);
+    assert.strictEqual(cfgHost.agenda.operation, "cross");
+    assert.strictEqual(room._ui.promptContext.form, "story");
+    assert.strictEqual(room._ui.promptContext.presentation, "dramatized");
+    assert.ok(cfgPosts.includes("info"), "lean agenda rebroadcast sealed to guests");
+    // Unknown topic fails closed, nothing applied.
+    res = await room.applyRoomConfig({ agenda_add_topic_ids: ["xqu0000"] });
+    assert.strictEqual(res.ok, false);
+    assert.deepStrictEqual(cfgHost.agenda.topicIds, ["xqu0010", "xqu0076"]);
+    // MCP config event needing Allow: pending, no ack-as-approval,
+    // brief unchanged until host Allows; then applied + acked.
+    const cfgBodies = [];
+    room._setMcpTransport(async (body) => { cfgBodies.push(body); return { ok: true }; });
+    room._ui.mcp = { bindingId: "bind-cfg", hostSecret: "shh", stopped: false, afterSeq: 0, serverContract: true };
+    res = await room.applyMcpEvent({ seq: 41, type: "config", skin: "questcapades",
+      source: "mcp-chat", config: { brief: "Replacement brief.", explicitness: 4 } });
+    assert.strictEqual(res.needsApproval, true);
+    assert.strictEqual(room._ui.promptContext.brief, "Original brief. Limits bind.",
+      "brief not weakened before Allow");
+    assert.ok(cfgHost.pendingConfig, "pending config held for host");
+    assert.ok(!cfgBodies.some((b) => b.action === "ack" && b.seq === 41),
+      "pending-allow sends no ack on the room service");
+    await room.allowPendingConfig();
+    assert.strictEqual(room._ui.promptContext.brief, "Replacement brief.");
+    assert.strictEqual(room._ui.promptContext.explicitness, 4);
+    assert.ok(cfgBodies.some((b) => b.action === "ack" && b.seq === 41 && b.decision === "approve"));
+    // Reject path: guide replacement refused, current guide stays.
+    res = await room.applyMcpEvent({ seq: 42, type: "config", skin: "questcapades",
+      source: "mcp-chat", config: { guide_text: "0:00-5:00 Hijacked" } });
+    assert.strictEqual(res.needsApproval, true);
+    room.rejectPendingConfig();
+    assert.ok(!String(room._ui.promptContext.guideText || "").includes("Hijacked"));
+    assert.ok(cfgBodies.some((b) => b.action === "ack" && b.seq === 42 && b.decision === "reject"));
+    // Host forward carries conduct config, never guide/brief bodies.
+    room._ui.promptContext.guideText = "HOST LOCAL GUIDE";
+    await room.forwardConfigToMcp();
+    const fwd = cfgBodies.filter((b) => b.action === "host_config").at(-1);
+    assert.strictEqual(fwd.config.facilitator_mode, "moderate");
+    assert.ok(!JSON.stringify(fwd).includes("HOST LOCAL GUIDE"));
+    assert.ok(!JSON.stringify(fwd).includes("Replacement brief"));
+    room._ui.session = prevSession; room._ui.promptContext = prevCtx;
+    room.setFacilitatorMode("guide");
+  }
+
   // TaxoPolemics structure, breadcrumbs, scroll stability (2026-12-16).
   assert.match(prompt, /TAXOPOLEMICS STRUCTURE/);
   assert.match(prompt, /record_breadcrumb\(skin="questcapades"/);
@@ -1214,9 +1315,12 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(prompt, /Speaker introductions and name tags/);
   assert.match(prompt, /say their exact profile username aloud/);
   assert.match(prompt, /never assign a voice to a username by guessing/);
-  assert.match(prompt, /PUSH-TO-TALK COMMENTS/);
+  assert.match(prompt, /HOLD-TO-TALK COMMENTS/);
   assert.match(prompt, /picked_up_comments/);
-  assert.match(roomSrc, /data-room-push-talk/, "push-to-talk button on phones");
+  assert.match(roomSrc, /data-room-talk/, "one merged hold-to-talk control on phones");
+  assert.ok(!roomSrc.includes("data-room-push-talk"), "no duplicate hold-to-talk button");
+  assert.ok(!roomSrc.includes("data-room-close>Close room"), "no Close room button; room persists");
+  assert.match(roomSrc, /data-room-leave[^>]*>Leave room/, "Leave remains");
   assert.match(roomSrc, /data-room-send-comment/);
   assert.match(roomSrc, /SpeechRecognition/, "voice capture with text fallback");
   assert.match(roomSrc, /host_comment/, "host forwards comments to MCP record");
@@ -1226,7 +1330,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     topics: [], comments: [{ topicId: "xqu0068", text: "continuity matters" }] });
   assert.match(rcpt.text, /comment: xqu0068 \| continuity matters/,
     "own comments sync into own receipt");
-  assert.match(roomSrc, /Addressable participant usernames/);
+  assert.match(roomSrc, /LIVE participants/);
   assert.match(roomSrc, /Veiled participants: /);
   assert.match(roomSrc, /veil: !!m\.veil/, "roster carries veil flag for attribution privacy");
   assert.match(roomSrc, /hostIdentity\.name/, "host username copied from profile");
@@ -1250,6 +1354,49 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "reason list never force-scrolls to top on refresh/selection");
   assert.match(roomSrc, /data-room-reasons-topic/,
     "scroll anchor preserved per topic");
+
+  // ---- Room identity continuity (2026-12-17 live failure) ----
+  const seatStore = {};
+  window.localStorage = {
+    getItem: (k) => seatStore[k] || null,
+    setItem: (k, v) => { seatStore[k] = v; },
+  };
+  const idA = { uuid: "aaaaaaaa-1111-4111-8111-111111111111", pid: "p-a", name: "Jason" };
+  const seat1 = room.seatIdFor("client", "ROOM1", idA);
+  const seat2 = room.seatIdFor("client", "ROOM1", idA);
+  assert.strictEqual(seat1.id, seat2.id, "rejoin same browser+profile resumes same seat");
+  assert.strictEqual(seat2.resumed, true);
+  const seatOtherRoom = room.seatIdFor("client", "ROOM2", idA);
+  assert.notStrictEqual(seatOtherRoom.id, seat1.id, "seat is per-room");
+
+  const hostId = new room.Session("host");
+  hostId.code = "ROOM1"; hostId.hostId = hostId.me; hostId.name = "Host";
+  hostId.info = { approval: false, distribution: "host" };
+  hostId.post = async () => ({ ok: true });
+  const selfM = hostId.member(hostId.me); selfM.name = "Host"; selfM.admitted = true;
+  const joinEnv = { from: seat1.id, kind: "join" };
+  hostId.apply(joinEnv, { name: "Jason", pub: { kty: "EC" }, profileUuid: idA.uuid });
+  assert.strictEqual(hostId.members[seat1.id].admitted, true, "auto-admit no-approval room");
+  hostId.members[seat1.id].share = { audience: "group", scope: "agenda", veiled: false, seq: 3 };
+  // Reload/rejoin: same seat, consent and admission preserved, no third member.
+  hostId.apply(joinEnv, { name: "Jason", pub: { kty: "EC" }, profileUuid: idA.uuid, resumed: true });
+  assert.strictEqual(Object.keys(hostId.members).length, 2, "rejoin creates no duplicate member");
+  assert.strictEqual(hostId.members[seat1.id].share.audience, "group", "rejoin never resets consent");
+  // Same profile, second device: second seat, labelled, never merged.
+  hostId.apply({ from: "guest-second-device", kind: "join" },
+    { name: "Jason", pub: { kty: "EC" }, profileUuid: idA.uuid });
+  assert.strictEqual(Object.keys(hostId.members).length, 3, "second device is a visible second seat");
+  assert.strictEqual(room.duplicateProfileSeats(hostId).length, 1, "duplicate profile seats detected");
+  const label1 = room.memberLabel(hostId, hostId.members[seat1.id]);
+  const label2 = room.memberLabel(hostId, hostId.members["guest-second-device"]);
+  assert.notStrictEqual(label1, label2, "duplicate names get distinct seat labels");
+  assert.match(label1, /^Jason \(seat [A-Z0-9]{4}\)$/);
+  const snap = room.buildParticipantsSnapshot(hostId);
+  assert.strictEqual(snap.admitted_count, 3);
+  assert.strictEqual(snap.distinct_profile_count, 1, "host has no uuid here; guest profile counted once");
+  assert.strictEqual(snap.duplicate_profile_seats, 1);
+  assert.ok(snap.addressable.includes(label1) && snap.addressable.includes(label2),
+    "facilitator sees seat labels, so ghosts can address the right phone");
 
   room._setMcpTransport(null);
   room._ui.session = null;

@@ -827,8 +827,8 @@
                 r.disabled = mode !== "explore_each_other";
                 if (r.value === op) r.checked = true;
             });
-            const help = e.byId("setterModeHelp");
-            if (help) help.textContent = (ids || []).length < 2
+            const help = e.byId("setterModeLegend");
+            if (help) help.title = help.dataset.uiTooltip = (ids || []).length < 2
                 ? "Co-explore the map: no profile, a blank profile, and a single rating are the same exploration journey — ratings influence the route. Explore each other needs a second participant."
                 : mode === "co_explore"
                     ? "Co-explore the map together; recorded ratings influence the route. Explore each other unlocks Cross, Straight, and Circle Minus."

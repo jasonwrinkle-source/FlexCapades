@@ -70,7 +70,7 @@
 .view-nav-menu[hidden]{display:none}
 .view-nav-item{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:9px 12px;font-size:15.5px;font-weight:600;text-align:left;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
 .view-nav-item:before{content:"";flex:0 0 1em;text-align:center}
-.view-nav-item[aria-checked="true"]:before{content:"✓";color:var(--focus)}
+.view-nav-item[aria-checked="true"]:before{content:"\2713 ";color:var(--focus)}
 .view-nav-item:hover,.view-nav-item:focus-visible,.view-nav-item.is-active{background:var(--paper-2);outline:2px solid var(--focus);outline-offset:-2px}
 .view-nav-item.is-disabled{opacity:.45;cursor:not-allowed;pointer-events:auto}
 .view-nav-item.is-disabled:hover,.view-nav-item.is-disabled.is-active{background:none;outline:none}
@@ -212,10 +212,10 @@ main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;
 .avatar-music-btn img{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center}
 .avatar-music-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .avatar-music-btn.is-loading img{opacity:.55}
-.avatar-music-btn.is-loading::after{content:"…";position:absolute;right:0;bottom:0;width:17px;height:17px;border-radius:50%;background:var(--muted);color:#fff;font-size:12px;line-height:15px;text-align:center}
+.avatar-music-btn.is-loading::after{content:"\2026 ";position:absolute;right:0;bottom:0;width:17px;height:17px;border-radius:50%;background:var(--muted);color:#fff;font-size:12px;line-height:15px;text-align:center}
 .avatar-music-btn.is-playing{box-shadow:0 0 0 2px var(--focus),0 0 0 5px color-mix(in srgb,var(--focus) 30%,transparent)}
 .avatar-music-btn.is-playing img{animation:sxAvatarMusicPulse 1.6s ease-in-out infinite}
-.avatar-music-btn.is-playing::after{content:"♪";position:absolute;right:0;bottom:0;width:17px;height:17px;border-radius:50%;background:var(--focus);color:#fff;font-size:11px;line-height:17px;text-align:center}
+.avatar-music-btn.is-playing::after{content:"\266A ";position:absolute;right:0;bottom:0;width:17px;height:17px;border-radius:50%;background:var(--focus);color:#fff;font-size:11px;line-height:17px;text-align:center}
 @keyframes sxAvatarMusicPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .sx-guide-slot{display:inline-flex;align-items:center;gap:7px}
 .sx-guide-slot .review-callout{border:0;background:transparent;padding:0}

@@ -122,8 +122,8 @@
             const opField = e.byId("scribeOperationField");
             if (!opField) return;
             const handoffOp = (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation)) ? scribeEncounterHandoff.operation : null;
-            const opHelpEl = e.byId("scribeOperationHelp");
-            const modeHelpEl = e.byId("scribeModeHelp");
+            const opHelpEl = e.byId("scribeOperationLegend");
+            const modeHelpEl = e.byId("scribeModeLegend");
             opField.hidden = false;
             var voiceIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(function (x) { return vt[x]; });
             var voiceCount = voiceIds.length;
@@ -140,7 +140,7 @@
                 r.checked = r.value === mode;
                 r.disabled = Boolean(handoffOp) || (r.value === "explore_each_other" && voiceCount < 2);
             });
-            if (modeHelpEl) modeHelpEl.textContent = handoffOp
+            if (modeHelpEl) modeHelpEl.title = modeHelpEl.dataset.uiTooltip = handoffOp
                 ? "Mode set by the Scene Setter handoff — Disconnect from Setter to choose here."
                 : voiceCount < 2
                     ? "Co-explore the map: no profile, a blank profile, and a single rating are the same exploration journey — ratings influence the route. Explore each other needs a second participant."
@@ -163,10 +163,10 @@
                     const target = document.querySelector(`input[name="scribeOperation"][value="${scribeOperation}"]`);
                     if (target) target.checked = true;
                 }
-                if (opHelpEl) opHelpEl.textContent = handoffOp ? "Operation set in Scene Setter — change it there, or Disconnect from Setter below to set it here." : "";
+                if (opHelpEl) opHelpEl.title = opHelpEl.dataset.uiTooltip = handoffOp ? "Operation set in Scene Setter — change it there, or Disconnect from Setter below to set it here." : "Operations live under Explore each other.";
             } else {
                 scribeOperation = "exploration";
-                if (opHelpEl) opHelpEl.textContent = "Operations live under Explore each other — Co-explore the map forces no Cross, Straight, or Circle Minus framing.";
+                if (opHelpEl) opHelpEl.title = opHelpEl.dataset.uiTooltip = "Operations live under Explore each other — Co-explore the map forces no Cross, Straight, or Circle Minus framing.";
             }
         }
         function sxDropScribeHandoff() {
@@ -209,6 +209,16 @@
             document.querySelectorAll('input[name="scribeDelivery"]').forEach(r => { r.checked = r.value === delivery; });
             const wrap = e.byId("scribeDeliveryWrap");
             if (wrap) wrap.hidden = "story" !== form;
+            // Presentation, delivery, and length are Story
+            // sub-options (Jason, 2026-12-18): indented under Story,
+            // visible only when Story is chosen, hidden for
+            // Discussion. Length reads "Estimated end length" for
+            // dramatized presentation, plain "Length" narrated.
+            const storyOptions = e.byId("scribeStoryOptions");
+            if (storyOptions) storyOptions.hidden = "story" !== form;
+            const presChecked = document.querySelector('input[name="scribePresentation"]:checked');
+            const lengthLegend = e.byId("scribeLengthLegend");
+            if (lengthLegend) lengthLegend.textContent = presChecked && "dramatized" === presChecked.value ? "Estimated end length" : "Length";
             // Form chooser (owner direction 2026-12-16): Discussion
             // and Story are one compact segmented control on every
             // map — no disclosure triangle hiding Story (it hid less
@@ -221,8 +231,8 @@
             if (storyLabel) storyLabel.title = isSex
                 ? "Story — custom literotica built from the map: ratings as narrative weight, limits excluded."
                 : "Story — narrative fiction built from the map: stances lived by characters, reasons as motivation.";
-            const formHelp = e.byId("scribeFormHelp");
-            if (formHelp) formHelp.textContent = isSex
+            const formHelp = e.byId("scribeFormLegend");
+            if (formHelp) formHelp.title = formHelp.dataset.uiTooltip = isSex
                 ? "Discussion and Story — custom literotica — are both first-class forms here."
                 : "Two forms on every map — the map only sets the default.";
             // Restore the segments if an older build's disclosure
@@ -234,7 +244,7 @@
             if (controls && storyLabel && storyLabel.parentElement !== controls) {
                 controls.appendChild(storyLabel);
             }
-            if (wrap && formField && wrap.parentElement !== formField) formField.appendChild(wrap);
+            if (wrap && storyOptions && wrap.parentElement !== storyOptions) storyOptions.appendChild(wrap);
             const storyDisc = e.byId("scribeStoryDisclosure");
             if (storyDisc) storyDisc.remove();
             const desc = e.byId("scribeModeDescription");
@@ -1096,6 +1106,8 @@
                 if (rNarr) rNarr.checked = !isDramatized;
                 if (rDram) rDram.checked = isDramatized;
                 if (cb) cb.checked = isDramatized;
+                const lengthLegend = e.byId("scribeLengthLegend");
+                if (lengthLegend) lengthLegend.textContent = isDramatized ? "Estimated end length" : "Length";
                 if (rebuildIfVisible) {
                     const briefEl = e.byId("sceneBrief");
                     if (briefEl && !briefEl.hidden) {
