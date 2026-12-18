@@ -1005,6 +1005,19 @@
                     }
                 });
                 strip.addEventListener("change", function (ev) {
+                    var psel = ev.target.closest && ev.target.closest("[data-purpose-pulldown]");
+                    if (psel) {
+                        var skin = String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase();
+                        try { localStorage.setItem("sx-setter-purpose-" + skin, psel.value); } catch (_) {}
+                        var applyPurpose = function () {
+                            if (typeof window.SX.sxSetSetterPurpose === "function")
+                                window.SX.sxSetSetterPurpose(psel.value);
+                        };
+                        if (typeof window.SX.sxSetSetterPurpose === "function") applyPurpose();
+                        else if (typeof window.SX.sxLoadScribe === "function")
+                            window.SX.sxLoadScribe().then(applyPurpose).catch(function () {});
+                        return;
+                    }
                     var sel = ev.target.closest && ev.target.closest("[data-operation-pulldown]");
                     if (!sel) return;
                     var ids = Array.prototype.map.call(
@@ -1084,9 +1097,22 @@
             var curOp = opPulldown && typeof window.SX.sxSetterOperationFor === "function"
                 ? window.SX.sxSetterOperationFor(profiles.map(function (x) { return x.id; }))
                 : "exploration";
+            var purposeOptions = anchorId === "negotiationProfiles" ? ({
+                questcapades: [["campaign","Campaign guide"],["session_zero","Session zero"],["one_shot","One-shot"]],
+                sexcapades: [["scene","Scene guide"],["negotiation","Negotiation"],["aftercare_debrief","Aftercare & debrief"]],
+                forescapades: [["explore_common","Explore & find common belief"],["propagate","Propagate / Sunday school"]],
+                dancecapades: [["social","Social dance"],["performance","Performance"],["teaching","Teaching a class"]]
+            })[String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()] : null;
+            var curPurpose = "";
+            if (purposeOptions) {
+                try { curPurpose = localStorage.getItem("sx-setter-purpose-" +
+                    String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) {}
+                if (!purposeOptions.some(function (o) { return o[0] === curPurpose; }))
+                    curPurpose = purposeOptions[0][0];
+            }
             var sig = profiles.map(function (x) {
                 return x.id + ":" + x.name + ":" + (x.active ? 1 : 0) + (x.selected ? "s" : "") + ":" + x.about;
-            }).join("|") + "#" + curOp;
+            }).join("|") + "#" + curOp + "#" + curPurpose;
             if (strip.getAttribute("data-chip-sig") === sig) return;
             strip.setAttribute("data-chip-sig", sig);
             strip.innerHTML = (opPulldown
@@ -1098,6 +1124,14 @@
                         return '<option value="' + o[0] + '"' +
                             (o[0] === curOp ? " selected" : "") + ">" + o[1] + "</option>";
                     }).join("") + "</select>"
+                : "") +
+            (purposeOptions
+                ? '<select class="sx-operation-pulldown sx-purpose-pulldown" data-purpose-pulldown ' +
+                  'aria-label="Purpose for this plan" title="Purpose — what this Setter plan is for. Each purpose carries its own prompt framing.">' +
+                  purposeOptions.map(function (o) {
+                      return '<option value="' + o[0] + '"' +
+                          (o[0] === curPurpose ? " selected" : "") + ">" + o[1] + "</option>";
+                  }).join("") + "</select>"
                 : "") +
 profiles.map(function (x, i) {
                 return '<span class="sx-profile-chip' + (x.active ? " is-active" : "") +

@@ -373,6 +373,63 @@
         function sxSetterOperationDefault() {
             return sxSetterIsModeration() ? "minus" : "cross";
         }
+
+        // Setter purposes (2026-12-18, Jason's ruling): most maps
+        // have one purpose; Quest, Sex, Fores and Dance each carry
+        // a second setting the same topics serve, and a purpose
+        // selector in Setter switches the prompt framing. The
+        // default purpose adds nothing, so untouched casts keep
+        // byte-identical prompts (same discipline as operations).
+        // Third purposes assessed: Quest one-shot, Sex aftercare
+        // debrief and Dance teaching each demand a genuinely
+        // different prompt, so they are in; Fores sermon prep
+        // collapses into propagating, so it is not a third purpose.
+        const SX_SETTER_PURPOSES = {
+            questcapades: [
+                { id: "campaign", label: "Campaign guide", prompt: "" },
+                { id: "session_zero", label: "Session zero", prompt: "PURPOSE — SESSION ZERO: This plan is the table's constitution, not a campaign session. Restrict the work to tone, boundaries and expectations agreed before they are needed: what kind of game this is, what is off the table, how character death, dice rulings and spotlight time are handled, and how a player calls a pause. Surface the splits over dice, death and tone now, while they are cheap, and end with the agreements written plainly enough to be quoted back mid-campaign. Do not plan adventures, encounters or plot." },
+                { id: "one_shot", label: "One-shot", prompt: "PURPOSE — ONE-SHOT: This plan serves a single self-contained session with a hard stop. Compress calibration into the first minutes: pre-generated or quickly sketched characters, one clear situation, safety tools named once and used without ceremony. Every topic taken up must pay off inside this session; park anything that needs a campaign to resolve, and close with a complete ending, not a cliffhanger." }
+            ],
+            sexcapades: [
+                { id: "scene", label: "Scene guide", prompt: "" },
+                { id: "negotiation", label: "Negotiation", prompt: "PURPOSE — NEGOTIATION: This plan is the pre-scene interview itself, not the scene. Sequence the conversation where each person says what they want, what they like, their limits, safewords and stop signals, and how they like to be touched — detailed and purposeful, warm where warmth helps, with every limit stated exactly as agreed and never softened or blurred. Discuss-first clashes are negotiation points to resolve or explicitly park, never assumed consent. End with the agreement restated crisply enough to sign." },
+                { id: "aftercare_debrief", label: "Aftercare & debrief", prompt: "PURPOSE — AFTERCARE & DEBRIEF: This plan looks back at a scene already played. Lead with care: physical needs, emotional state, drop, and what each person needs now. Then debrief without blame — what landed, what surprised, what to repeat, what to change or retire — and record any limit or preference that moved as an explicit update to the agreement. Do not plan the next scene unless both people ask for it." }
+            ],
+            forescapades: [
+                { id: "explore_common", label: "Explore & find common belief", prompt: "" },
+                { id: "propagate", label: "Propagate / Sunday school", prompt: "PURPOSE — PROPAGATE: This plan teaches toward a stated belief structure under stated standards of authority; it is propagation, not neutral exploration. Name the teaching aim and its authority up front, sequence topics so each prepares the next, and give the tradition's own reasons in their strongest form. Mark honestly where recorded positions differ from the teaching — those gaps are the lesson's real subject, never hidden or argued away. Name the unfair split plainly: Sunday school too often propagates to children while adults reserve exploring and finding common belief for themselves. A child is their own connection portal to the divine, not a vessel for the adults' conclusions — teach in a way that strengthens the child's own connection, invites their real questions, and never treats their assent as the goal or their doubt as failure. Close with what learners are invited to practice or carry into the week." }
+            ],
+            dancecapades: [
+                { id: "social", label: "Social dance", prompt: "" },
+                { id: "performance", label: "Performance", prompt: "PURPOSE — PERFORMANCE: This plan prepares a piece for an audience. Work from the outside in: what the room should see and feel, entrances and exits, musical structure, unison against contrast, and rehearsal checkpoints with a run-through under performance conditions. Partner comfort and consent still bind exactly as recorded; choreography never overrides a limit. Close with a performance-day checklist." },
+                { id: "teaching", label: "Teaching a class", prompt: "PURPOSE — TEACHING: This plan is a class, not a dance. Sequence by learnability: warm-up, one concept at a time with a drill for each, partner rotation that keeps everyone moving, and checks that the room has it before building on it. Name common errors kindly and early. Close with what students should practice before the next class." }
+            ]
+        };
+        function sxSetterPurposesForSkin() {
+            const skin = String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase();
+            return SX_SETTER_PURPOSES[skin] || null;
+        }
+        function sxSetterPurpose() {
+            const list = sxSetterPurposesForSkin();
+            if (!list) return null;
+            let saved = "";
+            try { saved = localStorage.getItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) {}
+            return list.find(p => p.id === saved) || list[0];
+        }
+        function sxSetterPurposeBlock() {
+            const purpose = sxSetterPurpose();
+            return purpose && purpose.prompt ? purpose.prompt : "";
+        }
+        window.SX.sxSetterPurpose = sxSetterPurpose;
+        window.SX.sxSetSetterPurpose = function(id) {
+            const list = sxSetterPurposesForSkin();
+            if (!list || !list.some(p => p.id === id)) return;
+            try { localStorage.setItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase(), id); } catch (_) {}
+            const dlg = e.byId("negotiationDialog");
+            const participants = String(dlg && dlg.dataset.participants || "").split(",").filter(Boolean);
+            if (participants.length) { try { sxStoreSceneGuide(participants); } catch (_) {} }
+            if (window.__sxCastBuilder && window.__sxCastBuilder.renderProfileChips) window.__sxCastBuilder.renderProfileChips();
+        };
         function sxSetterRatingCounts(ids) {
             return (ids || []).map(function (id) {
                 var ratings = vt[id] || {};
@@ -710,6 +767,7 @@
             const topics = plan.movements ? Object.values(plan.movements).flat() : plan.established.concat(plan.curious);
             return [
                 "AI ENCOUNTER PLAN — SCENE SETTER",
+                sxSetterPurposeBlock(),
                 window.SX.SX_INDABA_COPY.purpose,
                 "Choose questions for their capacity to deepen discovery rather than maximize coverage. Give fruitful connections room; treat research movement conditions as possible inquiries, never presumed commitments. Selected topics are doorways weighted by what is recorded, never a boundary; preserve the required machine-readable timing labels.",
                 "Design a meeting people will want to take part in, not a script of what they will say. Give every person a fair opportunity to contribute without compelling speech; give fruitful contributions room without assigning equal airtime mechanically.",
@@ -890,7 +948,7 @@
                     e.byId("negotiationPanel").dataset.encounterPlan = JSON.stringify({ version: 1, ids: t.slice(), operation: enc.operation || sxSetterOperation(t), topicIds: [...new Set(encTopics)] });
                 }
             } catch (_) { /* carry is best-effort; guide still stores below */ }
-            e.byId("negotiationPanel").dataset.copy = [ "AI STORY-GUIDE REQUEST", `Create or randomize a practical scene guide targeting approximately ${a}. ${r} Use STORY GUIDE DATA as inspiration while treating NEGOTIATION CHECKLIST DATA as binding. Keep every hard limit completely out. Treat every red topic as a no for that person. Mention each discuss-first clash only as an explicit negotiation point, never as assumed consent or planned action. Work the agreed safewords and stop signals naturally into the guide, and build the aftercare section from every participant’s stated aftercare needs. If a field is not filled out, leave a clear pre-scene decision point instead of inventing an answer.`, "", sxPlayGuideSourceText(n = precomputed || sxSceneNegotiationData(t)), "", sxNegotiationChecklistText(n), "", sxRolesBlock(n.ids, n.names), "", sxCastBlock(n.ids, n.names), "", sxTermsBlock(n.ids, n.names), "", sxAgeBlock(n.ids, n.names), "", `HARD-EXCLUDED FROM SCENE GENERATION ${n.excluded.length ? n.excluded.map(e => `- ${e}`).join(" ") : n.mutuals.length ? "- no marked limits; mutual deep-red exclusions follow" : n.terms && n.terms.some(Boolean) ? "- no marked limits or mutual deep-red exclusions; limits named in the Terms above still apply" : "- none marked"}${n.mutuals.length ? ` MUTUAL EXCLUSIONS — BOTH PARTNERS RATED DEEP-RED ${n.mutuals.map(e => `- ${e}`).join(" ")}` : ""}` ].join(" "), e.byId("negotiationPanel").dataset.playGuide = e.byId("negotiationPanel").dataset.copy, sxStoreNegotiationGuide(n);
+            e.byId("negotiationPanel").dataset.copy = [ ...(sxSetterPurposeBlock() ? [sxSetterPurposeBlock()] : []), "AI STORY-GUIDE REQUEST", `Create or randomize a practical scene guide targeting approximately ${a}. ${r} Use STORY GUIDE DATA as inspiration while treating NEGOTIATION CHECKLIST DATA as binding. Keep every hard limit completely out. Treat every red topic as a no for that person. Mention each discuss-first clash only as an explicit negotiation point, never as assumed consent or planned action. Work the agreed safewords and stop signals naturally into the guide, and build the aftercare section from every participant’s stated aftercare needs. If a field is not filled out, leave a clear pre-scene decision point instead of inventing an answer.`, "", sxPlayGuideSourceText(n = precomputed || sxSceneNegotiationData(t)), "", sxNegotiationChecklistText(n), "", sxRolesBlock(n.ids, n.names), "", sxCastBlock(n.ids, n.names), "", sxTermsBlock(n.ids, n.names), "", sxAgeBlock(n.ids, n.names), "", `HARD-EXCLUDED FROM SCENE GENERATION ${n.excluded.length ? n.excluded.map(e => `- ${e}`).join(" ") : n.mutuals.length ? "- no marked limits; mutual deep-red exclusions follow" : n.terms && n.terms.some(Boolean) ? "- no marked limits or mutual deep-red exclusions; limits named in the Terms above still apply" : "- none marked"}${n.mutuals.length ? ` MUTUAL EXCLUSIONS — BOTH PARTNERS RATED DEEP-RED ${n.mutuals.map(e => `- ${e}`).join(" ")}` : ""}` ].join(" "), e.byId("negotiationPanel").dataset.playGuide = e.byId("negotiationPanel").dataset.copy, sxStoreNegotiationGuide(n);
         }
 
         // ---- Zero-profile — Setter side (2026-12-07, reworked) ----
@@ -1058,6 +1116,7 @@
             var op = operation || (ctx && ctx.operation) || "exploration";
             var k = kind || (ctx && ctx.kind) || "discussion";
             var copy = sxComposeMapTalkOutline(skinId, topicIds, archetypeIds, op, k);
+            if (sxSetterPurposeBlock()) copy = sxSetterPurposeBlock() + "\n\n" + copy;
             var panel = e.byId("negotiationPanel");
             if (panel) {
                 panel.dataset.copy = copy;
