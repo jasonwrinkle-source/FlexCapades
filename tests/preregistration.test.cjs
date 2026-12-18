@@ -95,8 +95,10 @@ const head = fs.readFileSync("app/html/00-head.html", "utf8");
 const group = fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
 const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 const widgetHost = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
-assert.match(views, /Group Builder — build the preregistered expected group/);
-assert.match(tail, /Group Builder — build a compatible group/);
+assert.match(views, /Create the room and show its QR, build the preregistered expected group/);
+assert.match(views, /<h2 id="sceneScoutTitle">Group Builder<\/h2>/);
+assert.match(tail, /<strong>Group Builder<\/strong><small>Room, casting &amp; profiles<\/small>/);
+assert.match(tail, /id="groupBuilderQuickOpen"[^>]*>[\s\S]*?Open Group Builder \+ room QR/);
 assert.ok(!/Cast builder|Cast a compatible/.test(views + tail), "no visible Cast Builder naming");
 assert.match(head, /id="groupBuilderLink"[^>]*>Group Builder</);
 assert.match(group, /id = "groupBuilderPanel"|groupBuilderPanel/);
@@ -132,3 +134,14 @@ const shellEntries = room.normalizePreregistered([
 ]);
 assert.strictEqual(shellEntries[0].roomCode, "K7QX");
 console.log("room-shell-first assertions passed");
+
+// Group Builder own view + one-click room QR (2026-12-18).
+const viewMenu = fs.readFileSync("app/js/view-nav/02-view-menu.js", "utf8");
+assert.match(viewMenu, /sxOpenGroupBuilderWithRoom/);
+assert.match(viewMenu, /groupBuilderQuickOpen/);
+assert.match(viewMenu, /return "Group Builder"/);
+assert.match(group, /openRoomWithQr/);
+assert.match(group, /data-group-room-qr/);
+assert.match(group, /Guests scan to join room/);
+assert.match(sentinel, /hostJoinLink: hostJoinLink/);
+console.log("group-builder-view + one-click QR assertions passed");

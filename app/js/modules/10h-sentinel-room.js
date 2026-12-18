@@ -4092,6 +4092,11 @@
         if (ui.session && ui.session.role === "host") return Promise.resolve(ui.session);
         return startHost(card, { shellOnly: true });
     }
+    function hostJoinLink() {
+        var s = ui.session;
+        if (!s || s.role !== "host") return Promise.resolve(null);
+        return joinLink(s);
+    }
     function roomShellState() {
         var s = ui.session;
         if (!s || s.role !== "host") return null;
@@ -7082,7 +7087,7 @@
         matchPreregistration: matchPreregistration,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
-        createRoomShell: createRoomShell, roomShellState: roomShellState, bindAgendaToRoom: bindAgendaToRoom,
+        createRoomShell: createRoomShell, roomShellState: roomShellState, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,

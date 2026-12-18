@@ -301,6 +301,7 @@
             "<h3>Group Builder — expected group &amp; profiles</h3>" +
             '<p data-group-recording-as></p>' +
             '<p data-group-room-shell></p>' +
+            '<div data-group-room-qr></div>' +
             "<p><strong>Room creation lives here.</strong> Create the room, cast the expected group into it, plan in Scene Setter / Scene Scribe, then bind and start — one place, no bouncing. " +
             "Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut when casting is not wanted. Profiles preregistered here are available when the plan is organized. Group-shared, Veil-allowed rated topics " +
             "from preregistered profiles contribute to topic selection; private and Veiled topics never do. " +
@@ -339,8 +340,34 @@
             var sess = api && api._ui && api._ui.session;
             return sess && sess.role === "host" ? sess : null;
         }
+        var qrForCode = null;
+        function renderRoomQr(shell) {
+            var slot = panel.querySelector("[data-group-room-qr]");
+            if (!slot) return;
+            if (!shell) { slot.innerHTML = ""; qrForCode = null; return; }
+            if (qrForCode === shell.code && slot.querySelector("img")) return;
+            qrForCode = shell.code;
+            slot.innerHTML = '<p><strong>Guests scan to join room ' + escHtml(shell.code) + ':</strong></p>' +
+                '<div data-group-qr-img aria-label="QR code to join this room"></div>' +
+                '<p data-group-join-link style="word-break:break-all"></p>';
+            var api = window.SX && window.SX.sxSentinelRoom;
+            if (!api || !api.hostJoinLink) return;
+            api.hostJoinLink().then(function (link) {
+                if (!link || qrForCode !== shell.code) return;
+                var linkEl = slot.querySelector("[data-group-join-link]");
+                if (linkEl) linkEl.textContent = "Join link: " + link;
+                var imgSlot = slot.querySelector("[data-group-qr-img]");
+                if (imgSlot && window.QRCode && typeof window.QRCode.toDataURL === "function") {
+                    window.QRCode.toDataURL(link, { width: 240, margin: 2 }).then(function (url) {
+                        if (qrForCode === shell.code)
+                            imgSlot.innerHTML = '<img alt="QR code to join this room" width="240" height="240" src="' + url + '">';
+                    }).catch(function () { /* link + code still work */ });
+                }
+            }).catch(function () {});
+        }
         function render() {
             var shell = roomShell();
+            renderRoomQr(shell);
             panel.querySelector("[data-group-room-shell]").innerHTML = shell
                 ? "Room: <strong>" + escHtml(shell.code) + "</strong>" +
                   (shell.agenda ? " · agenda bound" : " · lobby (agenda binds after planning)") +
@@ -409,7 +436,7 @@
                 t.disabled = true; status("Creating room…");
                 roomApi.createRoomShell().then(function (sess) {
                     render();
-                    status("Room " + (sess && sess.code ? sess.code : "") + " created here — code and QR are live in the room view. Cast the expected group below, plan when ready, or open the room now. Guests may join the lobby.");
+                    status("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Cast the expected group below or plan when ready; both optional.");
                 }).catch(function (e) {
                     t.disabled = false;
                     status((e && e.error) || "Could not create the room.", true);
@@ -867,8 +894,30 @@
         });
     }
 
+    /* One click (2026-12-18): open Group Builder with the room
+       already open and its join QR displayed. Creates the shell
+       when none exists; casting below stays optional. */
+    function openRoomWithQr() {
+        mountPanel();
+        var panel = document.getElementById("groupBuilderPanel");
+        var statusEl = panel && panel.querySelector("[data-group-status]");
+        function say(msg) { if (statusEl) statusEl.textContent = msg; }
+        var api = window.SX && window.SX.sxSentinelRoom;
+        if (!api || !api.createRoomShell) { say("Room tools are still loading — try again in a moment."); return Promise.resolve(null); }
+        say("Opening room…");
+        return api.createRoomShell().then(function (sess) {
+            if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
+            say("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Cast the expected group below or plan when ready; both optional.");
+            if (panel && panel.scrollIntoView) panel.scrollIntoView({ block: "start" });
+            return sess;
+        }).catch(function (e) {
+            say((e && e.error) || "Could not open the room.");
+            return null;
+        });
+    }
     window.__sxCastBuilder = { evaluate: evaluate, ROLES: ROLES, version: 2, mountPanel: mountPanel,
-        mountGroupBuilder: mountGroupBuilder, renderPlanningSummaries: renderPlanningSummaries };
+        mountGroupBuilder: mountGroupBuilder, renderPlanningSummaries: renderPlanningSummaries,
+        openRoomWithQr: openRoomWithQr };
     if (typeof document !== "undefined") {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPanel);
         else mountPanel();

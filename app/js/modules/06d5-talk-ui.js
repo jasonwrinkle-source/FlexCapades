@@ -39,7 +39,7 @@
                 safety: "Live room, widget & check-ins",
                 map: "The visual map, branch by branch",
                 list: "Review / edit ratings",
-                scout: "Compare people & groups"
+                scout: "Room, casting & profiles"
             };
             /* View-button label in Talk mode, keyed by the classic
                label view-nav computes. */
@@ -50,6 +50,7 @@
                 "Scene Sentinel": "Room",
                 "Scene Setter": "Talk · Prepare",
                 "Scene Scribe": "Talk · Prepare",
+                "Group Builder": "People",
                 "Scene Scout": "People",
                 "Compare": "People · Compare"
             };

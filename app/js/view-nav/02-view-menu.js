@@ -2,7 +2,7 @@
 window.SX.sxInit(function () {
 /* View navigation dropdown: the view selector is the app's main
    navigation — a pull-down menu (not a modal) listing the six views
-   in owner-ruled order: Hot List, Hypermap, Scene Scout,
+   in owner-ruled order: Hot List, Hypermap, Group Builder,
    Scene Setter, Scene Scribe, Scene Sentinel. (Scene Steward merged
    into Scene Sentinel 2026-12-12: the room and live-listening form
    live inside Sentinel.) Scan or
@@ -282,7 +282,7 @@ window.SX.sxInit(function () {
     if (scoutDlg) openDialog(scoutDlg);
     var st = SexcapadesRuntime.DOM.byId("sceneScoutStatus");
     if (window.__sxLoadFeatures && !document.getElementById("castBuilderEvaluatePanel")) {
-      if (st) st.textContent = "Loading Scene Scout…";
+      if (st) st.textContent = "Loading Group Builder…";
       try {
         await window.__sxLoadFeatures();
         if (window.__sxCastBuilder && typeof window.__sxCastBuilder.mountPanel === "function") {
@@ -291,7 +291,7 @@ window.SX.sxInit(function () {
         if (st) st.textContent = "";
       } catch (err) {
         if (window.SX.sxErrLog) window.SX.sxErrLog("scout-view-load", err);
-        if (st) st.textContent = "Scene Scout could not be loaded — check your connection, then reopen this view to retry.";
+        if (st) st.textContent = "Group Builder could not be loaded — check your connection, then reopen this view to retry.";
       }
     } else if (window.__sxCastBuilder && typeof window.__sxCastBuilder.mountPanel === "function") {
       window.__sxCastBuilder.mountPanel();
@@ -300,13 +300,27 @@ window.SX.sxInit(function () {
     syncBtn();
   }
   window.SX.sxOpenScout = goScout;
+  /* One click (2026-12-18): Group Builder view + room open + QR
+     displayed, casting below optional. */
+  async function goGroupBuilderWithRoom() {
+    await goScout();
+    if (window.__sxCastBuilder && typeof window.__sxCastBuilder.openRoomWithQr === "function") {
+      await window.__sxCastBuilder.openRoomWithQr();
+    }
+    syncBtn();
+  }
+  window.SX.sxOpenGroupBuilderWithRoom = goGroupBuilderWithRoom;
+  (function bindGroupQuickOpen() {
+    var b = SexcapadesRuntime.DOM.byId("groupBuilderQuickOpen");
+    if (b) b.addEventListener("click", function () { closeMenu(); goGroupBuilderWithRoom(); });
+  })();
   (function bindSceneScoutHandoffs() {
     var toSetter = SexcapadesRuntime.DOM.byId("sceneScoutToSetter");
     if (toSetter) toSetter.addEventListener("click", function () { goSetter(); });
     var toScribe = SexcapadesRuntime.DOM.byId("sceneScoutToScribe");
     if (toScribe) toScribe.addEventListener("click", function () { goScribe(); });
     var groupLink = SexcapadesRuntime.DOM.byId("groupBuilderLink");
-    if (groupLink) groupLink.addEventListener("click", function () { goScout(); });
+    if (groupLink) groupLink.addEventListener("click", function () { goGroupBuilderWithRoom(); });
   })();
 
   function goSetter() {
@@ -533,7 +547,7 @@ window.SX.sxInit(function () {
     return "Hot List";
   }
   function currentLabel() {
-    if (scoutDlg && scoutDlg.open) return "Scene Scout";
+    if (scoutDlg && scoutDlg.open) return "Group Builder";
     if (setterDlg && setterDlg.open) return "Scene Setter";
     if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "Scene Scribe";
     if (safetyDlg && safetyDlg.open) return "Scene Sentinel";
