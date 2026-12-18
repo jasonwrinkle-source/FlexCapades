@@ -62,6 +62,7 @@ And there in the space where the reasons begin
 I write what I meant when I said stay in
 
 [Chorus]
+A room where a conversation can see itself
 Look at the shape we make
 On the table here
 Where I stand, what I can hear
