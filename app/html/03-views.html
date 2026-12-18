@@ -345,7 +345,7 @@
 </section>
 <section aria-labelledby="negotiationTitle" class="sx-app-view" hidden="" id="negotiationDialog">
 <div class="dialog-head">
-<div><div class="head-title-row"><h2 id="negotiationTitle" title="How this differs from Scribe: this workspace puts limits, stop signals, and aftercare into a binding negotiation checklist first. Its story-guide source is inspiration only; the checklist always controls the generated plan." data-ui-tooltip="Limits, stop signals, and aftercare into a binding checklist first; the checklist controls the plan.">Scene Setter</h2></div><p class="dialog-profile-list" id="negotiationProfiles"></p><p id="negotiationSubtitle">Build the agreement first, then take it as a standalone negotiation guide, an AI-ready scene guide, or both. A hypermap match is not consent.</p></div>
+<div><div class="head-title-row"><h2 id="negotiationTitle" title="How this differs from Scribe: this workspace puts limits, stop signals, and aftercare into a binding negotiation checklist first. Its story-guide source is inspiration only; the checklist always controls the generated plan." data-ui-tooltip="Limits, stop signals, and aftercare into a binding checklist first; the checklist controls the plan.">Scene Setter</h2></div><p class="dialog-profile-list" id="negotiationProfiles" hidden=""></p><!-- combined profile chip removed 2026-12-18: separate chips below; kept hidden as data anchor --><p id="negotiationSubtitle">Build the agreement first, then take it as a standalone negotiation guide, an AI-ready scene guide, or both. A hypermap match is not consent.</p></div>
 </div>
 <nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="setter" title="You do not submit this prompt to an AI here. Setter material accumulates on this device and carries into Scribe, then into the one room prompt." data-ui-tooltip="Nothing is submitted here; material carries into the one room prompt.">
 <div class="sx-pipeline-steps">
@@ -363,41 +363,6 @@
 <details class="setter-setup-details sx-ai-disclosure" id="setterSetupDetails" open>
 <summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;" title="Open or close: Compare settings. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Compare settings. Secondary controls stay tucked away until you need them.">Compare settings &amp; scene details</summary>
 <div class="scribe-choice-grid" id="setterSetup">
-<fieldset class="scribe-length-field scribe-operation-field" id="setterOperationField">
-<legend id="setterOperationLegend">Mode &amp; operation</legend>
-<div class="sx-mode-row">
-<span class="sx-mode-legend" id="setterModeLegend" title="Pre-existing ratings set the default." data-ui-tooltip="Pre-existing ratings set the default.">Mode</span>
-<div class="scribe-operation-controls sx-form-segmented sx-mode-segmented" role="radiogroup" aria-label="Setter mode">
-  <label class="scribe-op-option sx-form-segment" id="setterModeCoExploreLabel" title="Co-explore the map — explore the map together; recorded ratings influence the route. The default while anyone is still sparse.">
-    <input type="radio" name="setterMode" value="co_explore" id="setterModeCoExplore" checked="" />
-    <span>Co-explore the map</span>
-  </label>
-  <label class="scribe-op-option sx-form-segment" id="setterModeExploreEachOtherLabel" title="Explore each other — participants explore one another through Cross (⋈), Straight (⊙), or Circle Minus (⊖).">
-    <input type="radio" name="setterMode" value="explore_each_other" id="setterModeExploreEachOther" />
-    <span>Explore each other</span>
-  </label>
-</div>
-</div>
-<div class="sx-operation-legend" id="setterOperationSubLegend">Operation — under Explore each other</div>
-<div class="scribe-operation-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:4px 0;">
-  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.">
-    <input type="radio" name="setterOperation" value="cross" id="setterOpCross" />
-    <span id="setterOpCrossLabel">Communion (⋈)</span>
-  </label>
-  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Common ground (⊙) — only the overlap: what every profile holds in common, sequenced to discover agreement.">
-    <input type="radio" name="setterOperation" value="straight" id="setterOpStraight" />
-    <span id="setterOpStraightLabel">Common ground (⊙)</span>
-  </label>
-  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Circle Minus (⊖) — built from the sharpest differences: each side in its strongest form, working toward understanding.">
-    <input type="radio" name="setterOperation" value="minus" id="setterOpMinus" />
-    <span id="setterOpMinusLabel">Circle Minus (⊖)</span>
-  </label>
-  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences.">
-    <input type="radio" name="setterOperation" value="full_arc" id="setterOpFullArc" />
-    <span id="setterOpFullArcLabel">Full arc (⋈⊙⊖)</span>
-  </label>
-</div>
-</fieldset>
 <div class="scribe-optional-details" id="setterDetailsWrap" style="grid-column: 1 / -1;">
 <label class="scribe-details-field" for="setterDetails" title="Don’t re-enter your kinks here. Scene Setter already uses the selected hypermap data, and the binding checklist below still controls the plan."><span id="setterDetailsLabel">Scene details <small>Optional</small></span><span class="framing-chips" id="setterDetailsChips" hidden></span><textarea id="setterDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, pacing, or specific situations to emphasize or avoid — e.g. “a slow build at home, focus on teasing and denial, ending with quiet cuddling.”" rows="3"></textarea></label>
 </div>
@@ -416,7 +381,7 @@
 <details class="setter-output-details sx-ai-disclosure" id="negotiationGuideDetails" style="flex: 1 1 260px;">
 <summary title="Open or close: Negotiation guide. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Negotiation guide. Secondary controls stay tucked away until you need them."><h4 id="negotiationGuideOutputTitle" style="display:inline;">Negotiation guide</h4></summary>
 <p id="negotiationGuideOutputDesc">The completed checklist as a finished, standalone agreement document — not an AI prompt.</p>
-<div class="setter-output-actions"><button class="action-btn" id="downloadNegotiationGuide" type="button" title="Download the standalone negotiation guide as text." data-ui-tooltip="Download the standalone negotiation guide as text.">Download negotiation guide (.txt)</button><button class="action-btn" id="negGuideDownloadPdfsBtn" type="button" title="Download both PDFs — the written guide and the conversation record — whether or not everyone has signed. Documents that are not fully signed are marked DRAFT.">Download PDFs (.pdf)</button></div>
+<div class="setter-output-actions"><button class="action-btn primary" id="copyNegotiationGuide" type="button" title="Copy the standalone negotiation guide." data-ui-tooltip="Copy the standalone negotiation guide.">Copy negotiation guide</button><button class="action-btn" id="downloadNegotiationGuide" type="button" title="Download the standalone negotiation guide as text." data-ui-tooltip="Download the standalone negotiation guide as text.">Download negotiation guide (.txt)</button><button class="action-btn" id="negGuideDownloadPdfsBtn" type="button" title="Download both PDFs — the written guide and the conversation record — whether or not everyone has signed. Documents that are not fully signed are marked DRAFT.">Download PDFs (.pdf)</button></div>
 <span class="copy-status" id="negotiationGuideStatus" role="status"></span>
 <div class="scribe-ai-panel setter-ai-panel" id="negGuideAiPanel" style="margin-top: 16px; padding: 16px; background: rgba(15, 23, 42, 0.7); border: 1px solid #334155; border-radius: 8px;">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
@@ -478,7 +443,6 @@
 </div>
 <div id="negGuideSignatureSection" style="margin-top: 16px;"></div>
 </details>
-<button class="action-btn primary sx-primary-surfaced" id="copyNegotiationGuide" type="button" title="Copy the standalone negotiation guide. No need to open the disclosure." data-ui-tooltip="Copy the standalone negotiation guide.">Copy negotiation guide</button>
 </div>
 </section>
 <section aria-labelledby="playGuideOutputTitle" class="setter-output-card">
@@ -585,7 +549,7 @@
 </section>
 <section aria-labelledby="scribeChoiceTitle" class="sx-app-view" hidden="" id="scribeChoiceDialog">
 <div class="dialog-head">
-<div><h2 id="scribeChoiceTitle">Scribe</h2><p class="dialog-profile-list" id="scribeChoiceProfiles"></p><p class="dialog-profile-list" id="scribeProfiles" hidden=""></p><p id="scribeChoiceIntro">Choose the format for the selected profile data.</p><p id="scribeModeSummary" hidden="">Fictional storytelling for enjoyment and fantasy — not a real-world plan.</p><span id="scribeTitle" hidden=""></span></div>
+<div><h2 id="scribeChoiceTitle">Scribe</h2><p class="dialog-profile-list" id="scribeChoiceProfiles" hidden=""></p><!-- combined profile chip removed 2026-12-18: separate chips below; kept hidden as data anchor --><p class="dialog-profile-list" id="scribeProfiles" hidden=""></p><p id="scribeChoiceIntro">Choose the format for the selected profile data.</p><p id="scribeModeSummary" hidden="">Fictional storytelling for enjoyment and fantasy — not a real-world plan.</p><span id="scribeTitle" hidden=""></span></div>
 </div>
 <nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="scribe" title="Choose Discussion or Story here. No intermediate AI call is needed; Scribe details join the Setter material in the one room prompt." data-ui-tooltip="No intermediate AI call; details join the one room prompt.">
 <div class="sx-pipeline-steps">
@@ -613,19 +577,6 @@
     <input type="radio" name="scribeForm" value="story" id="scribeFormStory" />
     <span id="scribeFormStoryText">Story</span>
   </label>
-</div>
-<div class="sx-mode-row">
-<span class="sx-mode-legend" id="scribeModeLegend" title="Pre-existing ratings set the default; either mode stays choosable." data-ui-tooltip="Pre-existing ratings set the default; either mode stays choosable.">Mode</span>
-<div class="scribe-operation-controls sx-form-segmented sx-mode-segmented" role="radiogroup" aria-label="Scribe mode">
-  <label class="scribe-op-option sx-form-segment" id="scribeModeCoExploreLabel" title="Co-explore the map — facilitator and explorer(s) explore the map together. Recorded ratings influence the route; they never confine it. The default while anyone is still sparse.">
-    <input type="radio" name="scribeMode" value="co_explore" id="scribeModeCoExplore" checked="" />
-    <span>Co-explore the map</span>
-  </label>
-  <label class="scribe-op-option sx-form-segment" id="scribeModeExploreEachOtherLabel" title="Explore each other — participants explore one another through an operation: Cross (⋈), Straight (⊙), or Circle Minus (⊖). Needs two or more participant positions.">
-    <input type="radio" name="scribeMode" value="explore_each_other" id="scribeModeExploreEachOther" />
-    <span>Explore each other</span>
-  </label>
-</div>
 </div>
 <div class="sx-story-suboptions" id="scribeStoryOptions" hidden>
 <p class="sx-story-suboptions-label">Story options</p>
@@ -656,27 +607,6 @@
 </div>
 </div>
 <fieldset class="scribe-length-field"><legend id="scribeLengthLegend" title="Target length: a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs." data-ui-tooltip="Target length: a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs.">Length</legend><div class="scribe-length-controls"><label><span class="sr-only">Length amount</span><input name="capades-scribe-page-count" autocomplete="off" id="scribePageCount" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Length unit</span><select aria-label="Length unit" id="scribeLengthUnit" title="Choose the unit for the target length." data-ui-tooltip="Choose the unit for the target length."><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="minutes">minutes</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Detail level</span><select aria-label="Detail level" id="scribeDetailLevel" title="Choose how much detail the generated text should carry." data-ui-tooltip="Choose how much detail the generated text should carry."><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div></fieldset>
-</div>
-</fieldset>
-<fieldset class="scribe-length-field scribe-operation-field" id="scribeOperationField" hidden="">
-<legend id="scribeOperationLegend" title="Operations live under Explore each other — Co-explore the map forces no Cross, Straight, or Circle Minus framing." data-ui-tooltip="Operations live under Explore each other — Co-explore the map forces no Cross, Straight, or Circle Minus framing.">Operation — under Explore each other</legend>
-<div class="scribe-operation-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:4px 0;">
-  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.">
-    <input type="radio" name="scribeOperation" value="cross" id="scribeOpCross" />
-    <span id="scribeOpCrossLabel">Communion (⋈)</span>
-  </label>
-  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Common ground (⊙) — only the overlap: what every profile holds in common, sequenced to discover agreement.">
-    <input type="radio" name="scribeOperation" value="straight" id="scribeOpStraight" />
-    <span id="scribeOpStraightLabel">Common ground (⊙)</span>
-  </label>
-  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Circle Minus (⊖) — built from the sharpest differences: each side in its strongest form, working toward understanding.">
-    <input type="radio" name="scribeOperation" value="minus" id="scribeOpMinus" />
-    <span id="scribeOpMinusLabel">Circle Minus (⊖)</span>
-  </label>
-  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences.">
-    <input type="radio" name="scribeOperation" value="full_arc" id="scribeOpFullArc" />
-    <span id="scribeOpFullArcLabel">Full arc (⋈⊙⊖)</span>
-  </label>
 </div>
 </fieldset>
 <details class="sx-ai-disclosure scribe-advanced-details" id="scribeAdvancedDetails" style="grid-column: 1 / -1;"><summary title="Open or close: Advanced options — details, phases, explicitness. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Advanced options — details, phases, explicitness. Secondary controls stay tucked away until you need them.">Advanced options — details, phases, explicitness</summary><div class="sx-ai-disclosure-body">

@@ -401,6 +401,30 @@
         window.SX.sxSetterOperation = function() {
             return sxSetterOperation(setterParticipantIds());
         };
+        // Operation controls live in Setter only (2026-12-18): Scribe
+        // and the hypermap carry no operation chooser of their own;
+        // Scribe reads the Setter operation for its cast through here.
+        window.SX.sxSetterOperationFor = function(ids) {
+            return sxSetterOperation(ids || []);
+        };
+        // Operation pulldown right of the profile chips in Setter
+        // and Scribe (2026-12-18, supersedes Setter-only): one
+        // postfix pulldown sets the operation for the cast; both
+        // views read/write the same stored cast operation.
+        window.SX.sxSetOperationFor = function(ids, op) {
+            ids = (ids || []).filter(Boolean);
+            if (![ "exploration", "cross", "straight", "minus", "full_arc" ].includes(op)) return;
+            if (ids.length < 2) op = "exploration";
+            sxSceneCastPrefs(ids).operation = op;
+            sxSyncSetterOperationChooser(ids);
+            var dlg = e.byId("negotiationDialog");
+            var participants = String(dlg && dlg.dataset.participants || "").split(",").filter(Boolean);
+            if (participants.length && participants.slice().sort().join("|") === ids.slice().sort().join("|")) {
+                try { sxStoreSceneGuide(ids); } catch (_) {}
+            }
+            if (typeof window.SX.sxSyncScribeOperationField === "function") window.SX.sxSyncScribeOperationField();
+            if (window.__sxCastBuilder && window.__sxCastBuilder.renderProfileChips) window.__sxCastBuilder.renderProfileChips();
+        };
         window.SX.sxSetterMode = function() {
             return sxSetterMode(setterParticipantIds());
         };

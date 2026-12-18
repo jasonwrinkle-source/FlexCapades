@@ -274,9 +274,15 @@ assert.match(VIEWS, /id="downloadPlayGuide"/, "download prompt surfaced");
 assert.match(CSS, /\.sx-pipeline-actions \.action-btn \{[^}]*min-height: 30px;/,
     "compact pipeline action buttons");
 outsideDetails(VIEWS, "scribeManualPath", "copyScenePrompt");
-outsideDetails(VIEWS, "negotiationGuideDetails", "copyNegotiationGuide");
-assert.match(VIEWS, /sx-disclosure-primary-row/);
-assert.match(VIEWS, /sx-primary-surfaced/);
+// Copy Session zero / negotiation guide inline in its actions row,
+// not floating beside the disclosure (2026-12-18).
+{
+    const d = VIEWS.indexOf('id="negotiationGuideDetails"');
+    const btn = VIEWS.indexOf('id="copyNegotiationGuide"');
+    const actions = VIEWS.indexOf('class="setter-output-actions"', d);
+    assert.ok(d >= 0 && btn > actions && actions > d, "copy button inline in actions");
+    assert.ok(!VIEWS.includes("sx-primary-surfaced"), "no floating surfaced copy button");
+}
 assert.match(CSS, /\.sx-disclosure-primary-row/);
 assert.ok(!VIEWS.includes('id="scribeLengthPreset"'),
     "compact length preset duplicate removed");

@@ -381,21 +381,22 @@
             /* Tab order is the group order (Jason, 2026-12-18):
                profiles show in hypermap tab order, each listed
                profile has a hypermap tab, names drag to reorder,
-               and the top profile is the host. Host profile IS
-               the active Recording-as profile, so if tab order
-               and active disagree on entry, active moves to top. */
+               and the top profile is the host. Order changes by
+               DRAG only: this render runs on a one-second timer,
+               so it must never move the active profile to the top
+               itself — doing that made clicking (or multi-selecting
+               then clicking) the second profile zip it into first
+               place, and snapped back any drag that took Host away
+               from the active profile. A drag that changes the top
+               activates the new Host in sxMoveProfileTab, so Host
+               and Recording-as agree after a reorder; merely
+               viewing another profile leaves the order untouched. */
             var orderedIds = typeof window.sxProfileDisplayOrderIds === "function"
                 ? window.sxProfileDisplayOrderIds(profiles.map(function (p) { return p.id; }))
                 : profiles.map(function (p) { return p.id; });
             var byId = {};
             profiles.forEach(function (p) { byId[p.id] = p; });
             var orderedProfiles = orderedIds.map(function (id) { return byId[id]; }).filter(Boolean);
-            if (active && orderedProfiles.length && orderedProfiles[0].id !== active.id &&
-                typeof window.sxMoveProfileTab === "function") {
-                window.sxMoveProfileTab(active.id, orderedProfiles[0].id);
-                orderedIds = window.sxProfileDisplayOrderIds(profiles.map(function (p) { return p.id; }));
-                orderedProfiles = orderedIds.map(function (id) { return byId[id]; }).filter(Boolean);
-            }
             var hostId = orderedProfiles.length ? orderedProfiles[0].id : null;
             /* Contributed topics ride listed profiles directly
                (expected-group panel removed 2026-12-18): per-profile
@@ -549,7 +550,7 @@
             if (tab) tab.click();
             else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(pid);
             var edit = document.getElementById("editCenterProfile");
-            if (edit) { edit.click(); status("Editing profile — it is now active, so it moves to the top as Host."); }
+            if (edit) { edit.click(); status("Editing profile — it is now active. Drag it to the top to make it Host."); }
             else status("Profile editor is unavailable in this view.");
             render();
         });
@@ -1003,6 +1004,22 @@
                         setTimeout(renderProfileChips, 60);
                     }
                 });
+                strip.addEventListener("change", function (ev) {
+                    var sel = ev.target.closest && ev.target.closest("[data-operation-pulldown]");
+                    if (!sel) return;
+                    var ids = Array.prototype.map.call(
+                        strip.querySelectorAll("[data-chip-profile]"),
+                        function (c) { return c.getAttribute("data-chip-profile"); });
+                    var apply = function () {
+                        if (typeof window.SX.sxSetOperationFor === "function")
+                            window.SX.sxSetOperationFor(ids, sel.value);
+                    };
+                    // Operation storage rides the lazy Scribe pack;
+                    // chips can render (via Stager) before it loads.
+                    if (typeof window.SX.sxSetOperationFor === "function") apply();
+                    else if (typeof window.SX.sxLoadScribe === "function")
+                        window.SX.sxLoadScribe().then(apply).catch(function () {});
+                });
                 strip.addEventListener("dragstart", function (ev) {
                     var chip = ev.target.closest && ev.target.closest("[data-chip-profile]");
                     if (chip && ev.dataTransfer) {
@@ -1057,12 +1074,32 @@
                     });
                 });
             }
+            var opPulldown = anchorId === "negotiationProfiles" || anchorId === "scribeChoiceProfiles";
+            if (opPulldown && typeof window.SX.sxSetterOperationFor !== "function" &&
+                typeof window.SX.sxLoadScribe === "function" && !window.__sxOpPackLoading) {
+                window.__sxOpPackLoading = true;
+                window.SX.sxLoadScribe().then(function () { renderProfileChips(); })
+                    .catch(function () { window.__sxOpPackLoading = false; });
+            }
+            var curOp = opPulldown && typeof window.SX.sxSetterOperationFor === "function"
+                ? window.SX.sxSetterOperationFor(profiles.map(function (x) { return x.id; }))
+                : "exploration";
             var sig = profiles.map(function (x) {
                 return x.id + ":" + x.name + ":" + (x.active ? 1 : 0) + (x.selected ? "s" : "") + ":" + x.about;
-            }).join("|");
+            }).join("|") + "#" + curOp;
             if (strip.getAttribute("data-chip-sig") === sig) return;
             strip.setAttribute("data-chip-sig", sig);
-            strip.innerHTML = profiles.map(function (x, i) {
+            strip.innerHTML = (opPulldown
+                ? '<select class="sx-operation-pulldown" data-operation-pulldown ' +
+                  'aria-label="Operation for this group" title="Operation — Co-explore the map, or Explore each other through Communion (⋈), Common ground (⊙), Circle Minus (⊖), or the Full arc. Same setting in Setter and Scribe."' +
+                  (profiles.length < 2 ? " disabled" : "") + ">" +
+                  [["exploration","Co-explore"],["cross","⋈ Communion"],["straight","⊙ Common ground"],["minus","⊖ Circle Minus"],["full_arc","⋈⊙⊖ Full arc"]]
+                    .map(function (o) {
+                        return '<option value="' + o[0] + '"' +
+                            (o[0] === curOp ? " selected" : "") + ">" + o[1] + "</option>";
+                    }).join("") + "</select>"
+                : "") +
+profiles.map(function (x, i) {
                 return '<span class="sx-profile-chip' + (x.active ? " is-active" : "") +
                     (x.selected ? " is-multiselected" : "") +
                     '" draggable="true" data-chip-profile="' + escHtml(x.id) +
