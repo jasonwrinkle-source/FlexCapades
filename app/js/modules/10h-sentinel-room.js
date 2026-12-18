@@ -3578,13 +3578,13 @@
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
             '<h3 id="sxRoomTitle">Sentinel room — phones together</h3>' +
-            '<p class="safety-hint" data-room-intro>Create the room shell first (code + QR), preregister the expected group into it in Group Builder, plan in Setter/Scribe with their profiles and topics, then bind the agenda and start. Guests may join the lobby early. ' +
+            '<p class="safety-hint" data-room-intro>Straight to a room here — casting is optional. For the full path, Group Builder is home: create the room there, preregister the expected group into it, plan in Setter/Scribe, then bind and start. Guests may join the lobby early either way. ' +
             'Everyone else scans the QR code and lands straight in the room — no code or key phrase to type — and rates only their own profile. ' +
             'Names, questions and ratings are sealed on each phone before they travel — the relay in the middle cannot read them.</p>' +
             '<div data-room-home>' +
             '  <div class="safety-row"><label class="safety-field"><span>Your display name</span>' +
             '  <input type="text" data-room-name maxlength="40" placeholder="e.g. Alex"></label></div>' +
-            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell>1 · Create room shell (code + QR first)</button>' +
+            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell>Create room now (code + QR, casting optional)</button>' +
             '  <button type="button" class="action-btn" data-room-create>Room options / agenda-first</button>' +
             '  <button type="button" class="action-btn" data-room-join-open>Join a room</button></div>' +
             '  <div data-room-create-box hidden>' +
@@ -4086,7 +4086,18 @@
         return agenda;
     }
 
-    function createRoomShell(card) { return startHost(card, { shellOnly: true }); }
+    function createRoomShell(card) {
+        if (!card) { buildUi(); card = ui.root; }
+        if (!card) return Promise.reject({ error: "Room interface is not ready yet." });
+        if (ui.session && ui.session.role === "host") return Promise.resolve(ui.session);
+        return startHost(card, { shellOnly: true });
+    }
+    function roomShellState() {
+        var s = ui.session;
+        if (!s || s.role !== "host") return null;
+        return { code: s.code, lobby: !!s.lobby, agendaBound: !!s.agenda,
+            phrase: s.phrase || null };
+    }
     function refreshExpectedGroupToRoom() {
         var s = ui.session;
         if (!s || s.role !== "host" || !s.info) return Promise.resolve(null);
@@ -4183,8 +4194,9 @@
             s.startPolling();
             renderLive();
             status(opts.shellOnly
-                ? "Room shell created — code and QR are live. Preregister the expected group into this room in Group Builder, plan in Setter/Scribe, then bind the agenda here. Guests may join the lobby now."
+                ? "Room created — code and QR are live. Guests may join the lobby now; casting in Group Builder and planning in Setter/Scribe are optional depth, bind an agenda whenever ready."
                 : "Room is open. Show the code, key phrase, or QR to your group.");
+            return s;
         });
     }
 
@@ -7070,7 +7082,7 @@
         matchPreregistration: matchPreregistration,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
-        createRoomShell: createRoomShell, bindAgendaToRoom: bindAgendaToRoom,
+        createRoomShell: createRoomShell, roomShellState: roomShellState, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,

@@ -301,8 +301,8 @@
             "<h3>Group Builder — expected group &amp; profiles</h3>" +
             '<p data-group-recording-as></p>' +
             '<p data-group-room-shell></p>' +
-            "<p>Sequence: <strong>create the room shell first</strong> (Sentinel, code + QR), preregister the expected group into that room here, then plan in Scene Setter / Scene Scribe, then bind the agenda and start. " +
-            "so profiles are available when the plan is organized. Group-shared, Veil-allowed rated topics " +
+            "<p><strong>Room creation lives here.</strong> Create the room, cast the expected group into it, plan in Scene Setter / Scene Scribe, then bind and start — one place, no bouncing. " +
+            "Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut when casting is not wanted. Profiles preregistered here are available when the plan is organized. Group-shared, Veil-allowed rated topics " +
             "from preregistered profiles contribute to topic selection; private and Veiled topics never do. " +
             "No accounts; one profile ID per person; joining binds a seat only when that person confirms.</p>" +
             "<h4>Profiles on this device</h4><ul data-group-profiles></ul>" +
@@ -342,10 +342,15 @@
         function render() {
             var shell = roomShell();
             panel.querySelector("[data-group-room-shell]").innerHTML = shell
-                ? "Room shell: <strong>" + escHtml(shell.code) + "</strong>" +
+                ? "Room: <strong>" + escHtml(shell.code) + "</strong>" +
                   (shell.agenda ? " · agenda bound" : " · lobby (agenda binds after planning)") +
-                  " — preregistrations below are cast into this room. Guests may already be waiting in its lobby."
-                : 'No room shell yet — <button type="button" class="action-btn" data-group-go-sentinel>Create room shell first in Scene Sentinel</button> then preregister into it. (Entries made now are adopted into the shell when you create it.)';
+                  " — preregistrations below are cast into this room. Guests may already be waiting in its lobby. " +
+                  '<button type="button" class="action-btn" data-group-plan="setter">Plan in Scene Setter</button> ' +
+                  '<button type="button" class="action-btn" data-group-plan="scribe">Plan in Scene Scribe</button> ' +
+                  (shell.agenda ? "" : '<button type="button" class="action-btn" data-group-bind>Bind Setter/Scribe plan</button> ') +
+                  '<button type="button" class="action-btn primary" data-group-open-room>Open room (QR + start)</button>'
+                : 'No room yet — <button type="button" class="action-btn primary" data-group-create-room>Create room here (code + QR)</button> ' +
+                  "then cast the expected group into it below. (Entries made now are adopted into the room when you create it.)";
             var b = window.__sxCastBuilderHost || null;
             var profiles = b && b.profiles ? b.profiles() : [];
             var store = window.FlexcapadesStore;
@@ -398,6 +403,41 @@
         panel.addEventListener("click", function (ev) {
             var t = ev.target;
             if (!t || !t.getAttribute) return;
+            if (t.hasAttribute && t.hasAttribute("data-group-create-room")) {
+                var roomApi = window.SX && window.SX.sxSentinelRoom;
+                if (!roomApi || !roomApi.createRoomShell) { status("Room tools are still loading — try again in a moment."); return; }
+                t.disabled = true; status("Creating room…");
+                roomApi.createRoomShell().then(function (sess) {
+                    render();
+                    status("Room " + (sess && sess.code ? sess.code : "") + " created here — code and QR are live in the room view. Cast the expected group below, plan when ready, or open the room now. Guests may join the lobby.");
+                }).catch(function (e) {
+                    t.disabled = false;
+                    status((e && e.error) || "Could not create the room.", true);
+                });
+                return;
+            }
+            var planTarget = t.getAttribute && t.getAttribute("data-group-plan");
+            if (planTarget) {
+                var item = document.querySelector('#viewNavMenu [data-view-target="' + planTarget + '"]');
+                if (item) item.click();
+                else status("That planner is unavailable in this view.");
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-bind")) {
+                var bindApi = window.SX && window.SX.sxSentinelRoom;
+                if (!bindApi || !bindApi.bindAgendaToRoom) { status("Room tools are still loading."); return; }
+                bindApi.bindAgendaToRoom().then(function (agenda) {
+                    render();
+                    status(agenda ? "Agenda bound (" + agenda.topicIds.length + " topics) — open the room to start."
+                        : "No Setter/Scribe plan yet — plan first, or open the room and start without an agenda.");
+                }).catch(function (e) { status((e && e.error) || "Could not bind the agenda.", true); });
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-open-room")) {
+                if (window.SX && typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
+                else { var ri = document.querySelector('#viewNavMenu [data-view-target="safety"]'); if (ri) ri.click(); }
+                return;
+            }
             if (t.hasAttribute && t.hasAttribute("data-group-go-sentinel")) {
                 if (window.SX && typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
                 else { var si = document.querySelector('#viewNavMenu [data-view-target="safety"]'); if (si) si.click(); }

@@ -115,11 +115,16 @@ assert.match(widgetHost, /Recording as: /);
 console.log("preregistration.test.cjs: all assertions passed");
 
 // Room-shell-first sequence (2026-12-17 refinement).
-assert.match(sentinel, /data-room-shell>1 · Create room shell/);
+assert.match(sentinel, /data-room-shell>Create room now \(code \+ QR, casting optional\)/);
+assert.match(sentinel, /roomShellState: roomShellState/);
+assert.match(group, /data-group-create-room>Create room here/);
+assert.match(group, /data-group-bind>Bind Setter\/Scribe plan/);
+assert.match(group, /data-group-open-room>Open room/);
+assert.match(group, /Room creation lives here/);
 assert.match(sentinel, /data-room-lobby/);
 assert.match(sentinel, /data-room-bind-agenda/);
 assert.match(sentinel, /adoptPreregisteredForRoom/);
-assert.match(views, /<span>0<\/span>Room shell/);
+assert.match(views, /<span>0<\/span>Room \+ Group Builder/);
 assert.match(views, /Group Builder<\/button>/);
 assert.match(views, /Room — bind agenda/);
 const shellEntries = room.normalizePreregistered([

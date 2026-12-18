@@ -101,10 +101,10 @@
                     : "Room — not opened yet";
                 var shell = state.roomShell
                     ? "Room shell ✓ " + state.roomShell + " (lobby open)"
-                    : "Room shell — create first";
+: "Room shell — optional (Group Builder or Room)";
                 var group = state.groupCount > 0
                     ? "Group ✓ " + state.groupCount + " preregistered"
-                    : "Group — nobody preregistered yet";
+                    : "Group — casting optional";
                 return "Prompt carry: " + shell + " · " + group + " · " + setter + " · " + scribe + " · " + room +
                     ". No AI submission between steps; material accumulates on this device into one room prompt.";
             }
