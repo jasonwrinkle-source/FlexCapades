@@ -54,6 +54,19 @@
                 }
                 c.append(crumb);
             }
+            // Explicit handoff of public topic IDs only. Never copy profile state.
+            const sourceMap = window.SX?.SX_ACTIVE_SKIN;
+            const sourceInfo = window.__SX_SKINS?.[sourceMap];
+            if (sourceInfo && !sourceInfo.isAdult && sourceInfo.prefix !== "sex" &&
+                e.kind !== "Imported" && window.SX.SX_SKIN_TOPICS?.some?.(topic => topic?.id === e.id)) {
+                const pathLink = document.createElement("a");
+                pathLink.href = "https://capades.io/#path/" + sourceMap + "/" + encodeURIComponent(e.id);
+                pathLink.target = "_blank";
+                pathLink.rel = "noopener noreferrer";
+                pathLink.textContent = "Start a path here ↗";
+                pathLink.addEventListener("click", event => event.stopPropagation());
+                c.append(pathLink);
+            }
             // Mentioned status is a compact marker, not a grey
             // paragraph (2026-12-12): only topics the paste-back
             // explicitly listed as mentioned carry it.
