@@ -310,17 +310,11 @@ window.SX.sxInit(function () {
     syncBtn();
   }
   window.SX.sxOpenGroupBuilderWithRoom = goGroupBuilderWithRoom;
-  (function bindGroupQuickOpen() {
-    var b = SexcapadesRuntime.DOM.byId("groupBuilderQuickOpen");
-    if (b) b.addEventListener("click", function () { closeMenu(); goGroupBuilderWithRoom(); });
-  })();
   (function bindSceneScoutHandoffs() {
     var toSetter = SexcapadesRuntime.DOM.byId("sceneScoutToSetter");
     if (toSetter) toSetter.addEventListener("click", function () { goSetter(); });
     var toScribe = SexcapadesRuntime.DOM.byId("sceneScoutToScribe");
     if (toScribe) toScribe.addEventListener("click", function () { goScribe(); });
-    var groupLink = SexcapadesRuntime.DOM.byId("groupBuilderLink");
-    if (groupLink) groupLink.addEventListener("click", function () { goGroupBuilderWithRoom(); });
   })();
 
   function goSetter() {
@@ -452,7 +446,7 @@ window.SX.sxInit(function () {
     var v = it.getAttribute("data-view-target");
     if (v === "map") goMap();
     else if (v === "list") goList();
-    else if (v === "scout") goScout();
+    else if (v === "scout") goGroupBuilderWithRoom(); // single Scene Stager path: view + room + QR (Jason 2026-12-18)
     else if (v === "setter") goSetter();
     else if (v === "safety") goSafety();
     else if (v === "scribe") goScribe();

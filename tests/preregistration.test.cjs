@@ -97,10 +97,10 @@ const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 const widgetHost = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
 assert.match(views, /Create the room and show its QR, build the preregistered expected group/);
 assert.match(views, /<h2 id="sceneScoutTitle">Scene Stager<\/h2>/);
-assert.match(tail, /<strong>Scene Stager<\/strong><small>Room, casting &amp; profiles<\/small>/);
-assert.match(tail, /id="groupBuilderQuickOpen"[^>]*>[\s\S]*?Open Scene Stager \+ room QR/);
+assert.match(tail, /<strong>Scene Stager<\/strong><small>Room opens, QR to join · casting &amp; profiles<\/small>/);
+assert.doesNotMatch(tail, /groupBuilderQuickOpen/); // single Scene Stager selector entry (Jason 2026-12-18)
 assert.ok(!/Cast builder|Cast a compatible/.test(views + tail), "no visible Cast Builder naming");
-assert.match(head, /id="groupBuilderLink"[^>]*>Scene Stager</);
+assert.doesNotMatch(head, /groupBuilderLink/); // tab-row button removed 2026-12-18: selector only
 assert.match(group, /id = "groupBuilderPanel"|groupBuilderPanel/);
 assert.match(group, /data-group-add-placeholder/);
 assert.match(group, /data-group-preregister/);
@@ -138,7 +138,7 @@ console.log("room-shell-first assertions passed");
 // Scene Stager own view + one-click room QR (2026-12-18).
 const viewMenu = fs.readFileSync("app/js/view-nav/02-view-menu.js", "utf8");
 assert.match(viewMenu, /sxOpenGroupBuilderWithRoom/);
-assert.match(viewMenu, /groupBuilderQuickOpen/);
+assert.match(viewMenu, /v === "scout"\) goGroupBuilderWithRoom/);
 assert.match(viewMenu, /return "Scene Stager"/);
 assert.match(group, /openRoomWithQr/);
 assert.match(group, /data-group-room-qr/);
