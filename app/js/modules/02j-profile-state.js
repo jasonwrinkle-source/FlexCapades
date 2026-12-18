@@ -405,6 +405,7 @@
             },
             getProfileUuid: (id) => sxProfileUuid(id),
             getProfileIdentity: (id) => sxProfileIdentity(id),
+            getProfileDetails: (id) => id ? { name: wt[id]||'', about: nt[id]||'', terms: it[id]||'', gender: rt[id]||[], pronouns: pz[id]||'', orientation: ot[id]||[], role: st[id]||[], labels: sxSelfLabels[id]||[], age: lt[id]||'', location: ct[id]||'', contact: ut[id]||null } : null,
             findProfileByUuid: (uuid, opts) => sxFindProfileByUuid(uuid, opts),
             createIdentityProfile: (identity, opts) => sxCreateIdentityProfile(identity, opts),
             isDirty: (id) => Boolean(yt[id]),

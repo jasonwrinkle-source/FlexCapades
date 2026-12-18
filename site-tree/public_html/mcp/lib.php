@@ -1807,7 +1807,26 @@ function cap_handle_room(array $body): void {
                         }
                         if (count($addressable) >= 20) break;
                     }
+                    $profiles = [];
+                    foreach ((is_array($raw['profiles'] ?? null) ? $raw['profiles'] : []) as $pr) {
+                        if (!is_array($pr)) continue;
+                        $aud = ($pr['audience'] ?? '') === 'group' ? 'group' : (($pr['audience'] ?? '') === 'host' ? 'host' : null);
+                        $nm = trim((string)($pr['name'] ?? ''));
+                        if ($aud === null || $nm === '' || !is_array($pr['details'] ?? null)) continue;
+                        $d = $pr['details']; $det = [];
+                        $str = function ($v, $n) { return mb_substr(trim((string)$v), 0, $n); };
+                        $arr = function ($v) use ($str) { $o=[]; foreach ((is_array($v)?$v:[]) as $x) { $x=$str($x,60); if($x!=='')$o[]=$x; if(count($o)>=12)break; } return $o; };
+                        if (!empty($d['about'])) $det['about'] = $str($d['about'], 1000);
+                        if (is_array($d['basics'] ?? null)) $det['basics'] = ['gender'=>$arr($d['basics']['gender']??[]),'pronouns'=>$str($d['basics']['pronouns']??'',60),'orientation'=>$arr($d['basics']['orientation']??[]),'role'=>$arr($d['basics']['role']??[])];
+                        if (!empty($d['labels'])) $det['labels'] = $arr($d['labels']);
+                        if (is_array($d['ageLocation'] ?? null)) $det['ageLocation'] = ['age'=>$str($d['ageLocation']['age']??'',10),'location'=>$str($d['ageLocation']['location']??'',120)];
+                        if (!empty($d['terms'])) $det['terms'] = $str($d['terms'], 400);
+                        if (is_array($d['contact'] ?? null)) { $c=[]; foreach ($d['contact'] as $k=>$v) { if (preg_match('/^[A-Za-z0-9_-]{1,40}$/',(string)$k) && is_string($v)) $c[$k]=$str($v,200); if(count($c)>=12)break; } if($c)$det['contact']=$c; }
+                        if ($det) $profiles[] = ['name'=>mb_substr($nm,0,80),'audience'=>$aud,'details'=>$det];
+                        if (count($profiles) >= 50) break;
+                    }
                     $participants = [
+                        'profiles' => $profiles,
                         'host' => $host === false ? null : $host,
                         'addressable' => $addressable,
                         'veiled_count' => max(0, min(50, (int)($raw['veiled_count'] ?? 0))),

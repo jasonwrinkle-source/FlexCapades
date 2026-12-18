@@ -360,13 +360,13 @@
         function render() {
             var shell = roomShell();
             renderRoomQr(shell);
+            /* No Plan/Open-room buttons here (Jason, 2026-12-18):
+               the flow bar at the top carries Setter, Scribe, and
+               Room — start; duplicating them in this line is clutter. */
             panel.querySelector("[data-group-room-shell]").innerHTML = shell
                 ? "Room: <strong>" + escHtml(shell.code) + "</strong>" +
                   (shell.agenda ? " · agenda loaded" : " · lobby (plan loads automatically on entry/start)") +
-                  " — guests may already be waiting in its lobby. " +
-                  '<button type="button" class="action-btn" data-group-plan="setter">Plan in Scene Setter</button> ' +
-                  '<button type="button" class="action-btn" data-group-plan="scribe">Plan in Scene Scribe</button> ' +
-                  '<button type="button" class="action-btn primary" data-group-open-room>Open room (QR + start)</button>'
+                  " — guests may already be waiting in its lobby."
                 : 'No room yet — <button type="button" class="action-btn primary" data-group-create-room>Create room here (code + QR)</button> ' +
                   "then arrange the profiles below.";
             var b = window.__sxCastBuilderHost || null;
@@ -467,29 +467,6 @@
                 });
                 return;
             }
-            var planTarget = t.getAttribute && t.getAttribute("data-group-plan");
-            if (planTarget) {
-                var item = document.querySelector('#viewNavMenu [data-view-target="' + planTarget + '"]');
-                if (item) item.click();
-                else status("That planner is unavailable in this view.");
-                return;
-            }
-            if (t.hasAttribute && t.hasAttribute("data-group-open-room")) {
-                var openRoom = function () {
-                    if (window.SX && typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
-                    else { var ri = document.querySelector('#viewNavMenu [data-view-target="safety"]'); if (ri) ri.click(); }
-                };
-                var roomApi2 = window.SX && window.SX.sxSentinelRoom;
-                if (roomApi2 && roomApi2.bindAgendaToRoom)
-                    roomApi2.bindAgendaToRoom({ quiet: true }).then(openRoom, openRoom);
-                else openRoom();
-                return;
-            }
-            if (t.hasAttribute && t.hasAttribute("data-group-go-sentinel")) {
-                if (window.SX && typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
-                else { var si = document.querySelector('#viewNavMenu [data-view-target="safety"]'); if (si) si.click(); }
-                return;
-            }
             if (t.hasAttribute && t.hasAttribute("data-group-add-profile")) {
                 var menu = panel.querySelector("[data-group-add-menu]");
                 if (menu) {
@@ -511,7 +488,7 @@
             if (action) {
                 var target = document.getElementById(action);
                 if (target) { target.click(); status("Opened " + t.textContent + " — the profile lands back here in Scene Stager."); }
-                else status(t.textContent + " is unavailable in this view; use the hypermap profile menu.");
+                else status(t.textContent + " is unavailable in this view; the + chip above adds profiles here.");
                 return;
             }
         });
@@ -881,6 +858,7 @@
                     gp.__sxRenderGroup();
                 }
                 renderPlanningSummaries();
+                renderProfileChips();
             }, 1000);
         }
         refresh();
@@ -966,9 +944,143 @@
             return null;
         });
     }
+
+    /* Profile chips everywhere (Jason, 2026-12-18): the hypermap
+       tab strip is not supreme — Setter, Scribe and Stager carry
+       the same active-profile chips, same order, draggable to
+       reorder (top is Host), closable, + at the right to add.
+       Chips mirror #profileTabs live and act through it, so
+       there is one order and one active profile everywhere. */
+    function renderProfileChips() {
+        if (typeof document === "undefined") return;
+        var tabs = document.getElementById("profileTabs");
+        if (!tabs) return;
+        var profiles = Array.prototype.map.call(
+            tabs.querySelectorAll(".profile-tab-button[data-view]"), function (b) {
+                var label = b.querySelector("[data-profile-label]");
+                return { id: b.getAttribute("data-view"),
+                    name: label ? label.textContent : b.textContent.trim(),
+                    active: b.getAttribute("aria-selected") === "true",
+                    selected: b.classList.contains("is-multiselected"),
+                    about: b.getAttribute("aria-label") || "" };
+            });
+        ["sceneScoutProfiles", "negotiationProfiles", "scribeChoiceProfiles"].forEach(function (anchorId) {
+            var anchor = document.getElementById(anchorId);
+            if (!anchor || !anchor.parentNode) return;
+            var strip = anchor.parentNode.querySelector(
+                '[data-profile-chips="' + anchorId + '"]');
+            if (!strip) {
+                strip = document.createElement("div");
+                strip.className = "sx-profile-chips";
+                strip.setAttribute("data-profile-chips", anchorId);
+                strip.setAttribute("aria-label", "Profiles — drag to reorder, top is Host");
+                anchor.parentNode.insertBefore(strip, anchor.nextSibling);
+                strip.addEventListener("click", function (ev) {
+                    var close = ev.target.closest && ev.target.closest("[data-chip-close]");
+                    if (close) {
+                        var cb = document.querySelector('#profileTabs [data-close-profile="' +
+                            close.getAttribute("data-chip-close") + '"]');
+                        if (cb) cb.click();
+                        setTimeout(renderProfileChips, 60);
+                        return;
+                    }
+                    if (ev.target.closest && ev.target.closest("[data-chip-add]")) {
+                        var add = document.querySelector("#profileTabs [data-add-profile]");
+                        if (add) add.click();
+                        return;
+                    }
+                    var chip = ev.target.closest && ev.target.closest("[data-chip-profile]");
+                    if (chip) {
+                        var pid = chip.getAttribute("data-chip-profile");
+                        var tab = document.querySelector('#profileTabs button[data-view="' + pid + '"]');
+                        if ((ev.ctrlKey || ev.metaKey) && tab) {
+                            /* Multi-select is one selection everywhere:
+                               Ctrl/Cmd+click toggles group comparison,
+                               exactly as on the hypermap tab. */
+                            tab.dispatchEvent(new MouseEvent("click",
+                                { bubbles: true, ctrlKey: true, metaKey: !!ev.metaKey }));
+                        } else if (tab) tab.click();
+                        setTimeout(renderProfileChips, 60);
+                    }
+                });
+                strip.addEventListener("dragstart", function (ev) {
+                    var chip = ev.target.closest && ev.target.closest("[data-chip-profile]");
+                    if (chip && ev.dataTransfer) {
+                        ev.dataTransfer.setData("text/plain",
+                            chip.getAttribute("data-chip-profile"));
+                        ev.dataTransfer.effectAllowed = "move";
+                    }
+                });
+                strip.addEventListener("dragover", function (ev) {
+                    if (ev.target.closest && ev.target.closest("[data-chip-profile]"))
+                        ev.preventDefault();
+                });
+                strip.addEventListener("drop", function (ev) {
+                    var chip = ev.target.closest && ev.target.closest("[data-chip-profile]");
+                    if (!chip) return;
+                    ev.preventDefault();
+                    var id = ev.dataTransfer && ev.dataTransfer.getData("text/plain");
+                    var target = chip.getAttribute("data-chip-profile");
+                    if (id && id !== target && typeof window.sxMoveProfileTab === "function") {
+                        window.sxMoveProfileTab(id, target);
+                        setTimeout(renderProfileChips, 60);
+                    }
+                });
+                strip.addEventListener("dblclick", function (ev) {
+                    var chip = ev.target.closest && ev.target.closest("[data-chip-profile]");
+                    if (!chip) return;
+                    ev.preventDefault();
+                    var pid = chip.getAttribute("data-chip-profile");
+                    var tab = document.querySelector('#profileTabs button[data-view="' + pid + '"]');
+                    if (tab) tab.click();
+                    var edit = document.getElementById("editCenterProfile");
+                    if (edit) setTimeout(function () { edit.click(); }, 60);
+                    setTimeout(renderProfileChips, 120);
+                });
+                var pressTimer = null, pressChip = null;
+                strip.addEventListener("pointerdown", function (ev) {
+                    var chip = ev.target.closest && ev.target.closest("[data-chip-profile]");
+                    if (!chip || (ev.target.closest && ev.target.closest("[data-chip-close]"))) return;
+                    pressChip = chip;
+                    pressTimer = setTimeout(function () {
+                        /* Long-press = about, as double-clicking the
+                           hypermap tab/portrait opens about. */
+                        var pid = pressChip.getAttribute("data-chip-profile");
+                        var tab = document.querySelector('#profileTabs button[data-view="' + pid + '"]');
+                        if (tab) tab.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+                        pressTimer = null;
+                    }, 550);
+                });
+                ["pointerup", "pointercancel", "pointermove"].forEach(function (type) {
+                    strip.addEventListener(type, function () {
+                        if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+                    });
+                });
+            }
+            var sig = profiles.map(function (x) {
+                return x.id + ":" + x.name + ":" + (x.active ? 1 : 0) + (x.selected ? "s" : "") + ":" + x.about;
+            }).join("|");
+            if (strip.getAttribute("data-chip-sig") === sig) return;
+            strip.setAttribute("data-chip-sig", sig);
+            strip.innerHTML = profiles.map(function (x, i) {
+                return '<span class="sx-profile-chip' + (x.active ? " is-active" : "") +
+                    (x.selected ? " is-multiselected" : "") +
+                    '" draggable="true" data-chip-profile="' + escHtml(x.id) +
+                    '" title="' + escHtml(x.about) + ' — drag to reorder (top is Host), click to make active, double-click to edit, long-press for about, Ctrl+click to multi-select.">' +
+                    '<button type="button" class="sx-profile-chip-name" aria-pressed="' +
+                    !!x.active + '">' + escHtml(x.name) +
+                    (i === 0 ? ' <strong>Host</strong>' : "") +
+                    (x.active ? " ✓" : "") + (x.selected ? " ◐" : "") + "</button>" +
+                    '<button type="button" class="sx-profile-chip-close" data-chip-close="' +
+                    escHtml(x.id) + '" aria-label="Close ' + escHtml(x.name) + ' profile">×</button></span>';
+            }).join("") +
+            '<button type="button" class="sx-profile-chip-add" data-chip-add ' +
+            'aria-label="Add or import a profile" title="Add or import a profile">+</button>';
+        });
+    }
     window.__sxCastBuilder = { evaluate: evaluate, ROLES: ROLES, version: 2, mountPanel: mountPanel,
         mountGroupBuilder: mountGroupBuilder, renderPlanningSummaries: renderPlanningSummaries,
-        openRoomWithQr: openRoomWithQr };
+        openRoomWithQr: openRoomWithQr, renderProfileChips: renderProfileChips };
     if (typeof document !== "undefined") {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPanel);
         else mountPanel();

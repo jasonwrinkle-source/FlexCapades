@@ -31,7 +31,7 @@
 <button class="action-btn" id="gwChkSend" type="button" title="Send a check-in signal now." data-ui-tooltip="Send a check-in signal now.">Send check-in</button>
 </div>
 <p class="safety-status" id="gwChkStatus" role="status">No check-in sent yet.</p>
-<div class="gw-linklog-head"><h4 title="OUT = phone → watch · IN = watch → phone · Build sentinel-density-1108-1545" data-ui-tooltip="OUT: phone to watch. IN: watch to phone.">GibberLink log</h4></div>
+<div class="gw-linklog-head"><h4 title="OUT = phone to watch, IN = watch to phone. Decoder: ggwave-wasm (p=4, ultrasound fast). GibberLink BLE service 0000FFF0-0000-1000-8000-00805F9B34FB." data-ui-tooltip="OUT phone-to-watch, IN watch-to-phone; ggwave-wasm decoder.">GibberLink log</h4></div>
 <ul class="gw-link-log" id="gwLinkLog"></ul>
 <p class="safety-empty" id="gwLinkLogEmpty">No GibberLink messages yet this session.</p>
 <div class="safety-row"><label class="safety-field"><span>Check-in pulse every</span>
@@ -58,12 +58,11 @@
 <button class="action-btn primary" id="gwListenToggle" type="button" title="Start listening for check-in signals." data-ui-tooltip="Start listening for check-in signals.">Start listening</button>
 <span class="safety-status" id="gwListenStatus" role="status">Listener is off.</span>
 </div>
-<p class="safety-hint" id="gwDecodeStatus">Decoder: ggwave-wasm (p=4, ultrasound fast).</p>
+<p class="safety-hint" id="gwDecodeStatus" title="Decoder: ggwave-wasm (p=4, ultrasound fast). Only decoded TAP / DBL / HLD and metric payloads are logged; mic audio is decoded on-device and never stored or sent anywhere." data-ui-tooltip="ggwave-wasm decoder; mic audio decoded on-device, never stored.">Decoder ready.</p>
 <div class="safety-row">
-<button class="action-btn" id="gwBleToggle" type="button" title="Connect a GibberWear watch over Bluetooth." data-ui-tooltip="Connect a GibberWear watch over Bluetooth.">Connect watch over Bluetooth</button>
+<button class="action-btn" id="gwBleToggle" type="button" title="Connect a GibberWear watch over Bluetooth. GibberLink BLE service 0000FFF0-0000-1000-8000-00805F9B34FB." data-ui-tooltip="Connect watch over Bluetooth (GibberLink BLE).">Connect watch over Bluetooth</button>
 <span class="safety-status" id="gwBleStatus" role="status">Watch link: not connected — GGWave chirps active.</span>
 </div>
-<p class="safety-hint" id="gwBleSpec">GibberLink BLE service: <code>0000FFF0-0000-1000-8000-00805F9B34FB</code></p>
 <details class="sentinel-disclosure sx-ai-disclosure" id="gwOutputDisclosure">
 <summary title="Open or close: GibberWear monitor — participant and facilitator enjoyment, heat, endurance, and broadcast watch readings." data-ui-tooltip="GibberWear monitor — enjoyment, heat, endurance, broadcast watch.">GibberWear monitor</summary>
 <div class="sx-ai-disclosure-body">
@@ -186,12 +185,12 @@
 </section>
 </details>
 <section aria-labelledby="stewardRoomTitle" class="safety-card" id="stewardRoom">
-<h3 id="stewardRoomTitle">Room — facilitation &amp; response form</h3>
+<h3 id="stewardRoomTitle" title="Facilitation and response form for a timed plan. The response form appears when a plan is made in Scene Setter or queued here." data-ui-tooltip="Response form appears with a timed Setter/Sentinel plan.">Room — facilitation &amp; response form</h3>
 <p id="stewardRoomDisclosure"></p>
 <details class="sentinel-disclosure sx-ai-disclosure" id="stewardLiveDisclosure">
 <summary title="Open or close: Live listening — response form. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Live listening — response form. Secondary controls stay tucked away until you need them.">Live listening — response form</summary>
 <div id="stewardLiveListening" style="margin:12px 0;border:1px solid #1e293b;border-radius:8px;padding:10px;background:#0b1120">
-<p id="stewardLiveStatus" role="status" style="font-size:12px;color:#94a3b8;margin:0 0 8px 0">The response form appears here when a timed plan is made in Scene Setter or queued in Scene Sentinel.</p>
+<p id="stewardLiveStatus" role="status" style="font-size:12px;color:#94a3b8;margin:0 0 8px 0"></p>
 <div id="stewardLiveControls" hidden style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
 <button type="button" class="action-btn" id="stewardLiveStartPause" title="Start the session timer." data-ui-tooltip="Start the session timer.">Start timer</button>
 <button type="button" class="action-btn" id="stewardLivePrev" title="Go to the previous step." data-ui-tooltip="Go to the previous step.">← Previous</button>
@@ -202,13 +201,11 @@
 </div>
 </details>
 <details class="sentinel-disclosure sx-ai-disclosure" id="stewardRoomSectionDisclosure">
-<summary title="Open or close: Room — transcript &amp; facilitation. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Room — transcript &amp; facilitation. Secondary controls stay tucked away until you need them.">Room — transcript &amp; facilitation</summary>
-<p>Selected AI provider receives the guide and explicitly submitted turns. Provider records may persist. This device keeps the conversation in memory; when everyone named agrees to keep it, it is also saved on this device so the room can be reopened later. Speaker selection is self-attribution, not authentication.</p>
+<summary title="Room — transcript &amp; facilitation. The selected AI provider receives the guide and explicitly submitted turns; provider records may persist. This device keeps the conversation in memory, saved only when everyone named agrees. Speaker selection is self-attribution, not authentication." data-ui-tooltip="Provider receives guide + submitted turns; saved only if everyone named agrees.">Room — transcript &amp; facilitation</summary>
 <p id="stewardRoomProvider"></p>
 <label><input type="checkbox" id="stewardRoomConsent"> Everyone named has agreed to this encounter and provider disclosure.</label>
-<label for="stewardRoomIllustration" style="display:block;margin-top:10px;">Scribe illustration (optional)</label>
+<label for="stewardRoomIllustration" style="display:block;margin-top:10px;" title="Set before starting; changing it requires reopening the room." data-ui-tooltip="Set before starting; changing it reopens the room.">Scribe illustration (optional)</label>
 <textarea id="stewardRoomIllustration" rows="4" placeholder="Paste the talk the Scribe prepared. The Steward will introduce and summarize it for anyone who has not read it." style="width:100%;box-sizing:border-box;"></textarea>
-<p style="font-size:11px;color:#94a3b8;">Set before starting; changing it requires reopening the room.</p>
 <button type="button" class="action-btn" id="stewardRoomStart" title="Use “Start room”." data-ui-tooltip="Use “Start room”.">Start room</button>
 <button type="button" class="action-btn" id="stewardRoomCopyRoomPrompt" disabled title="Copy the room prompt for an AI chat in another tab. No key needed." data-ui-tooltip="Copy the room prompt for an AI chat in another tab. No key needed.">Copy room prompt for another AI tab (no key needed)</button>
 <textarea id="stewardRoomCopyFallback" hidden readonly rows="8" style="width:100%" aria-label="Room prompt for manual copy"></textarea>
@@ -222,8 +219,7 @@
 <button type="button" class="action-btn" id="stewardRoomAsk" title="Invite the AI facilitator to respond." data-ui-tooltip="Invite the AI facilitator to respond.">Invite Steward</button>
 <button type="button" class="action-btn" id="stewardRoomSynthesize" title="Ask the facilitator to synthesize the discussion so far." data-ui-tooltip="Ask the facilitator to synthesize the discussion so far.">Synthesize</button>
 <details class="sentinel-disclosure sx-ai-disclosure" id="stewardRoomPastebackDisclosure">
-<summary title="Open or close: Apply an external Steward reply. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Apply an external Steward reply. Secondary controls stay tucked away until you need them.">Paste a reply from another AI tab</summary>
-<p>Step 2 of the other-tab workflow: paste the AI's reply and Apply — every phone moves to the topic it took up. An outside-agenda topic still needs host Allow in the phone room. (The phone room card above has both steps together.)</p>
+<summary title="Step 2 of the other-tab workflow: paste the AI reply and Apply — every phone moves to the topic it took up. An outside-agenda topic still needs host Allow in the phone room." data-ui-tooltip="Paste + Apply moves every phone; outside-agenda still needs host Allow.">Paste a reply from another AI tab</summary>
 <textarea id="stewardRoomPasteback" rows="5" style="width:100%" placeholder="Paste the AI's reply here"></textarea>
 <button type="button" class="action-btn primary" id="stewardRoomApplyPasteback" title="Apply the pasted Steward reply and move the shared widget." data-ui-tooltip="Apply the pasted Steward reply and move the shared widget.">Apply reply — move every phone</button>
 </details>
@@ -231,13 +227,12 @@
 <fieldset id="stewardRoomReasonWeights" hidden><legend>Reason read-back — correct and confirm only your own</legend></fieldset>
 <button type="button" class="action-btn" id="stewardRoomApplyReasons" disabled title="Apply only the reason weights you confirmed." data-ui-tooltip="Apply only the reason weights you confirmed.">Apply confirmed reason weights</button>
 <div id="stewardRoomPersist" hidden>
-<p>Keep this conversation on this device. It is saved only when everyone named agrees; if anyone disagrees it stays in memory only.</p>
+<p title="Saved only when everyone named agrees; if anyone disagrees it stays in memory only." data-ui-tooltip="Saved only if everyone named agrees."><strong>Keep this conversation on this device</strong></p>
 <div id="stewardRoomPersistBoxes"></div>
 </div>
 <!-- Review revised guide commented out (Jason, 2026-12-18): nobody does mid-session AI revised-guide review; code kept dormant. Reorder topics in Scene Setter; plain guide queues from clipboard/box. <button type="button" class="action-btn" id="stewardRoomReview" disabled title="Review the revised guide before accepting it." data-ui-tooltip="Review the revised guide before accepting it.">Review revised guide</button> -->
-<label for="stewardRoomSummary">Optional group-reviewed recap of earlier contributions (not consent)</label>
+<label for="stewardRoomSummary" title="Only the latest 12 turns plus this optional recap are sent. Earlier turns remain visible locally. No recap is treated as approval." data-ui-tooltip="Latest 12 turns + recap sent; recap is never approval.">Optional group-reviewed recap of earlier contributions (not consent)</label>
 <textarea id="stewardRoomSummary" maxlength="4000" rows="2"></textarea>
-<small>Only the latest 12 turns plus this optional recap are sent. Earlier turns remain visible locally. No recap is treated as approval.</small>
 <button type="button" class="action-btn primary" id="stewardRoomVoiceInterview" title="Hands-free voice interview: speak, the Steward answers aloud, every phone shows the topic widget. The focus marker is silent and never spoken." data-ui-tooltip="Hands-free voice interview: speak, the Steward answers aloud, every phone shows the topic widget. The focus marker is silent and never spoken.">Start voice interview</button>
 <button type="button" class="action-btn" id="stewardRoomVoice" title="Dictate your contribution by voice." data-ui-tooltip="Dictate your contribution by voice.">Dictate contribution</button>
 <button type="button" class="action-btn" id="stewardRoomRead" title="Read the latest facilitator reply aloud." data-ui-tooltip="Read the latest facilitator reply aloud.">Read latest reply aloud</button>
@@ -898,8 +893,8 @@
 <h2 id="appAboutTitle">About Sex.Capades.IO</h2>
 <div class="app-about-header-meta">
 <div class="app-about-version-cluster">
-<span class="app-about-version">Version 5.0 · Build 2026-12-18_1010</span>
-<span class="app-about-version app-about-buildtag">release-5.0-1218-1010</span>
+<span class="app-about-version">Version 5.0 · Build 2026-12-18_1248</span>
+<span class="app-about-version app-about-buildtag">release-5.0-1218-1248</span>
 <label class="remember-profile-label"><input id="rememberProfileCheckbox2x" type="checkbox"/><span>Remember this tab's profiles on this device</span></label>
 <button class="flush-profiles-btn" id="flushProfilesBtn2x" title="Clear all saved profiles from this device" type="button">Flush profiles</button>
 </div>

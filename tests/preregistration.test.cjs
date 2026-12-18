@@ -140,7 +140,10 @@ assert.match(sentinel, /data-room-shell>Create room now \(code \+ QR, casting op
 assert.match(sentinel, /roomShellState: roomShellState/);
 assert.match(group, /data-group-create-room>Create room here/);
 assert.ok(!group.includes("data-group-bind"), "no Bind button in Scene Stager; auto-bind");
-assert.match(group, /data-group-open-room>Open room/);
+assert.ok(!group.includes("data-group-open-room"), "no Open room button in Scene Stager; flow bar step 3 starts the room");
+assert.ok(!group.includes("data-group-plan"), "no Plan in Setter/Scribe buttons in Scene Stager; flow bar carries navigation");
+assert.ok(!group.includes("Plan in Scene Setter") && !group.includes("Plan in Scene Scribe"),
+  "redundant Plan buttons removed (Jason, 2026-12-18)");
 assert.match(group, /Room creation lives here/);
 assert.match(sentinel, /data-room-lobby/);
 assert.ok(!sentinel.includes("data-room-bind-agenda"), "no Bind button in Sentinel; auto-bind");

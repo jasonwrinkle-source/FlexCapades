@@ -943,13 +943,13 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.ok(!roomSrc.includes("<strong>Rating sharing</strong> — private by default"), "no rating-sharing explanation in body");
   assert.match(roomSrc, /data-room-share-audience/, "sharing controls stay visible");
   assert.deepStrictEqual(room.defaultShareConsent(),
-    { audience: "private", scope: "agenda", veiled: false, seq: 0 });
+    { audience: "private", scope: "agenda", veiled: false, seq: 0, detailFields: [] });
   assert.strictEqual(room.roomShareCeiling({ distribution: "host" }), "host");
   assert.strictEqual(room.roomShareCeiling({ distribution: "everyone" }), "group");
   assert.deepStrictEqual(
     room.normalizeShareConsent({ audience: "group", scope: "all", seq: 4 },
       { distribution: "host" }),
-    { audience: "private", scope: "all", veiled: false, seq: 4 },
+    { audience: "private", scope: "all", veiled: false, seq: 4, detailFields: [] },
     "group choice fails closed in a host-only room");
   assert.strictEqual(room.normalizeShareConsent(
     { audience: "group", scope: "all", veiled: true, seq: 5 },

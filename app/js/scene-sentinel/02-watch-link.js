@@ -427,7 +427,7 @@
           gwAudio.stream = stream; gwAudio.ctx = ctx; gwAudio.processor = proc; gwAudio.on = true;
           if (gwListenBtn) gwListenBtn.textContent = "Stop listening";
           gwSetStatus("Listening now — the ggwave decoder is live. Tap, double-tap, or hold on the watch and each decoded chirp lands in the journal with its time.");
-          if (gwDecodeStatus) gwDecodeStatus.textContent = "Decoder live: ggwave-wasm, protocol p=4 (ultrasound fast) — only decoded TAP / DBL / HLD and metric (E / H / N, -100 to +100, shown as-is) payloads are logged. Mic audio is decoded on-device and never stored or sent anywhere; speech transcription leaves the device to Google only if you opt in for it in the Dom prompt.";
+          if (gwDecodeStatus) gwDecodeStatus.textContent = "Decoder live.";
           return true;
         } catch (e) {
           window.SX.sxErrLog("gw-listen", e);
