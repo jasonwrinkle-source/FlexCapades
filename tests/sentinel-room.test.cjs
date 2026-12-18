@@ -930,7 +930,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.match(roomSrc, /data-room-details/);
   assert.match(roomSrc, /sx-room-guest-focus/);
-  const guestHtmlAt = roomSrc.indexOf("topicHtml + identityHtml");
+  const guestHtmlAt = roomSrc.indexOf("identityHtml + lobbyHtml + bindingHtml + topicHtml");
   assert.ok(guestHtmlAt > -1 && guestHtmlAt <
     roomSrc.indexOf("data-room-details", guestHtmlAt),
     "guest topic/widget renders before Room details disclosure");

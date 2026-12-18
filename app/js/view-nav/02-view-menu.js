@@ -268,7 +268,7 @@ window.SX.sxInit(function () {
     }
   })();
 
-  /* Scene Scout (owner ruling, 2026-12-07): dedicated cast-builder view
+  /* Scene Scout (owner ruling, 2026-12-07): dedicated Group Builder view
      (Evaluate stage today; Complete/Build room ahead). Lives in the lazy
      features pack (10g-cast-builder-evaluate.js), so opening the view
      awaits __sxLoadFeatures() and mounts the panel inside #sceneScoutDialog
@@ -305,6 +305,8 @@ window.SX.sxInit(function () {
     if (toSetter) toSetter.addEventListener("click", function () { goSetter(); });
     var toScribe = SexcapadesRuntime.DOM.byId("sceneScoutToScribe");
     if (toScribe) toScribe.addEventListener("click", function () { goScribe(); });
+    var groupLink = SexcapadesRuntime.DOM.byId("groupBuilderLink");
+    if (groupLink) groupLink.addEventListener("click", function () { goScout(); });
   })();
 
   function goSetter() {

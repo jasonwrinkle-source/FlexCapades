@@ -1,9 +1,9 @@
 /* ================================================================
-   10g-cast-builder-evaluate.js — Cast Builder, Evaluate stage
+   10g-cast-builder-evaluate.js — Group Builder, Evaluate stage
    (2026-12-05, owner-authorized initial technical stage).
 
    Transient eligible pair/reference recommendations only. This is
-   NOT Complete or Build: no search over casts, no automatic
+   NOT Complete or Build: no search over groups, no automatic
    additions, no saved cast, no inferred consent. Manual selection
    is always possible — every candidate is returned selectable,
    qualified or not.
@@ -26,7 +26,7 @@
      productive tension (Circle Minus, mutual receptivity required;
      zero/missing receptivity never qualifies), coverage of the
      explicit topic set. No weighted score, no group metric, no
-     combined Cast Score is invented; unsupported metrics are
+     combined Group Score is invented; unsupported metrics are
      reported unavailable. Unscoped canonical pair aggregates are
      never passed through; canonical scores show unavailable here
      rather than leaking hidden-topic influence.
@@ -242,7 +242,7 @@
                     uncoveredTopicIds: authorizedExplicit.filter(function (t) { return coveredExplicit.indexOf(t) < 0; }) } : null,
                 unknownTopicIds: unknown,
                 canonicalScores: null,
-                unavailableMetrics: ["group metrics", "weighted cast score", "canonical pair scores (no scoped aggregate)"],
+                unavailableMetrics: ["group metrics", "weighted group score", "canonical pair scores (no scoped aggregate)"],
                 rationale: rationale
             });
         });
@@ -264,11 +264,262 @@
         };
     }
 
+    /* ---------- Group Builder: preregistration + profiles ----------
+       (2026-12-17) Group Builder is the primary group/roster/
+       profile selection-management interface. The hypermap keeps
+       the active-profile tabs (switch) and a Group Builder link.
+       Expected group persists via the Sentinel preregistration
+       store (same localStorage record the room reads). */
+    function preregStore() {
+        var api = window.SX && window.SX.sxSentinelRoom;
+        if (api && api.loadPreregistered) return api;
+        return {
+            loadPreregistered: function () {
+                try {
+                    var o = JSON.parse(window.localStorage.getItem("sxPreregisteredGroup.v1") || "null");
+                    return (o && o.entries) || [];
+                } catch (e) { return []; }
+            },
+            savePreregistered: function (entries) {
+                try { window.localStorage.setItem("sxPreregisteredGroup.v1",
+                    JSON.stringify({ version: 1, entries: entries })); } catch (e) {}
+                return entries;
+            },
+            preregisteredContributedTopics: function () { return []; }
+        };
+    }
+    function escHtml(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+    }
+    function mountGroupBuilder(host) {
+        if (!host || document.getElementById("groupBuilderPanel")) return;
+        var panel = document.createElement("section");
+        panel.id = "groupBuilderPanel";
+        panel.innerHTML =
+            "<h3>Group Builder — expected group &amp; profiles</h3>" +
+            '<p data-group-recording-as></p>' +
+            '<p data-group-room-shell></p>' +
+            "<p>Sequence: <strong>create the room shell first</strong> (Sentinel, code + QR), preregister the expected group into that room here, then plan in Scene Setter / Scene Scribe, then bind the agenda and start. " +
+            "so profiles are available when the plan is organized. Group-shared, Veil-allowed rated topics " +
+            "from preregistered profiles contribute to topic selection; private and Veiled topics never do. " +
+            "No accounts; one profile ID per person; joining binds a seat only when that person confirms.</p>" +
+            "<h4>Profiles on this device</h4><ul data-group-profiles></ul>" +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn" data-group-action="newBlankProfile">New profile</button>' +
+            '<button type="button" class="action-btn" data-group-action="importProfileChoice">Scan or Import</button>' +
+            '<button type="button" class="action-btn" data-group-action="loadSavedProfileChoice">Load saved profile…</button>' +
+            '<button type="button" class="action-btn" data-group-action="loadSampleProfileChoice">Samples…</button>' +
+            '<button type="button" class="action-btn" data-group-action="editCenterProfile">Edit active profile</button>' +
+            "</div>" +
+            "<h4>Preregistered expected group</h4><ul data-group-expected></ul>" +
+            '<p data-group-contributed></p>' +
+            '<div class="safety-row"><label>Invite placeholder name ' +
+            '<input type="text" data-group-placeholder-name maxlength="80" placeholder="e.g. Alex"></label> ' +
+            '<label>Profile ID they shared (optional) ' +
+            '<input type="text" data-group-placeholder-uuid maxlength="36" placeholder="xxxxxxxx-xxxx-…"></label> ' +
+            '<button type="button" class="action-btn primary" data-group-add-placeholder>Add placeholder</button></div>' +
+            '<p data-group-status role="status"></p>';
+        host.insertBefore(panel, host.firstChild);
+        function status(msg) {
+            var el = panel.querySelector("[data-group-status]");
+            if (el) el.textContent = msg;
+        }
+        function entries() { return preregStore().loadPreregistered(); }
+        function save(list) {
+            preregStore().savePreregistered(list); render(); renderPlanningSummaries();
+            var api = window.SX && window.SX.sxSentinelRoom;
+            if (api && api.refreshExpectedGroupToRoom) {
+                api.refreshExpectedGroupToRoom().catch(function () {});
+            }
+        }
+        function roomShell() {
+            var api = window.SX && window.SX.sxSentinelRoom;
+            var sess = api && api._ui && api._ui.session;
+            return sess && sess.role === "host" ? sess : null;
+        }
+        function render() {
+            var shell = roomShell();
+            panel.querySelector("[data-group-room-shell]").innerHTML = shell
+                ? "Room shell: <strong>" + escHtml(shell.code) + "</strong>" +
+                  (shell.agenda ? " · agenda bound" : " · lobby (agenda binds after planning)") +
+                  " — preregistrations below are cast into this room. Guests may already be waiting in its lobby."
+                : 'No room shell yet — <button type="button" class="action-btn" data-group-go-sentinel>Create room shell first in Scene Sentinel</button> then preregister into it. (Entries made now are adopted into the shell when you create it.)';
+            var b = window.__sxCastBuilderHost || null;
+            var profiles = b && b.profiles ? b.profiles() : [];
+            var store = window.FlexcapadesStore;
+            var activeId = store && store.getActiveProfileId ? store.getActiveProfileId() : null;
+            var active = profiles.filter(function (p) { return p.id === activeId; })[0];
+            panel.querySelector("[data-group-recording-as]").innerHTML = active
+                ? "Recording as: <strong>" + escHtml(active.name) + "</strong>" +
+                  (active.uuid ? " · profile <code>" + escHtml(active.uuid) + "</code>" : "")
+                : "Not recording — no own profile is active. Create or load one below.";
+            var list = entries();
+            panel.querySelector("[data-group-profiles]").innerHTML = profiles.length
+                ? profiles.map(function (p) {
+                    var inGroup = list.some(function (e) { return e.profileLocalId === p.id; });
+                    return "<li><strong>" + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +
+                        (p.uuid ? " · <code>" + escHtml(p.uuid) + "</code>" : "") +
+                        (p.id === activeId ? " · active" :
+                            ' <button type="button" class="action-btn" data-group-make-active="' + escHtml(p.id) + '">Make active</button>') +
+                        (inGroup ? " · preregistered" :
+                            ' <button type="button" class="action-btn" data-group-preregister="' + escHtml(p.id) + '">Preregister</button>') +
+                        "</li>";
+                }).join("")
+                : "<li>No profiles opened yet.</li>";
+            panel.querySelector("[data-group-expected]").innerHTML = list.length
+                ? list.map(function (e) {
+                    return "<li><strong>" + escHtml(e.name) + "</strong> (" +
+                        (e.source === "existing" ? "existing profile, host-local" : "invite placeholder") + ")" +
+                        (e.profileUuid ? " · <code>" + escHtml(e.profileUuid) + "</code>" : " · no profile ID shared") +
+                        (e.boundSeatId ? " · bound live" : " · expected") +
+                        ' <label>Topic sharing <select data-group-scope="' + escHtml(e.entryId) + '">' +
+                        '<option value="private"' + (e.sharingScope !== "group" ? " selected" : "") + ">private (contributes nothing)</option>" +
+                        '<option value="group"' + (e.sharingScope === "group" ? " selected" : "") + ">group-shared opt-in</option>" +
+                        "</select></label>" +
+                        ' <button type="button" class="action-btn" data-group-remove="' + escHtml(e.entryId) + '">Remove</button></li>';
+                }).join("")
+                : "<li>Nobody preregistered yet — add an existing profile above or an invite placeholder below.</li>";
+            var api = preregStore();
+            var contributed = api.preregisteredContributedTopics && b
+                ? api.preregisteredContributedTopics(list, {
+                    veilAllowedTopicIds: function (id) { return b.veilAllowedTopicIds(id); },
+                    ratedTopicIds: function (id) { return b.targetRatedTopicIds("opened:" + id); },
+                    topicLabel: function (tid) {
+                        var t = (b.topics ? [] : []); return tid;
+                    }
+                }) : [];
+            panel.querySelector("[data-group-contributed]").textContent = contributed.length
+                ? "Contributed planning topics (group-shared, Veil-allowed, host-local source): " +
+                  contributed.map(function (c) { return c.topicId + " (from " + c.from.join(", ") + ")"; }).join("; ")
+                : "No contributed topics yet — set a preregistered profile to group-shared opt-in and its Veil-allowed rated topics will contribute.";
+        }
+        panel.addEventListener("click", function (ev) {
+            var t = ev.target;
+            if (!t || !t.getAttribute) return;
+            if (t.hasAttribute && t.hasAttribute("data-group-go-sentinel")) {
+                if (window.SX && typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
+                else { var si = document.querySelector('#viewNavMenu [data-view-target="safety"]'); if (si) si.click(); }
+                return;
+            }
+            var action = t.getAttribute("data-group-action");
+            if (action) {
+                var target = document.getElementById(action);
+                if (target) { target.click(); status("Opened " + t.textContent + " — the profile lands back here in Group Builder."); }
+                else status(t.textContent + " is unavailable in this view; use the hypermap profile menu.");
+                return;
+            }
+            var makeActive = t.getAttribute("data-group-make-active");
+            if (makeActive) {
+                var tab = document.querySelector('#profileTabs button[data-view="' + makeActive + '"]');
+                if (tab) tab.click();
+                else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(makeActive);
+                render(); return;
+            }
+            var pre = t.getAttribute("data-group-preregister");
+            if (pre) {
+                var b = window.__sxCastBuilderHost;
+                var prof = b && b.profiles().filter(function (p) { return p.id === pre; })[0];
+                if (!prof) return;
+                if (prof.sourceClass === "derived-group") {
+                    status("Derived/group profiles cannot be preregistered as a person."); return;
+                }
+                var list = entries();
+                list.push({ entryId: "expected-" + (prof.uuid || prof.id), name: prof.name,
+                    profileUuid: prof.uuid || null, profileLocalId: prof.id,
+                    source: "existing", sharingScope: "private",
+                    roomCode: roomShell() ? roomShell().code : null });
+                save(list);
+                status(prof.name + " preregistered (private by default — set group-shared opt-in to contribute topics).");
+                return;
+            }
+            var remove = t.getAttribute("data-group-remove");
+            if (remove) {
+                save(entries().filter(function (e) { return e.entryId !== remove; }));
+                status("Removed from the expected group. Their profile and ratings are untouched.");
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-add-placeholder")) {
+                var name = panel.querySelector("[data-group-placeholder-name]").value.trim();
+                var uuid = panel.querySelector("[data-group-placeholder-uuid]").value.trim();
+                if (!name) { status("Give the placeholder a name first."); return; }
+                if (uuid && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uuid)) {
+                    status("That profile ID is not a profile UUID — leave it blank or paste the exact ID they shared."); return;
+                }
+                var list2 = entries();
+                list2.push({ entryId: "expected-" + (uuid || name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now()),
+                    name: name, profileUuid: uuid || null, profileLocalId: null,
+                    source: "placeholder", sharingScope: "private",
+                    roomCode: roomShell() ? roomShell().code : null });
+                save(list2);
+                panel.querySelector("[data-group-placeholder-name]").value = "";
+                panel.querySelector("[data-group-placeholder-uuid]").value = "";
+                status(name + " added as an invite placeholder. They bind their seat by confirming when they join.");
+            }
+        });
+        panel.addEventListener("change", function (ev) {
+            var t = ev.target;
+            var entryId = t && t.getAttribute && t.getAttribute("data-group-scope");
+            if (!entryId) return;
+            save(entries().map(function (e) {
+                if (e.entryId === entryId) e.sharingScope = t.value === "group" ? "group" : "private";
+                return e;
+            }));
+            status(t.value === "group"
+                ? "Group-shared opt-in set: Veil-allowed rated topics from this host-local profile now contribute to planning."
+                : "Private: this profile contributes no topics to planning.");
+        });
+        render();
+        panel.__sxRenderGroup = render;
+        return panel;
+    }
+    /* Setter/Scribe planning sees the preregistered group. */
+    function renderPlanningSummaries() {
+        var list = preregStore().loadPreregistered();
+        var b = window.__sxCastBuilderHost || null;
+        var api = preregStore();
+        var contributed = api.preregisteredContributedTopics && b
+            ? api.preregisteredContributedTopics(list, {
+                veilAllowedTopicIds: function (id) { return b.veilAllowedTopicIds(id); },
+                ratedTopicIds: function (id) { return b.targetRatedTopicIds("opened:" + id); },
+                topicLabel: function (tid) { return tid; }
+            }) : [];
+        var store = window.FlexcapadesStore;
+        var activeId = store && store.getActiveProfileId ? store.getActiveProfileId() : null;
+        var activeName = activeId && store.getProfileName ? store.getProfileName(activeId) : "";
+        var text = "Recording as: " + (activeName || "no own profile active") +
+            " · Preregistered expected group: " +
+            (list.length ? list.map(function (e) {
+                return e.name + (e.boundSeatId ? " [bound live]" : " [expected]");
+            }).join(", ") : "nobody yet — build it in Group Builder (Scene Scout)") +
+            (contributed.length
+                ? " · Contributed topics (group-shared, Veil-allowed, host-local): " +
+                  contributed.map(function (c) { return c.topicId; }).join(", ")
+                : " · No contributed topics (private/Veiled excluded)");
+        [["negotiationDialog", "setterPreregSummary"],
+         ["scribeChoiceDialog", "scribePreregSummary"]].forEach(function (pair) {
+            var dlg = document.getElementById(pair[0]);
+            if (!dlg) return;
+            var el = document.getElementById(pair[1]);
+            if (!el) {
+                el = document.createElement("p");
+                el.id = pair[1];
+                el.className = "safety-hint";
+                el.setAttribute("data-prereg-planning-summary", "");
+                var head = dlg.querySelector(".dialog-head") || dlg;
+                head.appendChild(el);
+            }
+            if (el.textContent !== text) el.textContent = text;
+        });
+    }
     // --- Panel (mounts in Scene Scout view when present; falls back to
     // Scribe dialog for legacy/unit-test harnesses without #sceneScoutDialog) ---
     function mountPanel() {
         var view = document.getElementById("sceneScoutDialog") || document.getElementById("scribeChoiceDialog");
         var host = (view && view.querySelector && view.querySelector(".dialog-body")) || view;
+        try { mountGroupBuilder(host); renderPlanningSummaries(); }
+        catch (e) { /* legacy harness without full DOM: Evaluate still mounts */ }
         if (!host || document.getElementById("castBuilderEvaluatePanel")) return;
         var panel = document.createElement("section");
         panel.id = "castBuilderEvaluatePanel";
@@ -503,7 +754,16 @@
         // user interacted) and clears stale results on scope change;
         // refresh() is a no-op rebuild-wise when the signature holds.
         if (typeof setInterval === "function") {
-            setInterval(function () { refresh(); }, 1000);
+            setInterval(function () {
+                refresh();
+                var gp = document.getElementById("groupBuilderPanel");
+                if (gp && gp.__sxRenderGroup &&
+                    !(document.activeElement && gp.contains(document.activeElement) &&
+                      /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) {
+                    gp.__sxRenderGroup();
+                }
+                renderPlanningSummaries();
+            }, 1000);
         }
         refresh();
         panel.querySelector("#castBuilderRun").addEventListener("click", function () {
@@ -567,7 +827,8 @@
         });
     }
 
-    window.__sxCastBuilder = { evaluate: evaluate, ROLES: ROLES, version: 2, mountPanel: mountPanel };
+    window.__sxCastBuilder = { evaluate: evaluate, ROLES: ROLES, version: 2, mountPanel: mountPanel,
+        mountGroupBuilder: mountGroupBuilder, renderPlanningSummaries: renderPlanningSummaries };
     if (typeof document !== "undefined") {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPanel);
         else mountPanel();

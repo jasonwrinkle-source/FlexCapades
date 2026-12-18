@@ -850,7 +850,7 @@
             return {kept:allowed.size,discarded:candidates.size-allowed.size,groupSize:ids.length,failed};
         }
 
-        // Cast Builder Evaluate host bridge (2026-12-05; HOLD repairs):
+        // Group Builder Evaluate host bridge (2026-12-05; HOLD repairs):
         // window-mediated feature pack cannot see IIFE state, so scoped
         // canonical pair evidence is exposed read-only. Pair evidence is
         // computed ONLY from profile copies filtered to the authorized
@@ -944,7 +944,7 @@
             // entries already opened appear once, under opened
             // profiles. Unopened entries are evaluated as transient
             // material from their payload ratings; they are never
-            // registered in vt/wt, never join the cast, and never
+            // registered in vt/wt, never join the group, and never
             // become participants.
             const registry = () => (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || {};
             const loadedSampleIds = () => {

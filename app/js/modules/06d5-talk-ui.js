@@ -99,7 +99,13 @@
                 var room = state.roomLive ? "Room ✓ live"
                     : state.roomAgenda ? "Room ✓ agenda ready"
                     : "Room — not opened yet";
-                return "Prompt carry: " + setter + " · " + scribe + " · " + room +
+                var shell = state.roomShell
+                    ? "Room shell ✓ " + state.roomShell + " (lobby open)"
+                    : "Room shell — create first";
+                var group = state.groupCount > 0
+                    ? "Group ✓ " + state.groupCount + " preregistered"
+                    : "Group — nobody preregistered yet";
+                return "Prompt carry: " + shell + " · " + group + " · " + setter + " · " + scribe + " · " + room +
                     ". No AI submission between steps; material accumulates on this device into one room prompt.";
             }
             function byId(id) {
@@ -153,8 +159,15 @@
                     if (roomUi) {
                         state.roomAgenda = state.roomAgenda || !!roomUi.pendingAgenda || !!roomUi.promptContext;
                         state.roomLive = !!roomUi.session;
+                        if (roomUi.session && roomUi.session.role === "host" && !roomUi.session.agenda) {
+                            state.roomShell = roomUi.session.code;
+                        }
                     }
                 } catch (err) { /* room pack may not be loaded yet */ }
+                try {
+                    var prereg = JSON.parse(window.localStorage.getItem("sxPreregisteredGroup.v1") || "null");
+                    state.groupCount = prereg && Array.isArray(prereg.entries) ? prereg.entries.length : 0;
+                } catch (err) { state.groupCount = 0; }
                 return state;
             }
             function refreshPipelineStatus() {
@@ -171,6 +184,12 @@
                 var item = menu && itemFor(menu, target);
                 if (item && typeof item.click === "function") {
                     item.click();
+                    setTimeout(refreshPipelineStatus, 350);
+                    return true;
+                }
+                if (target === "scout" && window.SX &&
+                    typeof window.SX.sxOpenScout === "function") {
+                    window.SX.sxOpenScout();
                     setTimeout(refreshPipelineStatus, 350);
                     return true;
                 }

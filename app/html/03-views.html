@@ -4,11 +4,15 @@
 <div class="safety-sections">
 <nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="room">
 <div class="sx-pipeline-steps">
+<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Create the room shell first — code and QR exist before the group is assembled; guests may join the lobby early." data-ui-tooltip="Create the room shell first — code and QR exist before the group is assembled; guests may join the lobby early."><span>0</span>Room shell</button>
+<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
+<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Group Builder — preregister the expected group into the room shell." data-ui-tooltip="Group Builder — preregister the expected group into the room shell."><span>·</span>Group Builder</button>
+<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button class="sx-pipeline-step" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button class="sx-pipeline-step" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda."><span>3</span>Room</button>
+<button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda."><span>3</span>Room — bind agenda &amp; start</button>
 </div>
 <p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
 <div class="sx-pipeline-actions">
@@ -335,7 +339,7 @@
 </section>
 <section aria-labelledby="sceneScoutTitle" class="sx-app-view" hidden="" id="sceneScoutDialog">
 <div class="dialog-head">
-<div><div class="head-title-row"><h2 id="sceneScoutTitle">Scene Scout</h2></div><p class="dialog-profile-list" id="sceneScoutProfiles"></p><p id="sceneScoutSubtitle">Cast builder — evaluate the subject against opened profiles, archetypes, samples, and roster packs across six roles. Manual selection always possible; nothing is added automatically.</p></div>
+<div><div class="head-title-row"><h2 id="sceneScoutTitle">Scene Scout</h2></div><p class="dialog-profile-list" id="sceneScoutProfiles"></p><p id="sceneScoutSubtitle">Group Builder — build the preregistered expected group and manage profiles before Setter/Scribe planning, then evaluate the subject against opened profiles, archetypes, samples, and roster packs across six roles. Manual selection always possible; nothing is added automatically.</p></div>
 </div>
 <div class="dialog-body">
 <div class="action-row scene-scout-handoff" id="sceneScoutHandoffRow">
@@ -351,11 +355,15 @@
 </div>
 <nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="setter">
 <div class="sx-pipeline-steps">
+<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Create the room shell first — code and QR exist before the group is assembled; guests may join the lobby early." data-ui-tooltip="Create the room shell first — code and QR exist before the group is assembled; guests may join the lobby early."><span>0</span>Room shell</button>
+<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
+<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Group Builder — preregister the expected group into the room shell." data-ui-tooltip="Group Builder — preregister the expected group into the room shell."><span>·</span>Group Builder</button>
+<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button class="sx-pipeline-step" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda."><span>3</span>Room</button>
+<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda."><span>3</span>Room — bind agenda &amp; start</button>
 </div>
 <p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
 <div class="sx-pipeline-actions">
@@ -593,11 +601,15 @@
 </div>
 <nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="scribe">
 <div class="sx-pipeline-steps">
+<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Create the room shell first — code and QR exist before the group is assembled; guests may join the lobby early." data-ui-tooltip="Create the room shell first — code and QR exist before the group is assembled; guests may join the lobby early."><span>0</span>Room shell</button>
+<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
+<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Group Builder — preregister the expected group into the room shell." data-ui-tooltip="Group Builder — preregister the expected group into the room shell."><span>·</span>Group Builder</button>
+<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button class="sx-pipeline-step" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda."><span>3</span>Room</button>
+<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda."><span>3</span>Room — bind agenda &amp; start</button>
 </div>
 <p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
 <div class="sx-pipeline-actions">
@@ -906,8 +918,8 @@
 <h2 id="appAboutTitle">About Sex.Capades.IO</h2>
 <div class="app-about-header-meta">
 <div class="app-about-version-cluster">
-<span class="app-about-version">Version 5.0 · Build 2026-12-17_1823</span>
-<span class="app-about-version app-about-buildtag">release-5.0-1217-1823</span>
+<span class="app-about-version">Version 5.0 · Build 2026-12-17_1955</span>
+<span class="app-about-version app-about-buildtag">release-5.0-1217-1955</span>
 <label class="remember-profile-label"><input id="rememberProfileCheckbox2x" type="checkbox"/><span>Remember this tab's profiles on this device</span></label>
 <button class="flush-profiles-btn" id="flushProfilesBtn2x" title="Clear all saved profiles from this device" type="button">Flush profiles</button>
 </div>

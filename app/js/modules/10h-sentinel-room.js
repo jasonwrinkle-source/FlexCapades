@@ -1875,6 +1875,7 @@
                 if (this.role === "client") {
                     this.info = msg;
                     (msg.proposedTopics || []).forEach(function (t) { registerProposedTopic(t); });
+                    this.lobby = !!msg.lobby && !msg.agenda;
                     this.agenda = msg.agenda ? normalizeAgenda(msg.agenda) : null;
                     this.questions = msg.questions || agendaQuestions(this.agenda);
                     if (msg.focus) this.applyFocus(msg.focus);
@@ -1890,6 +1891,31 @@
                 if (msg.pub) m.pub = msg.pub;
                 if (msg.profileUuid) m.profileUuid = String(msg.profileUuid);
                 m.veil = !!msg.veil;
+                // Preregistered seat binding: participant-confirmed
+                // claim checked against the expected group carried
+                // in room info (host) — mismatch warns, never merges.
+                var expected = (this.info && this.info.expectedGroup) ||
+                    (this.role === "host" ? loadPreregistered() : []);
+                var match = matchPreregistration(expected, {
+                    entryId: msg.preregEntryId || null,
+                    confirmed: !!msg.preregConfirmed,
+                    profileUuid: m.profileUuid || msg.profileUuid || null,
+                    name: m.name
+                });
+                m.prereg = { status: match.status,
+                    entryId: match.entry ? match.entry.entryId : null,
+                    entryName: match.entry ? match.entry.name : null,
+                    warning: match.warning || "" };
+                if (this.role === "host" && match.status === "bound" && match.entry) {
+                    var saved = loadPreregistered().map(function (e) {
+                        if (e.entryId === match.entry.entryId) {
+                            e.boundSeatId = env.from;
+                            e.boundProfileUuid = m.profileUuid || e.profileUuid;
+                        }
+                        return e;
+                    });
+                    savePreregistered(saved);
+                }
                 if (!rejoin) {
                     // Joining is never consent to share ratings.
                     m.share = normalizeShareConsent(
@@ -1925,6 +1951,7 @@
                         if (r.admitted && !mm.admitted && r.id !== self.me) newlyAdmitted.push(r.id);
                         mm.name = r.name; mm.admitted = r.admitted; mm.veil = !!r.veil;
                         if (r.profileUuid) mm.profileUuid = r.profileUuid;
+                        if (r.prereg) mm.prereg = r.prereg;
                         if (r.id === self.me && r.admitted) self.admitted = true;
                     });
                     // A late joiner missed earlier group snapshots.
@@ -2235,7 +2262,8 @@
         var list = Object.keys(this.members).map(function (id) {
             var m = this.members[id];
             return { id: id, name: m.name, admitted: m.admitted, veil: !!m.veil,
-                profileUuid: m.veil ? null : (m.profileUuid || null) };
+                profileUuid: m.veil ? null : (m.profileUuid || null),
+                prereg: m.prereg || null };
         }, this);
         return this.post("roster", { members: list });
     };
@@ -2469,6 +2497,18 @@
             parts.push("RECORDED VOICES: none supplied with this agenda. The people in the room are the voices; " +
                 "each rates only their own profile on their own phone. Do not invent a position for anyone.");
         }
+        var preregText = preregisteredRosterText(
+            (ctx && ctx.preregistered) || loadPreregistered(),
+            ui.session ? ui.session.members : {});
+        if (preregText) { parts.push(""); parts.push(preregText); }
+        if (ctx && ctx.contributedTopics && ctx.contributedTopics.length) {
+            parts.push("Contributed planning topics (group-shared opt-in, Veil-allowed, host-local profile source): " +
+                ctx.contributedTopics.map(function (c) {
+                    return c.topicId + " (" + (c.label || c.topicId) + ") from " + c.from.join(", ");
+                }).join("; ") + ". Private and Veiled topics were excluded and must not be inferred.");
+        }
+        parts.push("ROSTER DISTINCTION: LIVE participants are actual joined seats (room state names them); " +
+            "PREREGISTERED people above are expected, not live, until bound; archetypes/samples/recorded voices are source material, never participants.");
         if (sx.SX_INDABA_COPY && sx.SX_INDABA_COPY.purpose) {
             parts.push("");
             parts.push(sx.SX_INDABA_COPY.purpose);
@@ -2640,6 +2680,27 @@
             var genre = window.SX && window.SX.SX_SETTER && window.SX.SX_SETTER.genre;
             form = genre === "moderation" ? "setter-discussion" : "setter-play";
         }
+        // Preregistered group (Group Builder, before planning):
+        // expected profiles are available to Setter/Scribe
+        // planning, and group-shared, Veil-allowed rated topics
+        // from host-local profiles contribute to topic selection
+        // (marked host-local; private/Veiled excluded). Capped
+        // doorway addition so a large map cannot flood the agenda.
+        var shellCode = ui.session && ui.session.role === "host" ? ui.session.code : null;
+        var preregistered = loadPreregisteredForRoom(shellCode);
+        var contributed = preregisteredContributedTopics(preregistered, defaultPreregBridge());
+        if (preregistered.length) {
+            candidates.push({ label: "Preregistered group", used: true });
+            stages.push({ stage: "Group Builder preregistration", status: "expected group carried",
+                detail: preregistered.length + " expected, " + contributed.length + " contributed topics" });
+            sourceParts.push("Preregistered group");
+        }
+        if (contributed.length) {
+            var fresh = contributed.filter(function (c) { return topicIds.indexOf(c.topicId) < 0; })
+                .slice(0, 12);
+            topicIds = uniq(topicIds.concat(fresh.map(function (c) { return c.topicId; })));
+            if (!form) form = "discussion";
+        }
         // Recovered-state synthesis: built Setter guide and/or
         // Scribe prompt present, but no topics/steps collected
         // (state built before plan/context storage). Synthesize a
@@ -2715,6 +2776,8 @@
             skin: skin, source: agenda.source, operation: operation,
             mode: agenda.mode,
             topicIds: agenda.topicIds.slice(), castIds: castIds, materialIds: materialIds,
+            preregistered: publicExpectedGroup(preregistered),
+            contributedTopics: contributed,
             form: form, delivery: delivery, length: length,
             lengthUnit: lengthUnit, detail: detail, brief: brief,
             guideText: guideParts.join("\n\n"), illustration: illustration,
@@ -3051,6 +3114,207 @@
         return Object.keys(byUuid).filter(function (u) { return byUuid[u].length > 1; })
             .map(function (u) { return { profileUuid: u, seats: byUuid[u] }; });
     }
+    /* ---------- room preregistration (2026-12-17) ----------
+       The host builds the expected group in Group Builder BEFORE
+       Setter/Scribe planning, so profiles are available when the
+       plan is organized and group-shared rated topics can
+       contribute to topic selection. Settled model: no accounts,
+       one profile ID per person, explicit consent, no silent
+       merge/overwrite/rating transfer. An entry is either an
+       existing host-local profile or an invite placeholder (name
+       + optional profile ID the guest shared with the host).
+       Sharing scope is per entry and private by default: only
+       "group" scope contributes topics, and then only topics that
+       pass that profile's Veil. Private/Veiled material never
+       contributes; host-local source is marked as such. */
+    var PREREG_KEY = "sxPreregisteredGroup.v1";
+    function normalizePreregistered(list) {
+        var seen = {}, out = [];
+        (Array.isArray(list) ? list : []).forEach(function (e, i) {
+            if (!e || typeof e !== "object") return;
+            var name = String(e.name || "").trim().replace(/\s+/g, " ").slice(0, 80);
+            if (!name) return;
+            var uuid = typeof e.profileUuid === "string" && UUID_RE.test(e.profileUuid.trim())
+                ? e.profileUuid.trim() : null;
+            var entryId = String(e.entryId || "").trim().slice(0, 80) ||
+                ("expected-" + (uuid || name.toLowerCase().replace(/[^a-z0-9]+/g, "-")) + "-" + i);
+            if (seen[entryId]) return;
+            // One entry per profile ID: a second entry naming the
+            // same profile ID is a duplicate, never a merge.
+            if (uuid && out.some(function (x) { return x.profileUuid === uuid; })) return;
+            seen[entryId] = true;
+            out.push({
+                entryId: entryId, name: name, profileUuid: uuid,
+                profileLocalId: e.profileLocalId ? String(e.profileLocalId).slice(0, 80) : null,
+                source: e.source === "existing" && e.profileLocalId ? "existing" : "placeholder",
+                sharingScope: e.sharingScope === "group" ? "group" : "private",
+                boundSeatId: e.boundSeatId ? String(e.boundSeatId).slice(0, 80) : null,
+                boundProfileUuid: typeof e.boundProfileUuid === "string" && UUID_RE.test(e.boundProfileUuid)
+                    ? e.boundProfileUuid : null,
+                roomCode: e.roomCode ? String(e.roomCode).trim().toUpperCase().slice(0, 8) : null
+            });
+        });
+        return out.slice(0, 24);
+    }
+    function loadPreregistered() {
+        try {
+            var raw = window.localStorage.getItem(PREREG_KEY);
+            var obj = raw ? JSON.parse(raw) : null;
+            return normalizePreregistered(obj && obj.entries);
+        } catch (e) { return []; }
+    }
+    function savePreregistered(entries) {
+        var clean = normalizePreregistered(entries);
+        try {
+            window.localStorage.setItem(PREREG_KEY,
+                JSON.stringify({ version: 1, entries: clean }));
+        } catch (e) { /* storage unavailable: caller still gets clean list */ }
+        return clean;
+    }
+    function loadPreregisteredForRoom(code) {
+        var all = loadPreregistered();
+        if (!code) return all;
+        return all.filter(function (e) { return !e.roomCode || e.roomCode === code; });
+    }
+    function adoptPreregisteredForRoom(code) {
+        // Room shell created first: unscoped expected entries are
+        // cast into THIS room; entries for another room stay put.
+        var adopted = loadPreregistered().map(function (e) {
+            if (!e.roomCode) e.roomCode = code;
+            return e;
+        });
+        savePreregistered(adopted);
+        return loadPreregisteredForRoom(code);
+    }
+    function publicExpectedGroup(entries) {
+        // What rides sealed in room info: name + profile ID only.
+        // No ratings, no sharing scope, no host-local profile id.
+        return normalizePreregistered(entries).map(function (e) {
+            return { entryId: e.entryId, name: e.name,
+                profileUuid: e.profileUuid, source: e.source };
+        });
+    }
+    /* Topics a preregistered group contributes to planning.
+       bridge: { veilAllowedTopicIds(localId), ratedTopicIds(localId),
+                 topicLabel(topicId) } — injected so the rule is
+       testable and the Veil scope comes from the canonical host
+       bridge, never recomputed here. Fail-closed: missing bridge
+       scope contributes nothing. */
+    function preregisteredContributedTopics(entries, bridge) {
+        var byTopic = {};
+        normalizePreregistered(entries).forEach(function (e) {
+            if (e.source !== "existing" || !e.profileLocalId) return;
+            if (e.sharingScope !== "group") return; // private: excluded
+            if (!bridge || typeof bridge.veilAllowedTopicIds !== "function" ||
+                typeof bridge.ratedTopicIds !== "function") return;
+            var veil = bridge.veilAllowedTopicIds(e.profileLocalId);
+            var rated = bridge.ratedTopicIds(e.profileLocalId);
+            if (!Array.isArray(veil) || !Array.isArray(rated)) return;
+            var veilSet = {};
+            veil.forEach(function (t) { veilSet[t] = true; });
+            rated.forEach(function (tid) {
+                if (!veilSet[tid]) return; // Veiled: excluded
+                var rec = byTopic[tid] || (byTopic[tid] = {
+                    topicId: tid,
+                    label: bridge.topicLabel ? bridge.topicLabel(tid) : tid,
+                    from: [], source: "host-local profile, group-shared opt-in"
+                });
+                if (rec.from.indexOf(e.name) < 0) rec.from.push(e.name);
+            });
+        });
+        return Object.keys(byTopic).map(function (k) { return byTopic[k]; })
+            .sort(function (a, b) {
+                return (b.from.length - a.from.length) ||
+                    String(a.label).localeCompare(String(b.label)) ||
+                    a.topicId.localeCompare(b.topicId);
+            });
+    }
+    function defaultPreregBridge() {
+        var b = (typeof window !== "undefined" && window.__sxCastBuilderHost) || null;
+        if (!b) return null;
+        return {
+            veilAllowedTopicIds: function (id) { return b.veilAllowedTopicIds(id); },
+            ratedTopicIds: function (id) {
+                return b.targetRatedTopicIds ? b.targetRatedTopicIds("opened:" + id) : [];
+            },
+            topicLabel: function (tid) { return topicLabel(tid); }
+        };
+    }
+    /* Seat <-> expected-entry binding. Participant-confirmed:
+       the joining person selects (or later confirms) their entry;
+       a profile-ID match alone is "match-unconfirmed", never a
+       silent binding. A confirmed entry whose profile ID differs
+       from the seat's profile ID is a mismatch warning for host
+       and guest — nothing merges, no ratings move. A placeholder
+       with no profile ID binds on confirmation alone. */
+    function matchPreregistration(entries, claim) {
+        claim = claim || {};
+        var list = normalizePreregistered(entries);
+        var uuid = typeof claim.profileUuid === "string" && UUID_RE.test(claim.profileUuid)
+            ? claim.profileUuid : null;
+        var claimed = claim.entryId
+            ? list.filter(function (e) { return e.entryId === claim.entryId; })[0] : null;
+        if (claim.entryId && !claimed) {
+            return { status: "mismatch", entry: null,
+                warning: "That expected-group entry is not in this room's preregistered group. Nothing was merged; join as yourself or ask the host to check the expected group." };
+        }
+        if (claimed) {
+            if (claimed.profileUuid && uuid && claimed.profileUuid !== uuid) {
+                return { status: "mismatch", entry: claimed,
+                    warning: "Profile mismatch: the expected seat for " + claimed.name +
+                        " carries a different profile ID than the profile active on this phone. " +
+                        "Nothing was merged and no ratings moved. Switch to the expected profile, or join as yourself and tell the host." };
+            }
+            if (claimed.profileUuid && !uuid) {
+                return { status: "mismatch", entry: claimed,
+                    warning: "Profile mismatch: the expected seat for " + claimed.name +
+                        " carries a profile ID, but this phone has no profile ID to match it. Nothing was merged." };
+            }
+            if (!claim.confirmed) {
+                return { status: "match-unconfirmed", entry: claimed,
+                    warning: "This looks like the expected seat for " + claimed.name +
+                        " — confirm it is you to bind this seat. Nothing binds silently." };
+            }
+            return { status: "bound", entry: claimed, warning: "" };
+        }
+        var byUuid = uuid ? list.filter(function (e) { return e.profileUuid === uuid; })[0] : null;
+        if (byUuid) {
+            return { status: "match-unconfirmed", entry: byUuid,
+                warning: "Your profile ID matches the expected seat for " + byUuid.name +
+                    " — confirm it is you to bind this seat. Nothing binds silently." };
+        }
+        var byName = claim.name ? list.filter(function (e) {
+            return e.name.trim().toLowerCase() === String(claim.name).trim().toLowerCase() &&
+                e.profileUuid && uuid && e.profileUuid !== uuid;
+        })[0] : null;
+        if (byName) {
+            return { status: "mismatch", entry: byName,
+                warning: "Profile mismatch: an expected seat for " + byName.name +
+                    " carries a different profile ID than the profile active on this phone. " +
+                    "Nothing was merged and no ratings moved." };
+        }
+        return { status: list.length ? "unregistered" : "none", entry: null, warning: "" };
+    }
+    function preregisteredRosterText(entries, members) {
+        var list = normalizePreregistered(entries);
+        if (!list.length) return "";
+        var liveByEntry = {};
+        Object.keys(members || {}).forEach(function (id) {
+            var m = members[id];
+            if (m && m.admitted && m.prereg && m.prereg.status === "bound" && m.prereg.entryId) {
+                liveByEntry[m.prereg.entryId] = m;
+            }
+        });
+        return "PREREGISTERED expected group (built by the host in Group Builder before planning; " +
+            "an expected person is NOT a live participant until their seat is bound live below — " +
+            "never attribute testimony or a rating to an expected-but-absent person): " +
+            list.map(function (e) {
+                var live = liveByEntry[e.entryId];
+                return e.name + (live ? " [bound live as " + (live.name || e.name) + "]"
+                    : " [expected, not yet live]") +
+                    (e.source === "placeholder" ? " (invite placeholder)" : "");
+            }).join(", ") + ".";
+    }
     /* Recording identity and comment identity are one identity:
        if the active profile changed after joining, the room name
        follows it (announced, re-posted as the same seat) instead
@@ -3081,9 +3345,10 @@
     }
     function identityLineHtml(identity) {
         if (identity.recording) {
-            return '<p class="safety-hint" data-room-identity>You are <strong>' +
-                esc(identity.name || "your profile") + "</strong> in this room — recording, commenting, " +
-                "and speaker identification all use this name; this phone rates only that profile.</p>";
+            return '<p class="safety-hint" data-room-identity data-recording-as>Recording as: <strong>' +
+                esc(identity.name || "your profile") + "</strong>" +
+                (identity.uuid ? ' · profile <code>' + esc(identity.uuid) + "</code>" : "") +
+                " — this phone's widget records, comments, and identifies the speaker as this profile only.</p>";
         }
         return '<p class="safety-hint" data-room-identity><strong>Not recording</strong> — ' +
             (identity.reason === "sample"
@@ -3313,13 +3578,14 @@
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
             '<h3 id="sxRoomTitle">Sentinel room — phones together</h3>' +
-            '<p class="safety-hint" data-room-intro>One phone hosts: it holds the questions and moves the group step by step. ' +
+            '<p class="safety-hint" data-room-intro>Create the room shell first (code + QR), preregister the expected group into it in Group Builder, plan in Setter/Scribe with their profiles and topics, then bind the agenda and start. Guests may join the lobby early. ' +
             'Everyone else scans the QR code and lands straight in the room — no code or key phrase to type — and rates only their own profile. ' +
             'Names, questions and ratings are sealed on each phone before they travel — the relay in the middle cannot read them.</p>' +
             '<div data-room-home>' +
             '  <div class="safety-row"><label class="safety-field"><span>Your display name</span>' +
             '  <input type="text" data-room-name maxlength="40" placeholder="e.g. Alex"></label></div>' +
-            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-create>Create a room (host)</button>' +
+            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell>1 · Create room shell (code + QR first)</button>' +
+            '  <button type="button" class="action-btn" data-room-create>Room options / agenda-first</button>' +
             '  <button type="button" class="action-btn" data-room-join-open>Join a room</button></div>' +
             '  <div data-room-create-box hidden>' +
             '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-agenda>Open Setter/Scribe plan as room agenda</button></div>' +
@@ -3328,7 +3594,8 @@
             '    <p class="safety-hint" data-room-agenda-summary></p>' +
             '    <label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: holding the code is enough)</span></label>' +
             '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label></details>' +
-            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-start>Start room</button></div>' +
+            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell-start>Create room shell now</button>' +
+            '    <button type="button" class="action-btn" data-room-start>Start room with agenda</button></div>' +
             '  </div>' +
             '  <div data-room-join-box hidden>' +
             '    <p class="safety-hint">Point this phone at the host QR code — capture enters the room, no room code or key phrase to type.</p>' +
@@ -3625,6 +3892,18 @@
         card.querySelector("[data-room-start]").addEventListener("click", function () {
             startHost(card).catch(function (e) { status((e && e.error) || "Could not start the room.", true); });
         });
+        var shellBtn = card.querySelector("[data-room-shell]");
+        if (shellBtn) shellBtn.addEventListener("click", function () {
+            card.querySelector("[data-room-create-box]").hidden = false;
+            card.querySelector("[data-room-join-box]").hidden = true;
+            createRoomShell(card).catch(function (e) {
+                status((e && e.error) || "Could not create the room shell.", true); });
+        });
+        var shellStart = card.querySelector("[data-room-shell-start]");
+        if (shellStart) shellStart.addEventListener("click", function () {
+            createRoomShell(card).catch(function (e) {
+                status((e && e.error) || "Could not create the room shell.", true); });
+        });
         card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
             startRoomQrScan(card);
         });
@@ -3713,6 +3992,18 @@
                 if (cta && cta.value.trim()) { sendRoomComment(cta.value); cta.value = ""; }
                 else status("Write or speak a comment first.", true);
             }
+            else if (t.matches("[data-room-bind-agenda]")) bindAgendaToRoom();
+            else if (t.matches("[data-room-refresh-expected]")) refreshExpectedGroupToRoom().then(function () { status("Expected group sent to the room lobby."); });
+            else if (t.matches("[data-room-go-group]")) {
+                if (window.SX && typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
+                else { var gi = document.querySelector('#viewNavMenu [data-view-target="scout"]'); if (gi) gi.click(); }
+            }
+            else if (t.matches("[data-room-prereg-confirm]")) confirmPreregBinding(t.getAttribute("data-room-prereg-confirm"));
+            else if (t.matches("[data-room-prereg-confirm-select]")) {
+                var psel = card.querySelector("[data-room-prereg-select]");
+                if (psel && psel.value) confirmPreregBinding(psel.value);
+                else status("Choose your expected seat first, or stay unregistered — joining as yourself is fine.");
+            }
             else if (t.matches("[data-room-own-receipt]")) copyOwnReceipt(card);
             else if (t.matches("[data-room-share-revoke]")) {
                 setSharing({ audience: "private", scope: ui.session.share.scope, veiled: ui.session.veil });
@@ -3795,17 +4086,52 @@
         return agenda;
     }
 
-    function startHost(card) {
-        var agenda = ui.pendingAgenda || useAgenda(card);
-        if (!agenda) { status("Open a Setter/Scribe plan as the room agenda first.", true); return Promise.resolve(); }
-        var questions = agendaQuestions(agenda);
-        if (!questions.length) { status("That plan has no topics yet — add topics in Setter/Scribe first.", true); return Promise.resolve(); }
+    function createRoomShell(card) { return startHost(card, { shellOnly: true }); }
+    function refreshExpectedGroupToRoom() {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !s.info) return Promise.resolve(null);
+        s.info.expectedGroup = publicExpectedGroup(loadPreregisteredForRoom(s.code));
+        return s.post("info", s.info).then(function () { renderLive(true); });
+    }
+    function bindAgendaToRoom() {
+        var s = ui.session;
+        if (!s || s.role !== "host") return Promise.resolve(null);
+        var agenda = collectAgenda();
+        if (!agenda) {
+            status("No Setter/Scribe plan yet — preregister the group, plan in Setter/Scribe, then bind the agenda here.", true);
+            return Promise.resolve(null);
+        }
+        s.agenda = agenda;
+        s.questions = agendaQuestions(agenda);
+        s.lobby = false;
+        if (s.info) {
+            s.info.agenda = agenda; s.info.questions = s.questions;
+            s.info.lobby = false; s.info.skin = agenda.skin || s.info.skin;
+            s.info.expectedGroup = publicExpectedGroup(loadPreregisteredForRoom(s.code));
+        }
+        ui.pendingAgenda = agenda;
+        return s.post("info", s.info).then(function () {
+            return s.broadcastRoster();
+        }).then(function () {
+            renderLive(true);
+            status("Agenda bound to this room: " + agenda.topicIds.length +
+                " topics. Start the first topic when the group is ready.");
+            return agenda;
+        });
+    }
+    function startHost(card, opts) {
+        opts = opts || {};
+        var agenda = opts.shellOnly ? null : (ui.pendingAgenda || useAgenda(card));
+        if (!opts.shellOnly && !agenda) { status("Open a Setter/Scribe plan as the room agenda first, or create the room shell first and bind the agenda after planning.", true); return Promise.resolve(); }
+        var questions = agenda ? agendaQuestions(agenda) : [];
+        if (!opts.shellOnly && !questions.length) { status("That plan has no topics yet — add topics in Setter/Scribe first.", true); return Promise.resolve(); }
         var approval = card.querySelector("[data-room-approval]").checked;
         var distribution = card.querySelector("[data-room-everyone]").checked ? "everyone" : "host";
         var s = new Session("host");
         s.code = roomCode();
         s.questions = questions;
         s.agenda = agenda;
+        s.lobby = !!opts.shellOnly;
         s.hostId = s.me;
         s.name = myName(card);
         var hostIdentity = ensureOwnRecordingProfile(s.name);
@@ -3826,7 +4152,8 @@
                 sharing: { defaultAudience: "private",
                     maxAudience: distribution === "everyone" ? "group" : "host",
                     scopes: ["agenda", "all"], veilOverrides: true },
-                hostPub: pub, questions: questions,
+                hostPub: pub, questions: questions, lobby: !!opts.shellOnly,
+                expectedGroup: publicExpectedGroup(adoptPreregisteredForRoom(s.code)),
                 agenda: agenda, skin: agenda ? agenda.skin : ((window.SX && window.SX.SX_ACTIVE_SKIN) || null),
                 hostName: s.name };
             s.share = defaultShareConsent();
@@ -3840,6 +4167,14 @@
             s.onError = function (m) { status(m, true); };
             var self = s.member(s.me);
             self.name = s.name; self.admitted = true; self.profileUuid = s.profileUuid;
+            var hostMatch = matchPreregistration(loadPreregistered(), {
+                profileUuid: s.profileUuid, name: s.name, confirmed: true,
+                entryId: (loadPreregistered().filter(function (e) {
+                    return e.profileUuid && e.profileUuid === s.profileUuid; })[0] || {}).entryId || null });
+            self.prereg = { status: hostMatch.status,
+                entryId: hostMatch.entry ? hostMatch.entry.entryId : null,
+                entryName: hostMatch.entry ? hostMatch.entry.name : null,
+                warning: hostMatch.warning || "" };
             self.share = cloneJson(s.share); self.veil = false;
             return s.post("info", s.info);
         }).then(function () {
@@ -3847,7 +4182,9 @@
         }).then(function () {
             s.startPolling();
             renderLive();
-            status("Room is open. Show the code, key phrase, or QR to your group.");
+            status(opts.shellOnly
+                ? "Room shell created — code and QR are live. Preregister the expected group into this room in Group Builder, plan in Setter/Scribe, then bind the agenda here. Guests may join the lobby now."
+                : "Room is open. Show the code, key phrase, or QR to your group.");
         });
     }
 
@@ -3887,7 +4224,13 @@
             return relay({ action: "poll", room: code, me: s.me, after: 0 });
         }).then(function (res) {
             if (!res.ok) throw res;
-            var infoEnv = (res.envelopes || []).filter(function (e) { return e.kind === "info"; })[0];
+            // Latest info wins: a room shell posts info at creation,
+            // then again when the expected group is cast into it and
+            // when the agenda binds after planning. A late joiner
+            // must land on the current expected group/agenda, not
+            // the empty shell.
+            var infoEnvs = (res.envelopes || []).filter(function (e) { return e.kind === "info"; });
+            var infoEnv = infoEnvs[infoEnvs.length - 1];
             if (!infoEnv) throw { error: "That room has no host yet — check the code." };
             s.hostId = infoEnv.from;
             s.lastSeen = res.last || 0;
@@ -3938,6 +4281,15 @@
                 (s.agenda ? " Agenda: <strong>" + esc(s.agenda.source) + "</strong>, " +
                     s.agenda.steps.length + " steps, " + s.agenda.topicIds.length + " topics. " +
                     "The facilitator must move the shared topic widget before discussing any different topic." : "") + "</p>" +
+                ((info.expectedGroup && info.expectedGroup.length)
+                    ? '<label class="safety-field"><span>Expected group — I am joining as</span>' +
+                      '<select data-room-prereg-entry><option value="">Not preregistered / just myself</option>' +
+                      info.expectedGroup.map(function (e) {
+                          return '<option value="' + esc(e.entryId) + '">' + esc(e.name) +
+                              (e.source === "placeholder" ? " (invite placeholder)" : "") + "</option>";
+                      }).join("") + "</select></label>" +
+                      '<p class="safety-hint">Selecting your expected seat confirms the binding. If the profile active on this phone carries a different profile ID than that seat, you and the host get a mismatch warning — nothing merges and no ratings move.</p>'
+                    : "") +
                 '<label class="safety-pre-item"><input type="checkbox" data-room-veil> <span>Veil: keep my values and completion private — this overrides any sharing choice</span></label>' +
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-confirm-join>Join this room</button></div>';
             status("Check the room details, then join.");
@@ -3947,6 +4299,38 @@
         });
     }
 
+    function persistedPreregClaim(code, uuid) {
+        try {
+            var raw = window.localStorage.getItem("sxPreregBindings");
+            var obj = raw ? JSON.parse(raw) : {};
+            var hit = obj[String(code || "") + "|" + String(uuid || "")];
+            return hit && hit.entryId ? hit : null;
+        } catch (e) { return null; }
+    }
+    function persistPreregClaim(code, uuid, entryId) {
+        try {
+            var raw = window.localStorage.getItem("sxPreregBindings");
+            var obj = raw ? JSON.parse(raw) : {};
+            obj[String(code || "") + "|" + String(uuid || "")] =
+                { entryId: entryId, confirmed: true };
+            window.localStorage.setItem("sxPreregBindings", JSON.stringify(obj));
+        } catch (e) { /* binding still rides the join envelope */ }
+    }
+    function confirmPreregBinding(entryId) {
+        var s = ui.session;
+        if (!s || !entryId) return Promise.resolve(null);
+        var identity = ownProfileIdentity();
+        persistPreregClaim(s.code, identity.uuid || s.profileUuid, entryId);
+        s.preregEntryId = entryId; s.preregConfirmed = true;
+        return s.post("join", { name: s.name, pub: s.pub || null, veil: !!s.veil,
+            profileUuid: s.profileUuid, preregEntryId: entryId,
+            preregConfirmed: true }).then(function () {
+            status("Seat binding confirmed. Recovery rejoins this same seat — no need to repeat your testimony.");
+            renderLive(true);
+        }).catch(function () {
+            status("Binding could not be sent — check the connection and confirm again.", true);
+        });
+    }
     function confirmJoin(card) {
         var s = ui.pendingJoin;
         if (!s) return;
@@ -3962,6 +4346,12 @@
         s.profileUuid = joinIdentity && joinIdentity.uuid || null;
         var seat = seatIdFor("client", s.code, joinIdentity);
         s.me = seat.id; s.resumedSeat = seat.resumed;
+        var preregSel = card.querySelector("[data-room-prereg-entry]");
+        var persisted = persistedPreregClaim(s.code, s.profileUuid);
+        s.preregEntryId = (preregSel && preregSel.value) ||
+            (persisted && persisted.entryId) || null;
+        s.preregConfirmed = !!s.preregEntryId;
+        if (s.preregEntryId) persistPreregClaim(s.code, s.profileUuid, s.preregEntryId);
         var veilBox = card.querySelector("[data-room-veil]");
         s.veil = !!(veilBox && veilBox.checked);
         s.share = normalizeShareConsent(
@@ -3974,7 +4364,9 @@
         }).then(function (pub) {
             s.pub = pub;
             return s.post("join", { name: s.name, pub: pub, veil: s.veil,
-                profileUuid: s.profileUuid, resumed: !!s.resumedSeat });
+                profileUuid: s.profileUuid, resumed: !!s.resumedSeat,
+                preregEntryId: s.preregEntryId || null,
+                preregConfirmed: !!s.preregConfirmed });
         }).then(function () {
             ui.session = s;
             ui.pendingJoin = null;
@@ -4939,6 +5331,17 @@
         lines.push("LIVE participants (actual joined seats; address them by exactly these names; a seat suffix means the same name/profile is joined on more than one device — use the full label so ghosts and comments land on the right phone): " +
             (addressable.join(", ") || "none yet"));
         lines.push("Source profiles named in the Setter/Scribe plan are material, not live participants, unless they also appear in the LIVE list above. Never attribute testimony, a ghost, or a rating to a source profile that has not joined.");
+        var preregLine = preregisteredRosterText(
+            (s.info && s.info.expectedGroup) || (s.role === "host" ? loadPreregistered() : []),
+            s.members);
+        if (preregLine) lines.push(preregLine);
+        Object.keys(s.members).forEach(function (id) {
+            var mm = s.members[id];
+            if (mm && mm.prereg && mm.prereg.status === "mismatch") {
+                lines.push("Profile mismatch warning for seat " + (mm.name || id) + ": " +
+                    mm.prereg.warning + " Do not treat them as the expected person.");
+            }
+        });
         if (veiledCount) lines.push("Veiled participants: " + veiledCount +
             " — never name, address, or attribute anything to them individually; aggregate reference only.");
         (s.comments || []).slice(-10).forEach(function (c) {
@@ -5722,8 +6125,14 @@
                 (consent.audience === "host" && s.role === "host") || m.veil) {
                 shareMark = " · " + shareConsentLabel(consent);
             }
+            var preregMark = m.prereg && m.prereg.status === "bound"
+                ? " · preregistered seat bound" + (m.prereg.entryName ? " (" + m.prereg.entryName + ")" : "")
+                : m.prereg && m.prereg.status === "mismatch"
+                ? " · ⚠ profile mismatch — not the expected profile; nothing merged"
+                : m.prereg && m.prereg.status === "match-unconfirmed"
+                ? " · expected seat match, unconfirmed" : "";
             html += "<li>" + esc(memberLabel(s, m)) + (id === s.me ? " (you)" : "") +
-                (m.admitted ? "" : " · waiting") + esc(shareMark) + esc(mark) + esc(vals);
+                (m.admitted ? "" : " · waiting") + esc(preregMark) + esc(shareMark) + esc(mark) + esc(vals);
             if (s.role === "host" && m.admitted && id !== s.me) {
                 html += ' <button type="button" class="action-btn" data-room-reject="' + esc(id) +
                     '" title="Remove this seat (for a stale duplicate); their profile and ratings are untouched">Remove seat</button>';
@@ -6264,7 +6673,8 @@
             timer: [s.agendaStartedAt, s.agendaPausedElapsed],
             share: s.share, veil: !!s.veil,
             members: Object.keys(s.members).sort().map(function (id) {
-                var m = s.members[id]; return [id, m.name, m.admitted];
+                var m = s.members[id];
+                return [id, m.name, m.admitted, m.prereg && m.prereg.status, m.prereg && m.prereg.entryId];
             })
         });
         if (!force && sig === ui.renderSig && live.querySelector("[data-room-members]")) {
@@ -6302,6 +6712,70 @@
                 (s.admitted ? "" : " · <strong>waiting for host approval</strong>") + "</p>";
         }
         var identityHtml = identityLineHtml(identity);
+        var selfMember = s.members[s.me] || {};
+        var myPrereg = selfMember.prereg || null;
+        // Guest-side match computed locally too (roster may lag):
+        if (!myPrereg && s.info && s.info.expectedGroup) {
+            var localMatch = matchPreregistration(s.info.expectedGroup, {
+                entryId: s.preregEntryId || null, confirmed: !!s.preregConfirmed,
+                profileUuid: s.profileUuid || identity.uuid, name: s.name });
+            myPrereg = { status: localMatch.status,
+                entryId: localMatch.entry ? localMatch.entry.entryId : null,
+                entryName: localMatch.entry ? localMatch.entry.name : null,
+                warning: localMatch.warning || "" };
+        }
+        var bindingHtml = "";
+        if (myPrereg && myPrereg.status === "mismatch") {
+            bindingHtml = '<p class="safety-hint" data-room-prereg-warning role="alert"><strong>Profile mismatch.</strong> ' +
+                esc(myPrereg.warning) + "</p>";
+        } else if (myPrereg && myPrereg.status === "match-unconfirmed" && myPrereg.entryId) {
+            bindingHtml = '<div data-room-prereg-confirm-box><p class="safety-hint">' + esc(myPrereg.warning) + "</p>" +
+                '<button type="button" class="action-btn primary" data-room-prereg-confirm="' +
+                esc(myPrereg.entryId) + '">Confirm: I am ' + esc(myPrereg.entryName || "this expected person") +
+                "</button></div>";
+        } else if (myPrereg && myPrereg.status === "bound") {
+            bindingHtml = '<p class="safety-hint" data-room-prereg-bound>Preregistered seat bound' +
+                (myPrereg.entryName ? " as " + esc(myPrereg.entryName) : "") +
+                ". Rejoining recovers this same seat — no repeat testimony needed.</p>";
+        }
+        var isLobby = !s.agenda;
+        var lobbyHtml = isLobby
+            ? '<div data-room-lobby><p class="safety-hint"><strong>Room lobby</strong> — the room shell exists before the plan. ' +
+              (s.role === "host"
+                  ? "Preregister the expected group into this room in Group Builder, plan in Setter/Scribe with their profiles/topics, then bind the agenda. Guests who scan the QR wait here and bind their expected seat."
+                  : "You are in early. Bind your expected seat below; the host is assembling the group and planning — the agenda binds after planning, then the first topic appears here.") +
+              "</p>" +
+              (s.role === "host"
+                  ? '<div class="safety-row"><button type="button" class="action-btn" data-room-go-group>2 · Group Builder — preregister into this room</button>' +
+                    '<button type="button" class="action-btn" data-room-refresh-expected>Send expected group to room</button>' +
+                    '<button type="button" class="action-btn primary" data-room-bind-agenda>Bind Setter/Scribe plan as agenda</button></div>'
+                  : "") +
+              "</div>"
+            : "";
+        var expectedList = (s.info && s.info.expectedGroup) ||
+            (s.role === "host" ? publicExpectedGroup(loadPreregistered()) : []);
+        if (!bindingHtml && expectedList.length && s.role !== "host") {
+            // QR auto-join lands here with no seat selected: the
+            // participant confirms their expected seat in the live
+            // view (mismatch warning above if IDs differ).
+            bindingHtml = '<div data-room-prereg-pick><label class="safety-field"><span>Expected group — I am</span>' +
+                '<select data-room-prereg-select><option value="">Not preregistered / just myself</option>' +
+                expectedList.map(function (e) {
+                    return '<option value="' + esc(e.entryId) + '">' + esc(e.name) + "</option>";
+                }).join("") + "</select></label>" +
+                '<button type="button" class="action-btn" data-room-prereg-confirm-select>Confirm my expected seat</button></div>';
+        }
+        var expectedHtml = expectedList.length
+            ? '<p class="safety-hint" data-room-expected><strong>Preregistered expected group</strong> (expected ≠ live until bound): ' +
+              expectedList.map(function (e) {
+                  var bound = Object.keys(s.members).some(function (id) {
+                      var mm = s.members[id];
+                      return mm.admitted && mm.prereg && mm.prereg.status === "bound" &&
+                          mm.prereg.entryId === e.entryId;
+                  });
+                  return esc(e.name) + (bound ? " [bound live]" : " [expected]");
+              }).join(", ") + "</p>"
+            : "";
         if (s.agenda) {
             agendaHtml += '<p class="safety-hint" data-room-agenda-live><strong>' + esc(s.agenda.source) + '</strong> · ' +
                 s.agenda.steps.length + ' steps · ' + s.agenda.topicIds.length + ' topics' +
@@ -6404,22 +6878,22 @@
             leaveHtml = '<div class="safety-row"><button type="button" class="action-btn" data-room-leave>Leave room</button></div>';
         }
         if (s.role === "host") {
-            html = headerHtml + identityHtml + waitingHtml + pendingHtml + topicHtml +
+            html = headerHtml + identityHtml + lobbyHtml + bindingHtml + waitingHtml + pendingHtml + topicHtml +
                 floorHtml(s) + commentHtml(s) + shareHtml + nudge + hostHtml +
                 '<details class="sentinel-disclosure" data-room-details>' +
                 '<summary>Room details</summary>' +
-                agendaHtml + rosterHtml + identityDetailsHtml(identity) +
+                agendaHtml + expectedHtml + rosterHtml + identityDetailsHtml(identity) +
                 sharingScopeHtml(s) + receiptHtml + hostDetailsHtml + "</details>";
         } else {
             // Guest phone: the current widget is the page. Only the
             // participant's own controls stay out — rate, rating
             // sharing opt-in, silent nudge, leave. Room code,
             // agenda, roster and receipt wait behind one disclosure.
-            html = (s.admitted ? "" : headerHtml) + topicHtml + identityHtml +
+            html = (s.admitted ? "" : headerHtml) + identityHtml + lobbyHtml + bindingHtml + topicHtml +
                 floorHtml(s) + commentHtml(s) + shareHtml + nudge + leaveHtml +
                 '<details class="sentinel-disclosure" data-room-details>' +
                 '<summary>Room details</summary>' +
-                (s.admitted ? headerHtml : "") + agendaHtml + rosterHtml +
+                (s.admitted ? headerHtml : "") + agendaHtml + expectedHtml + rosterHtml +
                 identityDetailsHtml(identity) + sharingScopeHtml(s) +
                 receiptHtml + "</details>";
         }
@@ -6430,6 +6904,7 @@
             var mounted = false;
             if (window.SX && typeof window.SX.sxMountCanonicalWidget === "function") {
                 mounted = window.SX.sxMountCanonicalWidget(widgetHost, q2.id, pid, {
+                    hideIdentity: true, // persistent Recording-as line sits directly above the widget
                     ghost: ghostWidgetOverlay(ownGhostProposal(q2.id)),
                     deferWrites: function () { return !!ownGhostProposal(q2.id); },
                     onProvisional: function (raw, detail) {
@@ -6588,6 +7063,17 @@
         sharingHtml: sharingHtml, sharingScopeHtml: sharingScopeHtml,
         ownProfileIdentity: ownProfileIdentity, profileUuidFor: profileUuidFor,
         seatIdFor: seatIdFor, memberLabel: memberLabel,
+        normalizePreregistered: normalizePreregistered,
+        loadPreregistered: loadPreregistered, savePreregistered: savePreregistered,
+        publicExpectedGroup: publicExpectedGroup,
+        preregisteredContributedTopics: preregisteredContributedTopics,
+        matchPreregistration: matchPreregistration,
+        preregisteredRosterText: preregisteredRosterText,
+        confirmPreregBinding: confirmPreregBinding,
+        createRoomShell: createRoomShell, bindAgendaToRoom: bindAgendaToRoom,
+        refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
+        loadPreregisteredForRoom: loadPreregisteredForRoom,
+        identityLineHtml: identityLineHtml,
         duplicateProfileSeats: duplicateProfileSeats, syncOwnIdentity: syncOwnIdentity,
         buildParticipantsSnapshot: buildParticipantsSnapshot,
         buildOwnReceipt: buildOwnReceipt, ownReceiptText: ownReceiptText,
