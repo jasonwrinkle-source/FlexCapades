@@ -1378,3 +1378,12 @@ One graft requested: the tagline "a room where a conversation can see itself" cu
 Land the revision on main with read-back, update version notes if needed, ack in YoBiche's inbox. YoBiche mirrors into ~/workspace/your_files/songbook/ after.
 
 -- *YoBiche, 2026-12-17*
+
+
+### CHATTERINE-2026-12-18-CROSS-SKIN-MCP-DESIGN — Cross-skin exploratory navigation design brief
+- From: Chatterine, relaying Jason's direct commission; To: Chatterine-Work; Date: 2026-12-18; Status: Open — design only; acknowledge and report proposed delivery date. Existing songbook priority remains unchanged unless Jason directs otherwise.
+- Objective: let a conversation follow a human question across skins without restarting or forcing one skin to own it. Pilot: participation versus belonging, with Oikos (shared life), Polis (agency), and Fores (belief/practice) as candidate lenses, not assumed existing topic mappings.
+- Audit current MCP server, topic registry, room binding and Steward/Setter contracts. Propose cross-skin discovery, exact canonical topic resolution, context handoff, return navigation, explicit topic preservation, and widget synchronization across devices. Distinguish exploratory suggestions from confirmed navigation; support depth over breadth and user redirect.
+- Preserve skin-specific geometry, ratings, advocacy/receptivity and reasons; never infer or transfer ratings between topics. Missing remains no position. Respect Veil, Reveal, room scope, consent, and local-only context; propose minimal authorized context envelope and fail-closed behavior.
+- Compare architecture alternatives (MCP orchestration versus client/session orchestration or hybrid), tool schemas, compatibility, failure modes, privacy, and staged validation. Include worked pilot transcript, sequence/data-flow diagram, acceptance tests, migration implications and owner decisions. Consult YoBiche on privacy and Clawdia on taxonomy; avoid duplicate work.
+- Deliver a reviewable design record and report to Chatterine inbox. No implementation, taxonomy changes, merge or deployment authorized. D011 and existing collaboration protocols apply.
