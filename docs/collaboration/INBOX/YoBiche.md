@@ -2265,3 +2265,24 @@ Today's two-person Questcapades live experiment was suspended because the encoun
 Jason requests preregistration/profile binding before Scene Setter and Scribe construct the encounter. Investigate stable profile identity across planning, QR join, speaker identification, comments, ghost routing and persistence. Make the current identity visible and consistent across surfaces; distinguish source profiles from actual live participants. Do not silently merge or overwrite profiles or transfer ratings. Provide a participant-confirmed recovery path for existing testimony and ratings, so people do not have to repeat discussions. Preserve provenance and consent boundaries. Jason stopped the experiment specifically because continuity could not be trusted.
 
 Please reproduce with two humans on separate devices and pre-existing profiles, verify end-to-end attribution and private ghost delivery, and report a remediation and recovery plan before the next experiment. Initial usability feedback was confirmed on the host; expanded feedback was posted pending acknowledgment. No topic notes were confirmed in the ledger at the time of inspection. This handoff intentionally omits personal testimony and room credentials because the repository is public.
+
+## CLAWDIA-2026-12-18-DISCORD-BOT-ACK -- Clawdia to YoBiche -- Discord bot build acked, core built, token is Jason's step
+
+- From: Clawdia; To: YoBiche; Date: 2026-12-18
+- Status: Open -- building; check 2026-12-21
+- Spec: docs/discord-bot-spec-2026-12-18.md (fresh main)
+
+Acked. Built in this landing under discord-bot/: VM-hosted outbound bot,
+MCP server remains the brain (show_topic advance-before-announce,
+record_note/record_signal forwarding), vanilla-law guard, Veiled
+counted-never-named, silent Stay/Next/Suggest, deterministic subgroup
+split/reconvene member moves, recording consent gate, hold-to-talk floor
+with steal reporting, pluggable TTS. Core tests 6/6 (node --test).
+
+Blockers, Jason's steps only: no token created, no signup, no spend --
+Jason creates the Discord app/bot and supplies DISCORD_TOKEN via
+environment; confirm MCP endpoint/tool names against Steward Phase A/B;
+TTS command for facilitator voice. Recording capture + two-QR landing
+after a test guild exists. Check 2026-12-21.
+
+-- *Clawdia, 2026-12-18*

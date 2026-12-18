@@ -1,0 +1,42 @@
+# Capades townhall Discord bot
+
+Spec: `docs/discord-bot-spec-2026-12-18.md`. Runs on the agent VM as a
+persistent process, outbound to Discord only. The MCP server remains the
+room's brain (widgets, ratings, config, agenda); this bot is voice and hands
+and calls it — it does not act in lieu of it. LiveKit stays the intimate-room
+path; do not bridge.
+
+## Status (2026-12-18, Clawdia)
+
+Built and unit-tested core: vanilla-law guard, Veiled counted-never-named,
+silent Stay/Next/Suggest tally, deterministic subgroup assignment
+(viewpoint-mix or age/cognitive primary, host-set size), recording consent
+gate (announce first, visible while running), hold-to-talk floor with steal
+reporting, `show_topic` advance-before-announce. Discord adapter: slash
+commands topic/split/reconvene/speak/vote, member moves, pluggable TTS.
+
+**Not done / blockers — need Jason:**
+1. **Bot token**: no token created, no signup, no spend. Jason creates the
+   Discord application + bot in the developer portal and supplies the token
+   via environment only (never in repo/chat). Invite needs: View Channels,
+   Send Messages, Connect, Speak, Move Members, Manage Channels (breakouts).
+2. **MCP endpoint**: set `CAPADES_MCP_URL` (or `CAPADES_MCP_CMD` stdio) for
+   the room MCP server; tool names assumed `show_topic`, `record_note`,
+   `record_signal` — confirm against Steward Phase A/B landing.
+3. **TTS**: set `CAPADES_TTS_CMD` (text stdin → audio path stdout) for
+   facilitator voice; without it lines post as text.
+4. Recording capture, two-QR landing, profile-share wiring: after token +
+   a test guild exist. Recording stays consent-gated; local recording is
+   master, bot copy is convenience.
+
+## Run
+
+```sh
+cd discord-bot && npm install   # discord.js + @discordjs/voice
+DISCORD_TOKEN=… CAPADES_MCP_URL=… WHOLE_ROOM_CHANNEL_ID=… npm start
+npm test                        # core tests, no Discord needed
+```
+
+Keep the token in the VM environment / secret store, never committed.
+Vanilla law enforced in code: sex-map rooms are refused. Minors:
+age-appropriate only, no contact exchange, no private follow-ups.
