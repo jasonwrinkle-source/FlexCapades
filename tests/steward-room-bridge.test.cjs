@@ -234,9 +234,23 @@ const tick = () => new Promise(r => setImmediate(r));
         assert.equal(room.MCP_ROOM_URL, "https://capades.io/mcp/room.php");
         assert.equal(room.MCP_POLL_MS, 2000);
         assert.match(roomSrc, /Connect chat AI \(MCP\)/);
-        assert.match(roomSrc, /data-room-mcp-create/);
+        assert.ok(!roomSrc.includes("data-room-mcp-create"), "no separate Create binding button; copy auto-creates");
+        // Visible language is Connect/Disconnect chat AI only
+        // (Jason, 2026-12-18): "binding" is internal machinery.
+        assert.match(roomSrc, />Disconnect chat AI<\/button>/);
+        for (const phrase of ["Binding created", "Chat AI bound", "Binding code:",
+                "Creating chat-AI binding", "bind this room", "plan binds",
+                "bound as the agenda", "Seat binding", "[bound live]"]) {
+            assert.ok(!roomSrc.includes(phrase), "no visible binding language: " + phrase);
+        }
+        assert.match(roomSrc, /createMcpBinding\(\{ quiet: true \}\)/);
+        assert.match(roomSrc, /_mcpCreatePromise/, "concurrent copies share one binding creation");
         assert.match(roomSrc, /data-room-mcp-copy/);
         assert.match(roomSrc, /data-room-mcp-status/);
+        // Connect chat AI is at the top of the host Sentinel room,
+        // above the room code / QR header (Jason, 2026-12-18).
+        assert.match(roomSrc, /html = mcpPanelHtml\(s\) \+ headerHtml/);
+        assert.ok(!roomSrc.includes("hostHtml += mcpPanelHtml"), "Connect panel not buried in host controls");
         // Panel builder itself refuses non-hosts, so a guest render
         // can never surface binding setup.
         assert.match(roomSrc, /function mcpPanelHtml\(s\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/);

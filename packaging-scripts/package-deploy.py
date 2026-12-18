@@ -531,19 +531,28 @@ def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
 
 
 def verify_talk_pipeline(tar, app_html):
-    """Regression gate (2026-12-17): Talk A/B + Setter/Scribe/Room
-    pipeline must survive merges and packaging. The retained line
-    once carried these only as uncommitted/untracked work while
-    origin/main advanced, and classic mode appended its switch once
-    with no rebuild guard; Jason saw the toggle vanish. Verify the
-    packaged bytes, not just source files."""
+    """Regression gate (2026-12-17, Talk-only 2026-12-18): Talk
+    layout + Setter/Scribe/Room pipeline must survive merges and
+    packaging; classic layout is retired, so the packaged bytes
+    must carry no layout toggle. Verify packaged bytes, not just
+    source files."""
     boot = tar.extractfile(
         "capades.io/public_html/hosted/app-assets/data-bootstrap.js"
     ).read().decode("utf-8")
-    for needle in ("06d5-talk-ui", "Try Talk layout", "Back to classic",
-                   "sxTalkUi", "data-pipeline-current",
-                   "Prompt carry:", "Continue to Scene Scribe",
-                   "Continue to Room"):
+    for needle in ("06d5-talk-ui", "sxTalkUi", "data-pipeline-current",
+                   "Prompt carry:", "Scene Stager", "Scene Setter",
+                   "Scene Scribe", "Scene Sentinel"):
+        if needle not in boot and needle not in app_html:
+            raise AssertionError(
+                f"Talk/pipeline regression: packaged app lacks {needle}")
+    # Flow bar is the only pipeline navigation (2026-12-18): duplicate
+    # Continue/Skip/Back buttons must not return.
+    for retired in ("Try Talk layout", "Back to classic",
+                    "Continue to Scene Scribe", "Continue to Room"):
+        if retired in boot or retired in app_html:
+            raise AssertionError(
+                f"Classic layout retired but packaged app still carries {retired}")
+    for needle in ():
         if needle not in boot and needle not in app_html:
             raise AssertionError(
                 f"Talk/pipeline regression: packaged app lacks {needle}")
@@ -554,8 +563,7 @@ def verify_talk_pipeline(tar, app_html):
     app_css = tar.extractfile(
         "capades.io/public_html/hosted/app-assets/app.css"
     ).read().decode("utf-8")
-    for needle in (".sx-ui-switch-item", ".sx-pipeline-nav",
-                   "body.sx-talk-mode"):
+    for needle in (".sx-pipeline-nav", "body.sx-talk-mode"):
         if needle not in app_css:
             raise AssertionError(
                 f"Talk/pipeline regression: app.css lacks {needle}")

@@ -34,6 +34,17 @@
 (function() {
   'use strict';
 
+  // Key fields are masked text (-webkit-text-security), not password
+  // fields, so Chrome never pops a save-password prompt or autofills
+  // them. Where CSS masking is unsupported, fall back to
+  // type=password so a key never shows in plain text.
+  if (!(window.CSS && CSS.supports &&
+        CSS.supports('-webkit-text-security', 'disc'))) {
+    document.querySelectorAll('.key-input').forEach(function(el) {
+      el.type = 'password';
+    });
+  }
+
   // ALLOWLIST-BEGIN — one line per origin; maintained by add-skin-origin.py
   var ALLOWLIST = [
     "https://capades.io",

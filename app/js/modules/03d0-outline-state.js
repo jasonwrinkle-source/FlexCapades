@@ -916,6 +916,7 @@
         }
         window.sxRenderOutlineProfileTabs = sxRenderOutlineProfileTabs;
         window.sxProfileDisplayOrderIds = sxProfileDisplayOrderIds;
+        window.sxMoveProfileTab = sxMoveProfileTab;
         if (Oo) {
             Oo.addEventListener("click", ev => {
                 const btn = ev.target.closest("[data-outline-profile-tab]");

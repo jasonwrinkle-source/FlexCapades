@@ -1152,9 +1152,22 @@ window.SX.sxInit(function initAiKeyDialog() {
   var core = window.SX.sxAiByokCore;
   var dialog = document.getElementById("aiKeyDialog");
   if (!core || !dialog) return;
+  // Masked text, not a password field (Jason, 2026-12-18): Chrome's
+  // password manager treated the lone hidden password input as a
+  // login form — autofilling it, offering it in search, and popping
+  // a save-password prompt after unrelated clicks that re-rendered
+  // the page (e.g. connecting the chat AI). -webkit-text-security
+  // keeps the dots Jason likes with none of that. Only where CSS
+  // masking is unsupported do we fall back to type=password, so the
+  // key never shows in plain text.
+  var keyInputEl = document.getElementById("aiKeyInput");
+  if (keyInputEl && !(window.CSS && CSS.supports &&
+      CSS.supports("-webkit-text-security", "disc"))) {
+    keyInputEl.type = "password";
+  }
   var ctx = {
     providerSelect: document.getElementById("aiKeyProvider"),
-    keyInput: document.getElementById("aiKeyInput"),
+    keyInput: keyInputEl,
     saveKeyBtn: document.getElementById("aiKeySaveBtn"),
     clearKeyBtn: document.getElementById("aiKeyClearBtn"),
     keyStatus: document.getElementById("aiKeyStatus"),

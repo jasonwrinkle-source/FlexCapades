@@ -488,6 +488,8 @@
                 box.appendChild(text);
                 const edit = document.createElement("input");
                 edit.type = "text";
+                edit.name = "capades-ondeck-annotation-edit";
+                edit.autocomplete = "off";
                 edit.maxLength = 255;
                 edit.value = a.text || "";
                 edit.setAttribute("aria-label", "Edit the suggested " + scopeLabel.toLowerCase());

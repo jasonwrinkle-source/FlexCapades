@@ -4,37 +4,23 @@
 <div class="safety-sections">
 <nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="room">
 <div class="sx-pipeline-steps">
-<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Scene Stager is home for room creation and casting — create the room and preregister the expected group in one place. Casting is optional; Scene Sentinel keeps a straight-to-room shortcut." data-ui-tooltip="Scene Stager is home for room creation and casting — one place, casting optional."><span>0</span>Room + Scene Stager</button>
+<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Scene Stager is home for room creation and casting — create the room and arrange the profiles in one place. Planning is optional; Scene Sentinel keeps a straight-to-room shortcut." data-ui-tooltip="Scene Stager is home for room creation and casting — one place, casting optional."><span>0</span>Room + Scene Stager</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button class="sx-pipeline-step" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button class="sx-pipeline-step" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda."><span>3</span>Room — bind agenda &amp; start</button>
+<button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="safety" type="button" title="Go to the Room — the Setter/Scribe plan loads as the agenda automatically." data-ui-tooltip="Go to the Room — plan loads automatically."><span>3</span>Room — start</button>
 </div>
 <p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
-<div class="sx-pipeline-actions">
-<button class="action-btn" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission.">← Back to Scene Scribe</button>
-<button class="action-btn primary" data-pipeline-room-action type="button" title="Open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Open the Setter/Scribe plan as the room agenda.">Open Setter/Scribe plan as room agenda</button>
-</div>
 </nav>
 <section aria-labelledby="gwTitle" class="safety-card">
 <h3 id="gwTitle">GibberWear listener — live scene</h3>
-<div class="safety-row">
-<button class="action-btn primary" id="gwListenToggle" type="button" title="Start listening for check-in signals." data-ui-tooltip="Start listening for check-in signals.">Start listening</button>
-<span class="safety-status" id="gwListenStatus" role="status">Listener is off.</span>
-</div>
-<p class="safety-hint" id="gwDecodeStatus">Decoder: ggwave-wasm (p=4, ultrasound fast).</p>
-<div class="safety-row">
-<button class="action-btn" id="gwBleToggle" type="button" title="Connect a GibberWear watch over Bluetooth." data-ui-tooltip="Connect a GibberWear watch over Bluetooth.">Connect watch over Bluetooth</button>
-<span class="safety-status" id="gwBleStatus" role="status">Watch link: not connected — GGWave chirps active.</span>
-</div>
-<p class="safety-hint" id="gwBleSpec">GibberLink BLE service: <code>0000FFF0-0000-1000-8000-00805F9B34FB</code></p>
 <details class="sentinel-disclosure sx-ai-disclosure" id="gwSetupDisclosure">
 <summary id="gwSetupTitle" title="Open or close: GibberWear setup. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: GibberWear setup. Secondary controls stay tucked away until you need them.">GibberWear setup</summary>
 <div aria-labelledby="gwSetupTitle" class="gw-setup">
 <div class="safety-row">
-<label class="safety-field"><span>Profile key</span><input aria-label="Profile key for the watch" autocomplete="off" id="gwCfgKey" placeholder="e.g. adam" spellcheck="false" type="text"/></label>
+<label class="safety-field"><span>Profile key</span><input name="capades-gw-cfg-key" aria-label="Profile key for the watch" autocomplete="off" id="gwCfgKey" placeholder="e.g. adam" spellcheck="false" type="text"/></label>
 <label class="safety-field"><span>Reminder interval</span><select id="gwCfgTimer" title="Choose an option." data-ui-tooltip="Choose an option."><option value="0">0 — none (reactive only)</option><option value="60">60s — 1 minute</option><option selected="" value="300">300s — 5 minutes</option><option value="600">600s — 10 minutes</option><option value="900">900s — 15 minutes</option></select></label>
 <button class="action-btn primary" id="gwCfgSend" type="button" title="Send the current check-in setup to the watch." data-ui-tooltip="Send the current check-in setup to the watch.">Send setup to watch</button>
 </div>
@@ -45,11 +31,42 @@
 <button class="action-btn" id="gwChkSend" type="button" title="Send a check-in signal now." data-ui-tooltip="Send a check-in signal now.">Send check-in</button>
 </div>
 <p class="safety-status" id="gwChkStatus" role="status">No check-in sent yet.</p>
-<div class="gw-linklog-head"><h4>GibberLink log</h4><span class="safety-hint">OUT = phone → watch · IN = watch → phone · Build sentinel-density-1108-1545</span></div>
+<div class="gw-linklog-head"><h4 title="OUT = phone → watch · IN = watch → phone · Build sentinel-density-1108-1545" data-ui-tooltip="OUT: phone to watch. IN: watch to phone.">GibberLink log</h4></div>
 <ul class="gw-link-log" id="gwLinkLog"></ul>
 <p class="safety-empty" id="gwLinkLogEmpty">No GibberLink messages yet this session.</p>
+<div class="safety-row"><label class="safety-field"><span>Check-in pulse every</span>
+<select id="gwGuidePulseMin" title="How often the guide playback pulses a check-in." data-ui-tooltip="How often guide playback pulses a check-in.">
+<option value="1">1 minute</option>
+<option value="2">2 minutes</option>
+<option selected="" value="5">5 minutes</option>
+<option value="10">10 minutes</option>
+<option value="15">15 minutes</option>
+</select></label></div>
+<section aria-labelledby="safetyContactsTitle" class="safety-card" data-sx-sex-only>
+<h3 id="safetyContactsTitle" title="One tap to call or text. The first contact is the escalation target for a missed check-in." data-ui-tooltip="One tap to call or text; first contact is the missed-check-in escalation target.">Emergency contacts</h3>
+<ul class="safety-contacts" id="safetyContactList"></ul>
+<p class="safety-empty" id="safetyContactEmpty">No emergency contacts yet.</p>
+<div class="safety-row safety-contact-form">
+<input name="capades-safety-contact-name" aria-label="Contact name" autocomplete="name" id="safetyContactName" placeholder="Name — e.g. Alex" type="text"/>
+<input name="capades-safety-contact-phone" aria-label="Contact phone" autocomplete="tel" id="safetyContactPhone" inputmode="tel" placeholder="Phone — e.g. 555-010-2233" type="tel"/>
+<button aria-label="Add contact" class="action-btn safety-contact-add" id="safetyContactAdd" type="button" title="Add another item." data-ui-tooltip="Add another item.">+</button>
+</div>
+</section>
 </div>
 </details>
+<div class="safety-row">
+<button class="action-btn primary" id="gwListenToggle" type="button" title="Start listening for check-in signals." data-ui-tooltip="Start listening for check-in signals.">Start listening</button>
+<span class="safety-status" id="gwListenStatus" role="status">Listener is off.</span>
+</div>
+<p class="safety-hint" id="gwDecodeStatus">Decoder: ggwave-wasm (p=4, ultrasound fast).</p>
+<div class="safety-row">
+<button class="action-btn" id="gwBleToggle" type="button" title="Connect a GibberWear watch over Bluetooth." data-ui-tooltip="Connect a GibberWear watch over Bluetooth.">Connect watch over Bluetooth</button>
+<span class="safety-status" id="gwBleStatus" role="status">Watch link: not connected — GGWave chirps active.</span>
+</div>
+<p class="safety-hint" id="gwBleSpec">GibberLink BLE service: <code>0000FFF0-0000-1000-8000-00805F9B34FB</code></p>
+<details class="sentinel-disclosure sx-ai-disclosure" id="gwOutputDisclosure">
+<summary title="Open or close: GibberWear monitor — participant and facilitator enjoyment, heat, endurance, and broadcast watch readings." data-ui-tooltip="GibberWear monitor — enjoyment, heat, endurance, broadcast watch.">GibberWear monitor</summary>
+<div class="sx-ai-disclosure-body">
 <div aria-label="Live two-way view" class="gw-live">
 <div class="gw-live-side">
 <span class="gw-live-label" data-sx-term="roleParticipantCap">Sub — latest tap</span>
@@ -86,6 +103,19 @@
 <span class="gw-live-time" id="gwBroadcastTime">Unkeyed signals from any watch in the room land here.</span>
 </div>
 </div>
+<section aria-labelledby="safetySignalTitle" class="safety-card">
+<h3 id="safetySignalTitle">Safe signal</h3>
+<p class="safety-hint">One button, three signals. <strong>Tap</strong> = check in, all good. <strong>Hold</strong> = slow down. <strong>Double-tap</strong> = stop, now.</p>
+<button class="safety-signal-btn" data-state="idle" id="safetySignalButton" type="button" title="Use “Safe signal Tap · hold · double-tap”." data-ui-tooltip="Use “Safe signal Tap · hold · double-tap”.">
+<span class="safety-signal-main" id="safetySignalMain">Safe signal</span>
+<span class="safety-signal-sub" id="safetySignalSub">Tap · hold · double-tap</span>
+</button>
+<div class="safety-log-head"><h4>Signal log</h4><button class="action-btn safety-mini-btn" id="safetySignalClear" type="button" title="Clear this log." data-ui-tooltip="Clear this log.">Clear log</button></div>
+<ul class="safety-log" id="safetySignalLog"></ul>
+<p class="safety-empty" id="safetySignalEmpty">No signals yet this scene.</p>
+</section>
+</div>
+</details>
 <div class="gw-mismatch" hidden="" id="gwMismatchBanner" role="alert"><strong>Mismatch — pause and check in.</strong> <span data-sx-term="roleParticipant,roleLeadLower" id="gwMismatchText">The sub is only kind of enjoying this and the Dom is not enjoying it. This activity should stop.</span></div>
 <div class="gw-prompt" hidden="" id="gwDomPrompt">
 <strong data-sx-term="roleLead" id="gwDomPromptTitle">Dom — what activity is this?</strong>
@@ -93,7 +123,7 @@
 <label class="safety-pre-item" style="grid-template-columns:26px 1fr"><input id="gwSpeechOptIn" type="checkbox"/><span class="safety-pre-label">Send my voice to Google for transcription (Web Speech API)</span></label>
 <div class="safety-row">
 <button class="action-btn primary" id="gwSpeakBtn" type="button" title="Speak the current activity aloud." data-ui-tooltip="Speak the current activity aloud.">Speak the activity</button>
-<input aria-label="Activity name" data-sx-term="activityExample" id="gwActivityInput" placeholder="e.g. Flogging" type="text"/>
+<input autocomplete="off" name="capades-gw-activity-input" aria-label="Activity name" data-sx-term="activityExample" id="gwActivityInput" placeholder="e.g. Flogging" type="text"/>
 <button class="action-btn" id="gwActivitySave" type="button" title="Attach this activity to the session." data-ui-tooltip="Attach this activity to the session.">Attach</button>
 </div>
 <p class="safety-status" id="gwSpeechStatus" role="status"></p>
@@ -108,9 +138,9 @@
 </div>
 </div>
 </section>
-<details class="sentinel-disclosure" data-sentinel-hide="dom-panel"><summary>Dom — play-by-play</summary>
+<details class="sentinel-disclosure" data-sentinel-hide="dom-panel"><summary>Play-by-play</summary>
 <section aria-labelledby="gwDomPanelTitle" class="safety-card gw-dom-panel" hidden="" id="gwDomPanel">
-<h3 data-sx-term="roleLead" id="gwDomPanelTitle">Dom — play-by-play</h3>
+<h3 id="gwDomPanelTitle">Play-by-play</h3>
 <div class="gw-dom-grid">
 <div class="gw-dom-now">
 <span class="gw-live-label">Now</span>
@@ -137,30 +167,18 @@
 </div>
 </section>
 </details>
-<details class="sentinel-disclosure" data-sentinel-hide="scene-guide"><summary>Scene guide — paste back</summary>
+<details class="sentinel-disclosure" data-sentinel-hide="scene-guide"><summary title="Scene guide: paste a timed guide to queue it." data-ui-tooltip="Queue a timed guide.">Scene guide</summary>
 <section aria-labelledby="gwGuideTitle" class="safety-card gw-guide-card">
-<h3 id="gwGuideTitle">Scene guide — paste back (Way B)</h3>
-<details class="sentinel-disclosure sx-ai-disclosure" id="sentinelGuideSetupDisclosure">
-<summary title="Open or close: Scene guide setup. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Scene guide setup. Secondary controls stay tucked away until you need them.">Scene guide setup</summary>
-<label class="gw-guide-label" for="gwGuideInput">Scene guide text</label>
-<textarea id="gwGuideInput" placeholder="[00:00-05:00] Warm-up — …
-[05:00-20:00] Impact play — …
-[20:00-30:00] Aftercare — …" rows="2"></textarea>
+<h3 class="sr-only" id="gwGuideTitle">Scene guide</h3>
 <div class="safety-row">
-<label class="safety-field"><span>Check-in pulse every</span>
-<select id="gwGuidePulseMin" title="Choose an option." data-ui-tooltip="Choose an option.">
-<option value="1">1 minute</option>
-<option value="2">2 minutes</option>
-<option selected="" value="5">5 minutes</option>
-<option value="10">10 minutes</option>
-<option value="15">15 minutes</option>
-</select></label>
-<button class="action-btn primary" id="gwGuideQueueBtn" type="button" title="Queue this scene guide in Sentinel." data-ui-tooltip="Queue this scene guide in Sentinel.">Queue scene guide</button>
-<button class="action-btn" id="gwGuideClearBtn" type="button" title="Clear the loaded scene guide." data-ui-tooltip="Clear the loaded scene guide.">Clear guide</button>
+<button class="action-btn primary" id="gwGuideClipboardBtn" type="button" title="Enter the scene guide from your clipboard into the box below, then Queue scene guide." data-ui-tooltip="Enter from clipboard, then queue.">Enter from clipboard</button>
+<!-- Review revised guide commented out (Jason, 2026-12-18): nobody does mid-session AI revised-guide review; code kept dormant. Reorder topics in Scene Setter; plain guide queues from clipboard/box. <button class="action-btn" id="gwImportStewardBtn" type="button" title="Review a revised guide: paste an AI reply, see what changed against the current guide, then hot-swap it (timer and journal kept) or replace it. Queue scene guide below skips review and queues a plain timed guide directly." data-ui-tooltip="Review what changed before a revised guide replaces the current one.">Review revised guide…</button> -->
 </div>
-</details>
-<div class="safety-row steward-row">
-<button class="action-btn" id="gwImportStewardBtn" type="button" title="Import a revised guide and review what changed." data-ui-tooltip="Import a revised guide and review what changed.">Import revised guide…</button>
+<label class="gw-guide-label" for="gwGuideInput" title="Plain timed guide, one step per line. Queue scene guide loads it directly." data-ui-tooltip="Plain timed guide — queues directly.">Scene guide text</label>
+<textarea id="gwGuideInput" placeholder="[00:00-05:00] Warm-up — …" rows="1" style="min-height:34px"></textarea>
+<div class="safety-row">
+<button class="action-btn primary" id="gwGuideQueueBtn" type="button" title="Queue this plain timed guide directly." data-ui-tooltip="Queue this timed guide directly.">Queue scene guide</button>
+<button class="action-btn" id="gwGuideClearBtn" type="button" title="Clear the loaded scene guide." data-ui-tooltip="Clear the loaded scene guide.">Clear guide</button>
 </div>
 <p class="steward-disclosure" hidden="" id="gwStewardDisclosure" role="status"></p>
 <p class="safety-status" id="gwGuideStatus" role="status">No scene guide queued.</p>
@@ -170,8 +188,6 @@
 <section aria-labelledby="stewardRoomTitle" class="safety-card" id="stewardRoom">
 <h3 id="stewardRoomTitle">Room — facilitation &amp; response form</h3>
 <p id="stewardRoomDisclosure"></p>
-<button type="button" class="action-btn" id="stewardRoomPrepareGuide" title="Go to Scene Setter to prepare a guide." data-ui-tooltip="Go to Scene Setter to prepare a guide.">Prepare a guide in Scene Setter</button>
-<button type="button" class="action-btn primary" id="stewardRoomOpenDeviceRoom" title="Open this Setter or Scribe plan as a multi-device room agenda." data-ui-tooltip="Open this Setter or Scribe plan as a multi-device room agenda.">Open plan as phone room</button>
 <details class="sentinel-disclosure sx-ai-disclosure" id="stewardLiveDisclosure">
 <summary title="Open or close: Live listening — response form. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Live listening — response form. Secondary controls stay tucked away until you need them.">Live listening — response form</summary>
 <div id="stewardLiveListening" style="margin:12px 0;border:1px solid #1e293b;border-radius:8px;padding:10px;background:#0b1120">
@@ -218,7 +234,7 @@
 <p>Keep this conversation on this device. It is saved only when everyone named agrees; if anyone disagrees it stays in memory only.</p>
 <div id="stewardRoomPersistBoxes"></div>
 </div>
-<button type="button" class="action-btn" id="stewardRoomReview" disabled title="Review the revised guide before accepting it." data-ui-tooltip="Review the revised guide before accepting it.">Review revised guide</button>
+<!-- Review revised guide commented out (Jason, 2026-12-18): nobody does mid-session AI revised-guide review; code kept dormant. Reorder topics in Scene Setter; plain guide queues from clipboard/box. <button type="button" class="action-btn" id="stewardRoomReview" disabled title="Review the revised guide before accepting it." data-ui-tooltip="Review the revised guide before accepting it.">Review revised guide</button> -->
 <label for="stewardRoomSummary">Optional group-reviewed recap of earlier contributions (not consent)</label>
 <textarea id="stewardRoomSummary" maxlength="4000" rows="2"></textarea>
 <small>Only the latest 12 turns plus this optional recap are sent. Earlier turns remain visible locally. No recap is treated as approval.</small>
@@ -233,21 +249,9 @@
 <button type="button" class="action-btn" id="stewardRoomStop" title="Stop and end the room session." data-ui-tooltip="Stop and end the room session.">Stop / end room</button>
 </details>
 </section>
-<section aria-labelledby="safetySignalTitle" class="safety-card">
-<h3 id="safetySignalTitle">Safe signal</h3>
-<p class="safety-hint">One button, three signals. <strong>Tap</strong> = check in, all good. <strong>Hold</strong> = slow down. <strong>Double-tap</strong> = stop, now.</p>
-<button class="safety-signal-btn" data-state="idle" id="safetySignalButton" type="button" title="Use “Safe signal Tap · hold · double-tap”." data-ui-tooltip="Use “Safe signal Tap · hold · double-tap”.">
-<span class="safety-signal-main" id="safetySignalMain">Safe signal</span>
-<span class="safety-signal-sub" id="safetySignalSub">Tap · hold · double-tap</span>
-</button>
-<div class="safety-log-head"><h4>Signal log</h4><button class="action-btn safety-mini-btn" id="safetySignalClear" type="button" title="Clear this log." data-ui-tooltip="Clear this log.">Clear log</button></div>
-<ul class="safety-log" id="safetySignalLog"></ul>
-<p class="safety-empty" id="safetySignalEmpty">No signals yet this scene.</p>
-</section>
-<section aria-labelledby="safetyCheckinTitle" class="safety-card">
-<h3 id="safetyCheckinTitle">Check-in timer</h3>
-<p class="safety-hint">Your phone buzzes at each interval. Confirm you're OK; a missed check-in escalates to your emergency contacts below.</p>
-<p class="safety-hint" id="safetyNotifHint">Enable notifications so check-in alerts reach you even with the phone locked. <button class="action-btn" id="safetyNotifEnable" type="button" title="Enable check-in alerts." data-ui-tooltip="Enable check-in alerts.">Enable alerts</button></p>
+<section aria-labelledby="safetyCheckinTitle" class="safety-card" data-sx-sex-only>
+<h3 id="safetyCheckinTitle" title="Your phone buzzes at each interval. Confirm you are OK; a missed check-in escalates to your emergency contacts. Enable notifications so alerts reach you with the phone locked." data-ui-tooltip="Buzzes each interval; missed check-in escalates to emergency contacts.">Check-in timer</h3>
+<p class="safety-hint" id="safetyNotifHint"><button class="action-btn" id="safetyNotifEnable" type="button" title="Enable notifications so check-in alerts reach you even with the phone locked." data-ui-tooltip="Alerts reach you even with the phone locked.">Enable alerts</button></p>
 <div class="safety-row">
 <label class="safety-field"><span>Every</span>
 <select id="safetyCheckinInterval" title="Choose an option." data-ui-tooltip="Choose an option.">
@@ -272,30 +276,17 @@
 <button class="action-btn" id="safetyCheckinAck" type="button" title="Answer OK and resume scheduled check-ins." data-ui-tooltip="Answer OK and resume scheduled check-ins.">I'm OK — resume check-ins</button>
 </div>
 </section>
-<section aria-labelledby="safetyContactsTitle" class="safety-card">
-<h3 id="safetyContactsTitle">Emergency contacts</h3>
-<p class="safety-hint" id="safetyContactsHint">One tap to call or text. The first contact is the escalation target for a missed check-in.</p>
-<ul class="safety-contacts" id="safetyContactList"></ul>
-<p class="safety-empty" id="safetyContactEmpty">No emergency contacts yet.</p>
-<div class="safety-row safety-contact-form">
-<input aria-label="Contact name" autocomplete="name" id="safetyContactName" placeholder="Name — e.g. Alex" type="text"/>
-<input aria-label="Contact phone" autocomplete="tel" id="safetyContactPhone" inputmode="tel" placeholder="Phone — e.g. 555-010-2233" type="tel"/>
-<button aria-label="Add contact" class="action-btn safety-contact-add" id="safetyContactAdd" type="button" title="Add another item." data-ui-tooltip="Add another item.">+</button>
-</div>
-</section>
-<section aria-labelledby="safetyPreTitle" class="safety-card">
-<h3 id="safetyPreTitle">Pre-scene checklist</h3>
-<p class="safety-hint">Confirm all three before the scene starts.</p>
+<section aria-labelledby="safetyPreTitle" class="safety-card" data-sx-sex-only>
+<h3 id="safetyPreTitle" title="Confirm all three before the scene starts." data-ui-tooltip="Confirm all three before the scene starts.">Pre-scene checklist</h3>
 <div class="safety-pre-list">
-<label class="safety-pre-item"><input id="safetyPreLimitsCheck" type="checkbox"/><span class="safety-pre-label">Hard limits reviewed</span><input class="safety-pre-text" id="safetyPreLimitsText" placeholder="Limits to state out loud" type="text"/></label>
-<label class="safety-pre-item"><input id="safetyPreWordsCheck" type="checkbox"/><span class="safety-pre-label">Safe words agreed</span><input class="safety-pre-text" id="safetyPreWordsText" placeholder="e.g. Yellow = slow down, Red = stop" type="text"/></label>
-<label class="safety-pre-item"><input id="safetyPreCareCheck" type="checkbox"/><span class="safety-pre-label">Aftercare plan set</span><input class="safety-pre-text" id="safetyPreCareText" placeholder="e.g. Water, blanket, quiet time" type="text"/></label>
+<label class="safety-pre-item"><input id="safetyPreLimitsCheck" type="checkbox"/><span class="safety-pre-label">Hard limits reviewed</span><input autocomplete="off" name="capades-safety-pre-limits-text" class="safety-pre-text" id="safetyPreLimitsText" placeholder="Limits to state out loud" type="text"/></label>
+<label class="safety-pre-item"><input id="safetyPreWordsCheck" type="checkbox"/><span class="safety-pre-label">Safe words agreed</span><input autocomplete="off" name="capades-safety-pre-words-text" class="safety-pre-text" id="safetyPreWordsText" placeholder="e.g. Yellow = slow down, Red = stop" type="text"/></label>
+<label class="safety-pre-item"><input id="safetyPreCareCheck" type="checkbox"/><span class="safety-pre-label">Aftercare plan set</span><input autocomplete="off" name="capades-safety-pre-care-text" class="safety-pre-text" id="safetyPreCareText" placeholder="e.g. Water, blanket, quiet time" type="text"/></label>
 </div>
 <p class="safety-ready" data-ready="false" id="safetyPreReady">Not ready yet — confirm all three before the scene starts.</p>
 </section>
-<section aria-labelledby="safetyPostTitle" class="safety-card">
-<h3 id="safetyPostTitle">Post-scene check-in</h3>
-<p class="safety-hint">Schedule a follow-up for after the scene, then record how you're feeling when it comes due — or check in right now.</p>
+<section aria-labelledby="safetyPostTitle" class="safety-card" data-sx-sex-only>
+<h3 id="safetyPostTitle" title="Schedule a follow-up for after the scene, then record how you are feeling when it comes due — or check in right now." data-ui-tooltip="Schedule a follow-up, or check in right now.">Post-scene check-in</h3>
 <div class="safety-row">
 <label class="safety-field"><span>Follow up in</span>
 <select id="safetyPostDelay" title="Choose an option." data-ui-tooltip="Choose an option.">
@@ -337,45 +328,50 @@
 </section>
 <section aria-labelledby="sceneScoutTitle" class="sx-app-view" hidden="" id="sceneScoutDialog">
 <div class="dialog-head">
-<div><div class="head-title-row"><h2 id="sceneScoutTitle">Scene Stager</h2></div><p class="dialog-profile-list" id="sceneScoutProfiles"></p><p id="sceneScoutSubtitle">Create the room and show its QR, build the preregistered expected group and manage profiles before Setter/Scribe planning, then evaluate the subject against opened profiles, archetypes, samples, and roster packs across six roles. Manual selection always possible; nothing is added automatically.</p></div>
+<div><div class="head-title-row"><h2 id="sceneScoutTitle">Scene Stager</h2></div><p class="dialog-profile-list" id="sceneScoutProfiles"></p><p id="sceneScoutSubtitle">Create the room and show its QR, arrange the profiles (top is Host) before Setter/Scribe planning, then evaluate the subject against opened profiles, archetypes, samples, and roster packs across six roles. Manual selection always possible; nothing is added automatically.</p></div>
 </div>
+<nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="scout">
+<div class="sx-pipeline-steps">
+<button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="scout" type="button" title="Scene Stager — room, QR, and profiles in tab order; top profile is Host." data-ui-tooltip="Scene Stager — room, QR, and profiles; top is Host."><span>0</span>Room + Scene Stager</button>
+<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
+<button class="sx-pipeline-step" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
+<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
+<button class="sx-pipeline-step" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
+<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
+<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Go to the Room — the Setter/Scribe plan loads as the agenda automatically." data-ui-tooltip="Go to the Room — plan loads automatically."><span>3</span>Room — start</button>
+</div>
+<p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
+</nav>
 <div class="dialog-body">
 <div class="action-row scene-scout-handoff" id="sceneScoutHandoffRow">
-<button class="action-btn" id="sceneScoutToSetter" type="button" title="Take this comparison into Scene Setter to build a plan." data-ui-tooltip="Take this comparison into Scene Setter to build a plan.">Continue to Scene Setter</button>
-<button class="action-btn" id="sceneScoutToScribe" type="button" title="Take this comparison into Scribe for a discussion or story." data-ui-tooltip="Take this comparison into Scribe for a discussion or story.">Continue to Scene Scribe</button>
 <span aria-live="polite" class="copy-status" id="sceneScoutStatus" role="status"></span>
 </div>
 </div>
 </section>
 <section aria-labelledby="negotiationTitle" class="sx-app-view" hidden="" id="negotiationDialog">
 <div class="dialog-head">
-<div><div class="head-title-row"><h2 id="negotiationTitle">Scene Setter</h2></div><p class="dialog-profile-list" id="negotiationProfiles"></p><p id="negotiationSubtitle">Build the agreement first, then take it as a standalone negotiation guide, an AI-ready scene guide, or both. A hypermap match is not consent.</p></div>
+<div><div class="head-title-row"><h2 id="negotiationTitle" title="How this differs from Scribe: this workspace puts limits, stop signals, and aftercare into a binding negotiation checklist first. Its story-guide source is inspiration only; the checklist always controls the generated plan." data-ui-tooltip="Limits, stop signals, and aftercare into a binding checklist first; the checklist controls the plan.">Scene Setter</h2></div><p class="dialog-profile-list" id="negotiationProfiles"></p><p id="negotiationSubtitle">Build the agreement first, then take it as a standalone negotiation guide, an AI-ready scene guide, or both. A hypermap match is not consent.</p></div>
 </div>
-<nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="setter">
+<nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="setter" title="You do not submit this prompt to an AI here. Setter material accumulates on this device and carries into Scribe, then into the one room prompt." data-ui-tooltip="Nothing is submitted here; material carries into the one room prompt.">
 <div class="sx-pipeline-steps">
-<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Scene Stager is home for room creation and casting — create the room and preregister the expected group in one place. Casting is optional; Scene Sentinel keeps a straight-to-room shortcut." data-ui-tooltip="Scene Stager is home for room creation and casting — one place, casting optional."><span>0</span>Room + Scene Stager</button>
+<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Scene Stager is home for room creation and casting — create the room and arrange the profiles in one place. Planning is optional; Scene Sentinel keeps a straight-to-room shortcut." data-ui-tooltip="Scene Stager is home for room creation and casting — one place, casting optional."><span>0</span>Room + Scene Stager</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button class="sx-pipeline-step" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda."><span>3</span>Room — bind agenda &amp; start</button>
+<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Go to the Room — the Setter/Scribe plan loads as the agenda automatically." data-ui-tooltip="Go to the Room — plan loads automatically."><span>3</span>Room — start</button>
 </div>
 <p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
-<div class="sx-pipeline-actions">
-<button class="action-btn primary" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission.">Continue to Scene Scribe →</button>
-<button class="action-btn" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda.">Skip to Room</button>
-</div>
-<p class="sx-pipeline-note">You do not submit this prompt to an AI here. Setter material accumulates on this device and carries into Scribe, then into the one room prompt.</p>
 </nav>
 <div class="dialog-body">
-<details class="setter-setup-details sx-ai-disclosure" id="setterSetupDetails">
+<details class="setter-setup-details sx-ai-disclosure" id="setterSetupDetails" open>
 <summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;" title="Open or close: Compare settings. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Compare settings. Secondary controls stay tucked away until you need them.">Compare settings &amp; scene details</summary>
 <div class="scribe-choice-grid" id="setterSetup">
 <fieldset class="scribe-length-field scribe-operation-field" id="setterOperationField">
 <legend id="setterOperationLegend">Mode &amp; operation</legend>
 <div class="sx-mode-row">
-<span class="sx-mode-legend" id="setterModeLegend">Mode</span>
+<span class="sx-mode-legend" id="setterModeLegend" title="Pre-existing ratings set the default." data-ui-tooltip="Pre-existing ratings set the default.">Mode</span>
 <div class="scribe-operation-controls sx-form-segmented sx-mode-segmented" role="radiogroup" aria-label="Setter mode">
   <label class="scribe-op-option sx-form-segment" id="setterModeCoExploreLabel" title="Co-explore the map — explore the map together; recorded ratings influence the route. The default while anyone is still sparse.">
     <input type="radio" name="setterMode" value="co_explore" id="setterModeCoExplore" checked="" />
@@ -386,7 +382,6 @@
     <span>Explore each other</span>
   </label>
 </div>
-<small id="setterModeHelp" style="color:#94a3b8;font-size:11px;">Pre-existing ratings set the default.</small>
 </div>
 <div class="sx-operation-legend" id="setterOperationSubLegend">Operation — under Explore each other</div>
 <div class="scribe-operation-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:4px 0;">
@@ -411,13 +406,15 @@
 <div class="scribe-optional-details" id="setterDetailsWrap" style="grid-column: 1 / -1;">
 <label class="scribe-details-field" for="setterDetails" title="Don’t re-enter your kinks here. Scene Setter already uses the selected hypermap data, and the binding checklist below still controls the plan."><span id="setterDetailsLabel">Scene details <small>Optional</small></span><span class="framing-chips" id="setterDetailsChips" hidden></span><textarea id="setterDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, pacing, or specific situations to emphasize or avoid — e.g. “a slow build at home, focus on teasing and denial, ending with quiet cuddling.”" rows="3"></textarea></label>
 </div>
-<fieldset class="scribe-length-field" title="Length for the AI story-guide prompt only: a word count, paragraphs, pages, or chapters. Enter one number or a range; blank defaults to 5 paragraphs."><legend id="setterPlayGuideLegend">Scene guide length</legend><div class="scribe-length-controls"><label><span class="sr-only">Scene guide length amount</span><input autocomplete="off" id="setterLength" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Scene guide length unit</span><select aria-label="Scene guide length unit" id="setterLengthUnit" title="Choose the unit for the target length." data-ui-tooltip="Choose the unit for the target length."><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Scene guide detail level</span><select aria-label="Scene guide detail level" id="setterDetailLevel" title="Choose how much detail the generated text should carry." data-ui-tooltip="Choose how much detail the generated text should carry."><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div></fieldset>
-<fieldset class="scribe-length-field" title="Length for the standalone negotiation guide only. One page (or 500 words) is compact; larger targets add the rated-aftercare detail, then a full per-topic appendix. It never changes the scene guide."><legend id="setterNegotiationLegend">Negotiation guide length</legend><div class="scribe-length-controls setter-negotiation-length-controls"><label><span class="sr-only">Negotiation guide length amount</span><input autocomplete="off" id="setterNegotiationLength" inputmode="decimal" maxlength="9" placeholder="1" type="text"/></label><label><span class="sr-only">Negotiation guide length unit</span><select aria-label="Negotiation guide length unit" id="setterNegotiationLengthUnit" title="Choose the unit for the target length." data-ui-tooltip="Choose the unit for the target length."><option value="words">word count</option><option value="paragraphs">paragraphs</option><option selected="" value="pages">pages</option><option value="chapters">chapters</option></select></label></div></fieldset>
+<fieldset class="scribe-length-field" title="Length for the AI story-guide prompt only: a word count, paragraphs, pages, or chapters. Enter one number or a range; blank defaults to 5 paragraphs."><legend id="setterPlayGuideLegend">Scene guide length</legend><div class="scribe-length-controls"><label><span class="sr-only">Scene guide length amount</span><input name="capades-setter-length" autocomplete="off" id="setterLength" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Scene guide length unit</span><select aria-label="Scene guide length unit" id="setterLengthUnit" title="Choose the unit for the target length." data-ui-tooltip="Choose the unit for the target length."><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Scene guide detail level</span><select aria-label="Scene guide detail level" id="setterDetailLevel" title="Choose how much detail the generated text should carry." data-ui-tooltip="Choose how much detail the generated text should carry."><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div></fieldset>
+<fieldset class="scribe-length-field" title="Length for the standalone negotiation guide only. One page (or 500 words) is compact; larger targets add the rated-aftercare detail, then a full per-topic appendix. It never changes the scene guide."><legend id="setterNegotiationLegend">Negotiation guide length</legend><div class="scribe-length-controls setter-negotiation-length-controls"><label><span class="sr-only">Negotiation guide length amount</span><input name="capades-setter-negotiation-length" autocomplete="off" id="setterNegotiationLength" inputmode="decimal" maxlength="9" placeholder="1" type="text"/></label><label><span class="sr-only">Negotiation guide length unit</span><select aria-label="Negotiation guide length unit" id="setterNegotiationLengthUnit" title="Choose the unit for the target length." data-ui-tooltip="Choose the unit for the target length."><option value="words">word count</option><option value="paragraphs">paragraphs</option><option selected="" value="pages">pages</option><option value="chapters">chapters</option></select></label></div></fieldset>
 <fieldset class="scribe-length-field scribe-phases-field" title="Enabled phases are added to the generated story-guide prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out."><legend id="setterPhasesLegend">Scene phases</legend><label class="sx-phase-preset-label">Phase preset <select id="setterPhasePreset" title="Set all phase rows at once; exact rows below remain editable." data-ui-tooltip="Set all phase rows at once; exact rows below remain editable."><option value="standard" selected>Standard build</option><option value="gentle">Gentle build</option><option value="intense">Intense main phase</option><option value="none">No phases</option><option value="custom">Custom rows below</option></select></label><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseWarmupOn"><input checked="" id="setterPhaseWarmupOn" type="checkbox"/><span id="setterPhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="setterPhaseWarmupIntensity" title="Choose this phase’s intensity." data-ui-tooltip="Choose this phase’s intensity."><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="setterPhaseWarmupDuration" title="Choose this phase’s relative duration." data-ui-tooltip="Choose this phase’s relative duration."><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseMainOn"><input checked="" id="setterPhaseMainOn" type="checkbox"/><span id="setterPhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="setterPhaseMainIntensity" title="Choose this phase’s intensity." data-ui-tooltip="Choose this phase’s intensity."><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="setterPhaseMainDuration" title="Choose this phase’s relative duration." data-ui-tooltip="Choose this phase’s relative duration."><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="setterPhaseCooldownOn"><input checked="" id="setterPhaseCooldownOn" type="checkbox"/><span id="setterPhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="setterPhaseCooldownStyle" title="Choose the cool-down or aftercare style." data-ui-tooltip="Choose the cool-down or aftercare style."><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="setterPhaseCooldownDuration" title="Choose this phase’s relative duration." data-ui-tooltip="Choose this phase’s relative duration."><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div></fieldset>
 </div>
 </details>
 <section aria-labelledby="setterOutputsTitle" class="setter-outputs">
-<div class="setter-outputs-head"><h3 id="setterOutputsTitle">Documents</h3><p id="setterOutputsIntro">Two separate outputs. Take either one on its own; each carries the compare-settings stamp and the same binding checklist content.</p></div>
+<details class="setter-documents-details sx-ai-disclosure" id="setterDocumentsDetails">
+<summary title="Open or close: Documents. The Setter plan already carries into Scribe and the room; these standalone documents are optional." data-ui-tooltip="Documents — optional standalone outputs. The plan already carries forward."><h3 id="setterOutputsTitle" style="display:inline;">Documents</h3> <span>Optional — the plan already carries into Scribe and the room</span></summary>
+<div class="setter-outputs-head"><p id="setterOutputsIntro">Two separate outputs. Take either one on its own; each carries the compare-settings stamp and the same binding checklist content. The negotiation guide, PDFs, and e-sign are standalone documents the room carry does not replace.</p></div>
 <div class="setter-output-grid">
 <section aria-labelledby="negotiationGuideOutputTitle" class="setter-output-card">
 <div class="sx-disclosure-primary-row">
@@ -552,7 +549,7 @@
 <button type="button" class="action-btn" id="setterCopyPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;" title="Copy the generated scene guide." data-ui-tooltip="Copy the generated scene guide.">Copy scene guide</button>
 <button type="button" class="action-btn" id="setterOpenStewardRoom" title="Open the facilitated room in Scene Sentinel with this setup." data-ui-tooltip="Open the facilitated room in Scene Sentinel with this setup.">Open room in Scene Sentinel</button>
 <button type="button" class="action-btn" id="setterCopyStewardBtn" style="padding: 6px 12px; font-size: 12px;" title="Copy the room facilitation prompt." data-ui-tooltip="Copy the room facilitation prompt.">Copy Scene Steward prompt</button>
-<button type="button" class="action-btn" id="setterImportStewardBtn" style="padding: 6px 12px; font-size: 12px;" title="Import a revised guide and review what changed." data-ui-tooltip="Import a revised guide and review what changed.">Import revised guide…</button>
+<!-- Review revised guide commented out (Jason, 2026-12-18): nobody does mid-session AI revised-guide review; code kept dormant. Reorder topics in Scene Setter; plain guide queues from clipboard/box. <button type="button" class="action-btn" id="setterImportStewardBtn" style="padding: 6px 12px; font-size: 12px;" title="Review a revised guide: paste an AI reply, see what changed against the current guide, then hot-swap or replace. Queuing a plain timed guide in Scene Sentinel skips this review." data-ui-tooltip="Review what changed before a revised guide replaces the current one.">Review revised guide…</button> -->
 <button type="button" class="action-btn" id="setterDownloadPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;" title="Download this text as a text file." data-ui-tooltip="Download this text as a text file.">Download .txt</button>
 <button type="button" class="action-btn" id="setterSendToScribeBtn" style="padding: 6px 12px; font-size: 12px;" title="Bring this guide into Scribe as its creative brief." data-ui-tooltip="Bring this guide into Scribe as its creative brief.">Send to Scribe</button>
 </div>
@@ -577,6 +574,7 @@
 </div>
 </section>
 </div>
+</details>
 </section>
 <div class="guide-panel" id="negotiationPanel"></div>
 <div id="setterResponsePasteWrap" hidden style="margin-top: 12px;">
@@ -588,35 +586,29 @@
   <div id="setterRatingSuggestions" hidden></div>
 </details>
 </div>
-<p class="negotiation-ai-note" id="setterAiNote"><strong>How this differs from Scribe:</strong> this workspace puts limits, stop signals, and aftercare into a binding negotiation checklist first. Its story-guide source is inspiration only; the checklist always controls the generated plan.</p>
 </div>
 </section>
 <section aria-labelledby="scribeChoiceTitle" class="sx-app-view" hidden="" id="scribeChoiceDialog">
 <div class="dialog-head">
 <div><h2 id="scribeChoiceTitle">Scribe</h2><p class="dialog-profile-list" id="scribeChoiceProfiles"></p><p class="dialog-profile-list" id="scribeProfiles" hidden=""></p><p id="scribeChoiceIntro">Choose the format for the selected profile data.</p><p id="scribeModeSummary" hidden="">Fictional storytelling for enjoyment and fantasy — not a real-world plan.</p><span id="scribeTitle" hidden=""></span></div>
 </div>
-<nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="scribe">
+<nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="scribe" title="Choose Discussion or Story here. No intermediate AI call is needed; Scribe details join the Setter material in the one room prompt." data-ui-tooltip="No intermediate AI call; details join the one room prompt.">
 <div class="sx-pipeline-steps">
-<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Scene Stager is home for room creation and casting — create the room and preregister the expected group in one place. Casting is optional; Scene Sentinel keeps a straight-to-room shortcut." data-ui-tooltip="Scene Stager is home for room creation and casting — one place, casting optional."><span>0</span>Room + Scene Stager</button>
+<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Scene Stager is home for room creation and casting — create the room and arrange the profiles in one place. Planning is optional; Scene Sentinel keeps a straight-to-room shortcut." data-ui-tooltip="Scene Stager is home for room creation and casting — one place, casting optional."><span>0</span>Room + Scene Stager</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button class="sx-pipeline-step" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
 <button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
 <span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda."><span>3</span>Room — bind agenda &amp; start</button>
+<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Go to the Room — the Setter/Scribe plan loads as the agenda automatically." data-ui-tooltip="Go to the Room — plan loads automatically."><span>3</span>Room — start</button>
 </div>
 <p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
-<div class="sx-pipeline-actions">
-<button class="action-btn" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission.">← Back to Scene Setter</button>
-<button class="action-btn primary" data-pipeline-target="safety" type="button" title="Go to the Room — open the Setter/Scribe plan as the room agenda." data-ui-tooltip="Go to the Room — open the Setter/Scribe plan as the room agenda.">Continue to Room →</button>
-</div>
-<p class="sx-pipeline-note">Choose Discussion or Story here. No intermediate AI call is needed; Scribe details join the Setter material in the one room prompt.</p>
 </nav>
 <div class="dialog-body">
 <div class="scribe-choice-grid">
 <p class="scribe-mode-explanation" id="scribeModeDescription">Scribe turns your selected profile(s) into a Literotica-style erotic story for fantasy and enjoyment. For a practical play checklist and negotiation guide, use Scene Setter.</p>
 <fieldset class="scribe-length-field scribe-form-field" id="scribeFormField">
-<legend>Form</legend>
+<legend id="scribeFormLegend" title="Two forms on every map — the map only sets the default." data-ui-tooltip="Two forms on every map — the map only sets the default.">Form</legend>
 <div class="scribe-operation-controls sx-form-segmented" role="radiogroup" aria-label="Scribe form">
   <label class="scribe-op-option sx-form-segment" id="scribeFormDiscussionLabel" title="Discussion (indaba) — voices state positions with reasons, meeting points and gaps named, toward consensus.">
     <input type="radio" name="scribeForm" value="discussion" id="scribeFormDiscussion" />
@@ -627,9 +619,8 @@
     <span id="scribeFormStoryText">Story</span>
   </label>
 </div>
-<small id="scribeFormHelp" style="color:#94a3b8;font-size:11px;">Two forms on every map — the map only sets the default.</small>
 <div class="sx-mode-row">
-<span class="sx-mode-legend" id="scribeModeLegend">Mode</span>
+<span class="sx-mode-legend" id="scribeModeLegend" title="Pre-existing ratings set the default; either mode stays choosable." data-ui-tooltip="Pre-existing ratings set the default; either mode stays choosable.">Mode</span>
 <div class="scribe-operation-controls sx-form-segmented sx-mode-segmented" role="radiogroup" aria-label="Scribe mode">
   <label class="scribe-op-option sx-form-segment" id="scribeModeCoExploreLabel" title="Co-explore the map — facilitator and explorer(s) explore the map together. Recorded ratings influence the route; they never confine it. The default while anyone is still sparse.">
     <input type="radio" name="scribeMode" value="co_explore" id="scribeModeCoExplore" checked="" />
@@ -640,16 +631,23 @@
     <span>Explore each other</span>
   </label>
 </div>
-<small id="scribeModeHelp" style="color:#94a3b8;font-size:11px;">Pre-existing ratings set the default; either mode stays choosable.</small>
 </div>
-<label class="sx-length-preset-label">Length
-<select id="scribeLengthPreset" title="Choose a length preset. Exact amount, unit, and detail stay in Advanced options." data-ui-tooltip="Choose a length preset. Exact amount, unit, and detail stay in Advanced options.">
-<option value="short">Short — 3 paragraphs</option>
-<option value="standard" selected>Standard — 5 paragraphs</option>
-<option value="long">Long — 10 paragraphs</option>
-<option value="chapter">Chapter — 1 chapter, high detail</option>
-<option value="custom">Custom — exact settings in Advanced</option>
-</select></label>
+<div class="sx-story-suboptions" id="scribeStoryOptions" hidden>
+<p class="sx-story-suboptions-label">Story options</p>
+<fieldset class="scribe-length-field scribe-presentation-field" id="scribePresentationField">
+<legend id="scribePresentationLegend">Presentation</legend>
+<div class="scribe-operation-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:4px 0;">
+  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Narrated writes continuous prose in one narrator voice.">
+    <input type="radio" name="scribePresentation" value="narrated" id="scribePresNarrated" checked="" />
+    <span id="scribePresNarratedLabel">Narrated</span>
+  </label>
+  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Dramatized uses speaker-labelled turns (NARRATOR + voices) for recorded positions, with narrator-led research.">
+    <input type="radio" name="scribePresentation" value="dramatized" id="scribePresDramatized" />
+    <span id="scribePresDramatizedLabel">Dramatized (labelled turns)</span>
+  </label>
+</div>
+</fieldset>
+<p class="sx-story-suboptions-label">Delivery</p>
 <div id="scribeDeliveryWrap" hidden>
 <div class="scribe-operation-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:4px 0;">
   <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="One-shot — the complete story delivered whole.">
@@ -662,9 +660,11 @@
   </label>
 </div>
 </div>
+<fieldset class="scribe-length-field"><legend id="scribeLengthLegend" title="Target length: a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs." data-ui-tooltip="Target length: a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs.">Length</legend><div class="scribe-length-controls"><label><span class="sr-only">Length amount</span><input name="capades-scribe-page-count" autocomplete="off" id="scribePageCount" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Length unit</span><select aria-label="Length unit" id="scribeLengthUnit" title="Choose the unit for the target length." data-ui-tooltip="Choose the unit for the target length."><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="minutes">minutes</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Detail level</span><select aria-label="Detail level" id="scribeDetailLevel" title="Choose how much detail the generated text should carry." data-ui-tooltip="Choose how much detail the generated text should carry."><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div></fieldset>
+</div>
 </fieldset>
 <fieldset class="scribe-length-field scribe-operation-field" id="scribeOperationField" hidden="">
-<legend id="scribeOperationLegend">Operation — under Explore each other</legend>
+<legend id="scribeOperationLegend" title="Operations live under Explore each other — Co-explore the map forces no Cross, Straight, or Circle Minus framing." data-ui-tooltip="Operations live under Explore each other — Co-explore the map forces no Cross, Straight, or Circle Minus framing.">Operation — under Explore each other</legend>
 <div class="scribe-operation-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:4px 0;">
   <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.">
     <input type="radio" name="scribeOperation" value="cross" id="scribeOpCross" />
@@ -683,32 +683,17 @@
     <span id="scribeOpFullArcLabel">Full arc (⋈⊙⊖)</span>
   </label>
 </div>
-<small id="scribeOperationHelp" style="color:#94a3b8;font-size:11px;"></small>
 </fieldset>
-<details class="sx-ai-disclosure scribe-advanced-details" id="scribeAdvancedDetails" style="grid-column: 1 / -1;"><summary title="Open or close: Advanced options — presentation, details, exact length, phases, explicitness. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Advanced options — presentation, details, exact length, phases, explicitness. Secondary controls stay tucked away until you need them.">Advanced options — presentation, details, exact length, phases, explicitness</summary><div class="sx-ai-disclosure-body">
-<fieldset class="scribe-length-field scribe-presentation-field" id="scribePresentationField">
-<legend id="scribePresentationLegend">Presentation</legend>
-<div class="scribe-operation-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:4px 0;">
-  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Narrated writes continuous prose in one narrator voice.">
-    <input type="radio" name="scribePresentation" value="narrated" id="scribePresNarrated" checked="" />
-    <span id="scribePresNarratedLabel">Narrated</span>
-  </label>
-  <label class="scribe-op-option" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#e2e8f0;" title="Dramatized uses speaker-labelled turns (NARRATOR + cast) for recorded positions, with narrator-led research.">
-    <input type="radio" name="scribePresentation" value="dramatized" id="scribePresDramatized" />
-    <span id="scribePresDramatizedLabel">Dramatized (labelled turns)</span>
-  </label>
-</div>
-</fieldset>
-<label class="scribe-details-field" for="scribeDetails" style="grid-column: 1 / -1;"><span id="scribeDetailsLabel">Story details <small>Optional</small></span><span class="framing-chips" id="scribeDetailsChips" hidden></span><textarea aria-describedby="scribeDetailsHelp" id="scribeDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, characters, pacing, or specific situations to emphasize or avoid — e.g. “a rainy weekend cabin trip, slow build, focus on teasing and denial.”" rows="4"></textarea><small id="scribeDetailsHelp">Don’t re-enter your kinks here. Scribe already uses the selected hypermap data.</small></label>
+<details class="sx-ai-disclosure scribe-advanced-details" id="scribeAdvancedDetails" style="grid-column: 1 / -1;"><summary title="Open or close: Advanced options — details, phases, explicitness. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Advanced options — details, phases, explicitness. Secondary controls stay tucked away until you need them.">Advanced options — details, phases, explicitness</summary><div class="sx-ai-disclosure-body">
+<label class="scribe-details-field" for="scribeDetails" style="grid-column: 1 / -1;"><span id="scribeDetailsLabel" title="Don’t re-enter your kinks here. Scribe already uses the selected hypermap data." data-ui-tooltip="Don’t re-enter your kinks here. Scribe already uses the selected hypermap data.">Story details <small>Optional</small></span><span class="framing-chips" id="scribeDetailsChips" hidden></span><textarea id="scribeDetails" maxlength="2000" placeholder="The map provides your kinks and preferences. Describe the setting, scenario, mood, characters, pacing, or specific situations to emphasize or avoid — e.g. “a rainy weekend cabin trip, slow build, focus on teasing and denial.”" rows="4"></textarea></label>
 <div class="scribe-optional-details" id="scribeBriefDetails" style="grid-column: 1 / -1;">
-<label class="scribe-details-field" for="scribeGuideBrief"><span id="scribeGuideBriefLabel">Scene Guide brief <small>Optional — from Scene Setter</small></span><textarea aria-describedby="scribeGuideBriefHelp" id="scribeGuideBrief" placeholder="Use “Send to Scribe” in Scene Setter to bring a Scene Guide or Negotiation Guide here as the creative brief — or paste guide text. Scribe elaborates the guide into a finished work; the guide itself stays in Scene Setter." rows="4"></textarea><small id="scribeGuideBriefHelp">When present, the guide joins the prompt as the creative brief. Its binding limits still apply, and profile data wins on any conflict. Clear the field, or use Disconnect from Setter, to return Scribe to its independent brief.</small></label>
+<label class="scribe-details-field" for="scribeGuideBrief"><span id="scribeGuideBriefLabel" title="When present, the guide joins the prompt as the creative brief. Its binding limits still apply, and profile data wins on any conflict. Clear the field, or use Disconnect from Setter, to return Scribe to its independent brief." data-ui-tooltip="When present, the guide joins the prompt as the creative brief. Its binding limits still apply, and profile data wins on any conflict. Clear the field, or use Disconnect from Setter, to return Scribe to its independent brief.">Scene Guide brief <small>Optional — from Scene Setter</small></span><textarea id="scribeGuideBrief" placeholder="Use “Send to Scribe” in Scene Setter to bring a Scene Guide or Negotiation Guide here as the creative brief — or paste guide text. Scribe elaborates the guide into a finished work; the guide itself stays in Scene Setter." rows="4"></textarea></label>
 <button type="button" id="scribeBriefDisconnectBtn" class="action-btn" hidden="" style="margin-top:6px;" title="Drop the Scene Setter guide and return Scribe to its independent brief. The piped-in operation is set free again.">Disconnect from Setter</button>
 </div>
-<fieldset class="scribe-length-field"><legend>Target length</legend><div class="scribe-length-controls"><label><span class="sr-only">Length amount</span><input aria-describedby="scribePageCountHelp" autocomplete="off" id="scribePageCount" inputmode="decimal" maxlength="9" placeholder="5" type="text"/></label><label><span class="sr-only">Length unit</span><select aria-label="Length unit" id="scribeLengthUnit" title="Choose the unit for the target length." data-ui-tooltip="Choose the unit for the target length."><option value="words">word count</option><option selected="" value="paragraphs">paragraphs</option><option value="pages">pages</option><option value="minutes">minutes</option><option value="chapters">chapters</option></select></label><label><span class="sr-only">Detail level</span><select aria-label="Detail level" id="scribeDetailLevel" title="Choose how much detail the generated text should carry." data-ui-tooltip="Choose how much detail the generated text should carry."><option value="concise">concise</option><option selected="" value="balanced">balanced detail</option><option value="detailed">high detail</option></select></label></div><small id="scribePageCountHelp">Stories and scene guides can target a word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs.</small></fieldset>
-<fieldset class="scribe-length-field scribe-phases-field"><legend id="scribePhasesLegend">Scene phases</legend><label class="sx-phase-preset-label">Phase preset <select id="scribePhasePreset" title="Set all phase rows at once; exact rows below remain editable." data-ui-tooltip="Set all phase rows at once; exact rows below remain editable."><option value="standard" selected>Standard build</option><option value="gentle">Gentle build</option><option value="intense">Intense main phase</option><option value="none">No phases</option><option value="custom">Custom rows below</option></select></label><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseWarmupOn"><input checked="" id="scribePhaseWarmupOn" type="checkbox"/><span id="scribePhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="scribePhaseWarmupIntensity" title="Choose this phase’s intensity." data-ui-tooltip="Choose this phase’s intensity."><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="scribePhaseWarmupDuration" title="Choose this phase’s relative duration." data-ui-tooltip="Choose this phase’s relative duration."><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseMainOn"><input checked="" id="scribePhaseMainOn" type="checkbox"/><span id="scribePhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="scribePhaseMainIntensity" title="Choose this phase’s intensity." data-ui-tooltip="Choose this phase’s intensity."><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="scribePhaseMainDuration" title="Choose this phase’s relative duration." data-ui-tooltip="Choose this phase’s relative duration."><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseCooldownOn"><input checked="" id="scribePhaseCooldownOn" type="checkbox"/><span id="scribePhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="scribePhaseCooldownStyle" title="Choose the cool-down or aftercare style." data-ui-tooltip="Choose the cool-down or aftercare style."><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="scribePhaseCooldownDuration" title="Choose this phase’s relative duration." data-ui-tooltip="Choose this phase’s relative duration."><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><small id="scribePhasesHelp">Enabled phases are added to the generated prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out.</small></fieldset>
-<fieldset class="scribe-explicitness"><legend id="scribeExplicitnessLegend">Explicitness</legend><div class="scribe-explicitness-controls"><div class="scribe-explicitness-slider-col"><input aria-label="Explicitness level" id="scribeExplicitness" max="5" min="1" step="1" type="range" value="4"/><div class="scribe-explicitness-levels" id="scribeExplicitnessLevels"><span>1 · Tame</span><span>2 · Suggestive</span><span>3 · Explicit</span><span>4 · Uninhibited</span><span>5 · Extreme</span></div></div><output id="scribeExplicitnessLabel">4 · Uninhibited</output></div><small id="scribeExplicitnessHelp">Level 1 (Tame) is for strict AIs such as Gemini or ChatGPT. Limits are always hard-excluded.</small></fieldset>
+<fieldset class="scribe-length-field scribe-phases-field"><legend id="scribePhasesLegend" title="Enabled phases are added to the generated prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out." data-ui-tooltip="Enabled phases are added to the generated prompt as a Scene structure section, in warm-up, main, cool-down order. Turn a phase off to leave it out.">Scene phases</legend><label class="sx-phase-preset-label">Phase preset <select id="scribePhasePreset" title="Set all phase rows at once; exact rows below remain editable." data-ui-tooltip="Set all phase rows at once; exact rows below remain editable."><option value="standard" selected>Standard build</option><option value="gentle">Gentle build</option><option value="intense">Intense main phase</option><option value="none">No phases</option><option value="custom">Custom rows below</option></select></label><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseWarmupOn"><input checked="" id="scribePhaseWarmupOn" type="checkbox"/><span id="scribePhaseWarmupLabel">Warm-up</span></label><label><span class="sr-only">Warm-up intensity</span><select aria-label="Warm-up intensity" id="scribePhaseWarmupIntensity" title="Choose this phase’s intensity." data-ui-tooltip="Choose this phase’s intensity."><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Warm-up duration</span><select aria-label="Warm-up duration" id="scribePhaseWarmupDuration" title="Choose this phase’s relative duration." data-ui-tooltip="Choose this phase’s relative duration."><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseMainOn"><input checked="" id="scribePhaseMainOn" type="checkbox"/><span id="scribePhaseMainLabel">Main phase</span></label><label><span class="sr-only">Main phase intensity</span><select aria-label="Main phase intensity" id="scribePhaseMainIntensity" title="Choose this phase’s intensity." data-ui-tooltip="Choose this phase’s intensity."><option value="gentle">gentle</option><option selected="" value="moderate">moderate</option><option value="intense">intense</option></select></label><label><span class="sr-only">Main phase duration</span><select aria-label="Main phase duration" id="scribePhaseMainDuration" title="Choose this phase’s relative duration." data-ui-tooltip="Choose this phase’s relative duration."><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option><option value="marathon">marathon · largest portion</option></select></label></div><div class="scribe-phase-row"><label class="scribe-phase-toggle" for="scribePhaseCooldownOn"><input checked="" id="scribePhaseCooldownOn" type="checkbox"/><span id="scribePhaseCooldownLabel">Cool-down / aftercare</span></label><label><span class="sr-only">Cool-down / aftercare style</span><select aria-label="Cool-down / aftercare style" id="scribePhaseCooldownStyle" title="Choose the cool-down or aftercare style." data-ui-tooltip="Choose the cool-down or aftercare style."><option selected="" value="tender aftercare">tender aftercare</option><option value="quiet rest">quiet rest</option><option value="playful wind-down">playful wind-down</option></select></label><label><span class="sr-only">Cool-down / aftercare duration</span><select aria-label="Cool-down / aftercare duration" id="scribePhaseCooldownDuration" title="Choose this phase’s relative duration." data-ui-tooltip="Choose this phase’s relative duration."><option value="brief">brief · short portion</option><option selected="" value="standard">standard · medium portion</option><option value="extended">extended · long portion</option></select></label></div></fieldset>
+<fieldset class="scribe-explicitness"><legend id="scribeExplicitnessLegend" title="Level 1 (Tame) is for strict AIs such as Gemini or ChatGPT. Limits are always hard-excluded." data-ui-tooltip="Level 1 (Tame) is for strict AIs such as Gemini or ChatGPT. Limits are always hard-excluded.">Explicitness</legend><div class="scribe-explicitness-controls"><div class="scribe-explicitness-slider-col"><input aria-label="Explicitness level" id="scribeExplicitness" max="5" min="1" step="1" type="range" value="4"/><div class="scribe-explicitness-levels" id="scribeExplicitnessLevels"><span>1 · Tame</span><span>2 · Suggestive</span><span>3 · Explicit</span><span>4 · Uninhibited</span><span>5 · Extreme</span></div></div><output id="scribeExplicitnessLabel">4 · Uninhibited</output></div></fieldset>
 </div></details>
-<div class="action-row scribe-compact-row" style="position: sticky; bottom: 0; background: rgba(2, 6, 23, 0.92); padding: 8px 0; z-index: 5;"><button class="action-btn primary" id="generateScribePrompt" type="button" title="Build the prompt and copy it to your clipboard, ready to paste into an AI." data-ui-tooltip="Build the prompt and copy it to your clipboard, ready to paste into an AI.">Build &amp; copy prompt</button><button class="action-btn primary" id="scribeGenerateBtn" type="button" title="Open the direct-generation panel and choose a provider and model." data-ui-tooltip="Open the direct-generation panel and choose a provider and model.">Pick your AI</button><button class="action-btn" id="scribePlayBtn" type="button" title="Send this plan to Scene Sentinel and start the live session." data-ui-tooltip="Send this plan to Scene Sentinel and start the live session.">▶ Play</button><button class="action-btn" id="scribeOpenStewardRoom" type="button" title="Open the facilitated room in Scene Sentinel with this setup." data-ui-tooltip="Open the facilitated room in Scene Sentinel with this setup.">Open room in Scene Sentinel</button></div>
+<div class="action-row scribe-compact-row"><button class="action-btn primary" id="generateScribePrompt" type="button" title="Build the prompt and copy it to your clipboard, ready to paste into an AI." data-ui-tooltip="Build the prompt and copy it to your clipboard, ready to paste into an AI.">Build &amp; copy prompt</button><button class="action-btn primary" id="scribeGenerateBtn" type="button" title="Open the direct-generation panel and choose a provider and model." data-ui-tooltip="Open the direct-generation panel and choose a provider and model.">Pick your AI</button></div>
 </div>
 <section aria-labelledby="sceneBriefTitle" class="scribe-section scene-generator" id="sceneGeneratorSection" style="margin-top: 16px;">
 <div class="scene-generator-head">
@@ -731,14 +716,14 @@
 <div class="action-row"><button class="action-btn primary sx-copy-prompt-surfaced" id="copyScenePrompt" type="button" title="Copy the full prompt to your clipboard. No need to open the disclosure." data-ui-tooltip="Copy the full prompt to your clipboard.">Copy prompt</button><button class="action-btn" id="downloadScenePrompt" type="button" title="Download the full prompt as a text file." data-ui-tooltip="Download the full prompt as a text file.">Download prompt .txt</button><span aria-live="polite" class="copy-status" id="sceneDownloadStatus" role="status"></span></div>
 </div>
 
-<div class="scribe-ai-panel" id="scribeAiPanel" style="margin-top: 20px; padding: 16px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(103, 232, 249, 0.25); border-radius: 8px;">
+<details class="sx-ai-disclosure" id="scribeAiDetails" style="margin-top: 20px;"><summary title="Generate directly in Scribe with your own API key — one key per provider, set once in the app-wide AI key dialog and shared with Scene Setter. Keys live only in your shared AI key broker." data-ui-tooltip="Generate directly in Scribe with your own API key — one key per provider, set once and shared with Scene Setter.">Direct AI Story Generation</summary>
+<div class="scribe-ai-panel" id="scribeAiPanel" style="margin-top: 8px; padding: 16px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(103, 232, 249, 0.25); border-radius: 8px;">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
   <h4 style="margin: 0; color: #67e8f9; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px;">
     <span>Direct AI Story Generation</span>
     <span style="font-size: 10px; text-transform: uppercase; padding: 2px 6px; background: rgba(103, 232, 249, 0.15); border-radius: 4px; color: #a5f3fc;" id="scribeProviderBadge">BYOK · Multi-Provider</span>
   </h4>
 </div>
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Generate directly in Scribe with your own API key — one key per provider, set once in the app-wide AI key dialog and shared with Scene Setter. Keys live only in your shared AI key broker.</p>
 
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
   <label style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px;">
@@ -869,6 +854,7 @@
   </div>
 </div>
 </div>
+</details>
 <div style="margin-top: 12px;">
   <label for="scribeIllustrationPaste" style="font-size: 12px; color: #cbd5e1;">Paste back the AI's response (optional)</label>
   <textarea id="scribeIllustrationPaste" rows="4" aria-label="Paste back the AI's response" placeholder="If you used another AI to generate the talk from this prompt, paste its reply here — the talk plus its predicted ratings." style="width: 100%; box-sizing: border-box; padding: 10px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-size: 13px; line-height: 1.5; resize: vertical; margin-top: 4px;"></textarea>
@@ -912,8 +898,8 @@
 <h2 id="appAboutTitle">About Sex.Capades.IO</h2>
 <div class="app-about-header-meta">
 <div class="app-about-version-cluster">
-<span class="app-about-version">Version 5.0 · Build 2026-12-18_0835</span>
-<span class="app-about-version app-about-buildtag">release-5.0-1218-0835</span>
+<span class="app-about-version">Version 5.0 · Build 2026-12-18_1010</span>
+<span class="app-about-version app-about-buildtag">release-5.0-1218-1010</span>
 <label class="remember-profile-label"><input id="rememberProfileCheckbox2x" type="checkbox"/><span>Remember this tab's profiles on this device</span></label>
 <button class="flush-profiles-btn" id="flushProfilesBtn2x" title="Clear all saved profiles from this device" type="button">Flush profiles</button>
 </div>
@@ -954,7 +940,7 @@
 <a id="aiKeyGetLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: #38bdf8; text-decoration: underline;">Get free Google AI Studio key ↗</a>
 </div>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;">
-<input type="password" id="aiKeyInput" placeholder="Paste Gemini API key (AIzaSy...)" autocomplete="off" style="flex: 1 1 240px; min-width: 200px; padding: 8px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-family: monospace; font-size: 13px;" />
+<input spellcheck="false" autocapitalize="off" autocorrect="off" data-form-type="other" data-1p-ignore="true" data-lpignore="true" name="capades-ai-key-input" type="text" class="sx-masked-key" id="aiKeyInput" placeholder="Paste Gemini API key (AIzaSy...)" autocomplete="off" style="flex: 1 1 240px; min-width: 200px; padding: 8px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; font-family: monospace; font-size: 13px; -webkit-text-security: disc;" />
 <button type="button" class="action-btn" id="aiKeySaveBtn" style="padding: 8px 14px; font-size: 13px;" title="Save this provider key only in the shared AI key broker, never on this map." data-ui-tooltip="Save this provider key only in the shared AI key broker, never on this map.">Save to shared broker</button>
 <button type="button" class="action-btn" id="aiKeyClearBtn" style="padding: 8px 12px; font-size: 13px; opacity: 0.8;" title="Clear this field or saved value." data-ui-tooltip="Clear this field or saved value.">Clear</button>
 </div>
@@ -1103,9 +1089,9 @@
 <div class="fetlife-broad-actions"><button class="action-btn primary" id="dismissImportResult" type="button" title="Close this dialog." data-ui-tooltip="Close this dialog.">OK</button></div>
 </div>
 </dialog>
-<dialog aria-labelledby="stewardImportTitle" id="stewardImportDialog">
+<!-- Review revised guide commented out (Jason, 2026-12-18): nobody does mid-session AI revised-guide review; code kept dormant. Reorder topics in Scene Setter; plain guide queues from clipboard/box. <dialog aria-labelledby="stewardImportTitle" id="stewardImportDialog">
 <div class="dialog-head">
-<div><h2 id="stewardImportTitle">Scene Steward — Import revised guide</h2><p>Paste the Muse / ChatGPT reply (delimited <code>&lt;&lt;&lt;SENTINEL_GUIDE_START&gt;&gt;&gt;</code> block or timed guide). Review the diff before applying.</p></div>
+<div><h2 id="stewardImportTitle" title="A revised guide is reviewed against the current guide before anything changes; queuing a plain timed guide skips review." data-ui-tooltip="Reviewed against the current guide before anything changes.">Scene Steward — Review revised guide</h2><p>Paste the Muse / ChatGPT reply (delimited <code>&lt;&lt;&lt;SENTINEL_GUIDE_START&gt;&gt;&gt;</code> block or timed guide). Review the diff before applying.</p></div>
 <button aria-label="Close Scene Steward import" class="close-btn" id="closeStewardImport" type="button" title="Close this dialog." data-ui-tooltip="Close this dialog.">×</button>
 </div>
 <div class="dialog-body steward-import-body">
@@ -1126,7 +1112,7 @@
 <button class="action-btn" disabled="" id="stewardReplaceBtn" type="button" title="Replace the plan and reset the timer." data-ui-tooltip="Replace the plan and reset the timer.">Replace &amp; reset timer</button>
 </div>
 </div>
-</dialog>
+</dialog> -->
 
 <dialog aria-labelledby="cartographyTitle" id="cartographyDialog" style="max-width: 640px; width: calc(100vw - 32px);">
 <div class="dialog-head">

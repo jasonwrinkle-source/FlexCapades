@@ -743,6 +743,30 @@
   var gwImportStewardBtn = SexcapadesRuntime.DOM.byId("gwImportStewardBtn"),
       gwStewardDisclosure = SexcapadesRuntime.DOM.byId("gwStewardDisclosure");
   if (gwImportStewardBtn) gwImportStewardBtn.addEventListener("click", openStewardImportDialog);
+  /* Enter from clipboard (Jason, 2026-12-18): one button instead of
+     nested paste disclosures. Fills the small box for Queue (delimited
+     text queues through guideHotSwap extraction). Review revised guide
+     commented out same day: nobody does mid-session AI revised-guide
+     review; dialog code above kept dormant. Clipboard refusal falls
+     back to the box. */
+  var gwGuideClipboardBtn = SexcapadesRuntime.DOM.byId("gwGuideClipboardBtn");
+  if (gwGuideClipboardBtn) gwGuideClipboardBtn.addEventListener("click", function () {
+    function fallback(msg) {
+      if (gwGuideStatus) gwGuideStatus.textContent = msg;
+      if (gwGuideInput) gwGuideInput.focus();
+    }
+    if (typeof navigator === "undefined" || !navigator.clipboard || typeof navigator.clipboard.readText !== "function") {
+      fallback("Clipboard reading unavailable here — paste the guide into the box."); return;
+    }
+    navigator.clipboard.readText().then(function (text) {
+      text = String(text || "");
+      if (!text.trim()) { fallback("Clipboard is empty — copy a guide first, or paste into the box."); return; }
+      if (gwGuideInput) gwGuideInput.value = text;
+      if (gwGuideStatus) gwGuideStatus.textContent = "Guide entered from clipboard — Queue scene guide to load it.";
+    }).catch(function () {
+      fallback("Clipboard reading was blocked — paste the guide into the box.");
+    });
+  });
 
   /* ---------------- Close button + timers ---------------- */
   var lastMissBuzz = 0;
@@ -766,6 +790,11 @@
   }, 500);
 
   function renderAll() {
+    /* Sex-only safety suite (Jason, 2026-12-18): emergency contacts,
+       check-in timer, pre-scene checklist, post-scene check-in hide
+       on vanilla skins. Unset skin counts as Sex (house convention). */
+    var sexOnly = !window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades";
+    document.querySelectorAll("[data-sx-sex-only]").forEach(function (el) { el.hidden = !sexOnly; });
     renderSignals(); renderContacts(); hydratePre(); renderCheckin(); renderPost(); renderNotifHint(); renderJournal(); renderGuide();
     gwPopulateChkTargets();
     bleMaybeReconnect();

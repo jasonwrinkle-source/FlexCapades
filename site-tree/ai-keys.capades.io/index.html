@@ -13,6 +13,9 @@
   .provider { border:1px solid #ddd3c4; background:#fffdf9; border-radius:12px; padding:1rem 1.1rem; margin:.8rem 0; }
   .provider h3 { margin:.1rem 0 .5rem; }
   .row { display:flex; gap:.5rem; flex-wrap:wrap; }
+  /* Masked text, not password fields: no Chrome save-password
+     prompt / autofill pairing; dots preserved. */
+  .key-input { -webkit-text-security: disc; }
   input[type=password], input[type=text], textarea, select { flex:1 1 16rem; font:inherit; padding:.5rem .7rem; border:1px solid #ddd3c4; border-radius:8px; background:#fff; }
   button { font:inherit; padding:.5rem 1rem; border-radius:999px; border:1px solid #7a4a21; background:#7a4a21; color:#fff; cursor:pointer; }
   button.quiet { background:transparent; color:#7a4a21; }
@@ -30,45 +33,45 @@
   <div class="provider" data-provider="gemini">
     <h3>Google Gemini</h3>
     <p class="note">Free tier. On the free tier Google may train on your prompts and people may review them. Adult story content is not allowed. 1M-token context — a full-map prompt fits.</p>
-    <div class="row"><input type="password" id="key-gemini" autocomplete="off" aria-label="Gemini API key"><button class="save" id="save-gemini" type="button">Save</button><button class="clear quiet" id="clear-gemini" type="button">Remove</button></div>
+    <div class="row"><input spellcheck="false" autocapitalize="off" autocorrect="off" data-form-type="other" data-1p-ignore="true" data-lpignore="true" name="capades-key-gemini" type="text" class="key-input" id="key-gemini" autocomplete="off" aria-label="Gemini API key"><button class="save" id="save-gemini" type="button">Save</button><button class="clear quiet" id="clear-gemini" type="button">Remove</button></div>
     <p class="status" id="state-gemini"></p>
   </div>
   <div class="provider" data-provider="grok">
     <h3>xAI Grok</h3>
     <p class="note">Paid, no free tier. Whether xAI trains on API data is set by its current data policy — check it before sending private material. Explicit adult story content is restricted — not a story lane.</p>
-    <div class="row"><input type="password" id="key-grok" autocomplete="off" aria-label="Grok API key"><button class="save" id="save-grok" type="button">Save</button><button class="clear quiet" id="clear-grok" type="button">Remove</button></div>
+    <div class="row"><input spellcheck="false" autocapitalize="off" autocorrect="off" data-form-type="other" data-1p-ignore="true" data-lpignore="true" name="capades-key-grok" type="text" class="key-input" id="key-grok" autocomplete="off" aria-label="Grok API key"><button class="save" id="save-grok" type="button">Save</button><button class="clear quiet" id="clear-grok" type="button">Remove</button></div>
     <p class="status" id="state-grok"></p>
   </div>
   <div class="provider" data-provider="openai">
     <h3>OpenAI</h3>
     <p class="note">Paid, no free tier. API data is not used for training by default. Adult erotica is restricted — not a story lane.</p>
-    <div class="row"><input type="password" id="key-openai" autocomplete="off" aria-label="OpenAI API key"><button class="save" id="save-openai" type="button">Save</button><button class="clear quiet" id="clear-openai" type="button">Remove</button></div>
+    <div class="row"><input spellcheck="false" autocapitalize="off" autocorrect="off" data-form-type="other" data-1p-ignore="true" data-lpignore="true" name="capades-key-openai" type="text" class="key-input" id="key-openai" autocomplete="off" aria-label="OpenAI API key"><button class="save" id="save-openai" type="button">Save</button><button class="clear quiet" id="clear-openai" type="button">Remove</button></div>
     <p class="status" id="state-openai"></p>
   </div>
   <div class="provider" data-provider="anthropic">
     <h3>Anthropic Claude</h3>
     <p class="note">Paid, no free tier. API data is not used for training. Adult erotica is restricted — not a story lane.</p>
-    <div class="row"><input type="password" id="key-anthropic" autocomplete="off" aria-label="Anthropic API key"><button class="save" id="save-anthropic" type="button">Save</button><button class="clear quiet" id="clear-anthropic" type="button">Remove</button></div>
+    <div class="row"><input spellcheck="false" autocapitalize="off" autocorrect="off" data-form-type="other" data-1p-ignore="true" data-lpignore="true" name="capades-key-anthropic" type="text" class="key-input" id="key-anthropic" autocomplete="off" aria-label="Anthropic API key"><button class="save" id="save-anthropic" type="button">Save</button><button class="clear quiet" id="clear-anthropic" type="button">Remove</button></div>
     <p class="status" id="state-anthropic"></p>
   </div>
 
   <div class="provider" data-provider="deepseek" id="provider-deepseek">
     <h3>DeepSeek</h3>
     <p class="note">Paid pennies per call, no free tier. <strong>Your data is stored in mainland China and DeepSeek may train on it by default, with no self-serve opt-out.</strong> On China-sensitive topics (for example Taiwan, Tiananmen, Xinjiang) the model may slant its answers or refuse. <strong>Do not use it for explicit Story mode</strong> — DeepSeek’s terms prohibit adult literotica and your account could be closed. 1M-token context — a full-map prompt fits. Default model: deepseek-flash.</p>
-    <div class="row"><input type="password" id="key-deepseek" autocomplete="off" aria-label="DeepSeek API key"><button class="save" id="save-deepseek" type="button">Save</button><button class="clear quiet" id="clear-deepseek" type="button">Remove</button></div>
+    <div class="row"><input spellcheck="false" autocapitalize="off" autocorrect="off" data-form-type="other" data-1p-ignore="true" data-lpignore="true" name="capades-key-deepseek" type="text" class="key-input" id="key-deepseek" autocomplete="off" aria-label="DeepSeek API key"><button class="save" id="save-deepseek" type="button">Save</button><button class="clear quiet" id="clear-deepseek" type="button">Remove</button></div>
     <p class="status" id="state-deepseek"></p>
   </div>
   <div class="provider" data-provider="openrouter" id="provider-openrouter">
     <h3>OpenRouter</h3>
     <p class="note">Free models plus paid ones behind one key. Free models are rate-limited and can be flaky or disappear. Upstream privacy varies by who serves the model, so every request carries a no-train/no-store provider filter. No platform ban on adult content — permissive open models are a story lane. Sign in with OpenRouter and the issued key is stored here, on this page only; or paste a key.</p>
     <div class="row"><button id="oauth-openrouter" type="button">Sign in with OpenRouter</button></div>
-    <div class="row" style="margin-top:.5rem"><input type="password" id="key-openrouter" autocomplete="off" aria-label="OpenRouter API key"><button class="save" id="save-openrouter" type="button">Save</button><button class="clear quiet" id="clear-openrouter" type="button">Remove</button></div>
+    <div class="row" style="margin-top:.5rem"><input spellcheck="false" autocapitalize="off" autocorrect="off" data-form-type="other" data-1p-ignore="true" data-lpignore="true" name="capades-key-openrouter" type="text" class="key-input" id="key-openrouter" autocomplete="off" aria-label="OpenRouter API key"><button class="save" id="save-openrouter" type="button">Save</button><button class="clear quiet" id="clear-openrouter" type="button">Remove</button></div>
     <p class="status" id="state-openrouter"></p>
   </div>
   <div class="provider" data-provider="mistral" id="provider-mistral">
     <h3>Mistral</h3>
     <p class="note">Paid, cheap, no free API tier. The paid API does not train on your data. No general ban on consensual adult erotica — a story lane. Default model: Mistral Small 4 (256k context); Large 4 (1M) is an option on the maps.</p>
-    <div class="row"><input type="password" id="key-mistral" autocomplete="off" aria-label="Mistral API key"><button class="save" id="save-mistral" type="button">Save</button><button class="clear quiet" id="clear-mistral" type="button">Remove</button></div>
+    <div class="row"><input spellcheck="false" autocapitalize="off" autocorrect="off" data-form-type="other" data-1p-ignore="true" data-lpignore="true" name="capades-key-mistral" type="text" class="key-input" id="key-mistral" autocomplete="off" aria-label="Mistral API key"><button class="save" id="save-mistral" type="button">Save</button><button class="clear quiet" id="clear-mistral" type="button">Remove</button></div>
     <p class="status" id="state-mistral"></p>
   </div>
 
@@ -96,7 +99,7 @@
     </select>
   </div>
   <div class="row">
-    <input type="text" id="cast-name" placeholder="Character name" aria-label="Character name">
+    <input autocomplete="off" name="capades-cast-name" type="text" id="cast-name" placeholder="Character name" aria-label="Character name">
     <select id="cast-voice" aria-label="Voice">
       <option value="Zephyr">Zephyr — bright, clear</option>
       <option value="Puck">Puck — upbeat, playful</option>

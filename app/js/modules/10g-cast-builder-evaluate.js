@@ -298,29 +298,21 @@
         var panel = document.createElement("section");
         panel.id = "groupBuilderPanel";
         panel.innerHTML =
-            "<h3>Scene Stager — expected group &amp; profiles</h3>" +
+            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut. The profiles listed here are the group, in hypermap tab order; the top profile is the host. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start. Steps past creating the room are optional; listed profiles are the group, top is Host.">Scene Stager — room &amp; profiles</h3>' +
             '<p data-group-recording-as></p>' +
             '<p data-group-room-shell></p>' +
             '<div data-group-room-qr></div>' +
-            "<p><strong>Room creation lives here.</strong> Create the room, cast the expected group into it, plan in Scene Setter / Scene Scribe, then bind and start — one place, no bouncing. " +
-            "Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut when casting is not wanted. Profiles preregistered here are available when the plan is organized. Group-shared, Veil-allowed rated topics " +
-            "from preregistered profiles contribute to topic selection; private and Veiled topics never do. " +
-            "No accounts; one profile ID per person; joining binds a seat only when that person confirms.</p>" +
-            "<h4>Profiles on this device</h4><ul data-group-profiles></ul>" +
+            '<h4 title="Same order as the hypermap tabs. Drag a name to reorder — the top profile is the Host. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Same order as the hypermap tabs. Drag to reorder — top is Host. Double-click to edit.">Profiles on this device</h4>' +
+            '<ul data-group-profiles style="list-style:none;padding-left:0"></ul>' +
             '<div class="safety-row">' +
-            '<button type="button" class="action-btn" data-group-action="newBlankProfile">New profile</button>' +
-            '<button type="button" class="action-btn" data-group-action="importProfileChoice">Scan or Import</button>' +
-            '<button type="button" class="action-btn" data-group-action="loadSavedProfileChoice">Load saved profile…</button>' +
-            '<button type="button" class="action-btn" data-group-action="loadSampleProfileChoice">Samples…</button>' +
-            '<button type="button" class="action-btn" data-group-action="editCenterProfile">Edit active profile</button>' +
-            "</div>" +
-            "<h4>Preregistered expected group</h4><ul data-group-expected></ul>" +
+            '<button type="button" class="action-btn" data-group-add-profile aria-haspopup="true" aria-expanded="false" aria-label="Add a profile">+</button>' +
+            '<span data-group-add-menu hidden>' +
+            '<button type="button" class="action-btn" data-group-action="newBlankProfile">New profile</button> ' +
+            '<button type="button" class="action-btn" data-group-action="importProfileChoice">Scan or Import</button> ' +
+            '<button type="button" class="action-btn" data-group-action="loadSavedProfileChoice">Load saved profile\u2026</button> ' +
+            '<button type="button" class="action-btn" data-group-action="loadSampleProfileChoice">Samples\u2026</button>' +
+            "</span></div>" +
             '<p data-group-contributed></p>' +
-            '<div class="safety-row"><label>Invite placeholder name ' +
-            '<input type="text" data-group-placeholder-name maxlength="80" placeholder="e.g. Alex"></label> ' +
-            '<label>Profile ID they shared (optional) ' +
-            '<input type="text" data-group-placeholder-uuid maxlength="36" placeholder="xxxxxxxx-xxxx-…"></label> ' +
-            '<button type="button" class="action-btn primary" data-group-add-placeholder>Add placeholder</button></div>' +
             '<p data-group-status role="status"></p>';
         host.insertBefore(panel, host.firstChild);
         function status(msg) {
@@ -370,14 +362,13 @@
             renderRoomQr(shell);
             panel.querySelector("[data-group-room-shell]").innerHTML = shell
                 ? "Room: <strong>" + escHtml(shell.code) + "</strong>" +
-                  (shell.agenda ? " · agenda bound" : " · lobby (agenda binds after planning)") +
-                  " — preregistrations below are cast into this room. Guests may already be waiting in its lobby. " +
+                  (shell.agenda ? " · agenda loaded" : " · lobby (plan loads automatically on entry/start)") +
+                  " — guests may already be waiting in its lobby. " +
                   '<button type="button" class="action-btn" data-group-plan="setter">Plan in Scene Setter</button> ' +
                   '<button type="button" class="action-btn" data-group-plan="scribe">Plan in Scene Scribe</button> ' +
-                  (shell.agenda ? "" : '<button type="button" class="action-btn" data-group-bind>Bind Setter/Scribe plan</button> ') +
                   '<button type="button" class="action-btn primary" data-group-open-room>Open room (QR + start)</button>'
                 : 'No room yet — <button type="button" class="action-btn primary" data-group-create-room>Create room here (code + QR)</button> ' +
-                  "then cast the expected group into it below. (Entries made now are adopted into the room when you create it.)";
+                  "then arrange the profiles below.";
             var b = window.__sxCastBuilderHost || null;
             var profiles = b && b.profiles ? b.profiles() : [];
             var store = window.FlexcapadesStore;
@@ -387,45 +378,78 @@
                 ? "Recording as: <strong>" + escHtml(active.name) + "</strong>" +
                   (active.uuid ? " · profile <code>" + escHtml(active.uuid) + "</code>" : "")
                 : "Not recording — no own profile is active. Create or load one below.";
-            var list = entries();
-            panel.querySelector("[data-group-profiles]").innerHTML = profiles.length
-                ? profiles.map(function (p) {
-                    var inGroup = list.some(function (e) { return e.profileLocalId === p.id; });
-                    return "<li><strong>" + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +
+            /* Tab order is the group order (Jason, 2026-12-18):
+               profiles show in hypermap tab order, each listed
+               profile has a hypermap tab, names drag to reorder,
+               and the top profile is the host. Host profile IS
+               the active Recording-as profile, so if tab order
+               and active disagree on entry, active moves to top. */
+            var orderedIds = typeof window.sxProfileDisplayOrderIds === "function"
+                ? window.sxProfileDisplayOrderIds(profiles.map(function (p) { return p.id; }))
+                : profiles.map(function (p) { return p.id; });
+            var byId = {};
+            profiles.forEach(function (p) { byId[p.id] = p; });
+            var orderedProfiles = orderedIds.map(function (id) { return byId[id]; }).filter(Boolean);
+            if (active && orderedProfiles.length && orderedProfiles[0].id !== active.id &&
+                typeof window.sxMoveProfileTab === "function") {
+                window.sxMoveProfileTab(active.id, orderedProfiles[0].id);
+                orderedIds = window.sxProfileDisplayOrderIds(profiles.map(function (p) { return p.id; }));
+                orderedProfiles = orderedIds.map(function (id) { return byId[id]; }).filter(Boolean);
+            }
+            var hostId = orderedProfiles.length ? orderedProfiles[0].id : null;
+            /* Contributed topics ride listed profiles directly
+               (expected-group panel removed 2026-12-18): per-profile
+               sharing scope persists as localOnly entries — never
+               sent to guests as expected seats. */
+            var prior = entries();
+            var priorByLocal = {};
+            prior.forEach(function (e) { if (e.profileLocalId) priorByLocal[e.profileLocalId] = e; });
+            var list = orderedProfiles.filter(function (p) {
+                return p.id !== hostId && p.sourceClass !== "derived-group";
+            }).map(function (p) {
+                var old = priorByLocal[p.id] || {};
+                return { entryId: old.entryId || ("listed-" + (p.uuid || p.id)),
+                    name: p.name, profileUuid: p.uuid || null,
+                    profileLocalId: p.id, source: "existing",
+                    sharingScope: old.sharingScope === "group" ? "group" : "private",
+                    roomCode: shell ? shell.code : (old.roomCode || null),
+                    localOnly: true };
+            });
+            var keptExpected = prior.filter(function (e) { return !e.localOnly && e.source === "placeholder"; });
+            var merged = keptExpected.concat(list);
+            if (JSON.stringify(merged) !== JSON.stringify(prior)) {
+                preregStore().savePreregistered(merged);
+            }
+            var scopeByLocal = {};
+            list.forEach(function (e) { scopeByLocal[e.profileLocalId] = e.sharingScope; });
+            panel.querySelector("[data-group-profiles]").innerHTML = orderedProfiles.length
+                ? orderedProfiles.map(function (p, idx) {
+                    var isHost = idx === 0;
+                    return '<li data-group-profile-id="' + escHtml(p.id) + '" draggable="true" ' +
+                        'title="Drag to reorder — top is Host. Double-click to edit">' +
+                        '<button type="button" class="action-btn" data-group-close-profile="' + escHtml(p.id) +
+                        '" aria-label="Close out ' + escHtml(p.name) + '" title="Close out this profile">\u00d7</button> ' +
+                        '<strong data-group-profile-name>' + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +
                         (p.uuid ? " · <code>" + escHtml(p.uuid) + "</code>" : "") +
-                        (p.id === activeId ? " · active" :
-                            ' <button type="button" class="action-btn" data-group-make-active="' + escHtml(p.id) + '">Make active</button>') +
-                        (inGroup ? " · preregistered" :
-                            ' <button type="button" class="action-btn" data-group-preregister="' + escHtml(p.id) + '">Preregister</button>') +
+                        (isHost ? " · <strong>Host · Recording as</strong>" :
+                            ' <label>Topic sharing <select data-group-scope-profile="' + escHtml(p.id) + '">' +
+                            '<option value="private"' + (scopeByLocal[p.id] !== "group" ? " selected" : "") + ">private</option>" +
+                            '<option value="group"' + (scopeByLocal[p.id] === "group" ? " selected" : "") + ">group-shared opt-in</option>" +
+                            "</select></label>") +
                         "</li>";
                 }).join("")
                 : "<li>No profiles opened yet.</li>";
-            panel.querySelector("[data-group-expected]").innerHTML = list.length
-                ? list.map(function (e) {
-                    return "<li><strong>" + escHtml(e.name) + "</strong> (" +
-                        (e.source === "existing" ? "existing profile, host-local" : "invite placeholder") + ")" +
-                        (e.profileUuid ? " · <code>" + escHtml(e.profileUuid) + "</code>" : " · no profile ID shared") +
-                        (e.boundSeatId ? " · bound live" : " · expected") +
-                        ' <label>Topic sharing <select data-group-scope="' + escHtml(e.entryId) + '">' +
-                        '<option value="private"' + (e.sharingScope !== "group" ? " selected" : "") + ">private (contributes nothing)</option>" +
-                        '<option value="group"' + (e.sharingScope === "group" ? " selected" : "") + ">group-shared opt-in</option>" +
-                        "</select></label>" +
-                        ' <button type="button" class="action-btn" data-group-remove="' + escHtml(e.entryId) + '">Remove</button></li>';
-                }).join("")
-                : "<li>Nobody preregistered yet — add an existing profile above or an invite placeholder below.</li>";
             var api = preregStore();
             var contributed = api.preregisteredContributedTopics && b
                 ? api.preregisteredContributedTopics(list, {
                     veilAllowedTopicIds: function (id) { return b.veilAllowedTopicIds(id); },
                     ratedTopicIds: function (id) { return b.targetRatedTopicIds("opened:" + id); },
-                    topicLabel: function (tid) {
-                        var t = (b.topics ? [] : []); return tid;
-                    }
+                    topicLabel: function (tid) { return tid; }
                 }) : [];
             panel.querySelector("[data-group-contributed]").textContent = contributed.length
                 ? "Contributed planning topics (group-shared, Veil-allowed, host-local source): " +
                   contributed.map(function (c) { return c.topicId + " (from " + c.from.join(", ") + ")"; }).join("; ")
-                : "No contributed topics yet — set a preregistered profile to group-shared opt-in and its Veil-allowed rated topics will contribute.";
+                : "No contributed topics yet — set a listed profile to group-shared opt-in and its Veil-allowed rated topics will contribute.";
         }
         panel.addEventListener("click", function (ev) {
             var t = ev.target;
@@ -436,7 +460,7 @@
                 t.disabled = true; status("Creating room…");
                 roomApi.createRoomShell().then(function (sess) {
                     render();
-                    status("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Cast the expected group below or plan when ready; both optional.");
+                    status("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Arrange the profiles below or plan when ready; both optional.");
                 }).catch(function (e) {
                     t.disabled = false;
                     status((e && e.error) || "Could not create the room.", true);
@@ -450,24 +474,37 @@
                 else status("That planner is unavailable in this view.");
                 return;
             }
-            if (t.hasAttribute && t.hasAttribute("data-group-bind")) {
-                var bindApi = window.SX && window.SX.sxSentinelRoom;
-                if (!bindApi || !bindApi.bindAgendaToRoom) { status("Room tools are still loading."); return; }
-                bindApi.bindAgendaToRoom().then(function (agenda) {
-                    render();
-                    status(agenda ? "Agenda bound (" + agenda.topicIds.length + " topics) — open the room to start."
-                        : "No Setter/Scribe plan yet — plan first, or open the room and start without an agenda.");
-                }).catch(function (e) { status((e && e.error) || "Could not bind the agenda.", true); });
-                return;
-            }
             if (t.hasAttribute && t.hasAttribute("data-group-open-room")) {
-                if (window.SX && typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
-                else { var ri = document.querySelector('#viewNavMenu [data-view-target="safety"]'); if (ri) ri.click(); }
+                var openRoom = function () {
+                    if (window.SX && typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
+                    else { var ri = document.querySelector('#viewNavMenu [data-view-target="safety"]'); if (ri) ri.click(); }
+                };
+                var roomApi2 = window.SX && window.SX.sxSentinelRoom;
+                if (roomApi2 && roomApi2.bindAgendaToRoom)
+                    roomApi2.bindAgendaToRoom({ quiet: true }).then(openRoom, openRoom);
+                else openRoom();
                 return;
             }
             if (t.hasAttribute && t.hasAttribute("data-group-go-sentinel")) {
                 if (window.SX && typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
                 else { var si = document.querySelector('#viewNavMenu [data-view-target="safety"]'); if (si) si.click(); }
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-add-profile")) {
+                var menu = panel.querySelector("[data-group-add-menu]");
+                if (menu) {
+                    menu.hidden = !menu.hidden;
+                    t.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+                }
+                return;
+            }
+            var closeProfile = t.getAttribute("data-group-close-profile");
+            if (closeProfile) {
+                var closeBtn = document.querySelector(
+                    '#profileTabs [data-close-profile="' + closeProfile + '"]');
+                if (closeBtn) { closeBtn.click(); status("Profile closed out."); }
+                else status("That profile has no open tab to close.");
+                setTimeout(render, 300);
                 return;
             }
             var action = t.getAttribute("data-group-action");
@@ -477,60 +514,74 @@
                 else status(t.textContent + " is unavailable in this view; use the hypermap profile menu.");
                 return;
             }
-            var makeActive = t.getAttribute("data-group-make-active");
-            if (makeActive) {
-                var tab = document.querySelector('#profileTabs button[data-view="' + makeActive + '"]');
+        });
+        var dragProfileId = null;
+        panel.addEventListener("dragstart", function (ev) {
+            var li = ev.target && ev.target.closest
+                ? ev.target.closest("[data-group-profile-id]") : null;
+            if (!li || (ev.target.closest && ev.target.closest("button,select,input"))) return;
+            dragProfileId = li.getAttribute("data-group-profile-id");
+            if (ev.dataTransfer) {
+                ev.dataTransfer.setData("text/plain", dragProfileId);
+                ev.dataTransfer.effectAllowed = "move";
+            }
+        });
+        panel.addEventListener("dragover", function (ev) {
+            var li = ev.target && ev.target.closest
+                ? ev.target.closest("[data-group-profile-id]") : null;
+            if (li && dragProfileId) ev.preventDefault();
+        });
+        panel.addEventListener("drop", function (ev) {
+            var li = ev.target && ev.target.closest
+                ? ev.target.closest("[data-group-profile-id]") : null;
+            if (!li) return;
+            ev.preventDefault();
+            var id = dragProfileId ||
+                (ev.dataTransfer && ev.dataTransfer.getData("text/plain"));
+            var targetId = li.getAttribute("data-group-profile-id");
+            dragProfileId = null;
+            if (!id || id === targetId || typeof window.sxMoveProfileTab !== "function") return;
+            var beforeTop = panel.querySelector("[data-group-profile-id]");
+            var beforeHostId = beforeTop && beforeTop.getAttribute("data-group-profile-id");
+            window.sxMoveProfileTab(id, targetId);
+            var b = window.__sxCastBuilderHost || null;
+            var profs = b && b.profiles ? b.profiles() : [];
+            var order = typeof window.sxProfileDisplayOrderIds === "function"
+                ? window.sxProfileDisplayOrderIds(profs.map(function (x) { return x.id; })) : [];
+            var newHost = profs.filter(function (x) { return x.id === order[0]; })[0];
+            if (newHost && newHost.id !== beforeHostId) {
+                var tab = document.querySelector('#profileTabs button[data-view="' + newHost.id + '"]');
                 if (tab) tab.click();
-                else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(makeActive);
-                render(); return;
+                else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(newHost.id);
+                status("Host changed: " + newHost.name + " is now top — Host \u00b7 Recording as " +
+                    newHost.name + (roomShell()
+                        ? ". The open room announces the host-profile change; ratings already made stay on the profile that made them."
+                        : "."));
+            } else {
+                status("Profile order updated — hypermap tabs follow the same order.");
             }
-            var pre = t.getAttribute("data-group-preregister");
-            if (pre) {
-                var b = window.__sxCastBuilderHost;
-                var prof = b && b.profiles().filter(function (p) { return p.id === pre; })[0];
-                if (!prof) return;
-                if (prof.sourceClass === "derived-group") {
-                    status("Derived/group profiles cannot be preregistered as a person."); return;
-                }
-                var list = entries();
-                list.push({ entryId: "expected-" + (prof.uuid || prof.id), name: prof.name,
-                    profileUuid: prof.uuid || null, profileLocalId: prof.id,
-                    source: "existing", sharingScope: "private",
-                    roomCode: roomShell() ? roomShell().code : null });
-                save(list);
-                status(prof.name + " preregistered (private by default — set group-shared opt-in to contribute topics).");
-                return;
-            }
-            var remove = t.getAttribute("data-group-remove");
-            if (remove) {
-                save(entries().filter(function (e) { return e.entryId !== remove; }));
-                status("Removed from the expected group. Their profile and ratings are untouched.");
-                return;
-            }
-            if (t.hasAttribute && t.hasAttribute("data-group-add-placeholder")) {
-                var name = panel.querySelector("[data-group-placeholder-name]").value.trim();
-                var uuid = panel.querySelector("[data-group-placeholder-uuid]").value.trim();
-                if (!name) { status("Give the placeholder a name first."); return; }
-                if (uuid && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uuid)) {
-                    status("That profile ID is not a profile UUID — leave it blank or paste the exact ID they shared."); return;
-                }
-                var list2 = entries();
-                list2.push({ entryId: "expected-" + (uuid || name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now()),
-                    name: name, profileUuid: uuid || null, profileLocalId: null,
-                    source: "placeholder", sharingScope: "private",
-                    roomCode: roomShell() ? roomShell().code : null });
-                save(list2);
-                panel.querySelector("[data-group-placeholder-name]").value = "";
-                panel.querySelector("[data-group-placeholder-uuid]").value = "";
-                status(name + " added as an invite placeholder. They bind their seat by confirming when they join.");
-            }
+            render();
+        });
+        panel.addEventListener("dragend", function () { dragProfileId = null; });
+        panel.addEventListener("dblclick", function (ev) {
+            var li = ev.target && ev.target.closest
+                ? ev.target.closest("[data-group-profile-id]") : null;
+            if (!li) return;
+            var pid = li.getAttribute("data-group-profile-id");
+            var tab = document.querySelector('#profileTabs button[data-view="' + pid + '"]');
+            if (tab) tab.click();
+            else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(pid);
+            var edit = document.getElementById("editCenterProfile");
+            if (edit) { edit.click(); status("Editing profile — it is now active, so it moves to the top as Host."); }
+            else status("Profile editor is unavailable in this view.");
+            render();
         });
         panel.addEventListener("change", function (ev) {
             var t = ev.target;
-            var entryId = t && t.getAttribute && t.getAttribute("data-group-scope");
-            if (!entryId) return;
+            var profileId = t && t.getAttribute && t.getAttribute("data-group-scope-profile");
+            if (!profileId) return;
             save(entries().map(function (e) {
-                if (e.entryId === entryId) e.sharingScope = t.value === "group" ? "group" : "private";
+                if (e.profileLocalId === profileId) e.sharingScope = t.value === "group" ? "group" : "private";
                 return e;
             }));
             status(t.value === "group"
@@ -541,7 +592,7 @@
         panel.__sxRenderGroup = render;
         return panel;
     }
-    /* Setter/Scribe planning sees the preregistered group. */
+    /* Setter/Scribe planning sees the listed Stager profiles. */
     function renderPlanningSummaries() {
         var list = preregStore().loadPreregistered();
         var b = window.__sxCastBuilderHost || null;
@@ -556,10 +607,10 @@
         var activeId = store && store.getActiveProfileId ? store.getActiveProfileId() : null;
         var activeName = activeId && store.getProfileName ? store.getProfileName(activeId) : "";
         var text = "Recording as: " + (activeName || "no own profile active") +
-            " · Preregistered expected group: " +
+            " · Scene Stager profiles: " +
             (list.length ? list.map(function (e) {
-                return e.name + (e.boundSeatId ? " [bound live]" : " [expected]");
-            }).join(", ") : "nobody yet — build it in Scene Stager") +
+                return e.name + (e.localOnly ? "" : e.boundSeatId ? " [live]" : " [expected]");
+            }).join(", ") : "none listed yet") +
             (contributed.length
                 ? " · Contributed topics (group-shared, Veil-allowed, host-local): " +
                   contributed.map(function (c) { return c.topicId; }).join(", ")
@@ -907,7 +958,7 @@
         say("Opening room…");
         return api.createRoomShell().then(function (sess) {
             if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
-            say("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Cast the expected group below or plan when ready; both optional.");
+            say("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Arrange the profiles below or plan when ready; both optional.");
             if (panel && panel.scrollIntoView) panel.scrollIntoView({ block: "start" });
             return sess;
         }).catch(function (e) {

@@ -1,6 +1,5 @@
-// Talk/Room/Map/People A/B regroup (?ui=talk), 2026-12-16.
-// Classic is the default and must stay classic; Talk mode regroups
-// the same menu items under four groups with a one-click rollback.
+// People/Talk/Room/Map regroup — THE layout (classic retired
+// 2026-12-18). Every entry lands in Talk; no layout toggle.
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
@@ -166,62 +165,32 @@ function run(search) {
     return { menu, body, viewBtn, window, observers };
 }
 
-// --- classic default: no param and ?ui=classic keep shipped order ---
-for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades"]) {
-    const { menu, body, window, observers } = run(search);
-    assert.equal(window.SX.sxTalkUi.talkMode, false);
-    assert.equal(body.classList.contains("sx-talk-mode"), false);
-    const targets = menu.children.map((c) => c.getAttribute("data-view-target")).filter(Boolean);
-    assert.deepEqual(targets, ["list", "map", "scout", "setter", "scribe", "safety"],
-        "classic menu order untouched");
-    const link = menu.querySelector(".sx-ui-switch-item");
-    assert.ok(link, "classic offers Try Talk layout");
-    assert.equal(menu.children[0], link, "classic A/B switch is first, not clipped at menu foot");
-    assert.match(link.textContent, /Try Talk layout/);
-    assert.match(link.href, /ui=talk/);
-    assert.match(link.href, /skin=questcapades/, "switch preserves skin param");
-    assert.match(link.href, /#app\/map$/, "switch preserves hash");
-    // Regression: a later classic-menu refresh removes the switch;
-    // the observer must restore it instead of silently losing Talk.
-    link.remove();
-    assert.equal(menu.querySelector(".sx-ui-switch-item"), null);
-    observers.filter((o) => o.target === menu).forEach((o) => o.cb());
-    assert.match(menu.querySelector(".sx-ui-switch-item").textContent,
-        /Try Talk layout/, "classic switch restored after menu rebuild");
-}
-
-// --- talk mode: regrouped, same routes, rollback present ---
-{
-    const { menu, body, viewBtn, window } = run("?ui=talk&skin=questcapades");
-    assert.equal(window.SX.sxTalkUi.talkMode, true);
+// --- Talk only (Jason, 2026-12-18): classic retired, every entry
+// lands in Talk, no layout toggle, Scene Stager/People first ---
+for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?ui=talk&skin=questcapades"]) {
+    const { menu, body, viewBtn, window } = run(search);
+    assert.equal(window.SX.sxTalkUi.talkMode, true, search + " lands in Talk");
     assert.equal(body.classList.contains("sx-talk-mode"), true);
+    assert.equal(menu.querySelector(".sx-ui-switch-item"), null, "no layout toggle");
     const shape = menu.children.map((c) => {
         if (c.classList.contains("sx-talk-group")) return "GROUP:" + c._text;
-        return c.getAttribute("data-view-target") || c.id ||
-            (c.classList.contains("sx-ui-switch-item") ? "sx-ui-switch-item" : c.className);
+        return c.getAttribute("data-view-target") || c.id || c.className;
     });
     assert.deepEqual(shape, [
-        "sx-ui-switch-item",
+        "GROUP:People", "scout",
         "GROUP:Talk", "setter", "scribe", "sxUniversalPastebackItem",
         "GROUP:Room", "safety",
-        "GROUP:Map", "map", "list",
-        "GROUP:People", "scout"
-    ]);
-    // every classic route still present exactly once
+        "GROUP:Map", "map", "list"
+    ], search + " menu order, Scene Stager first");
     const targets = menu.children.map((c) => c.getAttribute("data-view-target")).filter(Boolean).sort();
-    assert.deepEqual(targets, ["list", "map", "safety", "scout", "scribe", "setter"]);
-    // descriptors updated, strong classic names kept
+    assert.deepEqual(targets, ["list", "map", "safety", "scout", "scribe", "setter"],
+        "every route still present exactly once, no capability loss");
     const list = menu.querySelector('[data-view-target="list"]');
     assert.match(list.textContent, /Hot List/);
     assert.match(list.textContent, /Review \/ edit ratings/);
-    const link = menu.querySelector(".sx-ui-switch-item");
-    assert.match(link.textContent, /Back to classic/);
-    assert.match(link.href, /ui=classic/);
-    assert.match(link.href, /skin=questcapades/);
-    // view button names the group (Sentinel -> Room)
-    assert.equal(viewBtn.textContent, "Room ▾");
+    assert.equal(viewBtn.textContent, "Room \u25be");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Hypermap"), "Map");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Scribe"), "Talk · Prepare");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Scribe"), "Talk \u00b7 Prepare");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Unknown"), "Unknown");
 }
 
@@ -231,23 +200,21 @@ assert.match(CSS, /body\.sx-talk-mode/, "talk CSS scoped to talk mode");
 assert.ok(!/^body\s*\{/m.test(CSS), "no unscoped body rules");
 for (const target of ["list", "map", "scout", "setter", "scribe", "safety"]) {
     assert.match(TAIL, new RegExp(`data-view-target="${target}"`),
-        "classic menu still ships " + target);
+        "menu still ships " + target);
 }
 
 
 // --- Setter -> Scribe -> Room pipeline, both layouts ---
 const VIEWS = readFileSync("app/html/03-views.html", "utf8");
-for (const current of ["setter", "scribe", "room"]) {
+for (const current of ["scout", "setter", "scribe", "room"]) {
     assert.match(VIEWS, new RegExp(`data-pipeline-current="${current}"`),
         "pipeline bar for " + current);
 }
-assert.equal((VIEWS.match(/data-pipeline-status/g) || []).length, 3,
-    "prompt-carry status on all three bars");
-assert.match(VIEWS, /Continue to Scene Scribe/);
-assert.match(VIEWS, /Skip to Room/);
-assert.match(VIEWS, /Continue to Room/);
-assert.match(VIEWS, /Back to Scene Scribe/);
-assert.match(VIEWS, /Open Setter\/Scribe plan as room agenda/);
+assert.equal((VIEWS.match(/data-pipeline-status/g) || []).length, 4,
+    "prompt-carry status on all four bars (Stager included)");
+assert.doesNotMatch(VIEWS, /Continue to Scene|Skip to Room|Continue to Room|Back to Scene/,
+    "flow bar is the only pipeline navigation; no duplicate continue/skip buttons");
+assert.ok(!VIEWS.includes("Open Setter/Scribe plan as room agenda"), "agenda auto-loads, no button");
 assert.match(VIEWS, /You do not submit this prompt to an AI here/);
 // Pipeline carry regression (2026-12-17): Sex Setter + map-talk
 // outline store encounter plans; zero-cast Scribe built prompt
@@ -264,7 +231,7 @@ assert.match(VIEWS, /You do not submit this prompt to an AI here/);
 // Regression: pipeline bar must get its own grid row in Setter/Scribe
 // views (head + bar + scrolling body), with an opaque background —
 // otherwise it overflows as a transparent non-scrolling overlay.
-assert.match(CSS, /#negotiationDialog\.sx-app-view\[open\]:not\(\[hidden\]\):has\(> \.sx-pipeline-nav\),\s*#scribeChoiceDialog\.sx-app-view\[open\]:not\(\[hidden\]\):has\(> \.sx-pipeline-nav\) \{\s*grid-template-rows: auto auto minmax\(0, 1fr\) !important;/,
+assert.match(CSS, /#sceneScoutDialog\.sx-app-view\[open\]:not\(\[hidden\]\):has\(> \.sx-pipeline-nav\)[\s\S]*?grid-template-rows: auto auto minmax\(0, 1fr\) !important;/,
     "pipeline views get head/bar/body grid rows");
 assert.match(CSS, /\.sx-pipeline-nav \{[^}]*background: var\(--paper-2\);/,
     "pipeline bar background is opaque");
@@ -287,11 +254,8 @@ assert.match(CSS, /\.sx-pipeline-nav \{[^}]*background: var\(--paper-2\);/,
     assert.match(empty, /Setter — nothing carried yet/);
     assert.match(empty, /Scribe — not added yet/);
     assert.match(empty, /Room — not opened yet/);
-    // length presets regroup exact controls; custom preserved
-    assert.deepEqual({ ...ui.lengthPresets.standard },
-        { amount: "5", unit: "paragraphs", detail: "balanced" });
-    assert.equal(ui.lengthPresetFor("", "paragraphs", "balanced"), "standard");
-    assert.equal(ui.lengthPresetFor("7", "pages", "concise"), "custom");
+    // compact length preset removed; phase presets remain
+    assert.equal(ui.lengthPresets, undefined);
     assert.equal(ui.phasePresets.none.main[0], false);
 }
 
@@ -314,8 +278,23 @@ outsideDetails(VIEWS, "negotiationGuideDetails", "copyNegotiationGuide");
 assert.match(VIEWS, /sx-disclosure-primary-row/);
 assert.match(VIEWS, /sx-primary-surfaced/);
 assert.match(CSS, /\.sx-disclosure-primary-row/);
-assert.match(VIEWS, /id="scribeLengthPreset"/, "one length preset up front");
-assert.match(VIEWS, /id="scribePageCount"/, "exact length controls preserved");
+assert.ok(!VIEWS.includes('id="scribeLengthPreset"'),
+    "compact length preset duplicate removed");
+assert.strictEqual((VIEWS.match(/id="scribePageCount"/g) || []).length, 1,
+    "exactly one nuanced target-length control");
+assert.ok(!VIEWS.includes('id="scribePageCountHelp"'),
+    "no length explanatory body text; explanation is the legend hover tip");
+assert.match(VIEWS, /id="scribeLengthLegend" title="Target length:/,
+    "length explanation lives in the legend hover tip");
+const storyOpts = VIEWS.indexOf('id="scribeStoryOptions"');
+const advanced = VIEWS.indexOf('id="scribeAdvancedDetails"');
+assert.ok(storyOpts >= 0 && storyOpts < advanced, "story sub-options sit with the form, not in Advanced");
+for (const id of ["scribePresentationField", "scribeDeliveryWrap", "scribePageCount"]) {
+    const at = VIEWS.indexOf('id="' + id + '"');
+    assert.ok(at > storyOpts && at < advanced, id + " is a Story sub-option");
+}
+assert.match(VIEWS, /Advanced options — details, phases, explicitness/,
+    "Advanced no longer lists presentation or length");
 assert.match(VIEWS, /id="scribePhasePreset"/);
 assert.match(VIEWS, /id="setterPhasePreset"/);
 assert.ok(!/<details[^>]*id="setterDetailsWrap"/.test(VIEWS),
@@ -323,5 +302,70 @@ assert.ok(!/<details[^>]*id="setterDetailsWrap"/.test(VIEWS),
 assert.ok(!/<details[^>]*id="scribeBriefDetails"/.test(VIEWS),
     "no nested brief triangle");
 assert.match(VIEWS, /Build &amp; copy prompt/);
+assert.ok(!VIEWS.includes('id="scribePlayBtn"'), "Play duplicate removed");
+assert.ok(!VIEWS.includes('id="scribeOpenStewardRoom"'), "outdated Open room button removed");
+assert.ok(!/scribe-compact-row" style="position: sticky/.test(VIEWS),
+    "Scribe primary actions inline, not floating");
+assert.match(VIEWS, /id="scribeAiDetails"/, "Direct AI generation under disclosure");
+assert.ok(VIEWS.indexOf('id="gwSetupDisclosure"') < VIEWS.indexOf('id="gwListenToggle"'),
+    "GibberWear listener under GibberWear setup");
+assert.ok(VIEWS.indexOf('id="gwListenToggle"') < VIEWS.indexOf('id="gwOutputDisclosure"'),
+    "GibberWear monitor after listener");
+assert.match(VIEWS, />GibberWear monitor<\/summary>/);
+assert.ok(VIEWS.indexOf('id="gwOutputDisclosure"') < VIEWS.indexOf('id="gwMetricE"'),
+    "enjoyment/heat/endurance inside GibberWear monitor");
+assert.match(CSS, /\.safety-sections > \.sx-pipeline-nav \{[^}]*grid-column: 1 \/ -1;/,
+    "Sentinel flow bar full width");
+assert.match(CSS, /grid-template-columns: minmax\(290px, 360px\) minmax\(0, 1fr\)/,
+    "Sentinel left pane squished narrow");
+assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPanel"'),
+    "AI panel inside its disclosure");
 
+// Scene Stager first in the selector (Jason, 2026-12-18): staging
+// the room is the first thing a host does, classic and Talk alike.
+assert.ok(TAIL.indexOf('id="scoutViewNavItem"') < TAIL.indexOf("Map &amp; Rate"),
+    "classic menu lists Scene Stager before every other view");
+assert.ok(SRC.indexOf('targets: ["scout"]') < SRC.indexOf('targets: ["setter"'),
+    "Talk menu groups Scene Stager first");
+
+// 2026-12-18 squish round: one Scene guide disclosure, clipboard
+// entry, pulse+contacts in GibberWear setup, safe signal in monitor,
+// redundant room buttons gone.
+assert.ok(!VIEWS.includes('id="sentinelGuideSetupDisclosure"'), "no nested guide setup triangle");
+assert.ok(VIEWS.includes('id="gwGuideClipboardBtn"'), "Enter from clipboard button");
+assert.match(VIEWS, /<!-- Review revised guide commented out[^>]*<button[^>]*id="gwImportStewardBtn"/, "revised-guide entry commented out, dormant");
+assert.ok(!/<button[^>]*id="gwGuideClipboardBtn"[^>]*review/i.test(VIEWS), "clipboard button no longer promises review");
+assert.ok(!VIEWS.includes('Import revised guide'), "confusing import label gone");
+assert.ok(VIEWS.indexOf('id="gwGuidePulseMin"') < VIEWS.indexOf('id="gwListenToggle"'),
+    "check-in pulse grouped in GibberWear setup");
+assert.ok(VIEWS.indexOf('id="safetyContactsTitle"') < VIEWS.indexOf('id="gwListenToggle"'),
+    "emergency contacts grouped in GibberWear setup");
+assert.ok(VIEWS.indexOf('id="gwOutputDisclosure"') < VIEWS.indexOf('id="safetySignalButton"') &&
+    VIEWS.indexOf('id="safetySignalButton"') < VIEWS.indexOf('id="gwMismatchBanner"'),
+    "safe signal tucked under GibberWear monitor");
+assert.ok(!VIEWS.includes('id="stewardRoomPrepareGuide"'), "prepare-guide duplicate removed");
+assert.ok(!VIEWS.includes('id="stewardRoomOpenDeviceRoom"'), "open-plan button removed (auto on entry)");
+assert.ok(!VIEWS.includes('data-pipeline-room-action'), "pipeline open-agenda button removed");
+
+assert.equal((VIEWS.match(/data-sx-sex-only/g) || []).length, 4,
+    "contacts/check-in timer/pre/post-scene are Sex-only");
+
+// BYOK autofill (Jason, 2026-12-18): Chrome paired unnamed search
+// (username-like) with password key and filled search with the key,
+// and its formless-login heuristic popped a save-password prompt
+// after unrelated re-renders (connecting the chat AI). The key field
+// is masked text now (-webkit-text-security): dots, no password
+// semantics, no popup; type=password only as a no-masking fallback.
+const HEAD = readFileSync("app/html/00-head.html", "utf8");
+const HOT = readFileSync("app/html/02-hot-list.html", "utf8");
+assert.match(HEAD, /<input[^>]*name="capades-search-input"[^>]*type="search"[^>]*autocomplete="off"[^>]*id="searchInput"/, "main search typed/named/no-autofill");
+assert.match(HOT, /<input[^>]*autocomplete="off"[^>]*name="capades-outline-search"[^>]*type="search"[^>]*id="outlineSearch"/, "outline search named/no-autofill");
+assert.match(VIEWS, /<input[^>]*data-lpignore="true"[^>]*name="capades-ai-key-input"[^>]*type="text"[^>]*id="aiKeyInput"[^>]*autocomplete="off"[^>]*-webkit-text-security: disc/, "key input masked text, manager-ignored, not a password field");
+assert.ok(!/type="password"/.test(VIEWS), "no password field anywhere in views (Chrome popup trigger)");
+const BYOK = readFileSync("app/js/modules/10b-ai-byok-core.js", "utf8");
+assert.match(BYOK, /CSS\.supports\("-webkit-text-security", "disc"\)[\s\S]{0,120}keyInputEl\.type = "password"/, "password fallback only where CSS masking unsupported");
+const BROKER = readFileSync("site-tree/ai-keys.capades.io/index.html", "utf8");
+assert.ok(!/type="password"/.test(BROKER), "broker key fields are masked text too");
+assert.equal((BROKER.match(/class="key-input"/g) || []).length, 7, "all 7 broker key inputs masked");
+assert.ok(!/<form[\s>]/.test(HEAD + HOT + VIEWS), "no form pairs search with key");
 console.log("talk-ui: all assertions passed");

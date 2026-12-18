@@ -1,33 +1,28 @@
-        /* Talk/Room/Map/People regroup, A/B edition (2026-12-16).
-           Reversible by construction, same pattern as the card deck:
-           - Classic is the default. No ui param, or ?ui=classic, keeps
-             the shipped menu order, labels, and view button exactly;
-             the only addition is one "Try Talk layout" link at the
-             foot of the view menu so the experiment is discoverable.
-           - ?ui=talk regroups the SAME menu items (same
-             data-view-target routes, same dialogs, no capability
-             removed) under Talk / Room / Map / People, relabels the
-             view button to the group the open view belongs to, and
-             puts a "Back to classic" link in the same foot slot.
-           - Rollback is one click (or deleting the ui param); nothing
-             is persisted, no profile/rating state is touched, and
-             removing this module + 09-talk-ui.css + its build-bundle
-             line removes the experiment entirely. */
+        /* People/Talk/Room/Map regroup — THE layout (Jason,
+           2026-12-18: Talk layout only, classic retired).
+           - Every entry lands here: no ui param, ?ui=talk, and old
+             ?ui=classic links alike. No layout toggle remains.
+           - Same menu items, same data-view-target routes, same
+             dialogs, no capability removed; Scene Stager (People)
+             first, view button names the group.
+           - ?ui=deck keeps its own surface and exits back here. */
         !function () {
             "use strict";
             var uiParam = null;
             try {
                 uiParam = new URLSearchParams(window.location.search || "").get("ui");
             } catch (err) { uiParam = null; }
-            var talkMode = uiParam === "talk";
+            var talkMode = uiParam !== "deck"; /* classic retired; old ?ui=classic links land in Talk */
 
             /* Group membership by existing view target. Order inside a
                group is the order items appear in the regrouped menu. */
+            /* Scene Stager first (Jason, 2026-12-18): staging the
+               room is the first thing a host does. */
             var GROUPS = [
+                { name: "People", hint: "Profiles & groups", targets: ["scout"] },
                 { name: "Talk", hint: "Prepare & facilitate", targets: ["setter", "scribe", "pasteback"] },
                 { name: "Room", hint: "Live together", targets: ["safety"] },
-                { name: "Map", hint: "See & review", targets: ["map", "list"] },
-                { name: "People", hint: "Profiles & groups", targets: ["scout"] }
+                { name: "Map", hint: "See & review", targets: ["map", "list"] }
             ];
             /* Descriptor (small line) per target in Talk mode. The
                strong name stays the classic view name so nothing a
@@ -39,7 +34,7 @@
                 safety: "Live room, widget & check-ins",
                 map: "The visual map, branch by branch",
                 list: "Review / edit ratings",
-                scout: "Room, casting & profiles"
+                scout: "Room opens, QR to join · casting & profiles"
             };
             /* View-button label in Talk mode, keyed by the classic
                label view-nav computes. */
@@ -104,8 +99,8 @@
                     ? "Room shell ✓ " + state.roomShell + " (lobby open)"
 : "Room shell — optional (Scene Stager or Room)";
                 var group = state.groupCount > 0
-                    ? "Group ✓ " + state.groupCount + " preregistered"
-                    : "Group — casting optional";
+                    ? "Group ✓ " + state.groupCount + " profiles listed"
+                    : "Group — profiles optional";
                 return "Prompt carry: " + shell + " · " + group + " · " + setter + " · " + scribe + " · " + room +
                     ". No AI submission between steps; material accumulates on this device into one room prompt.";
             }
@@ -167,7 +162,7 @@
                 } catch (err) { /* room pack may not be loaded yet */ }
                 try {
                     var prereg = JSON.parse(window.localStorage.getItem("sxPreregisteredGroup.v1") || "null");
-                    state.groupCount = prereg && Array.isArray(prereg.entries) ? prereg.entries.length : 0;
+                    state.groupCount = prereg && Array.isArray(prereg.entries) ? prereg.entries.filter(function (e) { return e && e.localOnly; }).length : 0;
                 } catch (err) { state.groupCount = 0; }
                 return state;
             }
@@ -202,20 +197,6 @@
                 }
                 return false;
             }
-            function openRoomAgenda() {
-                var card = byId("sxSentinelRoom");
-                if (!card) { goPipeline("safety"); return; }
-                var createBox = card.querySelector("[data-room-create-box]");
-                var live = card.querySelector("[data-room-live]");
-                if (createBox && (!live || live.hidden)) createBox.hidden = false;
-                var agendaBtn = card.querySelector("[data-room-agenda]");
-                var roomUi = window.SX && window.SX.sxSentinelRoom && window.SX.sxSentinelRoom._ui;
-                if (agendaBtn && !(roomUi && (roomUi.session || roomUi.pendingAgenda))) {
-                    agendaBtn.click();
-                }
-                if (card.scrollIntoView) card.scrollIntoView({ block: "start" });
-                setTimeout(refreshPipelineStatus, 150);
-            }
             var pipelineWired = false;
             function wirePipeline() {
                 if (pipelineWired || !document.querySelectorAll) return;
@@ -223,8 +204,6 @@
                 document.addEventListener("click", function (ev) {
                     var t = ev.target;
                     if (!t || !t.closest) return;
-                    var roomAction = t.closest("[data-pipeline-room-action]");
-                    if (roomAction) { openRoomAgenda(); return; }
                     var nav = t.closest("[data-pipeline-target]");
                     if (nav) {
                         var target = nav.getAttribute("data-pipeline-target");
@@ -253,27 +232,10 @@
                 if (timer && typeof timer.unref === "function") timer.unref();
             }
 
-            /* General disclosure rule (2026-12-16): a primary action
-               is never hidden behind a closed triangle; it sits
-               beside the disclosure. Low-value exact controls are
-               regrouped behind one preset, exact rows preserved.
-               Scribe length: one preset up front drives the exact
-               amount/unit/detail controls in Advanced options, so
-               prompt logic reads the same fields as before. */
-            var LENGTH_PRESETS = {
-                short: { amount: "3", unit: "paragraphs", detail: "concise" },
-                standard: { amount: "5", unit: "paragraphs", detail: "balanced" },
-                long: { amount: "10", unit: "paragraphs", detail: "balanced" },
-                chapter: { amount: "1", unit: "chapters", detail: "detailed" }
-            };
-            function lengthPresetFor(amount, unit, detail) {
-                var a = String(amount || "").trim() || "5";
-                for (var key in LENGTH_PRESETS) {
-                    var v = LENGTH_PRESETS[key];
-                    if (v.amount === a && v.unit === unit && v.detail === detail) return key;
-                }
-                return "custom";
-            }
+            /* Phase presets: one preset drives the exact phase rows
+               in Advanced options. (The compact Scribe length preset
+               was removed 2026-12-18 — the one nuanced length control
+               lives under Story options.) */
             var PHASE_PRESETS = {
                 standard: { warmup: [true, "moderate", "standard"], main: [true, "moderate", "standard"], cooldown: [true, "tender aftercare", "standard"] },
                 gentle: { warmup: [true, "gentle", "extended"], main: [true, "gentle", "standard"], cooldown: [true, "tender aftercare", "extended"] },
@@ -288,30 +250,6 @@
             function wirePresets() {
                 if (!document.getElementById) return;
                 var applyingPreset = false;
-                var preset = document.getElementById("scribeLengthPreset");
-                var amount = document.getElementById("scribePageCount");
-                var unit = document.getElementById("scribeLengthUnit");
-                var detail = document.getElementById("scribeDetailLevel");
-                function syncLengthPreset() {
-                    if (preset && amount && unit && detail && !applyingPreset) {
-                        preset.value = lengthPresetFor(amount.value, unit.value, detail.value);
-                    }
-                }
-                if (preset && amount && unit && detail) {
-                    preset.addEventListener("change", function () {
-                        var v = LENGTH_PRESETS[preset.value];
-                        if (!v) return; /* custom: exact controls rule */
-                        applyingPreset = true;
-                        amount.value = v.amount; unit.value = v.unit; detail.value = v.detail;
-                        fireChange(amount); fireChange(unit); fireChange(detail);
-                        applyingPreset = false;
-                    });
-                    [amount, unit, detail].forEach(function (el) {
-                        el.addEventListener("input", syncLengthPreset);
-                        el.addEventListener("change", syncLengthPreset);
-                    });
-                    syncLengthPreset();
-                }
                 ["scribe", "setter"].forEach(function (prefix) {
                     var sel = document.getElementById(prefix + "PhasePreset");
                     if (!sel) return;
@@ -357,8 +295,6 @@
                 promptCarryText: promptCarryText,
                 refreshPipelineStatus: refreshPipelineStatus,
                 goPipeline: goPipeline,
-                lengthPresets: LENGTH_PRESETS,
-                lengthPresetFor: lengthPresetFor,
                 phasePresets: PHASE_PRESETS
             };
 
@@ -367,24 +303,6 @@
                 if (target === "pasteback") return menu.querySelector("#sxUniversalPastebackItem");
                 return menu.querySelector('[data-view-target="' + target + '"]');
             }
-            function switchLink() {
-                var a = document.createElement("a");
-                a.className = "view-nav-item sx-ui-switch-item";
-                a.setAttribute("role", "menuitem");
-                a.href = switchUrl(talkMode ? "classic" : "talk");
-                var span = document.createElement("span");
-                span.className = "view-nav-text";
-                var strong = document.createElement("strong");
-                strong.textContent = talkMode ? "Back to classic" : "Try Talk layout";
-                var small = document.createElement("small");
-                small.textContent = talkMode
-                    ? "Classic interface (?ui=classic)"
-                    : "Talk · Room · Map · People (beta)";
-                span.appendChild(strong);
-                span.appendChild(small);
-                a.appendChild(span);
-                return a;
-            }
             var applying = false;
             function regroup() {
                 var menu = menuEl();
@@ -392,20 +310,13 @@
                 applying = true;
                 try {
                     var old = menu.querySelector(".sx-ui-switch-item");
-                    if (old) old.remove();
-                    if (!talkMode) {
-                        /* Keep the A/B switch at the top, not below the
-                           last view where a tall menu can clip it out of
-                           sight. Classic item order is otherwise intact. */
-                        menu.insertBefore(switchLink(), menu.firstChild || null);
-                        return true;
-                    }
+                    if (old) old.remove(); /* retired layout toggle */
+                    if (!talkMode) return true; /* deck surface */
                     document.body.classList.add("sx-talk-mode");
                     /* Collect items first; anything unlisted keeps its
                        place at the end rather than vanishing. */
                     var placed = [];
                     var frag = document.createDocumentFragment();
-                    frag.appendChild(switchLink());
                     GROUPS.forEach(function (g) {
                         var head = document.createElement("div");
                         head.className = "view-nav-group sx-talk-group";
@@ -439,7 +350,7 @@
             }
 
             /* View button: wrap view-nav's sync once it exists so the
-               button names the Talk group. Classic mode never wraps. */
+               button names the Talk group. */
             function wrapButtonSync(tries) {
                 if (!talkMode) return;
                 var sync = window.SX.sxSyncViewButton;
@@ -489,19 +400,15 @@
                     }, 250);
                 }
                 wrapButtonSync(20);
-                /* A later menu refresh must not silently overwrite the
-                   A/B switch in either layout. Classic mode previously
-                   appended it once at boot and only Talk mode watched
-                   for disturbance, so a rebuilt classic menu could lose
-                   "Try Talk layout" while the module remained bundled. */
+                /* A later menu refresh must not silently undo the
+                   regroup; re-apply if the group headers vanish. */
                 if (window.MutationObserver) {
                     var menu = menuEl();
                     if (menu) {
                         var queued = false;
                         new window.MutationObserver(function () {
                             if (applying || queued) return;
-                            var intact = !!menu.querySelector(".sx-ui-switch-item") &&
-                                (!talkMode || !!menu.querySelector(".sx-talk-group"));
+                            var intact = !talkMode || !!menu.querySelector(".sx-talk-group");
                             if (intact) return;
                             queued = true;
                             setTimeout(function () { queued = false; regroup(); }, 50);

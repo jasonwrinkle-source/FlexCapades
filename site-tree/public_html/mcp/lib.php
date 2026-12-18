@@ -700,6 +700,255 @@ function cap_normalize_agenda($agenda, string $defaultSkin): ?array {
     return $out;
 }
 
+/* Live room configuration (Tier 1+2+3, Jason 2026-12-18): one
+   update_room_config tool with typed, allowlisted fields rides
+   the same event/ack rail as focus. Only the host session's
+   connected chat AI may write (room_binding is minted from the
+   host phone's bind secret; guests never hold one), and the host
+   phone re-validates every field before applying. Identity and
+   consent are NOT configuration: sharing scope, Veil, admission,
+   profiles, and e-sign have no keys here and can never be added
+   as free-form fields — unknown keys reject the whole update.
+   Guide/brief text is host-approval-gated and scrubbed from the
+   server record once ruled on; the host phone regenerates the
+   plan locally, so profiles/ratings never leave it. */
+const CAP_CONFIG_ENUMS = [
+    'facilitator_mode' => ['guide', 'moderate', 'participate'],
+    'form' => ['discussion', 'story'],
+    'operation' => ['exploration', 'cross', 'straight', 'minus', 'full_arc'],
+    'mode' => ['co_explore', 'explore_each_other'],
+    'delivery' => ['oneshot', 'installments'],
+    'presentation' => ['narrated', 'dramatized'],
+    'length_unit' => ['words', 'paragraphs', 'pages', 'minutes', 'chapters'],
+    'detail' => ['concise', 'balanced', 'detailed'],
+];
+const CAP_CONFIG_KEYS = ['facilitator_mode', 'form', 'operation', 'mode',
+    'delivery', 'presentation', 'length', 'length_unit', 'detail',
+    'explicitness', 'timing_steps', 'agenda_topic_ids',
+    'agenda_add_topic_ids', 'agenda_remove_topic_ids',
+    'guide_text', 'brief'];
+
+function cap_config_topic_ids($raw): ?array {
+    if (!is_array($raw) || count($raw) > 200) return null;
+    $out = [];
+    foreach ($raw as $tid) {
+        if (!is_string($tid) || !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $tid)) return null;
+        if (!in_array($tid, $out, true)) $out[] = $tid;
+    }
+    return $out;
+}
+
+/* Returns [config|null, error|null]. Partial updates only: absent
+   keys mean "leave as is", never reset. */
+function cap_sanitize_room_config($raw): array {
+    if (!is_array($raw) || $raw === []) return [null, 'config must name at least one field'];
+    foreach (array_keys($raw) as $k) {
+        if (!in_array($k, CAP_CONFIG_KEYS, true)) {
+            return [null, 'unknown config field: ' . $k
+                . ' (sharing, Veil, admission, identity and e-sign are never live-configurable)'];
+        }
+    }
+    $out = [];
+    foreach (CAP_CONFIG_ENUMS as $k => $allowed) {
+        if (!array_key_exists($k, $raw)) continue;
+        $v = strtolower(trim((string)$raw[$k]));
+        if (!in_array($v, $allowed, true)) {
+            return [null, $k . ' must be one of: ' . implode(', ', $allowed)];
+        }
+        $out[$k] = $v;
+    }
+    if (array_key_exists('length', $raw)) {
+        $v = $raw['length'];
+        if (is_string($v) && preg_match('/^\d{1,5}(?:\.\d)?(?:\s*[-–]\s*\d{1,5}(?:\.\d)?)?$/', trim($v))) {
+            $out['length'] = trim($v);
+        } elseif (is_numeric($v) && $v > 0 && $v <= 100000) {
+            $out['length'] = $v + 0;
+        } else return [null, 'length must be a positive number or range'];
+    }
+    if (array_key_exists('explicitness', $raw)) {
+        $v = $raw['explicitness'];
+        if (!is_numeric($v) || (int)$v != $v || $v < 1 || $v > 5) {
+            return [null, 'explicitness must be an integer 1-5'];
+        }
+        $out['explicitness'] = (int)$v;
+    }
+    foreach (['agenda_topic_ids', 'agenda_add_topic_ids', 'agenda_remove_topic_ids'] as $k) {
+        if (!array_key_exists($k, $raw)) continue;
+        $ids = cap_config_topic_ids($raw[$k]);
+        if ($ids === null) return [null, $k . ' must be at most 200 exact topic IDs'];
+        $out[$k] = $ids;
+    }
+    if (array_key_exists('timing_steps', $raw)) {
+        $steps = $raw['timing_steps'];
+        if (!is_array($steps) || count($steps) > 60) {
+            return [null, 'timing_steps must be at most 60 steps'];
+        }
+        $clean = [];
+        foreach ($steps as $st) {
+            if (!is_array($st)) return [null, 'timing_steps entries are objects'];
+            foreach (array_keys($st) as $sk) {
+                if (!in_array($sk, ['start', 'end', 'activity', 'note', 'topic_ids'], true)) {
+                    return [null, 'unknown timing step field: ' . $sk];
+                }
+            }
+            $start = $st['start'] ?? null; $end = $st['end'] ?? null;
+            foreach ([$start, $end] as $t) {
+                if ($t !== null && (!is_numeric($t) || $t < 0 || $t > 86400)) {
+                    return [null, 'timing step start/end are seconds 0-86400 or null'];
+                }
+            }
+            $ids = cap_config_topic_ids($st['topic_ids'] ?? []);
+            if ($ids === null) return [null, 'timing step topic_ids must be exact topic IDs'];
+            $activity = trim((string)($st['activity'] ?? ''));
+            $note = trim((string)($st['note'] ?? ''));
+            if (mb_strlen($activity) > 160 || mb_strlen($note) > 500) {
+                return [null, 'timing step activity/note too long'];
+            }
+            $clean[] = ['start' => $start === null ? null : $start + 0,
+                'end' => $end === null ? null : $end + 0,
+                'activity' => $activity, 'note' => $note, 'topic_ids' => $ids];
+        }
+        $out['timing_steps'] = $clean;
+    }
+    foreach (['guide_text' => 20000, 'brief' => 8000] as $k => $max) {
+        if (!array_key_exists($k, $raw)) continue;
+        $v = $raw[$k];
+        if (!is_string($v) || mb_strlen($v) > $max) {
+            return [null, $k . ' must be text of at most ' . $max . ' characters'];
+        }
+        $out[$k] = $v;
+    }
+    return [$out, null];
+}
+
+/* Which config writes wait for the host's Allow tap: only
+   consent-weakening changes — guide/brief replacement (limits
+   live there) or raising explicitness. Agenda add/reorder/
+   remove and conduct apply on host-phone ack; the facilitator
+   explores freely and the host vetoes after (Jason 2026-12-18). */
+function cap_config_needs_allow(array $room, array $config): bool {
+    if (array_key_exists('guide_text', $config)
+        || array_key_exists('brief', $config)) return true;
+    if (isset($config['explicitness'])) {
+        $current = $room['config']['explicitness'] ?? null;
+        if ($current === null || $config['explicitness'] > (int)$current) return true;
+    }
+    return false;
+}
+
+/* Public view of a config: guide/brief bodies never echo back —
+   presence, size and hash only. The proposing AI knows its text;
+   the host phone holds the applied copy locally. */
+function cap_config_public($config): ?array {
+    if (!is_array($config)) return null;
+    $out = $config;
+    foreach (['guide_text', 'brief'] as $k) {
+        if (array_key_exists($k, $out)) {
+            $out[$k . '_chars'] = mb_strlen((string)$out[$k]);
+            $out[$k . '_sha256'] = hash('sha256', (string)$out[$k]);
+            unset($out[$k]);
+        }
+    }
+    return $out;
+}
+
+function cap_config_sync_state(array $room): array {
+    $latest = null; $pending = null;
+    foreach (($room['events'] ?? []) as $event) {
+        if (($event['type'] ?? '') !== 'config') continue;
+        $latest = $event;
+        if (($room['decisions'][(string)($event['seq'] ?? '')] ?? null) === null) {
+            $pending = $event;
+        }
+    }
+    $state = 'none';
+    if ($latest !== null) {
+        $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
+        if ($decision === 'approve') $state = 'confirmed';
+        elseif ($decision === 'reject' || $decision === 'superseded') {
+            $state = !empty($room['config']) ? 'confirmed' : 'rejected';
+        } elseif (($latest['host_approval'] ?? '') === 'pending') {
+            $state = 'pending_host_approval';
+        } else $state = 'posted_pending_host_ack';
+    }
+    $pick = function ($e) {
+        return $e === null ? null : [
+            'seq' => $e['seq'] ?? null,
+            'config' => cap_config_public($e['config'] ?? null),
+            'host_approval' => $e['host_approval'] ?? null,
+            'source' => $e['source'] ?? 'mcp-chat',
+        ];
+    };
+    return [
+        'state' => $state,
+        'config' => cap_config_public($room['config'] ?? null),
+        'config_seq' => $room['config_seq'] ?? 0,
+        'latest_request' => $pick($latest),
+        'pending_request' => $pick($pending),
+    ];
+}
+
+/* Merge an approved/host config into the room record. Agenda
+   fields rewrite the canonical agenda the same way the host
+   phone rewrites its sealed agenda; guide/brief bodies are
+   scrubbed to presence markers once applied. */
+function cap_apply_config_to_room(array &$room, array $config): void {
+    $current = is_array($room['config'] ?? null) ? $room['config'] : [];
+    $agendaIds = [];
+    foreach (($room['agenda'] ?? []) as $item) $agendaIds[] = $item['topic_id'];
+    if (isset($config['agenda_topic_ids'])) $agendaIds = $config['agenda_topic_ids'];
+    if (!empty($config['agenda_add_topic_ids'])) {
+        foreach ($config['agenda_add_topic_ids'] as $tid) {
+            if (!in_array($tid, $agendaIds, true)) $agendaIds[] = $tid;
+        }
+    }
+    if (!empty($config['agenda_remove_topic_ids'])) {
+        $agendaIds = array_values(array_diff($agendaIds, $config['agenda_remove_topic_ids']));
+    }
+    if (isset($config['agenda_topic_ids']) || isset($config['agenda_add_topic_ids'])
+        || isset($config['agenda_remove_topic_ids'])) {
+        $room['agenda'] = array_map(function ($tid) use ($room) {
+            return ['skin' => $room['skin'], 'topic_id' => $tid];
+        }, $agendaIds);
+        $config['agenda_topic_ids'] = $agendaIds;
+        unset($config['agenda_add_topic_ids'], $config['agenda_remove_topic_ids']);
+    }
+    foreach (['guide_text', 'brief'] as $k) {
+        if (array_key_exists($k, $config)) {
+            $config[$k . '_chars'] = mb_strlen((string)$config[$k]);
+            $config[$k . '_sha256'] = hash('sha256', (string)$config[$k]);
+            unset($config[$k]);
+        }
+    }
+    $room['config'] = array_merge($current, $config);
+}
+
+function cap_record_config_event(string $bindingToken, array $config): ?array {
+    return cap_store_update('rooms', function (array &$store) use ($bindingToken, $config) {
+        cap_prune_rooms($store);
+        $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+        if (!is_array($binding)) return null;
+        $roomId = $binding['room_id'];
+        if (!isset($store['rooms'][$roomId])
+            || $store['rooms'][$roomId]['status'] !== 'open') return null;
+        $room = &$store['rooms'][$roomId];
+        if (!cap_room_age_gate_ok($room)) return null;
+        $needsAllow = cap_config_needs_allow($room, $config);
+        $room['seq']++;
+        $event = [
+            'seq' => $room['seq'], 'type' => 'config', 'at' => gmdate('c'),
+            'skin' => $room['skin'], 'config' => $config,
+            'source' => 'mcp-chat',
+            'host_approval' => $needsAllow ? 'pending' : 'pending_host_ack',
+        ];
+        $room['events'][] = $event;
+        if (count($room['events']) > 500) {
+            $room['events'] = array_slice($room['events'], -500);
+        }
+        return $event + ['room_code' => $room['room_code']];
+    });
+}
+
 function cap_room_code(): string {
     $alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O/1/I/L
     $code = '';
@@ -738,7 +987,6 @@ function cap_room_sync_state(array $room): array {
         elseif ($decision === 'superseded') {
             $state = $confirmed !== null ? 'confirmed' : 'rejected';
         }
-        elseif (empty($latest['in_agenda'])) $state = 'pending_host_approval';
         else $state = 'posted_pending_host_ack';
     }
     $pick = function ($e) {
@@ -778,8 +1026,7 @@ function cap_append_focus_event(array &$room, string $skin, string $topicId,
         'skin' => $skin, 'topic_id' => $topicId, 'in_agenda' => $inAgenda,
         'source' => $source,
         'host_approval' => $source === 'mcp-chat'
-            ? ($inAgenda ? 'not_required' : 'pending')
-            : 'approved_by_host',
+            ? 'not_required' : 'approved_by_host',
     ];
     if ($clientFocusSeq !== null) $event['client_focus_seq'] = $clientFocusSeq;
     $room['events'][] = $event;
@@ -1248,6 +1495,26 @@ function cap_rating_state_public(array $room, ?int $sinceSeq = null): ?array {
     return $state;
 }
 
+/* Breakout subgroup metadata (Jason, 2026-12-18): a subgroup
+   facilitator creates its own MCP room record for one subgroup of
+   a larger sealed room. Metadata only — parent room code, group
+   id/label, member count. No member names, ratings or profiles
+   are stored here; the facilitator phone scopes every event to
+   its subgroup and forwards group-shared opt-ins only. */
+function cap_sanitize_breakout($raw): ?array {
+    if (!is_array($raw)) return null;
+    $parent = $raw['parent_room_code'] ?? null;
+    $groupId = $raw['group_id'] ?? null;
+    $label = trim((string)($raw['label'] ?? ''));
+    $count = isset($raw['member_count']) ? (int)$raw['member_count'] : 0;
+    if (!is_string($parent) || !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $parent)
+        || !is_string($groupId) || !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $groupId)
+        || $label === '' || mb_strlen($label) > 40
+        || $count < 1 || $count > 200) return null;
+    return ['parent_room_code' => $parent, 'group_id' => $groupId,
+        'label' => $label, 'member_count' => $count];
+}
+
 function cap_room_public(array $room, ?int $sinceSeq = null): array {
     return [
         'room_id' => $room['room_id'], 'room_code' => $room['room_code'],
@@ -1255,6 +1522,7 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'adult_only' => cap_is_adult_skin($room['skin'] ?? null),
         'age_gate_attested_18_plus' => !empty($room['age_gate_attested_18_plus']),
         'host_profile_uuid' => $room['host_profile_uuid'],
+        'breakout' => $room['breakout'] ?? null,
         'status' => $room['status'], 'expires_at' => gmdate('c', $room['expires_at']),
         'acked_seq' => $room['acked_seq'], 'latest_seq' => $room['seq'],
         'room_sync' => cap_room_sync_state($room),
@@ -1264,6 +1532,8 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'meta_sync' => cap_note_sync_state($room, 'meta_feedback'),
         'ghost_sync' => cap_ghost_sync_state($room),
         'proposed_topic_sync' => cap_proposed_topic_sync_state($room),
+        'config' => cap_config_public($room['config'] ?? null),
+        'config_sync' => cap_config_sync_state($room),
         'floor' => $room['floor'] ?? ['holder' => null, 'queue' => [], 'seq' => 0],
         'participants' => $room['participants'] ?? null,
         'rating_state' => cap_rating_state_public($room, $sinceSeq),
@@ -1321,13 +1591,34 @@ function cap_handle_room(array $body): void {
             cap_send_json(400, ['error' => 'invalid_agenda',
                 'error_description' => 'agenda entries are {skin, topic_id} on the room map, max 200']);
         }
+        $initialConfig = null;
+        if (isset($body['config'])) {
+            [$initialConfig, $configError] = cap_sanitize_room_config($body['config']);
+            if ($initialConfig === null) {
+                cap_send_json(400, ['error' => 'invalid_config',
+                    'error_description' => $configError]);
+            }
+            // Host-originated guide/brief bodies stay on the host
+            // phone; only presence markers may ride the create.
+            foreach (['guide_text', 'brief'] as $k) unset($initialConfig[$k]);
+        }
+        $breakout = null;
+        if (isset($body['breakout'])) {
+            $breakout = cap_sanitize_breakout($body['breakout']);
+            if ($breakout === null) {
+                cap_send_json(400, ['error' => 'invalid_breakout',
+                    'error_description' => 'breakout needs parent_room_code, group_id, label and member_count']);
+            }
+            // A subgroup connection carries no whole-room config.
+            $initialConfig = null;
+        }
         $ttl = isset($body['ttl_seconds']) ? (int)$body['ttl_seconds'] : CAP_ROOM_TTL_DEFAULT;
         $ttl = max(300, min(CAP_ROOM_TTL_MAX, $ttl));
         $hostSecret = cap_token(32);
         $bindSecret = cap_token(24);
         $room = cap_store_update('rooms', function (array &$store) use (
                 $skin, $hostProfile, $agenda, $ttl, $hostSecret, $bindSecret,
-                $ageGateAttested) {
+                $ageGateAttested, $initialConfig, $breakout) {
             cap_prune_rooms($store);
             do { $code = cap_room_code(); } while (cap_room_by_code($store, $code));
             $room = [
@@ -1345,6 +1636,8 @@ function cap_handle_room(array $body): void {
                 'expires_at' => time() + $ttl,
                 'seq' => 0, 'acked_seq' => 0, 'events' => [], 'decisions' => [],
                 'current_focus' => null, 'current_reasons' => null,
+                'config' => $initialConfig, 'config_seq' => 0, 'config_client_seq' => 0,
+                'breakout' => $breakout,
             ];
             $store['rooms'][$room['room_id']] = $room;
             return $room;
@@ -1356,7 +1649,7 @@ function cap_handle_room(array $body): void {
         ]);
     }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor', 'host_rating_state', 'host_ghost_state'], true)) {
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config'], true)) {
         $roomId = (string)($body['room_id'] ?? '');
         $secret = (string)($body['host_secret'] ?? '');
         $result = cap_store_update('rooms', function (array &$store) use ($action, $roomId, $secret, $body) {
@@ -1412,6 +1705,7 @@ function cap_handle_room(array $body): void {
                 // them back. (An Allow posts its own host_focus, so
                 // allowing still lands the outside topic.)
                 foreach ($room['events'] as $event) {
+                    if (($event['type'] ?? 'focus') !== 'focus') continue;
                     $k = (string)($event['seq'] ?? '');
                     if (!isset($store['rooms'][$roomId]['decisions'][$k])) {
                         $store['rooms'][$roomId]['decisions'][$k] = 'superseded';
@@ -1608,6 +1902,32 @@ function cap_handle_room(array $body): void {
                 return cap_room_public($store['rooms'][$roomId])
                     + ['deduped' => $prior !== null];
             }
+            if ($action === 'host_config') {
+                if (!empty($room['breakout'])) {
+                    return ['_code' => 403, 'error' => 'breakout_config_forbidden',
+                        'error_description' => 'a subgroup connection cannot write whole-room config'];
+                }
+                /* Host phone forwards its current conduct config
+                   (button changes, agenda edits it made itself) so
+                   room_status always reads the phones' truth.
+                   Guide/brief bodies are stripped: they stay local. */
+                [$hostConfig, $configError] = cap_sanitize_room_config($body['config'] ?? null);
+                if ($hostConfig === null) {
+                    return ['_code' => 400, 'error' => 'invalid_config',
+                        'error_description' => $configError];
+                }
+                foreach (['guide_text', 'brief'] as $k) unset($hostConfig[$k]);
+                $clientSeq = (int)($body['client_config_seq'] ?? 0);
+                if ($clientSeq > 0
+                    && $clientSeq <= (int)($room['config_client_seq'] ?? 0)) {
+                    return cap_room_public($room) + ['deduped' => true];
+                }
+                cap_apply_config_to_room($store['rooms'][$roomId], $hostConfig);
+                if ($clientSeq > 0) {
+                    $store['rooms'][$roomId]['config_client_seq'] = $clientSeq;
+                }
+                return cap_room_public($store['rooms'][$roomId]);
+            }
             if ($action === 'ack') {
                 $seq = (int)($body['seq'] ?? 0);
                 $decision = ($body['decision'] ?? 'approve') === 'reject' ? 'reject' : 'approve';
@@ -1617,6 +1937,16 @@ function cap_handle_room(array $body): void {
                 // request the host already moved past.
                 if ($seq > 0 && $seq <= $room['seq'] && $prior !== 'superseded') {
                     $store['rooms'][$roomId]['decisions'][(string)$seq] = $decision;
+                    if ($decision === 'reject') {
+                        foreach ($store['rooms'][$roomId]['events'] as $ei => $ev2) {
+                            if ((int)($ev2['seq'] ?? 0) === $seq
+                                && ($ev2['type'] ?? '') === 'config'
+                                && isset($ev2['config'])) {
+                                $store['rooms'][$roomId]['events'][$ei]['config'] =
+                                    cap_config_public($ev2['config']);
+                            }
+                        }
+                    }
                     if ($decision === 'approve') {
                         $store['rooms'][$roomId]['acked_seq'] =
                             max($room['acked_seq'], $seq);
@@ -1640,6 +1970,19 @@ function cap_handle_room(array $body): void {
                                         'in_agenda' => false,
                                         'source' => 'proposed-topic',
                                     ];
+                                }
+                            } elseif (($event['type'] ?? '') === 'config') {
+                                cap_apply_config_to_room(
+                                    $store['rooms'][$roomId], $event['config'] ?? []);
+                                $store['rooms'][$roomId]['config_seq'] = $seq;
+                                // Scrub guide/brief bodies from the
+                                // stored event once ruled on.
+                                foreach ($store['rooms'][$roomId]['events'] as $ei => $ev2) {
+                                    if ((int)($ev2['seq'] ?? 0) === $seq
+                                        && isset($ev2['config'])) {
+                                        $store['rooms'][$roomId]['events'][$ei]['config'] =
+                                            cap_config_public($ev2['config']);
+                                    }
                                 }
                             } elseif (($event['type'] ?? 'focus') === 'focus') {
                                 $currentSeq = (int)($room['current_focus']['seq'] ?? 0);
@@ -1690,7 +2033,7 @@ function cap_handle_room(array $body): void {
     }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor, host_rating_state, host_ghost_state or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor, host_rating_state, host_ghost_state, host_config or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {

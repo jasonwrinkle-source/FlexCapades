@@ -1,0 +1,96 @@
+/* Voice lane: host-account LiveKit breakout/reconvene contract. */
+"use strict";
+const assert = require("node:assert");
+const fs = require("node:fs");
+const room = require("../app/js/modules/10h-sentinel-room.js");
+
+function makeHost(n) {
+  const s = new room.Session("host");
+  s.hostId = s.me; s.code = "K7QX";
+  s.info = { distribution: "everyone", sharing: { maxAudience: "group" } };
+  const self = s.member(s.me); self.name = "Host"; self.admitted = true;
+  for (let i = 1; i < n; i++) {
+    const m = s.member("guest-" + i);
+    m.name = "Person" + i; m.admitted = true;
+  }
+  return s;
+}
+const host = makeHost(25);
+assert.strictEqual(room.voiceScopeFor(host), "whole");
+let plan = room.voicePlanFor(host);
+assert.strictEqual(plan.length, 1);
+assert.strictEqual(plan[0].scope, "whole");
+assert.strictEqual(plan[0].seats.length, 26, "25 people + facilitator agent");
+assert.strictEqual(plan[0].seats.at(-1).kind, "agent");
+
+const split = room.planBreakoutGroups(host, 10);
+host.applyBreakoutState(split);
+plan = room.voicePlanFor(host);
+assert.deepStrictEqual(plan.map((b) => b.scope),
+  ["group-1", "group-2", "group-3"]);
+assert.deepStrictEqual(plan.map((b) => b.seats.length), [10, 9, 9],
+  "subgroups 5-10 people plus one facilitator agent each");
+const seatScopes = new Map();
+plan.forEach((b) => b.seats.filter((x) => x.kind === "person")
+  .forEach((x) => { assert.ok(!seatScopes.has(x.id)); seatScopes.set(x.id, b.scope); }));
+assert.strictEqual(seatScopes.size, 25, "every seat in exactly one voice room");
+assert.strictEqual(room.voiceRoomName("K7QX", "group-2"), "capades-K7QX-group-2");
+
+// Veiled seats are anonymous in voice too.
+host.members["guest-1"].veil = true;
+const veiledSeat = room.voicePlanFor(host)
+  .flatMap((b) => b.seats).find((x) => x.id === "guest-1");
+assert.strictEqual(veiledSeat.name, "a participant");
+
+// Capability acceptance: only host-issued, only current scope.
+const client = new room.Session("client");
+client.me = split.groups[1].memberIds[1];
+client.hostId = host.me; client.admitted = true;
+client.applyBreakoutState(split);
+assert.strictEqual(room.voiceScopeFor(client), "group-2");
+client.apply({ kind: "voice", from: "guest-9" },
+  { capability: "x".repeat(30), scope: "group-2" });
+assert.strictEqual(client.voiceCapability, null, "non-host capability rejected");
+client.apply({ kind: "voice", from: host.me },
+  { capability: "y".repeat(30), scope: "group-3" });
+assert.strictEqual(client.voiceCapability, null, "wrong-scope capability rejected");
+client.apply({ kind: "voice", from: host.me },
+  { capability: "z".repeat(30), scope: "group-2" });
+assert.ok(client.voiceCapability, "own subgroup capability accepted");
+// Reconvene clears subgroup capability; scope returns to whole.
+client.applyBreakoutState(Object.assign({}, split,
+  { phase: "reconvene", seq: split.seq + 1 }));
+assert.strictEqual(room.voiceScopeFor(client), "whole");
+assert.strictEqual(client.voiceCapability, null);
+
+// Descriptor carries no secrets; UI budget stays one line.
+assert.deepStrictEqual(
+  room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1",
+    endpoint: "api/voice-token.php", maxParticipants: 12, secret: "no" }),
+  { enabled: true, sessionId: "s1", endpoint: "api/voice-token.php",
+    maxParticipants: 12 });
+assert.strictEqual(room.normalizeVoiceDescriptor({ enabled: false }), null);
+const plainHost = makeHost(3);
+assert.match(room.breakoutHtml(plainHost), /data-room-voice-enable/);
+assert.match(room.breakoutHtml(plainHost), /Split into subgroups \(5-10\)/);
+host.voice = room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1" });
+assert.match(room.breakoutHtml(host), /Join subgroup voice/);
+
+// Server contract: fail closed without tenant config, hashed
+// secrets, scope-bound JWT room, agent identity, caps.
+const php = fs.readFileSync(
+  "site-tree/public_html/hosted/api/voice-token.php", "utf8");
+assert.match(php, /voice_not_configured/);
+assert.match(php, /voice-tenants\.json/);
+assert.match(php, /tenant_key_hash/);
+assert.match(php, /hash_equals/);
+assert.match(php, /'capades-' \. \$row\['room'\] \. '-' \. \$row\['scope'\]/);
+assert.match(php, /agent-/);
+assert.match(php, /voice_room_cap/);
+assert.ok(!php.includes("livekit_api_secret' =>"),
+  "no credential literal in source");
+const relay = fs.readFileSync(
+  "site-tree/public_html/hosted/api/relay.php", "utf8");
+assert.match(relay, /'breakout', 'voice'/,
+  "relay forwards breakout + voice envelopes");
+console.log("voice-breakout: all assertions passed");

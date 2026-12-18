@@ -804,19 +804,19 @@
         intro: intro ? intro.textContent : "",
         detailsLabel: detailsLabel ? detailsLabel.innerHTML : "",
         detailsPlaceholder: details ? details.placeholder : "",
-        detailsHelp: detailsHelp ? detailsHelp.textContent : "",
+        detailsHelp: detailsLabel ? (detailsLabel.getAttribute("title") || "") : "",
         lengthHelp: lengthHelp ? lengthHelp.textContent : "",
         summary: summary ? summary.textContent : "",
         phasesLegend: phasesLegend ? phasesLegend.textContent : "",
         warmup: warmup ? warmup.textContent : "",
         main: main ? main.textContent : "",
         cooldown: cooldown ? cooldown.textContent : "",
-        phasesHelp: phasesHelp ? phasesHelp.textContent : "",
+        phasesHelp: phasesLegend ? (phasesLegend.getAttribute("title") || "") : "",
         expLegend: expLegend ? expLegend.textContent : "",
         expLevels: expLevels ? expLevels.innerHTML : "",
         expOut: expOut ? expOut.textContent : "",
         expSliderLabel: expSlider ? expSlider.getAttribute("aria-label") : "",
-        expHelp: expHelp ? expHelp.textContent : "",
+        expHelp: expLegend ? (expLegend.getAttribute("title") || "") : "",
         briefIntro: briefIntro ? briefIntro.textContent : "",
         cooldownStyle: cooldownStyle ? cooldownStyle.innerHTML : "",
         viewSwitchTip: viewSwitchTip ? viewSwitchTip.getAttribute("data-ui-tooltip") : "",
@@ -842,7 +842,7 @@
     if (detailsLabel) detailsLabel.innerHTML = isDiscussion ? "Discussion details <small>Optional</small>" : o.detailsLabel;
     if (details) details.placeholder = isDiscussion && p && p.detailsPlaceholder ? p.detailsPlaceholder : o.detailsPlaceholder;
     renderDetailsChips("scribeDetailsChips", "scribeDetails", resolveDetailsChips(p && p.detailsChips, "scribe", isDiscussion));
-    text(detailsHelp, isDiscussion && p && p.detailsHelp ? p.detailsHelp : o.detailsHelp);
+    if (detailsLabel) detailsLabel.title = detailsLabel.dataset.uiTooltip = isDiscussion && p && p.detailsHelp ? p.detailsHelp : o.detailsHelp;
     var presHelp = el("scribePresentationHelp");
     if (presHelp) presHelp.textContent = isDiscussion
       ? "Narrated writes continuous prose in one narrator voice. Dramatized uses speaker-labelled turns (NARRATOR + cast) for recorded positions, with narrator-led research."
@@ -853,9 +853,9 @@
     text(warmup, isDiscussion && ph && ph.warmup ? ph.warmup : o.warmup);
     text(main, isDiscussion && ph && ph.main ? ph.main : o.main);
     text(cooldown, isDiscussion && ph && ph.cooldown ? ph.cooldown : o.cooldown);
-    text(phasesHelp, isDiscussion && ph && ph.help ? ph.help : o.phasesHelp);
+    if (phasesLegend) phasesLegend.title = phasesLegend.dataset.uiTooltip = isDiscussion && ph && ph.help ? ph.help : o.phasesHelp;
     text(expLegend, isDiscussion && ex && ex.label ? ex.label : o.expLegend);
-    text(expHelp, isDiscussion && ex && ex.help ? ex.help : o.expHelp);
+    if (expLegend) expLegend.title = expLegend.dataset.uiTooltip = isDiscussion && ex && ex.help ? ex.help : o.expHelp;
     text(briefIntro, isDiscussion && p && p.downloadIntro ? p.downloadIntro : o.briefIntro);
     // The three Scribe tooltips outside the dialog (view switch, Scribe
     // tab, view-nav item) carry the same Literotica copy; swap them
