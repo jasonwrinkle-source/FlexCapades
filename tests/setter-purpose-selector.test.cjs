@@ -1,7 +1,7 @@
 // Setter purpose selector (2026-12-18, Jason's ruling): Quest,
 // Sex, Fores and Dance each carry a second purpose the same topics
 // serve; the selector in Setter switches prompt framing. Third
-// purposes in where genuinely distinct (Quest one-shot, Sex
+// purposes in where genuinely distinct (Sex
 // aftercare debrief, Dance teaching); Fores sermon prep collapses
 // into propagating and is not a third purpose.
 const test = require("node:test");
@@ -14,7 +14,7 @@ const CHIPS = readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8"
 test("four skins carry purposes, defaults prompt-free", () => {
     for (const skin of ["questcapades", "sexcapades", "forescapades", "dancecapades"])
         assert.ok(SETTER.includes(skin + ": ["), skin);
-    for (const label of ["Campaign guide", "Session zero", "One-shot",
+    for (const label of ["Campaign guide", "Session zero",
         "Scene guide", "Negotiation", "Aftercare & debrief",
         "Explore & find common belief", "Propagate / Sunday school",
         "Social dance", "Performance", "Teaching a class"])
@@ -23,11 +23,12 @@ test("four skins carry purposes, defaults prompt-free", () => {
 });
 
 test("non-default purposes carry distinct prompt blocks", () => {
-    for (const head of ["PURPOSE — SESSION ZERO", "PURPOSE — ONE-SHOT",
+    for (const head of ["PURPOSE — SESSION ZERO",
         "PURPOSE — NEGOTIATION", "PURPOSE — AFTERCARE & DEBRIEF",
         "PURPOSE — PROPAGATE", "PURPOSE — PERFORMANCE", "PURPOSE — TEACHING"])
         assert.ok(SETTER.includes(head), head);
     assert.ok(!SETTER.includes("PURPOSE — SERMON"), "no Fores third purpose");
+    assert.ok(!SETTER.includes("ONE-SHOT"), "Quest one-shot removed: campaign at shorter length");
 });
 
 test("purpose block reaches every Setter prompt path", () => {

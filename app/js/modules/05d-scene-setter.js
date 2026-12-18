@@ -380,7 +380,7 @@
         // selector in Setter switches the prompt framing. The
         // default purpose adds nothing, so untouched casts keep
         // byte-identical prompts (same discipline as operations).
-        // Third purposes assessed: Quest one-shot, Sex aftercare
+        // Third purposes assessed: Quest stays session zero / campaign guide (one-shot is campaign at a shorter length, removed 2026-12-18), Sex aftercare
         // debrief and Dance teaching each demand a genuinely
         // different prompt, so they are in; Fores sermon prep
         // collapses into propagating, so it is not a third purpose.
@@ -388,7 +388,6 @@
             questcapades: [
                 { id: "campaign", label: "Campaign guide", prompt: "" },
                 { id: "session_zero", label: "Session zero", prompt: "PURPOSE — SESSION ZERO: This plan is the table's constitution, not a campaign session. Restrict the work to tone, boundaries and expectations agreed before they are needed: what kind of game this is, what is off the table, how character death, dice rulings and spotlight time are handled, and how a player calls a pause. Surface the splits over dice, death and tone now, while they are cheap, and end with the agreements written plainly enough to be quoted back mid-campaign. Do not plan adventures, encounters or plot." },
-                { id: "one_shot", label: "One-shot", prompt: "PURPOSE — ONE-SHOT: This plan serves a single self-contained session with a hard stop. Compress calibration into the first minutes: pre-generated or quickly sketched characters, one clear situation, safety tools named once and used without ceremony. Every topic taken up must pay off inside this session; park anything that needs a campaign to resolve, and close with a complete ending, not a cliffhanger." }
             ],
             sexcapades: [
                 { id: "scene", label: "Scene guide", prompt: "" },

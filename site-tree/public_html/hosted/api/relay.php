@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $ROOM_TTL_SECONDS = 6 * 3600;
 $FREE_JOINERS = 5;
 $MAX_CT_BYTES = 262144; // 256 KB of base64 ciphertext per envelope
-$KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus', 'rating', 'profile', 'share', 'roster', 'nudge', 'reasons', 'comment', 'floor', 'ghost', 'bye', 'breakout', 'voice'];
+$KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus', 'rating', 'profile', 'share', 'roster', 'nudge', 'reasons', 'comment', 'floor', 'ghost', 'bye', 'breakout', 'voice', 'whisper'];
 
 function fail($code, $msg, $extra = []) {
     http_response_code($code);

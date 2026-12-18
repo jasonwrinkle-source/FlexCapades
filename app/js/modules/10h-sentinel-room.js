@@ -2552,6 +2552,7 @@
         this._flashReasonKeys = {};     // topicId|reasonId|flank -> expiry ms
         this.myNudge = null;
         this.comments = [];             // host: received push-to-talk comments
+        this.whispers = [];             // private host/cofacilitator <-> participant words (pairwise sealed, never broadcast)
         this.myComments = [];           // own sent comments, recorded on this device
         this.floor = { holder: null, queue: [], seq: 0 }; // tap-to-identify speaker (host arbitrates)
         this.ghostProposals = {};       // topicId -> own unconfirmed ghost (private)
@@ -3057,6 +3058,30 @@
                         forwardGhostStateToMcp(String(msg.clientId), msg.state);
                     }
                 }
+                break;
+            }
+            case "whisper": {
+                // Private word: pairwise sealed to this phone only.
+                // Sender must be the host, my subgroup facilitator,
+                // or (when I am host/facilitator) a participant
+                // replying. Anyone else is dropped, never shown.
+                if (env.to !== this.me) break;
+                var wText = String(msg.text || "").trim().slice(0, 1000);
+                if (!wText) break;
+                var wGroup = breakoutActive(this) ? ownBreakoutGroup(this) : null;
+                var wFromAuthority = env.from === this.hostId ||
+                    (wGroup && env.from === wGroup.facilitatorId);
+                var wReply = (this.role === "host" || isBreakoutFacilitator(this)) &&
+                    this.members[env.from] && this.members[env.from].admitted &&
+                    (!breakoutActive(this) || this.role === "host" ||
+                     (wGroup && wGroup.memberIds.indexOf(env.from) >= 0));
+                if (!wFromAuthority && !wReply) break;
+                this.whispers = this.whispers || [];
+                if (msg.clientId && this.whispers.some(function (w) { return w.clientId === msg.clientId; })) break;
+                this.whispers.push({ clientId: msg.clientId || null, from: env.from,
+                    name: this.members[env.from] && !this.members[env.from].veil
+                        ? this.members[env.from].name : (env.from === this.hostId ? "Host" : "a participant"),
+                    text: wText, mine: false, at: msg.at || null });
                 break;
             }
             case "bye": {
@@ -5012,6 +5037,12 @@
                 var cta = card.querySelector("[data-room-comment-text]");
                 if (cta && cta.value.trim()) { sendRoomComment(cta.value); cta.value = ""; }
                 else status("Write or speak a comment first.", true);
+            }
+            else if (t.matches("[data-room-send-whisper]")) {
+                var wta = card.querySelector("[data-room-whisper-text]");
+                var wsel = card.querySelector("[data-room-whisper-target]");
+                if (wta && wta.value.trim()) { sendWhisper(wsel ? wsel.value : null, wta.value); wta.value = ""; }
+                else status("Write the private word first.", true);
             }
             else if (t.matches("[data-room-refresh-expected]")) refreshExpectedGroupToRoom().then(function () { status("Expected group sent to the room lobby."); });
             else if (t.matches("[data-room-go-group]")) {
@@ -8129,6 +8160,82 @@
         }
         return html;
     }
+    /* Private word (2026-12-18): host/cofacilitator to one
+       participant, sealed pairwise to that phone — a quiet word
+       about hogging the mic or keeping it clean without a public
+       callout, and the channel a DM uses for private information.
+       The participant can reply on the same channel. Never
+       broadcast, never forwarded to the MCP room record. */
+    function whisperTargets(s) {
+        if (!s) return [];
+        if (s.role === "host") return Object.keys(s.members).filter(function (id) {
+            return id !== s.me && s.members[id].admitted; });
+        if (isBreakoutFacilitator(s)) {
+            var g = ownBreakoutGroup(s);
+            return g ? g.memberIds.filter(function (id) { return id !== s.me; }) : [];
+        }
+        return [];
+    }
+    function sendWhisper(targetId, text) {
+        var s = ui.session;
+        text = String(text || "").trim().slice(0, 1000);
+        if (!s || !text) { status("Write the private word first.", true); return Promise.resolve({ ok: false }); }
+        var isAuthority = s.role === "host" || isBreakoutFacilitator(s);
+        var replyTarget = null;
+        if (!isAuthority) {
+            var g = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+            replyTarget = g ? g.facilitatorId : s.hostId;
+            targetId = replyTarget;
+        }
+        if (!targetId || targetId === s.me ||
+            (isAuthority && whisperTargets(s).indexOf(targetId) < 0)) {
+            status("That participant is not in your private-word reach.", true);
+            return Promise.resolve({ ok: false });
+        }
+        var target = s.members[targetId];
+        var pub = targetId === s.hostId && s.info ? s.info.hostPub : (target && target.pub);
+        if (!pub) { status("That phone has no pairwise key yet; nothing was sent.", true); return Promise.resolve({ ok: false }); }
+        var msg = { clientId: randId("whisper"), text: text, at: new Date().toISOString() };
+        return pairwiseKey(s.pair.privateKey, pub).then(function (k) {
+            return s.post("whisper", msg, targetId, k);
+        }).then(function () {
+            s.whispers = s.whispers || [];
+            s.whispers.push({ clientId: msg.clientId, from: s.me,
+                name: target && !target.veil ? target.name : "a participant",
+                text: text, mine: true, at: msg.at });
+            status("Private word sent sealed — only that phone can read it.");
+            renderLive(true);
+            return { ok: true };
+        }).catch(function (e) {
+            status((e && e.error) || "Private word could not send.", true);
+            return { ok: false };
+        });
+    }
+    function whisperHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        var targets = whisperTargets(s);
+        var list = (s.whispers || []).length
+            ? '<ul class="gw-link-log" data-room-whispers>' + s.whispers.slice(-10).map(function (w) {
+                return "<li>" + (w.mine ? "You → <strong>" + esc(w.name) + "</strong>"
+                    : "<strong>" + esc(w.name) + "</strong> → you") + ": " + esc(w.text) + "</li>";
+              }).join("") + "</ul>" : "";
+        var compose = "";
+        if (targets.length) {
+            compose = '<div class="safety-row"><label class="safety-field"><span>To</span>' +
+                '<select data-room-whisper-target>' + targets.map(function (id) {
+                    var m = s.members[id];
+                    return '<option value="' + esc(id) + '">' +
+                        esc(m && !m.veil ? m.name : "a participant") + "</option>";
+                }).join("") + "</select></label></div>";
+        }
+        return '<div data-room-whisper-panel>' +
+            '<p class="safety-hint"><strong title="Sealed pairwise to one phone. Never broadcast, never in the room record. For a quiet word instead of a public callout, or private information for one player." data-ui-tooltip="Sealed to one phone; never broadcast.">Private word</strong></p>' +
+            list + compose +
+            '<textarea data-room-whisper-text rows="2" maxlength="1000" style="width:100%" ' +
+            'placeholder="' + (targets.length ? "Only they will read this" : "Private reply to the host / facilitator") +
+            '" aria-label="Private word"></textarea>' +
+            '<div class="safety-row"><button type="button" class="action-btn" data-room-send-whisper>Send private word</button></div></div>';
+    }
     function commentHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         var list = "";
@@ -8840,7 +8947,7 @@
             // Connect chat AI sits at the top of Sentinel, above
             // the room code / QR header (Jason, 2026-12-18).
             html = mcpPanelHtml(s) + headerHtml + identityHtml + lobbyHtml + bindingHtml + waitingHtml + pendingHtml + breakoutHtml(s) + topicHtml +
-                floorHtml(s) + commentHtml(s) + shareHtml + nudge + hostHtml + leaveHtml +
+                floorHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + hostHtml + leaveHtml +
                 '<details class="sentinel-disclosure" data-room-details>' +
                 '<summary>Room details</summary>' +
                 agendaHtml + expectedHtml + rosterHtml + identityDetailsHtml(identity) +
@@ -8851,7 +8958,7 @@
             // sharing opt-in, silent nudge, leave. Room code,
             // agenda, roster and receipt wait behind one disclosure.
             html = (s.admitted ? "" : headerHtml) + identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s) + topicHtml +
-                floorHtml(s) + commentHtml(s) + shareHtml + nudge + leaveHtml +
+                floorHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + leaveHtml +
                 '<details class="sentinel-disclosure" data-room-details>' +
                 '<summary>Room details</summary>' +
                 (s.admitted ? headerHtml : "") + agendaHtml + expectedHtml + rosterHtml +

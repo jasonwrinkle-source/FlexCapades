@@ -1098,7 +1098,7 @@
                 ? window.SX.sxSetterOperationFor(profiles.map(function (x) { return x.id; }))
                 : "exploration";
             var purposeOptions = anchorId === "negotiationProfiles" ? ({
-                questcapades: [["campaign","Campaign guide"],["session_zero","Session zero"],["one_shot","One-shot"]],
+                questcapades: [["campaign","Campaign guide"],["session_zero","Session zero"]],
                 sexcapades: [["scene","Scene guide"],["negotiation","Negotiation"],["aftercare_debrief","Aftercare & debrief"]],
                 forescapades: [["explore_common","Explore & find common belief"],["propagate","Propagate / Sunday school"]],
                 dancecapades: [["social","Social dance"],["performance","Performance"],["teaching","Teaching a class"]]
