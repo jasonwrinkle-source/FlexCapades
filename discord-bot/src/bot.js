@@ -161,7 +161,7 @@ async function profileCommand(ix, sub) {
       pictureBuf: pic ? await download(pic) : null, pictureName: pic?.name ?? '',
       scope: ix.options.getString('scope') ?? 'private',
     });
-    await ix.editReply(`Stored **${record.name}** (${record.ratingCount} ratings${record.pictureFile ? ', with picture' : ''}) — scope: **${record.scope}**. ` +
+    await ix.editReply(`Stored **${record.name}** (${record.ratingCount} ratings${record.photoCount ? `, ${record.photoCount} photo${record.photoCount === 1 ? '' : 's'} embedded` : ''}) — scope: **${record.scope}**. ` +
       (record.scope === 'private' ? 'Only you can fetch it: /profile get on your phone, save the file, import it in the app (Scan / Import).'
         : 'Server members can fetch it with /profile get. Revoke anytime: /profile scope private, or /profile delete.'));
   } else if (sub === 'get') {
@@ -172,7 +172,7 @@ async function profileCommand(ix, sub) {
     const files = [new AttachmentBuilder(record.profileBuf, { name: record.profileFile })];
     if (record.pictureBuf) files.push(new AttachmentBuilder(record.pictureBuf, { name: record.pictureFile }));
     await ix.reply({ content: `**${record.name}** (${record.ratingCount} ratings, scope ${record.scope}). Save the profile file on this device, then in the app: + → Scan / Import → choose the file.` +
-      (record.pictureBuf ? ' Picture attached too — set it in profile details after import.' : ''), files, ephemeral: true });
+      (record.photoCount ? ' Photos ride inside the file and attach on import.' : record.pictureBuf ? ' Picture attached too — set it in profile details after import.' : ''), files, ephemeral: true });
   } else if (sub === 'scope') {
     const meta = await profiles.setScope(guildId, ix.user.id, ix.options.getString('scope'));
     await ix.reply({ content: `Scope now **${meta.scope}** for **${meta.name}**.`, ephemeral: true });

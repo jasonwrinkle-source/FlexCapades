@@ -37,13 +37,17 @@ test('private scope: owner only; server scope: members; revoke works', async () 
   const store = new ProfileStore(await mkdtemp(join(tmpdir(), 'prof-')));
   const rec = await store.save('g1', 'u1', { profileBuf: json(quest), profileName: 'j.json',
     pictureBuf: png1x1, pictureName: 'me.png', scope: 'private' });
-  assert.equal(rec.pictureFile, 'picture.png');
+  assert.equal(rec.pictureFile, null, 'picture embedded, no second file');
+  assert.equal(rec.photoCount, 1);
   assert.equal(canFetch(rec, 'u1'), true);
   assert.equal(canFetch(rec, 'u2'), false);
   await store.setScope('g1', 'u1', 'server');
   const loaded = await store.load('g1', 'u1');
   assert.equal(canFetch(loaded, 'u2'), true);
-  assert.ok(loaded.pictureBuf.length > 0);
+  assert.equal(loaded.pictureBuf, null);
+  const embedded = JSON.parse(loaded.profileBuf.toString('utf8'));
+  assert.equal(embedded.photos.length, 1, 'avatar rides inside the one profile file');
+  assert.match(embedded.photos[0].data, /^data:image\/png;base64,/);
   assert.equal((await store.listServerShared('g1')).length, 1);
   await store.setScope('g1', 'u1', 'private');
   assert.equal(canFetch(await store.load('g1', 'u1'), 'u2'), false);

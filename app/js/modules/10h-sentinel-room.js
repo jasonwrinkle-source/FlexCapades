@@ -3691,28 +3691,48 @@
         else if (stepIndex >= 0) this.step = stepIndex;
         return true;
     };
+    /* Easiest approval (2026-12-19): one host tap enrolls a
+       verified new device for its claimed profile — bound seat and
+       co-host preselection follow immediately. Used by Approve on a
+       waiting seat and by the roster Enroll button in auto-admit
+       rooms, where there is no waiting step. */
+    Session.prototype.enrollMemberDevice = function (id) {
+        var m = this.member(id);
+        if (this.role !== "host" || id === this.me || !m.profileUuid ||
+            !m.deviceFp || m.authority !== "new-device") return false;
+        enrollProfileDevice(m.profileUuid, m.deviceFp);
+        m.authority = "enrolled";
+        var rematch = matchPreregistration(loadPreregisteredForRoom(this.code), {
+            profileUuid: m.profileUuid, name: m.name, authority: "enrolled",
+            confirmed: true,
+            entryId: (m.prereg && m.prereg.entryId) || null });
+        if (rematch.status === "bound") {
+            m.prereg = { status: "bound",
+                entryId: rematch.entry.entryId,
+                entryName: rematch.entry.name, warning: "" };
+        }
+        if (m.admitted && !(this._cohostPreselectApplied || {})[id] &&
+            cohostPreselectIds().indexOf(m.profileUuid) >= 0) {
+            this._cohostPreselectApplied = this._cohostPreselectApplied || {};
+            this._cohostPreselectApplied[id] = true;
+            var ids = hostAssignmentOf(this).cohostSeatIds.slice();
+            if (ids.indexOf(id) < 0) ids.push(id);
+            applyHostAssignment(this, { hostSeatId: this.me, cohostSeatIds: ids,
+                seq: hostAssignmentOf(this).seq + 1 },
+                { force: true, requireAdmitted: true });
+            if (this.info) this.info.hostAssignment = cloneJson(hostAssignmentOf(this));
+        }
+        status("Device enrolled for " + (m.name || "that profile") +
+            " — this device may now bind its seat and take checked co-host duties.");
+        this.broadcastRoster().catch(function () {});
+        if (this.info) this.post("info", this.info).catch(function () {});
+        return true;
+    };
     Session.prototype.admit = function (id) {
         var m = this.member(id);
         m.admitted = true;
-        /* Host approval is the enrollment act: a verified signed
-           claim from a new device becomes enrolled for that profile
-           on this host. Without approval (auto-admit rooms) a new
-           device stays unenrolled and gets no bound seat, co-host
-           preselection, or succession priority as that profile. */
-        if (this.role === "host" && id !== this.me && m.profileUuid && m.deviceFp &&
-            m.authority === "new-device") {
-            enrollProfileDevice(m.profileUuid, m.deviceFp);
-            m.authority = "enrolled";
-            var rematch = matchPreregistration(loadPreregisteredForRoom(this.code), {
-                profileUuid: m.profileUuid, name: m.name, authority: "enrolled",
-                confirmed: true,
-                entryId: (m.prereg && m.prereg.entryId) || null });
-            if (rematch.status === "bound") {
-                m.prereg = { status: "bound",
-                    entryId: rematch.entry.entryId,
-                    entryName: rematch.entry.name, warning: "" };
-            }
-        }
+        /* Host approval is the enrollment act (see enrollMemberDevice). */
+        this.enrollMemberDevice(id);
         if (this.role === "host" && id !== this.me && m.profileUuid &&
             m.authority === "enrolled" &&
             !(this._cohostPreselectApplied || {})[id] &&
@@ -5567,6 +5587,10 @@
                 else sendCohostIntent("advance", { dir: -1 });
             }
             else if (t.matches("[data-room-leave]")) leaveRoom();
+            else if (t.matches("[data-room-enroll-device]")) {
+                if (ui.session.role === "host")
+                    ui.session.enrollMemberDevice(t.getAttribute("data-room-enroll-device"));
+            }
             else if (t.matches("[data-room-admit]")) {
                 if (ui.session.role === "host") ui.session.admit(t.getAttribute("data-room-admit"));
                 else sendCohostIntent("admit", { who: t.getAttribute("data-room-admit") });
@@ -8747,6 +8771,12 @@
             if (s.role === "host" && m.admitted && id !== s.me) {
                 html += ' <label title="Checked co-hosts can advance topics, admit waiting seats, set facilitator mode, send private words, and inherit first if you leave. They never receive host-only sharing."><input type="checkbox" data-room-cohost="' +
                     esc(id) + '"' + (isCohost(s, id) ? " checked" : "") + '> Co-host</label>';
+            }
+            if (s.role === "host" && m.admitted && id !== s.me &&
+                m.profileUuid && m.authority === "new-device") {
+                html += ' <button type="button" class="action-btn primary" data-room-enroll-device="' + esc(id) +
+                    '" title="One tap: enroll this device for ' + esc(memberLabel(s, m)) +
+                    '\'s profile. Only do this if it really is them — a shared profile file carries the ID, not authority.">Enroll device</button>';
             }
             if (s.role === "host" && m.admitted && id !== s.me) {
                 html += ' <button type="button" class="action-btn" data-room-reject="' + esc(id) +

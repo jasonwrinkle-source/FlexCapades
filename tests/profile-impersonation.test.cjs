@@ -63,5 +63,9 @@ const U = "123e4567-e89b-12d3-a456-426614174000";
   // Enrollment persists host-locally.
   room.enrollProfileDevice(U, fp);
   assert.strictEqual(room.claimAuthority(U, fp, room.loadProfileDevices()), "enrolled");
+  const fs = require("node:fs");
+  const src = fs.readFileSync(__dirname + "/../app/js/modules/10h-sentinel-room.js", "utf8");
+  assert.ok(src.includes("data-room-enroll-device"), "one-tap Enroll device button in roster");
+  assert.ok(src.includes("enrollMemberDevice"), "enrollment method wired");
   console.log("profile-impersonation ok");
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -59,6 +59,8 @@ export function parseProfileExport(buf, filename = '') {
     skin: String(payload.skin || payload.skinId || 'sexcapades').toLowerCase(),
     app: String(payload.app || ''),
     ratingCount: Object.keys(payload.ratings).length,
+    photoCount: Array.isArray(payload.photos) ? payload.photos.length : 0,
+    payload,
   };
 }
 
@@ -66,6 +68,27 @@ export function validatePicture(buf, filename = '') {
   if (!PICTURE_EXTS.includes(extOf(filename))) throw new Error('picture must be .png, .jpg, .webp, or .gif');
   if (buf.length > MAX_PICTURE_BYTES) throw new Error('picture too large (8 MB max)');
   return true;
+}
+
+const PICTURE_MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif' };
+
+// Avatar/images transport: fold the picture INTO the profile payload
+// photos[] (first = avatar/center photo) so one .CapadesIO file
+// carries everything and app import attaches it automatically —
+// no second file, no manual set-picture step on the phone.
+export function embedPicture(profileBuf, profileName, pictureBuf, pictureName) {
+  validatePicture(pictureBuf, pictureName);
+  const meta = parseProfileExport(profileBuf, profileName);
+  const payload = meta.payload;
+  const data = `data:${PICTURE_MIME[extOf(pictureName)]};base64,${pictureBuf.toString('base64')}`;
+  if (data.length > 6_400_000) throw new Error('picture too large to embed in the profile (about 4.8 MB max) — shrink it and share again');
+  const existing = (Array.isArray(payload.photos) ? payload.photos : [])
+    .filter(ph => ph && typeof ph.data === 'string' && ph.data !== data);
+  payload.photos = [{ data, width: 512, height: 512, cropX: 0.5, cropY: 0.5,
+    cropZoom: 1, cropRotation: 0, cropReady: true, manualCrop: false },
+    ...existing].slice(0, 8);
+  return { buf: Buffer.from(JSON.stringify(payload), 'utf8'),
+    name: 'profile.capadesio', photoCount: payload.photos.length };
 }
 
 export function assertScopeAllowed(meta, scope) {
@@ -95,15 +118,17 @@ export class ProfileStore {
     const dir = this.dir(guildId, userId);
     await rm(dir, { recursive: true, force: true });
     await mkdir(dir, { recursive: true });
-    const profileFile = `profile${extOf(profileName)}`;
-    await writeFile(join(dir, profileFile), profileBuf);
-    let pictureFile = null;
+    let storedBuf = profileBuf, profileFile = `profile${extOf(profileName)}`;
+    const pictureFile = null;
     if (pictureBuf) {
-      pictureFile = `picture${extOf(pictureName)}`;
-      await writeFile(join(dir, pictureFile), pictureBuf);
+      const embedded = embedPicture(profileBuf, profileName, pictureBuf, pictureName);
+      storedBuf = embedded.buf; profileFile = embedded.name;
+      meta.photoCount = embedded.photoCount;
     }
+    await writeFile(join(dir, profileFile), storedBuf);
+    const { payload, ...metaClean } = meta;
     const record = { ownerId: String(userId), guildId: String(guildId), scope,
-      profileFile, pictureFile, ...meta, updatedAt: new Date().toISOString() };
+      profileFile, pictureFile, ...metaClean, updatedAt: new Date().toISOString() };
     await writeFile(join(dir, 'meta.json'), JSON.stringify(record, null, 2));
     return record;
   }
@@ -142,7 +167,7 @@ export class ProfileStore {
     const out = [];
     for (const u of users) {
       const r = await this.load(guildId, u);
-      if (r && r.scope === 'server') out.push({ ownerId: r.ownerId, name: r.name, skin: r.skin, ratingCount: r.ratingCount, hasPicture: Boolean(r.pictureFile) });
+      if (r && r.scope === 'server') out.push({ ownerId: r.ownerId, name: r.name, skin: r.skin, ratingCount: r.ratingCount, hasPicture: Boolean(r.pictureFile || r.photoCount) });
     }
     return out;
   }
