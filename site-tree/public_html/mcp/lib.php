@@ -11,6 +11,7 @@
    participant phone goes through that gate before joining, and
    solo Sex tool calls stay closed. */
 declare(strict_types=1);
+require_once __DIR__ . '/interactions.php';
 
 const CAP_ISSUER = 'https://capades.io/mcp';
 const CAP_RESOURCE = 'https://capades.io/mcp';
@@ -1757,6 +1758,10 @@ function cap_pickup_comments(string $roomId): array {
    once at create and stored only as sha256 hashes. */
 function cap_handle_room(array $body): void {
     $action = (string)($body['action'] ?? '');
+    if (in_array($action, ['ix_ticket','ix_join','ix_poll','ix_reply','ix_leave'], true)) {
+        try { cap_send_json(200, ix_phone($body)); }
+        catch (Throwable $e) { cap_send_json(403, ['error'=>'interaction_unavailable']); }
+    }
     if ($action === 'create') {
         $skin = $body['skin'] ?? null;
         $hostProfile = $body['host_profile_uuid'] ?? null;
@@ -1853,6 +1858,7 @@ function cap_handle_room(array $body): void {
             }
             if ($action === 'close') {
                 $store['rooms'][$roomId]['status'] = 'closed';
+                ix_close($store['rooms'][$roomId]);
                 foreach ($store['bindings'] ?? [] as $k => $b) {
                     if (($b['room_id'] ?? '') === $roomId) unset($store['bindings'][$k]);
                 }
@@ -2047,6 +2053,7 @@ function cap_handle_room(array $body): void {
                         'at' => gmdate('c')];
                     if ($participants !== null) {
                         $store['rooms'][$roomId]['participants'] = $participants;
+                        ix_prune($store['rooms'][$roomId]);
                     }
                 }
                 return cap_room_public($store['rooms'][$roomId]);
