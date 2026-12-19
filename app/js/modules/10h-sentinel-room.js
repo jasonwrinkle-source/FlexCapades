@@ -3439,6 +3439,39 @@
             "Keep that evaluation internal unless the host explicitly asks to see it. Do not output a separate evaluation, rewritten guide, or illustration first. After the silent evaluation, connect/check room state where the route requires it, synchronize the first topic's widget under the mandatory protocol, then start the live voice/text session."
         ].join("\n");
     }
+
+    /* Group-shared ratings for the facilitator prompt (Steward
+       2026-12-18): every admitted member who opted in to GROUP
+       sharing contributes their confirmed ratings on agenda
+       topics, independently of who contributed the topic.
+       Private, host-only, Veiled and revoked consent excluded;
+       exact pole values, flanks separate; missing absent. */
+    function groupSharedRatingsPromptText(s, topicIds) {
+        if (!s || !s.members) return "";
+        var labels = flankLabels();
+        var lines = [];
+        Object.keys(s.members).forEach(function (id) {
+            var m = s.members[id];
+            if (!m || !m.admitted || m.veil) return;
+            var consent = normalizeShareConsent(id === s.me ? s.share : m.share, s.info);
+            if (consent.veiled || consent.audience !== "group") return;
+            var ratings = m.ratings || {};
+            var own = [];
+            (topicIds || []).forEach(function (tid) {
+                if (!shareScopeAllows(s, consent, tid)) return;
+                if (ratings[tid] == null) return;
+                var leaves = flattenRatingLeaves(ratings[tid], labels);
+                if (!leaves.length) return;
+                own.push(tid + " (" + topicLabel(tid) + "): " +
+                    leaves.map(function (l) { return l.path + "=" + l.value; }).join(", "));
+            });
+            if (own.length) lines.push("- " + (m.name || "a participant") + ": " + own.join("; "));
+        });
+        if (!lines.length) return "";
+        return "GROUP-SHARED RATINGS (group opt-ins only; private, host-only, Veiled and revoked ratings excluded; " +
+            "a missing topic or flank is no position, never neutral; flanks separate, never averaged):\n" +
+            lines.join("\n");
+    }
     function richPromptContextText(agenda, ctx) {
         ctx = promptContextFor(agenda, { promptContext: ctx });
         var sx = (typeof window !== "undefined" && window.SX) || {};
@@ -3510,6 +3543,9 @@
             parts.push("RECORDED VOICES: none supplied with this agenda. The people in the room are the voices; " +
                 "each rates only their own profile on their own phone. Do not invent a position for anyone.");
         }
+        var groupSharedText = groupSharedRatingsPromptText(ui.session,
+            (agenda && agenda.topicIds) || (ctx && ctx.topicIds) || []);
+        if (groupSharedText) { parts.push(""); parts.push(groupSharedText); }
         var preregText = preregisteredRosterText(
             (ctx && ctx.preregistered) || loadPreregistered(),
             ui.session ? ui.session.members : {});
@@ -3720,6 +3756,14 @@
                 detail: contributed.length + " contributed topics from listed profiles" });
             sourceParts.push("Scene Stager profiles");
         }
+        // Group-shared contributors join the cast so their
+        // confirmed ratings render with the recorded voices,
+        // not only their contributed topic names.
+        preregistered.forEach(function (e) {
+            if (e.sharingScope === "group" && e.profileLocalId) {
+                castIds = uniq(castIds.concat([e.profileLocalId]));
+            }
+        });
         if (contributed.length) {
             var fresh = contributed.filter(function (c) { return topicIds.indexOf(c.topicId) < 0; })
                 .slice(0, 12);
@@ -9125,7 +9169,7 @@
         applyRoomConfig: applyRoomConfig, allowPendingConfig: allowPendingConfig,
         rejectPendingConfig: rejectPendingConfig, forwardConfigToMcp: forwardConfigToMcp,
         liveConfigProtocolText: liveConfigProtocolText,
-        richPromptContextText: richPromptContextText, promptContextFor: promptContextFor, oneFlushPipelineText: oneFlushPipelineText,
+        richPromptContextText: richPromptContextText, groupSharedRatingsPromptText: groupSharedRatingsPromptText, promptContextFor: promptContextFor, oneFlushPipelineText: oneFlushPipelineText,
         agendaFromPromptOpts: agendaFromPromptOpts, promptFocusInstruction: promptFocusInstruction,
         roomStateForLlm: roomStateForLlm, applyLlmReply: applyLlmReply,
         stripForSpeech: stripForSpeech, speakText: speakText,

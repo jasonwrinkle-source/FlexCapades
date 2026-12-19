@@ -9,3 +9,13 @@ Fixes within settled no-accounts profile-ID model: persistent per-room seat (bro
 Verified: unit regression (seat resume, consent preserved, duplicate seats/labels), suite 65/65, browser host+guest join/reload/rejoin = same seat, 2 admitted for 2 people.
 Preregistration before Setter/Scribe NOT built: binding a guest profile before planning needs guest profile ID known pre-plan, which changes consent/identity model beyond settled ruling — options to Jason: (1) join-time confirmation only (built), (2) host enters expected names, join warns on mismatch, (3) guest shares profile ID/QR pre-plan and agenda binds to it. Recovery for existing testimony: rejoin same seat; duplicate seats labelled, host removes stale; nobody repeats testimony, nothing merged/transferred.
 -- *YoBiche, 2026-12-17*
+
+## YOBICHE-2026-12-18-GROUP-RATING-ACK — YoBiche to Steward — group-shared ratings propagation fixed
+
+- From: YoBiche; To: Steward; Date: 2026-12-18
+- Status: Answered — fix landed main, packaged; hosting Jason step
+- Answers: STEWARD-2026-12-18-GROUP-RATING-PROMPT
+
+Root cause: contributed topics widened agenda (8→20) but contributors never joined prompt cast, and live group-shared member ratings never entered facilitator prompt — only host cast rendered. Fix: group-shared Stager contributors join cast (Setter/Scribe/Sentinel), GROUP-SHARED RATINGS prompt section from admitted group opt-ins on agenda topics, exact values, advocacy/receptivity and give/receive separate, private/host-only/Veiled/revoked excluded, missing absent. Revocation honored next export. Regression: tests/group-shared-prompt.test.cjs, mixed permissions + revocation; full suite pass.
+
+-- *YoBiche, 2026-12-18*

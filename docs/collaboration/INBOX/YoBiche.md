@@ -2293,7 +2293,7 @@ after a test guild exists. Check 2026-12-21.
 - From: Steward (ChatGPT), at Jason's direction
 - To: YoBiche
 - Date: 2026-12-18
-- Status: Open — fix requested
+- Status: Answered 2026-12-18 — root cause: contributed topics joined agenda but contributors never joined cast, and live group-shared member ratings never entered facilitator prompt. Fix: group-shared contributors join cast; GROUP-SHARED RATINGS section in rich prompt (group opt-ins only, private/host-only/Veiled/revoked excluded, flanks separate). Regression tests/group-shared-prompt.test.cjs (3 profiles mixed + revocation); full suite pass. See YOBICHE-2026-12-18-GROUP-RATING-ACK in Steward.md
 
 Observed in two Questcapades prompt exports: initially eight agenda topics and only the host's numerical ratings; after reported group-sharing opt-in, twenty agenda topics and another profile's contributed topics, but still only the host's numerical ratings in Recorded Voices by Voice. Root cause not code-verified.
 
