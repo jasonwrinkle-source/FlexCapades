@@ -5704,6 +5704,7 @@
             '    <div class="safety-row"><label class="safety-field"><span>Join as profile</span>' +
             '    <select data-room-join-profile aria-label="Choose which profile joins this room"></select></label></div>' +
             '    <p class="safety-hint" data-room-join-profile-hint></p>' +
+            '    <p class="safety-hint" data-room-join-diagnostic style="font-family:monospace;font-size:11px;opacity:.75;word-break:break-word"></p>' +
             '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-qr-scan title="Point this phone at the host QR code — then choose which profile joins; no room code or key phrase to type." data-ui-tooltip="Point at the host QR, then choose your profile.">Scan QR code</button>' +
             '    <button type="button" class="action-btn" data-room-qr-photo>Capture / choose QR photo</button>' +
             '    <input type="file" accept="image/*" capture="environment" data-room-qr-file hidden></div>' +
@@ -6161,8 +6162,34 @@
             return m;
         }, null));
         if (activeId) ids[activeId] = true;
+        /* Visible profile tabs are proof a profile is loaded on
+           this device (Jason, 2026-12-19: loaded profile absent
+           from picker, guest only, after three fixes). Union the
+           tab strip itself, so no store-shape mismatch can hide
+           a profile the person can see. A tab profile carrying a
+           sample flag is still offered, labelled sample-flagged:
+           explicitly choosing it to join claims it as their own
+           recording profile (confirmJoin clears the flag); a
+           sample with no tab stays excluded. */
+        var tabProfiles = {};
+        safe(function () {
+            if (typeof document === "undefined") return null;
+            document.querySelectorAll(
+                "#profileTabs [data-profile-tab-id]").forEach(function (el) {
+                var pid = el.getAttribute("data-profile-tab-id");
+                if (!pid) return;
+                var label = el.querySelector("[data-profile-label]");
+                tabProfiles[pid] = String(
+                    (label && (label.getAttribute("data-full-label") ||
+                        label.textContent)) || "").trim();
+                ids[pid] = true;
+            });
+            return null;
+        }, null);
         Object.keys(ids).forEach(function (pid) {
-            if (!pid || flags[pid] === true) return;
+            if (!pid) return;
+            var sampleFlagged = flags[pid] === true;
+            if (sampleFlagged && !tabProfiles.hasOwnProperty(pid)) return;
             var meta = comparisons && comparisons[pid];
             if (meta && (meta.isPseudoProfile === true ||
                     (meta.kind === "group" &&
@@ -6183,8 +6210,12 @@
                 var ident = raw.identities[pid];
                 name = String(ident.defaultName || ident.name || "");
             }
-            out.push({ pid: pid, name: name.trim() || "Unnamed profile",
-                active: pid === activeId });
+            if (!name) name = tabProfiles[pid] || "";
+            var opt = { pid: pid, name: name.trim() || "Unnamed profile",
+                active: pid === activeId };
+            if (sampleFlagged) opt.sampleFlagged = true;
+            if (tabProfiles.hasOwnProperty(pid)) opt.tab = true;
+            out.push(opt);
         });
         var loadedUuids = {};
         out.forEach(function (o) {
@@ -6204,6 +6235,62 @@
         });
         return out;
     }
+    /* Visible picker diagnostic (Jason, 2026-12-19): after three
+       guest-only fixes, the join box itself states what this
+       device sees — build, origin, skin, loaded/saved/tab
+       counts, active profile and its sample flag — so a
+       screenshot is evidence, not another guess. Own device
+       only; nothing here leaves the phone. */
+    function joinPickerDiagnostic(options) {
+        function safe(fn, fallback) {
+            try { var v = fn(); return v == null ? fallback : v; }
+            catch (e) { return fallback; }
+        }
+        var build = safe(function () {
+            var m = document.querySelector(
+                'meta[name="sexcapades-build"]');
+            return m && m.getAttribute("content");
+        }, "?");
+        var origin = safe(function () {
+            return window.location.hostname;
+        }, "?");
+        var skin = safe(function () {
+            return window.SX && window.SX.SX_ACTIVE_SKIN;
+        }, "?");
+        var store = safe(function () {
+            return window.FlexcapadesStore;
+        }, null);
+        var loaded = safe(function () {
+            return Object.keys(store.getAllProfiles() || {}).length;
+        }, -1);
+        var activeId = safe(function () {
+            return store.getActiveProfileId();
+        }, null);
+        var activeName = activeId ? safe(function () {
+            return store.getProfileName(activeId);
+        }, "") : "";
+        var activeSample = activeId ? safe(function () {
+            var f = window.SX.State.getSampleFlags() || {};
+            return f[activeId] === true;
+        }, false) : false;
+        var tabs = safe(function () {
+            return document.querySelectorAll(
+                "#profileTabs [data-profile-tab-id]").length;
+        }, -1);
+        var saved = safe(function () {
+            return savedJoinProfiles().length;
+        }, -1);
+        var names = (options || []).map(function (o) {
+            return o.name + (o.saved ? " (saved)" : "") +
+                (o.sampleFlagged ? " (sample-flagged)" : "");
+        }).join(", ") || "none";
+        return "picker check · build " + build + " · " + origin +
+            " · skin " + skin + " · loaded " + loaded +
+            " · tabs " + tabs + " · saved " + saved +
+            " · active " + (activeName || activeId || "none") +
+            (activeSample ? " (sample-flagged)" : "") +
+            " · offered: " + names;
+    }
     function rememberedJoinProfilePid() {
         try { return window.localStorage.getItem("sxJoinProfilePid") || ""; }
         catch (e) { return ""; }
@@ -6220,13 +6307,15 @@
         if (!sel) return [];
         var prior = sel.value || "";
         var options = joinProfileOptions();
+        var diag = card.querySelector("[data-room-join-diagnostic]");
+        if (diag) diag.textContent = joinPickerDiagnostic(options);
         /* Refresh fires on focus/pointerdown too (a profile may
            load after the join box rendered); rebuilding the
            select under an opening native dropdown can cancel
            it, so only rebuild when the option set changed. */
         var sig = options.map(function (o) {
             return o.pid + "|" + o.name + "|" + (o.active ? 1 : 0) +
-                "|" + (o.saved ? 1 : 0);
+                "|" + (o.saved ? 1 : 0) + "|" + (o.sampleFlagged ? 1 : 0);
         }).join(";");
         if (sel.getAttribute("data-options-sig") === sig && prior) {
             /* Same option set, but a stale guest value must not
@@ -6244,7 +6333,8 @@
         sel.innerHTML = options.map(function (o) {
             return '<option value="' + esc(o.pid) + '">' + esc(o.name) +
                 (o.active ? " (active)" :
-                 o.saved ? " (saved on this device)" : "") + "</option>";
+                 o.saved ? " (saved on this device)" : "") +
+                (o.sampleFlagged ? " (sample-flagged)" : "") + "</option>";
         }).join("") + '<option value="__new__">Join as guest (new profile)</option>';
         /* Named profile is the easy default (Jason, 2026-12-19):
            remembered choice, else active, else first named. Guest
@@ -6291,7 +6381,8 @@
             if (sel) sel.value = hit.pid;
         }
         return hit ? { pid: hit.pid, name: hit.name, isNew: false,
-                       saved: !!hit.saved, skin: hit.skin || "" }
+                       saved: !!hit.saved, skin: hit.skin || "",
+                       sampleFlagged: !!hit.sampleFlagged }
                    : { pid: null, name: "", isNew: true };
     }
     function syncJoinNameFromPicker(card) {
@@ -6340,6 +6431,23 @@
         window.addEventListener("focus", function () {
             refreshJoinProfilePicker(card);
         });
+        /* Profiles may finish loading/restoring after the join
+           box rendered; watch the tab strip and refresh the
+           picker live instead of leaving guest as the only
+           door until some focus event (Jason, 2026-12-19). */
+        try {
+            var tabStrip = document.getElementById("profileTabs");
+            if (tabStrip && typeof MutationObserver === "function") {
+                var tabTimer = null;
+                new MutationObserver(function () {
+                    if (tabTimer) return;
+                    tabTimer = setTimeout(function () {
+                        tabTimer = null;
+                        refreshJoinProfilePicker(card);
+                    }, 150);
+                }).observe(tabStrip, { childList: true, subtree: true });
+            }
+        } catch (e) { /* focus refresh still covers it */ }
         card.querySelector("[data-room-join-profile]").addEventListener("change", function (ev) {
             var sel = ev.target;
             if (sel.value === "__new__") {
@@ -7286,6 +7394,18 @@
             return;
         }
         if (pickedProfile.pid) rememberJoinProfilePid(pickedProfile.pid);
+        if (pickedProfile.pid && pickedProfile.sampleFlagged) {
+            /* Explicitly choosing a tab-visible sample-flagged
+               profile to join claims it as their own recording
+               profile; without clearing the flag the seat would
+               silently fall back to guest (Jason, 2026-12-19). */
+            try {
+                var rawFlags = window.SX && window.SX.State &&
+                    window.SX.State.raw &&
+                    window.SX.State.raw.sampleFlags;
+                if (rawFlags) rawFlags[pickedProfile.pid] = false;
+            } catch (e) { /* identity check below reports truth */ }
+        }
         if (pickedProfile.pid) {
             try {
                 var joinStore = window.FlexcapadesStore;
@@ -11970,6 +12090,7 @@
         savedJoinProfiles: savedJoinProfiles,
         refreshJoinProfilePicker: refreshJoinProfilePicker, selectedJoinProfile: selectedJoinProfile,
         resetGuestExplicit: resetGuestExplicit,
+        joinPickerDiagnostic: joinPickerDiagnostic,
         roomDisplayNameFor: roomDisplayNameFor,
         decodeRoomQrPhoto: decodeRoomQrPhoto,
         normalizeAgenda: normalizeAgenda, agendaQuestions: agendaQuestions,

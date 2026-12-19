@@ -1672,6 +1672,45 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "fresh join attempt defaults back to the named profile");
   delete global.window.Sexcapades2xProfiles;
 
+  // Still guest-only after 1623 (Jason, 2026-12-19): a profile
+  // visible as a tab must be offered even when every store
+  // source misses it or sample-flags it, and the join box
+  // carries a visible diagnostic readout as evidence.
+  global.window.FlexcapadesStore = {
+    getAllProfiles: () => ({}),
+    getActiveProfileId: () => "tab-1",
+    getProfileName: () => ""
+  };
+  global.window.SX = { SX_ACTIVE_SKIN: "flexcapades", State: {
+    getNames: () => ({}), getSampleFlags: () => ({ "tab-1": true }),
+    raw: { comparisons: {}, sampleFlags: { "tab-1": true } } } };
+  global.document = {
+    querySelector: () => null,
+    querySelectorAll: (q) => q.includes("data-profile-tab-id") ? [{
+      getAttribute: (k) => k === "data-profile-tab-id" ? "tab-1" : null,
+      querySelector: () => ({
+        getAttribute: () => "Jason Mark Wrinkle",
+        textContent: "Jason Mark Wrinkle" })
+    }] : []
+  };
+  const tabOpts = room.joinProfileOptions();
+  assert.strictEqual(tabOpts.length, 1,
+    "tab-visible profile offered, never guest-only");
+  assert.strictEqual(tabOpts[0].name, "Jason Mark Wrinkle",
+    "tab label names the offered profile");
+  assert.strictEqual(tabOpts[0].sampleFlagged, true,
+    "sample flag shown, not used to hide a tab profile");
+  const diag = room.joinPickerDiagnostic(tabOpts);
+  assert.match(diag, /picker check/);
+  assert.match(diag, /tabs 1/);
+  assert.match(diag, /sample-flagged/);
+  assert.match(diag, /offered: Jason Mark Wrinkle/);
+  assert.match(roomSrc, /data-room-join-diagnostic/,
+    "diagnostic readout is visible in the join box");
+  assert.match(roomSrc, /rawFlags\[pickedProfile\.pid\] = false/,
+    "explicitly joining as a sample-flagged tab profile claims it");
+  delete global.document;
+
   room._setMcpTransport(null);
   room._ui.session = null;
   room._ui.mcp = null;
