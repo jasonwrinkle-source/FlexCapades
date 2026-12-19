@@ -25,7 +25,8 @@ assert.strictEqual(entries[2].sharingScope, "private", "private by default");
 const pub = room.publicExpectedGroup(entries);
 assert.deepStrictEqual(Object.keys(pub[0]).sort(), ["entryId", "name", "profileUuid", "source"]);
 assert.ok(!JSON.stringify(pub).includes("p1"), "host-local profile id never rides to guests");
-// localOnly listed-profile entries: contribute topics, never public/bound.
+// localOnly listed-profile entries: contribute topics, never public;
+// exact profile ID from the owner's phone unifies (bound), name alone never.
 const localEntries = room.normalizePreregistered([
   { entryId: "listed-alex", name: "Alex", profileUuid: U1, profileLocalId: "p1",
     source: "existing", sharingScope: "group", localOnly: true },
@@ -34,8 +35,8 @@ assert.strictEqual(localEntries[0].localOnly, true);
 assert.deepStrictEqual(room.publicExpectedGroup(localEntries), [],
   "localOnly profiles never ride to guests as expected seats");
 assert.strictEqual(room.matchPreregistration(localEntries,
-  { entryId: "listed-alex", confirmed: true, profileUuid: U1 }).status, "mismatch",
-  "localOnly entry cannot be claimed as a seat");
+  { profileUuid: U1, name: "Alex" }).status, "bound",
+  "same profile ID from own phone unifies with host-loaded copy (Jason 2026-12-18)");
 assert.strictEqual(room.preregisteredRosterText(localEntries, {}), "");
 
 // Contributed topics: group-shared + Veil-allowed + rated only.

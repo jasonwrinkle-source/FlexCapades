@@ -2711,8 +2711,17 @@
                 // Preregistered seat binding: participant-confirmed
                 // claim checked against the expected group carried
                 // in room info (host) — mismatch warns, never merges.
-                var expected = (this.info && this.info.expectedGroup) ||
-                    (this.role === "host" ? loadPreregistered() : []);
+                /* Host matches against EVERY profile loaded in
+                   Scene Stager (localOnly included): a person who
+                   later joins from their own phone presenting the
+                   same profile ID is that loaded profile, unified
+                   under one identifier — not a new guest beside
+                   their own loaded copy. Guests only ever see the
+                   public expected group; loaded names/IDs are not
+                   broadcast to them. */
+                var expected = this.role === "host"
+                    ? loadPreregisteredForRoom(this.code)
+                    : ((this.info && this.info.expectedGroup) || []);
                 var match = matchPreregistration(expected, {
                     entryId: msg.preregEntryId || null,
                     confirmed: !!msg.preregConfirmed,
@@ -4320,7 +4329,10 @@
        with no profile ID binds on confirmation alone. */
     function matchPreregistration(entries, claim) {
         claim = claim || {};
-        var list = normalizePreregistered(entries).filter(function (e) { return !e.localOnly; });
+        /* localOnly = profile loaded on the host device. It is
+           matchable by exact profile ID (unification) even though
+           it is never published to guests as an expected seat. */
+        var list = normalizePreregistered(entries);
         var uuid = typeof claim.profileUuid === "string" && UUID_RE.test(claim.profileUuid)
             ? claim.profileUuid : null;
         var claimed = claim.entryId
@@ -4341,7 +4353,7 @@
                     warning: "Profile mismatch: the expected seat for " + claimed.name +
                         " carries a profile ID, but this phone has no profile ID to match it. Nothing was merged." };
             }
-            if (!claim.confirmed) {
+            if (!claim.confirmed && !(claimed.localOnly && claimed.profileUuid && uuid && claimed.profileUuid === uuid)) {
                 return { status: "match-unconfirmed", entry: claimed,
                     warning: "This looks like the expected seat for " + claimed.name +
                         " — confirm it is you to claim this seat. Nothing is claimed silently." };
@@ -4350,6 +4362,13 @@
         }
         var byUuid = uuid ? list.filter(function (e) { return e.profileUuid === uuid; })[0] : null;
         if (byUuid) {
+            /* Same profile ID presented from the person's own
+               phone IS the same identifier the host loaded:
+               unify automatically, one person addressed once.
+               No ratings merge or move — the live phone is
+               authoritative for its own profile. Name-only
+               resemblance below still never binds silently. */
+            if (byUuid.localOnly) return { status: "bound", entry: byUuid, warning: "" };
             return { status: "match-unconfirmed", entry: byUuid,
                 warning: "Your profile ID matches the expected seat for " + byUuid.name +
                     " — confirm it is you to claim this seat. Nothing is claimed silently." };
@@ -4367,8 +4386,6 @@
         return { status: list.length ? "unregistered" : "none", entry: null, warning: "" };
     }
     function preregisteredRosterText(entries, members) {
-        var list = normalizePreregistered(entries).filter(function (e) { return !e.localOnly; });
-        if (!list.length) return "";
         var liveByEntry = {};
         Object.keys(members || {}).forEach(function (id) {
             var m = members[id];
@@ -4376,12 +4393,22 @@
                 liveByEntry[m.prereg.entryId] = m;
             }
         });
+        /* Loaded (localOnly) profiles are named here only once
+           their owner is live and bound — then as ONE unified
+           person, never as a loaded copy plus a guest. Absent
+           loaded profiles stay unnamed in the prompt. */
+        var list = normalizePreregistered(entries).filter(function (e) {
+            return !e.localOnly || !!liveByEntry[e.entryId];
+        });
+        if (!list.length) return "";
         return "PREREGISTERED expected group (built by the host in Scene Stager before planning; " +
             "an expected person is NOT a live participant until they join and confirm their seat live below — " +
             "never attribute testimony or a rating to an expected-but-absent person): " +
             list.map(function (e) {
                 var live = liveByEntry[e.entryId];
-                return e.name + (live ? " [live as " + (live.name || e.name) + "]"
+                return e.name + (live
+                    ? " [live as " + (live.name || e.name) +
+                      (e.localOnly ? " — same profile the host had loaded, unified under one identifier; address this person once, never as a loaded copy plus a guest" : "") + "]"
                     : " [expected, not yet live]") +
                     (e.source === "placeholder" ? " (invite placeholder)" : "");
             }).join(", ") + ".";
@@ -8844,7 +8871,7 @@
         } else if (myPrereg && myPrereg.status === "bound") {
             bindingHtml = '<p class="safety-hint" data-room-prereg-bound>Preregistered seat confirmed' +
                 (myPrereg.entryName ? " as " + esc(myPrereg.entryName) : "") +
-                ". Rejoining recovers this same seat — no repeat testimony needed.</p>";
+                " — one identifier, addressed once, not a guest beside your own profile. Rejoining recovers this same seat.</p>";
         }
         var isLobby = !s.agenda;
         var lobbyHtml = isLobby
