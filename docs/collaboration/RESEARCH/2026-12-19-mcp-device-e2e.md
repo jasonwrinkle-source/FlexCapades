@@ -2,7 +2,13 @@
 
 Deploy the rebuilt room client and matching PHP endpoints together. Start a fresh room. Older devices cannot participate in the new private protocol. Update all phones before sending private words.
 
-## Facilitator setup
+## Browser-only questions (no installation)
+
+In Private word select one participant, type or paste the question and choose Ask privately. The recipient can answer inline. The reply goes to the original sender. No MCP connection, invitation, API token or extra software is required. This uses the existing pairwise room connection and trusts the initial room roster. Both parties need the updated room client.
+
+This path supports text questions up to 1,000 characters. The room does not send questions or answers to an AI. For a hosted AI question the facilitator must transfer the text manually. Obtain permission before sharing anyone’s private response with a chat. The room relay still sees timing and addressing metadata.
+
+## Optional automated AI facilitator setup
 
 1. Use an MCP client that supports local stdio. Run one Node 22+ process per room with `node scripts/private-room-mcp.cjs` from the checkout. Pass a valid Capades OAuth access token with capades.write through the local process environment as CAPADES_MCP_TOKEN. Keep it out of prompts, logs and source control.
 2. Use the local bind_room tool with the host's room code and binding secret. Select the local tools for private interactions. A hosted-only connector cannot provide this mode.

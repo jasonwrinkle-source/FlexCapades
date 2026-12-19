@@ -300,7 +300,10 @@
         panel.innerHTML =
             '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Scene Stager — room &amp; profiles</h3>' +
             '<p data-group-recording-as></p>' +
-            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan inside the app, then choose your profile.">Scan room QR to join</button></div>' +
+            /* One Start, one Join (Jason, 2026-12-19) — same two
+               doors as Scene Sentinel, no other room-entry buttons. */
+            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
+            '<button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
             '<p data-group-room-shell></p>' +
             '<div data-group-room-qr></div>' +
             '<h4 title="Order is transparent: Host first, checked Co-hosts next. Select Host with the radio or drag to the top; check Co-hosts. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
@@ -374,8 +377,13 @@
                 : sessState
                 ? "Joined room: <strong>" + escHtml(sessState.code) + "</strong> as guest. " +
                   '<button type="button" class="action-btn" data-group-leave-room title="Leave this room on this device; it persists for your return by code or QR. Then create or join a different room." data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
-                : 'No room yet — <button type="button" class="action-btn primary" data-group-create-room>Create room here (code + QR)</button> ' +
-                  "or scan above to join a different room, then arrange the profiles below.";
+                : "No room yet — Start room above, or Join a room someone else started. Then arrange the profiles below.";
+            var startBtn = panel.querySelector("[data-group-create-room]");
+            if (startBtn) {
+                startBtn.disabled = !!(shell || sessState);
+                startBtn.textContent = shell ? "Room open: " + shell.code
+                    : sessState ? "Joined room: " + sessState.code : "Start room";
+            }
             var b = window.__sxCastBuilderHost || null;
             var profiles = b && b.profiles ? b.profiles() : [];
             var store = window.FlexcapadesStore;
@@ -485,13 +493,13 @@
             if (t.hasAttribute && t.hasAttribute("data-group-create-room")) {
                 var roomApi = window.SX && window.SX.sxSentinelRoom;
                 if (!roomApi || !roomApi.createRoomShell) { status("Room tools are still loading — try again in a moment."); return; }
-                t.disabled = true; status("Creating room…");
+                t.disabled = true; status("Starting room…");
                 roomApi.createRoomShell().then(function (sess) {
                     render();
                     status("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Arrange the profiles below or plan when ready; both optional.");
                 }).catch(function (e) {
                     t.disabled = false;
-                    status((e && e.error) || "Could not create the room.", true);
+                    status((e && e.error) || "Could not start the room.", true);
                 });
                 return;
             }
@@ -501,7 +509,7 @@
                 t.disabled = true;
                 Promise.resolve(leaveApi.leaveRoom()).then(function () {
                     render();
-                    status("You left the room — it persists for return by code or QR. Create a room here or scan above to join a different one.");
+                    status("You left the room — it persists for return by code or QR. Start room or Join a room above for a different one.");
                 });
                 return;
             }
@@ -1024,7 +1032,7 @@
         }
         if (!existing && api.leftRoomCode && api.leftRoomCode()) {
             if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
-            say("You left room " + api.leftRoomCode() + " — it persists for return by code or QR. Create a room here or scan above to join a different one.");
+            say("You left room " + api.leftRoomCode() + " — it persists for return by code or QR. Start room or Join a room above for a different one.");
             return Promise.resolve(null);
         }
         say("Opening room…");

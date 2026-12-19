@@ -3707,7 +3707,12 @@
                 if (!wFromAuthority && !wReply) break;
                 this.whispers = this.whispers || [];
                 if (msg.clientId && this.whispers.some(function (w) { return w.clientId === msg.clientId; })) break;
+                if (msg.question && !wFromAuthority) break;
+                if (msg.replyTo && (msg.question || !this.whispers.some(function (w) {
+                    return w.mine && w.question && w.from === env.from && w.clientId === msg.replyTo;
+                }))) break;
                 this.whispers.push({ clientId: msg.clientId || null, from: env.from,
+                    question: !!msg.question, replyTo: msg.replyTo || null,
                     name: this.members[env.from] && !this.members[env.from].veil
                         ? this.members[env.from].name : (env.from === this.hostId ? "Host" : "a participant"),
                     text: wText, mine: false, at: msg.at || null });
@@ -4821,18 +4826,19 @@
             "unknown", "someone", "a participant"].indexOf(
             String(name || "").trim().toLowerCase()) >= 0;
     }
-    function ensureAddressableRoomName(identity) {
+    function ensureAddressableRoomName(identity, nameHint) {
+        /* Never rename a person's profile to Guest-XXXX (Jason,
+           2026-12-19): a generic name stays theirs to change. A
+           real name they typed for the room renames it to that. */
         if (!identity || !identity.recording || !isGenericRoomName(identity.name)) {
             return identity;
         }
-        var seed = String(identity.uuid || identity.pid || "")
-            .replace(/[^A-Za-z0-9]/g, "").slice(-4).toUpperCase();
-        if (seed.length < 4) seed = (seed + "0000").slice(0, 4);
-        var handle = "Guest-" + seed;
+        var hint = String(nameHint || "").trim().replace(/\s+/g, " ").slice(0, 80);
+        if (!hint || isGenericRoomName(hint)) return identity;
         try {
             var store = window.FlexcapadesStore;
             if (store && typeof store.setProfileName === "function") {
-                store.setProfileName(identity.pid, handle);
+                store.setProfileName(identity.pid, hint);
             }
         } catch (e) { /* identity check below reports the truth */ }
         var refreshed = ownProfileIdentity();
@@ -4840,8 +4846,16 @@
     }
     function ensureOwnRecordingProfile(nameHint, opts) {
         var identity = ownProfileIdentity();
-        if (identity.recording && !(opts && opts.forceNew)) return ensureAddressableRoomName(identity);
-        var name = String(nameHint || "").trim().replace(/\s+/g, " ").slice(0, 80) || "Guest";
+        if (identity.recording && !(opts && opts.forceNew)) return ensureAddressableRoomName(identity, nameHint);
+        /* No silent guest creation (Jason, 2026-12-19): a profile
+           is created here ONLY on an explicit tap that says so
+           (Join as guest, with a real typed name). Every other
+           caller — render/sync, notes, ghost confirm, reason
+           tags — gets the identity as-is and fails plainly. */
+        var name = String(nameHint || "").trim().replace(/\s+/g, " ").slice(0, 80);
+        if (!(opts && opts.createExplicit) || !name || isGenericRoomName(name)) {
+            return identity;
+        }
         var createdId = null;
         try {
             if (window.SX && typeof window.SX.sxCreateBlankProfile === "function") {
@@ -4866,7 +4880,7 @@
                 }
             } catch (e) { /* identity check below reports the truth */ }
         }
-        return ensureAddressableRoomName(ownProfileIdentity());
+        return ensureAddressableRoomName(ownProfileIdentity(), name);
     }
     /* Room identity continuity (2026-12-17 live failure: three
        admitted profiles for two people). A seat is one browser +
@@ -5205,6 +5219,29 @@
     function setRatingParticipation(on) {
         var s = ui.session;
         if (!s) return Promise.resolve(null);
+        if (on && !ownProfileIdentity().recording) {
+            var remembered = rememberedJoinProfilePid();
+            var options = joinProfileOptions();
+            var pick = options.filter(function (o) { return o.pid === remembered; })[0] ||
+                options[0] || null;
+            if (!pick) {
+                status("No profile on this device to rate as — load or create your named profile first, or rate from your phone. Nothing was created for you.", true);
+                return Promise.resolve(null);
+            }
+            try {
+                var rateStore = window.FlexcapadesStore;
+                if (rateStore && typeof rateStore.setActiveProfileId === "function")
+                    rateStore.setActiveProfileId(pick.pid);
+                if (window.SX && window.SX.State &&
+                    typeof window.SX.State.setActiveProfileId === "function")
+                    window.SX.State.setActiveProfileId(pick.pid);
+            } catch (e) { /* identity check below reports the truth */ }
+            if (!ownProfileIdentity().recording) {
+                status("Could not activate " + pick.name + " on this device — load your named profile first. Nothing was created for you.", true);
+                return Promise.resolve(null);
+            }
+            rememberJoinProfilePid(pick.pid);
+        }
         s.ratingParticipation = !!on;
         var identity = syncOwnIdentity(s);
         var self = s.member(s.me);
@@ -5515,24 +5552,25 @@
             '<div data-room-home>' +
             '  <div class="safety-row"><label class="safety-field"><span>Your display name</span>' +
             '  <input type="text" data-room-name maxlength="40" placeholder="e.g. Alex"></label></div>' +
-            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell>Create room now (code + QR, casting optional)</button>' +
-            '  <button type="button" class="action-btn" data-room-create>Room options / agenda-first</button>' +
-            '  <button type="button" class="action-btn primary" data-room-qr-scan-home title="Scan the host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan inside the app, then choose your profile.">Scan room QR to join</button>' +
-            '  <button type="button" class="action-btn" data-room-join-open>Join a room</button></div>' +
-            '  <div data-room-create-box hidden>' +
+            /* One Start, one Join (Jason, 2026-12-19): the maze of
+               create/shell/agenda/scan variants is gone. Start room
+               creates the room and shows its QR; a Setter/Scribe
+               plan loads as agenda automatically when one exists,
+               otherwise guests wait in the lobby. Join a room opens
+               the one join path (scan, photo, typed fallback). */
+            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button>' +
+            '  <button type="button" class="action-btn primary" data-room-join-open title="Scan the host QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
+            '  <details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             facilitatorModeHtml() +
-            '    <details class="sentinel-disclosure" data-room-create-details><summary>Room details</summary>' +
             '    <p class="safety-hint" data-room-agenda-summary></p>' +
             '    <label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: holding the code is enough)</span></label>' +
-            '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label></details>' +
-            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell-start>Create room shell now</button>' +
-            '    <button type="button" class="action-btn" data-room-start>Start room with agenda</button></div>' +
-            '  </div>' +
+            '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
+            '  </details>' +
             '  <div data-room-join-box hidden>' +
             '    <div class="safety-row"><label class="safety-field"><span>Join as profile</span>' +
             '    <select data-room-join-profile aria-label="Choose which profile joins this room"></select></label></div>' +
             '    <p class="safety-hint" data-room-join-profile-hint></p>' +
-            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-qr-scan title="Point this phone at the host QR code — then choose which profile joins; no room code or key phrase to type." data-ui-tooltip="Point at the host QR, then choose your profile.">Scan host QR code</button>' +
+            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-qr-scan title="Point this phone at the host QR code — then choose which profile joins; no room code or key phrase to type." data-ui-tooltip="Point at the host QR, then choose your profile.">Scan QR code</button>' +
             '    <button type="button" class="action-btn" data-room-qr-photo>Capture / choose QR photo</button>' +
             '    <input type="file" accept="image/*" capture="environment" data-room-qr-file hidden></div>' +
             '    <div class="qr-camera" data-room-qr-panel hidden>' +
@@ -5830,6 +5868,15 @@
         } catch (e) { /* picker falls back to new guest below */ }
         return out;
     }
+    function rememberedJoinProfilePid() {
+        try { return window.localStorage.getItem("sxJoinProfilePid") || ""; }
+        catch (e) { return ""; }
+    }
+    function rememberJoinProfilePid(pid) {
+        try {
+            if (pid) window.localStorage.setItem("sxJoinProfilePid", pid);
+        } catch (e) { /* picker still defaults to active profile */ }
+    }
     function refreshJoinProfilePicker(card) {
         card = card || ui.root;
         if (!card) return [];
@@ -5840,14 +5887,21 @@
         sel.innerHTML = options.map(function (o) {
             return '<option value="' + esc(o.pid) + '">' + esc(o.name) +
                 (o.active ? " (active)" : "") + "</option>";
-        }).join("") + '<option value="__new__">New guest profile</option>';
-        var keep = options.some(function (o) { return o.pid === prior; }) ||
-            prior === "__new__";
-        sel.value = keep ? prior : (options.length ? options[0].pid : "__new__");
+        }).join("") + '<option value="__new__">Join as guest (new profile)</option>';
+        /* Named profile is the easy default (Jason, 2026-12-19):
+           remembered choice, else active, else first named. Guest
+           sticks only if explicitly chosen while named profiles
+           were on offer — a stale guest value from before profiles
+           loaded must never shadow the person's own profile. */
+        var remembered = rememberedJoinProfilePid();
+        if (options.some(function (o) { return o.pid === prior; })) sel.value = prior;
+        else if (prior === "__new__" && sel.getAttribute("data-guest-explicit") === "1" && options.length) sel.value = "__new__";
+        else if (options.some(function (o) { return o.pid === remembered; })) sel.value = remembered;
+        else sel.value = options.length ? options[0].pid : "__new__";
         var hint = card.querySelector("[data-room-join-profile-hint]");
         if (hint) hint.textContent = options.length
-            ? "Choose who records and comments before joining. Samples and archetypes cannot join."
-            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Scan room QR to join there; otherwise join here as a new guest.";
+            ? "You join, record, and comment as this profile — remembered for next time. Guest is only if none of these is you."
+            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room there; otherwise join here as a guest with your name.";
         syncJoinNameFromPicker(card);
         return options;
     }
@@ -5873,43 +5927,41 @@
         if (window.SX && typeof window.SX.sxOpenSentinel === "function")
             window.SX.sxOpenSentinel();
         card.querySelector("[data-room-join-box]").hidden = false;
-        card.querySelector("[data-room-create-box]").hidden = true;
         refreshJoinProfilePicker(card);
         if (card.scrollIntoView) card.scrollIntoView({ block: "start" });
         return startRoomQrScan(card);
     }
 
     function wire(card, labels) {
-        card.querySelector("[data-room-create]").addEventListener("click", function () {
-            stopRoomQrScan(card);
-            card.querySelector("[data-room-create-box]").hidden = false;
-            card.querySelector("[data-room-join-box]").hidden = true;
-        });
         card.querySelector("[data-room-join-open]").addEventListener("click", function () {
-            card.querySelector("[data-room-join-box]").hidden = false;
-            card.querySelector("[data-room-create-box]").hidden = true;
-            refreshJoinProfilePicker(card);
-        });
-        card.querySelector("[data-room-qr-scan-home]").addEventListener("click", function () {
             openJoinScanner();
         });
-        card.querySelector("[data-room-join-profile]").addEventListener("change", function () {
+        card.querySelector("[data-room-join-profile]").addEventListener("change", function (ev) {
+            var sel = ev.target;
+            if (sel.value === "__new__") {
+                sel.setAttribute("data-guest-explicit", "1");
+                var nameInput = card.querySelector("[data-room-name]");
+                if (nameInput && isGenericRoomName(nameInput.value)) nameInput.value = "";
+                if (nameInput) nameInput.placeholder = "Your name";
+            } else {
+                sel.removeAttribute("data-guest-explicit");
+                rememberJoinProfilePid(sel.value);
+            }
             syncJoinNameFromPicker(card);
-        });
-        card.querySelector("[data-room-start]").addEventListener("click", function () {
-            startHost(card).catch(function (e) { status((e && e.error) || "Could not start the room.", true); });
+            var preview = card.querySelector("[data-room-join-preview]");
+            if (preview) {
+                var picked = selectedJoinProfile(card);
+                preview.innerHTML = picked.pid
+                    ? "You will join, record, and comment as <strong>" + esc(picked.name) +
+                      "</strong>. Change Join as profile above if that is not you. "
+                    : "Joining as a guest creates a new profile on this device under your name above. ";
+            }
         });
         var shellBtn = card.querySelector("[data-room-shell]");
         if (shellBtn) shellBtn.addEventListener("click", function () {
-            card.querySelector("[data-room-create-box]").hidden = false;
             card.querySelector("[data-room-join-box]").hidden = true;
             createRoomShell(card).catch(function (e) {
-                status((e && e.error) || "Could not create the room shell.", true); });
-        });
-        var shellStart = card.querySelector("[data-room-shell-start]");
-        if (shellStart) shellStart.addEventListener("click", function () {
-            createRoomShell(card).catch(function (e) {
-                status((e && e.error) || "Could not create the room shell.", true); });
+                status((e && e.error) || "Could not start the room.", true); });
         });
         card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
             startRoomQrScan(card);
@@ -6043,13 +6095,29 @@
                 if (cta && cta.value.trim()) { sendRoomComment(cta.value); cta.value = ""; }
                 else status("Write or speak a comment first.", true);
             }
+            else if (t.matches("[data-private-answer]")) {
+                var answerId = t.getAttribute("data-private-answer");
+                var answerBox = t.parentNode.querySelector("textarea");
+                var question = ui.session.whispers.find(function (w) {
+                    return !w.mine && w.question && w.clientId === answerId;
+                });
+                if (question && !question.sending && !question.answered && answerBox.value.trim()) {
+                    t.disabled = question.sending = true;
+                    sendWhisper(question.from, answerBox.value, false, question).then(function (result) {
+                        question.sending = false;
+                        question.answered = result.ok;
+                        if (result.ok) question.draft = "";
+                        renderLive(true);
+                    });
+                }
+            }
             else if (t.matches("[data-room-send-whisper]")) {
                 var wta = card.querySelector("[data-room-whisper-text]");
                 var wsel = card.querySelector("[data-room-whisper-target]");
                 if (wta && wta.value.trim()) {
                     var draft = wta.value, owner = ui.session;
                     t.disabled = true;
-                    sendWhisper(wsel ? wsel.value : null, draft).then(function (result) {
+                    sendWhisper(wsel ? wsel.value : null, draft, t.hasAttribute("data-private-question")).then(function (result) {
                         t.disabled = false;
                         var field = card.querySelector("[data-room-whisper-text]");
                         if (result.ok && owner === ui.session && field && field.value === draft) field.value = "";
@@ -6706,10 +6774,12 @@
             var joinIdentityPreview = selectedJoinProfile(ui.root);
             box.innerHTML =
                 '<p class="safety-hint">Room <strong>' + esc(code) + '</strong>, hosted by <strong>' + esc(info.hostName || "the host") + '</strong>. ' +
+                '<span data-room-join-preview>' +
                 (joinIdentityPreview.pid
                     ? "You will join, record, and comment as <strong>" + esc(joinIdentityPreview.name) +
                       "</strong>. Change Join as profile above if that is not you. "
-                    : "Joining as a new guest creates a blank profile on this device to record into. ") +
+                    : "Joining as a guest creates a new profile on this device under your name above. ") +
+                "</span>" +
                 "Your ratings are <strong>private by default</strong> — joining shares nothing. " +
                 (roomShareCeiling(info) === "group"
                     ? "Inside the room you may opt in to share agenda-topic ratings (or explicitly all-map) with the host or the whole group, and revoke any time."
@@ -6778,6 +6848,13 @@
             return;
         }
         var pickedProfile = selectedJoinProfile(card);
+        if (!pickedProfile.pid && isGenericRoomName(myName(card))) {
+            status("Type your name above first — a guest profile is created under your name, never Guest-XXXX.", true);
+            var guestName = card.querySelector("[data-room-name]");
+            if (guestName) guestName.focus();
+            return;
+        }
+        if (pickedProfile.pid) rememberJoinProfilePid(pickedProfile.pid);
         if (pickedProfile.pid) {
             try {
                 var joinStore = window.FlexcapadesStore;
@@ -6793,7 +6870,7 @@
         s.name = myName(card);
         s.ratingParticipation = true;
         var joinIdentity = ensureOwnRecordingProfile(s.name,
-            { forceNew: pickedProfile.isNew });
+            { forceNew: pickedProfile.isNew, createExplicit: pickedProfile.isNew });
         if (joinIdentity && joinIdentity.name) s.name = joinIdentity.name;
         s.profileUuid = joinIdentity && joinIdentity.uuid || null;
         var seat = seatIdFor("client", s.code, joinIdentity);
@@ -8023,7 +8100,7 @@
         if (!ui.root) return null;
         var createBox = ui.root.querySelector("[data-room-create-box]");
         var joinBox = ui.root.querySelector("[data-room-join-box]");
-        if (createBox) createBox.hidden = false;
+        if (createBox) createBox.open = true;
         if (joinBox) joinBox.hidden = true;
         var agenda = useAgenda(ui.root);
         if (typeof ui.root.scrollIntoView === "function") {
@@ -9985,13 +10062,22 @@
         }
         return [];
     }
-    function sendWhisper(targetId, text) {
+    function sendWhisper(targetId, text, question, reply) {
         var s = ui.session;
         text = String(text || "").trim().slice(0, 1000);
         if (!s || !text) { status("Write the private word first.", true); return Promise.resolve({ ok: false }); }
         var isAuthority = s.role === "host" || isCohost(s) || isBreakoutFacilitator(s);
         var replyTarget = null;
-        if (!isAuthority) {
+        if (reply) {
+            var currentGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+            if (!s.whispers.includes(reply) || reply.mine || !reply.question || reply.from !== targetId ||
+                !(targetId === s.hostId || isCohost(s,targetId) ||
+                  (currentGroup && targetId === currentGroup.facilitatorId))) {
+                status("The original facilitator is unavailable. Nothing sent.",true);
+                return Promise.resolve({ok:false});
+            }
+        } else if (!isAuthority) {
+            if (question) return Promise.resolve({ok:false});
             var g = breakoutActive(s) ? ownBreakoutGroup(s) : null;
             var lastWhisper = (s.whispers || []).filter(function (w) { return !w.mine; }).slice(-1)[0];
             replyTarget = g ? g.facilitatorId
@@ -10008,12 +10094,13 @@
         var pub;
         try { pub = directPeer(s,targetId); } catch (_) { pub = null; }
         if (!pub) { status("That phone has no pairwise key yet; nothing was sent.", true); return Promise.resolve({ ok: false }); }
-        var msg = { clientId: randId("whisper"), text: text, at: new Date().toISOString() };
+        var msg = { question: !!question, replyTo: reply ? reply.clientId : null, clientId: randId("whisper"), text: text, at: new Date().toISOString() };
         return pairwiseKey(s.pair.privateKey, pub).then(function (k) {
             return s.post("whisper", msg, targetId, k);
         }).then(function () {
+            if (s !== ui.session || !s.pair) return {ok:false};
             s.whispers = s.whispers || [];
-            s.whispers.push({ clientId: msg.clientId, from: s.me,
+            s.whispers.push({ question: msg.question, replyTo: msg.replyTo, clientId: msg.clientId, from: targetId,
                 name: target && !target.veil ? target.name : "a participant",
                 text: text, mine: true, at: msg.at });
             status("Private word sent sealed — only that phone can read it.");
@@ -10029,9 +10116,22 @@
         if (s.role !== "host" && !s.admitted) return "";
         var targets = whisperTargets(s);
         var list = (s.whispers || []).length
-            ? '<ul class="gw-link-log" data-room-whispers>' + s.whispers.slice(-10).map(function (w) {
+            ? '<ul class="gw-link-log" data-room-whispers>' + s.whispers.filter(function (w,i,all) {
+                return i >= all.length-10 || (w.question && !w.mine && !w.answered);
+              }).map(function (w) {
+                var response = "";
+                if (w.question && !w.mine && w.clientId) {
+                    response = w.answered ? "<p>Answered privately</p>" :
+                        '<div><textarea rows="2" maxlength="1000" aria-label="Private answer" data-answer-draft="'+esc(w.clientId)+'">'+
+                        esc(w.draft || "")+'</textarea><button type="button" class="action-btn" data-private-answer="'+
+                        esc(w.clientId)+'"'+(w.sending ? " disabled" : "")+'>Reply only to '+esc(w.name)+'</button></div>';
+                }
+                var original = w.replyTo && s.whispers.find(function (q) {
+                    return q.question && q.from === w.from && q.clientId === w.replyTo;
+                });
                 return "<li>" + (w.mine ? "You → <strong>" + esc(w.name) + "</strong>"
-                    : "<strong>" + esc(w.name) + "</strong> → you") + ": " + esc(w.text) + "</li>";
+                    : "<strong>" + esc(w.name) + "</strong> → you") + (w.question ? " · Private question" : "") +
+                    (original ? " · Re “"+esc(original.text.slice(0,60))+"”" : "") + ": " + esc(w.text) + response + "</li>";
               }).join("") + "</ul>" : "";
         var compose = "";
         if (targets.length) {
@@ -10048,7 +10148,9 @@
             '<textarea data-room-whisper-text rows="2" maxlength="1000" style="width:100%" ' +
             'placeholder="' + (targets.length ? "Only they will read this" : "Private reply to the host / co-host / facilitator") +
             '" aria-label="Private word"></textarea>' +
-            '<div class="safety-row"><button type="button" class="action-btn" data-room-send-whisper>Send private word</button></div></div>';
+            '<div class="safety-row"><button type="button" class="action-btn" data-room-send-whisper>Send private word</button>' +
+            (targets.length ? '<button type="button" class="action-btn" data-room-send-whisper data-private-question>Ask privately</button>' : "") +
+            '</div><small>Type or paste a question here. Replies stay between these two devices and are not sent to AI.</small></div>';
     }
     /* Tabletop first slice (2026-12-19): DM panels/choices/dice.
        Seat items sealed pairwise to that phone; party room-sealed.
@@ -10333,7 +10435,7 @@
         if (!x || !x.cards) return '<button class="action-btn" type="button" data-ix-action="join">Open session cards</button>';
         var html = (x.group ? '<h3>Subgroup cards</h3>' : '<h3>Session cards</h3>') + '<p>Replies go to the card creator’s chat, including anyone who can see it. Shared answers are visible to everyone who joins. Party content is visible to the service. Private cards require a local facilitator bridge. Cards expire at session close. Copies in chat may remain.</p>' +
             '<button class="action-btn" type="button" data-ix-action="leave">Disconnect cards</button>' +
-            '<details><summary>🔒 Private AI connection</summary><p>Only give this public invitation to the intended facilitator using the local bridge. Compare the verification code directly before sharing sensitive replies. Their AI provider can read replies.</p><code style="overflow-wrap:anywhere">' +
+            '<details><summary>🔒 Private AI connection</summary><p>For browser-only questions, use Private word. The optional AI connection needs a local bridge. Only give this public invitation to the intended facilitator using the local bridge. Compare the verification code directly before sharing sensitive replies. Their AI provider can read replies.</p><code style="overflow-wrap:anywhere">' +
             esc(x.endpoint && x.endpoint.id) + '</code>' +
             (x.verify ? '<p>Compare on both devices</p><code>'+esc(x.verify)+'</code><p><button type="button" data-ix-action="verify">Show verification QR</button></p>' : '')+'</details>';
         ["recipient","party"].forEach(function (scope) {
@@ -11270,12 +11372,20 @@
         var prevText = live.querySelector("[data-room-whisper-text]");
         var prevTarget = live.querySelector("[data-room-whisper-target]");
         var sameSession = live._privateOwner === s.me;
+        if (sameSession) live.querySelectorAll("[data-answer-draft]").forEach(function (field) {
+            var q = s.whispers.find(function (w) { return w.question && !w.mine && w.clientId === field.dataset.answerDraft; });
+            if (q && !q.answered) q.draft = field.value;
+        });
         live._privateOwner = s.me;
         live.innerHTML = html;
         var nextText = live.querySelector("[data-room-whisper-text]");
         var nextTarget = live.querySelector("[data-room-whisper-target]");
         if (sameSession && prevTarget && nextTarget) nextTarget.value = prevTarget.value;
         if (sameSession && prevText && nextText && !!prevTarget === !!nextTarget) nextText.value = prevText.value;
+        if (sameSession) live.querySelectorAll("[data-answer-draft]").forEach(function (field) {
+            var q = s.whispers.find(function (w) { return w.question && !w.mine && w.clientId === field.dataset.answerDraft; });
+            if (q && !q.answered) field.value = q.draft || "";
+        });
         if (ixLocal) ixRestore(live);
 
         var widgetHost = live.querySelector("[data-room-canonical-widget]");

@@ -79,3 +79,42 @@ test("direct room messages require the pairwise key and bound route",async () =>
         count=0;
     }
 });
+
+test("browser question and targeted answer use only the sealed phone relay, without MCP",async () => {
+    const src=require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js","utf8");
+    const envelopes=[];
+    const context={module:{exports:{}},crypto,TextEncoder,TextDecoder,URL,btoa,atob,
+        fetch:async (url,req)=>{
+            assert.doesNotMatch(req.body,/sample-secret/);
+            const env=JSON.parse(req.body);
+            assert.equal(env.kind,"whisper");
+            envelopes.push(env);
+            return {status:200,json:async()=>({ok:true})};
+        }};
+    require("node:vm").runInNewContext(src.replace("module.exports = api;",
+        "module.exports = {api,sendWhisper,whisperHtml};"),context);
+    context.window={location:{href:"https://example.invalid/"}};
+    const {api:room,sendWhisper,whisperHtml}=context.module.exports;
+    const host=new room.Session("host"), guest=new room.Session("client");
+    host.pair=await room.makeKeyPair();
+    guest.pair=await room.makeKeyPair();
+    guest.admitted=true;
+    guest.hostId=host.hostId=host.me;
+    guest.info={hostPub:await room.exportPub(host.pair)};
+    host.members[guest.me]={admitted:true,name:"Guest",pub:await room.exportPub(guest.pair)};
+    room._ui.session=host;
+    assert.match(whisperHtml(host),/Ask privately/);
+    assert.ok((await sendWhisper(guest.me,"<sample-secret>",true)).ok);
+    await guest.handle(envelopes[0]);
+    const q=guest.whispers[0];
+    assert.equal(q.text,"<sample-secret>");
+    assert.match(whisperHtml(guest),/Reply only to/);
+    assert.doesNotMatch(whisperHtml(guest),/<sample-secret>/);
+    room._ui.session=guest;
+    assert.equal((await sendWhisper("other","sample-secret",false,q)).ok,false);
+    assert.ok((await sendWhisper(host.me,"sample-secret reply",false,q)).ok);
+    assert.equal(envelopes.length,2);
+    await host.handle(envelopes[1]);
+    assert.equal(host.whispers[1].replyTo,q.clientId);
+    assert.equal(host.whispers[1].text,"sample-secret reply");
+});
