@@ -810,6 +810,16 @@
             const line = document.createElement("p");
             line.textContent = "Device authentication: checking this device…";
             host.appendChild(line);
+            const syncRow = document.createElement("p");
+            const syncBtn = document.createElement("button");
+            syncBtn.type = "button"; syncBtn.className = "action-btn primary";
+            syncBtn.textContent = "Sync profile via QR";
+            syncBtn.title = "Show this profile as a QR sequence for another device to scan — avatar only, other photos excluded, and the scan authenticates both devices.";
+            syncBtn.addEventListener("click", () => {
+                if (window.SX.sxSyncProfileViaQr) window.SX.sxSyncProfileViaQr(Hy);
+                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxSyncProfileViaQr && window.SX.sxSyncProfileViaQr(Hy));
+            });
+            syncRow.appendChild(syncBtn); host.appendChild(syncRow);
             const pending = api.pendingDeviceClaims ? api.pendingDeviceClaims(profileUuid) : [];
             pending.forEach(claim => {
                 const row = document.createElement("p");

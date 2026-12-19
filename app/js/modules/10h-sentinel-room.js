@@ -5929,6 +5929,46 @@
             return enrollProfileDevice(profileUuid, devicePubFingerprint(id.pub));
         });
     }
+    /* QR profile sync signing (2026-12-19): the sending device
+       signs the profile payload; the receiving device verifies,
+       enrolls the sender's device for that profile, and
+       authenticates its own device — one scan sequence carries
+       profile + device authorization. Private key never travels. */
+    function profileSyncText(profileUuid, ts, payloadJson) {
+        return "capades-profile-sync-v1|" + String(profileUuid || "") +
+            "|" + String(ts || 0) + "|" + String(payloadJson || "");
+    }
+    function signProfileSync(profileUuid, payloadJson) {
+        return deviceIdentity().then(function (id) {
+            if (!id) return null;
+            var ts = Date.now();
+            return crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, id.priv,
+                new TextEncoder().encode(profileSyncText(profileUuid, ts, payloadJson)))
+                .then(function (sig) {
+                    enrollProfileDevice(profileUuid, devicePubFingerprint(id.pub));
+                    return { v: 1, devicePub: id.pub, ts: ts, sig: b64u(sig) };
+                });
+        }).catch(function () { return null; });
+    }
+    function verifyProfileSync(profileUuid, payloadJson, device) {
+        if (!profileUuid || !device || device.v !== 1 || !device.devicePub || !device.sig)
+            return Promise.resolve(false);
+        if (Math.abs(Date.now() - (Number(device.ts) || 0)) > 30 * 60 * 1000)
+            return Promise.resolve(false);
+        var fp = devicePubFingerprint(device.devicePub);
+        if (!fp) return Promise.resolve(false);
+        return crypto.subtle.importKey("jwk", device.devicePub,
+            { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"])
+            .then(function (pub) {
+                return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pub,
+                    unb64u(device.sig),
+                    new TextEncoder().encode(profileSyncText(profileUuid, device.ts, payloadJson)));
+            }).then(function (ok) {
+                if (!ok) return false;
+                enrollProfileDevice(profileUuid, fp);
+                return authenticateThisDevice(profileUuid).then(function () { return true; });
+            }).catch(function () { return false; });
+    }
     function thisDeviceEnrolled(profileUuid) {
         if (!profileUuid) return Promise.resolve(false);
         return deviceIdentity().then(function (id) {
@@ -9973,7 +10013,7 @@
         verifyProfileClaim: verifyProfileClaim, deviceIdentity: deviceIdentity,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
-        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
+        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signProfileSync: signProfileSync, verifyProfileSync: verifyProfileSync, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,
