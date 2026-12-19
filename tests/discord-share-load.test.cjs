@@ -91,7 +91,15 @@ assert.match(conv, /#load-profile=\(\[A-Za-z0-9_-\]\+\)/,
   'deep-link fragment parsed');
 assert.match(conv, /data-load-scan/, 'scan button in share window');
 assert.match(conv, /Scan their QR code/, 'plain scan flow');
-assert.match(conv, /Show a QR code to share/, 'plain show-code flow');
+assert.match(conv, /Make a new QR code/, 'clear new-key button');
+assert.match(conv, /data-key-new/, 'new-key button wired');
+assert.doesNotMatch(conv, /data-key-show/, 'no re-show-spent-code path');
+assert.ok(conv.indexOf('data-key-new') < conv.indexOf('<summary>Advanced'),
+  'new-key button sits above Advanced');
+assert.match(conv, /ALREADY USED — make a new QR code below/,
+  'used one-claim code says so');
+assert.match(conv, /refreshClaimedKeys/, 'claims mark used keys');
+assert.match(conv, /claimedAt/, 'used state recorded locally');
 assert.match(conv, /<details>\s*<summary>Advanced<\/summary>/,
   'advanced collapsed');
 assert.ok(conv.indexOf('data-load-scan') < conv.indexOf('<summary>Advanced'),

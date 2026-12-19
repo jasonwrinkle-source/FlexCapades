@@ -715,7 +715,8 @@
                 revokedAt: mine && mine.revokedAt || 0,
                 scope: mine && mine.scope || "", viewUntil: mine && mine.viewUntil || 0,
                 autoUpdate: !mine || mine.autoUpdate !== false,
-                keysActive: keys.filter(k => !k.revoked && k.exp > Date.now()).length,
+                keysActive: keys.filter(k => !k.revoked && k.exp > Date.now() &&
+                    (k.reusable || !k.claimedAt)).length,
                 keysRevoked: keys.filter(k => k.revoked).length,
                 keysTotal: keys.length, window: sxSharingWindow() };
         }
@@ -965,7 +966,7 @@
                 It loads this profile in one tap — no copying, no Discord login.</p>
                 <img alt="QR key code" style="width:min(80vw,420px);height:auto;display:none;margin:0 auto"/>
                 <p data-key-meta role="status"></p>
-                <p><button type="button" data-key-show class="action-btn primary">Show a QR code to share</button></p>
+                <p><button type="button" data-key-new class="action-btn primary">Make a new QR code</button></p>
                 <h3>Load someone's profile</h3>
                 <p><button type="button" data-load-scan class="action-btn primary">Scan their QR code</button></p>
                 <details>
@@ -1046,9 +1047,12 @@
                 list.textContent = keys.length
                     ? keys.map(k => (k.revoked ? "✕ " : "• ") + k.label + " — " + k.mode +
                         (k.reusable ? ", reusable" : ", one claim") +
-                        (k.revoked ? ", revoked" : k.exp < Date.now() ? ", expired" : ", active")).join("\n")
-                    : "No QR keys yet — mint one below.";
+                        (k.revoked ? ", revoked" : k.exp < Date.now() ? ", expired"
+                            : k.claimedAt && !k.reusable ? ", used" : ", active")).join("\n")
+                    : "No QR keys yet — make one above.";
                 list.style.whiteSpace = "pre-line";
+                dlg.querySelector("[data-key-new]").textContent = keys.length
+                    ? "Make a new QR code" : "Show a QR code to share";
                 if (!keys.length) {
                     dlg.querySelector("[data-key-pos]").textContent = "";
                     dlg.querySelector("[data-key-intro]").textContent =
@@ -1066,7 +1070,10 @@
                 img.src = qrUrl; img.style.display = "block"; dl.hidden = false;
                 dlg.querySelector("[data-key-meta]").textContent =
                     k.label + " — " + k.mode + (k.reusable ? ", reusable until revoked" : ", one claim") +
-                    (k.revoked ? ", REVOKED" : k.mode === "temporary"
+                    (k.revoked ? ", REVOKED" : k.claimedAt && !k.reusable
+                        ? ", ALREADY USED — make a new QR code below"
+                        : k.exp < Date.now() ? ", expired — make a new QR code below"
+                        : k.mode === "temporary"
                         ? ", expires " + new Date(k.exp).toLocaleString() : ", permanent") +
                     (k.pushed === false ? " · Steward push queued (retrying)" : " · tracked by Steward");
                 dlg.dataset.shownKeyId = k.keyId;
@@ -1115,12 +1122,33 @@
                         : "Code ready; Steward push queued — it retries automatically. " + entry.pushError;
                 } catch (e) { status.textContent = e.message; }
             }
-            dlg.querySelector("[data-key-show]").addEventListener("click", async () => {
-                const keys = sxLocalJson(SX_QR_KEYS_KEY, [])
-                    .filter(k => k.profileId === profileId && !k.revoked && k.exp > Date.now());
-                if (keys.length) { shown = Number.MAX_SAFE_INTEGER; await renderKeys(); return; }
+            // Clear new-key path (Jason, 2026-12-19): a temporary
+            // code is one claim, so once it is used the window must
+            // offer a fresh one plainly — never just re-show the
+            // spent code. This button always mints a new temporary
+            // key; permanent sync cards stay under Advanced.
+            dlg.querySelector("[data-key-new]").addEventListener("click", async () => {
                 await mint("temporary");
             });
+            // Mark one-claim keys Steward says were claimed, so a
+            // used code reads USED instead of looking active. Best
+            // effort: an unshared profile simply has no claims yet.
+            async function refreshClaimedKeys() {
+                try {
+                    const claims = await sxDiscordClaims(pid);
+                    const used = new Set(claims.map(c => c.keyId).filter(Boolean));
+                    if (!used.size) return;
+                    let changed = false;
+                    const keys = sxLocalJson(SX_QR_KEYS_KEY, []).map(k => {
+                        if (k.profileId === profileId && used.has(k.keyId) && !k.claimedAt) {
+                            changed = true;
+                            return Object.assign({}, k, { claimedAt: Date.now() });
+                        }
+                        return k;
+                    });
+                    if (changed) { sxSaveLocalJson(SX_QR_KEYS_KEY, keys); await renderKeys(); }
+                } catch (e) { /* not shared yet / Steward down */ }
+            }
             dlg.querySelector("[data-key-permanent]").addEventListener("click", () => mint("permanent"));
             dlg.querySelector("[data-key-temporary]").addEventListener("click", () => mint("temporary"));
             dlg.querySelector("[data-key-revoke]").addEventListener("click", async () => {
@@ -1184,6 +1212,7 @@
             dlg.addEventListener("close", () => dlg.remove());
             dlg.showModal();
             renderKeys();
+            refreshClaimedKeys();
             sxFlushStewardQueue().catch(() => {});
         }
         window.SX.sxDiscordShareDialog = sxDiscordShareDialog;
