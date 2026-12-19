@@ -161,17 +161,17 @@ function makeHost(n) {
   room._ui.session = null; room._ui.mcp = null;
 
   // Minimal UI budget.
-  const guestHtml = room.breakoutHtml(client);
+  const guestHtml = room.breakoutHtml(client, "main");
   assert.match(guestHtml, /Group 2/);
   assert.ok(!guestHtml.includes("data-room-breakout-start"));
   assert.ok(!guestHtml.includes("data-room-breakout-reconvene"));
   assert.ok(!guestHtml.includes("data-room-breakout-copy"),
     "non-facilitator guest gets no controls");
-  assert.match(room.breakoutHtml(facSession), /data-room-breakout-copy/);
-  assert.match(room.breakoutHtml(host), /data-room-breakout-reconvene/);
+  assert.match(room.breakoutHtml(facSession, "controls"), /data-room-breakout-copy/);
+  assert.match(room.breakoutHtml(host, "controls"), /data-room-breakout-reconvene/);
   const plainHost = makeHost(3);
-  assert.match(room.breakoutHtml(plainHost), /data-room-breakout-start/);
-  assert.strictEqual(room.breakoutHtml(client), guestHtml);
+  assert.match(room.breakoutHtml(plainHost, "controls"), /data-room-breakout-start/);
+  assert.strictEqual(room.breakoutHtml(client, "main"), guestHtml);
 
   // Server contract: breakout metadata sanitized, subgroup config
   // refused both doors, no tool-description change (no refresh).

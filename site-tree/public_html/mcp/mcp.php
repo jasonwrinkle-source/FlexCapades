@@ -1967,6 +1967,9 @@ function call_tool(string $name, array $args, array $auth): array {
             }
         }
         $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
+        if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
+            throw new RuntimeException('console-only host room has no rating profile; participants rate on their own phones');
+        }
         // Widget-carried profile_uuid is verified, never trusted alone.
         if (!empty($args['profile_uuid'])
             && $args['profile_uuid'] !== $partition['profile_uuid']) {
@@ -2000,6 +2003,9 @@ function call_tool(string $name, array $args, array $auth): array {
     }
     if ($name === 'get_ratings') {
         $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
+        if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
+            throw new RuntimeException('console-only host room has no rating profile to read');
+        }
         $includeAdult = !empty($partition['room'])
             && cap_is_adult_skin($partition['room']['skin'] ?? null)
             && cap_room_age_gate_ok($partition['room']);
@@ -2026,6 +2032,9 @@ function call_tool(string $name, array $args, array $auth): array {
     }
     if ($name === 'export_receipt') {
         $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
+        if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
+            throw new RuntimeException('console-only host room has no rating profile or receipt');
+        }
         $skin = !empty($args['skin']) ? (string)$args['skin'] : null;
         $includeAdult = !empty($partition['room'])
             && cap_is_adult_skin($partition['room']['skin'] ?? null)

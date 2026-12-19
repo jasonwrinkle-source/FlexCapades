@@ -249,8 +249,8 @@ const tick = () => new Promise(r => setImmediate(r));
         assert.match(roomSrc, /data-room-mcp-status/);
         // Connect chat AI is at the top of the host Sentinel room,
         // above the room code / QR header (Jason, 2026-12-18).
-        assert.match(roomSrc, /html = mcpPanelHtml\(s\) \+ headerHtml/);
-        assert.ok(!roomSrc.includes("hostHtml += mcpPanelHtml"), "Connect panel not buried in host controls");
+        assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml/, "Connect panel inside Room controls drawer");
+        assert.match(roomSrc, /data-room-controls-drawer/, "one Room controls drawer");
         // Panel builder itself refuses non-hosts, so a guest render
         // can never surface binding setup.
         assert.match(roomSrc, /function mcpPanelHtml\(s\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/);

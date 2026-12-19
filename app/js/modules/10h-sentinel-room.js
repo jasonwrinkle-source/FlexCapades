@@ -358,6 +358,22 @@
         var id = memberId || s.me;
         return hostAssignmentOf(s).cohostSeatIds.indexOf(id) >= 0;
     }
+    /* Role and profile are separate (Jason, 2026-12-19):
+       host/co-host is permission to run the room; a profile is
+       whose ratings a device records. A console-only device has
+       the permission without claiming a profile or rating. */
+    function canControlRoom(s) {
+        return !!(s && (s.role === "host" || isCohost(s)));
+    }
+    function isConsoleOnly(s) {
+        return !!(s && s.ratingParticipation === false);
+    }
+    function memberConsoleOnly(s, memberId) {
+        if (!s) return false;
+        if ((memberId || s.me) === s.me) return isConsoleOnly(s);
+        var m = s.members && s.members[memberId];
+        return !!(m && m.consoleOnly);
+    }
     function orderedMemberIds(s) {
         if (!s) return [];
         var a = hostAssignmentOf(s);
@@ -631,7 +647,9 @@
         if (!Number.isFinite(size) || size < 3) size = BREAKOUT_DEFAULT_SIZE;
         size = Math.min(20, size);
         var admitted = Object.keys(s.members || {}).filter(function (id) {
-            return s.members[id] && s.members[id].admitted;
+            // Console-only seats run the room; rating participants
+            // form subgroups (host person joins from their phone).
+            return s.members[id] && s.members[id].admitted && !s.members[id].consoleOnly;
         });
         if (!admitted.length) return null;
         var count = Math.max(1, Math.ceil(admitted.length / size));
@@ -686,7 +704,8 @@
     function breakoutWithMember(s, memberId) {
         // Late joiner during breakout: smallest group, never a
         // facilitator by arrival.
-        if (!breakoutActive(s) || breakoutGroupFor(s, memberId)) return null;
+        if (!breakoutActive(s) || breakoutGroupFor(s, memberId) ||
+            (s.members[memberId] && s.members[memberId].consoleOnly)) return null;
         var next = cloneJson(s.breakout);
         var target = next.groups.slice().sort(function (a, b) {
             return a.memberIds.length - b.memberIds.length;
@@ -764,7 +783,9 @@
     function voicePlanFor(s) {
         if (!s) return [];
         var admitted = Object.keys(s.members || {}).filter(function (id) {
-            return s.members[id] && s.members[id].admitted;
+            // Console-only seats run the room; rating participants
+            // form subgroups (host person joins from their phone).
+            return s.members[id] && s.members[id].admitted && !s.members[id].consoleOnly;
         });
         function seat(id) {
             var m = s.members[id];
@@ -1139,7 +1160,7 @@
         return { delimited: true, invalid: false, breadcrumb: crumb, text: text };
     }
     /* Breadcrumb capture extends existing notes (2026-12-16): a
-       private note on the host profile, structured prefix carrying
+       private note in host custody (host profile when that device rates; host-device queue when console-only), structured prefix carrying
        classification/provenance. Participant-owned wording, host
        custody; never shared, never canonical map content. */
     function breadcrumbNoteText(crumb) {
@@ -1159,9 +1180,15 @@
             !topicCatalog().some(function (t) { return t.id === crumb.topicId; })) {
             return { ok: false, error: "unknown-topic" };
         }
+        var note = breadcrumbNoteText(crumb);
+        if (isConsoleOnly(s)) {
+            s.breadcrumbs = s.breadcrumbs || [];
+            s.breadcrumbs.push(Object.assign({}, crumb, { note: note, at: new Date().toISOString() }));
+            status("Breadcrumb queued on this host device — no profile is claimed by this console.");
+            return { ok: true, breadcrumb: crumb, note: note, queued: true };
+        }
         var identity = ensureOwnRecordingProfile(s.name);
         if (!identity.pid) return { ok: false, error: "not-recording" };
-        var note = breadcrumbNoteText(crumb);
         var ok = false;
         try {
             ok = !!(window.SX && window.SX.State &&
@@ -1212,6 +1239,11 @@
             if (!topicCatalog().some(function (t) { return t.id === note.topicId; }) &&
                 !topicReasonGroups(note.topicId).length) {
                 return { ok: false, error: "unknown-topic" };
+            }
+            if (isConsoleOnly(s)) {
+                s.sessionNotes.push(Object.assign({}, note, { at: new Date().toISOString() }));
+                status("Note queued on this host device — no profile is claimed by this console.");
+                return { ok: true, note: note, queued: true };
             }
             var identity = ensureOwnRecordingProfile(s.name);
             if (!identity.pid) return { ok: false, error: "not-recording" };
@@ -1598,6 +1630,10 @@
         var topicId = s.focus.topicId;
         var proposal = ownGhostProposal(topicId);
         if (!proposal) return { ok: false, error: "no-ghost" };
+        if (isConsoleOnly(s)) {
+            status("Console only — choose Rate on this device before confirming a ghost rating.", true);
+            return { ok: false, error: "console-only" };
+        }
         var identity = ensureOwnRecordingProfile(s.name);
         if (!identity.pid) {
             status("Not recording — load your own profile before confirming a ghost rating.", true);
@@ -1662,7 +1698,7 @@
     }
     function ghostPanelHtml(s, topicId) {
         var proposal = s && topicId ? (s.ghostProposals || {})[topicId] : null;
-        if (!proposal || (s.role !== "host" && !s.admitted)) return "";
+        if (!proposal || isConsoleOnly(s) || (s.role !== "host" && !s.admitted)) return "";
         var labels = flankLabels();
         var flankName = function (flank) {
             if (flank === "give") return "Give";
@@ -1914,8 +1950,8 @@
             "Single-pole topics (appendix: single topic, pole_key=self, labelled this appeals): one appeal dimension. Advocacy is arguing the appeal, receptivity is hearing the appeal case; a negative position is aversion, missing is no position. Never use give/receive on a single or named-pole topic — give/receive belongs only to give/receive topics (for example run/play seats). Recorded reasons on a single topic explain attraction; if a person explains aversion or a reason the list does not carry, do not force a near match — that is breadcrumb material below.",
             "PRODUCTIVE MEANDERING — evaluate silently as you go: are we still clarifying the current mapped question, discovering why a participant holds their position, or revealing a meaningful similarity/complementarity/disagreement? Have we discovered a missing reason, pole, or topic? Or are we pursuing an increasingly narrow tangent without advancing discovery? Productive within the topic: continue. Another existing topic fits better: use the topic-transition protocol, no host approval needed. Genuinely outside the map: breadcrumb it and return naturally to the mapped discussion, unless the participants deliberately choose the tangent. No rigid turn limits; do not suppress meaningful spontaneous discovery.",
             "BREADCRUMBS — discoveries beyond the map. Distinguish: an existing reason (already adequately represented — highlight it, no breadcrumb); an additional reason (a rationale the existing reasons do not capture); an additional pole (a distinct position the topic cannot represent); an additional topic (a question/dimension not represented elsewhere). When conversation moves beyond what the map can represent, briefly echo the discovery back and confirm before recording, for example: \"It sounds like we have discovered a reason that is not represented on this map: you value the continuity of the friendships more than the continuity of the fictional story. Is that a fair description of what you mean?\" Only classify it missing if the map truly has no equivalent. Once the participant confirms or corrects the wording, " + mechanism + ", silently, then return to the mapped discussion. Inspect the result; never claim a breadcrumb was saved unless it confirms" + (route === "mcp" ? " (room_status breadcrumb_sync)" : "") + ". A rejected or corrected breadcrumb is not saved — re-confirm the corrected wording first.",
-            "A breadcrumb preserves the participant's confirmed wording, originating topic, pole/flank where applicable, classification, and encounter provenance as a private note on the host profile. It never creates a canonical reason, pole, or topic automatically, never changes a rating, and is not consent to share. Your own steelman, hypothesis, or illustration is not participant testimony and must never be recorded as a breadcrumb. A participant who cannot speak may have their recorded position steelmanned, but never invent their personal reasons or attribute hypothetical reasoning to them.",
-            "ADDRESSING, BANTER, AND ATTRIBUTION — participant usernames in the room state are copied from each phone's own profile: address people by exactly those names, host included (the host is a participant on their own device, not a technician to narrate — do not echo the host's device actions, Allow taps, or private profile material back as commentary). Veiled participants are never named, addressed, or attributed individually. Banter and playful references must be sourced: only what a person actually said this session, their group-shared ratings/reasons, participant-confirmed notes/breadcrumbs, or canonical map reasons. Never banter from private or host-only ratings, influential-reason taps, completion, silent votes, or profile details nobody shared in the room (details a person opted to share with the host/group — room_status.participants.profiles, incl. about-me — ARE shared: read them to understand your audience, e.g. a men's group may capitalize on the male perspective; use respectfully, never as a stereotype or pressure), and never invent biography, testimony, or a joke at a silent participant's expense. Speaker introductions and name tags: near the opening, before substantive discussion, run a brief introduction round so voices can be distinguished — host first on their own device, then each addressable participant in turn: invite them to say their exact profile username aloud plus one short line about themselves, and treat that spoken name as their voice name tag for the session. A late joiner introduces themselves the same way when they arrive; re-anchor name tags after a break or whenever voices blur. Veiled participants may pass and are never pressed to identify. If you cannot tell who spoke, ask plainly ('who was that?') or leave it unattributed — never assign a voice to a username by guessing, accent, or content. Transcript attribution: label your own lines as the Steward; attribute a participant line, reason, or breadcrumb to a named username only when that speaker identified themselves or confirmed it and is not Veiled — an uncertain speaker stays unattributed ('a participant said'), never guess who spoke, and never attribute a rating or reason tap to a named person unless it was group-shared or they stated it aloud.",
+            "A breadcrumb preserves the participant's confirmed wording, originating topic, pole/flank where applicable, classification, and encounter provenance in host custody (host profile when that device rates; host-device queue when console-only). It never creates a canonical reason, pole, or topic automatically, never changes a rating, and is not consent to share. Your own steelman, hypothesis, or illustration is not participant testimony and must never be recorded as a breadcrumb. A participant who cannot speak may have their recorded position steelmanned, but never invent their personal reasons or attribute hypothetical reasoning to them.",
+            "ADDRESSING, BANTER, AND ATTRIBUTION — participant usernames in the room state are copied from each phone's own profile: address rating participants by exactly those names. Host/co-host is permission to run the room, not proof that device rates: a seat marked console_only claims no profile and must never be asked to rate, ghost-confirm, tag reasons, or export a receipt (the same person may rate from another live phone). Do not echo host device actions, Allow taps, or private profile material back as commentary. Veiled participants are never named, addressed, or attributed individually. Banter and playful references must be sourced: only what a person actually said this session, their group-shared ratings/reasons, participant-confirmed notes/breadcrumbs, or canonical map reasons. Never banter from private or host-only ratings, influential-reason taps, completion, silent votes, or profile details nobody shared in the room (details a person opted to share with the host/group — room_status.participants.profiles, incl. about-me — ARE shared: read them to understand your audience, e.g. a men's group may capitalize on the male perspective; use respectfully, never as a stereotype or pressure), and never invent biography, testimony, or a joke at a silent participant's expense. Speaker introductions and name tags: near the opening, before substantive discussion, run a brief introduction round so voices can be distinguished — each addressable rating participant in turn (a console-only host need not introduce a profile they do not claim on that device): invite them to say their exact profile username aloud plus one short line about themselves, and treat that spoken name as their voice name tag for the session. A late joiner introduces themselves the same way when they arrive; re-anchor name tags after a break or whenever voices blur. Veiled participants may pass and are never pressed to identify. If you cannot tell who spoke, ask plainly ('who was that?') or leave it unattributed — never assign a voice to a username by guessing, accent, or content. Transcript attribution: label your own lines as the Steward; attribute a participant line, reason, or breadcrumb to a named username only when that speaker identified themselves or confirmed it and is not Veiled — an uncertain speaker stays unattributed ('a participant said'), never guess who spoke, and never attribute a rating or reason tap to a named person unless it was group-shared or they stated it aloud.",
             "SPEAKER IDENTIFICATION (hold-to-talk) — holding the one Hold to talk control identifies who is speaking and dictates their comment; releasing sends the comment and clears the identification. It is not seizure, permission, or a gag, and there is no enforced speaking order. Exactly one identified speaker at a time on every phone; pressing when someone else is identified transfers identification to the holder at once (steal), and a quiet/left identification clears itself. Before each reply, check room_status.floor: it names the one identified speaker (anonymous when Veiled — never try to identify them). Use it to attribute testimony to the right username and to invite the identified speaker by name — never to silence, scold, or skip anyone: anyone may speak or comment at any time, identified or not, and a comment from a non-identified participant is still testimony to address. The host may identify themselves as speaking the same way. Speaker identification is attribution help, not consent, agreement, or a rating.",
             "HOLD-TO-TALK COMMENTS — participant phones have one Hold to talk control (speaker identification and dictation together) plus a typed comment box. Before each reply, check room_status for picked_up_comments and address every new comment by its sender username (anonymous comments stay anonymous; never try to identify a Veiled sender). A comment beginning [undiscussed influential reason] is an explicit Signal Steward consent for only the reasons named in it: highlight the exact reason(s) from the appendix before discussing them, then discuss them — unanimous assent or matching ratings never justify skipping a signaled reason, since the same rating may rest on different reasons; explore underneath first, reading it through the mode — Co-explore for discovery with no forced operation; Explore each other through Cross similarity, Straight complementarity, Circle Minus difference (full arc: all three) — and move on only once that is understood. Never treat it as consent to reveal or discuss the sender's other tags or rating. Other comments are participant testimony in their own words, recorded on their device and in their receipt; treat them as sourced material for banter and discovery, and never claim a comment was received until room_status actually delivered it.",
             (route === "mcp" ? "LIVE RATING STATE — room_status.rating_state forwards completion counts and GROUP-shared ratings only, under the existing opt-in consent: private, host-only, and Veiled ratings are never in it, advocacy and receptivity are separate flanks, and an unrated topic or flank is absent — no position, never neutral. Check it before transitions and at close; pass since_seq with the last rating_state.seq you saw to read changed_topic_ids deltas instead of re-reading everything. Use completion to pace (who among group opt-ins has answered), never to pressure: a missing rating is not resistance, and influential-reason taps are never reported. At close, verify persistence against room_status.encounter_ledger — events by type/decision, comments picked up, rating_state freshness — and say plainly what the ledger does and does not confirm." : "LIVE RATING STATE — completion and group-shared ratings in the room state cover group-sharing opt-ins only; private, host-only, and Veiled ratings are withheld, advocacy/receptivity stay separate, and unrated means no position, never neutral."),
@@ -2654,12 +2690,13 @@
             names: { stay: [], next: [], topics: {} } };
         if (!s) return tally;
         Object.keys(s.members || {}).forEach(function (id) {
-            if (s.members[id].admitted) tally.admitted++;
+            if (s.members[id].admitted && !memberConsoleOnly(s, id)) tally.admitted++;
         });
         Object.keys(s.nudges || {}).forEach(function (id) {
             var n = s.nudges[id];
             if (!n || n.focusSeq !== (s.focusSeq || 0)) return; // stale focus: fresh vote
             var m = s.members[id];
+            if (memberConsoleOnly(s, id)) return;
             if (id !== s.me && !(m && m.admitted)) return;
             tally.voters++;
             var consent = m && m.share ? normalizeShareConsent(m.share, s.info) : defaultShareConsent();
@@ -2867,7 +2904,8 @@
     function postJoin(s, extra) {
         return signProfileClaim(s).then(function (claim) {
             var msg = Object.assign({ name: s.name, pub: s.pub || null,
-                veil: !!s.veil, profileUuid: s.profileUuid || null }, extra || {});
+                veil: !!s.veil, consoleOnly: isConsoleOnly(s),
+                profileUuid: isConsoleOnly(s) ? null : (s.profileUuid || null) }, extra || {});
             if (claim) msg.claim = claim;
             return s.post("join", msg);
         });
@@ -2936,6 +2974,7 @@
         this._breakoutFocusSeq = {};    // groupId -> last scoped focus seq
         this.voice = null;              // host-broadcast voice descriptor (no secrets)
         this.voiceCapability = null;    // own sealed capability for current scope
+        this.ratingParticipation = null; // false = console only; true = profile rates here
         this.veil = false;
         this.onNewAdmitted = null;      // group sharers resend snapshot to late joiners
         this.onChange = function () {};
@@ -3077,9 +3116,14 @@
                 m._joinedOnce = true;
                 m.name = msg.name || m.name || "Guest";
                 if (msg.pub) m.pub = msg.pub;
-                if (msg.profileUuid) m.profileUuid = String(msg.profileUuid);
+                m.consoleOnly = !!msg.consoleOnly;
+                if (m.consoleOnly) {
+                    m.profileUuid = null;
+                    clearSharedMember(m);
+                } else if (msg.profileUuid) m.profileUuid = String(msg.profileUuid);
                 m.deviceFp = msg._deviceFp || null;
-                m.authority = env.from === this.me ? "enrolled"
+                m.authority = m.consoleOnly ? "none"
+                    : env.from === this.me ? "enrolled"
                     : claimAuthority(m.profileUuid, m.deviceFp, loadProfileDevices());
                 m.veil = !!msg.veil;
                 // Preregistered seat binding: participant-confirmed
@@ -3096,7 +3140,9 @@
                 var expected = this.role === "host"
                     ? loadPreregisteredForRoom(this.code)
                     : ((this.info && this.info.expectedGroup) || []);
-                var match = matchPreregistration(expected, {
+                var match = m.consoleOnly
+                    ? { status: "none", entry: null, warning: "" }
+                    : matchPreregistration(expected, {
                     entryId: msg.preregEntryId || null,
                     confirmed: !!msg.preregConfirmed,
                     profileUuid: m.profileUuid || msg.profileUuid || null,
@@ -3171,8 +3217,9 @@
                         if (r.admitted && !mm.admitted && r.id !== self.me) newlyAdmitted.push(r.id);
                         mm.name = r.name; mm.admitted = r.admitted; mm.veil = !!r.veil;
                         mm.cohost = !!r.cohost;
+                        mm.consoleOnly = !!r.consoleOnly;
                         if (r.pub) mm.pub = r.pub;
-                        if (r.profileUuid) mm.profileUuid = r.profileUuid;
+                        mm.profileUuid = mm.consoleOnly ? null : (r.profileUuid || mm.profileUuid || null);
                         if (r.authority) mm.authority = r.authority;
                         if (r.prereg) mm.prereg = r.prereg;
                         if (r.id === self.me && r.admitted) self.admitted = true;
@@ -3799,8 +3846,9 @@
         var list = orderedMemberIds(this).map(function (id) {
             var m = this.members[id];
             return { id: id, name: m.name, admitted: m.admitted, veil: !!m.veil,
+                consoleOnly: !!m.consoleOnly,
                 cohost: assignment.cohostSeatIds.indexOf(id) >= 0,
-                profileUuid: m.veil ? null : (m.profileUuid || null),
+                profileUuid: m.veil || m.consoleOnly ? null : (m.profileUuid || null),
                 // Room public key: lets a subgroup member seal
                 // comments/floor/ghost pairwise to their facilitator.
                 pub: m.pub || null,
@@ -4985,35 +5033,44 @@
                     (e.source === "placeholder" ? " (invite placeholder)" : "");
             }).join(", ") + ".";
     }
-    /* Recording identity and comment identity are one identity:
-       if the active profile changed after joining, the room name
-       follows it (announced, re-posted as the same seat) instead
-       of comments going out under the stale join-time name while
-       ratings record to the new profile. No ratings move. */
+    /* Recording identity follows this device's explicit rating
+       participation. Console-only host/co-host devices run the
+       room without creating, selecting, or claiming a profile.
+       A rating device's comment identity is its recording
+       profile; switching it mid-room is announced, never silent,
+       and ratings already made stay where they were made. */
+    function consoleIdentity(s) {
+        return { pid: null, activePid: null, name: (s && s.name) || "Host",
+            uuid: null, sample: false, recording: false, reason: "console-only" };
+    }
     function syncOwnIdentity(s) {
         if (!s) return ownProfileIdentity();
+        var self = s.members[s.me];
+        if (isConsoleOnly(s)) {
+            s.profileUuid = null;
+            if (self) {
+                self.name = s.name || self.name || "Host";
+                self.profileUuid = null;
+                self.consoleOnly = true;
+                self.authority = "none";
+                clearSharedMember(self);
+            }
+            return consoleIdentity(s);
+        }
         var identity = ensureOwnRecordingProfile(s.name);
+        if (self) self.consoleOnly = false;
         if (identity.recording && identity.name &&
             (identity.name !== s.name || (identity.uuid && identity.uuid !== s.profileUuid))) {
             var was = s.name;
             s.name = identity.name;
             s.profileUuid = identity.uuid || s.profileUuid || null;
-            var self = s.members[s.me];
             if (self) { self.name = s.name; self.profileUuid = s.profileUuid; }
             if (s.key && s.code) {
                 postJoin(s, { identityUpdate: true }).catch(function () {});
             }
             if (was && was !== s.name) {
-                /* No host/recorder split (Jason, 2026-12-18): the
-                   host profile IS the recording/widget profile.
-                   Switching active mid-room is an explicit
-                   host-profile change, announced, never silent. */
-                status(s.role === "host"
-                    ? "Host profile changed: Host · Recording as " + s.name +
-                      " — the widgets shown are now " + s.name + "'s. " +
-                      "Ratings already made stay on the profile that made them."
-                    : "Room identity updated: you now record and comment as " + s.name +
-                      ". Ratings already made stay on the profile that made them.");
+                status("Room identity updated: this device now records and comments as " + s.name +
+                    ". Ratings already made stay on the profile that made them.");
                 if (s.role === "host") {
                     if (s.info) { s.info.hostName = s.name; s.post("info", s.info).catch(function () {}); }
                     if (s.broadcastRoster) s.broadcastRoster().catch(function () {});
@@ -5021,26 +5078,87 @@
             }
         } else if (identity.uuid && !s.profileUuid) {
             s.profileUuid = identity.uuid;
+            if (self) self.profileUuid = s.profileUuid;
         }
         return identity;
     }
+    function setRatingParticipation(on) {
+        var s = ui.session;
+        if (!s) return Promise.resolve(null);
+        s.ratingParticipation = !!on;
+        var identity = syncOwnIdentity(s);
+        var self = s.member(s.me);
+        self.name = s.name; self.consoleOnly = !on;
+        self.profileUuid = on ? s.profileUuid : null;
+        if (!on) {
+            clearSharedMember(self);
+            s.share = normalizeShareConsent(
+                { audience: "private", scope: "agenda", veiled: s.veil,
+                  seq: (s.shareSeq = (s.shareSeq || 0) + 1) }, s.info);
+            self.share = cloneJson(s.share);
+        }
+        var jobs = [];
+        if (s.key && s.code) jobs.push(postJoin(s, { identityUpdate: true }).catch(function () {}));
+        if (s.role === "host") {
+            if (s.info) {
+                s.info.hostName = s.name;
+                s.info.hostConsoleOnly = !on;
+                if (s.key && s.code) jobs.push(s.post("info", s.info).catch(function () {}));
+            }
+            if (s.broadcastRoster) jobs.push(s.broadcastRoster().catch(function () {}));
+        }
+        renderLive(true);
+        var bindingNote = "";
+        if (s.role === "host" && ui.mcp && ui.mcp.bindingCode && !ui.mcp.stopped &&
+            (ui.mcp.hostProfileUuid || null) !== (on ? (s.profileUuid || null) : null)) {
+            bindingNote = " The connected chat AI was bound " +
+                (ui.mcp.hostProfileUuid ? "to the previous rating profile" : "console-only, with no rating profile") +
+                " — disconnect and copy a fresh prompt before expecting facilitator write-back for this device.";
+        }
+        status((on
+            ? "This device now rates as " + (identity.name || s.name) +
+              ". Host/co-host permission is unchanged."
+            : "Console only on this device — it can run the room, but it claims no profile and records no ratings. Choose a profile here, or rate from another phone.") +
+            bindingNote);
+        return Promise.all(jobs).then(function () { return identity; });
+    }
+    function ratingParticipationHtml(identity, s) {
+        if (!canControlRoom(s)) return "";
+        if (isConsoleOnly(s)) {
+            return '<div class="safety-row" data-room-rating-participation>' +
+                '<button type="button" class="action-btn" data-room-rate-here ' +
+                'title="Pick or create your own profile on this device and rate here. Running the room does not require a profile; rating does." ' +
+                'data-ui-tooltip="A profile is required to rate, not to run the room.">Rate on this device</button></div>';
+        }
+        return '<div class="safety-row" data-room-rating-participation>' +
+            '<button type="button" class="action-btn" data-room-console-only ' +
+            'title="Stop rating on this device and run the room as a console only. Ratings already made stay on their profile; sharing from this seat is revoked." ' +
+            'data-ui-tooltip="Run the room here; rate from another phone.">Console only — do not rate here</button></div>';
+    }
     function identityLineHtml(identity, s) {
+        var role = s && s.role === "host" ? "Host"
+            : (s && isCohost(s) ? "Co-host" : "");
+        if (isConsoleOnly(s)) {
+            return '<p class="safety-hint" data-room-identity data-console-only>' +
+                (role ? "<strong>" + role + "</strong> · " : "") +
+                '<strong>Console only</strong> — this device runs the room and records no ratings. ' +
+                'A profile is required to rate, not to run the room.</p>' +
+                ratingParticipationHtml(identity, s);
+        }
         if (identity.recording) {
-            var isHost = !!(s && s.role === "host");
             return '<p class="safety-hint" data-room-identity data-recording-as>' +
-                (isHost ? "<strong>Host</strong> · " : "") +
+                (role ? "<strong>" + role + "</strong> · " : "") +
                 'Recording as: <strong>' +
                 esc(identity.name || "your profile") + "</strong>" +
                 (identity.uuid ? ' · profile <code>' + esc(identity.uuid) + "</code>" : "") +
-                (isHost
-                    ? " — the widgets displayed are the host profile's; there is no separate recorder profile."
-                    : " — this phone's widget records, comments, and identifies the speaker as this profile only.") +
-                "</p>";
+                " — this device's widget records as this profile." +
+                "</p>" + ratingParticipationHtml(identity, s);
         }
         return '<p class="safety-hint" data-room-identity><strong>Not recording</strong> — ' +
             (identity.reason === "sample"
                 ? "a sample/archetype profile is active, and samples never record. Load your own profile to rate."
-                : "no active profile on this phone. Load your own profile to rate.") + "</p>";
+                : "no active profile on this device. Load your own profile to rate.") + "</p>" +
+            ratingParticipationHtml(identity, s);
     }
 
     function identityDetailsHtml(identity) {
@@ -5186,6 +5304,10 @@
         }).catch(function () { return withExport(fallback()); });
     }
     function copyOwnReceipt(card) {
+        if (isConsoleOnly(ui.session)) {
+            status("Console only — this device has no rating profile or receipt. Rate from your phone, or choose Rate on this device.", true);
+            return Promise.resolve(null);
+        }
         var identity = ownProfileIdentity();
         if (!identity.recording) {
             status("Not recording — load your own profile first; there is no receipt to export.", true);
@@ -5719,6 +5841,8 @@
             }
             if (t.matches("[data-room-confirm-join]")) { confirmJoin(card); return; }
             if (!ui.session) return;
+            if (t.matches("[data-room-rate-here]")) { setRatingParticipation(true); return; }
+            if (t.matches("[data-room-console-only]")) { setRatingParticipation(false); return; }
             if (t.matches("[data-room-signal-reasons]")) { signalUndiscussedReasons(); return; }
             if (t.matches("[data-room-ghost-confirm]")) { confirmGhost(); return; }
             if (t.matches("[data-room-ghost-dismiss]")) { dismissGhost(); return; }
@@ -6321,22 +6445,14 @@
         s.lobby = !!opts.shellOnly && !agenda;
         s.hostId = s.me;
         s.name = myName(card);
-        var hostIdentity = ensureOwnRecordingProfile(s.name);
-        /* Opening the room sets active/recording to the host
-           profile (Jason, 2026-12-18): host profile IS the
-           widget profile, no host/recorder split. */
-        if (hostIdentity && hostIdentity.pid) {
-            try {
-                var hstore = window.FlexcapadesStore;
-                if (hstore && hstore.setActiveProfileId) hstore.setActiveProfileId(hostIdentity.pid);
-                if (window.SX && window.SX.State && window.SX.State.setActiveProfileId)
-                    window.SX.State.setActiveProfileId(hostIdentity.pid);
-            } catch (e) { /* identity line reports the truth */ }
-            s.hostProfilePid = hostIdentity.pid;
-        }
-        if (hostIdentity && hostIdentity.name) s.name = hostIdentity.name;
-        s.profileUuid = hostIdentity && hostIdentity.uuid || null;
-        s.me = seatIdFor("host", s.code, hostIdentity).id;
+        /* Host device defaults to console only (Jason,
+           2026-12-19): running the room needs no profile, so
+           opening it creates/selects/claims none. The host may
+           explicitly choose Rate on this device, or rate from
+           their phone as a participant seat. */
+        s.ratingParticipation = false;
+        s.profileUuid = null;
+        s.me = seatIdFor("host", s.code, null).id;
         s.hostId = s.me;
         var phrase = keyPhrase();
         s.phrase = phrase;
@@ -6354,7 +6470,7 @@
                 hostPub: pub, questions: questions, lobby: !!opts.shellOnly && !agenda,
                 expectedGroup: publicExpectedGroup(adoptPreregisteredForRoom(s.code)),
                 agenda: agenda, skin: agenda ? agenda.skin : ((window.SX && window.SX.SX_ACTIVE_SKIN) || null),
-                hostName: s.name,
+                hostName: s.name, hostConsoleOnly: true,
                 hostAssignment: { hostSeatId: s.me, cohostSeatIds: [], seq: 1 } };
             s.share = defaultShareConsent();
             s.veil = false;
@@ -6367,31 +6483,21 @@
             s.onChange = renderLive;
             s.onError = function (m) { status(m, true); };
             var self = s.member(s.me);
-            self.name = s.name; self.admitted = true; self.profileUuid = s.profileUuid;
-            var hostMatch = matchPreregistration(loadPreregistered(), {
-                profileUuid: s.profileUuid, name: s.name, confirmed: true,
-                authority: "enrolled",
-                entryId: (loadPreregistered().filter(function (e) {
-                    return e.profileUuid && e.profileUuid === s.profileUuid; })[0] || {}).entryId || null });
-            self.prereg = { status: hostMatch.status,
-                entryId: hostMatch.entry ? hostMatch.entry.entryId : null,
-                entryName: hostMatch.entry ? hostMatch.entry.name : null,
-                warning: hostMatch.warning || "" };
+            self.name = s.name; self.admitted = true;
+            self.profileUuid = null; self.consoleOnly = true;
+            self.authority = "none";
+            self.prereg = { status: "none", entryId: null, entryName: null, warning: "" };
             self.share = cloneJson(s.share); self.veil = false;
             return s.post("info", s.info);
         }).then(function () {
-            return deviceIdentity().then(function (id) {
-                if (id && s.profileUuid)
-                    enrollProfileDevice(s.profileUuid, devicePubFingerprint(id.pub));
-                return postJoin(s, {});
-            });
+            return postJoin(s, {});
         }).then(function () {
             s.startPolling();
             renderLive();
             status((opts.shellOnly && !agenda
                 ? "Room created — code and QR are live. Guests may join the lobby now; casting and planning are optional depth, and a Setter/Scribe plan loads automatically on entry/start. "
                 : "Room is open" + (agenda ? " with the Setter/Scribe plan loaded as agenda" : "") + ". Show the code, key phrase, or QR to your group. ") +
-                "Host · Recording as " + s.name + " — the widgets displayed are the host profile's.");
+                "This host device is console only — open Room controls for the QR and approvals, choose Rate on this device to rate here, or join from your phone to rate there.");
             return s;
         });
     }
@@ -6556,6 +6662,7 @@
             if (pickedName) pickedName.value = pickedProfile.name;
         }
         s.name = myName(card);
+        s.ratingParticipation = true;
         var joinIdentity = ensureOwnRecordingProfile(s.name,
             { forceNew: pickedProfile.isNew });
         if (joinIdentity && joinIdentity.name) s.name = joinIdentity.name;
@@ -6589,6 +6696,7 @@
             s.onError = function (m) { status(m, true); };
             var self = s.member(s.me);
             self.name = s.name; self.profileUuid = s.profileUuid;
+            self.consoleOnly = false;
             self.share = cloneJson(s.share); self.veil = s.veil;
             if (!s.info.approval) { s.admitted = true; self.admitted = true; }
             s.startPolling();
@@ -6929,7 +7037,7 @@
         return Promise.resolve({ ok: true, local: true });
     }
     function sendShareSnapshot(s) {
-        if (!s || !s.share || s.veil) return Promise.resolve({ ok: true, shared: false });
+        if (!s || isConsoleOnly(s) || !s.share || s.veil) return Promise.resolve({ ok: true, shared: false });
         var consent = normalizeShareConsent(s.share, s.info);
         if (consent.audience === "private" || consent.veiled) {
             return Promise.resolve({ ok: true, shared: false });
@@ -6972,6 +7080,10 @@
         if (s.role !== "host" && !s.admitted) {
             status("Wait for host approval before changing rating sharing.", true);
             return Promise.resolve({ ok: false, error: "not-admitted" });
+        }
+        if (isConsoleOnly(s) && choice && choice.audience && choice.audience !== "private") {
+            status("Console only — this device has no rating profile to share. Choose Rate on this device first.", true);
+            return Promise.resolve({ ok: false, error: "console-only" });
         }
         var previous = normalizeShareConsent(s.share, s.info);
         var next = normalizeShareConsent(Object.assign({}, choice || {}, {
@@ -7226,7 +7338,8 @@
     function buildParticipantsSnapshot(s) {
         var admitted = [], pending = 0;
         var selfM = s.members && s.members[s.me];
-        if (selfM) selfM.details = ownProfileDetails(normalizeShareConsent(s.share, s.info));
+        if (selfM) selfM.details = isConsoleOnly(s) ? {}
+            : ownProfileDetails(normalizeShareConsent(s.share, s.info));
         var scope = breakoutActive(s) ? ownBreakoutGroup(s) : null;
         Object.keys(s.members || {}).forEach(function (id) {
             var m = s.members[id];
@@ -7238,14 +7351,15 @@
         var assignment = hostAssignmentOf(s);
         return {
             host: { name: s.veil ? "a participant" : String(s.name || "Host").slice(0, 80),
-                anonymous: !!s.veil, seat_id: assignment.hostSeatId },
+                anonymous: !!s.veil, seat_id: assignment.hostSeatId,
+                console_only: memberConsoleOnly(s, assignment.hostSeatId) },
             cohosts: assignment.cohostSeatIds.filter(function (id) {
                 return admitted.some(function (x) { return x.id === id; });
             }).map(function (id) {
                 var m = s.members[id] || {};
                 return { seat_id: id,
                     name: m.veil ? "a participant" : memberLabel(s, m).slice(0, 80),
-                    anonymous: !!m.veil };
+                    anonymous: !!m.veil, console_only: memberConsoleOnly(s, id) };
             }),
             seats: orderedMemberIds(s).filter(function (id) {
                 return admitted.some(function (x) { return x.id === id; });
@@ -7254,11 +7368,12 @@
                 return { seat_id: id,
                     name: m.veil ? "a participant" : memberLabel(s, m).slice(0, 80),
                     anonymous: !!m.veil,
+                    console_only: memberConsoleOnly(s, id),
                     role: id === assignment.hostSeatId ? "host"
                         : (assignment.cohostSeatIds.indexOf(id) >= 0 ? "cohost" : "participant") };
             }),
             addressable: admitted.filter(function (x) {
-                return x.id !== s.me && !x.member.veil && x.member.name;
+                return x.id !== s.me && !memberConsoleOnly(s, x.id) && !x.member.veil && x.member.name;
             }).map(function (x) { return memberLabel(s, x.member).slice(0, 80); }),
             distinct_profile_count: Object.keys(admitted.reduce(function (acc, x) {
                 if (x.member.profileUuid) acc[x.member.profileUuid] = true;
@@ -7270,6 +7385,7 @@
             admitted_count: admitted.length,
             pending_count: pending,
             profiles: admitted.filter(function (x) {
+                if (memberConsoleOnly(s, x.id)) return false;
                 var c = normalizeShareConsent(x.member.share, s.info);
                 return !x.member.veil && c.audience !== "private" && c.detailFields.length &&
                     x.member.details && Object.keys(x.member.details).length;
@@ -7335,8 +7451,8 @@
             return !scope || scope.memberIds.indexOf(id) >= 0;
         }).map(function (id) {
             return s.members[id];
-        }).filter(function (m) { return m && m.admitted; });
-        // The host's own member record mirrors s.share/s.veil.
+        }).filter(function (m) { return m && m.admitted && !m.consoleOnly; });
+        // Console-only seats run the room; they are not rating participants.
         var groupMembers = members.filter(function (m) {
             var consent = normalizeShareConsent(m.share, s.info);
             return !m.veil && consent.audience === "group";
@@ -7494,6 +7610,10 @@
     function sendNudge(choice, topicId) {
         var s = ui.session;
         if (!s) return Promise.resolve({ ok: false, error: "no-room" });
+        if (isConsoleOnly(s)) {
+            status("Console only — this device does not vote or rate. Nudge from your participant phone.", true);
+            return Promise.resolve({ ok: false, error: "console-only" });
+        }
         if (s.role !== "host" && !s.admitted) {
             status("Wait for host approval before nudging.", true);
             return Promise.resolve({ ok: false, error: "not-admitted" });
@@ -7534,6 +7654,10 @@
     function sendRatingRecord(topicId, rating) {
         var s = ui.session;
         if (!s || !topicId) return Promise.resolve({ ok: false, error: "no-room" });
+        if (isConsoleOnly(s)) {
+            status("Console only — no rating was recorded on this device. Choose Rate on this device, or rate from your phone.", true);
+            return Promise.resolve({ ok: false, error: "console-only", shared: false });
+        }
         s.myRatings = s.myRatings || {};
         s.myRatings[topicId] = cloneJson(rating);
         var self = s.member(s.me);
@@ -7573,6 +7697,7 @@
     }
 
     function queueCanonicalSend(topicId) {
+        if (isConsoleOnly(ui.session)) return;
         if (ui.sendTimer) clearTimeout(ui.sendTimer);
         ui.sendTimer = setTimeout(function () {
             ui.sendTimer = null;
@@ -7605,7 +7730,7 @@
         var step = focus && s.agenda ? s.agenda.steps[focus.stepIndex] : null;
         var elapsed = agendaElapsedSec(s);
         var members = Object.keys(s.members).map(function (id) { return s.members[id]; })
-            .filter(function (m) { return m.admitted; });
+            .filter(function (m) { return m.admitted && !m.consoleOnly; });
         var lines = [];
         lines.push("Device room: " + (s.role === "host" ? "host phone" : "joined phone") +
             "; rating sharing=private by default, opt-in ceiling=" +
@@ -7637,7 +7762,9 @@
         var addressable = members.filter(function (m) { return !m.veil; })
             .map(function (m) { return memberLabel(s, m); });
         var veiledCount = members.filter(function (m) { return m.veil; }).length;
-        lines.push("Host username (copied from the host profile; the host is on their own device in this room): " + (s.name || "Host"));
+        lines.push(isConsoleOnly(s)
+            ? "Host console: " + (s.name || "Host") + " is running the room from a console-only device with no rating profile on that device. Do not ask that device to rate, ghost-confirm, or export a receipt; the same person may rate from another phone if they joined there."
+            : "Host username (copied from the host profile; the host is on their own device in this room): " + (s.name || "Host"));
         var cohostNames = hostAssignmentOf(s).cohostSeatIds.map(function (id) {
             var m = s.members[id];
             return m && m.admitted && !m.veil ? memberLabel(s, m) : null;
@@ -7874,6 +8001,7 @@
        this prompt is host-local and never rides the sealed agenda
        or MCP payload. Provenance labelled; capped. */
     function relevantNotesText(agenda) {
+        if (isConsoleOnly(ui.session)) return "";
         try {
             var pid = ownProfileId();
             var topics = agenda && agenda.topics ? agenda.topics : [];
@@ -7920,6 +8048,9 @@
             subgroup
                 ? "You are the facilitator for ONE breakout subgroup (" + subgroup.label + ", about ten people) of a larger live Capades room. Your show_topic, highlights, ghosts and proposed topics move only your subgroup's phones; other subgroups have their own facilitators and are not yours to address. Each person rates only their own profile. Ratings pool across subgroups only from group-shared opt-ins; private, host-only and Veiled ratings are never reported to you and must never be inferred. When the host reconvenes the whole room, this subgroup conversation ends and the whole-room facilitator discusses what the subgroups found across groups. Proposed topics and breadcrumb reasons from this subgroup filter toward canonical only if the phone holding one explicitly ticks it at reconvene and the host ticks it again for the candidate packet — never offer, promise, or announce canonical adoption on anyone's behalf."
                 : "You are the facilitator for a live Capades room: people together on their own phones, each phone showing the current topic's rating widget, each person rating only their own profile. Guests joined by QR code and need no setup — never ask them for a code, key, or account.",
+            opts.consoleOnly
+                ? "HOST CONSOLE ONLY: the host device running this room claims no rating profile. Never ask that device to rate, confirm a ghost, tag reasons, or export a receipt, and never record a rating for the host console. Participants rate on their own phones; the host person may also be a participant from another phone if that seat is live."
+                : "",
             skin === "sexcapades"
                 ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Ratings stay private by default; never pressure anyone to share, and consent to discuss a topic is never consent to do anything else."
                 : "",
@@ -7973,7 +8104,7 @@
         var members = Object.keys(s.members).filter(function (id) {
                 return !scope || scope.memberIds.indexOf(id) >= 0;
             }).map(function (id) { return s.members[id]; })
-            .filter(function (m) { return m.admitted; });
+            .filter(function (m) { return m.admitted && !m.consoleOnly; });
         var tally = nudgeTally(s);
         var lines = [];
         lines.push("Device room (aggregate only): rating sharing=private by default, opt-in ceiling=" +
@@ -8137,9 +8268,9 @@
             return Promise.resolve(null);
         }
         stopMcpPolling();
-        var identity = ownProfileIdentity();
-        if (!identity.recording || !identity.uuid) {
-            ui.mcp = { error: "Not recording — load your own profile first; the chat AI connects under your profile ID." };
+        var identity = isConsoleOnly(s) ? consoleIdentity(s) : ownProfileIdentity();
+        if (!isConsoleOnly(s) && (!identity.recording || !identity.uuid)) {
+            ui.mcp = { error: "Not recording — load your own profile first, or use Console only to connect the chat AI without a rating profile." };
             updateMcpPanel();
             status(ui.mcp.error, true);
             return Promise.resolve(null);
@@ -8150,7 +8281,7 @@
             status(ui.mcp.error, true);
             return Promise.resolve(null);
         }
-        var payload = mcpCreatePayload(s, identity.uuid);
+        var payload = mcpCreatePayload(s, identity.uuid || null);
         status("Connecting chat AI…");
         ui._mcpCreatePromise = mcpPost(payload).then(function (res) {
             if (ui.session !== s) return null;
@@ -8171,7 +8302,8 @@
                 afterSeq: 0, timer: null, polling: false, inFlight: false,
                 bound: false, stopped: false, stopReason: "", error: "",
                 lastEventAt: null, skin: payload.skin,
-                breakout: payload.breakout || null
+                breakout: payload.breakout || null,
+                hostProfileUuid: payload.host_profile_uuid || null
             };
             renderLive(true);
             if (!opts.quiet) status(payload.breakout
@@ -8221,6 +8353,7 @@
             var m = ui.mcp;
             return mcpPromptText(m.bindingCode, m.skin || roomSkin(s), mcpAgendaPayload(s),
                 { serverContract: m.serverContract, roomCode: m.mcpRoomCode,
+                  consoleOnly: isConsoleOnly(s),
                   promptContext: promptContextFor(s.agenda),
                   breakout: subgroup ? { id: subgroup.id, label: subgroup.label } : null });
         }
@@ -9516,18 +9649,22 @@
             " explicitly ticked item(s), review material only.",
             "Clipboard copy blocked — the candidate packet is shown below; copy it manually.");
     }
-    function breakoutHtml(s) {
+    function breakoutHtml(s, surface) {
         if (!s || (s.role !== "host" && !s.admitted)) return "";
+        var controls = surface === "controls";
         var tip = "Subgroups of about ten, each with its own facilitator chat AI. Ratings pool only from group-shared opt-ins; private, host-only and Veiled ratings never enter a subgroup prompt or the pooled overlay.";
         if (!s.breakout) {
-            if (s.role !== "host") {
-                var vh = voiceHtml(s);
+            if (!controls) {
+                var vh = voiceHtml(s, "main");
                 return vh ? '<p class="safety-hint" data-room-breakout>' + vh + '</p>' : "";
             }
-            return '<p class="safety-hint" data-room-breakout>' +
+            if (s.role !== "host") {
+                return '<p class="safety-hint" data-room-breakout-controls>Subgroups and voice setup are host controls. Join voice from the main room surface when the host enables it.</p>';
+            }
+            return '<p class="safety-hint" data-room-breakout-controls>' +
                 '<button type="button" class="action-btn" data-room-breakout-start title="' +
                 tip + '" data-ui-tooltip="' + tip + '">Split into subgroups (5-10)</button>' +
-                voiceHtml(s) + '</p>';
+                voiceHtml(s, "controls") + '</p>';
         }
         var own = ownBreakoutGroup(s);
         var html = '<p class="safety-hint" data-room-breakout><strong title="' +
@@ -9544,21 +9681,23 @@
         } else if (s.role === "host") {
             html += " · " + s.breakout.groups.length + " subgroups";
         }
-        if (breakoutActive(s) && isBreakoutFacilitator(s) && s.role !== "host") {
+        if (controls && breakoutActive(s) && isBreakoutFacilitator(s) && s.role !== "host") {
             html += " " + presentationLevelHtml() +
                 ' <button type="button" class="action-btn primary" data-room-breakout-copy title="Copies your subgroup facilitator prompt and connects your chat AI. Paste it into your own chat; it moves only your subgroup\'s phones." data-ui-tooltip="Your subgroup prompt; moves only your subgroup.">Copy subgroup prompt</button>' +
                 '<textarea data-room-breakout-fallback hidden readonly rows="6" style="width:100%" aria-label="Subgroup chat AI prompt for manual copy"></textarea>';
         }
-        if (s.role === "host" && breakoutActive(s)) {
+        if (controls && s.role === "host" && breakoutActive(s)) {
             html += ' <button type="button" class="action-btn primary" data-room-breakout-reconvene title="Bring every subgroup back together and discuss the pooled group-shared shape across groups." data-ui-tooltip="Whole room together; pooled shape in the overlay.">Reconvene whole room</button>';
         }
-        html += voiceHtml(s);
-        return html + "</p>" + canonicalFilterHtml(s);
+        html += voiceHtml(s, controls ? "controls" : "main");
+        return html + "</p>" + (controls ? canonicalFilterHtml(s) : "");
     }
-    function voiceHtml(s) {
+    function voiceHtml(s, surface) {
+        var controls = surface === "controls";
         var v = normalizeVoiceDescriptor(s && s.voice);
         var scope = voiceScopeFor(s);
         if (s && s.role === "host" && !v) {
+            if (!controls) return "";
             var remembered = rememberedVoiceHostKey();
             var remember = voiceRememberEnabled();
             return ' <span data-room-voice-setup><input type="text" data-room-voice-key ' +
@@ -9583,6 +9722,11 @@
                 '</details></span>';
         }
         if (!v || !scope) return "";
+        if (controls) {
+            return (s.role === "host" || isBreakoutFacilitator(s))
+                ? ' <span data-room-voice-controls>' + facilitatorBridgeHtml(s) + '</span>'
+                : "";
+        }
         var joined = !!(typeof ui !== "undefined" && ui.voiceRoom &&
             ui.voiceRoom.scope === scope);
         var label = scope === "whole" ? "whole-room voice" : "subgroup voice";
@@ -9592,8 +9736,6 @@
             (joined ? "Leave voice" : "Join " + label) + '</button>' +
             (joined ? '<button type="button" class="action-btn" data-room-voice-mute>' +
                 (ui.voiceRoom.muted ? "Unmute" : "Mute") + '</button>' : "") +
-            ((s.role === "host" || isBreakoutFacilitator(s))
-                ? facilitatorBridgeHtml(s) : "") +
             '</span>';
     }
     function membersHtml(s, labels) {
@@ -9630,8 +9772,11 @@
                 m.authority === "unverified")
                 preregMark += " · ⚠ profile ID claim unverified — ID alone is not authority";
             html += "<li>" + esc(memberLabel(s, m)) +
-                (id === s.hostId ? " · <strong>Host · Recording as</strong>"
-                    : (isCohost(s, id) ? " · <strong>Co-host ✓</strong>" : "")) +
+                (id === s.hostId
+                    ? " · <strong>Host" + (memberConsoleOnly(s, id) ? " · console only" : "") + "</strong>"
+                    : (isCohost(s, id)
+                        ? " · <strong>Co-host ✓" + (memberConsoleOnly(s, id) ? " · console only" : "") + "</strong>"
+                        : (memberConsoleOnly(s, id) ? " · console only" : ""))) +
                 (id === s.me ? " (you)" : "") +
                 (m.admitted ? "" : " · waiting") + esc(preregMark) + esc(shareMark) + esc(mark) + esc(vals);
             if (s.role === "host" && m.admitted && id !== s.me) {
@@ -9936,6 +10081,11 @@
     }
     function nudgeHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
+        if (isConsoleOnly(s)) {
+            return '<div data-room-nudge style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
+                '<p class="safety-hint" style="margin-top:0"><strong>Silent nudge</strong> — counts from rating participants; this console does not vote.</p>' +
+                '<div data-room-nudge-tally>' + nudgeTallyHtml(s) + "</div></div>";
+        }
         var mine = s.myNudge && s.myNudge.focusSeq === (s.focusSeq || 0) ? s.myNudge : null;
         var cur = s.focus ? s.focus.topicId : null;
         var suggestions = s.questions.filter(function (q) { return q.id !== cur; });
@@ -9987,7 +10137,7 @@
         if (ui.root) ui.root.setAttribute("data-room-role", on ? "guest" : "");
     }
     function sharingHtml(s) {
-        if (!s || (s.role !== "host" && !s.admitted)) return "";
+        if (!s || isConsoleOnly(s) || (s.role !== "host" && !s.admitted)) return "";
         var consent = normalizeShareConsent(s.share, s.info);
         var ceiling = roomShareCeiling(s.info);
         var audienceOptions = '<option value="private"' +
@@ -10028,7 +10178,7 @@
     }
 
     function sharingScopeHtml(s) {
-        if (!s || (s.role !== "host" && !s.admitted)) return "";
+        if (!s || isConsoleOnly(s) || (s.role !== "host" && !s.admitted)) return "";
         var consent = normalizeShareConsent(s.share, s.info);
         return '<div class="safety-row"><label class="safety-field"><span>Sharing scope</span>' +
             '<select data-room-share-scope>' +
@@ -10044,7 +10194,7 @@
         catch (e) { return {}; }
     }
     function reasonPanelHtml(s, topicId) {
-        if (!s || !topicId || (s.role !== "host" && !s.admitted)) return "";
+        if (!s || !topicId || isConsoleOnly(s) || (s.role !== "host" && !s.admitted)) return "";
         var groups = topicReasonGroups(topicId);
         if (!groups.length) return "";
         var current = s.reasonHighlights[topicId] || null;
@@ -10326,6 +10476,10 @@
             (current.historyReasons || current.reasons).some(function (r) {
                 return reasonHighlightKey(r) === reasonHighlightKey(ref);
             }));
+        if (isConsoleOnly(s)) {
+            status("Console only — choose Rate on this device before tagging a reason influential.", true);
+            return false;
+        }
         var identity = ensureOwnRecordingProfile(s.name);
         if (!identity.pid) {
             status("Not recording — load your own profile before tagging a reason influential.", true);
@@ -10401,8 +10555,10 @@
         var identity = syncOwnIdentity(s);
         var pid = identity.pid;
         var sig = JSON.stringify({
-            role: s.role, admitted: !!s.admitted, rejected: !!s.rejected,
+            role: s.role, cohost: isCohost(s), consoleOnly: isConsoleOnly(s),
+            admitted: !!s.admitted, rejected: !!s.rejected,
             step: s.step, focus: s.focus, pending: s.pendingFocus,
+            pendingConfig: s.pendingConfig, breakout: s.breakout, voice: s.voice,
             agenda: s.agenda, questions: s.questions, pid: pid,
             identity: [identity.name, identity.uuid, identity.recording, identity.reason],
             mcpBinding: ui.mcp && ui.mcp.bindingId ? ui.mcp.bindingId : null,
@@ -10410,7 +10566,8 @@
             share: s.share, veil: !!s.veil,
             members: Object.keys(s.members).sort().map(function (id) {
                 var m = s.members[id];
-                return [id, m.name, m.admitted, m.prereg && m.prereg.status, m.prereg && m.prereg.entryId];
+                return [id, m.name, m.admitted, !!m.consoleOnly, isCohost(s, id),
+                    m.prereg && m.prereg.status, m.prereg && m.prereg.entryId];
             })
         });
         if (!force && sig === ui.renderSig && live.querySelector("[data-room-members]")) {
@@ -10425,6 +10582,10 @@
             return;
         }
         ui.renderSig = sig;
+        var controlsWasOpen = !!(live.querySelector("[data-room-controls-drawer]") &&
+            live.querySelector("[data-room-controls-drawer]").open);
+        var detailsWasOpen = !!(live.querySelector("[data-room-details]") &&
+            live.querySelector("[data-room-details]").open);
         var html = "";
         var headerHtml = "", agendaHtml = "", rosterHtml = "",
             pendingHtml = "", topicHtml = "", receiptHtml = "",
@@ -10435,13 +10596,14 @@
             live.innerHTML = html;
             return;
         }
-        if (s.role === "host") {
+        if (canControlRoom(s)) {
             headerHtml += '<p class="safety-hint">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +
-                (s.phrase ? 'key phrase <strong>' + esc(s.phrase) + '</strong>'
-                    : '<strong>Host controls inherited</strong> — the QR/link below still joins this room') + '<br>' +
-                (s.info.approval ? "You approve each joiner. " : "Holding the code is enough to join. ") +
+                (s.role === "host" && s.phrase ? 'key phrase <strong>' + esc(s.phrase) + '</strong>'
+                    : s.role === "host" ? '<strong>Host controls inherited</strong> — the QR/link below still joins this room'
+                    : 'hosted by ' + esc(s.info.hostName || "the host")) + '<br>' +
+                (s.info.approval ? "Joiners wait for approval. " : "Holding the code is enough to join. ") +
                 "Ratings are private by default; participants may opt in to share with " +
-                (roomShareCeiling(s.info) === "group" ? "you or the whole group." : "you only.") + "</p>" +
+                (roomShareCeiling(s.info) === "group" ? "the host or the whole group." : "the host only.") + "</p>" +
                 '<div data-room-qr></div><p class="safety-hint" data-room-link></p>';
         } else {
             headerHtml += '<p class="safety-hint">Room <strong>' + esc(s.code) + '</strong> · hosted by ' + esc(s.info.hostName || "the host") + " · " +
@@ -10463,7 +10625,9 @@
                 warning: localMatch.warning || "" };
         }
         var bindingHtml = "";
-        if (myPrereg && myPrereg.status === "mismatch") {
+        if (isConsoleOnly(s)) {
+            bindingHtml = "";
+        } else if (myPrereg && myPrereg.status === "mismatch") {
             bindingHtml = '<p class="safety-hint" data-room-prereg-warning role="alert"><strong>Profile mismatch.</strong> ' +
                 esc(myPrereg.warning) + "</p>";
         } else if (myPrereg && myPrereg.status === "match-unconfirmed" && myPrereg.entryId) {
@@ -10487,7 +10651,7 @@
             : "";
         var expectedList = (s.info && s.info.expectedGroup) ||
             (s.role === "host" ? publicExpectedGroup(loadPreregistered()) : []);
-        if (!bindingHtml && expectedList.length && s.role !== "host") {
+        if (!bindingHtml && expectedList.length && s.role !== "host" && !isConsoleOnly(s)) {
             // QR join lands here with no seat selected: the
             // participant confirms their expected seat in the live
             // view (mismatch warning above if IDs differ).
@@ -10531,10 +10695,12 @@
                 ' seats</strong> — labelled by seat; remove a stale seat if one is a leftover. Nothing is merged.' : '') +
             '</p><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
         var waitingHtml = "";
+        var waitingCount = 0;
         if (s.role === "host" || isCohost(s)) {
             var waiting = Object.keys(s.members).filter(function (id) {
                 return id !== s.me && !s.members[id].admitted;
             });
+            waitingCount = waiting.length;
             if (waiting.length) {
                 waitingHtml = '<div data-room-waiting><p class="safety-hint"><strong>Waiting to join</strong></p><ul class="gw-link-log">' +
                     waiting.map(function (id) {
@@ -10577,7 +10743,8 @@
             if (s.role === "host" || s.admitted) {
                 if (isMapTopic(q2.id)) {
                     topicHtml += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>' +
-                        (pid ? '<p class="safety-hint" title="Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is shared sealed only if you opted in below." data-ui-tooltip="Seeded from your profile; moving saves; shared sealed only if you opted in.">Your widget</p>' : "");
+                        (pid ? '<p class="safety-hint" title="Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is shared sealed only if you opted in below." data-ui-tooltip="Seeded from your profile; moving saves; shared sealed only if you opted in.">Your widget</p>'
+                            : isConsoleOnly(s) ? '<p class="safety-hint" data-room-console-widget>Console view — this device is not rating. Participants rate this topic on their phones.</p>' : "");
                     topicHtml += proposedTopicPanelHtml(s, q2.id);
                     topicHtml += ghostPanelHtml(s, q2.id);
                     topicHtml += groupOverlayHtml(s);
@@ -10589,11 +10756,13 @@
         }
         var nudge = nudgeHtml(s);
         var shareHtml = sharingHtml(s);
-        receiptHtml += '<div class="safety-row">' +
+        if (!isConsoleOnly(s)) receiptHtml += '<div class="safety-row">' +
             '<button type="button" class="action-btn" data-room-own-receipt title="Your own ratings on the room topics only, flanks separate; unrated topics stay absent." data-ui-tooltip="Your own room-topic ratings only; unrated stays absent."' +
             (identity.recording ? "" : " disabled") +
             ">Copy my room receipt</button></div>" +
-            (identity.recording ? "" : '<p class="safety-hint">Not recording — load your own profile to export a receipt.</p>') +
+            (isConsoleOnly(s)
+                ? '<p class="safety-hint">Console only — this device has no rating profile or receipt.</p>'
+                : identity.recording ? "" : '<p class="safety-hint">Not recording — load your own profile to export a receipt.</p>') +
             '<textarea data-room-receipt-fallback hidden readonly rows="6" style="width:100%" aria-label="Your room receipt for manual copy"></textarea>';
         if (s.role === "host" || isCohost(s)) {
             var timed = s.role === "host" && s.agenda && s.agenda.steps.some(function (st) { return st.start != null; });
@@ -10619,23 +10788,54 @@
         {
             leaveHtml = '<div class="safety-row"><button type="button" class="action-btn" data-room-leave title="Leave this device out of the room. The room itself persists — return with the code or QR, and copy the prompt to continue with your own LLM." data-ui-tooltip="Leave only; the room persists for return.">Leave room</button></div>';
         }
-        if (s.role === "host") {
-            // Connect chat AI sits at the top of Sentinel, above
-            // the room code / QR header (Jason, 2026-12-18).
-            html = mcpPanelHtml(s) + headerHtml + identityHtml + lobbyHtml + bindingHtml + waitingHtml + pendingHtml + breakoutHtml(s) + topicHtml +
-                floorHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + hostHtml + leaveHtml +
-                '<details class="sentinel-disclosure" data-room-details>' +
-                '<summary>Room details</summary>' +
+        if (canControlRoom(s)) {
+            /* One clear Room controls drawer for host and
+               co-host alike (Jason, 2026-12-19). Everyone lands
+               on the topic/widget first; QR, roster, approvals,
+               voice setup, facilitator setup, agenda and receipt
+               wait behind the drawer. A co-host on their only
+               phone still rates on the main surface. */
+            var attention = waitingCount +
+                (s.pendingFocus ? 1 : 0) + (s.pendingConfig ? 1 : 0);
+            var facilitatorHtml = s.role === "host" ? mcpPanelHtml(s)
+                : '<p class="safety-hint" data-room-cohost-facilitator>Connect chat AI is a host control' +
+                  (isBreakoutFacilitator(s) ? " — your subgroup prompt is below." : ".") + "</p>";
+            var controlsHtml =
+                '<details class="sentinel-disclosure" data-room-controls-drawer' +
+                (controlsWasOpen ? " open" : "") + '>' +
+                '<summary data-room-controls-summary title="QR code, roster, approvals, voice, facilitator setup, agenda and room navigation for the host and co-hosts." data-ui-tooltip="QR, roster, approvals, voice and facilitator setup.">Room controls' +
+                (attention ? ' <strong>(' + attention + ' waiting)</strong>' : '') +
+                '</summary>' +
+                facilitatorHtml + headerHtml + lobbyHtml + waitingHtml + pendingHtml +
+                hostHtml + hostDetailsHtml + breakoutHtml(s, "controls") +
                 agendaHtml + expectedHtml + rosterHtml + identityDetailsHtml(identity) +
-                sharingScopeHtml(s) + receiptHtml + hostDetailsHtml + "</details>";
+                sharingScopeHtml(s) + receiptHtml + "</details>";
+            html = identityHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml +
+                floorHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
+                shareHtml + nudge + controlsHtml + leaveHtml;
+        } else if (isBreakoutFacilitator(s)) {
+            /* Subgroup facilitator who is neither host nor co-host
+               still needs subgroup prompt, presentation, canonical
+               filter and voice bridge — same drawer, subgroup scope. */
+            var subgroupControls =
+                '<details class="sentinel-disclosure" data-room-controls-drawer' +
+                (controlsWasOpen ? " open" : "") + '>' +
+                '<summary data-room-controls-summary title="Your subgroup facilitator prompt, presentation, voice bridge and room details." data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Room controls</summary>' +
+                breakoutHtml(s, "controls") + headerHtml + agendaHtml + expectedHtml +
+                rosterHtml + identityDetailsHtml(identity) + sharingScopeHtml(s) +
+                receiptHtml + "</details>";
+            html = identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml +
+                floorHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
+                shareHtml + nudge + subgroupControls + leaveHtml;
         } else {
             // Guest phone: the current widget is the page. Only the
             // participant's own controls stay out — rate, rating
             // sharing opt-in, silent nudge, leave. Room code,
             // agenda, roster and receipt wait behind one disclosure.
-            html = (s.admitted ? "" : headerHtml) + identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s) + topicHtml + waitingHtml +
-                floorHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + hostHtml + leaveHtml +
-                '<details class="sentinel-disclosure" data-room-details>' +
+            html = (s.admitted ? "" : headerHtml) + identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml +
+                floorHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + leaveHtml +
+                '<details class="sentinel-disclosure" data-room-details' +
+                (detailsWasOpen ? " open" : "") + '>' +
                 '<summary>Room details</summary>' +
                 (s.admitted ? headerHtml : "") + agendaHtml + expectedHtml + rosterHtml +
                 identityDetailsHtml(identity) + sharingScopeHtml(s) +
@@ -10718,7 +10918,7 @@
             tickAgendaTimer();
         }, 1000);
 
-        if (s.role === "host") {
+        if (canControlRoom(s)) {
             joinLink(s).then(function (link) {
                 var linkEl = live.querySelector("[data-room-link]");
                 if (linkEl) linkEl.textContent = "Join link (the key is in the part after #, which never reaches the server): " + link;
@@ -10800,6 +11000,9 @@
         setFacilitatorMode: setFacilitatorMode, ensureOwnRecordingProfile: ensureOwnRecordingProfile, collectAgenda: collectAgenda,
         normalizeHostAssignment: normalizeHostAssignment,
         hostAssignmentOf: hostAssignmentOf, isCohost: isCohost,
+        canControlRoom: canControlRoom, isConsoleOnly: isConsoleOnly,
+        memberConsoleOnly: memberConsoleOnly,
+        setRatingParticipation: setRatingParticipation,
         orderedMemberIds: orderedMemberIds, applyHostAssignment: applyHostAssignment,
         setHostAssignment: setHostAssignment, setCohostByProfileUuid: setCohostByProfileUuid,
         sendCohostIntent: sendCohostIntent,

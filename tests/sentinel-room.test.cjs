@@ -963,7 +963,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.match(roomSrc, /data-room-details/);
   assert.match(roomSrc, /sx-room-guest-focus/);
-  const guestHtmlAt = roomSrc.indexOf("identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s) + topicHtml");
+  const guestHtmlAt = roomSrc.indexOf('identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml');
   assert.ok(guestHtmlAt > -1 && guestHtmlAt <
     roomSrc.indexOf("data-room-details", guestHtmlAt),
     "guest topic/widget renders before Room details disclosure");
@@ -1341,7 +1341,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "Guide pacing softened for discovery");
   assert.match(roomSrc, /never measure success/);
   assert.match(prompt, /ADDRESSING, BANTER, AND ATTRIBUTION/);
-  assert.match(prompt, /copied from each phone's own profile/);
+  assert.match(prompt, /Host\/co-host is permission to run the room, not proof that device rates/);
   assert.match(prompt, /Banter and playful references must be sourced/);
   assert.match(prompt, /uncertain speaker stays unattributed/);
   assert.match(prompt, /Speaker introductions and name tags/);
@@ -1365,7 +1365,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(roomSrc, /LIVE participants/);
   assert.match(roomSrc, /Veiled participants: /);
   assert.match(roomSrc, /veil: !!m\.veil/, "roster carries veil flag for attribution privacy");
-  assert.match(roomSrc, /hostIdentity\.name/, "host username copied from profile");
+  assert.match(roomSrc, /s\.ratingParticipation = false;/, "host device defaults console-only, no profile claimed");
   assert.match(roomSrc, /joinIdentity\.name/, "guest username copied from profile");
   assert.match(room.focusInstruction(agenda, ""), /ROOM-BREADCRUMB MARKER/);
   const crumb = room.extractRoomBreadcrumb(
@@ -1429,6 +1429,69 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(snap.duplicate_profile_seats, 1);
   assert.ok(snap.addressable.includes(label1) && snap.addressable.includes(label2),
     "facilitator sees seat labels, so ghosts can address the right phone");
+
+
+  // ---- Room controls drawer + role/profile separation ----
+  {
+    const drawerAt = roomSrc.indexOf("data-room-controls-drawer");
+    assert.ok(drawerAt > -1, "host/co-host Room controls drawer exists");
+    assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Room controls/);
+    assert.match(roomSrc, /html = identityHtml \+ bindingHtml \+ breakoutHtml\(s, "main"\) \+ topicHtml \+[\s\S]*controlsHtml \+ leaveHtml/,
+      "topic/widget renders before the Room controls drawer");
+    assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
+      "QR/header, approvals, facilitator and voice setup live in drawer");
+    assert.ok(!roomSrc.includes("Connect chat AI sits at the top of Sentinel"),
+      "facilitator setup no longer sits above the topic");
+
+    const consoleHost = new room.Session("host");
+    consoleHost.code = "CTRL"; consoleHost.hostId = consoleHost.me;
+    consoleHost.name = "Host"; consoleHost.ratingParticipation = false;
+    consoleHost.info = { approval: true, distribution: "everyone", hostName: "Host" };
+    const chSelf = consoleHost.member(consoleHost.me);
+    chSelf.name = "Host"; chSelf.admitted = true; chSelf.consoleOnly = true;
+    const co = consoleHost.member("cohost-phone");
+    co.name = "Co"; co.admitted = true; co.profileUuid = idA.uuid;
+    room.applyHostAssignment(consoleHost,
+      { hostSeatId: consoleHost.me, cohostSeatIds: ["cohost-phone"], seq: 2 }, { force: true });
+    assert.strictEqual(room.canControlRoom(consoleHost), true);
+    assert.strictEqual(room.isConsoleOnly(consoleHost), true);
+    assert.strictEqual(room.memberConsoleOnly(consoleHost, "cohost-phone"), false,
+      "co-host phone still rates by default");
+    const identity = room.syncOwnIdentity(consoleHost);
+    assert.deepStrictEqual([identity.recording, identity.pid, identity.reason],
+      [false, null, "console-only"], "console sync claims no profile");
+    assert.match(room.identityLineHtml(identity, consoleHost), /Console only/);
+    assert.match(room.identityLineHtml(identity, consoleHost), /Rate on this device/);
+    assert.strictEqual(room.sharingHtml(consoleHost), "", "console has no rating sharing controls");
+    assert.strictEqual(room.nudgeTally(consoleHost).admitted, 1,
+      "console seat excluded from nudge denominator; co-host counts");
+    const snap2 = room.buildParticipantsSnapshot(consoleHost);
+    assert.strictEqual(snap2.host.console_only, true);
+    assert.strictEqual(snap2.seats.find((x) => x.role === "cohost").console_only, false);
+    assert.ok(!snap2.addressable.includes("Host"), "console host is not a rating participant");
+    room._ui.session = consoleHost;
+    assert.deepStrictEqual(await room.sendRatingRecord("xqu0076", { a: 1, b: 2 }),
+      { ok: false, error: "console-only", shared: false });
+    assert.deepStrictEqual(await room.sendNudge("stay"),
+      { ok: false, error: "console-only" });
+    const payload = room.mcpCreatePayload(consoleHost, null);
+    assert.strictEqual(payload.host_profile_uuid, null,
+      "console host connects facilitator without a profile");
+    assert.match(room.mcpPromptText("BIND", "questcapades",
+      room.mcpAgendaPayload(consoleHost), { consoleOnly: true }),
+      /HOST CONSOLE ONLY/);
+    // Join/roster wire carries console-only and clears profile claim.
+    const wireHost = new room.Session("host");
+    wireHost.code = "CTRL"; wireHost.hostId = wireHost.me;
+    wireHost.info = { approval: false, distribution: "host" };
+    wireHost.post = async () => ({ ok: true });
+    wireHost.member(wireHost.me).admitted = true;
+    wireHost.apply({ from: "console-seat", kind: "join" },
+      { name: "Console", consoleOnly: true, profileUuid: idA.uuid });
+    assert.strictEqual(wireHost.members["console-seat"].consoleOnly, true);
+    assert.strictEqual(wireHost.members["console-seat"].profileUuid, null);
+    assert.strictEqual(wireHost.members["console-seat"].authority, "none");
+  }
 
   room._setMcpTransport(null);
   room._ui.session = null;

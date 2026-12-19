@@ -71,10 +71,10 @@ assert.deepStrictEqual(
     maxParticipants: 12 });
 assert.strictEqual(room.normalizeVoiceDescriptor({ enabled: false }), null);
 const plainHost = makeHost(3);
-assert.match(room.breakoutHtml(plainHost), /data-room-voice-enable/);
-assert.match(room.breakoutHtml(plainHost), /Split into subgroups \(5-10\)/);
+assert.match(room.breakoutHtml(plainHost, "controls"), /data-room-voice-enable/);
+assert.match(room.breakoutHtml(plainHost, "controls"), /Split into subgroups \(5-10\)/);
 host.voice = room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1" });
-assert.match(room.breakoutHtml(host), /Join subgroup voice/);
+assert.match(room.breakoutHtml(host, "main"), /Join subgroup voice/);
 
 // Server contract: fail closed without tenant config, hashed
 // secrets, scope-bound JWT room, agent identity, caps.
@@ -153,8 +153,8 @@ room.setVoiceRemember(false, "", dev);
 assert.strictEqual(room.rememberedVoiceHostKey(dev), "", "opt-out removes stored key");
 assert.ok(![...dev._map.values()].some((v) => /livekit|secret/i.test(v)),
   "no LiveKit secret in device storage");
-assert.match(room.breakoutHtml(plainHost), /Remember host voice key on this device/);
-assert.match(room.breakoutHtml(plainHost), /Set up voice with your LiveKit/);
+assert.match(room.breakoutHtml(plainHost, "controls"), /Remember host voice key on this device/);
+assert.match(room.breakoutHtml(plainHost, "controls"), /Set up voice with your LiveKit/);
 
 // Facilitator voice bridge: speak_to_room queue/chunks/dedupe,
 // bridge UI, agent-cap publish path, broker TTS (results-only),
@@ -171,8 +171,8 @@ assert.strictEqual(room.queueFacilitatorSpeech({ text: "Welcome, everyone.", cli
 assert.strictEqual(room.queueFacilitatorSpeech({ text: "  " }).ok, false);
 const bridgeHost = makeHost(3);
 bridgeHost.voice = room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1" });
-assert.match(room.breakoutHtml(bridgeHost), /data-room-facilitator-bridge/);
-assert.match(room.breakoutHtml(bridgeHost), /Start facilitator voice/);
+assert.match(room.breakoutHtml(bridgeHost, "controls"), /data-room-facilitator-bridge/);
+assert.match(room.breakoutHtml(bridgeHost, "controls"), /Start facilitator voice/);
 assert.match(roomSrc, /voiceAgentCaps\[scope\]/, "agent capability used for bridge");
 assert.match(roomSrc, /createMediaStreamDestination/, "synthesized audio published as track");
 assert.match(roomSrc, /publishTrack\(track, opts\)/);

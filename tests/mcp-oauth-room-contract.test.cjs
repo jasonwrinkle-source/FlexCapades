@@ -166,6 +166,10 @@ test("room contract: create/poll/ack/close, hashed secrets, expiry, agenda", () 
     assert.ok(lib.includes("cap_hash($hostSecret)") && lib.includes("cap_hash($bindSecret)"));
     assert.ok(lib.includes("CAP_ROOM_TTL_MAX"), "room expiry capped");
     assert.ok(lib.includes("host_profile_uuid"), "host profile UUID carried");
+    assert.ok(lib.includes("host_profile_uuid must be a UUID or null for a console-only host"),
+      "console-only host may connect facilitator with no profile");
+    assert.ok(mcp.includes("console-only host room has no rating profile"),
+      "profile tools fail closed for console-only binding");
     assert.ok(lib.includes("cap_normalize_agenda"), "agenda normalized");
     assert.ok(lib.includes("since_seq"), "poll cursor");
     assert.ok(lib.includes("'decision'"), "ack approve/reject");

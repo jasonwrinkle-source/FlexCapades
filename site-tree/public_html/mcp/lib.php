@@ -1770,9 +1770,12 @@ function cap_handle_room(array $body): void {
                 'error_description' => 'Sex rooms require the host phone to pass the 18+ age gate first; '
                     . 'create the room from the age-gated Sex map']);
         }
-        if (!cap_is_uuid($hostProfile)) {
+        // Console-only host (2026-12-19): running the room and
+        // connecting the facilitator need no rating profile.
+        // Null is explicit; a supplied value must still be a UUID.
+        if ($hostProfile !== null && !cap_is_uuid($hostProfile)) {
             cap_send_json(400, ['error' => 'invalid_host_profile_uuid',
-                'error_description' => 'host_profile_uuid must be a UUID']);
+                'error_description' => 'host_profile_uuid must be a UUID or null for a console-only host']);
         }
         $agenda = cap_normalize_agenda($body['agenda'] ?? null, $skin);
         if ($agenda === null) {
@@ -1817,7 +1820,7 @@ function cap_handle_room(array $body): void {
                     ? $ageGateAttested : false,
                 'age_gate_attested_at' => cap_is_adult_skin($skin)
                     ? gmdate('c') : null,
-                'host_profile_uuid' => strtolower($hostProfile),
+                'host_profile_uuid' => $hostProfile === null ? null : strtolower($hostProfile),
                 'host_secret_hash' => cap_hash($hostSecret),
                 'bind_secret_hash' => cap_hash($bindSecret),
                 'status' => 'open', 'created_at' => time(),
@@ -2711,7 +2714,8 @@ function cap_read_ratings(?string $profileUuid, int $limit = 200): array {
     return $limit > 0 ? array_slice($out, -$limit) : $out;
 }
 
-/* Which partition a tool call reads/writes: bound -> host profile;
+/* Which partition a tool call reads/writes: bound -> host profile
+   (null for a console-only host; profile tools fail closed there);
    OAuth unbound -> subject; legacy unbound -> null (legacy rows). */
 function cap_partition_for(array $auth, $bindingToken): array {
     if (is_string($bindingToken) && $bindingToken !== '') {
