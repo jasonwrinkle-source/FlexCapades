@@ -2873,7 +2873,7 @@
     // room-info envelope; each client sends its public key in its
     // sealed join envelope.
     function makeKeyPair() {
-        return crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveKey"]);
+        return crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveKey"]);
     }
     function exportPub(pair) {
         return crypto.subtle.exportKey("jwk", pair.publicKey);
@@ -2885,6 +2885,72 @@
                     { name: "ECDH", public: pub }, myPriv,
                     { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
             });
+    }
+
+    // Only public P-256 coordinates leave an endpoint. The facilitator
+    // imports these same functions in its local stdio MCP process.
+    function publicId(pub) {
+        if (!pub || pub.kty !== "EC" || pub.crv !== "P-256" ||
+            !/^[A-Za-z0-9_-]{43}$/.test(pub.x) || !/^[A-Za-z0-9_-]{43}$/.test(pub.y))
+            throw new Error("Invalid session key");
+        return pub.x + "." + pub.y;
+    }
+    function publicPoint(id) {
+        var parts = String(id).split(".");
+        var pub = {kty:"EC",crv:"P-256",x:parts[0],y:parts[1]};
+        if (publicId(pub) !== id) throw new Error("Invalid session key");
+        return pub;
+    }
+    async function deviceAddress(id) {
+        publicPoint(id);
+        var digest = await crypto.subtle.digest("SHA-256",new TextEncoder().encode(id));
+        return Array.from(new Uint8Array(digest),function (b) { return b.toString(16).padStart(2,"0"); }).join("");
+    }
+    async function deviceEndpoint() {
+        var pair = await makeKeyPair();
+        var id = publicId(await exportPub(pair));
+        return {id:id,address:await deviceAddress(id),privateKey:pair.privateKey};
+    }
+    async function devicePack(local, peer, direction, id, revision, value) {
+        var key = await pairwiseKey(local.privateKey,publicPoint(peer));
+        var sealed = await seal(key,["ix1",local.id,peer,direction,id,revision,value]);
+        return {sender:local.id,iv:sealed.iv,ct:sealed.ct};
+    }
+    async function deviceUnpack(local, peer, direction, id, revision, box) {
+        if (!box || !local || box.sender !== peer || peer === local.id) throw new Error("Unpaired device");
+        var key = await pairwiseKey(local.privateKey,publicPoint(peer));
+        var data = await open(key,box);
+        if (!Array.isArray(data) || data.length !== 7 || data[0] !== "ix1" ||
+            data[1] !== peer || data[2] !== local.id || data[3] !== direction ||
+            data[4] !== id || data[5] !== revision) throw new Error("Wrong private message");
+        return data[6];
+    }
+    async function verificationCode(a,b) {
+        publicPoint(a); publicPoint(b);
+        var input = new TextEncoder().encode(JSON.stringify(["capades-verify-v1"].concat([a,b].sort())));
+        var bytes = new Uint8Array(await crypto.subtle.digest("SHA-256",input));
+        return Array.from(bytes.slice(0,16),function(v){return v.toString(16).padStart(2,"0");}).join("").match(/.{4}/g).join(" ");
+    }
+    async function openPrivateCards(x, cards) {
+        var items = [];
+        for (var c of cards) {
+            if (!c.box || !x.endpoint) throw new Error("Encrypted cards required");
+            var peer = x.peer || c.box.sender;
+            var rev = c.status === "closed" ? c.revision-1 : c.revision;
+            var body = await deviceUnpack(x.endpoint,peer,"card",c.id,rev,c.box);
+            if (!body || typeof body.title !== "string" || typeof body.text !== "string" ||
+                !Array.isArray(body.rows) || body.rows.length>16 || !body.rows.every(function(row){return typeof row==="string";}) ||
+                !["card","dashboard","timeline","map","question","choice","allocation","discovery"].includes(body.kind))
+                throw new Error("Unreadable private card");
+            if (!x.peer) {
+                x.peer = peer;
+                x.verify = await verificationCode(x.endpoint.id,peer);
+            }
+            items.push({id:c.id,revision:c.revision,answered:c.answered,status:c.status,
+                released:[],release:"immediate",kind:body.kind,title:body.title,text:body.text,
+                budget:body.budget,rows:body.rows,points:body.points,reply_key:peer});
+        }
+        return items;
     }
 
     /* ---------- profile authority: device keypair (2026-12-19) ----------
@@ -3074,8 +3140,30 @@
         this.onChange = function () {};
         this.onError = function () {};
     }
+    function directOnly(kind) {
+        return ["whisper","ix-request","ix-offer"].includes(kind);
+    }
+    function directPeer(s,id) {
+        var member = s.members[id];
+        var pub = id === s.hostId && s.info ? s.info.hostPub : member && member.admitted && member.pub;
+        if (!s.pair || !pub || id === s.me) throw new Error("Missing private connection");
+        var pins = s.directPins || (s.directPins = new Map());
+        var value = publicId(pub);
+        if (pins.has(id) && pins.get(id) !== value) throw new Error("Private connection changed. Rejoin the room.");
+        pins.set(id,value);
+        return publicPoint(value);
+    }
+    function endPrivateSession(s) {
+        s.directPins = null;
+        s.whispers = [];
+        s.pair = s.key = null;
+    }
     Session.prototype.post = function (kind, obj, to, keyOverride) {
         var self = this;
+        if (directOnly(kind)) {
+            if (!keyOverride || keyOverride === this.key || !to) return Promise.reject(new Error("Private key required"));
+            obj = Object.assign({},obj,{_route:[this.code,this.me,to,kind]});
+        }
         return seal(keyOverride || this.key, obj).then(function (env) {
             return relay({
                 action: "post", room: self.code, from: self.me,
@@ -3091,6 +3179,14 @@
         return relay({ action: "poll", room: this.code, me: this.me, after: this.lastSeen })
             .then(function (res) {
                 if (!res.ok) {
+                    if (/^Room not found/i.test(res.error || "") && ui.session === self) {
+                        ixReset(false);
+                        endPrivateSession(self);
+                        self.stopPolling();
+                        ui.session = null;
+                        ui.renderSig = "";
+                        renderLive();
+                    }
                     self._relayError = true;
                     self.onError(res.error || "Relay poll failed.");
                     return;
@@ -3116,7 +3212,10 @@
     Session.prototype.startPolling = function () {
         var self = this;
         this.stopPolling();
-        var tick = function () { self.poll().then(function () { self.timer = setTimeout(tick, POLL_MS); }); };
+        var generation = this.pollGeneration;
+        var tick = function () { self.poll().then(function () {
+            if (generation === self.pollGeneration) self.timer = setTimeout(tick, POLL_MS);
+        }); };
         tick();
     };
     // Phone tabs get their timers throttled/frozen in the
@@ -3130,6 +3229,7 @@
         });
     }
     Session.prototype.stopPolling = function () {
+        this.pollGeneration = (this.pollGeneration || 0) + 1;
         if (this.timer) { clearTimeout(this.timer); this.timer = null; }
     };
     Session.prototype.member = function (id) {
@@ -3140,6 +3240,18 @@
     };
     Session.prototype.handle = function (env) {
         var self = this;
+        if (directOnly(env.kind)) {
+            return Promise.resolve().then(async function () {
+                if (env.to !== self.me) return;
+                var peer = directPeer(self,env.from);
+                var key = await pairwiseKey(self.pair.privateKey,peer);
+                var msg = await open(key,env);
+                if (publicId(peer) !== publicId(directPeer(self,env.from)) ||
+                    JSON.stringify(msg._route) !== JSON.stringify([self.code,env.from,self.me,env.kind])) return;
+                self.apply(env,msg);
+                self.onChange();
+            }).catch(function () {}); // Never retry a private envelope with the room key.
+        }
         // Host-only payloads are sealed to the host pairwise; try the
         // room key first, then the pairwise key for that sender.
         return open(this.key, env).catch(function () {
@@ -3165,6 +3277,7 @@
             }
             throw new Error("unopenable");
         }).then(function (msg) {
+            if (msg && msg._route) throw new Error("Unexpected private route");
             if (env.kind !== "join") return msg;
             return verifyProfileClaim(self.code, env.from, msg).then(function (fp) {
                 msg._deviceFp = fp;
@@ -3721,7 +3834,12 @@
                 if (!wFromAuthority && !wReply) break;
                 this.whispers = this.whispers || [];
                 if (msg.clientId && this.whispers.some(function (w) { return w.clientId === msg.clientId; })) break;
+                if (msg.question && !wFromAuthority) break;
+                if (msg.replyTo && (msg.question || !this.whispers.some(function (w) {
+                    return w.mine && w.question && w.from === env.from && w.clientId === msg.replyTo;
+                }))) break;
                 this.whispers.push({ clientId: msg.clientId || null, from: env.from,
+                    question: !!msg.question, replyTo: msg.replyTo || null,
                     name: this.members[env.from] && !this.members[env.from].veil
                         ? this.members[env.from].name : (env.from === this.hostId ? "Host" : "a participant"),
                     text: wText, mine: false, at: msg.at || null });
@@ -6296,10 +6414,34 @@
                 if (cta && cta.value.trim()) { sendRoomComment(cta.value); cta.value = ""; }
                 else status("Write or speak a comment first.", true);
             }
+            else if (t.matches("[data-private-answer]")) {
+                var answerId = t.getAttribute("data-private-answer");
+                var answerBox = t.parentNode.querySelector("textarea");
+                var question = ui.session.whispers.find(function (w) {
+                    return !w.mine && w.question && w.clientId === answerId;
+                });
+                if (question && !question.sending && !question.answered && answerBox.value.trim()) {
+                    t.disabled = question.sending = true;
+                    sendWhisper(question.from, answerBox.value, false, question).then(function (result) {
+                        question.sending = false;
+                        question.answered = result.ok;
+                        if (result.ok) question.draft = "";
+                        renderLive(true);
+                    });
+                }
+            }
             else if (t.matches("[data-room-send-whisper]")) {
                 var wta = card.querySelector("[data-room-whisper-text]");
                 var wsel = card.querySelector("[data-room-whisper-target]");
-                if (wta && wta.value.trim()) { sendWhisper(wsel ? wsel.value : null, wta.value); wta.value = ""; }
+                if (wta && wta.value.trim()) {
+                    var draft = wta.value, owner = ui.session;
+                    t.disabled = true;
+                    sendWhisper(wsel ? wsel.value : null, draft, t.hasAttribute("data-private-question")).then(function (result) {
+                        t.disabled = false;
+                        var field = card.querySelector("[data-room-whisper-text]");
+                        if (result.ok && owner === ui.session && field && field.value === draft) field.value = "";
+                    });
+                }
                 else status("Write the private word first.", true);
             }
             else if (t.matches("[data-ix-action]")) ixClick(t);
@@ -7421,6 +7563,7 @@
         ui.mcp = null;
         s.stopPolling();
         relay({ action: "close", room: s.code, host: s.me }).then(function () {
+            endPrivateSession(s);
             ui.session = null; ui.renderSig = ""; ui.joinEntryOpen = false;
             renderLive();
             status("Room closed. Its sealed mail was deleted from the relay.");
@@ -7438,6 +7581,7 @@
         return s.post("bye", { hostLeaving: s.role === "host", successorId: successorId })
             .catch(function () {}).then(function () {
             s.stopPolling();
+            endPrivateSession(s);
             ui.session = null; ui.renderSig = ""; ui.joinEntryOpen = false;
             renderLive();
             status(successorId
@@ -8479,7 +8623,7 @@
                 : "",
             "",
             "FACILITATOR VOICE BRIDGE — your chat prose does NOT reach the room by itself. Every reply meant for the room must ALSO be sent with speak_to_room(text=<the exact words to say aloud, plain speech, no markdown, no IDs, no machine blocks>, client_id=<stable id>, room_binding=\"" + bindingArg + "\") so the host device synthesizes it into the LiveKit voice room as the Facilitator. Keep each call to a few sentences (split long replies into sequential calls). Before each reply, call room_status and address picked_up_comments (hold-to-talk transcripts) by sender name. Verify speech_sync in room_status; posted_pending_host_ack means not yet accepted by the host device, and even confirmed means queued on the host device — never claim the room heard you unless the host confirms the bridge is on. Topic changes still require show_topic first, then speak_to_room.",
-            "TABLETOP DM — running a game: private clues only via interaction_write with recipient_code supplied directly in a private chat. Never echo the code, relay replies, or fall back to public tools. Read interaction_events privately and acknowledge after processing. Legacy tabletop seat items go through the host, party panels to everyone, decisions via tabletop_choice (free text stays on — player agency), rolls via tabletop_dice (digital auditable, physical entered by player). Check room_status tabletop_responses before narrating outcomes; first answer per seat wins, never re-roll a retry; character sheets stay outside the app.",
+            "TABLETOP DM — running a game: private clues only via a local E2E bridge in a private chat. Never send private plaintext to remote tools. Never echo the code, relay replies, or fall back to public tools. Read interaction_events privately and acknowledge after processing. Legacy tabletop seat items go through the host, party panels to everyone, decisions via tabletop_choice (free text stays on — player agency), rolls via tabletop_dice (digital auditable, physical entered by player). Check room_status tabletop_responses before narrating outcomes; first answer per seat wins, never re-roll a retry; character sheets stay outside the app.",
             "",
             mandatoryTopicSyncProtocol("mcp", skin, bindingArg),
             "",
@@ -10274,13 +10418,22 @@
         }
         return [];
     }
-    function sendWhisper(targetId, text) {
+    function sendWhisper(targetId, text, question, reply) {
         var s = ui.session;
         text = String(text || "").trim().slice(0, 1000);
         if (!s || !text) { status("Write the private word first.", true); return Promise.resolve({ ok: false }); }
         var isAuthority = s.role === "host" || isCohost(s) || isBreakoutFacilitator(s);
         var replyTarget = null;
-        if (!isAuthority) {
+        if (reply) {
+            var currentGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+            if (!s.whispers.includes(reply) || reply.mine || !reply.question || reply.from !== targetId ||
+                !(targetId === s.hostId || isCohost(s,targetId) ||
+                  (currentGroup && targetId === currentGroup.facilitatorId))) {
+                status("The original facilitator is unavailable. Nothing sent.",true);
+                return Promise.resolve({ok:false});
+            }
+        } else if (!isAuthority) {
+            if (question) return Promise.resolve({ok:false});
             var g = breakoutActive(s) ? ownBreakoutGroup(s) : null;
             var lastWhisper = (s.whispers || []).filter(function (w) { return !w.mine; }).slice(-1)[0];
             replyTarget = g ? g.facilitatorId
@@ -10294,14 +10447,16 @@
             return Promise.resolve({ ok: false });
         }
         var target = s.members[targetId];
-        var pub = targetId === s.hostId && s.info ? s.info.hostPub : (target && target.pub);
+        var pub;
+        try { pub = directPeer(s,targetId); } catch (_) { pub = null; }
         if (!pub) { status("That phone has no pairwise key yet; nothing was sent.", true); return Promise.resolve({ ok: false }); }
-        var msg = { clientId: randId("whisper"), text: text, at: new Date().toISOString() };
+        var msg = { question: !!question, replyTo: reply ? reply.clientId : null, clientId: randId("whisper"), text: text, at: new Date().toISOString() };
         return pairwiseKey(s.pair.privateKey, pub).then(function (k) {
             return s.post("whisper", msg, targetId, k);
         }).then(function () {
+            if (s !== ui.session || !s.pair) return {ok:false};
             s.whispers = s.whispers || [];
-            s.whispers.push({ clientId: msg.clientId, from: s.me,
+            s.whispers.push({ question: msg.question, replyTo: msg.replyTo, clientId: msg.clientId, from: targetId,
                 name: target && !target.veil ? target.name : "a participant",
                 text: text, mine: true, at: msg.at });
             status("Private word sent sealed — only that phone can read it.");
@@ -10317,9 +10472,22 @@
         if (s.role !== "host" && !s.admitted) return "";
         var targets = whisperTargets(s);
         var list = (s.whispers || []).length
-            ? '<ul class="gw-link-log" data-room-whispers>' + s.whispers.slice(-10).map(function (w) {
+            ? '<ul class="gw-link-log" data-room-whispers>' + s.whispers.filter(function (w,i,all) {
+                return i >= all.length-10 || (w.question && !w.mine && !w.answered);
+              }).map(function (w) {
+                var response = "";
+                if (w.question && !w.mine && w.clientId) {
+                    response = w.answered ? "<p>Answered privately</p>" :
+                        '<div><textarea rows="2" maxlength="1000" aria-label="Private answer" data-answer-draft="'+esc(w.clientId)+'">'+
+                        esc(w.draft || "")+'</textarea><button type="button" class="action-btn" data-private-answer="'+
+                        esc(w.clientId)+'"'+(w.sending ? " disabled" : "")+'>Reply only to '+esc(w.name)+'</button></div>';
+                }
+                var original = w.replyTo && s.whispers.find(function (q) {
+                    return q.question && q.from === w.from && q.clientId === w.replyTo;
+                });
                 return "<li>" + (w.mine ? "You → <strong>" + esc(w.name) + "</strong>"
-                    : "<strong>" + esc(w.name) + "</strong> → you") + ": " + esc(w.text) + "</li>";
+                    : "<strong>" + esc(w.name) + "</strong> → you") + (w.question ? " · Private question" : "") +
+                    (original ? " · Re “"+esc(original.text.slice(0,60))+"”" : "") + ": " + esc(w.text) + response + "</li>";
               }).join("") + "</ul>" : "";
         var compose = "";
         if (targets.length) {
@@ -10336,7 +10504,9 @@
             '<textarea data-room-whisper-text rows="2" maxlength="1000" style="width:100%" ' +
             'placeholder="' + (targets.length ? "Only they will read this" : "Private reply to the host / co-host / facilitator") +
             '" aria-label="Private word"></textarea>' +
-            '<div class="safety-row"><button type="button" class="action-btn" data-room-send-whisper>Send private word</button></div></div>';
+            '<div class="safety-row"><button type="button" class="action-btn" data-room-send-whisper>Send private word</button>' +
+            (targets.length ? '<button type="button" class="action-btn" data-room-send-whisper data-private-question>Ask privately</button>' : "") +
+            '</div><small>Type or paste a question here. Replies stay between these two devices and are not sent to AI.</small></div>';
     }
     /* Tabletop first slice (2026-12-19): DM panels/choices/dice.
        Seat items sealed pairwise to that phone; party room-sealed.
@@ -10491,6 +10661,7 @@
             if (leave) ixRequest(x,"ix_leave").catch(function () {});
             x.cards = null;
             x.reader = x.code = "";
+            x.endpoint = x.peer = x.verify = null; x.drafts = {};
         }
         var host = ui.root && ui.root.querySelector("[data-ix]");
         if (host) host.textContent = "";
@@ -10510,8 +10681,9 @@
         },15000);
         if (ixAuthority(s) === s.me) return ixOffer(s,s.me,msg);
         status("Requesting access to session cards…");
-        var authority=ixAuthority(s), peer=s.members[authority];
-        var pub=authority===s.hostId ? s.info.hostPub : peer && peer.pub;
+        var authority=ixAuthority(s);
+        var pub;
+        try { pub=directPeer(s,authority); } catch (_) { pub=null; }
         if (!pub) { ixWaiting=null; return status("Facilitator unavailable.",true); }
         pairwiseKey(s.pair.privateKey,pub).then(function (k) {
             return s.post("ix-request",msg,authority,k);
@@ -10535,7 +10707,7 @@
             var offer = {nonce:msg.nonce,room:m.bindingId,ticket:r.ticket,group:msg.group};
             if (seat === s.me) return ixAccept(s,offer);
             if (s.members[seat] !== target || !target.admitted) return;
-            return pairwiseKey(s.pair.privateKey,target.pub).then(function (k) {
+            return pairwiseKey(s.pair.privateKey,directPeer(s,seat)).then(function (k) {
                 return s.post("ix-offer",offer,seat,k);
             });
         }).catch(function () { if (seat === s.me) status("Cards unavailable.",true); });
@@ -10545,9 +10717,14 @@
             ixWaiting.group !== ixGroup(s) || msg.group !== ixGroup(s) || ixWaiting.authority !== ixAuthority(s) ||
             !ixAllowed(s) || ixLocal) return;
         ixWaiting = null;
-        var x = ixLocal = {session:s,room:msg.room,reader:ixToken(),code:ixToken(),cards:null,drafts:{},
+        var x = ixLocal = {session:s,room:msg.room,reader:ixToken(),code:null,cards:null,drafts:{},
             group:ixGroup(s),authority:ixAuthority(s)};
-        return ixRequest(x,"ix_join",{ticket:msg.ticket}).then(function (r) {
+        return deviceEndpoint().then(function (endpoint) {
+            if (ixLocal !== x) return {};
+            x.endpoint = endpoint;
+            x.code = endpoint.address;
+            return ixRequest(x,"ix_join",{ticket:msg.ticket,protocol:"ix1"});
+        }).then(function (r) {
             if (!r.joined) throw new Error();
             if (ixLocal === x) ixRefresh(x);
         }).catch(function () {
@@ -10559,9 +10736,11 @@
         if (!ixAllowed(x.session)) { ixReset(true); return; }
         clearTimeout(x.timer);
         x.busy = true;
-        ixRequest(x,"ix_poll").then(function (r) {
+        ixRequest(x,"ix_poll").then(async function (r) {
             if (x !== ixLocal) return;
             if (!ixAllowed(x.session) || !Array.isArray(r.party) || !Array.isArray(r.recipient)) throw new Error();
+            r.recipient = await openPrivateCards(x,r.recipient);
+            if (ixLocal !== x || !ixAllowed(x.session)) return;
             x.busy = false;
             if (JSON.stringify(x.cards) !== JSON.stringify(r)) {
                 x.cards = r;
@@ -10610,13 +10789,15 @@
     }
     function ixContent(x) {
         if (!x || !x.cards) return '<button class="action-btn" type="button" data-ix-action="join">Open session cards</button>';
-        var html = (x.group ? '<h3>Subgroup cards</h3>' : '<h3>Session cards</h3>') + '<p>Replies go to the card creator’s chat, including anyone who can see it. Shared answers are visible to everyone who joins. The service processes messages. Cards expire at session close. Copies in chat may remain.</p>' +
+        var html = (x.group ? '<h3>Subgroup cards</h3>' : '<h3>Session cards</h3>') + '<p>Replies go to the card creator’s chat, including anyone who can see it. Shared answers are visible to everyone who joins. Party content is visible to the service. Private cards require a local facilitator bridge. Cards expire at session close. Copies in chat may remain.</p>' +
             '<button class="action-btn" type="button" data-ix-action="leave">Disconnect cards</button>' +
-            '<details><summary>Private pairing code</summary><p>Give this code directly to one trusted facilitator in a private chat. Never post it to the room. The first sender using it becomes your correspondent.</p><code style="overflow-wrap:anywhere">' + esc(x.code) + '</code></details>';
+            '<details><summary>🔒 Private AI connection</summary><p>For browser-only questions, use Private word. The optional AI connection needs a local bridge. Only give this public invitation to the intended facilitator using the local bridge. Compare the verification code directly before sharing sensitive replies. Their AI provider can read replies.</p><code style="overflow-wrap:anywhere">' +
+            esc(x.endpoint && x.endpoint.id) + '</code>' +
+            (x.verify ? '<p>Compare on both devices</p><code>'+esc(x.verify)+'</code><p><button type="button" data-ix-action="verify">Show verification QR</button></p>' : '')+'</details>';
         ["recipient","party"].forEach(function (scope) {
             x.cards[scope].forEach(function (c,index) {
                 html += '<section data-ix-draft="'+scope+'-'+esc(c.id)+'-'+Number(c.revision)+'" data-ix-scope="'+scope+'" data-ix-index="'+index+'"><h4>'+
-                    (scope === "recipient" ? "Private · " : "Party · ") + esc(c.title) + '</h4><p>'+esc(c.text)+'</p>';
+                    (scope === "recipient" ? "🔒 Private · " : "Party · ") + esc(c.title) + '</h4><p>'+esc(c.text)+'</p>';
                 var open = c.status === "open" && !c.answered;
                 if (c.kind === "map" && c.points && c.points.length) {
                     html += '<svg viewBox="-6 -6 112 112" aria-hidden="true" style="max-width:24rem;width:100%;border:1px solid currentColor">' +
@@ -10637,12 +10818,12 @@
                 });
                 if (c.release === "together" && c.status === "open")
                     html += '<p>Release together at close if at least two people agree. You can withdraw until then.</p>';
-                if (open && c.release === "together" && x.session.veil) {
+                if (open && scope === "party" && (c.release === "together" || !c.reply_key) && x.session.veil) {
                     html += '<p>Sharing is disabled while Veiled.</p>';
                 } else if (open) {
                     if (c.kind !== "choice" && c.kind !== "allocation")
                         html += '<label>Your reply <textarea autocomplete="off" maxlength="1000"></textarea></label>';
-                    if (c.release !== "together") html += '<button type="button" class="action-btn" data-ix-action="facilitator">Send to creator’s chat only</button>';
+                    if (c.release !== "together" && (scope === "recipient" || c.reply_key)) html += '<button type="button" class="action-btn" data-ix-action="facilitator">Send to creator’s chat only</button>';
                     if (scope === "party" && !x.session.veil)
                         html += '<button type="button" class="action-btn" data-ix-action="party">Share with everyone</button>';
                 } else if (c.answered && c.status === "open" && c.release === "together") {
@@ -10661,6 +10842,16 @@
     }
     function ixClick(t) {
         var op=t.getAttribute("data-ix-action"), x=ixLocal;
+        if (op === "verify" && x && x.verify) {
+            if (!window.QRCode || !window.QRCode.toDataURL) return status("Compare the displayed code directly.");
+            return window.QRCode.toDataURL("capades-verify:"+x.verify,{width:220,margin:3}).then(function (url) {
+                if (x !== ixLocal || !t.isConnected) return;
+                var img=document.createElement("img");
+                img.src=url;
+                img.alt="Session verification code";
+                t.replaceWith(img);
+            }).catch(function () { status("Compare the displayed code directly."); });
+        }
         if (op === "join") return ixStart(ui.session);
         if (op === "leave") { ixReset(true); renderLive(true); return; }
         if (!x || !x.cards || !ixAllowed(x.session)) return;
@@ -10688,8 +10879,17 @@
             if (!value) return status("Write a reply first.",true);
         }
         t.disabled=true;
-        ixRequest(x,"ix_reply",{op:"respond",id:c.id,expected_revision:c.revision,
-            request_id:randId("reply"),audience:scope,answer:value,disclose_to:op}).then(function (r) {
+        var request = {op:"respond",id:c.id,expected_revision:c.revision,
+            request_id:randId("reply"),audience:scope,disclose_to:op};
+        Promise.resolve().then(async function () {
+            if (op === "facilitator") {
+                if (!c.reply_key || (scope === "recipient" && c.reply_key !== x.peer)) throw new Error();
+                request.box = await devicePack(scope === "party" ? await deviceEndpoint() : x.endpoint,c.reply_key,scope+"-reply",c.id,c.revision,value);
+            } else if (op === "party" && scope === "party" && !x.session.veil) request.answer=value;
+            else throw new Error();
+            if (x !== ixLocal || !ixAllowed(x.session)) throw new Error();
+            return ixRequest(x,"ix_reply",request);
+        }).then(function (r) {
             if (x !== ixLocal) return;
             if (!r.accepted) throw new Error();
             delete x.drafts[box.dataset.ixDraft];
@@ -11238,6 +11438,7 @@
         var identity = syncOwnIdentity(s);
         var pid = identity.pid;
         var sig = JSON.stringify({
+            privateWords: (s.whispers || []).length,
             role: s.role, cohost: isCohost(s), consoleOnly: isConsoleOnly(s),
             admitted: !!s.admitted, rejected: !!s.rejected,
             step: s.step, focus: s.focus, pending: s.pendingFocus,
@@ -11525,7 +11726,23 @@
                 receiptHtml + "</details>";
         }
         if (ixLocal) ixDrafts(live);
+        var prevText = live.querySelector("[data-room-whisper-text]");
+        var prevTarget = live.querySelector("[data-room-whisper-target]");
+        var sameSession = live._privateOwner === s.me;
+        if (sameSession) live.querySelectorAll("[data-answer-draft]").forEach(function (field) {
+            var q = s.whispers.find(function (w) { return w.question && !w.mine && w.clientId === field.dataset.answerDraft; });
+            if (q && !q.answered) q.draft = field.value;
+        });
+        live._privateOwner = s.me;
         live.innerHTML = html;
+        var nextText = live.querySelector("[data-room-whisper-text]");
+        var nextTarget = live.querySelector("[data-room-whisper-target]");
+        if (sameSession && prevTarget && nextTarget) nextTarget.value = prevTarget.value;
+        if (sameSession && prevText && nextText && !!prevTarget === !!nextTarget) nextText.value = prevText.value;
+        if (sameSession) live.querySelectorAll("[data-answer-draft]").forEach(function (field) {
+            var q = s.whispers.find(function (w) { return w.question && !w.mine && w.clientId === field.dataset.answerDraft; });
+            if (q && !q.answered) field.value = q.draft || "";
+        });
         if (ixLocal) ixRestore(live);
 
         var widgetHost = live.querySelector("[data-room-canonical-widget]");
@@ -11653,6 +11870,8 @@
     var api = {
         Session: Session, seal: seal, open: open, keyFromPhrase: keyFromPhrase,
         importRoomKey: importRoomKey, exportRoomKey: exportRoomKey,
+        deviceEndpoint: deviceEndpoint, devicePack: devicePack, deviceUnpack: deviceUnpack,
+        deviceAddress: deviceAddress, verificationCode: verificationCode, openPrivateCards: openPrivateCards,
         makeKeyPair: makeKeyPair, exportPub: exportPub, pairwiseKey: pairwiseKey,
         roomCode: roomCode, keyPhrase: keyPhrase, FREE_JOINERS: FREE_JOINERS,
         parseRoomQrPayload: parseRoomQrPayload, acceptRoomQrPayload: acceptRoomQrPayload,
