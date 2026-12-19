@@ -39,7 +39,7 @@
         }
         function sxBuildAnonymousSurveyPayload(profileId) {
             const veilActive = "function" === typeof sxIsVeilEnabled && sxIsVeilEnabled(profileId);
-            const topicAllowed = cid => !veilActive || "function" !== typeof sxTopicPassesVeil || sxTopicPassesVeil(cid, profileId);
+            const topicAllowed = cid => cid !== "xch0022" && (!veilActive || "function" !== typeof sxTopicPassesVeil || sxTopicPassesVeil(cid, profileId));
             const ratings = {};
             const rawRatings = vt[profileId] || {};
             Object.keys(rawRatings).forEach(k => {
@@ -801,15 +801,19 @@
         // glance; Edit profile is where it is managed.
         function sxRenderSharingSurface(pid) {
             const text = e.byId("profileDialogSharingText"), btn = e.byId("profileDialogSharingManage");
-            if (!text || !pid) return;
+            const section = e.byId("profileDialogSharingSection");
+            if (!section || !text || !pid) return;
+            section.hidden = true;
+            text.textContent = "";
             if (btn && !btn.dataset.wired) {
                 btn.dataset.wired = "1";
                 btn.addEventListener("click", () => sxSetProfileDialogMode("edit"));
             }
             const fill = () => {
-                if (!window.SX.sxSharingSummary) return;
+                if (Hy !== pid || !window.SX.sxSharingSummary) return;
                 const sum = window.SX.sxSharingSummary(pid);
                 const win = sum.window;
+                section.hidden = false;
                 text.textContent = (sum.shared
                     ? "Shared to Discord (" + (sum.scope || "private") + ")" +
                       (sum.viewUntil ? ", viewable until " + new Date(sum.viewUntil).toLocaleString() : ", no view expiry") +

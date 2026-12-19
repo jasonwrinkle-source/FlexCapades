@@ -2444,7 +2444,7 @@ function cap_ratings_file(): string {
    or an older one) must never be read back or exported as if it meant
    the new question. The row stays in the private file as archive;
    reads skip it. New rows stamp the current taxonomy version. */
-const CAP_TAXONOMY_VERSION = '2026-12-17.4';
+const CAP_TAXONOMY_VERSION = '2026-12-19.1';
 const CAP_NOUS_ARCHIVED_TOPICS = [
     'xno0002' => true, 'xno0008' => true, 'xno0010' => true,
     'xno0030' => true, 'xno0035' => true, 'xno0040' => true,
@@ -2656,6 +2656,20 @@ function cap_is_archived_sex_labels_row(array $row): bool {
 }
 
 
+// Retain original rows for rollback. Never reinterpret pre-repair marks.
+const CAP_BATCH3_ARCHIVED_TOPICS = [
+    'dancecapades' => ['xda0020', 'xda0047', 'xda0069', 'xda0049', 'xda0054', 'xda0055', 'xda0076', 'xda0082', 'xda0083', 'xda0044', 'xda0045'],
+    'simulcapades' => ['xsi0010', 'xsi0017', 'xsi0019', 'xsi0022', 'xsi0029', 'xsi0030', 'xsi0033', 'xsi0035', 'xsi0039', 'xsi0064', 'xsi0018'],
+    'chemcapades' => ['xch0011', 'xch0014', 'xch0015', 'xch0016', 'xch0022', 'xch0024', 'xch0026', 'xch0027', 'xch0030', 'xch0031', 'xch0041', 'xch0065', 'xch0028'],
+    'praxicapades' => ['xpr0018', 'xpr0020', 'xpr0022', 'xpr0033', 'xpr0049', 'xpr0061'],
+];
+function cap_is_archived_batch3_row(array $row): bool {
+    $ids = CAP_BATCH3_ARCHIVED_TOPICS[$row['skin'] ?? ''] ?? [];
+    $version = $row['taxonomy_version'] ?? '';
+    return in_array($row['topic_id'] ?? '', $ids, true)
+        && (!is_string($version) || $version < '2026-12-19.1');
+}
+
 /* Batch 5 appropriateness (2026-12-17.4): re-pole/split/merge
    topics across six maps; pre-batch rows archive (read-skip). */
 const CAP_BATCH5_ARCHIVED_TOPICS = [
@@ -2706,6 +2720,7 @@ function cap_read_ratings(?string $profileUuid, int $limit = 200): array {
         if (cap_is_archived_sex_batch1_row($row)) continue;
         if (cap_is_archived_sex_labels_row($row)) continue;
         if (cap_is_archived_batch5_row($row)) continue;
+        if (cap_is_archived_batch3_row($row)) continue;
         $out[] = $row;
     }
     return $limit > 0 ? array_slice($out, -$limit) : $out;

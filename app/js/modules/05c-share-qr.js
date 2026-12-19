@@ -409,6 +409,12 @@
                 throw new Error("This QR card was printed before the Sex map was rebuilt, so its Sex ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
             }
 
+            // Batch 3 changed meanings and compact topic indices.
+            if (sxTaxonomyVersion < "2026-12-19.1" &&
+                ["dancecapades","simulcapades","chemcapades","praxicapades"].includes(e.sk)) {
+                throw new Error("This card predates the map changes. Import the original profile file to preserve archived ratings.");
+            }
+
             // Batch 5 appropriateness (2026-12-17.4) changed topic
             // indices/meanings on six maps.
             if (sxTaxonomyVersion < "2026-12-17.4" &&

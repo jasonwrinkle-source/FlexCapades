@@ -228,6 +228,7 @@
             sxMigrateSexBatch1(e, r, parked, dropped);
             sxMigrateSexProfileLabels(e, r, parked, dropped);
             sxMigrateBatch5(e, r, parked, dropped);
+            window.SX.sxMigrateBatch3(e, parked, dropped);
             sxMigrateWidgetFitShapes(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),

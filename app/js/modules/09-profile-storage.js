@@ -7,7 +7,8 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 15;
+  var PROFILE_STORAGE_VERSION = 16;
+  window.SX.sxMigrateBatch3 = sxMigrateBatch3;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
   var saveTimer = null;
@@ -1128,9 +1129,100 @@ window.SX.sxInit(function () {
         });
         payload.v = 15;
       }
+      if (v === 15) {
+        for (const entry of Object.values(payload.profiles || {})) {
+          const profile = entry && entry.data && typeof entry.data === "object" ? entry.data : entry;
+          if (!profile || typeof profile !== "object") continue;
+          const records = Array.isArray(profile.droppedKeys) ? profile.droppedKeys : [];
+          sxMigrateBatch3(profile, [], records);
+          if (records.length) profile.droppedKeys = records;
+        }
+        payload.v = 16;
+      }
       v = payload.v;
     }
     return payload;
+  }
+
+
+  // Batch 3. Replacements reuse some IDs, so keep the previous meaning
+  // alongside each archived value. Shared by storage and file import.
+  function sxMigrateBatch3(profile, parked, dropped) {
+    if (!profile || typeof profile !== "object" || profile.taxonomyVersion >= "2026-12-19.1") return;
+    const labels = {
+      "xda0020": "Mambo",
+      "xda0047": "Zydeco & Cajun",
+      "xda0069": "Dance weekends & exchanges",
+      "xda0049": "Declining a dance",
+      "xda0054": "Floorcraft",
+      "xda0055": "Dips",
+      "xda0076": "Role Dialogue",
+      "xda0082": "Feedback on the social floor",
+      "xda0083": "Tradition vs. Fusion",
+      "xda0044": "Square Dancing",
+      "xda0045": "Contra Dancing",
+      "xsi0010": "Continuity",
+      "xsi0017": "Hardware",
+      "xsi0019": "Language",
+      "xsi0022": "Error bars",
+      "xsi0029": "Role",
+      "xsi0030": "Are we living in a computer simulation?",
+      "xsi0033": "Looking for glitches",
+      "xsi0035": "Determinism underneath",
+      "xsi0039": "Physics-Based \"Digital Twins\": Genuine Paradigm or Buzzword Hype?",
+      "xsi0064": "Algorithmic Innovation vs. Hardware/GPU Scaling",
+      "xsi0018": "Processor",
+      "xch0011": "Experimentation",
+      "xch0014": "Discovery source",
+      "xch0015": "Chemistry's identity",
+      "xch0016": "The Branches of Chemistry",
+      "xch0022": "Chemistry in the Public Eye",
+      "xch0024": "Dual-Use Responsibility",
+      "xch0026": "Reactivity roles",
+      "xch0027": "Systems Chemistry",
+      "xch0030": "Nomenclature",
+      "xch0031": "Pedagogy",
+      "xch0041": "Critical elements",
+      "xch0065": "Lipinski's Rule of 5 vs. Beyond-Rule-of-5 Modalities",
+      "xch0028": "Catalysis",
+      "xpr0018": "Values",
+      "xpr0020": "Model complexity",
+      "xpr0022": "Habitat",
+      "xpr0033": "Information Theory & MDL as Universal Organizing Principle",
+      "xpr0049": "Causal Inference Framework Allegiance",
+      "xpr0061": "Statistical Data Visualization: Minimalist Integrity vs. Exploratory Interactivity"
+    };
+    const own = (map, id) => map && typeof map === "object" && Object.prototype.hasOwnProperty.call(map, id);
+    let touched = false;
+    function archive(id, section, value) {
+      touched = true;
+      const same = r => r && r.key === id && r.section === section && JSON.stringify(r.value) === JSON.stringify(value);
+      if (!parked.some(same) && !dropped.some(same))
+        dropped.push({ key: id, section, value, kind: "retired", label: labels[id] });
+    }
+    function move(map, section) {
+      for (const id of Object.keys(labels)) {
+        if (!own(map, id)) continue;
+        archive(id, section, map[id]);
+        delete map[id];
+      }
+    }
+    for (const section of ["ratings", "actualRatings", "ratingSources", "annotations", "notes", "noteShared",
+      "fantasyOnly", "alreadyTried", "profileReasonWeights", "reasonWeights"]) move(profile[section], section);
+    const history = profile.conversationHistory;
+    if (history) {
+      for (const section of ["entries", "futureQuestions"]) {
+        if (!Array.isArray(history[section])) continue;
+        history[section] = history[section].filter(entry => {
+          if (!entry || !own(labels, entry.topic)) return true;
+          archive(entry.topic, "conversationHistory." + section, entry);
+          return false;
+        });
+      }
+      move(history.fatigue, "conversationHistory.fatigue");
+    }
+    move(profile.conversationFatigue && profile.conversationFatigue.topics, "conversationFatigue.topics");
+    if (touched) profile.taxonomyVersion = "2026-12-19.1";
   }
 
   function readStoredProfilePayload() {

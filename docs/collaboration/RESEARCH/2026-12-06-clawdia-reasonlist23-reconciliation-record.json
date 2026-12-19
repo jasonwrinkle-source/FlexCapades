@@ -9,12 +9,12 @@
    "reasons": 443
   },
   "chemcapades": {
-   "poles": 253,
-   "reasons": 995
+   "poles": 252,
+   "reasons": 973
   },
   "dancecapades": {
-   "poles": 151,
-   "reasons": 459
+   "poles": 157,
+   "reasons": 468
   },
   "dharmacapades": {
    "poles": 152,
@@ -65,8 +65,8 @@
    "reasons": 323
   },
   "praxicapades": {
-   "poles": 232,
-   "reasons": 550
+   "poles": 233,
+   "reasons": 552
   },
   "quantacapades": {
    "poles": 226,
@@ -82,7 +82,7 @@
   },
   "simulcapades": {
    "poles": 239,
-   "reasons": 697
+   "reasons": 693
   },
   "techcapades": {
    "poles": 113,
@@ -1208,28 +1208,6 @@
     "source": "research"
    }
   ],
-  "chemcapades|xch0011|synergistic-co-equal-loop": [
-   {
-    "id": "R:xch0011:synergistic-co-equal-loop#1",
-    "text": "experiment anchors theory against parameterization error, and theory reveals transition states no instrument can isolate — each supplies what the other structurally lacks",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0011:synergistic-co-equal-loop#2",
-    "text": "holders say the tight loop is how much modern mechanistic work actually proceeds",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0011:synergistic-co-equal-loop#3",
-    "text": "spectroscopy itself is now inseparable from computation — assignments are fitted against calculated shifts and couplings",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0011:synergistic-co-equal-loop#4",
-    "text": "holders say the loop's failures are often traceable to whichever side was skipped",
-    "source": "research"
-   }
-  ],
   "chemcapades|xch0011|autonomous-self-driving-labs": [
    {
     "id": "R:xch0011:autonomous-self-driving-labs#1",
@@ -1249,28 +1227,6 @@
    {
     "id": "R:xch0011:autonomous-self-driving-labs#4",
     "text": "holders say they log failed runs as a by-product, repairing the literature's missing negative data where logs are shared",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0011|post-hoc-verification-only": [
-   {
-    "id": "R:xch0011:post-hoc-verification-only#1",
-    "text": "solvation error and functional sensitivity keep computation's error bars wider than the differences it is asked to predict, so its honest role is rationalizing measured data",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0011:post-hoc-verification-only#2",
-    "text": "letting it dictate experiments inverts the evidential order",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0011:post-hoc-verification-only#3",
-    "text": "holders cite celebrated prediction failures — polymorph rankings, solvent-inverted selectivities — as models used outside their calibration",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0011:post-hoc-verification-only#4",
-    "text": "rationalisation is not a lesser role: it is how mechanism, chemistry's explanatory core, gets built.",
     "source": "research"
    }
   ],
@@ -2180,50 +2136,6 @@
    {
     "id": "R:xch0016:biochemistry-chemical-biology#4",
     "text": "We argue the interface produces methods neither parent field would build alone.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0016|green-chemistry": [
-   {
-    "id": "R:xch0016:green-chemistry#1",
-    "text": "We say designing hazards out prevents pollution instead of managing it - atom economy, benign solvents, renewable feedstocks.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0016:green-chemistry#2",
-    "text": "We hold our success criterion is the discipline's own footprint, not only the product.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0016:green-chemistry#3",
-    "text": "We argue the twelve principles are design constraints at the drawing board, where hazard is cheapest to remove.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0016:green-chemistry#4",
-    "text": "We reframe waste as design flaw, not operating cost: prevention first.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0016|supramolecular-chemistry": [
-   {
-    "id": "R:xch0016:supramolecular-chemistry#1",
-    "text": "We say function emerges beyond the molecule - assemblies, host-guest systems, networks - and we study that level.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0016:supramolecular-chemistry#2",
-    "text": "We hold self-assembly is how chemistry reaches toward biology's organisation.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0016:supramolecular-chemistry#3",
-    "text": "We credit Lehn with making the designed assembly, not the molecule, the unit of invention.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0016:supramolecular-chemistry#4",
-    "text": "We point to molecular machines (2016 Nobel) and dynamic combinatorial libraries, where a target favours its strongest-binding constituent.",
     "source": "research"
    }
   ],
@@ -3318,66 +3230,66 @@
   "chemcapades|xch0022|dangerous": [
    {
     "id": "R:xch0022:dangerous#1",
-    "text": "The public's reference points are pollution, weapons and poison — Bhopal and PFAS are not public-relations problems but memories.",
+    "text": "I hear people use chemical as a warning.",
     "source": "research"
    },
    {
     "id": "R:xch0022:dangerous#2",
-    "text": "'Chemical' as a synonym for contaminant is the discipline's lived reputation, whatever chemists intend.",
+    "text": "Pollution comes up first when people around me talk about chemistry.",
     "source": "research"
    },
    {
     "id": "R:xch0022:dangerous#3",
-    "text": "Respondents associate 'chemical' with poison and negative affect before any prompt about industry.",
+    "text": "I notice people associate chemical labels with hazards.",
     "source": "research"
    },
    {
     "id": "R:xch0022:dangerous#4",
-    "text": "Contamination and disaster frames dominate how chemistry reaches the public, and that, I hold, is the reputation's mechanism.",
+    "text": "I often hear fears about contamination in conversations about chemistry.",
     "source": "research"
    }
   ],
   "chemcapades|xch0022|useful": [
    {
     "id": "R:xch0022:useful#1",
-    "text": "Medicine, materials, clean water and fertilizer are the public's daily experience of chemistry, even when uncredited.",
+    "text": "I hear people describe medicines as evidence of chemistry’s value.",
     "source": "research"
    },
    {
     "id": "R:xch0022:useful#2",
-    "text": "Modern life expectancy and food supply are chemical achievements the public relies on without fear.",
+    "text": "People I meet point to clean water when discussing chemistry’s benefits.",
     "source": "research"
    },
    {
     "id": "R:xch0022:useful#3",
-    "text": "The same public that fears 'chemicals' trusts medicines and demands clean water, both delivered chemically.",
+    "text": "I notice everyday materials coming up in favorable accounts of chemistry.",
     "source": "research"
    },
    {
     "id": "R:xch0022:useful#4",
-    "text": "Usefulness is latent — my task is attribution, not performance.",
+    "text": "When people talk about food production, I hear them credit chemistry.",
     "source": "research"
    }
   ],
   "chemcapades|xch0022|invisible": [
    {
     "id": "R:xch0022:invisible#1",
-    "text": "Chemistry hides inside everything — phones, food, medicine, clothing — and precisely because it works, nobody thinks about it.",
+    "text": "I rarely hear people name chemistry when they describe how a phone works.",
     "source": "research"
    },
    {
     "id": "R:xch0022:invisible#2",
-    "text": "Invisibility, not hostility, is what I blame for funding and recruitment neglect.",
+    "text": "I notice people talk about products without mentioning the chemistry behind them.",
     "source": "research"
    },
    {
     "id": "R:xch0022:invisible#3",
-    "text": "Chemistry lacks the public icons physics and biology have — no household-name figures or creatures to attach to.",
+    "text": "In everyday conversation I hear more about other sciences.",
     "source": "research"
    },
    {
     "id": "R:xch0022:invisible#4",
-    "text": "Invisibility follows from success: embedded technologies disappear into the products they enable.",
+    "text": "People seem surprised when ordinary processes are described as chemistry.",
     "source": "research"
    }
   ],
@@ -3559,28 +3471,6 @@
    {
     "id": "R:xch0024:guardrail-ai#4",
     "text": "Screening generator and planning outputs against controlled lists is, I hold, technically feasible today.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0024|keep-open": [
-   {
-    "id": "R:xch0024:keep-open#1",
-    "text": "Open science is itself a safety mechanism — defenders, detectors and regulators can only prepare for what they can read.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0024:keep-open#2",
-    "text": "Secrecy hides risk from the watchers while motivated actors find the information anyway.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0024:keep-open#3",
-    "text": "Detection, treatment and attribution science all require the open literature restriction would close.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0024:keep-open#4",
-    "text": "History's judgement on classified programmes, as I read it, is that secrecy protected the programmes, not the public.",
     "source": "research"
    }
   ],
@@ -3826,50 +3716,6 @@
     "source": "research"
    }
   ],
-  "chemcapades|xch0026|give": [
-   {
-    "id": "R:xch0026:give#1",
-    "text": "We hold that nucleophilic, Lewis-basic, reducing behaviour is the initiating half of most bond formation — donors start reactions that acceptors merely permit.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0026:give#2",
-    "text": "We say a chemist fluent in donor design controls hydrides, carbanions and ligands as one family, tuning how eagerly each gives up its electron pair.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0026:give#3",
-    "text": "We point to the HSAB classification and Mayr nucleophilicity scale — parameters for about 1,300 nucleophiles — as giving donor strength a quantitative, predictive literature.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0026:give#4",
-    "text": "We read organocatalysis as donor design systematised: amines, carbenes and phosphines whose lone pairs raise a substrate's nucleophilicity, as in List's proline enamine catalysis.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0026|receive": [
-   {
-    "id": "R:xch0026:receive#1",
-    "text": "We hold that electrophilic, Lewis-acidic, oxidising activation creates the electron-poor centres that make inert molecules reactive — acids and oxidants are chemistry's great enablers.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0026:receive#2",
-    "text": "We say acceptor strength is a tunable dial, from mild Lewis acids to superacids — boron Lewis superacids beyond SbF5 in fluoride affinity now exist for catalytic bond activation.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0026:receive#3",
-    "text": "We point to superacid and Lewis-acid catalysis turning unreactive C–F bonds into substrates — fluoride abstraction by exceptionally potent Lewis acids — as the acceptor's signature feat.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0026:receive#4",
-    "text": "We note Gutmann acceptor numbers and fluoride-ion affinities make acceptor strength a designable quantity: on the Gutmann–Beckett scale BF3 sits near 89 and BBr3 near 109 against SbCl5 at 100, method-dependent but rankable.",
-    "source": "research"
-   }
-  ],
   "chemcapades|xch0027|pure-compound-isolationism": [
    {
     "id": "R:xch0027:pure-compound-isolationism#1",
@@ -3911,28 +3757,6 @@
    {
     "id": "R:xch0027:dynamic-combinatorial-systems-chemistry#4",
     "text": "We argue the origin-of-life problem is definitionally a network problem — pattern formation emerges even in random dynamic combinatorial libraries — so the method matches the question.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0027|prebiotic-geochemical-realism": [
-   {
-    "id": "R:xch0027:prebiotic-geochemical-realism#1",
-    "text": "We hold that life began in dirty, mineral-rich, wet–dry cycling environments, not clean flasks — idealised conditions answer a question the early Earth never asked.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0027:prebiotic-geochemical-realism#2",
-    "text": "We say Sutherland's programme and the alkaline-vent school have progressed by taking geochemistry seriously — feedstocks, gradients and minerals as reagents, not scenery.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0027:prebiotic-geochemical-realism#3",
-    "text": "We point to the cyanosulfidic network's credibility coming from plausible early-Earth feedstocks — HCN derivatives under UV with H2S as reductant giving ribonucleotide, amino-acid and lipid precursors — not exotic reagents.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0027:prebiotic-geochemical-realism#4",
-    "text": "We note mineral catalysis and wet–dry cycles supply concentration and energy gradients that clean flasks must fake, as Powner, Gerland and Sutherland's activated ribonucleotides from simple feedstocks illustrate.",
     "source": "research"
    }
   ],
@@ -4329,50 +4153,6 @@
    {
     "id": "R:xch0031:atoms-first-approach#4",
     "text": "Holders argue it front-loads the periodic table, the one map every later topic hangs on.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0031|conceptual-qualitative-reasoning": [
-   {
-    "id": "R:xch0031:conceptual-qualitative-reasoning#1",
-    "text": "Holders argue visual molecular representations, electronegativity, and acid–base intuition are what practicing chemists actually reason with.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0031:conceptual-qualitative-reasoning#2",
-    "text": "Holders argue plug-and-chug algebra produces students who can compute and cannot think chemically.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0031:conceptual-qualitative-reasoning#3",
-    "text": "Holders argue expert–novice studies show experts reason qualitatively first and calculate second — pedagogy should teach the expert order.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0031:conceptual-qualitative-reasoning#4",
-    "text": "Holders argue misconception research shows plug-and-chug fluency can coexist with no molecular picture at all.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0031|context-problem-based-learning": [
-   {
-    "id": "R:xch0031:context-problem-based-learning#1",
-    "text": "Holders argue principles taught through real-world challenges — water quality, medicines, energy — arrive with their purpose attached and are retained as tools, not trivia.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0031:context-problem-based-learning#2",
-    "text": "Holders argue motivation is a pedagogical variable, not a distraction.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0031:context-problem-based-learning#3",
-    "text": "Holders argue context-based courses such as Salters' drew positive student response with understanding comparable to conventional courses, holders note.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0031:context-problem-based-learning#4",
-    "text": "Holders argue problems supply the 'why' that keeps stoichiometry from being arithmetic in costume.",
     "source": "research"
    }
   ],
@@ -5163,24 +4943,14 @@
   ],
   "chemcapades|xch0041|geopolitical": [
    {
-    "id": "R:xch0041:geopolitical#1",
-    "text": "We hold production and refining of several critical elements are concentrated in few states, and export controls have already been used as leverage — more than half of energy-related minerals now sit under some control.",
-    "source": "research"
+    "text": "Multiple independent suppliers can keep one disruption from stopping a project.",
+    "source": "research",
+    "id": "R:xch0041:geopolitical#1"
    },
    {
-    "id": "R:xch0041:geopolitical#2",
-    "text": "We say whoever controls the element controls what can be built: at 94% of sintered permanent magnets, one supplier's licensing desk reaches into motors, turbines and defence systems.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0041:geopolitical#3",
-    "text": "We point to gallium and germanium licensing from August 2023, graphite from December 2023, and the December 2024 ban to the United States — the leverage is exercised, not hypothetical.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0041:geopolitical#4",
-    "text": "We note refining concentration exceeds mining concentration — about 60% of magnet-rare-earth mining against about 91% of separation and refining — and refining is where the chokepoint sits.",
-    "source": "research"
+    "text": "Long-term partnerships can make supply arrangements easier to plan around.",
+    "source": "research",
+    "id": "R:xch0041:geopolitical#2"
    }
   ],
   "chemcapades|xch0062|discrete-molecular-precision": [
@@ -5268,28 +5038,6 @@
    {
     "id": "R:xch0065:expanded-drug-like-chemical-space#4",
     "text": "We argue chameleonicity is measurable - by NMR conformational ensembles, crystallography, EPSA and chromatographic descriptors such as Chamelogk on 55 compounds - so expansion is disciplined, not wishful.",
-    "source": "research"
-   }
-  ],
-  "chemcapades|xch0065|protacs-macrocycles-and-molecular-glues": [
-   {
-    "id": "R:xch0065:protacs-macrocycles-and-molecular-glues#1",
-    "text": "We hold that degraders remove the whole protein - enzymatic, scaffolding and regulatory functions - reaching targets occupancy-driven inhibitors cannot productively engage.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0065:protacs-macrocycles-and-molecular-glues#2",
-    "text": "We say the target space opened dwarfs the property risk: by October 2026, 102 degraders had been dosed in humans and the first PROTAC was approved as an oral 723.9 Da tablet.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0065:protacs-macrocycles-and-molecular-glues#3",
-    "text": "We point to immunomodulatory molecular glues: lenalidomide-type cereblon modulation showed the clinic already rewards induced-proximity degradation.",
-    "source": "research"
-   },
-   {
-    "id": "R:xch0065:protacs-macrocycles-and-molecular-glues#4",
-    "text": "We argue catalytic, event-driven action decouples effect from occupancy: one degrader molecule induces ubiquitination of multiple target molecules.",
     "source": "research"
    }
   ],
@@ -5862,23 +5610,6 @@
     "source": "research"
    }
   ],
-  "dancecapades|xda0076|frequent-role-switching": [
-   {
-    "id": "R:xda0076:frequent-role-switching#1",
-    "text": "Trading lead and follow mid-song dissolves fixed roles into mutual play for me, and the surprise re-energizes us both.",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0076:frequent-role-switching#2",
-    "text": "It is also an ethics: nobody owns the steering by default.",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0076:frequent-role-switching#3",
-    "text": "The trade has to be negotiated — a glance, a pause, an agreed signal — which makes switch dances a masterclass in consent and reading a partner.",
-    "source": "research"
-   }
-  ],
   "dancecapades|xda0078|sustained-warm-gaze": [
    {
     "id": "R:xda0078:sustained-warm-gaze#1",
@@ -6093,23 +5824,6 @@
     "source": "research"
    }
   ],
-  "dancecapades|xda0049|self": [
-   {
-    "id": "R:xda0049:self#1",
-    "text": "a no that costs nothing is what makes every yes mean something — I hold the right to decline, without excuse or penalty, as the floor's consent foundation",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0049:self#2",
-    "text": "resting, watching and choosing are also legitimate evenings",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0049:self#3",
-    "text": "holders add that a graceful no may include its own repair — a later song offered, a reason briefly given — as a courtesy freely given, never a debt: a no owes nothing, not even sitting out the song",
-    "source": "research"
-   }
-  ],
   "dancecapades|xda0050|self": [
    {
     "id": "R:xda0050:self#1",
@@ -6197,40 +5911,6 @@
    {
     "id": "R:xda0053:self#3",
     "text": "its holders distinguish sharply between a safety word and a syllabus, and in practica most welcome one brief, kindly offered observation at a time",
-    "source": "research"
-   }
-  ],
-  "dancecapades|xda0082|zero-unsolicited-teaching": [
-   {
-    "id": "R:xda0082:zero-unsolicited-teaching#1",
-    "text": "unasked-for corrections kill joy and convert a party into an awkward lesson — the corrected partner did not enroll, cannot leave politely, and will remember the embarrassment longer than the tip",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0082:zero-unsolicited-teaching#2",
-    "text": "holders say the social floor's first rule is that your partner is your guest, not your student",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0082:zero-unsolicited-teaching#3",
-    "text": "the rule protects beginners most of all, since a newcomer corrected by three strangers in one night rarely returns for a second.",
-    "source": "research"
-   }
-  ],
-  "dancecapades|xda0082|welcoming-real-time-tweaks": [
-   {
-    "id": "R:xda0082:welcoming-real-time-tweaks#1",
-    "text": "quick, friendly calibration when something hurts or feels unsafe keeps both bodies safe and happy, and silence about a crushing grip helps nobody",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0082:welcoming-real-time-tweaks#2",
-    "text": "holders distinguish coaching (forbidden) from comfort signals (kindness), and welcome the second",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0082:welcoming-real-time-tweaks#3",
-    "text": "a grip that hurts, a thumb digging in, a frame collapsing onto a bad shoulder, these are the cases its holders cite, concrete and immediate rather than aesthetic.",
     "source": "research"
    }
   ],
@@ -6756,19 +6436,14 @@
   ],
   "dancecapades|xda0069|self": [
    {
-    "id": "R:xda0069:self#1",
-    "text": "immersion — three days of dances until the small hours, classes all day at a workshop weekend or barely any at an exchange, partner after partner from other cities — compresses growth and builds the cross-city friendships that make a scene a world",
-    "source": "research"
+    "text": "A sequence of classes lets me build one skill over several days.",
+    "source": "research",
+    "id": "R:xda0069:self#1"
    },
    {
-    "id": "R:xda0069:self#2",
-    "text": "holders describe exchanges as pilgrimage and reunion at once",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0069:self#3",
-    "text": "exchanges began as deliberately low-cost, housing shared and classes optional, a travelling commons its holders still defend against festival pricing.",
-    "source": "research"
+    "text": "I can try a new figure at night and ask about it the next morning.",
+    "source": "research",
+    "id": "R:xda0069:self#2"
    }
   ],
   "dancecapades|xda0070|self": [
@@ -24294,18 +23969,6 @@
     "source": "research"
    }
   ],
-  "praxicapades|xpr0061|layered-grammar-of-graphics": [
-   {
-    "id": "R:xpr0061:layered-grammar-of-graphics#1",
-    "text": "the grammar of graphics makes figures reproducible objects: Wilkinson's and Wickham's declarative mappings mean the chart can be rebuilt, audited, and varied systematically",
-    "source": "research"
-   },
-   {
-    "id": "R:xpr0061:layered-grammar-of-graphics#2",
-    "text": "a figure as code is a figure with a methods section",
-    "source": "research"
-   }
-  ],
   "praxicapades|xpr0061|interactive-exploratory-dashboards": [
    {
     "id": "R:xpr0061:interactive-exploratory-dashboards#1",
@@ -24464,18 +24127,6 @@
    {
     "id": "R:xpr0020:multi-physics-high-fidelity-ensemble#2",
     "text": "the coupled ensemble is the instrument, and its spread is part of the answer",
-    "source": "research"
-   }
-  ],
-  "praxicapades|xpr0020|overparameterized-double-descent": [
-   {
-    "id": "R:xpr0020:overparameterized-double-descent#1",
-    "text": "double descent broke the old bias-variance catechism: past the interpolation threshold, bigger models generalize *better*",
-    "source": "research"
-   },
-   {
-    "id": "R:xpr0020:overparameterized-double-descent#2",
-    "text": "massive overparameterization is not a sin to confess but a regime to understand and use",
     "source": "research"
    }
   ],
@@ -24760,30 +24411,6 @@
    {
     "id": "R:xpr0068:live-deployment-outcomes-only#2",
     "text": "Hardt and Recht's warning is that leaderboard skill and field skill are different skills",
-    "source": "research"
-   }
-  ],
-  "praxicapades|xpr0022|industry-national-labs-tech-giants": [
-   {
-    "id": "R:xpr0022:industry-national-labs-tech-giants#1",
-    "text": "industry and the labs are where compute, data, and deadlines live; massive problems with real users attached",
-    "source": "research"
-   },
-   {
-    "id": "R:xpr0022:industry-national-labs-tech-giants#2",
-    "text": "the applied mathematician who wants consequence goes where the systems are",
-    "source": "research"
-   }
-  ],
-  "praxicapades|xpr0022|between-lab-and-campus": [
-   {
-    "id": "R:xpr0022:between-lab-and-campus#1",
-    "text": "the border is the fertile seat: close enough to campus for depth, close enough to industry for problems and scale",
-    "source": "research"
-   },
-   {
-    "id": "R:xpr0022:between-lab-and-campus#2",
-    "text": "straddling is a career designed for transfer",
     "source": "research"
    }
   ],
@@ -29210,19 +28837,14 @@
   ],
   "simulcapades|xsi0030|agnostic-metaphysically-irrelevant": [
    {
-    "id": "R:xsi0030:agnostic-metaphysically-irrelevant#1",
-    "text": "the question is constructed to be unfalsifiable, so no run, telescope or proof can move it",
-    "source": "research"
+    "text": "The observations I know fit several accounts equally well.",
+    "source": "research",
+    "id": "R:xsi0030:agnostic-metaphysically-irrelevant#1"
    },
    {
-    "id": "R:xsi0030:agnostic-metaphysically-irrelevant#2",
-    "text": "scientific computing should spend itself on questions that can be wrong",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0030:agnostic-metaphysically-irrelevant#3",
-    "text": "working computational physicists can hold any private view here without it changing a single mesh, solver or error bar in their day's work.",
-    "source": "research"
+    "text": "I would need a discriminating prediction before choosing among these views.",
+    "source": "research",
+    "id": "R:xsi0030:agnostic-metaphysically-irrelevant#2"
    }
   ],
   "simulcapades|xsi0031|computation-is-fundamental": [
@@ -31354,23 +30976,6 @@
     "source": "research"
    }
   ],
-  "simulcapades|xsi0018|quantum-processors": [
-   {
-    "id": "R:xsi0018:quantum-processors#1",
-    "text": "for quantum problems the processor is not an accelerator but the physical system itself",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0018:quantum-processors#2",
-    "text": "no classical silicon changes that categorical fact",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0018:quantum-processors#3",
-    "text": "quantum processors also promise native simulation of quantum chemistry Hamiltonians, the application Feynman originally proposed in 1981.",
-    "source": "research"
-   }
-  ],
   "simulcapades|xsi0019|battle-tested-fortran-c-codebases": [
    {
     "id": "R:xsi0019:battle-tested-fortran-c-codebases#1",
@@ -31751,23 +31356,6 @@
     "source": "research"
    }
   ],
-  "simulcapades|xsi0064|algorithm-hardware-co-design": [
-   {
-    "id": "R:xsi0064:algorithm-hardware-co-design#1",
-    "text": "holders say algorithms are designed for machines that exist and machines for algorithms that matter",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0064:algorithm-hardware-co-design#2",
-    "text": "holders say the exascale codes that worked were co-designed, and pretending either side leads alone is history rewritten",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0064:algorithm-hardware-co-design#3",
-    "text": "the Exascale Computing Project co-designed applications, software and hardware for seven years, and its working codes are the evidence holders cite",
-    "source": "research"
-   }
-  ],
   "simulcapades|xsi0064|ride-the-exascale-gpu-wave": [
    {
     "id": "R:xsi0064:ride-the-exascale-gpu-wave#1",
@@ -31924,17 +31512,12 @@
   "simulcapades|xsi0022|optimistic": [
    {
     "id": "R:xsi0022:optimistic#1",
-    "text": "holders say a result competes for attention, citations and the next grant, and a number hedged to uselessness competes with nothing",
+    "text": "For a clearly labelled counting result, I can use the statistical interval to compare sample sizes.",
     "source": "research"
    },
    {
     "id": "R:xsi0022:optimistic#2",
-    "text": "the holder treats the clean number as the price of the work being read at all — stated here in the holder's terms, as the skin records the stance",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0022:optimistic#3",
-    "text": "the stance is recorded because it is practised, and naming it lets an indaba weigh results whose bars were chosen under this pressure",
+    "text": "I prefer a limited claim about sampling variability when a total uncertainty estimate would require assumptions I cannot defend.",
     "source": "research"
    }
   ],
@@ -32564,23 +32147,6 @@
    {
     "id": "R:xsi0029:research-software-engineer#3",
     "text": "holders point to RSE associations and dedicated career tracks internationally as institutionalising this identity",
-    "source": "research"
-   }
-  ],
-  "simulcapades|xsi0029|software-as-first-class-academic-output": [
-   {
-    "id": "R:xsi0029:software-as-first-class-academic-output#1",
-    "text": "holders argue that until software counts in hiring and promotion as papers do, the field will keep underproducing its own infrastructure",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0029:software-as-first-class-academic-output#2",
-    "text": "recognising the artefact is the reform that funds all the others",
-    "source": "research"
-   },
-   {
-    "id": "R:xsi0029:software-as-first-class-academic-output#3",
-    "text": "holders cite software citation principles and journals such as the Journal of Open Source Software (founded 2016, peer-reviewing the software itself) as partial reforms in exactly this direction",
     "source": "research"
    }
   ],
@@ -40876,74 +40442,6 @@
    {
     "id": "R:xda0042:receive#3",
     "text": "I enjoy the closer, relaxed hold, where the lead arrives through my partner's chest and back connection rather than a locked frame.",
-    "source": "research"
-   }
-  ],
-  "dancecapades|xda0044|give": [
-   {
-    "id": "R:xda0044:give#1",
-    "text": "I enjoy hearing the caller name a figure and making my part of the handoff clear to the next dancer.",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0044:give#2",
-    "text": "I like helping a new partner find our place in the square while we both follow the caller.",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0044:give#3",
-    "text": "I like promenading home on the inside of the square, side by side, and settling us back facing in.",
-    "source": "research"
-   }
-  ],
-  "dancecapades|xda0044|receive": [
-   {
-    "id": "R:xda0044:receive#1",
-    "text": "I enjoy recognizing the place my partner opens for me as the caller moves us through the square.",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0044:receive#2",
-    "text": "I like switching smoothly from one offered hand to the next and finding my original partner again.",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0044:receive#3",
-    "text": "I enjoy knowing the calls myself, so my part is active dancing with the caller, not waiting to be moved.",
-    "source": "research"
-   }
-  ],
-  "dancecapades|xda0045|give": [
-   {
-    "id": "R:xda0045:give#1",
-    "text": "I like making the direction of a swing easy for each new neighbor to read.",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0045:give#2",
-    "text": "I enjoy offering a steady rhythm that works for a newcomer and adjusting it when a partner brings a different idea.",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0045:give#3",
-    "text": "I like giving clear weight through the hands and adjusting to each new neighbor, because thirty dancers means thirty different dances.",
-    "source": "research"
-   }
-  ],
-  "dancecapades|xda0045|receive": [
-   {
-    "id": "R:xda0045:receive#1",
-    "text": "I like discovering how each new neighbor interprets the same swing.",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0045:receive#2",
-    "text": "I enjoy hearing a call and fitting my steps to the invitation I feel from the person across from me.",
-    "source": "research"
-   },
-   {
-    "id": "R:xda0045:receive#3",
-    "text": "I enjoy meeting a new neighbor every progression and finding our swing's eye contact before the phrase moves us on.",
     "source": "research"
    }
   ],
@@ -74491,6 +73989,445 @@
     "id": "R:xdh0041:equal-spiritually-distinct-roles#4",
     "text": "equality of worth with difference of office is how many living communities actually practise, and the map should let them say so.",
     "source": "research"
+   }
+  ],
+  "dancecapades|xda0076|exchange": [
+   {
+    "text": "I like a clear opening invitation with a reply that shapes the finish.",
+    "source": "research",
+    "id": "R:xda0076:exchange#1"
+   },
+   {
+    "text": "A stable frame lets us trade accents without losing the phrase.",
+    "source": "research",
+    "id": "R:xda0076:exchange#2"
+   }
+  ],
+  "dancecapades|xda0087|give": [
+   {
+    "text": "I like leaving the first beat open so the break on two feels deliberate.",
+    "source": "research",
+    "id": "R:xda0087:give#1"
+   },
+   {
+    "text": "The held beat gives me time to prepare the next figure with my partner.",
+    "source": "research",
+    "id": "R:xda0087:give#2"
+   }
+  ],
+  "dancecapades|xda0087|receive": [
+   {
+    "text": "I enjoy settling into the hold before answering the break.",
+    "source": "research",
+    "id": "R:xda0087:receive#1"
+   },
+   {
+    "text": "I like shaping the pause without losing our shared pulse.",
+    "source": "research",
+    "id": "R:xda0087:receive#2"
+   }
+  ],
+  "dancecapades|xda0044|left": [
+   {
+    "id": "R:xda0044:left#1",
+    "text": "I enjoy hearing the caller name a figure and making my part of the handoff clear to the next dancer.",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0044:left#2",
+    "text": "I like helping a new partner find our place in the square while we both follow the caller.",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0044:left#3",
+    "text": "I like promenading home on the inside of the square, side by side, and settling us back facing in.",
+    "source": "research"
+   }
+  ],
+  "dancecapades|xda0044|right": [
+   {
+    "id": "R:xda0044:right#1",
+    "text": "I enjoy recognizing the place my partner opens for me as the caller moves us through the square.",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0044:right#2",
+    "text": "I like switching smoothly from one offered hand to the next and finding my original partner again.",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0044:right#3",
+    "text": "I enjoy knowing the calls myself, so my part is active dancing with the caller, not waiting to be moved.",
+    "source": "research"
+   }
+  ],
+  "dancecapades|xda0045|left": [
+   {
+    "id": "R:xda0045:left#1",
+    "text": "I like making the direction of a swing easy for each new neighbor to read.",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0045:left#2",
+    "text": "I enjoy offering a steady rhythm that works for a newcomer and adjusting it when a partner brings a different idea.",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0045:left#3",
+    "text": "I like giving clear weight through the hands and adjusting to each new neighbor, because thirty dancers means thirty different dances.",
+    "source": "research"
+   }
+  ],
+  "dancecapades|xda0045|right": [
+   {
+    "id": "R:xda0045:right#1",
+    "text": "I like discovering how each new neighbor interprets the same swing.",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0045:right#2",
+    "text": "I enjoy hearing a call and fitting my steps to the invitation I feel from the person across from me.",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0045:right#3",
+    "text": "I enjoy meeting a new neighbor every progression and finding our swing's eye contact before the phrase moves us on.",
+    "source": "research"
+   }
+  ],
+  "dancecapades|xda0088|give": [
+   {
+    "text": "I enjoy guiding a traveling two-step through an opening on the floor.",
+    "source": "research",
+    "id": "R:xda0088:give#1"
+   },
+   {
+    "text": "I like choosing a turn that fits the lift of a Cajun waltz.",
+    "source": "research",
+    "id": "R:xda0088:give#2"
+   }
+  ],
+  "dancecapades|xda0088|receive": [
+   {
+    "text": "I enjoy settling into a traveling two-step with a partner.",
+    "source": "research",
+    "id": "R:xda0088:receive#1"
+   },
+   {
+    "text": "I like answering the rise of a waltz with my own phrasing.",
+    "source": "research",
+    "id": "R:xda0088:receive#2"
+   }
+  ],
+  "dancecapades|xda0049|give": [
+   {
+    "id": "R:xda0049:give#1",
+    "text": "a no that costs nothing is what makes every yes mean something — I hold the right to decline, without excuse or penalty, as the floor's consent foundation",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0049:give#2",
+    "text": "resting, watching and choosing are also legitimate evenings",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0049:give#3",
+    "text": "holders add that a graceful no may include its own repair — a later song offered, a reason briefly given — as a courtesy freely given, never a debt: a no owes nothing, not even sitting out the song",
+    "source": "research"
+   }
+  ],
+  "dancecapades|xda0049|receive": [
+   {
+    "text": "I like being able to accept a no without asking for an explanation.",
+    "source": "research",
+    "id": "R:xda0049:receive#1"
+   },
+   {
+    "text": "A clear answer lets me move on without putting pressure on the other dancer.",
+    "source": "research",
+    "id": "R:xda0049:receive#2"
+   }
+  ],
+  "dancecapades|xda0082|requested": [
+   {
+    "text": "An answer while I can feel the movement helps me learn.",
+    "source": "research",
+    "id": "R:xda0082:requested#1"
+   },
+   {
+    "text": "I can name one difficulty and ask for a small adjustment.",
+    "source": "research",
+    "id": "R:xda0082:requested#2"
+   }
+  ],
+  "dancecapades|xda0082|unsolicited": [
+   {
+    "text": "I appreciate a fresh observation about a habit I missed.",
+    "source": "research",
+    "id": "R:xda0082:unsolicited#1"
+   },
+   {
+    "text": "I enjoy a spontaneous suggestion that opens another way to move.",
+    "source": "research",
+    "id": "R:xda0082:unsolicited#2"
+   }
+  ],
+  "dancecapades|xda0089|self": [
+   {
+    "id": "R:xda0089:self#1",
+    "text": "immersion — three days of dances until the small hours, classes all day at a workshop weekend or barely any at an exchange, partner after partner from other cities — compresses growth and builds the cross-city friendships that make a scene a world",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0089:self#2",
+    "text": "holders describe exchanges as pilgrimage and reunion at once",
+    "source": "research"
+   },
+   {
+    "id": "R:xda0089:self#3",
+    "text": "exchanges began as deliberately low-cost, housing shared and classes optional, a travelling commons its holders still defend against festival pricing.",
+    "source": "research"
+   }
+  ],
+  "simulcapades|xsi0081|field": [
+   {
+    "text": "A field lets me track a smooth gradient across a region.",
+    "source": "research",
+    "id": "R:xsi0081:field#1"
+   },
+   {
+    "text": "I can refine the grid near a boundary where detail matters.",
+    "source": "research",
+    "id": "R:xsi0081:field#2"
+   }
+  ],
+  "simulcapades|xsi0081|particle": [
+   {
+    "text": "Following individual paths makes rare encounters visible.",
+    "source": "research",
+    "id": "R:xsi0081:particle#1"
+   },
+   {
+    "text": "Local interaction rules let me study patterns that emerge from many agents.",
+    "source": "research",
+    "id": "R:xsi0081:particle#2"
+   }
+  ],
+  "simulcapades|xsi0082|software-as-first-class-academic-output": [
+   {
+    "id": "R:xsi0082:software-as-first-class-academic-output#1",
+    "text": "holders argue that until software counts in hiring and promotion as papers do, the field will keep underproducing its own infrastructure",
+    "source": "research"
+   },
+   {
+    "id": "R:xsi0082:software-as-first-class-academic-output#2",
+    "text": "recognising the artefact is the reform that funds all the others",
+    "source": "research"
+   },
+   {
+    "id": "R:xsi0082:software-as-first-class-academic-output#3",
+    "text": "holders cite software citation principles and journals such as the Journal of Open Source Software (founded 2016, peer-reviewing the software itself) as partial reforms in exactly this direction",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0026|acid": [
+   {
+    "text": "I like tracing how a vacant orbital can accept an electron pair.",
+    "source": "research",
+    "id": "R:xch0026:acid#1"
+   },
+   {
+    "text": "Acid strength helps me compare competing coordination sites.",
+    "source": "research",
+    "id": "R:xch0026:acid#2"
+   }
+  ],
+  "chemcapades|xch0026|base": [
+   {
+    "text": "I like identifying which lone pair can form a bond.",
+    "source": "research",
+    "id": "R:xch0026:base#1"
+   },
+   {
+    "text": "Comparing donors helps me understand why ligands bind differently.",
+    "source": "research",
+    "id": "R:xch0026:base#2"
+   }
+  ],
+  "chemcapades|xch0078|reductant": [
+   {
+    "text": "I like tracking the partner that loses electrons.",
+    "source": "research",
+    "id": "R:xch0078:reductant#1"
+   },
+   {
+    "text": "Following oxidation of the reductant helps me balance the exchange.",
+    "source": "research",
+    "id": "R:xch0078:reductant#2"
+   }
+  ],
+  "chemcapades|xch0078|oxidant": [
+   {
+    "text": "I like tracing where transferred electrons end up.",
+    "source": "research",
+    "id": "R:xch0078:oxidant#1"
+   },
+   {
+    "text": "I enjoy comparing the reduction tendencies of possible oxidants.",
+    "source": "research",
+    "id": "R:xch0078:oxidant#2"
+   }
+  ],
+  "chemcapades|xch0077|nucleophile": [
+   {
+    "text": "I like following a nucleophile as it forms a new bond.",
+    "source": "research",
+    "id": "R:xch0077:nucleophile#1"
+   },
+   {
+    "text": "Comparing nucleophiles helps me think about reaction rates.",
+    "source": "research",
+    "id": "R:xch0077:nucleophile#2"
+   }
+  ],
+  "chemcapades|xch0077|electrophile": [
+   {
+    "text": "I enjoy identifying which site attracts an attacking partner.",
+    "source": "research",
+    "id": "R:xch0077:electrophile#1"
+   },
+   {
+    "text": "I find the effect of neighboring groups on electrophilicity revealing.",
+    "source": "research",
+    "id": "R:xch0077:electrophile#2"
+   }
+  ],
+  "chemcapades|xch0027|coupled": [
+   {
+    "text": "A baseline for each component helps me spot an unexpected interaction.",
+    "source": "research",
+    "id": "R:xch0027:coupled#1"
+   },
+   {
+    "text": "Recombining parts tests whether their individual behavior explains the whole.",
+    "source": "research",
+    "id": "R:xch0027:coupled#2"
+   }
+  ],
+  "chemcapades|xch0079|conceptual-qualitative-reasoning": [
+   {
+    "id": "R:xch0079:conceptual-qualitative-reasoning#1",
+    "text": "Holders argue visual molecular representations, electronegativity, and acid–base intuition are what practicing chemists actually reason with.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0079:conceptual-qualitative-reasoning#2",
+    "text": "Holders argue plug-and-chug algebra produces students who can compute and cannot think chemically.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0079:conceptual-qualitative-reasoning#3",
+    "text": "Holders argue expert–novice studies show experts reason qualitatively first and calculate second — pedagogy should teach the expert order.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0079:conceptual-qualitative-reasoning#4",
+    "text": "Holders argue misconception research shows plug-and-chug fluency can coexist with no molecular picture at all.",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0079|context-problem-based-learning": [
+   {
+    "id": "R:xch0079:context-problem-based-learning#1",
+    "text": "Holders argue principles taught through real-world challenges — water quality, medicines, energy — arrive with their purpose attached and are retained as tools, not trivia.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0079:context-problem-based-learning#2",
+    "text": "Holders argue motivation is a pedagogical variable, not a distraction.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0079:context-problem-based-learning#3",
+    "text": "Holders argue context-based courses such as Salters' drew positive student response with understanding comparable to conventional courses, holders note.",
+    "source": "research"
+   },
+   {
+    "id": "R:xch0079:context-problem-based-learning#4",
+    "text": "Holders argue problems supply the 'why' that keeps stoichiometry from being arithmetic in costume.",
+    "source": "research"
+   }
+  ],
+  "chemcapades|xch0065|optional": [
+   {
+    "text": "I prefer to judge the relevant measurements directly when they are available.",
+    "source": "research",
+    "id": "R:xch0065:optional#1"
+   },
+   {
+    "text": "A general screen can close off a useful candidate before its properties are tested.",
+    "source": "research",
+    "id": "R:xch0065:optional#2"
+   }
+  ],
+  "praxicapades|xpr0033|coding-and-prediction": [
+   {
+    "text": "A compact description earns its place when it also predicts held-out cases.",
+    "source": "research",
+    "id": "R:xpr0033:coding-and-prediction#1"
+   },
+   {
+    "text": "When predictive errors tie, coding cost helps me choose the simpler account.",
+    "source": "research",
+    "id": "R:xpr0033:coding-and-prediction#2"
+   }
+  ],
+  "praxicapades|xpr0061|guided": [
+   {
+    "text": "A shared starting picture keeps comparisons consistent while filters answer follow-up questions.",
+    "source": "research",
+    "id": "R:xpr0061:guided#1"
+   },
+   {
+    "text": "I want readers to inspect details without losing the original scale.",
+    "source": "research",
+    "id": "R:xpr0061:guided#2"
+   }
+  ],
+  "praxicapades|xpr0022|industry": [
+   {
+    "text": "I want to test a model against a production constraint.",
+    "source": "research",
+    "id": "R:xpr0022:industry#1"
+   },
+   {
+    "text": "I like seeing how a factory or logistics team uses my work.",
+    "source": "research",
+    "id": "R:xpr0022:industry#2"
+   }
+  ],
+  "praxicapades|xpr0022|national-labs": [
+   {
+    "text": "A shared scientific facility can support a question beyond one team.",
+    "source": "research",
+    "id": "R:xpr0022:national-labs#1"
+   },
+   {
+    "text": "I enjoy working across disciplines on a long public mission.",
+    "source": "research",
+    "id": "R:xpr0022:national-labs#2"
+   }
+  ],
+  "praxicapades|xpr0022|tech": [
+   {
+    "text": "I like testing changes to a software service at scale.",
+    "source": "research",
+    "id": "R:xpr0022:tech#1"
+   },
+   {
+    "text": "Frequent releases give me quick feedback on a prediction.",
+    "source": "research",
+    "id": "R:xpr0022:tech#2"
    }
   ]
  },
@@ -114272,5 +114209,16 @@
     "R:xdh0038:the-soul#3"
    ]
   }
+ },
+ "batch3Appropriateness20261219": {
+  "date": "2026-12-19",
+  "record": "2026-12-19-batch3-rollback.json",
+  "held": [
+   "xsi0011",
+   "xch0035",
+   "xch0036",
+   "xpr0002",
+   "xpr0021"
+  ]
  }
 }
