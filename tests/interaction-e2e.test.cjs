@@ -1,0 +1,81 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const api = require("../app/js/modules/10h-sentinel-room.js");
+const {bridge} = require("../scripts/private-room-mcp.cjs");
+
+test("local facilitator encrypts before transport, retries identically, reads only the intended reply", async () => {
+    const endpoint = await api.deviceEndpoint(), x = {endpoint};
+    assert.equal(endpoint.privateKey.extractable,false);
+    const params = {room_binding:"fixture",audience:"recipient",recipient_code:endpoint.id};
+    const data = {...params,op:"create",id:"hidden-id",request_id:"hidden-request",expected_revision:0,
+        title:"hidden-title",text:"hidden-body",kind:"question"};
+    const sent = [], events = [];
+    const call = bridge(async (name,args) => {
+        assert.doesNotMatch(JSON.stringify(args),/hidden-/);
+        assert.equal(args.recipient_code,endpoint.address);
+        if (name==="interaction_events") return {events};
+        sent.push(args);
+        return {accepted:true};
+    });
+    const receipt = await call("interaction_write",data);
+    await call("interaction_write",data);
+    assert.deepEqual(sent[0],sent[1]);
+    await assert.rejects(call("interaction_write",{...data,text:"changed"}));
+    const {id,box} = sent[0];
+    const card = {id,box,revision:1,status:"open"};
+    const [opened] = await api.openPrivateCards(x,[card]);
+    assert.equal(opened.text,data.text);
+    assert.equal(receipt.verification,x.verify);
+    assert.equal((await api.openPrivateCards(x,[{...card,status:"closed",revision:2}]))[0].text,data.text);
+    const answer = await api.devicePack(endpoint,x.peer,"recipient-reply",id,1,"hidden-response");
+    events.push({id,revision:1,disclose_to:"facilitator",answer});
+    assert.equal((await call("interaction_events",params)).events[0].answer,"hidden-response");
+    await assert.rejects(api.openPrivateCards({endpoint:await api.deviceEndpoint()},[card]));
+    for (const patch of [{id:"different"},{revision:2},{box:null}])
+        await assert.rejects(api.openPrivateCards(x,[{...card,...patch}]));
+    const replacement = await api.deviceEndpoint();
+    const changed = await api.devicePack(replacement,endpoint.id,"card",id,1,opened);
+    await assert.rejects(api.openPrivateCards(x,[{...card,box:changed}]));
+    assert.equal(x.peer,box.sender);
+});
+
+test("creator-only responses on public cards stay sealed",async () => {
+    let wire;
+    const events = [], call = bridge(async (name,args) => {
+        if(name==="interaction_events") return {events};
+        wire=args;
+        return {accepted:true};
+    });
+    const params={room_binding:"fixture",audience:"party"};
+    await call("interaction_write",{...params,op:"create",expected_revision:0,id:"choice",request_id:"first",
+        kind:"choice",rows:["A","B"],title:"Question",text:"Pick one"});
+    const answer=await api.devicePack(await api.deviceEndpoint(),wire.reply_key,"party-reply",wire.id,1,0);
+    events.push({id:wire.id,revision:1,disclose_to:"facilitator",answer});
+    assert.equal((await call("interaction_events",params)).events[0].answer,0);
+    events[0].answer="plaintext";
+    await assert.rejects(call("interaction_events",params));
+});
+
+test("direct room messages require the pairwise key and bound route",async () => {
+    const s=new api.Session("client"), host=await api.makeKeyPair();
+    s.pair=await api.makeKeyPair();
+    s.code="room";
+    s.hostId="host";
+    s.info={hostPub:await api.exportPub(host)};
+    s.key=await api.importRoomKey("A".repeat(43));
+    let count=0;
+    s.apply=()=>count++;
+    s.onChange=()=>{};
+    const pairKey=await api.pairwiseKey(host.privateKey,await api.exportPub(s.pair));
+    for(const kind of ["whisper","ix-offer","ix-request"]) {
+        const route={kind,from:"host",to:s.me};
+        const payload={text:"private",_route:[s.code,"host",s.me,kind]};
+        await assert.rejects(s.post(kind,payload,"host"));
+        await s.handle({...route,...await api.seal(s.key,payload)});
+        await s.handle({...route,...await api.seal(pairKey,{...payload,_route:[]})});
+        assert.equal(count,0);
+        await s.handle({...route,...await api.seal(pairKey,payload)});
+        assert.equal(count,1);
+        count=0;
+    }
+});

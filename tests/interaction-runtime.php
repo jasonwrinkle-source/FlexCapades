@@ -21,11 +21,13 @@ function refused(callable $fn): void {
     try { $fn(); } catch (RuntimeException $e) { return; }
     throw new Exception('Expected rejection');
 }
+function fixture_point($seat) {return str_repeat(strtoupper($seat[0]),43).'.'.str_repeat('X',43);}
+function fixture_box($seat) {return ['sender'=>fixture_point($seat),'iv'=>str_repeat('A',16),'ct'=>str_repeat('B',80)];}
 function make_device($seat): array {
     $id=['room_id'=>'session','seat_id'=>$seat];
     $ticket=ix_phone($id+['action'=>'ix_ticket','host_secret'=>'host']);
-    $device=$id+['reader'=>bin2hex(random_bytes(32)),'recipient_code'=>bin2hex(random_bytes(32))];
-    $join=$device+$ticket+['action'=>'ix_join'];
+    $device=$id+['reader'=>bin2hex(random_bytes(32)),'recipient_code'=>cap_hash(fixture_point($seat))];
+    $join=$device+$ticket+['action'=>'ix_join','protocol'=>'ix1'];
     check_ix(ix_phone($join)['joined']);
     refused(fn()=>ix_phone($join));
     return $device;
@@ -48,24 +50,28 @@ $private=['room_binding'=>'a','audience'=>'recipient','recipient_code'=>$a['reci
 $party=['room_binding'=>'a','audience'=>'party'];
 $card=['op'=>'create','id'=>'clue','expected_revision'=>0,'request_id'=>'sendA',
     'title'=>'Only you','kind'=>'question','text'=>'hidden-canary'];
-$sent=write_ix($private+$card);
-check_ix($sent['revision']===1 && write_ix($private+$card)===$sent);
-refused(fn()=>write_ix(['text'=>'changed']+$private+$card));
-refused(fn()=>write_ix(['expected_revision'=>0,'op'=>'update','request_id'=>'upd']+$private+$card));
+refused(fn()=>write_ix($private+$card));
+$wire=array_diff_key($card,array_flip(['title','kind','text']))+['box'=>fixture_box('dm')];
+$sent=write_ix($private+$wire);
+check_ix($sent['revision']===1 && write_ix($private+$wire)===$sent);
+refused(fn()=>write_ix(['text'=>'changed']+$private+$wire));
+refused(fn()=>write_ix(['expected_revision'=>0,'op'=>'update','request_id'=>'upd']+$private+$wire));
 refused(fn()=>write_ix($party+['recipient_code'=>$a['recipient_code']]+$card));
 refused(fn()=>ix_call('interaction_events',$private,['subject'=>'unrelated']));
 refused(fn()=>events_ix(['room_binding'=>'b']+$private));
 refused(fn()=>get_cards(['reader'=>$host['reader']]+$a));
-check_ix(get_cards($a)['recipient'][0]['text']==='hidden-canary');
+check_ix(get_cards($a)['recipient'][0]['box']===fixture_box('dm'));
 foreach ([$host,$b] as $other) check_ix(get_cards($other)===['party'=>[],'recipient'=>[]]);
 $answer=['action'=>'ix_reply','op'=>'respond','request_id'=>'answerA',
     'audience'=>'recipient','id'=>'clue','expected_revision'=>1,'answer'=>'reply-canary','disclose_to'=>'facilitator'];
 refused(fn()=>ix_phone($a+['disclose_to'=>'party']+$answer));
-ix_phone($a+$answer);
-ix_phone($a+$answer);
+refused(fn()=>ix_phone($a+$answer));
+$sealed=array_diff_key($answer,['answer'=>1])+['box'=>fixture_box('one')];
+ix_phone($a+$sealed);
+ix_phone($a+$sealed);
 check_ix(events_ix($party)['events']===[]);
 $feed=events_ix($private);
-check_ix(count($feed['events'])===1 && $feed['events'][0]['answer']==='reply-canary');
+check_ix(count($feed['events'])===1 && $feed['events'][0]['answer']===fixture_box('one'));
 check_ix(events_ix($private)===$feed);
 refused(fn()=>events_ix($private+['ack_through'=>2]));
 $stored=cap_store_read('rooms')['rooms']['session'];
