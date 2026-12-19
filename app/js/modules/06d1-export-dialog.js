@@ -96,7 +96,7 @@
             if (sxClearExportPreview(), sxResetPreparedZoom(n.zoomable), ff = i, yf = n.profileId && vt[n.profileId] ? n.profileId : null,
             ff && ff.open && sxCloseModalDialog(ff), uf = URL.createObjectURL(e), n.svgMarkup && n.profileId) try {
                 var a = n.pdfFilename || sxExportFileNames(wt[n.profileId]).pdf;
-                sxDrawMapPdfBlob(n.svgMarkup, n.profileId, Boolean(n.includeProfileInfo), Boolean(n.blind), n.allowedIds).then(function(e) {
+                sxDrawMapPdfBlob(n.svgMarkup, n.profileId, Boolean(n.includeProfileInfo), Boolean(n.blind), n.allowedIds, n.photoIndices).then(function(e) {
                     hf = URL.createObjectURL(e), gf = a;
                 }).catch(function(e) {
                     console.warn("PDF export failed", e), hf = null;

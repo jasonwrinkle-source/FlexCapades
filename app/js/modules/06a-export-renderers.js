@@ -264,7 +264,65 @@
                 pdfDoc.text(wrappedNote, 7, cardTopMm + cardMmH + .7);
             }
         }
-        async function sxDrawMapPdfBlob(svgMarkup, profileId, isSingle = !1, includeNotes = !1, allowedIds = null) {
+
+        // Attached profile pictures as visible PDF pages (owner
+        // ruling 2026-12-18): pics embedded only as file
+        // attachments / payload data do not show outside the app,
+        // so each selected photo gets its own page after the map
+        // page. Only when profile info is included (isSingle);
+        // a shared/blind export carries no photo pages. Images
+        // are re-encoded through canvas (JPEG), which also strips
+        // EXIF and normalizes webp/gif for jsPDF.
+        async function apPhotoPages(pdfDoc, profileId, isSingle, photoIndices, pageSizeMm) {
+            if (!isSingle || !profileId) return 0;
+            var records = [];
+            try {
+                records = "function" == typeof sxClonePhotoRecords ? sxClonePhotoRecords(dt[profileId] || []) : (dt[profileId] || []).slice();
+            } catch (err) { window.SX.sxErrLog("pdf-photos", err); return 0; }
+            if (Array.isArray(photoIndices)) {
+                var wanted = new Set(photoIndices.map(Number));
+                records = records.filter(function(rec, idx) { return wanted.has(idx); });
+            }
+            records = records.filter(function(rec) {
+                return rec && rec.data && !("function" == typeof sxIsGeneratedAvatarData && sxIsGeneratedAvatarData(rec.data) && !("undefined" != typeof sampleProfileFlags && sampleProfileFlags[profileId]));
+            });
+            var added = 0;
+            for (var i = 0; i < records.length; i++) {
+                try {
+                    var img = await sxLoadImageSrc(records[i].data),
+                        iw = img.naturalWidth || records[i].width || 0,
+                        ih = img.naturalHeight || records[i].height || 0;
+                    if (!(iw > 0 && ih > 0)) continue;
+                    var scale = Math.min(1, 1600 / Math.max(iw, ih)),
+                        cw = Math.max(1, Math.round(iw * scale)),
+                        ch = Math.max(1, Math.round(ih * scale)),
+                        canvas = document.createElement("canvas");
+                    canvas.width = cw; canvas.height = ch;
+                    var ctx = canvas.getContext("2d");
+                    ctx.fillStyle = "#151816"; ctx.fillRect(0, 0, cw, ch);
+                    ctx.drawImage(img, 0, 0, cw, ch);
+                    var jpeg = canvas.toDataURL("image/jpeg", .85);
+                    pdfDoc.addPage([ pageSizeMm, pageSizeMm ], "portrait");
+                    pdfDoc.setFillColor(21, 24, 22);
+                    pdfDoc.rect(0, 0, pageSizeMm, pageSizeMm, "F");
+                    var margin = 10, captionH = 10,
+                        availW = pageSizeMm - 2 * margin,
+                        availH = pageSizeMm - 2 * margin - captionH,
+                        fit = Math.min(availW / cw, availH / ch),
+                        dw = cw * fit, dh = ch * fit;
+                    pdfDoc.addImage(jpeg, "JPEG", (pageSizeMm - dw) / 2, margin + (availH - dh) / 2, dw, dh);
+                    pdfDoc.setFont("helvetica", "normal");
+                    pdfDoc.setFontSize(10);
+                    pdfDoc.setTextColor(180, 190, 185);
+                    var who = "";
+                    try { who = String(wt[profileId] || "").trim(); } catch (err) { window.SX.sxErrLog("pdf-photos", err); }
+                    pdfDoc.text((who ? who + " \u2014 " : "") + "attached photo " + (added + 1) + " of " + records.length, pageSizeMm / 2, pageSizeMm - margin, { align: "center" });
+                    added++;
+                } catch (err) { window.SX.sxErrLog("pdf-photo-page", err); }
+            }
+            return added;
+        }
+        async function sxDrawMapPdfBlob(svgMarkup, profileId, isSingle = !1, includeNotes = !1, allowedIds = null, photoIndices = null) {
             await window.SX.sxLoadImporters();
             var prep = await apLoadAndPrep(svgMarkup),
                 svgEl = prep.svgEl,
@@ -341,7 +399,9 @@
                 } catch (err) { window.SX.sxErrLog("pdf-qr-note", err); }
             }
             apHeaderCard(pdfDoc, profileId, allowedIds, isSingle, mmScale);
+            var photoPages = await apPhotoPages(pdfDoc, profileId, isSingle, photoIndices, pageSizeMm);
             var outBlob = pdfDoc.output("blob");
+            outBlob.sexcapadesPdfPhotoPages = photoPages;
             if (qrOverflow > 0) outBlob.sexcapadesQrOverflowPieces = qrOverflow;
             return outBlob;
         }
@@ -427,7 +487,7 @@
                     var h = "";
                     if (void 0 !== window.lastExportSvgMarkup && window.lastExportSvgMarkup) {
                         var g = window.lastExportSvgMarkup;
-                        window.lastExportSvgMarkup = null, sxDrawMapPdfBlob(g, n, s, l, i.allowedIds).then(function(e) {
+                        window.lastExportSvgMarkup = null, sxDrawMapPdfBlob(g, n, s, l, i.allowedIds, i.photoIndices).then(function(e) {
                             var i = URL.createObjectURL(e), a = document.createElement("a");
                             a.href = i, a.download = sxExportFileNames(s ? wt[n] : "Shared profile").pdf, document.body.appendChild(a), 
                             a.click(), a.remove(), t.setTimeout(function() {
@@ -793,7 +853,7 @@
                 const o = window.lastExportSvgMarkup;
                 if (window.lastExportSvgMarkup = null, !o) throw new Error("Could not build the hypermap for PDF export.");
                 await sxFlushExportProgress(n, 78, "Building vector PDF", "Drawing the hypermap and labels into a print-ready PDF…");
-                const s = await sxDrawMapPdfBlob(o, e, i, a, t.allowedIds), l = await s.slice(0, 5).text(), c = await s.slice(Math.max(0, s.size - 1024)).text();
+                const s = await sxDrawMapPdfBlob(o, e, i, a, t.allowedIds, t.photoIndices), l = await s.slice(0, 5).text(), c = await s.slice(Math.max(0, s.size - 1024)).text();
                 if ("application/pdf" !== s.type || s.size < 1e3 || "%PDF-" !== l || !c.includes("%%EOF")) throw new Error("The generated file did not pass PDF validation.");
                 if (n !== vf) return;
                 const qrOverflow = s.sexcapadesQrOverflowPieces || 0;
