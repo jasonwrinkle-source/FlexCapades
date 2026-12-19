@@ -591,6 +591,14 @@
             });
         });
         const jb = e.byId("rolePicker"), qb = e.byId("roleTrigger"), Hb = e.byId("roleTriggerLabel"), Wb = e.byId("roleMenu"), Ub = e.byId("roleTooltip");
+        // Role and "I call myself" are ONE field (Jason, 2026-12-19):
+        // on Sex the dropdown carries the sex roles plus the
+        // self-declared label groups; on every other map it carries
+        // that map's archetypes and NO sex roles. Storage stays split
+        // underneath (roles / selfLabels) so nothing already saved
+        // moves or is lost.
+        let sxRolePickerSkin = "", sxRolePickerPid = null;
+        const sxRolePickerMeta = new Map();
         function sxNormalizeRoles(e) {
             const t = Array.isArray(e) ? e : [ e ], n = [];
             return t.forEach(e => {
@@ -601,28 +609,43 @@
         function sxRoleLabelsText(e, t = " + ") {
             return sxNormalizeRoles(e).map(e => ub[e].label).join(t);
         }
+        function sxReadUnifiedSelection() {
+            return [ ...Gg.selectedOptions ].map(e => e.value);
+        }
         function sxReadRoleSelection() {
-            return sxNormalizeRoles([ ...Gg.selectedOptions ].map(e => e.value));
+            // Sex roles are editable only on Sex; elsewhere the stored
+            // roles ride through untouched (never shown, never erased).
+            if ("sexcapades" !== sxRolePickerSkin) return sxNormalizeRoles(sxRolePickerPid ? st[sxRolePickerPid] : []);
+            return sxNormalizeRoles(sxReadUnifiedSelection());
         }
         function sxApplyRoleSelection(e) {
             const t = new Set(sxNormalizeRoles(e));
             [ ...Gg.options ].forEach(e => {
-                e.selected = t.has(e.value);
+                if (Object.prototype.hasOwnProperty.call(ub, e.value)) e.selected = t.has(e.value);
             });
+            sxRefreshRolePicker();
+        }
+        function sxApplyUnifiedSelection(values) {
+            const t = new Set(values);
+            [ ...Gg.options ].forEach(e => { e.selected = t.has(e.value); });
+            sxRefreshRolePicker();
         }
         function sxRefreshRolePicker() {
-            const e = new Set(sxReadRoleSelection()), t = sxRoleLabelsText([ ...e ]);
-            Hb.textContent = t || "Choose up to 5…", qb.title = t || "Choose up to five roles",
+            const e = new Set(sxReadUnifiedSelection());
+            const t = [ ...e ].map(v => (sxRolePickerMeta.get(v) || {}).label || v).join(" + ");
+            const counts = { role: 0, label: 0 };
+            e.forEach(v => { const m = sxRolePickerMeta.get(v); if (m) counts[m.kind]++; });
+            Hb.textContent = t || "Choose up to 5…", qb.title = t || "Choose up to five — self-declared, unrated, never used in scoring or matching",
             Wb.querySelectorAll("[data-role-value]").forEach(t => {
-                const n = e.has(t.dataset.roleValue);
-                t.setAttribute("aria-selected", String(n)), t.setAttribute("aria-disabled", String(e.size >= 5 && !n));
+                const n = e.has(t.dataset.roleValue), m = sxRolePickerMeta.get(t.dataset.roleValue);
+                t.setAttribute("aria-selected", String(n)), t.setAttribute("aria-disabled", String(!!m && counts[m.kind] >= 5 && !n));
             });
         }
         function sxHideRoleTooltip() {
             Ub.hidden = !0, Wb.querySelectorAll('[aria-describedby="roleTooltip"]').forEach(e => e.removeAttribute("aria-describedby"));
         }
         function sxShowRoleTooltip(e) {
-            const t = ub[e.dataset.roleValue];
+            const t = sxRolePickerMeta.get(e.dataset.roleValue) || ub[e.dataset.roleValue];
             if (!t) return;
             sxHideRoleTooltip(), Ub.textContent = t.description || t.label, popularitySourceLine(Ub, e.dataset.roleValue), Ub.hidden = !1, e.setAttribute("aria-describedby", "roleTooltip");
             const n = e.getBoundingClientRect(), i = Ub.getBoundingClientRect();
@@ -644,21 +667,21 @@
                 block: "nearest"
             }));
         }
-        n(Wb, cb.map(e => `<button class="sexuality-option" type="button" role="option" data-tooltip-tap-first data-role-value="${sxEscapeHtmlText(e)}" aria-selected="false">${sxEscapeHtmlText(ub[e].label + popularitySuffix(e))}</button>`).join("")),
         qb.addEventListener("click", () => Wb.hidden ? sxOpenRolePicker() : sxCloseRolePicker(!0)), qb.addEventListener("keydown", e => {
             [ "ArrowDown", "ArrowUp", "Enter", " " ].includes(e.key) && (e.preventDefault(),
             sxOpenRolePicker());
         }), Wb.addEventListener("click", e => {
             const t = __sxClosestAction(e.target, "roleValue");
             if (!t) return;
-            const n = new Set(sxReadRoleSelection()), i = t.dataset.roleValue;
+            const n = new Set(sxReadUnifiedSelection()), i = t.dataset.roleValue, meta = sxRolePickerMeta.get(i);
             if (n.has(i)) n.delete(i); else {
-                if (!(n.size < 5)) return sm.textContent = "Choose no more than five roles.", void t.focus({
+                const kindCount = [ ...n ].filter(v => (sxRolePickerMeta.get(v) || {}).kind === (meta || {}).kind).length;
+                if (!(kindCount < 5)) return sm.textContent = "Choose no more than five.", void t.focus({
                     preventScroll: !0
                 });
                 n.add(i);
             }
-            sxApplyRoleSelection([ ...n ]), sxRefreshRolePicker(), t.focus({
+            sxApplyUnifiedSelection([ ...n ]), t.focus({
                 preventScroll: !0
             }), sxShowRoleTooltip(t);
         }), Wb.addEventListener("pointerdown", e => {
@@ -752,40 +775,37 @@
             return out;
         }
         function sxRenderSelfLabels(pid) {
-            const field = e.byId("profileDetailsSelfLabelsField"), box = e.byId("profileSelfLabels");
-            if (!field || !box) return;
+            // Configure the ONE Role / "I call myself" dropdown for
+            // this profile's map. No checkbox list anywhere.
+            const field = e.byId("profileDetailsRoleField"), labelEl = e.byId("roleFieldLabel");
             const skin = String((pid && profileSkins[pid]) || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase();
-            const selected = new Set(sxNormalizeSelfLabels(pid ? sxSelfLabels[pid] : []));
-            const note = field.querySelector(".profile-self-labels-note");
-            if ("sexcapades" !== skin) {
-                // Outside Sex (Jason, 2026-12-19): "I call myself" is
-                // this map's archetypes, self-selected, unrated.
+            sxRolePickerSkin = skin, sxRolePickerPid = pid || null;
+            if (labelEl) labelEl.textContent = "I call myself";
+            const storedLabels = sxNormalizeSelfLabels(pid ? sxSelfLabels[pid] : []);
+            let groups, selected;
+            if ("sexcapades" === skin) {
+                const suggested = new Set(sxSuggestedSelfLabels(pid));
+                groups = [ { source: "Roles", items: cb.map(v => [ v, ub[v].label + popularitySuffix(v), "role", ub[v].description ]) },
+                    ...SX_SELF_LABEL_GROUPS.map(g => ({ source: g.source, items: g.labels.map(([ v, label ]) => [ v, label + (suggested.has(v) && !storedLabels.includes(v) ? " (suggested)" : ""), "label", `${g.source} — self-declared, unrated` ]) })) ];
+                selected = [ ...sxNormalizeRoles(pid ? st[pid] : []), ...storedLabels.filter(v => !v.startsWith("map-archetype:")), ...suggested ];
+            } else {
                 const samples = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || {};
                 const archetypes = Object.keys(samples).filter(k => samples[k] && samples[k].kind !== "sample" && samples[k].payload && samples[k].payload.ratings);
-                field.hidden = !archetypes.length;
-                if (field.hidden) { box.innerHTML = ""; return; }
-                if (note) note.textContent = "Self-selected archetype labels for this map, unrated — never used in scoring or matching.";
-                n(box, `<fieldset class="profile-self-labels-group"><legend>This map's archetypes</legend>${archetypes.map(k => {
-                    const v = `map-archetype:${skin}:${k}`;
-                    return `<label class="profile-self-label"><input type="checkbox" data-self-label="${sxEscapeHtmlText(v)}"${selected.has(v) ? " checked" : ""}/> ${sxEscapeHtmlText(samples[k].name || k)}</label>`;
-                }).join("")}</fieldset>`);
-                return;
+                groups = [ { source: "This map's archetypes", items: archetypes.map(k => [ `map-archetype:${skin}:${k}`, samples[k].name || k, "label", "Self-selected archetype label for this map, unrated — never used in scoring or matching" ]) } ];
+                selected = storedLabels.filter(v => v.startsWith(`map-archetype:${skin}:`));
             }
-            field.hidden = !1;
-            if (note) note.textContent = "Self-declared labels, unrated — never used in scoring or matching. Sex map only.";
-            const suggested = new Set(sxSuggestedSelfLabels(pid));
-            n(box, (suggested.size ? `<p class="profile-self-labels-suggestion">Suggested from your archived ratings on the retired topics — pre-checked for you to confirm or uncheck. Nothing was converted automatically.</p>` : "") +
-                SX_SELF_LABEL_GROUPS.map(g => `<fieldset class="profile-self-labels-group"><legend>${sxEscapeHtmlText(g.source)}</legend>${g.labels.map(([ v, label ]) => {
-                    const checked = selected.has(v) || suggested.has(v);
-                    return `<label class="profile-self-label"><input type="checkbox" data-self-label="${sxEscapeHtmlText(v)}"${checked ? " checked" : ""}/> ${sxEscapeHtmlText(label)}${suggested.has(v) && !selected.has(v) ? ` <em>(suggested)</em>` : ""}</label>`;
-                }).join("")}</fieldset>`).join(""));
+            sxRolePickerMeta.clear();
+            groups.forEach(g => g.items.forEach(([ v, label, kind, description ]) => sxRolePickerMeta.set(v, { label: label.replace(/ \(suggested\)$/, ""), kind, description })));
+            if (field) field.hidden = !sxRolePickerMeta.size;
+            n(Gg, groups.map(g => `<optgroup label="${sxEscapeHtmlText(g.source)}">${g.items.map(([ v, label ]) => `<option value="${sxEscapeHtmlText(v)}">${sxEscapeHtmlText(label)}</option>`).join("")}</optgroup>`).join(""));
+            n(Wb, groups.map(g => `<div class="sexuality-group-label" role="presentation">${sxEscapeHtmlText(g.source)}</div>${g.items.map(([ v, label ]) => `<button class="sexuality-option" type="button" role="option" data-tooltip-tap-first data-role-value="${sxEscapeHtmlText(v)}" aria-selected="false">${sxEscapeHtmlText(label)}</button>`).join("")}`).join(""));
+            sxApplyUnifiedSelection(selected);
         }
         function sxReadSelfLabelSelection() {
-            const field = e.byId("profileDetailsSelfLabelsField"), box = e.byId("profileSelfLabels");
-            if (!box || (field && field.hidden)) return null; // vanilla surface: leave stored labels untouched
-            const picked = [ ...box.querySelectorAll("[data-self-label]:checked") ].map(el => el.dataset.selfLabel);
-            const shown = new Set([ ...box.querySelectorAll("[data-self-label]") ].map(el => el.dataset.selfLabel));
-            const kept = sxNormalizeSelfLabels(typeof Hy !== "undefined" && Hy ? sxSelfLabels[Hy] : []).filter(v => !shown.has(v));
+            if (!sxRolePickerMeta.size) return null; // no options on this map: leave stored labels untouched
+            const picked = sxReadUnifiedSelection().filter(v => (sxRolePickerMeta.get(v) || {}).kind === "label");
+            const shown = new Set([ ...sxRolePickerMeta.entries() ].filter(([, m]) => "label" === m.kind).map(([ v ]) => v));
+            const kept = sxNormalizeSelfLabels(sxRolePickerPid ? sxSelfLabels[sxRolePickerPid] : []).filter(v => !shown.has(v));
             return sxNormalizeSelfLabels([ ...kept, ...picked ]);
         }
         const ev = [ ...e.all("[data-profile-info]") ];

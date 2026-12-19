@@ -512,9 +512,12 @@
             return String(e || "").trim().replace(/\s+/g, " ").slice(0, 80);
         }
         function sxIdentityPlacardText(e) {
-            const t = sxGenderLabelsText(rt[e]), n = sxOrientationLabelsText(ot[e]), i = sxRoleLabelsText(st[e]), a = sxNormalizeAgeText(lt[e]);
-            const sxSkin = String(profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); const sxLabels = sxSelfLabelsText(sxNormalizeSelfLabels(sxSelfLabels[e]).filter(v => "sexcapades" === sxSkin ? !v.startsWith("map-archetype:") : v.startsWith(`map-archetype:${sxSkin}:`)));
-            return [ t || "Gender not set", n || "Orientation not set", i ? `Roles: ${i}` : "", sxLabels ? `I call myself: ${sxLabels} (self-declared, unrated)` : "", a ? `Age ${a}` : "", sxNormalizeLocationText(ct[e]) ].filter(Boolean).join(" · ");
+            const t = sxGenderLabelsText(rt[e]), n = sxOrientationLabelsText(ot[e]), a = sxNormalizeAgeText(lt[e]);
+            const sxSkin = String(profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase();
+            // Role / "I call myself" is one thing; sex roles never
+            // show off the Sex map.
+            const sxCall = [ "sexcapades" === sxSkin ? sxRoleLabelsText(st[e], ", ") : "", sxSelfLabelsText(sxNormalizeSelfLabels(sxSelfLabels[e]).filter(v => "sexcapades" === sxSkin ? !v.startsWith("map-archetype:") : v.startsWith(`map-archetype:${sxSkin}:`))) ].filter(Boolean).join(", ");
+            return [ t || "Gender not set", n || "Orientation not set", sxCall ? `I call myself: ${sxCall} (self-declared, unrated)` : "", a ? `Age ${a}` : "", sxNormalizeLocationText(ct[e]) ].filter(Boolean).join(" · ");
         }
         function sxCanRunProfileAction(e, t, n) {
             const i = sxMissingDetailKeys(e);

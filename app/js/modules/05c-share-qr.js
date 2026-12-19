@@ -763,7 +763,7 @@
                 gender: sxNormalizeGenders(rt[e]),
                 pronouns: String(pz[e] || ""),
                 sexuality: sxNormalizeOrientations(ot[e]),
-                roles: sxNormalizeRoles(st[e]),
+                roles: "sexcapades" === String(profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades").toLowerCase() ? sxNormalizeRoles(st[e]) : [],
                 // Self-declared "I call myself" labels (2026-12-17):
                 // unrated, never scored; Sex profiles only, so they
                 // never leak unlabelled into vanilla exports.

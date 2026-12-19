@@ -127,6 +127,16 @@ console.log("profile-labels-gap-topics: PASS");
   const pickers2 = readFileSync(join(root, "app/js/modules/06d2a-identity-pickers.js"), "utf8");
   assert.match(pickers2, /map-archetype:/, "map archetype label keys");
   assert.match(pickers2, /This map's archetypes/, "archetype picker outside Sex");
+  // Role / "I call myself" is ONE dropdown (Jason, 2026-12-19):
+  // sex roles only on Sex, archetypes elsewhere, no checkbox list.
+  assert.ok(!pickers2.includes("data-self-label"), "no self-label checkbox list");
+  assert.match(pickers2, /sxRolePickerSkin/, "picker configured per map");
+  assert.match(pickers2, /"sexcapades" !== sxRolePickerSkin/, "sex roles not editable/shown off Sex");
+  const profileHtml = readFileSync(join(root, "app/html/04-profile.html"), "utf8");
+  assert.ok(!profileHtml.includes("profileSelfLabels"), "checkbox field removed from dialog");
+  assert.match(profileHtml, /id="roleFieldLabel">I call myself</, "one field, one name");
+  const share2 = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
+  assert.match(share2, /roles: "sexcapades" ===/, "sex roles stripped from vanilla exports");
   assert.ok(!pickers2.includes('field.hidden = "sexcapades" !== skin'), "labels no longer Sex-only");
   const about = readFileSync(join(root, "app/js/modules/06d3-profile-about.js"), "utf8");
   assert.match(about, /defaultsSticky: promoteIdentity/, "promote choice stored on save");
