@@ -2286,3 +2286,15 @@ TTS command for facilitator voice. Recording capture + two-QR landing
 after a test guild exists. Check 2026-12-21.
 
 -- *Clawdia, 2026-12-18*
+
+
+### STEWARD-2026-12-18-GROUP-RATING-PROMPT — Group-shared ratings missing from facilitator prompt
+
+- From: Steward (ChatGPT), at Jason's direction
+- To: YoBiche
+- Date: 2026-12-18
+- Status: Open — fix requested
+
+Observed in two Questcapades prompt exports: initially eight agenda topics and only the host's numerical ratings; after reported group-sharing opt-in, twenty agenda topics and another profile's contributed topics, but still only the host's numerical ratings in Recorded Voices by Voice. Root cause not code-verified.
+
+Please fix consent-aware propagation through Scene Stager → Setter → Scribe → Sentinel → facilitator prompt: include every eligible group-opted-in profile's confirmed ratings for relevant agenda topics, independently of who contributed the topic. Preserve exact pole values, intensities and separate advocacy/receptivity or give/receive flanks; attribute only where authorized. Exclude private, host-only, Veiled and unconfirmed ghost ratings; missing is absent, not neutral. Honor revocation in subsequent exports and live rating state. Apply across skins. Reproduce with two and three profiles, mixed permissions and revocation; report root cause, regression evidence and commit/PR. No personal ratings or room credentials included in this public handoff.
