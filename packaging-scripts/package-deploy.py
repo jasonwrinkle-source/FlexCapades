@@ -545,43 +545,36 @@ def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
 
 
 def verify_talk_pipeline(tar, app_html):
-    """Regression gate (2026-12-17, Talk-only 2026-12-18): Talk
-    layout + Setter/Scribe/Room pipeline must survive merges and
-    packaging; classic layout is retired, so the packaged bytes
-    must carry no layout toggle. Verify packaged bytes, not just
-    source files."""
+    """Regression gate (2026-12-17; Talk-only 2026-12-18; flowbar
+    retired 2026-12-19): the numbered, sectioned view selector
+    must survive merges and packaging, the flowbar and duplicate
+    Start/Join doors must stay gone, and classic layout stays
+    retired. Verify packaged bytes, not just source files."""
     boot = tar.extractfile(
         "capades.io/public_html/hosted/app-assets/data-bootstrap.js"
     ).read().decode("utf-8")
-    for needle in ("06d5-talk-ui", "sxTalkUi", "data-pipeline-current",
-                   "Prompt carry:", "Scene Stager", "Scene Setter",
-                   "Scene Scribe", "Scene Sentinel"):
+    for needle in ("06d5-talk-ui", "sxTalkUi", "VIEW_SECTIONS",
+                   "Scene flow", "Map & Rate", "Utility",
+                   "Scene Stager", "Scene Setter",
+                   "Scene Scribe", "Scene Sentinel",
+                   "No room yet. Start or join in Scene Stager."):
         if needle not in boot and needle not in app_html:
             raise AssertionError(
-                f"Talk/pipeline regression: packaged app lacks {needle}")
-    # Flow bar is the only pipeline navigation (2026-12-18): duplicate
-    # Continue/Skip/Back buttons must not return.
+                f"Selector regression: packaged app lacks {needle}")
     for retired in ("Try Talk layout", "Back to classic",
-                    "Continue to Scene Scribe", "Continue to Room"):
+                    "Continue to Scene Scribe", "Continue to Room",
+                    "sx-pipeline", "data-pipeline",
+                    "data-room-shell", "data-room-join-open"):
         if retired in boot or retired in app_html:
             raise AssertionError(
-                f"Classic layout retired but packaged app still carries {retired}")
-    for needle in ():
-        if needle not in boot and needle not in app_html:
-            raise AssertionError(
-                f"Talk/pipeline regression: packaged app lacks {needle}")
-    for current in ("setter", "scribe", "room"):
-        if f'data-pipeline-current="{current}"' not in app_html:
-            raise AssertionError(
-                f"Talk/pipeline regression: app.html lacks {current} pipeline bar")
+                f"Retired surface resurfaced in packaged app: {retired}")
     app_css = tar.extractfile(
         "capades.io/public_html/hosted/app-assets/app.css"
     ).read().decode("utf-8")
-    for needle in (".sx-pipeline-nav", "body.sx-talk-mode"):
-        if needle not in app_css:
-            raise AssertionError(
-                f"Talk/pipeline regression: app.css lacks {needle}")
-
+    if "body.sx-talk-mode" not in app_css:
+        raise AssertionError("Selector regression: app.css lacks body.sx-talk-mode")
+    if ".sx-pipeline" in app_css:
+        raise AssertionError("Retired flowbar CSS resurfaced in app.css")
 
 def verify_mcp(tar, names):
     """Gate (2026-12-16): the MCP widget server ships in deploy-all
