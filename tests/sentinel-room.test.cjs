@@ -62,11 +62,16 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(qrRoomSrc, /lookupRoom\(parsed\.code, null, parsed\.key, \{ fromQr: true \}\)/);
   assert.doesNotMatch(qrRoomSrc, /autoJoin: true|confirmJoin\(ui\.root\);\s*return;/,
     "QR capture must stop at profile choice, never auto-join as Guest");
-  // One Start, one Join (Jason, 2026-12-19): no create/shell/agenda/scan variants.
-  assert.match(qrRoomSrc, /data-room-shell[^>]*>Start room</,
-    "Sentinel home carries the one Start room door");
-  assert.match(qrRoomSrc, /data-room-join-open[^>]*>Join a room</,
-    "Sentinel home carries the one Join a room door");
+  // Start/Join only in Scene Stager (Jason, 2026-12-19):
+  // Sentinel is the live room only; no room points to Stager,
+  // and the join entry surfaces only to finish a Join begun
+  // in Stager or by room QR/link.
+  assert.doesNotMatch(qrRoomSrc, /data-room-shell|data-room-join-open/,
+    "no Start/Join doors in Sentinel");
+  assert.match(qrRoomSrc, /No room yet\. Start or join in Scene Stager\./);
+  assert.match(qrRoomSrc, /data-room-go-group[^>]*>Go to Scene Stager</);
+  assert.match(qrRoomSrc, /data-room-join-entry hidden/);
+  assert.match(qrRoomSrc, /setJoinEntryOpen\(card, true\)/);
   assert.doesNotMatch(qrRoomSrc, /data-room-qr-scan-home|data-room-shell-start|data-room-start>|Create room shell|Start room with agenda|Scan room QR to join/,
     "duplicate room-entry doors removed from Sentinel");
   assert.match(qrRoomSrc, /data-room-join-profile[^>]*aria-label="Choose which profile joins this room"/);
@@ -85,6 +90,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.doesNotMatch(stagerSrc, /Create room here|Scan room QR to join/,
     "duplicate room-entry doors removed from Scene Stager");
   assert.match(stagerSrc, /joinApi\.openJoinScanner\(\)/);
+  assert.match(stagerSrc, /data-room-create-box/, "Room options with Start in Stager");
+  assert.match(stagerSrc, /data-room-approval/);
+  assert.match(stagerSrc, /data-room-everyone/);
 
   // Agenda bridge: timed Setter steps keep exact topic IDs; encounter
   // topics spread into steps; questions are unique and in step order.

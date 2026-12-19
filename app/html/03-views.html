@@ -2,18 +2,6 @@
 <div class="safety-shell">
 <h2 class="sr-only" id="safetyTitle">Scene Sentinel</h2>
 <div class="safety-sections">
-<nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="room">
-<div class="sx-pipeline-steps">
-<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Scene Stager is home for room creation and casting — create the room and arrange the profiles in one place. Planning is optional; Scene Sentinel keeps a straight-to-room shortcut." data-ui-tooltip="Scene Stager is home for room creation and casting — one place, casting optional."><span>0</span>Scene Stager</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="safety" type="button" title="Scene Sentinel — the live room. The Setter/Scribe plan loads as the agenda automatically." data-ui-tooltip="Scene Sentinel — the live room; plan loads automatically."><span>3</span>Scene Sentinel</button>
-</div>
-<p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
-</nav>
 <section aria-labelledby="gwTitle" class="safety-card">
 <h3 id="gwTitle">GibberWear listener — live scene</h3>
 <details class="sentinel-disclosure sx-ai-disclosure" id="gwSetupDisclosure">
@@ -206,7 +194,7 @@
 <label><input type="checkbox" id="stewardRoomConsent"> Everyone named has agreed to this encounter and provider disclosure.</label>
 <label for="stewardRoomIllustration" style="display:block;margin-top:10px;" title="Set before starting; changing it requires reopening the room." data-ui-tooltip="Set before starting; changing it reopens the room.">Scribe illustration (optional)</label>
 <textarea id="stewardRoomIllustration" rows="4" placeholder="Paste the talk the Scribe prepared. The Steward will introduce and summarize it for anyone who has not read it." style="width:100%;box-sizing:border-box;"></textarea>
-<button type="button" class="action-btn" id="stewardRoomStart" title="Start the facilitated transcript here. The phone room is Start room in Scene Stager / Scene Sentinel." data-ui-tooltip="Facilitated transcript only — phone room is Start room.">Start facilitation</button>
+<button type="button" class="action-btn" id="stewardRoomStart" title="Start the facilitated transcript here. The phone room is Start room in Scene Stager only." data-ui-tooltip="Facilitated transcript only — phone room is Start room.">Start facilitation</button>
 <button type="button" class="action-btn" id="stewardRoomCopyRoomPrompt" disabled title="Copy the room prompt for an AI chat in another tab. No key needed." data-ui-tooltip="Copy the room prompt for an AI chat in another tab. No key needed.">Copy room prompt for another AI tab (no key needed)</button>
 <textarea id="stewardRoomCopyFallback" hidden readonly rows="8" style="width:100%" aria-label="Room prompt for manual copy"></textarea>
 <div id="stewardRoomActive" hidden>
@@ -325,18 +313,6 @@
 <div class="dialog-head">
 <div><div class="head-title-row"><h2 id="sceneScoutTitle">Scene Stager</h2></div><p class="dialog-profile-list" id="sceneScoutProfiles"></p><p id="sceneScoutSubtitle">Create the room and show its QR, arrange the profiles (top is Host) before Setter/Scribe planning, then evaluate the subject against opened profiles, archetypes, samples, and roster packs across six roles. Manual selection always possible; nothing is added automatically.</p></div>
 </div>
-<nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="scout">
-<div class="sx-pipeline-steps">
-<button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="scout" type="button" title="Scene Stager — room, QR, and profiles in tab order; top profile is Host." data-ui-tooltip="Scene Stager — room, QR, and profiles; top is Host."><span>0</span>Scene Stager</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Scene Sentinel — the live room. The Setter/Scribe plan loads as the agenda automatically." data-ui-tooltip="Scene Sentinel — the live room; plan loads automatically."><span>3</span>Scene Sentinel</button>
-</div>
-<p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
-</nav>
 <div class="dialog-body">
 <div class="action-row scene-scout-handoff" id="sceneScoutHandoffRow">
 <span aria-live="polite" class="copy-status" id="sceneScoutStatus" role="status"></span>
@@ -347,18 +323,6 @@
 <div class="dialog-head">
 <div><div class="head-title-row"><h2 id="negotiationTitle" title="How this differs from Scribe: this workspace puts limits, stop signals, and aftercare into a binding negotiation checklist first. Its story-guide source is inspiration only; the checklist always controls the generated plan." data-ui-tooltip="Limits, stop signals, and aftercare into a binding checklist first; the checklist controls the plan.">Scene Setter</h2></div><p class="dialog-profile-list" id="negotiationProfiles" hidden=""></p><!-- combined profile chip removed 2026-12-18: separate chips below; kept hidden as data anchor --><p id="negotiationSubtitle">Build the agreement first, then take it as a standalone negotiation guide, an AI-ready scene guide, or both. A hypermap match is not consent.</p></div>
 </div>
-<nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="setter" title="You do not submit this prompt to an AI here. Setter material accumulates on this device and carries into Scribe, then into the one room prompt." data-ui-tooltip="Nothing is submitted here; material carries into the one room prompt.">
-<div class="sx-pipeline-steps">
-<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Scene Stager is home for room creation and casting — create the room and arrange the profiles in one place. Planning is optional; Scene Sentinel keeps a straight-to-room shortcut." data-ui-tooltip="Scene Stager is home for room creation and casting — one place, casting optional."><span>0</span>Scene Stager</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Scene Sentinel — the live room. The Setter/Scribe plan loads as the agenda automatically." data-ui-tooltip="Scene Sentinel — the live room; plan loads automatically."><span>3</span>Scene Sentinel</button>
-</div>
-<p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
-</nav>
 <div class="dialog-body">
 <details class="setter-setup-details sx-ai-disclosure" id="setterSetupDetails" open>
 <summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;" title="Open or close: Compare settings. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: Compare settings. Secondary controls stay tucked away until you need them.">Compare settings &amp; scene details</summary>
@@ -506,7 +470,7 @@
 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
 <button type="button" class="action-btn primary" id="setterPlayGuidePlayBtn" style="padding: 6px 12px; font-size: 12px; background: #059669; font-weight: 600;" title="Load this guide into Scene Sentinel and play it live." data-ui-tooltip="Load this guide into Scene Sentinel and play it live.">▶ Play in Scene Sentinel</button>
 <button type="button" class="action-btn" id="setterCopyPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;" title="Copy the generated scene guide." data-ui-tooltip="Copy the generated scene guide.">Copy scene guide</button>
-<button type="button" class="action-btn" id="setterOpenStewardRoom" title="Open the facilitated room in Scene Sentinel with this setup." data-ui-tooltip="Open the facilitated room in Scene Sentinel with this setup.">Start room</button>
+<button type="button" class="action-btn" id="setterOpenStewardRoom" title="Open the facilitated transcript in Scene Sentinel with this setup. Starting or joining the phone room happens in Scene Stager." data-ui-tooltip="Open facilitation here; phone room starts in Scene Stager.">Open facilitation</button>
 <button type="button" class="action-btn" id="setterCopyStewardBtn" style="padding: 6px 12px; font-size: 12px;" title="Copy the room facilitation prompt." data-ui-tooltip="Copy the room facilitation prompt.">Copy Scene Steward prompt</button>
 <!-- Review revised guide commented out (Jason, 2026-12-18): nobody does mid-session AI revised-guide review; code kept dormant. Reorder topics in Scene Setter; plain guide queues from clipboard/box. <button type="button" class="action-btn" id="setterImportStewardBtn" style="padding: 6px 12px; font-size: 12px;" title="Review a revised guide: paste an AI reply, see what changed against the current guide, then hot-swap or replace. Queuing a plain timed guide in Scene Sentinel skips this review." data-ui-tooltip="Review what changed before a revised guide replaces the current one.">Review revised guide…</button> -->
 <button type="button" class="action-btn" id="setterDownloadPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;" title="Download this text as a text file." data-ui-tooltip="Download this text as a text file.">Download .txt</button>
@@ -551,18 +515,6 @@
 <div class="dialog-head">
 <div><h2 id="scribeChoiceTitle">Scribe</h2><p class="dialog-profile-list" id="scribeChoiceProfiles" hidden=""></p><!-- combined profile chip removed 2026-12-18: separate chips below; kept hidden as data anchor --><p class="dialog-profile-list" id="scribeProfiles" hidden=""></p><p id="scribeChoiceIntro">Choose the format for the selected profile data.</p><p id="scribeModeSummary" hidden="">Fictional storytelling for enjoyment and fantasy — not a real-world plan.</p><span id="scribeTitle" hidden=""></span></div>
 </div>
-<nav aria-label="Prepare and open the room" class="sx-pipeline-nav" data-pipeline-current="scribe" title="Choose Discussion or Story here. No intermediate AI call is needed; Scribe details join the Setter material in the one room prompt." data-ui-tooltip="No intermediate AI call; details join the one room prompt.">
-<div class="sx-pipeline-steps">
-<button class="sx-pipeline-step" data-pipeline-target="scout" type="button" title="Scene Stager is home for room creation and casting — create the room and arrange the profiles in one place. Planning is optional; Scene Sentinel keeps a straight-to-room shortcut." data-ui-tooltip="Scene Stager is home for room creation and casting — one place, casting optional."><span>0</span>Scene Stager</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="setter" type="button" title="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Setter — agreements and guides. Material carries forward; no AI submission."><span>1</span>Scene Setter</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button aria-current="step" class="sx-pipeline-step is-current" data-pipeline-target="scribe" type="button" title="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission." data-ui-tooltip="Go to Scene Scribe — discussion or story. Material carries forward; no AI submission."><span>2</span>Scene Scribe</button>
-<span aria-hidden="true" class="sx-pipeline-arrow">→</span>
-<button class="sx-pipeline-step" data-pipeline-target="safety" type="button" title="Scene Sentinel — the live room. The Setter/Scribe plan loads as the agenda automatically." data-ui-tooltip="Scene Sentinel — the live room; plan loads automatically."><span>3</span>Scene Sentinel</button>
-</div>
-<p aria-live="polite" class="sx-pipeline-status" data-pipeline-status role="status">Prompt carry: checking Setter and Scribe material…</p>
-</nav>
 <div class="dialog-body">
 <div class="scribe-choice-grid">
 <p class="scribe-mode-explanation" id="scribeModeDescription">Scribe turns your selected profile(s) into a Literotica-style erotic story for fantasy and enjoyment. For a practical play checklist and negotiation guide, use Scene Setter.</p>

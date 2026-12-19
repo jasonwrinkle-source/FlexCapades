@@ -1,6 +1,10 @@
         /* Full-name view selector — THE layout (Jason,
            2026-12-18: Talk layout only, classic retired;
-           2026-12-19: no People/Talk/Room/Map renaming layer).
+           2026-12-19: no People/Talk/Room/Map renaming layer;
+           later that day the flowbar was retired — its numbered
+           steps live in this selector, divided into sections,
+           while the header button still shows the actual view
+           name, never a section name).
            - Every entry lands here: no ui param, ?ui=talk, and old
              ?ui=classic links alike. No layout toggle remains.
            - Same menu items, same data-view-target routes, same
@@ -16,11 +20,22 @@
             } catch (err) { uiParam = null; }
             var talkMode = uiParam !== "deck"; /* classic retired; old ?ui=classic links land in Talk */
 
-            /* One flat selector in flow order, no group headers
-               renaming the views. Scene Stager first (Jason,
-               2026-12-18): staging the room is the first thing a
-               host does. */
+            /* Sectioned selector (Jason, 2026-12-19): the old
+               flowbar's numbered steps live here under "Scene
+               flow"; the other views keep their sections. Section
+               names organize the menu only — the header button
+               always displays the actual view name. */
             var VIEW_ORDER = ["scout", "setter", "scribe", "safety", "map", "list", "pasteback"];
+            var VIEW_SECTIONS = [
+                { label: "Scene flow", targets: ["scout", "setter", "scribe", "safety"], numbered: true },
+                { label: "Map & Rate", targets: ["map", "list"] },
+                { label: "Utility", targets: ["pasteback"] }
+            ];
+            var VIEW_NAMES = {
+                scout: "Scene Stager", setter: "Scene Setter",
+                scribe: "Scene Scribe", safety: "Scene Sentinel",
+                map: "Hypermap", list: "Hot List", pasteback: "Paste back"
+            };
             /* Descriptor (small line) per target in Talk mode. The
                strong name stays the classic view name so nothing a
                person already knows disappears. */
@@ -28,10 +43,10 @@
                 setter: "Prepare — agreements & guides",
                 scribe: "Prepare — discussion & story",
                 pasteback: "Utility — paste a receipt",
-                safety: "Live room, widget & check-ins",
+                safety: "Live room only — start or join in Scene Stager",
                 map: "The visual map, branch by branch",
                 list: "Review / edit ratings",
-                scout: "Room opens, QR to join · profiles & group"
+                scout: "Start or join a room · profiles & group"
             };
             /* View-button label: the view's own full name. Only the
                retired Scene Scout alias is translated. */
@@ -50,177 +65,6 @@
                     return "?ui=" + targetUi;
                 }
             }
-            /* Setter -> Scribe -> Room pipeline (2026-12-16).
-               The one-flush prompt already accumulates locally; this
-               bar makes the next step and the carry state obvious in
-               BOTH classic and Talk layouts. Navigation reuses the
-               existing view-menu routes, so lazy loading, gates, and
-               view closing stay with view-nav. */
-            var PIPELINE = [
-                { target: "setter", label: "Scene Setter" },
-                { target: "scribe", label: "Scene Scribe" },
-                { target: "safety", label: "Scene Sentinel" }
-            ];
-            function pipelineNext(current) {
-                if (current === "setter") return "scribe";
-                if (current === "scribe") return "safety";
-                return null;
-            }
-            function promptCarryText(state) {
-                state = state || {};
-                var setter = state.setterTopics > 0
-                    ? "Setter ✓ " + state.setterTopics + " topic" + (state.setterTopics === 1 ? "" : "s") +
-                        (state.setterGuide ? " + guide" : "")
-                    : state.setterGuide ? "Setter ✓ guide"
-                    : "Setter — nothing carried yet";
-                var modeText = state.scribeMode === "explore_each_other" ? "explore each other"
-                    : state.scribeMode === "co_explore" ? "co-explore the map" : "";
-                var scribe = state.scribeTopics > 0
-                    ? "Scribe ✓ " + (state.scribeForm || "discussion") + (modeText ? " · " + modeText : "") + ", " +
-                        state.scribeTopics + " topic" + (state.scribeTopics === 1 ? "" : "s")
-                    : state.scribePrompt ? "Scribe ✓ " + (state.scribeForm || "discussion") + " prompt built locally"
-                    : state.scribeBrief ? "Scribe ✓ Setter brief carried"
-                    : "Scribe — not added yet";
-                var room = state.roomLive ? "Scene Sentinel ✓ live"
-                    : state.roomAgenda ? "Scene Sentinel ✓ agenda ready"
-                    : "Scene Sentinel — not opened yet";
-                var shell = state.roomShell
-                    ? "Room shell ✓ " + state.roomShell + " (lobby open)"
-: "Room shell — optional (Scene Stager or Scene Sentinel)";
-                var group = state.groupCount > 0
-                    ? "Group ✓ " + state.groupCount + " profiles listed"
-                    : "Group — profiles optional";
-                return "Prompt carry: " + shell + " · " + group + " · " + setter + " · " + scribe + " · " + room +
-                    ". No AI submission between steps; material accumulates on this device into one room prompt.";
-            }
-            function byId(id) {
-                return document.getElementById ? document.getElementById(id) : null;
-            }
-            function fieldText(id) {
-                var el = byId(id);
-                return el ? String(el.value || "").trim() : "";
-            }
-            function gatherPromptCarry() {
-                var state = {
-                    setterTopics: 0, setterGuide: false,
-                    scribeTopics: 0, scribeForm: "", scribeMode: "", scribePrompt: false,
-                    scribeBrief: false, roomAgenda: false, roomLive: false
-                };
-                try {
-                    var encounter = window.SX && typeof window.SX.sxSetterEncounterPlan === "function"
-                        ? window.SX.sxSetterEncounterPlan() : null;
-                    if (encounter && Array.isArray(encounter.topicIds)) {
-                        state.setterTopics = encounter.topicIds.length;
-                    }
-                } catch (err) { /* status only; never block navigation */ }
-                state.setterGuide = !!fieldText("setterPlayGuideText") ||
-                    !!(byId("negotiationPanel") && byId("negotiationPanel").dataset &&
-                        (byId("negotiationPanel").dataset.copy || byId("negotiationPanel").dataset.encounterPlan));
-                var form = document.querySelector
-                    ? document.querySelector('input[name="scribeForm"]:checked') : null;
-                state.scribeForm = form ? String(form.value || "") : "";
-                state.scribeBrief = !!fieldText("scribeGuideBrief");
-                try {
-                    state.scribePrompt = !!fieldText("scenePromptText") ||
-                        !!(window.SX && typeof window.SX.sxCurrentScribePromptText === "function" &&
-                            String(window.SX.sxCurrentScribePromptText() || "").trim());
-                } catch (err) { state.scribePrompt = !!fieldText("scenePromptText"); }
-                try {
-                    var scribe = window.SX && typeof window.SX.sxScribeStewardContext === "function"
-                        ? window.SX.sxScribeStewardContext() : null;
-                    if (scribe && Array.isArray(scribe.topicIds)) {
-                        state.scribeTopics = scribe.topicIds.length;
-                        if (scribe.form) state.scribeForm = scribe.form;
-                        if (scribe.mode) state.scribeMode = scribe.mode;
-                        if (scribe.promptText) state.scribePrompt = true;
-                    }
-                } catch (err) { /* Scribe pack may not be loaded yet */ }
-                var summary = document.querySelector
-                    ? document.querySelector("[data-room-agenda-summary]") : null;
-                state.roomAgenda = !!(summary && String(summary.textContent || "").trim() &&
-                    !/No Setter\/Scribe agenda found/.test(summary.textContent));
-                try {
-                    var roomUi = window.SX && window.SX.sxSentinelRoom && window.SX.sxSentinelRoom._ui;
-                    if (roomUi) {
-                        state.roomAgenda = state.roomAgenda || !!roomUi.pendingAgenda || !!roomUi.promptContext;
-                        state.roomLive = !!roomUi.session;
-                        if (roomUi.session && roomUi.session.role === "host" && !roomUi.session.agenda) {
-                            state.roomShell = roomUi.session.code;
-                        }
-                    }
-                } catch (err) { /* room pack may not be loaded yet */ }
-                try {
-                    var prereg = JSON.parse(window.localStorage.getItem("sxPreregisteredGroup.v1") || "null");
-                    state.groupCount = prereg && Array.isArray(prereg.entries) ? prereg.entries.filter(function (e) { return e && e.localOnly; }).length : 0;
-                } catch (err) { state.groupCount = 0; }
-                return state;
-            }
-            function refreshPipelineStatus() {
-                if (!document.querySelectorAll) return;
-                var nodes = document.querySelectorAll("[data-pipeline-status]");
-                if (!nodes.length) return;
-                var text = promptCarryText(gatherPromptCarry());
-                for (var i = 0; i < nodes.length; i++) {
-                    if (nodes[i].textContent !== text) nodes[i].textContent = text;
-                }
-            }
-            function goPipeline(target) {
-                var menu = menuEl();
-                var item = menu && itemFor(menu, target);
-                if (item && typeof item.click === "function") {
-                    item.click();
-                    setTimeout(refreshPipelineStatus, 350);
-                    return true;
-                }
-                if (target === "scout" && window.SX &&
-                    typeof window.SX.sxOpenScout === "function") {
-                    window.SX.sxOpenScout();
-                    setTimeout(refreshPipelineStatus, 350);
-                    return true;
-                }
-                if (target === "safety" && window.SX &&
-                    typeof window.SX.sxOpenSentinel === "function") {
-                    window.SX.sxOpenSentinel();
-                    setTimeout(refreshPipelineStatus, 350);
-                    return true;
-                }
-                return false;
-            }
-            var pipelineWired = false;
-            function wirePipeline() {
-                if (pipelineWired || !document.querySelectorAll) return;
-                pipelineWired = true;
-                document.addEventListener("click", function (ev) {
-                    var t = ev.target;
-                    if (!t || !t.closest) return;
-                    var nav = t.closest("[data-pipeline-target]");
-                    if (nav) {
-                        var target = nav.getAttribute("data-pipeline-target");
-                        var bar = nav.closest("[data-pipeline-current]");
-                        if (bar && bar.getAttribute("data-pipeline-current") ===
-                            (target === "safety" ? "room" : target)) {
-                            refreshPipelineStatus();
-                            return;
-                        }
-                        goPipeline(target);
-                        return;
-                    }
-                    setTimeout(refreshPipelineStatus, 250);
-                });
-                document.addEventListener("input", function () {
-                    setTimeout(refreshPipelineStatus, 250);
-                });
-                document.addEventListener("change", function () {
-                    setTimeout(refreshPipelineStatus, 250);
-                });
-                refreshPipelineStatus();
-                /* Lazy packs and generated prompts land after this
-                   module; a light refresh keeps carry status honest
-                   without invoking agenda capture. */
-                var timer = setInterval(refreshPipelineStatus, 2500);
-                if (timer && typeof timer.unref === "function") timer.unref();
-            }
-
             /* Phase presets: one preset drives the exact phase rows
                in Advanced options. (The compact Scribe length preset
                was removed 2026-12-18 — the one nuanced length control
@@ -277,13 +121,9 @@
             window.SX.sxTalkUi = {
                 talkMode: talkMode,
                 viewOrder: VIEW_ORDER,
+                viewSections: VIEW_SECTIONS,
                 buttonLabel: buttonLabel,
                 switchUrl: switchUrl,
-                pipeline: PIPELINE,
-                pipelineNext: pipelineNext,
-                promptCarryText: promptCarryText,
-                refreshPipelineStatus: refreshPipelineStatus,
-                goPipeline: goPipeline,
                 phasePresets: PHASE_PRESETS
             };
 
@@ -306,17 +146,30 @@
                        place at the end rather than vanishing. */
                     var placed = [];
                     var frag = document.createDocumentFragment();
-                    VIEW_ORDER.forEach(function (target) {
-                        var item = itemFor(menu, target);
-                        if (!item) return;
-                        placed.push(item);
-                        var small = item.querySelector(".view-nav-text small");
-                        if (small && DESCRIPTORS[target]) small.textContent = DESCRIPTORS[target];
-                        frag.appendChild(item);
+                    VIEW_SECTIONS.forEach(function (section) {
+                        var header = document.createElement("div");
+                        header.className = "view-nav-group sx-talk-group";
+                        header.setAttribute("role", "presentation");
+                        header.textContent = section.label;
+                        frag.appendChild(header);
+                        section.targets.forEach(function (target, step) {
+                            var item = itemFor(menu, target);
+                            if (!item) return;
+                            placed.push(item);
+                            var strong = item.querySelector(".view-nav-text strong");
+                            if (strong && VIEW_NAMES[target]) {
+                                strong.textContent = (section.numbered ? step + " \u00b7 " : "") +
+                                    VIEW_NAMES[target];
+                            }
+                            var small = item.querySelector(".view-nav-text small");
+                            if (small && DESCRIPTORS[target]) small.textContent = DESCRIPTORS[target];
+                            frag.appendChild(item);
+                        });
                     });
                     Array.prototype.slice.call(menu.children).forEach(function (child) {
                         if (placed.indexOf(child) !== -1) return;
-                        if (child.classList && child.classList.contains("view-nav-group")) return; // classic headers replaced
+                        if (child.classList && (child.classList.contains("view-nav-group") ||
+                            child.classList.contains("sx-talk-group"))) return; // headers rebuilt above
                         frag.appendChild(child);
                     });
                     menu.textContent = "";
@@ -369,7 +222,6 @@
             }
 
             function boot() {
-                wirePipeline();
                 wirePresets();
                 if (!regroup()) {
                     var tries = 20;
@@ -379,14 +231,18 @@
                 }
                 wrapButtonSync(20);
                 /* A later menu refresh must not silently undo the
-                   ordering; re-apply if Scene Stager leaves first place. */
+                   ordering; re-apply if the Scene flow section or
+                   Scene Stager leaves first place. */
                 if (window.MutationObserver) {
                     var menu = menuEl();
                     if (menu) {
                         var queued = false;
                         new window.MutationObserver(function () {
                             if (applying || queued) return;
-                            var intact = !talkMode || (menu.firstElementChild && menu.firstElementChild.getAttribute && menu.firstElementChild.getAttribute("data-view-target") === "scout");
+                            var firstItem = menu.querySelector ? menu.querySelector("[data-view-target]") : null;
+                            var intact = !talkMode || (menu.firstElementChild && menu.firstElementChild.classList &&
+                                menu.firstElementChild.classList.contains("sx-talk-group") &&
+                                firstItem && firstItem.getAttribute("data-view-target") === "scout");
                             if (intact) return;
                             queued = true;
                             setTimeout(function () { queued = false; regroup(); }, 50);

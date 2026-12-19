@@ -2102,15 +2102,15 @@
         ui.facilitatorMode = mode;
         try { window.localStorage.setItem("sxFacilitatorMode", mode); } catch (e) {}
         if (ui.promptContext) ui.promptContext.facilitatorMode = mode;
-        if (ui.root) {
+        if (typeof document !== "undefined" && document.querySelectorAll) {
             Array.prototype.forEach.call(
-                ui.root.querySelectorAll("[data-room-facilitator-mode]"), function (b) {
+                document.querySelectorAll("[data-room-facilitator-mode]"), function (b) {
                     var on = b.getAttribute("data-room-facilitator-mode") === mode;
                     b.classList.toggle("primary", on);
                     b.setAttribute("aria-pressed", String(on));
                 });
             Array.prototype.forEach.call(
-                ui.root.querySelectorAll("[data-room-facilitator-hint]"), function (h) {
+                document.querySelectorAll("[data-room-facilitator-hint]"), function (h) {
                     h.title = "How the chat AI conducts the room. Guide leads (Setter-active), Moderate holds the sit-down (Scribe), Participate joins as a voice. Changes apply live to a connected chat AI. " + FACILITATOR_MODES[mode].hint;
                 });
         }
@@ -5432,24 +5432,19 @@
         var labels = flankLabels();
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
-            '<h3 id="sxRoomTitle" title="Straight to a room here — casting is optional. For the full path, Scene Stager is home: create the room there, arrange the profiles, plan in Setter/Scribe; the plan loads as the agenda automatically on room entry/start. Guests may join the lobby early either way, scan the QR, choose which profile on their phone joins, and rate only that profile. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Straight to a room; casting optional. Scene Stager is home for the full path; the Setter/Scribe plan loads automatically. Sealed on each phone — the relay cannot read it.">Sentinel room — phones together</h3>' +
+            '<h3 id="sxRoomTitle" title="Scene Sentinel is the live room only. Start or join a room in Scene Stager; arriving by a room QR/link lands here to finish joining. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Live room only — start or join in Scene Stager. Sealed on each phone; the relay cannot read it.">Sentinel room — live room</h3>' +
             '<div data-room-home>' +
+            /* Start/Join live only in Scene Stager (Jason,
+               2026-12-19). Sentinel with no room points there;
+               the join entry below surfaces only when Stager's
+               Join a room or a room QR/link brings someone here
+               to finish joining — the same Join completing, not
+               a second door. Room options live in Stager too. */
+            '  <div data-room-no-room><p class="safety-hint">No room yet. Start or join in Scene Stager.</p>' +
+            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-go-group>Go to Scene Stager</button></div></div>' +
+            '  <div data-room-join-entry hidden>' +
             '  <div class="safety-row"><label class="safety-field"><span title="Defaults to the first name in your profile, skipping a leading The. Type here only to override it in this room." data-ui-tooltip="Defaults to your first profile name; type only to override.">Display name in room</span>' +
             '  <input type="text" data-room-name maxlength="40" placeholder="e.g. Alex"></label></div>' +
-            /* One Start, one Join (Jason, 2026-12-19): the maze of
-               create/shell/agenda/scan variants is gone. Start room
-               creates the room and shows its QR; a Setter/Scribe
-               plan loads as agenda automatically when one exists,
-               otherwise guests wait in the lobby. Join a room opens
-               the one join path (scan, photo, typed fallback). */
-            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button>' +
-            '  <button type="button" class="action-btn primary" data-room-join-open title="Scan the host QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
-            '  <details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
-            facilitatorModeHtml() +
-            '    <p class="safety-hint" data-room-agenda-summary></p>' +
-            '    <label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: holding the code is enough)</span></label>' +
-            '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
-            '  </details>' +
             '  <div data-room-join-box hidden>' +
             '    <div class="safety-row"><label class="safety-field"><span>Join as profile</span>' +
             '    <select data-room-join-profile aria-label="Choose which profile joins this room"></select></label></div>' +
@@ -5468,14 +5463,14 @@
             '    <input type="text" data-room-phrase autocomplete="off"></label></div>' +
             '    <div class="safety-row"><button type="button" class="action-btn" data-room-lookup>Look up room</button></div></details>' +
             '    <div data-room-confirm hidden></div>' +
+            '    <div class="safety-row"><button type="button" class="action-btn" data-room-go-group>Go to Scene Stager</button></div>' +
+            '  </div>' +
             '  </div>' +
             '</div>' +
             '<div data-room-live hidden></div>' +
             '<p class="safety-status" role="status" data-room-status></p>' +
             '</section>');
-        var pipeline = host.querySelector(".sx-pipeline-nav");
-        if (pipeline && pipeline.nextSibling) host.insertBefore(card, pipeline.nextSibling);
-        else host.insertBefore(card, host.firstElementChild);
+        host.insertBefore(card, host.firstElementChild);
         ui.root = card;
         wire(card, labels);
         // Prefill the display name from the active profile so a QR
@@ -5490,6 +5485,14 @@
     // records/comments. An OS-camera scan may land in a browser
     // with none of the installed app's profiles; that state is
     // stated plainly instead of silently minting a Guest seat.
+    function setJoinEntryOpen(card, open) {
+        ui.joinEntryOpen = !!open;
+        if (!card) return;
+        var entry = card.querySelector("[data-room-join-entry]");
+        var noRoom = card.querySelector("[data-room-no-room]");
+        if (entry) entry.hidden = !open;
+        if (noRoom) noRoom.hidden = !!open;
+    }
     function maybeAutoJoinFromFragment() {
         var frag = parseFragment();
         if (!frag.room || !frag.k || !ui.root) return false;
@@ -5505,6 +5508,7 @@
                 window.location.pathname + window.location.search);
         } catch (e) { /* address bar keeps the fragment; join still runs */ }
         var card = ui.root;
+        setJoinEntryOpen(card, true);
         card.querySelector("[data-room-join-box]").hidden = false;
         card.querySelector("[data-room-code]").value = frag.room;
         var openSentinel = function (tries) {
@@ -5846,7 +5850,7 @@
         var hint = card.querySelector("[data-room-join-profile-hint]");
         if (hint) hint.textContent = options.length
             ? "You join, record, and comment as this profile — remembered for next time. Guest is only if none of these is you."
-            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room there; otherwise join here as a guest with your name.";
+            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room in Scene Stager there; otherwise join here as a guest with your name.";
         syncJoinNameFromPicker(card);
         return options;
     }
@@ -5875,6 +5879,7 @@
         if (!card) return Promise.resolve(false);
         if (window.SX && typeof window.SX.sxOpenSentinel === "function")
             window.SX.sxOpenSentinel();
+        setJoinEntryOpen(card, true);
         card.querySelector("[data-room-join-box]").hidden = false;
         refreshJoinProfilePicker(card);
         if (card.scrollIntoView) card.scrollIntoView({ block: "start" });
@@ -5891,9 +5896,6 @@
                 ev.target.removeAttribute("data-room-name-explicit");
                 syncJoinNameFromPicker(card);
             }
-        });
-        card.querySelector("[data-room-join-open]").addEventListener("click", function () {
-            openJoinScanner();
         });
         var joinSel = card.querySelector("[data-room-join-profile]");
         ["focus", "pointerdown"].forEach(function (evt) {
@@ -5930,12 +5932,6 @@
                       "). Change Join as profile above if that is not you. "
                     : "Joining as a guest creates a new profile on this device under your name above. ";
             }
-        });
-        var shellBtn = card.querySelector("[data-room-shell]");
-        if (shellBtn) shellBtn.addEventListener("click", function () {
-            card.querySelector("[data-room-join-box]").hidden = true;
-            createRoomShell(card).catch(function (e) {
-                status((e && e.error) || "Could not start the room.", true); });
         });
         card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
             startRoomQrScan(card);
@@ -5986,6 +5982,11 @@
                 return;
             }
             if (t.matches("[data-room-confirm-join]")) { confirmJoin(card); return; }
+            if (t.matches("[data-room-go-group]")) {
+                if (window.SX && typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
+                else { var gi = document.querySelector('#viewNavMenu [data-view-target="scout"]'); if (gi) gi.click(); }
+                return;
+            }
             if (!ui.session) return;
             if (t.matches("[data-room-rate-here]")) { setRatingParticipation(true); return; }
             if (t.matches("[data-room-console-only]")) { setRatingParticipation(false); return; }
@@ -6102,10 +6103,6 @@
                 else status("Enter exactly " + (pitem ? pitem.count : "") + " dice, each within its sides.", true);
             }
             else if (t.matches("[data-room-refresh-expected]")) refreshExpectedGroupToRoom().then(function () { status("Expected group sent to the room lobby."); });
-            else if (t.matches("[data-room-go-group]")) {
-                if (window.SX && typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
-                else { var gi = document.querySelector('#viewNavMenu [data-view-target="scout"]'); if (gi) gi.click(); }
-            }
             else if (t.matches("[data-room-prereg-confirm]")) confirmPreregBinding(t.getAttribute("data-room-prereg-confirm"));
             else if (t.matches("[data-room-prereg-confirm-select]")) {
                 var psel = card.querySelector("[data-room-prereg-select]");
@@ -6242,7 +6239,8 @@
 
     function useAgenda(card, opts) {
         var agenda = collectAgenda();
-        var summary = card.querySelector("[data-room-agenda-summary]");
+        var summary = (typeof document !== "undefined" && document.querySelector("[data-room-agenda-summary]")) ||
+            (card && card.querySelector("[data-room-agenda-summary]"));
         if (!agenda) {
             ui.pendingAgenda = null;
             if (summary) summary.textContent = "No Setter/Scribe agenda found yet — prepare a timed plan or Scribe scope first.";
@@ -6583,8 +6581,12 @@
         if (!opts.shellOnly && !agenda) { status("No Setter/Scribe plan yet — create the room shell, plan in Setter/Scribe, and it loads automatically on entry/start.", true); return Promise.resolve(); }
         var questions = agenda ? agendaQuestions(agenda) : [];
         if (!opts.shellOnly && !questions.length) { status("That plan has no topics yet — add topics in Setter/Scribe first.", true); return Promise.resolve(); }
-        var approval = card.querySelector("[data-room-approval]").checked;
-        var distribution = card.querySelector("[data-room-everyone]").checked ? "everyone" : "host";
+        /* Room options live with Start room in Scene Stager;
+           absent options mean the plain defaults. */
+        var approvalEl = typeof document !== "undefined" && document.querySelector("[data-room-approval]");
+        var everyoneEl = typeof document !== "undefined" && document.querySelector("[data-room-everyone]");
+        var approval = !!(approvalEl && approvalEl.checked);
+        var distribution = everyoneEl && everyoneEl.checked ? "everyone" : "host";
         var s = new Session("host");
         s.code = roomCode();
         s.questions = questions;
@@ -7168,7 +7170,7 @@
         ui.mcp = null;
         s.stopPolling();
         relay({ action: "close", room: s.code, host: s.me }).then(function () {
-            ui.session = null; ui.renderSig = "";
+            ui.session = null; ui.renderSig = ""; ui.joinEntryOpen = false;
             renderLive();
             status("Room closed. Its sealed mail was deleted from the relay.");
         });
@@ -7185,7 +7187,7 @@
         return s.post("bye", { hostLeaving: s.role === "host", successorId: successorId })
             .catch(function () {}).then(function () {
             s.stopPolling();
-            ui.session = null; ui.renderSig = "";
+            ui.session = null; ui.renderSig = ""; ui.joinEntryOpen = false;
             renderLive();
             status(successorId
                 ? "You left the room. It persists, and the next admitted person inherits the host controls — host-only sharing does not transfer."
@@ -10968,6 +10970,7 @@
         if (!s) {
             setGuestFocus(false);
             live.hidden = true; home.hidden = false; ui.renderSig = "";
+            setJoinEntryOpen(card, !!ui.joinEntryOpen);
             if (ui.clockTimer) { clearInterval(ui.clockTimer); ui.clockTimer = null; }
             return;
         }

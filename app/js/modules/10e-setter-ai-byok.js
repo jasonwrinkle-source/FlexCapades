@@ -2980,7 +2980,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     // back to the Scene Setter's guide text.
     window.SX.sxOpenStewardRoom = function() { open(true); };
     /* Prepare-a-guide button removed 2026-12-18: it only pointed
-       back to Scene Setter, which the flow bar already carries. */
+       back to Scene Setter, which the numbered view selector already carries. */
   })();
 
   // Negotiation guide panel init: default provider to the scene guide

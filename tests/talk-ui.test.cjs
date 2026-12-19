@@ -1,5 +1,6 @@
 // Full-name view selector — THE layout (classic retired
-// 2026-12-18; People/Talk/Room/Map renaming removed 2026-12-19).
+// 2026-12-18; People/Talk/Room/Map renaming removed 2026-12-19;
+// flowbar retired later that day — numbered steps in sections).
 // Every entry lands in Talk; no layout toggle.
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
@@ -178,8 +179,16 @@ for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?u
         return c.getAttribute("data-view-target") || c.id || c.className;
     });
     assert.deepEqual(shape, [
-        "scout", "setter", "scribe", "safety", "map", "list", "sxUniversalPastebackItem"
-    ], search + " menu order, Scene Stager first, no group headers");
+        "GROUP:Scene flow", "scout", "setter", "scribe", "safety",
+        "GROUP:Map & Rate", "map", "list",
+        "GROUP:Utility", "sxUniversalPastebackItem"
+    ], search + " menu sections, numbered Scene flow first");
+    const strongs = menu.children.filter((c) => c.getAttribute("data-view-target") || c.id)
+        .map((c) => c.querySelector(".view-nav-text strong").textContent);
+    assert.deepEqual(strongs, [
+        "0 \u00b7 Scene Stager", "1 \u00b7 Scene Setter", "2 \u00b7 Scene Scribe",
+        "3 \u00b7 Scene Sentinel", "Hypermap", "Hot List", "Paste back"
+    ], search + " numbered steps, actual view names");
     const targets = menu.children.map((c) => c.getAttribute("data-view-target")).filter(Boolean).sort();
     assert.deepEqual(targets, ["list", "map", "safety", "scout", "scribe", "setter"],
         "every route still present exactly once, no capability loss");
@@ -206,57 +215,30 @@ for (const target of ["list", "map", "scout", "setter", "scribe", "safety"]) {
 }
 
 
-// --- Setter -> Scribe -> Scene Sentinel pipeline ---
+// --- flowbar retired (Jason, 2026-12-19): numbered steps live
+// in the selector; no pipeline bar in any view ---
 const VIEWS = readFileSync("app/html/03-views.html", "utf8");
-for (const current of ["scout", "setter", "scribe", "room"]) {
-    assert.match(VIEWS, new RegExp(`data-pipeline-current="${current}"`),
-        "pipeline bar for " + current);
-}
-assert.equal((VIEWS.match(/data-pipeline-status/g) || []).length, 4,
-    "prompt-carry status on all four bars (Stager included)");
+assert.ok(!VIEWS.includes("sx-pipeline"), "no flowbar markup");
+assert.ok(!SRC.includes("pipeline"), "no flowbar wiring");
+assert.ok(!CSS.includes("sx-pipeline"), "no flowbar CSS");
 assert.doesNotMatch(VIEWS, /Continue to Scene|Skip to Room|Continue to Room|Back to Scene/,
-    "flow bar is the only pipeline navigation; no duplicate continue/skip buttons");
+    "no duplicate continue/skip buttons either");
 assert.ok(!VIEWS.includes("Open Setter/Scribe plan as room agenda"), "agenda auto-loads, no button");
-assert.match(VIEWS, /You do not submit this prompt to an AI here/);
-// Pipeline carry regression (2026-12-17): Sex Setter + map-talk
-// outline store encounter plans; zero-cast Scribe built prompt
-// returns context; carry status reads Setter dataset material.
-{
-    const SETTER = readFileSync("app/js/modules/05d-scene-setter.js", "utf8");
-    const SCRIBE = readFileSync("app/js/modules/05b-scribe.js", "utf8");
-    assert.ok((SETTER.match(/dataset\.encounterPlan = JSON\.stringify/g) || []).length >= 3,
-        "moderation, Sex, and map-talk Setter all store encounter plans");
-    assert.match(SCRIBE, /zero cast used to[\s\S]*?return null|Pipeline carry \(2026-12-17 bug\): zero cast/);
-    assert.match(SCRIBE, /zeroDoorwayIds = ladderIds\.filter/);
-    assert.match(SRC, /negotiationPanel"\)\.dataset/);
-}
-// Regression: pipeline bar must get its own grid row in Setter/Scribe
-// views (head + bar + scrolling body), with an opaque background —
-// otherwise it overflows as a transparent non-scrolling overlay.
-assert.match(CSS, /#sceneScoutDialog\.sx-app-view\[open\]:not\(\[hidden\]\):has\(> \.sx-pipeline-nav\)[\s\S]*?grid-template-rows: auto auto minmax\(0, 1fr\) !important;/,
-    "pipeline views get head/bar/body grid rows");
-assert.match(CSS, /\.sx-pipeline-nav \{[^}]*background: var\(--paper-2\);/,
-    "pipeline bar background is opaque");
+assert.ok(VIEWS.indexOf('id="gwListenToggle"') < VIEWS.indexOf('id="gwOutputDisclosure"'),
+    "GibberWear monitor after listener");
+assert.match(VIEWS, />GibberWear monitor<\/summary>/);
+assert.ok(VIEWS.indexOf('id="gwOutputDisclosure"') < VIEWS.indexOf('id="gwMetricE"'),
+    "enjoyment/heat/endurance inside GibberWear monitor");
+assert.match(CSS, /grid-template-columns: minmax\(290px, 360px\) minmax\(0, 1fr\)/,
+    "Sentinel left pane squished narrow");
+assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPanel"'),
+    "AI panel inside its disclosure");
 {
     const { window } = run("?ui=talk");
     const ui = window.SX.sxTalkUi;
-    assert.equal(ui.pipelineNext("setter"), "scribe");
-    assert.equal(ui.pipelineNext("scribe"), "safety");
-    assert.equal(ui.pipelineNext("safety"), null);
-    const carried = ui.promptCarryText({
-        setterTopics: 12, setterGuide: true,
-        scribeForm: "discussion", scribeTopics: 8,
-        roomAgenda: true
-    });
-    assert.match(carried, /Setter ✓ 12 topics \+ guide/);
-    assert.match(carried, /Scribe ✓ discussion, 8 topics/);
-    assert.match(carried, /Scene Sentinel ✓ agenda ready/);
-    assert.match(carried, /No AI submission between steps/);
-    const empty = ui.promptCarryText({});
-    assert.match(empty, /Setter — nothing carried yet/);
-    assert.match(empty, /Scribe — not added yet/);
-    assert.match(empty, /Scene Sentinel — not opened yet/);
-    // compact length preset removed; phase presets remain
+    assert.equal(ui.viewSections.map((x) => x.label).join("|"),
+        "Scene flow|Map & Rate|Utility");
+    assert.equal(ui.pipelineNext, undefined, "flowbar API gone");
     assert.equal(ui.lengthPresets, undefined);
     assert.equal(ui.phasePresets.none.main[0], false);
 }
@@ -273,8 +255,6 @@ assert.ok(!VIEWS.includes('id="setterManualPath"'),
     "no prompt-download triangle: it hid one button, less than it took");
 assert.match(VIEWS, /id="copyNegotiation"/, "copy prompt surfaced");
 assert.match(VIEWS, /id="downloadPlayGuide"/, "download prompt surfaced");
-assert.match(CSS, /\.sx-pipeline-actions \.action-btn \{[^}]*min-height: 30px;/,
-    "compact pipeline action buttons");
 outsideDetails(VIEWS, "scribeManualPath", "copyScenePrompt");
 // Copy Session zero / negotiation guide inline in its actions row,
 // not floating beside the disclosure (2026-12-18).
@@ -322,8 +302,6 @@ assert.ok(VIEWS.indexOf('id="gwListenToggle"') < VIEWS.indexOf('id="gwOutputDisc
 assert.match(VIEWS, />GibberWear monitor<\/summary>/);
 assert.ok(VIEWS.indexOf('id="gwOutputDisclosure"') < VIEWS.indexOf('id="gwMetricE"'),
     "enjoyment/heat/endurance inside GibberWear monitor");
-assert.match(CSS, /\.safety-sections > \.sx-pipeline-nav \{[^}]*grid-column: 1 \/ -1;/,
-    "Sentinel flow bar full width");
 assert.match(CSS, /grid-template-columns: minmax\(290px, 360px\) minmax\(0, 1fr\)/,
     "Sentinel left pane squished narrow");
 assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPanel"'),
@@ -354,6 +332,8 @@ assert.ok(VIEWS.indexOf('id="gwOutputDisclosure"') < VIEWS.indexOf('id="safetySi
 assert.ok(!VIEWS.includes('id="stewardRoomPrepareGuide"'), "prepare-guide duplicate removed");
 assert.ok(!VIEWS.includes('id="stewardRoomOpenDeviceRoom"'), "open-plan button removed (auto on entry)");
 assert.ok(!VIEWS.includes('data-pipeline-room-action'), "pipeline open-agenda button removed");
+assert.match(VIEWS, /id="setterOpenStewardRoom"[^>]*>Open facilitation</,
+    "Setter door is facilitation, not a second Start room");
 
 assert.equal((VIEWS.match(/data-sx-sex-only/g) || []).length, 4,
     "contacts/check-in timer/pre/post-scene are Sex-only");

@@ -117,7 +117,7 @@ const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 const widgetHost = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
 assert.match(views, /Create the room and show its QR, arrange the profiles \(top is Host\)/);
 assert.match(views, /<h2 id="sceneScoutTitle">Scene Stager<\/h2>/);
-assert.match(tail, /<strong>Scene Stager<\/strong><small>Room opens, QR to join · casting &amp; profiles<\/small>/);
+assert.match(tail, /<strong>Scene Stager<\/strong><small>Start or join a room · casting &amp; profiles<\/small>/);
 assert.doesNotMatch(tail, /groupBuilderQuickOpen/); // single Scene Stager selector entry (Jason 2026-12-18)
 assert.ok(!/Cast builder|Cast a compatible/.test(views + tail), "no visible Cast Builder naming");
 assert.doesNotMatch(head, /groupBuilderLink/); // tab-row button removed 2026-12-18: selector only
@@ -128,9 +128,9 @@ assert.match(group, /sxProfileDisplayOrderIds/, "Stager profiles in hypermap tab
 assert.match(group, /draggable="true"/, "profile names drag to reorder");
 assert.match(group, /Host changed: /, "dragging to top announces host change");
 assert.match(group, /localOnly: true/, "listed-profile sharing scope stays host-local");
-assert.match(views, /data-pipeline-current="scout"/, "pipeline flow bar in Scene Stager");
+assert.ok(!views.includes("sx-pipeline"), "flowbar retired; numbered selector carries navigation");
 assert.doesNotMatch(views, /sceneScoutToSetter|sceneScoutToScribe/,
-  "bottom Continue buttons removed; flow bar carries navigation");
+  "bottom Continue buttons removed; numbered selector carries navigation");
 assert.match(group, /data-prereg-planning-summary/);
 assert.match(group, /Recording as:/);
 assert.match(sentinel, /data-room-prereg-entry/);
@@ -144,12 +144,18 @@ assert.match(widgetHost, /Recording as: /);
 console.log("preregistration.test.cjs: all assertions passed");
 
 // Room-shell-first sequence (2026-12-17 refinement).
-assert.match(sentinel, /data-room-shell[^>]*>Start room</);
+assert.doesNotMatch(sentinel, /data-room-shell|data-room-join-open/,
+  "Start/Join only in Scene Stager; Sentinel is the live room only");
+assert.match(sentinel, /No room yet\. Start or join in Scene Stager\./);
+assert.match(sentinel, /data-room-go-group[^>]*>Go to Scene Stager</);
+assert.match(group, /data-room-create-box/, "Room options live with Start in Stager");
+assert.match(group, /data-room-approval/);
+assert.match(group, /data-room-everyone/);
 assert.match(sentinel, /roomShellState: roomShellState/);
 assert.match(group, /data-group-create-room[^>]*>Start room</);
 assert.ok(!group.includes("data-group-bind"), "no Bind button in Scene Stager; auto-bind");
-assert.ok(!group.includes("data-group-open-room"), "no Open room button in Scene Stager; flow bar step 3 starts the room");
-assert.ok(!group.includes("data-group-plan"), "no Plan in Setter/Scribe buttons in Scene Stager; flow bar carries navigation");
+assert.ok(!group.includes("data-group-open-room"), "no Open room button in Scene Stager; selector step 3 is the live room");
+assert.ok(!group.includes("data-group-plan"), "no Plan in Setter/Scribe buttons in Scene Stager; selector carries navigation");
 assert.ok(!group.includes("Plan in Scene Setter") && !group.includes("Plan in Scene Scribe"),
   "redundant Plan buttons removed (Jason, 2026-12-18)");
 assert.match(group, /Room creation lives here/);
@@ -157,30 +163,26 @@ assert.match(sentinel, /data-room-lobby/);
 assert.ok(!sentinel.includes("data-room-bind-agenda"), "no Bind button in Sentinel; auto-bind");
 assert.match(sentinel, /bindAgendaToRoom\(\{ quiet: true \}\)/, "auto-bind on entry/start");
 assert.match(sentinel, /adoptPreregisteredForRoom/);
-assert.match(views, /<span>0<\/span>Scene Stager</);
-assert.match(views, /Scene Stager<\/button>/);
-assert.match(views, /<span>3<\/span>Scene Sentinel</);
-assert.ok(!views.includes("Room — start") && !views.includes("Room + Scene Stager"), "pipeline steps carry plain Scene names, no room-entry maze labels");
+assert.ok(!views.includes("Room — start") && !views.includes("Room + Scene Stager"), "no room-entry maze labels");
 const shellEntries = room.normalizePreregistered([
   { entryId: "e-room", name: "Roomy", source: "placeholder", roomCode: "k7qx" },
 ]);
 assert.strictEqual(shellEntries[0].roomCode, "K7QX");
 console.log("room-shell-first assertions passed");
 
-// Scene Stager own view + one-click room QR (2026-12-18).
+// Scene Stager own view; selecting it never auto-creates a room
+// (2026-12-19) — Start/Join are explicit taps there.
 const viewMenu = fs.readFileSync("app/js/view-nav/02-view-menu.js", "utf8");
-assert.match(viewMenu, /sxOpenGroupBuilderWithRoom/);
-assert.match(viewMenu, /v === "scout"\) goGroupBuilderWithRoom/);
+assert.doesNotMatch(viewMenu, /goGroupBuilderWithRoom|openRoomWithQr/);
+assert.match(viewMenu, /v === "scout"\) goScout\(\); \/\/ view only/);
 assert.match(viewMenu, /return "Scene Stager"/);
-assert.match(group, /openRoomWithQr/);
 assert.match(group, /data-group-room-qr/);
 assert.match(group, /Guests scan to join room/);
 assert.match(sentinel, /hostJoinLink: hostJoinLink/);
-console.log("group-builder-view + one-click QR assertions passed");
+console.log("group-builder-view + explicit Start/Join assertions passed");
 
 // Stager room trap (2026-12-19): Leave in Stager, no auto-reopen after leaving.
 assert.match(group, /data-group-leave-room[^>]*>Leave room/);
-assert.match(group, /leftRoomCode\(\)/);
 assert.match(group, /Start room or Join a room above for a different/);
 assert.match(sentinel, /leaveRoom: leaveRoom/);
 assert.match(sentinel, /ui\.leftRoomCode = s\.code/);
