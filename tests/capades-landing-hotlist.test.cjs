@@ -59,4 +59,19 @@ for (const phrase of ['Appeal is interest, not a position',
 const empty = context.buildPrompt(named, {});
 assert.ok(empty.includes('Ask what kind of question pulls at me'), 'zero-mark handoff still starts');
 
-console.log('capades landing hotlist: appeal-only seeds, early LLM handoff, no planned walk');
+// TaxoPolemics page: whole method current; stale measures updated, not removed.
+for (const present of ['<dt>Appeal</dt>', '<dt>Advocacy</dt>', '<dt>Receptivity</dt>',
+  '<dt>Intensity</dt>', '<dt>No position</dt>', '<dt>Depth Factor</dt>',
+  '<dt>Charted</dt>', '<dt>Cross Match</dt>',
+  'Complementary fit between two people',
+  'Overlap is not Cross; overlap is Straight',
+  'never blended into it', 'never read as neutral',
+  'Cross ⋈', 'Straight ⊙', 'Circle Minus ⊖',
+  'a room where a conversation can see itself']) {
+  assert.ok(html.includes(present), `TaxoPolemics page carries: ${present}`);
+}
+assert.ok(!html.includes('<dt>Crossmatch</dt>'), 'stale one-word Crossmatch spelling gone');
+assert.ok(!html.includes('see where they overlap. That overlap is common ground'),
+  'stale overlap definition of Cross gone');
+
+console.log('capades landing hotlist: appeal-only seeds, early LLM handoff, no planned walk, TaxoPolemics measures current');
