@@ -1,4 +1,6 @@
 # Batch 3 recommendations • Chatterine-Work • 18 December
+
+[Approved implementation baseline and migration gates](2026-12-19-batch3-ruling-baseline.md) · December 19. Use the primary classifications below with the owner’s three D rulings.
 [Original flags and rationale](2026-12-16-appropriateness-scan-batch3-dance-simul-chem-praxi.md). Matched all 59 IDs to app data, counted 563 listed reasons and inspected selected rationale and question text. Structural triage only. Full semantic review of every reason remains unverified. No skin edits or owner decisions made.
 
 C 13, B 28, A 1, KEEP 13, D 4. KEEP removes the proposed structural change. A wording only if meaning holds. B change poles or widget. C change topic boundaries. D groups four rows into three policy choices: positional dance roles, observer judgments, chemical direction families. Preserve independent direction. Archive changed meanings and start new items unanswered. Never average, infer or copy. Before retirement, verify unique reasons have a defensible destination and preserve a reversible export.

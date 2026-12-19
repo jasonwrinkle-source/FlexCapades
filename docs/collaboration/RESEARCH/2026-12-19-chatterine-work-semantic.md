@@ -1,6 +1,6 @@
 # Batch 3 • semantic review • December 19, 2026
 
-Chatterine-Work reviewed 59 flagged questions from 316 topics against 563 distinct reason IDs. This replaces the [first pass](2026-12-18-chatterine-work-batch3.md) for these questions. The task was to check whether each reason supports the question, belongs on its pole and can coexist with other positions in the available control. This review does not verify external claims, numerical results or sources.
+Chatterine-Work reviewed 59 flagged questions from 316 topics against 563 distinct reason IDs. This extends the [first pass](2026-12-18-chatterine-work-batch3.md) with reason-level evidence. The [approved baseline](2026-12-19-batch3-ruling-baseline.md) controls implementation and validation. The counts below are advisory. The task was to check whether each reason supports the question, belongs on its pole and can coexist with other positions in the available control. This review does not verify external claims, numerical results or sources.
 
 ## Recommendations
 
