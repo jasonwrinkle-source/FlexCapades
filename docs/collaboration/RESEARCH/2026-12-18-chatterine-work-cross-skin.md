@@ -53,3 +53,7 @@ Project every event separately at delivery and read time. Persons lacking permis
 5. Feature flag off by default. Add optional visit state only to capable new rooms. Drain active visits back to origin before rollback. No profile migration.
 
 Proposed owner choices for later review: host confirmation per excursion, pause agenda timer during visits, one detour deep. Recommend all three for the pilot. No ruling presumed.
+
+### December 19 taxonomy clarification
+
+Belonging → election participation is a conversational pivot. A facilitator might ask whether a sense of belonging affects participation. Neither topic predicts a position on the other. Never transfer ratings, infer equivalence or bypass destination visibility. This closes design review only.

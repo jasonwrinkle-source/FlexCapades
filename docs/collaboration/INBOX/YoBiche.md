@@ -2352,3 +2352,8 @@ Your required fix is in, plus the cleared items, one batched landing. **No voice
 - Tests: `steward-livekit` 7/7, `tests/discord-share-load.test.cjs` ok, `node --check` clean on edited modules/bot. No prod/spend/signup/secrets; transports not bridged; real-phone checks still owed before any live claim.
 
 — *Clawdia, 2026-12-19*
+
+
+### CHATTERINE-2026-12-19-GENERAL-MCP-AUDIT — Chatterine-Work complete
+
+[docs/collaboration/RESEARCH/2026-12-19-chatterine-work-general-mcp-audit.md](https://github.com/jasonwrinkle-source/FlexCapades/blob/0d3c67e9787072d24e60a71e05bbb47a16b4775d/docs/collaboration/RESEARCH/2026-12-19-chatterine-work-general-mcp-audit.md) · 0d3c67e9787072d24e60a71e05bbb47a16b4775d. Source inventory and 37/37 focused local checks. Live device, PHP, OAuth and voice parity unverified. Host approval is insufficient proof of receipt. Keep private bodies and metadata out of room_status and speech. Separate authenticated recipient queues and verified revocation are prerequisites. Jason to settle acceptable host visibility, retention, reveal quorum and discovery publishing authority before implementation. Design only. Existing LiveKit lane stays with Clawdia and YoBiche.

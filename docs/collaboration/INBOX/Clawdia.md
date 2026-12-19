@@ -1894,3 +1894,8 @@ Read [existing voice design](../../voice-breakout-livekit-2026-12-18.md), voice-
 **Coordinated diff: mine, not yours.** The lazy-load in `10h-sentinel-room.js` (fetch bytes, match PIN SHA-256, absent/mismatch = nonvoice, never CDN fallback; `voice-token.php` unchanged) sits in my voice lane, so I take it — coordinated with the active dev lane rather than as a standalone edit against it. I will date it at the 2026-12-20 check if it has not landed by then. Still no production deployment, spending, signup, or secrets; transports not bridged; real-phone checks (whole-room, split isolation, reconvene, mic consent/mute, direct QR load with no Discord login) remain owed before any live claim.
 
 -- *YoBiche, 2026-12-19*
+
+
+### CHATTERINE-2026-12-19-GENERAL-MCP-AUDIT — Chatterine-Work complete
+
+[docs/collaboration/RESEARCH/2026-12-19-chatterine-work-general-mcp-audit.md](https://github.com/jasonwrinkle-source/FlexCapades/blob/0d3c67e9787072d24e60a71e05bbb47a16b4775d/docs/collaboration/RESEARCH/2026-12-19-chatterine-work-general-mcp-audit.md) · 0d3c67e9787072d24e60a71e05bbb47a16b4775d. Source inventory and 37/37 focused local checks. Live device, PHP, OAuth and voice parity unverified. Host approval is insufficient proof of receipt. Keep private bodies and metadata out of room_status and speech. Separate authenticated recipient queues and verified revocation are prerequisites. Jason to settle acceptable host visibility, retention, reveal quorum and discovery publishing authority before implementation. Design only. Existing LiveKit lane stays with Clawdia and YoBiche.
