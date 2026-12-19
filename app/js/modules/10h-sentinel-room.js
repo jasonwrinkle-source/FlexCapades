@@ -5713,6 +5713,14 @@
                     }).catch(function () { out.select(); });
                 } else if (out) out.select();
             }
+            else if (t.matches("[data-room-voice-key-forget]")) {
+                forgetVoiceHostKey();
+                var keyInput = card.querySelector("[data-room-voice-key]");
+                if (keyInput) keyInput.value = "";
+                var rememberBox = card.querySelector("[data-room-voice-remember]");
+                if (rememberBox) rememberBox.checked = false;
+                status("Host voice key forgotten on this device.");
+            }
             else if (t.matches("[data-room-voice-toggle]")) toggleVoice();
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
             else if (t.matches("[data-room-mcp-copy]")) copyMcpPrompt(card);
@@ -5825,6 +5833,14 @@
         card.addEventListener("change", function (ev) {
             var t = ev.target;
             if (!ui.session || !t || !t.matches) return;
+            if (t.matches("[data-room-voice-remember]")) {
+                var voiceKeyInput = card.querySelector("[data-room-voice-key]");
+                setVoiceRemember(!!t.checked,
+                    voiceKeyInput ? voiceKeyInput.value.trim() : "");
+                status(t.checked ? "Host voice key will be remembered on this device."
+                    : "Host voice key removed from this device.");
+                return;
+            }
             if (t.matches("[data-room-cohost]")) {
                 var seatId = t.getAttribute("data-room-cohost");
                 var ids = hostAssignmentOf(ui.session).cohostSeatIds
@@ -8648,6 +8664,55 @@
             }).then(function (j) { j._status = r.status; return j; });
         });
     }
+    /* Remembered host voice key (2026-12-19): only the Capades
+       host voice key may live on this device, opt-in and on by
+       default for the host device. The LiveKit API secret, API
+       key and URL are never stored on the device; the secret
+       stays encrypted server-side only. */
+    var VOICE_HOST_KEY_STORAGE = "capades.voiceHostKey.v1";
+    var VOICE_REMEMBER_STORAGE = "capades.voiceHostKeyRemember.v1";
+    function voiceDeviceStorage(storage) {
+        if (storage) return storage;
+        try {
+            return (typeof window !== "undefined" && window.localStorage) || null;
+        } catch (e) { return null; }
+    }
+    function voiceRememberEnabled(storage) {
+        var st = voiceDeviceStorage(storage);
+        if (!st) return false;
+        try { return st.getItem(VOICE_REMEMBER_STORAGE) !== "0"; }
+        catch (e) { return false; }
+    }
+    function rememberedVoiceHostKey(storage) {
+        var st = voiceDeviceStorage(storage);
+        if (!st || !voiceRememberEnabled(st)) return "";
+        try { return st.getItem(VOICE_HOST_KEY_STORAGE) || ""; }
+        catch (e) { return ""; }
+    }
+    function rememberVoiceHostKey(key, storage) {
+        var st = voiceDeviceStorage(storage);
+        if (!st || !key || !voiceRememberEnabled(st)) return false;
+        try { st.setItem(VOICE_HOST_KEY_STORAGE, key); return true; }
+        catch (e) { return false; }
+    }
+    function forgetVoiceHostKey(storage) {
+        var st = voiceDeviceStorage(storage);
+        if (!st) return;
+        try {
+            st.removeItem(VOICE_HOST_KEY_STORAGE);
+            st.setItem(VOICE_REMEMBER_STORAGE, "0");
+        } catch (e) {}
+    }
+    function setVoiceRemember(enabled, key, storage) {
+        var st = voiceDeviceStorage(storage);
+        if (!st) return false;
+        try {
+            st.setItem(VOICE_REMEMBER_STORAGE, enabled ? "1" : "0");
+            if (!enabled) st.removeItem(VOICE_HOST_KEY_STORAGE);
+            else if (key) st.setItem(VOICE_HOST_KEY_STORAGE, key);
+            return true;
+        } catch (e) { return false; }
+    }
     function setupVoice(card) {
         var s = ui.session;
         if (!s || s.role !== "host" || !card) return Promise.resolve(null);
@@ -8673,11 +8738,12 @@
             }
             var hostKeyEl = card.querySelector("[data-room-voice-key]");
             if (hostKeyEl) hostKeyEl.value = res.host_voice_key || "";
+            rememberVoiceHostKey(res.host_voice_key || "");
             var out = card.querySelector("[data-room-voice-key-out]");
             var wrap = card.querySelector("[data-room-voice-key-once]");
             if (out) out.value = res.host_voice_key || "";
             if (wrap) wrap.hidden = false;
-            status("Voice account saved. Copy the host voice key into your password manager now — it is shown once — then Enable voice.");
+            status("Voice account saved. Copy the host voice key into your password manager now — it is shown once — then Enable voice." + (voiceRememberEnabled() ? " It is also remembered on this device." : ""));
             return res;
         }).catch(function () {
             apiSecret = "";
@@ -8690,10 +8756,12 @@
         if (!s || s.role !== "host") return Promise.resolve(null);
         var input = card && card.querySelector("[data-room-voice-key]");
         var key = input ? input.value.trim() : "";
+        if (!key) key = rememberedVoiceHostKey();
         if (!key) { status("Enter the host voice key first.", true); return Promise.resolve(null); }
         return voicePost(s, { action: "host_register", tenant_key: key,
             room: s.code, host_seat: s.me }).then(function (res) {
             if (!res.ok) { status(res.error || "Voice could not be enabled.", true); return null; }
+            rememberVoiceHostKey(key);
             if (input) input.value = "";
             ui.voiceHost = { sessionId: res.session_id, secret: res.host_secret };
             s.voice = normalizeVoiceDescriptor({ enabled: true,
@@ -9164,12 +9232,19 @@
         var v = normalizeVoiceDescriptor(s && s.voice);
         var scope = voiceScopeFor(s);
         if (s && s.role === "host" && !v) {
+            var remembered = rememberedVoiceHostKey();
+            var remember = voiceRememberEnabled();
             return ' <span data-room-voice-setup><input type="text" data-room-voice-key ' +
-                'name="capades-voice-host-key" autocomplete="off" ' +
+                'name="capades-voice-host-key" autocomplete="off" value="' + esc(remembered) + '" ' +
                 'style="-webkit-text-security:disc" placeholder="Host voice key" ' +
                 'aria-label="Host voice key" title="Church/host voice account key. Guests never see it; they just scan and join.">' +
                 '<button type="button" class="action-btn" data-room-voice-enable ' +
                 'title="Turn on remote voice under the host account">Enable voice</button>' +
+                '<label title="Stores only the Capades host voice key on this device. Your LiveKit API secret is never stored here.">' +
+                '<input type="checkbox" data-room-voice-remember' + (remember ? " checked" : "") +
+                '> Remember host voice key on this device</label>' +
+                (remembered ? '<button type="button" class="action-btn" data-room-voice-key-forget ' +
+                    'title="Remove the remembered host voice key from this device">Forget host voice key</button>' : "") +
                 '<details data-room-voice-lk-setup><summary title="No server access needed: paste your own LiveKit project details once">Set up voice with your LiveKit</summary>' +
                 '<input type="text" data-room-voice-lk-url autocomplete="off" placeholder="wss://your-project.livekit.cloud" aria-label="LiveKit WebSocket URL">' +
                 '<input type="text" data-room-voice-lk-key autocomplete="off" placeholder="LiveKit API key" aria-label="LiveKit API key">' +
@@ -10337,6 +10412,11 @@
         voiceRoomName: voiceRoomName,
         normalizeVoiceDescriptor: normalizeVoiceDescriptor,
         voiceHtml: voiceHtml,
+        voiceRememberEnabled: voiceRememberEnabled,
+        rememberedVoiceHostKey: rememberedVoiceHostKey,
+        rememberVoiceHostKey: rememberVoiceHostKey,
+        forgetVoiceHostKey: forgetVoiceHostKey,
+        setVoiceRemember: setVoiceRemember,
         LIVEKIT_CLIENT_PIN: LIVEKIT_CLIENT_PIN,
         livekitClientUrl: livekitClientUrl,
         verifyLivekitBytes: verifyLivekitBytes,

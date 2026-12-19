@@ -126,8 +126,34 @@ const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 assert.match(roomSrc, /data-room-voice-lk-secret/);
 assert.match(roomSrc, /data-room-voice-setup-submit/);
 assert.match(roomSrc, /secretEl\.value = ""/, "secret field cleared before send");
-assert.ok(!/localStorage[^\n]*voice/i.test(roomSrc),
-  "voice secrets never in localStorage");
+assert.ok(!/localStorage[^\n]*(livekit|apiSecret|api_secret)/i.test(roomSrc),
+  "LiveKit credentials never in localStorage");
+// Remembered host voice key: opt-in default on, prefill source,
+// forget/opt-out clears, only the host key is ever stored.
+function fakeStorage() {
+  const m = new Map();
+  return { getItem: (k) => m.has(k) ? m.get(k) : null,
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: (k) => m.delete(k), _map: m };
+}
+const dev = fakeStorage();
+assert.strictEqual(room.voiceRememberEnabled(dev), true, "remember defaults on");
+assert.strictEqual(room.rememberVoiceHostKey("cap_voice_test", dev), true);
+assert.strictEqual(room.rememberedVoiceHostKey(dev), "cap_voice_test");
+assert.deepStrictEqual([...dev._map.values()], ["cap_voice_test"],
+  "only the host voice key is stored on device");
+room.forgetVoiceHostKey(dev);
+assert.strictEqual(room.rememberedVoiceHostKey(dev), "", "forget clears key");
+assert.strictEqual(room.voiceRememberEnabled(dev), false, "forget disables remembering");
+assert.strictEqual(room.rememberVoiceHostKey("cap_voice_test", dev), false,
+  "no storing while opted out");
+room.setVoiceRemember(true, "cap_voice_again", dev);
+assert.strictEqual(room.rememberedVoiceHostKey(dev), "cap_voice_again");
+room.setVoiceRemember(false, "", dev);
+assert.strictEqual(room.rememberedVoiceHostKey(dev), "", "opt-out removes stored key");
+assert.ok(![...dev._map.values()].some((v) => /livekit|secret/i.test(v)),
+  "no LiveKit secret in device storage");
+assert.match(room.breakoutHtml(plainHost), /Remember host voice key on this device/);
 assert.match(room.breakoutHtml(plainHost), /Set up voice with your LiveKit/);
 const relay = fs.readFileSync(
   "site-tree/public_html/hosted/api/relay.php", "utf8");

@@ -67,7 +67,12 @@ for Sunday school, one bill, pooled ratings across all of them.
    encrypted at rest on the server (AES-256-GCM; master key in
    the private capades-data folder, mode 600, never in the repo
    or a deploy tar) and is never echoed back or stored in the
-   browser. Then Enable voice with the host voice key. Guests
+   browser. Then Enable voice with the host voice key. Only
+   that Capades host voice key may be remembered on the host
+   device (opt-in checkbox, on by default; Forget removes it
+   and disables remembering) so later rooms prefill it; the
+   LiveKit URL, API key and API secret are never stored on the
+   device. Guests
    enter nothing. Manual server-side tenant records in
    voice-tenants.json remain readable for migration.
 2. ~~Vendoring the LiveKit JS client bundle~~ Done
