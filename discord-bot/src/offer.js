@@ -42,6 +42,9 @@ export function parseKeyCode(code) {
 export function keyCode(pub) { return b64u(JSON.stringify({ x: pub.x, y: pub.y })); }
 
 export function offerText(o) {
+  if (o.keyId) return ['capades-profile-offer-v2', o.skin, o.profileId,
+    o.ownerDiscordId || '', pubFingerprint(o.recipientPub) || '', o.exp, o.nonce,
+    o.keyId, o.mode || '', o.reusable ? '1' : '0', o.label || ''].join('|');
   return ['capades-profile-offer-v1', o.skin, o.profileId, o.ownerDiscordId || '',
     pubFingerprint(o.recipientPub) || '', o.exp, o.nonce].join('|');
 }

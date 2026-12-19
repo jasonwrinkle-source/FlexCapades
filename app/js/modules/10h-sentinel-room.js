@@ -6030,9 +6030,64 @@
         });
     }
     function profileOfferText(o) {
+        if (o.keyId) return ["capades-profile-offer-v2", o.skin, o.profileId,
+            o.ownerDiscordId || "",
+            o.recipientPub ? o.recipientPub.x + "." + o.recipientPub.y : "",
+            o.exp, o.nonce, o.keyId, o.mode || "", o.reusable ? "1" : "0",
+            o.label || ""].join("|");
         return ["capades-profile-offer-v1", o.skin, o.profileId, o.ownerDiscordId || "",
             o.recipientPub ? o.recipientPub.x + "." + o.recipientPub.y : "",
             o.exp, o.nonce].join("|");
+    }
+    function signText(text) {
+        return deviceIdentity().then(function (id) {
+            if (!id) return null;
+            return crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, id.priv,
+                new TextEncoder().encode(text)).then(function (sig) {
+                    return { signingPub: { x: id.pub.x, y: id.pub.y }, sig: b64u(sig) };
+                });
+        }).catch(function () { return null; });
+    }
+    function sha256Hex(text) {
+        return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))
+            .then(function (h) {
+                return Array.from(new Uint8Array(h)).map(function (b) {
+                    return b.toString(16).padStart(2, "0");
+                }).join("");
+            });
+    }
+    /* Share to Discord (2026-12-19): preferred sharing path. The app
+       pushes the profile directly to Steward's mailbox over HTTPS,
+       signed by this device; only that device key can update it.
+       Auto-update pushes ride the same signature. */
+    function signDiscordShare(fields) {
+        var ts = Date.now();
+        return sha256Hex(fields.profileJson).then(function (hash) {
+            var text = ["capades-discord-share-v1", fields.profileId, fields.skin,
+                fields.scope || "private", fields.discordUserId || "", ts, hash].join("|");
+            return signText(text).then(function (signed) {
+                return signed ? Object.assign({}, fields, signed, { ts: ts }) : null;
+            });
+        });
+    }
+    /* QR keys (2026-12-19): many keys per profile — permanent
+       sync-card keys (reusable, revocable) and temporary phone-display
+       keys (hours, one claim), different permanent cards included.
+       Minting pushes the key to Steward immediately; the caller queues
+       and retries while Steward/the VM is down. */
+    function signQrKey(fields) {
+        var ts = Date.now();
+        var text = ["capades-qr-key-v1", fields.keyId, fields.profileId, fields.skin,
+            fields.mode, fields.exp, fields.reusable ? "1" : "0",
+            fields.label || "", fields.revoked ? "1" : "0", ts].join("|");
+        return signText(text).then(function (signed) {
+            return signed ? Object.assign({}, fields, signed, { ts: ts }) : null;
+        });
+    }
+    function recipientPub() {
+        return recipientIdentity().then(function (id) {
+            return id ? { x: id.pub.x, y: id.pub.y } : null;
+        });
     }
     function signProfileOffer(fields) {
         return deviceIdentity().then(function (id) {
@@ -6046,7 +6101,9 @@
                 name: String(fields.name || "").slice(0, 80),
                 ownerDiscordId: String(fields.ownerDiscordId || ""),
                 recipientPub: fields.recipientPub || null,
-                exp: Date.now() + 30 * 24 * 60 * 60 * 1000,
+                keyId: fields.keyId || "", mode: fields.mode || "",
+                reusable: !!fields.reusable, label: String(fields.label || "").slice(0, 60),
+                exp: fields.exp || Date.now() + 30 * 24 * 60 * 60 * 1000,
                 nonce: b64u(nonceBytes.buffer),
                 ownerPub: { x: id.pub.x, y: id.pub.y }
             };
@@ -10116,7 +10173,7 @@
         verifyProfileClaim: verifyProfileClaim, deviceIdentity: deviceIdentity,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
-        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signDeviceAuth: signDeviceAuth, verifyDeviceAuth: verifyDeviceAuth, deviceKeyCodes: deviceKeyCodes, parseRecipientKeyCode: parseRecipientKeyCode, signProfileOffer: signProfileOffer, openSealedProfile: openSealedProfile, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
+        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signDeviceAuth: signDeviceAuth, verifyDeviceAuth: verifyDeviceAuth, deviceKeyCodes: deviceKeyCodes, parseRecipientKeyCode: parseRecipientKeyCode, signProfileOffer: signProfileOffer, openSealedProfile: openSealedProfile, signDiscordShare: signDiscordShare, signQrKey: signQrKey, recipientPub: recipientPub, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,

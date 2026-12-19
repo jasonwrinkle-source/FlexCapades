@@ -539,10 +539,13 @@
             }
             const offerMatch = i.match(/profile-offer\/#([A-Za-z0-9_-]+)/);
             if (offerMatch) {
-                const msg = "Discord profile offer: join the capades.io Discord, then run /profile claim with the code from the QR landing page. The profile arrives sealed to your recipient key.";
+                // Load from Discord: the sync card itself. Steward seals
+                // the profile to this device and it imports in one step.
+                const got = await sxLoadFromDiscord(offerMatch[1]);
+                const msg = `Loaded ${got.name || "profile"} from Discord via QR key.`;
+                Sg.open && sxCloseModalDialog(Sg);
                 sxSetImportStatus(msg, "success"), sxShowStatusToast(msg);
-                window.open("https://capades.io/profile-offer/#" + offerMatch[1], "_blank", "noopener");
-                return null;
+                return got.id;
             }
             if (i.startsWith("CAPAUTH1:")) {
                 const env = JSON.parse(i.slice(9));
@@ -659,6 +662,315 @@
             dlg.showModal();
         }
         window.SX.sxDiscordOfferViaQr = sxDiscordOfferViaQr;
+
+        // Share to Discord / Load from Discord / QR keys (2026-12-19):
+        // preferred sharing path. Share pushes the profile (avatar +
+        // attached images inside) directly to Steward's mailbox over
+        // HTTPS, device-signed; auto-update re-pushes on change. QR
+        // keys are many per profile: permanent sync-card keys
+        // (reusable, revocable, different cards) and temporary
+        // phone-display keys (hours, one claim). Minting pushes the
+        // key to Steward at once; pushes queue in local storage and
+        // retry while Steward/the VM is down. Load from Discord is
+        // the sync card itself: scan/paste a QR key, Steward seals
+        // the profile to this device, it imports in one step. No
+        // recipient text key needed — the QR key is the secret, and
+        // an optional recipient key key-seals it to one person so a
+        // photographed QR (Charles) gets nothing.
+        const SX_MAILBOX_URL = "https://capades.io/hosted/api/discord-profile.php";
+        const SX_DISCORD_SHARE_KEY = "sxDiscordShareV1";
+        const SX_QR_KEYS_KEY = "sxQrKeysV1";
+        const SX_PUSH_QUEUE_KEY = "sxStewardPushQueueV1";
+        function sxLocalJson(key, fallback) {
+            try { return JSON.parse(window.localStorage.getItem(key) || "null") || fallback; }
+            catch (e) { return fallback; }
+        }
+        function sxSaveLocalJson(key, value) {
+            try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+        }
+        async function sxMailbox(payload) {
+            const r = await fetch(SX_MAILBOX_URL, { method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(payload) });
+            const j = await r.json().catch(() => null);
+            if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || ("Steward mailbox failed (" + r.status + ")"));
+            return j;
+        }
+        // Retry queue: signed pushes survive Steward/VM downtime and
+        // flush on load, on reconnect, and after every new push.
+        async function sxFlushStewardQueue() {
+            const queue = sxLocalJson(SX_PUSH_QUEUE_KEY, []);
+            if (!queue.length) return 0;
+            const left = [];
+            for (const item of queue) {
+                try { await sxMailbox(item); }
+                catch (e) { left.push(item); }
+            }
+            sxSaveLocalJson(SX_PUSH_QUEUE_KEY, left);
+            return queue.length - left.length;
+        }
+        async function sxPushSteward(payload) {
+            try { return await sxMailbox(payload); }
+            catch (e) {
+                const queue = sxLocalJson(SX_PUSH_QUEUE_KEY, []);
+                queue.push(payload);
+                sxSaveLocalJson(SX_PUSH_QUEUE_KEY, queue.slice(-50));
+                throw new Error("Steward unreachable — queued, will retry automatically (" + e.message + ")");
+            }
+        }
+        window.addEventListener("online", () => { sxFlushStewardQueue().catch(() => {}); });
+        function sxActiveSkin() {
+            return String((window.FlexcapadesSkins && window.FlexcapadesSkins.active && window.FlexcapadesSkins.active())
+                || window.SX.SX_ACTIVE_SKIN || "").toLowerCase();
+        }
+        async function sxShareToDiscord(pid, opts) {
+            opts = opts || {};
+            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            const api = window.SX.sxSentinelRoom;
+            const skin = sxActiveSkin();
+            if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never shared to Discord — share that map privately.");
+            const record = sxBuildProfileRecord(pid, false);
+            const profileId = record.profileUuid || record.identity && record.identity.id;
+            const profileJson = JSON.stringify(record);
+            const settings = sxLocalJson(SX_DISCORD_SHARE_KEY, {});
+            const mine = settings[profileId] || {};
+            const scope = opts.scope || mine.scope || "private";
+            const discordUserId = String(opts.discordUserId != null ? opts.discordUserId : mine.discordUserId || "").replace(/\D/g, "");
+            const autoUpdate = opts.autoUpdate != null ? !!opts.autoUpdate : mine.autoUpdate !== false;
+            const signed = await api.signDiscordShare({ action: "share", profileId, skin,
+                skins: [skin], name: wt[pid] || "", scope, discordUserId,
+                autoUpdate, profileJson, recipientPub: await api.recipientPub() });
+            if (!signed) throw new Error("Device signing unavailable — share not started.");
+            const out = await sxPushSteward(signed);
+            settings[profileId] = { pid, skin, scope, discordUserId, autoUpdate,
+                sharedAt: Date.now(), lastHash: profileJson.length + ":" + profileJson.slice(0, 64) };
+            sxSaveLocalJson(SX_DISCORD_SHARE_KEY, settings);
+            return out;
+        }
+        window.SX.sxShareToDiscord = sxShareToDiscord;
+        // Auto-update: while the app is open, a shared profile whose
+        // record changed re-pushes itself (debounced by the poll).
+        window.setInterval(() => {
+            const settings = sxLocalJson(SX_DISCORD_SHARE_KEY, {});
+            Object.keys(settings).forEach(profileId => {
+                const mine = settings[profileId];
+                if (!mine || mine.autoUpdate === false || !mine.pid || !vt[mine.pid]) return;
+                if (sxActiveSkin() !== mine.skin) return;
+                try {
+                    const json = JSON.stringify(sxBuildProfileRecord(mine.pid, false));
+                    const hash = json.length + ":" + json.slice(0, 64);
+                    if (hash !== mine.lastHash) {
+                        sxShareToDiscord(mine.pid, {}).catch(() => {});
+                    }
+                } catch (e) {}
+            });
+            sxFlushStewardQueue().catch(() => {});
+        }, 60000);
+        async function sxLoadFromDiscord(code) {
+            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            const api = window.SX.sxSentinelRoom;
+            const token = String(code || "").trim().replace(/^.*profile-offer\/#/, "")
+                .replace(/^\/profile claim code:/, "").trim();
+            if (!token) throw new Error("Paste or scan a QR key first.");
+            const got = await sxMailbox({ action: "load", code: token,
+                recipientPub: await api.recipientPub() });
+            const plain = await api.openSealedProfile(got.sealed);
+            if (!plain) throw new Error("This profile is key-sealed to a different recipient — only that person's device can load it.");
+            const id = sxMergeAsShared(yx.parse("json", plain));
+            return { id, name: got.name, skin: got.skin };
+        }
+        window.SX.sxLoadFromDiscord = sxLoadFromDiscord;
+        async function sxMintQrKey(pid, opts) {
+            opts = opts || {};
+            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            const api = window.SX.sxSentinelRoom;
+            const skin = sxActiveSkin();
+            if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never offered on Discord.");
+            const record = sxBuildProfileRecord(pid, true);
+            const profileId = record.profileUuid || record.identity && record.identity.id;
+            const mode = opts.mode === "permanent" ? "permanent" : "temporary";
+            const hours = Math.max(1, Math.min(24 * 30, Number(opts.hours) || 4));
+            const exp = mode === "permanent"
+                ? Date.now() + 10 * 365 * 24 * 60 * 60 * 1000
+                : Date.now() + hours * 60 * 60 * 1000;
+            const keyId = "qrk-" + Array.from(crypto.getRandomValues(new Uint8Array(9)))
+                .map(b => b.toString(16).padStart(2, "0")).join("");
+            const label = String(opts.label || (mode === "permanent" ? "Sync card" : "Phone display")).slice(0, 60);
+            const reusable = mode === "permanent";
+            const recipientPub = opts.recipientKeyText
+                ? api.parseRecipientKeyCode(opts.recipientKeyText) : null;
+            if (recipientPub === undefined) throw new Error("That recipient key does not parse — copy it from their Edit profile, or leave it blank.");
+            const token = await api.signProfileOffer({ skin, profileId, name: wt[pid] || "",
+                recipientPub, keyId, mode, reusable, label, exp });
+            if (!token) throw new Error("Could not sign the QR key on this device.");
+            const settings = sxLocalJson(SX_DISCORD_SHARE_KEY, {});
+            const signed = await api.signQrKey({ action: "key", keyId, profileId, skin,
+                name: wt[pid] || "", mode, exp, reusable, label, revoked: false,
+                discordUserId: (settings[profileId] || {}).discordUserId || "" });
+            let pushed = true, pushError = "";
+            try { await sxPushSteward(signed); }
+            catch (e) { pushed = false; pushError = e.message; }
+            const keys = sxLocalJson(SX_QR_KEYS_KEY, []);
+            const entry = { keyId, profileId, skin, mode, label, exp, reusable,
+                token, revoked: false, createdAt: Date.now(), pushed };
+            keys.push(entry);
+            sxSaveLocalJson(SX_QR_KEYS_KEY, keys);
+            return Object.assign({}, entry, { pushError });
+        }
+        window.SX.sxMintQrKey = sxMintQrKey;
+        async function sxRevokeQrKey(entry) {
+            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            const api = window.SX.sxSentinelRoom;
+            const signed = await api.signQrKey({ action: "key", keyId: entry.keyId,
+                profileId: entry.profileId, skin: entry.skin, name: "", mode: entry.mode,
+                exp: entry.exp, reusable: entry.reusable, label: entry.label, revoked: true });
+            try { await sxPushSteward(signed); } catch (e) { /* queued retry */ }
+            const keys = sxLocalJson(SX_QR_KEYS_KEY, []).map(k =>
+                k.keyId === entry.keyId ? Object.assign({}, k, { revoked: true }) : k);
+            sxSaveLocalJson(SX_QR_KEYS_KEY, keys);
+        }
+        window.SX.sxRevokeQrKey = sxRevokeQrKey;
+        // One dialog: Share to Discord (preferred), QR keys tap-through
+        // (permanent cards + temporary), Load from Discord.
+        async function sxDiscordShareDialog(pid) {
+            if (!pid || !vt[pid]) return;
+            const record = sxBuildProfileRecord(pid, true);
+            const profileId = record.profileUuid || record.identity && record.identity.id;
+            const settings = (sxLocalJson(SX_DISCORD_SHARE_KEY, {}))[profileId] || {};
+            const dlg = document.createElement("dialog");
+            dlg.className = "sx-qr-sync-dialog";
+            dlg.innerHTML = `<h2>Share to Discord</h2>
+                <p>The preferred way to share this profile: it pushes straight
+                to Steward (avatar and attached images ride inside), and
+                auto-update keeps Steward's copy current. QR keys below let
+                people load it — permanent keys for sync cards, temporary
+                keys for a phone display. Steward tracks every key.</p>
+                <label>Scope <select data-share-scope>
+                    <option value="private">Private — load only with a QR key</option>
+                    <option value="server">Server — members can /profile get</option>
+                </select></label>
+                <label>Your Discord user ID (optional, binds Steward's key list to you)
+                    <input type="text" data-share-discord-id autocomplete="off" inputmode="numeric"/></label>
+                <label><input type="checkbox" data-share-auto/> Auto-update Steward when this profile changes</label>
+                <p><button type="button" data-share-go class="action-btn primary">Share to Discord</button></p>
+                <h3>QR keys</h3>
+                <div data-key-list></div>
+                <p><button type="button" data-key-prev>‹ Prev key</button>
+                <span data-key-pos></span>
+                <button type="button" data-key-next>Next key ›</button></p>
+                <img alt="QR key code" style="width:min(72vw,360px);height:auto;display:none;margin:0 auto"/>
+                <p data-key-meta role="status"></p>
+                <label>New key label <input type="text" data-key-label autocomplete="off" placeholder="Sync card / Phone display"/></label>
+                <label>Recipient key (optional — key-seals to one person)
+                    <input type="text" data-key-recipient autocomplete="off"/></label>
+                <p><button type="button" data-key-permanent class="action-btn">Mint permanent sync-card key</button>
+                <button type="button" data-key-temporary class="action-btn">Mint temporary key (4 hours)</button>
+                <button type="button" data-key-revoke>Revoke shown key</button>
+                <button type="button" data-key-download hidden>Download QR PNG</button></p>
+                <h3>Load from Discord</h3>
+                <p>Scan a sync card with + → Scan / Import, or paste its QR key here:</p>
+                <label>QR key <input type="text" data-load-code autocomplete="off"/></label>
+                <p><button type="button" data-load-go class="action-btn">Load from Discord</button></p>
+                <p class="sx-offer-status" role="status"></p>
+                <div><button type="button" data-share-close>Done</button></div>`;
+            document.body.appendChild(dlg);
+            const status = dlg.querySelector(".sx-offer-status");
+            const img = dlg.querySelector("img");
+            const dl = dlg.querySelector("[data-key-download]");
+            dlg.querySelector("[data-share-scope]").value = settings.scope || "private";
+            dlg.querySelector("[data-share-discord-id]").value = settings.discordUserId || "";
+            dlg.querySelector("[data-share-auto]").checked = settings.autoUpdate !== false;
+            let shown = 0, qrUrl = "";
+            async function renderKeys() {
+                const keys = sxLocalJson(SX_QR_KEYS_KEY, [])
+                    .filter(k => k.profileId === profileId);
+                const list = dlg.querySelector("[data-key-list]");
+                list.textContent = keys.length
+                    ? keys.map(k => (k.revoked ? "✕ " : "• ") + k.label + " — " + k.mode +
+                        (k.reusable ? ", reusable" : ", one claim") +
+                        (k.revoked ? ", revoked" : k.exp < Date.now() ? ", expired" : ", active")).join("\n")
+                    : "No QR keys yet — mint one below.";
+                list.style.whiteSpace = "pre-line";
+                if (!keys.length) {
+                    dlg.querySelector("[data-key-pos]").textContent = "";
+                    dlg.querySelector("[data-key-meta]").textContent = "";
+                    img.style.display = "none"; dl.hidden = true;
+                    return;
+                }
+                shown = Math.max(0, Math.min(shown, keys.length - 1));
+                const k = keys[shown];
+                dlg.querySelector("[data-key-pos]").textContent =
+                    "Key " + (shown + 1) + " of " + keys.length;
+                const url = "https://capades.io/profile-offer/#" + k.token;
+                qrUrl = (await qrEncode(url, { width: 900 }))[0];
+                img.src = qrUrl; img.style.display = "block"; dl.hidden = false;
+                dlg.querySelector("[data-key-meta]").textContent =
+                    k.label + " — " + k.mode + (k.reusable ? ", reusable until revoked" : ", one claim") +
+                    (k.revoked ? ", REVOKED" : k.mode === "temporary"
+                        ? ", expires " + new Date(k.exp).toLocaleString() : ", permanent") +
+                    (k.pushed === false ? " · Steward push queued (retrying)" : " · tracked by Steward");
+                dlg.dataset.shownKeyId = k.keyId;
+            }
+            dlg.querySelector("[data-key-prev]").addEventListener("click", () => { shown--; renderKeys(); });
+            dlg.querySelector("[data-key-next]").addEventListener("click", () => { shown++; renderKeys(); });
+            dl.addEventListener("click", () => {
+                const a = document.createElement("a");
+                a.href = qrUrl; a.download = "capades-qr-key.png"; a.click();
+            });
+            dlg.querySelector("[data-share-go]").addEventListener("click", async () => {
+                status.textContent = "Sharing to Discord…";
+                try {
+                    const out = await sxShareToDiscord(pid, {
+                        scope: dlg.querySelector("[data-share-scope]").value,
+                        discordUserId: dlg.querySelector("[data-share-discord-id]").value,
+                        autoUpdate: dlg.querySelector("[data-share-auto]").checked });
+                    status.textContent = "Shared to Discord (" + out.scope + ") — Steward has the current copy" +
+                        (dlg.querySelector("[data-share-auto]").checked ? " and auto-update is on." : ".");
+                } catch (e) { status.textContent = e.message; }
+            });
+            async function mint(mode) {
+                status.textContent = "Minting " + mode + " QR key…";
+                try {
+                    await sxShareToDiscord(pid, {
+                        scope: dlg.querySelector("[data-share-scope]").value,
+                        discordUserId: dlg.querySelector("[data-share-discord-id]").value,
+                        autoUpdate: dlg.querySelector("[data-share-auto]").checked });
+                    const entry = await sxMintQrKey(pid, { mode,
+                        label: dlg.querySelector("[data-key-label]").value.trim() || undefined,
+                        recipientKeyText: dlg.querySelector("[data-key-recipient]").value.trim() || undefined });
+                    shown = Number.MAX_SAFE_INTEGER;
+                    await renderKeys();
+                    status.textContent = entry.pushed
+                        ? "QR key minted and tracked by Steward."
+                        : "QR key minted; Steward push queued — it retries automatically. " + entry.pushError;
+                } catch (e) { status.textContent = e.message; }
+            }
+            dlg.querySelector("[data-key-permanent]").addEventListener("click", () => mint("permanent"));
+            dlg.querySelector("[data-key-temporary]").addEventListener("click", () => mint("temporary"));
+            dlg.querySelector("[data-key-revoke]").addEventListener("click", async () => {
+                const keys = sxLocalJson(SX_QR_KEYS_KEY, []).filter(k => k.profileId === profileId);
+                const k = keys[Math.max(0, Math.min(shown, keys.length - 1))];
+                if (!k) return;
+                await sxRevokeQrKey(k);
+                status.textContent = "Revoked " + k.label + " — Steward refuses it now.";
+                renderKeys();
+            });
+            dlg.querySelector("[data-load-go]").addEventListener("click", async () => {
+                status.textContent = "Loading from Discord…";
+                try {
+                    const got = await sxLoadFromDiscord(dlg.querySelector("[data-load-code]").value);
+                    status.textContent = "Loaded " + (got.name || "profile") + " from Discord.";
+                    sxShowStatusToast(status.textContent);
+                } catch (e) { status.textContent = e.message; }
+            });
+            dlg.querySelector("[data-share-close]").addEventListener("click", () => dlg.close());
+            dlg.addEventListener("close", () => dlg.remove());
+            dlg.showModal();
+            renderKeys();
+            sxFlushStewardQueue().catch(() => {});
+        }
+        window.SX.sxDiscordShareDialog = sxDiscordShareDialog;
+
         async function sxHaltQrCamera() {
             Bx && cancelAnimationFrame(Bx), Bx = 0, Ox && (Ox.getTracks().forEach(e => e.stop()), 
             Ox = null), Rx.srcObject = null, Dx.hidden = !0;

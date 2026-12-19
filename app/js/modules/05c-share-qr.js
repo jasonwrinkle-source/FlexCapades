@@ -922,12 +922,34 @@
             }(h, d, f, 36, y, y, 1.2), h.restore(), h.strokeStyle = "#59645d", h.lineWidth = 5, 
             h.strokeRect(f, 36, y, y), h.textBaseline = "top", h.fillStyle = "#d7bd55", h.font = `700 25px ${l}`, 
             h.fillText("SYNC CARD · FRONT", 72, 58), h.fillStyle = g, h.font = `700 56px ${l}`, 
-            sxDrawWrappedLines(h, o, 72, 98, 760, 62, 2), await c(28, "Building card front", "Creating the scan-to-import code…");
-            const b = "https://" + (window.SX.SX_SKIN_PREFIX || "sex") + ".capades.io/#app/scan", v = await sxRenderSingleQr(b, 720);
+            sxDrawWrappedLines(h, o, 72, 98, 760, 62, 2), await c(28, "Building card front", "Creating the Discord QR key…");
+            // Sync card = Discord QR key (2026-12-19): the front code is
+            // a permanent, revocable QR key — scanning loads the current
+            // profile from Discord (Steward), images included, instead
+            // of carrying the whole profile in numbered codes. Sex-map
+            // and blind/reveal cards keep the app-scan code (vanilla
+            // law; reveal carries no identity). If Steward is
+            // unreachable the key still mints and its push retries.
+            let sxDiscordKey = null;
+            const sxCardSkin = String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase();
+            if (i && !a && !/^sex/.test(sxCardSkin)) {
+                try {
+                    if (!window.SX.sxMintQrKey && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+                    if (!window.SX.sxMintQrKey && window.SX.sxLoadImporters) await window.SX.sxLoadImporters();
+                    if (window.SX.sxShareToDiscord && window.SX.sxMintQrKey) {
+                        await window.SX.sxShareToDiscord(e, {});
+                        sxDiscordKey = await window.SX.sxMintQrKey(e, { mode: "permanent", label: "Sync card" });
+                    }
+                } catch (err) { sxDiscordKey = null; }
+            }
+            const b = sxDiscordKey
+                ? "https://capades.io/profile-offer/#" + sxDiscordKey.token
+                : "https://" + (window.SX.SX_SKIN_PREFIX || "sex") + ".capades.io/#app/scan";
+            const v = await sxRenderSingleQr(b, 720);
             h.fillStyle = "#fff", h.fillRect(76, 236, 748, 748), h.imageSmoothingEnabled = !1, 
             h.drawImage(v, 100, 260, 700, 700), h.imageSmoothingEnabled = !0, h.textAlign = "center", 
-            h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText("Scan to import this card", 450, 996), 
-            h.font = `600 24px ${l}`, h.fillStyle = m, h.fillText(b, 450, 1054);
+            h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText(sxDiscordKey ? "Scan to load from Discord" : "Scan to import this card", 450, 996), 
+            h.font = `600 24px ${l}`, h.fillStyle = m, h.fillText(sxDiscordKey ? "capades.io/profile-offer · permanent QR key" : b, 450, 1054);
             await window.SX.sxLoadImporters();
             const sxCardProfile = sxSerializeCardPayload(e, u, o, i, a);
             // Actuals ride the card only under the explicit D028
@@ -948,8 +970,8 @@
                 payload: w,
                 vcard: k
             };
-            await c(52, "Checking card size", "Seeing whether this profile fits a Sync card…");
-            const sxCardEncoded = await sxEncodeShareToken(e, u, i, a, !0, !a && n.includeActual === true), sxCardFit = function(e) {
+            await c(52, "Checking card size", sxDiscordKey ? "Discord QR key minted — no numbered codes needed…" : "Seeing whether this profile fits a Sync card…");
+            const sxCardEncoded = sxDiscordKey ? "" : await sxEncodeShareToken(e, u, i, a, !0, !a && n.includeActual === true), sxCardFit = sxDiscordKey ? { parts: [], size: 600, columns: 1 } : function(e) {
                 const t = chunkPayload(e, {
                     chunkCount: 2
                 });
@@ -1009,19 +1031,23 @@
                 C = sxDrawWrappedLines($, `${e.label}: ${e.user}`, 550, C, 578, 31, 2) + 9;
             }) : ($.fillStyle = m, $.font = `500 22px ${l}`, $.fillText("No contact details included.", 550, C));
             const M = sxCardFit, I = M.parts, P = [];
-            for (let e = 0; e < I.length; e++) await c(58 + Math.round(22 * (e + 1) / I.length), "Building profile codes", `Creating profile code ${e + 1} of ${I.length}…`), 
-            P.push(await sxRenderSingleQr(I[e], 900, {
-                version: M.maxVersion,
-                errorCorrectionLevel: M.errorCorrectionLevel
-            })), await new Promise(e => t.setTimeout(e, 0));
-            const L = P.length, T = M.columns, F = Math.ceil(L / T), N = M.size, _ = 2 === L ? 0 : 48, D = N + 58, R = Math.max(650, Math.min(780, C + 34)), O = R + 56;
-            $.fillStyle = g, $.textAlign = "left", $.font = `700 32px ${l}`, $.fillText("Profile data", 72, R), 
-            $.fillStyle = m, $.font = `500 20px ${l}`, $.fillText(`Scan all ${L} numbered codes in any order.`, 280, R + 8), 
+            if (sxDiscordKey) {
+                P.push(await sxRenderSingleQr(b, 900));
+            } else {
+                for (let e = 0; e < I.length; e++) await c(58 + Math.round(22 * (e + 1) / I.length), "Building profile codes", `Creating profile code ${e + 1} of ${I.length}…`), 
+                P.push(await sxRenderSingleQr(I[e], 900, {
+                    version: M.maxVersion,
+                    errorCorrectionLevel: M.errorCorrectionLevel
+                })), await new Promise(e => t.setTimeout(e, 0));
+            }
+            const L = P.length, T = M.columns, F = Math.ceil(L / T), N = sxDiscordKey ? 760 : M.size, _ = 2 === L ? 0 : 48, D = N + 58, R = Math.max(650, Math.min(780, C + 34)), O = R + 56;
+            $.fillStyle = g, $.textAlign = "left", $.font = `700 32px ${l}`, $.fillText(sxDiscordKey ? "Load from Discord" : "Profile data", 72, R), 
+            $.fillStyle = m, $.font = `500 20px ${l}`, $.fillText(sxDiscordKey ? "One permanent QR key — current profile, images included." : `Scan all ${L} numbered codes in any order.`, sxDiscordKey ? 430 : 280, R + 8), 
             P.forEach((e, t) => {
                 const n = Math.floor(t / T), i = t % T, a = Math.min(T, L - n * T), r = a * N + (a - 1) * _, o = (S.width - r) / 2 + i * (N + _), s = O + n * D;
                 $.fillStyle = "#fff", $.fillRect(o, s, N, N), $.imageSmoothingEnabled = !1, $.drawImage(e, o, s, N, N), 
                 $.imageSmoothingEnabled = !0, $.textAlign = "center", $.fillStyle = g, $.font = `700 23px ${l}`, 
-                $.fillText(`Profile data · ${t + 1} of ${L}`, o + N / 2, s + N + 17);
+                $.fillText(sxDiscordKey ? "Discord QR key · permanent, revocable" : `Profile data · ${t + 1} of ${L}`, o + N / 2, s + N + 17);
             });
             const B = Math.max(O + F * D + 20, R + 120);
             if (B <= 1980) {

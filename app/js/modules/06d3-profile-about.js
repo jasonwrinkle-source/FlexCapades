@@ -828,7 +828,16 @@
                 if (window.SX.sxDiscordOfferViaQr) window.SX.sxDiscordOfferViaQr(Hy);
                 else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxDiscordOfferViaQr && window.SX.sxDiscordOfferViaQr(Hy));
             });
-            syncRow.appendChild(offerBtn); host.appendChild(syncRow);
+            syncRow.appendChild(offerBtn);
+            const shareBtn = document.createElement("button");
+            shareBtn.type = "button"; shareBtn.className = "action-btn primary";
+            shareBtn.textContent = "Share to Discord";
+            shareBtn.title = "Preferred sharing: push this profile to Steward, mint permanent sync-card or temporary QR keys, load profiles from Discord.";
+            shareBtn.addEventListener("click", () => {
+                if (window.SX.sxDiscordShareDialog) window.SX.sxDiscordShareDialog(Hy);
+                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxDiscordShareDialog && window.SX.sxDiscordShareDialog(Hy));
+            });
+            syncRow.appendChild(shareBtn); host.appendChild(syncRow);
             const pending = api.pendingDeviceClaims ? api.pendingDeviceClaims(profileUuid) : [];
             pending.forEach(claim => {
                 const row = document.createElement("p");

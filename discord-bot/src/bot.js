@@ -37,6 +37,19 @@ const profileDir = process.env.CAPADES_PROFILE_DIR ||
   join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'profiles');
 const profiles = new ProfileStore(profileDir);
 const offers = new OfferStore(profileDir);
+// Steward mailbox: "Share to Discord" pushes from the app land here
+// (the bot is outbound-only, so capades.io holds the mailbox and this
+// bot proxies claims, gets, and QR-key tracking from Discord).
+const mailboxUrl = process.env.CAPADES_MAILBOX_URL ||
+  'https://capades.io/hosted/api/discord-profile.php';
+async function mailbox(payload) {
+  const r = await fetch(mailboxUrl, { method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(payload), signal: AbortSignal.timeout(20000) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j?.ok) throw new Error(j?.error || `Steward mailbox failed (${r.status})`);
+  return j;
+}
 // Profile reply with the avatar as embed thumbnail (attachment://).
 // Returns { embeds, avatarFile } — avatarFile rides in files[].
 function profileEmbed(record, description) {
@@ -89,6 +102,7 @@ export const commands = [
     .addSubcommand(s => s.setName('claim').setDescription('Claim a profile offered by QR code, sealed to your key')
       .addStringOption(o => o.setName('code').setDescription('Offer code from the QR landing page').setRequired(true))
       .addStringOption(o => o.setName('key').setDescription('Your recipient key code (only for bearer sync-card offers)')))
+    .addSubcommand(s => s.setName('keys').setDescription('Your QR keys Steward tracks (permanent cards + temporary)'))
     .addSubcommand(s => s.setName('offer').setDescription('Offer your stored profile to a member, sealed to their registered key')
       .addUserOption(o => o.setName('user').setDescription('Recipient member').setRequired(true))
       .addStringOption(o => o.setName('skin').setDescription('Map to offer (default: first stored map)'))),
@@ -197,7 +211,15 @@ async function profileCommand(ix, sub) {
   } else if (sub === 'get') {
     const target = ix.options.getUser('user') ?? ix.user;
     const record = await profiles.load(guildId, target.id);
-    if (!record) return ix.reply({ content: target.id === ix.user.id ? 'No profile stored yet — /profile share first.' : 'That member has not shared a profile here.', ephemeral: true });
+    if (!record) {
+      try {
+        const got = await mailbox({ action: 'fetch-discord', discordUserId: target.id });
+        const buf = Buffer.from(got.profileJson, 'utf8');
+        return ix.reply({ content: `**${got.name}** [${(got.skins || [got.skin]).join(', ')}] — shared to Discord from the app. Save the file, then in the app: + → Scan / Import.`,
+          files: [new AttachmentBuilder(buf, { name: 'profile.capadesio' })], ephemeral: true });
+      } catch { /* fall through to the plain message */ }
+      return ix.reply({ content: target.id === ix.user.id ? 'No profile stored yet — Share to Discord in the app, or /profile share here.' : 'That member has not shared a profile here.', ephemeral: true });
+    }
     if (!canFetch(record, ix.user.id)) return ix.reply({ content: 'That profile is private — only its owner can fetch it.', ephemeral: true });
     const files = [new AttachmentBuilder(record.profileBuf, { name: record.profileFile })];
     if (record.pictureBuf) files.push(new AttachmentBuilder(record.pictureBuf, { name: record.pictureFile }));
@@ -229,7 +251,15 @@ async function profileCommand(ix, sub) {
     await ix.deferReply({ ephemeral: true });
     const offer = parseOfferToken(ix.options.getString('code'));
     const record = await profiles.findByProfileId(guildId, offer.profileId, offer.skin);
-    if (!record) throw new Error('that profile has not been shared with Steward here — its owner shares it first with /profile share');
+    if (!record) {
+      // App-shared profile: Steward's mailbox holds it and seals the claim.
+      const supplied0 = ix.options.getString('key');
+      const recipientPub0 = offer.recipientPub || (supplied0 ? parseKeyCode(supplied0) : null);
+      if (!recipientPub0) throw new Error('add key:<your recipient key code from Edit profile> so it seals to you');
+      const got = await mailbox({ action: 'claim', code: ix.options.getString('code'), recipientPub: recipientPub0 });
+      return ix.editReply({ content: `**${got.name}** (${got.skin}) — sealed to your key; only your device can open it. Save the file, then in the app: + → Scan / Import → choose it.`,
+        files: [new AttachmentBuilder(Buffer.from(JSON.stringify(got.sealed), 'utf8'), { name: 'sealed-profile.capadesio' })] });
+    }
     if (offer.ownerDiscordId && String(offer.ownerDiscordId) !== String(record.ownerId)) {
       throw new Error('that offer does not match the stored profile owner — nothing shared');
     }
@@ -246,7 +276,7 @@ async function profileCommand(ix, sub) {
       if (!supplied) throw new Error('bearer offer: add key:<your recipient key code from Edit profile> so it seals to you');
       recipientPub = parseKeyCode(supplied);
     }
-    await offers.claimNonce(guildId, offer.nonce, offer.exp);
+    if (!offer.reusable) await offers.claimNonce(guildId, offer.nonce, offer.exp);
     const sealed = sealProfile(record.profileBuf, recipientPub, { skin: offer.skin, name: record.name });
     const claimEmbed = profileEmbed(record,
       `${offer.skin} — sealed to your recipient key; only your device can open it. Save the file, then in the app: + → Scan / Import → choose it.`);
@@ -272,6 +302,17 @@ async function profileCommand(ix, sub) {
         ...(offerEmbed.avatarFile ? [offerEmbed.avatarFile] : [])] })
       .catch(() => { throw new Error('could not DM that member — they may have DMs closed'); });
     await ix.editReply(`Offered **${record.name}** (${skin}) to <@${target.id}>, sealed to their key.`);
+  } else if (sub === 'keys') {
+    await ix.deferReply({ ephemeral: true });
+    const got = await mailbox({ action: 'key-index', discordUserId: ix.user.id });
+    const lines = (got.keys || []).map(k =>
+      `• **${k.label || k.keyId}** — ${k.mode}${k.reusable ? ', reusable' : ', one claim'} · ${k.skin}` +
+      ` · ${k.revoked ? 'REVOKED' : k.exp && k.exp < Date.now() ? 'expired' : 'active'}` +
+      ` · ${k.claims} claim${k.claims === 1 ? '' : 's'}` +
+      (k.mode === 'temporary' && k.exp ? ` · expires ${new Date(k.exp).toLocaleString()}` : ''));
+    await ix.editReply(lines.length
+      ? `QR keys Steward tracks for you:\n${lines.join('\n')}\nMint/revoke them in the app: Edit profile → Share to Discord → QR keys.`
+      : 'No QR keys tracked for you yet — mint them in the app: Edit profile → Share to Discord → QR keys. (Bind your Discord user ID there so Steward can list yours.)');
   } else if (sub === 'delete') {
     const gone = await profiles.remove(guildId, ix.user.id);
     await ix.reply({ content: gone ? 'Stored profile and picture deleted.' : 'Nothing stored to delete.', ephemeral: true });

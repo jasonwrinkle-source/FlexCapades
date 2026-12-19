@@ -89,3 +89,19 @@ test('avatar thumbnail extracted from profile photos', async () => {
   const bare = { ...profile, photos: [] };
   assert.equal(extractAvatar(Buffer.from(JSON.stringify(bare))), null);
 });
+
+test('v2 QR keys: permanent reusable and temporary verify; label tamper refuses', () => {
+  const owner = ecKeys();
+  const perm = parseOfferToken(makeToken(owner, null, {
+    keyId: 'qrk-1', mode: 'permanent', reusable: true, label: 'Sync card',
+    exp: Date.now() + 365 * 24 * 3600 * 1000 }));
+  assert.equal(perm.mode, 'permanent');
+  assert.equal(perm.reusable, true);
+  const temp = parseOfferToken(makeToken(owner, null, {
+    keyId: 'qrk-2', mode: 'temporary', reusable: false, label: 'Phone display' }));
+  assert.equal(temp.reusable, false);
+  const bad = JSON.parse(Buffer.from(makeToken(owner, null, {
+    keyId: 'qrk-3', mode: 'permanent', reusable: true, label: 'Sync card' }), 'base64url').toString());
+  bad.label = 'Forged card';
+  assert.throws(() => parseOfferToken(b64u(JSON.stringify(bad))), /signature/);
+});
