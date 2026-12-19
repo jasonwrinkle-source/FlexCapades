@@ -439,12 +439,52 @@
   const key = 'capades.appeal.v1';
   let marks = {};
   try { marks = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch { marks = {}; }
-  const markedFirst = [...seeds].sort((a, b) => {
+  let ordered = [...seeds].sort((a, b) => {
     const am = Number.isFinite(marks[a.skin + '/' + a.topic]) ? 0 : 1;
     const bm = Number.isFinite(marks[b.skin + '/' + b.topic]) ? 0 : 1;
     return am - bm || Math.random() - .5;
   });
-  let shown = Math.min(8, markedFirst.length);
+  let shown = Math.min(8, ordered.length);
+  // #path/<skin>/<topic> (Start a path here): exact eligible public
+  // topic shown first, once, unmarked until chosen; saved marks untouched.
+  function pathTarget() {
+    const m = /^#path\/([a-z]+)\/([a-z0-9]+)$/.exec(window.location.hash || '');
+    if (!m) return null;
+    const skin = m[1], topic = m[2];
+    if (!catalog[skin] || catalog[skin].isAdult) return {unsupported: true};
+    return {skin, topic};
+  }
+  function pinFirst(seed) {
+    ordered = [seed, ...ordered.filter(x => !(x.skin === seed.skin && x.topic === seed.topic))];
+    if (!seeds.some(x => x.skin === seed.skin && x.topic === seed.topic)) seeds.push(seed);
+    shown = Math.max(shown, 1);
+    render();
+  }
+  async function applyPath() {
+    const t = pathTarget();
+    if (!t) return;
+    if (t.unsupported) { el('notice').textContent = 'That path link is not supported here — explore the questions below.'; return; }
+    const seed = seeds.find(x => x.skin === t.skin && x.topic === t.topic);
+    if (seed) { pinFirst(seed); return; }
+    try {
+      const res = await fetch('/hosted/data/skins/' + t.skin + '.json');
+      if (!res.ok) throw new Error('catalog');
+      const data = await res.json();
+      let found = null;
+      (function visit(g) {
+        for (const row of (g.topics || [])) if (row.id === t.topic) found = row;
+        for (const c of [...(g.categories || []), ...(g.subcategories || [])]) visit(c);
+      })(data);
+      if (!found) throw new Error('topic');
+      const poles = (found.poles || []).map(x => x.label).filter(Boolean);
+      pinFirst({skin: t.skin, topic: t.topic, name: found.name, question: found.question,
+        poles: poles.length ? poles : [found.give_label, found.receive_label].filter(Boolean),
+        map: catalog[t.skin].name, prefix: catalog[t.skin].prefix});
+    } catch {
+      el('notice').textContent = 'That path link could not be opened — explore the questions below.';
+    }
+  }
+  window.addEventListener('hashchange', applyPath);
 
   function save() {
     try { localStorage.setItem(key, JSON.stringify(marks)); } catch {}
@@ -497,11 +537,11 @@
     return article;
   }
   function render() {
-    el('cards').replaceChildren(...markedFirst.slice(0, shown).map(card));
-    el('more').hidden = shown >= markedFirst.length;
+    el('cards').replaceChildren(...ordered.slice(0, shown).map(card));
+    el('more').hidden = shown >= ordered.length;
     refreshPrompt();
   }
-  el('more').onclick = () => { shown = Math.min(markedFirst.length, shown + 8); render(); };
+  el('more').onclick = () => { shown = Math.min(ordered.length, shown + 8); render(); };
   el('clear').onclick = () => { marks = {}; save(); render(); el('notice').textContent = 'Marks cleared.'; };
   el('copy').onclick = async () => {
     const text = buildPrompt(seeds, marks);
@@ -517,6 +557,7 @@
   };
   if (!seeds.length) el('cards').textContent = 'The Hot List could not load. Explore one map instead.';
   render();
+  applyPath();
 })();
 </script>
 <script>

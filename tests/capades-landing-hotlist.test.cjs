@@ -75,3 +75,13 @@ assert.ok(!html.includes('see where they overlap. That overlap is common ground'
   'stale overlap definition of Cross gone');
 
 console.log('capades landing hotlist: appeal-only seeds, early LLM handoff, no planned walk, TaxoPolemics measures current');
+
+// #path/<skin>/<topic>: exact eligible public topic first, once, unmarked.
+for (const present of ['pathTarget', 'applyPath', "addEventListener('hashchange', applyPath)",
+  'catalog[skin].isAdult', '/hosted/data/skins/', 'That path link is not supported here',
+  'ordered.filter(x => !(x.skin === seed.skin']) {
+  assert.ok(html.includes(present), `path link handling carries: ${present}`);
+}
+assert.ok(!/applyPath[\s\S]{0,2000}marks\[/.test(html.split('async function applyPath')[1].split('window.addEventListener')[0]),
+  'path link creates no mark');
+console.log('capades landing path: #path topic pinned first, fallback, no auto-mark');
