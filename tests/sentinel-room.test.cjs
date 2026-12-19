@@ -995,10 +995,24 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "guest topic/widget renders before Room details disclosure");
   assert.match(cssSrc, /body\.sx-room-guest-focus #safetyDialog \.safety-sections>\*:not\(#sxSentinelRoom\)\{display:none!important\}/);
 
-  // ---- Opt-in rating sharing: private default, host/group,
-  // agenda/all-map scope, Veil override, revoke ----
-  assert.match(roomSrc, /title="Private by default\. Opt in only if you want/, "rating-sharing explanation lives in tooltip");
+  // ---- Rating sharing: client profile relays to host by
+  // default within allowed extent; wider opt-in, Veil, revoke ----
+  assert.match(roomSrc, /title="Client profiles relay to the host by default/, "rating-sharing explanation lives in tooltip");
   assert.ok(!roomSrc.includes("<strong>Rating sharing</strong> — private by default"), "no rating-sharing explanation in body");
+  assert.deepStrictEqual(
+    room.defaultJoinShareConsent({ distribution: "host" }, "host-1", {}),
+    { audience: "host", scope: "agenda", veiled: false, seq: 1,
+      hostId: "host-1", detailFields: [] },
+    "join default: host audience, agenda scope, no detail fields");
+  assert.strictEqual(room.defaultJoinShareConsent(
+    { distribution: "group" }, "host-1", {}).audience, "host",
+    "never group by default, even in a group room");
+  assert.strictEqual(room.defaultJoinShareConsent(
+    { distribution: "host" }, "host-1", { privateChoice: true }).audience,
+    "private", "Private tick at join stops the relay");
+  assert.strictEqual(room.defaultJoinShareConsent(
+    { distribution: "host" }, "host-1", { veiled: true }).audience,
+    "private", "Veil at join stops the relay");
   assert.match(roomSrc, /data-room-share-audience/, "sharing controls stay visible");
   assert.deepStrictEqual(room.defaultShareConsent(),
     { audience: "private", scope: "agenda", veiled: false, seq: 0, detailFields: [] });
@@ -1064,6 +1078,33 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   });
   assert.strictEqual(otherAda.ratings.xqu9999.a, 44, "explicit all-map scope shares outside topic");
   assert.strictEqual(otherAda.profile.ratings.xqu0076.a, 65);
+  // Host interface auto-load: a relayed client profile loads
+  // into the host interface automatically (no activation).
+  const loadedImports = [];
+  global.window = global.window || {};
+  global.window.Sexcapades2xProfiles = {
+    importData: (id, data, opts) => {
+      loadedImports.push({ id, data, opts }); return id; } };
+  shareHost.apply({ kind: "profile", from: "guest-share" }, {
+    name: "Ada", share: { audience: "host", scope: "agenda", seq: 4,
+      hostId: shareHost.me },
+    profile: { name: "Ada", fullName: "Ada Lovelace",
+      uuid: "11111111-2222-4333-8444-555555555555",
+      ratings: { xqu0076: { a: 70, b: null }, xqu9999: { a: 1, b: 1 } },
+      details: { about: "secret about" } },
+    chunk: { index: 0, count: 1 } });
+  assert.strictEqual(loadedImports.length, 1,
+    "host auto-loads the relayed client profile");
+  assert.strictEqual(loadedImports[0].data.profileName, "Ada Lovelace");
+  assert.strictEqual(loadedImports[0].data.ratings.xqu0076.a, 70);
+  assert.strictEqual(loadedImports[0].data.ratings.xqu9999, undefined,
+    "auto-load respects agenda scope extent");
+  assert.strictEqual(loadedImports[0].data.aboutMe, undefined,
+    "detail fields not relayed without per-field tick");
+  assert.strictEqual(loadedImports[0].opts.autoSelect, false,
+    "auto-load never activates/takes over the host seat");
+  assert.strictEqual(shareGuest.loadedProfileId, loadedImports[0].id);
+  delete global.window.Sexcapades2xProfiles;
   // Agenda-scope profile filters outside topics even if sent.
   const groupAgenda = { audience: "group", scope: "agenda", veiled: false, seq: 4 };
   otherGuest.apply({ kind: "profile", from: "guest-share" }, {
@@ -1200,7 +1241,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 
   // Controls + relay contract.
   const guestControls = room.sharingHtml(sender);
-  assert.match(guestControls, /Private — share nothing \(default\)/);
+  assert.match(guestControls, /Private — share nothing/);
   assert.match(guestControls, /Host only/);
   assert.match(guestControls, /Whole group/);
   // Scope select lives in Room details since 2026-12-17 cleanup.
@@ -1212,7 +1253,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   sender.info = { distribution: "host" };
   assert.ok(!room.sharingHtml(sender).includes("Whole group"),
     "host-only room offers no group audience");
-  assert.match(roomSrc, /private by default/);
+  assert.match(roomSrc, /relayed to the host by default/);
+  assert.match(roomSrc, /data-room-private/, "Private choice on the join screen");
   assert.match(roomSrc, /data-room-share-audience/);
   const relaySrc = fs.readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
   assert.match(relaySrc, /'share'/, "relay accepts sealed share/revoke envelopes");

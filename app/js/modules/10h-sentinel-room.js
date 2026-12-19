@@ -19,8 +19,11 @@
    Room choices, made at creation:
    - Holding the code is enough to join (default), or the host
      approves each joiner first.
-   - Rating sharing is opt-in per person and private by default.
-     The room only sets the widest audience a person may choose:
+   - A client profile relays to the host by default within the
+     allowed sharing extent (host audience, agenda scope, no
+     detail fields) and loads in the host interface; Private/
+     Veil at join or revoke inside stops it. Wider sharing is
+     opt-in per person. The room sets the widest audience:
      host only (default room policy), or whole group when the host
      configures profile sharing. Each person separately chooses
      private / host / group and agenda topics only (default) or
@@ -218,6 +221,25 @@
     function defaultShareConsent() {
         return { audience: "private", scope: "agenda", veiled: false, seq: 0, detailFields: [] };
     }
+    /* Client profile relayed to host by default (Jason,
+       2026-12-19): joining relays the client's profile to the
+       host within the allowed sharing extent — host audience
+       (never group by default), agenda-topic scope, no profile
+       detail fields unless the person ticks them — and the host
+       interface loads it automatically. The join screen says so
+       plainly, with Private and Veil choices right there, and
+       sharing controls revoke any time. */
+    function defaultJoinShareConsent(info, hostId, opts) {
+        opts = opts || {};
+        if (opts.veiled || opts.privateChoice) {
+            return normalizeShareConsent({ audience: "private",
+                scope: "agenda", veiled: !!opts.veiled, seq: 1 }, info);
+        }
+        var consent = normalizeShareConsent({ audience: "host",
+            scope: "agenda", veiled: false, seq: 1, detailFields: [] }, info);
+        if (hostId) consent.hostId = hostId;
+        return consent;
+    }
     function roomShareCeiling(info) {
         if (info && info.sharing && info.sharing.maxAudience === "group") return "group";
         if (info && info.sharing && info.sharing.maxAudience === "host") return "host";
@@ -291,6 +313,78 @@
         m.done = {};
         m.profile = null;
         m.details = null;
+    }
+    /* Host interface auto-load (Jason, 2026-12-19): a client
+       profile relayed within its sharing extent loads into the
+       host interface automatically — profile tabs / Stager —
+       without activating it or taking over the host seat. Same
+       profile UUID dedupes to the already-loaded copy. Revoke
+       clears the room-loaded copy's ratings/details. */
+    function hostLoadClientProfile(s, memberId) {
+        if (!s || s.role !== "host" || memberId === s.me) return null;
+        var m = s.members && s.members[memberId];
+        if (!m || !m.profile || m.veil || m.consoleOnly) return null;
+        var consent = normalizeShareConsent(m.share, s.info);
+        if (consent.veiled || consent.audience === "private") return null;
+        if (!shareRecipientAllows(s, memberId, consent)) return null;
+        var api = typeof window !== "undefined" ? window.Sexcapades2xProfiles : null;
+        if (!api || typeof api.importData !== "function") return null;
+        var uuid = m.profileUuid || (m.profile && m.profile.uuid) || null;
+        var loadedId = m.loadedProfileId ||
+            (uuid ? "room-" + String(uuid).slice(0, 13) : "room-" + memberId);
+        var details = sanitizeProfileDetails(m.details, consent.detailFields);
+        var data = {
+            app: "capades", version: 16,
+            profileName: (m.profile && m.profile.fullName) || m.name,
+            skin: (s.info && s.info.skin) ||
+                (typeof window !== "undefined" && window.SX &&
+                 window.SX.SX_ACTIVE_SKIN) || undefined,
+            identity: uuid ? { id: uuid,
+                defaultName: (m.profile && m.profile.fullName) || m.name } : undefined,
+            profileUuid: uuid || undefined,
+            ratings: cloneJson(m.profile.ratings || {})
+        };
+        if (details.about) data.aboutMe = details.about;
+        if (details.basics) {
+            data.gender = details.basics.gender;
+            data.pronouns = details.basics.pronouns;
+            data.orientation = details.basics.orientation;
+            data.role = details.basics.role;
+        }
+        if (details.labels) data.labels = details.labels;
+        if (details.ageLocation) {
+            data.age = details.ageLocation.age;
+            data.location = details.ageLocation.location;
+        }
+        if (details.terms) data.terms = details.terms;
+        if (details.contact) data.contact = details.contact;
+        m.loadedProfileId = loadedId;
+        m.roomLoadedProfile = true;
+        try {
+            var result = api.importData(loadedId, data,
+                { autoSelect: false, rememberRestore: true });
+            if (result && typeof result.then === "function") {
+                result.then(function (id) {
+                    if (typeof id === "string" && id) m.loadedProfileId = id;
+                }).catch(function () {});
+            } else if (typeof result === "string" && result) {
+                m.loadedProfileId = result;
+            }
+        } catch (e) { /* room copy still held in member profile */ }
+        return m.loadedProfileId;
+    }
+    function hostClearLoadedClientProfile(s, memberId) {
+        if (!s || s.role !== "host") return;
+        var m = s.members && s.members[memberId];
+        if (!m || !m.roomLoadedProfile || !m.loadedProfileId) return;
+        var api = typeof window !== "undefined" ? window.Sexcapades2xProfiles : null;
+        if (!api || typeof api.importData !== "function") return;
+        try {
+            api.importData(m.loadedProfileId, {
+                app: "capades", version: 16,
+                profileName: m.name, ratings: {}
+            }, { autoSelect: false, rememberRestore: true });
+        } catch (e) { /* shared room copy already cleared */ }
     }
     function shareConsentLabel(consent) {
         consent = normalizeShareConsent(consent, null);
@@ -3201,7 +3295,15 @@
             case "admit":
                 m = this.member(msg.who);
                 m.admitted = true;
-                if (msg.who === this.me) this.admitted = true;
+                if (msg.who === this.me) {
+                    var wasAdmitted = this.admitted;
+                    this.admitted = true;
+                    if (!wasAdmitted && this.share &&
+                        this.share.audience !== "private" && !this.veil &&
+                        typeof this.onNewAdmitted === "function") {
+                        this.onNewAdmitted([this.me]);
+                    }
+                }
                 break;
             case "reject":
                 if (msg.who === this.me) { this.rejected = true; }
@@ -3231,6 +3333,13 @@
                         this.share.audience === "group" && !this.veil &&
                         typeof this.onNewAdmitted === "function") {
                         this.onNewAdmitted(newlyAdmitted);
+                    }
+                    var selfSeat = this.members[this.me];
+                    if (selfSeat && selfSeat.admitted && !this._shareSentOnAdmit &&
+                        this.share && this.share.audience !== "private" &&
+                        !this.veil && typeof this.onNewAdmitted === "function") {
+                        this._shareSentOnAdmit = true;
+                        this.onNewAdmitted([this.me]);
                     }
                 }
                 break;
@@ -3308,7 +3417,12 @@
                 if (nextShare.audience !== prevShare.audience ||
                     nextShare.scope !== prevShare.scope || nextShare.veiled ||
                     JSON.stringify(nextShare.detailFields) !== JSON.stringify(prevShare.detailFields)) {
-                    if (env.from !== this.me) clearSharedMember(m);
+                    if (env.from !== this.me) {
+                        clearSharedMember(m);
+                        if (nextShare.audience === "private" || nextShare.veiled) {
+                            hostClearLoadedClientProfile(this, env.from);
+                        }
+                    }
                 }
                 m.share = nextShare;
                 m.veil = nextShare.veiled;
@@ -3344,6 +3458,12 @@
                     m.ratings[msg.topicId] = cloneJson(msg.rating);
                     m.done[msg.topicId] = true;
                 }
+                if (m.profile) {
+                    m.profile.ratings = m.profile.ratings || {};
+                    if (msg.rating == null) delete m.profile.ratings[msg.topicId];
+                    else m.profile.ratings[msg.topicId] = cloneJson(msg.rating);
+                    hostLoadClientProfile(this, env.from);
+                }
                 break;
             }
             case "profile": {
@@ -3375,12 +3495,19 @@
                 m.name = msg.name || incoming.name || m.name;
                 var mergedRatings = replace ? {} : cloneJson((m.profile && m.profile.ratings) || {});
                 Object.keys(filtered).forEach(function (tid) { mergedRatings[tid] = filtered[tid]; });
-                m.profile = { name: m.name, ratings: mergedRatings };
+                m.profile = { name: m.name,
+                    fullName: incoming.fullName || m.name,
+                    uuid: incoming.uuid || m.profileUuid || null,
+                    ratings: mergedRatings };
+                if (incoming.uuid && !m.profileUuid) m.profileUuid = incoming.uuid;
                 m.details = sanitizeProfileDetails(incoming.details, profileShare.detailFields);
                 Object.keys(filtered).forEach(function (tid) {
                     m.ratings[tid] = cloneJson(filtered[tid]);
                     m.done[tid] = true;
                 });
+                if (!chunk || Number(chunk.index) >= Number(chunk.count) - 1) {
+                    hostLoadClientProfile(this, env.from);
+                }
                 break;
             }
             case "nudge": {
@@ -6835,10 +6962,11 @@
                       "). Change Join as profile above if that is not you. "
                     : "Joining as a guest creates a new profile on this device under your name above. ") +
                 "</span>" +
-                "Your ratings are <strong>private by default</strong> — joining shares nothing. " +
+                "By default your profile name and <strong>agenda-topic ratings are relayed to the host</strong> and load in the host interface — other guests never receive yours. " +
+                "Tick Private or Veil below to stop that, widen or revoke sharing any time inside the room" +
                 (roomShareCeiling(info) === "group"
-                    ? "Inside the room you may opt in to share agenda-topic ratings (or explicitly all-map) with the host or the whole group, and revoke any time."
-                    : "Inside the room you may opt in to share agenda-topic ratings (or explicitly all-map) with the host only, and revoke any time; other guests never receive yours.") + " " +
+                    ? " (whole-group and all-map sharing are explicit choices there)."
+                    : " (all-map sharing is an explicit choice there).") + " " +
                 (info.approval ? "The host approves each joiner before they take part."
                                : "Holding the code is enough to join.") +
                 (s.agenda ? " Agenda: <strong>" + esc(s.agenda.source) + "</strong>, " +
@@ -6853,6 +6981,7 @@
                       }).join("") + "</select></label>" +
                       ''
                     : "") +
+                '<label class="safety-pre-item"><input type="checkbox" data-room-private> <span>Private: do not relay my profile to the host</span></label>' +
                 '<label class="safety-pre-item"><input type="checkbox" data-room-veil> <span>Veil: keep my values and completion private — this overrides any sharing choice</span></label>' +
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-confirm-join>Join this room</button></div>';
             status(opts.fromQr ? "QR captured. Choose Join as profile, then tap Join this room." : "Choose Join as profile, check the room details, then join.");
@@ -6957,9 +7086,11 @@
         if (s.preregEntryId) persistPreregClaim(s.code, s.profileUuid, s.preregEntryId);
         var veilBox = card.querySelector("[data-room-veil]");
         s.veil = !!(veilBox && veilBox.checked);
-        s.share = normalizeShareConsent(
-            { audience: "private", scope: "agenda", veiled: s.veil, seq: 0 }, s.info);
-        s.shareSeq = 0;
+        var privateBox = card.querySelector("[data-room-private]");
+        s.share = defaultJoinShareConsent(s.info, s.hostId,
+            { veiled: s.veil,
+              privateChoice: !!(privateBox && privateBox.checked) });
+        s.shareSeq = s.share.seq;
         s.onNewAdmitted = function () { sendShareSnapshot(s); };
         makeKeyPair().then(function (pair) {
             s.pair = pair;
@@ -6979,11 +7110,17 @@
             self.consoleOnly = false;
             self.share = cloneJson(s.share); self.veil = s.veil;
             if (!s.info.approval) { s.admitted = true; self.admitted = true; }
+            if (s.admitted && s.share.audience !== "private" && !s.veil) {
+                s._shareSentOnAdmit = true;
+                sendShareSnapshot(s);
+            }
             s.startPolling();
             renderLive();
             status((s.resumedSeat ? "Welcome back — same seat resumed as " + s.name + ". " : "") +
                 (s.info.approval && !s.admitted ? "Waiting for the host to approve you… " : "You are in. Follow the host's step. ") +
-                "Your ratings are private unless you opt in to sharing below.");
+                (s.share.audience === "private" || s.veil
+                    ? "Your profile is not relayed to the host."
+                    : "Your profile and agenda-topic ratings are relayed to the host by default; revoke or widen sharing below."));
         }).catch(function (e) {
             // Roster cap (402) and other refusals land here with the
             // relay's plain-words prompt, buy link included.
@@ -7347,7 +7484,10 @@
             chain = chain.then(function () {
                 return postSharePayload(s, "profile", {
                     name: s.name,
-                    profile: { name: s.name, ratings: part, details: i === 0 ? ownProfileDetails(consent) : {} },
+                    profile: { name: s.name,
+                        fullName: (ownProfileIdentity() || {}).name || s.name,
+                        uuid: s.profileUuid || null,
+                        ratings: part, details: i === 0 ? ownProfileDetails(consent) : {} },
                     share: cloneJson(consent),
                     chunk: { index: i, count: chunks.length }
                 });
@@ -7402,7 +7542,7 @@
                 ? "Veil on — your ratings, profile details and completion are private; any shared room copy was revoked."
                 : next.audience === "private"
                     ? "Rating sharing revoked — your ratings are private in this room."
-                    : "Sharing opted in: " + shareConsentLabel(next) +
+                    : "Sharing set: " + shareConsentLabel(next) +
                         ". You can revoke any time.");
             renderLive(true);
             return Object.assign({ ok: true, share: cloneJson(next) }, res || {});
@@ -8016,7 +8156,7 @@
             .filter(function (m) { return m.admitted && !m.consoleOnly; });
         var lines = [];
         lines.push("Device room: " + (s.role === "host" ? "host phone" : "joined phone") +
-            "; rating sharing=private by default, opt-in ceiling=" +
+            "; client profiles relay to host by default (agenda scope), sharing ceiling=" +
             roomShareCeiling(s.info) +
             "; agenda=" + (s.agenda ? s.agenda.source : "manual questions") +
             (s.agenda && s.agenda.operation ? "; operation=" + s.agenda.operation : ""));
@@ -8335,7 +8475,7 @@
                 ? "HOST CONSOLE ONLY: the host device running this room claims no rating profile. Never ask that device to rate, confirm a ghost, tag reasons, or export a receipt, and never record a rating for the host console. Participants rate on their own phones; the host person may also be a participant from another phone if that seat is live."
                 : "",
             skin === "sexcapades"
-                ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Ratings stay private by default; never pressure anyone to share, and consent to discuss a topic is never consent to do anything else."
+                ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Client profiles relay to the host by default within the allowed extent; never pressure anyone to share wider, and consent to discuss a topic is never consent to do anything else."
                 : "",
             "",
             "FACILITATOR VOICE BRIDGE — your chat prose does NOT reach the room by itself. Every reply meant for the room must ALSO be sent with speak_to_room(text=<the exact words to say aloud, plain speech, no markdown, no IDs, no machine blocks>, client_id=<stable id>, room_binding=\"" + bindingArg + "\") so the host device synthesizes it into the LiveKit voice room as the Facilitator. Keep each call to a few sentences (split long replies into sequential calls). Before each reply, call room_status and address picked_up_comments (hold-to-talk transcripts) by sender name. Verify speech_sync in room_status; posted_pending_host_ack means not yet accepted by the host device, and even confirmed means queued on the host device — never claim the room heard you unless the host confirms the bridge is on. Topic changes still require show_topic first, then speak_to_room.",
@@ -8390,7 +8530,7 @@
             .filter(function (m) { return m.admitted && !m.consoleOnly; });
         var tally = nudgeTally(s);
         var lines = [];
-        lines.push("Device room (aggregate only): rating sharing=private by default, opt-in ceiling=" +
+        lines.push("Device room (aggregate only): client profiles relay to host by default (agenda scope), sharing ceiling=" +
             roomShareCeiling(s.info) +
             "; agenda=" + (s.agenda ? s.agenda.source : "manual questions") +
             (s.agenda && s.agenda.operation ? "; operation=" + s.agenda.operation : "") +
@@ -10681,7 +10821,7 @@
         var consent = normalizeShareConsent(s.share, s.info);
         var ceiling = roomShareCeiling(s.info);
         var audienceOptions = '<option value="private"' +
-            (consent.audience === "private" ? " selected" : "") + '>Private — share nothing (default)</option>';
+            (consent.audience === "private" ? " selected" : "") + '>Private — share nothing</option>';
         if (s.role !== "host") {
             audienceOptions += '<option value="host"' +
                 (consent.audience === "host" ? " selected" : "") + '>Host only</option>';
@@ -10691,9 +10831,9 @@
                 (consent.audience === "group" ? " selected" : "") + '>Whole group</option>';
         }
         return '<div data-room-sharing style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong title="Private by default. Opt in only if you want ' +
+            '<p class="safety-hint" style="margin-top:0"><strong title="Client profiles relay to the host by default within the allowed extent. Change or revoke here; share wider only if you want ' +
             (ceiling === "group" ? 'the host or whole group' : 'the host') +
-            ' to see your ratings. Agenda topics only unless you explicitly choose all-map. Veil overrides sharing. Revoke any time; revoking clears the shared room copy." data-ui-tooltip="Private by default \u2014 opt in to share with ' +
+            ' to see your ratings. Agenda topics only unless you explicitly choose all-map. Veil overrides sharing. Revoke any time; revoking clears the shared room copy." data-ui-tooltip="Relayed to the host by default \u2014 change, widen, or revoke; share with ' +
             (ceiling === "group" ? 'the host or whole group' : 'the host') +
             '; Veil overrides; revoke clears the shared copy.">Rating sharing</strong></p>' +
             '<div class="safety-row">' +
@@ -11145,12 +11285,12 @@
                     : s.role === "host" ? '<strong>Host controls inherited</strong> — the QR/link below still joins this room'
                     : 'hosted by ' + esc(s.info.hostName || "the host")) + '<br>' +
                 (s.info.approval ? "Joiners wait for approval. " : "Holding the code is enough to join. ") +
-                "Ratings are private by default; participants may opt in to share with " +
-                (roomShareCeiling(s.info) === "group" ? "the host or the whole group." : "the host only.") + "</p>" +
+                "Client profiles relay to the host by default (agenda topics) and load here; participants may go private/Veil or share wider with " +
+                (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.") + "</p>" +
                 '<div data-room-qr></div><p class="safety-hint" data-room-link></p>';
         } else {
             headerHtml += '<p class="safety-hint">Room <strong>' + esc(s.code) + '</strong> · hosted by ' + esc(s.info.hostName || "the host") + " · " +
-                "ratings private by default; opt-in sharing with " +
+                "your profile relays to the host by default (agenda topics); change or widen sharing with " +
                 (roomShareCeiling(s.info) === "group" ? "host or group" : "host only") +
                 (s.admitted ? "" : " · <strong>waiting for host approval</strong>") + "</p>";
         }
@@ -11286,7 +11426,7 @@
             if (s.role === "host" || s.admitted) {
                 if (isMapTopic(q2.id)) {
                     topicHtml += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>' +
-                        (pid ? '<p class="safety-hint" title="Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is shared sealed only if you opted in below." data-ui-tooltip="Seeded from your profile; moving saves; shared sealed only if you opted in.">Your widget</p>'
+                        (pid ? '<p class="safety-hint" title="Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is relayed to the host within your sharing extent below." data-ui-tooltip="Seeded from your profile; moving saves; relayed within your sharing extent.">Your widget</p>'
                             : isConsoleOnly(s) ? '<p class="safety-hint" data-room-console-widget>Console view — this device is not rating. Participants rate this topic on their phones.</p>' : "");
                     topicHtml += proposedTopicPanelHtml(s, q2.id);
                     topicHtml += ghostPanelHtml(s, q2.id);
@@ -11577,7 +11717,8 @@
         shareScopeAllows: shareScopeAllows,
         shareRecipientAllows: shareRecipientAllows,
         shareAllowsTopic: shareAllowsTopic,
-        shareConsentLabel: shareConsentLabel, sanitizeProfileDetails: sanitizeProfileDetails, normalizeShareConsent: normalizeShareConsent, PROFILE_DETAIL_FIELDS: PROFILE_DETAIL_FIELDS,
+        shareConsentLabel: shareConsentLabel, defaultJoinShareConsent: defaultJoinShareConsent,
+        hostLoadClientProfile: hostLoadClientProfile, sanitizeProfileDetails: sanitizeProfileDetails, normalizeShareConsent: normalizeShareConsent, PROFILE_DETAIL_FIELDS: PROFILE_DETAIL_FIELDS,
         ownSharedRatings: ownSharedRatings,
         sendShareSnapshot: sendShareSnapshot,
         setSharing: setSharing,
