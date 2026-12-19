@@ -3071,6 +3071,279 @@
         });
     }
 
+
+    /* ---------- same-profile sync across enrolled devices ----------
+       Jason, 2026-12-19: the same profile on two devices should
+       be ONE profile, synced — not two competing copies. "Enrolled"
+       is the trust act: this device's signing key was approved for
+       that profile (host Approve/Enroll, or QR authenticate from an
+       authenticated copy). The profile ID alone never syncs: anyone
+       holding a shared copy carries the ID. Sync rides the room as
+       pairwise-sealed "profile-sync" envelopes between the host hub
+       and an enrolled same-profile seat. Per topic, each change
+       carries its timestamp and the timestamp it replaced
+       (prevTs): a descendant change applies (newest wins along the
+       chain); two changes that both moved away from the same base
+       are a CONFLICT, surfaced for the person to pick — never
+       averaged, never silently overwritten. */
+    var PROFILE_SYNC_KEY = "sxProfileSyncV1";
+    function syncDeviceLabel() {
+        try {
+            var v = window.localStorage.getItem("sxSyncDeviceLabel");
+            if (!v) { v = randId("dev"); window.localStorage.setItem("sxSyncDeviceLabel", v); }
+            return v;
+        } catch (e) { return "this-device"; }
+    }
+    function syncSkinOf(s) {
+        return String((s && s.info && s.info.skin) ||
+            (typeof window !== "undefined" && window.SX && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase();
+    }
+    function loadSyncMeta(uuid, skin) {
+        try {
+            var all = JSON.parse(window.localStorage.getItem(PROFILE_SYNC_KEY) || "{}");
+            var m = all && all[uuid + "|" + skin];
+            return m && typeof m === "object" ? m : {};
+        } catch (e) { return {}; }
+    }
+    function saveSyncMeta(uuid, skin, meta) {
+        try {
+            var all = JSON.parse(window.localStorage.getItem(PROFILE_SYNC_KEY) || "{}");
+            if (!all || typeof all !== "object") all = {};
+            all[uuid + "|" + skin] = meta;
+            window.localStorage.setItem(PROFILE_SYNC_KEY, JSON.stringify(all));
+        } catch (e) { /* sync still works this session */ }
+    }
+    function syncEntriesFor(ratings, meta) {
+        ratings = ratings || {}; meta = meta || {};
+        var tids = {};
+        Object.keys(ratings).forEach(function (t) { tids[t] = true; });
+        Object.keys(meta).forEach(function (t) { tids[t] = true; });
+        return Object.keys(tids).sort().map(function (tid) {
+            var m = meta[tid] || {};
+            return { topicId: tid,
+                rating: ratings[tid] == null ? null : cloneJson(ratings[tid]),
+                ts: Number(m.ts) || 0, prevTs: Number(m.prevTs) || 0,
+                device: m.device || null };
+        });
+    }
+    /* Pure per-topic merge. Returns new ratings/meta, applied
+       topic ids, and conflicts (both sides moved from one base). */
+    function mergeSyncEntries(localRatings, localMeta, entries) {
+        var ratings = cloneJson(localRatings || {});
+        var meta = cloneJson(localMeta || {});
+        var applied = [], conflicts = [];
+        (Array.isArray(entries) ? entries : []).forEach(function (e) {
+            if (!e || typeof e.topicId !== "string" || !e.topicId) return;
+            var tid = e.topicId;
+            var lm = meta[tid] || { ts: 0, prevTs: 0 };
+            var local = ratings[tid] == null ? null : ratings[tid];
+            var remote = e.rating == null ? null : e.rating;
+            if (JSON.stringify(local) === JSON.stringify(remote)) {
+                if ((Number(e.ts) || 0) > (Number(lm.ts) || 0)) {
+                    meta[tid] = { ts: Number(e.ts) || 0,
+                        prevTs: Number(e.prevTs) || 0, device: e.device || lm.device || null };
+                }
+                return;
+            }
+            var descendant = (Number(e.prevTs) || 0) >= (Number(lm.ts) || 0);
+            var localDescendant = (Number(lm.prevTs) || 0) >= (Number(e.ts) || 0) &&
+                (Number(lm.ts) || 0) > 0;
+            if (descendant && !localDescendant) {
+                if (remote == null) delete ratings[tid];
+                else ratings[tid] = cloneJson(remote);
+                meta[tid] = { ts: Number(e.ts) || 0,
+                    prevTs: Number(e.prevTs) || 0, device: e.device || null };
+                applied.push(tid);
+            } else if (localDescendant && !descendant) {
+                /* local already moved past this entry; keep local */
+            } else {
+                conflicts.push({ topicId: tid, local: cloneJson(local),
+                    localTs: Number(lm.ts) || 0,
+                    remote: cloneJson(remote), remoteTs: Number(e.ts) || 0,
+                    remotePrevTs: Number(e.prevTs) || 0,
+                    remoteDevice: e.device || null });
+            }
+        });
+        return { ratings: ratings, meta: meta, applied: applied, conflicts: conflicts };
+    }
+    function stampSyncTopic(uuid, skin, topicId) {
+        if (!uuid || !topicId) return null;
+        var meta = loadSyncMeta(uuid, skin);
+        var prev = meta[topicId] || { ts: 0 };
+        var ts = Math.max(Date.now(), (Number(prev.ts) || 0) + 1);
+        meta[topicId] = { ts: ts, prevTs: Number(prev.ts) || 0,
+            device: syncDeviceLabel() };
+        saveSyncMeta(uuid, skin, meta);
+        return meta[topicId];
+    }
+    function localProfilePidForUuid(uuid, skin) {
+        try {
+            var store = window.FlexcapadesStore;
+            if (store && typeof store.findProfileByUuid === "function") {
+                return store.findProfileByUuid(uuid,
+                    { skin: skin || undefined, includeSamples: true }) ||
+                    store.findProfileByUuid(uuid, { includeSamples: true });
+            }
+        } catch (e) { /* no local copy */ }
+        return null;
+    }
+    function localRatingsForUuid(uuid, skin) {
+        var pid = localProfilePidForUuid(uuid, skin);
+        if (!pid) return null;
+        try {
+            var rec = window.FlexcapadesStore.getProfile(pid);
+            return { pid: pid, ratings: cloneJson(rec || {}) };
+        } catch (e) { return null; }
+    }
+    function applySyncedRatings(uuid, skin, ratings) {
+        var pid = localProfilePidForUuid(uuid, skin);
+        if (!pid) return false;
+        try {
+            window.FlexcapadesStore.saveProfile(pid, { ratings: cloneJson(ratings) });
+            return true;
+        } catch (e) { return false; }
+    }
+    function sendProfileSync(s, toSeatId, uuid, entries) {
+        if (!s || !toSeatId || toSeatId === s.me || !entries.length) {
+            return Promise.resolve({ ok: true, sent: 0 });
+        }
+        var pub = toSeatId === s.hostId && s.info ? s.info.hostPub
+            : (s.members[toSeatId] && s.members[toSeatId].pub);
+        if (!pub || !s.pair) return Promise.resolve({ ok: false, error: "no-peer-key" });
+        var chunks = [];
+        for (var i = 0; i < entries.length; i += 150) chunks.push(entries.slice(i, i + 150));
+        var chain = Promise.resolve();
+        chunks.forEach(function (part) {
+            chain = chain.then(function () {
+                return pairwiseKey(s.pair.privateKey, pub).then(function (k) {
+                    return s.post("profile-sync", { profileUuid: uuid,
+                        skin: syncSkinOf(s), entries: part }, toSeatId, k);
+                });
+            });
+        });
+        return chain.then(function () { return { ok: true, sent: entries.length }; })
+            .catch(function () { return { ok: false, error: "sync-send-failed" }; });
+    }
+    /* Full exchange with one enrolled same-profile seat (host hub
+       sends its loaded copy; a client sends its own profile). */
+    function exchangeProfileSync(s, seatId) {
+        if (!s || s.veil) return Promise.resolve({ ok: true, sent: 0 });
+        var uuid = null;
+        if (s.role === "host") {
+            var m = s.members[seatId];
+            if (!m || !m.admitted || m.authority !== "enrolled" || !m.profileUuid) {
+                return Promise.resolve({ ok: true, sent: 0 });
+            }
+            uuid = m.profileUuid;
+        } else {
+            /* Client syncs only once the host roster says this
+               device is enrolled for the profile. */
+            var selfSeat = s.members[s.me];
+            if (!s.admitted || seatId !== s.hostId ||
+                !selfSeat || selfSeat.authority !== "enrolled") {
+                return Promise.resolve({ ok: true, sent: 0 });
+            }
+            uuid = s.profileUuid || (ownProfileIdentity() || {}).uuid || null;
+        }
+        if (!uuid) return Promise.resolve({ ok: true, sent: 0 });
+        var skin = syncSkinOf(s);
+        var local = localRatingsForUuid(uuid, skin);
+        if (!local) return Promise.resolve({ ok: true, sent: 0 });
+        return sendProfileSync(s, seatId, uuid,
+            syncEntriesFor(local.ratings, loadSyncMeta(uuid, skin)));
+    }
+    function broadcastSyncEntry(s, uuid, topicId, rating, stamp) {
+        if (!s || s.veil || !uuid || !stamp) return;
+        var entry = { topicId: topicId, rating: rating == null ? null : cloneJson(rating),
+            ts: stamp.ts, prevTs: stamp.prevTs, device: stamp.device };
+        if (s.role === "host") {
+            Object.keys(s.members || {}).forEach(function (id) {
+                var m = s.members[id];
+                if (id !== s.me && m.admitted && m.authority === "enrolled" &&
+                    m.profileUuid === uuid) {
+                    sendProfileSync(s, id, uuid, [entry]);
+                }
+            });
+        } else if (s.admitted && s.hostId && s.members[s.me] &&
+                   s.members[s.me].authority === "enrolled") {
+            sendProfileSync(s, s.hostId, uuid, [entry]);
+        }
+    }
+    function acceptProfileSync(s, fromSeatId, msg) {
+        if (!s || !msg || !msg.profileUuid || s.veil) return false;
+        var uuid = String(msg.profileUuid);
+        if (s.role === "host") {
+            var m = s.members[fromSeatId];
+            /* Only an enrolled device syncs: ID alone is not authority. */
+            if (!m || !m.admitted || m.authority !== "enrolled" ||
+                m.profileUuid !== uuid) return false;
+        } else {
+            if (fromSeatId !== s.hostId) return false;
+            var own = s.profileUuid || (ownProfileIdentity() || {}).uuid || null;
+            if (!own || own !== uuid) return false;
+        }
+        var skin = syncSkinOf(s);
+        var local = localRatingsForUuid(uuid, skin);
+        if (!local) return false;
+        var merged = mergeSyncEntries(local.ratings, loadSyncMeta(uuid, skin), msg.entries);
+        if (merged.applied.length) applySyncedRatings(uuid, skin, merged.ratings);
+        saveSyncMeta(uuid, skin, merged.meta);
+        s.syncConflicts = s.syncConflicts || [];
+        merged.conflicts.forEach(function (c) {
+            c.profileUuid = uuid;
+            var ix = s.syncConflicts.findIndex(function (x) {
+                return x.topicId === c.topicId && x.profileUuid === uuid; });
+            if (ix >= 0) s.syncConflicts[ix] = c; else s.syncConflicts.push(c);
+        });
+        if (merged.applied.length || merged.conflicts.length) {
+            status("Profile sync: " + merged.applied.length + " rating" +
+                (merged.applied.length === 1 ? "" : "s") + " updated from your other device" +
+                (merged.conflicts.length
+                    ? "; " + merged.conflicts.length + " conflict" +
+                      (merged.conflicts.length === 1 ? "" : "s") + " to pick below."
+                    : "."));
+            if (typeof renderLive === "function") renderLive(true);
+        }
+        return true;
+    }
+    function resolveSyncConflict(topicId, takeRemote) {
+        var s = ui.session;
+        if (!s || !Array.isArray(s.syncConflicts)) return false;
+        var ix = s.syncConflicts.findIndex(function (c) { return c.topicId === topicId; });
+        if (ix < 0) return false;
+        var c = s.syncConflicts[ix];
+        var skin = syncSkinOf(s);
+        var local = localRatingsForUuid(c.profileUuid, skin);
+        if (!local) return false;
+        var ratings = cloneJson(local.ratings);
+        var chosen = takeRemote ? c.remote : c.local;
+        if (chosen == null) delete ratings[topicId];
+        else ratings[topicId] = cloneJson(chosen);
+        applySyncedRatings(c.profileUuid, skin, ratings);
+        var meta = loadSyncMeta(c.profileUuid, skin);
+        var base = Math.max(c.localTs || 0, c.remoteTs || 0,
+            (meta[topicId] && meta[topicId].ts) || 0);
+        meta[topicId] = { ts: Math.max(Date.now(), base + 1), prevTs: base,
+            device: syncDeviceLabel() };
+        saveSyncMeta(c.profileUuid, skin, meta);
+        s.syncConflicts.splice(ix, 1);
+        broadcastSyncEntry(s, c.profileUuid, topicId, chosen, meta[topicId]);
+        status("Sync conflict on " + topicLabel(topicId) + " resolved — " +
+            (takeRemote ? "took your other device's rating." : "kept this device's rating."));
+        renderLive(true);
+        return true;
+    }
+    function syncConflictsHtml(s) {
+        if (!s || !Array.isArray(s.syncConflicts) || !s.syncConflicts.length) return "";
+        return '<div data-room-sync-conflicts style="border:1px solid #92400e;border-radius:8px;padding:10px;margin:8px 0">' +
+            '<p class="safety-hint"><strong>Profile sync conflicts</strong> — this device and your other enrolled device both changed these ratings. Pick which stands; nothing was averaged or overwritten.</p>' +
+            s.syncConflicts.map(function (c) {
+                return '<p class="safety-hint">' + esc(topicLabel(c.topicId)) + ': ' +
+                    '<button type="button" class="action-btn" data-room-sync-keep="' + esc(c.topicId) + '">Keep this device</button> ' +
+                    '<button type="button" class="action-btn primary" data-room-sync-take="' + esc(c.topicId) + '">Take other device</button></p>';
+            }).join("") + "</div>";
+    }
+
     /* ---------- relay transport ---------- */
     function relayUrl() {
         try {
@@ -3141,7 +3414,7 @@
         this.onError = function () {};
     }
     function directOnly(kind) {
-        return ["whisper","ix-request","ix-offer"].includes(kind);
+        return ["whisper","ix-request","ix-offer","profile-sync"].includes(kind);
     }
     function directPeer(s,id) {
         var member = s.members[id];
@@ -3402,6 +3675,11 @@
                         }
                     }
                     this.broadcastRoster();
+                    var joinedSeat = this.members[env.from];
+                    if (joinedSeat && joinedSeat.admitted &&
+                        joinedSeat.authority === "enrolled") {
+                        exchangeProfileSync(this, env.from);
+                    }
                 }
                 break;
             }
@@ -3411,6 +3689,12 @@
                 if (msg.who === this.me) {
                     var wasAdmitted = this.admitted;
                     this.admitted = true;
+                    if (!wasAdmitted && !this._syncExchanged &&
+                        this.members[this.me] &&
+                        this.members[this.me].authority === "enrolled") {
+                        this._syncExchanged = true;
+                        exchangeProfileSync(this, this.hostId);
+                    }
                     if (!wasAdmitted && this.share &&
                         this.share.audience !== "private" && !this.veil &&
                         typeof this.onNewAdmitted === "function") {
@@ -3448,6 +3732,11 @@
                         this.onNewAdmitted(newlyAdmitted);
                     }
                     var selfSeat = this.members[this.me];
+                    if (selfSeat && selfSeat.admitted &&
+                        selfSeat.authority === "enrolled" && !this._syncExchanged) {
+                        this._syncExchanged = true;
+                        exchangeProfileSync(this, this.hostId);
+                    }
                     if (selfSeat && selfSeat.admitted && !this._shareSentOnAdmit &&
                         this.share && this.share.audience !== "private" &&
                         !this.veil && typeof this.onNewAdmitted === "function") {
@@ -3623,6 +3912,9 @@
                 }
                 break;
             }
+            case "profile-sync":
+                acceptProfileSync(this, env.from, msg);
+                break;
             case "nudge": {
                 var nudge = normalizeNudge(msg);
                 if (!nudge) break;
@@ -4053,7 +4345,8 @@
             if (this.info) this.info.hostAssignment = cloneJson(hostAssignmentOf(this));
         }
         status("Device enrolled for " + (m.name || "that profile") +
-            " — this device may now bind its seat and take checked co-host duties.");
+            " — this device may now bind its seat, sync its profile, and take checked co-host duties.");
+        if (m.admitted) exchangeProfileSync(this, id);
         this.broadcastRoster().catch(function () {});
         if (this.info) this.post("info", this.info).catch(function () {});
         return true;
@@ -5015,7 +5308,7 @@
        re-scanning the QR rejoins the SAME admitted seat instead
        of minting a new admitted member. The same profile on a
        second device is a second seat, labelled distinctly --
-       never silently merged, ratings never transferred. */
+       enrolled same-profile devices sync per topic (see profile-sync); unenrolled copies never merge. */
     function roomSeatStore() {
         try {
             var raw = window.localStorage.getItem("sxRoomSeats");
@@ -6543,6 +6836,8 @@
                 else sendCohostIntent("advance", { dir: -1 });
             }
             else if (t.matches("[data-room-leave]")) leaveRoom();
+            else if (t.matches("[data-room-sync-keep]")) resolveSyncConflict(t.getAttribute("data-room-sync-keep"), false);
+            else if (t.matches("[data-room-sync-take]")) resolveSyncConflict(t.getAttribute("data-room-sync-take"), true);
             else if (t.matches("[data-room-enroll-device]")) {
                 if (ui.session.role === "host")
                     ui.session.enrollMemberDevice(t.getAttribute("data-room-enroll-device"));
@@ -8437,6 +8732,11 @@
         }
         s.myRatings = s.myRatings || {};
         s.myRatings[topicId] = cloneJson(rating);
+        var syncUuid = s.profileUuid || (ownProfileIdentity() || {}).uuid || null;
+        if (syncUuid && !s.veil) {
+            broadcastSyncEntry(s, syncUuid, topicId, rating,
+                stampSyncTopic(syncUuid, syncSkinOf(s), topicId));
+        }
         var self = s.member(s.me);
         self.ratings[topicId] = cloneJson(rating);
         self.share = cloneJson(normalizeShareConsent(s.share, s.info));
@@ -11786,7 +12086,7 @@
         var dupSeats = duplicateProfileSeats(s);
         rosterHtml = '<p class="safety-hint"><strong title="Actual joined seats. Profiles named in the Setter/Scribe plan are source material, not participants, until that person joins here." data-ui-tooltip="Actual joined seats; plan profiles are source material until they join.">Live in this room</strong>' +
             (dupSeats.length ? ' <strong>Same profile on ' + (dupSeats[0].seats.length) +
-                ' seats</strong> — labelled by seat; remove a stale seat if one is a leftover. Nothing is merged.' : '') +
+                ' seats</strong> — enrolled devices sync as one profile; remove a stale seat if one is a leftover.' : '') +
             '</p><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
         var waitingHtml = "";
         var waitingCount = 0;
@@ -11806,6 +12106,7 @@
                     }).join("") + "</ul></div>";
             }
         }
+        pendingHtml += syncConflictsHtml(s);
         if (s.role === "host" && s.pendingFocus) {
             pendingHtml += '<div data-room-pending-focus style="border:1px solid #92400e;border-radius:8px;padding:10px;margin:8px 0">' +
                 '<p class="safety-hint">' + (s.pendingFocus.source === "mcp-chat" ? "Chat AI" : "Steward") +
@@ -12173,6 +12474,9 @@
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,
         duplicateProfileSeats: duplicateProfileSeats, syncOwnIdentity: syncOwnIdentity,
+        mergeSyncEntries: mergeSyncEntries, syncEntriesFor: syncEntriesFor,
+        acceptProfileSync: acceptProfileSync, exchangeProfileSync: exchangeProfileSync,
+        resolveSyncConflict: resolveSyncConflict, syncConflictsHtml: syncConflictsHtml,
         buildParticipantsSnapshot: buildParticipantsSnapshot,
         buildOwnReceipt: buildOwnReceipt, ownReceiptText: ownReceiptText,
             normalizeRoomComment: normalizeRoomComment, sendRoomComment: sendRoomComment,
