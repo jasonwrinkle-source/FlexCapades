@@ -5,8 +5,11 @@
  * Host-account model: a church/host tenant pays for voice; guests
  * only scan the room QR and never see a credential. The tenant's
  * LiveKit API key/secret live ONLY in a private config file outside
- * public_html (capades-data/voice-tenants.json, mode 600, never in
- * the repo or a deploy tar). Without that file every action fails
+ * public_html: ~/domains/capades.io/capades-data/voice-tenants.json
+ * (directory mode 700, file mode 600, never in the repo or a deploy
+ * tar; only voice-tenants.example.json ships). The pre-2026-12-19
+ * sibling location ~/domains/capades-data/voice-tenants.json is read
+ * as a fallback. Without either file every action fails
  * closed with 503 voice_not_configured — no signup, no spend, and
  * the room simply runs without the voice lane.
  *
@@ -58,8 +61,14 @@ function vId($v, $max = 80) {
 function vB64u($bin) { return rtrim(strtr(base64_encode($bin), '+/', '-_'), '='); }
 function vHash($s) { return hash('sha256', (string)$s); }
 
-$dataDir = dirname(dirname(dirname(dirname(__DIR__)))) . '/capades-data';
+$canonicalDataDir = dirname(dirname(dirname(__DIR__))) . '/capades-data';
+$legacyDataDir = dirname(dirname(dirname(dirname(__DIR__)))) . '/capades-data';
+$dataDir = $canonicalDataDir;
 $configPath = $dataDir . '/voice-tenants.json';
+if (!is_readable($configPath) && is_readable($legacyDataDir . '/voice-tenants.json')) {
+    $dataDir = $legacyDataDir;
+    $configPath = $dataDir . '/voice-tenants.json';
+}
 if (!is_readable($configPath)) {
     vfail(503, 'Voice is not configured on this server yet. The room runs without the voice lane until the host account is set up.',
         ['code' => 'voice_not_configured']);
@@ -68,7 +77,7 @@ $tenants = json_decode((string)file_get_contents($configPath), true);
 if (!is_array($tenants) || !$tenants) {
     vfail(503, 'Voice configuration is unreadable.', ['code' => 'voice_not_configured']);
 }
-if (!is_dir($dataDir)) mkdir($dataDir, 0755, true);
+if (!is_dir($dataDir)) mkdir($dataDir, 0700, true);
 $db = new SQLite3($dataDir . '/voice_lane.db');
 $db->busyTimeout(5000);
 $db->exec('CREATE TABLE IF NOT EXISTS voice_sessions (
@@ -96,6 +105,19 @@ function tenantForKey($tenants, $key) {
         }
     }
     return null;
+}
+function tenantConfigReady($t) {
+    if (!is_array($t)) return false;
+    $hash = (string)($t['tenant_key_hash'] ?? '');
+    $url = (string)($t['livekit_url'] ?? '');
+    $key = (string)($t['livekit_api_key'] ?? '');
+    $secret = (string)($t['livekit_api_secret'] ?? '');
+    return preg_match('/^[a-f0-9]{64}$/', $hash)
+        && preg_match('#^wss://[^\s/]+(?:/[^\s]*)?$#', $url)
+        && stripos($url, 'REPLACE') === false
+        && stripos($url, 'example.invalid') === false
+        && strlen($key) >= 8 && stripos($key, 'REPLACE') === false
+        && strlen($secret) >= 16 && stripos($secret, 'REPLACE') === false;
 }
 function livekitJwt($tenant, $roomName, $identity, $displayName, $ttl, $maxParticipants) {
     $header = vB64u(json_encode(['alg' => 'HS256', 'typ' => 'JWT']));
@@ -125,8 +147,7 @@ if ($action === 'host_register') {
     $found = tenantForKey($tenants, $input['tenant_key'] ?? '');
     if (!$found) vfail(403, 'That host voice key was not recognized.', ['code' => 'bad_tenant_key']);
     [$tenantName, $tenant] = $found;
-    if (empty($tenant['livekit_url']) || empty($tenant['livekit_api_key']) ||
-        empty($tenant['livekit_api_secret'])) {
+    if (!tenantConfigReady($tenant)) {
         vfail(503, 'Host voice account is incomplete.', ['code' => 'voice_not_configured']);
     }
     $room = $input['room'] ?? ''; $hostSeat = $input['host_seat'] ?? '';
@@ -217,7 +238,7 @@ if ($action === 'join_token') {
     $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
     if (!$row) vfail(403, 'Voice capability not recognized or expired.', ['code' => 'bad_capability']);
     $tenant = $tenants[$row['tenant']] ?? null;
-    if (!is_array($tenant)) vfail(503, 'Host voice account gone.', ['code' => 'voice_not_configured']);
+    if (!tenantConfigReady($tenant)) vfail(503, 'Host voice account gone or incomplete.', ['code' => 'voice_not_configured']);
     $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now WHERE cap_hash = :hash');
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
     $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);

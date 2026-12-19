@@ -89,6 +89,24 @@ assert.match(php, /agent-/);
 assert.match(php, /voice_room_cap/);
 assert.ok(!php.includes("livekit_api_secret' =>"),
   "no credential literal in source");
+assert.match(php, /canonicalDataDir/, "canonical private config dir");
+assert.match(php, /legacyDataDir/, "legacy private config fallback");
+assert.match(php, /tenantConfigReady/, "placeholder config fails closed");
+assert.match(php, /mkdir\(\$dataDir, 0700/, "private data dir is 700");
+const template = JSON.parse(fs.readFileSync(
+  "site-tree/capades-data/voice-tenants.example.json", "utf8"));
+assert.match(template.jason.livekit_api_secret, /^REPLACE_/,
+  "template carries placeholders only");
+assert.match(template.jason.tenant_key_hash, /^REPLACE_/);
+assert.match(fs.readFileSync(".gitignore", "utf8"),
+  /site-tree\/capades-data\/voice-tenants\.json/,
+  "real tenant config is gitignored");
+const packager = fs.readFileSync(
+  "packaging-scripts/package-deploy.py", "utf8");
+assert.match(packager, /voice-tenants\.example\.json/,
+  "packager ships template outside public_html");
+assert.match(packager, /Tarball carries real LiveKit tenant config/,
+  "packager gate refuses real tenant config");
 const relay = fs.readFileSync(
   "site-tree/public_html/hosted/api/relay.php", "utf8");
 assert.match(relay, /'breakout', 'voice'/,

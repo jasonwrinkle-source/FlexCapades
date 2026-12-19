@@ -2,7 +2,8 @@
 /* Tenant administration mock. Server-side only: secrets are held in
    a private map, never serialized, never returned to a browser.
    Production shape mirrors voice-token.php: config lives outside
-   public_html in capades-data/voice-tenants.json (mode 600). */
+   public_html in capades.io/capades-data/voice-tenants.json
+   (directory 700, file 600; template ships, real file never does). */
 const crypto = require("node:crypto");
 const hash = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
 const eq = (a, b) => a.length === b.length &&

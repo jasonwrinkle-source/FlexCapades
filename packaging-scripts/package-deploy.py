@@ -119,7 +119,11 @@ def parse_build_marker(app_html_path):
 
 def tar_filter_permissions(tarinfo):
     """Set standard permissions in-memory without recursive filesystem chmod."""
-    if tarinfo.isdir():
+    if tarinfo.name.rstrip("/") == "capades.io/capades-data" and tarinfo.isdir():
+        tarinfo.mode = 0o700
+    elif tarinfo.name == "capades.io/capades-data/voice-tenants.example.json":
+        tarinfo.mode = 0o600
+    elif tarinfo.isdir():
         tarinfo.mode = 0o755
     elif tarinfo.name.endswith(".sh"):
         tarinfo.mode = 0o755
@@ -476,6 +480,16 @@ def package_all(build_num, out_tar_path, src_app_html):
         # updates silently never reached the server.
         stage_broker(capades_dir, build_num)
 
+        print("8d. Staging private LiveKit config template (no secrets)...")
+        voice_template_src = os.path.join(
+            ROOT_DIR, "site-tree", "capades-data",
+            "voice-tenants.example.json")
+        voice_template_dest_dir = os.path.join(
+            staged_pkg, "capades.io", "capades-data")
+        os.makedirs(voice_template_dest_dir, exist_ok=True)
+        shutil.copy(voice_template_src, os.path.join(
+            voice_template_dest_dir, "voice-tenants.example.json"))
+
         print("9. Creating tarball with memory permissions filter...")
         create_tarball(staged_pkg, out_tar_path)
 
@@ -791,6 +805,27 @@ def verify_all_tarball(tar_path, build_num):
 
         # MCP widget server: canonical tree present, no secrets aboard
         verify_mcp(tar, names)
+
+        # Private LiveKit config: template outside public_html only;
+        # the real tenant file and its secrets never ship.
+        voice_template = "capades.io/capades-data/voice-tenants.example.json"
+        if voice_template not in names:
+            raise AssertionError("Missing LiveKit config template outside public_html")
+        if "capades.io/capades-data/voice-tenants.json" in names:
+            raise AssertionError("Tarball carries real LiveKit tenant config")
+        if tar.getmember("capades.io/capades-data").mode != 0o700:
+            raise AssertionError("capades-data dir mode must be 700")
+        if tar.getmember(voice_template).mode != 0o600:
+            raise AssertionError("LiveKit template mode must be 600")
+        template_text = tar.extractfile(voice_template).read().decode("utf-8")
+        if "REPLACE_WITH_LIVEKIT_API_SECRET" not in template_text:
+            raise AssertionError("LiveKit template must carry placeholders only")
+        voice_php = tar.extractfile(
+            "capades.io/public_html/hosted/api/voice-token.php").read().decode("utf-8")
+        for needle in ("canonicalDataDir", "legacyDataDir",
+                       "tenantConfigReady", "voice-tenants.json"):
+            if needle not in voice_php:
+                raise AssertionError(f"voice-token.php lacks {needle}")
 
         # Songbook demotion: own page, plain link, intro leads
         verify_songbook(tar, names, app_html)

@@ -48,8 +48,11 @@ never bridged.
    signs up or spends on their behalf.
 2. Tenant config (LiveKit URL/API key/secret, tenant key
    hash, caps) goes only in private
-   `capades-data/voice-tenants.json` (mode 600, outside
-   public_html, never in repo/tar). Missing config = 503
+   `~/domains/capades.io/capades-data/voice-tenants.json`
+   (directory 700, file 600, outside public_html, never in
+   repo/tar; `voice-tenants.example.json` ships beside it,
+   older `~/domains/capades-data/` is a read fallback).
+   Missing/placeholder config = 503
    `voice_not_configured`, room runs without voice.
 3. Client vendored for real: livekit-client 2.26.3
    `dist/livekit-client.umd.js` at

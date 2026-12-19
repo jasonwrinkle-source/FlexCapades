@@ -83,3 +83,6 @@ layout-bakes/
 /site-tree/public_html/hosted/app-assets/images/
 /site-tree/public_html/hosted/app-assets/vendor/
 /.bundle-build-lock/
+
+# LiveKit tenant secrets: server-only, template ships instead
+/site-tree/capades-data/voice-tenants.json
