@@ -100,9 +100,20 @@
        rosters (the friction of managing two rosters is the deterrent);
        the $5 window buys a single roster over 5 (one roster, any size). */
     freeCapIndividuals: 5,
-    /* Registration window. */
+    /* Registration window: $5 one-time, 30-day enrollment, one roster
+       over 5 aimed at groups of 20-25 (Jason, 2026-12-19). */
     windowDays: 30,
     priceUSD: 5,
+    windowCapIndividuals: 25,
+    /* Private Discord voice: $5 one-time / 30 days, smaller groups;
+       church / large-group tier $25/month: 25+ roster, longer (90-day)
+       enrollment, private voice + subgroup channels included. Host or
+       organization pays; members never pay individually. Patreon is
+       the purchase path; Steward records entitlements in Discord. */
+    privateVoicePriceUSD: 5,
+    privateVoiceDays: 30,
+    churchPriceUSDPerMonth: 25,
+    churchEnrollmentDays: 90,
     /* Patreon OAuth (PKCE). Real IDs (live 2026-11-27).
        - OAuth app "Capades Roster": https://www.patreon.com/portal/registration/register-clients
          Redirect URIs registered (26, as of 2026-11-27 — the app page
@@ -335,8 +346,9 @@
       return { allowed: false, needsWindow: true, reason: "This roster is over the free cap of " + cap + " individuals, so it stays as it is — buy a registration window ($" + cfg.priceUSD + " · " + cfg.windowDays + " days) to change its membership." };
     }
     if (newCount <= cap) return { allowed: true, needsWindow: false, reason: "" };
+    if (newCount > cfg.windowCapIndividuals) return { allowed: false, needsWindow: false, needsChurch: true, reason: "Rosters over " + cfg.windowCapIndividuals + " are the church / large-group tier ($" + cfg.churchPriceUSDPerMonth + "/month — longer enrollment, private Discord voice and subgroups included; the host or organization pays, members never do). The $" + cfg.priceUSD + " registration window covers one roster up to " + cfg.windowCapIndividuals + "." };
     if (sxRosterHasWindow(rosterKey)) return { allowed: true, needsWindow: false, reason: "" };
-    return { allowed: false, needsWindow: true, reason: "Adding that would take this roster over the free cap of " + cap + " individuals — buy a registration window ($" + cfg.priceUSD + " · " + cfg.windowDays + " days) to add more." };
+    return { allowed: false, needsWindow: true, reason: "Adding that would take this roster over the free cap of " + cap + " individuals — buy a registration window ($" + cfg.priceUSD + " · " + cfg.windowDays + " days, one roster up to " + cfg.windowCapIndividuals + ") to add more." };
   }
   function sxRosterGateAdd(skinId, rosterKey, individualsToAdd) {
     var current = sxRosterIndividualCount(skinId, rosterKey);
@@ -356,6 +368,7 @@
       if (sxRosterHasWindow(rosterKey)) return { allowed: true, needsWindow: false, reason: "" };
       return { allowed: false, needsWindow: true, reason: "This roster is over the free cap of " + cfg.freeCapIndividuals + " individuals, so it stays as it is — buy a registration window ($" + cfg.priceUSD + " · " + cfg.windowDays + " days) to change its membership." };
     }
+    if (packIndividuals > cfg.windowCapIndividuals) return { allowed: false, needsWindow: false, needsChurch: true, reason: "That roster pack holds " + packIndividuals + " individuals — over " + cfg.windowCapIndividuals + " is the church / large-group tier ($" + cfg.churchPriceUSDPerMonth + "/month, private Discord voice included)." };
     if (packIndividuals <= cfg.freeCapIndividuals) return { allowed: true, needsWindow: false, reason: "" };
     if (sxRosterHasWindow(rosterKey)) return { allowed: true, needsWindow: false, reason: "" };
     return { allowed: false, needsWindow: true, reason: "That roster pack holds " + packIndividuals + " individuals — over the free cap of " + cfg.freeCapIndividuals + ". Buy a registration window ($" + cfg.priceUSD + " · " + cfg.windowDays + " days) to load it." };
@@ -617,7 +630,7 @@
     var label, disabled;
     if (active) { label = "Registration window: " + sxRosterWindowLabel(active); disabled = true; }
     else if (ready) { label = "Registration window ready — 30 days, starts on first use"; disabled = true; }
-    else { label = "Buy a registration window — $" + cfg.priceUSD + " · " + cfg.windowDays + " days"; disabled = false; }
+    else { label = "Buy a registration window — $" + cfg.priceUSD + " · " + cfg.windowDays + " days · up to " + cfg.windowCapIndividuals; disabled = false; }
     link.textContent = label;
     if (disabled) { link.setAttribute("aria-disabled", "true"); link.classList.add("is-disabled"); }
     else { link.removeAttribute("aria-disabled"); link.classList.remove("is-disabled"); }

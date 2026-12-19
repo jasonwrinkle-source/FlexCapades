@@ -68,3 +68,19 @@ app import. `/profile offer user:<member> [skin:<map>]` does the same
 directly to a member with a registered recipient key. Sex-map offers
 are refused. The profile never rides the QR, so a sync card needs one
 code and keeps its room for name, avatar, and map.
+
+## Freemium tiers + private voice (2026-12-19, Jason)
+
+Free: roster up to 5, public voice. **Roster window $5** once / 30-day
+enrollment, one roster over 5 aimed at 20–25. **Private voice $5** once /
+30 days. **Church / large group $25/month**: 25+ roster, 90-day
+enrollment, private voice + subgroup channels included. Host/organization
+pays; members never pay. Patreon is the purchase path; until the new
+Patreon products exist a guild manager records a verified purchase with
+`/townhall grant user:<host> tier:<…>` (renewals extend). `/townhall
+tiers` shows pricing/entitlements; `/townhall private [name]` creates or
+reuses the host's private voice room under a collapsed **Private rooms**
+category at the bottom — permission overwrites hide it from @everyone, so
+private rooms never flood the public list. Split subgroups inherit the
+privacy; reconvene returns everyone and deletes subgroup channels;
+expired entitlements close the room (hourly sweep, warning first).

@@ -1,3 +1,5 @@
+> SUPERSEDED 2026-12-19: Jason ruled the tiers — roster window $5/30d (20–25), private voice $5/30d, church $25/month (25+, private voice + subgroups). Implemented in app roster freemium + Steward `/townhall tiers|private|grant`. Original proposal below.
+
 # Subgroup roster tiers — proposal only (Jason, 2026-12-18)
 
 Not built, not ruled. Roster law stands: free cap 5 individuals,

@@ -31,12 +31,14 @@ import { McpClient } from './mcp.js';
 import { assertVanillaRoom, anonymizeSignal, assignSubgroups, advanceTopic, RecordingGate, Floor } from './core.js';
 import { ProfileStore, canFetch, extractAvatar } from './profile.js';
 import { OfferStore, parseOfferToken, parseKeyCode, sealProfile, pubFingerprint } from './offer.js';
+import { TIERS, PRIVATE_CATEGORY, MAX_PRIVATE_ROOMS_PER_HOST, TierStore, privateOverwrites, slugRoomName } from './tiers.js';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const profileDir = process.env.CAPADES_PROFILE_DIR ||
   join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'profiles');
 const profiles = new ProfileStore(profileDir);
 const offers = new OfferStore(profileDir);
+const tiers = new TierStore(join(profileDir, '..'));
 // Steward mailbox: "Share to Discord" pushes from the app land here
 // (the bot is outbound-only, so capades.io holds the mailbox and this
 // bot proxies claims, gets, and QR-key tracking from Discord).
@@ -81,7 +83,17 @@ export const commands = [
     .addSubcommand(s => s.setName('speak').setDescription('Facilitator line into your voice channel')
       .addStringOption(o => o.setName('text').setDescription('Line').setRequired(true)))
     .addSubcommand(s => s.setName('vote').setDescription('Silent Stay/Next/Suggest')
-      .addStringOption(o => o.setName('choice').setDescription('stay|next|suggest').setRequired(true))),
+      .addStringOption(o => o.setName('choice').setDescription('stay|next|suggest').setRequired(true)))
+    .addSubcommand(s => s.setName('tiers').setDescription('Freemium tiers, pricing, and your entitlements'))
+    .addSubcommand(s => s.setName('private').setDescription('Your private voice room (private-voice or church tier)')
+      .addStringOption(o => o.setName('name').setDescription('Room name')))
+    .addSubcommand(s => s.setName('close-private').setDescription('Close your private voice room'))
+    .addSubcommand(s => s.setName('grant').setDescription('Record a verified Patreon purchase (guild managers)')
+      .addUserOption(o => o.setName('user').setDescription('Host/organization payer').setRequired(true))
+      .addStringOption(o => o.setName('tier').setDescription('Tier bought').setRequired(true)
+        .addChoices({ name: 'Roster window $5/30d', value: 'roster_window' },
+          { name: 'Private voice $5/30d', value: 'private_voice' },
+          { name: 'Church $25/month', value: 'church' }))),
   new SlashCommandBuilder().setName('profile').setDescription('Share/fetch your Capades profile (with picture) under a consent scope')
     .addSubcommand(s => s.setName('share').setDescription('Upload your app profile export + optional picture')
       .addAttachmentOption(o => o.setName('file').setDescription('Profile export from the app (.CapadesIO/.json/.png)').setRequired(true))
@@ -131,6 +143,44 @@ async function speak(voiceChannel, text) {
   return { spoken: true };
 }
 
+
+// Private rooms live under a collapsed "Private rooms" category at the
+// bottom; Discord hides channels a member cannot access, so they never
+// flood the public list. Reuse the host's room; cap per host; expired
+// entitlements close the room (sweep below).
+async function privateCategory(guild) {
+  let cat = guild.channels.cache.find(c => c.type === 4 && c.name === PRIVATE_CATEGORY);
+  if (!cat) cat = await guild.channels.create({ name: PRIVATE_CATEGORY, type: 4, position: 999 });
+  return cat;
+}
+async function ensurePrivateRoom(ix) {
+  if (!tiers.hasPrivateVoice(ix.guild.id, ix.user.id))
+    throw new Error('Private voice is $5 for 30 days (or included in Church $25/month) — buy on Patreon, then a guild manager records it with /townhall grant. Members never pay.');
+  const existing = tiers.roomForHost(ix.guild.id, ix.user.id);
+  if (existing) { const ch = ix.guild.channels.cache.get(existing.channelId);
+    if (ch) return { ch, reused: true }; tiers.dropRoom(existing.channelId); }
+  if (tiers.roomsForHost(ix.guild.id, ix.user.id).length >= MAX_PRIVATE_ROOMS_PER_HOST)
+    throw new Error(`Private-room cap (${MAX_PRIVATE_ROOMS_PER_HOST} per host) reached.`);
+  const cat = await privateCategory(ix.guild);
+  const members = ix.member.voice.channel
+    ? [...ix.member.voice.channel.members.values()].filter(m => !m.user.bot).map(m => m.id)
+    : [ix.user.id];
+  const ch = await ix.guild.channels.create({ name: slugRoomName(ix.options.getString('name'), ix.user.id),
+    type: 2, parent: cat.id,
+    permissionOverwrites: privateOverwrites(ix.guild.id, members, client.user.id) });
+  tiers.registerRoom({ guildId: ix.guild.id, hostId: ix.user.id, channelId: ch.id, createdAt: Date.now() });
+  return { ch, reused: false };
+}
+async function sweepExpiredPrivateRooms() {
+  for (const room of tiers.expiredRooms()) {
+    const guild = client.guilds.cache.get(room.guildId);
+    const ch = guild?.channels.cache.get(room.channelId);
+    if (ch) { await ch.send('Private-voice window ended — closing this room. Renew on Patreon to reopen.').catch(() => {});
+      await ch.delete('private-voice entitlement expired').catch(() => {}); }
+    tiers.dropRoom(room.channelId);
+  }
+}
+
 client.on('interactionCreate', async ix => {
   if (!ix.isChatInputCommand()) return;
   const sub = ix.options.getSubcommand();
@@ -146,14 +196,18 @@ client.on('interactionCreate', async ix => {
         .map(m => ({ id: m.id, viewpoint: m.roles.cache.first()?.name ?? '', band: '' }));
       const groups = assignSubgroups(members, { size: ix.options.getInteger('size') ?? 8,
         primary: ix.options.getString('primary') ?? 'viewpoint' });
+      const wholePrivate = tiers.data.rooms.some(r => r.channelId === whole.id);
       for (const [i, ids] of groups.entries()) {
-        const ch = await ix.guild.channels.create({ name: `breakout-${i + 1}`, type: 2 });
+        const ch = await ix.guild.channels.create({ name: `breakout-${i + 1}`, type: 2,
+          ...(wholePrivate ? { parent: whole.parentId,
+            permissionOverwrites: privateOverwrites(ix.guild.id, ids, client.user.id) } : {}) });
         for (const id of ids) await ix.guild.members.cache.get(id)?.voice.setChannel(ch);
       }
       await mcp.callTool('record_note', { kind: 'split', groups: groups.map(g => g.length) }).catch(() => {});
       await ix.reply({ content: `Split into ${groups.length} subgroups.`, ephemeral: true });
     } else if (sub === 'reconvene') {
-      const wholeId = process.env.WHOLE_ROOM_CHANNEL_ID;
+      const wholeId = process.env.WHOLE_ROOM_CHANNEL_ID || tiers.roomForHost(ix.guild.id, ix.user.id)?.channelId || ix.member.voice.channel?.id;
+      if (!wholeId) throw new Error('Join the whole-room voice channel first, then reconvene.');
       for (const ch of ix.guild.channels.cache.filter(c => c.name.startsWith('breakout-')).values()) {
         for (const m of ch.members.values()) await m.voice.setChannel(wholeId);
         await ch.delete().catch(() => {});
@@ -163,6 +217,30 @@ client.on('interactionCreate', async ix => {
       const r = await speak(ix.member.voice.channel, ix.options.getString('text'));
       await ix.reply({ content: r.spoken ? 'Spoken.' : `No TTS configured — line posted: ${r.text}`, ephemeral: !r.spoken });
       if (!r.spoken) await ix.channel.send(r.text);
+    } else if (sub === 'tiers') {
+      const lines = ['**Free** — roster up to 5, public voice.',
+        '**Roster window $5** — one roster over 5 (aimed 20–25), 30-day enrollment window.',
+        '**Private voice $5** — private Discord voice room, 30 days.',
+        '**Church / large group $25/month** — 25+ roster, longer enrollment, private voice + subgroups included.',
+        'Host/organization pays; members never pay. Buy on Patreon; a guild manager records it with /townhall grant.'];
+      for (const t of tiers.status(ix.guild.id, ix.user.id))
+        if (t.entitlement) lines.push(`Yours: ${t.name} until ${new Date(t.entitlement.expiresAt).toISOString().slice(0, 10)}.`);
+      await ix.reply({ content: lines.join('\n'), ephemeral: true });
+    } else if (sub === 'private') {
+      const { ch, reused } = await ensurePrivateRoom(ix);
+      if (ix.member.voice.channel) await ix.member.voice.setChannel(ch).catch(() => {});
+      await ix.reply({ content: `${reused ? 'Your private room' : 'Private room created'}: <#${ch.id}> — under “${PRIVATE_CATEGORY}”, invisible to non-members.`, ephemeral: true });
+    } else if (sub === 'close-private') {
+      const room = tiers.roomForHost(ix.guild.id, ix.user.id);
+      if (!room) throw new Error('No private room of yours to close.');
+      await ix.guild.channels.cache.get(room.channelId)?.delete('closed by host').catch(() => {});
+      tiers.dropRoom(room.channelId);
+      await ix.reply({ content: 'Private room closed.', ephemeral: true });
+    } else if (sub === 'grant') {
+      if (!ix.member.permissions.has('ManageGuild')) throw new Error('Guild managers only — this records a verified Patreon purchase.');
+      const user = ix.options.getUser('user'), tier = ix.options.getString('tier');
+      const e = tiers.grant({ guildId: ix.guild.id, userId: user.id, tier });
+      await ix.reply({ content: `${TIERS[tier].name} recorded for <@${user.id}> until ${new Date(e.expiresAt).toISOString().slice(0, 10)}.`, ephemeral: true });
     } else if (sub === 'vote') {
       const sig = anonymizeSignal({ kind: 'vote', vote: ix.options.getString('choice'),
         userId: ix.user.id, veiled: ix.member.roles.cache.some(r => /veil/i.test(r.name)) });
@@ -357,6 +435,7 @@ async function profileCommand(ix, sub) {
   }
 }
 
+setInterval(() => sweepExpiredPrivateRooms().catch(e => console.error('private sweep', e.message)), 3600e3).unref?.();
 client.once('ready', async () => {
   console.log(`townhall bot ready as ${client.user.tag}; recording gate ${gate.state}; floor ${floor.holder ?? 'open'}`);
   for (const guild of client.guilds.cache.values()) {
