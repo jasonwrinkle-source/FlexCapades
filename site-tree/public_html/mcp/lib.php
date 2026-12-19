@@ -705,10 +705,14 @@ function cap_normalize_agenda($agenda, string $defaultSkin): ?array {
    the same event/ack rail as focus. Only the host session's
    connected chat AI may write (room_binding is minted from the
    host phone's bind secret; guests never hold one), and the host
-   phone re-validates every field before applying. Identity and
-   consent are NOT configuration: sharing scope, Veil, admission,
-   profiles, and e-sign have no keys here and can never be added
-   as free-form fields — unknown keys reject the whole update.
+   phone re-validates every field before applying. Consent is
+   NOT configuration: sharing scope, Veil, admission, profiles,
+   and e-sign have no keys here and can never be added as
+   free-form fields — unknown keys reject the whole update.
+   host_assignment is the one typed exception: seat IDs only,
+   host seat must match the live host, co-hosts must be admitted
+   seats (host phone validates), authority change waits for the
+   host Allow tap, and no profile data rides in it.
    Guide/brief text is host-approval-gated and scrubbed from the
    server record once ruled on; the host phone regenerates the
    plan locally, so profiles/ratings never leave it. */
@@ -726,7 +730,7 @@ const CAP_CONFIG_KEYS = ['facilitator_mode', 'form', 'operation', 'mode',
     'delivery', 'presentation', 'length', 'length_unit', 'detail',
     'explicitness', 'timing_steps', 'agenda_topic_ids',
     'agenda_add_topic_ids', 'agenda_remove_topic_ids',
-    'guide_text', 'brief'];
+    'guide_text', 'brief', 'host_assignment'];
 
 function cap_config_topic_ids($raw): ?array {
     if (!is_array($raw) || count($raw) > 200) return null;
@@ -745,7 +749,7 @@ function cap_sanitize_room_config($raw): array {
     foreach (array_keys($raw) as $k) {
         if (!in_array($k, CAP_CONFIG_KEYS, true)) {
             return [null, 'unknown config field: ' . $k
-                . ' (sharing, Veil, admission, identity and e-sign are never live-configurable)'];
+                . ' (sharing, Veil, admission and e-sign are never live-configurable)'];
         }
     }
     $out = [];
@@ -818,15 +822,55 @@ function cap_sanitize_room_config($raw): array {
         }
         $out[$k] = $v;
     }
+    if (array_key_exists('host_assignment', $raw)) {
+        $ha = $raw['host_assignment'];
+        if (!is_array($ha) || $ha === []) {
+            return [null, 'host_assignment must be an object with host_seat_id and/or cohost_seat_ids'];
+        }
+        foreach (array_keys($ha) as $k) {
+            if (!in_array($k, ['host_seat_id', 'cohost_seat_ids'], true)) {
+                return [null, 'unknown host_assignment field: ' . $k
+                    . ' (seat IDs only; no profile data)'];
+            }
+        }
+        $assignment = [];
+        if (array_key_exists('host_seat_id', $ha)) {
+            if (!is_string($ha['host_seat_id'])
+                || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $ha['host_seat_id'])) {
+                return [null, 'host_assignment.host_seat_id must be an exact seat ID from room_status.participants.seats'];
+            }
+            $assignment['host_seat_id'] = $ha['host_seat_id'];
+        }
+        if (array_key_exists('cohost_seat_ids', $ha)) {
+            if (!is_array($ha['cohost_seat_ids']) || count($ha['cohost_seat_ids']) > 20) {
+                return [null, 'host_assignment.cohost_seat_ids must be at most 20 exact seat IDs'];
+            }
+            $ids = [];
+            foreach ($ha['cohost_seat_ids'] as $id) {
+                if (!is_string($id) || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $id)) {
+                    return [null, 'host_assignment.cohost_seat_ids must be exact seat IDs from room_status.participants.seats'];
+                }
+                if (!in_array($id, $ids, true)) $ids[] = $id;
+            }
+            $assignment['cohost_seat_ids'] = $ids;
+        }
+        if (isset($assignment['host_seat_id'], $assignment['cohost_seat_ids'])
+            && in_array($assignment['host_seat_id'], $assignment['cohost_seat_ids'], true)) {
+            return [null, 'host_assignment host seat cannot also be a co-host'];
+        }
+        $out['host_assignment'] = $assignment;
+    }
     return [$out, null];
 }
 
-/* Which config writes wait for the host's Allow tap: only
+/* Which config writes wait for the host's Allow tap:
    consent-weakening changes — guide/brief replacement (limits
-   live there) or raising explicitness. Agenda add/reorder/
+   live there) or raising explicitness — and host_assignment
+   authority changes. Agenda add/reorder/
    remove and conduct apply on host-phone ack; the facilitator
    explores freely and the host vetoes after (Jason 2026-12-18). */
 function cap_config_needs_allow(array $room, array $config): bool {
+    if (array_key_exists('host_assignment', $config)) return true;
     if (array_key_exists('guide_text', $config)
         || array_key_exists('brief', $config)) return true;
     if (isset($config['explicitness'])) {

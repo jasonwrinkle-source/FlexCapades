@@ -298,11 +298,11 @@
         var panel = document.createElement("section");
         panel.id = "groupBuilderPanel";
         panel.innerHTML =
-            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut. The profiles listed here are the group, in hypermap tab order; the top profile is the host. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start. Steps past creating the room are optional; listed profiles are the group, top is Host.">Scene Stager — room &amp; profiles</h3>' +
+            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Scene Stager — room &amp; profiles</h3>' +
             '<p data-group-recording-as></p>' +
             '<p data-group-room-shell></p>' +
             '<div data-group-room-qr></div>' +
-            '<h4 title="Same order as the hypermap tabs. Drag a name to reorder — the top profile is the Host. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Same order as the hypermap tabs. Drag to reorder — top is Host. Double-click to edit.">Profiles on this device</h4>' +
+            '<h4 title="Order is transparent: Host first, checked Co-hosts next. Select Host with the radio or drag to the top; check Co-hosts. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
             '<ul data-group-profiles style="list-style:none;padding-left:0"></ul>' +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn" data-group-add-profile aria-haspopup="true" aria-expanded="false" aria-label="Add a profile">+</button>' +
@@ -423,16 +423,36 @@
             }
             var scopeByLocal = {};
             list.forEach(function (e) { scopeByLocal[e.profileLocalId] = e.sharingScope; });
-            panel.querySelector("[data-group-profiles]").innerHTML = orderedProfiles.length
-                ? orderedProfiles.map(function (p, idx) {
-                    var isHost = idx === 0;
+            var roomApi = window.SX && window.SX.sxSentinelRoom;
+            var preselected = roomApi && roomApi.cohostPreselectIds
+                ? roomApi.cohostPreselectIds() : [];
+            function isPreselected(p) {
+                return preselected.indexOf(p.uuid || p.id) >= 0 ||
+                    preselected.indexOf(p.id) >= 0;
+            }
+            var displayProfiles = orderedProfiles.slice().sort(function (a, b) {
+                var ra = a.id === hostId ? 0 : (isPreselected(a) ? 1 : 2);
+                var rb = b.id === hostId ? 0 : (isPreselected(b) ? 1 : 2);
+                return ra - rb || orderedProfiles.indexOf(a) - orderedProfiles.indexOf(b);
+            });
+            panel.querySelector("[data-group-profiles]").innerHTML = displayProfiles.length
+                ? displayProfiles.map(function (p) {
+                    var isHost = p.id === hostId;
+                    var checked = !isHost && isPreselected(p);
                     return '<li data-group-profile-id="' + escHtml(p.id) + '" draggable="true" ' +
-                        'title="Drag to reorder — top is Host. Double-click to edit">' +
+                        'title="Select Host with the radio, check Co-hosts, or drag to reorder. Double-click to edit">' +
                         '<button type="button" class="action-btn" data-group-close-profile="' + escHtml(p.id) +
                         '" aria-label="Close out ' + escHtml(p.name) + '" title="Close out this profile">\u00d7</button> ' +
+                        '<label title="Explicitly select Host · Recording as; selecting moves this profile to the top"><input type="radio" name="sx-group-host" data-group-host-profile="' +
+                        escHtml(p.id) + '"' + (isHost ? " checked" : "") + '> Host</label> ' +
+                        (isHost ? "" :
+                            '<label title="Checked co-host: assigned live when this person joins/admitted; can advance, admit, set facilitator mode, private-word, inherit first; never receives host-only sharing"><input type="checkbox" data-group-cohost-profile="' +
+                            escHtml(p.id) + '" data-group-cohost-key="' + escHtml(p.uuid || p.id) + '"' +
+                            (checked ? " checked" : "") + '> Co-host</label> ') +
                         '<strong data-group-profile-name>' + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +
                         (p.uuid ? " · <code>" + escHtml(p.uuid) + "</code>" : "") +
                         (isHost ? " · <strong>Host · Recording as</strong>" :
+                            (checked ? " · <strong>Co-host ✓</strong>" : "") +
                             ' <label>Topic sharing <select data-group-scope-profile="' + escHtml(p.id) + '">' +
                             '<option value="private"' + (scopeByLocal[p.id] !== "group" ? " selected" : "") + ">private</option>" +
                             '<option value="group"' + (scopeByLocal[p.id] === "group" ? " selected" : "") + ">group-shared opt-in</option>" +
@@ -550,13 +570,52 @@
             if (tab) tab.click();
             else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(pid);
             var edit = document.getElementById("editCenterProfile");
-            if (edit) { edit.click(); status("Editing profile — it is now active. Drag it to the top to make it Host."); }
+            if (edit) { edit.click(); status("Editing profile — it is now active. Select its Host radio to make it Host · Recording as."); }
             else status("Profile editor is unavailable in this view.");
             render();
         });
         panel.addEventListener("change", function (ev) {
             var t = ev.target;
-            var profileId = t && t.getAttribute && t.getAttribute("data-group-scope-profile");
+            if (!t || !t.getAttribute) return;
+            var hostProfileId = t.getAttribute("data-group-host-profile");
+            if (hostProfileId && t.checked) {
+                var b2 = window.__sxCastBuilderHost || null;
+                var profs2 = b2 && b2.profiles ? b2.profiles() : [];
+                var order2 = typeof window.sxProfileDisplayOrderIds === "function"
+                    ? window.sxProfileDisplayOrderIds(profs2.map(function (x) { return x.id; })) : [];
+                var chosen = profs2.filter(function (x) { return x.id === hostProfileId; })[0];
+                if (chosen && order2[0] !== hostProfileId &&
+                    typeof window.sxMoveProfileTab === "function") {
+                    window.sxMoveProfileTab(hostProfileId, order2[0]);
+                }
+                var tab2 = document.querySelector('#profileTabs button[data-view="' + hostProfileId + '"]');
+                if (tab2) tab2.click();
+                else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(hostProfileId);
+                status("Host selected: " + (chosen ? chosen.name : hostProfileId) +
+                    " is now top — Host · Recording as " + (chosen ? chosen.name : hostProfileId) +
+                    (roomShell() ? ". The open room announces the host-profile change; ratings already made stay on the profile that made them." : "."));
+                render();
+                return;
+            }
+            var cohostKey = t.getAttribute("data-group-cohost-key");
+            if (cohostKey) {
+                var api2 = window.SX && window.SX.sxSentinelRoom;
+                if (api2 && api2.setCohostPreselect) api2.setCohostPreselect(cohostKey, !!t.checked);
+                var b3 = window.__sxCastBuilderHost || null;
+                var prof3 = b3 && b3.profiles ? b3.profiles().filter(function (x) {
+                    return (x.uuid || x.id) === cohostKey || x.id === t.getAttribute("data-group-cohost-profile");
+                })[0] : null;
+                if (api2 && api2.setCohostByProfileUuid && prof3 && prof3.uuid) {
+                    api2.setCohostByProfileUuid(prof3.uuid, !!t.checked);
+                }
+                status(t.checked
+                    ? "Co-host checked: " + (prof3 ? prof3.name : "profile") +
+                      " will be assigned live when they join/admitted (or now, if already in the room)."
+                    : "Co-host unchecked: " + (prof3 ? prof3.name : "profile") + ".");
+                render();
+                return;
+            }
+            var profileId = t.getAttribute("data-group-scope-profile");
             if (!profileId) return;
             save(entries().map(function (e) {
                 if (e.profileLocalId === profileId) e.sharingScope = t.value === "group" ? "group" : "private";
@@ -974,7 +1033,7 @@
                 strip = document.createElement("div");
                 strip.className = "sx-profile-chips";
                 strip.setAttribute("data-profile-chips", anchorId);
-                strip.setAttribute("aria-label", "Profiles — drag to reorder, top is Host");
+                strip.setAttribute("aria-label", "Profiles — Host first, checked Co-hosts next; drag to reorder");
                 anchor.parentNode.insertBefore(strip, anchor.nextSibling);
                 strip.addEventListener("click", function (ev) {
                     var close = ev.target.closest && ev.target.closest("[data-chip-close]");

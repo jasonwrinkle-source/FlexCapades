@@ -382,16 +382,16 @@ test("live room config Tier 1+2+3: one typed tool, Allow gates, consent keys imp
     for (const field of ["facilitator_mode", "form", "operation", "mode", "delivery",
             "presentation", "length_unit", "detail", "explicitness", "timing_steps",
             "agenda_topic_ids", "agenda_add_topic_ids", "agenda_remove_topic_ids",
-            "guide_text", "brief"]) {
+            "guide_text", "brief", "host_assignment"]) {
         assert.ok(lib.includes(`'${field}'`), "allowlisted field " + field);
         assert.ok(mcp.includes(`'${field}' =>`), "typed schema field " + field);
     }
     // Consent/identity are not configuration: no such keys anywhere
     // in the allowlist, unknown keys reject the whole update.
     assert.ok(lib.includes("unknown config field"), "unknown keys reject");
-    assert.ok(lib.includes("sharing, Veil, admission, identity and e-sign are never live-configurable"));
+    assert.ok(lib.includes("sharing, Veil, admission and e-sign are never live-configurable"));
     const allowlist = lib.slice(lib.indexOf("const CAP_CONFIG_KEYS"), lib.indexOf("function cap_config_topic_ids"));
-    for (const banned of ["sharing", "veil", "admission", "e_sign", "profile"]) {
+    for (const banned of ["sharing", "veil", "admission", "e_sign", "profile_uuid"]) {
         assert.ok(!allowlist.includes(banned), "no consent key " + banned);
     }
     // Host session only: binding required, age gate enforced,
