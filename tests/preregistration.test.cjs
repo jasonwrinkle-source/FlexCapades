@@ -144,9 +144,9 @@ assert.match(widgetHost, /Recording as: /);
 console.log("preregistration.test.cjs: all assertions passed");
 
 // Room-shell-first sequence (2026-12-17 refinement).
-assert.match(sentinel, /data-room-shell>Create room now \(code \+ QR, casting optional\)/);
+assert.match(sentinel, /data-room-shell[^>]*>Start room</);
 assert.match(sentinel, /roomShellState: roomShellState/);
-assert.match(group, /data-group-create-room>Create room here/);
+assert.match(group, /data-group-create-room[^>]*>Start room</);
 assert.ok(!group.includes("data-group-bind"), "no Bind button in Scene Stager; auto-bind");
 assert.ok(!group.includes("data-group-open-room"), "no Open room button in Scene Stager; flow bar step 3 starts the room");
 assert.ok(!group.includes("data-group-plan"), "no Plan in Setter/Scribe buttons in Scene Stager; flow bar carries navigation");
@@ -157,9 +157,10 @@ assert.match(sentinel, /data-room-lobby/);
 assert.ok(!sentinel.includes("data-room-bind-agenda"), "no Bind button in Sentinel; auto-bind");
 assert.match(sentinel, /bindAgendaToRoom\(\{ quiet: true \}\)/, "auto-bind on entry/start");
 assert.match(sentinel, /adoptPreregisteredForRoom/);
-assert.match(views, /<span>0<\/span>Room \+ Scene Stager/);
+assert.match(views, /<span>0<\/span>Scene Stager</);
 assert.match(views, /Scene Stager<\/button>/);
-assert.match(views, /Room — start/);
+assert.match(views, /<span>3<\/span>Scene Sentinel</);
+assert.ok(!views.includes("Room — start") && !views.includes("Room + Scene Stager"), "pipeline steps carry plain Scene names, no room-entry maze labels");
 const shellEntries = room.normalizePreregistered([
   { entryId: "e-room", name: "Roomy", source: "placeholder", roomCode: "k7qx" },
 ]);
@@ -180,7 +181,7 @@ console.log("group-builder-view + one-click QR assertions passed");
 // Stager room trap (2026-12-19): Leave in Stager, no auto-reopen after leaving.
 assert.match(group, /data-group-leave-room[^>]*>Leave room/);
 assert.match(group, /leftRoomCode\(\)/);
-assert.match(group, /scan above to join a different/);
+assert.match(group, /Start room or Join a room above for a different/);
 assert.match(sentinel, /leaveRoom: leaveRoom/);
 assert.match(sentinel, /ui\.leftRoomCode = s\.code/);
 console.log("stager room-trap assertions passed");

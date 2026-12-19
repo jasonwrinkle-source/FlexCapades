@@ -5402,24 +5402,25 @@
             '<div data-room-home>' +
             '  <div class="safety-row"><label class="safety-field"><span>Your display name</span>' +
             '  <input type="text" data-room-name maxlength="40" placeholder="e.g. Alex"></label></div>' +
-            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell>Create room now (code + QR, casting optional)</button>' +
-            '  <button type="button" class="action-btn" data-room-create>Room options / agenda-first</button>' +
-            '  <button type="button" class="action-btn primary" data-room-qr-scan-home title="Scan the host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan inside the app, then choose your profile.">Scan room QR to join</button>' +
-            '  <button type="button" class="action-btn" data-room-join-open>Join a room</button></div>' +
-            '  <div data-room-create-box hidden>' +
+            /* One Start, one Join (Jason, 2026-12-19): the maze of
+               create/shell/agenda/scan variants is gone. Start room
+               creates the room and shows its QR; a Setter/Scribe
+               plan loads as agenda automatically when one exists,
+               otherwise guests wait in the lobby. Join a room opens
+               the one join path (scan, photo, typed fallback). */
+            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button>' +
+            '  <button type="button" class="action-btn primary" data-room-join-open title="Scan the host QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
+            '  <details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             facilitatorModeHtml() +
-            '    <details class="sentinel-disclosure" data-room-create-details><summary>Room details</summary>' +
             '    <p class="safety-hint" data-room-agenda-summary></p>' +
             '    <label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: holding the code is enough)</span></label>' +
-            '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label></details>' +
-            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell-start>Create room shell now</button>' +
-            '    <button type="button" class="action-btn" data-room-start>Start room with agenda</button></div>' +
-            '  </div>' +
+            '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
+            '  </details>' +
             '  <div data-room-join-box hidden>' +
             '    <div class="safety-row"><label class="safety-field"><span>Join as profile</span>' +
             '    <select data-room-join-profile aria-label="Choose which profile joins this room"></select></label></div>' +
             '    <p class="safety-hint" data-room-join-profile-hint></p>' +
-            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-qr-scan title="Point this phone at the host QR code — then choose which profile joins; no room code or key phrase to type." data-ui-tooltip="Point at the host QR, then choose your profile.">Scan host QR code</button>' +
+            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-qr-scan title="Point this phone at the host QR code — then choose which profile joins; no room code or key phrase to type." data-ui-tooltip="Point at the host QR, then choose your profile.">Scan QR code</button>' +
             '    <button type="button" class="action-btn" data-room-qr-photo>Capture / choose QR photo</button>' +
             '    <input type="file" accept="image/*" capture="environment" data-room-qr-file hidden></div>' +
             '    <div class="qr-camera" data-room-qr-panel hidden>' +
@@ -5734,7 +5735,7 @@
         var hint = card.querySelector("[data-room-join-profile-hint]");
         if (hint) hint.textContent = options.length
             ? "Choose who records and comments before joining. Samples and archetypes cannot join."
-            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Scan room QR to join there; otherwise join here as a new guest.";
+            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room there; otherwise join here as a new guest.";
         syncJoinNameFromPicker(card);
         return options;
     }
@@ -5760,43 +5761,23 @@
         if (window.SX && typeof window.SX.sxOpenSentinel === "function")
             window.SX.sxOpenSentinel();
         card.querySelector("[data-room-join-box]").hidden = false;
-        card.querySelector("[data-room-create-box]").hidden = true;
         refreshJoinProfilePicker(card);
         if (card.scrollIntoView) card.scrollIntoView({ block: "start" });
         return startRoomQrScan(card);
     }
 
     function wire(card, labels) {
-        card.querySelector("[data-room-create]").addEventListener("click", function () {
-            stopRoomQrScan(card);
-            card.querySelector("[data-room-create-box]").hidden = false;
-            card.querySelector("[data-room-join-box]").hidden = true;
-        });
         card.querySelector("[data-room-join-open]").addEventListener("click", function () {
-            card.querySelector("[data-room-join-box]").hidden = false;
-            card.querySelector("[data-room-create-box]").hidden = true;
-            refreshJoinProfilePicker(card);
-        });
-        card.querySelector("[data-room-qr-scan-home]").addEventListener("click", function () {
             openJoinScanner();
         });
         card.querySelector("[data-room-join-profile]").addEventListener("change", function () {
             syncJoinNameFromPicker(card);
         });
-        card.querySelector("[data-room-start]").addEventListener("click", function () {
-            startHost(card).catch(function (e) { status((e && e.error) || "Could not start the room.", true); });
-        });
         var shellBtn = card.querySelector("[data-room-shell]");
         if (shellBtn) shellBtn.addEventListener("click", function () {
-            card.querySelector("[data-room-create-box]").hidden = false;
             card.querySelector("[data-room-join-box]").hidden = true;
             createRoomShell(card).catch(function (e) {
-                status((e && e.error) || "Could not create the room shell.", true); });
-        });
-        var shellStart = card.querySelector("[data-room-shell-start]");
-        if (shellStart) shellStart.addEventListener("click", function () {
-            createRoomShell(card).catch(function (e) {
-                status((e && e.error) || "Could not create the room shell.", true); });
+                status((e && e.error) || "Could not start the room.", true); });
         });
         card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
             startRoomQrScan(card);
@@ -7900,7 +7881,7 @@
         if (!ui.root) return null;
         var createBox = ui.root.querySelector("[data-room-create-box]");
         var joinBox = ui.root.querySelector("[data-room-join-box]");
-        if (createBox) createBox.hidden = false;
+        if (createBox) createBox.open = true;
         if (joinBox) joinBox.hidden = true;
         var agenda = useAgenda(ui.root);
         if (typeof ui.root.scrollIntoView === "function") {

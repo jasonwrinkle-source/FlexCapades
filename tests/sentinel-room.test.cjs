@@ -55,21 +55,30 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(room.parseRoomQrPayload("https://quest.capades.io/#room=K7QX"), null);
   assert.strictEqual(room.parseRoomQrPayload("not a room qr"), null);
   const qrRoomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
-  assert.match(qrRoomSrc, /data-room-qr-scan[^>]*>Scan host QR code/);
+  assert.match(qrRoomSrc, /data-room-qr-scan[^>]*>Scan QR code/);
   assert.match(qrRoomSrc, /capture="environment" data-room-qr-file/);
   assert.match(qrRoomSrc, /getUserMedia\(\{\s*video: \{ facingMode: \{ ideal: "environment" \} \}/);
   assert.match(qrRoomSrc, /No camera\? Type code \+ key phrase/);
   assert.match(qrRoomSrc, /lookupRoom\(parsed\.code, null, parsed\.key, \{ fromQr: true \}\)/);
   assert.doesNotMatch(qrRoomSrc, /autoJoin: true|confirmJoin\(ui\.root\);\s*return;/,
     "QR capture must stop at profile choice, never auto-join as Guest");
-  assert.match(qrRoomSrc, /data-room-qr-scan-home[^>]*>Scan room QR to join/,
-    "in-app room QR scanner is visible on the Sentinel room card");
+  // One Start, one Join (Jason, 2026-12-19): no create/shell/agenda/scan variants.
+  assert.match(qrRoomSrc, /data-room-shell[^>]*>Start room</,
+    "Sentinel home carries the one Start room door");
+  assert.match(qrRoomSrc, /data-room-join-open[^>]*>Join a room</,
+    "Sentinel home carries the one Join a room door");
+  assert.doesNotMatch(qrRoomSrc, /data-room-qr-scan-home|data-room-shell-start|data-room-start>|Create room shell|Start room with agenda|Scan room QR to join/,
+    "duplicate room-entry doors removed from Sentinel");
   assert.match(qrRoomSrc, /data-room-join-profile[^>]*aria-label="Choose which profile joins this room"/);
   assert.match(qrRoomSrc, /No saved profiles are in this browser\/app/);
   assert.match(qrRoomSrc, /forceNew: pickedProfile\.isNew/);
   const stagerSrc = require("node:fs").readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
-  assert.match(stagerSrc, /data-group-join-qr-scan[^>]*>Scan room QR to join/,
-    "Scene Stager carries the visible in-app join scanner");
+  assert.match(stagerSrc, /data-group-create-room[^>]*>Start room</,
+    "Scene Stager carries the one Start room door");
+  assert.match(stagerSrc, /data-group-join-qr-scan[^>]*>Join a room</,
+    "Scene Stager carries the one Join a room door");
+  assert.doesNotMatch(stagerSrc, /Create room here|Scan room QR to join/,
+    "duplicate room-entry doors removed from Scene Stager");
   assert.match(stagerSrc, /joinApi\.openJoinScanner\(\)/);
 
   // Agenda bridge: timed Setter steps keep exact topic IDs; encounter
