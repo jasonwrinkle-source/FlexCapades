@@ -93,4 +93,30 @@ const relay = fs.readFileSync(
   "site-tree/public_html/hosted/api/relay.php", "utf8");
 assert.match(relay, /'breakout', 'voice'/,
   "relay forwards breakout + voice envelopes");
-console.log("voice-breakout: all assertions passed");
+// Lazy loader: pin agrees with steward-livekit, vendored bytes
+// verify, tampered bytes refuse, URL follows the hosted layout.
+const { PIN } = require("../steward-livekit/src/client-provider.js");
+assert.strictEqual(room.LIVEKIT_CLIENT_PIN.sha256, PIN.sha256);
+assert.strictEqual(room.LIVEKIT_CLIENT_PIN.version, PIN.version);
+assert.strictEqual(room.livekitClientUrl("/hosted/app.html"),
+  "/hosted/app-assets/vendor/livekit-client.umd.js");
+assert.strictEqual(room.livekitClientUrl("/"),
+  "/hosted/app-assets/vendor/livekit-client.umd.js");
+assert.strictEqual(room.livekitClientUrl("/sexcapades-5.0.html"),
+  "vendor/livekit-client.umd.js");
+const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+assert.ok(!/https?:\/\/[^"'\s]*livekit/i.test(src), "no CDN fallback for LiveKit");
+const bundle = fs.readFileSync("app/vendor/livekit-client.umd.js");
+(async () => {
+  const bytes = bundle.buffer.slice(bundle.byteOffset,
+    bundle.byteOffset + bundle.byteLength);
+  assert.strictEqual(await room.verifyLivekitBytes(bytes), true,
+    "vendored bundle matches pin");
+  const tampered = Buffer.from(bundle); tampered[100] ^= 1;
+  assert.strictEqual(await room.verifyLivekitBytes(
+    tampered.buffer.slice(tampered.byteOffset,
+      tampered.byteOffset + tampered.byteLength)), false,
+    "tampered bundle refused");
+  assert.strictEqual(await room.verifyLivekitBytes(new ArrayBuffer(0)), false);
+  console.log("voice-breakout: all assertions passed");
+})().catch((e) => { console.error(e); process.exit(1); });

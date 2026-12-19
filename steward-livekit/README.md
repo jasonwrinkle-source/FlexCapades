@@ -57,9 +57,10 @@ never bridged.
    `d82d9d2075fd0b0dfb28d3f00f2e6149932f2f04289f00c29f0bbb18cc246eac`
    in `PIN` (`src/client-provider.js`), Apache-2.0 license
    beside the bundle. Placeholder/malformed pins and hash
-   mismatches refuse and fall back to nonvoice. The bundle is
-   not loaded by the app yet — that loader edit is in YoBiche's
-   voice lane and is coordinated below, not done here.
+   mismatches refuse and fall back to nonvoice. The app lazy-loads
+   it on Join voice only, after fetching its bytes and matching
+   this pin (YoBiche voice lane, 2026-12-19); mismatch/absent =
+   nonvoice, never a CDN fallback.
 4. Provider credentials for the facilitator worker are
    configured server-side per tenant; rotation bumps the
    tenant generation and kills old sessions.
@@ -81,11 +82,10 @@ never bridged.
 Clawdia: this package, Steward rename, facilitator worker,
 vendored client bundle + pin.
 YoBiche: voice-lane/privacy coordination and validation.
-Coordinated diff before any voice-file edit: in
-`10h-sentinel-room.js`, lazy-load
-`vendor/livekit-client.umd.js` only after fetching its bytes
-and matching the PIN SHA-256 (mismatch/absent = nonvoice,
-never a CDN fallback); `voice-token.php` unchanged.
+Loader wired 2026-12-19 in `10h-sentinel-room.js` exactly as
+coordinated (fetch bytes, match PIN SHA-256, then execute;
+mismatch/absent = nonvoice, never a CDN fallback);
+`voice-token.php` unchanged. Real-phone voice proof still owed.
 Chatterine-Work: stopped, handoff complete. Check 2026-12-20
 reconciles ack/ownership; nothing for Jason to do by then
 unless he wants the free LiveKit account investigated sooner.

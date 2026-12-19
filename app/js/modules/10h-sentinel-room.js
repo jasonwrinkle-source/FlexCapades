@@ -8562,7 +8562,69 @@
 
     /* Voice runtime: token service + LiveKit client adapter.
        Joining voice is the consent; mic live, Mute one tap.
-       Without the LiveKit client bundle Join reports plainly. */
+       The vendored LiveKit client (2.26.3) lazy-loads only on
+       Join, and only after its fetched bytes match the pinned
+       SHA-256 (same pin as steward-livekit/src/client-provider.js).
+       Absent/mismatched bundle = nonvoice; never a CDN fallback. */
+    var LIVEKIT_CLIENT_PIN = {
+        version: "2.26.3",
+        sha256: "d82d9d2075fd0b0dfb28d3f00f2e6149932f2f04289f00c29f0bbb18cc246eac"
+    };
+    var livekitClientPromise = null;
+    function livekitClientUrl(pathname) {
+        var p = String(pathname || "");
+        var base = (p.indexOf("/hosted/") === 0 || !/\.html$/.test(p))
+            ? "/hosted/app-assets/" : "";
+        return base + "vendor/livekit-client.umd.js";
+    }
+    function verifyLivekitBytes(bytes) {
+        var subtle = (typeof crypto !== "undefined" && crypto.subtle) || null;
+        if (!subtle || !bytes || !bytes.byteLength) return Promise.resolve(false);
+        return subtle.digest("SHA-256", bytes).then(function (digest) {
+            var hex = Array.from(new Uint8Array(digest)).map(function (b) {
+                return b.toString(16).padStart(2, "0");
+            }).join("");
+            return hex === LIVEKIT_CLIENT_PIN.sha256;
+        }).catch(function () { return false; });
+    }
+    function loadLivekitClient() {
+        var existing = window.LivekitClient || window.LiveKitClient;
+        if (existing && typeof existing.Room === "function")
+            return Promise.resolve(existing);
+        if (livekitClientPromise) return livekitClientPromise;
+        livekitClientPromise = fetch(livekitClientUrl(window.location.pathname),
+            { cache: "no-cache" }).then(function (r) {
+            if (!r.ok) throw new Error("livekit_bundle_absent");
+            return r.arrayBuffer();
+        }).then(function (bytes) {
+            return verifyLivekitBytes(bytes).then(function (ok) {
+                if (!ok) throw new Error("livekit_hash_mismatch");
+                return bytes;
+            });
+        }).then(function (bytes) {
+            return new Promise(function (resolve, reject) {
+                var url = URL.createObjectURL(new Blob([bytes],
+                    { type: "text/javascript" }));
+                var script = document.createElement("script");
+                script.src = url;
+                script.onload = function () {
+                    URL.revokeObjectURL(url);
+                    var LK = window.LivekitClient || window.LiveKitClient;
+                    if (LK && typeof LK.Room === "function") resolve(LK);
+                    else reject(new Error("livekit_bundle_invalid"));
+                };
+                script.onerror = function () {
+                    URL.revokeObjectURL(url);
+                    reject(new Error("livekit_bundle_invalid"));
+                };
+                document.head.appendChild(script);
+            });
+        }).catch(function (e) {
+            livekitClientPromise = null; // allow a later retry
+            throw e;
+        });
+        return livekitClientPromise;
+    }
     function voiceEndpoint(s) {
         var v = normalizeVoiceDescriptor(s && s.voice);
         var rel = v ? v.endpoint : "api/voice-token.php";
@@ -8658,14 +8720,11 @@
             status("No voice pass for this scope yet.", true);
             return Promise.resolve(null);
         }
-        return voicePost(s, { action: "join_token", capability: cap.capability })
-        .then(function (res) {
+        status("Loading voice…");
+        return loadLivekitClient().then(function (LK) {
+            return voicePost(s, { action: "join_token", capability: cap.capability })
+            .then(function (res) {
             if (!res.ok) { status(res.error || "Voice join refused.", true); return null; }
-            var LK = window.LivekitClient || window.LiveKitClient;
-            if (!LK || typeof LK.Room !== "function") {
-                status("Voice pass works, but the LiveKit client bundle is not loaded on this page yet.", true);
-                return res;
-            }
             var room = new LK.Room({ adaptiveStream: true, dynacast: true });
             ui.voiceRoom = { room: room, scope: scope, muted: false,
                 voiceRoom: res.voice_room };
@@ -8689,9 +8748,12 @@
                     : "In your subgroup voice room.");
                 renderLive(true); return res;
             });
-        }).catch(function () {
+            });
+        }).catch(function (e) {
             leaveVoiceRoom();
-            status("Voice join failed; check microphone permission and connection.", true);
+            status(e && /^livekit_/.test(e.message || "")
+                ? "Voice client could not be verified; the room continues without voice."
+                : "Voice join failed; check microphone permission and connection.", true);
             return null;
         });
     }
@@ -10220,6 +10282,9 @@
         voiceRoomName: voiceRoomName,
         normalizeVoiceDescriptor: normalizeVoiceDescriptor,
         voiceHtml: voiceHtml,
+        LIVEKIT_CLIENT_PIN: LIVEKIT_CLIENT_PIN,
+        livekitClientUrl: livekitClientUrl,
+        verifyLivekitBytes: verifyLivekitBytes,
         startBreakout: startBreakout,
         reconveneBreakout: reconveneBreakout,
         buildGroupOverlay: buildGroupOverlay,
