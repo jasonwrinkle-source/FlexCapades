@@ -8,6 +8,7 @@ const assert = require("node:assert/strict");
 
 const SRC = readFileSync("app/js/modules/06d5-talk-ui.js", "utf8");
 const CSS = readFileSync("app/css/components/09-talk-ui.css", "utf8");
+const BASE_CSS = readFileSync("app/css/components/01-fonts-variables-base.css", "utf8");
 const BUNDLE = readFileSync("app/data/build-bundle.py", "utf8");
 const TAIL = readFileSync("app/html/09-tail.html", "utf8");
 
@@ -266,6 +267,12 @@ outsideDetails(VIEWS, "scribeManualPath", "copyScenePrompt");
     assert.ok(!VIEWS.includes("sx-primary-surfaced"), "no floating surfaced copy button");
 }
 assert.match(CSS, /\.sx-disclosure-primary-row/);
+// Setter Documents cards must shrink inside their columns: long provider
+// option text once forced each card over its neighbour (2026-12-19).
+assert.match(BASE_CSS, /\.setter-output-card\{[^}]*min-width:0;max-width:100%/);
+assert.match(BASE_CSS, /\.setter-output-card \*\{min-width:0\}/);
+assert.match(BASE_CSS, /\.setter-output-card \.setter-ai-panel select\{[^}]*max-width:100%/);
+assert.match(BASE_CSS, /@media\(max-width:1100px\)\{\s*\.setter-output-grid\{grid-template-columns:minmax\(0,1fr\)\}/);
 assert.ok(!VIEWS.includes('id="scribeLengthPreset"'),
     "compact length preset duplicate removed");
 assert.strictEqual((VIEWS.match(/id="scribePageCount"/g) || []).length, 1,
