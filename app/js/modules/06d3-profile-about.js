@@ -145,7 +145,7 @@
                 });
             }(Hy), e.byId("profileDetailsTitle").textContent = "About Profile", _g.querySelector(".dialog-head p").textContent = `Profile: ${wt[Hy] || "Profile"}`) : (e.byId("profileDetailsTitle").textContent = Hy ? "Edit profile" : "New profile",
             _g.querySelector(".dialog-head p").textContent = Hy ? `Profile: ${wt[Hy] || "Profile"}` : "Name the profile and choose the identity language used by the scene builder.");
-            if ("about" === gw && Hy) sxSyncLocalSampleBtn();
+            if ("about" === gw && Hy) sxSyncLocalSampleBtn(), sxRenderSharingSurface(Hy);
         }
         // D027: identity resemblance only. Arm A; no compatibility, relevance,
         // rarity, heat or receptivity contributions. Full normalized records.
@@ -797,6 +797,35 @@
             r.textContent = `Details for ${wt[t] || "that profile"} open only while its tab is the one on screen — switch to that tab first.`;
             a.dataset.tone = "error", a.setAttribute("role", "alert"), a.classList.add("is-persistent", "show");
         }
+        // Sharing surfaced in About (2026-12-19): status at a
+        // glance; Edit profile is where it is managed.
+        function sxRenderSharingSurface(pid) {
+            const text = e.byId("profileDialogSharingText"), btn = e.byId("profileDialogSharingManage");
+            if (!text || !pid) return;
+            if (btn && !btn.dataset.wired) {
+                btn.dataset.wired = "1";
+                btn.addEventListener("click", () => sxSetProfileDialogMode("edit"));
+            }
+            const fill = () => {
+                if (!window.SX.sxSharingSummary) return;
+                const sum = window.SX.sxSharingSummary(pid);
+                const win = sum.window;
+                text.textContent = (sum.shared
+                    ? "Shared to Discord (" + (sum.scope || "private") + ")" +
+                      (sum.viewUntil ? ", viewable until " + new Date(sum.viewUntil).toLocaleString() : ", no view expiry") +
+                      (sum.autoUpdate ? ", auto-update on" : "") + ". "
+                    : sum.revokedAt ? "Discord share revoked " + new Date(sum.revokedAt).toLocaleString() + " — restore it in Edit profile. "
+                    : "Not shared to Discord. ") +
+                    sum.keysActive + " active QR key(s)" +
+                    (sum.keysRevoked ? ", " + sum.keysRevoked + " revoked" : "") + ". " +
+                    "Sharing window: shared copies viewable " +
+                    (win.viewUntilHours ? win.viewUntilHours + " hours" : "without expiry") +
+                    "; new QR keys live " +
+                    (win.keyLifetimeHours ? win.keyLifetimeHours + " hours" : "their default span") + ".";
+            };
+            if (window.SX.sxSharingSummary) fill();
+            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(fill).catch(() => {});
+        }
         function sxRenderDeviceAuth(profileUuid) {
             const host = e.byId("profileDeviceAuth");
             if (!host) return;
@@ -838,6 +867,38 @@
                 else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxDiscordShareDialog && window.SX.sxDiscordShareDialog(Hy));
             });
             syncRow.appendChild(shareBtn); host.appendChild(syncRow);
+            // Sharing window, managed here in Edit profile: standing
+            // terms the Share to Discord dialog starts from.
+            const winRow = document.createElement("p");
+            const winLabel = document.createElement("span");
+            winLabel.textContent = "Sharing window — shared copy viewable ";
+            const vuSel = document.createElement("select");
+            [["0","without expiry"],["24","1 day"],["168","7 days"],["720","30 days"]]
+                .forEach(([v,t]) => { const o=document.createElement("option"); o.value=v; o.textContent=t; vuSel.appendChild(o); });
+            const keyLabel = document.createElement("span");
+            keyLabel.textContent = "; new QR keys live ";
+            const lifeSel = document.createElement("select");
+            [["0","their default span"],["1","1 hour"],["4","4 hours"],["24","1 day"],["168","7 days"],["720","30 days"],["8760","1 year"]]
+                .forEach(([v,t]) => { const o=document.createElement("option"); o.value=v; o.textContent=t; lifeSel.appendChild(o); });
+            const applyWin = () => {
+                if (!window.SX.sxSharingWindow) return;
+                const w = window.SX.sxSharingWindow();
+                vuSel.value = String(w.viewUntilHours || 0);
+                lifeSel.value = String(w.keyLifetimeHours || 0);
+            };
+            const saveWin = () => {
+                if (window.SX.sxSetSharingWindow) window.SX.sxSetSharingWindow({
+                    viewUntilHours: Number(vuSel.value) || 0,
+                    keyLifetimeHours: Number(lifeSel.value) || 0 });
+            };
+            vuSel.addEventListener("change", saveWin);
+            lifeSel.addEventListener("change", saveWin);
+            winRow.append(winLabel, vuSel, keyLabel, lifeSel);
+            const winNote = document.createElement("p");
+            winNote.textContent = "Share to Discord manages scope, QR keys (revoke and un-revoke), who got copies, and revoking or restoring the share. About shows the status.";
+            host.append(winRow, winNote);
+            if (window.SX.sxSharingWindow) applyWin();
+            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(applyWin).catch(() => {});
             const pending = api.pendingDeviceClaims ? api.pendingDeviceClaims(profileUuid) : [];
             pending.forEach(claim => {
                 const row = document.createElement("p");

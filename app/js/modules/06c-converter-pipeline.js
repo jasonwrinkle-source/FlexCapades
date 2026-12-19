@@ -688,6 +688,38 @@
         function sxSaveLocalJson(key, value) {
             try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
         }
+        // Sharing window (2026-12-19): the owner's standing terms,
+        // set in Edit profile, surfaced in About, used as the
+        // defaults in the Share to Discord dialog.
+        const SX_SHARING_WINDOW_KEY = "sxSharingWindowV1";
+        function sxSharingWindow() {
+            const w = sxLocalJson(SX_SHARING_WINDOW_KEY, {});
+            return { viewUntilHours: Number(w.viewUntilHours) || 0,
+                keyLifetimeHours: Number(w.keyLifetimeHours) || 0 };
+        }
+        function sxSetSharingWindow(w) {
+            sxSaveLocalJson(SX_SHARING_WINDOW_KEY, {
+                viewUntilHours: Number(w.viewUntilHours) || 0,
+                keyLifetimeHours: Number(w.keyLifetimeHours) || 0 });
+        }
+        window.SX.sxSharingWindow = sxSharingWindow;
+        window.SX.sxSetSharingWindow = sxSetSharingWindow;
+        // Local sharing summary for About/Edit: no network, just what
+        // this device knows — share state, window, key counts.
+        function sxSharingSummary(pid) {
+            const record = sxBuildProfileRecord(pid, true);
+            const profileId = record.profileUuid || record.identity && record.identity.id;
+            const mine = (sxLocalJson(SX_DISCORD_SHARE_KEY, {}))[profileId] || null;
+            const keys = sxLocalJson(SX_QR_KEYS_KEY, []).filter(k => k.profileId === profileId);
+            return { profileId, shared: !!(mine && !mine.revokedAt),
+                revokedAt: mine && mine.revokedAt || 0,
+                scope: mine && mine.scope || "", viewUntil: mine && mine.viewUntil || 0,
+                autoUpdate: !mine || mine.autoUpdate !== false,
+                keysActive: keys.filter(k => !k.revoked && k.exp > Date.now()).length,
+                keysRevoked: keys.filter(k => k.revoked).length,
+                keysTotal: keys.length, window: sxSharingWindow() };
+        }
+        window.SX.sxSharingSummary = sxSharingSummary;
         async function sxMailbox(payload) {
             const r = await fetch(SX_MAILBOX_URL, { method: "POST",
                 headers: { "content-type": "application/json" },
@@ -760,7 +792,7 @@
             const settings = sxLocalJson(SX_DISCORD_SHARE_KEY, {});
             Object.keys(settings).forEach(profileId => {
                 const mine = settings[profileId];
-                if (!mine || mine.autoUpdate === false || !mine.pid || !vt[mine.pid]) return;
+                if (!mine || mine.revokedAt || mine.autoUpdate === false || !mine.pid || !vt[mine.pid]) return;
                 if (sxActiveSkin() !== mine.skin) return;
                 try {
                     const json = JSON.stringify(sxBuildProfileRecord(mine.pid, false));
@@ -826,18 +858,23 @@
             return Object.assign({}, entry, { pushError });
         }
         window.SX.sxMintQrKey = sxMintQrKey;
-        async function sxRevokeQrKey(entry) {
+        // Revoke and un-revoke are the same signed key registration
+        // with the flag flipped — Steward tracks the latest. An
+        // un-revoked key works again unless it has also expired or
+        // (temporary) already been claimed.
+        async function sxSetQrKeyRevoked(entry, revoked) {
             if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
             const api = window.SX.sxSentinelRoom;
             const signed = await api.signQrKey({ action: "key", keyId: entry.keyId,
                 profileId: entry.profileId, skin: entry.skin, name: "", mode: entry.mode,
-                exp: entry.exp, reusable: entry.reusable, label: entry.label, revoked: true });
+                exp: entry.exp, reusable: entry.reusable, label: entry.label, revoked: !!revoked });
             try { await sxPushSteward(signed); } catch (e) { /* queued retry */ }
             const keys = sxLocalJson(SX_QR_KEYS_KEY, []).map(k =>
-                k.keyId === entry.keyId ? Object.assign({}, k, { revoked: true }) : k);
+                k.keyId === entry.keyId ? Object.assign({}, k, { revoked: !!revoked }) : k);
             sxSaveLocalJson(SX_QR_KEYS_KEY, keys);
         }
-        window.SX.sxRevokeQrKey = sxRevokeQrKey;
+        window.SX.sxRevokeQrKey = entry => sxSetQrKeyRevoked(entry, true);
+        window.SX.sxUnrevokeQrKey = entry => sxSetQrKeyRevoked(entry, false);
         // Revocation + claim list (2026-12-19): who got copies, and
         // pulling the whole share back. Revoking deletes Steward's
         // copy and revokes every QR key; copies already loaded into
@@ -861,7 +898,7 @@
             const record = sxBuildProfileRecord(pid, true);
             const profileId = record.profileUuid || record.identity && record.identity.id;
             const settings = sxLocalJson(SX_DISCORD_SHARE_KEY, {});
-            delete settings[profileId];
+            if (settings[profileId]) settings[profileId].revokedAt = Date.now();
             sxSaveLocalJson(SX_DISCORD_SHARE_KEY, settings);
             const keys = sxLocalJson(SX_QR_KEYS_KEY, []).map(k =>
                 k.profileId === profileId ? Object.assign({}, k, { revoked: true }) : k);
@@ -869,6 +906,20 @@
             return out;
         }
         window.SX.sxRevokeDiscordShare = sxRevokeDiscordShare;
+        // Un-revoke the share: re-push the current profile under the
+        // saved terms. Steward's tombstone only lets the same device
+        // key restore it; QR keys stay revoked until un-revoked one
+        // by one, so restoring the share alone reopens nothing.
+        async function sxRestoreDiscordShare(pid) {
+            const record = sxBuildProfileRecord(pid, true);
+            const profileId = record.profileUuid || record.identity && record.identity.id;
+            const mine = (sxLocalJson(SX_DISCORD_SHARE_KEY, {}))[profileId] || {};
+            return sxShareToDiscord(pid, { scope: mine.scope || "private",
+                discordUserId: mine.discordUserId || "",
+                viewUntil: mine.viewUntil && mine.viewUntil > Date.now() ? mine.viewUntil : 0,
+                autoUpdate: mine.autoUpdate !== false });
+        }
+        window.SX.sxRestoreDiscordShare = sxRestoreDiscordShare;
         // One dialog: Share to Discord (preferred), QR keys tap-through
         // (permanent cards + temporary), Load from Discord.
         async function sxDiscordShareDialog(pid) {
@@ -923,14 +974,18 @@
                 <p><button type="button" data-key-permanent class="action-btn">Mint permanent sync-card key</button>
                 <button type="button" data-key-temporary class="action-btn">Mint temporary key (4 hours)</button>
                 <button type="button" data-key-revoke>Revoke shown key</button>
+                <button type="button" data-key-unrevoke>Un-revoke shown key</button>
                 <button type="button" data-key-download hidden>Download QR PNG</button></p>
                 <h3>Who got copies</h3>
                 <div data-claim-list>Not checked yet.</div>
                 <p><button type="button" data-claims-go class="action-btn">Who got copies?</button>
-                <button type="button" data-revoke-share>Revoke Discord share</button></p>
+                <button type="button" data-revoke-share>Revoke Discord share</button>
+                <button type="button" data-restore-share>Restore share (un-revoke)</button></p>
                 <p>Revoking deletes Steward's copy and revokes every QR key.
                 Copies already loaded into someone's app cannot be clawed
-                back — a view-until window is what governs those.</p>
+                back — a view-until window is what governs those.
+                Restoring re-shares under your saved terms; QR keys stay
+                revoked until you un-revoke them one by one.</p>
                 <h3>Load from Discord</h3>
                 <p>Scan a sync card with + → Scan / Import, or paste its QR key here:</p>
                 <label>QR key <input type="text" data-load-code autocomplete="off"/></label>
@@ -945,7 +1000,10 @@
             dlg.querySelector("[data-share-discord-id]").value = settings.discordUserId || "";
             dlg.querySelector("[data-share-auto]").checked = settings.autoUpdate !== false;
             dlg.querySelector("[data-share-view-until]").value = settings.viewUntil
-                ? String(Math.max(0, Math.round((settings.viewUntil - Date.now()) / 3600000))) : "0";
+                ? String(Math.max(0, Math.round((settings.viewUntil - Date.now()) / 3600000)))
+                : String(sxSharingWindow().viewUntilHours || 0);
+            dlg.querySelector("[data-key-lifetime]").value =
+                String(sxSharingWindow().keyLifetimeHours || 0);
             let shown = 0, qrUrl = "";
             async function renderKeys() {
                 const keys = sxLocalJson(SX_QR_KEYS_KEY, [])
@@ -1025,6 +1083,23 @@
                 await sxRevokeQrKey(k);
                 status.textContent = "Revoked " + k.label + " — Steward refuses it now.";
                 renderKeys();
+            });
+            dlg.querySelector("[data-key-unrevoke]").addEventListener("click", async () => {
+                const keys = sxLocalJson(SX_QR_KEYS_KEY, []).filter(k => k.profileId === profileId);
+                const k = keys[Math.max(0, Math.min(shown, keys.length - 1))];
+                if (!k) return;
+                await window.SX.sxUnrevokeQrKey(k);
+                status.textContent = "Un-revoked " + k.label + " — Steward honors it again" +
+                    (k.exp < Date.now() ? ", though it has expired." : ".");
+                renderKeys();
+            });
+            dlg.querySelector("[data-restore-share]").addEventListener("click", async () => {
+                status.textContent = "Restoring Discord share…";
+                try {
+                    await sxRestoreDiscordShare(pid);
+                    status.textContent = "Share restored — Steward has the current copy again. QR keys remain as they were.";
+                    await renderKeys();
+                } catch (e) { status.textContent = e.message; }
             });
             dlg.querySelector("[data-claims-go]").addEventListener("click", async () => {
                 const list = dlg.querySelector("[data-claim-list]");

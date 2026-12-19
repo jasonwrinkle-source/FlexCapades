@@ -98,6 +98,7 @@ export const commands = [
     .addSubcommand(s => s.setName('delete').setDescription('Delete your stored profile and picture'))
     .addSubcommand(s => s.setName('claims').setDescription('Who got copies of your shared profile'))
     .addSubcommand(s => s.setName('revoke').setDescription('Revoke your Discord share: delete Steward copy, stop serving'))
+    .addSubcommand(s => s.setName('unrevoke').setDescription('Un-revoke: restore server sharing, or how to restore a revoked share'))
     .addSubcommand(s => s.setName('key').setDescription('Register your app device keys (from Edit profile) for QR offers')
       .addStringOption(o => o.setName('signing-key').setDescription('Your signing key code — authorizes your QR offers'))
       .addStringOption(o => o.setName('recipient-key').setDescription('Your recipient key code — profiles sealed to you')))
@@ -318,7 +319,7 @@ async function profileCommand(ix, sub) {
       ` · ${k.claims} claim${k.claims === 1 ? '' : 's'}` +
       (k.mode === 'temporary' && k.exp ? ` · expires ${new Date(k.exp).toLocaleString()}` : ''));
     await ix.editReply(lines.length
-      ? `QR keys Steward tracks for you:\n${lines.join('\n')}\nMint/revoke them in the app: Edit profile → Share to Discord → QR keys.`
+      ? `QR keys Steward tracks for you:\n${lines.join('\n')}\nMint, revoke, and un-revoke them in the app: Edit profile → Share to Discord → QR keys.`
       : 'No QR keys tracked for you yet — mint them in the app: Edit profile → Share to Discord → QR keys. (Bind your Discord user ID there so Steward can list yours.)');
   } else if (sub === 'claims') {
     await ix.deferReply({ ephemeral: true });
@@ -340,6 +341,16 @@ async function profileCommand(ix, sub) {
     await ix.reply({ content: gone
       ? 'Revoked — Steward deleted its stored copy and will serve no more. Copies already loaded cannot be clawed back; a view-until window governs those. App-shared copies: revoke in Edit profile → Share to Discord.'
       : 'Nothing stored to revoke. App-shared copies: revoke in Edit profile → Share to Discord.', ephemeral: true });
+  } else if (sub === 'unrevoke') {
+    const record = await profiles.load(guildId, ix.user.id).catch(() => null);
+    if (record && record.scope !== 'server') {
+      const meta = await profiles.setScope(guildId, ix.user.id, 'server');
+      await ix.reply({ content: `Un-revoked — **${meta.name}** is shared with the server again.`, ephemeral: true });
+    } else if (record) {
+      await ix.reply({ content: 'Your stored profile is already shared with the server — nothing to un-revoke.', ephemeral: true });
+    } else {
+      await ix.reply({ content: 'No stored copy to un-revoke: revoking deleted it. Re-share with /profile share, or restore an app share in Edit profile → Share to Discord → Restore share (un-revoke). QR keys un-revoke there too, one by one.', ephemeral: true });
+    }
   } else if (sub === 'delete') {
     const gone = await profiles.remove(guildId, ix.user.id);
     await ix.reply({ content: gone ? 'Stored profile and picture deleted.' : 'Nothing stored to delete.', ephemeral: true });
