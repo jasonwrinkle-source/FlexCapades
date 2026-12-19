@@ -1303,8 +1303,18 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "off drops script instructions, guide remains");
   assert.match(roomSrc, /form: \["off", "discussion", "story"\]/,
     "live config carries off");
-  assert.match(roomSrc, /skipping Scribe = Scribe off, by default/,
-    "Scribe defaults off when skipped");
+  assert.match(roomSrc, /Default ON: independent of Setter/,
+    "Scribe defaults on; skipping the view changes nothing");
+  assert.match(roomSrc, /data-room-setter/, "Setter switch beside Scribe");
+  assert.strictEqual(room.setterEnabled(), true, "Setter defaults on");
+  assert.strictEqual(room.setSetterEnabled("off"), "off");
+  assert.strictEqual(room.setterEnabled(), false);
+  assert.strictEqual(room.currentScribeForm(), "off",
+    "Setter off does not touch Scribe (independent)");
+  assert.strictEqual(room.setSetterEnabled("on"), "on");
+  assert.match(roomSrc, /SETTER — OFF/, "Setter-off prompt instruction");
+  assert.match(roomSrc, /plain facilitated room/,
+    "both off still a meaningful prompt");
   room.setScribeForm("discussion");
 
 

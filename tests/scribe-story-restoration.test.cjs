@@ -58,7 +58,7 @@ assert.ok(!manual.includes("deemphasized but never removed"));
 
 // Scribe switch (2026-12-19): Off is a first-class segment.
 assert.ok(html.includes('name="scribeForm" value="off"'), "Off radio in Scribe view");
-assert.ok(compat.includes("just the guide, not the script"), "Off explained plainly");
-assert.ok(compat.includes("sxEnableScribeOnVisit"), "visiting Scribe enables chosen form");
+assert.ok(compat.includes("independent, both on by default"), "Off explained plainly, independent switches default on");
+assert.ok(compat.includes("only its explicit Off segment stops it"), "visiting/skipping Scribe flips nothing");
 
 console.log("scribe-story-restoration: PASS");

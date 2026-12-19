@@ -61,16 +61,15 @@
             return window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion";
         }
         function sxScribeForm() {
-            // Default OFF (Jason, 2026-12-19): skipping Scene
-            // Scribe means no Scribe. Visiting Scribe enables the
-            // chosen form (sxEnableScribeOnVisit); the skin genre
-            // only preselects which form that is.
-            const c = sxScribeFormChoiceGet(); return "off" === c || "discussion" === c || "story" === c ? c : "off";
+            // Default ON (Jason, 2026-12-19): Setter and Scribe are
+            // independent switches, both on by default. Skipping a
+            // view changes nothing; only the explicit Off segment
+            // turns Scribe off. The skin genre preselects the form.
+            const c = sxScribeFormChoiceGet();
+            return "off" === c || "discussion" === c || "story" === c ? c : sxScribeSkinDefaultForm();
         }
         function sxEnableScribeOnVisit() {
-            if ("off" !== sxScribeForm()) return sxScribeForm();
-            const last = window.SX.__sxScribeLastForm;
-            sxScribeFormChoiceSet("discussion" === last || "story" === last ? last : sxScribeSkinDefaultForm());
+            // Visiting Scribe no longer flips the switch either way.
             return sxScribeForm();
         }
         function sxScribeIsOff() {

@@ -173,7 +173,7 @@
         // Discussion / Story on every map, skin genre preselects
         // the default only; delivery choice shows inside Story.
         function sxSyncScribeFormField() {
-            const form = typeof sxScribeForm === "function" ? sxScribeForm() : (window.SX.__sxScribeFormChoice || "off");
+            const form = typeof sxScribeForm === "function" ? sxScribeForm() : (window.SX.__sxScribeFormChoice || (window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion"));
             document.querySelectorAll('input[name="scribeForm"]').forEach(r => { r.checked = r.value === form; });
             const delivery = typeof sxScribeDelivery === "function" ? sxScribeDelivery() : (window.SX.__sxScribeDeliveryChoice || "oneshot");
             document.querySelectorAll('input[name="scribeDelivery"]').forEach(r => { r.checked = r.value === delivery; });
@@ -219,7 +219,7 @@
             if (storyDisc) storyDisc.remove();
             const desc = e.byId("scribeModeDescription");
             if (desc) desc.textContent = "off" === form
-                ? "Scribe off: no script or document is written. The Scene Setter guide still rides into the room and the facilitator prompt — just the guide, not the script."
+                ? "Scribe off: no script or document is written. The Scene Setter guide still rides unless Setter is also switched off — the two switches are independent, both on by default."
                 : "discussion" === form
                 ? "Discussion (indaba): voices state their positions with reasons, meeting points and gaps are named — same position, different reasons is itself a discovery. On this map too — reasons people hold their stances, in the open."
                 : (typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()
@@ -240,13 +240,8 @@
             });
         });
         function sxOpenScribeChoice(t, handoff = null) {
-            // Visiting Scene Scribe enables the chosen form
-            // (default is Off when Scribe is skipped).
-            if (window.SX.sxEnableScribeOnVisit) window.SX.sxEnableScribeOnVisit();
-            else if (!window.SX.__sxScribeFormChoice || "off" === window.SX.__sxScribeFormChoice) {
-                window.SX.__sxScribeFormChoice = window.SX.__sxScribeLastForm ||
-                    (window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion");
-            }
+            // Visiting Scene Scribe changes nothing: Scribe is on
+            // by default and only its explicit Off segment stops it.
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
             if (!handoff || ![ "cross", "straight", "minus", "full_arc", "exploration" ].includes(handoff.operation || "")) window.SX.__sxScribeModeExplicit = false;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();

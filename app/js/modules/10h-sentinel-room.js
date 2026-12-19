@@ -2198,8 +2198,11 @@
             var c = window.SX && window.SX.__sxScribeFormChoice;
             if (SCRIBE_FORMS[c]) return c;
             if (ui.promptContext && SCRIBE_FORMS[ui.promptContext.form]) return ui.promptContext.form;
-            return "off"; // skipping Scribe = Scribe off, by default
-        } catch (e) { return "off"; }
+            // Default ON: independent of Setter, skipping the view
+            // changes nothing; skin genre preselects the form.
+            return (window.SX && window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.genre === "story")
+                ? "story" : "discussion";
+        } catch (e) { return "discussion"; }
     }
     function scribeSwitchHtml() {
         var form = currentScribeForm();
@@ -2239,6 +2242,50 @@
         forwardConfigToMcp();
         return form;
     }
+    /* Setter switch (Jason, 2026-12-19): independent of Scribe,
+       both on by default. Off drops the Setter guide/plan from
+       the facilitator prompt; Scribe still writes from map and
+       ratings. Both off still leaves a meaningful prompt: skin,
+       profiles, ratings, room protocol, facilitator conduct. */
+    function setterEnabled() {
+        try {
+            if (ui.promptContext && ui.promptContext.setter === "off") return false;
+            return !(window.SX && window.SX.__sxSetterChoice === "off");
+        } catch (e) { return true; }
+    }
+    function setterSwitchHtml() {
+        var on = setterEnabled();
+        var btn = function (key, label, hint) {
+            var active = (key === "on") === on;
+            return '<button type="button" class="action-btn' + (active ? " primary" : "") +
+                '" data-room-setter="' + key + '" aria-pressed="' + active +
+                '" title="' + esc(hint) + '">' + label + "</button>";
+        };
+        return '<p class="safety-hint"><strong title="Setter: On carries the scene/session guide and plan. Off drops it; Scribe is independent.">Setter</strong></p>' +
+            '<div class="safety-row" role="group" aria-label="Setter on or off">' +
+            btn("on", "On", "Carry the Setter guide/plan into the room prompt.") +
+            btn("off", "Off", "No Setter guide/plan — Scribe and the map still ride.") + "</div>";
+    }
+    function setSetterEnabled(on) {
+        on = on !== false && on !== "off";
+        try { if (window.SX) window.SX.__sxSetterChoice = on ? "on" : "off"; } catch (e) {}
+        if (!ui.promptContext) ui.promptContext = {};
+        ui.promptContext.setter = on ? "on" : "off";
+        if (typeof document !== "undefined" && document.querySelectorAll) {
+            Array.prototype.forEach.call(
+                document.querySelectorAll("[data-room-setter]"), function (b) {
+                    var active = (b.getAttribute("data-room-setter") === "on") === on;
+                    b.classList.toggle("primary", active);
+                    b.setAttribute("aria-pressed", String(active));
+                });
+        }
+        status("Setter: " + (on ? "On — guide/plan rides." : "Off — no guide/plan; Scribe is independent.") +
+            (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped
+                ? " Sent live to the connected chat AI."
+                : " It rides in the room prompt when you connect the chat AI."));
+        forwardConfigToMcp();
+        return on ? "on" : "off";
+    }
     function facilitatorModeHtml() {
         var mode = currentFacilitatorMode(ui && ui.promptContext);
         var btns = Object.keys(FACILITATOR_MODES).map(function (key) {
@@ -2251,7 +2298,7 @@
             esc("How the chat AI conducts the room. Guide leads (Setter-active), Moderate holds the sit-down (Scribe), Participate joins as a voice. Changes apply live to a connected chat AI. " + FACILITATOR_MODES[mode].hint) +
             '">Facilitator mode</strong></p>' +
             '<div class="safety-row" role="group" aria-label="Facilitator mode">' + btns + presentationLevelHtml() + "</div>" +
-            scribeSwitchHtml() + "</div>";
+            setterSwitchHtml() + scribeSwitchHtml() + "</div>";
     }
     function setFacilitatorMode(mode) {
         mode = normalizeFacilitatorMode(mode, currentFacilitatorMode(ui && ui.promptContext));
@@ -2295,6 +2342,7 @@
     var ROOM_CONFIG_ENUMS = {
         facilitator_mode: ["guide", "moderate", "participate"],
         form: ["off", "discussion", "story"],
+        setter: ["on", "off"],
         operation: ["exploration", "cross", "straight", "minus", "full_arc"],
         mode: ["co_explore", "explore_each_other"],
         delivery: ["oneshot", "installments"],
@@ -2417,6 +2465,7 @@
             : (ctx.form === "discussion" ? "discussion"
             : (ctx.form === "off" ? "off" : null));
         if (form) cfg.form = form;
+        cfg.setter = setterEnabled() ? "on" : "off";
         var operation = ctx.operation || (agenda && agenda.operation);
         if (ROOM_CONFIG_ENUMS.operation.indexOf(operation) >= 0) cfg.operation = operation;
         var mode = ctx.mode || (agenda && agenda.mode);
@@ -2463,6 +2512,7 @@
         var parts = [];
         if (config.facilitator_mode) parts.push("facilitator " + config.facilitator_mode);
         if (config.form) parts.push("form " + config.form);
+        if (config.setter) parts.push("setter " + config.setter);
         if (config.operation) parts.push("operation " + config.operation);
         if (config.mode) parts.push(config.mode.replace(/_/g, " "));
         if (config.delivery) parts.push("delivery " + config.delivery);
@@ -2544,6 +2594,7 @@
         if (!ui.promptContext) ui.promptContext = {};
         var ctx = ui.promptContext;
         if (config.form) ctx.form = config.form;
+        if (config.setter) { ctx.setter = config.setter; try { if (window.SX) window.SX.__sxSetterChoice = config.setter; } catch (e) {} }
         if (config.operation) ctx.operation = config.operation;
         if (config.mode) ctx.mode = config.mode;
         if (config.delivery) ctx.delivery = config.delivery;
@@ -4593,7 +4644,7 @@
             : "";
         if (form === "off") {
             return "SCRIBE — OFF: no Scribe script, story, discussion document, or written piece is wanted. " +
-                "Facilitate from the guide alone — the story/scene guide, not the script. Do not write, narrate, or deliver a Scribe piece, " +
+                "Facilitate the room conversation itself — the guide if Setter is on, the map and ratings either way; not the script. Do not write, narrate, or deliver a Scribe piece, " +
                 "and do not ask whether they want one; if they later ask in the room, that live request wins.";
         }
         if (form === "story") {
@@ -4875,7 +4926,9 @@
             var expEl = document.getElementById("scribeExplicitness");
             if (expEl) explicitness = Math.min(5, Math.max(1, Number(expEl.value) || 4));
         } catch (e) { /* controls absent in this state */ }
-        var setterGuideText = guideText.trim();
+        var setterOff = !setterEnabled();
+        var setterGuideText = setterOff ? "" : guideText.trim();
+        if (setterOff) { guideSteps = []; setterPromptBuilt = false; setterPromptText = ""; encounter = null; }
         var scribeExplicitOff = (window.SX && window.SX.__sxScribeFormChoice === "off") ||
             (scribe && scribe.form === "off");
         var scribeScopeText = scribeExplicitOff
@@ -5053,6 +5106,8 @@
             return null;
         }
         var guideParts = [];
+        if (setterOff) guideParts.push("SETTER — OFF: no scene/session guide or plan was set. Facilitate from the map, the recorded profiles and ratings, and the live conversation" +
+            (scribeOff ? " — with Scribe also off this is a plain facilitated room: skin, ratings, widgets, and conduct carry the session; no guide, no script, and do not invent either." : "."));
         if (setterGuideText) guideParts.push("SETTER GUIDE:\n" + setterGuideText);
         else if (recoveredBuiltMaterial && setterPromptText.trim()) {
             guideParts.push("SETTER GUIDE (built locally, recovered):\n" + setterPromptText.trim());
@@ -5104,7 +5159,8 @@
                 scribe = window.SX.sxScribeStewardContext();
             }
         } catch (e) { scribe = null; }
-        var setterGuideText = String(opts.setterGuideText || data.setterGuideText || "").trim();
+        var setterOffOpts = !setterEnabled() || opts.setter === "off" || data.setter === "off";
+        var setterGuideText = setterOffOpts ? "" : String(opts.setterGuideText || data.setterGuideText || "").trim();
         if (!setterGuideText && typeof document !== "undefined") {
             var guideEl = document.getElementById("setterPlayGuideText");
             if (guideEl) setterGuideText = String(guideEl.value || "").trim();
@@ -5135,6 +5191,8 @@
         }, topicCatalog());
         if (agenda.topicIds.length) {
             var guideParts = [];
+            if (setterOffOpts) guideParts.push("SETTER — OFF: no scene/session guide or plan was set. Facilitate from the map, the recorded profiles and ratings, and the live conversation" +
+                (scribeOffOpts ? " — with Scribe also off this is a plain facilitated room: skin, ratings, widgets, and conduct carry the session; no guide, no script, and do not invent either." : "."));
             if (setterGuideText) guideParts.push("SETTER GUIDE:\n" + setterGuideText);
             if (scribeScopeText && scribeScopeText !== setterGuideText) {
                 guideParts.push("SCRIBE SCOPE:\n" + scribeScopeText);
@@ -6927,6 +6985,10 @@
             var t = ev.target;
             if (t.matches("[data-room-scribe-form]")) {
                 setScribeForm(t.getAttribute("data-room-scribe-form"));
+                return;
+            }
+            if (t.matches("[data-room-setter]")) {
+                setSetterEnabled(t.getAttribute("data-room-setter"));
                 return;
             }
             if (t.matches("[data-room-facilitator-mode]")) {
@@ -12543,7 +12605,7 @@
         focusInstruction: focusInstruction, mandatoryTopicSyncProtocol: mandatoryTopicSyncProtocol,
         FACILITATOR_MODES: FACILITATOR_MODES, normalizeFacilitatorMode: normalizeFacilitatorMode,
         defaultFacilitatorMode: defaultFacilitatorMode, currentFacilitatorMode: currentFacilitatorMode,
-        facilitatorModeText: facilitatorModeText, facilitatorModeHtml: facilitatorModeHtml, setScribeForm: setScribeForm, currentScribeForm: currentScribeForm, scribeSwitchHtml: scribeSwitchHtml, presentationLevelText: presentationLevelText, presentationLevelHtml: presentationLevelHtml, setPresentationLevel: setPresentationLevel, currentPresentationLevel: currentPresentationLevel,
+        facilitatorModeText: facilitatorModeText, facilitatorModeHtml: facilitatorModeHtml, setScribeForm: setScribeForm, currentScribeForm: currentScribeForm, scribeSwitchHtml: scribeSwitchHtml, setterEnabled: setterEnabled, setSetterEnabled: setSetterEnabled, setterSwitchHtml: setterSwitchHtml, presentationLevelText: presentationLevelText, presentationLevelHtml: presentationLevelHtml, setPresentationLevel: setPresentationLevel, currentPresentationLevel: currentPresentationLevel,
         setFacilitatorMode: setFacilitatorMode, ensureOwnRecordingProfile: ensureOwnRecordingProfile, collectAgenda: collectAgenda,
         normalizeHostAssignment: normalizeHostAssignment,
         hostAssignmentOf: hostAssignmentOf, isCohost: isCohost,
