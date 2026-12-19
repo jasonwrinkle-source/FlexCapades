@@ -25,8 +25,8 @@ commands topic/split/reconvene/speak/vote, member moves, pluggable TTS.
    `record_signal` — confirm against Steward Phase A/B landing.
 3. **TTS**: set `CAPADES_TTS_CMD` (text stdin → audio path stdout) for
    facilitator voice; without it lines post as text.
-4. Recording capture, two-QR landing, profile-share wiring: after token +
-   a test guild exist. Recording stays consent-gated; local recording is
+4. Recording capture, two-QR landing: after a test guild exists.
+   Profile sharing wired 2026-12-18: /profile share|get|scope|list|delete. Recording stays consent-gated; local recording is
    master, bot copy is convenience.
 
 ## Run
@@ -40,3 +40,15 @@ npm test                        # core tests, no Discord needed
 Keep the token in the VM environment / secret store, never committed.
 Vanilla law enforced in code: sex-map rooms are refused. Minors:
 age-appropriate only, no contact exchange, no private follow-ups.
+
+## Profile sharing
+
+`/profile share file:<app export .json/.png/.svg> [picture:<image>] [scope:private|server]`
+stores the export + picture under `data/profiles/<guild>/<user>/` (override
+`CAPADES_PROFILE_DIR`). Default scope **private** = only the owner can fetch
+it back (`/profile get` on the phone, save file, app + → Scan / Import) —
+the device-transfer path, picture included. **server** = any member can
+`/profile get user:<member>`; `/profile list` shows server-shared profiles.
+Revoke with `/profile scope private`; erase with `/profile delete`.
+Sex-map profiles are private-only on Discord (vanilla law). Slash commands
+register per-guild on startup.

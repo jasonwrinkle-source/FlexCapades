@@ -3,11 +3,37 @@
 // developer portal; this code never creates accounts, tokens, or spend).
 // Voice TTS is pluggable via CAPADES_TTS_CMD (text on stdin, audio file path
 // on stdout); without it, facilitator lines post as text and are flagged.
-import { Client, GatewayIntentBits, SlashCommandBuilder } from 'discord.js';
-import { joinVoiceChannel, createAudioPlayer, createAudioResource, AudioPlayerStatus } from '@discordjs/voice';
+import { createRequire } from 'node:module';
+import { HttpsProxyAgent } from 'https-proxy-agent';
+
+// VM egress is proxy-only: direct TCP to the Discord gateway gets intercepted
+// and fails TLS ("wrong version number"). REST goes through undici's
+// env-proxy support (NODE_USE_ENV_PROXY=1), but discord.js/@discordjs/ws
+// expose no websocket agent option and capture ws.WebSocket at import time —
+// so swap in a proxied ws subclass before importing discord.js.
+const proxyUrl = process.env.HTTPS_PROXY || process.env.https_proxy;
+if (proxyUrl) {
+  const agent = new HttpsProxyAgent(proxyUrl);
+  const wsPkg = createRequire(import.meta.url)('ws');
+  const OriginalWebSocket = wsPkg.WebSocket;
+  class ProxiedWebSocket extends OriginalWebSocket {
+    constructor(url, protocols, options = {}) {
+      super(url, protocols, { ...options, agent });
+    }
+  }
+  wsPkg.WebSocket = ProxiedWebSocket;
+  globalThis.WebSocket = ProxiedWebSocket;
+}
+const { Client, GatewayIntentBits, SlashCommandBuilder, AttachmentBuilder } = await import('discord.js');
+const { joinVoiceChannel, createAudioPlayer, createAudioResource, AudioPlayerStatus } = await import('@discordjs/voice');
 import { execFile } from 'node:child_process';
 import { McpClient } from './mcp.js';
 import { assertVanillaRoom, anonymizeSignal, assignSubgroups, advanceTopic, RecordingGate, Floor } from './core.js';
+import { ProfileStore, canFetch } from './profile.js';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const profiles = new ProfileStore(process.env.CAPADES_PROFILE_DIR ||
+  join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'profiles'));
 
 const token = process.env.DISCORD_TOKEN;
 if (!token) { console.error('DISCORD_TOKEN not set — operator creates the bot app/token; see README. Exiting.'); process.exit(2); }
@@ -28,9 +54,26 @@ export const commands = [
       .addStringOption(o => o.setName('text').setDescription('Line').setRequired(true)))
     .addSubcommand(s => s.setName('vote').setDescription('Silent Stay/Next/Suggest')
       .addStringOption(o => o.setName('choice').setDescription('stay|next|suggest').setRequired(true))),
+  new SlashCommandBuilder().setName('profile').setDescription('Share/fetch your Capades profile (with picture) under a consent scope')
+    .addSubcommand(s => s.setName('share').setDescription('Upload your app profile export + optional picture')
+      .addAttachmentOption(o => o.setName('file').setDescription('Profile export from the app (.json/.png/.svg)').setRequired(true))
+      .addAttachmentOption(o => o.setName('picture').setDescription('Profile picture'))
+      .addStringOption(o => o.setName('scope').setDescription('private = only you (device transfer); server = members can fetch')
+        .addChoices({ name: 'private — only me', value: 'private' }, { name: 'server — members can fetch', value: 'server' })))
+    .addSubcommand(s => s.setName('get').setDescription('Fetch a shared profile to import on this device')
+      .addUserOption(o => o.setName('user').setDescription('Whose profile (default: yours)')))
+    .addSubcommand(s => s.setName('scope').setDescription('Change who may fetch your stored profile')
+      .addStringOption(o => o.setName('scope').setDescription('New scope').setRequired(true)
+        .addChoices({ name: 'private — only me', value: 'private' }, { name: 'server — members can fetch', value: 'server' })))
+    .addSubcommand(s => s.setName('list').setDescription('Profiles shared with this server'))
+    .addSubcommand(s => s.setName('delete').setDescription('Delete your stored profile and picture')),
 ].map(c => c.toJSON());
 
-const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates, GatewayIntentBits.GuildMessages] });
+const client = new Client({
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates, GatewayIntentBits.GuildMessages],
+});
+client.on('error', e => console.error('client error:', e.message));
+client.on('shardError', e => console.error('shard error:', e.message));
 
 async function speak(voiceChannel, text) {
   assertVanillaRoom({ text });
@@ -47,9 +90,10 @@ async function speak(voiceChannel, text) {
 }
 
 client.on('interactionCreate', async ix => {
-  if (!ix.isChatInputCommand() || ix.commandName !== 'townhall') return;
+  if (!ix.isChatInputCommand()) return;
   const sub = ix.options.getSubcommand();
   try {
+    if (ix.commandName === 'profile') return await profileCommand(ix, sub);
     if (sub === 'topic') {
       await ix.deferReply({ ephemeral: true });
       await advanceTopic(mcp, t => ix.channel.send(t), ix.options.getString('id'));
@@ -87,5 +131,54 @@ client.on('interactionCreate', async ix => {
   } catch (e) { await ix.reply({ content: `Blocked: ${e.message}`, ephemeral: true }).catch(() => {}); }
 });
 
-client.once('ready', () => console.log(`townhall bot ready as ${client.user.tag}; recording gate ${gate.state}; floor ${floor.holder ?? 'open'}`));
+async function download(att) {
+  const r = await fetch(att.url);
+  if (!r.ok) throw new Error(`download failed (${r.status})`);
+  return Buffer.from(await r.arrayBuffer());
+}
+async function profileCommand(ix, sub) {
+  const guildId = ix.guildId ?? 'dm';
+  if (sub === 'share') {
+    await ix.deferReply({ ephemeral: true });
+    const file = ix.options.getAttachment('file');
+    const pic = ix.options.getAttachment('picture');
+    const record = await profiles.save(guildId, ix.user.id, {
+      profileBuf: await download(file), profileName: file.name,
+      pictureBuf: pic ? await download(pic) : null, pictureName: pic?.name ?? '',
+      scope: ix.options.getString('scope') ?? 'private',
+    });
+    await ix.editReply(`Stored **${record.name}** (${record.ratingCount} ratings${record.pictureFile ? ', with picture' : ''}) — scope: **${record.scope}**. ` +
+      (record.scope === 'private' ? 'Only you can fetch it: /profile get on your phone, save the file, import it in the app (Scan / Import).'
+        : 'Server members can fetch it with /profile get. Revoke anytime: /profile scope private, or /profile delete.'));
+  } else if (sub === 'get') {
+    const target = ix.options.getUser('user') ?? ix.user;
+    const record = await profiles.load(guildId, target.id);
+    if (!record) return ix.reply({ content: target.id === ix.user.id ? 'No profile stored yet — /profile share first.' : 'That member has not shared a profile here.', ephemeral: true });
+    if (!canFetch(record, ix.user.id)) return ix.reply({ content: 'That profile is private — only its owner can fetch it.', ephemeral: true });
+    const files = [new AttachmentBuilder(record.profileBuf, { name: record.profileFile })];
+    if (record.pictureBuf) files.push(new AttachmentBuilder(record.pictureBuf, { name: record.pictureFile }));
+    await ix.reply({ content: `**${record.name}** (${record.ratingCount} ratings, scope ${record.scope}). Save the profile file on this device, then in the app: + → Scan / Import → choose the file.` +
+      (record.pictureBuf ? ' Picture attached too — set it in profile details after import.' : ''), files, ephemeral: true });
+  } else if (sub === 'scope') {
+    const meta = await profiles.setScope(guildId, ix.user.id, ix.options.getString('scope'));
+    await ix.reply({ content: `Scope now **${meta.scope}** for **${meta.name}**.`, ephemeral: true });
+  } else if (sub === 'list') {
+    const shared = await profiles.listServerShared(guildId);
+    await ix.reply({ content: shared.length
+      ? shared.map(p => `• <@${p.ownerId}> — **${p.name}** (${p.ratingCount} ratings${p.hasPicture ? ', picture' : ''})`).join('\n')
+      : 'No profiles shared with this server yet. Yours: /profile share scope:server', ephemeral: true });
+  } else if (sub === 'delete') {
+    const gone = await profiles.remove(guildId, ix.user.id);
+    await ix.reply({ content: gone ? 'Stored profile and picture deleted.' : 'Nothing stored to delete.', ephemeral: true });
+  }
+}
+
+client.once('ready', async () => {
+  console.log(`townhall bot ready as ${client.user.tag}; recording gate ${gate.state}; floor ${floor.holder ?? 'open'}`);
+  for (const guild of client.guilds.cache.values()) {
+    await guild.commands.set(commands).then(
+      () => console.log(`slash commands registered in ${guild.name}: ${commands.map(c => '/' + c.name).join(' ')}`),
+      e => console.error(`command registration failed in ${guild.name}:`, e.message));
+  }
+});
 client.login(token);
