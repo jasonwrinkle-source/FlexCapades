@@ -5638,14 +5638,22 @@
         }
         return identity;
     }
-    function setRatingParticipation(on) {
+    /* Host seat profile == recording-as profile, always (Jason,
+       2026-12-19): one picker over every host-loaded profile —
+       which, since client profiles relay and load on the host
+       by default, is every profile in the room — plus Console
+       only. Choosing a profile makes it both the seat's profile
+       and the profile this device records as; there is no
+       second identity to drift from it. */
+    function setRatingParticipation(on, pid) {
         var s = ui.session;
         if (!s) return Promise.resolve(null);
-        if (on && !ownProfileIdentity().recording) {
+        if (on && (pid || !ownProfileIdentity().recording)) {
             var remembered = rememberedJoinProfilePid();
             var options = joinProfileOptions();
-            var pick = options.filter(function (o) { return o.pid === remembered; })[0] ||
-                options[0] || null;
+            var pick = options.filter(function (o) { return o.pid === pid; })[0] ||
+                (!pid && options.filter(function (o) { return o.pid === remembered; })[0]) ||
+                (!pid ? options[0] : null) || null;
             if (pick && pick.saved) {
                 return loadSavedJoinProfile(pick).then(function (loadedId) {
                     if (!loadedId) {
@@ -5653,12 +5661,23 @@
                         return null;
                     }
                     rememberJoinProfilePid(loadedId);
-                    return setRatingParticipation(on);
+                    return setRatingParticipation(on, loadedId);
                 });
             }
             if (!pick) {
                 status("No profile on this device to rate as — load or create your named profile first, or rate from your phone. Nothing was created for you.", true);
                 return Promise.resolve(null);
+            }
+            if (pick.sampleFlagged) {
+                /* Explicitly picking a sample-flagged loaded
+                   profile as the host seat claims it as their
+                   own recording profile, same as join. */
+                try {
+                    var rateFlags = window.SX && window.SX.State &&
+                        window.SX.State.raw &&
+                        window.SX.State.raw.sampleFlags;
+                    if (rateFlags) rateFlags[pick.pid] = false;
+                } catch (e) { /* identity check below reports truth */ }
             }
             try {
                 var rateStore = window.FlexcapadesStore;
@@ -5713,16 +5732,42 @@
     }
     function ratingParticipationHtml(identity, s) {
         if (!canControlRoom(s)) return "";
-        if (isConsoleOnly(s)) {
-            return '<div class="safety-row" data-room-rating-participation>' +
-                '<button type="button" class="action-btn" data-room-rate-here ' +
-                'title="Pick or create your own profile on this device and rate here. Running the room does not require a profile; rating does." ' +
-                'data-ui-tooltip="A profile is required to rate, not to run the room.">Rate on this device</button></div>';
-        }
+        var options = [];
+        try { options = joinProfileOptions(); } catch (e) { options = []; }
+        var roomUuids = {};
+        Object.keys((s && s.members) || {}).forEach(function (id) {
+            var m = s.members[id];
+            if (m && m.admitted && !m.consoleOnly && m.profileUuid)
+                roomUuids[String(m.profileUuid).toLowerCase()] = true;
+        });
+        var current = isConsoleOnly(s) ? "__console__"
+            : (identity && identity.pid) || "__console__";
+        var seat = s && s.role === "host" ? "Host seat profile"
+            : "Co-host seat profile";
         return '<div class="safety-row" data-room-rating-participation>' +
-            '<button type="button" class="action-btn" data-room-console-only ' +
-            'title="Stop rating on this device and run the room as a console only. Ratings already made stay on their profile; sharing from this seat is revoked." ' +
-            'data-ui-tooltip="Run the room here; rate from another phone.">Console only — do not rate here</button></div>';
+            '<label>' + seat + ' — recording as ' +
+            '<select data-room-rate-profile ' +
+            'title="Every profile loaded on this device, which is every profile in the room by default. The seat profile and the recording profile are the same profile, always." ' +
+            'data-ui-tooltip="Seat profile = recording profile. Console only runs the room without rating.">' +
+            '<option value="__console__"' +
+            (current === "__console__" ? " selected" : "") +
+            '>Console only — do not rate here</option>' +
+            options.map(function (o) {
+                var u = null;
+                try { u = profileUuidFor(o.pid); } catch (e) { u = null; }
+                var inRoom = u && roomUuids[String(u).toLowerCase()];
+                return '<option value="' + esc(o.pid) + '"' +
+                    (o.pid === current ? " selected" : "") + '>' +
+                    esc(o.name) +
+                    (inRoom ? " (in room)" :
+                     o.saved ? " (saved on this device)" : "") +
+                    (o.sampleFlagged ? " (sample-flagged)" : "") +
+                    "</option>";
+            }).join("") +
+            "</select></label>" +
+            (options.length ? "" :
+             '<span class="safety-hint"> No profile loaded on this device yet — load one, or rate from your phone.</span>') +
+            "</div>";
     }
     function identityLineHtml(identity, s) {
         var role = s && s.role === "host" ? "Host"
@@ -5737,7 +5782,7 @@
         if (identity.recording) {
             return '<p class="safety-hint" data-room-identity data-recording-as>' +
                 (role ? "<strong>" + role + "</strong> · " : "") +
-                'Recording as: <strong>' +
+                'Seat profile · Recording as: <strong>' +
                 esc(identity.name || "your profile") + "</strong>" +
                 (identity.uuid ? ' · profile <code>' + esc(identity.uuid) + "</code>" : "") +
                 " — this device's widget records as this profile." +
@@ -7056,6 +7101,11 @@
                     voiceKeyInput ? voiceKeyInput.value.trim() : "");
                 status(t.checked ? "Host voice key will be remembered on this device."
                     : "Host voice key removed from this device.");
+                return;
+            }
+            if (t.matches("[data-room-rate-profile]")) {
+                if (t.value === "__console__") setRatingParticipation(false);
+                else setRatingParticipation(true, t.value);
                 return;
             }
             if (t.matches("[data-room-cohost]")) {

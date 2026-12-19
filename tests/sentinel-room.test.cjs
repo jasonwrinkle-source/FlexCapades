@@ -1529,7 +1529,13 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.deepStrictEqual([identity.recording, identity.pid, identity.reason],
       [false, null, "console-only"], "console sync claims no profile");
     assert.match(room.identityLineHtml(identity, consoleHost), /Console only/);
-    assert.match(room.identityLineHtml(identity, consoleHost), /Rate on this device/);
+    assert.match(room.identityLineHtml(identity, consoleHost), /Host seat profile — recording as/);
+    assert.match(room.identityLineHtml(identity, consoleHost), /data-room-rate-profile/,
+      "Rate on this device is a picker over host-loaded profiles");
+    assert.match(roomSrc, /data-room-rate-profile[\s\S]*joinProfileOptions/,
+      "picker unions every host-loaded/room profile");
+    assert.match(roomSrc, /Seat profile · Recording as/,
+      "host seat and recording-as are one identity, never two");
     assert.strictEqual(room.sharingHtml(consoleHost), "", "console has no rating sharing controls");
     assert.strictEqual(room.nudgeTally(consoleHost).admitted, 1,
       "console seat excluded from nudge denominator; co-host counts");
