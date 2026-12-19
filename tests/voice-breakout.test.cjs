@@ -155,6 +155,38 @@ assert.ok(![...dev._map.values()].some((v) => /livekit|secret/i.test(v)),
   "no LiveKit secret in device storage");
 assert.match(room.breakoutHtml(plainHost), /Remember host voice key on this device/);
 assert.match(room.breakoutHtml(plainHost), /Set up voice with your LiveKit/);
+
+// Facilitator voice bridge: speak_to_room queue/chunks/dedupe,
+// bridge UI, agent-cap publish path, broker TTS (results-only),
+// local-speakers fallback labelled, MCP tool + speech_sync.
+assert.deepStrictEqual(room.speechChunks("Hello room. **Welcome** in!"),
+  ["Hello room. Welcome in!"], "short sentences share one TTS chunk");
+assert.ok(room.speechChunks("Word ".repeat(300)).length > 1,
+  "long speech splits into chunks");
+assert.deepStrictEqual(room.speechChunks("<<<ROOM_FOCUS>>> topic=x <<<ROOM_FOCUS_END>>>"), []);
+const q1 = room.queueFacilitatorSpeech({ text: "Welcome, everyone.", client_id: "sp1" });
+assert.strictEqual(q1.ok, true);
+assert.strictEqual(q1.bridgeOn, false, "queued while bridge off, not claimed heard");
+assert.strictEqual(room.queueFacilitatorSpeech({ text: "Welcome, everyone.", client_id: "sp1" }).deduped, true);
+assert.strictEqual(room.queueFacilitatorSpeech({ text: "  " }).ok, false);
+const bridgeHost = makeHost(3);
+bridgeHost.voice = room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1" });
+assert.match(room.breakoutHtml(bridgeHost), /data-room-facilitator-bridge/);
+assert.match(room.breakoutHtml(bridgeHost), /Start facilitator voice/);
+assert.match(roomSrc, /voiceAgentCaps\[scope\]/, "agent capability used for bridge");
+assert.match(roomSrc, /createMediaStreamDestination/, "synthesized audio published as track");
+assert.match(roomSrc, /publishTrack\(track, opts\)/);
+assert.match(roomSrc, /sxBrokerTts/, "broker TTS, key stays at broker");
+assert.match(roomSrc, /remote guests will not hear it/, "fallback labelled honestly");
+assert.match(roomSrc, /speak_to_room/, "prompt instructs speak_to_room");
+const mcpSrc = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+const libSrc = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
+assert.match(mcpSrc, /'name' => 'speak_to_room'/);
+assert.match(mcpSrc, /'speak_to_room' => 'capades\.write'/);
+assert.match(libSrc, /function cap_record_speech_event/);
+assert.match(libSrc, /'speech_sync' => cap_speech_sync_state/);
+assert.match(libSrc, /'heard_proof' => false/);
+
 const relay = fs.readFileSync(
   "site-tree/public_html/hosted/api/relay.php", "utf8");
 assert.match(relay, /'breakout', 'voice'/,

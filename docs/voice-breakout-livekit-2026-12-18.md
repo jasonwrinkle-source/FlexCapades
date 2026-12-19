@@ -98,3 +98,20 @@ for Sunday school, one bill, pooled ratings across all of them.
   client- and server-side.
 - Host-only consent is never retargeted at a subgroup
   facilitator or agent.
+
+## Facilitator voice bridge (2026-12-19)
+
+Joining whole-room voice is only that device's mic and ears. The bound
+chat AI in another tab talks to the room through `speak_to_room`
+(MCP): its exact spoken words arrive on the host device, which
+synthesizes them with broker Gemini TTS (results-only; the key stays
+at ai-keys.capades.io) and publishes the audio into LiveKit as the
+`agent-<scope>` Facilitator participant. Host steps: Enable voice,
+**Start facilitator voice**, then Join voice yourself to hear it.
+Room speech returns to the LLM as hold-to-talk comments in
+`room_status.picked_up_comments`. `speech_sync` queued_on_host_device
+is not proof the room heard it. Without broker TTS audio the bridge
+falls back to this device's speakers only and says so; remote guests
+do not hear browser synthesis. A long-lived facilitator worker
+remains the proper later form; this host-device bridge is the first
+working path and needs a real-phone proof.

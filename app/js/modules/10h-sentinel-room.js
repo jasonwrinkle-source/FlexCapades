@@ -5723,6 +5723,7 @@
             }
             else if (t.matches("[data-room-voice-toggle]")) toggleVoice();
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
+            else if (t.matches("[data-room-facilitator-bridge]")) toggleFacilitatorBridge();
             else if (t.matches("[data-room-mcp-copy]")) copyMcpPrompt(card);
             else if (t.matches("[data-room-mcp-stop]")) {
                 closeMcpBindingServer();
@@ -7833,6 +7834,8 @@
                 ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Ratings stay private by default; never pressure anyone to share, and consent to discuss a topic is never consent to do anything else."
                 : "",
             "",
+            "FACILITATOR VOICE BRIDGE — your chat prose does NOT reach the room by itself. Every reply meant for the room must ALSO be sent with speak_to_room(text=<the exact words to say aloud, plain speech, no markdown, no IDs, no machine blocks>, client_id=<stable id>, room_binding=\"" + bindingArg + "\") so the host device synthesizes it into the LiveKit voice room as the Facilitator. Keep each call to a few sentences (split long replies into sequential calls). Before each reply, call room_status and address picked_up_comments (hold-to-talk transcripts) by sender name. Verify speech_sync in room_status; posted_pending_host_ack means not yet accepted by the host device, and even confirmed means queued on the host device — never claim the room heard you unless the host confirms the bridge is on. Topic changes still require show_topic first, then speak_to_room.",
+            "",
             mandatoryTopicSyncProtocol("mcp", skin, bindingArg),
             "",
             reasonHighlightProtocol("mcp", skin, bindingArg),
@@ -8229,6 +8232,12 @@
             updateMcpPanel();
             return ackMcpEvent(seq, metaRes.ok ? "applied" : "rejected-" + (metaRes.error || "meta"))
                 .then(function () { return metaRes; });
+        }
+        if (ev.type === "speech" || ev.kind === "speech") {
+            var speechRes = queueFacilitatorSpeech(ev.speech || ev);
+            updateMcpPanel();
+            return ackMcpEvent(seq, speechRes.ok ? "applied" : "rejected-" + (speechRes.error || "speech"))
+                .then(function () { return speechRes; });
         }
         if (ev.type === "config" || ev.kind === "config") {
             if (breakoutActive(s) || m.breakout) {
@@ -8879,6 +8888,225 @@
             .setMicrophoneEnabled(!vr.muted)
             .then(function () { renderLive(true); });
     }
+
+    /* Facilitator voice bridge (Jason, 2026-12-19): the bound LLM
+       in another tab is not a LiveKit participant, and its chat
+       prose never reaches this device — only MCP tool calls do.
+       speak_to_room events land here; the host device synthesizes
+       them (broker Gemini TTS, results-only: the key never leaves
+       ai-keys.capades.io) and publishes the audio as a track from
+       the agent-<scope> participant, so the whole voice room hears
+       the facilitator with no speaker-to-mic echo. Browser speech
+       synthesis cannot be captured into a track, so it is only a
+       local-speakers fallback when no broker audio is available,
+       and is labelled as such. Room speech reaches the LLM as
+       hold-to-talk comments via room_status picked_up_comments. */
+    function facilitatorBridgeState() {
+        ui.facilitatorBridge = ui.facilitatorBridge || {
+            on: false, room: null, scope: null, audioCtx: null,
+            dest: null, queue: [], speaking: false, log: [], seen: {}
+        };
+        return ui.facilitatorBridge;
+    }
+    function speechChunks(text) {
+        var clean = stripForSpeech(text).slice(0, 4000);
+        if (!clean) return [];
+        var parts = clean.match(/[^.!?…]+[.!?…]+["')\]]*\s*|[^.!?…]+$/g) || [clean];
+        parts = parts.flatMap(function (part) {
+            var out = [];
+            while (part.length > 600) {
+                var cut = part.lastIndexOf(" ", 600);
+                if (cut < 200) cut = 600;
+                out.push(part.slice(0, cut)); part = part.slice(cut);
+            }
+            if (part) out.push(part);
+            return out;
+        });
+        var chunks = [], cur = "";
+        parts.forEach(function (part) {
+            if ((cur + part).length > 600 && cur) { chunks.push(cur.trim()); cur = part; }
+            else cur += part;
+        });
+        if (cur.trim()) chunks.push(cur.trim());
+        return chunks.filter(Boolean);
+    }
+    function queueFacilitatorSpeech(payload) {
+        var b = facilitatorBridgeState();
+        var text = String((payload && payload.text) || "").trim();
+        var clientId = String((payload && payload.client_id) || "");
+        if (!text) return { ok: false, error: "empty-speech" };
+        if (clientId && b.seen[clientId]) return { ok: true, deduped: true };
+        if (clientId) b.seen[clientId] = 1;
+        b.log.push({ text: text.slice(0, 1200), at: new Date().toISOString() });
+        if (b.log.length > 20) b.log = b.log.slice(-20);
+        speechChunks(text).forEach(function (c) { b.queue.push(c); });
+        if (!b.on) {
+            status("Facilitator sent words for the room — start the facilitator voice bridge to speak them into voice.");
+            renderLive(true);
+            return { ok: true, queued: true, bridgeOn: false };
+        }
+        pumpFacilitatorSpeech();
+        renderLive(true);
+        return { ok: true, queued: true, bridgeOn: true };
+    }
+    function base64ToBytes(b64) {
+        var bin = atob(String(b64 || ""));
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+    }
+    function pcm16ToBuffer(ctx, bytes, sampleRate) {
+        var n = Math.floor(bytes.length / 2);
+        var buf = ctx.createBuffer(1, n, sampleRate || 24000);
+        var ch = buf.getChannelData(0);
+        var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        for (var i = 0; i < n; i++) ch[i] = view.getInt16(i * 2, true) / 32768;
+        return buf;
+    }
+    function facilitatorTtsBuffer(ctx, text) {
+        var core = (typeof window !== "undefined" && window.SX &&
+            window.SX.sxAiByokCore) || null;
+        if (!core || typeof core.sxBrokerTts !== "function")
+            return Promise.resolve(null);
+        var payload = { contents: [{ role: "user", parts: [{ text: text }] }],
+            generationConfig: { responseModalities: ["AUDIO"],
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig:
+                    { voiceName: "Aoede" } } } } };
+        return core.sxBrokerTts({ model: "gemini-2.5-flash-preview-tts",
+            payload: payload }).then(function (res) {
+            if (!res || !res.data) return null;
+            var bytes = base64ToBytes(res.data);
+            var mime = String(res.mimeType || "");
+            if (/wav|mpeg|mp3|ogg/i.test(mime)) {
+                return ctx.decodeAudioData(bytes.buffer.slice(
+                    bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+            }
+            var rate = 24000, m = mime.match(/rate=(\d+)/);
+            if (m) rate = Math.max(8000, Math.min(96000, Number(m[1])));
+            return pcm16ToBuffer(ctx, bytes, rate);
+        }).catch(function () { return null; });
+    }
+    function pumpFacilitatorSpeech() {
+        var b = facilitatorBridgeState();
+        if (!b.on || b.speaking || !b.queue.length) return;
+        var text = b.queue.shift();
+        b.speaking = true;
+        var done = function () {
+            b.speaking = false;
+            pumpFacilitatorSpeech();
+        };
+        if (!b.audioCtx || !b.dest) {
+            // Local-speakers fallback only: remote guests do not
+            // hear browser synthesis. Never pretend otherwise.
+            if (!speakText(text, done)) done();
+            return;
+        }
+        facilitatorTtsBuffer(b.audioCtx, text).then(function (buf) {
+            if (!buf) {
+                status("Facilitator voice: no broker TTS audio (Gemini key at ai-keys.capades.io?) — speaking on this device's speakers only; remote guests will not hear it.", true);
+                if (!speakText(text, done)) done();
+                return;
+            }
+            var src = b.audioCtx.createBufferSource();
+            src.buffer = buf;
+            src.connect(b.dest);
+            src.onended = done;
+            src.start();
+        }).catch(done);
+    }
+    function stopFacilitatorBridge() {
+        var b = facilitatorBridgeState();
+        b.on = false; b.speaking = false;
+        if (b.room && typeof b.room.disconnect === "function") {
+            try { b.room.disconnect(); } catch (e) {}
+        }
+        b.room = null; b.scope = null; b.dest = null;
+        if (b.audioCtx && b.audioCtx.close) {
+            try { b.audioCtx.close(); } catch (e) {}
+        }
+        b.audioCtx = null;
+        if (typeof window !== "undefined" && window.speechSynthesis)
+            window.speechSynthesis.cancel();
+    }
+    function toggleFacilitatorBridge() {
+        var s = ui.session;
+        var b = facilitatorBridgeState();
+        if (b.on) {
+            stopFacilitatorBridge();
+            status("Facilitator voice bridge off. Queued words stay in the log.");
+            renderLive(true);
+            return Promise.resolve(null);
+        }
+        if (!s || !normalizeVoiceDescriptor(s.voice)) {
+            status("Enable voice first, then start the facilitator bridge.", true);
+            return Promise.resolve(null);
+        }
+        var scope = voiceScopeFor(s);
+        var agentCap = ui.voiceAgentCaps && ui.voiceAgentCaps[scope];
+        var ownRoom = ui.voiceRoom && ui.voiceRoom.scope === scope
+            ? ui.voiceRoom.room : null;
+        if (!agentCap && !ownRoom) {
+            status("Join voice first (or re-Enable voice as host) so the facilitator has a voice room to speak into.", true);
+            return Promise.resolve(null);
+        }
+        status("Starting facilitator voice bridge…");
+        var join = agentCap
+            ? loadLivekitClient().then(function (LK) {
+                return voicePost(s, { action: "join_token",
+                    capability: agentCap }).then(function (res) {
+                    if (!res.ok) throw new Error(res.error || "agent join refused");
+                    var room = new LK.Room({ adaptiveStream: true, dynacast: true });
+                    return room.connect(res.livekit_url, res.token)
+                        .then(function () { return { LK: LK, room: room }; });
+                });
+              })
+            : loadLivekitClient().then(function (LK) {
+                return { LK: LK, room: ownRoom };
+              });
+        return join.then(function (joined) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) throw new Error("WebAudio unavailable on this device");
+            b.audioCtx = new AC();
+            b.dest = b.audioCtx.createMediaStreamDestination();
+            b.room = agentCap ? joined.room : null;
+            b.scope = scope;
+            var track = b.dest.stream.getAudioTracks()[0];
+            var opts = { name: "facilitator" };
+            if (joined.LK.Track && joined.LK.Track.Source)
+                opts.source = joined.LK.Track.Source.Microphone;
+            return joined.room.localParticipant.publishTrack(track, opts)
+                .then(function () {
+                    b.on = true;
+                    status("Facilitator voice bridge on — the bound chat AI speaks into " +
+                        (scope === "whole" ? "whole-room" : "subgroup") +
+                        " voice via speak_to_room. Join voice yourself to hear it; hold-to-talk comments go back to it through room_status.");
+                    renderLive(true);
+                    pumpFacilitatorSpeech();
+                    return { ok: true, scope: scope };
+                });
+        }).catch(function (e) {
+            stopFacilitatorBridge();
+            status("Facilitator bridge could not start: " +
+                ((e && e.message) || "unknown error"), true);
+            renderLive(true);
+            return null;
+        });
+    }
+    function facilitatorBridgeHtml(s) {
+        if (!s || !normalizeVoiceDescriptor(s.voice)) return "";
+        var b = facilitatorBridgeState();
+        var log = b.log.length
+            ? '<details data-room-facilitator-speech-log><summary>Facilitator words (' +
+              b.log.length + ')</summary><ul class="gw-link-log">' +
+              b.log.slice(-5).map(function (e) {
+                  return "<li>" + esc(e.text) + "</li>"; }).join("") +
+              "</ul></details>"
+            : "";
+        return ' <button type="button" class="action-btn' + (b.on ? " primary" : "") +
+            '" data-room-facilitator-bridge title="Speak the bound chat AI into this voice room from this device. Its speak_to_room words are synthesized here (broker Gemini TTS) and published as the Facilitator; joining voice yourself is only your own mic and ears." data-ui-tooltip="Bound chat AI speaks into the voice room from this device.">' +
+            (b.on ? "Stop facilitator voice" : "Start facilitator voice") +
+            "</button>" + log;
+    }
     /* Breakout UI budget: one line. Host gets split/reconvene;
        a subgroup facilitator gets copy-prompt; everyone else sees
        only their subgroup. The aggregate is the existing group
@@ -9265,6 +9493,8 @@
             (joined ? "Leave voice" : "Join " + label) + '</button>' +
             (joined ? '<button type="button" class="action-btn" data-room-voice-mute>' +
                 (ui.voiceRoom.muted ? "Unmute" : "Mute") + '</button>' : "") +
+            ((s.role === "host" || isBreakoutFacilitator(s))
+                ? facilitatorBridgeHtml(s) : "") +
             '</span>';
     }
     function membersHtml(s, labels) {
@@ -10411,7 +10641,9 @@
         voiceScopeFor: voiceScopeFor, voicePlanFor: voicePlanFor,
         voiceRoomName: voiceRoomName,
         normalizeVoiceDescriptor: normalizeVoiceDescriptor,
-        voiceHtml: voiceHtml,
+        voiceHtml: voiceHtml, facilitatorBridgeHtml: facilitatorBridgeHtml,
+        queueFacilitatorSpeech: queueFacilitatorSpeech, speechChunks: speechChunks,
+        toggleFacilitatorBridge: toggleFacilitatorBridge,
         voiceRememberEnabled: voiceRememberEnabled,
         rememberedVoiceHostKey: rememberedVoiceHostKey,
         rememberVoiceHostKey: rememberVoiceHostKey,

@@ -1559,6 +1559,73 @@ function cap_sanitize_breakout($raw): ?array {
         'label' => $label, 'member_count' => $count];
 }
 
+
+/* Facilitator voice bridge (2026-12-19): speak_to_room carries the
+   bound LLM's exact spoken words to the host device, which
+   synthesizes them into the LiveKit voice room as the Facilitator.
+   Chat prose alone never reaches the room. Stable client_id makes
+   retries idempotent; the host ack means queued on the host
+   device, not proof the room heard it (bridge may be off). */
+function cap_record_speech_event(string $bindingToken, array $payload): ?array {
+    return cap_store_update('rooms', function (array &$store) use (
+            $bindingToken, $payload) {
+        cap_prune_rooms($store);
+        $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+        if (!is_array($binding)) return null;
+        $roomId = $binding['room_id'];
+        if (!isset($store['rooms'][$roomId])
+            || $store['rooms'][$roomId]['status'] !== 'open') return null;
+        $room = &$store['rooms'][$roomId];
+        if (!cap_room_age_gate_ok($room)) return null;
+        $clientId = (string)($payload['client_id'] ?? '');
+        if ($clientId !== '') {
+            foreach (($room['events'] ?? []) as $event) {
+                if (($event['type'] ?? '') === 'speech'
+                    && (($event['speech']['client_id'] ?? '') === $clientId)) {
+                    return $event + ['room_code' => $room['room_code'],
+                                     'deduped' => true];
+                }
+            }
+        }
+        $room['seq']++;
+        $event = [
+            'seq' => $room['seq'], 'type' => 'speech', 'at' => gmdate('c'),
+            'skin' => $room['skin'], 'topic_id' => null,
+            'speech' => $payload, 'source' => 'mcp-chat',
+            'host_approval' => 'pending_host_ack',
+        ];
+        $room['events'][] = $event;
+        if (count($room['events']) > 500) {
+            $room['events'] = array_slice($room['events'], -500);
+        }
+        return $event + ['room_code' => $room['room_code']];
+    });
+}
+
+function cap_speech_sync_state(array $room): array {
+    $posted = 0; $queued = 0; $rejected = 0; $latest = null;
+    foreach (($room['events'] ?? []) as $event) {
+        if (($event['type'] ?? '') !== 'speech') continue;
+        $posted++; $latest = $event;
+        $decision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
+        if ($decision === 'approve') $queued++;
+        elseif ($decision === 'reject' || $decision === 'superseded'
+            || (is_string($decision) && str_starts_with($decision, 'rejected-')))
+            $rejected++;
+    }
+    $state = 'none';
+    if ($latest !== null) {
+        $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
+        if ($decision === 'approve') $state = 'queued_on_host_device';
+        elseif ($decision === null) $state = 'posted_pending_host_ack';
+        else $state = 'rejected';
+    }
+    return ['state' => $state, 'posted_count' => $posted,
+        'queued_count' => $queued, 'rejected_count' => $rejected,
+        'latest_seq' => $latest['seq'] ?? null,
+        'heard_proof' => false];
+}
+
 function cap_room_public(array $room, ?int $sinceSeq = null): array {
     return [
         'room_id' => $room['room_id'], 'room_code' => $room['room_code'],
@@ -1578,6 +1645,7 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'proposed_topic_sync' => cap_proposed_topic_sync_state($room),
         'config' => cap_config_public($room['config'] ?? null),
         'config_sync' => cap_config_sync_state($room),
+        'speech_sync' => cap_speech_sync_state($room),
         'floor' => $room['floor'] ?? ['holder' => null, 'queue' => [], 'seq' => 0],
         'participants' => $room['participants'] ?? null,
         'rating_state' => cap_rating_state_public($room, $sinceSeq),
