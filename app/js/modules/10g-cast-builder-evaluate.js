@@ -306,6 +306,7 @@
                with Start, where they are chosen. */
             '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
             '<button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
+            '<div data-group-scribe-switch></div>' +
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
             '<p class="safety-hint" data-room-agenda-summary></p>' +
@@ -391,6 +392,13 @@
                 startBtn.disabled = !!(shell || sessState);
                 startBtn.textContent = shell ? "Room open: " + shell.code
                     : sessState ? "Joined room: " + sessState.code : "Start room";
+            }
+            var scribeSlot = panel.querySelector("[data-group-scribe-switch]");
+            if (scribeSlot && !scribeSlot.firstElementChild) {
+                var scribeSwitchApi = window.SX && window.SX.sxSentinelRoom;
+                if (scribeSwitchApi && scribeSwitchApi.scribeSwitchHtml) {
+                    scribeSlot.innerHTML = scribeSwitchApi.scribeSwitchHtml();
+                }
             }
             var optionsSlot = panel.querySelector("[data-group-room-options]");
             if (optionsSlot && !optionsSlot.firstElementChild) {
@@ -512,6 +520,13 @@
         panel.addEventListener("click", function (ev) {
             var t = ev.target;
             if (!t || !t.getAttribute) return;
+            if (t.matches && t.matches("[data-room-scribe-form]")) {
+                var scribeApi = window.SX && window.SX.sxSentinelRoom;
+                if (scribeApi && scribeApi.setScribeForm) {
+                    scribeApi.setScribeForm(t.getAttribute("data-room-scribe-form"));
+                }
+                return;
+            }
             if (t.matches && t.matches("[data-room-facilitator-mode]")) {
                 var facilitatorApi = window.SX && window.SX.sxSentinelRoom;
                 if (facilitatorApi && facilitatorApi.setFacilitatorMode) {

@@ -519,8 +519,12 @@
 <div class="scribe-choice-grid">
 <p class="scribe-mode-explanation" id="scribeModeDescription">Scribe turns your selected profile(s) into a Literotica-style erotic story for fantasy and enjoyment. For a practical play checklist and negotiation guide, use Scene Setter.</p>
 <fieldset class="scribe-length-field scribe-form-field" id="scribeFormField">
-<legend id="scribeFormLegend" title="Two forms on every map — the map only sets the default." data-ui-tooltip="Two forms on every map — the map only sets the default.">Form</legend>
+<legend id="scribeFormLegend" title="Off, Discussion, or Story on every map — the map only sets the default. Off keeps the guide and drops the script." data-ui-tooltip="Off keeps the guide, no script. Discussion or Story writes.">Scribe</legend>
 <div class="scribe-operation-controls sx-form-segmented" role="radiogroup" aria-label="Scribe form">
+  <label class="scribe-op-option sx-form-segment" id="scribeFormOffLabel" title="Off — no Scribe script or document. The Setter guide still rides; just the guide, not the script.">
+    <input type="radio" name="scribeForm" value="off" id="scribeFormOff" />
+    <span id="scribeFormOffText">Off</span>
+  </label>
   <label class="scribe-op-option sx-form-segment" id="scribeFormDiscussionLabel" title="Discussion (indaba) — voices state positions with reasons, meeting points and gaps named, toward consensus.">
     <input type="radio" name="scribeForm" value="discussion" id="scribeFormDiscussion" />
     <span>Discussion</span>

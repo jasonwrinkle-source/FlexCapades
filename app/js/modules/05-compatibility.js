@@ -173,7 +173,7 @@
         // Discussion / Story on every map, skin genre preselects
         // the default only; delivery choice shows inside Story.
         function sxSyncScribeFormField() {
-            const form = typeof sxScribeForm === "function" ? sxScribeForm() : (window.SX.__sxScribeFormChoice || (window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion"));
+            const form = typeof sxScribeForm === "function" ? sxScribeForm() : (window.SX.__sxScribeFormChoice || "off");
             document.querySelectorAll('input[name="scribeForm"]').forEach(r => { r.checked = r.value === form; });
             const delivery = typeof sxScribeDelivery === "function" ? sxScribeDelivery() : (window.SX.__sxScribeDeliveryChoice || "oneshot");
             document.querySelectorAll('input[name="scribeDelivery"]').forEach(r => { r.checked = r.value === delivery; });
@@ -203,8 +203,8 @@
                 : "Story — narrative fiction built from the map: stances lived by characters, reasons as motivation.";
             const formHelp = e.byId("scribeFormLegend");
             if (formHelp) formHelp.title = formHelp.dataset.uiTooltip = isSex
-                ? "Discussion and Story — custom literotica — are both first-class forms here."
-                : "Two forms on every map — the map only sets the default.";
+                ? "Off keeps the guide with no script; Discussion and Story — custom literotica — are both first-class forms here."
+                : "Off keeps the guide with no script; Discussion and Story on every map — the map only sets the default.";
             // Restore the segments if an older build's disclosure
             // moved them, and drop that disclosure for good.
             const formField = e.byId("scribeFormField");
@@ -218,7 +218,9 @@
             const storyDisc = e.byId("scribeStoryDisclosure");
             if (storyDisc) storyDisc.remove();
             const desc = e.byId("scribeModeDescription");
-            if (desc) desc.textContent = "discussion" === form
+            if (desc) desc.textContent = "off" === form
+                ? "Scribe off: no script or document is written. The Scene Setter guide still rides into the room and the facilitator prompt — just the guide, not the script."
+                : "discussion" === form
                 ? "Discussion (indaba): voices state their positions with reasons, meeting points and gaps are named — same position, different reasons is itself a discovery. On this map too — reasons people hold their stances, in the open."
                 : (typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()
                     ? "Story: custom literotica built from the map — ratings as narrative weight, limits excluded, fantasy-only as fantasy. One-shot whole, or installments with prompting where you take part."
@@ -238,6 +240,13 @@
             });
         });
         function sxOpenScribeChoice(t, handoff = null) {
+            // Visiting Scene Scribe enables the chosen form
+            // (default is Off when Scribe is skipped).
+            if (window.SX.sxEnableScribeOnVisit) window.SX.sxEnableScribeOnVisit();
+            else if (!window.SX.__sxScribeFormChoice || "off" === window.SX.__sxScribeFormChoice) {
+                window.SX.__sxScribeFormChoice = window.SX.__sxScribeLastForm ||
+                    (window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion");
+            }
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
             if (!handoff || ![ "cross", "straight", "minus", "full_arc", "exploration" ].includes(handoff.operation || "")) window.SX.__sxScribeModeExplicit = false;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();

@@ -61,7 +61,20 @@
             return window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion";
         }
         function sxScribeForm() {
-            const c = sxScribeFormChoiceGet(); return "discussion" === c || "story" === c ? c : sxScribeSkinDefaultForm();
+            // Default OFF (Jason, 2026-12-19): skipping Scene
+            // Scribe means no Scribe. Visiting Scribe enables the
+            // chosen form (sxEnableScribeOnVisit); the skin genre
+            // only preselects which form that is.
+            const c = sxScribeFormChoiceGet(); return "off" === c || "discussion" === c || "story" === c ? c : "off";
+        }
+        function sxEnableScribeOnVisit() {
+            if ("off" !== sxScribeForm()) return sxScribeForm();
+            const last = window.SX.__sxScribeLastForm;
+            sxScribeFormChoiceSet("discussion" === last || "story" === last ? last : sxScribeSkinDefaultForm());
+            return sxScribeForm();
+        }
+        function sxScribeIsOff() {
+            return "off" === sxScribeForm();
         }
         function sxScribeIsDiscussion() {
             return "discussion" === sxScribeForm();
@@ -81,10 +94,13 @@
         }
         window.SX.sxScribeForm = sxScribeForm;
         window.SX.sxScribeIsDiscussion = sxScribeIsDiscussion;
+        window.SX.sxScribeIsOff = sxScribeIsOff;
+        window.SX.sxEnableScribeOnVisit = sxEnableScribeOnVisit;
         window.SX.sxScribeDelivery = sxScribeDelivery;
         window.SX.sxScribeExplicitCeiling = sxScribeExplicitCeiling;
         window.SX.sxSetScribeForm = function(form, delivery) {
-            sxScribeFormChoiceSet("discussion" === form || "story" === form ? form : null);
+            sxScribeFormChoiceSet("off" === form || "discussion" === form || "story" === form ? form : null);
+            if ("discussion" === form || "story" === form) window.SX.__sxScribeLastForm = form;
             if ("installments" === delivery || "oneshot" === delivery) window.SX.__sxScribeDeliveryChoice = delivery;
             return sxScribeForm();
         };

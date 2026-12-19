@@ -1290,6 +1290,23 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(roomSrc, /data-room-facilitator-mode/,
     "host button wired in room UI");
 
+  // Scribe switch (Jason, 2026-12-19): Off/Discussion/Story in
+  // Room options; Off = guide only, no script.
+  for (const label of ["Off", "Discussion", "Story"]) {
+    assert.match(modeHtml, new RegExp(">" + label + "</button>"),
+      "Scribe switch shows " + label);
+  }
+  assert.match(modeHtml, /data-room-scribe-form="off"/);
+  assert.strictEqual(room.setScribeForm("off"), "off");
+  assert.strictEqual(room.currentScribeForm(), "off");
+  assert.match(roomSrc, /SCRIBE — OFF: no Scribe script/,
+    "off drops script instructions, guide remains");
+  assert.match(roomSrc, /form: \["off", "discussion", "story"\]/,
+    "live config carries off");
+  assert.match(roomSrc, /skipping Scribe = Scribe off, by default/,
+    "Scribe defaults off when skipped");
+  room.setScribeForm("discussion");
+
 
 
   // Live room configuration Tier 1+2+3 (2026-12-18): one typed

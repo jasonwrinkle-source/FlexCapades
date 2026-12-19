@@ -56,4 +56,9 @@ assert.ok(compat.includes("both first-class forms here"));
 assert.ok(manual.includes("segmented control on every map"));
 assert.ok(!manual.includes("deemphasized but never removed"));
 
+// Scribe switch (2026-12-19): Off is a first-class segment.
+assert.ok(html.includes('name="scribeForm" value="off"'), "Off radio in Scribe view");
+assert.ok(compat.includes("just the guide, not the script"), "Off explained plainly");
+assert.ok(compat.includes("sxEnableScribeOnVisit"), "visiting Scribe enables chosen form");
+
 console.log("scribe-story-restoration: PASS");

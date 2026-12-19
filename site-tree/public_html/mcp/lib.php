@@ -719,7 +719,7 @@ function cap_normalize_agenda($agenda, string $defaultSkin): ?array {
    plan locally, so profiles/ratings never leave it. */
 const CAP_CONFIG_ENUMS = [
     'facilitator_mode' => ['guide', 'moderate', 'participate'],
-    'form' => ['discussion', 'story'],
+    'form' => ['off', 'discussion', 'story'],
     'operation' => ['exploration', 'cross', 'straight', 'minus', 'full_arc'],
     'mode' => ['co_explore', 'explore_each_other'],
     'delivery' => ['oneshot', 'installments'],
