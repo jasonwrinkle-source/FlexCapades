@@ -592,6 +592,7 @@ def verify_mcp(tar, names):
     required = [
         "capades.io/public_html/mcp/mcp.php",
         "capades.io/public_html/mcp/lib.php",
+        "capades.io/public_html/mcp/interactions.php",
         "capades.io/public_html/mcp/room.php",
         "capades.io/public_html/mcp/index.html",
         "capades.io/public_html/mcp/.htaccess",
