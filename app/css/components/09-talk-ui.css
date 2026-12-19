@@ -1,6 +1,7 @@
 /* Full-name view selector (classic retired 2026-12-18). The
-   flowbar was retired 2026-12-19: its numbered Scene steps live
-   in the selector's Scene flow section instead. */
+   flowbar was retired 2026-12-19, and the selector numbers with
+   it later that day: Stager and Sentinel first, then Setter and
+   Scribe under one "Optional preparation" label. */
 .sx-ui-switch-item {
   border-bottom: 1px solid rgba(128, 128, 128, 0.35);
   opacity: 0.85;

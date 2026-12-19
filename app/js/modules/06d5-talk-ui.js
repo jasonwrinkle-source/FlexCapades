@@ -1,18 +1,18 @@
         /* Full-name view selector — THE layout (Jason,
            2026-12-18: Talk layout only, classic retired;
            2026-12-19: no People/Talk/Room/Map renaming layer;
-           later that day the flowbar was retired — its numbered
-           steps live in this selector, divided into sections,
-           while the header button still shows the actual view
-           name, never a section name).
+           later that day the flowbar was retired; still later
+           the selector numbers were retired too, because they
+           implied a mandatory sequence and Setter/Scribe are
+           optional. The header button still shows the actual
+           view name, never a section name).
            - Every entry lands here: no ui param, ?ui=talk, and old
              ?ui=classic links alike. No layout toggle remains.
            - Same menu items, same data-view-target routes, same
              dialogs, no capability removed. The header button shows
              the view's full name (Scene Stager, Scene Setter, Scene
-             Scribe, Scene Sentinel, Hypermap, Hot List); under the
-             "Scene flow" header the numbered menu items drop the
-             repeated "Scene" prefix: Stager, Setter, Scribe, Sentinel.
+             Scribe, Scene Sentinel, Hypermap, Hot List), and the
+             selector items carry those same full Scene names.
            - ?ui=deck keeps its own surface and exits back here. */
         !function () {
             "use strict";
@@ -22,14 +22,19 @@
             } catch (err) { uiParam = null; }
             var talkMode = uiParam !== "deck"; /* classic retired; old ?ui=classic links land in Talk */
 
-            /* Sectioned selector (Jason, 2026-12-19): the old
-               flowbar's numbered steps live here under "Scene
-               flow"; the other views keep their sections. Section
-               names organize the menu only — the header button
-               always displays the actual view name. */
-            var VIEW_ORDER = ["scout", "setter", "scribe", "safety", "map", "list", "pasteback"];
+            /* Sectioned selector (Jason, 2026-12-19): no numbers —
+               they implied a mandatory sequence, and Setter/Scribe
+               are optional. The two everyday doors come first,
+               Scene Stager then Scene Sentinel; one small
+               "Optional preparation" label covers Setter and
+               Scribe together rather than spending "optional"
+               beside each. Section names organize the menu only —
+               the header button always displays the actual view
+               name. */
+            var VIEW_ORDER = ["scout", "safety", "setter", "scribe", "map", "list", "pasteback"];
             var VIEW_SECTIONS = [
-                { label: "Scene flow", targets: ["scout", "setter", "scribe", "safety"], numbered: true },
+                { label: "", targets: ["scout", "safety"] },
+                { label: "Optional preparation", targets: ["setter", "scribe"] },
                 { label: "Map & Rate", targets: ["map", "list"] },
                 { label: "Utility", targets: ["pasteback"] }
             ];
@@ -38,20 +43,15 @@
                 scribe: "Scene Scribe", safety: "Scene Sentinel",
                 map: "Hypermap", list: "Hot List", pasteback: "Paste back"
             };
-            /* Menu item names: under the "Scene flow" header the
-               numbered steps drop the repeated "Scene" prefix
-               (Jason, 2026-12-19). The header button keeps the
-               full actual name from VIEW_NAMES. */
-            var MENU_NAMES = {
-                scout: "Stager", setter: "Setter",
-                scribe: "Scribe", safety: "Sentinel"
-            };
+            /* Menu item names are the full Scene names from
+               VIEW_NAMES (Jason, 2026-12-19), same as the header
+               button. */
             /* Descriptor (small line) per target in Talk mode. The
                strong name stays the classic view name so nothing a
                person already knows disappears. */
             var DESCRIPTORS = {
-                setter: "Prepare — agreements & guides",
-                scribe: "Prepare — discussion & story",
+                setter: "Agreements & guides",
+                scribe: "Discussion & story",
                 pasteback: "Utility — paste a receipt",
                 safety: "Live room only — start or join in Scene Stager",
                 map: "The visual map, branch by branch",
@@ -157,19 +157,20 @@
                     var placed = [];
                     var frag = document.createDocumentFragment();
                     VIEW_SECTIONS.forEach(function (section) {
-                        var header = document.createElement("div");
-                        header.className = "view-nav-group sx-talk-group";
-                        header.setAttribute("role", "presentation");
-                        header.textContent = section.label;
-                        frag.appendChild(header);
-                        section.targets.forEach(function (target, step) {
+                        if (section.label) {
+                            var header = document.createElement("div");
+                            header.className = "view-nav-group sx-talk-group";
+                            header.setAttribute("role", "presentation");
+                            header.textContent = section.label;
+                            frag.appendChild(header);
+                        }
+                        section.targets.forEach(function (target) {
                             var item = itemFor(menu, target);
                             if (!item) return;
                             placed.push(item);
                             var strong = item.querySelector(".view-nav-text strong");
                             if (strong && VIEW_NAMES[target]) {
-                                strong.textContent = (section.numbered ? step + " \u00b7 " : "") +
-                                    (MENU_NAMES[target] || VIEW_NAMES[target]);
+                                strong.textContent = VIEW_NAMES[target];
                             }
                             var small = item.querySelector(".view-nav-text small");
                             if (small && DESCRIPTORS[target]) small.textContent = DESCRIPTORS[target];
@@ -241,8 +242,8 @@
                 }
                 wrapButtonSync(20);
                 /* A later menu refresh must not silently undo the
-                   ordering; re-apply if the Scene flow section or
-                   Scene Stager leaves first place. */
+                   ordering; re-apply if Scene Stager leaves first
+                   place. */
                 if (window.MutationObserver) {
                     var menu = menuEl();
                     if (menu) {
@@ -250,9 +251,9 @@
                         new window.MutationObserver(function () {
                             if (applying || queued) return;
                             var firstItem = menu.querySelector ? menu.querySelector("[data-view-target]") : null;
-                            var intact = !talkMode || (menu.firstElementChild && menu.firstElementChild.classList &&
-                                menu.firstElementChild.classList.contains("sx-talk-group") &&
-                                firstItem && firstItem.getAttribute("data-view-target") === "scout");
+                            var intact = !talkMode || (firstItem &&
+                                firstItem.getAttribute("data-view-target") === "scout" &&
+                                menu.firstElementChild === firstItem);
                             if (intact) return;
                             queued = true;
                             setTimeout(function () { queued = false; regroup(); }, 50);

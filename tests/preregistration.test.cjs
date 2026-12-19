@@ -128,7 +128,7 @@ assert.match(group, /sxProfileDisplayOrderIds/, "Stager profiles in hypermap tab
 assert.match(group, /draggable="true"/, "profile names drag to reorder");
 assert.match(group, /Host changed: /, "dragging to top announces host change");
 assert.match(group, /localOnly: true/, "listed-profile sharing scope stays host-local");
-assert.ok(!views.includes("sx-pipeline"), "flowbar retired; numbered selector carries navigation");
+assert.ok(!views.includes("sx-pipeline"), "flowbar retired; unnumbered selector carries navigation");
 assert.doesNotMatch(views, /sceneScoutToSetter|sceneScoutToScribe/,
   "bottom Continue buttons removed; numbered selector carries navigation");
 assert.match(group, /data-prereg-planning-summary/);

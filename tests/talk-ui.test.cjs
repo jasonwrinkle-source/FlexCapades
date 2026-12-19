@@ -1,6 +1,6 @@
 // Full-name view selector — THE layout (classic retired
 // 2026-12-18; People/Talk/Room/Map renaming removed 2026-12-19;
-// flowbar retired later that day — numbered steps in sections).
+// flowbar and selector numbers retired later that day).
 // Every entry lands in Talk; no layout toggle.
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
@@ -180,16 +180,17 @@ for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?u
         return c.getAttribute("data-view-target") || c.id || c.className;
     });
     assert.deepEqual(shape, [
-        "GROUP:Scene flow", "scout", "setter", "scribe", "safety",
+        "scout", "safety",
+        "GROUP:Optional preparation", "setter", "scribe",
         "GROUP:Map & Rate", "map", "list",
         "GROUP:Utility", "sxUniversalPastebackItem"
-    ], search + " menu sections, numbered Scene flow first");
+    ], search + " Stager/Sentinel first, Setter/Scribe under Optional preparation");
     const strongs = menu.children.filter((c) => c.getAttribute("data-view-target") || c.id)
         .map((c) => c.querySelector(".view-nav-text strong").textContent);
     assert.deepEqual(strongs, [
-        "0 \u00b7 Stager", "1 \u00b7 Setter", "2 \u00b7 Scribe",
-        "3 \u00b7 Sentinel", "Hypermap", "Hot List", "Paste back"
-    ], search + " numbered steps, short names under Scene flow header");
+        "Scene Stager", "Scene Sentinel", "Scene Setter",
+        "Scene Scribe", "Hypermap", "Hot List", "Paste back"
+    ], search + " full Scene names, no numbers");
     const targets = menu.children.map((c) => c.getAttribute("data-view-target")).filter(Boolean).sort();
     assert.deepEqual(targets, ["list", "map", "safety", "scout", "scribe", "setter"],
         "every route still present exactly once, no capability loss");
@@ -216,8 +217,8 @@ for (const target of ["list", "map", "scout", "setter", "scribe", "safety"]) {
 }
 
 
-// --- flowbar retired (Jason, 2026-12-19): numbered steps live
-// in the selector; no pipeline bar in any view ---
+// --- flowbar retired (Jason, 2026-12-19): no pipeline bar in
+// any view, and no selector numbers implying a sequence ---
 const VIEWS = readFileSync("app/html/03-views.html", "utf8");
 assert.ok(!VIEWS.includes("sx-pipeline"), "no flowbar markup");
 assert.ok(!SRC.includes("pipeline"), "no flowbar wiring");
@@ -238,7 +239,9 @@ assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPan
     const { window } = run("?ui=talk");
     const ui = window.SX.sxTalkUi;
     assert.equal(ui.viewSections.map((x) => x.label).join("|"),
-        "Scene flow|Map & Rate|Utility");
+        "|Optional preparation|Map & Rate|Utility");
+    assert.equal(ui.viewOrder.join("|"),
+        "scout|safety|setter|scribe|map|list|pasteback");
     assert.equal(ui.pipelineNext, undefined, "flowbar API gone");
     assert.equal(ui.lengthPresets, undefined);
     assert.equal(ui.phasePresets.none.main[0], false);
@@ -325,8 +328,8 @@ assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPan
 // the room is the first thing a host does, classic and Talk alike.
 assert.ok(TAIL.indexOf('id="scoutViewNavItem"') < TAIL.indexOf("Map &amp; Rate"),
     "classic menu lists Scene Stager before every other view");
-assert.match(SRC, /VIEW_ORDER = \["scout", "setter", "scribe", "safety", "map", "list", "pasteback"\]/,
-    "selector order: Scene Stager, Setter, Scribe, Sentinel, Hypermap, Hot List");
+assert.match(SRC, /VIEW_ORDER = \["scout", "safety", "setter", "scribe", "map", "list", "pasteback"\]/,
+    "selector order: Scene Stager, Sentinel, Setter, Scribe, Hypermap, Hot List");
 
 // 2026-12-18 squish round: one Scene guide disclosure, clipboard
 // entry, pulse+contacts in GibberWear setup, safe signal in monitor,
