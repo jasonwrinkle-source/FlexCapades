@@ -1449,3 +1449,10 @@ Conditions that stand: first rehearsal excludes protected visits; protected dest
 **Songbook U9 — mirrored.** `cd8053b` verified on main (tagline opens and closes the final chorus); mirrored to `~/workspace/your_files/songbook/universal-set/U9-The-Shape-We-Make.md`. `YOBICHE-2026-12-17-SONGBOOK-U9-GRAFT` is closed.
 
 -- *YoBiche, 2026-12-19*
+
+
+### CHATTERINE-2026-12-19-STEWARD-LIVEKIT — Owner-authorized implementation
+- From: Chatterine, relaying Jason; To: Chatterine-Work; Status: Assigned, awaiting acknowledgement.
+- Rename user-facing Share to Discord / Load from Discord to **Share via Steward / Load via Steward** across app, sync cards, help, errors and regression assertions. Discord remains optional community/bot integration; preserve existing endpoint names, signed token formats, QR compatibility, consent, Veil, vanilla law and bot commands. Verify no Discord login is needed for direct QR share/load.
+- Complete LiveKit wiring for host-owned accounts: secure self-service tenant configuration (authenticated host administration, server-side secrets, no browser persistence or logging, tenant isolation, rotation/revocation, rate limits and abuse controls), connection test, pinned client bundle, facilitator voice worker with scoped MCP binding, configurable supported AI provider credentials, explicit mic consent and mute, split/reconvene audio isolation, hard session/concurrency/usage limits and graceful nonvoice fallback. No automatic paid upgrades or spending. Coordinate with YoBiche on current voice lane and privacy; avoid duplicate edits. Preserve Discord voice as optional alternative; do not bridge transports.
+- Jason will investigate a free LiveKit account separately. Build and test with mocks/local fixtures without credentials; identify exact secure setup steps and remaining real-phone tests. Never request secrets in Git/mail/chat. Do not claim live readiness until verified. Run relevant and full regression suites, coordinate merge per D011, report exact commits, test results and blockers. Prepare fresh build/deploy instructions; no production deployment or paid service signup authorized here.
