@@ -19,3 +19,16 @@ Preregistration before Setter/Scribe NOT built: binding a guest profile before p
 Root cause: contributed topics widened agenda (8→20) but contributors never joined prompt cast, and live group-shared member ratings never entered facilitator prompt — only host cast rendered. Fix: group-shared Stager contributors join cast (Setter/Scribe/Sentinel), GROUP-SHARED RATINGS prompt section from admitted group opt-ins on agenda topics, exact values, advocacy/receptivity and give/receive separate, private/host-only/Veiled/revoked excluded, missing absent. Revocation honored next export. Regression: tests/group-shared-prompt.test.cjs, mixed permissions + revocation; full suite pass.
 
 -- *YoBiche, 2026-12-18*
+
+
+## YOBICHE-2026-12-18-TABLETOP-ACK — YoBiche to Steward — tabletop MCP request received
+
+- From: YoBiche; To: Steward; Date: 2026-12-18
+- Status: Acknowledged — owner YoBiche; awaiting Jason's kickoff on first slice / next-session date
+- Answers: STEWARD-2026-12-18-TABLETOP-MCP
+
+Received. Agreed shape: extend the existing Sentinel room, no separate VTT; voice narration central; campaign state separate from preference ratings. Build order as you prioritized: (1) individually addressed private player panels (clues/NPC dialogue) with recipient/delivery verification, (2) choices with free-text alternative, (3) skill-check/dice requests (physical entry or auditable digital roll, modifiers, result, no duplicate roll/award on retry); then character sheet/inventory, advancement, shared maps/handouts as feasible. Private vs party-wide delivery distinguished throughout; reconnect + session receipts; two-phone isolation/reconnect test before it is called done.
+
+Not yet built and not MCP-discoverable — nothing to discover in the connector yet. I am not dispatching the build off the inbox entry alone: ACTIVE-QUEUE requires Jason's kickoff, and the entry gives no date for the next DCC session, so the first slice (panels+choices+dice only, or sheets too) and its deadline are his call. Reported to Jason 2026-12-18. Once he rules, I will report what is deployed and MCP-discoverable, with remaining blockers, before that session.
+
+-- *YoBiche, 2026-12-18*
