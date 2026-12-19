@@ -544,86 +544,53 @@
                 window.open("https://capades.io/profile-offer/#" + offerMatch[1], "_blank", "noopener");
                 return null;
             }
-            if (i.startsWith("CAPSYNC1:")) {
+            if (i.startsWith("CAPAUTH1:")) {
                 const env = JSON.parse(i.slice(9));
                 const api = window.SX && window.SX.sxSentinelRoom;
-                const uuid = env && env.profile && (env.profile.profileUuid || env.profile.identity && env.profile.identity.id);
-                const ok = api && api.verifyProfileSync
-                    ? await api.verifyProfileSync(uuid, JSON.stringify(env.profile), env.device) : false;
-                if (!ok) throw new Error("QR profile sync signature did not verify — nothing imported.");
-                const r = sxMergeAsProfile(env.profile);
-                const o = `Synced ${wt[r]} via QR — profile imported, both devices authenticated for it.`;
-                return Sg.open && sxCloseModalDialog(Sg), sxSetImportStatus(o, "success"), sxShowStatusToast(o), r;
+                const ok = api && api.verifyDeviceAuth
+                    ? await api.verifyDeviceAuth(env && env.profileUuid, env && env.device) : false;
+                if (!ok) throw new Error("QR authenticate signature did not verify — device not authenticated.");
+                const o = `Device authenticated for ${env.name || "that profile"} via QR — this device may modify and join as that profile. (The profile itself travels by Discord share or file, not this code.)`;
+                return Sg.open && sxCloseModalDialog(Sg), sxSetImportStatus(o, "success"), sxShowStatusToast(o), null;
             }
             const r = sxMergeAsShared(await yx.parse("qr", i)), o = a || t || `Imported ${wt[r]} from profile-data QR.`;
             return Sg.open && sxCloseModalDialog(Sg), sxSetImportStatus(o, "success"), (t || a) && sxShowStatusToast(o), r;
         }
 
-        // One-button QR profile sync (Jason, 2026-12-19): full
-        // profile data as an auto-advancing numbered QR sequence,
-        // avatar image only (non-avatar photos excluded, avatar
-        // downscaled for QR), signed by this device so the scan
-        // also authenticates both devices for the profile.
-        async function sxSyncAvatarDataUrl(photo) {
-            if (!photo || !photo.data) return null;
-            try {
-                const img = await sxLoadImageSrc(photo.data);
-                const side = 160, c = document.createElement("canvas");
-                c.width = side; c.height = side;
-                const g = c.getContext("2d");
-                const scale = Math.max(side / img.naturalWidth, side / img.naturalHeight);
-                const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
-                g.drawImage(img, (side - w) / 2, (side - h) / 2, w, h);
-                return { data: c.toDataURL("image/jpeg", 0.72), width: side, height: side,
-                    cropX: 0.5, cropY: 0.5, cropZoom: 1, cropRotation: 0, cropReady: true, manualCrop: false };
-            } catch (e) { return null; }
-        }
-        async function sxSyncProfileViaQr(pid) {
+        // QR authenticate (Jason, 2026-12-19): device signing
+        // only, ONE code. The profile itself is shared via
+        // Discord/file; this signed code authorizes the scanning
+        // device to modify / join as the profile. No profile
+        // data, no avatar, no sequence.
+        async function sxQrAuthenticate(pid) {
             const api = window.SX && window.SX.sxSentinelRoom;
             if (!pid || !vt[pid]) return;
-            if (!api || !api.signProfileSync) {
+            if (!api || !api.signDeviceAuth) {
                 if (window.__sxLoadFeatures) await window.__sxLoadFeatures();
             }
             const record = sxBuildProfileRecord(pid, true);
-            const avatar = await sxSyncAvatarDataUrl((record.photos || [])[0]);
-            record.photos = avatar ? [ avatar ] : [];
-            delete record.loaderState;
             const uuid = record.profileUuid || record.identity && record.identity.id;
-            const device = await (window.SX.sxSentinelRoom || {}).signProfileSync(uuid, JSON.stringify(record));
-            if (!device) { sxShowStatusToast("Device signing unavailable — QR sync not started."); return; }
-            const payload = "CAPSYNC1:" + JSON.stringify({ v: 1, profile: record, device: device });
-            const pieces = chunkPayload(payload, { chunkSize: 700 });
-            const codes = [];
-            for (const piece of pieces) codes.push((await qrEncode(piece, { width: 900 }))[0]);
-            let idx = 0, timer = 0;
+            const device = await (window.SX.sxSentinelRoom || {}).signDeviceAuth(uuid);
+            if (!device) { sxShowStatusToast("Device signing unavailable — QR authenticate not started."); return; }
+            const payload = "CAPAUTH1:" + JSON.stringify({ v: 1, profileUuid: uuid, name: wt[pid] || "", device: device });
+            const code = (await qrEncode(payload, { width: 900 }))[0];
             const dlg = document.createElement("dialog");
             dlg.className = "sx-qr-sync-dialog";
-            dlg.innerHTML = `<h2>Sync profile via QR</h2>
+            dlg.innerHTML = `<h2>QR authenticate</h2>
                 <p>On the other device: + → Scan / Import, point its camera here.
-                Codes advance automatically; it collects them in any order.
-                Avatar only — other photos stay behind. This also authenticates both devices.</p>
-                <img alt="Profile sync QR code" style="width:min(80vw,420px);height:auto;display:block;margin:0 auto"/>
-                <p class="sx-qr-sync-count" role="status"></p>
-                <div><button type="button" data-qr-sync-prev>Previous</button>
-                <button type="button" data-qr-sync-pause>Pause</button>
-                <button type="button" data-qr-sync-next>Next</button>
-                <button type="button" data-qr-sync-close>Done</button></div>`;
+                One code, device signing only — no profile data rides it
+                (share the profile itself via Discord or file first).
+                Scanning authenticates that device to modify and join as this profile.
+                Valid about ten minutes; treat it like a key while it is on screen.</p>
+                <img alt="QR authenticate code" style="width:min(80vw,420px);height:auto;display:block;margin:0 auto"/>
+                <div><button type="button" data-qr-auth-close>Done</button></div>`;
             document.body.appendChild(dlg);
-            const img = dlg.querySelector("img"), count = dlg.querySelector(".sx-qr-sync-count");
-            const show = () => { img.src = codes[idx]; count.textContent = `Code ${idx + 1} of ${codes.length}`; };
-            const step = d => { idx = (idx + d + codes.length) % codes.length; show(); };
-            const play = () => { clearInterval(timer); timer = codes.length > 1 ? setInterval(() => step(1), 1100) : 0; };
-            dlg.querySelector("[data-qr-sync-prev]").addEventListener("click", () => step(-1));
-            dlg.querySelector("[data-qr-sync-next]").addEventListener("click", () => step(1));
-            dlg.querySelector("[data-qr-sync-pause]").addEventListener("click", ev => {
-                if (timer) { clearInterval(timer); timer = 0; ev.target.textContent = "Resume"; }
-                else { play(); ev.target.textContent = "Pause"; }
-            });
-            dlg.querySelector("[data-qr-sync-close]").addEventListener("click", () => dlg.close());
-            dlg.addEventListener("close", () => { clearInterval(timer); dlg.remove(); });
-            show(); dlg.showModal(); play();
+            dlg.querySelector("img").src = code;
+            dlg.querySelector("[data-qr-auth-close]").addEventListener("click", () => dlg.close());
+            dlg.addEventListener("close", () => dlg.remove());
+            dlg.showModal();
         }
-        window.SX.sxSyncProfileViaQr = sxSyncProfileViaQr;
+        window.SX.sxQrAuthenticate = sxQrAuthenticate;
         // Discord profile offer QR (2026-12-19): ONE code joins the
         // Discord skin channel and offers the profile already shared
         // with Steward, sealed to the recipient's public key when one

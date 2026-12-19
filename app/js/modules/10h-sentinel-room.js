@@ -5929,31 +5929,33 @@
             return enrollProfileDevice(profileUuid, devicePubFingerprint(id.pub));
         });
     }
-    /* QR profile sync signing (2026-12-19): the sending device
-       signs the profile payload; the receiving device verifies,
-       enrolls the sender's device for that profile, and
-       authenticates its own device — one scan sequence carries
-       profile + device authorization. Private key never travels. */
-    function profileSyncText(profileUuid, ts, payloadJson) {
-        return "capades-profile-sync-v1|" + String(profileUuid || "") +
-            "|" + String(ts || 0) + "|" + String(payloadJson || "");
+    /* QR authenticate (Jason, 2026-12-19): device signing only.
+       The profile itself arrives by Discord share / file; this
+       one QR carries no profile data — the authorized device
+       signs the profile ID, the receiving device verifies,
+       enrolls the sender's device, and authenticates its own
+       device so it may modify / join as that profile. Private
+       key never travels. Short window: it is a bearer code. */
+    function deviceAuthText(profileUuid, ts) {
+        return "capades-device-auth-v1|" + String(profileUuid || "") +
+            "|" + String(ts || 0);
     }
-    function signProfileSync(profileUuid, payloadJson) {
+    function signDeviceAuth(profileUuid) {
         return deviceIdentity().then(function (id) {
             if (!id) return null;
             var ts = Date.now();
             return crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, id.priv,
-                new TextEncoder().encode(profileSyncText(profileUuid, ts, payloadJson)))
+                new TextEncoder().encode(deviceAuthText(profileUuid, ts)))
                 .then(function (sig) {
                     enrollProfileDevice(profileUuid, devicePubFingerprint(id.pub));
                     return { v: 1, devicePub: id.pub, ts: ts, sig: b64u(sig) };
                 });
         }).catch(function () { return null; });
     }
-    function verifyProfileSync(profileUuid, payloadJson, device) {
+    function verifyDeviceAuth(profileUuid, device) {
         if (!profileUuid || !device || device.v !== 1 || !device.devicePub || !device.sig)
             return Promise.resolve(false);
-        if (Math.abs(Date.now() - (Number(device.ts) || 0)) > 30 * 60 * 1000)
+        if (Math.abs(Date.now() - (Number(device.ts) || 0)) > 10 * 60 * 1000)
             return Promise.resolve(false);
         var fp = devicePubFingerprint(device.devicePub);
         if (!fp) return Promise.resolve(false);
@@ -5962,7 +5964,7 @@
             .then(function (pub) {
                 return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pub,
                     unb64u(device.sig),
-                    new TextEncoder().encode(profileSyncText(profileUuid, device.ts, payloadJson)));
+                    new TextEncoder().encode(deviceAuthText(profileUuid, device.ts)));
             }).then(function (ok) {
                 if (!ok) return false;
                 enrollProfileDevice(profileUuid, fp);
@@ -10114,7 +10116,7 @@
         verifyProfileClaim: verifyProfileClaim, deviceIdentity: deviceIdentity,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
-        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signProfileSync: signProfileSync, verifyProfileSync: verifyProfileSync, deviceKeyCodes: deviceKeyCodes, parseRecipientKeyCode: parseRecipientKeyCode, signProfileOffer: signProfileOffer, openSealedProfile: openSealedProfile, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
+        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signDeviceAuth: signDeviceAuth, verifyDeviceAuth: verifyDeviceAuth, deviceKeyCodes: deviceKeyCodes, parseRecipientKeyCode: parseRecipientKeyCode, signProfileOffer: signProfileOffer, openSealedProfile: openSealedProfile, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,

@@ -813,11 +813,11 @@
             const syncRow = document.createElement("p");
             const syncBtn = document.createElement("button");
             syncBtn.type = "button"; syncBtn.className = "action-btn primary";
-            syncBtn.textContent = "Sync profile via QR";
-            syncBtn.title = "Show this profile as a QR sequence for another device to scan — avatar only, other photos excluded, and the scan authenticates both devices.";
+            syncBtn.textContent = "QR authenticate";
+            syncBtn.title = "One signed QR code authenticates another device for this profile — device signing only, no profile data. Share the profile itself via Discord or file.";
             syncBtn.addEventListener("click", () => {
-                if (window.SX.sxSyncProfileViaQr) window.SX.sxSyncProfileViaQr(Hy);
-                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxSyncProfileViaQr && window.SX.sxSyncProfileViaQr(Hy));
+                if (window.SX.sxQrAuthenticate) window.SX.sxQrAuthenticate(Hy);
+                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxQrAuthenticate && window.SX.sxQrAuthenticate(Hy));
             });
             syncRow.appendChild(syncBtn);
             const offerBtn = document.createElement("button");
