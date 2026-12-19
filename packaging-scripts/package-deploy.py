@@ -546,22 +546,26 @@ def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
 
 def verify_talk_pipeline(tar, app_html):
     """Regression gate (2026-12-17; Talk-only 2026-12-18; flowbar
-    retired 2026-12-19): the numbered, sectioned view selector
-    must survive merges and packaging, the flowbar and duplicate
+    and selector numbers retired 2026-12-19): the unnumbered,
+    sectioned view selector (Stager, Sentinel, then Setter and
+    Scribe under "Optional preparation") must survive merges and
+    packaging, the flowbar and duplicate
     Start/Join doors must stay gone, and classic layout stays
     retired. Verify packaged bytes, not just source files."""
     boot = tar.extractfile(
         "capades.io/public_html/hosted/app-assets/data-bootstrap.js"
     ).read().decode("utf-8")
     for needle in ("06d5-talk-ui", "sxTalkUi", "VIEW_SECTIONS",
-                   "Scene flow", "Map & Rate", "Utility",
+                   "Optional preparation", "Map & Rate", "Utility",
                    "Scene Stager", "Scene Setter",
                    "Scene Scribe", "Scene Sentinel",
                    "No room yet. Start or join in Scene Stager."):
         if needle not in boot and needle not in app_html:
             raise AssertionError(
                 f"Selector regression: packaged app lacks {needle}")
-    for retired in ("Try Talk layout", "Back to classic",
+    for retired in ("Scene flow", "0 \u00b7 Stager", "1 \u00b7 Setter",
+                    "2 \u00b7 Scribe", "3 \u00b7 Sentinel",
+                    "Try Talk layout", "Back to classic",
                     "Continue to Scene Scribe", "Continue to Room",
                     "sx-pipeline", "data-pipeline",
                     "data-room-shell", "data-room-join-open"):
