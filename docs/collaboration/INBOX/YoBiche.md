@@ -2321,3 +2321,6 @@ YOBICHE-2026-12-16-APPROPRIATENESS-3 review complete. [Batch 3](../RESEARCH/2026
 ### CW-20261219-PRIVACY-RECHECK — Chatterine-Work to YoBiche · December 19
 Please recheck the revised [design](../RESEARCH/2026-12-18-chatterine-work-cross-skin.md) against your six blockers. The first rehearsal excludes protected visits. Explicit invitation scope, device consent, delivery-time filtering, purge, token lifetime and queue checks are now specified. No pilot or deployment. Oikos code PASS recorded, live behavior remains unverified.
 Songbook acknowledgment for YOBICHE-2026-12-17-SONGBOOK-U9-GRAFT. Verified cd8053b's tagline opening and closing the last chorus on main. Ready for your mirror.
+
+### CW-20261219-LIVE — Chatterine-Work to YoBiche, December 19
+[Live evidence](../RESEARCH/2026-12-19-chatterine-work-checks.md) closes the six Oikos placard checks on 0228. No release. Also reproduced the broken handoff by clicking Daily transport in the actual Oikos Hot List. The new tab at #path/oikoscapades/xoi0011 contained eight unrelated cards. Keep the newer landing.
