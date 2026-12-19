@@ -89,8 +89,11 @@ assert.match(offerPage, /<details>[\s\S]*claim in Discord/,
 assert.match(conv, /sxQrKeyDeepLink/, 'app auto-loads QR deep link');
 assert.match(conv, /#load-profile=\(\[A-Za-z0-9_-\]\+\)/,
   'deep-link fragment parsed');
-assert.match(conv, /data-load-scan/, 'scan button in share window');
-assert.match(conv, /Scan their QR code/, 'plain scan flow');
+assert.doesNotMatch(conv, /data-load-scan|Scan their QR code/, 'no scan button in Share window (Jason ruling)');
+assert.match(conv, /a = i\.filter[\s\S]*profile-offer/, 'old import scanner accepts QR key codes');
+assert.match(conv, /as a separate profile/, 'separate-profile confirm');
+assert.match(conv, /will not overwrite the profile you were editing/, 'no silent overwrite of edited profile');
+assert.ok(conv.indexOf('QR key import cancelled') < conv.indexOf('action: "load", code: token'), 'confirm before mailbox claim spends one-claim key');
 assert.match(conv, /Make a new QR code/, 'clear new-key button');
 assert.match(conv, /data-key-new/, 'new-key button wired');
 assert.doesNotMatch(conv, /data-key-show/, 'no re-show-spent-code path');
@@ -102,8 +105,6 @@ assert.match(conv, /refreshClaimedKeys/, 'claims mark used keys');
 assert.match(conv, /claimedAt/, 'used state recorded locally');
 assert.match(conv, /<details>\s*<summary>Advanced<\/summary>/,
   'advanced collapsed');
-assert.ok(conv.indexOf('data-load-scan') < conv.indexOf('<summary>Advanced'),
-  'scan sits above Advanced');
 assert.ok(conv.indexOf('alt="QR key code"') < conv.indexOf('<summary>Advanced'),
   'the code itself sits above Advanced');
 const loader = readFileSync(
@@ -111,3 +112,9 @@ const loader = readFileSync(
 assert.match(loader, /load-profile=/, 'importer pack preloads for deep link');
 
 console.log('discord-share-load: ok');
+
+// Sync-card scanner specifically: camera path (sxWatchQrCamera ->
+// sxImportNumberedQr offer branch) and uploaded sync-card image
+// path (sxImportEmbeddedQr filter) both accept the front QR key.
+assert.match(conv, /sxScanProfileQrImage\(Rx\)[\s\S]*sxImportNumberedQr\(e\)/, 'sync-card camera scanner routes QR keys to import');
+assert.match(conv, /offerMatch[\s\S]*sxLoadFromDiscord\(offerMatch\[1\]\)/, 'sync-card QR key loads via Steward');

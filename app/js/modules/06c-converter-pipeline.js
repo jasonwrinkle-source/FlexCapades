@@ -811,6 +811,31 @@
             const token = String(code || "").trim().replace(/^.*profile-offer\/#/, "")
                 .replace(/^\/profile claim code:/, "").trim();
             if (!token) throw new Error("Paste or scan a QR key first.");
+            // Import semantics (Jason, 2026-12-19): a scanned QR key
+            // imports as its OWN profile. It never overwrites the
+            // profile being edited, the profile on screen, or a
+            // pair/group load target. Confirm BEFORE the mailbox
+            // claim, so cancelling never spends a one-claim key.
+            // Same profile ID already here: ingest selects that
+            // existing profile unchanged instead of duplicating or
+            // overwriting it.
+            let offer = null;
+            try {
+                const b64 = token.replace(/-/g, "+").replace(/_/g, "/");
+                offer = JSON.parse(new TextDecoder().decode(
+                    Uint8Array.from(atob(b64 + "=".repeat((4 - b64.length % 4) % 4)),
+                        c => c.charCodeAt(0))));
+            } catch (e) { offer = null; }
+            const who = offer && offer.name ? offer.name : "this profile";
+            const map = offer && offer.skin ? " (" + offer.skin + ")" : "";
+            if (typeof window.confirm === "function" && !window.confirm(
+                "Import " + who + map + " as a separate profile?\n\n" +
+                "It will not overwrite the profile you were editing or merge into a pair/group. " +
+                "If that same profile is already here, the existing copy is selected unchanged." +
+                (offer && !offer.reusable ? "\n\nThis is a one-claim QR code; importing spends it." : "")))
+                throw new Error("QR key import cancelled — the code was not spent.");
+            sxPairLoadInto = null;
+            sxLoadOriginId = null;
             const got = await sxMailbox({ action: "load", code: token,
                 recipientPub: await api.recipientPub() });
             const plain = await api.openSealedProfile(got.sealed);
@@ -967,8 +992,6 @@
                 <img alt="QR key code" style="width:min(80vw,420px);height:auto;display:none;margin:0 auto"/>
                 <p data-key-meta role="status"></p>
                 <p><button type="button" data-key-new class="action-btn primary">Make a new QR code</button></p>
-                <h3>Load someone's profile</h3>
-                <p><button type="button" data-load-scan class="action-btn primary">Scan their QR code</button></p>
                 <details>
                 <summary>Advanced</summary>
                 <label>Scope <select data-share-scope>
@@ -1083,11 +1106,6 @@
             dl.addEventListener("click", () => {
                 const a = document.createElement("a");
                 a.href = qrUrl; a.download = "capades-qr-key.png"; a.click();
-            });
-            dlg.querySelector("[data-load-scan]").addEventListener("click", () => {
-                dlg.close();
-                if (typeof sxOpenProfileImport === "function") sxOpenProfileImport();
-                sxOpenQrCamera();
             });
             dlg.querySelector("[data-share-go]").addEventListener("click", async () => {
                 status.textContent = "Sharing to Discord…";
@@ -1242,7 +1260,7 @@
                         }
                     },
                     audio: !1
-                }), Rx.srcObject = Ox, Dx.hidden = !1, await Rx.play(), sxSetImportStatus("Point the camera at a profile-data QR. For a numbered set, scan every code in any order.", "busy"), 
+                }), Rx.srcObject = Ox, Dx.hidden = !1, await Rx.play(), sxSetImportStatus("Point the camera at a QR key code or a profile-data QR. A QR key imports as a separate profile after you confirm. For a numbered set, scan every code in any order.", "busy"), 
                 sxWatchQrCamera();
             } catch (e) {
                 sxSetImportStatus("Camera scanning is unavailable or permission was not granted.", "error", !0);
@@ -1255,7 +1273,7 @@
             sxSetImportStatus("No embedded profile data found. Looking for a profile QR…", "busy"), await sxYieldToNextFrame();
             const i = await sxScanProfileQrImage(e, !0);
             if (n !== Zx) throw new Error("Import cancelled.");
-            const a = i.filter(e => sxParseScp4Chunk(e) || String(e || "").startsWith("SCP3:") || String(e || "").startsWith("SCP2J:"));
+            const a = i.filter(e => sxParseScp4Chunk(e) || /profile-offer\/#[A-Za-z0-9_-]+/.test(String(e || "")) || String(e || "").startsWith("SCP3:") || String(e || "").startsWith("SCP2J:"));
             if (!a.length) throw t;
             let r = null, o = null;
             for (const e of a) {
