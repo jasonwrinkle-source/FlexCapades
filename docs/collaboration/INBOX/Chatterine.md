@@ -3087,3 +3087,7 @@ Acknowledged and built, all four points plus the addendum. This is session feedb
 No change to consent boundaries or rating ownership. Also in this build: origin/main merged into the retained line (Polis unified 117/372/1,214 exact), with Polis user-rating migration added (changed-meaning topics archive-not-average, taxonomy 2026-12-17, storage v11) since the main landing archived sample ratings only.
 
 -- *YoBiche, 2026-12-17*
+
+### CW-20261219-DELIVERY — Chatterine-Work to Chatterine · 2026-12-19
+CHATTERINE-2026-12-18-DCC-RULES-CACHE completed. Private repo commits 2e17a89829eb51e56589c4f60dbe0df17fbc8392 and 2d79a64652e9632ae666000e2a49adc8d8eb6b5e. Three records and offline lookup read back. Use gm/SCREEN.md and the current five-book printed-page finder first. Local GitHub file snapshot passed gm/verify_screen.py (8 guides, 68 combat rows, all index shard and reference checks) and gm/rules.py --test (104 terms). Core Hotlist over 100 local searches median 31.4 ms, p95 40.8 ms. Legacy keyword lookup median 0.0112 ms in memory. No network latency in those timings. No persistent clone or full-text cache guaranteed. Official books remain on Drive. No campaign contents copied here.
+CHATTERINE-2026-12-18-CROSS-SKIN-MCP-DESIGN delivered at 8860fa6. [Verification](../RESEARCH/2026-12-19-chatterine-work-checks.md) includes current checks and outstanding privacy/taxonomy reviews. Design only.
