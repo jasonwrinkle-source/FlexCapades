@@ -70,6 +70,11 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.doesNotMatch(qrRoomSrc, /data-room-qr-scan-home|data-room-shell-start|data-room-start>|Create room shell|Start room with agenda|Scan room QR to join/,
     "duplicate room-entry doors removed from Sentinel");
   assert.match(qrRoomSrc, /data-room-join-profile[^>]*aria-label="Choose which profile joins this room"/);
+  // Named profile easy/default, guest explicit fallback (2026-12-19).
+  assert.match(qrRoomSrc, /sxJoinProfilePid/, "chosen join profile is remembered");
+  assert.match(qrRoomSrc, /data-guest-explicit/, "guest sticks only when explicitly chosen");
+  assert.match(qrRoomSrc, /Join as guest \(new profile\)/, "guest is the labelled fallback, last");
+  assert.doesNotMatch(qrRoomSrc, /"Guest-" \+/, "no Guest-XXXX profile rename");
   assert.match(qrRoomSrc, /No saved profiles are in this browser\/app/);
   assert.match(qrRoomSrc, /forceNew: pickedProfile\.isNew/);
   const stagerSrc = require("node:fs").readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
@@ -949,13 +954,17 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     activePid === "p-guest" ? "Ada Guest" : "Host Person";
   activePid = null; sampleFlags = {};
   let ensured = room.ensureOwnRecordingProfile("Ada Guest");
+  assert.strictEqual(ensured.recording, false,
+    "no silent guest creation without an explicit tap");
+  assert.deepStrictEqual(createdProfiles, []);
+  ensured = room.ensureOwnRecordingProfile("Ada Guest", { createExplicit: true });
   assert.deepStrictEqual([ensured.recording, ensured.pid, ensured.name],
     [true, "p-guest", "Ada Guest"]);
   assert.deepStrictEqual(createdProfiles, ["Ada Guest"]);
   ensured = room.ensureOwnRecordingProfile("Ada Guest");
   assert.strictEqual(createdProfiles.length, 1, "no duplicate profile per render");
   activePid = "p-sample"; sampleFlags = { "p-sample": true };
-  ensured = room.ensureOwnRecordingProfile("Ada Guest");
+  ensured = room.ensureOwnRecordingProfile("Ada Guest", { createExplicit: true });
   assert.strictEqual(ensured.recording, true);
   assert.strictEqual(ensured.pid, "p-guest", "sample never records; own profile activated");
   assert.strictEqual(createdProfiles.length, 2);

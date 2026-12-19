@@ -345,6 +345,6 @@ assert.equal(overlay.receptivity, undefined);
 {
   const roomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
   assert.match(roomSrc, /ensureAddressableRoomName/);
-  assert.match(roomSrc, /"Guest-" \+ seed/);
-  assert.match(roomSrc, /store\.setProfileName\(identity\.pid, handle\)/);
+  assert.doesNotMatch(roomSrc, /"Guest-" \+/, "profiles are never renamed Guest-XXXX");
+  assert.match(roomSrc, /store\.setProfileName\(identity\.pid, hint\)/, "only a real typed name renames a generic profile");
 }

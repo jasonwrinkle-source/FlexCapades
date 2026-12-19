@@ -4708,18 +4708,19 @@
             "unknown", "someone", "a participant"].indexOf(
             String(name || "").trim().toLowerCase()) >= 0;
     }
-    function ensureAddressableRoomName(identity) {
+    function ensureAddressableRoomName(identity, nameHint) {
+        /* Never rename a person's profile to Guest-XXXX (Jason,
+           2026-12-19): a generic name stays theirs to change. A
+           real name they typed for the room renames it to that. */
         if (!identity || !identity.recording || !isGenericRoomName(identity.name)) {
             return identity;
         }
-        var seed = String(identity.uuid || identity.pid || "")
-            .replace(/[^A-Za-z0-9]/g, "").slice(-4).toUpperCase();
-        if (seed.length < 4) seed = (seed + "0000").slice(0, 4);
-        var handle = "Guest-" + seed;
+        var hint = String(nameHint || "").trim().replace(/\s+/g, " ").slice(0, 80);
+        if (!hint || isGenericRoomName(hint)) return identity;
         try {
             var store = window.FlexcapadesStore;
             if (store && typeof store.setProfileName === "function") {
-                store.setProfileName(identity.pid, handle);
+                store.setProfileName(identity.pid, hint);
             }
         } catch (e) { /* identity check below reports the truth */ }
         var refreshed = ownProfileIdentity();
@@ -4727,8 +4728,16 @@
     }
     function ensureOwnRecordingProfile(nameHint, opts) {
         var identity = ownProfileIdentity();
-        if (identity.recording && !(opts && opts.forceNew)) return ensureAddressableRoomName(identity);
-        var name = String(nameHint || "").trim().replace(/\s+/g, " ").slice(0, 80) || "Guest";
+        if (identity.recording && !(opts && opts.forceNew)) return ensureAddressableRoomName(identity, nameHint);
+        /* No silent guest creation (Jason, 2026-12-19): a profile
+           is created here ONLY on an explicit tap that says so
+           (Join as guest, with a real typed name). Every other
+           caller — render/sync, notes, ghost confirm, reason
+           tags — gets the identity as-is and fails plainly. */
+        var name = String(nameHint || "").trim().replace(/\s+/g, " ").slice(0, 80);
+        if (!(opts && opts.createExplicit) || !name || isGenericRoomName(name)) {
+            return identity;
+        }
         var createdId = null;
         try {
             if (window.SX && typeof window.SX.sxCreateBlankProfile === "function") {
@@ -4753,7 +4762,7 @@
                 }
             } catch (e) { /* identity check below reports the truth */ }
         }
-        return ensureAddressableRoomName(ownProfileIdentity());
+        return ensureAddressableRoomName(ownProfileIdentity(), name);
     }
     /* Room identity continuity (2026-12-17 live failure: three
        admitted profiles for two people). A seat is one browser +
@@ -5092,6 +5101,29 @@
     function setRatingParticipation(on) {
         var s = ui.session;
         if (!s) return Promise.resolve(null);
+        if (on && !ownProfileIdentity().recording) {
+            var remembered = rememberedJoinProfilePid();
+            var options = joinProfileOptions();
+            var pick = options.filter(function (o) { return o.pid === remembered; })[0] ||
+                options[0] || null;
+            if (!pick) {
+                status("No profile on this device to rate as — load or create your named profile first, or rate from your phone. Nothing was created for you.", true);
+                return Promise.resolve(null);
+            }
+            try {
+                var rateStore = window.FlexcapadesStore;
+                if (rateStore && typeof rateStore.setActiveProfileId === "function")
+                    rateStore.setActiveProfileId(pick.pid);
+                if (window.SX && window.SX.State &&
+                    typeof window.SX.State.setActiveProfileId === "function")
+                    window.SX.State.setActiveProfileId(pick.pid);
+            } catch (e) { /* identity check below reports the truth */ }
+            if (!ownProfileIdentity().recording) {
+                status("Could not activate " + pick.name + " on this device — load your named profile first. Nothing was created for you.", true);
+                return Promise.resolve(null);
+            }
+            rememberJoinProfilePid(pick.pid);
+        }
         s.ratingParticipation = !!on;
         var identity = syncOwnIdentity(s);
         var self = s.member(s.me);
@@ -5718,6 +5750,15 @@
         } catch (e) { /* picker falls back to new guest below */ }
         return out;
     }
+    function rememberedJoinProfilePid() {
+        try { return window.localStorage.getItem("sxJoinProfilePid") || ""; }
+        catch (e) { return ""; }
+    }
+    function rememberJoinProfilePid(pid) {
+        try {
+            if (pid) window.localStorage.setItem("sxJoinProfilePid", pid);
+        } catch (e) { /* picker still defaults to active profile */ }
+    }
     function refreshJoinProfilePicker(card) {
         card = card || ui.root;
         if (!card) return [];
@@ -5728,14 +5769,21 @@
         sel.innerHTML = options.map(function (o) {
             return '<option value="' + esc(o.pid) + '">' + esc(o.name) +
                 (o.active ? " (active)" : "") + "</option>";
-        }).join("") + '<option value="__new__">New guest profile</option>';
-        var keep = options.some(function (o) { return o.pid === prior; }) ||
-            prior === "__new__";
-        sel.value = keep ? prior : (options.length ? options[0].pid : "__new__");
+        }).join("") + '<option value="__new__">Join as guest (new profile)</option>';
+        /* Named profile is the easy default (Jason, 2026-12-19):
+           remembered choice, else active, else first named. Guest
+           sticks only if explicitly chosen while named profiles
+           were on offer — a stale guest value from before profiles
+           loaded must never shadow the person's own profile. */
+        var remembered = rememberedJoinProfilePid();
+        if (options.some(function (o) { return o.pid === prior; })) sel.value = prior;
+        else if (prior === "__new__" && sel.getAttribute("data-guest-explicit") === "1" && options.length) sel.value = "__new__";
+        else if (options.some(function (o) { return o.pid === remembered; })) sel.value = remembered;
+        else sel.value = options.length ? options[0].pid : "__new__";
         var hint = card.querySelector("[data-room-join-profile-hint]");
         if (hint) hint.textContent = options.length
-            ? "Choose who records and comments before joining. Samples and archetypes cannot join."
-            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room there; otherwise join here as a new guest.";
+            ? "You join, record, and comment as this profile — remembered for next time. Guest is only if none of these is you."
+            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room there; otherwise join here as a guest with your name.";
         syncJoinNameFromPicker(card);
         return options;
     }
@@ -5770,8 +5818,26 @@
         card.querySelector("[data-room-join-open]").addEventListener("click", function () {
             openJoinScanner();
         });
-        card.querySelector("[data-room-join-profile]").addEventListener("change", function () {
+        card.querySelector("[data-room-join-profile]").addEventListener("change", function (ev) {
+            var sel = ev.target;
+            if (sel.value === "__new__") {
+                sel.setAttribute("data-guest-explicit", "1");
+                var nameInput = card.querySelector("[data-room-name]");
+                if (nameInput && isGenericRoomName(nameInput.value)) nameInput.value = "";
+                if (nameInput) nameInput.placeholder = "Your name";
+            } else {
+                sel.removeAttribute("data-guest-explicit");
+                rememberJoinProfilePid(sel.value);
+            }
             syncJoinNameFromPicker(card);
+            var preview = card.querySelector("[data-room-join-preview]");
+            if (preview) {
+                var picked = selectedJoinProfile(card);
+                preview.innerHTML = picked.pid
+                    ? "You will join, record, and comment as <strong>" + esc(picked.name) +
+                      "</strong>. Change Join as profile above if that is not you. "
+                    : "Joining as a guest creates a new profile on this device under your name above. ";
+            }
         });
         var shellBtn = card.querySelector("[data-room-shell]");
         if (shellBtn) shellBtn.addEventListener("click", function () {
@@ -6566,10 +6632,12 @@
             var joinIdentityPreview = selectedJoinProfile(ui.root);
             box.innerHTML =
                 '<p class="safety-hint">Room <strong>' + esc(code) + '</strong>, hosted by <strong>' + esc(info.hostName || "the host") + '</strong>. ' +
+                '<span data-room-join-preview>' +
                 (joinIdentityPreview.pid
                     ? "You will join, record, and comment as <strong>" + esc(joinIdentityPreview.name) +
                       "</strong>. Change Join as profile above if that is not you. "
-                    : "Joining as a new guest creates a blank profile on this device to record into. ") +
+                    : "Joining as a guest creates a new profile on this device under your name above. ") +
+                "</span>" +
                 "Your ratings are <strong>private by default</strong> — joining shares nothing. " +
                 (roomShareCeiling(info) === "group"
                     ? "Inside the room you may opt in to share agenda-topic ratings (or explicitly all-map) with the host or the whole group, and revoke any time."
@@ -6638,6 +6706,13 @@
             return;
         }
         var pickedProfile = selectedJoinProfile(card);
+        if (!pickedProfile.pid && isGenericRoomName(myName(card))) {
+            status("Type your name above first — a guest profile is created under your name, never Guest-XXXX.", true);
+            var guestName = card.querySelector("[data-room-name]");
+            if (guestName) guestName.focus();
+            return;
+        }
+        if (pickedProfile.pid) rememberJoinProfilePid(pickedProfile.pid);
         if (pickedProfile.pid) {
             try {
                 var joinStore = window.FlexcapadesStore;
@@ -6653,7 +6728,7 @@
         s.name = myName(card);
         s.ratingParticipation = true;
         var joinIdentity = ensureOwnRecordingProfile(s.name,
-            { forceNew: pickedProfile.isNew });
+            { forceNew: pickedProfile.isNew, createExplicit: pickedProfile.isNew });
         if (joinIdentity && joinIdentity.name) s.name = joinIdentity.name;
         s.profileUuid = joinIdentity && joinIdentity.uuid || null;
         var seat = seatIdFor("client", s.code, joinIdentity);
