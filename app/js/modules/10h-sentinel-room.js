@@ -3491,6 +3491,37 @@
                 }
                 break;
             }
+
+            case "tabletop": {
+                // DM panel/choice/dice from host/facilitator only.
+                // Seat items arrive pairwise sealed to this phone;
+                // party items room-sealed. Anyone else is dropped.
+                var tGroup = breakoutActive(this) ? ownBreakoutGroup(this) : null;
+                var tAuthority = env.from === this.hostId ||
+                    (tGroup && env.from === tGroup.facilitatorId);
+                if (!tAuthority) break;
+                var tMsg = normalizeTabletop(msg);
+                if (!tMsg) break;
+                if (tMsg.audience === "seat" && env.to !== this.me) break;
+                acceptTabletop(this, tMsg);
+                break;
+            }
+            case "tabletop-response": {
+                if (this.role !== "host" && !isBreakoutFacilitator(this)) break;
+                if (env.to !== this.me) break;
+                var rSender = this.members[env.from];
+                if (!rSender || !rSender.admitted) break;
+                forwardTabletopResponse({
+                    client_id: String(msg.clientId || ""),
+                    client_response_id: String(msg.clientResponseId || ""),
+                    seat_id: env.from,
+                    name: rSender.veil ? "a participant" : (rSender.name || "Guest"),
+                    anonymous: !!rSender.veil,
+                    choice_id: msg.choiceId || null, text: msg.text || "",
+                    values: msg.values || null, mode: msg.mode || null
+                });
+                break;
+            }
             case "whisper": {
                 // Private word: pairwise sealed to this phone only.
                 // Sender must be the host, my subgroup facilitator,
@@ -5740,6 +5771,31 @@
                 if (wta && wta.value.trim()) { sendWhisper(wsel ? wsel.value : null, wta.value); wta.value = ""; }
                 else status("Write the private word first.", true);
             }
+            else if (t.matches("[data-room-tabletop-choice]")) {
+                sendTabletopResponse(t.getAttribute("data-room-tabletop-choice"),
+                    { choiceId: t.getAttribute("data-choice-id") });
+            }
+            else if (t.matches("[data-room-tabletop-free-send]")) {
+                var fcid = t.getAttribute("data-room-tabletop-free-send");
+                var fin = card.querySelector('[data-room-tabletop-free="' + fcid + '"]');
+                if (fin && fin.value.trim()) sendTabletopResponse(fcid, { text: fin.value.trim() });
+                else status("Write your own action first.", true);
+            }
+            else if (t.matches("[data-room-tabletop-roll]")) {
+                var rcid = t.getAttribute("data-room-tabletop-roll");
+                var ritem = (ui.session.tabletop || []).filter(function(x){ return x.clientId === rcid; })[0];
+                if (ritem) sendTabletopResponse(rcid, { values: rollDigital(ritem), mode: "digital" });
+            }
+            else if (t.matches("[data-room-tabletop-physical-send]")) {
+                var pcid = t.getAttribute("data-room-tabletop-physical-send");
+                var pin = card.querySelector('[data-room-tabletop-physical="' + pcid + '"]');
+                var pitem = (ui.session.tabletop || []).filter(function(x){ return x.clientId === pcid; })[0];
+                var vals = pin ? pin.value.split(/[^0-9]+/).filter(Boolean).map(Number) : [];
+                if (pitem && vals.length === pitem.count &&
+                    vals.every(function(v){ return v >= 1 && v <= pitem.sides; }))
+                    sendTabletopResponse(pcid, { values: vals, mode: "physical" });
+                else status("Enter exactly " + (pitem ? pitem.count : "") + " dice, each within its sides.", true);
+            }
             else if (t.matches("[data-room-refresh-expected]")) refreshExpectedGroupToRoom().then(function () { status("Expected group sent to the room lobby."); });
             else if (t.matches("[data-room-go-group]")) {
                 if (window.SX && typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
@@ -7835,6 +7891,7 @@
                 : "",
             "",
             "FACILITATOR VOICE BRIDGE — your chat prose does NOT reach the room by itself. Every reply meant for the room must ALSO be sent with speak_to_room(text=<the exact words to say aloud, plain speech, no markdown, no IDs, no machine blocks>, client_id=<stable id>, room_binding=\"" + bindingArg + "\") so the host device synthesizes it into the LiveKit voice room as the Facilitator. Keep each call to a few sentences (split long replies into sequential calls). Before each reply, call room_status and address picked_up_comments (hold-to-talk transcripts) by sender name. Verify speech_sync in room_status; posted_pending_host_ack means not yet accepted by the host device, and even confirmed means queued on the host device — never claim the room heard you unless the host confirms the bridge is on. Topic changes still require show_topic first, then speak_to_room.",
+            "TABLETOP DM — running a game: private clues/NPC whispers via tabletop_panel to one exact seat_id from room_status.participants.seats (sealed to that phone; other players cannot read it), party panels to everyone, decisions via tabletop_choice (free text stays on — player agency), rolls via tabletop_dice (digital auditable, physical entered by player). Check room_status tabletop_responses before narrating outcomes; first answer per seat wins, never re-roll a retry; character sheets stay outside the app.",
             "",
             mandatoryTopicSyncProtocol("mcp", skin, bindingArg),
             "",
@@ -8238,6 +8295,14 @@
             updateMcpPanel();
             return ackMcpEvent(seq, speechRes.ok ? "applied" : "rejected-" + (speechRes.error || "speech"))
                 .then(function () { return speechRes; });
+        }
+        if (ev.type === "tabletop" || ev.kind === "tabletop") {
+            return dispatchTabletopAsHost(ev.tabletop || ev).then(function (res) {
+                updateMcpPanel();
+                return ackMcpEvent(seq, res && res.ok ? "applied"
+                    : "rejected-" + ((res && res.error) || "tabletop"))
+                    .then(function () { return res; });
+            });
         }
         if (ev.type === "config" || ev.kind === "config") {
             if (breakoutActive(s) || m.breakout) {
@@ -9644,6 +9709,7 @@
             return { ok: false };
         });
     }
+
     function whisperHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         var targets = whisperTargets(s);
@@ -9668,6 +9734,147 @@
             'placeholder="' + (targets.length ? "Only they will read this" : "Private reply to the host / co-host / facilitator") +
             '" aria-label="Private word"></textarea>' +
             '<div class="safety-row"><button type="button" class="action-btn" data-room-send-whisper>Send private word</button></div></div>';
+    }
+    /* Tabletop first slice (2026-12-19): DM panels/choices/dice.
+       Seat items sealed pairwise to that phone; party room-sealed.
+       Responses sealed back to host, forwarded to MCP record;
+       first answer per seat wins, no re-roll on retry. */
+    function normalizeTabletop(raw) {
+        raw = raw && typeof raw === "object" ? raw : {};
+        var kind = ["panel","choice","dice"].indexOf(raw.kind) >= 0 ? raw.kind : null;
+        var clientId = String(raw.client_id || raw.clientId || "");
+        if (!kind || !/^[A-Za-z0-9_.:-]{1,80}$/.test(clientId)) return null;
+        var out = { kind: kind, clientId: clientId,
+            audience: raw.audience === "party" ? "party" : "seat",
+            seatId: raw.seat_id || raw.seatId || null, at: raw.at || null };
+        if (kind === "panel") {
+            out.title = String(raw.title || "").trim().slice(0,120);
+            out.body = String(raw.body || "").trim().slice(0,2000);
+            if (!out.title || !out.body) return null;
+        } else if (kind === "choice") {
+            out.prompt = String(raw.prompt || "").trim().slice(0,1000);
+            out.options = (Array.isArray(raw.options) ? raw.options : []).slice(0,8)
+                .map(function(o){ return { id:String(o.id||"").slice(0,40),
+                    label:String(o.label||"").trim().slice(0,200) }; })
+                .filter(function(o){ return o.id && o.label; });
+            out.freeText = raw.free_text !== false && raw.freeText !== false;
+            if (!out.prompt || out.options.length < 2) return null;
+        } else {
+            out.label = String(raw.label || "").trim().slice(0,200);
+            out.notation = String(raw.notation || "").slice(0,20);
+            out.count = Math.max(1, Math.min(20, parseInt(raw.count,10)||1));
+            out.sides = Math.max(2, Math.min(1000, parseInt(raw.sides,10)||20));
+            out.modifier = Math.max(-100, Math.min(100, parseInt(raw.modifier,10)||0));
+            out.mode = ["digital","physical","either"].indexOf(raw.mode)>=0 ? raw.mode : "either";
+            out.target = raw.target == null ? null : parseInt(raw.target,10);
+            if (!out.label || !out.notation) return null;
+        }
+        return out;
+    }
+    function acceptTabletop(s, msg) {
+        s.tabletop = s.tabletop || [];
+        if (s.tabletop.some(function(x){ return x.clientId === msg.clientId; })) return false;
+        s.tabletop.push(msg);
+        if (s.tabletop.length > 20) s.tabletop = s.tabletop.slice(-20);
+        return true;
+    }
+    function dispatchTabletopAsHost(raw) {
+        var s = ui.session;
+        var msg = normalizeTabletop(raw);
+        if (!s || !msg) return Promise.resolve({ ok:false, error:"invalid-tabletop" });
+        var wire = Object.assign({}, raw, { client_id: msg.clientId });
+        if (msg.audience === "party") {
+            acceptTabletop(s, msg);
+            return s.post("tabletop", wire).then(function(){ renderLive(true); return { ok:true }; })
+                .catch(function(e){ return { ok:false, error:(e&&e.error)||"tabletop-send-failed" }; });
+        }
+        if (msg.seatId === s.me) { acceptTabletop(s, msg); renderLive(true); return Promise.resolve({ ok:true }); }
+        var target = s.members[msg.seatId];
+        if (!target || !target.admitted) return Promise.resolve({ ok:false, error:"seat-not-admitted" });
+        if (!target.pub) return Promise.resolve({ ok:false, error:"seat-no-key" });
+        return pairwiseKey(s.pair.privateKey, target.pub).then(function(k){
+            return s.post("tabletop", wire, msg.seatId, k);
+        }).then(function(){ return { ok:true }; })
+          .catch(function(e){ return { ok:false, error:(e&&e.error)||"tabletop-send-failed" }; });
+    }
+    function forwardTabletopResponse(resp) {
+        var s = ui.session, m = ui.mcp;
+        if (!s || (s.role !== "host" && !isBreakoutFacilitator(s)) || !m || !m.bindingId || m.stopped)
+            return Promise.resolve(null);
+        return mcpPost(Object.assign({ action:"host_tabletop_response",
+            binding_id:m.bindingId, room_id:m.bindingId,
+            host_secret: m.hostSecret }, resp)).catch(function(){ return null; });
+    }
+    function sendTabletopResponse(clientId, data) {
+        var s = ui.session;
+        if (!s) return Promise.resolve({ ok:false, error:"no-room" });
+        var item = (s.tabletop || []).filter(function(x){ return x.clientId === clientId; })[0];
+        if (!item || item.answered) return Promise.resolve({ ok:false, error:"already-answered" });
+        var resp = { clientId: clientId, clientResponseId: randId("ttresp"),
+            choiceId: data.choiceId || null, text: String(data.text||"").slice(0,500),
+            values: data.values || null, mode: data.mode || null };
+        item.answered = resp;
+        renderLive(true);
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            return forwardTabletopResponse({
+                client_id: clientId, client_response_id: resp.clientResponseId,
+                seat_id: s.me, name: s.veil ? "a participant" : (s.name || "Host"),
+                anonymous: !!s.veil, choice_id: resp.choiceId, text: resp.text,
+                values: resp.values, mode: resp.mode
+            }).then(function(){ return { ok:true }; });
+        }
+        var pub = s.info && s.info.hostPub;
+        if (!pub) return Promise.resolve({ ok:false, error:"host-no-key" });
+        return pairwiseKey(s.pair.privateKey, pub).then(function(k){
+            return s.post("tabletop-response", resp, s.hostId, k);
+        }).then(function(){ status("Answer sent to the DM."); return { ok:true }; })
+          .catch(function(e){ item.answered = null; renderLive(true);
+              return { ok:false, error:(e&&e.error)||"response-send-failed" }; });
+    }
+    function rollDigital(item) {
+        var values = [];
+        for (var i=0;i<item.count;i++) {
+            var buf = new Uint32Array(1);
+            if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(buf);
+            else buf[0] = Math.floor(Math.random()*4294967296);
+            values.push(1 + (buf[0] % item.sides));
+        }
+        return values;
+    }
+    function tabletopHtml(s) {
+        var items = (s.tabletop || []).slice(-5);
+        if (!items.length) return "";
+        return '<div data-room-tabletop>' + items.map(function(it){
+            var head = it.audience === "seat" ? "For your eyes only" : "For the party";
+            var inner = "";
+            if (it.kind === "panel") {
+                inner = '<strong>' + esc(it.title) + '</strong><p>' + esc(it.body) + '</p>';
+            } else if (it.kind === "choice") {
+                inner = '<p><strong>' + esc(it.prompt) + '</strong></p>' +
+                    (it.answered ? '<p class="safety-hint">Answered — the DM has it.</p>'
+                    : it.options.map(function(o){
+                        return '<button type="button" class="action-btn" data-room-tabletop-choice="' +
+                            esc(it.clientId) + '" data-choice-id="' + esc(o.id) + '">' + esc(o.label) + '</button> ';
+                      }).join("") +
+                      (it.freeText ? '<div class="safety-row"><input data-room-tabletop-free="' + esc(it.clientId) +
+                        '" maxlength="500" placeholder="Or do something else…" aria-label="Your own action">' +
+                        '<button type="button" class="action-btn" data-room-tabletop-free-send="' + esc(it.clientId) + '">Send</button></div>' : ""));
+            } else {
+                var total = it.answered && it.answered.values
+                    ? it.answered.values.reduce(function(a,b){return a+b;},0) + it.modifier : null;
+                inner = '<p><strong>' + esc(it.label) + '</strong> — roll ' + esc(it.notation) +
+                    (it.target != null ? ' (target ' + it.target + ')' : '') + '</p>' +
+                    (it.answered ? '<p class="safety-hint">Rolled [' + it.answered.values.join(", ") +
+                        '] total ' + total + ' (' + esc(it.answered.mode||"") + ') — the DM has it.</p>'
+                    : (it.mode !== "physical" ? '<button type="button" class="action-btn primary" data-room-tabletop-roll="' +
+                        esc(it.clientId) + '">Roll ' + esc(it.notation) + '</button> ' : "") +
+                      (it.mode !== "digital" ? '<span class="safety-row"><input data-room-tabletop-physical="' + esc(it.clientId) +
+                        '" placeholder="Physical dice, e.g. 14' + (it.count>1?', 3':'') + '" aria-label="Physical roll">' +
+                        '<button type="button" class="action-btn" data-room-tabletop-physical-send="' + esc(it.clientId) + '">Send roll</button></span>' : ""));
+            }
+            return '<div style="border:1px solid #334155;border-radius:8px;padding:10px;margin:8px 0">' +
+                '<p class="safety-hint" style="margin-top:0">' + head + '</p>' + inner + '</div>';
+        }).join("") + '</div>';
     }
     function commentHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
@@ -10382,7 +10589,7 @@
             // Connect chat AI sits at the top of Sentinel, above
             // the room code / QR header (Jason, 2026-12-18).
             html = mcpPanelHtml(s) + headerHtml + identityHtml + lobbyHtml + bindingHtml + waitingHtml + pendingHtml + breakoutHtml(s) + topicHtml +
-                floorHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + hostHtml + leaveHtml +
+                floorHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + hostHtml + leaveHtml +
                 '<details class="sentinel-disclosure" data-room-details>' +
                 '<summary>Room details</summary>' +
                 agendaHtml + expectedHtml + rosterHtml + identityDetailsHtml(identity) +
@@ -10393,7 +10600,7 @@
             // sharing opt-in, silent nudge, leave. Room code,
             // agenda, roster and receipt wait behind one disclosure.
             html = (s.admitted ? "" : headerHtml) + identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s) + topicHtml + waitingHtml +
-                floorHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + hostHtml + leaveHtml +
+                floorHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + hostHtml + leaveHtml +
                 '<details class="sentinel-disclosure" data-room-details>' +
                 '<summary>Room details</summary>' +
                 (s.admitted ? headerHtml : "") + agendaHtml + expectedHtml + rosterHtml +
@@ -10643,6 +10850,10 @@
         normalizeVoiceDescriptor: normalizeVoiceDescriptor,
         voiceHtml: voiceHtml, facilitatorBridgeHtml: facilitatorBridgeHtml,
         queueFacilitatorSpeech: queueFacilitatorSpeech, speechChunks: speechChunks,
+        normalizeTabletop: normalizeTabletop, acceptTabletop: acceptTabletop,
+        dispatchTabletopAsHost: dispatchTabletopAsHost,
+        sendTabletopResponse: sendTabletopResponse, tabletopHtml: tabletopHtml,
+        rollDigital: rollDigital,
         toggleFacilitatorBridge: toggleFacilitatorBridge,
         voiceRememberEnabled: voiceRememberEnabled,
         rememberedVoiceHostKey: rememberedVoiceHostKey,

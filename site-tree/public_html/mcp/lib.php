@@ -1626,6 +1626,81 @@ function cap_speech_sync_state(array $room): array {
         'heard_proof' => false];
 }
 
+
+/* Tabletop first slice (Jason kickoff 2026-12-19): private panels,
+   choices with free text, dice requests. No character sheets.
+   The DM addresses one exact seat (room_status.participants.seats)
+   or the whole party. Host phone forwards seat panels pairwise
+   sealed; party panels room-sealed. Responses return through the
+   host phone, first response per seat wins, retries dedupe — no
+   duplicate choice/roll on retry. Campaign state only; ratings
+   and preference data never ride this record. */
+function cap_tabletop_sync_state(array $room): array {
+    $posted=0;$delivered=0;$rejected=0;$latest=null;
+    foreach (($room['events'] ?? []) as $event) {
+        if (($event['type'] ?? '') !== 'tabletop') continue;
+        $posted++; $latest=$event;
+        $d=$room['decisions'][(string)($event['seq'] ?? '')] ?? null;
+        if ($d==='approve') $delivered++;
+        elseif ($d==='reject'||$d==='superseded'||(is_string($d)&&str_starts_with($d,'rejected-'))) $rejected++;
+    }
+    $responses=$room['tabletop_responses'] ?? [];
+    $state='none';
+    if ($latest!==null) {
+        $d=$room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
+        $state=$d==='approve'?'delivered_to_phones':($d===null?'posted_pending_host_ack':'rejected');
+    }
+    return ['state'=>$state,'posted_count'=>$posted,'delivered_count'=>$delivered,
+        'rejected_count'=>$rejected,'response_count'=>count($responses),
+        'responses_pending_pickup'=>count(array_filter($responses,function($r){return empty($r['picked_up']);})),
+        'latest'=>$latest===null?null:['seq'=>$latest['seq']??null,
+            'kind'=>$latest['tabletop']['kind']??null,
+            'client_id'=>$latest['tabletop']['client_id']??null,
+            'audience'=>$latest['tabletop']['audience']??null,
+            'seat_id'=>$latest['tabletop']['seat_id']??null]];
+}
+function cap_record_tabletop_event(string $bindingToken, array $payload): ?array {
+    return cap_store_update('rooms', function (array &$store) use ($bindingToken,$payload) {
+        cap_prune_rooms($store);
+        $binding=$store['bindings'][cap_hash($bindingToken)] ?? null;
+        if (!is_array($binding)) return null;
+        $roomId=$binding['room_id'];
+        if (!isset($store['rooms'][$roomId])||$store['rooms'][$roomId]['status']!=='open') return null;
+        $room=&$store['rooms'][$roomId];
+        if (!cap_room_age_gate_ok($room)) return null;
+        foreach (($room['events'] ?? []) as $event) {
+            if (($event['type']??'')==='tabletop'&&(($event['tabletop']['client_id']??'')===$payload['client_id'])) {
+                return $event+['room_code'=>$room['room_code'],'deduped'=>true];
+            }
+        }
+        if (($payload['audience']??'')==='seat') {
+            $seats=$room['participants']['seats'] ?? null;
+            if (!is_array($seats)) return ['_error'=>'seats_not_reported'];
+            $found=null;
+            foreach ($seats as $seat) if (($seat['seat_id']??'')===$payload['seat_id']) $found=$seat;
+            if ($found===null) return ['_error'=>'seat_not_found'];
+            $payload['seat_name']=$found['name'] ?? 'a participant';
+        }
+        $room['seq']++;
+        $event=['seq'=>$room['seq'],'type'=>'tabletop','at'=>gmdate('c'),
+            'skin'=>$room['skin'],'topic_id'=>null,'tabletop'=>$payload,
+            'source'=>'mcp-chat','host_approval'=>'pending_host_ack'];
+        $room['events'][]=$event;
+        if (count($room['events'])>500) $room['events']=array_slice($room['events'],-500);
+        return $event+['room_code'=>$room['room_code']];
+    });
+}
+function cap_pickup_tabletop_responses(string $roomId): array {
+    return cap_store_update('rooms', function (array &$store) use ($roomId) {
+        if (!isset($store['rooms'][$roomId])) return [];
+        $pending=[];
+        foreach (($store['rooms'][$roomId]['tabletop_responses'] ?? []) as $i=>$r) {
+            if (empty($r['picked_up'])) { $pending[]=$r; $store['rooms'][$roomId]['tabletop_responses'][$i]['picked_up']=true; }
+        }
+        return $pending;
+    });
+}
+
 function cap_room_public(array $room, ?int $sinceSeq = null): array {
     return [
         'room_id' => $room['room_id'], 'room_code' => $room['room_code'],
@@ -1646,6 +1721,7 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'config' => cap_config_public($room['config'] ?? null),
         'config_sync' => cap_config_sync_state($room),
         'speech_sync' => cap_speech_sync_state($room),
+        'tabletop_sync' => cap_tabletop_sync_state($room),
         'floor' => $room['floor'] ?? ['holder' => null, 'queue' => [], 'seq' => 0],
         'participants' => $room['participants'] ?? null,
         'rating_state' => cap_rating_state_public($room, $sinceSeq),
@@ -1761,7 +1837,7 @@ function cap_handle_room(array $body): void {
         ]);
     }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config'], true)) {
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response'], true)) {
         $roomId = (string)($body['room_id'] ?? '');
         $secret = (string)($body['host_secret'] ?? '');
         $result = cap_store_update('rooms', function (array &$store) use ($action, $roomId, $secret, $body) {
@@ -1937,7 +2013,19 @@ function cap_handle_room(array $body): void {
                         if ($det) $profiles[] = ['name'=>mb_substr($nm,0,80),'audience'=>$aud,'details'=>$det];
                         if (count($profiles) >= 50) break;
                     }
+                    $seats = [];
+                    foreach ((is_array($raw['seats'] ?? null) ? $raw['seats'] : []) as $seat) {
+                        if (!is_array($seat)) continue;
+                        $sid = (string)($seat['seat_id'] ?? '');
+                        if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $sid)) continue;
+                        $anon = !empty($seat['anonymous']);
+                        $snm = trim((string)($seat['name'] ?? ''));
+                        $role = in_array($seat['role'] ?? '', ['host','cohost','participant'], true) ? $seat['role'] : 'participant';
+                        $seats[] = ['seat_id'=>$sid,'name'=>$anon?'a participant':($snm!==''?mb_substr($snm,0,80):'a participant'),'anonymous'=>$anon,'role'=>$role];
+                        if (count($seats) >= 50) break;
+                    }
                     $participants = [
+                        'seats' => $seats,
                         'profiles' => $profiles,
                         'host' => $host === false ? null : $host,
                         'addressable' => $addressable,
@@ -1992,6 +2080,67 @@ function cap_handle_room(array $body): void {
                 $incoming['at'] = gmdate('c');
                 $store['rooms'][$roomId]['rating_state'] = $incoming;
                 return cap_room_public($store['rooms'][$roomId]);
+            }
+
+            if ($action === 'host_tabletop_response') {
+                $clientId=(string)($body['client_id'] ?? '');
+                $respId=(string)($body['client_response_id'] ?? '');
+                $seatId=(string)($body['seat_id'] ?? '');
+                $name=trim((string)($body['name'] ?? ''));
+                $anonymous=!empty($body['anonymous']);
+                if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/',$clientId)
+                    || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/',$respId)
+                    || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/',$seatId)
+                    || mb_strlen($name)>80) {
+                    return ['_code'=>400,'error'=>'invalid_tabletop_response',
+                        'error_description'=>'host_tabletop_response needs client_id, client_response_id, seat_id'];
+                }
+                foreach (($room['tabletop_responses'] ?? []) as $r) {
+                    if (($r['client_response_id']??'')===$respId)
+                        return cap_room_public($room)+['tabletop_response'=>$r,'deduped'=>true];
+                    if (($r['client_id']??'')===$clientId && ($r['seat_id']??'')===$seatId)
+                        return cap_room_public($room)+['tabletop_response'=>$r,'deduped'=>true,'first_response_wins'=>true];
+                }
+                $target=null;
+                foreach (($room['events'] ?? []) as $event) {
+                    if (($event['type']??'')==='tabletop'&&(($event['tabletop']['client_id']??'')===$clientId)) $target=$event['tabletop'];
+                }
+                if ($target===null) return ['_code'=>400,'error'=>'tabletop_not_found','error_description'=>'no tabletop event with that client_id'];
+                if (($target['audience']??'')==='seat' && ($target['seat_id']??'')!==$seatId)
+                    return ['_code'=>403,'error'=>'wrong_seat','error_description'=>'that panel was addressed to another seat'];
+                $resp=['client_id'=>$clientId,'client_response_id'=>$respId,'seat_id'=>$seatId,
+                    'name'=>$anonymous?'a participant':($name!==''?$name:'a participant'),
+                    'anonymous'=>$anonymous,'kind'=>$target['kind'],'at'=>gmdate('c'),'picked_up'=>false];
+                if ($target['kind']==='choice') {
+                    $choiceId=(string)($body['choice_id'] ?? '');
+                    $text=trim((string)($body['text'] ?? ''));
+                    $valid=false;
+                    foreach (($target['options'] ?? []) as $opt) if (($opt['id']??'')===$choiceId) { $valid=true; $resp['choice_label']=$opt['label']; }
+                    if ($choiceId!=='' && !$valid) return ['_code'=>400,'error'=>'invalid_choice','error_description'=>'choice_id is not one of the offered options'];
+                    if ($choiceId==='' && ($text===''||empty($target['free_text'])))
+                        return ['_code'=>400,'error'=>'invalid_choice','error_description'=>'pick an offered choice'.(!empty($target['free_text'])?' or write your own':'')];
+                    if (mb_strlen($text)>500) return ['_code'=>400,'error'=>'invalid_choice','error_description'=>'free text is 500 characters or fewer'];
+                    $resp['choice_id']=$choiceId!==''?$choiceId:null; $resp['text']=$text;
+                } elseif ($target['kind']==='dice') {
+                    $values=$body['values'] ?? null; $mode=(string)($body['mode'] ?? '');
+                    if (!is_array($values)||count($values)!==(int)$target['count']
+                        || !in_array($mode,['digital','physical'],true)
+                        || (($target['mode']??'either')!=='either' && $target['mode']!==$mode))
+                        return ['_code'=>400,'error'=>'invalid_roll','error_description'=>'roll needs exactly the requested dice and an allowed mode'];
+                    $clean=[];
+                    foreach ($values as $v) { $v=(int)$v; if ($v<1||$v>(int)$target['sides']) return ['_code'=>400,'error'=>'invalid_roll','error_description'=>'each die must be within its sides']; $clean[]=$v; }
+                    $resp['values']=$clean; $resp['mode']=$mode;
+                    $resp['modifier']=(int)$target['modifier'];
+                    $resp['total']=array_sum($clean)+(int)$target['modifier'];
+                    $resp['notation']=$target['notation'];
+                    if (isset($target['target'])) { $resp['target']=$target['target']; $resp['met_target']=$resp['total']>=(int)$target['target']; }
+                } else {
+                    return ['_code'=>400,'error'=>'panel_no_response','error_description'=>'panels take no response; use choice or dice'];
+                }
+                $store['rooms'][$roomId]['tabletop_responses'][]=$resp;
+                if (count($store['rooms'][$roomId]['tabletop_responses'])>200)
+                    $store['rooms'][$roomId]['tabletop_responses']=array_slice($store['rooms'][$roomId]['tabletop_responses'],-200);
+                return cap_room_public($store['rooms'][$roomId])+['tabletop_response'=>$resp];
             }
             if ($action === 'host_ghost_state') {
                 /* Participant confirm/dismiss, forwarded by the host
@@ -2164,7 +2313,7 @@ function cap_handle_room(array $body): void {
     }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor, host_rating_state, host_ghost_state, host_config or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {
