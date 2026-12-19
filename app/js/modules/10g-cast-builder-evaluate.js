@@ -298,12 +298,20 @@
         var panel = document.createElement("section");
         panel.id = "groupBuilderPanel";
         panel.innerHTML =
-            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Scene Stager — room &amp; profiles</h3>' +
+            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel is the live room only. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Scene Stager — room &amp; profiles</h3>' +
             '<p data-group-recording-as></p>' +
-            /* One Start, one Join (Jason, 2026-12-19) — same two
-               doors as Scene Sentinel, no other room-entry buttons. */
+            /* Start/Join live only here (Jason, 2026-12-19):
+               Scene Sentinel is the live room only and points
+               back here when no room exists. Room options sit
+               with Start, where they are chosen. */
             '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
             '<button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
+            '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
+            '<div data-group-room-options></div>' +
+            '<p class="safety-hint" data-room-agenda-summary></p>' +
+            '<label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: holding the code is enough)</span></label>' +
+            '<label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
+            '</details>' +
             '<p data-group-room-shell></p>' +
             '<div data-group-room-qr></div>' +
             '<h4 title="Order is transparent: Host first, checked Co-hosts next. Select Host with the radio or drag to the top; check Co-hosts. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
@@ -364,9 +372,9 @@
         function render() {
             var shell = roomShell();
             renderRoomQr(shell);
-            /* No Plan/Open-room buttons here (Jason, 2026-12-18):
-               the flow bar at the top carries Setter, Scribe, and
-               Room — start; duplicating them in this line is clutter. */
+            /* No Plan/Open-room buttons here: the numbered view
+               selector carries Setter, Scribe, and Sentinel;
+               duplicating them in this line is clutter. */
             var sessApi = window.SX && window.SX.sxSentinelRoom;
             var sessState = sessApi && sessApi.roomSessionState ? sessApi.roomSessionState() : null;
             panel.querySelector("[data-group-room-shell]").innerHTML = shell
@@ -383,6 +391,13 @@
                 startBtn.disabled = !!(shell || sessState);
                 startBtn.textContent = shell ? "Room open: " + shell.code
                     : sessState ? "Joined room: " + sessState.code : "Start room";
+            }
+            var optionsSlot = panel.querySelector("[data-group-room-options]");
+            if (optionsSlot && !optionsSlot.firstElementChild) {
+                var roomOptionsApi = window.SX && window.SX.sxSentinelRoom;
+                if (roomOptionsApi && roomOptionsApi.facilitatorModeHtml) {
+                    optionsSlot.innerHTML = roomOptionsApi.facilitatorModeHtml();
+                }
             }
             var b = window.__sxCastBuilderHost || null;
             var profiles = b && b.profiles ? b.profiles() : [];
@@ -487,9 +502,23 @@
                   contributed.map(function (c) { return c.topicId + " (from " + c.from.join(", ") + ")"; }).join("; ")
                 : "No contributed topics yet — set a listed profile to group-shared opt-in and its Veil-allowed rated topics will contribute.";
         }
+        panel.addEventListener("change", function (ev) {
+            var t = ev.target;
+            if (t && t.matches && t.matches("[data-room-presentation-level]")) {
+                var roomApi = window.SX && window.SX.sxSentinelRoom;
+                if (roomApi && roomApi.setPresentationLevel) roomApi.setPresentationLevel(t.value);
+            }
+        });
         panel.addEventListener("click", function (ev) {
             var t = ev.target;
             if (!t || !t.getAttribute) return;
+            if (t.matches && t.matches("[data-room-facilitator-mode]")) {
+                var facilitatorApi = window.SX && window.SX.sxSentinelRoom;
+                if (facilitatorApi && facilitatorApi.setFacilitatorMode) {
+                    facilitatorApi.setFacilitatorMode(t.getAttribute("data-room-facilitator-mode"));
+                }
+                return;
+            }
             if (t.hasAttribute && t.hasAttribute("data-group-create-room")) {
                 var roomApi = window.SX && window.SX.sxSentinelRoom;
                 if (!roomApi || !roomApi.createRoomShell) { status("Room tools are still loading — try again in a moment."); return; }
@@ -573,6 +602,13 @@
             var beforeTop = panel.querySelector("[data-group-profile-id]");
             var beforeHostId = beforeTop && beforeTop.getAttribute("data-group-profile-id");
             window.sxMoveProfileTab(id, targetId);
+            var optionsSlot = panel.querySelector("[data-group-room-options]");
+            if (optionsSlot && !optionsSlot.firstElementChild) {
+                var roomOptionsApi = window.SX && window.SX.sxSentinelRoom;
+                if (roomOptionsApi && roomOptionsApi.facilitatorModeHtml) {
+                    optionsSlot.innerHTML = roomOptionsApi.facilitatorModeHtml();
+                }
+            }
             var b = window.__sxCastBuilderHost || null;
             var profs = b && b.profiles ? b.profiles() : [];
             var order = typeof window.sxProfileDisplayOrderIds === "function"
@@ -1014,39 +1050,6 @@
         });
     }
 
-    /* One click (2026-12-18): open Scene Stager with the room
-       already open and its join QR displayed. Creates the shell
-       when none exists; casting below stays optional. */
-    function openRoomWithQr() {
-        mountPanel();
-        var panel = document.getElementById("groupBuilderPanel");
-        var statusEl = panel && panel.querySelector("[data-group-status]");
-        function say(msg) { if (statusEl) statusEl.textContent = msg; }
-        var api = window.SX && window.SX.sxSentinelRoom;
-        if (!api || !api.createRoomShell) { say("Room tools are still loading — try again in a moment."); return Promise.resolve(null); }
-        var existing = api.roomSessionState ? api.roomSessionState() : null;
-        if (existing && existing.role !== "host") {
-            if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
-            say("Joined room " + existing.code + " as guest — Leave room here to create or join a different one.");
-            return Promise.resolve(existing);
-        }
-        if (!existing && api.leftRoomCode && api.leftRoomCode()) {
-            if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
-            say("You left room " + api.leftRoomCode() + " — it persists for return by code or QR. Start room or Join a room above for a different one.");
-            return Promise.resolve(null);
-        }
-        say("Opening room…");
-        return api.createRoomShell().then(function (sess) {
-            if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
-            say("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Arrange the profiles below or plan when ready; both optional.");
-            if (panel && panel.scrollIntoView) panel.scrollIntoView({ block: "start" });
-            return sess;
-        }).catch(function (e) {
-            say((e && e.error) || "Could not open the room.");
-            return null;
-        });
-    }
-
     /* Profile chips everywhere (Jason, 2026-12-18): the hypermap
        tab strip is not supreme — Setter, Scribe and Stager carry
        the same active-profile chips, same order, draggable to
@@ -1252,7 +1255,7 @@ profiles.map(function (x, i) {
     }
     window.__sxCastBuilder = { evaluate: evaluate, ROLES: ROLES, version: 2, mountPanel: mountPanel,
         mountGroupBuilder: mountGroupBuilder, renderPlanningSummaries: renderPlanningSummaries,
-        openRoomWithQr: openRoomWithQr, renderProfileChips: renderProfileChips };
+        renderProfileChips: renderProfileChips };
     if (typeof document !== "undefined") {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPanel);
         else mountPanel();

@@ -300,16 +300,9 @@ window.SX.sxInit(function () {
     syncBtn();
   }
   window.SX.sxOpenScout = goScout;
-  /* One click (2026-12-18): Scene Stager view + room open + QR
-     displayed, casting below optional. */
-  async function goGroupBuilderWithRoom() {
-    await goScout();
-    if (window.__sxCastBuilder && typeof window.__sxCastBuilder.openRoomWithQr === "function") {
-      await window.__sxCastBuilder.openRoomWithQr();
-    }
-    syncBtn();
-  }
-  window.SX.sxOpenGroupBuilderWithRoom = goGroupBuilderWithRoom;
+  /* Selecting Scene Stager only opens the view (Jason,
+     2026-12-19): Start room / Join a room are explicit taps
+     there — navigation never silently creates a room. */
   (function bindSceneScoutHandoffs() {
     var toSetter = SexcapadesRuntime.DOM.byId("sceneScoutToSetter");
     if (toSetter) toSetter.addEventListener("click", function () { goSetter(); });
@@ -446,7 +439,7 @@ window.SX.sxInit(function () {
     var v = it.getAttribute("data-view-target");
     if (v === "map") goMap();
     else if (v === "list") goList();
-    else if (v === "scout") goGroupBuilderWithRoom(); // single Scene Stager path: view + room + QR (Jason 2026-12-18)
+    else if (v === "scout") goScout(); // view only; Start/Join are explicit in Stager
     else if (v === "setter") goSetter();
     else if (v === "safety") goSafety();
     else if (v === "scribe") goScribe();

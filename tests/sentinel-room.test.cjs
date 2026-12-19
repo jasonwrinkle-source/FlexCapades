@@ -62,11 +62,16 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(qrRoomSrc, /lookupRoom\(parsed\.code, null, parsed\.key, \{ fromQr: true \}\)/);
   assert.doesNotMatch(qrRoomSrc, /autoJoin: true|confirmJoin\(ui\.root\);\s*return;/,
     "QR capture must stop at profile choice, never auto-join as Guest");
-  // One Start, one Join (Jason, 2026-12-19): no create/shell/agenda/scan variants.
-  assert.match(qrRoomSrc, /data-room-shell[^>]*>Start room</,
-    "Sentinel home carries the one Start room door");
-  assert.match(qrRoomSrc, /data-room-join-open[^>]*>Join a room</,
-    "Sentinel home carries the one Join a room door");
+  // Start/Join only in Scene Stager (Jason, 2026-12-19):
+  // Sentinel is the live room only; no room points to Stager,
+  // and the join entry surfaces only to finish a Join begun
+  // in Stager or by room QR/link.
+  assert.doesNotMatch(qrRoomSrc, /data-room-shell|data-room-join-open/,
+    "no Start/Join doors in Sentinel");
+  assert.match(qrRoomSrc, /No room yet\. Start or join in Scene Stager\./);
+  assert.match(qrRoomSrc, /data-room-go-group[^>]*>Go to Scene Stager</);
+  assert.match(qrRoomSrc, /data-room-join-entry hidden/);
+  assert.match(qrRoomSrc, /setJoinEntryOpen\(card, true\)/);
   assert.doesNotMatch(qrRoomSrc, /data-room-qr-scan-home|data-room-shell-start|data-room-start>|Create room shell|Start room with agenda|Scan room QR to join/,
     "duplicate room-entry doors removed from Sentinel");
   assert.match(qrRoomSrc, /data-room-join-profile[^>]*aria-label="Choose which profile joins this room"/);
@@ -85,6 +90,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.doesNotMatch(stagerSrc, /Create room here|Scan room QR to join/,
     "duplicate room-entry doors removed from Scene Stager");
   assert.match(stagerSrc, /joinApi\.openJoinScanner\(\)/);
+  assert.match(stagerSrc, /data-room-create-box/, "Room options with Start in Stager");
+  assert.match(stagerSrc, /data-room-approval/);
+  assert.match(stagerSrc, /data-room-everyone/);
 
   // Agenda bridge: timed Setter steps keep exact topic IDs; encounter
   // topics spread into steps; questions are unique and in step order.
@@ -987,10 +995,24 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "guest topic/widget renders before Room details disclosure");
   assert.match(cssSrc, /body\.sx-room-guest-focus #safetyDialog \.safety-sections>\*:not\(#sxSentinelRoom\)\{display:none!important\}/);
 
-  // ---- Opt-in rating sharing: private default, host/group,
-  // agenda/all-map scope, Veil override, revoke ----
-  assert.match(roomSrc, /title="Private by default\. Opt in only if you want/, "rating-sharing explanation lives in tooltip");
+  // ---- Rating sharing: client profile relays to host by
+  // default within allowed extent; wider opt-in, Veil, revoke ----
+  assert.match(roomSrc, /title="Client profiles relay to the host by default/, "rating-sharing explanation lives in tooltip");
   assert.ok(!roomSrc.includes("<strong>Rating sharing</strong> — private by default"), "no rating-sharing explanation in body");
+  assert.deepStrictEqual(
+    room.defaultJoinShareConsent({ distribution: "host" }, "host-1", {}),
+    { audience: "host", scope: "agenda", veiled: false, seq: 1,
+      hostId: "host-1", detailFields: [] },
+    "join default: host audience, agenda scope, no detail fields");
+  assert.strictEqual(room.defaultJoinShareConsent(
+    { distribution: "group" }, "host-1", {}).audience, "host",
+    "never group by default, even in a group room");
+  assert.strictEqual(room.defaultJoinShareConsent(
+    { distribution: "host" }, "host-1", { privateChoice: true }).audience,
+    "private", "Private tick at join stops the relay");
+  assert.strictEqual(room.defaultJoinShareConsent(
+    { distribution: "host" }, "host-1", { veiled: true }).audience,
+    "private", "Veil at join stops the relay");
   assert.match(roomSrc, /data-room-share-audience/, "sharing controls stay visible");
   assert.deepStrictEqual(room.defaultShareConsent(),
     { audience: "private", scope: "agenda", veiled: false, seq: 0, detailFields: [] });
@@ -1056,6 +1078,33 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   });
   assert.strictEqual(otherAda.ratings.xqu9999.a, 44, "explicit all-map scope shares outside topic");
   assert.strictEqual(otherAda.profile.ratings.xqu0076.a, 65);
+  // Host interface auto-load: a relayed client profile loads
+  // into the host interface automatically (no activation).
+  const loadedImports = [];
+  global.window = global.window || {};
+  global.window.Sexcapades2xProfiles = {
+    importData: (id, data, opts) => {
+      loadedImports.push({ id, data, opts }); return id; } };
+  shareHost.apply({ kind: "profile", from: "guest-share" }, {
+    name: "Ada", share: { audience: "host", scope: "agenda", seq: 4,
+      hostId: shareHost.me },
+    profile: { name: "Ada", fullName: "Ada Lovelace",
+      uuid: "11111111-2222-4333-8444-555555555555",
+      ratings: { xqu0076: { a: 70, b: null }, xqu9999: { a: 1, b: 1 } },
+      details: { about: "secret about" } },
+    chunk: { index: 0, count: 1 } });
+  assert.strictEqual(loadedImports.length, 1,
+    "host auto-loads the relayed client profile");
+  assert.strictEqual(loadedImports[0].data.profileName, "Ada Lovelace");
+  assert.strictEqual(loadedImports[0].data.ratings.xqu0076.a, 70);
+  assert.strictEqual(loadedImports[0].data.ratings.xqu9999, undefined,
+    "auto-load respects agenda scope extent");
+  assert.strictEqual(loadedImports[0].data.aboutMe, undefined,
+    "detail fields not relayed without per-field tick");
+  assert.strictEqual(loadedImports[0].opts.autoSelect, false,
+    "auto-load never activates/takes over the host seat");
+  assert.strictEqual(shareGuest.loadedProfileId, loadedImports[0].id);
+  delete global.window.Sexcapades2xProfiles;
   // Agenda-scope profile filters outside topics even if sent.
   const groupAgenda = { audience: "group", scope: "agenda", veiled: false, seq: 4 };
   otherGuest.apply({ kind: "profile", from: "guest-share" }, {
@@ -1192,7 +1241,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 
   // Controls + relay contract.
   const guestControls = room.sharingHtml(sender);
-  assert.match(guestControls, /Private — share nothing \(default\)/);
+  assert.match(guestControls, /Private — share nothing/);
   assert.match(guestControls, /Host only/);
   assert.match(guestControls, /Whole group/);
   // Scope select lives in Room details since 2026-12-17 cleanup.
@@ -1204,7 +1253,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   sender.info = { distribution: "host" };
   assert.ok(!room.sharingHtml(sender).includes("Whole group"),
     "host-only room offers no group audience");
-  assert.match(roomSrc, /private by default/);
+  assert.match(roomSrc, /relayed to the host by default/);
+  assert.match(roomSrc, /data-room-private/, "Private choice on the join screen");
   assert.match(roomSrc, /data-room-share-audience/);
   const relaySrc = fs.readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
   assert.match(relaySrc, /'share'/, "relay accepts sealed share/revoke envelopes");
@@ -1510,6 +1560,66 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.strictEqual(wireHost.members["console-seat"].profileUuid, null);
     assert.strictEqual(wireHost.members["console-seat"].authority, "none");
   }
+
+  // Room display name: first real token, skipping leading
+  // "The"; explicit override only (Jason, 2026-12-19).
+  assert.strictEqual(room.roomDisplayNameFor("Jason Mark Wrinkle"), "Jason");
+  assert.strictEqual(room.roomDisplayNameFor("The Exhibitionist Jason"), "Exhibitionist");
+  assert.strictEqual(room.roomDisplayNameFor("the  Shel Healy"), "Shel");
+  assert.strictEqual(room.roomDisplayNameFor("The The"), "The");
+  assert.strictEqual(room.roomDisplayNameFor("Jason Mark", "  Jay  W  "), "Jay W",
+    "explicit override wins");
+  assert.strictEqual(room.roomDisplayNameFor(""), "");
+  assert.match(roomSrc, /Display name in room/);
+  assert.match(roomSrc, /data-room-name-explicit/,
+    "override exists only when typed");
+  assert.ok(!roomSrc.includes("pickedName.value = pickedProfile.name"),
+    "join never overwrites display name with the full profile name");
+
+  // Join picker eligibility: one profile open on the phone must
+  // be offered even before its ratings record materializes;
+  // samples and pair/group pseudo-profiles never join.
+  global.window.FlexcapadesStore = {
+    getAllProfiles: () => ({}),
+    getActiveProfileId: () => "jason-1",
+    getProfileName: (id) => ({ "jason-1": "Jason Mark Wrinkle" })[id] || ""
+  };
+  global.window.SX = { State: {
+    getNames: () => ({ "jason-1": "Jason Mark Wrinkle",
+      "arch-1": "The Exhibitionist", "pair-1": "Jason + Shel" }),
+    getSampleFlags: () => ({ "arch-1": true }),
+    raw: { comparisons: { "pair-1": { kind: "group" } } }
+  } };
+  assert.deepStrictEqual(room.joinProfileOptions(),
+    [{ pid: "jason-1", name: "Jason Mark Wrinkle", active: true }],
+    "open named profile offered; sample and group excluded");
+
+  // Lone saved profile, nothing loaded (Jason, 2026-12-19): the
+  // picker must offer the saved named profile, never guest-only.
+  global.window.FlexcapadesStore = {
+    getAllProfiles: () => ({}),
+    getActiveProfileId: () => null,
+    getProfileName: () => ""
+  };
+  global.window.SX = { SX_ACTIVE_SKIN: "flexcapades", State: {
+    getNames: () => ({}), getSampleFlags: () => ({}),
+    raw: { comparisons: {} } } };
+  global.window.localStorage = { getItem: (k) =>
+    k === "sexcapades_2x_remembered_profiles" ? JSON.stringify({
+      v: 15, profiles: {
+        "profile-jason": { data: { profileName: "Jason Mark Wrinkle",
+          skin: "flexcapades", identity: { id: "11111111-2222-4333-8444-555555555555",
+            defaultName: "Jason Mark Wrinkle" }, ratings: {} } },
+        "arch-9": { data: { profileName: "The Exhibitionist",
+          sampleProfile: true, ratings: {} } }
+      } }) : null };
+  const loneOpts = room.joinProfileOptions();
+  assert.strictEqual(loneOpts.length, 1, "lone saved profile offered");
+  assert.strictEqual(loneOpts[0].name, "Jason Mark Wrinkle");
+  assert.strictEqual(loneOpts[0].saved, true,
+    "saved-not-loaded profile loads on join, guest not forced");
+  assert.match(roomSrc, /loadSavedJoinProfile\(pickedProfile\)/,
+    "confirm join loads the saved profile first");
 
   room._setMcpTransport(null);
   room._ui.session = null;

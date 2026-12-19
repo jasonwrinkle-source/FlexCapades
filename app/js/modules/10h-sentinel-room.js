@@ -19,8 +19,11 @@
    Room choices, made at creation:
    - Holding the code is enough to join (default), or the host
      approves each joiner first.
-   - Rating sharing is opt-in per person and private by default.
-     The room only sets the widest audience a person may choose:
+   - A client profile relays to the host by default within the
+     allowed sharing extent (host audience, agenda scope, no
+     detail fields) and loads in the host interface; Private/
+     Veil at join or revoke inside stops it. Wider sharing is
+     opt-in per person. The room sets the widest audience:
      host only (default room policy), or whole group when the host
      configures profile sharing. Each person separately chooses
      private / host / group and agenda topics only (default) or
@@ -218,6 +221,25 @@
     function defaultShareConsent() {
         return { audience: "private", scope: "agenda", veiled: false, seq: 0, detailFields: [] };
     }
+    /* Client profile relayed to host by default (Jason,
+       2026-12-19): joining relays the client's profile to the
+       host within the allowed sharing extent — host audience
+       (never group by default), agenda-topic scope, no profile
+       detail fields unless the person ticks them — and the host
+       interface loads it automatically. The join screen says so
+       plainly, with Private and Veil choices right there, and
+       sharing controls revoke any time. */
+    function defaultJoinShareConsent(info, hostId, opts) {
+        opts = opts || {};
+        if (opts.veiled || opts.privateChoice) {
+            return normalizeShareConsent({ audience: "private",
+                scope: "agenda", veiled: !!opts.veiled, seq: 1 }, info);
+        }
+        var consent = normalizeShareConsent({ audience: "host",
+            scope: "agenda", veiled: false, seq: 1, detailFields: [] }, info);
+        if (hostId) consent.hostId = hostId;
+        return consent;
+    }
     function roomShareCeiling(info) {
         if (info && info.sharing && info.sharing.maxAudience === "group") return "group";
         if (info && info.sharing && info.sharing.maxAudience === "host") return "host";
@@ -291,6 +313,78 @@
         m.done = {};
         m.profile = null;
         m.details = null;
+    }
+    /* Host interface auto-load (Jason, 2026-12-19): a client
+       profile relayed within its sharing extent loads into the
+       host interface automatically — profile tabs / Stager —
+       without activating it or taking over the host seat. Same
+       profile UUID dedupes to the already-loaded copy. Revoke
+       clears the room-loaded copy's ratings/details. */
+    function hostLoadClientProfile(s, memberId) {
+        if (!s || s.role !== "host" || memberId === s.me) return null;
+        var m = s.members && s.members[memberId];
+        if (!m || !m.profile || m.veil || m.consoleOnly) return null;
+        var consent = normalizeShareConsent(m.share, s.info);
+        if (consent.veiled || consent.audience === "private") return null;
+        if (!shareRecipientAllows(s, memberId, consent)) return null;
+        var api = typeof window !== "undefined" ? window.Sexcapades2xProfiles : null;
+        if (!api || typeof api.importData !== "function") return null;
+        var uuid = m.profileUuid || (m.profile && m.profile.uuid) || null;
+        var loadedId = m.loadedProfileId ||
+            (uuid ? "room-" + String(uuid).slice(0, 13) : "room-" + memberId);
+        var details = sanitizeProfileDetails(m.details, consent.detailFields);
+        var data = {
+            app: "capades", version: 16,
+            profileName: (m.profile && m.profile.fullName) || m.name,
+            skin: (s.info && s.info.skin) ||
+                (typeof window !== "undefined" && window.SX &&
+                 window.SX.SX_ACTIVE_SKIN) || undefined,
+            identity: uuid ? { id: uuid,
+                defaultName: (m.profile && m.profile.fullName) || m.name } : undefined,
+            profileUuid: uuid || undefined,
+            ratings: cloneJson(m.profile.ratings || {})
+        };
+        if (details.about) data.aboutMe = details.about;
+        if (details.basics) {
+            data.gender = details.basics.gender;
+            data.pronouns = details.basics.pronouns;
+            data.orientation = details.basics.orientation;
+            data.role = details.basics.role;
+        }
+        if (details.labels) data.labels = details.labels;
+        if (details.ageLocation) {
+            data.age = details.ageLocation.age;
+            data.location = details.ageLocation.location;
+        }
+        if (details.terms) data.terms = details.terms;
+        if (details.contact) data.contact = details.contact;
+        m.loadedProfileId = loadedId;
+        m.roomLoadedProfile = true;
+        try {
+            var result = api.importData(loadedId, data,
+                { autoSelect: false, rememberRestore: true });
+            if (result && typeof result.then === "function") {
+                result.then(function (id) {
+                    if (typeof id === "string" && id) m.loadedProfileId = id;
+                }).catch(function () {});
+            } else if (typeof result === "string" && result) {
+                m.loadedProfileId = result;
+            }
+        } catch (e) { /* room copy still held in member profile */ }
+        return m.loadedProfileId;
+    }
+    function hostClearLoadedClientProfile(s, memberId) {
+        if (!s || s.role !== "host") return;
+        var m = s.members && s.members[memberId];
+        if (!m || !m.roomLoadedProfile || !m.loadedProfileId) return;
+        var api = typeof window !== "undefined" ? window.Sexcapades2xProfiles : null;
+        if (!api || typeof api.importData !== "function") return;
+        try {
+            api.importData(m.loadedProfileId, {
+                app: "capades", version: 16,
+                profileName: m.name, ratings: {}
+            }, { autoSelect: false, rememberRestore: true });
+        } catch (e) { /* shared room copy already cleared */ }
     }
     function shareConsentLabel(consent) {
         consent = normalizeShareConsent(consent, null);
@@ -2102,15 +2196,15 @@
         ui.facilitatorMode = mode;
         try { window.localStorage.setItem("sxFacilitatorMode", mode); } catch (e) {}
         if (ui.promptContext) ui.promptContext.facilitatorMode = mode;
-        if (ui.root) {
+        if (typeof document !== "undefined" && document.querySelectorAll) {
             Array.prototype.forEach.call(
-                ui.root.querySelectorAll("[data-room-facilitator-mode]"), function (b) {
+                document.querySelectorAll("[data-room-facilitator-mode]"), function (b) {
                     var on = b.getAttribute("data-room-facilitator-mode") === mode;
                     b.classList.toggle("primary", on);
                     b.setAttribute("aria-pressed", String(on));
                 });
             Array.prototype.forEach.call(
-                ui.root.querySelectorAll("[data-room-facilitator-hint]"), function (h) {
+                document.querySelectorAll("[data-room-facilitator-hint]"), function (h) {
                     h.title = "How the chat AI conducts the room. Guide leads (Setter-active), Moderate holds the sit-down (Scribe), Participate joins as a voice. Changes apply live to a connected chat AI. " + FACILITATOR_MODES[mode].hint;
                 });
         }
@@ -3314,7 +3408,15 @@
             case "admit":
                 m = this.member(msg.who);
                 m.admitted = true;
-                if (msg.who === this.me) this.admitted = true;
+                if (msg.who === this.me) {
+                    var wasAdmitted = this.admitted;
+                    this.admitted = true;
+                    if (!wasAdmitted && this.share &&
+                        this.share.audience !== "private" && !this.veil &&
+                        typeof this.onNewAdmitted === "function") {
+                        this.onNewAdmitted([this.me]);
+                    }
+                }
                 break;
             case "reject":
                 if (msg.who === this.me) { this.rejected = true; }
@@ -3344,6 +3446,13 @@
                         this.share.audience === "group" && !this.veil &&
                         typeof this.onNewAdmitted === "function") {
                         this.onNewAdmitted(newlyAdmitted);
+                    }
+                    var selfSeat = this.members[this.me];
+                    if (selfSeat && selfSeat.admitted && !this._shareSentOnAdmit &&
+                        this.share && this.share.audience !== "private" &&
+                        !this.veil && typeof this.onNewAdmitted === "function") {
+                        this._shareSentOnAdmit = true;
+                        this.onNewAdmitted([this.me]);
                     }
                 }
                 break;
@@ -3421,7 +3530,12 @@
                 if (nextShare.audience !== prevShare.audience ||
                     nextShare.scope !== prevShare.scope || nextShare.veiled ||
                     JSON.stringify(nextShare.detailFields) !== JSON.stringify(prevShare.detailFields)) {
-                    if (env.from !== this.me) clearSharedMember(m);
+                    if (env.from !== this.me) {
+                        clearSharedMember(m);
+                        if (nextShare.audience === "private" || nextShare.veiled) {
+                            hostClearLoadedClientProfile(this, env.from);
+                        }
+                    }
                 }
                 m.share = nextShare;
                 m.veil = nextShare.veiled;
@@ -3457,6 +3571,12 @@
                     m.ratings[msg.topicId] = cloneJson(msg.rating);
                     m.done[msg.topicId] = true;
                 }
+                if (m.profile) {
+                    m.profile.ratings = m.profile.ratings || {};
+                    if (msg.rating == null) delete m.profile.ratings[msg.topicId];
+                    else m.profile.ratings[msg.topicId] = cloneJson(msg.rating);
+                    hostLoadClientProfile(this, env.from);
+                }
                 break;
             }
             case "profile": {
@@ -3488,12 +3608,19 @@
                 m.name = msg.name || incoming.name || m.name;
                 var mergedRatings = replace ? {} : cloneJson((m.profile && m.profile.ratings) || {});
                 Object.keys(filtered).forEach(function (tid) { mergedRatings[tid] = filtered[tid]; });
-                m.profile = { name: m.name, ratings: mergedRatings };
+                m.profile = { name: m.name,
+                    fullName: incoming.fullName || m.name,
+                    uuid: incoming.uuid || m.profileUuid || null,
+                    ratings: mergedRatings };
+                if (incoming.uuid && !m.profileUuid) m.profileUuid = incoming.uuid;
                 m.details = sanitizeProfileDetails(incoming.details, profileShare.detailFields);
                 Object.keys(filtered).forEach(function (tid) {
                     m.ratings[tid] = cloneJson(filtered[tid]);
                     m.done[tid] = true;
                 });
+                if (!chunk || Number(chunk.index) >= Number(chunk.count) - 1) {
+                    hostLoadClientProfile(this, env.from);
+                }
                 break;
             }
             case "nudge": {
@@ -5193,10 +5320,12 @@
         }
         var identity = ensureOwnRecordingProfile(s.name);
         if (self) self.consoleOnly = false;
+        var displayName = s.displayNameExplicit
+            ? s.name : roomDisplayNameFor(identity.name);
         if (identity.recording && identity.name &&
-            (identity.name !== s.name || (identity.uuid && identity.uuid !== s.profileUuid))) {
+            (displayName !== s.name || (identity.uuid && identity.uuid !== s.profileUuid))) {
             var was = s.name;
-            s.name = identity.name;
+            s.name = displayName || s.name;
             s.profileUuid = identity.uuid || s.profileUuid || null;
             if (self) { self.name = s.name; self.profileUuid = s.profileUuid; }
             if (s.key && s.code) {
@@ -5224,6 +5353,16 @@
             var options = joinProfileOptions();
             var pick = options.filter(function (o) { return o.pid === remembered; })[0] ||
                 options[0] || null;
+            if (pick && pick.saved) {
+                return loadSavedJoinProfile(pick).then(function (loadedId) {
+                    if (!loadedId) {
+                        status("Your saved profile could not be loaded here — open it from the profile tabs first. Nothing was created for you.", true);
+                        return null;
+                    }
+                    rememberJoinProfilePid(loadedId);
+                    return setRatingParticipation(on);
+                });
+            }
             if (!pick) {
                 status("No profile on this device to rate as — load or create your named profile first, or rate from your phone. Nothing was created for you.", true);
                 return Promise.resolve(null);
@@ -5273,7 +5412,7 @@
                 " — disconnect and copy a fresh prompt before expecting facilitator write-back for this device.";
         }
         status((on
-            ? "This device now rates as " + (identity.name || s.name) +
+            ? "This device now rates as " + s.name +
               ". Host/co-host permission is unchanged."
             : "Console only on this device — it can run the room, but it claims no profile and records no ratings. Choose a profile here, or rate from another phone.") +
             bindingNote);
@@ -5548,24 +5687,19 @@
         var labels = flankLabels();
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
-            '<h3 id="sxRoomTitle" title="Straight to a room here — casting is optional. For the full path, Scene Stager is home: create the room there, arrange the profiles, plan in Setter/Scribe; the plan loads as the agenda automatically on room entry/start. Guests may join the lobby early either way, scan the QR, choose which profile on their phone joins, and rate only that profile. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Straight to a room; casting optional. Scene Stager is home for the full path; the Setter/Scribe plan loads automatically. Sealed on each phone — the relay cannot read it.">Sentinel room — phones together</h3>' +
+            '<h3 id="sxRoomTitle" title="Scene Sentinel is the live room only. Start or join a room in Scene Stager; arriving by a room QR/link lands here to finish joining. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Live room only — start or join in Scene Stager. Sealed on each phone; the relay cannot read it.">Sentinel room — live room</h3>' +
             '<div data-room-home>' +
-            '  <div class="safety-row"><label class="safety-field"><span>Your display name</span>' +
+            /* Start/Join live only in Scene Stager (Jason,
+               2026-12-19). Sentinel with no room points there;
+               the join entry below surfaces only when Stager's
+               Join a room or a room QR/link brings someone here
+               to finish joining — the same Join completing, not
+               a second door. Room options live in Stager too. */
+            '  <div data-room-no-room><p class="safety-hint">No room yet. Start or join in Scene Stager.</p>' +
+            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-go-group>Go to Scene Stager</button></div></div>' +
+            '  <div data-room-join-entry hidden>' +
+            '  <div class="safety-row"><label class="safety-field"><span title="Defaults to the first name in your profile, skipping a leading The. Type here only to override it in this room." data-ui-tooltip="Defaults to your first profile name; type only to override.">Display name in room</span>' +
             '  <input type="text" data-room-name maxlength="40" placeholder="e.g. Alex"></label></div>' +
-            /* One Start, one Join (Jason, 2026-12-19): the maze of
-               create/shell/agenda/scan variants is gone. Start room
-               creates the room and shows its QR; a Setter/Scribe
-               plan loads as agenda automatically when one exists,
-               otherwise guests wait in the lobby. Join a room opens
-               the one join path (scan, photo, typed fallback). */
-            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button>' +
-            '  <button type="button" class="action-btn primary" data-room-join-open title="Scan the host QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
-            '  <details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
-            facilitatorModeHtml() +
-            '    <p class="safety-hint" data-room-agenda-summary></p>' +
-            '    <label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: holding the code is enough)</span></label>' +
-            '    <label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
-            '  </details>' +
             '  <div data-room-join-box hidden>' +
             '    <div class="safety-row"><label class="safety-field"><span>Join as profile</span>' +
             '    <select data-room-join-profile aria-label="Choose which profile joins this room"></select></label></div>' +
@@ -5584,14 +5718,14 @@
             '    <input type="text" data-room-phrase autocomplete="off"></label></div>' +
             '    <div class="safety-row"><button type="button" class="action-btn" data-room-lookup>Look up room</button></div></details>' +
             '    <div data-room-confirm hidden></div>' +
+            '    <div class="safety-row"><button type="button" class="action-btn" data-room-go-group>Go to Scene Stager</button></div>' +
+            '  </div>' +
             '  </div>' +
             '</div>' +
             '<div data-room-live hidden></div>' +
             '<p class="safety-status" role="status" data-room-status></p>' +
             '</section>');
-        var pipeline = host.querySelector(".sx-pipeline-nav");
-        if (pipeline && pipeline.nextSibling) host.insertBefore(card, pipeline.nextSibling);
-        else host.insertBefore(card, host.firstElementChild);
+        host.insertBefore(card, host.firstElementChild);
         ui.root = card;
         wire(card, labels);
         // Prefill the display name from the active profile so a QR
@@ -5606,6 +5740,14 @@
     // records/comments. An OS-camera scan may land in a browser
     // with none of the installed app's profiles; that state is
     // stated plainly instead of silently minting a Guest seat.
+    function setJoinEntryOpen(card, open) {
+        ui.joinEntryOpen = !!open;
+        if (!card) return;
+        var entry = card.querySelector("[data-room-join-entry]");
+        var noRoom = card.querySelector("[data-room-no-room]");
+        if (entry) entry.hidden = !open;
+        if (noRoom) noRoom.hidden = !!open;
+    }
     function maybeAutoJoinFromFragment() {
         var frag = parseFragment();
         if (!frag.room || !frag.k || !ui.root) return false;
@@ -5621,6 +5763,7 @@
                 window.location.pathname + window.location.search);
         } catch (e) { /* address bar keeps the fragment; join still runs */ }
         var card = ui.root;
+        setJoinEntryOpen(card, true);
         card.querySelector("[data-room-join-box]").hidden = false;
         card.querySelector("[data-room-code]").value = frag.room;
         var openSentinel = function (tries) {
@@ -5839,9 +5982,110 @@
         });
         return out;
     }
+    /* Room display name (Jason, 2026-12-19): defaults to the
+       first real name token in the profile name, skipping a
+       leading "The" ("The Exhibitionist Jason" shows as
+       "Exhibitionist", "Jason Mark Wrinkle" as "Jason"). It is
+       not a separate stored setting: the field shows that
+       default, and only typing in it creates an explicit
+       override for this room entry. */
+    function roomDisplayNameFor(profileName, override) {
+        var explicit = String(override || "").trim().replace(/\s+/g, " ");
+        if (explicit) return explicit.slice(0, 40);
+        var tokens = String(profileName || "").trim().split(/\s+/).filter(Boolean);
+        while (tokens.length > 1 &&
+               tokens[0].toLowerCase().replace(/[^a-z]/g, "") === "the") {
+            tokens.shift();
+        }
+        return (tokens[0] || "").slice(0, 40);
+    }
+    function displayNameOverride(card) {
+        var input = card && card.querySelector("[data-room-name]");
+        if (!input || input.getAttribute("data-room-name-explicit") !== "1") return "";
+        return String(input.value || "").trim();
+    }
     function myName(card) {
+        var override = displayNameOverride(card);
+        if (override) return override.slice(0, 40);
+        var picked = selectedJoinProfile(card);
+        if (picked.pid) return roomDisplayNameFor(picked.name) || "Guest";
         var v = (card.querySelector("[data-room-name]").value || "").trim();
         return v || "Guest";
+    }
+    /* Saved-but-not-loaded profiles (Jason, 2026-12-19: a lone
+       profile on the phone, no profiles loaded in the room, and
+       Join insisted on guest): remember-profiles storage holds
+       the person's profile even when nothing is loaded into the
+       store yet (remember off, restore not run, bundle parked
+       for another map). The picker must offer those too, and
+       choosing one loads it — guest is never the only door
+       while a saved named profile sits on the device. */
+    function savedJoinProfiles() {
+        var out = [];
+        try {
+            var raw = window.localStorage.getItem(
+                "sexcapades_2x_remembered_profiles");
+            if (!raw) return out;
+            var payload = JSON.parse(raw);
+            var profiles = payload && payload.profiles &&
+                typeof payload.profiles === "object"
+                ? payload.profiles : payload;
+            if (!profiles || typeof profiles !== "object") return out;
+            var activeSkin = String(window.SX && window.SX.SX_ACTIVE_SKIN ||
+                "").toLowerCase();
+            var byUuid = {};
+            Object.keys(profiles).forEach(function (pid) {
+                var entry = profiles[pid];
+                var data = entry && typeof entry === "object" &&
+                    "data" in entry ? entry.data : entry;
+                if (!data || typeof data !== "object") return;
+                if (data.sampleProfile || data.archetype) return;
+                if (data.pairKind === "group" || data.kind === "group") return;
+                var name = String(data.profileName ||
+                    (data.identity && data.identity.defaultName) || "").trim();
+                if (!name || /^unknown$/i.test(name)) return;
+                var uuid = String((data.identity && data.identity.id) ||
+                    data.profileUuid || "").toLowerCase();
+                var skin = String(data.skin || "").toLowerCase();
+                var cand = { pid: pid, name: name, active: false,
+                    saved: true, skin: skin, uuid: uuid };
+                if (uuid && byUuid[uuid]) {
+                    /* Same person saved for several maps: prefer
+                       this map's copy. */
+                    if (skin && skin === activeSkin &&
+                        byUuid[uuid].skin !== activeSkin) byUuid[uuid] = cand;
+                    return;
+                }
+                if (uuid) byUuid[uuid] = cand;
+                out.push(cand);
+            });
+            out = out.filter(function (c) {
+                return !c.uuid || byUuid[c.uuid] === c;
+            });
+        } catch (e) { /* saved discovery is best-effort */ }
+        return out;
+    }
+    function loadSavedJoinProfile(pick) {
+        if (!pick || !pick.saved) return Promise.resolve(pick && pick.pid);
+        var api = window.Sexcapades2xProfiles;
+        if (!api || typeof api.importData !== "function") {
+            return Promise.resolve(null);
+        }
+        var data = null;
+        try {
+            var payload = JSON.parse(window.localStorage.getItem(
+                "sexcapades_2x_remembered_profiles") || "{}");
+            var profiles = payload && payload.profiles ? payload.profiles : payload;
+            var entry = profiles && profiles[pick.pid];
+            data = entry && typeof entry === "object" && "data" in entry
+                ? entry.data : entry;
+        } catch (e) { data = null; }
+        if (!data) return Promise.resolve(null);
+        return Promise.resolve(api.importData(pick.pid, data,
+            { autoSelect: true, rememberRestore: true }))
+            .then(function (id) {
+                return typeof id === "string" && id ? id : null;
+            }).catch(function () { return null; });
     }
     function joinProfileOptions() {
         var out = [];
@@ -5849,20 +6093,54 @@
             var store = window.FlexcapadesStore;
             var all = store && typeof store.getAllProfiles === "function"
                 ? store.getAllProfiles() : {};
+            var names = window.SX && window.SX.State &&
+                typeof window.SX.State.getNames === "function"
+                ? window.SX.State.getNames() : {};
             var flags = window.SX && window.SX.State &&
                 typeof window.SX.State.getSampleFlags === "function"
                 ? window.SX.State.getSampleFlags() : {};
+            var comparisons = window.SX && window.SX.State &&
+                window.SX.State.raw && window.SX.State.raw.comparisons
+                ? window.SX.State.raw.comparisons : {};
             var activeId = store && typeof store.getActiveProfileId === "function"
                 ? store.getActiveProfileId() : null;
-            Object.keys(all || {}).forEach(function (pid) {
+            /* Eligibility (Jason, 2026-12-19: one profile open on
+               the phone, picker offered only guest): a profile is
+               joinable if it exists in ANY of the records, the
+               name table, or as the active profile — a freshly
+               loaded/imported profile may have a name and be open
+               before its ratings record materializes. Samples/
+               archetypes and pair/group pseudo-profiles never
+               join as a person. */
+            var ids = {};
+            Object.keys(all || {}).forEach(function (pid) { ids[pid] = true; });
+            Object.keys(names || {}).forEach(function (pid) { ids[pid] = true; });
+            if (activeId) ids[activeId] = true;
+            Object.keys(ids).forEach(function (pid) {
                 if (!pid || (flags && flags[pid])) return;
+                var meta = comparisons && comparisons[pid];
+                if (meta && (meta.kind === "group" || meta.isPseudoProfile ||
+                             meta.pairOp)) return;
                 var name = store && typeof store.getProfileName === "function"
                     ? String(store.getProfileName(pid) || "") : "";
+                if (!name && names) name = String(names[pid] || "");
+                if (!name && pid !== activeId) return;
                 out.push({ pid: pid, name: name || "Unnamed profile",
                     active: pid === activeId });
             });
+            var loadedUuids = {};
+            out.forEach(function (o) {
+                var u = profileUuidFor(o.pid);
+                if (u) loadedUuids[String(u).toLowerCase()] = true;
+            });
+            savedJoinProfiles().forEach(function (c) {
+                if (ids[c.pid]) return;
+                if (c.uuid && loadedUuids[c.uuid]) return;
+                out.push(c);
+            });
             out.sort(function (a, b) {
                 if (a.active !== b.active) return a.active ? -1 : 1;
+                if (!!a.saved !== !!b.saved) return a.saved ? 1 : -1;
                 return a.name.localeCompare(b.name);
             });
         } catch (e) { /* picker falls back to new guest below */ }
@@ -5884,9 +6162,23 @@
         if (!sel) return [];
         var prior = sel.value || "";
         var options = joinProfileOptions();
+        /* Refresh fires on focus/pointerdown too (a profile may
+           load after the join box rendered); rebuilding the
+           select under an opening native dropdown can cancel
+           it, so only rebuild when the option set changed. */
+        var sig = options.map(function (o) {
+            return o.pid + "|" + o.name + "|" + (o.active ? 1 : 0) +
+                "|" + (o.saved ? 1 : 0);
+        }).join(";");
+        if (sel.getAttribute("data-options-sig") === sig && prior) {
+            syncJoinNameFromPicker(card);
+            return options;
+        }
+        sel.setAttribute("data-options-sig", sig);
         sel.innerHTML = options.map(function (o) {
             return '<option value="' + esc(o.pid) + '">' + esc(o.name) +
-                (o.active ? " (active)" : "") + "</option>";
+                (o.active ? " (active)" :
+                 o.saved ? " (saved on this device)" : "") + "</option>";
         }).join("") + '<option value="__new__">Join as guest (new profile)</option>';
         /* Named profile is the easy default (Jason, 2026-12-19):
            remembered choice, else active, else first named. Guest
@@ -5901,7 +6193,7 @@
         var hint = card.querySelector("[data-room-join-profile-hint]");
         if (hint) hint.textContent = options.length
             ? "You join, record, and comment as this profile — remembered for next time. Guest is only if none of these is you."
-            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room there; otherwise join here as a guest with your name.";
+            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room in Scene Stager there; otherwise join here as a guest with your name.";
         syncJoinNameFromPicker(card);
         return options;
     }
@@ -5911,13 +6203,18 @@
         var value = sel ? sel.value : "";
         if (!value || value === "__new__") return { pid: null, name: "", isNew: true };
         var hit = joinProfileOptions().filter(function (o) { return o.pid === value; })[0];
-        return hit ? { pid: hit.pid, name: hit.name, isNew: false }
+        return hit ? { pid: hit.pid, name: hit.name, isNew: false,
+                       saved: !!hit.saved, skin: hit.skin || "" }
                    : { pid: null, name: "", isNew: true };
     }
     function syncJoinNameFromPicker(card) {
         var picked = selectedJoinProfile(card);
         var nameInput = card && card.querySelector("[data-room-name]");
-        if (nameInput && picked.pid) nameInput.value = picked.name;
+        /* An explicit override survives picker changes; without
+           one the field always shows the derived default. */
+        if (nameInput && picked.pid && !displayNameOverride(card)) {
+            nameInput.value = roomDisplayNameFor(picked.name);
+        }
         return picked;
     }
     function openJoinScanner() {
@@ -5926,6 +6223,7 @@
         if (!card) return Promise.resolve(false);
         if (window.SX && typeof window.SX.sxOpenSentinel === "function")
             window.SX.sxOpenSentinel();
+        setJoinEntryOpen(card, true);
         card.querySelector("[data-room-join-box]").hidden = false;
         refreshJoinProfilePicker(card);
         if (card.scrollIntoView) card.scrollIntoView({ block: "start" });
@@ -5933,15 +6231,35 @@
     }
 
     function wire(card, labels) {
-        card.querySelector("[data-room-join-open]").addEventListener("click", function () {
-            openJoinScanner();
+        card.querySelector("[data-room-name]").addEventListener("input", function (ev) {
+            /* Typing is the explicit override; clearing the field
+               hands the name back to the derived default. */
+            if (String(ev.target.value || "").trim()) {
+                ev.target.setAttribute("data-room-name-explicit", "1");
+            } else {
+                ev.target.removeAttribute("data-room-name-explicit");
+                syncJoinNameFromPicker(card);
+            }
+        });
+        var joinSel = card.querySelector("[data-room-join-profile]");
+        ["focus", "pointerdown"].forEach(function (evt) {
+            joinSel.addEventListener(evt, function () {
+                refreshJoinProfilePicker(card);
+            });
+        });
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) refreshJoinProfilePicker(card);
+        });
+        window.addEventListener("focus", function () {
+            refreshJoinProfilePicker(card);
         });
         card.querySelector("[data-room-join-profile]").addEventListener("change", function (ev) {
             var sel = ev.target;
             if (sel.value === "__new__") {
                 sel.setAttribute("data-guest-explicit", "1");
                 var nameInput = card.querySelector("[data-room-name]");
-                if (nameInput && isGenericRoomName(nameInput.value)) nameInput.value = "";
+                /* A derived default is not a typed guest name. */
+                if (nameInput && !displayNameOverride(card)) nameInput.value = "";
                 if (nameInput) nameInput.placeholder = "Your name";
             } else {
                 sel.removeAttribute("data-guest-explicit");
@@ -5952,16 +6270,12 @@
             if (preview) {
                 var picked = selectedJoinProfile(card);
                 preview.innerHTML = picked.pid
-                    ? "You will join, record, and comment as <strong>" + esc(picked.name) +
-                      "</strong>. Change Join as profile above if that is not you. "
+                    ? "You will join, record, and comment as <strong>" +
+                      esc(roomDisplayNameFor(picked.name, displayNameOverride(card))) +
+                      "</strong> (profile " + esc(picked.name) +
+                      "). Change Join as profile above if that is not you. "
                     : "Joining as a guest creates a new profile on this device under your name above. ";
             }
-        });
-        var shellBtn = card.querySelector("[data-room-shell]");
-        if (shellBtn) shellBtn.addEventListener("click", function () {
-            card.querySelector("[data-room-join-box]").hidden = true;
-            createRoomShell(card).catch(function (e) {
-                status((e && e.error) || "Could not start the room.", true); });
         });
         card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
             startRoomQrScan(card);
@@ -6012,6 +6326,11 @@
                 return;
             }
             if (t.matches("[data-room-confirm-join]")) { confirmJoin(card); return; }
+            if (t.matches("[data-room-go-group]")) {
+                if (window.SX && typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
+                else { var gi = document.querySelector('#viewNavMenu [data-view-target="scout"]'); if (gi) gi.click(); }
+                return;
+            }
             if (!ui.session) return;
             if (t.matches("[data-room-rate-here]")) { setRatingParticipation(true); return; }
             if (t.matches("[data-room-console-only]")) { setRatingParticipation(false); return; }
@@ -6152,10 +6471,6 @@
                 else status("Enter exactly " + (pitem ? pitem.count : "") + " dice, each within its sides.", true);
             }
             else if (t.matches("[data-room-refresh-expected]")) refreshExpectedGroupToRoom().then(function () { status("Expected group sent to the room lobby."); });
-            else if (t.matches("[data-room-go-group]")) {
-                if (window.SX && typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
-                else { var gi = document.querySelector('#viewNavMenu [data-view-target="scout"]'); if (gi) gi.click(); }
-            }
             else if (t.matches("[data-room-prereg-confirm]")) confirmPreregBinding(t.getAttribute("data-room-prereg-confirm"));
             else if (t.matches("[data-room-prereg-confirm-select]")) {
                 var psel = card.querySelector("[data-room-prereg-select]");
@@ -6292,7 +6607,8 @@
 
     function useAgenda(card, opts) {
         var agenda = collectAgenda();
-        var summary = card.querySelector("[data-room-agenda-summary]");
+        var summary = (typeof document !== "undefined" && document.querySelector("[data-room-agenda-summary]")) ||
+            (card && card.querySelector("[data-room-agenda-summary]"));
         if (!agenda) {
             ui.pendingAgenda = null;
             if (summary) summary.textContent = "No Setter/Scribe agenda found yet — prepare a timed plan or Scribe scope first.";
@@ -6633,8 +6949,12 @@
         if (!opts.shellOnly && !agenda) { status("No Setter/Scribe plan yet — create the room shell, plan in Setter/Scribe, and it loads automatically on entry/start.", true); return Promise.resolve(); }
         var questions = agenda ? agendaQuestions(agenda) : [];
         if (!opts.shellOnly && !questions.length) { status("That plan has no topics yet — add topics in Setter/Scribe first.", true); return Promise.resolve(); }
-        var approval = card.querySelector("[data-room-approval]").checked;
-        var distribution = card.querySelector("[data-room-everyone]").checked ? "everyone" : "host";
+        /* Room options live with Start room in Scene Stager;
+           absent options mean the plain defaults. */
+        var approvalEl = typeof document !== "undefined" && document.querySelector("[data-room-approval]");
+        var everyoneEl = typeof document !== "undefined" && document.querySelector("[data-room-everyone]");
+        var approval = !!(approvalEl && approvalEl.checked);
+        var distribution = everyoneEl && everyoneEl.checked ? "everyone" : "host";
         var s = new Session("host");
         s.code = roomCode();
         s.questions = questions;
@@ -6642,6 +6962,7 @@
         s.lobby = !!opts.shellOnly && !agenda;
         s.hostId = s.me;
         s.name = myName(card);
+        s.displayNameExplicit = !!displayNameOverride(card);
         /* Host device defaults to console only (Jason,
            2026-12-19): running the room needs no profile, so
            opening it creates/selects/claims none. The host may
@@ -6776,14 +7097,18 @@
                 '<p class="safety-hint">Room <strong>' + esc(code) + '</strong>, hosted by <strong>' + esc(info.hostName || "the host") + '</strong>. ' +
                 '<span data-room-join-preview>' +
                 (joinIdentityPreview.pid
-                    ? "You will join, record, and comment as <strong>" + esc(joinIdentityPreview.name) +
-                      "</strong>. Change Join as profile above if that is not you. "
+                    ? "You will join, record, and comment as <strong>" +
+                      esc(roomDisplayNameFor(joinIdentityPreview.name,
+                          displayNameOverride(ui.root))) +
+                      "</strong> (profile " + esc(joinIdentityPreview.name) +
+                      "). Change Join as profile above if that is not you. "
                     : "Joining as a guest creates a new profile on this device under your name above. ") +
                 "</span>" +
-                "Your ratings are <strong>private by default</strong> — joining shares nothing. " +
+                "By default your profile name and <strong>agenda-topic ratings are relayed to the host</strong> and load in the host interface — other guests never receive yours. " +
+                "Tick Private or Veil below to stop that, widen or revoke sharing any time inside the room" +
                 (roomShareCeiling(info) === "group"
-                    ? "Inside the room you may opt in to share agenda-topic ratings (or explicitly all-map) with the host or the whole group, and revoke any time."
-                    : "Inside the room you may opt in to share agenda-topic ratings (or explicitly all-map) with the host only, and revoke any time; other guests never receive yours.") + " " +
+                    ? " (whole-group and all-map sharing are explicit choices there)."
+                    : " (all-map sharing is an explicit choice there).") + " " +
                 (info.approval ? "The host approves each joiner before they take part."
                                : "Holding the code is enough to join.") +
                 (s.agenda ? " Agenda: <strong>" + esc(s.agenda.source) + "</strong>, " +
@@ -6798,6 +7123,7 @@
                       }).join("") + "</select></label>" +
                       ''
                     : "") +
+                '<label class="safety-pre-item"><input type="checkbox" data-room-private> <span>Private: do not relay my profile to the host</span></label>' +
                 '<label class="safety-pre-item"><input type="checkbox" data-room-veil> <span>Veil: keep my values and completion private — this overrides any sharing choice</span></label>' +
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-confirm-join>Join this room</button></div>';
             status(opts.fromQr ? "QR captured. Choose Join as profile, then tap Join this room." : "Choose Join as profile, check the room details, then join.");
@@ -6848,6 +7174,21 @@
             return;
         }
         var pickedProfile = selectedJoinProfile(card);
+        if (pickedProfile.pid && pickedProfile.saved) {
+            status("Loading your saved profile " + pickedProfile.name + "…");
+            loadSavedJoinProfile(pickedProfile).then(function (loadedId) {
+                if (!loadedId) {
+                    status("Your saved profile could not be loaded here — open it from the profile tabs first, then join. Nothing was created for you.", true);
+                    return;
+                }
+                rememberJoinProfilePid(loadedId);
+                refreshJoinProfilePicker(card);
+                var sel = card.querySelector("[data-room-join-profile]");
+                if (sel) sel.value = loadedId;
+                confirmJoin(card);
+            });
+            return;
+        }
         if (!pickedProfile.pid && isGenericRoomName(myName(card))) {
             status("Type your name above first — a guest profile is created under your name, never Guest-XXXX.", true);
             var guestName = card.querySelector("[data-room-name]");
@@ -6864,14 +7205,18 @@
                     typeof window.SX.State.setActiveProfileId === "function")
                     window.SX.State.setActiveProfileId(pickedProfile.pid);
             } catch (e) { /* identity check below reports the truth */ }
-            var pickedName = card.querySelector("[data-room-name]");
-            if (pickedName) pickedName.value = pickedProfile.name;
         }
         s.name = myName(card);
+        s.displayNameExplicit = !!displayNameOverride(card);
         s.ratingParticipation = true;
         var joinIdentity = ensureOwnRecordingProfile(s.name,
             { forceNew: pickedProfile.isNew, createExplicit: pickedProfile.isNew });
-        if (joinIdentity && joinIdentity.name) s.name = joinIdentity.name;
+        /* The seat keeps the room display name (derived default
+           or explicit override); the profile's full name never
+           replaces it. */
+        if (isGenericRoomName(s.name) && joinIdentity && joinIdentity.name) {
+            s.name = roomDisplayNameFor(joinIdentity.name);
+        }
         s.profileUuid = joinIdentity && joinIdentity.uuid || null;
         var seat = seatIdFor("client", s.code, joinIdentity);
         s.me = seat.id; s.resumedSeat = seat.resumed;
@@ -6883,9 +7228,11 @@
         if (s.preregEntryId) persistPreregClaim(s.code, s.profileUuid, s.preregEntryId);
         var veilBox = card.querySelector("[data-room-veil]");
         s.veil = !!(veilBox && veilBox.checked);
-        s.share = normalizeShareConsent(
-            { audience: "private", scope: "agenda", veiled: s.veil, seq: 0 }, s.info);
-        s.shareSeq = 0;
+        var privateBox = card.querySelector("[data-room-private]");
+        s.share = defaultJoinShareConsent(s.info, s.hostId,
+            { veiled: s.veil,
+              privateChoice: !!(privateBox && privateBox.checked) });
+        s.shareSeq = s.share.seq;
         s.onNewAdmitted = function () { sendShareSnapshot(s); };
         makeKeyPair().then(function (pair) {
             s.pair = pair;
@@ -6905,11 +7252,17 @@
             self.consoleOnly = false;
             self.share = cloneJson(s.share); self.veil = s.veil;
             if (!s.info.approval) { s.admitted = true; self.admitted = true; }
+            if (s.admitted && s.share.audience !== "private" && !s.veil) {
+                s._shareSentOnAdmit = true;
+                sendShareSnapshot(s);
+            }
             s.startPolling();
             renderLive();
             status((s.resumedSeat ? "Welcome back — same seat resumed as " + s.name + ". " : "") +
                 (s.info.approval && !s.admitted ? "Waiting for the host to approve you… " : "You are in. Follow the host's step. ") +
-                "Your ratings are private unless you opt in to sharing below.");
+                (s.share.audience === "private" || s.veil
+                    ? "Your profile is not relayed to the host."
+                    : "Your profile and agenda-topic ratings are relayed to the host by default; revoke or widen sharing below."));
         }).catch(function (e) {
             // Roster cap (402) and other refusals land here with the
             // relay's plain-words prompt, buy link included.
@@ -7211,7 +7564,7 @@
         s.stopPolling();
         relay({ action: "close", room: s.code, host: s.me }).then(function () {
             endPrivateSession(s);
-            ui.session = null; ui.renderSig = "";
+            ui.session = null; ui.renderSig = ""; ui.joinEntryOpen = false;
             renderLive();
             status("Room closed. Its sealed mail was deleted from the relay.");
         });
@@ -7229,7 +7582,7 @@
             .catch(function () {}).then(function () {
             s.stopPolling();
             endPrivateSession(s);
-            ui.session = null; ui.renderSig = "";
+            ui.session = null; ui.renderSig = ""; ui.joinEntryOpen = false;
             renderLive();
             status(successorId
                 ? "You left the room. It persists, and the next admitted person inherits the host controls — host-only sharing does not transfer."
@@ -7275,7 +7628,10 @@
             chain = chain.then(function () {
                 return postSharePayload(s, "profile", {
                     name: s.name,
-                    profile: { name: s.name, ratings: part, details: i === 0 ? ownProfileDetails(consent) : {} },
+                    profile: { name: s.name,
+                        fullName: (ownProfileIdentity() || {}).name || s.name,
+                        uuid: s.profileUuid || null,
+                        ratings: part, details: i === 0 ? ownProfileDetails(consent) : {} },
                     share: cloneJson(consent),
                     chunk: { index: i, count: chunks.length }
                 });
@@ -7330,7 +7686,7 @@
                 ? "Veil on — your ratings, profile details and completion are private; any shared room copy was revoked."
                 : next.audience === "private"
                     ? "Rating sharing revoked — your ratings are private in this room."
-                    : "Sharing opted in: " + shareConsentLabel(next) +
+                    : "Sharing set: " + shareConsentLabel(next) +
                         ". You can revoke any time.");
             renderLive(true);
             return Object.assign({ ok: true, share: cloneJson(next) }, res || {});
@@ -7944,7 +8300,7 @@
             .filter(function (m) { return m.admitted && !m.consoleOnly; });
         var lines = [];
         lines.push("Device room: " + (s.role === "host" ? "host phone" : "joined phone") +
-            "; rating sharing=private by default, opt-in ceiling=" +
+            "; client profiles relay to host by default (agenda scope), sharing ceiling=" +
             roomShareCeiling(s.info) +
             "; agenda=" + (s.agenda ? s.agenda.source : "manual questions") +
             (s.agenda && s.agenda.operation ? "; operation=" + s.agenda.operation : ""));
@@ -8263,7 +8619,7 @@
                 ? "HOST CONSOLE ONLY: the host device running this room claims no rating profile. Never ask that device to rate, confirm a ghost, tag reasons, or export a receipt, and never record a rating for the host console. Participants rate on their own phones; the host person may also be a participant from another phone if that seat is live."
                 : "",
             skin === "sexcapades"
-                ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Ratings stay private by default; never pressure anyone to share, and consent to discuss a topic is never consent to do anything else."
+                ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Client profiles relay to the host by default within the allowed extent; never pressure anyone to share wider, and consent to discuss a topic is never consent to do anything else."
                 : "",
             "",
             "FACILITATOR VOICE BRIDGE — your chat prose does NOT reach the room by itself. Every reply meant for the room must ALSO be sent with speak_to_room(text=<the exact words to say aloud, plain speech, no markdown, no IDs, no machine blocks>, client_id=<stable id>, room_binding=\"" + bindingArg + "\") so the host device synthesizes it into the LiveKit voice room as the Facilitator. Keep each call to a few sentences (split long replies into sequential calls). Before each reply, call room_status and address picked_up_comments (hold-to-talk transcripts) by sender name. Verify speech_sync in room_status; posted_pending_host_ack means not yet accepted by the host device, and even confirmed means queued on the host device — never claim the room heard you unless the host confirms the bridge is on. Topic changes still require show_topic first, then speak_to_room.",
@@ -8318,7 +8674,7 @@
             .filter(function (m) { return m.admitted && !m.consoleOnly; });
         var tally = nudgeTally(s);
         var lines = [];
-        lines.push("Device room (aggregate only): rating sharing=private by default, opt-in ceiling=" +
+        lines.push("Device room (aggregate only): client profiles relay to host by default (agenda scope), sharing ceiling=" +
             roomShareCeiling(s.info) +
             "; agenda=" + (s.agenda ? s.agenda.source : "manual questions") +
             (s.agenda && s.agenda.operation ? "; operation=" + s.agenda.operation : "") +
@@ -10665,7 +11021,7 @@
         var consent = normalizeShareConsent(s.share, s.info);
         var ceiling = roomShareCeiling(s.info);
         var audienceOptions = '<option value="private"' +
-            (consent.audience === "private" ? " selected" : "") + '>Private — share nothing (default)</option>';
+            (consent.audience === "private" ? " selected" : "") + '>Private — share nothing</option>';
         if (s.role !== "host") {
             audienceOptions += '<option value="host"' +
                 (consent.audience === "host" ? " selected" : "") + '>Host only</option>';
@@ -10675,9 +11031,9 @@
                 (consent.audience === "group" ? " selected" : "") + '>Whole group</option>';
         }
         return '<div data-room-sharing style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong title="Private by default. Opt in only if you want ' +
+            '<p class="safety-hint" style="margin-top:0"><strong title="Client profiles relay to the host by default within the allowed extent. Change or revoke here; share wider only if you want ' +
             (ceiling === "group" ? 'the host or whole group' : 'the host') +
-            ' to see your ratings. Agenda topics only unless you explicitly choose all-map. Veil overrides sharing. Revoke any time; revoking clears the shared room copy." data-ui-tooltip="Private by default \u2014 opt in to share with ' +
+            ' to see your ratings. Agenda topics only unless you explicitly choose all-map. Veil overrides sharing. Revoke any time; revoking clears the shared room copy." data-ui-tooltip="Relayed to the host by default \u2014 change, widen, or revoke; share with ' +
             (ceiling === "group" ? 'the host or whole group' : 'the host') +
             '; Veil overrides; revoke clears the shared copy.">Rating sharing</strong></p>' +
             '<div class="safety-row">' +
@@ -11068,6 +11424,7 @@
         if (!s) {
             setGuestFocus(false);
             live.hidden = true; home.hidden = false; ui.renderSig = "";
+            setJoinEntryOpen(card, !!ui.joinEntryOpen);
             if (ui.clockTimer) { clearInterval(ui.clockTimer); ui.clockTimer = null; }
             return;
         }
@@ -11129,12 +11486,12 @@
                     : s.role === "host" ? '<strong>Host controls inherited</strong> — the QR/link below still joins this room'
                     : 'hosted by ' + esc(s.info.hostName || "the host")) + '<br>' +
                 (s.info.approval ? "Joiners wait for approval. " : "Holding the code is enough to join. ") +
-                "Ratings are private by default; participants may opt in to share with " +
-                (roomShareCeiling(s.info) === "group" ? "the host or the whole group." : "the host only.") + "</p>" +
+                "Client profiles relay to the host by default (agenda topics) and load here; participants may go private/Veil or share wider with " +
+                (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.") + "</p>" +
                 '<div data-room-qr></div><p class="safety-hint" data-room-link></p>';
         } else {
             headerHtml += '<p class="safety-hint">Room <strong>' + esc(s.code) + '</strong> · hosted by ' + esc(s.info.hostName || "the host") + " · " +
-                "ratings private by default; opt-in sharing with " +
+                "your profile relays to the host by default (agenda topics); change or widen sharing with " +
                 (roomShareCeiling(s.info) === "group" ? "host or group" : "host only") +
                 (s.admitted ? "" : " · <strong>waiting for host approval</strong>") + "</p>";
         }
@@ -11270,7 +11627,7 @@
             if (s.role === "host" || s.admitted) {
                 if (isMapTopic(q2.id)) {
                     topicHtml += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>' +
-                        (pid ? '<p class="safety-hint" title="Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is shared sealed only if you opted in below." data-ui-tooltip="Seeded from your profile; moving saves; shared sealed only if you opted in.">Your widget</p>'
+                        (pid ? '<p class="safety-hint" title="Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is relayed to the host within your sharing extent below." data-ui-tooltip="Seeded from your profile; moving saves; relayed within your sharing extent.">Your widget</p>'
                             : isConsoleOnly(s) ? '<p class="safety-hint" data-room-console-widget>Console view — this device is not rating. Participants rate this topic on their phones.</p>' : "");
                     topicHtml += proposedTopicPanelHtml(s, q2.id);
                     topicHtml += ghostPanelHtml(s, q2.id);
@@ -11520,7 +11877,9 @@
         parseRoomQrPayload: parseRoomQrPayload, acceptRoomQrPayload: acceptRoomQrPayload,
         startRoomQrScan: startRoomQrScan, stopRoomQrScan: stopRoomQrScan,
         openJoinScanner: openJoinScanner, joinProfileOptions: joinProfileOptions,
+        savedJoinProfiles: savedJoinProfiles,
         refreshJoinProfilePicker: refreshJoinProfilePicker, selectedJoinProfile: selectedJoinProfile,
+        roomDisplayNameFor: roomDisplayNameFor,
         decodeRoomQrPhoto: decodeRoomQrPhoto,
         normalizeAgenda: normalizeAgenda, agendaQuestions: agendaQuestions,
         normalizeReasonRef: normalizeReasonRef,
@@ -11577,7 +11936,8 @@
         shareScopeAllows: shareScopeAllows,
         shareRecipientAllows: shareRecipientAllows,
         shareAllowsTopic: shareAllowsTopic,
-        shareConsentLabel: shareConsentLabel, sanitizeProfileDetails: sanitizeProfileDetails, normalizeShareConsent: normalizeShareConsent, PROFILE_DETAIL_FIELDS: PROFILE_DETAIL_FIELDS,
+        shareConsentLabel: shareConsentLabel, defaultJoinShareConsent: defaultJoinShareConsent,
+        hostLoadClientProfile: hostLoadClientProfile, sanitizeProfileDetails: sanitizeProfileDetails, normalizeShareConsent: normalizeShareConsent, PROFILE_DETAIL_FIELDS: PROFILE_DETAIL_FIELDS,
         ownSharedRatings: ownSharedRatings,
         sendShareSnapshot: sendShareSnapshot,
         setSharing: setSharing,
