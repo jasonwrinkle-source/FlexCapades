@@ -539,10 +539,10 @@
             }
             const offerMatch = i.match(/profile-offer\/#([A-Za-z0-9_-]+)/);
             if (offerMatch) {
-                // Load from Discord: the sync card itself. Steward seals
+                // Load via Steward: the sync card itself. Steward seals
                 // the profile to this device and it imports in one step.
                 const got = await sxLoadFromDiscord(offerMatch[1]);
-                const msg = `Loaded ${got.name || "profile"} from Discord via QR key.`;
+                const msg = `Loaded ${got.name || "profile"} via Steward QR key.`;
                 Sg.open && sxCloseModalDialog(Sg);
                 sxSetImportStatus(msg, "success"), sxShowStatusToast(msg);
                 return got.id;
@@ -663,7 +663,7 @@
         }
         window.SX.sxDiscordOfferViaQr = sxDiscordOfferViaQr;
 
-        // Share to Discord / Load from Discord / QR keys (2026-12-19):
+        // Share via Steward / Load via Steward / QR keys (2026-12-19):
         // preferred sharing path. Share pushes the profile (avatar +
         // attached images inside) directly to Steward's mailbox over
         // HTTPS, device-signed; auto-update re-pushes on change. QR
@@ -671,7 +671,7 @@
         // (reusable, revocable, different cards) and temporary
         // phone-display keys (hours, one claim). Minting pushes the
         // key to Steward at once; pushes queue in local storage and
-        // retry while Steward/the VM is down. Load from Discord is
+        // retry while Steward/the VM is down. Load via Steward is
         // the sync card itself: scan/paste a QR key, Steward seals
         // the profile to this device, it imports in one step. No
         // recipient text key needed — the QR key is the secret, and
@@ -690,7 +690,7 @@
         }
         // Sharing window (2026-12-19): the owner's standing terms,
         // set in Edit profile, surfaced in About, used as the
-        // defaults in the Share to Discord dialog.
+        // defaults in the Share via Steward dialog.
         const SX_SHARING_WINDOW_KEY = "sxSharingWindowV1";
         function sxSharingWindow() {
             const w = sxLocalJson(SX_SHARING_WINDOW_KEY, {});
@@ -760,7 +760,7 @@
             if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
             const api = window.SX.sxSentinelRoom;
             const skin = sxActiveSkin();
-            if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never shared to Discord — share that map privately.");
+            if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never shared via Steward — share that map privately.");
             const record = sxBuildProfileRecord(pid, false);
             const profileId = record.profileUuid || record.identity && record.identity.id;
             const plainJson = JSON.stringify(record);
@@ -823,7 +823,7 @@
             if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
             const api = window.SX.sxSentinelRoom;
             const skin = sxActiveSkin();
-            if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never offered on Discord.");
+            if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never offered via Steward.");
             const record = sxBuildProfileRecord(pid, true);
             const profileId = record.profileUuid || record.identity && record.identity.id;
             const mode = opts.mode === "permanent" ? "permanent" : "temporary";
@@ -920,8 +920,8 @@
                 autoUpdate: mine.autoUpdate !== false });
         }
         window.SX.sxRestoreDiscordShare = sxRestoreDiscordShare;
-        // One dialog: Share to Discord (preferred), QR keys tap-through
-        // (permanent cards + temporary), Load from Discord.
+        // One dialog: Share via Steward (preferred), QR keys tap-through
+        // (permanent cards + temporary), Load via Steward.
         async function sxDiscordShareDialog(pid) {
             if (!pid || !vt[pid]) return;
             const record = sxBuildProfileRecord(pid, true);
@@ -929,7 +929,7 @@
             const settings = (sxLocalJson(SX_DISCORD_SHARE_KEY, {}))[profileId] || {};
             const dlg = document.createElement("dialog");
             dlg.className = "sx-qr-sync-dialog";
-            dlg.innerHTML = `<h2>Share to Discord</h2>
+            dlg.innerHTML = `<h2>Share via Steward</h2>
                 <p>The preferred way to share this profile: it pushes straight
                 to Steward (avatar and attached images ride inside), and
                 auto-update keeps Steward's copy current. QR keys below let
@@ -951,7 +951,7 @@
                 <p>Steward stores the profile encrypted. After the view
                 window, Steward stops serving it and the app refuses to
                 open copies already loaded.</p>
-                <p><button type="button" data-share-go class="action-btn primary">Share to Discord</button></p>
+                <p><button type="button" data-share-go class="action-btn primary">Share via Steward</button></p>
                 <h3>QR keys</h3>
                 <div data-key-list></div>
                 <p><button type="button" data-key-prev>‹ Prev key</button>
@@ -979,17 +979,17 @@
                 <h3>Who got copies</h3>
                 <div data-claim-list>Not checked yet.</div>
                 <p><button type="button" data-claims-go class="action-btn">Who got copies?</button>
-                <button type="button" data-revoke-share>Revoke Discord share</button>
+                <button type="button" data-revoke-share>Revoke Steward share</button>
                 <button type="button" data-restore-share>Restore share (un-revoke)</button></p>
                 <p>Revoking deletes Steward's copy and revokes every QR key.
                 Copies already loaded into someone's app cannot be clawed
                 back — a view-until window is what governs those.
                 Restoring re-shares under your saved terms; QR keys stay
                 revoked until you un-revoke them one by one.</p>
-                <h3>Load from Discord</h3>
+                <h3>Load via Steward</h3>
                 <p>Scan a sync card with + → Scan / Import, or paste its QR key here:</p>
                 <label>QR key <input type="text" data-load-code autocomplete="off"/></label>
-                <p><button type="button" data-load-go class="action-btn">Load from Discord</button></p>
+                <p><button type="button" data-load-go class="action-btn">Load via Steward</button></p>
                 <p class="sx-offer-status" role="status"></p>
                 <div><button type="button" data-share-close>Done</button></div>`;
             document.body.appendChild(dlg);

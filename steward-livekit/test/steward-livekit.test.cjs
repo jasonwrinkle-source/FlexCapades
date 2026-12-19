@@ -4,10 +4,12 @@ const assert = require("node:assert");
 const { TenantAdmin, RateLimiter } = require("../src/tenant-admin.js");
 const { MicConsent, UsageLimits } = require("../src/consent-limits.js");
 const { FacilitatorWorker } = require("../src/facilitator-worker.js");
-const { verifyPinnedClient, validateProviderConfig,
+const { PIN, verifyPinnedClient, validateProviderConfig,
   connectionTest, fallbackDecision } = require("../src/client-provider.js");
 const { renameLabels, audit } = require("../src/steward-naming.js");
 const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
 
 test("tenant secrets never serialize; isolation, rotation, revocation", () => {
   const a = new TenantAdmin();
@@ -57,8 +59,27 @@ test("facilitator worker scope isolation and Veiled anonymity", async () => {
   await assert.rejects(() => w.mcpCall("show_topic", { scope: "group-3" }),
     /cross_scope/);
   await assert.rejects(() => w.mcpCall("delete_room"), /allowlist/);
-  const out = await w.turn("x", { veiled: true, name: "Real Name" });
+  // Default skin is vanilla: isolation must not depend on skin.
+  assert.strictEqual(w.skin, "vanilla");
+  await assert.rejects(() => w.turn("x",
+    { voiceRoom: "capades-K7QX-group-3", name: "Wrong Group",
+      nameSharedScopes: ["group-2"] }), /wrong_voice_room/);
+  await assert.rejects(() => w.turn("x",
+    { name: "Missing Room", nameSharedScopes: ["group-2"] }),
+    /wrong_voice_room/);
+  const out = await w.turn("x", { voiceRoom: w.voiceRoom,
+    veiled: true, name: "Real Name", nameSharedScopes: ["group-2"] });
   assert.strictEqual(out.speech, "audio:hi a participant");
+  // Speaker name only when shared in this exact scope.
+  const unshared = await w.turn("x", { voiceRoom: w.voiceRoom,
+    name: "Private Name" });
+  assert.strictEqual(unshared.speech, "audio:hi a participant");
+  const otherScope = await w.turn("x", { voiceRoom: w.voiceRoom,
+    name: "Whole Only", nameSharedScopes: ["whole"] });
+  assert.strictEqual(otherScope.speech, "audio:hi a participant");
+  const shared = await w.turn("x", { voiceRoom: w.voiceRoom,
+    name: "Shared Name", nameSharedScopes: ["group-2"] });
+  assert.strictEqual(shared.speech, "audio:hi Shared Name");
 });
 test("pinned client, provider config, connection test, fallback", async () => {
   const bundle = Buffer.from("bundle-bytes");
@@ -67,7 +88,18 @@ test("pinned client, provider config, connection test, fallback", async () => {
   assert.ok(verifyPinnedClient(bundle, pin).ok);
   assert.strictEqual(verifyPinnedClient(Buffer.from("tampered"), pin).reason,
     "client_hash_mismatch");
-  assert.strictEqual(verifyPinnedClient(bundle).reason, "client_not_vendored");
+  assert.strictEqual(verifyPinnedClient(bundle,
+    { version: "x", sha256: null }).reason, "client_not_vendored");
+  assert.strictEqual(verifyPinnedClient(bundle,
+    { version: "x", sha256: "placeholder" }).reason,
+    "client_not_vendored");
+  // The shipped pin is the real vendored bundle, byte-for-byte.
+  const vendored = fs.readFileSync(path.join(__dirname, "..", "..",
+    PIN.path));
+  assert.strictEqual(crypto.createHash("sha256").update(vendored)
+    .digest("hex"), PIN.sha256);
+  assert.deepStrictEqual(verifyPinnedClient(vendored),
+    { ok: true, version: PIN.version });
   assert.deepStrictEqual(validateProviderConfig(
     { provider: "anthropic", apiKey: "secret" }),
     { provider: "anthropic", configured: true });
@@ -82,10 +114,12 @@ test("pinned client, provider config, connection test, fallback", async () => {
     clientOk: true, limitsOk: true, consent: "prompted" }).mode, "listen_only");
 });
 test("Steward rename touches labels only, contracts preserved", () => {
-  const before = "Share to Discord / Load from Discord via api/voice-token.php " +
+  const before = "Share to Discord / Load from Discord / Scan to load from Discord / Revoke Discord share via api/voice-token.php " +
     "room capades-K7QX-whole command /topic";
   const after = renameLabels(before);
   assert.match(after, /Share via Steward/);
+  assert.match(after, /Scan to load via Steward/);
+  assert.match(after, /Revoke Steward share/);
   assert.ok(audit(before, after).ok);
   assert.ok(!audit(before, after.replace("voice-token.php", "steward.php")).ok);
 });

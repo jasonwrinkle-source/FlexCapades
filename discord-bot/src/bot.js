@@ -39,7 +39,7 @@ const profileDir = process.env.CAPADES_PROFILE_DIR ||
 const profiles = new ProfileStore(profileDir);
 const offers = new OfferStore(profileDir);
 const tiers = new TierStore(join(profileDir, '..'));
-// Steward mailbox: "Share to Discord" pushes from the app land here
+// Steward mailbox: "Share via Steward" pushes from the app land here
 // (the bot is outbound-only, so capades.io holds the mailbox and this
 // bot proxies claims, gets, and QR-key tracking from Discord).
 const mailboxUrl = process.env.CAPADES_MAILBOX_URL ||
@@ -296,10 +296,10 @@ async function profileCommand(ix, sub) {
       try {
         const got = await mailbox({ action: 'fetch-discord', discordUserId: target.id, claimerDiscordUserId: ix.user.id });
         const buf = Buffer.from(got.profileJson, 'utf8');
-        return ix.reply({ content: `**${got.name}** [${(got.skins || [got.skin]).join(', ')}] — shared to Discord from the app. Save the file, then in the app: + → Scan / Import.`,
+        return ix.reply({ content: `**${got.name}** [${(got.skins || [got.skin]).join(', ')}] — shared via Steward from the app. Save the file, then in the app: + → Scan / Import.`,
           files: [new AttachmentBuilder(buf, { name: 'profile.capadesio' })], ephemeral: true });
       } catch { /* fall through to the plain message */ }
-      return ix.reply({ content: target.id === ix.user.id ? 'No profile stored yet — Share to Discord in the app, or /profile share here.' : 'That member has not shared a profile here.', ephemeral: true });
+      return ix.reply({ content: target.id === ix.user.id ? 'No profile stored yet — Share via Steward in the app, or /profile share here.' : 'That member has not shared a profile here.', ephemeral: true });
     }
     if (!canFetch(record, ix.user.id)) return ix.reply({ content: 'That profile is private — only its owner can fetch it.', ephemeral: true });
     if (target.id !== ix.user.id)
@@ -397,8 +397,8 @@ async function profileCommand(ix, sub) {
       ` · ${k.claims} claim${k.claims === 1 ? '' : 's'}` +
       (k.mode === 'temporary' && k.exp ? ` · expires ${new Date(k.exp).toLocaleString()}` : ''));
     await ix.editReply(lines.length
-      ? `QR keys Steward tracks for you:\n${lines.join('\n')}\nMint, revoke, and un-revoke them in the app: Edit profile → Share to Discord → QR keys.`
-      : 'No QR keys tracked for you yet — mint them in the app: Edit profile → Share to Discord → QR keys. (Bind your Discord user ID there so Steward can list yours.)');
+      ? `QR keys Steward tracks for you:\n${lines.join('\n')}\nMint, revoke, and un-revoke them in the app: Edit profile → Share via Steward → QR keys.`
+      : 'No QR keys tracked for you yet — mint them in the app: Edit profile → Share via Steward → QR keys. (Bind your Discord user ID there so Steward can list yours.)');
   } else if (sub === 'claims') {
     await ix.deferReply({ ephemeral: true });
     const record = await profiles.load(guildId, ix.user.id);
@@ -417,8 +417,8 @@ async function profileCommand(ix, sub) {
   } else if (sub === 'revoke') {
     const gone = await profiles.remove(guildId, ix.user.id);
     await ix.reply({ content: gone
-      ? 'Revoked — Steward deleted its stored copy and will serve no more. Copies already loaded cannot be clawed back; a view-until window governs those. App-shared copies: revoke in Edit profile → Share to Discord.'
-      : 'Nothing stored to revoke. App-shared copies: revoke in Edit profile → Share to Discord.', ephemeral: true });
+      ? 'Revoked — Steward deleted its stored copy and will serve no more. Copies already loaded cannot be clawed back; a view-until window governs those. App-shared copies: revoke in Edit profile → Share via Steward.'
+      : 'Nothing stored to revoke. App-shared copies: revoke in Edit profile → Share via Steward.', ephemeral: true });
   } else if (sub === 'unrevoke') {
     const record = await profiles.load(guildId, ix.user.id).catch(() => null);
     if (record && record.scope !== 'server') {
@@ -427,7 +427,7 @@ async function profileCommand(ix, sub) {
     } else if (record) {
       await ix.reply({ content: 'Your stored profile is already shared with the server — nothing to un-revoke.', ephemeral: true });
     } else {
-      await ix.reply({ content: 'No stored copy to un-revoke: revoking deleted it. Re-share with /profile share, or restore an app share in Edit profile → Share to Discord → Restore share (un-revoke). QR keys un-revoke there too, one by one.', ephemeral: true });
+      await ix.reply({ content: 'No stored copy to un-revoke: revoking deleted it. Re-share with /profile share, or restore an app share in Edit profile → Share via Steward → Restore share (un-revoke). QR keys un-revoke there too, one by one.', ephemeral: true });
     }
   } else if (sub === 'delete') {
     const gone = await profiles.remove(guildId, ix.user.id);

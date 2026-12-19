@@ -4,11 +4,18 @@
    never loaded; the room runs nonvoice instead. Provider keys
    are server-side only and redacted in every view. */
 const crypto = require("node:crypto");
-const PIN = { name: "livekit-client", version: "2.9.0",
-  sha256: null }; // filled at vendoring time from the real bundle
+/* Real vendored bundle only: livekit-client 2.26.3
+   dist/livekit-client.umd.js, copied byte-for-byte to
+   app/vendor/livekit-client.umd.js (Apache-2.0 license beside it).
+   No placeholder pin is ever accepted. */
+const PIN = { name: "livekit-client", version: "2.26.3",
+  path: "app/vendor/livekit-client.umd.js",
+  sha256: "d82d9d2075fd0b0dfb28d3f00f2e6149932f2f04289f00c29f0bbb18cc246eac" };
 function verifyPinnedClient(bundleBytes, pin = PIN) {
-  if (!pin.sha256) return { ok: false, fallback: "nonvoice",
-    reason: "client_not_vendored" };
+  if (!pin || !pin.version || !/^[0-9a-f]{64}$/.test(pin.sha256 || "") ||
+      !bundleBytes || !bundleBytes.length)
+    return { ok: false, fallback: "nonvoice",
+      reason: "client_not_vendored" };
   const got = crypto.createHash("sha256").update(bundleBytes).digest("hex");
   return got === pin.sha256 ? { ok: true, version: pin.version }
     : { ok: false, fallback: "nonvoice", reason: "client_hash_mismatch" };

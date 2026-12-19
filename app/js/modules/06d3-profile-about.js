@@ -860,15 +860,15 @@
             syncRow.appendChild(offerBtn);
             const shareBtn = document.createElement("button");
             shareBtn.type = "button"; shareBtn.className = "action-btn primary";
-            shareBtn.textContent = "Share to Discord";
-            shareBtn.title = "Preferred sharing: push this profile to Steward, mint permanent sync-card or temporary QR keys, load profiles from Discord.";
+            shareBtn.textContent = "Share via Steward";
+            shareBtn.title = "Preferred sharing: push this profile to Steward, mint permanent sync-card or temporary QR keys, load profiles via Steward.";
             shareBtn.addEventListener("click", () => {
                 if (window.SX.sxDiscordShareDialog) window.SX.sxDiscordShareDialog(Hy);
                 else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxDiscordShareDialog && window.SX.sxDiscordShareDialog(Hy));
             });
             syncRow.appendChild(shareBtn); host.appendChild(syncRow);
             // Sharing window, managed here in Edit profile: standing
-            // terms the Share to Discord dialog starts from.
+            // terms the Share via Steward dialog starts from.
             const winRow = document.createElement("p");
             const winLabel = document.createElement("span");
             winLabel.textContent = "Sharing window — shared copy viewable ";
@@ -895,7 +895,7 @@
             lifeSel.addEventListener("change", saveWin);
             winRow.append(winLabel, vuSel, keyLabel, lifeSel);
             const winNote = document.createElement("p");
-            winNote.textContent = "Share to Discord manages scope, QR keys (revoke and un-revoke), who got copies, and revoking or restoring the share. About shows the status.";
+            winNote.textContent = "Share via Steward manages scope, QR keys (revoke and un-revoke), who got copies, and revoking or restoring the share. About shows the status.";
             host.append(winRow, winNote);
             if (window.SX.sxSharingWindow) applyWin();
             else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(applyWin).catch(() => {});
