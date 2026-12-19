@@ -5899,6 +5899,44 @@
         return { code: s.code, role: s.role, agenda: !!s.agenda };
     }
     function leftRoomCode() { return ui.leftRoomCode || null; }
+    /* Device authentication from Edit/About profile (2026-12-19):
+       pending verified new-device claims for a profile in the live
+       room, one-tap enroll, and authenticate-this-device for the
+       profile being edited. Registry stays host/device-local. */
+    function pendingDeviceClaims(profileUuid) {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !profileUuid) return [];
+        return Object.keys(s.members || {}).filter(function (id) {
+            var m = s.members[id];
+            return id !== s.me && m.profileUuid === profileUuid &&
+                m.authority === "new-device";
+        }).map(function (id) {
+            return { seatId: id, name: s.members[id].name || "Guest",
+                admitted: !!s.members[id].admitted };
+        });
+    }
+    function enrollPendingDevice(seatId) {
+        var s = ui.session;
+        if (!s || !s.enrollMemberDevice) return false;
+        var ok = s.enrollMemberDevice(seatId);
+        if (ok) renderLive(true);
+        return ok;
+    }
+    function authenticateThisDevice(profileUuid) {
+        if (!profileUuid) return Promise.resolve(false);
+        return deviceIdentity().then(function (id) {
+            if (!id) return false;
+            return enrollProfileDevice(profileUuid, devicePubFingerprint(id.pub));
+        });
+    }
+    function thisDeviceEnrolled(profileUuid) {
+        if (!profileUuid) return Promise.resolve(false);
+        return deviceIdentity().then(function (id) {
+            if (!id) return false;
+            return claimAuthority(profileUuid,
+                devicePubFingerprint(id.pub), loadProfileDevices()) === "enrolled";
+        });
+    }
     function refreshExpectedGroupToRoom() {
         var s = ui.session;
         if (!s || s.role !== "host" || !s.info) return Promise.resolve(null);
@@ -9935,7 +9973,7 @@
         verifyProfileClaim: verifyProfileClaim, deviceIdentity: deviceIdentity,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
-        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
+        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,

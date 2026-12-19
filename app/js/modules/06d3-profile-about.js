@@ -797,6 +797,44 @@
             r.textContent = `Details for ${wt[t] || "that profile"} open only while its tab is the one on screen — switch to that tab first.`;
             a.dataset.tone = "error", a.setAttribute("role", "alert"), a.classList.add("is-persistent", "show");
         }
+        function sxRenderDeviceAuth(profileUuid) {
+            const host = e.byId("profileDeviceAuth");
+            if (!host) return;
+            host.innerHTML = "";
+            const api = window.SX && window.SX.sxSentinelRoom;
+            if (!profileUuid) return;
+            if (!api || !api.authenticateThisDevice) {
+                if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => sxRenderDeviceAuth(profileUuid)).catch(() => {});
+                return;
+            }
+            const line = document.createElement("p");
+            line.textContent = "Device authentication: checking this device…";
+            host.appendChild(line);
+            const pending = api.pendingDeviceClaims ? api.pendingDeviceClaims(profileUuid) : [];
+            pending.forEach(claim => {
+                const row = document.createElement("p");
+                row.textContent = `⚠ New device claiming this profile in the live room (${claim.name}${claim.admitted ? "" : ", waiting"}). Enroll only if it really is them — a shared profile file carries the ID, not authority. `;
+                const btn = document.createElement("button");
+                btn.type = "button"; btn.className = "action-btn primary";
+                btn.textContent = "Enroll that device";
+                btn.addEventListener("click", () => {
+                    if (api.enrollPendingDevice(claim.seatId)) sxRenderDeviceAuth(profileUuid);
+                });
+                row.appendChild(btn); host.appendChild(row);
+            });
+            api.thisDeviceEnrolled(profileUuid).then(enrolled => {
+                if (enrolled) { line.textContent = "Device authentication: this device is authenticated for this profile ✓"; return; }
+                line.textContent = "Device authentication: this device is not yet authenticated for this profile. ";
+                const btn = document.createElement("button");
+                btn.type = "button"; btn.className = "action-btn";
+                btn.textContent = "Authenticate this device";
+                btn.title = "Enroll this device's signing key for this profile on this device. A host still approves a new device the first time it joins their room.";
+                btn.addEventListener("click", () => {
+                    api.authenticateThisDevice(profileUuid).then(() => sxRenderDeviceAuth(profileUuid));
+                });
+                line.appendChild(btn);
+            });
+        }
         function sxOpenProfileDetails(t = null, n = {}) {
             if (t && vt[t] && t !== ROXY_PROFILE_ID) {
                 const sxTab = sxCurrentTab(), sxAllowed = sxTab ? t === (sxTab.groupId || null) : t === Mt;
@@ -822,6 +860,7 @@
                 const ident = sxProfileIdentity(Hy);
                 box.hidden = !1;
                 text.textContent = ident ? `Profile ID ${ident.id} — the same ID on every map, no account. Default name: ${ident.defaultName || "—"}. Name and About Me above are this map's wording; gender and pronouns carry to other maps as defaults.` : "";
+                sxRenderDeviceAuth(ident ? ident.id : null);
             })(),
             sxRefreshGenderPicker(), sxCloseGenderPicker(), sxRefreshOrientationPicker(),
             sxCloseOrientationPicker(), sxRefreshRolePicker(), sxCloseRolePicker(), sxMarkFieldInvalid("profileDetailsNameField", "profileDetailsNameError", !1),
