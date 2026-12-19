@@ -415,7 +415,14 @@
             return admitted.indexOf(id) >= 0;
         });
         var named = admitted.filter(function (id) { return !s.members[id].veil; });
-        return (cohosts[0] || named[0] || admitted[0] || null);
+        /* A seat claiming a profile ID from an unenrolled device
+           never inherits ahead of an enrolled or unclaiming seat:
+           loading a shared profile must not become host takeover. */
+        var trusted = named.filter(function (id) {
+            var mm = s.members[id];
+            return !mm.profileUuid || mm.authority === "enrolled";
+        });
+        return (cohosts[0] || trusted[0] || named[0] || admitted[0] || null);
     }
     function scrubHostOnlyCopies(s) {
         Object.keys((s && s.members) || {}).forEach(function (id) {
@@ -2749,6 +2756,123 @@
             });
     }
 
+    /* ---------- profile authority: device keypair (2026-12-19) ----------
+       A profile ID is an identifier, never authority: anyone who
+       loads a shared/exported profile file carries the same UUID.
+       Authority is a device keypair generated on this device; the
+       private key lives only in this device's local storage and is
+       never written into a profile, export, sync card, or share.
+       Joining signs a claim (room + seat + profile ID + time) with
+       it. The host verifies the signature, then checks its own
+       enrollment registry: profile ID -> device fingerprints the
+       host has approved. Only an enrolled device may bind a
+       preregistered/loaded seat, take a co-host preselection, or
+       inherit host controls as that profile. A verified signature
+       from a new device is "new-device": the host approving the
+       seat enrolls it. A shared server profile therefore cannot
+       impersonate its owner or take over hosting — it has the ID
+       but not an enrolled device key. */
+    var DEVICE_IDENTITY_KEY = "sxDeviceIdentityV1";
+    var PROFILE_DEVICES_KEY = "sxProfileDevicesV1";
+    var _deviceIdentityPromise = null;
+    function devicePubFingerprint(pubJwk) {
+        if (!pubJwk || typeof pubJwk.x !== "string" || typeof pubJwk.y !== "string") return null;
+        return pubJwk.x + "." + pubJwk.y;
+    }
+    function deviceIdentity() {
+        if (_deviceIdentityPromise) return _deviceIdentityPromise;
+        _deviceIdentityPromise = Promise.resolve().then(function () {
+            var stored = null;
+            try { stored = JSON.parse(window.localStorage.getItem(DEVICE_IDENTITY_KEY) || "null"); } catch (e) {}
+            if (stored && stored.pub && stored.priv) {
+                return crypto.subtle.importKey("jwk", stored.priv,
+                    { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"])
+                    .then(function (priv) { return { pub: stored.pub, priv: priv }; });
+            }
+            return crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"])
+                .then(function (pair) {
+                    return Promise.all([
+                        crypto.subtle.exportKey("jwk", pair.publicKey),
+                        crypto.subtle.exportKey("jwk", pair.privateKey)
+                    ]).then(function (jwks) {
+                        try {
+                            window.localStorage.setItem(DEVICE_IDENTITY_KEY,
+                                JSON.stringify({ pub: jwks[0], priv: jwks[1] }));
+                        } catch (e) { /* claim still signs this session */ }
+                        return { pub: jwks[0], priv: pair.privateKey };
+                    });
+                });
+        }).catch(function () { return null; });
+        return _deviceIdentityPromise;
+    }
+    function profileClaimText(code, seatId, profileUuid, name, ts) {
+        return "capades-profile-claim-v1|" + String(code || "") + "|" +
+            String(seatId || "") + "|" + String(profileUuid || "") + "|" +
+            String(name || "") + "|" + String(ts || 0);
+    }
+    function signProfileClaim(s) {
+        if (!s || !s.profileUuid) return Promise.resolve(null);
+        return deviceIdentity().then(function (id) {
+            if (!id) return null;
+            var ts = Date.now();
+            var text = profileClaimText(s.code, s.me, s.profileUuid, s.name, ts);
+            return crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, id.priv,
+                new TextEncoder().encode(text)).then(function (sig) {
+                return { v: 1, devicePub: id.pub, ts: ts, sig: b64u(sig) };
+            });
+        }).catch(function () { return null; });
+    }
+    function verifyProfileClaim(code, seatId, msg) {
+        var claim = msg && msg.claim;
+        if (!claim || claim.v !== 1 || !claim.devicePub || !claim.sig ||
+            !msg.profileUuid) return Promise.resolve(null);
+        var ts = Number(claim.ts) || 0;
+        if (Math.abs(Date.now() - ts) > 15 * 60 * 1000) return Promise.resolve(null);
+        var fp = devicePubFingerprint(claim.devicePub);
+        if (!fp) return Promise.resolve(null);
+        return crypto.subtle.importKey("jwk", claim.devicePub,
+            { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"])
+            .then(function (pub) {
+                return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pub,
+                    unb64u(claim.sig),
+                    new TextEncoder().encode(profileClaimText(
+                        code, seatId, msg.profileUuid, msg.name, ts)));
+            }).then(function (ok) { return ok ? fp : null; })
+            .catch(function () { return null; });
+    }
+    function loadProfileDevices() {
+        try {
+            var v = JSON.parse(window.localStorage.getItem(PROFILE_DEVICES_KEY) || "{}");
+            return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+        } catch (e) { return {}; }
+    }
+    function enrollProfileDevice(profileUuid, fingerprint) {
+        if (!profileUuid || !fingerprint) return false;
+        var reg = loadProfileDevices();
+        var list = Array.isArray(reg[profileUuid]) ? reg[profileUuid] : [];
+        if (list.indexOf(fingerprint) < 0) list.push(fingerprint);
+        reg[profileUuid] = list.slice(-8);
+        try { window.localStorage.setItem(PROFILE_DEVICES_KEY, JSON.stringify(reg)); } catch (e) {}
+        return true;
+    }
+    /* Pure authority decision: enrolled device > new verified
+       device > unverified ID claim. Registry is host-local. */
+    function claimAuthority(profileUuid, fingerprint, registry) {
+        if (!profileUuid) return "none";
+        if (!fingerprint) return "unverified";
+        var list = registry && Array.isArray(registry[profileUuid])
+            ? registry[profileUuid] : [];
+        return list.indexOf(fingerprint) >= 0 ? "enrolled" : "new-device";
+    }
+    function postJoin(s, extra) {
+        return signProfileClaim(s).then(function (claim) {
+            var msg = Object.assign({ name: s.name, pub: s.pub || null,
+                veil: !!s.veil, profileUuid: s.profileUuid || null }, extra || {});
+            if (claim) msg.claim = claim;
+            return s.post("join", msg);
+        });
+    }
+
     /* ---------- relay transport ---------- */
     function relayUrl() {
         try {
@@ -2908,6 +3032,12 @@
             }
             throw new Error("unopenable");
         }).then(function (msg) {
+            if (env.kind !== "join") return msg;
+            return verifyProfileClaim(self.code, env.from, msg).then(function (fp) {
+                msg._deviceFp = fp;
+                return msg;
+            });
+        }).then(function (msg) {
             self.apply(env, msg);
             self.onChange();
         }).catch(function () {
@@ -2948,6 +3078,9 @@
                 m.name = msg.name || m.name || "Guest";
                 if (msg.pub) m.pub = msg.pub;
                 if (msg.profileUuid) m.profileUuid = String(msg.profileUuid);
+                m.deviceFp = msg._deviceFp || null;
+                m.authority = env.from === this.me ? "enrolled"
+                    : claimAuthority(m.profileUuid, m.deviceFp, loadProfileDevices());
                 m.veil = !!msg.veil;
                 // Preregistered seat binding: participant-confirmed
                 // claim checked against the expected group carried
@@ -2967,7 +3100,7 @@
                     entryId: msg.preregEntryId || null,
                     confirmed: !!msg.preregConfirmed,
                     profileUuid: m.profileUuid || msg.profileUuid || null,
-                    name: m.name
+                    name: m.name, authority: m.authority
                 });
                 m.prereg = { status: match.status,
                     entryId: match.entry ? match.entry.entryId : null,
@@ -3000,6 +3133,7 @@
                 if (this.role === "host" && env.from !== this.me) {
                     var joined = this.members[env.from];
                     if (joined && joined.admitted && joined.profileUuid &&
+                        joined.authority === "enrolled" &&
                         !this._cohostPreselectApplied[env.from] &&
                         cohostPreselectIds().indexOf(joined.profileUuid) >= 0) {
                         this._cohostPreselectApplied[env.from] = true;
@@ -3039,6 +3173,7 @@
                         mm.cohost = !!r.cohost;
                         if (r.pub) mm.pub = r.pub;
                         if (r.profileUuid) mm.profileUuid = r.profileUuid;
+                        if (r.authority) mm.authority = r.authority;
                         if (r.prereg) mm.prereg = r.prereg;
                         if (r.id === self.me && r.admitted) self.admitted = true;
                     });
@@ -3559,7 +3694,27 @@
     Session.prototype.admit = function (id) {
         var m = this.member(id);
         m.admitted = true;
+        /* Host approval is the enrollment act: a verified signed
+           claim from a new device becomes enrolled for that profile
+           on this host. Without approval (auto-admit rooms) a new
+           device stays unenrolled and gets no bound seat, co-host
+           preselection, or succession priority as that profile. */
+        if (this.role === "host" && id !== this.me && m.profileUuid && m.deviceFp &&
+            m.authority === "new-device") {
+            enrollProfileDevice(m.profileUuid, m.deviceFp);
+            m.authority = "enrolled";
+            var rematch = matchPreregistration(loadPreregisteredForRoom(this.code), {
+                profileUuid: m.profileUuid, name: m.name, authority: "enrolled",
+                confirmed: true,
+                entryId: (m.prereg && m.prereg.entryId) || null });
+            if (rematch.status === "bound") {
+                m.prereg = { status: "bound",
+                    entryId: rematch.entry.entryId,
+                    entryName: rematch.entry.name, warning: "" };
+            }
+        }
         if (this.role === "host" && id !== this.me && m.profileUuid &&
+            m.authority === "enrolled" &&
             !(this._cohostPreselectApplied || {})[id] &&
             cohostPreselectIds().indexOf(m.profileUuid) >= 0) {
             this._cohostPreselectApplied = this._cohostPreselectApplied || {};
@@ -3598,6 +3753,7 @@
                 // Room public key: lets a subgroup member seal
                 // comments/floor/ghost pairwise to their facilitator.
                 pub: m.pub || null,
+                authority: m.veil ? null : (m.authority || null),
                 prereg: m.prereg || null };
         }, this);
         return this.post("roster", { members: list,
@@ -4672,6 +4828,18 @@
                     warning: "This looks like the expected seat for " + claimed.name +
                         " — confirm it is you to claim this seat. Nothing is claimed silently." };
             }
+            /* A profile ID is not authority (2026-12-19): binding a
+               seat that carries a profile ID requires a signed claim
+               from a device the host has enrolled for that profile.
+               Anyone holding a shared copy has the ID; they do not
+               have an enrolled device key. Placeholders with no
+               profile ID still bind on confirmation alone. */
+            if (claimed.profileUuid && claim.authority !== "enrolled") {
+                return { status: "match-unconfirmed", entry: claimed,
+                    warning: "This device is not enrolled for " + claimed.name +
+                        "'s profile, so the seat is not bound yet. A profile ID alone proves nothing — " +
+                        "the host approving this seat enrolls this device. Nothing was merged." };
+            }
             return { status: "bound", entry: claimed, warning: "" };
         }
         var byUuid = uuid ? list.filter(function (e) { return e.profileUuid === uuid; })[0] : null;
@@ -4682,7 +4850,12 @@
                No ratings merge or move — the live phone is
                authoritative for its own profile. Name-only
                resemblance below still never binds silently. */
-            if (byUuid.localOnly) return { status: "bound", entry: byUuid, warning: "" };
+            if (byUuid.localOnly && claim.authority === "enrolled")
+                return { status: "bound", entry: byUuid, warning: "" };
+            if (byUuid.localOnly) return { status: "match-unconfirmed", entry: byUuid,
+                warning: "A device presenting " + byUuid.name + "'s profile ID joined, but that device is not " +
+                    "enrolled for the profile — a shared copy carries the ID, not authority. " +
+                    "Approve the seat to enroll this device if it really is " + byUuid.name + "." };
             return { status: "match-unconfirmed", entry: byUuid,
                 warning: "Your profile ID matches the expected seat for " + byUuid.name +
                     " — confirm it is you to claim this seat. Nothing is claimed silently." };
@@ -4743,8 +4916,7 @@
             var self = s.members[s.me];
             if (self) { self.name = s.name; self.profileUuid = s.profileUuid; }
             if (s.key && s.code) {
-                s.post("join", { name: s.name, pub: s.pub || null, veil: !!s.veil,
-                    profileUuid: s.profileUuid, identityUpdate: true }).catch(function () {});
+                postJoin(s, { identityUpdate: true }).catch(function () {});
             }
             if (was && was !== s.name) {
                 /* No host/recorder split (Jason, 2026-12-18): the
@@ -5722,6 +5894,7 @@
             self.name = s.name; self.admitted = true; self.profileUuid = s.profileUuid;
             var hostMatch = matchPreregistration(loadPreregistered(), {
                 profileUuid: s.profileUuid, name: s.name, confirmed: true,
+                authority: "enrolled",
                 entryId: (loadPreregistered().filter(function (e) {
                     return e.profileUuid && e.profileUuid === s.profileUuid; })[0] || {}).entryId || null });
             self.prereg = { status: hostMatch.status,
@@ -5731,7 +5904,11 @@
             self.share = cloneJson(s.share); self.veil = false;
             return s.post("info", s.info);
         }).then(function () {
-            return s.post("join", { name: s.name, profileUuid: s.profileUuid });
+            return deviceIdentity().then(function (id) {
+                if (id && s.profileUuid)
+                    enrollProfileDevice(s.profileUuid, devicePubFingerprint(id.pub));
+                return postJoin(s, {});
+            });
         }).then(function () {
             s.startPolling();
             renderLive();
@@ -5878,8 +6055,7 @@
         var identity = ownProfileIdentity();
         persistPreregClaim(s.code, identity.uuid || s.profileUuid, entryId);
         s.preregEntryId = entryId; s.preregConfirmed = true;
-        return s.post("join", { name: s.name, pub: s.pub || null, veil: !!s.veil,
-            profileUuid: s.profileUuid, preregEntryId: entryId,
+        return postJoin(s, { preregEntryId: entryId,
             preregConfirmed: true }).then(function () {
             status("Seat confirmed. Recovery rejoins this same seat — no need to repeat your testimony.");
             renderLive(true);
@@ -5919,8 +6095,7 @@
             return exportPub(pair);
         }).then(function (pub) {
             s.pub = pub;
-            return s.post("join", { name: s.name, pub: pub, veil: s.veil,
-                profileUuid: s.profileUuid, resumed: !!s.resumedSeat,
+            return postJoin(s, { resumed: !!s.resumedSeat,
                 preregEntryId: s.preregEntryId || null,
                 preregConfirmed: !!s.preregConfirmed });
         }).then(function () {
@@ -8558,6 +8733,12 @@
                 ? " · ⚠ profile mismatch — not the expected profile; nothing merged"
                 : m.prereg && m.prereg.status === "match-unconfirmed"
                 ? " · expected seat match, unconfirmed" : "";
+            if (s.role === "host" && id !== s.me && m.profileUuid &&
+                m.authority === "new-device")
+                preregMark += " · ⚠ new device claiming this profile — Approve enrolls it only if it really is them";
+            else if (s.role === "host" && id !== s.me && m.profileUuid &&
+                m.authority === "unverified")
+                preregMark += " · ⚠ profile ID claim unverified — ID alone is not authority";
             html += "<li>" + esc(memberLabel(s, m)) +
                 (id === s.hostId ? " · <strong>Host · Recording as</strong>"
                     : (isCohost(s, id) ? " · <strong>Co-host ✓</strong>" : "")) +
@@ -9619,6 +9800,10 @@
         publicExpectedGroup: publicExpectedGroup,
         preregisteredContributedTopics: preregisteredContributedTopics,
         matchPreregistration: matchPreregistration,
+        claimAuthority: claimAuthority, enrollProfileDevice: enrollProfileDevice,
+        loadProfileDevices: loadProfileDevices, devicePubFingerprint: devicePubFingerprint,
+        profileClaimText: profileClaimText, signProfileClaim: signProfileClaim,
+        verifyProfileClaim: verifyProfileClaim, deviceIdentity: deviceIdentity,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
         createRoomShell: createRoomShell, roomShellState: roomShellState, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,

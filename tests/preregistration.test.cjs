@@ -35,8 +35,11 @@ assert.strictEqual(localEntries[0].localOnly, true);
 assert.deepStrictEqual(room.publicExpectedGroup(localEntries), [],
   "localOnly profiles never ride to guests as expected seats");
 assert.strictEqual(room.matchPreregistration(localEntries,
-  { profileUuid: U1, name: "Alex" }).status, "bound",
-  "same profile ID from own phone unifies with host-loaded copy (Jason 2026-12-18)");
+  { profileUuid: U1, name: "Alex", authority: "enrolled" }).status, "bound",
+  "enrolled device presenting the ID unifies with host-loaded copy");
+assert.strictEqual(room.matchPreregistration(localEntries,
+  { profileUuid: U1, name: "Alex" }).status, "match-unconfirmed",
+  "profile ID alone is not authority (2026-12-19)");
 assert.strictEqual(room.preregisteredRosterText(localEntries, {}), "");
 
 // Contributed topics: group-shared + Veil-allowed + rated only.
@@ -57,7 +60,10 @@ assert.deepStrictEqual(room.preregisteredContributedTopics(entries, null), []);
 // Binding: confirmed match binds; unconfirmed match does not;
 // confirmed wrong profile ID mismatches with warning, no merge.
 assert.strictEqual(room.matchPreregistration(pub,
-  { entryId: "e-alex", confirmed: true, profileUuid: U1, name: "Alex" }).status, "bound");
+  { entryId: "e-alex", confirmed: true, profileUuid: U1, name: "Alex", authority: "enrolled" }).status, "bound");
+assert.strictEqual(room.matchPreregistration(pub,
+  { entryId: "e-alex", confirmed: true, profileUuid: U1, name: "Alex", authority: "new-device" }).status, "match-unconfirmed",
+  "confirmed claim from unenrolled device does not bind");
 assert.strictEqual(room.matchPreregistration(pub,
   { profileUuid: U1, name: "Alex" }).status, "match-unconfirmed",
   "profile-ID match alone never binds silently");
@@ -83,7 +89,8 @@ client.apply({ kind: "join", from: "guest-1" },
 assert.strictEqual(client.members["guest-1"].prereg.status, "mismatch");
 client.apply({ kind: "join", from: "guest-2" },
   { name: "Alex", profileUuid: U1, preregEntryId: "e-alex", preregConfirmed: true });
-assert.strictEqual(client.members["guest-2"].prereg.status, "bound");
+assert.strictEqual(client.members["guest-2"].prereg.status, "match-unconfirmed",
+  "confirmed ID claim without an enrolled device does not bind (2026-12-19)");
 
 // Roster text distinguishes preregistered vs live vs source material.
 const roster = room.preregisteredRosterText(pub, {

@@ -21,7 +21,7 @@ test("Stager explicit Host radio + Co-host checkmarks", () => {
 
 test("order host, cohosts, rest; successor cohost first", () => {
   assert.ok(ROOM.includes("function orderedMemberIds"));
-  assert.ok(ROOM.includes("cohosts[0] || named[0]"));
+  assert.ok(ROOM.includes("cohosts[0] || trusted[0]"));
   assert.ok(ROOM.includes("Co-host ✓"));
   assert.ok(ROOM.includes('data-room-cohost="'));
 });
