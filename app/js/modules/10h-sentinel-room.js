@@ -5075,10 +5075,12 @@
         }
         var identity = ensureOwnRecordingProfile(s.name);
         if (self) self.consoleOnly = false;
+        var displayName = s.displayNameExplicit
+            ? s.name : roomDisplayNameFor(identity.name);
         if (identity.recording && identity.name &&
-            (identity.name !== s.name || (identity.uuid && identity.uuid !== s.profileUuid))) {
+            (displayName !== s.name || (identity.uuid && identity.uuid !== s.profileUuid))) {
             var was = s.name;
-            s.name = identity.name;
+            s.name = displayName || s.name;
             s.profileUuid = identity.uuid || s.profileUuid || null;
             if (self) { self.name = s.name; self.profileUuid = s.profileUuid; }
             if (s.key && s.code) {
@@ -5155,7 +5157,7 @@
                 " — disconnect and copy a fresh prompt before expecting facilitator write-back for this device.";
         }
         status((on
-            ? "This device now rates as " + (identity.name || s.name) +
+            ? "This device now rates as " + s.name +
               ". Host/co-host permission is unchanged."
             : "Console only on this device — it can run the room, but it claims no profile and records no ratings. Choose a profile here, or rate from another phone.") +
             bindingNote);
@@ -5432,7 +5434,7 @@
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
             '<h3 id="sxRoomTitle" title="Straight to a room here — casting is optional. For the full path, Scene Stager is home: create the room there, arrange the profiles, plan in Setter/Scribe; the plan loads as the agenda automatically on room entry/start. Guests may join the lobby early either way, scan the QR, choose which profile on their phone joins, and rate only that profile. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Straight to a room; casting optional. Scene Stager is home for the full path; the Setter/Scribe plan loads automatically. Sealed on each phone — the relay cannot read it.">Sentinel room — phones together</h3>' +
             '<div data-room-home>' +
-            '  <div class="safety-row"><label class="safety-field"><span>Your display name</span>' +
+            '  <div class="safety-row"><label class="safety-field"><span title="Defaults to the first name in your profile, skipping a leading The. Type here only to override it in this room." data-ui-tooltip="Defaults to your first profile name; type only to override.">Display name in room</span>' +
             '  <input type="text" data-room-name maxlength="40" placeholder="e.g. Alex"></label></div>' +
             /* One Start, one Join (Jason, 2026-12-19): the maze of
                create/shell/agenda/scan variants is gone. Start room
@@ -5721,7 +5723,33 @@
         });
         return out;
     }
+    /* Room display name (Jason, 2026-12-19): defaults to the
+       first real name token in the profile name, skipping a
+       leading "The" ("The Exhibitionist Jason" shows as
+       "Exhibitionist", "Jason Mark Wrinkle" as "Jason"). It is
+       not a separate stored setting: the field shows that
+       default, and only typing in it creates an explicit
+       override for this room entry. */
+    function roomDisplayNameFor(profileName, override) {
+        var explicit = String(override || "").trim().replace(/\s+/g, " ");
+        if (explicit) return explicit.slice(0, 40);
+        var tokens = String(profileName || "").trim().split(/\s+/).filter(Boolean);
+        while (tokens.length > 1 &&
+               tokens[0].toLowerCase().replace(/[^a-z]/g, "") === "the") {
+            tokens.shift();
+        }
+        return (tokens[0] || "").slice(0, 40);
+    }
+    function displayNameOverride(card) {
+        var input = card && card.querySelector("[data-room-name]");
+        if (!input || input.getAttribute("data-room-name-explicit") !== "1") return "";
+        return String(input.value || "").trim();
+    }
     function myName(card) {
+        var override = displayNameOverride(card);
+        if (override) return override.slice(0, 40);
+        var picked = selectedJoinProfile(card);
+        if (picked.pid) return roomDisplayNameFor(picked.name) || "Guest";
         var v = (card.querySelector("[data-room-name]").value || "").trim();
         return v || "Guest";
     }
@@ -5731,15 +5759,38 @@
             var store = window.FlexcapadesStore;
             var all = store && typeof store.getAllProfiles === "function"
                 ? store.getAllProfiles() : {};
+            var names = window.SX && window.SX.State &&
+                typeof window.SX.State.getNames === "function"
+                ? window.SX.State.getNames() : {};
             var flags = window.SX && window.SX.State &&
                 typeof window.SX.State.getSampleFlags === "function"
                 ? window.SX.State.getSampleFlags() : {};
+            var comparisons = window.SX && window.SX.State &&
+                window.SX.State.raw && window.SX.State.raw.comparisons
+                ? window.SX.State.raw.comparisons : {};
             var activeId = store && typeof store.getActiveProfileId === "function"
                 ? store.getActiveProfileId() : null;
-            Object.keys(all || {}).forEach(function (pid) {
+            /* Eligibility (Jason, 2026-12-19: one profile open on
+               the phone, picker offered only guest): a profile is
+               joinable if it exists in ANY of the records, the
+               name table, or as the active profile — a freshly
+               loaded/imported profile may have a name and be open
+               before its ratings record materializes. Samples/
+               archetypes and pair/group pseudo-profiles never
+               join as a person. */
+            var ids = {};
+            Object.keys(all || {}).forEach(function (pid) { ids[pid] = true; });
+            Object.keys(names || {}).forEach(function (pid) { ids[pid] = true; });
+            if (activeId) ids[activeId] = true;
+            Object.keys(ids).forEach(function (pid) {
                 if (!pid || (flags && flags[pid])) return;
+                var meta = comparisons && comparisons[pid];
+                if (meta && (meta.kind === "group" || meta.isPseudoProfile ||
+                             meta.pairOp)) return;
                 var name = store && typeof store.getProfileName === "function"
                     ? String(store.getProfileName(pid) || "") : "";
+                if (!name && names) name = String(names[pid] || "");
+                if (!name && pid !== activeId) return;
                 out.push({ pid: pid, name: name || "Unnamed profile",
                     active: pid === activeId });
             });
@@ -5766,6 +5817,18 @@
         if (!sel) return [];
         var prior = sel.value || "";
         var options = joinProfileOptions();
+        /* Refresh fires on focus/pointerdown too (a profile may
+           load after the join box rendered); rebuilding the
+           select under an opening native dropdown can cancel
+           it, so only rebuild when the option set changed. */
+        var sig = options.map(function (o) {
+            return o.pid + "|" + o.name + "|" + (o.active ? 1 : 0);
+        }).join(";");
+        if (sel.getAttribute("data-options-sig") === sig && prior) {
+            syncJoinNameFromPicker(card);
+            return options;
+        }
+        sel.setAttribute("data-options-sig", sig);
         sel.innerHTML = options.map(function (o) {
             return '<option value="' + esc(o.pid) + '">' + esc(o.name) +
                 (o.active ? " (active)" : "") + "</option>";
@@ -5799,7 +5862,11 @@
     function syncJoinNameFromPicker(card) {
         var picked = selectedJoinProfile(card);
         var nameInput = card && card.querySelector("[data-room-name]");
-        if (nameInput && picked.pid) nameInput.value = picked.name;
+        /* An explicit override survives picker changes; without
+           one the field always shows the derived default. */
+        if (nameInput && picked.pid && !displayNameOverride(card)) {
+            nameInput.value = roomDisplayNameFor(picked.name);
+        }
         return picked;
     }
     function openJoinScanner() {
@@ -5815,15 +5882,38 @@
     }
 
     function wire(card, labels) {
+        card.querySelector("[data-room-name]").addEventListener("input", function (ev) {
+            /* Typing is the explicit override; clearing the field
+               hands the name back to the derived default. */
+            if (String(ev.target.value || "").trim()) {
+                ev.target.setAttribute("data-room-name-explicit", "1");
+            } else {
+                ev.target.removeAttribute("data-room-name-explicit");
+                syncJoinNameFromPicker(card);
+            }
+        });
         card.querySelector("[data-room-join-open]").addEventListener("click", function () {
             openJoinScanner();
+        });
+        var joinSel = card.querySelector("[data-room-join-profile]");
+        ["focus", "pointerdown"].forEach(function (evt) {
+            joinSel.addEventListener(evt, function () {
+                refreshJoinProfilePicker(card);
+            });
+        });
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) refreshJoinProfilePicker(card);
+        });
+        window.addEventListener("focus", function () {
+            refreshJoinProfilePicker(card);
         });
         card.querySelector("[data-room-join-profile]").addEventListener("change", function (ev) {
             var sel = ev.target;
             if (sel.value === "__new__") {
                 sel.setAttribute("data-guest-explicit", "1");
                 var nameInput = card.querySelector("[data-room-name]");
-                if (nameInput && isGenericRoomName(nameInput.value)) nameInput.value = "";
+                /* A derived default is not a typed guest name. */
+                if (nameInput && !displayNameOverride(card)) nameInput.value = "";
                 if (nameInput) nameInput.placeholder = "Your name";
             } else {
                 sel.removeAttribute("data-guest-explicit");
@@ -5834,8 +5924,10 @@
             if (preview) {
                 var picked = selectedJoinProfile(card);
                 preview.innerHTML = picked.pid
-                    ? "You will join, record, and comment as <strong>" + esc(picked.name) +
-                      "</strong>. Change Join as profile above if that is not you. "
+                    ? "You will join, record, and comment as <strong>" +
+                      esc(roomDisplayNameFor(picked.name, displayNameOverride(card))) +
+                      "</strong> (profile " + esc(picked.name) +
+                      "). Change Join as profile above if that is not you. "
                     : "Joining as a guest creates a new profile on this device under your name above. ";
             }
         });
@@ -6500,6 +6592,7 @@
         s.lobby = !!opts.shellOnly && !agenda;
         s.hostId = s.me;
         s.name = myName(card);
+        s.displayNameExplicit = !!displayNameOverride(card);
         /* Host device defaults to console only (Jason,
            2026-12-19): running the room needs no profile, so
            opening it creates/selects/claims none. The host may
@@ -6634,8 +6727,11 @@
                 '<p class="safety-hint">Room <strong>' + esc(code) + '</strong>, hosted by <strong>' + esc(info.hostName || "the host") + '</strong>. ' +
                 '<span data-room-join-preview>' +
                 (joinIdentityPreview.pid
-                    ? "You will join, record, and comment as <strong>" + esc(joinIdentityPreview.name) +
-                      "</strong>. Change Join as profile above if that is not you. "
+                    ? "You will join, record, and comment as <strong>" +
+                      esc(roomDisplayNameFor(joinIdentityPreview.name,
+                          displayNameOverride(ui.root))) +
+                      "</strong> (profile " + esc(joinIdentityPreview.name) +
+                      "). Change Join as profile above if that is not you. "
                     : "Joining as a guest creates a new profile on this device under your name above. ") +
                 "</span>" +
                 "Your ratings are <strong>private by default</strong> — joining shares nothing. " +
@@ -6722,14 +6818,18 @@
                     typeof window.SX.State.setActiveProfileId === "function")
                     window.SX.State.setActiveProfileId(pickedProfile.pid);
             } catch (e) { /* identity check below reports the truth */ }
-            var pickedName = card.querySelector("[data-room-name]");
-            if (pickedName) pickedName.value = pickedProfile.name;
         }
         s.name = myName(card);
+        s.displayNameExplicit = !!displayNameOverride(card);
         s.ratingParticipation = true;
         var joinIdentity = ensureOwnRecordingProfile(s.name,
             { forceNew: pickedProfile.isNew, createExplicit: pickedProfile.isNew });
-        if (joinIdentity && joinIdentity.name) s.name = joinIdentity.name;
+        /* The seat keeps the room display name (derived default
+           or explicit override); the profile's full name never
+           replaces it. */
+        if (isGenericRoomName(s.name) && joinIdentity && joinIdentity.name) {
+            s.name = roomDisplayNameFor(joinIdentity.name);
+        }
         s.profileUuid = joinIdentity && joinIdentity.uuid || null;
         var seat = seatIdFor("client", s.code, joinIdentity);
         s.me = seat.id; s.resumedSeat = seat.resumed;
@@ -11302,6 +11402,7 @@
         startRoomQrScan: startRoomQrScan, stopRoomQrScan: stopRoomQrScan,
         openJoinScanner: openJoinScanner, joinProfileOptions: joinProfileOptions,
         refreshJoinProfilePicker: refreshJoinProfilePicker, selectedJoinProfile: selectedJoinProfile,
+        roomDisplayNameFor: roomDisplayNameFor,
         decodeRoomQrPhoto: decodeRoomQrPhoto,
         normalizeAgenda: normalizeAgenda, agendaQuestions: agendaQuestions,
         normalizeReasonRef: normalizeReasonRef,

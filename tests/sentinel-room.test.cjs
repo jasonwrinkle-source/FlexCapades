@@ -1511,6 +1511,39 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.strictEqual(wireHost.members["console-seat"].authority, "none");
   }
 
+  // Room display name: first real token, skipping leading
+  // "The"; explicit override only (Jason, 2026-12-19).
+  assert.strictEqual(room.roomDisplayNameFor("Jason Mark Wrinkle"), "Jason");
+  assert.strictEqual(room.roomDisplayNameFor("The Exhibitionist Jason"), "Exhibitionist");
+  assert.strictEqual(room.roomDisplayNameFor("the  Shel Healy"), "Shel");
+  assert.strictEqual(room.roomDisplayNameFor("The The"), "The");
+  assert.strictEqual(room.roomDisplayNameFor("Jason Mark", "  Jay  W  "), "Jay W",
+    "explicit override wins");
+  assert.strictEqual(room.roomDisplayNameFor(""), "");
+  assert.match(roomSrc, /Display name in room/);
+  assert.match(roomSrc, /data-room-name-explicit/,
+    "override exists only when typed");
+  assert.ok(!roomSrc.includes("pickedName.value = pickedProfile.name"),
+    "join never overwrites display name with the full profile name");
+
+  // Join picker eligibility: one profile open on the phone must
+  // be offered even before its ratings record materializes;
+  // samples and pair/group pseudo-profiles never join.
+  global.window.FlexcapadesStore = {
+    getAllProfiles: () => ({}),
+    getActiveProfileId: () => "jason-1",
+    getProfileName: (id) => ({ "jason-1": "Jason Mark Wrinkle" })[id] || ""
+  };
+  global.window.SX = { State: {
+    getNames: () => ({ "jason-1": "Jason Mark Wrinkle",
+      "arch-1": "The Exhibitionist", "pair-1": "Jason + Shel" }),
+    getSampleFlags: () => ({ "arch-1": true }),
+    raw: { comparisons: { "pair-1": { kind: "group" } } }
+  } };
+  assert.deepStrictEqual(room.joinProfileOptions(),
+    [{ pid: "jason-1", name: "Jason Mark Wrinkle", active: true }],
+    "open named profile offered; sample and group excluded");
+
   room._setMcpTransport(null);
   room._ui.session = null;
   room._ui.mcp = null;
