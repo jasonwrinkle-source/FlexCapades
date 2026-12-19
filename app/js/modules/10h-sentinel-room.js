@@ -5704,6 +5704,15 @@
             else if (t.matches("[data-room-canonical-offer]")) offerCanonicalCandidates();
             else if (t.matches("[data-room-canonical-copy]")) copyCanonicalPacket(card);
             else if (t.matches("[data-room-voice-enable]")) enableVoice(card);
+            else if (t.matches("[data-room-voice-setup-submit]")) setupVoice(card);
+            else if (t.matches("[data-room-voice-key-copy]")) {
+                var out = card.querySelector("[data-room-voice-key-out]");
+                if (out && out.value && navigator.clipboard) {
+                    navigator.clipboard.writeText(out.value).then(function () {
+                        status("Host voice key copied. Save it in your password manager.");
+                    }).catch(function () { out.select(); });
+                } else if (out) out.select();
+            }
             else if (t.matches("[data-room-voice-toggle]")) toggleVoice();
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
             else if (t.matches("[data-room-mcp-copy]")) copyMcpPrompt(card);
@@ -8639,6 +8648,43 @@
             }).then(function (j) { j._status = r.status; return j; });
         });
     }
+    function setupVoice(card) {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !card) return Promise.resolve(null);
+        var urlEl = card.querySelector("[data-room-voice-lk-url]");
+        var keyEl = card.querySelector("[data-room-voice-lk-key]");
+        var secretEl = card.querySelector("[data-room-voice-lk-secret]");
+        var url = urlEl ? urlEl.value.trim() : "";
+        var apiKey = keyEl ? keyEl.value.trim() : "";
+        var apiSecret = secretEl ? secretEl.value.trim() : "";
+        if (secretEl) secretEl.value = ""; // never keep it in the page
+        if (!/^wss:\/\//.test(url) || !apiKey || !apiSecret) {
+            status("Enter your LiveKit wss:// URL, API key and API secret.", true);
+            return Promise.resolve(null);
+        }
+        status("Saving your LiveKit setup…");
+        return voicePost(s, { action: "tenant_setup", livekit_url: url,
+            livekit_api_key: apiKey, livekit_api_secret: apiSecret })
+        .then(function (res) {
+            apiSecret = "";
+            if (!res.ok) {
+                status(res.error || "Voice setup could not be saved.", true);
+                return null;
+            }
+            var hostKeyEl = card.querySelector("[data-room-voice-key]");
+            if (hostKeyEl) hostKeyEl.value = res.host_voice_key || "";
+            var out = card.querySelector("[data-room-voice-key-out]");
+            var wrap = card.querySelector("[data-room-voice-key-once]");
+            if (out) out.value = res.host_voice_key || "";
+            if (wrap) wrap.hidden = false;
+            status("Voice account saved. Copy the host voice key into your password manager now — it is shown once — then Enable voice.");
+            return res;
+        }).catch(function () {
+            apiSecret = "";
+            status("Voice service unreachable; nothing was saved.", true);
+            return null;
+        });
+    }
     function enableVoice(card) {
         var s = ui.session;
         if (!s || s.role !== "host") return Promise.resolve(null);
@@ -9123,7 +9169,16 @@
                 'style="-webkit-text-security:disc" placeholder="Host voice key" ' +
                 'aria-label="Host voice key" title="Church/host voice account key. Guests never see it; they just scan and join.">' +
                 '<button type="button" class="action-btn" data-room-voice-enable ' +
-                'title="Turn on remote voice under the host account">Enable voice</button></span>';
+                'title="Turn on remote voice under the host account">Enable voice</button>' +
+                '<details data-room-voice-lk-setup><summary title="No server access needed: paste your own LiveKit project details once">Set up voice with your LiveKit</summary>' +
+                '<input type="text" data-room-voice-lk-url autocomplete="off" placeholder="wss://your-project.livekit.cloud" aria-label="LiveKit WebSocket URL">' +
+                '<input type="text" data-room-voice-lk-key autocomplete="off" placeholder="LiveKit API key" aria-label="LiveKit API key">' +
+                '<input type="password" data-room-voice-lk-secret autocomplete="new-password" placeholder="LiveKit API secret" aria-label="LiveKit API secret">' +
+                '<button type="button" class="action-btn" data-room-voice-setup-submit ' +
+                'title="Saves your LiveKit details encrypted on the server and gives you a host voice key, shown once">Save LiveKit &amp; get host key</button>' +
+                '<span data-room-voice-key-once hidden><input type="text" readonly data-room-voice-key-out aria-label="Your host voice key, shown once">' +
+                '<button type="button" class="action-btn" data-room-voice-key-copy>Copy host key</button></span>' +
+                '</details></span>';
         }
         if (!v || !scope) return "";
         var joined = !!(typeof ui !== "undefined" && ui.voiceRoom &&

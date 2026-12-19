@@ -107,6 +107,28 @@ assert.match(packager, /voice-tenants\.example\.json/,
   "packager ships template outside public_html");
 assert.match(packager, /Tarball carries real LiveKit tenant config/,
   "packager gate refuses real tenant config");
+// In-app LiveKit setup: no server access, encrypted secret,
+// one-time host key, strict origin + rate limit.
+assert.match(php, /tenant_setup/);
+assert.match(php, /aes-256-gcm/);
+assert.match(php, /voice-master\.key/);
+assert.match(php, /livekit_api_secret_enc/);
+assert.match(php, /host_voice_key/);
+assert.match(php, /setup_rate_limited/);
+assert.match(php, /bad_origin/);
+assert.ok(!php.includes("'livekit_api_secret' => $apiSecret"),
+  "setup never stores the plaintext secret");
+assert.match(fs.readFileSync(".gitignore", "utf8"),
+  /voice-master\.key/, "master key gitignored");
+assert.match(packager, /voice-master\.key/,
+  "packager gate refuses the master key");
+const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+assert.match(roomSrc, /data-room-voice-lk-secret/);
+assert.match(roomSrc, /data-room-voice-setup-submit/);
+assert.match(roomSrc, /secretEl\.value = ""/, "secret field cleared before send");
+assert.ok(!/localStorage[^\n]*voice/i.test(roomSrc),
+  "voice secrets never in localStorage");
+assert.match(room.breakoutHtml(plainHost), /Set up voice with your LiveKit/);
 const relay = fs.readFileSync(
   "site-tree/public_html/hosted/api/relay.php", "utf8");
 assert.match(relay, /'breakout', 'voice'/,

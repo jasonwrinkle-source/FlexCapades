@@ -813,6 +813,10 @@ def verify_all_tarball(tar_path, build_num):
             raise AssertionError("Missing LiveKit config template outside public_html")
         if "capades.io/capades-data/voice-tenants.json" in names:
             raise AssertionError("Tarball carries real LiveKit tenant config")
+        for private_voice in ("capades.io/capades-data/voice-master.key",
+                              "capades.io/capades-data/voice_lane.db"):
+            if private_voice in names:
+                raise AssertionError(f"Tarball carries private voice file {private_voice}")
         if tar.getmember("capades.io/capades-data").mode != 0o700:
             raise AssertionError("capades-data dir mode must be 700")
         if tar.getmember(voice_template).mode != 0o600:
@@ -823,7 +827,8 @@ def verify_all_tarball(tar_path, build_num):
         voice_php = tar.extractfile(
             "capades.io/public_html/hosted/api/voice-token.php").read().decode("utf-8")
         for needle in ("canonicalDataDir", "legacyDataDir",
-                       "tenantConfigReady", "voice-tenants.json"):
+                       "tenantConfigReady", "voice-tenants.json",
+                       "tenant_setup", "aes-256-gcm", "host_voice_key"):
             if needle not in voice_php:
                 raise AssertionError(f"voice-token.php lacks {needle}")
 

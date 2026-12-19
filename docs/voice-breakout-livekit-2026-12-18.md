@@ -59,22 +59,17 @@ for Sunday school, one bill, pooled ratings across all of them.
 
 ## Still needed to go live (credentials + agent worker)
 
-1. A LiveKit account (host/church tenant) and the private
-   `voice-tenants.json` on the server. Jason/church creates it;
-   agents never sign up or spend. Entry steps (secrets are
-   typed only on the server / in the app, never in chat):
-   host the current deploy-all, then in LiveKit Cloud open the
-   project settings and note its WebSocket URL, API key and
-   API secret. SSH to the server, copy
-   `~/domains/capades.io/capades-data/voice-tenants.example.json`
-   to `voice-tenants.json` in that same folder, `chmod 700`
-   the folder and `chmod 600` the file, and edit the copy:
-   replace the URL/key/secret placeholders with the LiveKit
-   values. Generate a separate host voice key (32+ random
-   characters, kept in a password manager), put only its
-   SHA-256 hex digest in `tenant_key_hash`, and enter the key
-   itself once in the room's Host voice key field before
-   Enable voice. Guests enter nothing.
+1. A LiveKit account (host/church tenant). No server access
+   needed: in Scene Sentinel the host opens "Set up voice with
+   your LiveKit", pastes the project's wss:// URL, API key and
+   API secret once, and gets a host voice key shown exactly
+   once (save it in a password manager). The API secret is
+   encrypted at rest on the server (AES-256-GCM; master key in
+   the private capades-data folder, mode 600, never in the repo
+   or a deploy tar) and is never echoed back or stored in the
+   browser. Then Enable voice with the host voice key. Guests
+   enter nothing. Manual server-side tenant records in
+   voice-tenants.json remain readable for migration.
 2. ~~Vendoring the LiveKit JS client bundle~~ Done
    2026-12-19: pinned bundle lazy-loads on Join voice after
    SHA-256 verification; mismatch/absent = nonvoice.

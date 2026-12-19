@@ -86,3 +86,5 @@ layout-bakes/
 
 # LiveKit tenant secrets: server-only, template ships instead
 /site-tree/capades-data/voice-tenants.json
+/site-tree/capades-data/voice-master.key
+/site-tree/capades-data/voice_lane.db

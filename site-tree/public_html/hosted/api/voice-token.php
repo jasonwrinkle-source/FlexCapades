@@ -7,11 +7,13 @@
  * LiveKit API key/secret live ONLY in a private config file outside
  * public_html: ~/domains/capades.io/capades-data/voice-tenants.json
  * (directory mode 700, file mode 600, never in the repo or a deploy
- * tar; only voice-tenants.example.json ships). The pre-2026-12-19
- * sibling location ~/domains/capades-data/voice-tenants.json is read
- * as a fallback. Without either file every action fails
- * closed with 503 voice_not_configured — no signup, no spend, and
- * the room simply runs without the voice lane.
+ * tar; only voice-tenants.example.json ships). Hosts without server
+ * access use the in-app tenant_setup action: the API secret is
+ * encrypted at rest (AES-256-GCM, server master key in the same
+ * private directory) and a separate host voice key is returned
+ * exactly once. Manually written tenant records stay readable.
+ * The pre-2026-12-19 sibling location
+ * ~/domains/capades-data/voice-tenants.json is read as a fallback.
  *
  * Flow:
  *  1. host_register: host phone presents the tenant key (scoped,
@@ -69,14 +71,6 @@ if (!is_readable($configPath) && is_readable($legacyDataDir . '/voice-tenants.js
     $dataDir = $legacyDataDir;
     $configPath = $dataDir . '/voice-tenants.json';
 }
-if (!is_readable($configPath)) {
-    vfail(503, 'Voice is not configured on this server yet. The room runs without the voice lane until the host account is set up.',
-        ['code' => 'voice_not_configured']);
-}
-$tenants = json_decode((string)file_get_contents($configPath), true);
-if (!is_array($tenants) || !$tenants) {
-    vfail(503, 'Voice configuration is unreadable.', ['code' => 'voice_not_configured']);
-}
 if (!is_dir($dataDir)) mkdir($dataDir, 0700, true);
 $db = new SQLite3($dataDir . '/voice_lane.db');
 $db->busyTimeout(5000);
@@ -88,13 +82,31 @@ $db->exec('CREATE TABLE IF NOT EXISTS voice_capabilities (
     cap_hash TEXT PRIMARY KEY, session_id TEXT NOT NULL, seat TEXT NOT NULL,
     scope TEXT NOT NULL, kind TEXT NOT NULL, display_name TEXT NOT NULL,
     expires_at INTEGER NOT NULL, used_at INTEGER)');
+$db->exec('CREATE TABLE IF NOT EXISTS voice_setup_attempts (
+    ip_hash TEXT NOT NULL, created_at INTEGER NOT NULL)');
 $now = time();
 $db->exec('DELETE FROM voice_capabilities WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_sessions WHERE expires_at < ' . $now);
+$db->exec('DELETE FROM voice_setup_attempts WHERE created_at < ' . ($now - 86400));
 
-$input = json_decode(file_get_contents('php://input'), true);
+$rawInput = file_get_contents('php://input');
+if (!is_string($rawInput) || strlen($rawInput) > 16384) {
+    vfail(413, 'Request too large');
+}
+$input = json_decode($rawInput, true);
 if (!is_array($input)) vfail(400, 'JSON body required');
 $action = $input['action'] ?? '';
+
+function loadTenants($configPath) {
+    if (!is_readable($configPath)) return [];
+    $tenants = json_decode((string)file_get_contents($configPath), true);
+    if (!is_array($tenants)) {
+        vfail(503, 'Voice configuration is unreadable.',
+            ['code' => 'voice_not_configured']);
+    }
+    return $tenants;
+}
+$tenants = loadTenants($configPath);
 
 function tenantForKey($tenants, $key) {
     if (!is_string($key) || strlen($key) < 16) return null;
@@ -106,12 +118,54 @@ function tenantForKey($tenants, $key) {
     }
     return null;
 }
-function tenantConfigReady($t) {
+function voiceMasterKey($dataDir, $create = false) {
+    $path = $dataDir . '/voice-master.key';
+    if (is_readable($path)) {
+        $key = base64_decode(trim((string)file_get_contents($path)), true);
+        return (is_string($key) && strlen($key) === 32) ? $key : null;
+    }
+    if (!$create) return null;
+    $key = random_bytes(32);
+    if (file_put_contents($path, base64_encode($key) . "\n", LOCK_EX) === false) {
+        return null;
+    }
+    chmod($path, 0600);
+    return $key;
+}
+function encryptVoiceSecret($dataDir, $secret) {
+    $key = voiceMasterKey($dataDir, true);
+    if ($key === null || !function_exists('openssl_encrypt')) return null;
+    $iv = random_bytes(12); $tag = '';
+    $ct = openssl_encrypt($secret, 'aes-256-gcm', $key,
+        OPENSSL_RAW_DATA, $iv, $tag, 'capades-voice-v1', 16);
+    if ($ct === false) return null;
+    return ['v' => 1, 'alg' => 'aes-256-gcm',
+        'iv' => base64_encode($iv), 'tag' => base64_encode($tag),
+        'ct' => base64_encode($ct)];
+}
+function tenantLivekitSecret($t, $dataDir) {
+    if (!is_array($t)) return '';
+    if (!empty($t['livekit_api_secret'])) {
+        return (string)$t['livekit_api_secret'];
+    }
+    $enc = $t['livekit_api_secret_enc'] ?? null;
+    if (!is_array($enc) || ($enc['alg'] ?? '') !== 'aes-256-gcm') return '';
+    $key = voiceMasterKey($dataDir, false);
+    if ($key === null || !function_exists('openssl_decrypt')) return '';
+    $iv = base64_decode((string)($enc['iv'] ?? ''), true);
+    $tag = base64_decode((string)($enc['tag'] ?? ''), true);
+    $ct = base64_decode((string)($enc['ct'] ?? ''), true);
+    if ($iv === false || $tag === false || $ct === false) return '';
+    $plain = openssl_decrypt($ct, 'aes-256-gcm', $key,
+        OPENSSL_RAW_DATA, $iv, $tag, 'capades-voice-v1');
+    return is_string($plain) ? $plain : '';
+}
+function tenantConfigReady($t, $dataDir) {
     if (!is_array($t)) return false;
     $hash = (string)($t['tenant_key_hash'] ?? '');
     $url = (string)($t['livekit_url'] ?? '');
     $key = (string)($t['livekit_api_key'] ?? '');
-    $secret = (string)($t['livekit_api_secret'] ?? '');
+    $secret = tenantLivekitSecret($t, $dataDir);
     return preg_match('/^[a-f0-9]{64}$/', $hash)
         && preg_match('#^wss://[^\s/]+(?:/[^\s]*)?$#', $url)
         && stripos($url, 'REPLACE') === false
@@ -119,7 +173,7 @@ function tenantConfigReady($t) {
         && strlen($key) >= 8 && stripos($key, 'REPLACE') === false
         && strlen($secret) >= 16 && stripos($secret, 'REPLACE') === false;
 }
-function livekitJwt($tenant, $roomName, $identity, $displayName, $ttl, $maxParticipants) {
+function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, $maxParticipants) {
     $header = vB64u(json_encode(['alg' => 'HS256', 'typ' => 'JWT']));
     $claims = [
         'iss' => (string)$tenant['livekit_api_key'],
@@ -139,15 +193,121 @@ function livekitJwt($tenant, $roomName, $identity, $displayName, $ttl, $maxParti
     ];
     $body = vB64u(json_encode($claims));
     $sig = vB64u(hash_hmac('sha256', $header . '.' . $body,
-        (string)$tenant['livekit_api_secret'], true));
+        $secret, true));
     return $header . '.' . $body . '.' . $sig;
 }
 
+if ($action === 'tenant_setup') {
+    // In-app onboarding for hosts without server access. Strict
+    // origin, rate limit, encrypted secret at rest, host voice
+    // key returned exactly once and stored only as a hash.
+    if (!preg_match('/^https:\/\/([a-z0-9-]+\.)?(sexcapades\.io|capades\.io)$/i',
+            $reqOrigin)) {
+        vfail(403, 'Voice setup must start from a Capades page.',
+            ['code' => 'bad_origin']);
+    }
+    $ipHash = vHash((string)($_SERVER['REMOTE_ADDR'] ?? '') . '|voice-setup');
+    $stmt = $db->prepare('SELECT COUNT(*) AS n FROM voice_setup_attempts
+        WHERE ip_hash = :h AND created_at > :since');
+    $stmt->bindValue(':h', $ipHash, SQLITE3_TEXT);
+    $stmt->bindValue(':since', $now - 3600, SQLITE3_INTEGER);
+    $attempts = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    if ($attempts && intval($attempts['n']) >= 5) {
+        vfail(429, 'Too many voice setup attempts. Try again in an hour.',
+            ['code' => 'setup_rate_limited']);
+    }
+    $stmt = $db->prepare('INSERT INTO voice_setup_attempts
+        (ip_hash, created_at) VALUES (:h, :now)');
+    $stmt->bindValue(':h', $ipHash, SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->execute();
+
+    $url = is_string($input['livekit_url'] ?? null)
+        ? trim($input['livekit_url']) : '';
+    $apiKey = is_string($input['livekit_api_key'] ?? null)
+        ? trim($input['livekit_api_key']) : '';
+    $apiSecret = is_string($input['livekit_api_secret'] ?? null)
+        ? trim($input['livekit_api_secret']) : '';
+    $urlParts = parse_url($url);
+    if (!is_array($urlParts) || ($urlParts['scheme'] ?? '') !== 'wss'
+        || empty($urlParts['host'])
+        || isset($urlParts['user']) || isset($urlParts['pass'])
+        || isset($urlParts['query']) || isset($urlParts['fragment'])
+        || !preg_match('/^[A-Za-z0-9.-]{1,253}$/', $urlParts['host'])
+        || stripos($url, 'REPLACE') !== false
+        || stripos($url, 'example.invalid') !== false
+        || strlen($url) > 300) {
+        vfail(400, 'Enter your LiveKit WebSocket URL (it starts with wss://).',
+            ['code' => 'bad_livekit_url']);
+    }
+    if (!preg_match('/^[A-Za-z0-9_.:-]{8,128}$/', $apiKey)
+        || stripos($apiKey, 'REPLACE') !== false) {
+        vfail(400, 'That LiveKit API key does not look right.',
+            ['code' => 'bad_livekit_key']);
+    }
+    if (strlen($apiSecret) < 16 || strlen($apiSecret) > 256
+        || preg_match('/\s/', $apiSecret)
+        || stripos($apiSecret, 'REPLACE') !== false) {
+        vfail(400, 'That LiveKit API secret does not look right.',
+            ['code' => 'bad_livekit_secret']);
+    }
+
+    $lock = fopen($dataDir . '/.voice-tenants.lock', 'c');
+    if ($lock === false || !flock($lock, LOCK_EX)) {
+        vfail(503, 'Voice setup is unavailable right now.',
+            ['code' => 'voice_setup_unavailable']);
+    }
+    $tenants = loadTenants($configPath);
+    if (count($tenants) >= 1000) {
+        flock($lock, LOCK_UN); fclose($lock);
+        vfail(503, 'Voice setup is full on this server.',
+            ['code' => 'voice_setup_full']);
+    }
+    $enc = encryptVoiceSecret($dataDir, $apiSecret);
+    if ($enc === null) {
+        flock($lock, LOCK_UN); fclose($lock);
+        vfail(503, 'Voice setup could not encrypt the secret.',
+            ['code' => 'voice_setup_unavailable']);
+    }
+    $tenantId = 't_' . bin2hex(random_bytes(8));
+    $hostKey = 'cap_voice_' . vB64u(random_bytes(32));
+    $tenants[$tenantId] = [
+        'tenant_key_hash' => vHash($hostKey),
+        'livekit_url' => $url,
+        'livekit_api_key' => $apiKey,
+        'livekit_api_secret_enc' => $enc,
+        'max_participants' => 12,
+        'session_ttl_seconds' => 21600,
+        'capability_ttl_seconds' => 900,
+        'token_ttl_seconds' => 3600,
+        'created_at' => $now,
+    ];
+    $tmpPath = $dataDir . '/.voice-tenants.' . bin2hex(random_bytes(6)) . '.tmp';
+    $written = file_put_contents($tmpPath,
+        json_encode($tenants, JSON_PRETTY_PRINT) . "\n", LOCK_EX);
+    if ($written === false || !chmod($tmpPath, 0600)
+        || !rename($tmpPath, $configPath)) {
+        if (is_file($tmpPath)) unlink($tmpPath);
+        flock($lock, LOCK_UN); fclose($lock);
+        vfail(503, 'Voice setup could not be saved.',
+            ['code' => 'voice_setup_unavailable']);
+    }
+    flock($lock, LOCK_UN); fclose($lock);
+    echo json_encode(['ok' => true, 'tenant' => $tenantId,
+        'host_voice_key' => $hostKey,
+        'message' => 'Save this host voice key now; it is shown once.']);
+    exit;
+}
+
 if ($action === 'host_register') {
+    if (!$tenants) {
+        vfail(503, 'No host voice account yet. Set up voice with your LiveKit details first.',
+            ['code' => 'voice_not_configured']);
+    }
     $found = tenantForKey($tenants, $input['tenant_key'] ?? '');
     if (!$found) vfail(403, 'That host voice key was not recognized.', ['code' => 'bad_tenant_key']);
     [$tenantName, $tenant] = $found;
-    if (!tenantConfigReady($tenant)) {
+    if (!tenantConfigReady($tenant, $dataDir)) {
         vfail(503, 'Host voice account is incomplete.', ['code' => 'voice_not_configured']);
     }
     $room = $input['room'] ?? ''; $hostSeat = $input['host_seat'] ?? '';
@@ -238,7 +398,7 @@ if ($action === 'join_token') {
     $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
     if (!$row) vfail(403, 'Voice capability not recognized or expired.', ['code' => 'bad_capability']);
     $tenant = $tenants[$row['tenant']] ?? null;
-    if (!tenantConfigReady($tenant)) vfail(503, 'Host voice account gone or incomplete.', ['code' => 'voice_not_configured']);
+    if (!tenantConfigReady($tenant, $dataDir)) vfail(503, 'Host voice account gone or incomplete.', ['code' => 'voice_not_configured']);
     $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now WHERE cap_hash = :hash');
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
     $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
@@ -250,7 +410,8 @@ if ($action === 'join_token') {
     $maxP = max(2, min(200, intval($tenant['max_participants'] ?? 12)));
     echo json_encode(['ok' => true,
         'livekit_url' => (string)$tenant['livekit_url'],
-        'token' => livekitJwt($tenant, $roomName, $identity,
+        'token' => livekitJwt($tenant,
+            tenantLivekitSecret($tenant, $dataDir), $roomName, $identity,
             (string)$row['display_name'], $ttl, $maxP),
         'voice_room' => $roomName, 'scope' => $row['scope'],
         'identity' => $identity, 'expires_at' => $now + $ttl]);
