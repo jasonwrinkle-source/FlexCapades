@@ -94,12 +94,12 @@ assert.equal(JSON.stringify(ctx.sxSuggestedSelfLabels("p1")), '["archetype:brat"
   const end = storage.indexOf("\n  function readStoredProfilePayload", start);
   const ctx = { console };
   vm.createContext(ctx);
-  vm.runInContext("var PROFILE_STORAGE_VERSION = 15;\n" + storage.slice(start, end), ctx);
+  vm.runInContext("var PROFILE_STORAGE_VERSION = 16;\n" + storage.slice(start, end), ctx);
   const out = ctx.migrateStoredProfilePayload({ v: 13, profiles: {
     p1: { data: { skin: "sexcapades", taxonomyVersion: "2026-12-17.2",
       ratings: { t0420: { eros: 60 }, t0001: { give: 6 } } }, savedAt: 1 },
   } });
-  assert.equal(out.v, 15);
+  assert.equal(out.v, 16);
   assert.deepEqual(Object.keys(out.profiles.p1.data.ratings), ["t0001"]);
   assert.equal(out.profiles.p1.data.droppedKeys[0].label, "Erotic love styles");
 }

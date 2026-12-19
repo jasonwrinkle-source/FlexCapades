@@ -213,6 +213,7 @@
             return Math.max(lo, Math.min(hi, v));
         }
         function sxMeta(id, profiles) {
+            if (id === "xch0022") return null; // Public perception is an observation, never personal stance.
             // Taxonomy first, then the given profiles' own imported
             // children in order; with profiles supplied there is no
             // registry fallback. The shared registry
