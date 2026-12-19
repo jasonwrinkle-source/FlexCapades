@@ -600,7 +600,7 @@
             const i = new FileReader;
             i.onload = async () => {
                 if (n !== Zx) return;
-                const a = new Uint8Array(i.result), r = 137 === a[0] && 80 === a[1] && 78 === a[2] && 71 === a[3], o = "application/pdf" === t.type || /\.pdf$/i.test(t.name) || 37 === a[0] && 80 === a[1] && 68 === a[2] && 70 === a[3], s = "application/json" === t.type || /\.(?:json|hypermap)$/i.test(t.name), l = "image/svg+xml" === t.type || /\.svg$/i.test(t.name), c = /\.svgz$/i.test(t.name) || 31 === a[0] && 139 === a[1], d = String(t.type || "").startsWith("image/") || r;
+                const a = new Uint8Array(i.result), r = 137 === a[0] && 80 === a[1] && 78 === a[2] && 71 === a[3], o = "application/pdf" === t.type || /\.pdf$/i.test(t.name) || 37 === a[0] && 80 === a[1] && 68 === a[2] && 70 === a[3], s = "application/json" === t.type || "application/vnd.capades.profile" === t.type || /\.(?:json|hypermap|capadesio)(?:\s*\(\d+\))?$/i.test(t.name) || 123 === a.find(e => 32 !== e && 9 !== e && 10 !== e && 13 !== e && 239 !== e && 187 !== e && 191 !== e), l = "image/svg+xml" === t.type || /\.svg$/i.test(t.name), c = /\.svgz$/i.test(t.name) || 31 === a[0] && 139 === a[1], d = String(t.type || "").startsWith("image/") || r;
                 let u = "read";
                 try {
                     if (await sxYieldToNextFrame(), n !== Zx) return;
