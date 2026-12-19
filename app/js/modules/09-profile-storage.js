@@ -1198,7 +1198,7 @@ window.SX.sxInit(function () {
       touched = true;
       const same = r => r && r.key === id && r.section === section && JSON.stringify(r.value) === JSON.stringify(value);
       if (!parked.some(same) && !dropped.some(same))
-        dropped.push({ key: id, section, value, kind: "retired", label: labels[id] });
+        dropped.push({ key: id, section, value, kind: "superseded", label: labels[id] });
     }
     function move(map, section) {
       for (const id of Object.keys(labels)) {

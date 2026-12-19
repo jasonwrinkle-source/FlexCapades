@@ -56,6 +56,8 @@ assert.equal(meta('xch0022',[]),null);
 assert.equal(meta('xch0026',[]),topics.xch0026);
 const about=js('06d3-profile-about');
 assert.match(about,/topicAllowed = cid => cid !== "xch0022"/);
+const ingest=js('06c1-profile-ingest');
+const line=vm.runInNewContext('('+ingest.slice(ingest.indexOf('function importDroppedLine('),ingest.indexOf('function showImportResultDialog(')).trim()+')');
 const store=js('09-profile-storage');
 const ctx={PROFILE_STORAGE_VERSION:16};
 vm.runInNewContext(store.slice(store.indexOf('function migrateStoredProfilePayload'),store.indexOf('function readStoredProfilePayload')),ctx);
@@ -73,6 +75,7 @@ for (const id of changed) {
   assert.deepEqual(p.ratings,{xpr0067:11,xpr0021:22});
   assert.equal(dropped.length,5);
   assert.equal(dropped[0].value,0);
+  assert.match(line(dropped[0]),/previous version archived/);
   const out=ctx.migrateStoredProfilePayload({v:15,profiles:{one:{data:original}}});
   assert.equal(out.v,16);
   assert.deepEqual(Array.from(original.droppedKeys),dropped);

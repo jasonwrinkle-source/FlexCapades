@@ -52,7 +52,8 @@
             return tail.join(" ") || String(key);
         }
         function importDroppedLine(rec) {
-            let line = "retired" === rec.kind ? `${rec.key} — a retired topic` : "trimmed" === rec.kind ? `${rec.key} — a note over 255 characters, trimmed to fit` : "value" === rec.kind ? `${rec.key} — ${"notes" === rec.section ? "notes past the limit of 16 per topic" : "a value that isn't allowed"}` : `${rec.key} — best guess: “${importDroppedGuess(rec.key)}”`;
+            let line = "superseded" === rec.kind ? `${rec.label || rec.key} — previous version archived. Rate the revised topic when ready.` :
+                "retired" === rec.kind ? `${rec.key} — a retired topic` : "trimmed" === rec.kind ? `${rec.key} — a note over 255 characters, trimmed to fit` : "value" === rec.kind ? `${rec.key} — ${"notes" === rec.section ? "notes past the limit of 16 per topic" : "a value that isn't allowed"}` : `${rec.key} — best guess: “${importDroppedGuess(rec.key)}”`;
             if (rec.section && "ratings" !== rec.section) {
                 const sectionNames = {
                     annotations: "annotations",
@@ -73,7 +74,7 @@
             if (box && heading && list) {
                 list.textContent = "";
                 const entries = Array.isArray(dropped) ? dropped : [];
-                entries.length ? (heading.textContent = `${entries.length} ${1 === entries.length ? "entry was" : "entries were"} not imported because their topic keys match no current topic, or their values are not allowed:`,
+                entries.length ? (heading.textContent = `${entries.length} ${1 === entries.length ? "entry was" : "entries were"} kept out of the active profile. Details below.`,
                 entries.forEach(rec => {
                     const li = document.createElement("li");
                     li.textContent = importDroppedLine(rec), list.append(li);
