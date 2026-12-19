@@ -8,9 +8,11 @@
            - Every entry lands here: no ui param, ?ui=talk, and old
              ?ui=classic links alike. No layout toggle remains.
            - Same menu items, same data-view-target routes, same
-             dialogs, no capability removed. The header button and
-             menu use each view's full name: Scene Stager, Scene
-             Setter, Scene Scribe, Scene Sentinel, Hypermap, Hot List.
+             dialogs, no capability removed. The header button shows
+             the view's full name (Scene Stager, Scene Setter, Scene
+             Scribe, Scene Sentinel, Hypermap, Hot List); under the
+             "Scene flow" header the numbered menu items drop the
+             repeated "Scene" prefix: Stager, Setter, Scribe, Sentinel.
            - ?ui=deck keeps its own surface and exits back here. */
         !function () {
             "use strict";
@@ -35,6 +37,14 @@
                 scout: "Scene Stager", setter: "Scene Setter",
                 scribe: "Scene Scribe", safety: "Scene Sentinel",
                 map: "Hypermap", list: "Hot List", pasteback: "Paste back"
+            };
+            /* Menu item names: under the "Scene flow" header the
+               numbered steps drop the repeated "Scene" prefix
+               (Jason, 2026-12-19). The header button keeps the
+               full actual name from VIEW_NAMES. */
+            var MENU_NAMES = {
+                scout: "Stager", setter: "Setter",
+                scribe: "Scribe", safety: "Sentinel"
             };
             /* Descriptor (small line) per target in Talk mode. The
                strong name stays the classic view name so nothing a
@@ -159,7 +169,7 @@
                             var strong = item.querySelector(".view-nav-text strong");
                             if (strong && VIEW_NAMES[target]) {
                                 strong.textContent = (section.numbered ? step + " \u00b7 " : "") +
-                                    VIEW_NAMES[target];
+                                    (MENU_NAMES[target] || VIEW_NAMES[target]);
                             }
                             var small = item.querySelector(".view-nav-text small");
                             if (small && DESCRIPTORS[target]) small.textContent = DESCRIPTORS[target];

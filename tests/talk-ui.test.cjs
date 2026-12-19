@@ -186,9 +186,9 @@ for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?u
     const strongs = menu.children.filter((c) => c.getAttribute("data-view-target") || c.id)
         .map((c) => c.querySelector(".view-nav-text strong").textContent);
     assert.deepEqual(strongs, [
-        "0 \u00b7 Scene Stager", "1 \u00b7 Scene Setter", "2 \u00b7 Scene Scribe",
-        "3 \u00b7 Scene Sentinel", "Hypermap", "Hot List", "Paste back"
-    ], search + " numbered steps, actual view names");
+        "0 \u00b7 Stager", "1 \u00b7 Setter", "2 \u00b7 Scribe",
+        "3 \u00b7 Sentinel", "Hypermap", "Hot List", "Paste back"
+    ], search + " numbered steps, short names under Scene flow header");
     const targets = menu.children.map((c) => c.getAttribute("data-view-target")).filter(Boolean).sort();
     assert.deepEqual(targets, ["list", "map", "safety", "scout", "scribe", "setter"],
         "every route still present exactly once, no capability loss");
