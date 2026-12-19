@@ -128,12 +128,25 @@ client.on('interactionCreate', async ix => {
       await mcp.callTool('record_signal', sig).catch(() => {});
       await ix.reply({ content: 'Counted.', ephemeral: true });
     }
-  } catch (e) { await ix.reply({ content: `Blocked: ${e.message}`, ephemeral: true }).catch(() => {}); }
+  } catch (e) {
+    console.error(`command /${ix.commandName} ${sub} failed:`, e);
+    // A deferred interaction cannot reply() again — edit the deferred
+    // "thinking…" message instead, or the user stares at it forever.
+    const msg = `Blocked: ${e.message}`;
+    if (ix.deferred || ix.replied) await ix.editReply(msg).catch(err => console.error('editReply failed:', err.message));
+    else await ix.reply({ content: msg, ephemeral: true }).catch(err => console.error('reply failed:', err.message));
+  }
 });
 
 async function download(att) {
-  const r = await fetch(att.url);
-  if (!r.ok) throw new Error(`download failed (${r.status})`);
+  if (att.size > 8 * 1024 * 1024) throw new Error(`attachment ${att.name} too large (8 MB max)`);
+  let r;
+  try {
+    r = await fetch(att.url, { signal: AbortSignal.timeout(20000) });
+  } catch (e) {
+    throw new Error(`download of ${att.name} failed: ${e.name === 'TimeoutError' ? 'timed out after 20s' : (e.cause?.message || e.message)}`);
+  }
+  if (!r.ok) throw new Error(`download of ${att.name} failed (${r.status})`);
   return Buffer.from(await r.arrayBuffer());
 }
 async function profileCommand(ix, sub) {
@@ -142,6 +155,7 @@ async function profileCommand(ix, sub) {
     await ix.deferReply({ ephemeral: true });
     const file = ix.options.getAttachment('file');
     const pic = ix.options.getAttachment('picture');
+    console.log(`profile share: file=${file?.name} (${file?.size}b) picture=${pic?.name ?? 'none'} scope=${ix.options.getString('scope') ?? 'private'}`);
     const record = await profiles.save(guildId, ix.user.id, {
       profileBuf: await download(file), profileName: file.name,
       pictureBuf: pic ? await download(pic) : null, pictureName: pic?.name ?? '',
