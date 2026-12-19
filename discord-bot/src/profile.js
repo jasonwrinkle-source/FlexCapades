@@ -24,8 +24,11 @@ function extOf(name = '') {
 
 // Extract the export payload object from .CapadesIO/JSON text or PNG bytes.
 // Mirrors the app's own payload check (sxIsProfilePayload): app is
-// capades/sexcapades, version 16/17, ratings object required. A share
-// bundle (capades-share) wraps profiles[]; take the first.
+// capades/sexcapades, version 16/17, ratings object required. A selectable-
+// skins share bundle (capades-share) wraps profiles[] — one skin-tagged
+// profile per map the owner chose to include (current skin checked by
+// default in the app; Sex only if they were on it or ticked it). The whole
+// bundle is kept, never just the first profile.
 export function parseProfileExport(buf, filename = '') {
   const ext = extOf(filename);
   if (!PROFILE_EXTS.includes(ext)) throw new Error('profile file must be the app export: .CapadesIO, .json, or .png (SVG not accepted)');
@@ -33,7 +36,6 @@ export function parseProfileExport(buf, filename = '') {
   let payload = null;
   if (JSON_EXTS.includes(ext)) {
     try { payload = JSON.parse(buf.toString('utf8')); } catch { throw new Error('profile file does not parse as JSON'); }
-    if (payload && !payload.ratings && Array.isArray(payload.profiles)) payload = payload.profiles[0];
   } else {
     const text = buf.toString('latin1');
     const marker = text.indexOf('sexcapades-profile:');
@@ -44,23 +46,29 @@ export function parseProfileExport(buf, filename = '') {
       }
     } catch { payload = null; }
     if (!payload) throw new Error('no Capades profile payload found in that image — export it from the app first');
-    if (payload && !payload.ratings && Array.isArray(payload.profiles)) payload = payload.profiles[0];
   }
-  if (!payload || typeof payload !== 'object'
-      || !['capades', 'sexcapades'].includes(payload.app)
-      || ![16, 17].includes(payload.version)
-      || !payload.ratings || typeof payload.ratings !== 'object' || Array.isArray(payload.ratings)) {
+  const bundle = payload && !payload.ratings && Array.isArray(payload.profiles)
+    && ['capades-share', 'sexcapades-share'].includes(payload.app) ? payload : null;
+  const profiles = bundle ? bundle.profiles : [payload];
+  if (!profiles.length || profiles.some(pr => !pr || typeof pr !== 'object'
+      || !['capades', 'sexcapades'].includes(pr.app)
+      || ![16, 17].includes(pr.version)
+      || !pr.ratings || typeof pr.ratings !== 'object' || Array.isArray(pr.ratings))) {
     throw new Error('that file is not a valid current Capades profile export');
   }
+  const skins = profiles.map(pr => String(pr.skin || pr.skinId || 'sexcapades').toLowerCase());
   return {
-    name: String(payload.profileName || payload.name || 'Untitled profile').slice(0, 80),
+    name: String(profiles[0].profileName || profiles[0].name || 'Untitled profile').slice(0, 80),
     // Legacy profiles carry no skin field and are Sex-map by definition
     // (app's sxCheckSkinCompatibility) — default so vanilla-law holds.
-    skin: String(payload.skin || payload.skinId || 'sexcapades').toLowerCase(),
+    skin: skins[0],
+    skins,
+    bundle: Boolean(bundle),
     app: String(payload.app || ''),
-    ratingCount: Object.keys(payload.ratings).length,
-    photoCount: Array.isArray(payload.photos) ? payload.photos.length : 0,
+    ratingCount: profiles.reduce((n, pr) => n + Object.keys(pr.ratings).length, 0),
+    photoCount: Math.max(...profiles.map(pr => Array.isArray(pr.photos) ? pr.photos.length : 0)),
     payload,
+    profiles,
   };
 }
 
@@ -82,20 +90,23 @@ export function embedPicture(profileBuf, profileName, pictureBuf, pictureName) {
   const payload = meta.payload;
   const data = `data:${PICTURE_MIME[extOf(pictureName)]};base64,${pictureBuf.toString('base64')}`;
   if (data.length > 6_400_000) throw new Error('picture too large to embed in the profile (about 4.8 MB max) — shrink it and share again');
-  const existing = (Array.isArray(payload.photos) ? payload.photos : [])
-    .filter(ph => ph && typeof ph.data === 'string' && ph.data !== data);
-  payload.photos = [{ data, width: 512, height: 512, cropX: 0.5, cropY: 0.5,
-    cropZoom: 1, cropRotation: 0, cropReady: true, manualCrop: false },
-    ...existing].slice(0, 8);
+  // Avatar rides every map in the bundle so each skin's record shows it.
+  for (const pr of meta.profiles) {
+    const existing = (Array.isArray(pr.photos) ? pr.photos : [])
+      .filter(ph => ph && typeof ph.data === 'string' && ph.data !== data);
+    pr.photos = [{ data, width: 512, height: 512, cropX: 0.5, cropY: 0.5,
+      cropZoom: 1, cropRotation: 0, cropReady: true, manualCrop: false },
+      ...existing].slice(0, 8);
+  }
   return { buf: Buffer.from(JSON.stringify(payload), 'utf8'),
-    name: 'profile.capadesio', photoCount: payload.photos.length };
+    name: 'profile.capadesio', photoCount: meta.profiles[0].photos.length };
 }
 
 export function assertScopeAllowed(meta, scope) {
   if (!SCOPES.includes(scope)) throw new Error(`scope must be one of: ${SCOPES.join(', ')}`);
-  const sexMap = /^sex/i.test(meta.skin || 'sexcapades');
-  if (scope !== 'private' && sexMap) {
-    throw new Error('vanilla-law: a Sex-map profile can only be shared privately (only you) on Discord');
+  const skins = meta.skins || [meta.skin || 'sexcapades'];
+  if (scope !== 'private' && skins.some(sk => /^sex/i.test(sk))) {
+    throw new Error('vanilla-law: this bundle includes the Sex map, so it can only be shared privately (only you) on Discord — re-export without Sex ticked for server scope');
   }
   return true;
 }
@@ -107,11 +118,31 @@ export function canFetch(record, requesterId) {
   return record.scope === 'server';
 }
 
+// Optional /profile share skins: fores,quest — keep only those maps from
+// a bundle (prefix or full skin id). Selection normally happens in the
+// app export dialog; this is the second chance to drop a map (e.g. Sex)
+// before it reaches the server.
+export function filterBundleSkins(buf, filename, skinsOpt) {
+  if (!skinsOpt) return buf;
+  const wanted = String(skinsOpt).split(/[\s,]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+  if (!wanted.length) return buf;
+  const meta = parseProfileExport(buf, filename);
+  const keep = meta.profiles.filter((pr, i) => wanted.some(w =>
+    meta.skins[i] === w || meta.skins[i].startsWith(w)));
+  if (!keep.length) throw new Error(`none of those maps are in this file (it has: ${meta.skins.join(', ')})`);
+  if (keep.length === meta.profiles.length) return buf;
+  const out = keep.length === 1 ? keep[0]
+    : { app: 'capades-share', version: 1, kind: 'profile-bundle',
+        skins: keep.map(pr => String(pr.skin || 'sexcapades').toLowerCase()), profiles: keep };
+  return Buffer.from(JSON.stringify(out), 'utf8');
+}
+
 export class ProfileStore {
   constructor(root) { this.root = root; }
   dir(guildId, userId) { return join(this.root, String(guildId), String(userId)); }
 
-  async save(guildId, userId, { profileBuf, profileName, pictureBuf = null, pictureName = '', scope = 'private' }) {
+  async save(guildId, userId, { profileBuf, profileName, pictureBuf = null, pictureName = '', scope = 'private', skins = '' }) {
+    profileBuf = filterBundleSkins(profileBuf, profileName, skins);
     const meta = parseProfileExport(profileBuf, profileName);
     assertScopeAllowed(meta, scope);
     if (pictureBuf) validatePicture(pictureBuf, pictureName);
@@ -126,7 +157,7 @@ export class ProfileStore {
       meta.photoCount = embedded.photoCount;
     }
     await writeFile(join(dir, profileFile), storedBuf);
-    const { payload, ...metaClean } = meta;
+    const { payload, profiles, ...metaClean } = meta;
     const record = { ownerId: String(userId), guildId: String(guildId), scope,
       profileFile, pictureFile, ...metaClean, updatedAt: new Date().toISOString() };
     await writeFile(join(dir, 'meta.json'), JSON.stringify(record, null, 2));
@@ -167,7 +198,7 @@ export class ProfileStore {
     const out = [];
     for (const u of users) {
       const r = await this.load(guildId, u);
-      if (r && r.scope === 'server') out.push({ ownerId: r.ownerId, name: r.name, skin: r.skin, ratingCount: r.ratingCount, hasPicture: Boolean(r.pictureFile || r.photoCount) });
+      if (r && r.scope === 'server') out.push({ ownerId: r.ownerId, name: r.name, skin: r.skin, skins: r.skins || [r.skin], ratingCount: r.ratingCount, hasPicture: Boolean(r.pictureFile || r.photoCount) });
     }
     return out;
   }

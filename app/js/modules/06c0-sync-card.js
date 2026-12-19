@@ -516,7 +516,19 @@
                     const t = an && sxListLiveSelections().length >= 2, n = t ? sxListLiveSelections() : [];
                     if (e && ("sexcapades-share" === e.app || "capades-share" === e.app) && 1 === e.version && Array.isArray(e.profiles) && e.profiles.length) {
                         if (e.profiles.some(profile=>profile?.blind === true)) throw new Error("Reveal profiles require individual import into an agreed encounter; no profiles were imported.");
-                        const i = e.profiles.map(e => yx.merge("profile", e, Object.assign({}, sxOpts, {
+                        // Selectable-skins bundle: this map's profile
+                        // imports normally; other maps' profiles park in
+                        // remembered storage (ratings intact) and restore
+                        // when that skin opens — cross-map ingest here
+                        // would drop their ratings to identity-only.
+                        const curSkin = String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase();
+                        const mine = e.profiles.filter(pr => String(pr.skin || "sexcapades").toLowerCase() === curSkin);
+                        const others = e.profiles.filter(pr => String(pr.skin || "sexcapades").toLowerCase() !== curSkin);
+                        const stashed = others.length && window.Sexcapades2xRememberProfiles && window.Sexcapades2xRememberProfiles.stashBundleProfiles
+                            ? window.Sexcapades2xRememberProfiles.stashBundleProfiles(others) : 0;
+                        if (stashed) sxShowStatusToast(`Saved ${stashed} profile${1 === stashed ? "" : "s"} for other maps (${others.map(pr => String(pr.skin || "sexcapades").toLowerCase()).join(", ")}) — open that map and the profile is there with its ratings.`, { persistent: !0 });
+                        if (!mine.length) { sxCloseModalDialog(Sg); return null; }
+                        const i = mine.map(e => yx.merge("profile", e, Object.assign({}, sxOpts, {
                             quiet: !0,
                             comparisonIds: n,
                             comparisonActive: t

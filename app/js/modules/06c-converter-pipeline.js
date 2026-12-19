@@ -733,7 +733,7 @@
                 }
                 const importedId = sxMergeAsShared(parsed);
                 const label = importedId && sxProfileNames[importedId] ? sxProfileNames[importedId] : (name || "profile");
-                sxShowStatusToast(`Imported ${label} from ${name || ".CapadesIO"}`);
+                if (importedId) sxShowStatusToast(`Imported ${label} from ${name || ".CapadesIO"}`);
             } catch (err) {
                 const msg = yx.errorMessage(err, "The .CapadesIO file could not be imported.");
                 sxShowStatusToast(`Import failed (${name || ".CapadesIO"}): ${msg}`, {

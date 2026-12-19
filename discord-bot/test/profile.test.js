@@ -65,3 +65,25 @@ test('sex-map profile private-only on Discord', async () => {
   const legacy = await store.save('g1', 'u2', { profileBuf: json(legacySex), profileName: 'Jason.CapadesIO', scope: 'private' });
   assert.equal(legacy.skin, 'sexcapades'); assert.equal(legacy.profileFile, 'profile.capadesio');
 });
+
+test('selectable-skins bundle: kept whole, sex blocks server, skins filter drops maps', async () => {
+  const fores = { app: 'capades', version: 17, skin: 'forescapades', profileName: 'Jason', ratings: { t9: {} } };
+  const bundle = { app: 'capades-share', version: 1, kind: 'profile-bundle',
+    skins: ['forescapades', 'sexcapades'], profiles: [fores, sex] };
+  const m = parseProfileExport(json(bundle), 'Jason-bundle.CapadesIO');
+  assert.deepEqual(m.skins, ['forescapades', 'sexcapades']);
+  assert.equal(m.ratingCount, 2);
+  const store = new ProfileStore(await mkdtemp(join(tmpdir(), 'prof-')));
+  // Sex ticked in the bundle -> server scope refused, private fine.
+  await assert.rejects(store.save('g1', 'u1', { profileBuf: json(bundle), profileName: 'b.CapadesIO', scope: 'server' }), /includes the Sex map/);
+  const rec = await store.save('g1', 'u1', { profileBuf: json(bundle), profileName: 'b.CapadesIO',
+    pictureBuf: png1x1, pictureName: 'me.png', scope: 'private' });
+  assert.deepEqual(rec.skins, ['forescapades', 'sexcapades']);
+  const stored = JSON.parse((await store.load('g1', 'u1')).profileBuf.toString('utf8'));
+  assert.equal(stored.profiles.length, 2, 'whole bundle stored, not first profile only');
+  assert.ok(stored.profiles.every(pr => pr.photos.length === 1), 'avatar rides every map');
+  // skins:fores drops Sex -> server scope allowed.
+  const rec2 = await store.save('g1', 'u1', { profileBuf: json(bundle), profileName: 'b.CapadesIO', scope: 'server', skins: 'fores' });
+  assert.deepEqual(rec2.skins, ['forescapades']);
+  await assert.rejects(store.save('g1', 'u1', { profileBuf: json(bundle), profileName: 'b.CapadesIO', skins: 'dance' }), /none of those maps/);
+});

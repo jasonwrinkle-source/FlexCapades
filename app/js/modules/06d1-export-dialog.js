@@ -256,9 +256,39 @@
                 usesPaperSize: !1
             }
         };
+
+        // Selectable-skins bundle (2026-12-19, Jason): one .CapadesIO
+        // file can carry this person on several maps. Candidates are
+        // loaded records with the same profile ID (identity) on other
+        // skins; the current skin is ticked by default, every other
+        // map is opt-in — so Sex rides only when exporting from Sex
+        // or explicitly ticked, never by accident into a church share.
+        function sxExportMapCandidates(e) {
+            const uuid = profileUuids[e], cur = String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase(), bySkin = new Map;
+            Object.keys(vt).forEach(id => {
+                if (!vt[id] || sampleProfileFlags[id] || (ft[id] && "group" === ft[id].kind)) return;
+                if (id !== e && (!uuid || profileUuids[id] !== uuid)) return;
+                const skin = String(profileSkins[id] || cur).toLowerCase();
+                if (!bySkin.has(skin) || id === e) bySkin.set(skin, id);
+            });
+            return [ ...bySkin.entries() ].map(([skin, id]) => ({ skin, id, current: skin === cur }))
+                .sort((a, b) => (b.current - a.current) || a.skin.localeCompare(b.skin));
+        }
+        function sxRenderExportMaps(e) {
+            const row = document.getElementById("exportMapsRow"), list = document.getElementById("exportMapsList");
+            if (!row || !list) return;
+            const cands = sxExportMapCandidates(e), skins = window.SX.SX_SKINS || {};
+            list.innerHTML = cands.map(c => `<label class="contact-export-optin"><input type="checkbox" data-export-map="${c.id}" data-export-skin="${c.skin}"${c.current ? " checked" : ""}/><span>${sxEscapeHtmlText((skins[c.skin] && skins[c.skin].name) || c.skin)}${c.current ? " (this map)" : ""}</span></label>`).join("");
+            row.hidden = cands.length < 2 || "hypermap" !== (exportFormatSelect && exportFormatSelect.value);
+        }
+        function sxSelectedExportMaps() {
+            return [ ...document.querySelectorAll("[data-export-map]:checked") ].map(el => ({ id: el.dataset.exportMap, skin: el.dataset.exportSkin }));
+        }
         function sxSyncExportFormatUi() {
             const backupRow=document.getElementById("backupExportRow");
             if(backupRow)backupRow.hidden=exportFormatSelect?.value!=="hypermap";
+            const mapsRow=document.getElementById("exportMapsRow");
+            if(mapsRow && kf) mapsRow.hidden = exportFormatSelect?.value!=="hypermap" || sxExportMapCandidates(kf).length < 2;
             const actualRow=document.getElementById("actualExportRow");
             const sxActualInScope=Boolean(kf && !$f && Object.keys(sxActualRatings[kf]||{}).some(id=>xf.has(id) && sxTopicPassesVeil(id,kf)));
             if(actualRow)actualRow.hidden=!(sxActualInScope && exportFormatSelect?.value==="hypermap");
@@ -344,7 +374,7 @@
             $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`;
             const actualToggle=document.getElementById("includeActualExperience"); if(actualToggle)actualToggle.checked=true;
             const actualQrToggle=document.getElementById("includeActualExperienceQr"); if(actualQrToggle)actualQrToggle.checked=false;
-            sxRenderExportDisclosure(e, xf);
+            sxRenderExportDisclosure(e, xf), sxRenderExportMaps(e);
             const isCompExport = Boolean((ft[e] && "group" === ft[e].kind) || ("function" == typeof sxComparisonActive && sxComparisonActive()));
             exportComparisonConsentNote && (exportComparisonConsentNote.hidden = !isCompExport);
             sxSyncProfileInfoToggle(), Mm.value = String(nt[e] || ""), sxRefreshExportAboutCount(), sxSyncExportFormatUi(), sxOpenModalDialog(km);
@@ -356,6 +386,7 @@
             const includeActualQr=document.getElementById("includeActualExperienceQr")?.checked===true;
             sxCloseExportChooser(), n && sxProfileRatings[n] && (r && (nt[n] = String(Mm.value || "").trim().slice(0, 975)),
             "hypermap" === a ? sxExportProfileHypermap(n, {
+                bundleMaps: o ? [] : sxSelectedExportMaps(),
                 backup: backupExport,
                 includeActual,
                 includeProfileInfo: r,

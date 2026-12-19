@@ -1316,7 +1316,34 @@ window.SX.sxInit(function () {
     }
   }
 
+
+  // Selectable-skins bundle import: profiles for OTHER maps cannot
+  // ingest here (cross-map import is identity-only, ratings would be
+  // dropped), so park each in remembered storage under a deterministic
+  // key. Switching to that skin restores it with ratings intact via
+  // the remember-restore path. Explicit import = explicit consent to
+  // store, even if Remember is off for ordinary profiles.
+  function stashBundleProfiles(payloads) {
+    var stored = readStoredProfiles();
+    var count = 0;
+    (payloads || []).forEach(function (data) {
+      if (!data || typeof data !== "object" || !data.ratings) return;
+      var skin = String(data.skin || "sexcapades").toLowerCase();
+      var uuid = String((data.identity && data.identity.id) || data.profileUuid || "unknown").toLowerCase();
+      stored["bundle-" + uuid + "-" + skin] = { data: JSON.parse(JSON.stringify(data)), savedAt: Date.now() };
+      count++;
+    });
+    if (count) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
+      } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); return 0; }
+      syncSavedMenu();
+    }
+    return count;
+  }
+
   window.Sexcapades2xRememberProfiles = {
+    stashBundleProfiles: stashBundleProfiles,
     saveNow: saveNow,
     saveOne: saveOne,
     flush: flushStoredProfiles,

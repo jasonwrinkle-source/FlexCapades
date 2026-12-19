@@ -903,8 +903,20 @@
                 // full record (history included, for own devices);
                 // Share profile has history removed by the
                 // serializer even under opt-in.
-                const payload = t.backup === true ? sxBuildProfileRecord(e, true) : sxSerializeExportPayload(e, allowedIds, includeInfo, "", blind);
+                let payload = t.backup === true ? sxBuildProfileRecord(e, true) : sxSerializeExportPayload(e, allowedIds, includeInfo, "", blind);
                 if (t.backup !== true && !blind && t.includeActual === true) sxActualAttach(payload,e,{mode:"ordinary-profile",allowedIds,passesVeil:id=>sxTopicPassesVeil(id,e)});
+                // Selectable-skins bundle: extra ticked maps ride as
+                // their own skin-tagged profile records in one
+                // capades-share envelope. Other maps serialize through
+                // the share-safe record builder (Veil stripped, shared
+                // notes only; backup keeps private + history), never
+                // the visible-topics filter of the current map.
+                const bundleMaps = Array.isArray(t.bundleMaps) ? t.bundleMaps.filter(m => m && m.id && m.id !== e && sxProfileRatings[m.id]) : [];
+                if (bundleMaps.length) {
+                    const profiles = [ payload, ...bundleMaps.map(m => sxBuildProfileRecord(m.id, t.backup === true)) ];
+                    payload = { app: "capades-share", version: 1, kind: "profile-bundle",
+                        skins: profiles.map(pr => String(pr.skin || "sexcapades").toLowerCase()), profiles };
+                }
                 const blob = new Blob([ JSON.stringify(payload, null, 2) + "\n" ], {
                     type: "application/json;charset=utf-8"
                 });
@@ -912,7 +924,7 @@
                 if (job !== vf) return;
                 sxOfferReadyDownload(blob, filename, {
                     title: `Hypermap profile · ${label}`,
-                    subtitle: t.backup === true ? "Backup (includes conversation history) — private, for your own devices. Restore brings history back with all other profile data." : "Share profile (history removed). Compact JSON profile file (.CapadesIO), ready to re-import.",
+                    subtitle: bundleMaps.length ? `Profile bundle — maps included: ${payload.skins.join(", ")}. One file, ready to re-import; each map lands on its own skin.` : t.backup === true ? "Backup (includes conversation history) — private, for your own devices. Restore brings history back with all other profile data." : "Share profile (history removed). Compact JSON profile file (.CapadesIO), ready to re-import.",
                     downloadLabel: "Download .CapadesIO",
                     downloadTitle: "Downloads the .CapadesIO profile file.",
                     readyDetail: "Profile file ready. Choose Download .CapadesIO to save it.",

@@ -59,7 +59,8 @@ export const commands = [
       .addAttachmentOption(o => o.setName('file').setDescription('Profile export from the app (.CapadesIO/.json/.png)').setRequired(true))
       .addAttachmentOption(o => o.setName('picture').setDescription('Profile picture'))
       .addStringOption(o => o.setName('scope').setDescription('private = only you (device transfer); server = members can fetch')
-        .addChoices({ name: 'private — only me', value: 'private' }, { name: 'server — members can fetch', value: 'server' })))
+        .addChoices({ name: 'private — only me', value: 'private' }, { name: 'server — members can fetch', value: 'server' }))
+      .addStringOption(o => o.setName('skins').setDescription('Bundle only: maps to keep, e.g. fores,quest (default: maps ticked in the app)')))
     .addSubcommand(s => s.setName('get').setDescription('Fetch a shared profile to import on this device')
       .addUserOption(o => o.setName('user').setDescription('Whose profile (default: yours)')))
     .addSubcommand(s => s.setName('scope').setDescription('Change who may fetch your stored profile')
@@ -160,8 +161,9 @@ async function profileCommand(ix, sub) {
       profileBuf: await download(file), profileName: file.name,
       pictureBuf: pic ? await download(pic) : null, pictureName: pic?.name ?? '',
       scope: ix.options.getString('scope') ?? 'private',
+      skins: ix.options.getString('skins') ?? '',
     });
-    await ix.editReply(`Stored **${record.name}** (${record.ratingCount} ratings${record.photoCount ? `, ${record.photoCount} photo${record.photoCount === 1 ? '' : 's'} embedded` : ''}) — scope: **${record.scope}**. ` +
+    await ix.editReply(`Stored **${record.name}** — maps: ${(record.skins || [record.skin]).join(', ')} (${record.ratingCount} ratings${record.photoCount ? `, ${record.photoCount} photo${record.photoCount === 1 ? '' : 's'} embedded` : ''}) — scope: **${record.scope}**. ` +
       (record.scope === 'private' ? 'Only you can fetch it: /profile get on your phone, save the file, import it in the app (Scan / Import).'
         : 'Server members can fetch it with /profile get. Revoke anytime: /profile scope private, or /profile delete.'));
   } else if (sub === 'get') {
@@ -171,7 +173,7 @@ async function profileCommand(ix, sub) {
     if (!canFetch(record, ix.user.id)) return ix.reply({ content: 'That profile is private — only its owner can fetch it.', ephemeral: true });
     const files = [new AttachmentBuilder(record.profileBuf, { name: record.profileFile })];
     if (record.pictureBuf) files.push(new AttachmentBuilder(record.pictureBuf, { name: record.pictureFile }));
-    await ix.reply({ content: `**${record.name}** (${record.ratingCount} ratings, scope ${record.scope}). Save the profile file on this device, then in the app: + → Scan / Import → choose the file.` +
+    await ix.reply({ content: `**${record.name}** — maps: ${(record.skins || [record.skin]).join(', ')} (${record.ratingCount} ratings, scope ${record.scope}). Save the profile file on this device, then in the app: + → Scan / Import → choose the file.` +
       (record.photoCount ? ' Photos ride inside the file and attach on import.' : record.pictureBuf ? ' Picture attached too — set it in profile details after import.' : ''), files, ephemeral: true });
   } else if (sub === 'scope') {
     const meta = await profiles.setScope(guildId, ix.user.id, ix.options.getString('scope'));
@@ -179,7 +181,7 @@ async function profileCommand(ix, sub) {
   } else if (sub === 'list') {
     const shared = await profiles.listServerShared(guildId);
     await ix.reply({ content: shared.length
-      ? shared.map(p => `• <@${p.ownerId}> — **${p.name}** (${p.ratingCount} ratings${p.hasPicture ? ', picture' : ''})`).join('\n')
+      ? shared.map(p => `• <@${p.ownerId}> — **${p.name}** [${(p.skins || [p.skin]).join(', ')}] (${p.ratingCount} ratings${p.hasPicture ? ', picture' : ''})`).join('\n')
       : 'No profiles shared with this server yet. Yours: /profile share scope:server', ephemeral: true });
   } else if (sub === 'delete') {
     const gone = await profiles.remove(guildId, ix.user.id);
