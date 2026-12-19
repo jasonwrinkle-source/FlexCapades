@@ -45,7 +45,7 @@
         go("/hosted/gate.html");
         return;
       }
-      if (hasLaunchedFiles) { go("/hosted/app.html"); return; }
+      if (hasLaunchedFiles || /[?&]shared-profile=1/.test(window.location.search)) { go("/hosted/app.html"); return; }
       if (host === "flex.capades.io") { go("/picker.html"); return; }
       if (host === "capades.io") { go("/engine.html"); return; }
       var SKINS = window.__SX_HOSTNAME_SKINS || { sex: 1, polis: 1, fores: 1, philo: 1, aesth: 1, voca: 1, tech: 1, dharma: 1, theori: 1, praxi: 1, quanta: 1, experi: 1, simul: 1, matter: 1, chem: 1, nous: 1, dance: 1, quest: 1 };

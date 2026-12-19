@@ -848,6 +848,29 @@
             } catch (err) {
                 window.SX.sxErrLog("launch-queue-stash", err);
             }
+            /* Android share_target stash: the service worker parked
+               shared .CapadesIO file texts in a dedicated cache
+               (Chrome for Android has no file_handlers association).
+               Import once, then delete so a reload never re-imports. */
+            try {
+                if (window.caches && "function" == typeof window.caches.open) {
+                    window.caches.open("sx-shared-files").then(async cache => {
+                        const res = await cache.match("/__sx_shared_files");
+                        if (!res) return;
+                        await cache.delete("/__sx_shared_files");
+                        const items = await res.json();
+                        if (Array.isArray(items)) {
+                            for (const item of items) {
+                                if (item && "string" == typeof item.text) {
+                                    await sxImportLaunchFile(item.name || "profile.CapadesIO", item.text);
+                                }
+                            }
+                        }
+                    }).catch(err => window.SX.sxErrLog("shared-files-stash", err));
+                }
+            } catch (err) {
+                window.SX.sxErrLog("shared-files-stash", err);
+            }
             if ("launchQueue" in window && window.launchQueue && "function" == typeof window.launchQueue.setConsumer) {
                 window.launchQueue.setConsumer(async launchParams => {
                     if (!launchParams || !Array.isArray(launchParams.files) || !launchParams.files.length) return;

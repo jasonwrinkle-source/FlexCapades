@@ -40,9 +40,37 @@
           ".hypermap",
           ".CapadesIO",
           ".roster"
+        ],
+        "application/vnd.capades.profile": [
+          ".CapadesIO",
+          ".hypermap",
+          ".roster"
         ]
       },
       "launch_type": "single-client"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "/share-target/",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            ".CapadesIO",
+            ".hypermap",
+            ".roster",
+            ".json",
+            "application/json",
+            "application/octet-stream"
+          ]
+        }
+      ]
+    }
+  }
 }
