@@ -228,6 +228,14 @@
                     };
                 }(String(t || "")); else if ("json" === n) try {
                     i = JSON.parse(String(t || ""));
+                    // Encrypted exports and Steward shares arrive as
+                    // the AES-GCM envelope (2026-12-19): decrypt
+                    // before validation, or the envelope itself is
+                    // rejected as "not a valid current Capades
+                    // profile" — the QR-key load failure.
+                    if (window.SX.sxProfileCrypto.isEncrypted(i))
+                        return window.SX.sxProfileCrypto.decrypt(i)
+                            .then(d => this.validate("shared", d));
                 } catch (e) {
                     throw new Error("This JSON file does not contain readable Capades profile data.");
                 } else if ("pdf" === n) try {

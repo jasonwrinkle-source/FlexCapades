@@ -17,6 +17,7 @@ assert(renderer.includes('await sxEncryptProfilePayload(payload, { viewUntil'), 
 assert(compat.includes('await sxEncryptProfilePayload(t)'), 'PNG payload encrypted');
 assert(shareQr.includes('await sxEncryptProfilePayload(function'), 'QR token encrypted');
 assert(ingest.includes('sxProfileCrypto.decrypt(i)'), 'json/pdf import decrypts');
+assert(/"json" === n[\s\S]{0,600}sxProfileCrypto\.isEncrypted\(i\)[\s\S]{0,200}sxProfileCrypto\.decrypt\(i\)/.test(ingest), 'json import decrypts envelope before validation (QR-key load)');
 assert(ingest.includes('maybeDecrypt(e.payload)'), 'png import decrypts');
 assert(conv2.includes('sxProfileCrypto\n                .encrypt(record'), 'Discord share push encrypted');
 assert(conv2.includes('data-key-lifetime'), 'QR lifetime terms interface');
