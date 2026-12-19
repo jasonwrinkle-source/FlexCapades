@@ -732,6 +732,149 @@
         });
         return vals.length ? vals.reduce(function(a,b){return a+b;},0)/vals.length : null;
     }
+    /* Stager group builder (Jason, 2026-12-19): profiles are
+       assigned into breakout small groups in Scene Stager, by
+       drag or tap, with a balanced auto-split. The staged plan
+       is keyed by profile UUID (local id fallback) and persists
+       on the host device; when breakout starts, admitted seats
+       keep their staged group and anyone unassigned fills the
+       smallest group, so sizes stay balanced. */
+    var STAGED_GROUP_KEY = "sxBreakoutGroupPlan.v1";
+    function normalizeStagedGroupPlan(raw) {
+        raw = raw && typeof raw === "object" ? raw : {};
+        var seen = {};
+        var groups = (Array.isArray(raw.groups) ? raw.groups : []).map(function (g) {
+            return uniq((Array.isArray(g) ? g : []).map(function (k) {
+                return String(k || "").slice(0, 80);
+            }).filter(function (k) {
+                if (!k || seen[k]) return false;
+                seen[k] = true; return true;
+            })).slice(0, 200);
+        }).slice(0, 50);
+        var size = Math.floor(Number(raw.size));
+        return { size: Number.isFinite(size) && size >= 2 ? Math.min(20, size) : 5,
+            strategy: GROUP_STRATEGIES.indexOf(raw.strategy) >= 0 ? raw.strategy : "balanced",
+            groups: groups };
+    }
+    function loadStagedGroupPlan() {
+        try {
+            return normalizeStagedGroupPlan(JSON.parse(
+                window.localStorage.getItem(STAGED_GROUP_KEY) || "null"));
+        } catch (e) { return normalizeStagedGroupPlan(null); }
+    }
+    function saveStagedGroupPlan(plan) {
+        var clean = normalizeStagedGroupPlan(plan);
+        try { window.localStorage.setItem(STAGED_GROUP_KEY, JSON.stringify(clean)); } catch (e) {}
+        return clean;
+    }
+    function balancedSplitKeys(keys, size) {
+        keys = uniq((keys || []).map(function (k) { return String(k || ""); }).filter(Boolean));
+        size = Math.floor(Number(size));
+        if (!Number.isFinite(size) || size < 2) size = 5;
+        size = Math.min(20, size);
+        if (!keys.length) return { size: size, groups: [] };
+        var count = Math.max(1, Math.ceil(keys.length / size));
+        var groups = [];
+        for (var i = 0; i < count; i++) groups.push([]);
+        // Round-robin in staged order: sizes differ by at most one.
+        keys.forEach(function (k, idx) { groups[idx % count].push(k); });
+        return { size: size, groups: groups };
+    }
+    /* Grouping strategies (Jason, 2026-12-19): similar /
+       complementary / different views, age, and material /
+       mental level. View scores come from group-shared ratings
+       only. Age and levels are self-provided only — a stated
+       age or a level the person wrote in their own profile
+       details ("material level: 3"); never inferred from
+       ratings, name, or voice. Unknowns group last, unguessed.
+       Every strategy keeps sizes balanced within one. */
+    var GROUP_STRATEGIES = ["balanced", "similar", "complementary",
+        "different", "age", "material", "mental"];
+    function selfProvidedLevel(details, kind) {
+        if (!details || typeof details !== "object") return null;
+        var direct = kind === "material"
+            ? (details.materialLevel != null ? details.materialLevel : details.material_level)
+            : (details.mentalLevel != null ? details.mentalLevel : details.mental_level);
+        var n = Number(direct);
+        if (direct != null && direct !== "" && Number.isFinite(n)) return n;
+        var text = [details.about, details.basics, details.labels]
+            .map(function (v) {
+                return typeof v === "string" ? v
+                    : v && typeof v === "object" ? Object.values(v).join(" ") : "";
+            }).join(" ");
+        var m = text.match(new RegExp(kind + "\\s+level\\s*[:=]\\s*(-?\\d+(?:\\.\\d+)?)", "i"));
+        return m ? Number(m[1]) : null;
+    }
+    function strategySplitEntries(entries, size, strategy) {
+        entries = (entries || []).filter(function (e) { return e && e.key; });
+        size = Math.floor(Number(size));
+        if (!Number.isFinite(size) || size < 2) size = 5;
+        size = Math.min(20, size);
+        if (GROUP_STRATEGIES.indexOf(strategy) < 0) strategy = "balanced";
+        if (!entries.length) return { size: size, strategy: strategy, groups: [] };
+        var count = Math.max(1, Math.ceil(entries.length / size));
+        var groups = [];
+        for (var i = 0; i < count; i++) groups.push([]);
+        var valueOf = function (e) {
+            var v = strategy === "age" ? e.age
+                : strategy === "material" ? e.material
+                : strategy === "mental" ? e.mental : e.score;
+            return v == null || !Number.isFinite(Number(v)) ? null : Number(v);
+        };
+        var known = entries.filter(function (e) { return valueOf(e) != null; })
+            .slice().sort(function (a, b) { return valueOf(a) - valueOf(b); });
+        var unknown = entries.filter(function (e) { return valueOf(e) == null; });
+        var chunked = function (ordered) {
+            ordered.forEach(function (e, idx) {
+                var gi = Math.min(count - 1,
+                    Math.floor(idx * count / ordered.length));
+                groups[gi].push(e.key);
+            });
+        };
+        if (strategy === "balanced") {
+            entries.forEach(function (e, idx) { groups[idx % count].push(e.key); });
+        } else if (strategy === "similar" || strategy === "age" ||
+                   strategy === "material" || strategy === "mental") {
+            // Contiguous bands: like with like, unknown last.
+            chunked(known.concat(unknown));
+        } else if (strategy === "different") {
+            // Round-robin across the sorted range: every group
+            // spans the full spread of views.
+            known.concat(unknown).forEach(function (e, idx) {
+                groups[idx % count].push(e.key);
+            });
+        } else { // complementary: alternate extremes, pair into groups
+            var seq = [], lo = 0, hi = known.length - 1;
+            while (lo <= hi) {
+                seq.push(known[lo++]);
+                if (lo <= hi) seq.push(known[hi--]);
+            }
+            seq.forEach(function (e, idx) {
+                groups[Math.floor(idx / 2) % count].push(e.key);
+            });
+            unknown.forEach(function (e) {
+                var target = groups.slice().sort(function (a, b) {
+                    return a.length - b.length;
+                })[0];
+                target.push(e.key);
+            });
+        }
+        return { size: size, strategy: strategy,
+            groups: groups.filter(function (g) { return g.length; }) };
+    }
+    function assignStagedGroup(plan, key, groupIndex) {
+        plan = normalizeStagedGroupPlan(plan);
+        key = String(key || "");
+        if (!key) return plan;
+        plan.groups = plan.groups.map(function (g) {
+            return g.filter(function (k) { return k !== key; });
+        });
+        if (groupIndex != null && groupIndex >= 0) {
+            while (plan.groups.length <= groupIndex) plan.groups.push([]);
+            plan.groups[groupIndex].push(key);
+        }
+        return normalizeStagedGroupPlan(plan);
+    }
     function planBreakoutGroups(s, size, opts) {
         if (!s) return null;
         opts = opts || {};
@@ -746,6 +889,50 @@
             return s.members[id] && s.members[id].admitted && !s.members[id].consoleOnly;
         });
         if (!admitted.length) return null;
+        var staged = opts.stagedPlan ? normalizeStagedGroupPlan(opts.stagedPlan)
+            : loadStagedGroupPlan();
+        var stagedKeys = {};
+        staged.groups.forEach(function (g) { g.forEach(function (k) { stagedKeys[k] = true; }); });
+        var seatKey = function (id) {
+            var m = s.members[id] || {};
+            return m.profileUuid || (m.profile && m.profile.uuid) || id;
+        };
+        if (staged.groups.some(function (g) { return g.length; }) &&
+            admitted.some(function (id) { return stagedKeys[seatKey(id)]; })) {
+            var stagedGroups = staged.groups.map(function (g, i) {
+                return { id: "group-" + (i + 1), label: "Group " + (i + 1),
+                    facilitatorId: null,
+                    memberIds: admitted.filter(function (id) {
+                        return g.indexOf(seatKey(id)) >= 0;
+                    }) };
+            });
+            var placed = {};
+            stagedGroups.forEach(function (g) {
+                g.memberIds.forEach(function (id) { placed[id] = true; });
+            });
+            // Unassigned fill the smallest group: balanced overall.
+            admitted.filter(function (id) { return !placed[id]; }).forEach(function (id) {
+                var target = stagedGroups.slice().sort(function (a, b) {
+                    return a.memberIds.length - b.memberIds.length;
+                })[0];
+                if (!target) {
+                    target = { id: "group-1", label: "Group 1",
+                        facilitatorId: null, memberIds: [] };
+                    stagedGroups.push(target);
+                }
+                target.memberIds.push(id);
+            });
+            stagedGroups = stagedGroups.filter(function (g) { return g.memberIds.length; });
+            stagedGroups.forEach(function (g, i) {
+                g.id = "group-" + (i + 1); g.label = "Group " + (i + 1);
+                g.facilitatorId = g.memberIds.indexOf(s.hostId) >= 0
+                    ? s.hostId : g.memberIds[0];
+            });
+            return normalizeBreakout({ phase: "breakout",
+                seq: ((s.breakout && s.breakout.seq) || 0) + 1,
+                size: size, splitPrimary: primary, viewpointMix: mix,
+                groups: stagedGroups, startedAt: Date.now() });
+        }
         var count = Math.max(1, Math.ceil(admitted.length / size));
         var groups = [];
         for (var i=0;i<count;i++) groups.push({id:"group-"+(i+1),label:"Group "+(i+1),facilitatorId:null,memberIds:[]});
@@ -2286,6 +2473,80 @@
         forwardConfigToMcp();
         return on ? "on" : "off";
     }
+    /* Carry selector (Jason, 2026-12-19): staged in Scene Stager
+       beside the Setter switch — which Setter output is swept
+       into the final facilitator prompt: the session plan, the
+       session-zero checklist, or both (default). Labels come
+       from the skin's own Setter panel titles (Quest: Session
+       plan / Session zero; Sex: scene guide / negotiation).
+       Session zero is not only a document: carried alone it is
+       conducted as an AI discussion, and the document is what
+       falls out of that discussion. */
+    var CARRY_MODES = ["both", "plan", "zero"];
+    function carryLabels() {
+        var panel = (window.SX && window.SX.SX_SETTER && window.SX.SX_SETTER.panel) || {};
+        var plan = String(panel.playGuideTitle || "Session plan").replace(/<[^>]*>/g, "").trim() || "Session plan";
+        var zero = String(panel.negotiationTitle || "Session zero").replace(/<[^>]*>/g, "").trim() || "Session zero";
+        return { plan: plan, zero: zero };
+    }
+    function currentCarry() {
+        try {
+            if (ui.promptContext && CARRY_MODES.indexOf(ui.promptContext.carry) >= 0) return ui.promptContext.carry;
+            var c = window.SX && window.SX.__sxCarryChoice;
+            if (CARRY_MODES.indexOf(c) >= 0) return c;
+        } catch (e) {}
+        return "both";
+    }
+    function carrySwitchHtml() {
+        var carry = currentCarry(), labels = carryLabels();
+        var opts = [
+            ["both", labels.plan + " + " + labels.zero, "Carry both the " + labels.plan.toLowerCase() + " and the " + labels.zero.toLowerCase() + " checklist into the room prompt."],
+            ["plan", labels.plan + " only", "Carry only the " + labels.plan.toLowerCase() + "; the " + labels.zero.toLowerCase() + " checklist stays out of the prompt."],
+            ["zero", labels.zero + " only", "Carry only " + labels.zero.toLowerCase() + ", conducted as an AI discussion — the checklist is the agenda, the document falls out of it."]
+        ];
+        var btns = opts.map(function (o) {
+            var active = o[0] === carry;
+            return '<button type="button" class="action-btn' + (active ? " primary" : "") +
+                '" data-room-carry="' + o[0] + '" aria-pressed="' + active +
+                '" title="' + esc(o[2]) + '">' + esc(o[1]) + "</button>";
+        }).join("");
+        return '<p class="safety-hint"><strong title="Which Setter output is swept into the final prompt. ' +
+            esc(labels.zero) + ' alone is conducted as a discussion, not just handed over as a document.">Carry into prompt</strong></p>' +
+            '<div class="safety-row" role="group" aria-label="Carry into prompt">' + btns + "</div>";
+    }
+    function setCarry(carry) {
+        if (CARRY_MODES.indexOf(carry) < 0) carry = currentCarry();
+        try { if (window.SX) window.SX.__sxCarryChoice = carry; } catch (e) {}
+        if (!ui.promptContext) ui.promptContext = {};
+        ui.promptContext.carry = carry;
+        if (typeof document !== "undefined" && document.querySelectorAll) {
+            Array.prototype.forEach.call(
+                document.querySelectorAll("[data-room-carry]"), function (b) {
+                    var on = b.getAttribute("data-room-carry") === carry;
+                    b.classList.toggle("primary", on);
+                    b.setAttribute("aria-pressed", String(on));
+                });
+        }
+        var labels = carryLabels();
+        status("Carry into prompt: " + (carry === "both" ? labels.plan + " + " + labels.zero
+            : carry === "plan" ? labels.plan + " only"
+            : labels.zero + " only, as a discussion") + "." +
+            (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped
+                ? " Sent live to the connected chat AI."
+                : " It rides in the room prompt when you connect the chat AI."));
+        forwardConfigToMcp();
+        return carry;
+    }
+    function sessionZeroDiscussionText(zeroText) {
+        var labels = carryLabels();
+        return labels.zero.toUpperCase() + " — DISCUSSION: conduct " + labels.zero.toLowerCase() +
+            " as a live discussion, not a document hand-over. The checklist is the agenda: walk the " +
+            "agreements conversationally, topic by topic, surfacing where people agree and where they " +
+            "part while it is still cheap, and let each person state their own terms in their own words. " +
+            "Do not plan the session, scene, or campaign itself. End by writing the agreements plainly " +
+            "enough to be quoted back — the document is what falls out of the discussion." +
+            (zeroText ? "\n\n" + labels.zero.toUpperCase() + " CHECKLIST (binding layer):\n" + zeroText : "");
+    }
     function facilitatorModeHtml() {
         var mode = currentFacilitatorMode(ui && ui.promptContext);
         var btns = Object.keys(FACILITATOR_MODES).map(function (key) {
@@ -2298,7 +2559,7 @@
             esc("How the chat AI conducts the room. Guide leads (Setter-active), Moderate holds the sit-down (Scribe), Participate joins as a voice. Changes apply live to a connected chat AI. " + FACILITATOR_MODES[mode].hint) +
             '">Facilitator mode</strong></p>' +
             '<div class="safety-row" role="group" aria-label="Facilitator mode">' + btns + presentationLevelHtml() + "</div>" +
-            setterSwitchHtml() + scribeSwitchHtml() + "</div>";
+            setterSwitchHtml() + carrySwitchHtml() + scribeSwitchHtml() + "</div>";
     }
     function setFacilitatorMode(mode) {
         mode = normalizeFacilitatorMode(mode, currentFacilitatorMode(ui && ui.promptContext));
@@ -2343,6 +2604,7 @@
         facilitator_mode: ["guide", "moderate", "participate"],
         form: ["off", "discussion", "story"],
         setter: ["on", "off"],
+        carry: ["both", "plan", "zero"],
         operation: ["exploration", "cross", "straight", "minus", "full_arc"],
         mode: ["co_explore", "explore_each_other"],
         delivery: ["oneshot", "installments"],
@@ -2466,6 +2728,7 @@
             : (ctx.form === "off" ? "off" : null));
         if (form) cfg.form = form;
         cfg.setter = setterEnabled() ? "on" : "off";
+        cfg.carry = currentCarry();
         var operation = ctx.operation || (agenda && agenda.operation);
         if (ROOM_CONFIG_ENUMS.operation.indexOf(operation) >= 0) cfg.operation = operation;
         var mode = ctx.mode || (agenda && agenda.mode);
@@ -2513,6 +2776,7 @@
         if (config.facilitator_mode) parts.push("facilitator " + config.facilitator_mode);
         if (config.form) parts.push("form " + config.form);
         if (config.setter) parts.push("setter " + config.setter);
+        if (config.carry) parts.push("carry " + config.carry);
         if (config.operation) parts.push("operation " + config.operation);
         if (config.mode) parts.push(config.mode.replace(/_/g, " "));
         if (config.delivery) parts.push("delivery " + config.delivery);
@@ -2595,6 +2859,7 @@
         var ctx = ui.promptContext;
         if (config.form) ctx.form = config.form;
         if (config.setter) { ctx.setter = config.setter; try { if (window.SX) window.SX.__sxSetterChoice = config.setter; } catch (e) {} }
+        if (config.carry) { ctx.carry = config.carry; try { if (window.SX) window.SX.__sxCarryChoice = config.carry; } catch (e) {} }
         if (config.operation) ctx.operation = config.operation;
         if (config.mode) ctx.mode = config.mode;
         if (config.delivery) ctx.delivery = config.delivery;
@@ -4927,7 +5192,10 @@
             if (expEl) explicitness = Math.min(5, Math.max(1, Number(expEl.value) || 4));
         } catch (e) { /* controls absent in this state */ }
         var setterOff = !setterEnabled();
-        var setterGuideText = setterOff ? "" : guideText.trim();
+        var carry = currentCarry();
+        var zeroText = setterOff || carry === "plan" ? "" :
+            String((setterPanel && setterPanel.dataset && setterPanel.dataset.negotiationGuide) || "").trim();
+        var setterGuideText = setterOff || carry === "zero" ? "" : guideText.trim();
         if (setterOff) { guideSteps = []; setterPromptBuilt = false; setterPromptText = ""; encounter = null; }
         var scribeExplicitOff = (window.SX && window.SX.__sxScribeFormChoice === "off") ||
             (scribe && scribe.form === "off");
@@ -5108,9 +5376,21 @@
         var guideParts = [];
         if (setterOff) guideParts.push("SETTER — OFF: no scene/session guide or plan was set. Facilitate from the map, the recorded profiles and ratings, and the live conversation" +
             (scribeOff ? " — with Scribe also off this is a plain facilitated room: skin, ratings, widgets, and conduct carry the session; no guide, no script, and do not invent either." : "."));
-        if (setterGuideText) guideParts.push("SETTER GUIDE:\n" + setterGuideText);
-        else if (recoveredBuiltMaterial && setterPromptText.trim()) {
-            guideParts.push("SETTER GUIDE (built locally, recovered):\n" + setterPromptText.trim());
+        if (!setterOff && carry === "zero") {
+            guideParts.push(sessionZeroDiscussionText(zeroText));
+        } else {
+            if (setterGuideText) guideParts.push("SETTER GUIDE:\n" + setterGuideText);
+            else if (recoveredBuiltMaterial && setterPromptText.trim()) {
+                guideParts.push("SETTER GUIDE (built locally, recovered):\n" + setterPromptText.trim());
+            }
+            if (!setterOff && carry === "both" && zeroText &&
+                guideParts.join("\n").indexOf(zeroText) < 0) {
+                guideParts.push(carryLabels().zero.toUpperCase() + " CHECKLIST (binding layer):\n" + zeroText);
+            }
+            if (!setterOff && carry === "plan") {
+                guideParts.push("CARRY — " + carryLabels().plan.toUpperCase() + " ONLY: the " +
+                    carryLabels().zero.toLowerCase() + " checklist was deliberately not carried into this prompt; do not reconstruct or conduct it.");
+            }
         }
         if (!scribeOff && recoveredBuiltMaterial && scribePromptText.trim() && !scribePresent) {
             guideParts.push("SCRIBE " + (form === "story" ? "STORY" : "DISCUSSION") +
@@ -5135,7 +5415,7 @@
             explicitness: explicitness, length: length,
             lengthUnit: lengthUnit, detail: detail, brief: brief,
             guideText: guideParts.join("\n\n"), illustration: illustration,
-            setterGuideText: setterGuideText, scribeScopeText: scribeScopeText,
+            setterGuideText: setterGuideText, scribeScopeText: scribeScopeText, carry: carry,
             scribePromptBuilt: !scribeOff && !!((scribe && scribe.promptText) || scribePromptText.trim()),
             setterPromptBuilt: setterPromptBuilt,
             facilitatorMode: currentFacilitatorMode({
@@ -5160,7 +5440,13 @@
             }
         } catch (e) { scribe = null; }
         var setterOffOpts = !setterEnabled() || opts.setter === "off" || data.setter === "off";
-        var setterGuideText = setterOffOpts ? "" : String(opts.setterGuideText || data.setterGuideText || "").trim();
+        var carryOpts = CARRY_MODES.indexOf(opts.carry) >= 0 ? opts.carry
+            : CARRY_MODES.indexOf(data.carry) >= 0 ? data.carry : currentCarry();
+        var zeroPanel = typeof document !== "undefined" && document.getElementById("negotiationPanel");
+        var zeroTextOpts = setterOffOpts || carryOpts === "plan" ? "" :
+            String(opts.zeroText || data.zeroText ||
+                (zeroPanel && zeroPanel.dataset && zeroPanel.dataset.negotiationGuide) || "").trim();
+        var setterGuideText = setterOffOpts || carryOpts === "zero" ? "" : String(opts.setterGuideText || data.setterGuideText || "").trim();
         if (!setterGuideText && typeof document !== "undefined") {
             var guideEl = document.getElementById("setterPlayGuideText");
             if (guideEl) setterGuideText = String(guideEl.value || "").trim();
@@ -5193,7 +5479,19 @@
             var guideParts = [];
             if (setterOffOpts) guideParts.push("SETTER — OFF: no scene/session guide or plan was set. Facilitate from the map, the recorded profiles and ratings, and the live conversation" +
                 (scribeOffOpts ? " — with Scribe also off this is a plain facilitated room: skin, ratings, widgets, and conduct carry the session; no guide, no script, and do not invent either." : "."));
-            if (setterGuideText) guideParts.push("SETTER GUIDE:\n" + setterGuideText);
+            if (!setterOffOpts && carryOpts === "zero") {
+                guideParts.push(sessionZeroDiscussionText(zeroTextOpts));
+            } else {
+                if (setterGuideText) guideParts.push("SETTER GUIDE:\n" + setterGuideText);
+                if (!setterOffOpts && carryOpts === "both" && zeroTextOpts &&
+                    guideParts.join("\n").indexOf(zeroTextOpts) < 0) {
+                    guideParts.push(carryLabels().zero.toUpperCase() + " CHECKLIST (binding layer):\n" + zeroTextOpts);
+                }
+                if (!setterOffOpts && carryOpts === "plan") {
+                    guideParts.push("CARRY — " + carryLabels().plan.toUpperCase() + " ONLY: the " +
+                        carryLabels().zero.toLowerCase() + " checklist was deliberately not carried into this prompt; do not reconstruct or conduct it.");
+                }
+            }
             if (scribeScopeText && scribeScopeText !== setterGuideText) {
                 guideParts.push("SCRIBE SCOPE:\n" + scribeScopeText);
             }
@@ -5217,7 +5515,7 @@
                 detail: opts.detail || data.detail || (scribe && scribe.detail) || "",
                 brief: opts.brief || data.brief || (scribe && scribe.brief) || "",
                 guideText: guideParts.join("\n\n"),
-                setterGuideText: setterGuideText, scribeScopeText: scribeScopeText,
+                setterGuideText: setterGuideText, scribeScopeText: scribeScopeText, carry: carryOpts,
                 illustration: opts.illustration || data.illustration ||
                     (scribe && scribe.illustration) || "",
                 scribePromptBuilt: !!((scribe && scribe.promptText) || opts.scribePromptText || data.scribePromptText),
@@ -6989,6 +7287,10 @@
             }
             if (t.matches("[data-room-setter]")) {
                 setSetterEnabled(t.getAttribute("data-room-setter"));
+                return;
+            }
+            if (t.matches("[data-room-carry]")) {
+                setCarry(t.getAttribute("data-room-carry"));
                 return;
             }
             if (t.matches("[data-room-facilitator-mode]")) {
@@ -12605,7 +12907,7 @@
         focusInstruction: focusInstruction, mandatoryTopicSyncProtocol: mandatoryTopicSyncProtocol,
         FACILITATOR_MODES: FACILITATOR_MODES, normalizeFacilitatorMode: normalizeFacilitatorMode,
         defaultFacilitatorMode: defaultFacilitatorMode, currentFacilitatorMode: currentFacilitatorMode,
-        facilitatorModeText: facilitatorModeText, facilitatorModeHtml: facilitatorModeHtml, setScribeForm: setScribeForm, currentScribeForm: currentScribeForm, scribeSwitchHtml: scribeSwitchHtml, setterEnabled: setterEnabled, setSetterEnabled: setSetterEnabled, setterSwitchHtml: setterSwitchHtml, presentationLevelText: presentationLevelText, presentationLevelHtml: presentationLevelHtml, setPresentationLevel: setPresentationLevel, currentPresentationLevel: currentPresentationLevel,
+        facilitatorModeText: facilitatorModeText, facilitatorModeHtml: facilitatorModeHtml, setScribeForm: setScribeForm, currentScribeForm: currentScribeForm, scribeSwitchHtml: scribeSwitchHtml, setterEnabled: setterEnabled, setSetterEnabled: setSetterEnabled, setterSwitchHtml: setterSwitchHtml, currentCarry: currentCarry, setCarry: setCarry, carrySwitchHtml: carrySwitchHtml, carryLabels: carryLabels, sessionZeroDiscussionText: sessionZeroDiscussionText, presentationLevelText: presentationLevelText, presentationLevelHtml: presentationLevelHtml, setPresentationLevel: setPresentationLevel, currentPresentationLevel: currentPresentationLevel,
         setFacilitatorMode: setFacilitatorMode, ensureOwnRecordingProfile: ensureOwnRecordingProfile, collectAgenda: collectAgenda,
         normalizeHostAssignment: normalizeHostAssignment,
         hostAssignmentOf: hostAssignmentOf, isCohost: isCohost,
@@ -12680,7 +12982,7 @@
         proposedTopicPanelHtml: proposedTopicPanelHtml,
         buildRatingStateSnapshot: buildRatingStateSnapshot,
         normalizeBreakout: normalizeBreakout,
-        planBreakoutGroups: planBreakoutGroups, splitSettings: splitSettings, setSplitSettings: setSplitSettings, splitControlsHtml: splitControlsHtml,
+        planBreakoutGroups: planBreakoutGroups, balancedSplitKeys: balancedSplitKeys, loadStagedGroupPlan: loadStagedGroupPlan, saveStagedGroupPlan: saveStagedGroupPlan, assignStagedGroup: assignStagedGroup, normalizeStagedGroupPlan: normalizeStagedGroupPlan, strategySplitEntries: strategySplitEntries, selfProvidedLevel: selfProvidedLevel, GROUP_STRATEGIES: GROUP_STRATEGIES, splitSettings: splitSettings, setSplitSettings: setSplitSettings, splitControlsHtml: splitControlsHtml,
         breakoutGroupFor: breakoutGroupFor,
         ownBreakoutGroup: ownBreakoutGroup,
         isBreakoutFacilitator: isBreakoutFacilitator,

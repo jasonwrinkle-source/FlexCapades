@@ -181,5 +181,95 @@ function makeHost(n) {
   assert.match(lib, /breakout_config_forbidden/);
   assert.match(mcp, /breakout subgroup connection; whole-room config/);
 
+  // Stager group builder (Jason, 2026-12-19): balanced
+  // auto-split, drag/tap assignment, staged groups honored.
+  const split = room.balancedSplitKeys(
+    ["a","b","c","d","e","f","g","h","i","j","k"], 5);
+  assert.deepStrictEqual(split.groups.map((g) => g.length), [4, 4, 3],
+    "auto-split sizes differ by at most one");
+  let staged = room.assignStagedGroup(split, "a", 2);
+  assert.ok(staged.groups[2].includes("a") && !staged.groups[0].includes("a"),
+    "tap/drag assignment moves the profile");
+  staged = room.assignStagedGroup(staged, "a", null);
+  assert.ok(!staged.groups.flat().includes("a"), "assign to Unassigned removes");
+  const stagedHost = makeHost(7);
+  Object.keys(stagedHost.members).forEach((id, i) => {
+    stagedHost.members[id].profileUuid = "uuid-" + i;
+  });
+  const stagedPlan = room.planBreakoutGroups(stagedHost, 5, {
+    stagedPlan: { size: 3, groups: [["uuid-1", "uuid-2"], ["uuid-3"]] }
+  });
+  const byUuid = {};
+  Object.keys(stagedHost.members).forEach((id) => {
+    byUuid[stagedHost.members[id].profileUuid] = id;
+  });
+  const gOf = (u) => stagedPlan.groups.findIndex((g) =>
+    g.memberIds.includes(byUuid[u]));
+  assert.strictEqual(gOf("uuid-1"), gOf("uuid-2"),
+    "staged groupmates stay together at breakout start");
+  assert.notStrictEqual(gOf("uuid-3"), gOf("uuid-1"),
+    "staged groups stay separate");
+  assert.strictEqual(
+    new Set(stagedPlan.groups.flatMap((g) => g.memberIds)).size, 7,
+    "unassigned fill in, nobody lost or duplicated");
+  const sizes = stagedPlan.groups.map((g) => g.memberIds.length);
+  assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 2,
+    "unassigned fill the smallest group, sizes stay balanced");
+  const castSrc = fs.readFileSync(
+    "app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+  assert.match(castSrc, /data-breakout-autosplit/, "Stager auto-split button");
+  assert.match(castSrc, /data-breakout-chip/, "draggable/tappable name chips");
+  assert.match(castSrc, /data-breakout-group/, "group drop/tap targets");
+
+  // Grouping strategies: similar/complementary/different
+  // views, age, material/mental level self-provided only.
+  const entries = [
+    { key: "a", score: -90, age: 20, material: 1, mental: 5 },
+    { key: "b", score: -80, age: 22, material: 1, mental: 4 },
+    { key: "c", score: 0, age: 45, material: 3, mental: 3 },
+    { key: "d", score: 80, age: 60, material: 5, mental: 2 },
+    { key: "e", score: 90, age: 65, material: 5, mental: 1 },
+    { key: "f", score: null, age: null, material: null, mental: null }
+  ];
+  const similar = room.strategySplitEntries(entries, 3, "similar");
+  assert.deepStrictEqual(similar.groups, [["a", "b", "c"], ["d", "e", "f"]],
+    "similar views cluster contiguously, unknown last");
+  const different = room.strategySplitEntries(entries, 3, "different");
+  assert.deepStrictEqual(different.groups, [["a", "c", "e"], ["b", "d", "f"]],
+    "different views: every group spans the range");
+  const complementary = room.strategySplitEntries(entries, 3, "complementary");
+  assert.ok(complementary.groups.some((g) => g.includes("a") && g.includes("e")),
+    "complementary pairs opposite extremes");
+  const byAge = room.strategySplitEntries(entries, 3, "age");
+  assert.deepStrictEqual(byAge.groups, [["a", "b", "c"], ["d", "e", "f"]],
+    "age bands contiguous, unstated last");
+  const byMaterial = room.strategySplitEntries(entries, 3, "material");
+  assert.deepStrictEqual(byMaterial.groups, [["a", "b", "c"], ["d", "e", "f"]],
+    "material level bands contiguous");
+  const byMental = room.strategySplitEntries(entries, 3, "mental");
+  assert.deepStrictEqual(byMental.groups, [["e", "d", "c"], ["b", "a", "f"]],
+    "mental level bands contiguous, unknown last");
+  for (const strat of room.GROUP_STRATEGIES) {
+    const r = room.strategySplitEntries(entries, 3, strat);
+    const sizes = r.groups.map((g) => g.length);
+    assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1,
+      strat + " stays balanced");
+    assert.strictEqual(new Set(r.groups.flat()).size, 6, strat + " keeps everyone");
+  }
+  // Self-provided only: explicit label or field, never inferred.
+  assert.strictEqual(room.selfProvidedLevel(
+    { about: "hi, material level: 3, love maps" }, "material"), 3);
+  assert.strictEqual(room.selfProvidedLevel(
+    { mentalLevel: 4 }, "mental"), 4);
+  assert.strictEqual(room.selfProvidedLevel(
+    { about: "I am very materialistic and mental" }, "material"), null,
+    "no label, no level — never inferred");
+  assert.strictEqual(room.selfProvidedLevel(null, "mental"), null);
+  const castSrc2 = fs.readFileSync(
+    "app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+  assert.match(castSrc2, /data-breakout-strategy/, "strategy selector in Stager");
+  assert.match(castSrc2, /Similar views/);
+  assert.match(castSrc2, /Material level \(self-provided\)/);
+
   console.log("breakout-subgroups: all assertions passed");
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -1317,6 +1317,30 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "both off still a meaningful prompt");
   room.setScribeForm("discussion");
 
+  // Carry selector (Jason, 2026-12-19): staged in Stager beside
+  // the Setter switch; session zero alone is a discussion.
+  assert.match(modeHtml, /Carry into prompt/, "carry selector staged in Stager");
+  assert.match(modeHtml, /data-room-carry="both"/);
+  assert.match(modeHtml, /data-room-carry="plan"/);
+  assert.match(modeHtml, /data-room-carry="zero"/);
+  assert.strictEqual(room.currentCarry(), "both", "carry defaults to both");
+  assert.strictEqual(room.setCarry("zero"), "zero");
+  assert.strictEqual(room.currentCarry(), "zero");
+  assert.strictEqual(room.setCarry("plan"), "plan");
+  assert.strictEqual(room.setCarry("bogus"), "plan", "invalid carry keeps current");
+  assert.strictEqual(room.setCarry("both"), "both");
+  assert.match(room.sessionZeroDiscussionText("CHECKLIST BODY"),
+    /DISCUSSION: conduct .* as a live discussion, not a document hand-over/,
+    "session zero alone is conducted as a discussion");
+  assert.match(room.sessionZeroDiscussionText("CHECKLIST BODY"), /CHECKLIST BODY/,
+    "checklist rides as the binding layer");
+  assert.match(roomSrc, /carry: \["both", "plan", "zero"\]/,
+    "live config carries the carry choice");
+  assert.match(roomSrc, /CHECKLIST \(binding layer\)/,
+    "both carries the checklist beside the plan");
+  assert.match(roomSrc, /deliberately not carried/,
+    "plan-only excludes the checklist explicitly");
+
 
 
   // Live room configuration Tier 1+2+3 (2026-12-18): one typed

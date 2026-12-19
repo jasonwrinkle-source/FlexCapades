@@ -325,6 +325,7 @@
             '<button type="button" class="action-btn" data-group-action="loadSavedProfileChoice">Load saved profile\u2026</button> ' +
             '<button type="button" class="action-btn" data-group-action="loadSampleProfileChoice">Samples\u2026</button>' +
             "</span></div>" +
+            '<div data-group-breakout-builder></div>' +
             '<p data-group-contributed></p>' +
             '<p data-group-status role="status"></p>';
         host.insertBefore(panel, host.firstChild);
@@ -369,6 +370,119 @@
                     }).catch(function () { /* link + code still work */ });
                 }
             }).catch(function () {});
+        }
+        /* Breakout group builder (Jason, 2026-12-19): assign
+           staged profiles into small groups by drag or tap
+           (tap a name, tap a group), or balanced auto-split.
+           The plan persists on this device and breakout start
+           honors it; unassigned people fill the smallest group. */
+        var breakoutSelectedKey = null;
+        var breakoutDragKey = null;
+        var breakoutBuilderSig = "";
+        function breakoutApi() {
+            return window.SX && window.SX.sxSentinelRoom || null;
+        }
+        function breakoutPlan() {
+            var api = breakoutApi();
+            if (api && api.loadStagedGroupPlan) return api.loadStagedGroupPlan();
+            try {
+                var raw = JSON.parse(window.localStorage.getItem("sxBreakoutGroupPlan.v1") || "null");
+                return { size: (raw && raw.size) || 5, groups: (raw && raw.groups) || [] };
+            } catch (e) { return { size: 5, groups: [] }; }
+        }
+        function saveBreakoutPlan(plan) {
+            var api = breakoutApi();
+            if (api && api.saveStagedGroupPlan) return api.saveStagedGroupPlan(plan);
+            try { window.localStorage.setItem("sxBreakoutGroupPlan.v1", JSON.stringify(plan)); } catch (e) {}
+            return plan;
+        }
+        function renderBreakoutBuilder(displayProfiles) {
+            var slot = panel.querySelector("[data-group-breakout-builder]");
+            if (!slot) return;
+            var plan = breakoutPlan();
+            var keyOf = function (pr) { return pr.uuid || pr.id; };
+            var sig = JSON.stringify([displayProfiles.map(function (pr) {
+                return [keyOf(pr), pr.name];
+            }), plan, breakoutSelectedKey]);
+            if (sig === breakoutBuilderSig && slot.firstElementChild) return;
+            breakoutBuilderSig = sig;
+            if (displayProfiles.length < 2) {
+                slot.innerHTML = '<h4 title="Assign profiles into breakout small groups here, by drag or tap, or balanced auto-split. When breakout starts, people keep their staged group; anyone unassigned fills the smallest group." data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
+                    '<p class="safety-hint">Open at least two profiles to stage breakout groups.</p>';
+                return;
+            }
+            var size = plan.size || 5;
+            var groupCount = Math.max(plan.groups.length,
+                Math.ceil(displayProfiles.length / size), 1);
+            var assigned = {};
+            plan.groups.forEach(function (g, gi) {
+                g.forEach(function (k) { assigned[k] = gi; });
+            });
+            var chip = function (pr) {
+                var k = keyOf(pr);
+                var sel = breakoutSelectedKey === k;
+                return '<button type="button" class="action-btn' + (sel ? " primary" : "") +
+                    '" draggable="true" data-breakout-chip="' + escHtml(k) +
+                    '" aria-pressed="' + sel + '" title="Drag into a group, or tap to select then tap a group">' +
+                    escHtml(pr.name) + "</button>";
+            };
+            var box = function (index, label, members) {
+                return '<div data-breakout-group="' + index + '" ' +
+                    'style="border:1px dashed #475569;border-radius:8px;padding:8px;margin:6px 0" ' +
+                    'title="Tap here to put the selected profile in ' + escHtml(label) + '">' +
+                    "<strong>" + escHtml(label) + "</strong> (" + members.length + ") " +
+                    (members.length ? members.map(chip).join(" ")
+                        : '<span class="safety-hint">empty — drag or tap a name here</span>') +
+                    "</div>";
+            };
+            var byKey = {};
+            displayProfiles.forEach(function (pr) { byKey[keyOf(pr)] = pr; });
+            var html = '<h4 title="Assign profiles into breakout small groups here, by drag or tap, or balanced auto-split. When breakout starts, people keep their staged group; anyone unassigned fills the smallest group, so sizes stay balanced." data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
+                '<div class="safety-row"><label title="Target small-group size for balanced auto-split">Size ' +
+                '<input type="number" min="2" max="20" step="1" value="' + size +
+                '" data-breakout-size style="width:4em"></label> ' +
+                '<label title="Grouping strategy. Views use group-shared ratings only. Age and material/mental level use only what each person stated themselves in their profile (write e.g. \'material level: 3\' in About) — never inferred; unstated groups last, unguessed.">Strategy ' +
+                '<select data-breakout-strategy>' +
+                [["balanced","Balanced"],["similar","Similar views"],
+                 ["complementary","Complementary views"],["different","Different views"],
+                 ["age","Age (self-stated)"],["material","Material level (self-provided)"],
+                 ["mental","Mental level (self-provided)"]].map(function (o) {
+                    return '<option value="' + o[0] + '"' +
+                        ((plan.strategy || "balanced") === o[0] ? " selected" : "") +
+                        ">" + o[1] + "</option>";
+                }).join("") + "</select></label> " +
+                '<button type="button" class="action-btn primary" data-breakout-autosplit title="Split everyone by the chosen strategy — sizes differ by at most one">Auto-split</button> ' +
+                '<button type="button" class="action-btn" data-breakout-add-group>Add group</button> ' +
+                '<button type="button" class="action-btn" data-breakout-clear>Clear</button></div>';
+            var pool = displayProfiles.filter(function (pr) {
+                return !(keyOf(pr) in assigned);
+            });
+            html += box(-1, "Unassigned", pool);
+            for (var gi = 0; gi < groupCount; gi++) {
+                var members = (plan.groups[gi] || [])
+                    .map(function (k) { return byKey[k]; }).filter(Boolean);
+                html += box(gi, "Group " + (gi + 1), members);
+            }
+            slot.innerHTML = html;
+        }
+        function assignBreakoutKey(key, groupIndex) {
+            var api = breakoutApi();
+            var plan = breakoutPlan();
+            if (api && api.assignStagedGroup) {
+                plan = api.assignStagedGroup(plan, key, groupIndex < 0 ? null : groupIndex);
+            } else {
+                plan.groups = plan.groups.map(function (g) {
+                    return g.filter(function (k) { return k !== key; });
+                });
+                if (groupIndex >= 0) {
+                    while (plan.groups.length <= groupIndex) plan.groups.push([]);
+                    plan.groups[groupIndex].push(key);
+                }
+            }
+            saveBreakoutPlan(plan);
+            breakoutSelectedKey = null;
+            breakoutBuilderSig = "";
+            render();
         }
         function render() {
             var shell = roomShell();
@@ -498,6 +612,7 @@
                         "</li>";
                 }).join("")
                 : "<li>No profiles opened yet.</li>";
+            renderBreakoutBuilder(displayProfiles);
             var api = preregStore();
             var contributed = api.preregisteredContributedTopics && b
                 ? api.preregisteredContributedTopics(list, {
@@ -512,6 +627,22 @@
         }
         panel.addEventListener("change", function (ev) {
             var t = ev.target;
+            if (t && t.matches && t.matches("[data-breakout-strategy]")) {
+                var stratPlan = breakoutPlan();
+                stratPlan.strategy = t.value;
+                saveBreakoutPlan(stratPlan);
+                breakoutBuilderSig = "";
+                render();
+                return;
+            }
+            if (t && t.matches && t.matches("[data-breakout-size]")) {
+                var sizePlan = breakoutPlan();
+                sizePlan.size = Math.max(2, Math.min(20, Number(t.value) || 5));
+                saveBreakoutPlan(sizePlan);
+                breakoutBuilderSig = "";
+                render();
+                return;
+            }
             if (t && t.matches && t.matches("[data-room-presentation-level]")) {
                 var roomApi = window.SX && window.SX.sxSentinelRoom;
                 if (roomApi && roomApi.setPresentationLevel) roomApi.setPresentationLevel(t.value);
@@ -520,6 +651,106 @@
         panel.addEventListener("click", function (ev) {
             var t = ev.target;
             if (!t || !t.getAttribute) return;
+            var chipEl = t.closest ? t.closest("[data-breakout-chip]") : null;
+            if (chipEl) {
+                var ck = chipEl.getAttribute("data-breakout-chip");
+                breakoutSelectedKey = breakoutSelectedKey === ck ? null : ck;
+                breakoutBuilderSig = "";
+                render();
+                if (breakoutSelectedKey) status("Selected — now tap a group to put them there, or Unassigned to take them out.");
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-breakout-autosplit")) {
+                var bApi = breakoutApi();
+                var bHost = window.__sxCastBuilderHost || null;
+                var profs = bHost && bHost.profiles ? bHost.profiles() : [];
+                var sizeEl = panel.querySelector("[data-breakout-size]");
+                var splitSize = Math.max(2, Math.min(20, Number(sizeEl && sizeEl.value) || 5));
+                var strategyEl = panel.querySelector("[data-breakout-strategy]");
+                var strategy = strategyEl ? strategyEl.value : "balanced";
+                var listed = profs.filter(function (pr) {
+                    return pr.sourceClass !== "derived-group";
+                });
+                var scopeByLocal = {};
+                entries().forEach(function (e) {
+                    if (e.profileLocalId) scopeByLocal[e.profileLocalId] = e.sharingScope;
+                });
+                var sess = bApi && bApi._ui && bApi._ui.session;
+                var memberByUuid = {};
+                if (sess && sess.members) Object.keys(sess.members).forEach(function (id) {
+                    var m = sess.members[id];
+                    if (m && m.profileUuid) memberByUuid[m.profileUuid] = m;
+                });
+                var leafMean = function (ratings) {
+                    var vals = [];
+                    var walk = function (v) {
+                        if (typeof v === "number" && Number.isFinite(v)) vals.push(v);
+                        else if (v && typeof v === "object")
+                            Object.keys(v).forEach(function (k) { walk(v[k]); });
+                    };
+                    walk(ratings || {});
+                    return vals.length
+                        ? vals.reduce(function (a, b) { return a + b; }, 0) / vals.length
+                        : null;
+                };
+                var splitEntries = listed.map(function (pr) {
+                    var member = pr.uuid ? memberByUuid[pr.uuid] : null;
+                    var details = member && member.details || null;
+                    var ageText = details && details.ageLocation
+                        ? String(details.ageLocation.age || details.ageLocation) : "";
+                    var ageMatch = ageText.match(/\b(\d{1,3})\b/);
+                    var ratings = null;
+                    try {
+                        var st = window.SX && window.SX.State;
+                        if (st && st.getRatings) ratings = st.getRatings(pr.id);
+                    } catch (e) { ratings = null; }
+                    return { key: pr.uuid || pr.id,
+                        // Views: group-shared opt-in only, as in-room.
+                        score: scopeByLocal[pr.id] === "group" ? leafMean(ratings) : null,
+                        age: ageMatch ? Number(ageMatch[1]) : null,
+                        material: bApi && bApi.selfProvidedLevel
+                            ? bApi.selfProvidedLevel(details, "material") : null,
+                        mental: bApi && bApi.selfProvidedLevel
+                            ? bApi.selfProvidedLevel(details, "mental") : null };
+                });
+                var split = bApi && bApi.strategySplitEntries
+                    ? bApi.strategySplitEntries(splitEntries, splitSize, strategy)
+                    : { size: splitSize, strategy: strategy,
+                        groups: [splitEntries.map(function (e) { return e.key; })] };
+                saveBreakoutPlan(split);
+                breakoutSelectedKey = null;
+                breakoutBuilderSig = "";
+                render();
+                status("Auto-split (" + strategy + "): " + split.groups.length +
+                    " group" + (split.groups.length === 1 ? "" : "s") +
+                    " of " + split.groups.map(function (g) { return g.length; }).join("/") +
+                    ". Drag or tap names to adjust.");
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-breakout-add-group")) {
+                var addPlan = breakoutPlan();
+                addPlan.groups.push([]);
+                saveBreakoutPlan(addPlan);
+                breakoutBuilderSig = "";
+                render();
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-breakout-clear")) {
+                var clearPlan = breakoutPlan();
+                saveBreakoutPlan({ size: clearPlan.size, groups: [] });
+                breakoutSelectedKey = null;
+                breakoutBuilderSig = "";
+                render();
+                status("Breakout groups cleared — everyone is unassigned.");
+                return;
+            }
+            var groupEl = t.closest ? t.closest("[data-breakout-group]") : null;
+            if (groupEl && breakoutSelectedKey) {
+                assignBreakoutKey(breakoutSelectedKey,
+                    Number(groupEl.getAttribute("data-breakout-group")));
+                status("Assigned. Breakout start keeps staged groups; unassigned fill the smallest.");
+                return;
+            }
             if (t.matches && t.matches("[data-room-scribe-form]")) {
                 var scribeApi = window.SX && window.SX.sxSentinelRoom;
                 if (scribeApi && scribeApi.setScribeForm) {
@@ -643,6 +874,32 @@
             render();
         });
         panel.addEventListener("dragend", function () { dragProfileId = null; });
+        panel.addEventListener("dragstart", function (ev) {
+            var chipEl = ev.target && ev.target.closest
+                ? ev.target.closest("[data-breakout-chip]") : null;
+            if (!chipEl) return;
+            breakoutDragKey = chipEl.getAttribute("data-breakout-chip");
+            if (ev.dataTransfer) {
+                ev.dataTransfer.setData("text/plain", breakoutDragKey);
+                ev.dataTransfer.effectAllowed = "move";
+            }
+        });
+        panel.addEventListener("dragover", function (ev) {
+            var groupEl = ev.target && ev.target.closest
+                ? ev.target.closest("[data-breakout-group]") : null;
+            if (groupEl && breakoutDragKey) ev.preventDefault();
+        });
+        panel.addEventListener("drop", function (ev) {
+            var groupEl = ev.target && ev.target.closest
+                ? ev.target.closest("[data-breakout-group]") : null;
+            if (!groupEl || !breakoutDragKey) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            var key = breakoutDragKey;
+            breakoutDragKey = null;
+            assignBreakoutKey(key, Number(groupEl.getAttribute("data-breakout-group")));
+            status("Assigned. Breakout start keeps staged groups; unassigned fill the smallest.");
+        });
         panel.addEventListener("dblclick", function (ev) {
             var li = ev.target && ev.target.closest
                 ? ev.target.closest("[data-group-profile-id]") : null;

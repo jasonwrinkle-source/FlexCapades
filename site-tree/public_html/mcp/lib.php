@@ -721,6 +721,7 @@ const CAP_CONFIG_ENUMS = [
     'facilitator_mode' => ['guide', 'moderate', 'participate'],
     'form' => ['off', 'discussion', 'story'],
     'setter' => ['on', 'off'],
+    'carry' => ['both', 'plan', 'zero'],
     'operation' => ['exploration', 'cross', 'straight', 'minus', 'full_arc'],
     'mode' => ['co_explore', 'explore_each_other'],
     'delivery' => ['oneshot', 'installments'],
@@ -728,7 +729,7 @@ const CAP_CONFIG_ENUMS = [
     'length_unit' => ['words', 'paragraphs', 'pages', 'minutes', 'chapters'],
     'detail' => ['concise', 'balanced', 'detailed'],
 ];
-const CAP_CONFIG_KEYS = ['facilitator_mode', 'form', 'setter', 'operation', 'mode',
+const CAP_CONFIG_KEYS = ['facilitator_mode', 'form', 'setter', 'carry', 'operation', 'mode',
     'delivery', 'presentation', 'length', 'length_unit', 'detail',
     'explicitness', 'timing_steps', 'agenda_topic_ids',
     'agenda_add_topic_ids', 'agenda_remove_topic_ids',
