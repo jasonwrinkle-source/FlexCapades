@@ -1203,7 +1203,7 @@
                 : "exploration";
             var purposeOptions = anchorId === "negotiationProfiles" ? ({
                 questcapades: [["campaign","Campaign guide"],["session_zero","Session zero"]],
-                sexcapades: [["scene","Scene guide"],["negotiation","Negotiation"],["aftercare_debrief","Aftercare & debrief"]],
+                sexcapades: [["scene","Scene guide"],["negotiation","Negotiation"],["aftercare_debrief","Aftercare & debrief"],["private_reflection","Private Reflection"]],
                 forescapades: [["explore_common","Explore & find common belief"],["propagate","Propagate / Sunday school"]],
                 dancecapades: [["social","Social dance"],["performance","Performance"],["teaching","Teaching a class"]]
             })[String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()] : null;

@@ -381,8 +381,9 @@
         // default purpose adds nothing, so untouched casts keep
         // byte-identical prompts (same discipline as operations).
         // Third purposes assessed: Quest stays session zero / campaign guide (one-shot is campaign at a shorter length, removed 2026-12-18), Sex aftercare
-        // debrief and Dance teaching each demand a genuinely
-        // different prompt, so they are in; Fores sermon prep
+        // debrief, Sex private reflection and Dance teaching each
+        // demand a genuinely different prompt, so they are in;
+        // Fores sermon prep
         // collapses into propagating, so it is not a third purpose.
         const SX_SETTER_PURPOSES = {
             questcapades: [
@@ -392,7 +393,8 @@
             sexcapades: [
                 { id: "scene", label: "Scene guide", prompt: "" },
                 { id: "negotiation", label: "Negotiation", prompt: "PURPOSE — NEGOTIATION: This plan is the pre-scene interview itself, not the scene. Sequence the conversation where each person says what they want, what they like, their limits, safewords and stop signals, and how they like to be touched — detailed and purposeful, warm where warmth helps, with every limit stated exactly as agreed and never softened or blurred. Discuss-first clashes are negotiation points to resolve or explicitly park, never assumed consent. End with the agreement restated crisply enough to sign." },
-                { id: "aftercare_debrief", label: "Aftercare & debrief", prompt: "PURPOSE — AFTERCARE & DEBRIEF: This plan looks back at a scene already played. Lead with care: physical needs, emotional state, drop, and what each person needs now. Then debrief without blame — what landed, what surprised, what to repeat, what to change or retire — and record any limit or preference that moved as an explicit update to the agreement. Do not plan the next scene unless both people ask for it." }
+                { id: "aftercare_debrief", label: "Aftercare & debrief", prompt: "PURPOSE — AFTERCARE & DEBRIEF: This plan looks back at a scene already played. Lead with care: physical needs, emotional state, drop, and what each person needs now. Then debrief without blame — what landed, what surprised, what to repeat, what to change or retire — and record any limit or preference that moved as an explicit update to the agreement. Do not plan the next scene unless both people ask for it." },
+                { id: "private_reflection", label: "Private Reflection", prompt: "PURPOSE — PRIVATE REFLECTION (PRIVATE INDABA): This is a private, solo reflection for one person, not a scene, negotiation, group discussion or therapy. Keep it private by default: do not distribute it to a room, address other participants, or turn it into a shared agenda unless the person explicitly chooses that. Slow the conversation down and help them notice what their desires mean to them: when a desire first appeared, what it gives them, what it costs, whether it seeks sensation, power, intimacy, acceptance, transgression, repair, repetition or freedom, what enough would look like, and what must never happen. Reasons are self-chosen only — desire, curiosity, identity, past experience, trauma, healing, shame or acceptance may be named by the person, never inferred from ratings. Never diagnose, pathologize, hunt for a wound, or declare that a kink came from trauma or a psychological problem; kink itself is not a disorder. Reflect and ask; let the person name their own reasons. 'It's just hot' is a complete answer. End only with what the person themselves recognises, in their own terms, and leave anything unresolved respectfully open." }
             ],
             forescapades: [
                 { id: "explore_common", label: "Explore & find common belief", prompt: "" },
@@ -418,6 +420,10 @@
         function sxSetterPurposeBlock() {
             const purpose = sxSetterPurpose();
             return purpose && purpose.prompt ? purpose.prompt : "";
+        }
+        function sxSetterPurposeIsPrivateReflection() {
+            const purpose = sxSetterPurpose();
+            return !!(purpose && purpose.id === "private_reflection");
         }
         window.SX.sxSetterPurpose = sxSetterPurpose;
         window.SX.sxSetSetterPurpose = function(id) {
@@ -931,6 +937,37 @@
                 e.byId("negotiationPanel").dataset.copy = copy;
                 e.byId("negotiationPanel").dataset.playGuide = copy;
                 sxStoreDiscussionAgreement(t, iuData, mod);
+                return;
+            }
+            if (sxSetterPurposeIsPrivateReflection()) {
+                // Private indaba: one profile only, no scene-guide
+                // request underneath the purpose block, no encounter
+                // plan for a room agenda, and no playable guide to
+                // distribute. The copied prompt is the whole door.
+                const solo = (t || []).slice(0, 1);
+                const data = solo.length ? sxSceneNegotiationData(solo) : null;
+                const panel = e.byId("negotiationPanel");
+                if (panel) {
+                    delete panel.dataset.encounterPlan;
+                    panel.dataset.copy = data ? [
+                        sxSetterPurposeBlock(),
+                        "AI PRIVATE REFLECTION REQUEST",
+                        "Hold a private indaba with " + (data.names[0] || "this person") + " alone. Use the recorded topics below only as doorways they may choose to open; a rating records where they stand, never why. Ask one plain question at a time, reflect their own words back, and follow the reasons they themselves name. Do not plan a scene, negotiate with anyone, produce a timed guide, or prepare anything for a room or another participant.",
+                        "",
+                        sxPlayGuideSourceText(data),
+                        "",
+                        sxNegotiationChecklistText(data),
+                        "",
+                        sxRolesBlock(data.ids, data.names),
+                        "",
+                        sxCastBlock(data.ids, data.names),
+                        "",
+                        sxTermsBlock(data.ids, data.names),
+                        "",
+                        sxAgeBlock(data.ids, data.names)
+                    ].join("\n") : sxSetterPurposeBlock() + "\n\nChoose one profile for Private Reflection.";
+                    panel.dataset.playGuide = "";
+                }
                 return;
             }
             var n;

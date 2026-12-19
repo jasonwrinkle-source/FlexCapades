@@ -15,7 +15,7 @@ test("four skins carry purposes, defaults prompt-free", () => {
     for (const skin of ["questcapades", "sexcapades", "forescapades", "dancecapades"])
         assert.ok(SETTER.includes(skin + ": ["), skin);
     for (const label of ["Campaign guide", "Session zero",
-        "Scene guide", "Negotiation", "Aftercare & debrief",
+        "Scene guide", "Negotiation", "Aftercare & debrief", "Private Reflection",
         "Explore & find common belief", "Propagate / Sunday school",
         "Social dance", "Performance", "Teaching a class"])
         assert.ok(SETTER.includes('label: "' + label + '"'), label);
@@ -25,6 +25,7 @@ test("four skins carry purposes, defaults prompt-free", () => {
 test("non-default purposes carry distinct prompt blocks", () => {
     for (const head of ["PURPOSE — SESSION ZERO",
         "PURPOSE — NEGOTIATION", "PURPOSE — AFTERCARE & DEBRIEF",
+        "PURPOSE — PRIVATE REFLECTION (PRIVATE INDABA)",
         "PURPOSE — PROPAGATE", "PURPOSE — PERFORMANCE", "PURPOSE — TEACHING"])
         assert.ok(SETTER.includes(head), head);
     assert.ok(!SETTER.includes("PURPOSE — SERMON"), "no Fores third purpose");
@@ -48,4 +49,17 @@ test("Fores propagation names the unfair split and the child's portal", () => {
     assert.ok(SETTER.includes("unfair split"), "Sunday-school split named");
     assert.ok(SETTER.includes("child is their own connection portal to the divine"), "child divine connection");
     assert.ok(SETTER.includes("never treats their assent as the goal"), "assent not the goal");
+});
+
+test("Sex Private Reflection is private and non-pathologizing", () => {
+    for (const phrase of ["private, solo reflection", "not a scene, negotiation, group discussion or therapy",
+        "Keep it private by default", "Reasons are self-chosen only", "never inferred from ratings",
+        "Never diagnose, pathologize, hunt for a wound", "kink itself is not a disorder",
+        "'It's just hot' is a complete answer"])
+        assert.ok(SETTER.includes(phrase), phrase);
+    assert.ok(CHIPS.includes('["private_reflection","Private Reflection"]'), "selector option");
+    assert.ok(SETTER.includes("const solo = (t || []).slice(0, 1)"), "one profile only");
+    assert.ok(SETTER.includes("delete panel.dataset.encounterPlan"), "no room agenda carry");
+    assert.ok(SETTER.includes('panel.dataset.playGuide = ""'), "no playable/distributable guide");
+    assert.ok(SETTER.includes("AI PRIVATE REFLECTION REQUEST"), "reflection request replaces scene request");
 });
