@@ -5743,6 +5743,7 @@
     function setJoinEntryOpen(card, open) {
         ui.joinEntryOpen = !!open;
         if (!card) return;
+        if (open && typeof resetGuestExplicit === "function") resetGuestExplicit(card);
         var entry = card.querySelector("[data-room-join-entry]");
         var noRoom = card.querySelector("[data-room-no-room]");
         if (entry) entry.hidden = !open;
@@ -6039,10 +6040,11 @@
                 var data = entry && typeof entry === "object" &&
                     "data" in entry ? entry.data : entry;
                 if (!data || typeof data !== "object") return;
-                if (data.sampleProfile || data.archetype) return;
+                if (data.sampleProfile === true || data.archetype === true) return;
                 if (data.pairKind === "group" || data.kind === "group") return;
-                var name = String(data.profileName ||
-                    (data.identity && data.identity.defaultName) || "").trim();
+                var name = String(data.profileName || data.name ||
+                    (data.identity && (data.identity.defaultName ||
+                        data.identity.name)) || "").trim();
                 if (!name || /^unknown$/i.test(name)) return;
                 var uuid = String((data.identity && data.identity.id) ||
                     data.profileUuid || "").toLowerCase();
@@ -6088,62 +6090,118 @@
             }).catch(function () { return null; });
     }
     function joinProfileOptions() {
+        /* Eligibility, hardened (Jason, 2026-12-19, still forced
+           to guest with a loaded profile after 1609): union EVERY
+           place a loaded profile can live — ratings records, name
+           table, raw state maps, the profiles API export list,
+           active id from either store — with each source isolated
+           so one throwing accessor cannot kill the whole picker
+           and leave guest as the only door. A loaded profile is
+           offered even unnamed. Only a true sample flag or a real
+           pair/group pseudo-profile (source list present) is
+           excluded; stale pair metadata on a person's profile
+           never hides them. Saved-not-loaded profiles merge last. */
         var out = [];
-        try {
-            var store = window.FlexcapadesStore;
-            var all = store && typeof store.getAllProfiles === "function"
-                ? store.getAllProfiles() : {};
-            var names = window.SX && window.SX.State &&
-                typeof window.SX.State.getNames === "function"
-                ? window.SX.State.getNames() : {};
-            var flags = window.SX && window.SX.State &&
-                typeof window.SX.State.getSampleFlags === "function"
-                ? window.SX.State.getSampleFlags() : {};
-            var comparisons = window.SX && window.SX.State &&
-                window.SX.State.raw && window.SX.State.raw.comparisons
-                ? window.SX.State.raw.comparisons : {};
-            var activeId = store && typeof store.getActiveProfileId === "function"
+        var ids = {};
+        var names = {};
+        var flags = {};
+        var comparisons = {};
+        var activeId = null;
+        var store = null;
+        function safe(fn, fallback) {
+            try { var v = fn(); return v == null ? fallback : v; }
+            catch (e) { return fallback; }
+        }
+        store = safe(function () { return window.FlexcapadesStore; }, null);
+        var state = safe(function () { return window.SX && window.SX.State; }, null);
+        var raw = safe(function () { return state && state.raw; }, null) || {};
+        names = safe(function () {
+            return state && typeof state.getNames === "function"
+                ? state.getNames() : raw.names;
+        }, {}) || {};
+        flags = safe(function () {
+            return state && typeof state.getSampleFlags === "function"
+                ? state.getSampleFlags() : raw.sampleFlags;
+        }, {}) || {};
+        comparisons = raw.comparisons || {};
+        activeId = safe(function () {
+            return store && typeof store.getActiveProfileId === "function"
                 ? store.getActiveProfileId() : null;
-            /* Eligibility (Jason, 2026-12-19: one profile open on
-               the phone, picker offered only guest): a profile is
-               joinable if it exists in ANY of the records, the
-               name table, or as the active profile — a freshly
-               loaded/imported profile may have a name and be open
-               before its ratings record materializes. Samples/
-               archetypes and pair/group pseudo-profiles never
-               join as a person. */
-            var ids = {};
-            Object.keys(all || {}).forEach(function (pid) { ids[pid] = true; });
-            Object.keys(names || {}).forEach(function (pid) { ids[pid] = true; });
-            if (activeId) ids[activeId] = true;
-            Object.keys(ids).forEach(function (pid) {
-                if (!pid || (flags && flags[pid])) return;
-                var meta = comparisons && comparisons[pid];
-                if (meta && (meta.kind === "group" || meta.isPseudoProfile ||
-                             meta.pairOp)) return;
-                var name = store && typeof store.getProfileName === "function"
+        }, null) || safe(function () {
+            var api = window.Sexcapades2xProfiles;
+            return api && typeof api.getActiveId === "function"
+                ? api.getActiveId() : null;
+        }, null) || safe(function () {
+            return state && typeof state.getActiveProfileId === "function"
+                ? state.getActiveProfileId() : null;
+        }, null);
+        function addIds(map) {
+            if (!map || typeof map !== "object") return;
+            Object.keys(map).forEach(function (pid) { if (pid) ids[pid] = true; });
+        }
+        addIds(safe(function () {
+            return store && typeof store.getAllProfiles === "function"
+                ? store.getAllProfiles() : null;
+        }, null));
+        addIds(names);
+        addIds(raw.ratings);
+        addIds(raw.names);
+        addIds(raw.identities);
+        addIds(raw.uuids);
+        var exported = safe(function () {
+            var api = window.Sexcapades2xProfiles;
+            return api && typeof api.getAll === "function" ? api.getAll() : null;
+        }, null);
+        addIds(exported);
+        addIds(safe(function () {
+            var api = window.Sexcapades2xProfiles;
+            if (!api || typeof api.getIds !== "function") return null;
+            var m = {};
+            (api.getIds() || []).forEach(function (pid) { m[pid] = true; });
+            return m;
+        }, null));
+        if (activeId) ids[activeId] = true;
+        Object.keys(ids).forEach(function (pid) {
+            if (!pid || flags[pid] === true) return;
+            var meta = comparisons && comparisons[pid];
+            if (meta && (meta.isPseudoProfile === true ||
+                    (meta.kind === "group" &&
+                     Array.isArray(meta.sourceIds) &&
+                     meta.sourceIds.length >= 2))) return;
+            var name = safe(function () {
+                return store && typeof store.getProfileName === "function"
                     ? String(store.getProfileName(pid) || "") : "";
-                if (!name && names) name = String(names[pid] || "");
-                if (!name && pid !== activeId) return;
-                out.push({ pid: pid, name: name || "Unnamed profile",
-                    active: pid === activeId });
-            });
-            var loadedUuids = {};
-            out.forEach(function (o) {
-                var u = profileUuidFor(o.pid);
-                if (u) loadedUuids[String(u).toLowerCase()] = true;
-            });
-            savedJoinProfiles().forEach(function (c) {
+            }, "");
+            if (!name) name = String(names[pid] || (raw.names && raw.names[pid]) || "");
+            if (!name && exported && exported[pid]) {
+                var ex = exported[pid];
+                name = String(ex.profileName || ex.name ||
+                    (ex.identity && (ex.identity.defaultName ||
+                        ex.identity.name)) || "");
+            }
+            if (!name && raw.identities && raw.identities[pid]) {
+                var ident = raw.identities[pid];
+                name = String(ident.defaultName || ident.name || "");
+            }
+            out.push({ pid: pid, name: name.trim() || "Unnamed profile",
+                active: pid === activeId });
+        });
+        var loadedUuids = {};
+        out.forEach(function (o) {
+            var u = safe(function () { return profileUuidFor(o.pid); }, null);
+            if (u) loadedUuids[String(u).toLowerCase()] = true;
+        });
+        safe(function () { return savedJoinProfiles(); }, [])
+            .forEach(function (c) {
                 if (ids[c.pid]) return;
                 if (c.uuid && loadedUuids[c.uuid]) return;
                 out.push(c);
             });
-            out.sort(function (a, b) {
-                if (a.active !== b.active) return a.active ? -1 : 1;
-                if (!!a.saved !== !!b.saved) return a.saved ? 1 : -1;
-                return a.name.localeCompare(b.name);
-            });
-        } catch (e) { /* picker falls back to new guest below */ }
+        out.sort(function (a, b) {
+            if (a.active !== b.active) return a.active ? -1 : 1;
+            if (!!a.saved !== !!b.saved) return a.saved ? 1 : -1;
+            return String(a.name).localeCompare(String(b.name));
+        });
         return out;
     }
     function rememberedJoinProfilePid() {
@@ -6171,6 +6229,14 @@
                 "|" + (o.saved ? 1 : 0);
         }).join(";");
         if (sel.getAttribute("data-options-sig") === sig && prior) {
+            /* Same option set, but a stale guest value must not
+               outrank a named profile (Jason, 2026-12-19). */
+            if (prior === "__new__" && options.length &&
+                    sel.getAttribute("data-guest-explicit") !== "1") {
+                var rem0 = rememberedJoinProfilePid();
+                sel.value = options.some(function (o) { return o.pid === rem0; })
+                    ? rem0 : options[0].pid;
+            }
             syncJoinNameFromPicker(card);
             return options;
         }
@@ -6197,12 +6263,33 @@
         syncJoinNameFromPicker(card);
         return options;
     }
+    function resetGuestExplicit(card) {
+        /* A guest choice belongs to one join attempt only. A
+           fresh Join/lookup defaults back to the named profile,
+           so an earlier forced guest tap can never shadow a
+           profile loaded since (Jason, 2026-12-19). */
+        card = card || ui.root;
+        var sel = card && card.querySelector("[data-room-join-profile]");
+        if (sel) sel.removeAttribute("data-guest-explicit");
+    }
     function selectedJoinProfile(card) {
         card = card || ui.root;
         var sel = card && card.querySelector("[data-room-join-profile]");
         var value = sel ? sel.value : "";
-        if (!value || value === "__new__") return { pid: null, name: "", isNew: true };
-        var hit = joinProfileOptions().filter(function (o) { return o.pid === value; })[0];
+        var options = joinProfileOptions();
+        var hit = options.filter(function (o) { return o.pid === value; })[0];
+        if (!hit && options.length &&
+                !(value === "__new__" && sel &&
+                  sel.getAttribute("data-guest-explicit") === "1")) {
+            /* Stale/empty/guest value while a named profile is
+               on offer: the named profile wins, never a silent
+               new guest. Guest requires the explicit tap in
+               this join attempt. */
+            var rem = rememberedJoinProfilePid();
+            hit = options.filter(function (o) { return o.pid === rem; })[0] ||
+                options[0];
+            if (sel) sel.value = hit.pid;
+        }
         return hit ? { pid: hit.pid, name: hit.name, isNew: false,
                        saved: !!hit.saved, skin: hit.skin || "" }
                    : { pid: null, name: "", isNew: true };
@@ -7047,6 +7134,8 @@
     // room's mode, and only join after the person confirms.
     function lookupRoom(code, phrase, rawKeyB64u, opts) {
         opts = opts || {};
+        resetGuestExplicit(ui.root);
+        if (ui.root) refreshJoinProfilePicker(ui.root);
         var s = new Session("client");
         s.code = code;
         var keyPromise = rawKeyB64u ? importRoomKey(rawKeyB64u) : keyFromPhrase(phrase, code);
@@ -7173,6 +7262,7 @@
             status("This is an 18+ Sex room. Pass the age gate on sex.capades.io first, then scan the QR code again.", true);
             return;
         }
+        refreshJoinProfilePicker(card);
         var pickedProfile = selectedJoinProfile(card);
         if (pickedProfile.pid && pickedProfile.saved) {
             status("Loading your saved profile " + pickedProfile.name + "…");
@@ -11879,6 +11969,7 @@
         openJoinScanner: openJoinScanner, joinProfileOptions: joinProfileOptions,
         savedJoinProfiles: savedJoinProfiles,
         refreshJoinProfilePicker: refreshJoinProfilePicker, selectedJoinProfile: selectedJoinProfile,
+        resetGuestExplicit: resetGuestExplicit,
         roomDisplayNameFor: roomDisplayNameFor,
         decodeRoomQrPhoto: decodeRoomQrPhoto,
         normalizeAgenda: normalizeAgenda, agendaQuestions: agendaQuestions,

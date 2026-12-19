@@ -1588,7 +1588,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     getNames: () => ({ "jason-1": "Jason Mark Wrinkle",
       "arch-1": "The Exhibitionist", "pair-1": "Jason + Shel" }),
     getSampleFlags: () => ({ "arch-1": true }),
-    raw: { comparisons: { "pair-1": { kind: "group" } } }
+    raw: { comparisons: { "pair-1": { kind: "group",
+      isPseudoProfile: true, sourceIds: ["jason-1", "shel-1"] } } }
   } };
   assert.deepStrictEqual(room.joinProfileOptions(),
     [{ pid: "jason-1", name: "Jason Mark Wrinkle", active: true }],
@@ -1620,6 +1621,56 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "saved-not-loaded profile loads on join, guest not forced");
   assert.match(roomSrc, /loadSavedJoinProfile\(pickedProfile\)/,
     "confirm join loads the saved profile first");
+
+  // Still forced to guest after 1609 (Jason, 2026-12-19): every
+  // remaining hole — loaded profile only in raw state/export API,
+  // unnamed loaded profile, stale pair metadata, a throwing
+  // accessor, stale guest picker value, and an explicit guest
+  // tap from an earlier attempt — must still offer/default the
+  // named loaded profile.
+  global.window.localStorage = { getItem: () => null };
+  global.window.FlexcapadesStore = {
+    getAllProfiles: () => { throw new Error("store boom"); },
+    getActiveProfileId: () => null,
+    getProfileName: () => ""
+  };
+  global.window.Sexcapades2xProfiles = {
+    getActiveId: () => "jason-2",
+    getAll: () => ({ "jason-2": { profileName: "Jason Mark Wrinkle",
+      identity: { id: "11111111-2222-4333-8444-555555555555" } } }),
+    getIds: () => ["jason-2", "unnamed-1"]
+  };
+  global.window.SX = { State: {
+    getNames: () => ({}), getSampleFlags: () => ({}),
+    raw: { comparisons: { "jason-2": { pairOp: "bowtie" } },
+      ratings: { "unnamed-1": {} }, names: {}, identities: {},
+      uuids: {} } } };
+  const hardenedOpts = room.joinProfileOptions();
+  assert.deepStrictEqual(hardenedOpts.map((o) => o.pid),
+    ["jason-2", "unnamed-1"],
+    "loaded profiles offered despite throwing store/stale pair meta");
+  assert.strictEqual(hardenedOpts[0].active, true);
+  assert.strictEqual(hardenedOpts[1].name, "Unnamed profile",
+    "unnamed loaded profile still offered, never guest-only");
+
+  // Stale guest value in the select: named profile wins.
+  const fakeSel = { value: "__new__", attrs: {},
+    getAttribute(k) { return this.attrs[k] || null; },
+    setAttribute(k, v) { this.attrs[k] = v; },
+    removeAttribute(k) { delete this.attrs[k]; } };
+  const fakeCard = { querySelector: (q) =>
+    q === "[data-room-join-profile]" ? fakeSel : null };
+  assert.strictEqual(room.selectedJoinProfile(fakeCard).pid, "jason-2",
+    "stale guest value never shadows a loaded named profile");
+  // Explicit guest in THIS attempt is honoured...
+  fakeSel.value = "__new__"; fakeSel.attrs["data-guest-explicit"] = "1";
+  assert.strictEqual(room.selectedJoinProfile(fakeCard).isNew, true,
+    "explicit guest tap in this attempt still works");
+  // ...but a fresh join attempt resets it back to named.
+  room.resetGuestExplicit(fakeCard);
+  assert.strictEqual(room.selectedJoinProfile(fakeCard).pid, "jason-2",
+    "fresh join attempt defaults back to the named profile");
+  delete global.window.Sexcapades2xProfiles;
 
   room._setMcpTransport(null);
   room._ui.session = null;
