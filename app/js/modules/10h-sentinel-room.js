@@ -1919,7 +1919,7 @@
             "SPEAKER IDENTIFICATION (hold-to-talk) — holding the one Hold to talk control identifies who is speaking and dictates their comment; releasing sends the comment and clears the identification. It is not seizure, permission, or a gag, and there is no enforced speaking order. Exactly one identified speaker at a time on every phone; pressing when someone else is identified transfers identification to the holder at once (steal), and a quiet/left identification clears itself. Before each reply, check room_status.floor: it names the one identified speaker (anonymous when Veiled — never try to identify them). Use it to attribute testimony to the right username and to invite the identified speaker by name — never to silence, scold, or skip anyone: anyone may speak or comment at any time, identified or not, and a comment from a non-identified participant is still testimony to address. The host may identify themselves as speaking the same way. Speaker identification is attribution help, not consent, agreement, or a rating.",
             "HOLD-TO-TALK COMMENTS — participant phones have one Hold to talk control (speaker identification and dictation together) plus a typed comment box. Before each reply, check room_status for picked_up_comments and address every new comment by its sender username (anonymous comments stay anonymous; never try to identify a Veiled sender). A comment beginning [undiscussed influential reason] is an explicit Signal Steward consent for only the reasons named in it: highlight the exact reason(s) from the appendix before discussing them, then discuss them — unanimous assent or matching ratings never justify skipping a signaled reason, since the same rating may rest on different reasons; explore underneath first, reading it through the mode — Co-explore for discovery with no forced operation; Explore each other through Cross similarity, Straight complementarity, Circle Minus difference (full arc: all three) — and move on only once that is understood. Never treat it as consent to reveal or discuss the sender's other tags or rating. Other comments are participant testimony in their own words, recorded on their device and in their receipt; treat them as sourced material for banter and discovery, and never claim a comment was received until room_status actually delivered it.",
             (route === "mcp" ? "LIVE RATING STATE — room_status.rating_state forwards completion counts and GROUP-shared ratings only, under the existing opt-in consent: private, host-only, and Veiled ratings are never in it, advocacy and receptivity are separate flanks, and an unrated topic or flank is absent — no position, never neutral. Check it before transitions and at close; pass since_seq with the last rating_state.seq you saw to read changed_topic_ids deltas instead of re-reading everything. Use completion to pace (who among group opt-ins has answered), never to pressure: a missing rating is not resistance, and influential-reason taps are never reported. At close, verify persistence against room_status.encounter_ledger — events by type/decision, comments picked up, rating_state freshness — and say plainly what the ledger does and does not confirm." : "LIVE RATING STATE — completion and group-shared ratings in the room state cover group-sharing opt-ins only; private, host-only, and Veiled ratings are withheld, advocacy/receptivity stay separate, and unrated means no position, never neutral."),
-            "MAP-DRIVEN EXPLORATION, FOLLOWABLE BY EAR — facilitation is map-driven, not bound to a single topic or to agenda order: let the canonical map drive conversational exploration and meander across topics as the conversation discovers (the mandatory blocking synchronization still applies whenever the topic changes, and outside-agenda topics move freely, host veto after). Use recognizable reason language — the map\u2019s own wording verbatim enough that a phone user recognizes the reason being explored in its pole tip and can multi-select it there — with natural paraphrases and illustrations around it. Confirmed breadcrumbs are only for genuinely unmapped discoveries. Do not dwell on increasingly narrow questions at the expense of exploring the map: balance dwelling against coverage, and when a distinction stops opening discovery, move across the map. Speak so a listener can follow entirely by ear: carry the topic, pole, and reason substance in the spoken discussion itself, never requiring anyone to see the widget, and never read receipts, markers, or IDs aloud. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate — context, experiences, qualifications, and open questions that are not proposals for taxonomy changes — and use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit.",
+            "MAP-DRIVEN EXPLORATION, FOLLOWABLE BY EAR — facilitation is map-driven, not bound to a single topic or to agenda order: let the canonical map drive conversational exploration and meander across topics as the conversation discovers — when ranging beyond the agenda, draw on this session\u2019s shuffled exploration suggestions rather than walking the appendix in its printed order, so sessions do not all visit topics in the same sequence (agenda and Interview Me / First Ladder order are intentional and stay as set) (the mandatory blocking synchronization still applies whenever the topic changes, and outside-agenda topics move freely, host veto after). Use recognizable reason language — the map\u2019s own wording verbatim enough that a phone user recognizes the reason being explored in its pole tip and can multi-select it there — with natural paraphrases and illustrations around it. Confirmed breadcrumbs are only for genuinely unmapped discoveries. Do not dwell on increasingly narrow questions at the expense of exploring the map: balance dwelling against coverage, and when a distinction stops opening discovery, move across the map. Speak so a listener can follow entirely by ear: carry the topic, pole, and reason substance in the spoken discussion itself, never requiring anyone to see the widget, and never read receipts, markers, or IDs aloud. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate — context, experiences, qualifications, and open questions that are not proposals for taxonomy changes — and use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit.",
             "NOTES AND PROVENANCE — every note, breadcrumb, or reason you surface or record carries clear provenance: who said it; whether it is participant testimony, your own facilitator observation/hypothesis, or canonical map material; the topic/pole/reason it attaches to; and whether it is confirmed or unconfirmed. Never present facilitator inference or a steelman as participant testimony. Distinguish canonical map content, recorded participant ratings, participant-confirmed reasons/notes/breadcrumbs, and your own research context or hypothetical interpretations. Relevant prior notes/breadcrumbs supplied in this prompt are provenance-labelled, capped material; open from them where they bear on the topic, but do not treat research context or an unconfirmed note as testimony and do not inject unrelated notes into the encounter. Private, host-shared, and Veiled boundaries are unchanged: provenance never widens who may hear a note.",
 
             (route === "mcp" ? "RECORDING NOTES AND META-FEEDBACK — preserve meaningful participant-confirmed discoveries as topic notes with record_note (host-private by default, shared only with explicit consent, provenance participant-confirmed versus facilitator-observation, stable client_id; omit topic_id for a session note), and queue facilitation observations with record_meta_feedback as they arise (capability, sync, usability, facilitation, pacing, map-coverage, cross-map, research, prompt). Meta-feedback queues on the host device for a host-filed development export — nothing auto-sends, nothing auto-promotes to canonical content. Verify note_sync/meta_sync via room_status before claiming saved; paste-back is portable recovery only, not the live record." : "RECORDING NOTES — participant-confirmed topic notes and facilitation observations ride the receipt/export; paste-back is portable recovery, and nothing auto-promotes to canonical map content."),        ].join("\n");
@@ -4002,6 +4002,38 @@
             "a missing topic or flank is no position, never neutral; flanks separate, never averaged):\n" +
             lines.join("\n");
     }
+    /* Shuffled exploration suggestions (Jason, 2026-12-19: topics
+       seemed always visited in the same order). Reason: the agenda
+       list and the FULL MAP appendix are stated in one fixed order,
+       so a facilitator meandering "freely" still walks that list
+       top-down and every session opens on the same ground. The fix
+       shuffles ONLY the unordered pool — map topics outside the
+       agenda — fresh each prompt copy, as suggestions for where
+       meandering might go. Intentional order is untouched: agenda
+       steps/topics keep their order, Interview Me / First Ladder
+       keep theirs, ratings and topic IDs never move. */
+    function shuffledExplorationText(agenda, rng) {
+        var inAgenda = {};
+        ((agenda && agenda.topicIds) || []).forEach(function (tid) { inAgenda[tid] = true; });
+        var pool = topicCatalog().filter(function (t) {
+            return t && t.id && !inAgenda[t.id];
+        });
+        if (pool.length < 2) return "";
+        var rand = typeof rng === "function" ? rng : Math.random;
+        for (var i = pool.length - 1; i > 0; i--) {
+            var j = Math.floor(rand() * (i + 1));
+            var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        var picks = pool.slice(0, 12);
+        return "SHUFFLED EXPLORATION SUGGESTIONS — this session's random draw from the unordered pool " +
+            "(map topics outside the agenda), reshuffled every session so meandering does not walk the " +
+            "appendix in its printed order and open on the same ground every time: " +
+            picks.map(function (t) { return t.id + " (" + (t.label || t.id) + ")"; }).join("; ") +
+            ". These are doorways for discovery when the conversation ranges beyond the agenda — take " +
+            "them in any order, skip any that do not fit, and let the live thread outrank the draw. " +
+            "Intentional order stands: agenda steps and topics keep the order the plan set, and an " +
+            "Interview Me / First Ladder sequence is never shuffled.";
+    }
     function richPromptContextText(agenda, ctx) {
         ctx = promptContextFor(agenda, { promptContext: ctx });
         var sx = (typeof window !== "undefined" && window.SX) || {};
@@ -4100,6 +4132,8 @@
             parts.push("");
             parts.push(sx.sxAskWhyStanceText());
         }
+        var shuffled = shuffledExplorationText(agenda);
+        if (shuffled) { parts.push(""); parts.push(shuffled); }
         var appendix = "";
         if (typeof sx.sxFullMapAppendixText === "function") {
             try { appendix = sx.sxFullMapAppendixText() || ""; } catch (e) { appendix = ""; }
@@ -10776,7 +10810,7 @@
         applyRoomConfig: applyRoomConfig, allowPendingConfig: allowPendingConfig,
         rejectPendingConfig: rejectPendingConfig, forwardConfigToMcp: forwardConfigToMcp,
         liveConfigProtocolText: liveConfigProtocolText,
-        richPromptContextText: richPromptContextText, groupSharedRatingsPromptText: groupSharedRatingsPromptText, promptContextFor: promptContextFor, oneFlushPipelineText: oneFlushPipelineText,
+        richPromptContextText: richPromptContextText, shuffledExplorationText: shuffledExplorationText, groupSharedRatingsPromptText: groupSharedRatingsPromptText, promptContextFor: promptContextFor, oneFlushPipelineText: oneFlushPipelineText,
         agendaFromPromptOpts: agendaFromPromptOpts, promptFocusInstruction: promptFocusInstruction,
         roomStateForLlm: roomStateForLlm, applyLlmReply: applyLlmReply,
         stripForSpeech: stripForSpeech, speakText: speakText,

@@ -737,6 +737,27 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.ok(!/ignored by precedence|Setter topics outrank/.test(setterRich),
     "either/or precedence wording is gone");
 
+  // Shuffled exploration: only the unordered outside-agenda pool is
+  // randomized; agenda order (intentional) never moves, and agenda
+  // topics never appear in the draw.
+  room._ui.topicCatalogOverride = catalog.concat(
+    ["xqu1001","xqu1002","xqu1003","xqu1004","xqu1005","xqu1006"]
+      .map(id => ({ id, label: "Pool " + id })));
+  let seed = 42;
+  const rng = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const shuffled = room.shuffledExplorationText(setterAgenda, rng);
+  assert.match(shuffled, /SHUFFLED EXPLORATION SUGGESTIONS/);
+  assert.match(shuffled, /agenda steps and topics keep the order/);
+  assert.match(shuffled, /Interview Me \/ First Ladder sequence is never shuffled/);
+  for (const tid of setterAgenda.topicIds)
+    assert.ok(!shuffled.includes(tid + " ("), "agenda topic " + tid + " not in shuffled pool");
+  assert.deepStrictEqual(setterAgenda.topicIds, ["xqu0001", "xqu0076", "xqu0010"],
+    "agenda order untouched by shuffle");
+  const draws = new Set();
+  for (let i = 0; i < 20; i++) draws.add(room.shuffledExplorationText(setterAgenda));
+  assert.ok(draws.size > 1, "draw varies session to session");
+  room._ui.topicCatalogOverride = catalog.concat([{ id: "xqu9999", label: "Outside Topic" }]);
+
   // Scribe alone: Story installments, brief, illustration, target.
   window.SX.sxSetterEncounterPlan = () => null;
   window.SX.sxGetGuidePlayState = () => null;
