@@ -819,7 +819,16 @@
                 if (window.SX.sxSyncProfileViaQr) window.SX.sxSyncProfileViaQr(Hy);
                 else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxSyncProfileViaQr && window.SX.sxSyncProfileViaQr(Hy));
             });
-            syncRow.appendChild(syncBtn); host.appendChild(syncRow);
+            syncRow.appendChild(syncBtn);
+            const offerBtn = document.createElement("button");
+            offerBtn.type = "button"; offerBtn.className = "action-btn";
+            offerBtn.textContent = "Discord profile offer QR";
+            offerBtn.title = "One QR code joins the capades.io Discord and offers this profile, sealed to the recipient's public key — no QR sequence, and the sync card keeps its room.";
+            offerBtn.addEventListener("click", () => {
+                if (window.SX.sxDiscordOfferViaQr) window.SX.sxDiscordOfferViaQr(Hy);
+                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxDiscordOfferViaQr && window.SX.sxDiscordOfferViaQr(Hy));
+            });
+            syncRow.appendChild(offerBtn); host.appendChild(syncRow);
             const pending = api.pendingDeviceClaims ? api.pendingDeviceClaims(profileUuid) : [];
             pending.forEach(claim => {
                 const row = document.createElement("p");

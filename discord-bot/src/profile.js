@@ -63,6 +63,7 @@ export function parseProfileExport(buf, filename = '') {
     // (app's sxCheckSkinCompatibility) — default so vanilla-law holds.
     skin: skins[0],
     skins,
+    profileIds: profiles.map(pr => String(pr.profileUuid || pr.identity?.id || '')).filter(Boolean),
     bundle: Boolean(bundle),
     app: String(payload.app || ''),
     ratingCount: profiles.reduce((n, pr) => n + Object.keys(pr.ratings).length, 0),
@@ -189,6 +190,23 @@ export class ProfileStore {
     const existed = await this.load(guildId, userId);
     await rm(this.dir(guildId, userId), { recursive: true, force: true });
     return Boolean(existed);
+  }
+
+  // Find a stored profile by profile ID + skin for a QR offer claim.
+  // The offer signature + registered signing key (checked by caller)
+  // authorize release; the ID alone never does.
+  async findByProfileId(guildId, profileId, skin) {
+    const base = join(this.root, String(guildId));
+    let users = [];
+    try { users = await readdir(base); } catch { return null; }
+    for (const u of users) {
+      const r = await this.load(guildId, u);
+      if (!r) continue;
+      const skins = r.skins || [r.skin];
+      if ((r.profileIds || []).includes(String(profileId))
+          && skins.some(sk => sk === String(skin).toLowerCase() || sk.startsWith(String(skin).toLowerCase()))) return r;
+    }
+    return null;
   }
 
   async listServerShared(guildId) {

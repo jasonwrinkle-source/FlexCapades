@@ -30,10 +30,13 @@ import { execFile } from 'node:child_process';
 import { McpClient } from './mcp.js';
 import { assertVanillaRoom, anonymizeSignal, assignSubgroups, advanceTopic, RecordingGate, Floor } from './core.js';
 import { ProfileStore, canFetch } from './profile.js';
+import { OfferStore, parseOfferToken, parseKeyCode, sealProfile, pubFingerprint } from './offer.js';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const profiles = new ProfileStore(process.env.CAPADES_PROFILE_DIR ||
-  join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'profiles'));
+const profileDir = process.env.CAPADES_PROFILE_DIR ||
+  join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'profiles');
+const profiles = new ProfileStore(profileDir);
+const offers = new OfferStore(profileDir);
 
 const token = process.env.DISCORD_TOKEN;
 if (!token) { console.error('DISCORD_TOKEN not set — operator creates the bot app/token; see README. Exiting.'); process.exit(2); }
@@ -67,7 +70,16 @@ export const commands = [
       .addStringOption(o => o.setName('scope').setDescription('New scope').setRequired(true)
         .addChoices({ name: 'private — only me', value: 'private' }, { name: 'server — members can fetch', value: 'server' })))
     .addSubcommand(s => s.setName('list').setDescription('Profiles shared with this server'))
-    .addSubcommand(s => s.setName('delete').setDescription('Delete your stored profile and picture')),
+    .addSubcommand(s => s.setName('delete').setDescription('Delete your stored profile and picture'))
+    .addSubcommand(s => s.setName('key').setDescription('Register your app device keys (from Edit profile) for QR offers')
+      .addStringOption(o => o.setName('signing-key').setDescription('Your signing key code — authorizes your QR offers'))
+      .addStringOption(o => o.setName('recipient-key').setDescription('Your recipient key code — profiles sealed to you')))
+    .addSubcommand(s => s.setName('claim').setDescription('Claim a profile offered by QR code, sealed to your key')
+      .addStringOption(o => o.setName('code').setDescription('Offer code from the QR landing page').setRequired(true))
+      .addStringOption(o => o.setName('key').setDescription('Your recipient key code (only for bearer sync-card offers)')))
+    .addSubcommand(s => s.setName('offer').setDescription('Offer your stored profile to a member, sealed to their registered key')
+      .addUserOption(o => o.setName('user').setDescription('Recipient member').setRequired(true))
+      .addStringOption(o => o.setName('skin').setDescription('Map to offer (default: first stored map)'))),
 ].map(c => c.toJSON());
 
 const client = new Client({
@@ -183,6 +195,58 @@ async function profileCommand(ix, sub) {
     await ix.reply({ content: shared.length
       ? shared.map(p => `• <@${p.ownerId}> — **${p.name}** [${(p.skins || [p.skin]).join(', ')}] (${p.ratingCount} ratings${p.hasPicture ? ', picture' : ''})`).join('\n')
       : 'No profiles shared with this server yet. Yours: /profile share scope:server', ephemeral: true });
+  } else if (sub === 'key') {
+    const signing = ix.options.getString('signing-key');
+    const recipient = ix.options.getString('recipient-key');
+    if (!signing && !recipient) throw new Error('give signing-key and/or recipient-key — copy them from Edit profile in the app');
+    await offers.setKeys(guildId, ix.user.id, {
+      signingPub: signing ? parseKeyCode(signing) : null,
+      recipientPub: recipient ? parseKeyCode(recipient) : null,
+    });
+    await ix.reply({ content: 'Device keys registered. ' +
+      (signing ? 'Your signed QR profile offers can now be claimed here. ' : '') +
+      (recipient ? 'Profiles offered to you will be sealed to your recipient key.' : ''), ephemeral: true });
+  } else if (sub === 'claim') {
+    await ix.deferReply({ ephemeral: true });
+    const offer = parseOfferToken(ix.options.getString('code'));
+    const record = await profiles.findByProfileId(guildId, offer.profileId, offer.skin);
+    if (!record) throw new Error('that profile has not been shared with Steward here — its owner shares it first with /profile share');
+    if (offer.ownerDiscordId && String(offer.ownerDiscordId) !== String(record.ownerId)) {
+      throw new Error('that offer does not match the stored profile owner — nothing shared');
+    }
+    const ownerKeys = await offers.keysFor(guildId, record.ownerId);
+    if (!ownerKeys?.signingPub || pubFingerprint(ownerKeys.signingPub) !== pubFingerprint(offer.ownerPub)) {
+      throw new Error('the profile owner has not registered this signing key with Steward (/profile key) — nothing shared');
+    }
+    let recipientPub = offer.recipientPub || null;
+    const supplied = ix.options.getString('key');
+    if (recipientPub && supplied && pubFingerprint(parseKeyCode(supplied)) !== pubFingerprint(recipientPub)) {
+      throw new Error('this offer is sealed to a named recipient key — only that person can claim it');
+    }
+    if (!recipientPub) {
+      if (!supplied) throw new Error('bearer offer: add key:<your recipient key code from Edit profile> so it seals to you');
+      recipientPub = parseKeyCode(supplied);
+    }
+    await offers.claimNonce(guildId, offer.nonce, offer.exp);
+    const sealed = sealProfile(record.profileBuf, recipientPub, { skin: offer.skin, name: record.name });
+    await ix.editReply({ content: `**${record.name}** (${offer.skin}) — sealed to your recipient key; only your device can open it. Save the file, then in the app: + → Scan / Import → choose it.`,
+      files: [new AttachmentBuilder(sealed, { name: 'sealed-profile.capadesio' })] });
+  } else if (sub === 'offer') {
+    await ix.deferReply({ ephemeral: true });
+    const target = ix.options.getUser('user');
+    const record = await profiles.load(guildId, ix.user.id);
+    if (!record) throw new Error('no profile stored yet — /profile share first');
+    const skins = record.skins || [record.skin];
+    const skin = (ix.options.getString('skin') || skins[0]).toLowerCase();
+    if (/^sex/i.test(skin)) throw new Error('vanilla-law: Sex-map profiles are never offered on Discord');
+    if (!skins.some(sk => sk === skin || sk.startsWith(skin))) throw new Error(`your stored profile has no ${skin} map (it has: ${skins.join(', ')})`);
+    const targetKeys = await offers.keysFor(guildId, target.id);
+    if (!targetKeys?.recipientPub) throw new Error('that member has not registered a recipient key yet — they copy it from Edit profile and run /profile key');
+    const sealed = sealProfile(record.profileBuf, targetKeys.recipientPub, { skin, name: record.name });
+    await target.send({ content: `**${record.name}** (${skin}) was offered to you in capades.io, sealed to your recipient key. Save the file, then in the app: + → Scan / Import → choose it.`,
+      files: [new AttachmentBuilder(sealed, { name: 'sealed-profile.capadesio' })] })
+      .catch(() => { throw new Error('could not DM that member — they may have DMs closed'); });
+    await ix.editReply(`Offered **${record.name}** (${skin}) to <@${target.id}>, sealed to their key.`);
   } else if (sub === 'delete') {
     const gone = await profiles.remove(guildId, ix.user.id);
     await ix.reply({ content: gone ? 'Stored profile and picture deleted.' : 'Nothing stored to delete.', ephemeral: true });

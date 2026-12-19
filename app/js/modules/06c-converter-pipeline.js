@@ -537,6 +537,13 @@
                 new Error("The numbered profile QR set is incomplete or damaged.");
                 Gx.delete(n.bundleId), a = `Recovered all ${e.total} numbered profile QR codes.`;
             }
+            const offerMatch = i.match(/profile-offer\/#([A-Za-z0-9_-]+)/);
+            if (offerMatch) {
+                const msg = "Discord profile offer: join the capades.io Discord, then run /profile claim with the code from the QR landing page. The profile arrives sealed to your recipient key.";
+                sxSetImportStatus(msg, "success"), sxShowStatusToast(msg);
+                window.open("https://capades.io/profile-offer/#" + offerMatch[1], "_blank", "noopener");
+                return null;
+            }
             if (i.startsWith("CAPSYNC1:")) {
                 const env = JSON.parse(i.slice(9));
                 const api = window.SX && window.SX.sxSentinelRoom;
@@ -617,6 +624,74 @@
             show(); dlg.showModal(); play();
         }
         window.SX.sxSyncProfileViaQr = sxSyncProfileViaQr;
+        // Discord profile offer QR (2026-12-19): ONE code joins the
+        // Discord skin channel and offers the profile already shared
+        // with Steward, sealed to the recipient's public key when one
+        // is pasted (only that person can claim/open it), or as a
+        // one-time bearer offer for a sync-card handout. The profile
+        // itself never rides the QR — that frees the sync card.
+        async function sxDiscordOfferViaQr(pid) {
+            if (!pid || !vt[pid]) return;
+            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            const api = window.SX.sxSentinelRoom;
+            if (!api || !api.signProfileOffer) { sxShowStatusToast("Device signing unavailable — offer not started."); return; }
+            const skin = (window.FlexcapadesSkins && window.FlexcapadesSkins.active && window.FlexcapadesSkins.active())
+                || window.SX.SX_ACTIVE_SKIN || "";
+            if (/^sex/i.test(String(skin))) {
+                sxShowStatusToast("Sex-map profiles are never offered on Discord — share that map privately.");
+                return;
+            }
+            const record = sxBuildProfileRecord(pid, true);
+            const profileId = record.profileUuid || record.identity && record.identity.id;
+            const dlg = document.createElement("dialog");
+            dlg.className = "sx-qr-sync-dialog";
+            dlg.innerHTML = `<h2>Discord profile offer QR</h2>
+                <p>One code: scanning joins the capades.io Discord and offers this
+                ${skin} profile — already shared with Steward via /profile share —
+                sealed to the recipient. Paste their recipient key (from their
+                Edit profile) and only that person can claim it. Leave it blank
+                for a one-time bearer offer, e.g. printed on a sync card.
+                First time: register your signing key with Steward (/profile key).</p>
+                <label>Recipient key (optional) <input type="text" data-offer-key autocomplete="off" style="width:100%"/></label>
+                <p><button type="button" data-offer-make class="action-btn primary">Make offer QR</button>
+                <button type="button" data-offer-copy-keys>Copy my key codes</button></p>
+                <img alt="Discord profile offer QR code" style="width:min(80vw,420px);height:auto;display:none;margin:0 auto"/>
+                <p class="sx-offer-status" role="status"></p>
+                <div><button type="button" data-offer-download hidden>Download QR PNG</button>
+                <button type="button" data-offer-close>Done</button></div>`;
+            document.body.appendChild(dlg);
+            const img = dlg.querySelector("img"), status = dlg.querySelector(".sx-offer-status");
+            const dl = dlg.querySelector("[data-offer-download]");
+            let qrUrl = "";
+            dlg.querySelector("[data-offer-copy-keys]").addEventListener("click", async () => {
+                const codes = await api.deviceKeyCodes();
+                const text = `signing-key: ${codes.signing || ""}\nrecipient-key: ${codes.recipient || ""}`;
+                try { await navigator.clipboard.writeText(text); status.textContent = "Key codes copied — register with Steward: /profile key"; }
+                catch (e) { status.textContent = text; }
+            });
+            dlg.querySelector("[data-offer-make]").addEventListener("click", async () => {
+                const keyText = dlg.querySelector("[data-offer-key]").value;
+                const recipientPub = api.parseRecipientKeyCode(keyText);
+                if (recipientPub === undefined) { status.textContent = "That recipient key does not parse — copy it from their Edit profile."; return; }
+                const token = await api.signProfileOffer({ skin, profileId,
+                    name: wt[pid] || "", recipientPub });
+                if (!token) { status.textContent = "Could not sign the offer on this device."; return; }
+                const url = "https://capades.io/profile-offer/#" + token;
+                qrUrl = (await qrEncode(url, { width: 900 }))[0];
+                img.src = qrUrl; img.style.display = "block"; dl.hidden = false;
+                status.textContent = recipientPub
+                    ? "Sealed to that recipient — only their device can open the claimed profile. Offer expires in 30 days, one claim."
+                    : "Bearer offer — whoever scans claims it once, sealed to their key. Expires in 30 days.";
+            });
+            dl.addEventListener("click", () => {
+                const a = document.createElement("a");
+                a.href = qrUrl; a.download = "capades-discord-offer-qr.png"; a.click();
+            });
+            dlg.querySelector("[data-offer-close]").addEventListener("click", () => dlg.close());
+            dlg.addEventListener("close", () => dlg.remove());
+            dlg.showModal();
+        }
+        window.SX.sxDiscordOfferViaQr = sxDiscordOfferViaQr;
         async function sxHaltQrCamera() {
             Bx && cancelAnimationFrame(Bx), Bx = 0, Ox && (Ox.getTracks().forEach(e => e.stop()), 
             Ox = null), Rx.srcObject = null, Dx.hidden = !0;
@@ -681,7 +756,19 @@
                 let u = "read";
                 try {
                     if (await sxYieldToNextFrame(), n !== Zx) return;
-                    if (s) u = "json", sxMergeAsShared(yx.parse("json", (new TextDecoder).decode(a))); else if (o) u = "pdf", 
+                    if (s) {
+                        u = "json";
+                        const text = (new TextDecoder).decode(a);
+                        let sealed = null;
+                        try { const j = JSON.parse(text); if (j && j.app === "capades-sealed-profile") sealed = j; } catch (e) {}
+                        if (sealed) {
+                            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+                            const plain = window.SX.sxSentinelRoom && window.SX.sxSentinelRoom.openSealedProfile
+                                ? await window.SX.sxSentinelRoom.openSealedProfile(sealed) : null;
+                            if (!plain) throw new Error("This profile is sealed to a different recipient key — only that person's device can open it.");
+                            sxMergeAsShared(yx.parse("json", plain));
+                        } else sxMergeAsShared(yx.parse("json", text));
+                    } else if (o) u = "pdf", 
                     sxMergeAsShared(yx.parse("pdf", a)); else if (l || c) {
                         u = c ? "svgz" : "svg";
                         let e = a;

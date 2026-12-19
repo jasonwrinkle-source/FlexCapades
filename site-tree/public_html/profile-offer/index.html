@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capades profile offer</title>
+<meta name="description" content="Claim a Capades profile offered by QR code, sealed to your recipient key.">
+<style>
+body{font-family:system-ui,sans-serif;background:#101418;color:#e8ecef;margin:0;padding:2rem 1rem}
+main{max-width:36rem;margin:0 auto}
+a.btn,button{display:inline-block;background:#2b6cb0;color:#fff;border:0;border-radius:.5rem;
+padding:.7rem 1.1rem;font-size:1rem;text-decoration:none;cursor:pointer;margin:.3rem .3rem .3rem 0}
+code,textarea{background:#1a2027;color:#e8ecef;border-radius:.4rem;padding:.6rem;display:block;
+width:100%;box-sizing:border-box;word-break:break-all;white-space:pre-wrap}
+ol li{margin:.6rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>A profile was offered to you</h1>
+<p id="offer-line">Someone offered you their Capades profile. It is not in
+this QR code — it waits with Steward in the capades.io Discord, and it
+will be sealed to your recipient key, so only your device can open it.</p>
+<ol>
+<li><a class="btn" href="https://discord.gg/7Be3HVd26B" rel="noopener">Join the capades.io Discord</a>
+then open the channel for this map.</li>
+<li>In the app, open <strong>Edit profile</strong> and copy your key codes;
+register them once with Steward: <code>/profile key</code></li>
+<li>Run the claim command below in that channel. Steward replies privately
+with the sealed profile file.</li>
+<li>Save the file, then in the app: <strong>+ → Scan / Import</strong> and
+choose it. Your device unseals it automatically.</li>
+</ol>
+<p><button id="copy-claim" type="button">Copy claim command</button></p>
+<textarea id="claim" rows="5" readonly></textarea>
+<p id="note"></p>
+</main>
+<script>
+(function () {
+  var token = (location.hash || "").replace(/^#/, "");
+  var claim = document.getElementById("claim");
+  var note = document.getElementById("note");
+  if (!token) { note.textContent = "This link carries no offer code — scan the QR code again."; return; }
+  try {
+    var json = atob(token.replace(/-/g, "+").replace(/_/g, "/"));
+    var offer = JSON.parse(json);
+    if (offer && offer.kind === "capades-profile-offer") {
+      document.getElementById("offer-line").textContent =
+        (offer.name || "Someone") + " offered you their " + offer.skin +
+        " profile. It waits with Steward in the capades.io Discord and will be " +
+        (offer.recipientPub
+          ? "sealed to your recipient key — only your device can open it."
+          : "sealed to the recipient key you supply when you claim it. One claim only.");
+    }
+  } catch (e) { /* Steward verifies the code; this page only carries it. */ }
+  claim.value = "/profile claim code:" + token;
+  document.getElementById("copy-claim").addEventListener("click", function () {
+    claim.select();
+    if (navigator.clipboard) navigator.clipboard.writeText(claim.value)
+      .then(function () { note.textContent = "Claim command copied — paste it in the Discord channel."; });
+    else document.execCommand("copy");
+  });
+})();
+</script>
+</body>
+</html>

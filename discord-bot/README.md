@@ -52,3 +52,19 @@ the device-transfer path, picture included. **server** = any member can
 Revoke with `/profile scope private`; erase with `/profile delete`.
 Sex-map profiles are private-only on Discord (vanilla law). Slash commands
 register per-guild on startup.
+
+Recipient-sealed offers (2026-12-19): sharing need not be only private or
+whole-server. `/profile key signing-key:<code> recipient-key:<code>`
+registers the device key codes copied from Edit profile in the app.
+A single QR (Edit profile → Discord profile offer QR) joins the Discord
+and offers the stored profile: signed by the owner's device key, honoured
+only when that key is the registered one, one claim, 30-day expiry.
+With the recipient's public key embedded in the QR only that person can
+claim it; without one it is a bearer sync-card offer and the claimer
+supplies `key:<recipient key code>` in `/profile claim code:<code>`.
+Either way Steward seals the profile to the recipient key
+(`capades-sealed-profile` envelope) and only that device opens it on
+app import. `/profile offer user:<member> [skin:<map>]` does the same
+directly to a member with a registered recipient key. Sex-map offers
+are refused. The profile never rides the QR, so a sync card needs one
+code and keeps its room for name, avatar, and map.

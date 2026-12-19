@@ -5969,6 +5969,107 @@
                 return authenticateThisDevice(profileUuid).then(function () { return true; });
             }).catch(function () { return false; });
     }
+    /* Discord profile offer (2026-12-19): one QR joins the Discord
+       skin channel and offers the profile already shared with
+       Steward, sealed to the recipient's public key — recipient
+       sharing, neither private-only nor whole-server. The recipient
+       keypair is this device's ECDH identity; its private half never
+       leaves this device. The offer token is signed with the device
+       signing key Steward has registered for the owner. */
+    var RECIPIENT_IDENTITY_KEY = "sxRecipientIdentityV1";
+    var _recipientIdentityPromise = null;
+    function recipientIdentity() {
+        if (_recipientIdentityPromise) return _recipientIdentityPromise;
+        _recipientIdentityPromise = Promise.resolve().then(function () {
+            var stored = null;
+            try { stored = JSON.parse(window.localStorage.getItem(RECIPIENT_IDENTITY_KEY) || "null"); } catch (e) {}
+            if (stored && stored.pub && stored.priv) {
+                return crypto.subtle.importKey("jwk", stored.priv,
+                    { name: "ECDH", namedCurve: "P-256" }, false, ["deriveKey"])
+                    .then(function (priv) { return { pub: stored.pub, priv: priv }; });
+            }
+            return crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveKey"])
+                .then(function (pair) {
+                    return Promise.all([
+                        crypto.subtle.exportKey("jwk", pair.publicKey),
+                        crypto.subtle.exportKey("jwk", pair.privateKey)
+                    ]).then(function (jwks) {
+                        try {
+                            window.localStorage.setItem(RECIPIENT_IDENTITY_KEY,
+                                JSON.stringify({ pub: jwks[0], priv: jwks[1] }));
+                        } catch (e) {}
+                        return { pub: jwks[0], priv: pair.privateKey };
+                    });
+                });
+        }).catch(function () { return null; });
+        return _recipientIdentityPromise;
+    }
+    function keyCodeOf(pub) {
+        return pub ? b64u(new TextEncoder().encode(JSON.stringify({ x: pub.x, y: pub.y }))) : null;
+    }
+    function parseRecipientKeyCode(code) {
+        var s = String(code || "").trim();
+        if (!s) return null;
+        try {
+            var j = JSON.parse(new TextDecoder().decode(unb64u(s)));
+            if (j && typeof j.x === "string" && typeof j.y === "string") return { x: j.x, y: j.y };
+        } catch (e) {}
+        var parts = s.split(".");
+        if (parts.length === 2 && parts[0].length > 40 && parts[1].length > 40)
+            return { x: parts[0], y: parts[1] };
+        return undefined;
+    }
+    function deviceKeyCodes() {
+        return Promise.all([deviceIdentity(), recipientIdentity()]).then(function (ids) {
+            return {
+                signing: ids[0] ? keyCodeOf(ids[0].pub) : null,
+                recipient: ids[1] ? keyCodeOf(ids[1].pub) : null
+            };
+        });
+    }
+    function profileOfferText(o) {
+        return ["capades-profile-offer-v1", o.skin, o.profileId, o.ownerDiscordId || "",
+            o.recipientPub ? o.recipientPub.x + "." + o.recipientPub.y : "",
+            o.exp, o.nonce].join("|");
+    }
+    function signProfileOffer(fields) {
+        return deviceIdentity().then(function (id) {
+            if (!id || !fields || !fields.profileId || !fields.skin) return null;
+            var nonceBytes = new Uint8Array(16);
+            crypto.getRandomValues(nonceBytes);
+            var offer = {
+                v: 1, kind: "capades-profile-offer",
+                skin: String(fields.skin).toLowerCase(),
+                profileId: String(fields.profileId),
+                name: String(fields.name || "").slice(0, 80),
+                ownerDiscordId: String(fields.ownerDiscordId || ""),
+                recipientPub: fields.recipientPub || null,
+                exp: Date.now() + 30 * 24 * 60 * 60 * 1000,
+                nonce: b64u(nonceBytes.buffer),
+                ownerPub: { x: id.pub.x, y: id.pub.y }
+            };
+            return crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, id.priv,
+                new TextEncoder().encode(profileOfferText(offer)))
+                .then(function (sig) {
+                    offer.sig = b64u(sig);
+                    return b64u(new TextEncoder().encode(JSON.stringify(offer)));
+                });
+        }).catch(function () { return null; });
+    }
+    function openSealedProfile(envelope) {
+        if (!envelope || envelope.app !== "capades-sealed-profile" || !envelope.ephemeralPub)
+            return Promise.resolve(null);
+        return recipientIdentity().then(function (id) {
+            if (!id) return null;
+            return pairwiseKey(id.priv, { kty: "EC", crv: "P-256",
+                x: envelope.ephemeralPub.x, y: envelope.ephemeralPub.y })
+                .then(function (key) {
+                    return crypto.subtle.decrypt(
+                        { name: "AES-GCM", iv: unb64u(envelope.iv) }, key, unb64u(envelope.ct));
+                })
+                .then(function (pt) { return new TextDecoder().decode(pt); });
+        }).catch(function () { return null; });
+    }
     function thisDeviceEnrolled(profileUuid) {
         if (!profileUuid) return Promise.resolve(false);
         return deviceIdentity().then(function (id) {
@@ -10013,7 +10114,7 @@
         verifyProfileClaim: verifyProfileClaim, deviceIdentity: deviceIdentity,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
-        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signProfileSync: signProfileSync, verifyProfileSync: verifyProfileSync, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
+        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signProfileSync: signProfileSync, verifyProfileSync: verifyProfileSync, deviceKeyCodes: deviceKeyCodes, parseRecipientKeyCode: parseRecipientKeyCode, signProfileOffer: signProfileOffer, openSealedProfile: openSealedProfile, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,
