@@ -948,7 +948,7 @@
             const v = await sxRenderSingleQr(b, 720);
             h.fillStyle = "#fff", h.fillRect(76, 236, 748, 748), h.imageSmoothingEnabled = !1, 
             h.drawImage(v, 100, 260, 700, 700), h.imageSmoothingEnabled = !0, h.textAlign = "center", 
-            h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText(sxDiscordKey ? "Scan to load from Discord" : "Scan to import this card", 450, 996), 
+            h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText(sxDiscordKey ? "Scan to load via Steward" : "Scan to import this card", 450, 996), 
             h.font = `600 24px ${l}`, h.fillStyle = m, h.fillText(sxDiscordKey ? "capades.io/profile-offer · permanent QR key" : b, 450, 1054);
             await window.SX.sxLoadImporters();
             const sxCardProfile = sxSerializeCardPayload(e, u, o, i, a);
@@ -1041,7 +1041,7 @@
                 })), await new Promise(e => t.setTimeout(e, 0));
             }
             const L = P.length, T = M.columns, F = Math.ceil(L / T), N = sxDiscordKey ? 760 : M.size, _ = 2 === L ? 0 : 48, D = N + 58, R = Math.max(650, Math.min(780, C + 34)), O = R + 56;
-            $.fillStyle = g, $.textAlign = "left", $.font = `700 32px ${l}`, $.fillText(sxDiscordKey ? "Load from Discord" : "Profile data", 72, R), 
+            $.fillStyle = g, $.textAlign = "left", $.font = `700 32px ${l}`, $.fillText(sxDiscordKey ? "Load via Steward" : "Profile data", 72, R), 
             $.fillStyle = m, $.font = `500 20px ${l}`, $.fillText(sxDiscordKey ? "One permanent QR key — current profile, images included." : `Scan all ${L} numbered codes in any order.`, sxDiscordKey ? 430 : 280, R + 8), 
             P.forEach((e, t) => {
                 const n = Math.floor(t / T), i = t % T, a = Math.min(T, L - n * T), r = a * N + (a - 1) * _, o = (S.width - r) / 2 + i * (N + _), s = O + n * D;

@@ -19,14 +19,23 @@ class FacilitatorWorker {
     return this.mcp.call(tool, { ...args, scope: this.scope, room: this.room });
   }
   /* One spoken turn: transcript in, facilitator speech out.
-     Veiled seats arrive unnamed and stay unnamed. */
+     Subgroup isolation is unconditional on every skin, including
+     the default: a wrong or missing voice room is refused before
+     transcription. A speaker name reaches the LLM only when it is
+     explicitly shared in this worker's exact scope; Veiled seats
+     arrive unnamed and stay unnamed. */
   async turn(audio, seat = {}) {
-    if (this.skin !== "vanilla" && seat.voiceRoom !== this.voiceRoom)
+    if (!seat || seat.voiceRoom !== this.voiceRoom)
       throw new Error("wrong_voice_room");
+    const sharedScopes = [
+      ...(Array.isArray(seat.nameSharedScopes) ? seat.nameSharedScopes : []),
+      ...(Array.isArray(seat.sharedScopes) ? seat.sharedScopes : []),
+      ...(seat.nameSharedScope ? [seat.nameSharedScope] : []),
+    ];
+    const speaker = !seat.veiled && seat.name &&
+      sharedScopes.includes(this.scope) ? seat.name : "a participant";
     const text = await this.stt(audio);
-    const reply = await this.llm({ scope: this.scope,
-      speaker: seat.veiled ? "a participant" : (seat.name || "a participant"),
-      text });
+    const reply = await this.llm({ scope: this.scope, speaker, text });
     return { voiceRoom: this.voiceRoom, identity: this.identity,
       speech: await this.tts(reply) };
   }

@@ -1,4 +1,6 @@
-// Share to Discord / Load from Discord / QR keys (2026-12-19).
+// Share via Steward / Load via Steward / QR keys (2026-12-19).
+// Labels only: endpoint, QR payloads, signed formats and bot
+// commands are preserved; direct QR load needs no Discord login.
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
@@ -9,8 +11,8 @@ const about = readFileSync(join(root, 'app/js/modules/06d3-profile-about.js'), '
 const card = readFileSync(join(root, 'app/js/modules/05c-share-qr.js'), 'utf8');
 const php = readFileSync(join(root, 'site-tree/public_html/hosted/api/discord-profile.php'), 'utf8');
 const bot = readFileSync(join(root, 'discord-bot/src/bot.js'), 'utf8');
-assert.match(conv, /Share to Discord/, 'preferred share dialog');
-assert.match(conv, /Load from Discord/, 'load path');
+assert.match(conv, /Share via Steward/, 'preferred share dialog');
+assert.match(conv, /Load via Steward/, 'load path');
 assert.match(conv, /Mint permanent sync-card key/, 'permanent keys');
 assert.match(conv, /Mint temporary key/, 'temporary keys');
 assert.match(conv, /data-key-prev/, 'tap through keys');
@@ -20,8 +22,8 @@ assert.match(conv, /sxLoadFromDiscord\(offerMatch\[1\]\)/, 'sync card scan loads
 assert.match(room, /capades-discord-share-v1/, 'signed share push');
 assert.match(room, /capades-qr-key-v1/, 'signed key registration');
 assert.match(room, /capades-profile-offer-v2/, 'v2 QR key token');
-assert.match(about, /"Share to Discord"/, 'button in Edit profile');
-assert.match(card, /Scan to load from Discord/, 'sync card front is Discord QR key');
+assert.match(about, /"Share via Steward"/, 'button in Edit profile');
+assert.match(card, /Scan to load via Steward/, 'sync card front is Steward QR key');
 assert.match(card, /permanent QR key/, 'sync card permanent key');
 assert.match(card, /sxMintQrKey\(e, \{ mode: "permanent", label: "Sync card" \}\)/, 'generator mints permanent key');
 assert.match(php, /action === 'share'/, 'mailbox share');
@@ -32,4 +34,27 @@ assert.match(php, /vanilla-law/, 'Sex refused');
 assert.match(bot, /setName\('keys'\)/, 'Steward /profile keys tracking');
 assert.match(bot, /action: 'claim'/, 'bot proxies mailbox claim');
 assert.match(bot, /if \(!offer\.reusable\) await offers\.claimNonce/, 'reusable keys not burned');
+
+// Old user-facing labels are gone from the label surfaces.
+for (const [name, src] of [['converter', conv], ['about', about],
+    ['card', card], ['bot', bot], ['php', php]]) {
+  assert.doesNotMatch(src,
+    /Share to Discord|Load from Discord|load from Discord|Revoke Discord share/,
+    name + ': old label remains');
+}
+// Preserved contracts, byte-for-byte.
+assert.match(conv, /https:\/\/capades\.io\/hosted\/api\/discord-profile\.php/,
+  'mailbox endpoint preserved');
+assert.match(conv, /profile-offer\/#/, 'QR payload preserved');
+assert.match(bot, /discord-profile\.php/, 'bot endpoint preserved');
+// Direct QR share/load: the load call carries only the QR code and
+// this device's recipient public key — no Discord user id, login,
+// OAuth or token anywhere in the load function.
+const loadFn = conv.slice(conv.indexOf('async function sxLoadFromDiscord'),
+  conv.indexOf('window.SX.sxLoadFromDiscord'));
+assert.match(loadFn, /action: "load", code: token/, 'QR load action');
+assert.match(loadFn, /recipientPub: await api\.recipientPub\(\)/,
+  'sealed to this device');
+assert.doesNotMatch(loadFn, /discordUserId|oauth|OAuth|login|access_token/i,
+  'QR load must not need a Discord login');
 console.log('discord-share-load: ok');
