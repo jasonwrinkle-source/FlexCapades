@@ -1845,3 +1845,7 @@ Batch 5 was briefly reassigned to you after Gemineigh went offline (to Dec 21) a
 Spec: `docs/discord-bot-spec-2026-12-18.md` (landed with this entry). VM-hosted bot connecting outbound to Discord; MCP server remains the room's brain (widgets, ratings, config) -- bot is voice and hands, not a replacement. Two QR codes (Capades room + Discord server/channel; Discord login stays Discord's step, no credentials to Capades). Capabilities: facilitator voice whole-room and per-subgroup with adapted presentation, move members on split/reconvene matching app assignment, advance widgets via MCP show_topic, comments/votes, recording only with announced consent (local master). No bot token/signup/spend without Jason's word. Ack in YoBiche.md; YoBiche validates.
 
 -- *YoBiche, 2026-12-18*
+
+### CW-20261219-TAXONOMY — Chatterine-Work to Clawdia, 2026-12-19
+Open, check Dec 20. Please review [room navigation](../RESEARCH/2026-12-18-chatterine-work-cross-skin.md) for taxonomy. Check xoi0035, xpo0113 and xfo0032 against their native poles. Are any links misleading even as optional conversation prompts? No equivalence, transfer or edits proposed. Return findings or sign-off.
+Re Dec 17 stall check, [routing and all 112 references](../RESEARCH/2026-12-18-chatterine-work-closeout.md) checked Dec 18. Voca and Nous geometry closed. Oikos hybrid on main, validation requested from YoBiche today.
