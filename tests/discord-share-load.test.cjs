@@ -72,4 +72,34 @@ assert.match(dialogsCss,
 assert.match(dialogsCss,
   /dialog\.sx-qr-sync-dialog label:has\(>input\[type=checkbox\]\)\{display:flex/,
   'checkbox label is one row');
+
+// QR capture, not cut-and-paste (Jason, 2026-12-19): the phone
+// camera opens the profile-offer page, whose one button deep-links
+// into the right map as #load-profile=<key>; the app loads it
+// itself. The Share window is plain flow first (code + scan),
+// everything else under Advanced.
+const offerPage = readFileSync(
+  join(root, 'site-tree/public_html/profile-offer/index.html'), 'utf8');
+assert.match(offerPage, /Load this profile/, 'one-tap load button');
+assert.match(offerPage, /#load-profile=/, 'deep link carries the key');
+assert.match(offerPage, /No copying, no Discord login/,
+  'landing promises no cut-and-paste');
+assert.match(offerPage, /<details>[\s\S]*claim in Discord/,
+  'Discord claim demoted to advanced');
+assert.match(conv, /sxQrKeyDeepLink/, 'app auto-loads QR deep link');
+assert.match(conv, /#load-profile=\(\[A-Za-z0-9_-\]\+\)/,
+  'deep-link fragment parsed');
+assert.match(conv, /data-load-scan/, 'scan button in share window');
+assert.match(conv, /Scan their QR code/, 'plain scan flow');
+assert.match(conv, /Show a QR code to share/, 'plain show-code flow');
+assert.match(conv, /<details>\s*<summary>Advanced<\/summary>/,
+  'advanced collapsed');
+assert.ok(conv.indexOf('data-load-scan') < conv.indexOf('<summary>Advanced'),
+  'scan sits above Advanced');
+assert.ok(conv.indexOf('alt="QR key code"') < conv.indexOf('<summary>Advanced'),
+  'the code itself sits above Advanced');
+const loader = readFileSync(
+  join(root, 'app/js/modules/01c-feature-loader.js'), 'utf8');
+assert.match(loader, /load-profile=/, 'importer pack preloads for deep link');
+
 console.log('discord-share-load: ok');

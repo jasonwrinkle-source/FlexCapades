@@ -818,6 +818,37 @@
             return { id, name: got.name, skin: got.skin };
         }
         window.SX.sxLoadFromDiscord = sxLoadFromDiscord;
+        // QR capture (Jason, 2026-12-19): a QR key is a scannable
+        // code, not text to cut and paste. The phone camera opens
+        // capades.io/profile-offer/#<key>; that page's one button
+        // lands here as #load-profile=<key> on the right map, and
+        // the profile loads itself — no copying anywhere. The key
+        // leaves the address bar before the load starts.
+        (function sxQrKeyDeepLink() {
+            const m = String(window.location.hash || "")
+                .match(/^#load-profile=([A-Za-z0-9_-]+)$/);
+            if (!m) return;
+            try {
+                window.history.replaceState(null, "",
+                    window.location.pathname + window.location.search);
+            } catch (e) { window.location.hash = ""; }
+            const run = async () => {
+                try {
+                    sxSetImportStatus("Loading the profile from that QR code…", "busy");
+                    const got = await sxLoadFromDiscord(m[1]);
+                    const msg = `Loaded ${got.name || "profile"} via Steward QR code.`;
+                    sxSetImportStatus(msg, "success"), sxShowStatusToast(msg);
+                } catch (e) {
+                    const msg = "That QR code did not load: " + (e.message || e);
+                    sxSetImportStatus(msg, "error", true), sxShowStatusToast(msg);
+                }
+            };
+            if (typeof window.SX.SX_WHEN_SKIN_READY === "function") {
+                let done = false;
+                window.SX.SX_WHEN_SKIN_READY(() => { if (!done) { done = true; run(); } });
+                window.setTimeout(() => { if (!done) { done = true; run(); } }, 8000);
+            } else run();
+        })();
         async function sxMintQrKey(pid, opts) {
             opts = opts || {};
             if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
@@ -930,11 +961,15 @@
             const dlg = document.createElement("dialog");
             dlg.className = "sx-qr-sync-dialog";
             dlg.innerHTML = `<h2>Share via Steward</h2>
-                <p>The preferred way to share this profile: it pushes straight
-                to Steward (avatar and attached images ride inside), and
-                auto-update keeps Steward's copy current. QR keys below let
-                people load it — permanent keys for sync cards, temporary
-                keys for a phone display. Steward tracks every key.</p>
+                <p data-key-intro>Point the other phone's camera at this code.
+                It loads this profile in one tap — no copying, no Discord login.</p>
+                <img alt="QR key code" style="width:min(80vw,420px);height:auto;display:none;margin:0 auto"/>
+                <p data-key-meta role="status"></p>
+                <p><button type="button" data-key-show class="action-btn primary">Show a QR code to share</button></p>
+                <h3>Load someone's profile</h3>
+                <p><button type="button" data-load-scan class="action-btn primary">Scan their QR code</button></p>
+                <details>
+                <summary>Advanced</summary>
                 <label>Scope <select data-share-scope>
                     <option value="private">Private — load only with a QR key</option>
                     <option value="server">Server — members can /profile get</option>
@@ -951,14 +986,12 @@
                 <p>Steward stores the profile encrypted. After the view
                 window, Steward stops serving it and the app refuses to
                 open copies already loaded.</p>
-                <p><button type="button" data-share-go class="action-btn primary">Share via Steward</button></p>
+                <p><button type="button" data-share-go class="action-btn">Share via Steward</button></p>
                 <h3>QR keys</h3>
                 <div data-key-list></div>
                 <p><button type="button" data-key-prev>‹ Prev key</button>
                 <span data-key-pos></span>
                 <button type="button" data-key-next>Next key ›</button></p>
-                <img alt="QR key code" style="width:min(72vw,360px);height:auto;display:none;margin:0 auto"/>
-                <p data-key-meta role="status"></p>
                 <label>New key label <input type="text" data-key-label autocomplete="off" placeholder="Sync card / Phone display"/></label>
                 <label>Key lifetime <select data-key-lifetime>
                     <option value="0">Default (permanent card / 4-hour temporary)</option>
@@ -987,9 +1020,10 @@
                 Restoring re-shares under your saved terms; QR keys stay
                 revoked until you un-revoke them one by one.</p>
                 <h3>Load via Steward</h3>
-                <p>Scan a sync card with + → Scan / Import, or paste its QR key here:</p>
-                <label>QR key <input type="text" data-load-code autocomplete="off"/></label>
+                <label>Paste a QR key instead (fallback)
+                    <input type="text" data-load-code autocomplete="off"/></label>
                 <p><button type="button" data-load-go class="action-btn">Load via Steward</button></p>
+                </details>
                 <p class="sx-offer-status" role="status"></p>
                 <div><button type="button" data-share-close>Done</button></div>`;
             document.body.appendChild(dlg);
@@ -1004,7 +1038,7 @@
                 : String(sxSharingWindow().viewUntilHours || 0);
             dlg.querySelector("[data-key-lifetime]").value =
                 String(sxSharingWindow().keyLifetimeHours || 0);
-            let shown = 0, qrUrl = "";
+            let shown = Number.MAX_SAFE_INTEGER, qrUrl = "";
             async function renderKeys() {
                 const keys = sxLocalJson(SX_QR_KEYS_KEY, [])
                     .filter(k => k.profileId === profileId);
@@ -1017,6 +1051,8 @@
                 list.style.whiteSpace = "pre-line";
                 if (!keys.length) {
                     dlg.querySelector("[data-key-pos]").textContent = "";
+                    dlg.querySelector("[data-key-intro]").textContent =
+                        "One tap makes a QR code for this profile. The other phone just points its camera at it.";
                     dlg.querySelector("[data-key-meta]").textContent = "";
                     img.style.display = "none"; dl.hidden = true;
                     return;
@@ -1041,6 +1077,11 @@
                 const a = document.createElement("a");
                 a.href = qrUrl; a.download = "capades-qr-key.png"; a.click();
             });
+            dlg.querySelector("[data-load-scan]").addEventListener("click", () => {
+                dlg.close();
+                if (typeof sxOpenProfileImport === "function") sxOpenProfileImport();
+                sxOpenQrCamera();
+            });
             dlg.querySelector("[data-share-go]").addEventListener("click", async () => {
                 status.textContent = "Sharing to Discord…";
                 try {
@@ -1055,7 +1096,7 @@
                 } catch (e) { status.textContent = e.message; }
             });
             async function mint(mode) {
-                status.textContent = "Minting " + mode + " QR key…";
+                status.textContent = "Making your QR code…";
                 try {
                     const vuH = Number(dlg.querySelector("[data-share-view-until]").value) || 0;
                     await sxShareToDiscord(pid, {
@@ -1070,10 +1111,16 @@
                     shown = Number.MAX_SAFE_INTEGER;
                     await renderKeys();
                     status.textContent = entry.pushed
-                        ? "QR key minted and tracked by Steward."
-                        : "QR key minted; Steward push queued — it retries automatically. " + entry.pushError;
+                        ? "Ready — point the other phone's camera at the code."
+                        : "Code ready; Steward push queued — it retries automatically. " + entry.pushError;
                 } catch (e) { status.textContent = e.message; }
             }
+            dlg.querySelector("[data-key-show]").addEventListener("click", async () => {
+                const keys = sxLocalJson(SX_QR_KEYS_KEY, [])
+                    .filter(k => k.profileId === profileId && !k.revoked && k.exp > Date.now());
+                if (keys.length) { shown = Number.MAX_SAFE_INTEGER; await renderKeys(); return; }
+                await mint("temporary");
+            });
             dlg.querySelector("[data-key-permanent]").addEventListener("click", () => mint("permanent"));
             dlg.querySelector("[data-key-temporary]").addEventListener("click", () => mint("temporary"));
             dlg.querySelector("[data-key-revoke]").addEventListener("click", async () => {
