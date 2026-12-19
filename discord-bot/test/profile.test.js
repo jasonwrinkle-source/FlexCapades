@@ -6,20 +6,31 @@ import { join } from 'node:path';
 import { ProfileStore, parseProfileExport, canFetch } from '../src/profile.js';
 
 const json = (o) => Buffer.from(JSON.stringify(o));
-const quest = { app: 'capades', skin: 'questcapades', profileName: 'Jason', ratings: { t1: {}, t2: {} } };
-const sex = { app: 'capades', skin: 'sexcapades', profileName: 'Jason', ratings: { t1: {} } };
+const quest = { app: 'capades', version: 17, skin: 'questcapades', profileName: 'Jason', ratings: { t1: {}, t2: {} } };
+const sex = { app: 'capades', version: 17, skin: 'sexcapades', profileName: 'Jason', ratings: { t1: {} } };
+const legacySex = { app: 'sexcapades', version: 16, profileName: 'Jason', ratings: { t1: {} } };
 const png1x1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64');
 
 test('parse json export + reject junk', () => {
   const m = parseProfileExport(json(quest), 'jason.json');
-  assert.equal(m.name, 'Jason'); assert.equal(m.ratingCount, 2);
-  assert.throws(() => parseProfileExport(json({ hello: 1 }), 'x.json'), /not a Capades/);
+  assert.equal(m.name, 'Jason'); assert.equal(m.ratingCount, 2); assert.equal(m.skin, 'questcapades');
+  assert.throws(() => parseProfileExport(json({ hello: 1 }), 'x.json'), /not a valid/);
   assert.throws(() => parseProfileExport(json(quest), 'x.txt'), /must be/);
 });
 
-test('parse svg-embedded payload', () => {
+test('parse default .CapadesIO hypermap export (and .hypermap)', () => {
+  const m = parseProfileExport(json(quest), 'Jason-Quest_2.CapadesIO');
+  assert.equal(m.name, 'Jason'); assert.equal(m.ratingCount, 2);
+  assert.equal(parseProfileExport(json(quest), 'Jason-Quest.hypermap').skin, 'questcapades');
+  assert.throws(() => parseProfileExport(json({ app: 'capades', ratings: {} }), 'x.CapadesIO'), /not a valid/);
+  assert.throws(() => parseProfileExport(Buffer.from('not json'), 'x.CapadesIO'), /does not parse/);
+});
+
+test('svg refused (scripting risk), png payload accepted', () => {
   const svg = Buffer.from(`<svg><metadata><sexcapades-profile>${JSON.stringify(quest)}</sexcapades-profile></metadata></svg>`);
-  assert.equal(parseProfileExport(svg, 'p.svg').name, 'Jason');
+  assert.throws(() => parseProfileExport(svg, 'p.svg'), /SVG not accepted/);
+  const png = Buffer.concat([png1x1, Buffer.from(`sexcapades-profile:${Buffer.from(JSON.stringify(quest)).toString('base64')}`)]);
+  assert.equal(parseProfileExport(png, 'p.png').name, 'Jason');
 });
 
 test('private scope: owner only; server scope: members; revoke works', async () => {
@@ -45,4 +56,8 @@ test('sex-map profile private-only on Discord', async () => {
   await assert.rejects(store.save('g1', 'u1', { profileBuf: json(sex), profileName: 's.json', scope: 'server' }), /vanilla-law/);
   const rec = await store.save('g1', 'u1', { profileBuf: json(sex), profileName: 's.json', scope: 'private' });
   assert.equal(rec.scope, 'private');
+  // Legacy export with no skin field is Sex-map: private-only too.
+  await assert.rejects(store.save('g1', 'u2', { profileBuf: json(legacySex), profileName: 'Jason.CapadesIO', scope: 'server' }), /vanilla-law/);
+  const legacy = await store.save('g1', 'u2', { profileBuf: json(legacySex), profileName: 'Jason.CapadesIO', scope: 'private' });
+  assert.equal(legacy.skin, 'sexcapades'); assert.equal(legacy.profileFile, 'profile.capadesio');
 });

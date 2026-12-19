@@ -56,7 +56,7 @@ export const commands = [
       .addStringOption(o => o.setName('choice').setDescription('stay|next|suggest').setRequired(true))),
   new SlashCommandBuilder().setName('profile').setDescription('Share/fetch your Capades profile (with picture) under a consent scope')
     .addSubcommand(s => s.setName('share').setDescription('Upload your app profile export + optional picture')
-      .addAttachmentOption(o => o.setName('file').setDescription('Profile export from the app (.json/.png/.svg)').setRequired(true))
+      .addAttachmentOption(o => o.setName('file').setDescription('Profile export from the app (.CapadesIO/.json/.png)').setRequired(true))
       .addAttachmentOption(o => o.setName('picture').setDescription('Profile picture'))
       .addStringOption(o => o.setName('scope').setDescription('private = only you (device transfer); server = members can fetch')
         .addChoices({ name: 'private — only me', value: 'private' }, { name: 'server — members can fetch', value: 'server' })))

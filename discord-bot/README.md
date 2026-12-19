@@ -43,7 +43,7 @@ age-appropriate only, no contact exchange, no private follow-ups.
 
 ## Profile sharing
 
-`/profile share file:<app export .json/.png/.svg> [picture:<image>] [scope:private|server]`
+`/profile share file:<app export .CapadesIO/.json/.png> [picture:<image>] [scope:private|server]`
 stores the export + picture under `data/profiles/<guild>/<user>/` (override
 `CAPADES_PROFILE_DIR`). Default scope **private** = only the owner can fetch
 it back (`/profile get` on the phone, save file, app + → Scan / Import) —
