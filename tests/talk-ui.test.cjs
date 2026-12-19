@@ -273,6 +273,13 @@ assert.match(BASE_CSS, /\.setter-output-card\{[^}]*min-width:0;max-width:100%/);
 assert.match(BASE_CSS, /\.setter-output-card \*\{min-width:0\}/);
 assert.match(BASE_CSS, /\.setter-output-card \.setter-ai-panel select\{[^}]*max-width:100%/);
 assert.match(BASE_CSS, /@media\(max-width:1100px\)\{\s*\.setter-output-grid\{grid-template-columns:minmax\(0,1fr\)\}/);
+// Setter lengths share one line, Session zero/negotiation left of
+// Session plan/scene guide, stacking only when narrow.
+assert.ok(VIEWS.indexOf('id="setterNegotiationLegend"') <
+    VIEWS.indexOf('id="setterPlayGuideLegend"'),
+    "Session zero length sits left of Session plan length");
+assert.match(BASE_CSS, /#setterSetup\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+assert.match(BASE_CSS, /@media\(max-width:760px\)\{\s*#setterSetup\{grid-template-columns:minmax\(0,1fr\)\}/);
 assert.ok(!VIEWS.includes('id="scribeLengthPreset"'),
     "compact length preset duplicate removed");
 assert.strictEqual((VIEWS.match(/id="scribePageCount"/g) || []).length, 1,
