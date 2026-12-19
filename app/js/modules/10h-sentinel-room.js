@@ -5108,6 +5108,16 @@
             var options = joinProfileOptions();
             var pick = options.filter(function (o) { return o.pid === remembered; })[0] ||
                 options[0] || null;
+            if (pick && pick.saved) {
+                return loadSavedJoinProfile(pick).then(function (loadedId) {
+                    if (!loadedId) {
+                        status("Your saved profile could not be loaded here — open it from the profile tabs first. Nothing was created for you.", true);
+                        return null;
+                    }
+                    rememberJoinProfilePid(loadedId);
+                    return setRatingParticipation(on);
+                });
+            }
             if (!pick) {
                 status("No profile on this device to rate as — load or create your named profile first, or rate from your phone. Nothing was created for you.", true);
                 return Promise.resolve(null);
@@ -5757,6 +5767,81 @@
         var v = (card.querySelector("[data-room-name]").value || "").trim();
         return v || "Guest";
     }
+    /* Saved-but-not-loaded profiles (Jason, 2026-12-19: a lone
+       profile on the phone, no profiles loaded in the room, and
+       Join insisted on guest): remember-profiles storage holds
+       the person's profile even when nothing is loaded into the
+       store yet (remember off, restore not run, bundle parked
+       for another map). The picker must offer those too, and
+       choosing one loads it — guest is never the only door
+       while a saved named profile sits on the device. */
+    function savedJoinProfiles() {
+        var out = [];
+        try {
+            var raw = window.localStorage.getItem(
+                "sexcapades_2x_remembered_profiles");
+            if (!raw) return out;
+            var payload = JSON.parse(raw);
+            var profiles = payload && payload.profiles &&
+                typeof payload.profiles === "object"
+                ? payload.profiles : payload;
+            if (!profiles || typeof profiles !== "object") return out;
+            var activeSkin = String(window.SX && window.SX.SX_ACTIVE_SKIN ||
+                "").toLowerCase();
+            var byUuid = {};
+            Object.keys(profiles).forEach(function (pid) {
+                var entry = profiles[pid];
+                var data = entry && typeof entry === "object" &&
+                    "data" in entry ? entry.data : entry;
+                if (!data || typeof data !== "object") return;
+                if (data.sampleProfile || data.archetype) return;
+                if (data.pairKind === "group" || data.kind === "group") return;
+                var name = String(data.profileName ||
+                    (data.identity && data.identity.defaultName) || "").trim();
+                if (!name || /^unknown$/i.test(name)) return;
+                var uuid = String((data.identity && data.identity.id) ||
+                    data.profileUuid || "").toLowerCase();
+                var skin = String(data.skin || "").toLowerCase();
+                var cand = { pid: pid, name: name, active: false,
+                    saved: true, skin: skin, uuid: uuid };
+                if (uuid && byUuid[uuid]) {
+                    /* Same person saved for several maps: prefer
+                       this map's copy. */
+                    if (skin && skin === activeSkin &&
+                        byUuid[uuid].skin !== activeSkin) byUuid[uuid] = cand;
+                    return;
+                }
+                if (uuid) byUuid[uuid] = cand;
+                out.push(cand);
+            });
+            out = out.filter(function (c) {
+                return !c.uuid || byUuid[c.uuid] === c;
+            });
+        } catch (e) { /* saved discovery is best-effort */ }
+        return out;
+    }
+    function loadSavedJoinProfile(pick) {
+        if (!pick || !pick.saved) return Promise.resolve(pick && pick.pid);
+        var api = window.Sexcapades2xProfiles;
+        if (!api || typeof api.importData !== "function") {
+            return Promise.resolve(null);
+        }
+        var data = null;
+        try {
+            var payload = JSON.parse(window.localStorage.getItem(
+                "sexcapades_2x_remembered_profiles") || "{}");
+            var profiles = payload && payload.profiles ? payload.profiles : payload;
+            var entry = profiles && profiles[pick.pid];
+            data = entry && typeof entry === "object" && "data" in entry
+                ? entry.data : entry;
+        } catch (e) { data = null; }
+        if (!data) return Promise.resolve(null);
+        return Promise.resolve(api.importData(pick.pid, data,
+            { autoSelect: true, rememberRestore: true }))
+            .then(function (id) {
+                return typeof id === "string" && id ? id : null;
+            }).catch(function () { return null; });
+    }
     function joinProfileOptions() {
         var out = [];
         try {
@@ -5798,8 +5883,19 @@
                 out.push({ pid: pid, name: name || "Unnamed profile",
                     active: pid === activeId });
             });
+            var loadedUuids = {};
+            out.forEach(function (o) {
+                var u = profileUuidFor(o.pid);
+                if (u) loadedUuids[String(u).toLowerCase()] = true;
+            });
+            savedJoinProfiles().forEach(function (c) {
+                if (ids[c.pid]) return;
+                if (c.uuid && loadedUuids[c.uuid]) return;
+                out.push(c);
+            });
             out.sort(function (a, b) {
                 if (a.active !== b.active) return a.active ? -1 : 1;
+                if (!!a.saved !== !!b.saved) return a.saved ? 1 : -1;
                 return a.name.localeCompare(b.name);
             });
         } catch (e) { /* picker falls back to new guest below */ }
@@ -5826,7 +5922,8 @@
            select under an opening native dropdown can cancel
            it, so only rebuild when the option set changed. */
         var sig = options.map(function (o) {
-            return o.pid + "|" + o.name + "|" + (o.active ? 1 : 0);
+            return o.pid + "|" + o.name + "|" + (o.active ? 1 : 0) +
+                "|" + (o.saved ? 1 : 0);
         }).join(";");
         if (sel.getAttribute("data-options-sig") === sig && prior) {
             syncJoinNameFromPicker(card);
@@ -5835,7 +5932,8 @@
         sel.setAttribute("data-options-sig", sig);
         sel.innerHTML = options.map(function (o) {
             return '<option value="' + esc(o.pid) + '">' + esc(o.name) +
-                (o.active ? " (active)" : "") + "</option>";
+                (o.active ? " (active)" :
+                 o.saved ? " (saved on this device)" : "") + "</option>";
         }).join("") + '<option value="__new__">Join as guest (new profile)</option>';
         /* Named profile is the easy default (Jason, 2026-12-19):
            remembered choice, else active, else first named. Guest
@@ -5860,7 +5958,8 @@
         var value = sel ? sel.value : "";
         if (!value || value === "__new__") return { pid: null, name: "", isNew: true };
         var hit = joinProfileOptions().filter(function (o) { return o.pid === value; })[0];
-        return hit ? { pid: hit.pid, name: hit.name, isNew: false }
+        return hit ? { pid: hit.pid, name: hit.name, isNew: false,
+                       saved: !!hit.saved, skin: hit.skin || "" }
                    : { pid: null, name: "", isNew: true };
     }
     function syncJoinNameFromPicker(card) {
@@ -6804,6 +6903,21 @@
             return;
         }
         var pickedProfile = selectedJoinProfile(card);
+        if (pickedProfile.pid && pickedProfile.saved) {
+            status("Loading your saved profile " + pickedProfile.name + "…");
+            loadSavedJoinProfile(pickedProfile).then(function (loadedId) {
+                if (!loadedId) {
+                    status("Your saved profile could not be loaded here — open it from the profile tabs first, then join. Nothing was created for you.", true);
+                    return;
+                }
+                rememberJoinProfilePid(loadedId);
+                refreshJoinProfilePicker(card);
+                var sel = card.querySelector("[data-room-join-profile]");
+                if (sel) sel.value = loadedId;
+                confirmJoin(card);
+            });
+            return;
+        }
         if (!pickedProfile.pid && isGenericRoomName(myName(card))) {
             status("Type your name above first — a guest profile is created under your name, never Guest-XXXX.", true);
             var guestName = card.querySelector("[data-room-name]");
@@ -11404,6 +11518,7 @@
         parseRoomQrPayload: parseRoomQrPayload, acceptRoomQrPayload: acceptRoomQrPayload,
         startRoomQrScan: startRoomQrScan, stopRoomQrScan: stopRoomQrScan,
         openJoinScanner: openJoinScanner, joinProfileOptions: joinProfileOptions,
+        savedJoinProfiles: savedJoinProfiles,
         refreshJoinProfilePicker: refreshJoinProfilePicker, selectedJoinProfile: selectedJoinProfile,
         roomDisplayNameFor: roomDisplayNameFor,
         decodeRoomQrPhoto: decodeRoomQrPhoto,

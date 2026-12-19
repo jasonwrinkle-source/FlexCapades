@@ -1552,6 +1552,33 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     [{ pid: "jason-1", name: "Jason Mark Wrinkle", active: true }],
     "open named profile offered; sample and group excluded");
 
+  // Lone saved profile, nothing loaded (Jason, 2026-12-19): the
+  // picker must offer the saved named profile, never guest-only.
+  global.window.FlexcapadesStore = {
+    getAllProfiles: () => ({}),
+    getActiveProfileId: () => null,
+    getProfileName: () => ""
+  };
+  global.window.SX = { SX_ACTIVE_SKIN: "flexcapades", State: {
+    getNames: () => ({}), getSampleFlags: () => ({}),
+    raw: { comparisons: {} } } };
+  global.window.localStorage = { getItem: (k) =>
+    k === "sexcapades_2x_remembered_profiles" ? JSON.stringify({
+      v: 15, profiles: {
+        "profile-jason": { data: { profileName: "Jason Mark Wrinkle",
+          skin: "flexcapades", identity: { id: "11111111-2222-4333-8444-555555555555",
+            defaultName: "Jason Mark Wrinkle" }, ratings: {} } },
+        "arch-9": { data: { profileName: "The Exhibitionist",
+          sampleProfile: true, ratings: {} } }
+      } }) : null };
+  const loneOpts = room.joinProfileOptions();
+  assert.strictEqual(loneOpts.length, 1, "lone saved profile offered");
+  assert.strictEqual(loneOpts[0].name, "Jason Mark Wrinkle");
+  assert.strictEqual(loneOpts[0].saved, true,
+    "saved-not-loaded profile loads on join, guest not forced");
+  assert.match(roomSrc, /loadSavedJoinProfile\(pickedProfile\)/,
+    "confirm join loads the saved profile first");
+
   room._setMcpTransport(null);
   room._ui.session = null;
   room._ui.mcp = null;
