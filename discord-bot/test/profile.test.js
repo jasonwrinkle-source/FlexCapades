@@ -103,3 +103,14 @@ test('encrypted export: round-trip, ciphertext only, view expiry refused', async
   const tampered = { ...env, viewUntil: Date.now() + 999999 };
   assert.throws(() => parseProfileExport(json(tampered), 'Jason.CapadesIO'), /damaged/);
 });
+
+test('claim list records who got copies', async () => {
+  const store = new ProfileStore(await mkdtemp(join(tmpdir(), 'prof-')));
+  await store.save('g1', 'u1', { profileBuf: json(quest), profileName: 'j.json', scope: 'server' });
+  await store.recordClaim('g1', 'u1', { userId: 'u2', via: 'discord-get' });
+  await store.recordClaim('g1', 'u1', { userId: 'u3', via: 'qr-claim', label: 'Sync card' });
+  const loaded = await store.load('g1', 'u1');
+  assert.equal(loaded.claims.length, 2);
+  assert.equal(loaded.claims[1].userId, 'u3');
+  assert.equal(await store.remove('g1', 'u1'), true, 'revoke deletes stored copy');
+});

@@ -42,4 +42,8 @@ decipher.setAAD(Buffer.from(JSON.stringify(header)));
 decipher.setAuthTag(raw.subarray(raw.length - 16));
 const pt = Buffer.concat([decipher.update(raw.subarray(0, raw.length - 16)), decipher.final()]);
 assert.equal(JSON.parse(pt).profileName, 'Jason', 'round-trip');
+assert(conv.includes('Who got copies'), 'claim list in dialog');
+assert(conv.includes('Revoke Discord share'), 'revocation in dialog');
+assert(php.includes("action === 'revoke-share'"), 'mailbox revocation');
+assert(php.includes("'claims'"), 'mailbox claim list');
 console.log('encrypted-profiles ok');

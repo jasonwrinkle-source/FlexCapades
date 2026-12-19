@@ -228,6 +228,17 @@ export class ProfileStore {
     } catch { return null; }
   }
 
+  // Claim list: who got copies of the stored profile (get/claim/offer).
+  async recordClaim(guildId, ownerId, claim) {
+    const record = await this.load(guildId, ownerId);
+    if (!record) return null;
+    const { profileBuf, pictureBuf, ...meta } = record;
+    meta.claims = [...(meta.claims || []),
+      { at: new Date().toISOString(), ...claim }].slice(-200);
+    await writeFile(join(this.dir(guildId, ownerId), 'meta.json'), JSON.stringify(meta, null, 2));
+    return meta.claims;
+  }
+
   async setScope(guildId, userId, scope) {
     const record = await this.load(guildId, userId);
     if (!record) throw new Error('no profile stored yet — /profile share first');

@@ -85,7 +85,7 @@ if (!$fh) fail('store unavailable', 500);
 flock($fh, LOCK_EX);
 $raw = stream_get_contents($fh);
 $store = $raw ? json_decode($raw, true) : null;
-if (!is_array($store)) $store = ['profiles' => [], 'keys' => []];
+if (!is_array($store)) $store = ['profiles' => [], 'keys' => [], 'claims' => [], 'revoked' => []];
 $save = function () use ($fh, &$store) {
     rewind($fh); ftruncate($fh, 0);
     fwrite($fh, json_encode($store));
@@ -115,6 +115,10 @@ if ($action === 'share') {
         $discordUserId, $ts, hash('sha256', $profileJson), $viewUntil]);
     if (!verifySig($signingPub, $text, (string)($body['sig'] ?? ''))) fail('share signature did not verify', 403);
     $existing = $store['profiles'][$profileId] ?? null;
+    $tomb = $store['revoked'][$profileId] ?? null;
+    if (!$existing && $tomb && pubFp($tomb['signingPub'] ?? null) !== pubFp($signingPub)) {
+        fail('this profile share was revoked from a different device key — authenticate this device first', 403);
+    }
     if ($existing && pubFp($existing['signingPub'] ?? null) !== pubFp($signingPub)) {
         fail('this profile is already shared from a different device key — authenticate this device first', 403);
     }
@@ -127,6 +131,7 @@ if ($action === 'share') {
         'autoUpdate' => !empty($body['autoUpdate']), 'viewUntil' => $viewUntil,
         'updatedAt' => gmdate('c'),
     ];
+    unset($store['revoked'][$profileId]);
     $save();
     $done(['shared' => true, 'scope' => $scope, 'skins' => $skins,
         'updatedAt' => $store['profiles'][$profileId]['updatedAt']]);
@@ -219,11 +224,19 @@ if ($action === 'claim' || $action === 'load') {
         $recipientPub = $supplied;
     }
     $sealed = sealProfile($profile['profileJson'], (array)$recipientPub, $skin, $profile['name'] ?? '');
+    $store['claims'][] = [
+        'profileId' => $offer['profileId'], 'skin' => $skin, 'name' => $profile['name'] ?? '',
+        'at' => gmdate('c'), 'via' => !empty($offer['keyId']) ? 'qr-key' : 'offer',
+        'keyId' => $offer['keyId'] ?? '', 'label' => $offer['label'] ?? '',
+        'discordUserId' => preg_replace('/\D/', '', (string)($body['discordUserId'] ?? '')),
+        'recipientFp' => substr(hash('sha256', pubFp((array)$recipientPub)), 0, 12),
+    ];
+    if (count($store['claims']) > 2000) $store['claims'] = array_slice($store['claims'], -2000);
     if ($keyRec) {
         $store['keys'][$offer['keyId']]['claims'] = (int)($keyRec['claims'] ?? 0) + 1;
         $store['keys'][$offer['keyId']]['lastClaimAt'] = gmdate('c');
-        $save();
     }
+    $save();
     $done(['sealed' => $sealed, 'name' => $profile['name'] ?? '', 'skin' => $skin,
         'skins' => $profile['skins'] ?? [$skin],
         'mode' => $offer['mode'] ?? 'temporary', 'label' => $offer['label'] ?? '']);
@@ -238,6 +251,13 @@ if ($action === 'fetch-discord') {
             if (($p['scope'] ?? 'private') !== 'server') fail('that profile is private — load it with a QR key', 403);
             if (!empty($p['viewUntil']) && $nowMs > (int)$p['viewUntil'])
                 fail('that shared profile view window has expired — ask its owner for a fresh share', 403);
+            $store['claims'][] = [
+                'profileId' => $p['profileId'], 'skin' => $p['skin'], 'name' => $p['name'] ?? '',
+                'at' => gmdate('c'), 'via' => 'discord-get', 'keyId' => '', 'label' => '',
+                'discordUserId' => preg_replace('/\D/', '', (string)($body['claimerDiscordUserId'] ?? '')),
+                'recipientFp' => '',
+            ];
+            $save();
             $done(['profileJson' => $p['profileJson'], 'name' => $p['name'] ?? '',
                 'skin' => $p['skin'], 'skins' => $p['skins'] ?? [$p['skin']]]);
         }
@@ -258,6 +278,57 @@ if ($action === 'key-index') {
             'lastClaimAt' => $k['lastClaimAt'] ?? null];
     }
     $done(['keys' => $keys]);
+}
+
+if ($action === 'revoke-share' || $action === 'claims') {
+    // Owner-only, device-signed: revoke the whole Discord share
+    // (Steward deletes its copy and revokes every QR key; copies
+    // already loaded cannot be clawed back), or list who got copies.
+    $profileId = (string)($body['profileId'] ?? '');
+    $ts = (int)($body['ts'] ?? 0);
+    if (!$profileId) fail('profileId required');
+    if (abs($nowMs - $ts) > 10 * 60 * 1000) fail('signature window expired — retry');
+    $signingPub = (array)($body['signingPub'] ?? []);
+    $text = implode('|', ['capades-' . $action . '-v1', $profileId, $ts]);
+    if (!verifySig($signingPub, $text, (string)($body['sig'] ?? ''))) fail('signature did not verify', 403);
+    $owner = $store['profiles'][$profileId] ?? $store['revoked'][$profileId] ?? null;
+    if (!$owner) fail('that profile has not been shared to Discord', 404);
+    if (pubFp($owner['signingPub'] ?? null) !== pubFp($signingPub)) {
+        fail('only the device that shared this profile can do that', 403);
+    }
+    if ($action === 'claims') {
+        $mine = array_values(array_filter($store['claims'] ?? [],
+            fn($c) => ($c['profileId'] ?? '') === $profileId));
+        $done(['claims' => array_slice(array_reverse($mine), 0, 200),
+            'revoked' => isset($store['revoked'][$profileId])]);
+    }
+    $store['revoked'][$profileId] = [
+        'profileId' => $profileId, 'signingPub' => $signingPub,
+        'name' => $owner['name'] ?? '', 'revokedAt' => gmdate('c'),
+    ];
+    unset($store['profiles'][$profileId]);
+    $revokedKeys = 0;
+    foreach ($store['keys'] as $kid => $k) {
+        if (($k['profileId'] ?? '') === $profileId && empty($k['revoked'])) {
+            $store['keys'][$kid]['revoked'] = true; $revokedKeys++;
+        }
+    }
+    $save();
+    $done(['revoked' => true, 'revokedKeys' => $revokedKeys]);
+}
+
+if ($action === 'claims-discord') {
+    // Steward /profile claims: copies of profiles bound to this
+    // Discord user (metadata only, newest first).
+    $discordUserId = preg_replace('/\D/', '', (string)($body['discordUserId'] ?? ''));
+    $mine = [];
+    foreach ($store['profiles'] as $p) {
+        if ($discordUserId !== '' && ($p['discordUserId'] ?? '') === $discordUserId)
+            $mine[$p['profileId']] = true;
+    }
+    $claims = array_values(array_filter($store['claims'] ?? [],
+        fn($c) => isset($mine[$c['profileId'] ?? ''])));
+    $done(['claims' => array_slice(array_reverse($claims), 0, 50)]);
 }
 
 if ($action === 'status') {

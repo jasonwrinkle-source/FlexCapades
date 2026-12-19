@@ -6085,6 +6085,15 @@
             return signed ? Object.assign({}, fields, signed, { ts: ts }) : null;
         });
     }
+    /* Revocation + claim list (2026-12-19): owner device signs;
+       Steward deletes its copy / lists who got copies. */
+    function signOwnerAction(action, profileId) {
+        var ts = Date.now();
+        return signText(["capades-" + action + "-v1", profileId, ts].join("|"))
+            .then(function (signed) {
+                return signed ? Object.assign({ action: action, profileId: profileId, ts: ts }, signed) : null;
+            });
+    }
     function recipientPub() {
         return recipientIdentity().then(function (id) {
             return id ? { x: id.pub.x, y: id.pub.y } : null;
@@ -10174,7 +10183,7 @@
         verifyProfileClaim: verifyProfileClaim, deviceIdentity: deviceIdentity,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
-        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signDeviceAuth: signDeviceAuth, verifyDeviceAuth: verifyDeviceAuth, deviceKeyCodes: deviceKeyCodes, parseRecipientKeyCode: parseRecipientKeyCode, signProfileOffer: signProfileOffer, openSealedProfile: openSealedProfile, signDiscordShare: signDiscordShare, signQrKey: signQrKey, recipientPub: recipientPub, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
+        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signDeviceAuth: signDeviceAuth, verifyDeviceAuth: verifyDeviceAuth, deviceKeyCodes: deviceKeyCodes, parseRecipientKeyCode: parseRecipientKeyCode, signProfileOffer: signProfileOffer, openSealedProfile: openSealedProfile, signDiscordShare: signDiscordShare, signQrKey: signQrKey, signOwnerAction: signOwnerAction, recipientPub: recipientPub, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,

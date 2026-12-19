@@ -838,6 +838,37 @@
             sxSaveLocalJson(SX_QR_KEYS_KEY, keys);
         }
         window.SX.sxRevokeQrKey = sxRevokeQrKey;
+        // Revocation + claim list (2026-12-19): who got copies, and
+        // pulling the whole share back. Revoking deletes Steward's
+        // copy and revokes every QR key; copies already loaded into
+        // someone's app cannot be clawed back (view-until governs
+        // those), and the dialog says so plainly.
+        async function sxDiscordOwnerAction(pid, action) {
+            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            const api = window.SX.sxSentinelRoom;
+            const record = sxBuildProfileRecord(pid, true);
+            const profileId = record.profileUuid || record.identity && record.identity.id;
+            const signed = await api.signOwnerAction(action, profileId);
+            if (!signed) throw new Error("Device signing unavailable.");
+            return sxMailbox(signed);
+        }
+        async function sxDiscordClaims(pid) {
+            return (await sxDiscordOwnerAction(pid, "claims")).claims || [];
+        }
+        window.SX.sxDiscordClaims = sxDiscordClaims;
+        async function sxRevokeDiscordShare(pid) {
+            const out = await sxDiscordOwnerAction(pid, "revoke-share");
+            const record = sxBuildProfileRecord(pid, true);
+            const profileId = record.profileUuid || record.identity && record.identity.id;
+            const settings = sxLocalJson(SX_DISCORD_SHARE_KEY, {});
+            delete settings[profileId];
+            sxSaveLocalJson(SX_DISCORD_SHARE_KEY, settings);
+            const keys = sxLocalJson(SX_QR_KEYS_KEY, []).map(k =>
+                k.profileId === profileId ? Object.assign({}, k, { revoked: true }) : k);
+            sxSaveLocalJson(SX_QR_KEYS_KEY, keys);
+            return out;
+        }
+        window.SX.sxRevokeDiscordShare = sxRevokeDiscordShare;
         // One dialog: Share to Discord (preferred), QR keys tap-through
         // (permanent cards + temporary), Load from Discord.
         async function sxDiscordShareDialog(pid) {
@@ -893,6 +924,13 @@
                 <button type="button" data-key-temporary class="action-btn">Mint temporary key (4 hours)</button>
                 <button type="button" data-key-revoke>Revoke shown key</button>
                 <button type="button" data-key-download hidden>Download QR PNG</button></p>
+                <h3>Who got copies</h3>
+                <div data-claim-list>Not checked yet.</div>
+                <p><button type="button" data-claims-go class="action-btn">Who got copies?</button>
+                <button type="button" data-revoke-share>Revoke Discord share</button></p>
+                <p>Revoking deletes Steward's copy and revokes every QR key.
+                Copies already loaded into someone's app cannot be clawed
+                back — a view-until window is what governs those.</p>
                 <h3>Load from Discord</h3>
                 <p>Scan a sync card with + → Scan / Import, or paste its QR key here:</p>
                 <label>QR key <input type="text" data-load-code autocomplete="off"/></label>
@@ -987,6 +1025,30 @@
                 await sxRevokeQrKey(k);
                 status.textContent = "Revoked " + k.label + " — Steward refuses it now.";
                 renderKeys();
+            });
+            dlg.querySelector("[data-claims-go]").addEventListener("click", async () => {
+                const list = dlg.querySelector("[data-claim-list]");
+                list.textContent = "Checking with Steward…";
+                try {
+                    const claims = await sxDiscordClaims(pid);
+                    list.style.whiteSpace = "pre-line";
+                    list.textContent = claims.length ? claims.map(c =>
+                        "• " + new Date(c.at).toLocaleString() + " — " +
+                        (c.discordUserId ? "Discord user " + c.discordUserId
+                            : c.recipientFp ? "device " + c.recipientFp : "a device") +
+                        " via " + c.via + (c.label ? " (" + c.label + ")" : "") +
+                        " · " + c.skin).join("\n")
+                        : "Nobody has loaded a copy yet.";
+                } catch (e) { list.textContent = e.message; }
+            });
+            dlg.querySelector("[data-revoke-share]").addEventListener("click", async () => {
+                status.textContent = "Revoking Discord share…";
+                try {
+                    const out = await sxRevokeDiscordShare(pid);
+                    status.textContent = "Revoked — Steward deleted its copy and revoked " +
+                        out.revokedKeys + " QR key(s). Loaded copies stay governed by their view window.";
+                    await renderKeys();
+                } catch (e) { status.textContent = e.message; }
             });
             dlg.querySelector("[data-load-go]").addEventListener("click", async () => {
                 status.textContent = "Loading from Discord…";
