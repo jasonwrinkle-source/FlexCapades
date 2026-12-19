@@ -45,7 +45,7 @@ test('private scope: owner only; server scope: members; revoke works', async () 
   const loaded = await store.load('g1', 'u1');
   assert.equal(canFetch(loaded, 'u2'), true);
   assert.equal(loaded.pictureBuf, null);
-  const embedded = JSON.parse(loaded.profileBuf.toString('utf8'));
+  const embedded = parseProfileExport(loaded.profileBuf, 'profile.capadesio').payload;
   assert.equal(embedded.photos.length, 1, 'avatar rides inside the one profile file');
   assert.match(embedded.photos[0].data, /^data:image\/png;base64,/);
   assert.equal((await store.listServerShared('g1')).length, 1);
@@ -79,11 +79,27 @@ test('selectable-skins bundle: kept whole, sex blocks server, skins filter drops
   const rec = await store.save('g1', 'u1', { profileBuf: json(bundle), profileName: 'b.CapadesIO',
     pictureBuf: png1x1, pictureName: 'me.png', scope: 'private' });
   assert.deepEqual(rec.skins, ['forescapades', 'sexcapades']);
-  const stored = JSON.parse((await store.load('g1', 'u1')).profileBuf.toString('utf8'));
+  const storedBuf = (await store.load('g1', 'u1')).profileBuf;
+  assert.ok(!storedBuf.toString('utf8').includes('forescapades\"') || storedBuf.toString('utf8').includes('capades-encrypted-profile'),
+    'stored encrypted, not plaintext');
+  const stored = parseProfileExport(storedBuf, 'profile.capadesio').payload;
   assert.equal(stored.profiles.length, 2, 'whole bundle stored, not first profile only');
   assert.ok(stored.profiles.every(pr => pr.photos.length === 1), 'avatar rides every map');
   // skins:fores drops Sex -> server scope allowed.
   const rec2 = await store.save('g1', 'u1', { profileBuf: json(bundle), profileName: 'b.CapadesIO', scope: 'server', skins: 'fores' });
   assert.deepEqual(rec2.skins, ['forescapades']);
   await assert.rejects(store.save('g1', 'u1', { profileBuf: json(bundle), profileName: 'b.CapadesIO', skins: 'dance' }), /none of those maps/);
+});
+
+test('encrypted export: round-trip, ciphertext only, view expiry refused', async () => {
+  const { encryptProfilePayload, isEncryptedProfile } = await import('../src/profile.js');
+  const env = encryptProfilePayload(sex, { skin: 'sexcapades' });
+  assert.ok(isEncryptedProfile(env));
+  assert.ok(!JSON.stringify(env).includes('ratings'), 'no plaintext ratings in envelope');
+  const m = parseProfileExport(json(env), 'Jason.CapadesIO');
+  assert.equal(m.name, 'Jason'); assert.equal(m.skin, 'sexcapades');
+  const expired = encryptProfilePayload(sex, { skin: 'sexcapades', viewUntil: Date.now() - 1000 });
+  assert.throws(() => parseProfileExport(json(expired), 'Jason.CapadesIO'), /view window has expired/);
+  const tampered = { ...env, viewUntil: Date.now() + 999999 };
+  assert.throws(() => parseProfileExport(json(tampered), 'Jason.CapadesIO'), /damaged/);
 });

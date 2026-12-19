@@ -86,7 +86,7 @@
                     }
                     return t;
                 }(new Uint8Array(await new Response(n).arrayBuffer()));
-            }(JSON.stringify(function(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1, includeActual = !1) {
+            }(JSON.stringify(await sxEncryptProfilePayload(function(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1, includeActual = !1) {
                 return yx.serialize("compact", {
                     person: e,
                     allowedIds: t,
@@ -95,7 +95,7 @@
                     stripIdentity: a,
                     includeActual: includeActual
                 });
-            }(e, t, n, i, a, includeActual)));
+            }(e, t, n, i, a, includeActual))));
         }
         // ===== OVERSIZE UNIFIED FRAMEWORK (Rank 13, ruled 2026-10-30) =====
         // One common core for EVERY surface, plus per-surface

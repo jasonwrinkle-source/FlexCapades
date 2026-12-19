@@ -8,6 +8,46 @@
 // Sex-map profiles may only be private: Discord surfaces stay vanilla.
 import { mkdir, readFile, writeFile, rm, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { createHash, createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
+
+// Encrypted profile files (2026-12-19): exports are AES-GCM envelopes
+// (app-held key, same taps on import). Steward decrypts only to
+// validate/scope/avatar, and stores re-encrypted — never plaintext.
+const FILE_KEY = createHash('sha256').update('capades-encrypted-profile-v1').digest();
+function envelopeHeader(env) {
+  const h = { app: env.app, version: env.version, kind: env.kind, alg: env.alg,
+    skin: env.skin || '' };
+  if (env.viewUntil) h.viewUntil = env.viewUntil;
+  h.exportedAt = env.exportedAt;
+  return h;
+}
+export function isEncryptedProfile(v) {
+  return Boolean(v && v.app === 'capades-encrypted-profile'
+    && v.kind === 'encrypted-profile' && typeof v.ciphertext === 'string');
+}
+export function decryptProfileEnvelope(env) {
+  if (env.viewUntil && Date.now() > env.viewUntil)
+    throw new Error('that shared profile view window has expired — ask its owner for a fresh share');
+  const ct = Buffer.from(env.ciphertext, 'base64');
+  const decipher = createDecipheriv('aes-256-gcm', FILE_KEY, Buffer.from(env.iv, 'base64'));
+  decipher.setAAD(Buffer.from(JSON.stringify(envelopeHeader(env)), 'utf8'));
+  decipher.setAuthTag(ct.subarray(ct.length - 16));
+  const pt = Buffer.concat([decipher.update(ct.subarray(0, ct.length - 16)), decipher.final()]);
+  return JSON.parse(pt.toString('utf8'));
+}
+export function encryptProfilePayload(payload, { skin = '', viewUntil = 0 } = {}) {
+  const header = { app: 'capades-encrypted-profile', version: 1,
+    kind: 'encrypted-profile', alg: 'AES-GCM',
+    skin: String(skin || payload.skin || '').toLowerCase() };
+  if (viewUntil) header.viewUntil = viewUntil;
+  header.exportedAt = new Date().toISOString();
+  const iv = randomBytes(12);
+  const cipher = createCipheriv('aes-256-gcm', FILE_KEY, iv);
+  cipher.setAAD(Buffer.from(JSON.stringify(header), 'utf8'));
+  const ct = Buffer.concat([cipher.update(JSON.stringify(payload), 'utf8'), cipher.final()]);
+  return { ...header, iv: iv.toString('base64'),
+    ciphertext: Buffer.concat([ct, cipher.getAuthTag()]).toString('base64') };
+}
 
 export const SCOPES = ['private', 'server'];
 export const MAX_PROFILE_BYTES = 8 * 1024 * 1024;
@@ -47,6 +87,13 @@ export function parseProfileExport(buf, filename = '') {
     } catch { payload = null; }
     if (!payload) throw new Error('no Capades profile payload found in that image — export it from the app first');
   }
+  let viewUntil = 0;
+  if (isEncryptedProfile(payload)) {
+    viewUntil = payload.viewUntil || 0;
+    try { payload = decryptProfileEnvelope(payload); }
+    catch (e) { throw new Error(e.message.includes('view window') ? e.message
+      : 'that encrypted profile file is damaged or incomplete'); }
+  }
   const bundle = payload && !payload.ratings && Array.isArray(payload.profiles)
     && ['capades-share', 'sexcapades-share'].includes(payload.app) ? payload : null;
   const profiles = bundle ? bundle.profiles : [payload];
@@ -64,7 +111,7 @@ export function parseProfileExport(buf, filename = '') {
     skin: skins[0],
     skins,
     profileIds: profiles.map(pr => String(pr.profileUuid || pr.identity?.id || '')).filter(Boolean),
-    bundle: Boolean(bundle),
+    bundle: Boolean(bundle), viewUntil,
     app: String(payload.app || ''),
     ratingCount: profiles.reduce((n, pr) => n + Object.keys(pr.ratings).length, 0),
     photoCount: Math.max(...profiles.map(pr => Array.isArray(pr.photos) ? pr.photos.length : 0)),
@@ -157,6 +204,12 @@ export class ProfileStore {
       storedBuf = embedded.buf; profileFile = embedded.name;
       meta.photoCount = embedded.photoCount;
     }
+    // Store encrypted, whatever arrived: plaintext legacy uploads are
+    // encrypted here; picture embedding already produced plaintext.
+    const finalMeta = parseProfileExport(storedBuf, profileFile);
+    storedBuf = Buffer.from(JSON.stringify(encryptProfilePayload(finalMeta.payload,
+      { skin: finalMeta.skin, viewUntil: finalMeta.viewUntil })), 'utf8');
+    profileFile = 'profile.capadesio';
     await writeFile(join(dir, profileFile), storedBuf);
     const { payload, profiles, ...metaClean } = meta;
     const record = { ownerId: String(userId), guildId: String(guildId), scope,

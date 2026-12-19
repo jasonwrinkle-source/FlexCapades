@@ -731,19 +731,25 @@
             if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never shared to Discord — share that map privately.");
             const record = sxBuildProfileRecord(pid, false);
             const profileId = record.profileUuid || record.identity && record.identity.id;
-            const profileJson = JSON.stringify(record);
+            const plainJson = JSON.stringify(record);
             const settings = sxLocalJson(SX_DISCORD_SHARE_KEY, {});
             const mine = settings[profileId] || {};
             const scope = opts.scope || mine.scope || "private";
             const discordUserId = String(opts.discordUserId != null ? opts.discordUserId : mine.discordUserId || "").replace(/\D/g, "");
             const autoUpdate = opts.autoUpdate != null ? !!opts.autoUpdate : mine.autoUpdate !== false;
+            const viewUntil = opts.viewUntil != null ? Number(opts.viewUntil) || 0
+                : Number(mine.viewUntil) || 0;
+            // Encrypted at rest with Steward too: the mailbox stores
+            // ciphertext; claims seal that envelope to the recipient.
+            const profileJson = JSON.stringify(await window.SX.sxProfileCrypto
+                .encrypt(record, { viewUntil, skin }));
             const signed = await api.signDiscordShare({ action: "share", profileId, skin,
                 skins: [skin], name: wt[pid] || "", scope, discordUserId,
-                autoUpdate, profileJson, recipientPub: await api.recipientPub() });
+                autoUpdate, viewUntil, profileJson, recipientPub: await api.recipientPub() });
             if (!signed) throw new Error("Device signing unavailable — share not started.");
             const out = await sxPushSteward(signed);
-            settings[profileId] = { pid, skin, scope, discordUserId, autoUpdate,
-                sharedAt: Date.now(), lastHash: profileJson.length + ":" + profileJson.slice(0, 64) };
+            settings[profileId] = { pid, skin, scope, discordUserId, autoUpdate, viewUntil,
+                sharedAt: Date.now(), lastHash: plainJson.length + ":" + plainJson.slice(0, 64) };
             sxSaveLocalJson(SX_DISCORD_SHARE_KEY, settings);
             return out;
         }
@@ -776,7 +782,7 @@
                 recipientPub: await api.recipientPub() });
             const plain = await api.openSealedProfile(got.sealed);
             if (!plain) throw new Error("This profile is key-sealed to a different recipient — only that person's device can load it.");
-            const id = sxMergeAsShared(yx.parse("json", plain));
+            const id = sxMergeAsShared(await yx.parse("json", plain));
             return { id, name: got.name, skin: got.skin };
         }
         window.SX.sxLoadFromDiscord = sxLoadFromDiscord;
@@ -789,10 +795,12 @@
             const record = sxBuildProfileRecord(pid, true);
             const profileId = record.profileUuid || record.identity && record.identity.id;
             const mode = opts.mode === "permanent" ? "permanent" : "temporary";
-            const hours = Math.max(1, Math.min(24 * 30, Number(opts.hours) || 4));
-            const exp = mode === "permanent"
-                ? Date.now() + 10 * 365 * 24 * 60 * 60 * 1000
-                : Date.now() + hours * 60 * 60 * 1000;
+            const hours = Math.max(0, Math.min(24 * 3650, Number(opts.hours) || 0));
+            const exp = hours
+                ? Date.now() + hours * 60 * 60 * 1000
+                : mode === "permanent"
+                    ? Date.now() + 10 * 365 * 24 * 60 * 60 * 1000
+                    : Date.now() + 4 * 60 * 60 * 1000;
             const keyId = "qrk-" + Array.from(crypto.getRandomValues(new Uint8Array(9)))
                 .map(b => b.toString(16).padStart(2, "0")).join("");
             const label = String(opts.label || (mode === "permanent" ? "Sync card" : "Phone display")).slice(0, 60);
@@ -852,6 +860,15 @@
                 <label>Your Discord user ID (optional, binds Steward's key list to you)
                     <input type="text" data-share-discord-id autocomplete="off" inputmode="numeric"/></label>
                 <label><input type="checkbox" data-share-auto/> Auto-update Steward when this profile changes</label>
+                <label>Shared copy viewable until <select data-share-view-until>
+                    <option value="0">No expiry</option>
+                    <option value="24">1 day</option>
+                    <option value="168">7 days</option>
+                    <option value="720">30 days</option>
+                </select></label>
+                <p>Steward stores the profile encrypted. After the view
+                window, Steward stops serving it and the app refuses to
+                open copies already loaded.</p>
                 <p><button type="button" data-share-go class="action-btn primary">Share to Discord</button></p>
                 <h3>QR keys</h3>
                 <div data-key-list></div>
@@ -861,6 +878,15 @@
                 <img alt="QR key code" style="width:min(72vw,360px);height:auto;display:none;margin:0 auto"/>
                 <p data-key-meta role="status"></p>
                 <label>New key label <input type="text" data-key-label autocomplete="off" placeholder="Sync card / Phone display"/></label>
+                <label>Key lifetime <select data-key-lifetime>
+                    <option value="0">Default (permanent card / 4-hour temporary)</option>
+                    <option value="1">1 hour</option>
+                    <option value="4">4 hours</option>
+                    <option value="24">1 day</option>
+                    <option value="168">7 days</option>
+                    <option value="720">30 days</option>
+                    <option value="8760">1 year</option>
+                </select></label>
                 <label>Recipient key (optional — key-seals to one person)
                     <input type="text" data-key-recipient autocomplete="off"/></label>
                 <p><button type="button" data-key-permanent class="action-btn">Mint permanent sync-card key</button>
@@ -880,6 +906,8 @@
             dlg.querySelector("[data-share-scope]").value = settings.scope || "private";
             dlg.querySelector("[data-share-discord-id]").value = settings.discordUserId || "";
             dlg.querySelector("[data-share-auto]").checked = settings.autoUpdate !== false;
+            dlg.querySelector("[data-share-view-until]").value = settings.viewUntil
+                ? String(Math.max(0, Math.round((settings.viewUntil - Date.now()) / 3600000))) : "0";
             let shown = 0, qrUrl = "";
             async function renderKeys() {
                 const keys = sxLocalJson(SX_QR_KEYS_KEY, [])
@@ -920,9 +948,11 @@
             dlg.querySelector("[data-share-go]").addEventListener("click", async () => {
                 status.textContent = "Sharing to Discord…";
                 try {
+                    const vuH = Number(dlg.querySelector("[data-share-view-until]").value) || 0;
                     const out = await sxShareToDiscord(pid, {
                         scope: dlg.querySelector("[data-share-scope]").value,
                         discordUserId: dlg.querySelector("[data-share-discord-id]").value,
+                        viewUntil: vuH ? Date.now() + vuH * 3600000 : 0,
                         autoUpdate: dlg.querySelector("[data-share-auto]").checked });
                     status.textContent = "Shared to Discord (" + out.scope + ") — Steward has the current copy" +
                         (dlg.querySelector("[data-share-auto]").checked ? " and auto-update is on." : ".");
@@ -931,11 +961,14 @@
             async function mint(mode) {
                 status.textContent = "Minting " + mode + " QR key…";
                 try {
+                    const vuH = Number(dlg.querySelector("[data-share-view-until]").value) || 0;
                     await sxShareToDiscord(pid, {
                         scope: dlg.querySelector("[data-share-scope]").value,
                         discordUserId: dlg.querySelector("[data-share-discord-id]").value,
+                        viewUntil: vuH ? Date.now() + vuH * 3600000 : 0,
                         autoUpdate: dlg.querySelector("[data-share-auto]").checked });
                     const entry = await sxMintQrKey(pid, { mode,
+                        hours: Number(dlg.querySelector("[data-key-lifetime]").value) || 0,
                         label: dlg.querySelector("[data-key-label]").value.trim() || undefined,
                         recipientKeyText: dlg.querySelector("[data-key-recipient]").value.trim() || undefined });
                     shown = Number.MAX_SAFE_INTEGER;
@@ -1045,10 +1078,10 @@
                             const plain = window.SX.sxSentinelRoom && window.SX.sxSentinelRoom.openSealedProfile
                                 ? await window.SX.sxSentinelRoom.openSealedProfile(sealed) : null;
                             if (!plain) throw new Error("This profile is sealed to a different recipient key — only that person's device can open it.");
-                            sxMergeAsShared(yx.parse("json", plain));
-                        } else sxMergeAsShared(yx.parse("json", text));
+                            sxMergeAsShared(await yx.parse("json", plain));
+                        } else sxMergeAsShared(await yx.parse("json", text));
                     } else if (o) u = "pdf", 
-                    sxMergeAsShared(yx.parse("pdf", a)); else if (l || c) {
+                    sxMergeAsShared(await yx.parse("pdf", a)); else if (l || c) {
                         u = c ? "svgz" : "svg";
                         let e = a;
                         if (c) {
@@ -1065,7 +1098,7 @@
                             } catch (e) {
                                 throw new Error("The profile data embedded in this SVG is damaged or incomplete.");
                             }
-                            u = "profile", sxMergeAsShared(e);
+                            u = "profile", sxMergeAsShared(await window.SX.sxProfileCrypto.maybeDecrypt(e));
                         } else {
                             if (c) throw new Error("This SVGZ does not contain embedded Sexcapades profile data.");
                             u = "qr", await sxImportEmbeddedQr(t, new Error("This SVG does not contain embedded Sexcapades profile data."), n);
@@ -1131,7 +1164,7 @@
         async function sxImportHypermapText(name, text) {
             await sxWaitForActiveSkinReady();
             try {
-                const parsed = yx.parse("json", String(text || ""));
+                const parsed = await yx.parse("json", String(text || ""));
                 /* Open in the file's own skin (2026-11-27): a .hypermap
                    carries its skin id in parsed.skin. If it names a
                    known skin different from the current one, switch in
@@ -1195,7 +1228,7 @@
             await sxWaitForActiveSkinReady();
             let parsed = null;
             try {
-                parsed = yx.parse("json", String(text || ""));
+                parsed = await yx.parse("json", String(text || ""));
             } catch (err) {
                 const msg = yx.errorMessage(err, "That file could not be read as a roster pack.");
                 sxShowStatusToast(`Import failed (${name || ".roster"}): ${msg}`, {
@@ -1267,7 +1300,7 @@
         async function sxImportLaunchFile(name, text) {
             const isRosterExt = /\.(?:roster)$/i.test(name || "");
             let parsed = null, parsedOk = false;
-            try { parsed = yx.parse("json", String(text || "")); parsedOk = true; } catch (e) { parsedOk = false; }
+            try { parsed = await yx.parse("json", String(text || "")); parsedOk = true; } catch (e) { parsedOk = false; }
             if (isRosterExt || (parsedOk && sxIsRosterParsed(parsed))) {
                 await sxImportRosterText(name, text);
                 return;

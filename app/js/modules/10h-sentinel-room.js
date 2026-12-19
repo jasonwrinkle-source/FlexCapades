@@ -6064,7 +6064,8 @@
         var ts = Date.now();
         return sha256Hex(fields.profileJson).then(function (hash) {
             var text = ["capades-discord-share-v1", fields.profileId, fields.skin,
-                fields.scope || "private", fields.discordUserId || "", ts, hash].join("|");
+                fields.scope || "private", fields.discordUserId || "", ts, hash,
+                fields.viewUntil || 0].join("|");
             return signText(text).then(function (signed) {
                 return signed ? Object.assign({}, fields, signed, { ts: ts }) : null;
             });

@@ -238,6 +238,9 @@
                         if (!a) throw new Error("This PDF does not contain Capades profile data.");
                         return decodeURIComponent(escape(atob(a[1])));
                     }(t));
+                    if (window.SX.sxProfileCrypto.isEncrypted(i))
+                        return window.SX.sxProfileCrypto.decrypt(i)
+                            .then(d => this.validate("shared", d));
                 } catch (e) {
                     if (e && /does not contain/.test(e.message || "")) throw e;
                     throw new Error("The embedded PDF profile data is not readable.");
@@ -293,8 +296,9 @@
                             payload: n,
                             vcard: i
                         };
-                    }(t).then(e => ({
-                        payload: this.validate("shared", e.payload),
+                    }(t).then(async e => ({
+                        payload: this.validate("shared",
+                            await window.SX.sxProfileCrypto.maybeDecrypt(e.payload)),
                         vcard: e.vcard || ""
                     }));
                     if ("qr" === n) return async function(e) {
@@ -312,6 +316,8 @@
                         } catch (e) {
                             throw new Error("That QR code does not contain readable Capades profile data.");
                         }
+                        if (window.SX.sxProfileCrypto.isEncrypted(t))
+                            t = await window.SX.sxProfileCrypto.decrypt(t);
                         if (t && ("sexcapades" === t.a || "capades" === t.a) && (7 === t.v || 8 === t.v || 9 === t.v)) return sxDecodeQrProfile(t, cu);
                         if (t && ("sexcapades" === t.a || "capades" === t.a) && 6 === t.v) return sxDecodeQrProfile(t, uu);
                         if (t && ("sexcapades" === t.a || "capades" === t.a) && (5 === t.v || 4 === t.v)) return sxRewriteLegacySlugs(sxDecodeQrProfile(t, pu));

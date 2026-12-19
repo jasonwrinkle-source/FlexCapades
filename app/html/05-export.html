@@ -24,6 +24,7 @@
 <label class="contact-export-optin" id="actualQrExportRow" hidden><input id="includeActualExperienceQr" type="checkbox"/><span>Include Actual Experience in QR codes<small>Off unless you turn it on. Excludes Veiled or out-of-scope topics. Anyone who scans the codes can read it.</small></span></label>
 <fieldset class="export-group" id="exportMapsRow" hidden><legend>Maps to include</legend><div id="exportMapsList"></div><small>One file can carry this person on several maps. The map you are on is ticked; tick any others to include them, leave the rest out. Only maps with a saved profile for this person on this device are listed.</small></fieldset>
 <label class="about-export-edit"><span>About Me <small>Optional — saved to the profile and printed on the export.</small></span><textarea id="exportAboutMe" maxlength="975" placeholder="A few lines about you for people who receive this export." rows="4"></textarea><small class="char-count" id="exportAboutMeCount"></small></label>
+<label class="contact-export-optin"><span>Viewable until <small>Encrypted exports: after this, the app refuses to open this copy. No expiry for your own backup.</small></span><select id="exportViewUntil"><option value="0" selected>No expiry</option><option value="24">1 day</option><option value="168">7 days</option><option value="720">30 days</option></select></label>
 <fieldset aria-labelledby="exportFormatHeading" class="export-group export-picker">
 <legend id="exportFormatHeading">Save as</legend>
 <label class="export-format-field" for="profileExportFormat">
@@ -45,7 +46,7 @@
 </optgroup>
 </select>
 </label>
-<p aria-live="polite" class="export-format-desc" id="profileExportFormatDesc">Preferred format for sharing, waving, and backups. Compact JSON profile data — pure data with no scripts, safe to open anywhere, and ready to re-import.</p>
+<p aria-live="polite" class="export-format-desc" id="profileExportFormatDesc">Preferred format for sharing, waving, and backups. Encrypted profile data — pure data with no scripts; a text editor sees only ciphertext, and the app re-imports it in one tap.</p>
 <div aria-label="Export background" class="export-backgrounds" hidden="" id="exportBackgroundRow" role="radiogroup"><span>Background</span><label><input checked="" name="exportBackground" type="radio" value="black"/> Black</label><label><input name="exportBackground" type="radio" value="white"/> White</label><label><input name="exportBackground" type="radio" value="transparent"/> Transparent</label></div>
 <label class="sheet-paper-picker" for="syncCardPaperSize" hidden="" id="syncCardPaperSizeRow"><span>Sheet paper size <small>Used for front + back pages</small></span><select id="syncCardPaperSize"><option value="letter">US Letter (Avery 5371)</option><option value="a4">A4</option></select></label>
 <div class="export-picker-actions">

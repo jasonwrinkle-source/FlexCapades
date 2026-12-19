@@ -191,7 +191,7 @@
         function sxBuildProfileExport(t, n = {}) {
             const i = Boolean(n.includeProfileInfo), a = void 0 === n.background ? "black" : n.background, r = void 0 === n.format ? "png-lowres" : n.format, o = !1 !== n.blind, s = void 0 === n.allowedIds ? new Set : n.allowedIds, l = void 0 === n.photoIndices ? [] : n.photoIndices, c = s instanceof Set ? new Set(s) : new Set(s || []), d = Array.isArray(l) ? l.slice() : [];
             return "pdf" === r ? sxExportVisibleMapPdf(t, {
-                photoIndices: d,
+                viewUntil: n.viewUntil || 0, photoIndices: d,
                 includeProfileInfo: i,
                 background: a,
                 blind: o,
@@ -209,7 +209,7 @@
         const SX_EXPORT_FORMATS = {
             hypermap: {
                 buttonLabel: "Download .CapadesIO",
-                description: "Preferred format for sharing, waving, and backups. Compact JSON profile data — pure data with no scripts, safe to open anywhere, and ready to re-import.",
+                description: "Preferred format for sharing, waving, and backups. Encrypted profile data — pure data with no scripts; a text editor sees only ciphertext, and the app re-imports it in one tap.",
                 usesBackground: !1,
                 usesPaperSize: !1
             },
@@ -383,11 +383,13 @@
             const n = kf, i = new Set(xf), r = Boolean(Sf), o = Boolean($f), s = (km.querySelector("input[name=exportBackground]:checked") || {}).value || "black", l = "a4" === (e.byId("syncCardPaperSize") || {}).value ? "a4" : "letter", c = selectedExportPhotos();
             const includeActual=document.getElementById("includeActualExperience")?.checked===true;
             const backupExport=document.getElementById("backupProfileExport")?.checked===true;
+            const viewUntilHours=Number(document.getElementById("exportViewUntil")?.value||0);
+            const viewUntil=backupExport||!viewUntilHours?0:Date.now()+viewUntilHours*3600000;
             const includeActualQr=document.getElementById("includeActualExperienceQr")?.checked===true;
             sxCloseExportChooser(), n && sxProfileRatings[n] && (r && (nt[n] = String(Mm.value || "").trim().slice(0, 975)),
             "hypermap" === a ? sxExportProfileHypermap(n, {
                 bundleMaps: o ? [] : sxSelectedExportMaps(),
-                backup: backupExport,
+                backup: backupExport, viewUntil,
                 includeActual,
                 includeProfileInfo: r,
                 blind: o,
@@ -405,18 +407,18 @@
                 paperSize: l,
                 allowedIds: i
             }) : "svg" === a ? sxExportLiveMapSvg(n, {
-                includeProfileInfo: r,
+                viewUntil, includeProfileInfo: r,
                 blind: o,
                 background: s,
                 allowedIds: i
             }) : "svgz" === a ? sxExportLiveMapSvg(n, {
-                includeProfileInfo: r,
+                viewUntil, includeProfileInfo: r,
                 blind: o,
                 background: s,
                 allowedIds: i,
                 compressed: !0
             }) : sxBuildProfileExport(n, {
-                includeProfileInfo: r,
+                viewUntil, includeProfileInfo: r,
                 background: s,
                 format: "pdf" === a ? "pdf" : "zoom" === a ? "png-lowres" : "png",
                 blind: o,

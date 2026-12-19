@@ -28,11 +28,11 @@
                 pageSizeMm: pageSizeMm
             };
         }
-        function apEmbedMetadata(pdfDoc, profileId, allowedIds, isSingle, includeNotes) {
+        async function apEmbedMetadata(pdfDoc, profileId, allowedIds, isSingle, includeNotes, viewUntil) {
             try {
                 if (profileId && void 0 !== vt && vt[profileId]) {
                     var payload = sxSerializeExportPayload(profileId, allowedIds instanceof Set ? allowedIds : new Set(allowedIds || []), isSingle, "", includeNotes),
-                        jsonStr = JSON.stringify(payload),
+                        jsonStr = JSON.stringify(await sxEncryptProfilePayload(payload, { viewUntil: viewUntil })),
                         b64Payload = btoa(unescape(encodeURIComponent(jsonStr)));
                     pdfDoc.setProperties({
                         title: "Sexcapades hypermap - " + (isSingle ? String(void 0 !== wt && wt[profileId] || "Profile") : "Shared profile"),
@@ -322,7 +322,7 @@
             }
             return added;
         }
-        async function sxDrawMapPdfBlob(svgMarkup, profileId, isSingle = !1, includeNotes = !1, allowedIds = null, photoIndices = null) {
+        async function sxDrawMapPdfBlob(svgMarkup, profileId, isSingle = !1, includeNotes = !1, allowedIds = null, photoIndices = null, viewUntil = 0) {
             await window.SX.sxLoadImporters();
             var prep = await apLoadAndPrep(svgMarkup),
                 svgEl = prep.svgEl,
@@ -331,7 +331,7 @@
                 vbY = prep.vbY,
                 vbW = prep.vbW,
                 pageSizeMm = prep.pageSizeMm;
-            apEmbedMetadata(pdfDoc, profileId, allowedIds, isSingle, includeNotes);
+            await apEmbedMetadata(pdfDoc, profileId, allowedIds, isSingle, includeNotes, viewUntil);
             var offscreenHost = document.createElement("div");
             offscreenHost.style.cssText = "position:fixed;left:-99999px;top:0;";
             var svgClone = document.importNode(svgEl, !0);
@@ -717,7 +717,7 @@
                 }));
                 const allowedIds = n.allowedIds instanceof Set ? n.allowedIds : new Set(n.allowedIds || []), h = sxSerializeExportPayload(t, allowedIds, Boolean(n.includeProfileInfo), "", Boolean(n.blind)), g = document.createElementNS("http://www.w3.org/2000/svg", "metadata"), m = document.createElementNS("http://www.w3.org/2000/svg", "sexcapades-profile");
                 g.setAttribute("data-format", "sexcapades-profile"), g.setAttribute("data-exported-at", (new Date).toISOString()), 
-                m.textContent = JSON.stringify(h), g.appendChild(m), r.insertBefore(g, r.firstChild);
+                m.textContent = JSON.stringify(await sxEncryptProfilePayload(h, { viewUntil: n.viewUntil })), g.appendChild(m), r.insertBefore(g, r.firstChild);
                 const f = String(n.background || "black");
                 if ("transparent" !== f) {
                     const e = (r.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number), t = 4 === e.length && e.every(Number.isFinite) ? e : [ 0, 0, Math.max(1, c.width), Math.max(1, c.height) ], n = document.createElementNS("http://www.w3.org/2000/svg", "rect");
@@ -853,7 +853,7 @@
                 const o = window.lastExportSvgMarkup;
                 if (window.lastExportSvgMarkup = null, !o) throw new Error("Could not build the hypermap for PDF export.");
                 await sxFlushExportProgress(n, 78, "Building vector PDF", "Drawing the hypermap and labels into a print-ready PDF…");
-                const s = await sxDrawMapPdfBlob(o, e, i, a, t.allowedIds, t.photoIndices), l = await s.slice(0, 5).text(), c = await s.slice(Math.max(0, s.size - 1024)).text();
+                const s = await sxDrawMapPdfBlob(o, e, i, a, t.allowedIds, t.photoIndices, t.viewUntil), l = await s.slice(0, 5).text(), c = await s.slice(Math.max(0, s.size - 1024)).text();
                 if ("application/pdf" !== s.type || s.size < 1e3 || "%PDF-" !== l || !c.includes("%%EOF")) throw new Error("The generated file did not pass PDF validation.");
                 if (n !== vf) return;
                 const qrOverflow = s.sexcapadesQrOverflowPieces || 0;
@@ -917,6 +917,9 @@
                     payload = { app: "capades-share", version: 1, kind: "profile-bundle",
                         skins: profiles.map(pr => String(pr.skin || "sexcapades").toLowerCase()), profiles };
                 }
+                const bundleSkins = bundleMaps.length ? payload.skins : null;
+                payload = await sxEncryptProfilePayload(payload,
+                    { viewUntil: t.viewUntil, skin: bundleSkins ? bundleSkins[0] : payload.skin });
                 const blob = new Blob([ JSON.stringify(payload, null, 2) + "\n" ], {
                     type: "application/json;charset=utf-8"
                 });
@@ -924,7 +927,7 @@
                 if (job !== vf) return;
                 sxOfferReadyDownload(blob, filename, {
                     title: `Hypermap profile · ${label}`,
-                    subtitle: bundleMaps.length ? `Profile bundle — maps included: ${payload.skins.join(", ")}. One file, ready to re-import; each map lands on its own skin.` : t.backup === true ? "Backup (includes conversation history) — private, for your own devices. Restore brings history back with all other profile data." : "Share profile (history removed). Compact JSON profile file (.CapadesIO), ready to re-import.",
+                    subtitle: bundleMaps.length ? `Encrypted profile bundle — maps included: ${bundleSkins.join(", ")}. One file, ready to re-import; each map lands on its own skin.` : t.backup === true ? "Encrypted backup (includes conversation history) — private, for your own devices. Restore brings history back with all other profile data." : "Encrypted share profile (history removed). .CapadesIO file, ready to re-import; a text editor sees only ciphertext.",
                     downloadLabel: "Download .CapadesIO",
                     downloadTitle: "Downloads the .CapadesIO profile file.",
                     readyDetail: "Profile file ready. Choose Download .CapadesIO to save it.",

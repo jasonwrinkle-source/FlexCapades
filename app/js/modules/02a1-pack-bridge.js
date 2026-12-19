@@ -114,3 +114,101 @@
            the inner IIFE where the pack fragments originally sat;
            this outer scope cannot see inner locals (migrateNodeKey
            and friends), so the scope object is built there. */
+        /* Encrypted profile files (Jason, 2026-12-19): every exported
+           profile payload — .CapadesIO file, PNG/PDF/SVG embedded
+           payload, Discord-shared copy — is AES-GCM encrypted, so
+           opening the file in a text editor shows ciphertext, not
+           ratings/name/contact. The key is app-held so import stays
+           the same taps (no password, no recipient key needed for a
+           plain file); that means this protects the file at rest and
+           from casual reading, and lets the app enforce a view-until
+           window — it is not secrecy from someone running the app
+           itself, which must be able to read what it imports. The
+           privacy page states this plainly. Legacy plaintext exports
+           still import. */
+        var sxProfileFileKeyPromise = null;
+        function sxProfileFileKey() {
+            if (!sxProfileFileKeyPromise) {
+                sxProfileFileKeyPromise = crypto.subtle.digest("SHA-256",
+                    new TextEncoder().encode("capades-encrypted-profile-v1"))
+                    .then(function (h) {
+                        return crypto.subtle.importKey("raw", h,
+                            { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+                    });
+            }
+            return sxProfileFileKeyPromise;
+        }
+        function sxB64FromBytes(bytes) {
+            var s = "";
+            for (var i = 0; i < bytes.length; i += 0x8000)
+                s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+            return btoa(s);
+        }
+        function sxBytesFromB64(text) {
+            var bin = atob(String(text || "")), out = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+            return out;
+        }
+        function sxIsEncryptedProfile(value) {
+            return !!(value && "object" == typeof value
+                && "capades-encrypted-profile" === value.app
+                && "encrypted-profile" === value.kind
+                && "string" == typeof value.ciphertext
+                && "string" == typeof value.iv);
+        }
+        /* opts.viewUntil: ms epoch after which the app refuses to
+           open this copy. Carried inside the authenticated envelope
+           header (AAD), so editing it breaks decryption. */
+        async function sxEncryptProfilePayload(payload, opts) {
+            opts = opts || {};
+            var viewUntil = Number(opts.viewUntil) > 0 ? Math.round(Number(opts.viewUntil)) : 0;
+            var skin = String(opts.skin || (payload && payload.skin) || "").toLowerCase();
+            var header = { app: "capades-encrypted-profile", version: 1,
+                kind: "encrypted-profile", alg: "AES-GCM",
+                skin: skin, viewUntil: viewUntil || undefined,
+                exportedAt: new Date().toISOString() };
+            var iv = crypto.getRandomValues(new Uint8Array(12));
+            var key = await sxProfileFileKey();
+            var ct = await crypto.subtle.encrypt(
+                { name: "AES-GCM", iv: iv,
+                  additionalData: new TextEncoder().encode(JSON.stringify(header)) },
+                key, new TextEncoder().encode(JSON.stringify(payload)));
+            return Object.assign({}, header, {
+                iv: sxB64FromBytes(iv),
+                ciphertext: sxB64FromBytes(new Uint8Array(ct)) });
+        }
+        async function sxDecryptProfilePayload(envelope) {
+            if (!sxIsEncryptedProfile(envelope))
+                throw new Error("That encrypted profile file is damaged or incomplete.");
+            var viewUntil = Number(envelope.viewUntil) || 0;
+            if (viewUntil && Date.now() > viewUntil)
+                throw new Error("This shared profile's view window has expired (it was viewable until "
+                    + new Date(viewUntil).toLocaleString()
+                    + "), so the app will not open this copy. Ask its owner for a fresh share.");
+            var header = { app: envelope.app, version: envelope.version,
+                kind: envelope.kind, alg: envelope.alg,
+                skin: envelope.skin || "", viewUntil: viewUntil || undefined,
+                exportedAt: envelope.exportedAt };
+            var key = await sxProfileFileKey();
+            var pt;
+            try {
+                pt = await crypto.subtle.decrypt(
+                    { name: "AES-GCM", iv: sxBytesFromB64(envelope.iv),
+                      additionalData: new TextEncoder().encode(JSON.stringify(header)) },
+                    key, sxBytesFromB64(envelope.ciphertext));
+            } catch (e) {
+                throw new Error("That encrypted profile file is damaged, or its view window was tampered with — nothing was imported.");
+            }
+            return JSON.parse(new TextDecoder().decode(pt));
+        }
+        /* Decrypt when encrypted, pass legacy plaintext through. */
+        async function sxMaybeDecryptProfile(value) {
+            return sxIsEncryptedProfile(value)
+                ? sxDecryptProfilePayload(value) : value;
+        }
+        window.SX.sxProfileCrypto = {
+            isEncrypted: sxIsEncryptedProfile,
+            encrypt: sxEncryptProfilePayload,
+            decrypt: sxDecryptProfilePayload,
+            maybeDecrypt: sxMaybeDecryptProfile
+        };

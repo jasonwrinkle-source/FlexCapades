@@ -746,7 +746,7 @@
                 if (o + 12 + e > r.length) throw new Error("PNG creation failed");
                 o += 12 + e;
             }
-            const sxWrittenText = JSON.stringify(t), s = (new TextEncoder).encode("Sexcapades"), l = function(e) {
+            const sxWrittenText = JSON.stringify(await sxEncryptProfilePayload(t)), s = (new TextEncoder).encode("Sexcapades"), l = function(e) {
                 const t = Math.max(1, Math.ceil(e.length / 65535)), n = new Uint8Array(2 + 5 * t + e.length + 4);
                 let i = 0, a = 0, r = 1, o = 0;
                 n[a++] = 120, n[a++] = 1;
@@ -780,13 +780,13 @@
             return i && await i(96, "Finalizing export", "Checking the finished file and preparing its preview…"), 
             u;
         }
-        function sxSaveExportPng(e, t, n = {}) {
+        async function sxSaveExportPng(e, t, n = {}) {
             if (!(e instanceof Blob) || "image/png" !== e.type) throw new Error("Export creation did not produce a PNG.");
             if (void 0 !== window.lastExportSvgMarkup && window.lastExportSvgMarkup && !n.svgMarkup) {
                 var i = window.lastExportSvgMarkup;
                 try {
                     if (n.profileId && vt[n.profileId]) {
-                        var a = n.allowedIds instanceof Set ? n.allowedIds : new Set(n.allowedIds || []), r = sxSerializeExportPayload(n.profileId, a, Boolean(n.includeProfileInfo), "", Boolean(n.blind)), o = JSON.stringify(r), s = btoa(unescape(encodeURIComponent(o)));
+                        var a = n.allowedIds instanceof Set ? n.allowedIds : new Set(n.allowedIds || []), r = sxSerializeExportPayload(n.profileId, a, Boolean(n.includeProfileInfo), "", Boolean(n.blind)), o = JSON.stringify(await sxEncryptProfilePayload(r, { viewUntil: n.viewUntil })), s = btoa(unescape(encodeURIComponent(o)));
                         i = i.replace(/<svg([^>]*)>/, "<svg$1>\x3c!--sexcapades-profile:" + s + "--\x3e");
                     }
                 } catch (e) { window.SX.sxErrLog("svg-embed", e); }

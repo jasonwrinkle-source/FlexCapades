@@ -110,8 +110,9 @@ if ($action === 'share') {
     foreach ($skins as $s) if (preg_match('/^sex/', $s)) fail('vanilla-law: Sex-map profiles are never shared to Discord');
     if (abs($nowMs - $ts) > 10 * 60 * 1000) fail('share signature window expired — retry');
     $signingPub = (array)($body['signingPub'] ?? []);
+    $viewUntil = (int)($body['viewUntil'] ?? 0);
     $text = implode('|', ['capades-discord-share-v1', $profileId, $skin, $scope,
-        $discordUserId, $ts, hash('sha256', $profileJson)]);
+        $discordUserId, $ts, hash('sha256', $profileJson), $viewUntil]);
     if (!verifySig($signingPub, $text, (string)($body['sig'] ?? ''))) fail('share signature did not verify', 403);
     $existing = $store['profiles'][$profileId] ?? null;
     if ($existing && pubFp($existing['signingPub'] ?? null) !== pubFp($signingPub)) {
@@ -123,7 +124,7 @@ if ($action === 'share') {
         'profileJson' => $profileJson, 'signingPub' => $signingPub,
         'recipientPub' => $body['recipientPub'] ?? null,
         'discordUserId' => $discordUserId,
-        'autoUpdate' => !empty($body['autoUpdate']),
+        'autoUpdate' => !empty($body['autoUpdate']), 'viewUntil' => $viewUntil,
         'updatedAt' => gmdate('c'),
     ];
     $save();
@@ -193,6 +194,8 @@ if ($action === 'claim' || $action === 'load') {
         fail('profile offer signature did not verify — nothing shared', 403);
     }
     $profile = $store['profiles'][$offer['profileId']] ?? null;
+    if ($profile && !empty($profile['viewUntil']) && $nowMs > (int)$profile['viewUntil'])
+        fail('that shared profile view window has expired — ask its owner for a fresh share', 403);
     if (!$profile) fail('that profile has not been shared to Discord yet — its owner uses Share to Discord first', 404);
     if (pubFp($profile['signingPub'] ?? null) !== pubFp((array)$offer['ownerPub'])) {
         fail('that offer was not signed by the shared profile device — nothing shared', 403);
@@ -233,6 +236,8 @@ if ($action === 'fetch-discord') {
     foreach ($store['profiles'] as $p) {
         if (($p['discordUserId'] ?? '') === $discordUserId && $discordUserId !== '') {
             if (($p['scope'] ?? 'private') !== 'server') fail('that profile is private — load it with a QR key', 403);
+            if (!empty($p['viewUntil']) && $nowMs > (int)$p['viewUntil'])
+                fail('that shared profile view window has expired — ask its owner for a fresh share', 403);
             $done(['profileJson' => $p['profileJson'], 'name' => $p['name'] ?? '',
                 'skin' => $p['skin'], 'skins' => $p['skins'] ?? [$p['skin']]]);
         }

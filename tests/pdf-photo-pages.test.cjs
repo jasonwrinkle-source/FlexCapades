@@ -84,7 +84,7 @@ function harness() {
     assert.equal(calls.pages, 0);
 
     // Wiring: every PDF path passes the photo selection through.
-    assert.match(src, /sxDrawMapPdfBlob\(o, e, i, a, t\.allowedIds, t\.photoIndices\)/);
+    assert.match(src, /sxDrawMapPdfBlob\(o, e, i, a, t\.allowedIds, t\.photoIndices, t\.viewUntil\)/);
     assert.match(src, /sxDrawMapPdfBlob\(g, n, s, l, i\.allowedIds, i\.photoIndices\)/);
     assert.match(dialog, /n\.allowedIds, n\.photoIndices\)/);
     assert.match(src, /sexcapadesPdfPhotoPages = photoPages/);
