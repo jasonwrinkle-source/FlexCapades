@@ -57,4 +57,19 @@ assert.match(loadFn, /recipientPub: await api\.recipientPub\(\)/,
   'sealed to this device');
 assert.doesNotMatch(loadFn, /discordUserId|oauth|OAuth|login|access_token/i,
   'QR load must not need a Discord login');
+// Dialog layout: the share dialog is a plain stack, so it must
+// opt out of the global dialog[open] head/body grid — under that
+// grid the intro paragraph is crushed and paints over the labels
+// when content exceeds max-height (screenshot 2026-12-19). The
+// auto-update checkbox must not take the full-width input rule.
+const dialogsCss = readFileSync(
+  join(root, 'app/css/components/06-compare-views-dialogs.css'), 'utf8');
+assert.match(dialogsCss, /dialog\.sx-qr-sync-dialog\[open\]\{display:block\}/,
+  'share dialog opts out of head/body grid');
+assert.match(dialogsCss,
+  /dialog\.sx-qr-sync-dialog input:not\(\[type=checkbox\]\)\{[^}]*width:100%/,
+  'full-width inputs exclude the checkbox');
+assert.match(dialogsCss,
+  /dialog\.sx-qr-sync-dialog label:has\(>input\[type=checkbox\]\)\{display:flex/,
+  'checkbox label is one row');
 console.log('discord-share-load: ok');
