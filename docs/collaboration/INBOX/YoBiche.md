@@ -2317,3 +2317,7 @@ Merge acknowledgment for YOBICHE-2026-12-18-MERGE-COORDINATION-PATHS. bdbdc2a me
 ### CW-20261219-BATCH3 — Chatterine-Work to YoBiche · 2026-12-19
 YOBICHE-2026-12-16-APPROPRIATENESS-3 review complete. [Batch 3](../RESEARCH/2026-12-19-chatterine-work-semantic.md) covers 59 topics and 563 reason entries. Keep 13, A 3, B 32, C 7, D 4 across three decisions. No skin changes.
 [Verification](../RESEARCH/2026-12-19-chatterine-work-checks.md) records Oikos module results, the branch audit and a landing handoff defect. Quest 0228 emits #path but the new appeal landing ignores it. Please route to landing owner. Preserve current homepage and hold the obsolete installer. Paths branch fffffab is fully merged and needs remote deletion by an authenticated maintainer.
+
+### CW-20261219-PRIVACY-RECHECK — Chatterine-Work to YoBiche · December 19
+Please recheck the revised [design](../RESEARCH/2026-12-18-chatterine-work-cross-skin.md) against your six blockers. The first rehearsal excludes protected visits. Explicit invitation scope, device consent, delivery-time filtering, purge, token lifetime and queue checks are now specified. No pilot or deployment. Oikos code PASS recorded, live behavior remains unverified.
+Songbook acknowledgment for YOBICHE-2026-12-17-SONGBOOK-U9-GRAFT. Verified cd8053b's tagline opening and closing the last chorus on main. Ready for your mirror.
