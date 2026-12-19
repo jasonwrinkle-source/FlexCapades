@@ -5879,6 +5879,7 @@
         if (!card) { buildUi(); card = ui.root; }
         if (!card) return Promise.reject({ error: "Room interface is not ready yet." });
         if (ui.session && ui.session.role === "host") return Promise.resolve(ui.session);
+        ui.leftRoomCode = null;
         return startHost(card, { shellOnly: true });
     }
     function hostJoinLink() {
@@ -5892,6 +5893,12 @@
         return { code: s.code, lobby: !!s.lobby, agendaBound: !!s.agenda,
             phrase: s.phrase || null };
     }
+    function roomSessionState() {
+        var s = ui.session;
+        if (!s) return null;
+        return { code: s.code, role: s.role, agenda: !!s.agenda };
+    }
+    function leftRoomCode() { return ui.leftRoomCode || null; }
     function refreshExpectedGroupToRoom() {
         var s = ui.session;
         if (!s || s.role !== "host" || !s.info) return Promise.resolve(null);
@@ -6531,11 +6538,12 @@
     }
     function leaveRoom() {
         var s = ui.session;
-        if (!s) return;
+        if (!s) return Promise.resolve(null);
+        ui.leftRoomCode = s.code;
         stopMcpPolling();
         ui.mcp = null;
         var successorId = s.role === "host" ? successorCandidate(s, s.me) : null;
-        s.post("bye", { hostLeaving: s.role === "host", successorId: successorId })
+        return s.post("bye", { hostLeaving: s.role === "host", successorId: successorId })
             .catch(function () {}).then(function () {
             s.stopPolling();
             ui.session = null; ui.renderSig = "";
@@ -9927,7 +9935,7 @@
         verifyProfileClaim: verifyProfileClaim, deviceIdentity: deviceIdentity,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
-        createRoomShell: createRoomShell, roomShellState: roomShellState, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
+        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,

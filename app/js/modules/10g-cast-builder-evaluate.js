@@ -364,12 +364,18 @@
             /* No Plan/Open-room buttons here (Jason, 2026-12-18):
                the flow bar at the top carries Setter, Scribe, and
                Room — start; duplicating them in this line is clutter. */
+            var sessApi = window.SX && window.SX.sxSentinelRoom;
+            var sessState = sessApi && sessApi.roomSessionState ? sessApi.roomSessionState() : null;
             panel.querySelector("[data-group-room-shell]").innerHTML = shell
                 ? "Room: <strong>" + escHtml(shell.code) + "</strong>" +
                   (shell.agenda ? " · agenda loaded" : " · lobby (plan loads automatically on entry/start)") +
-                  " — guests may already be waiting in its lobby."
+                  " — guests may already be waiting in its lobby. " +
+                  '<button type="button" class="action-btn" data-group-leave-room title="Leave this room on this device; it persists for others and for your return by code or QR. Then create or join a different room." data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
+                : sessState
+                ? "Joined room: <strong>" + escHtml(sessState.code) + "</strong> as guest. " +
+                  '<button type="button" class="action-btn" data-group-leave-room title="Leave this room on this device; it persists for your return by code or QR. Then create or join a different room." data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
                 : 'No room yet — <button type="button" class="action-btn primary" data-group-create-room>Create room here (code + QR)</button> ' +
-                  "then arrange the profiles below.";
+                  "or scan above to join a different room, then arrange the profiles below.";
             var b = window.__sxCastBuilderHost || null;
             var profiles = b && b.profiles ? b.profiles() : [];
             var store = window.FlexcapadesStore;
@@ -486,6 +492,16 @@
                 }).catch(function (e) {
                     t.disabled = false;
                     status((e && e.error) || "Could not create the room.", true);
+                });
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-leave-room")) {
+                var leaveApi = window.SX && window.SX.sxSentinelRoom;
+                if (!leaveApi || !leaveApi.leaveRoom) { status("Room tools are still loading — try again in a moment."); return; }
+                t.disabled = true;
+                Promise.resolve(leaveApi.leaveRoom()).then(function () {
+                    render();
+                    status("You left the room — it persists for return by code or QR. Create a room here or scan above to join a different one.");
                 });
                 return;
             }
@@ -1000,6 +1016,17 @@
         function say(msg) { if (statusEl) statusEl.textContent = msg; }
         var api = window.SX && window.SX.sxSentinelRoom;
         if (!api || !api.createRoomShell) { say("Room tools are still loading — try again in a moment."); return Promise.resolve(null); }
+        var existing = api.roomSessionState ? api.roomSessionState() : null;
+        if (existing && existing.role !== "host") {
+            if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
+            say("Joined room " + existing.code + " as guest — Leave room here to create or join a different one.");
+            return Promise.resolve(existing);
+        }
+        if (!existing && api.leftRoomCode && api.leftRoomCode()) {
+            if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
+            say("You left room " + api.leftRoomCode() + " — it persists for return by code or QR. Create a room here or scan above to join a different one.");
+            return Promise.resolve(null);
+        }
         say("Opening room…");
         return api.createRoomShell().then(function (sess) {
             if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();

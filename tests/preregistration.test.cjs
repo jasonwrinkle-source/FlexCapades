@@ -176,3 +176,11 @@ assert.match(group, /data-group-room-qr/);
 assert.match(group, /Guests scan to join room/);
 assert.match(sentinel, /hostJoinLink: hostJoinLink/);
 console.log("group-builder-view + one-click QR assertions passed");
+
+// Stager room trap (2026-12-19): Leave in Stager, no auto-reopen after leaving.
+assert.match(group, /data-group-leave-room[^>]*>Leave room/);
+assert.match(group, /leftRoomCode\(\)/);
+assert.match(group, /scan above to join a different/);
+assert.match(sentinel, /leaveRoom: leaveRoom/);
+assert.match(sentinel, /ui\.leftRoomCode = s\.code/);
+console.log("stager room-trap assertions passed");
