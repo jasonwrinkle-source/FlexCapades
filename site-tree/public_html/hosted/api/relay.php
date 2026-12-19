@@ -18,6 +18,10 @@
  *   action=poll    room, me, after      -> envelopes with id > after that
  *                                          are broadcast (to IS NULL) or
  *                                          addressed to `me`
+ *   action=clock   room, me, op         -> server agenda clock
+ *                                          (host runs it; admitted
+ *                                          seats read it; waiting
+ *                                          seats receive nothing)
  *   action=close   room, host           -> delete the room and its mail
  *
  * Room cap (Jason, 2026-12-19): the host app counts distinct
@@ -36,6 +40,7 @@
  * No IP logging, no PII, no fingerprinting.
  */
 
+require_once __DIR__ . '/clock-lib.php';
 header('Content-Type: application/json');
 $reqOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if (preg_match('/^https:\/\/([a-z0-9-]+\.)?(sexcapades\.io|capades\.io)$/i', $reqOrigin)) {
@@ -123,6 +128,9 @@ function setSeatState($db, $room, $seat, $state, $now) {
 
 // Expiry sweep.
 $now = time();
+clock_ensure_tables($db);
+$db->exec('DELETE FROM room_clocks WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
+$db->exec('DELETE FROM pace_events WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM envelopes WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM room_seats WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM rooms WHERE expires_at < ' . $now);
@@ -204,6 +212,32 @@ if ($action === 'claim_host') {
     $stmt->bindValue(':room', $room, SQLITE3_TEXT);
     $stmt->execute();
     echo json_encode(['ok' => true, 'host' => $me]);
+    exit;
+}
+
+if ($action === 'clock') {
+    $me = $input['me'] ?? '';
+    $op = $input['op'] ?? 'state';
+    if (!validId($me)) {
+        fail(400, 'Invalid me');
+    }
+    $isHost = $me === $roomRow['host'];
+    $admitted = $isHost || seatState($db, $room, $me) === 'admitted';
+    if (!$admitted) {
+        fail(403, 'Waiting at the door — the agenda clock opens after the host admits you.');
+    }
+    if ($op === 'state') {
+        echo json_encode(['ok' => true, 'clock' => clock_state($db, $room)]);
+        exit;
+    }
+    if (!$isHost) {
+        fail(403, 'Only the host can run the agenda clock.');
+    }
+    [$clock, $clockError] = clock_apply($db, $room, $op, $input);
+    if ($clockError !== null) {
+        fail(400, $clockError);
+    }
+    echo json_encode(['ok' => true, 'clock' => $clock]);
     exit;
 }
 
@@ -309,7 +343,8 @@ if ($action === 'poll') {
         ];
         $last = max($last, intval($row['id']));
     }
-    echo json_encode(['ok' => true, 'envelopes' => $out, 'last' => $last]);
+    echo json_encode(['ok' => true, 'envelopes' => $out, 'last' => $last,
+        'clock' => $admitted ? clock_state($db, $room) : null]);
     exit;
 }
 
@@ -324,6 +359,7 @@ if ($action === 'close') {
     $stmt = $db->prepare('DELETE FROM room_seats WHERE room = :room');
     $stmt->bindValue(':room', $room, SQLITE3_TEXT);
     $stmt->execute();
+    clock_delete_room($db, $room);
     $stmt = $db->prepare('DELETE FROM rooms WHERE room = :room');
     $stmt->bindValue(':room', $room, SQLITE3_TEXT);
     $stmt->execute();
@@ -331,4 +367,4 @@ if ($action === 'close') {
     exit;
 }
 
-fail(400, 'Invalid action. Use create, post, poll, claim_host, or close.');
+fail(400, 'Invalid action. Use create, post, poll, clock, claim_host, or close.');

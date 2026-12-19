@@ -4046,6 +4046,9 @@
         this.focusSeq = 0;
         this.agendaStartedAt = null;    // epoch ms for timed agenda
         this.agendaPausedElapsed = null;
+        this.serverClock = null;        // server-authoritative clock state
+        this.clockSource = null;        // "server" | "local" | null
+        this._clockTransitionApplied = 0;
         this.pendingFocus = null;       // outside-agenda request awaiting host
         this.nudges = {};               // voter id -> latest nudge at its focusSeq
         this.reasonHighlights = {};     // topicId -> {topicId, seq, source, reasons[]}
@@ -4142,6 +4145,7 @@
                     chain = chain.then(function () { return self.handle(env); });
                 });
                 return chain.then(function () {
+                    if (res.clock) applyServerClock(self, res.clock);
                     if (self.role === "host" || isBreakoutFacilitator(self)) checkFloorTimeout();
                 });
             })
@@ -5490,7 +5494,7 @@
         var stepsText = agendaStepsText(agenda);
         if (stepsText) {
             parts.push("");
-            parts.push("TIMED STEPS AND NOTES (pacing guide, not a script: meander where the conversation leads; " +
+            parts.push("TIMED STEPS AND NOTES (the server agenda clock is authoritative for elapsed time and step transitions; pace events queue in room_status picked_up_pace_events for your next turn — nothing wakes or interrupts you, and pickup is not proof you acted. Still a pacing guide, not a script: meander where the conversation leads; " +
                 "the facilitator may explore any map topic without a host Allow tap; check-ins invite adjustment, not compliance):");
             parts.push(stepsText);
         }
@@ -9008,7 +9012,15 @@
         if (s.step < 0 && (dir || 1) < 0) next = 0;
         var q = s.questions[next];
         if (!q) return;
-        focusTopic(q.id, { source: "host", stepIndex: agendaStepForTopic(s.agenda, q.id) });
+        var stepIndex = agendaStepForTopic(s.agenda, q.id);
+        focusTopic(q.id, { source: "host", stepIndex: stepIndex });
+        /* Manual host move re-anchors the server clock to that
+           step's start (running/paused preserved). Facilitator
+           meandering does not re-anchor; the next boundary moves
+           the widget and queues a pace event. */
+        if (s.clockSource === "server" && stepIndex >= 0) {
+            relayClock(s, "goto", { step_index: stepIndex }).catch(function () {});
+        }
     }
     function agendaElapsedSec(s, now) {
         if (!s) return null;
@@ -9016,32 +9028,125 @@
         if (!s.agendaStartedAt) return null;
         return Math.max(0, ((now || Date.now()) - s.agendaStartedAt) / 1000);
     }
+    /* Server agenda clock (Jason, 2026-12-19): the relay owns
+       timing and step transitions so pacing survives host tab
+       sleep/death/leaving. Only step windows + first topic id/label
+       per step are registered with the server; everything else
+       stays sealed. Host-local timer remains fallback when the
+       server clock is unavailable, and the UI names which clock
+       is running. Transition sequence dedupes: a phone applies
+       each server transition once, so fallback recovery never
+       double-moves the room. */
+    function serverClockStepAt(steps, elapsed) {
+        var idx = -1;
+        (steps || []).forEach(function (st, i) {
+            if (elapsed >= st.start && elapsed < st.end) idx = i;
+            else if (elapsed >= st.end && idx < i) idx = i;
+        });
+        return idx;
+    }
+    function clockStepsMetadata(s) {
+        return (s.agenda.steps || []).filter(function (st) {
+            return st.start != null && st.end != null;
+        }).map(function (st) {
+            var tid = (st.topicIds || [])[0] || null;
+            return { start: st.start, end: st.end, topic_id: tid,
+                label: st.activity || (tid ? topicLabel(tid) : "") };
+        });
+    }
+    function relayClock(s, op, extra) {
+        return relay(Object.assign({ action: "clock", room: s.code,
+            me: s.me, op: op }, extra || {})).then(function (res) {
+            if (!res.ok) throw res;
+            if (res.clock) applyServerClock(s, res.clock);
+            return res.clock;
+        });
+    }
+    function applyServerClock(s, clock) {
+        if (!s || !clock) return false;
+        s.serverClock = clock;
+        s.clockSource = "server";
+        if (clock.running) {
+            s.agendaStartedAt = Date.now() - clock.elapsed * 1000;
+            s.agendaPausedElapsed = null;
+        } else {
+            s.agendaPausedElapsed = clock.elapsed;
+        }
+        var seq = Number(clock.transition_seq) || 0;
+        if (seq <= (s._clockTransitionApplied || 0)) return true;
+        /* Whole-room clock never moves a subgroup's focus; the
+           transition stays unapplied until reconvene. */
+        if (breakoutActive(s)) return true;
+        s._clockTransitionApplied = seq;
+        if (clock.topic_id && clock.step_index >= 0
+            && (!s.focus || s.focus.stepIndex !== clock.step_index
+                || s.focus.topicId !== clock.topic_id)) {
+            if (s.role === "host") {
+                focusTopic(clock.topic_id,
+                    { source: "timer", stepIndex: clock.step_index });
+            } else if (s.admitted !== false) {
+                /* Every admitted phone converges on the server step
+                   even with the host asleep/gone. */
+                s.applyFocus({ topicId: clock.topic_id,
+                    stepIndex: clock.step_index, seq: s.focusSeq,
+                    source: "timer" });
+                if (ui.session === s) renderLive(true);
+            }
+        }
+        return true;
+    }
     function toggleAgendaTimer() {
         var s = ui.session;
         if (!s || s.role !== "host" || !s.agenda) return;
         var timed = s.agenda.steps.some(function (st) { return st.start != null && st.end != null; });
         if (!timed) { status("This agenda has no timed steps.", true); return; }
-        if (s.agendaStartedAt && s.agendaPausedElapsed == null) {
-            s.agendaPausedElapsed = agendaElapsedSec(s);
-        } else {
-            var startAt = s.agendaPausedElapsed;
-            if (startAt == null) {
-                var st = s.focus && s.agenda.steps[s.focus.stepIndex];
-                startAt = st && st.start != null ? st.start : 0;
-            }
-            s.agendaStartedAt = Date.now() - startAt * 1000;
-            s.agendaPausedElapsed = null;
-            if (!s.focus && s.questions.length) {
+        var running = s.agendaStartedAt && s.agendaPausedElapsed == null;
+        var op = running ? "pause"
+            : (s.serverClock ? "resume" : "start");
+        var extra = op === "start" ? {
+            steps: clockStepsMetadata(s),
+            start_elapsed: s.agendaPausedElapsed != null
+                ? s.agendaPausedElapsed
+                : ((s.focus && s.agenda.steps[s.focus.stepIndex]
+                    && s.agenda.steps[s.focus.stepIndex].start) || 0)
+        } : {};
+        relayClock(s, op, extra).then(function () {
+            status(op === "pause"
+                ? "Agenda clock paused (server clock)."
+                : "Agenda clock running (server clock — survives this tab sleeping).");
+            renderLive(true);
+            if (!running && !s.focus && s.questions.length) {
                 focusTopic(s.questions[0].id, { source: "host" });
-                return;
             }
-        }
-        renderLive(true);
-        if (s.focus) broadcastFocus(s.focus).catch(function () {});
+        }).catch(function () {
+            /* Fallback: host-device timer, plainly labelled. */
+            s.clockSource = "local";
+            if (running) {
+                s.agendaPausedElapsed = agendaElapsedSec(s);
+            } else {
+                var startAt = s.agendaPausedElapsed;
+                if (startAt == null) {
+                    var st = s.focus && s.agenda.steps[s.focus.stepIndex];
+                    startAt = st && st.start != null ? st.start : 0;
+                }
+                s.agendaStartedAt = Date.now() - startAt * 1000;
+                s.agendaPausedElapsed = null;
+                if (!s.focus && s.questions.length) {
+                    focusTopic(s.questions[0].id, { source: "host" });
+                    return;
+                }
+            }
+            status("Server clock unavailable — host-device timer running. It pauses if this tab sleeps.", true);
+            renderLive(true);
+            if (s.focus) broadcastFocus(s.focus).catch(function () {});
+        });
     }
     function tickAgendaTimer() {
         var s = ui.session;
-        if (!s || s.role !== "host" || !s.agenda || !s.agendaStartedAt || s.agendaPausedElapsed != null) return;
+        /* Server clock transitions arrive via poll; the local tick
+           is fallback only, so recovery never double-moves. */
+        if (!s || s.clockSource === "server") return;
+        if (s.role !== "host" || !s.agenda || !s.agendaStartedAt || s.agendaPausedElapsed != null) return;
         var elapsed = agendaElapsedSec(s);
         var idx = s.agenda.steps.findIndex(function (st) {
             return st.start != null && st.end != null && elapsed >= st.start && elapsed < st.end;
@@ -9922,6 +10027,16 @@
                 (elapsed != null ? "; elapsed " + fmtClock(elapsed) : ""));
             if (step.note) lines.push("Step note: " + step.note);
         }
+        if (s.serverClock) {
+            lines.push("Agenda clock: server-authoritative, "
+                + (s.serverClock.running ? "running" : "paused")
+                + ", elapsed " + fmtClock(s.serverClock.elapsed)
+                + ", step " + (s.serverClock.step || "none")
+                + " of " + s.serverClock.of
+                + ". Pace events queue for your next turn; timed steps are a pacing guide, not a script — linger where discovery is happening, compress elsewhere; Stay/Next tallies advise, completion never measures success.");
+        } else if (s.clockSource === "local") {
+            lines.push("Agenda clock: host-device fallback timer (server clock unavailable).");
+        }
         lines.push(focus
             ? "Current shared widget topic: " + focus.topicId + " — " + topicLabel(focus.topicId) +
                 " (focus sequence " + focus.seq + ")"
@@ -10293,6 +10408,16 @@
         if (step) {
             lines.push("Current step: " + (focus.stepIndex + 1) + " of " + s.agenda.steps.length +
                 " — " + step.activity);
+        }
+        if (s.serverClock) {
+            lines.push("Agenda clock: server-authoritative, "
+                + (s.serverClock.running ? "running" : "paused")
+                + ", elapsed " + fmtClock(s.serverClock.elapsed)
+                + ", step " + (s.serverClock.step || "none")
+                + " of " + s.serverClock.of
+                + ". Pace events queue for your next turn; timed steps are a pacing guide, not a script — linger where discovery is happening, compress elsewhere; Stay/Next tallies advise, completion never measures success.");
+        } else if (s.clockSource === "local") {
+            lines.push("Agenda clock: host-device fallback timer (server clock unavailable).");
         }
         lines.push(focus
             ? "Current shared widget topic: " + focus.topicId + " — " + topicLabel(focus.topicId) +
@@ -13499,7 +13624,10 @@
             if (!clock || !s.agenda) return;
             var elapsed = agendaElapsedSec(s);
             clock.textContent = elapsed == null ? "" :
-                "Agenda clock " + fmtClock(elapsed) + (s.agendaPausedElapsed != null ? " (paused)" : "");
+                "Agenda clock " + fmtClock(elapsed)
+                + (s.agendaPausedElapsed != null ? " (paused)" : "")
+                + (s.clockSource === "server" ? " · server clock"
+                    : s.clockSource === "local" ? " · host-device timer (server clock unavailable)" : "");
         };
         updateClock();
         if (ui.clockTimer) clearInterval(ui.clockTimer);
@@ -13622,6 +13750,8 @@
         richPromptContextText: richPromptContextText, shuffledExplorationText: shuffledExplorationText, groupSharedRatingsPromptText: groupSharedRatingsPromptText, promptContextFor: promptContextFor, oneFlushPipelineText: oneFlushPipelineText,
         agendaFromPromptOpts: agendaFromPromptOpts, promptFocusInstruction: promptFocusInstruction,
         roomStateForLlm: roomStateForLlm, applyLlmReply: applyLlmReply,
+        serverClockStepAt: serverClockStepAt, applyServerClock: applyServerClock,
+        clockStepsMetadata: clockStepsMetadata,
         stripForSpeech: stripForSpeech, speakText: speakText,
         focusTopic: focusTopic, openAgendaRoom: openAgendaRoom,
         allowPendingFocus: allowPendingFocus, rejectPendingFocus: rejectPendingFocus,

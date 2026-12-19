@@ -1939,6 +1939,70 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.match(roomSrc, /Room full at/);
   }
 
+  // Server agenda clock (Jason, 2026-12-19): step math, transition
+  // dedupe, client convergence without host, breakout non-move,
+  // relay/MCP source contract (PHP has no CLI on the VM).
+  {
+    const steps = [
+      { start: 0, end: 300, topic_id: "xqu0001", label: "Opening" },
+      { start: 300, end: 900, topic_id: "xqu0076", label: "Mortality" },
+    ];
+    assert.strictEqual(room.serverClockStepAt(steps, 0), 0);
+    assert.strictEqual(room.serverClockStepAt(steps, 299), 0);
+    assert.strictEqual(room.serverClockStepAt(steps, 300), 1,
+      "boundary lands in the next step");
+    assert.strictEqual(room.serverClockStepAt(steps, 5000), 1,
+      "past the end stays on the last step");
+
+    const late = new room.Session("client");
+    late.me = "guest-late"; late.hostId = "host-1"; late.agenda = agenda;
+    late.questions = room.agendaQuestions(agenda); late.admitted = true;
+    const clock = { source: "server", running: true, elapsed: 320,
+      step_index: 1, step: 2, of: 2, window: [300, 900],
+      topic_id: "xqu0076", label: "Mortality", transition_seq: 3,
+      finished: false };
+    assert.strictEqual(room.applyServerClock(late, clock), true);
+    assert.strictEqual(late.focus.topicId, "xqu0076",
+      "late/admitted phone converges on server step without host tick");
+    assert.strictEqual(late.clockSource, "server");
+    // Same transition replayed: no double move.
+    late.focus = { topicId: "xqu0001", stepIndex: 0, seq: late.focusSeq, source: "host" };
+    room.applyServerClock(late, clock);
+    assert.strictEqual(late.focus.topicId, "xqu0001",
+      "transition sequence dedupes — fallback recovery never double-moves");
+    // Paused clock carries elapsed, no focus move.
+    room.applyServerClock(late, Object.assign({}, clock,
+      { running: false, elapsed: 320, transition_seq: 3 }));
+    assert.strictEqual(late.agendaPausedElapsed, 320);
+
+    const fs = require("node:fs");
+    const relaySrc2 = fs.readFileSync(
+      "site-tree/public_html/hosted/api/relay.php", "utf8");
+    const clockSrc = fs.readFileSync(
+      "site-tree/public_html/hosted/api/clock-lib.php", "utf8");
+    const libSrc = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
+    const mcpSrc = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+    assert.match(relaySrc2, /action === 'clock'/);
+    assert.match(relaySrc2, /'clock' => \$admitted \? clock_state/,
+      "waiting seats receive no clock state");
+    assert.match(relaySrc2, /Only the host can run the agenda clock/);
+    assert.match(clockSrc, /UNIQUE\(room, transition_seq\)/,
+      "pace events dedupe per transition");
+    assert.match(clockSrc, /picked_up = 0/);
+    assert.match(clockSrc, /'heard_proof' => false/);
+    assert.match(clockSrc, /Manual move re-anchors/);
+    assert.ok(!/profile|rating/i.test(
+      clockSrc.replace(/Names, ratings, profiles[\s\S]*?sealed/, "")),
+      "clock store carries no profile/rating material");
+    assert.match(libSrc, /cap_pickup_pace/);
+    assert.match(libSrc, /relay_room/);
+    assert.match(mcpSrc, /picked_up_pace_events/);
+    assert.match(mcpSrc, /agenda_clock/);
+    assert.match(roomSrc, /server clock unavailable — host-device timer/i);
+    assert.match(roomSrc, /applyServerClock\(self, res\.clock\)/);
+  }
+
+
   room._setMcpTransport(null);
   room._ui.session = null;
   room._ui.mcp = null;

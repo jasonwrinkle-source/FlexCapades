@@ -1341,10 +1341,13 @@ function call_tool(string $name, array $args, array $auth): array {
         if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
         $room = $resolved['room'];
         $picked = cap_pickup_comments($room['room_id']);
+        $pace = cap_pickup_pace($room);
         $tabletopResponses = cap_pickup_tabletop_responses($room['room_id']);
         $sinceSeq = isset($args['since_seq']) ? (int)$args['since_seq'] : null;
         $status = cap_room_public($room, $sinceSeq) + ['decisions' => $room['decisions'],
             'picked_up_comments' => $picked,
+            'agenda_clock' => $pace['clock'],
+            'picked_up_pace_events' => $pace['pace_events'],
             'tabletop_responses' => $tabletopResponses];
         $commentText = '';
         foreach ($picked as $c) {
@@ -1361,6 +1364,21 @@ function call_tool(string $name, array $args, array $auth): array {
                     ? $tr['notation'] . ' rolled [' . implode(',', $tr['values']) . '] total ' . $tr['total'] . ' (' . $tr['mode'] . ')'
                     : (!empty($tr['choice_label']) ? $tr['choice_label'] : 'own action') . (!empty($tr['text']) ? ' — ' . $tr['text'] : ''))
                 . '.';
+        }
+        $paceText = '';
+        foreach ($pace['pace_events'] as $pe) {
+            $paceText .= ' Pace event: step ' . (int)$pe['step'] . ' of '
+                . (int)$pe['of'] . ' (' . ($pe['label'] ?: 'untitled step')
+                . '), elapsed ' . $pe['elapsed'] . 's, over_by '
+                . $pe['over_by'] . 's — the phones moved to this step; '
+                . 'catch the conversation up, linger/compress by judgment.';
+        }
+        if (is_array($pace['clock'])) {
+            $paceText .= ' Agenda clock: server, '
+                . ($pace['clock']['running'] ? 'running' : 'paused')
+                . ', elapsed ' . $pace['clock']['elapsed'] . 's, step '
+                . ($pace['clock']['step'] ?? 'none') . ' of '
+                . $pace['clock']['of'] . '.';
         }
         $participants = $status['participants'] ?? null;
         $participantText = ' Participants: not reported by host phone yet.';
@@ -1423,7 +1441,7 @@ function call_tool(string $name, array $args, array $auth): array {
                         . ', reason_sync=' . $status['reason_sync']['state']
                         . ', focus events to seq ' . $room['seq']
                         . ', host acked to ' . $room['acked_seq'] . '.'
-                        . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $commentText]],
+                        . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $commentText]],
                 'structuredContent' => $status];
     }
     if ($name === 'update_room_config') {

@@ -1740,6 +1740,58 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
    (host_comment) and the facilitator picks them up by reading
    room_status, which marks them picked_up so each comment is
    delivered to the LLM once. Veiled senders arrive anonymous. */
+
+/* Server agenda clock pace events (Jason, 2026-12-19): the relay
+   owns timing; boundaries queue pace events the facilitator picks
+   up exactly once by reading room_status. Pickup proves delivery
+   to this tool result, never that the LLM heard or acted. The
+   latest transition also lands in canonical focus state so
+   room_sync.confirmed_topic_id follows the phones even while the
+   host device sleeps. Breakout subgroup connections carry no
+   whole-room clock. */
+function cap_pickup_pace(array $room): array {
+    $empty = ['clock' => null, 'pace_events' => []];
+    $relayRoom = $room['relay_room'] ?? null;
+    if (!empty($room['breakout']) || !is_string($relayRoom)
+        || !preg_match('/^[A-Za-z0-9-]{4,64}$/', $relayRoom)
+        || !class_exists('SQLite3')) return $empty;
+    $clockLib = __DIR__ . '/../hosted/api/clock-lib.php';
+    $dbFile = dirname(__DIR__, 3) . '/capades-data/sentinel_relay.db';
+    if (!is_file($clockLib) || !is_file($dbFile)) return $empty;
+    require_once $clockLib;
+    try {
+        $db = new SQLite3($dbFile);
+        $db->busyTimeout(5000);
+        $picked = clock_pickup_pace($db, $relayRoom);
+        $db->close();
+    } catch (Throwable $e) {
+        return $empty;
+    }
+    $events = $picked['pace_events'] ?? [];
+    if ($events) {
+        $latest = end($events);
+        $topicId = $latest['topic_id'] ?? null;
+        if (is_string($topicId) && $topicId !== '') {
+            cap_store_update('rooms', function (array &$store) use ($room, $topicId) {
+                $roomId = $room['room_id'];
+                if (!isset($store['rooms'][$roomId])) return null;
+                $current = $store['rooms'][$roomId]['current_focus'] ?? null;
+                if (is_array($current)
+                    && ($current['topic_id'] ?? null) === $topicId
+                    && ($current['source'] ?? '') === 'timer') return null;
+                $event = cap_append_focus_event(
+                    $store['rooms'][$roomId], $room['skin'], $topicId, 'timer');
+                $store['rooms'][$roomId]['decisions'][(string)$event['seq']] = 'approve';
+                $store['rooms'][$roomId]['acked_seq'] = max(
+                    (int)$store['rooms'][$roomId]['acked_seq'], $event['seq']);
+                $store['rooms'][$roomId]['current_focus'] = $event;
+                return $event;
+            });
+        }
+    }
+    return ['clock' => $picked['clock'] ?? null, 'pace_events' => $events];
+}
+
 function cap_pickup_comments(string $roomId): array {
     return cap_store_update('rooms', function (array &$store) use ($roomId) {
         if (!isset($store['rooms'][$roomId])) return [];
@@ -1810,13 +1862,16 @@ function cap_handle_room(array $body): void {
             // A subgroup connection carries no whole-room config.
             $initialConfig = null;
         }
+        $relayRoom = isset($body['room_code']) && is_string($body['room_code'])
+            && preg_match('/^[A-Za-z0-9-]{4,64}$/', $body['room_code'])
+            ? $body['room_code'] : null;
         $ttl = isset($body['ttl_seconds']) ? (int)$body['ttl_seconds'] : CAP_ROOM_TTL_DEFAULT;
         $ttl = max(300, min(CAP_ROOM_TTL_MAX, $ttl));
         $hostSecret = cap_token(32);
         $bindSecret = cap_token(24);
         $room = cap_store_update('rooms', function (array &$store) use (
                 $skin, $hostProfile, $agenda, $ttl, $hostSecret, $bindSecret,
-                $ageGateAttested, $initialConfig, $breakout) {
+                $ageGateAttested, $initialConfig, $breakout, $relayRoom) {
             cap_prune_rooms($store);
             do { $code = cap_room_code(); } while (cap_room_by_code($store, $code));
             $room = [
@@ -1835,7 +1890,7 @@ function cap_handle_room(array $body): void {
                 'seq' => 0, 'acked_seq' => 0, 'events' => [], 'decisions' => [],
                 'current_focus' => null, 'current_reasons' => null,
                 'config' => $initialConfig, 'config_seq' => 0, 'config_client_seq' => 0,
-                'breakout' => $breakout,
+                'breakout' => $breakout, 'relay_room' => $relayRoom,
             ];
             $store['rooms'][$room['room_id']] = $room;
             return $room;
