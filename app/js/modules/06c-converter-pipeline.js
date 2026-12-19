@@ -619,10 +619,10 @@
                 Edit profile) and only that person can claim it. Leave it blank
                 for a one-time bearer offer, e.g. printed on a sync card.
                 First time: register your signing key with Steward (/profile key).</p>
-                <label>Recipient key (optional) <input type="text" data-offer-key autocomplete="off" style="width:100%"/></label>
+                <label>Recipient key (optional)<input type="text" data-offer-key autocomplete="off"/></label>
                 <p><button type="button" data-offer-make class="action-btn primary">Make offer QR</button>
                 <button type="button" data-offer-copy-keys>Copy my key codes</button></p>
-                <img alt="Discord profile offer QR code" style="width:min(80vw,420px);height:auto;display:none;margin:0 auto"/>
+                <img alt="Discord profile offer QR code" style="width:min(72vw,360px);height:auto;display:none;margin:0 auto"/>
                 <p class="sx-offer-status" role="status"></p>
                 <div><button type="button" data-offer-download hidden>Download QR PNG</button>
                 <button type="button" data-offer-close>Done</button></div>`;

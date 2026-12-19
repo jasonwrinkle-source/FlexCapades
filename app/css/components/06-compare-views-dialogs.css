@@ -391,3 +391,13 @@ body[data-sx-view] main.shell>.workspace{display:none!important}
 .scribe-advanced-details .sx-ai-disclosure-body{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));align-items:start}
 .narration-voice-details{flex:1 1 260px}
 .narration-voice-body{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* QR authenticate / Discord offer dialogs (2026-12-19): native
+   dialog with bounded height and its own scroll; block label so
+   the key input never overlays the explanatory text. */
+dialog.sx-qr-sync-dialog{max-width:min(92vw,560px);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line,#334155);border-radius:14px;background:var(--panel,#0f172a);color:var(--ink,#e2e8f0);padding:18px 20px;box-sizing:border-box}
+dialog.sx-qr-sync-dialog::backdrop{background:rgba(2,6,23,.7)}
+dialog.sx-qr-sync-dialog h2{margin:0 0 10px}
+dialog.sx-qr-sync-dialog p{line-height:1.45;margin:0 0 12px}
+dialog.sx-qr-sync-dialog label{display:grid;gap:6px;margin:0 0 12px;font-weight:600}
+dialog.sx-qr-sync-dialog input{box-sizing:border-box;width:100%;padding:9px 10px;border-radius:8px}
+dialog.sx-qr-sync-dialog img{max-width:100%}
