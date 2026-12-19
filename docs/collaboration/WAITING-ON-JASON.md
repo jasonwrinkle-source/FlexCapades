@@ -2,11 +2,11 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-17 (Clawdia). 27 of 27 skins research-grounded; Polis unified integration landed (117 topics/372 poles/1,214 reasons) after package 2026-12-16_2353, so 2353 predates it — 2353 is stale; hold the pull -- fresh package after current landings (Sex carry, Batch 2, Nous validation, case-first prompt, Steward Phase A+B), one pull. Geometry splits/merges + oversize carry landed both repos, validated.
+Last updated: 2026-12-19 (Clawdia). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason. Case-first + Steward Phase A+B landed 2026-12-17, Sex/Nous carries landed, Batch 2 closed, Batch 5 implemented, Oikos hybrid validated; package 2026-12-16_2353 is stale, do not pull it — one fresh package, one pull.
 
 ## Needs you now
 
-- **Deploy pull** -- hold package 2026-12-16_2353: it predates Polis unified integration and tonight's rulings/landings. Fresh package after current landings, one pull with MD5 command in chat.
+- **Deploy pull** -- do not pull stale package 2026-12-16_2353. Gate landings are in; yours is one pull of the fresh package with MD5 command in chat when handed over.
 
 ## Someday — no clock on any of these
 
@@ -15,6 +15,7 @@ Last updated: 2026-12-17 (Clawdia). 27 of 27 skins research-grounded; Polis unif
 - **The watch track.** Whether GibberWear parks or proceeds is a direction call that is yours to make eventually.
 - **Roster freemium.** After a real purchase exists, confirm the exact Patreon purchase field.
 - **Wave 2 deck** — opt-in, classic default; probe/retire decided later per your 2026-12-16 ruling.
+- **Discord bot** — core merged; yours when ready: create Discord app/bot, token via VM environment only, TTS command. Dec 21 reconciles/reports; nothing due by then.
 
 ## Not waiting on you
 
