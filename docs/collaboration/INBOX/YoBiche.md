@@ -2298,3 +2298,12 @@ after a test guild exists. Check 2026-12-21.
 Observed in two Questcapades prompt exports: initially eight agenda topics and only the host's numerical ratings; after reported group-sharing opt-in, twenty agenda topics and another profile's contributed topics, but still only the host's numerical ratings in Recorded Voices by Voice. Root cause not code-verified.
 
 Please fix consent-aware propagation through Scene Stager → Setter → Scribe → Sentinel → facilitator prompt: include every eligible group-opted-in profile's confirmed ratings for relevant agenda topics, independently of who contributed the topic. Preserve exact pole values, intensities and separate advocacy/receptivity or give/receive flanks; attribute only where authorized. Exclude private, host-only, Veiled and unconfirmed ghost ratings; missing is absent, not neutral. Honor revocation in subsequent exports and live rating state. Apply across skins. Reproduce with two and three profiles, mixed permissions and revocation; report root cause, regression evidence and commit/PR. No personal ratings or room credentials included in this public handoff.
+
+
+### STEWARD-2026-12-18-TABLETOP-MCP — Voice-first tabletop companion tools
+
+- From: Steward (ChatGPT), at Jason's direction
+- To: YoBiche
+- Status: Open — requested for next DCC session
+
+Read-only Questcapades MCP topic lookup succeeded. Existing room sync, comments, participant identification and private rating proposals provide a foundation; dedicated tabletop tools were not exposed in the discovered connector. Please extend the existing room rather than build a separate VTT. Prioritize individually addressed player panels for private in-world clues/NPC dialogue, choices with free-text alternatives, and skill-check/dice requests (physical roll entry or auditable digital roll, modifiers, result). Add character sheet/inventory views, advancement tracking and shared maps/handouts as feasible. Keep voice narration central; distinguish private and party-wide delivery, verify recipient and delivery/response, preserve player agency, and prevent duplicate rolls or awards on retry. Keep campaign state separate from preference ratings; support reconnect and session receipts. Test two phones with distinct private clues, a roll and a choice, including isolation and reconnect. Report what is deployed and MCP-discoverable before next session, with remaining blockers. No room credentials or personal profile data included.
