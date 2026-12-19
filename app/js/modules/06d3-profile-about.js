@@ -855,7 +855,7 @@
             (function () {
                 const box = e.byId("profileDetailsIdentity"), text = e.byId("profileDetailsIdentityText"), promote = e.byId("profileDetailsIdentityPromote");
                 if (!box || !text || !promote) return;
-                promote.checked = !1;
+                promote.checked = Boolean(Hy && sxProfileIdentity(Hy) && (sxProfileIdentity(Hy).defaultsSticky || (wt[Hy] === sxProfileIdentity(Hy).defaultName && String(nt[Hy] || "") === sxProfileIdentity(Hy).defaultAbout)));
                 if (!Hy) { box.hidden = !0; text.textContent = ""; return; }
                 const ident = sxProfileIdentity(Hy);
                 box.hidden = !1;
@@ -916,7 +916,8 @@
                     defaultName: promoteIdentity ? n : identBefore ? identBefore.defaultName : n,
                     defaultAbout: promoteIdentity ? h : identBefore ? identBefore.defaultAbout : h,
                     gender: i.slice(),
-                    pronouns: q
+                    pronouns: q,
+                    defaultsSticky: promoteIdentity
                 };
                 const identChanged = !identBefore || JSON.stringify(profileIdentities[l]) !== JSON.stringify(identBefore);
                 return wt[l] = n, rt[l] = i, ot[l] = a, st[l] = r, sxSelfLabels[l] = sxLabels, pz[l] = q, lt[l] = o, ct[l] = s, dt[l] = c,
@@ -929,7 +930,7 @@
             const y = sxAllocateProfileId(n);
             SX_PROFILE_RECORD_LISTS.forEach(e => e[y] = {}), wt[y] = n, rt[y] = i, ot[y] = a, st[y] = r, sxSelfLabels[y] = sxLabels, pz[y] = q, lt[y] = o, ct[y] = s,
             dt[y] = c, ut[y] = p, nt[y] = h, it[y] = g, vpt[y] = d, vht[y] = !1, profileUuids[y] = makeProfileUuid(), sampleProfileFlags[y] = !1,
-            profileIdentities[y] = { id: profileUuids[y], defaultName: n, defaultAbout: h, gender: i.slice(), pronouns: q },
+            profileIdentities[y] = { id: profileUuids[y], defaultName: n, defaultAbout: h, gender: i.slice(), pronouns: q, defaultsSticky: promoteIdentity },
             sxTouchProfile(y), sxAdoptDraftRatings(y),
             sxAutoSelect(y), sxActivateProfile(y, {
                 blankStart: !0

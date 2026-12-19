@@ -113,7 +113,7 @@ function makeCtx(skin) {
     // Legacy payload without identity: defaults fall back to
     // profileName/aboutMe/gender/pronouns, UUID preserved.
     const legacy = SX.sxIdentityFromPayload({ profileName: "Legacy", aboutMe: "Old about", gender: ["man"], pronouns: "He/Him", profileUuid: ID_B });
-    assert.deepEqual(JSON.parse(JSON.stringify(legacy)), { id: ID_B, defaultName: "Legacy", defaultAbout: "Old about", gender: ["man"], pronouns: "He/Him" });
+    assert.deepEqual(JSON.parse(JSON.stringify(legacy)), { id: ID_B, defaultName: "Legacy", defaultAbout: "Old about", gender: ["man"], pronouns: "He/Him", defaultsSticky: false });
     assert.equal(SX.sxIdentityFromPayload({}), null, "no name and no id is not an identity");
     console.log("core identity helpers: create/dedupe/defaults/sample-exclusion passed");
 }

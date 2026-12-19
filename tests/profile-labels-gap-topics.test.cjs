@@ -121,3 +121,17 @@ assert.equal(JSON.stringify(ctx.sxSuggestedSelfLabels("p1")), '["archetype:brat"
   }
 }
 console.log("profile-labels-gap-topics: PASS");
+
+// Map archetype labels outside Sex + sticky defaults (2026-12-19).
+{
+  const pickers2 = readFileSync(join(root, "app/js/modules/06d2a-identity-pickers.js"), "utf8");
+  assert.match(pickers2, /map-archetype:/, "map archetype label keys");
+  assert.match(pickers2, /This map's archetypes/, "archetype picker outside Sex");
+  assert.ok(!pickers2.includes('field.hidden = "sexcapades" !== skin'), "labels no longer Sex-only");
+  const about = readFileSync(join(root, "app/js/modules/06d3-profile-about.js"), "utf8");
+  assert.match(about, /defaultsSticky: promoteIdentity/, "promote choice stored on save");
+  assert.match(about, /promote\.checked = Boolean\(Hy && sxProfileIdentity\(Hy\)/, "promote checkbox restored on open");
+  const state = readFileSync(join(root, "app/js/modules/02j-profile-state.js"), "utf8");
+  assert.match(state, /defaultsSticky: Boolean\(src\.defaultsSticky\)/, "sticky flag survives identity normalize");
+}
+console.log("profile-labels-gap-topics: ok");

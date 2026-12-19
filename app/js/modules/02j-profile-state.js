@@ -559,7 +559,8 @@
                 defaultName: defaultName || "Profile",
                 defaultAbout: sxCleanIdentityAbout(null != src.defaultAbout ? src.defaultAbout : null != src.about ? src.about : null != raw.aboutMe ? raw.aboutMe : ""),
                 gender: sxCleanIdentityGenders(null != src.gender ? src.gender : raw.gender),
-                pronouns: String(null != src.pronouns ? src.pronouns : raw.pronouns || "").trim().slice(0, 60)
+                pronouns: String(null != src.pronouns ? src.pronouns : raw.pronouns || "").trim().slice(0, 60),
+                defaultsSticky: Boolean(src.defaultsSticky)
             };
         }
         function sxIdentityFromPayload(payload, opts = {}) {
@@ -583,7 +584,8 @@
                 defaultName: sxCleanIdentityName(stored.defaultName || wt[id] || "Profile"),
                 defaultAbout: sxCleanIdentityAbout(null != stored.defaultAbout ? stored.defaultAbout : nt[id] || ""),
                 gender: sxCleanIdentityGenders(rt[id]),
-                pronouns: String(pz[id] || "").trim().slice(0, 60)
+                pronouns: String(pz[id] || "").trim().slice(0, 60),
+                defaultsSticky: Boolean(stored.defaultsSticky)
             };
         }
         function sxSetProfileIdentity(id, identity) {

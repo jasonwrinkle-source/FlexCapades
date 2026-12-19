@@ -513,7 +513,7 @@
         }
         function sxIdentityPlacardText(e) {
             const t = sxGenderLabelsText(rt[e]), n = sxOrientationLabelsText(ot[e]), i = sxRoleLabelsText(st[e]), a = sxNormalizeAgeText(lt[e]);
-            const sxLabels = "sexcapades" === String(profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase() ? sxSelfLabelsText(sxSelfLabels[e]) : "";
+            const sxSkin = String(profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); const sxLabels = sxSelfLabelsText(sxNormalizeSelfLabels(sxSelfLabels[e]).filter(v => "sexcapades" === sxSkin ? !v.startsWith("map-archetype:") : v.startsWith(`map-archetype:${sxSkin}:`)));
             return [ t || "Gender not set", n || "Orientation not set", i ? `Roles: ${i}` : "", sxLabels ? `I call myself: ${sxLabels} (self-declared, unrated)` : "", a ? `Age ${a}` : "", sxNormalizeLocationText(ct[e]) ].filter(Boolean).join(" · ");
         }
         function sxCanRunProfileAction(e, t, n) {

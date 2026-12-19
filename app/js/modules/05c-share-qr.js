@@ -767,8 +767,8 @@
                 // Self-declared "I call myself" labels (2026-12-17):
                 // unrated, never scored; Sex profiles only, so they
                 // never leak unlabelled into vanilla exports.
-                ...(("sexcapades" === (profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades")) && "function" == typeof sxNormalizeSelfLabels && sxNormalizeSelfLabels(sxSelfLabels[e]).length ? {
-                    selfDeclaredLabels: sxNormalizeSelfLabels(sxSelfLabels[e]),
+                ...((() => { const skin = String(profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades").toLowerCase(); const labels = "function" == typeof sxNormalizeSelfLabels ? sxNormalizeSelfLabels(sxSelfLabels[e]).filter(v => "sexcapades" === skin ? !v.startsWith("map-archetype:") : v.startsWith(`map-archetype:${skin}:`)) : []; return labels.length ? { selfDeclaredLabels: labels } : null; })() ? {
+                    selfDeclaredLabels: (() => { const skin = String(profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades").toLowerCase(); return sxNormalizeSelfLabels(sxSelfLabels[e]).filter(v => "sexcapades" === skin ? !v.startsWith("map-archetype:") : v.startsWith(`map-archetype:${skin}:`)); })(),
                     selfDeclaredLabelsNote: "Self-declared labels (I call myself) — unrated, never used in scoring or matching."
                 } : {}),
                 age: sxNormalizeAgeText(lt[e]),

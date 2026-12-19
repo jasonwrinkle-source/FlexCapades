@@ -717,11 +717,16 @@
             const t = Array.isArray(e) ? e : [ e ], n = [];
             return t.forEach(e => {
                 const t = String(e || "").trim().toLowerCase();
-                Object.prototype.hasOwnProperty.call(SX_SELF_LABELS, t) && !n.includes(t) && n.push(t);
+                (Object.prototype.hasOwnProperty.call(SX_SELF_LABELS, t) || /^map-archetype:[a-z0-9-]+:[a-z0-9-]+$/.test(t)) && !n.includes(t) && n.push(t);
             }), n;
         }
         function sxSelfLabelsText(e, t = ", ") {
-            return sxNormalizeSelfLabels(e).map(e => SX_SELF_LABELS[e].label).join(t);
+            return sxNormalizeSelfLabels(e).map(v => {
+                if (SX_SELF_LABELS[v]) return SX_SELF_LABELS[v].label;
+                const key = v.split(":")[2] || "";
+                const entry = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES || {})[key];
+                return (entry && entry.name) || key.split("-").map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(" ");
+            }).join(t);
         }
         // Suggestions from archived retired-topic ratings: the
         // highest-rated poles (positive only, up to three per
@@ -750,9 +755,24 @@
             const field = e.byId("profileDetailsSelfLabelsField"), box = e.byId("profileSelfLabels");
             if (!field || !box) return;
             const skin = String((pid && profileSkins[pid]) || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase();
-            field.hidden = "sexcapades" !== skin;
-            if (field.hidden) { box.innerHTML = ""; return; }
             const selected = new Set(sxNormalizeSelfLabels(pid ? sxSelfLabels[pid] : []));
+            const note = field.querySelector(".profile-self-labels-note");
+            if ("sexcapades" !== skin) {
+                // Outside Sex (Jason, 2026-12-19): "I call myself" is
+                // this map's archetypes, self-selected, unrated.
+                const samples = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || {};
+                const archetypes = Object.keys(samples).filter(k => samples[k] && samples[k].kind !== "sample" && samples[k].payload && samples[k].payload.ratings);
+                field.hidden = !archetypes.length;
+                if (field.hidden) { box.innerHTML = ""; return; }
+                if (note) note.textContent = "Self-selected archetype labels for this map, unrated — never used in scoring or matching.";
+                n(box, `<fieldset class="profile-self-labels-group"><legend>This map's archetypes</legend>${archetypes.map(k => {
+                    const v = `map-archetype:${skin}:${k}`;
+                    return `<label class="profile-self-label"><input type="checkbox" data-self-label="${sxEscapeHtmlText(v)}"${selected.has(v) ? " checked" : ""}/> ${sxEscapeHtmlText(samples[k].name || k)}</label>`;
+                }).join("")}</fieldset>`);
+                return;
+            }
+            field.hidden = !1;
+            if (note) note.textContent = "Self-declared labels, unrated — never used in scoring or matching. Sex map only.";
             const suggested = new Set(sxSuggestedSelfLabels(pid));
             n(box, (suggested.size ? `<p class="profile-self-labels-suggestion">Suggested from your archived ratings on the retired topics — pre-checked for you to confirm or uncheck. Nothing was converted automatically.</p>` : "") +
                 SX_SELF_LABEL_GROUPS.map(g => `<fieldset class="profile-self-labels-group"><legend>${sxEscapeHtmlText(g.source)}</legend>${g.labels.map(([ v, label ]) => {
@@ -763,7 +783,10 @@
         function sxReadSelfLabelSelection() {
             const field = e.byId("profileDetailsSelfLabelsField"), box = e.byId("profileSelfLabels");
             if (!box || (field && field.hidden)) return null; // vanilla surface: leave stored labels untouched
-            return sxNormalizeSelfLabels([ ...box.querySelectorAll("[data-self-label]:checked") ].map(el => el.dataset.selfLabel));
+            const picked = [ ...box.querySelectorAll("[data-self-label]:checked") ].map(el => el.dataset.selfLabel);
+            const shown = new Set([ ...box.querySelectorAll("[data-self-label]") ].map(el => el.dataset.selfLabel));
+            const kept = sxNormalizeSelfLabels(typeof Hy !== "undefined" && Hy ? sxSelfLabels[Hy] : []).filter(v => !shown.has(v));
+            return sxNormalizeSelfLabels([ ...kept, ...picked ]);
         }
         const ev = [ ...e.all("[data-profile-info]") ];
         function sxSetProfileInfoOpen(t, n, i = !1) {
