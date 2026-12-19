@@ -76,3 +76,16 @@ test('key codes roundtrip; claim nonce one-time; profile found by id+skin', asyn
   assert.equal(await store.findByProfileId('g1', 'pid-1', 'forescapades'), null);
   assert.equal(await store.findByProfileId('g1', 'other', 'questcapades'), null);
 });
+
+test('avatar thumbnail extracted from profile photos', async () => {
+  const { extractAvatar } = await import('../src/profile.js');
+  const png = Buffer.from([137, 80, 78, 71]);
+  const profile = { app: 'capades', version: 17, skin: 'questcapades',
+    profileName: 'Jason', identity: { id: 'pid-1' }, ratings: {},
+    photos: [{ data: `data:image/png;base64,${png.toString('base64')}` }] };
+  const avatar = extractAvatar(Buffer.from(JSON.stringify(profile)));
+  assert.equal(avatar.name, 'avatar.png');
+  assert.deepEqual(avatar.buf, png);
+  const bare = { ...profile, photos: [] };
+  assert.equal(extractAvatar(Buffer.from(JSON.stringify(bare))), null);
+});

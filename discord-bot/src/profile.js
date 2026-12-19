@@ -221,3 +221,22 @@ export class ProfileStore {
     return out;
   }
 }
+
+// Avatar thumbnail for Discord embeds: first photo of the first profile
+// in the stored export (avatar rides photos[0]), as a file buffer.
+// Returns null when the profile carries no picture.
+export function extractAvatar(profileBuf, profileName = 'profile.capadesio') {
+  try {
+    const meta = parseProfileExport(profileBuf, profileName);
+    for (const pr of meta.profiles) {
+      const photo = (Array.isArray(pr.photos) ? pr.photos : [])
+        .find(ph => ph && typeof ph.data === 'string' && ph.data.startsWith('data:image/'));
+      if (!photo) continue;
+      const m = photo.data.match(/^data:(image\/(png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/);
+      if (!m) continue;
+      const ext = m[2] === 'jpeg' ? 'jpg' : m[2];
+      return { buf: Buffer.from(m[3], 'base64'), name: `avatar.${ext}`, mime: m[1] };
+    }
+  } catch { /* no avatar */ }
+  return null;
+}

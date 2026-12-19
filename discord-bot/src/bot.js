@@ -24,12 +24,12 @@ if (proxyUrl) {
   wsPkg.WebSocket = ProxiedWebSocket;
   globalThis.WebSocket = ProxiedWebSocket;
 }
-const { Client, GatewayIntentBits, SlashCommandBuilder, AttachmentBuilder } = await import('discord.js');
+const { Client, GatewayIntentBits, SlashCommandBuilder, AttachmentBuilder, EmbedBuilder } = await import('discord.js');
 const { joinVoiceChannel, createAudioPlayer, createAudioResource, AudioPlayerStatus } = await import('@discordjs/voice');
 import { execFile } from 'node:child_process';
 import { McpClient } from './mcp.js';
 import { assertVanillaRoom, anonymizeSignal, assignSubgroups, advanceTopic, RecordingGate, Floor } from './core.js';
-import { ProfileStore, canFetch } from './profile.js';
+import { ProfileStore, canFetch, extractAvatar } from './profile.js';
 import { OfferStore, parseOfferToken, parseKeyCode, sealProfile, pubFingerprint } from './offer.js';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,6 +37,18 @@ const profileDir = process.env.CAPADES_PROFILE_DIR ||
   join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'profiles');
 const profiles = new ProfileStore(profileDir);
 const offers = new OfferStore(profileDir);
+// Profile reply with the avatar as embed thumbnail (attachment://).
+// Returns { embeds, avatarFile } — avatarFile rides in files[].
+function profileEmbed(record, description) {
+  const avatar = extractAvatar(record.profileBuf, record.profileFile);
+  const embed = new EmbedBuilder()
+    .setTitle(record.name || 'Capades profile')
+    .setDescription(description)
+    .setFooter({ text: `Maps: ${(record.skins || [record.skin]).join(', ')} · ${record.ratingCount} ratings` });
+  if (avatar) embed.setThumbnail(`attachment://${avatar.name}`);
+  return { embeds: [embed],
+    avatarFile: avatar ? new AttachmentBuilder(avatar.buf, { name: avatar.name }) : null };
+}
 
 const token = process.env.DISCORD_TOKEN;
 if (!token) { console.error('DISCORD_TOKEN not set — operator creates the bot app/token; see README. Exiting.'); process.exit(2); }
@@ -175,9 +187,13 @@ async function profileCommand(ix, sub) {
       scope: ix.options.getString('scope') ?? 'private',
       skins: ix.options.getString('skins') ?? '',
     });
-    await ix.editReply(`Stored **${record.name}** — maps: ${(record.skins || [record.skin]).join(', ')} (${record.ratingCount} ratings${record.photoCount ? `, ${record.photoCount} photo${record.photoCount === 1 ? '' : 's'} embedded` : ''}) — scope: **${record.scope}**. ` +
+    const stored = await profiles.load(guildId, ix.user.id);
+    const shareDesc = `Stored — scope: **${record.scope}**. ` +
       (record.scope === 'private' ? 'Only you can fetch it: /profile get on your phone, save the file, import it in the app (Scan / Import).'
-        : 'Server members can fetch it with /profile get. Revoke anytime: /profile scope private, or /profile delete.'));
+        : 'Server members can fetch it with /profile get. Revoke anytime: /profile scope private, or /profile delete.');
+    const shareEmbed = profileEmbed(stored || record, shareDesc);
+    await ix.editReply({ content: '', embeds: shareEmbed.embeds,
+      files: shareEmbed.avatarFile ? [shareEmbed.avatarFile] : [] });
   } else if (sub === 'get') {
     const target = ix.options.getUser('user') ?? ix.user;
     const record = await profiles.load(guildId, target.id);
@@ -185,8 +201,11 @@ async function profileCommand(ix, sub) {
     if (!canFetch(record, ix.user.id)) return ix.reply({ content: 'That profile is private — only its owner can fetch it.', ephemeral: true });
     const files = [new AttachmentBuilder(record.profileBuf, { name: record.profileFile })];
     if (record.pictureBuf) files.push(new AttachmentBuilder(record.pictureBuf, { name: record.pictureFile }));
-    await ix.reply({ content: `**${record.name}** — maps: ${(record.skins || [record.skin]).join(', ')} (${record.ratingCount} ratings, scope ${record.scope}). Save the profile file on this device, then in the app: + → Scan / Import → choose the file.` +
-      (record.photoCount ? ' Photos ride inside the file and attach on import.' : record.pictureBuf ? ' Picture attached too — set it in profile details after import.' : ''), files, ephemeral: true });
+    const getEmbed = profileEmbed(record,
+      `Scope ${record.scope}. Save the profile file on this device, then in the app: + → Scan / Import → choose the file.` +
+      (record.photoCount ? ' Photos ride inside the file and attach on import.' : record.pictureBuf ? ' Picture attached too — set it in profile details after import.' : ''));
+    if (getEmbed.avatarFile) files.push(getEmbed.avatarFile);
+    await ix.reply({ content: '', embeds: getEmbed.embeds, files, ephemeral: true });
   } else if (sub === 'scope') {
     const meta = await profiles.setScope(guildId, ix.user.id, ix.options.getString('scope'));
     await ix.reply({ content: `Scope now **${meta.scope}** for **${meta.name}**.`, ephemeral: true });
@@ -229,8 +248,11 @@ async function profileCommand(ix, sub) {
     }
     await offers.claimNonce(guildId, offer.nonce, offer.exp);
     const sealed = sealProfile(record.profileBuf, recipientPub, { skin: offer.skin, name: record.name });
-    await ix.editReply({ content: `**${record.name}** (${offer.skin}) — sealed to your recipient key; only your device can open it. Save the file, then in the app: + → Scan / Import → choose it.`,
-      files: [new AttachmentBuilder(sealed, { name: 'sealed-profile.capadesio' })] });
+    const claimEmbed = profileEmbed(record,
+      `${offer.skin} — sealed to your recipient key; only your device can open it. Save the file, then in the app: + → Scan / Import → choose it.`);
+    await ix.editReply({ content: '', embeds: claimEmbed.embeds,
+      files: [new AttachmentBuilder(sealed, { name: 'sealed-profile.capadesio' }),
+        ...(claimEmbed.avatarFile ? [claimEmbed.avatarFile] : [])] });
   } else if (sub === 'offer') {
     await ix.deferReply({ ephemeral: true });
     const target = ix.options.getUser('user');
@@ -243,8 +265,11 @@ async function profileCommand(ix, sub) {
     const targetKeys = await offers.keysFor(guildId, target.id);
     if (!targetKeys?.recipientPub) throw new Error('that member has not registered a recipient key yet — they copy it from Edit profile and run /profile key');
     const sealed = sealProfile(record.profileBuf, targetKeys.recipientPub, { skin, name: record.name });
-    await target.send({ content: `**${record.name}** (${skin}) was offered to you in capades.io, sealed to your recipient key. Save the file, then in the app: + → Scan / Import → choose it.`,
-      files: [new AttachmentBuilder(sealed, { name: 'sealed-profile.capadesio' })] })
+    const offerEmbed = profileEmbed(record,
+      `${skin} was offered to you in capades.io, sealed to your recipient key. Save the file, then in the app: + → Scan / Import → choose it.`);
+    await target.send({ content: '', embeds: offerEmbed.embeds,
+      files: [new AttachmentBuilder(sealed, { name: 'sealed-profile.capadesio' }),
+        ...(offerEmbed.avatarFile ? [offerEmbed.avatarFile] : [])] })
       .catch(() => { throw new Error('could not DM that member — they may have DMs closed'); });
     await ix.editReply(`Offered **${record.name}** (${skin}) to <@${target.id}>, sealed to their key.`);
   } else if (sub === 'delete') {
