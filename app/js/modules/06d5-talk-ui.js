@@ -1,10 +1,12 @@
-        /* People/Talk/Room/Map regroup — THE layout (Jason,
-           2026-12-18: Talk layout only, classic retired).
+        /* Full-name view selector — THE layout (Jason,
+           2026-12-18: Talk layout only, classic retired;
+           2026-12-19: no People/Talk/Room/Map renaming layer).
            - Every entry lands here: no ui param, ?ui=talk, and old
              ?ui=classic links alike. No layout toggle remains.
            - Same menu items, same data-view-target routes, same
-             dialogs, no capability removed; Scene Stager (People)
-             first, view button names the group.
+             dialogs, no capability removed. The header button and
+             menu use each view's full name: Scene Stager, Scene
+             Setter, Scene Scribe, Scene Sentinel, Hypermap, Hot List.
            - ?ui=deck keeps its own surface and exits back here. */
         !function () {
             "use strict";
@@ -14,16 +16,11 @@
             } catch (err) { uiParam = null; }
             var talkMode = uiParam !== "deck"; /* classic retired; old ?ui=classic links land in Talk */
 
-            /* Group membership by existing view target. Order inside a
-               group is the order items appear in the regrouped menu. */
-            /* Scene Stager first (Jason, 2026-12-18): staging the
-               room is the first thing a host does. */
-            var GROUPS = [
-                { name: "People", hint: "Profiles & groups", targets: ["scout"] },
-                { name: "Talk", hint: "Prepare & facilitate", targets: ["setter", "scribe", "pasteback"] },
-                { name: "Room", hint: "Live together", targets: ["safety"] },
-                { name: "Map", hint: "See & review", targets: ["map", "list"] }
-            ];
+            /* One flat selector in flow order, no group headers
+               renaming the views. Scene Stager first (Jason,
+               2026-12-18): staging the room is the first thing a
+               host does. */
+            var VIEW_ORDER = ["scout", "setter", "scribe", "safety", "map", "list", "pasteback"];
             /* Descriptor (small line) per target in Talk mode. The
                strong name stays the classic view name so nothing a
                person already knows disappears. */
@@ -34,20 +31,12 @@
                 safety: "Live room, widget & check-ins",
                 map: "The visual map, branch by branch",
                 list: "Review / edit ratings",
-                scout: "Room opens, QR to join · casting & profiles"
+                scout: "Room opens, QR to join · profiles & group"
             };
-            /* View-button label in Talk mode, keyed by the classic
-               label view-nav computes. */
+            /* View-button label: the view's own full name. Only the
+               retired Scene Scout alias is translated. */
             var BUTTON_LABELS = {
-                "Hypermap": "Map",
-                "Hot List": "Map · Review",
-                "On Deck": "Map · Review",
-                "Scene Sentinel": "Room",
-                "Scene Setter": "Talk · Prepare",
-                "Scene Scribe": "Talk · Prepare",
-                "Scene Stager": "People",
-                "Scene Scout": "People",
-                "Compare": "People · Compare"
+                "Scene Scout": "Scene Stager"
             };
             function buttonLabel(classicLabel) {
                 return BUTTON_LABELS[classicLabel] || classicLabel;
@@ -70,7 +59,7 @@
             var PIPELINE = [
                 { target: "setter", label: "Scene Setter" },
                 { target: "scribe", label: "Scene Scribe" },
-                { target: "safety", label: "Room" }
+                { target: "safety", label: "Scene Sentinel" }
             ];
             function pipelineNext(current) {
                 if (current === "setter") return "scribe";
@@ -92,12 +81,12 @@
                     : state.scribePrompt ? "Scribe ✓ " + (state.scribeForm || "discussion") + " prompt built locally"
                     : state.scribeBrief ? "Scribe ✓ Setter brief carried"
                     : "Scribe — not added yet";
-                var room = state.roomLive ? "Room ✓ live"
-                    : state.roomAgenda ? "Room ✓ agenda ready"
-                    : "Room — not opened yet";
+                var room = state.roomLive ? "Scene Sentinel ✓ live"
+                    : state.roomAgenda ? "Scene Sentinel ✓ agenda ready"
+                    : "Scene Sentinel — not opened yet";
                 var shell = state.roomShell
                     ? "Room shell ✓ " + state.roomShell + " (lobby open)"
-: "Room shell — optional (Scene Stager or Room)";
+: "Room shell — optional (Scene Stager or Scene Sentinel)";
                 var group = state.groupCount > 0
                     ? "Group ✓ " + state.groupCount + " profiles listed"
                     : "Group — profiles optional";
@@ -287,7 +276,7 @@
             window.SX = window.SX || {};
             window.SX.sxTalkUi = {
                 talkMode: talkMode,
-                groups: GROUPS,
+                viewOrder: VIEW_ORDER,
                 buttonLabel: buttonLabel,
                 switchUrl: switchUrl,
                 pipeline: PIPELINE,
@@ -317,24 +306,13 @@
                        place at the end rather than vanishing. */
                     var placed = [];
                     var frag = document.createDocumentFragment();
-                    GROUPS.forEach(function (g) {
-                        var head = document.createElement("div");
-                        head.className = "view-nav-group sx-talk-group";
-                        head.setAttribute("role", "presentation");
-                        head.textContent = g.name;
-                        var hint = document.createElement("small");
-                        hint.className = "sx-talk-group-hint";
-                        hint.textContent = g.hint;
-                        head.appendChild(hint);
-                        frag.appendChild(head);
-                        g.targets.forEach(function (target) {
-                            var item = itemFor(menu, target);
-                            if (!item) return;
-                            placed.push(item);
-                            var small = item.querySelector(".view-nav-text small");
-                            if (small && DESCRIPTORS[target]) small.textContent = DESCRIPTORS[target];
-                            frag.appendChild(item);
-                        });
+                    VIEW_ORDER.forEach(function (target) {
+                        var item = itemFor(menu, target);
+                        if (!item) return;
+                        placed.push(item);
+                        var small = item.querySelector(".view-nav-text small");
+                        if (small && DESCRIPTORS[target]) small.textContent = DESCRIPTORS[target];
+                        frag.appendChild(item);
                     });
                     Array.prototype.slice.call(menu.children).forEach(function (child) {
                         if (placed.indexOf(child) !== -1) return;
@@ -350,7 +328,7 @@
             }
 
             /* View button: wrap view-nav's sync once it exists so the
-               button names the Talk group. */
+               button always names the current view in full. */
             function wrapButtonSync(tries) {
                 if (!talkMode) return;
                 var sync = window.SX.sxSyncViewButton;
@@ -401,14 +379,14 @@
                 }
                 wrapButtonSync(20);
                 /* A later menu refresh must not silently undo the
-                   regroup; re-apply if the group headers vanish. */
+                   ordering; re-apply if Scene Stager leaves first place. */
                 if (window.MutationObserver) {
                     var menu = menuEl();
                     if (menu) {
                         var queued = false;
                         new window.MutationObserver(function () {
                             if (applying || queued) return;
-                            var intact = !talkMode || !!menu.querySelector(".sx-talk-group");
+                            var intact = !talkMode || (menu.firstElementChild && menu.firstElementChild.getAttribute && menu.firstElementChild.getAttribute("data-view-target") === "scout");
                             if (intact) return;
                             queued = true;
                             setTimeout(function () { queued = false; regroup(); }, 50);

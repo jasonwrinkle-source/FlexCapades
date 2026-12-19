@@ -1,5 +1,6 @@
-// People/Talk/Room/Map regroup — THE layout (classic retired
-// 2026-12-18). Every entry lands in Talk; no layout toggle.
+// Full-name view selector — THE layout (classic retired
+// 2026-12-18; People/Talk/Room/Map renaming removed 2026-12-19).
+// Every entry lands in Talk; no layout toggle.
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
@@ -166,7 +167,7 @@ function run(search) {
 }
 
 // --- Talk only (Jason, 2026-12-18): classic retired, every entry
-// lands in Talk, no layout toggle, Scene Stager/People first ---
+// lands in Talk, no layout toggle, Scene Stager first ---
 for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?ui=talk&skin=questcapades"]) {
     const { menu, body, viewBtn, window } = run(search);
     assert.equal(window.SX.sxTalkUi.talkMode, true, search + " lands in Talk");
@@ -177,20 +178,21 @@ for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?u
         return c.getAttribute("data-view-target") || c.id || c.className;
     });
     assert.deepEqual(shape, [
-        "GROUP:People", "scout",
-        "GROUP:Talk", "setter", "scribe", "sxUniversalPastebackItem",
-        "GROUP:Room", "safety",
-        "GROUP:Map", "map", "list"
-    ], search + " menu order, Scene Stager first");
+        "scout", "setter", "scribe", "safety", "map", "list", "sxUniversalPastebackItem"
+    ], search + " menu order, Scene Stager first, no group headers");
     const targets = menu.children.map((c) => c.getAttribute("data-view-target")).filter(Boolean).sort();
     assert.deepEqual(targets, ["list", "map", "safety", "scout", "scribe", "setter"],
         "every route still present exactly once, no capability loss");
     const list = menu.querySelector('[data-view-target="list"]');
     assert.match(list.textContent, /Hot List/);
     assert.match(list.textContent, /Review \/ edit ratings/);
-    assert.equal(viewBtn.textContent, "Room \u25be");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Hypermap"), "Map");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Scribe"), "Talk \u00b7 Prepare");
+    assert.equal(viewBtn.textContent, "Scene Sentinel \u25be");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Hypermap"), "Hypermap");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Stager"), "Scene Stager");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Setter"), "Scene Setter");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Scribe"), "Scene Scribe");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Sentinel"), "Scene Sentinel");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Hot List"), "Hot List");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Unknown"), "Unknown");
 }
 
@@ -204,7 +206,7 @@ for (const target of ["list", "map", "scout", "setter", "scribe", "safety"]) {
 }
 
 
-// --- Setter -> Scribe -> Room pipeline, both layouts ---
+// --- Setter -> Scribe -> Scene Sentinel pipeline ---
 const VIEWS = readFileSync("app/html/03-views.html", "utf8");
 for (const current of ["scout", "setter", "scribe", "room"]) {
     assert.match(VIEWS, new RegExp(`data-pipeline-current="${current}"`),
@@ -248,12 +250,12 @@ assert.match(CSS, /\.sx-pipeline-nav \{[^}]*background: var\(--paper-2\);/,
     });
     assert.match(carried, /Setter ✓ 12 topics \+ guide/);
     assert.match(carried, /Scribe ✓ discussion, 8 topics/);
-    assert.match(carried, /Room ✓ agenda ready/);
+    assert.match(carried, /Scene Sentinel ✓ agenda ready/);
     assert.match(carried, /No AI submission between steps/);
     const empty = ui.promptCarryText({});
     assert.match(empty, /Setter — nothing carried yet/);
     assert.match(empty, /Scribe — not added yet/);
-    assert.match(empty, /Room — not opened yet/);
+    assert.match(empty, /Scene Sentinel — not opened yet/);
     // compact length preset removed; phase presets remain
     assert.equal(ui.lengthPresets, undefined);
     assert.equal(ui.phasePresets.none.main[0], false);
@@ -331,8 +333,8 @@ assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPan
 // the room is the first thing a host does, classic and Talk alike.
 assert.ok(TAIL.indexOf('id="scoutViewNavItem"') < TAIL.indexOf("Map &amp; Rate"),
     "classic menu lists Scene Stager before every other view");
-assert.ok(SRC.indexOf('targets: ["scout"]') < SRC.indexOf('targets: ["setter"'),
-    "Talk menu groups Scene Stager first");
+assert.match(SRC, /VIEW_ORDER = \["scout", "setter", "scribe", "safety", "map", "list", "pasteback"\]/,
+    "selector order: Scene Stager, Setter, Scribe, Sentinel, Hypermap, Hot List");
 
 // 2026-12-18 squish round: one Scene guide disclosure, clipboard
 // entry, pulse+contacts in GibberWear setup, safe signal in monitor,
