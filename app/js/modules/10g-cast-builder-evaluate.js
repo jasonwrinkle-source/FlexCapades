@@ -300,6 +300,7 @@
         panel.innerHTML =
             '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Scene Stager — room &amp; profiles</h3>' +
             '<p data-group-recording-as></p>' +
+            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan inside the app, then choose your profile.">Scan room QR to join</button></div>' +
             '<p data-group-room-shell></p>' +
             '<div data-group-room-qr></div>' +
             '<h4 title="Order is transparent: Host first, checked Co-hosts next. Select Host with the radio or drag to the top; check Co-hosts. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
@@ -486,6 +487,12 @@
                     t.disabled = false;
                     status((e && e.error) || "Could not create the room.", true);
                 });
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-join-qr-scan")) {
+                var joinApi = window.SX && window.SX.sxSentinelRoom;
+                if (!joinApi || !joinApi.openJoinScanner) { status("Room tools are still loading — try again in a moment."); return; }
+                joinApi.openJoinScanner();
                 return;
             }
             if (t.hasAttribute && t.hasAttribute("data-group-add-profile")) {

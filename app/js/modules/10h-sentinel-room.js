@@ -4605,9 +4605,9 @@
         var refreshed = ownProfileIdentity();
         return refreshed && refreshed.recording ? refreshed : identity;
     }
-    function ensureOwnRecordingProfile(nameHint) {
+    function ensureOwnRecordingProfile(nameHint, opts) {
         var identity = ownProfileIdentity();
-        if (identity.recording) return ensureAddressableRoomName(identity);
+        if (identity.recording && !(opts && opts.forceNew)) return ensureAddressableRoomName(identity);
         var name = String(nameHint || "").trim().replace(/\s+/g, " ").slice(0, 80) || "Guest";
         var createdId = null;
         try {
@@ -5204,12 +5204,13 @@
         var labels = flankLabels();
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
-            '<h3 id="sxRoomTitle" title="Straight to a room here — casting is optional. For the full path, Scene Stager is home: create the room there, arrange the profiles, plan in Setter/Scribe; the plan loads as the agenda automatically on room entry/start. Guests may join the lobby early either way, scan the QR and land straight in the room, and rate only their own profile. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Straight to a room; casting optional. Scene Stager is home for the full path; the Setter/Scribe plan loads automatically. Sealed on each phone — the relay cannot read it.">Sentinel room — phones together</h3>' +
+            '<h3 id="sxRoomTitle" title="Straight to a room here — casting is optional. For the full path, Scene Stager is home: create the room there, arrange the profiles, plan in Setter/Scribe; the plan loads as the agenda automatically on room entry/start. Guests may join the lobby early either way, scan the QR, choose which profile on their phone joins, and rate only that profile. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Straight to a room; casting optional. Scene Stager is home for the full path; the Setter/Scribe plan loads automatically. Sealed on each phone — the relay cannot read it.">Sentinel room — phones together</h3>' +
             '<div data-room-home>' +
             '  <div class="safety-row"><label class="safety-field"><span>Your display name</span>' +
             '  <input type="text" data-room-name maxlength="40" placeholder="e.g. Alex"></label></div>' +
             '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-shell>Create room now (code + QR, casting optional)</button>' +
             '  <button type="button" class="action-btn" data-room-create>Room options / agenda-first</button>' +
+            '  <button type="button" class="action-btn primary" data-room-qr-scan-home title="Scan the host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan inside the app, then choose your profile.">Scan room QR to join</button>' +
             '  <button type="button" class="action-btn" data-room-join-open>Join a room</button></div>' +
             '  <div data-room-create-box hidden>' +
             facilitatorModeHtml() +
@@ -5221,7 +5222,10 @@
             '    <button type="button" class="action-btn" data-room-start>Start room with agenda</button></div>' +
             '  </div>' +
             '  <div data-room-join-box hidden>' +
-            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-qr-scan title="Point this phone at the host QR code — capture enters the room, no room code or key phrase to type." data-ui-tooltip="Point at the host QR — capture enters the room, nothing to type.">Scan host QR code</button>' +
+            '    <div class="safety-row"><label class="safety-field"><span>Join as profile</span>' +
+            '    <select data-room-join-profile aria-label="Choose which profile joins this room"></select></label></div>' +
+            '    <p class="safety-hint" data-room-join-profile-hint></p>' +
+            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-qr-scan title="Point this phone at the host QR code — then choose which profile joins; no room code or key phrase to type." data-ui-tooltip="Point at the host QR, then choose your profile.">Scan host QR code</button>' +
             '    <button type="button" class="action-btn" data-room-qr-photo>Capture / choose QR photo</button>' +
             '    <input type="file" accept="image/*" capture="environment" data-room-qr-file hidden></div>' +
             '    <div class="qr-camera" data-room-qr-panel hidden>' +
@@ -5247,21 +5251,16 @@
         wire(card, labels);
         // Prefill the display name from the active profile so a QR
         // join needs no typing at all.
-        var pid = ownProfileId();
-        var store = window.FlexcapadesStore;
-        if (pid && store && typeof store.getProfileName === "function") {
-            var pname = store.getProfileName(pid);
-            if (pname) card.querySelector("[data-room-name]").value = pname;
-        }
+        refreshJoinProfilePicker(card);
         maybeAutoJoinFromFragment();
     }
 
     // Arrived by QR / join link: #room=CODE&k=KEY (fragment only).
-    // One snap enters the room: open the Sentinel view (the room
-    // card lives there, hidden behind the Hypermap otherwise),
-    // look the room up with the key the link already carries, and
-    // join immediately — no code, no key phrase, no confirm tap.
-    // Host-approval rooms still wait for the host to admit.
+    // Open Sentinel and look the room up, but do NOT join yet:
+    // the person first chooses which profile on this device
+    // records/comments. An OS-camera scan may land in a browser
+    // with none of the installed app's profiles; that state is
+    // stated plainly instead of silently minting a Guest seat.
     function maybeAutoJoinFromFragment() {
         var frag = parseFragment();
         if (!frag.room || !frag.k || !ui.root) return false;
@@ -5288,8 +5287,9 @@
             if (tries < 40) setTimeout(function () { openSentinel(tries + 1); }, 250);
         };
         openSentinel(0);
-        status("Joining room " + frag.room + " from the QR code…");
-        lookupRoom(frag.room, null, frag.k, { autoJoin: true });
+        refreshJoinProfilePicker(card);
+        status("Room QR received — choose which profile joins, then tap Join this room.");
+        lookupRoom(frag.room, null, frag.k, { fromQr: true });
         return true;
     }
 
@@ -5297,8 +5297,8 @@
     // host QR here must work too — nobody should have to leave,
     // open a camera app, or type the code/key phrase. The QR
     // payload is the ordinary join link; parse only a Capades room
-    // fragment (or this origin in local testing), then auto-join
-    // exactly as a one-snap link scan does.
+    // fragment (or this origin in local testing), then stop at
+    // the profile-choice confirm — capture never joins by itself.
     function parseRoomQrPayload(text) {
         var raw = String(text || "").trim();
         if (!raw) return null;
@@ -5343,8 +5343,9 @@
             if (joinBox) joinBox.hidden = false;
         }
         setGuestFocus(true);
-        status("Room QR captured — joining room " + parsed.code + "…");
-        lookupRoom(parsed.code, null, parsed.key, { autoJoin: true });
+        refreshJoinProfilePicker(card);
+        status("Room QR captured — choose which profile joins room " + parsed.code + ".");
+        lookupRoom(parsed.code, null, parsed.key, { fromQr: true });
         return true;
     }
     function loadRoomQrDecoder() {
@@ -5429,7 +5430,7 @@
             video.srcObject = stream;
             panel.hidden = false;
             return Promise.resolve(video.play()).then(function () {
-                status("Point the camera at the host QR code — capture joins automatically.");
+                status("Point the camera at the host QR code — then choose which profile joins.");
                 var tick = function () {
                     if (scan.stopped || ui.qrScan !== scan) return;
                     if (!scan.busy && video.videoWidth && video.videoHeight) {
@@ -5497,6 +5498,79 @@
         var v = (card.querySelector("[data-room-name]").value || "").trim();
         return v || "Guest";
     }
+    function joinProfileOptions() {
+        var out = [];
+        try {
+            var store = window.FlexcapadesStore;
+            var all = store && typeof store.getAllProfiles === "function"
+                ? store.getAllProfiles() : {};
+            var flags = window.SX && window.SX.State &&
+                typeof window.SX.State.getSampleFlags === "function"
+                ? window.SX.State.getSampleFlags() : {};
+            var activeId = store && typeof store.getActiveProfileId === "function"
+                ? store.getActiveProfileId() : null;
+            Object.keys(all || {}).forEach(function (pid) {
+                if (!pid || (flags && flags[pid])) return;
+                var name = store && typeof store.getProfileName === "function"
+                    ? String(store.getProfileName(pid) || "") : "";
+                out.push({ pid: pid, name: name || "Unnamed profile",
+                    active: pid === activeId });
+            });
+            out.sort(function (a, b) {
+                if (a.active !== b.active) return a.active ? -1 : 1;
+                return a.name.localeCompare(b.name);
+            });
+        } catch (e) { /* picker falls back to new guest below */ }
+        return out;
+    }
+    function refreshJoinProfilePicker(card) {
+        card = card || ui.root;
+        if (!card) return [];
+        var sel = card.querySelector("[data-room-join-profile]");
+        if (!sel) return [];
+        var prior = sel.value || "";
+        var options = joinProfileOptions();
+        sel.innerHTML = options.map(function (o) {
+            return '<option value="' + esc(o.pid) + '">' + esc(o.name) +
+                (o.active ? " (active)" : "") + "</option>";
+        }).join("") + '<option value="__new__">New guest profile</option>';
+        var keep = options.some(function (o) { return o.pid === prior; }) ||
+            prior === "__new__";
+        sel.value = keep ? prior : (options.length ? options[0].pid : "__new__");
+        var hint = card.querySelector("[data-room-join-profile-hint]");
+        if (hint) hint.textContent = options.length
+            ? "Choose who records and comments before joining. Samples and archetypes cannot join."
+            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Scan room QR to join there; otherwise join here as a new guest.";
+        syncJoinNameFromPicker(card);
+        return options;
+    }
+    function selectedJoinProfile(card) {
+        card = card || ui.root;
+        var sel = card && card.querySelector("[data-room-join-profile]");
+        var value = sel ? sel.value : "";
+        if (!value || value === "__new__") return { pid: null, name: "", isNew: true };
+        var hit = joinProfileOptions().filter(function (o) { return o.pid === value; })[0];
+        return hit ? { pid: hit.pid, name: hit.name, isNew: false }
+                   : { pid: null, name: "", isNew: true };
+    }
+    function syncJoinNameFromPicker(card) {
+        var picked = selectedJoinProfile(card);
+        var nameInput = card && card.querySelector("[data-room-name]");
+        if (nameInput && picked.pid) nameInput.value = picked.name;
+        return picked;
+    }
+    function openJoinScanner() {
+        if (!ui.root) buildUi();
+        var card = ui.root;
+        if (!card) return Promise.resolve(false);
+        if (window.SX && typeof window.SX.sxOpenSentinel === "function")
+            window.SX.sxOpenSentinel();
+        card.querySelector("[data-room-join-box]").hidden = false;
+        card.querySelector("[data-room-create-box]").hidden = true;
+        refreshJoinProfilePicker(card);
+        if (card.scrollIntoView) card.scrollIntoView({ block: "start" });
+        return startRoomQrScan(card);
+    }
 
     function wire(card, labels) {
         card.querySelector("[data-room-create]").addEventListener("click", function () {
@@ -5507,6 +5581,13 @@
         card.querySelector("[data-room-join-open]").addEventListener("click", function () {
             card.querySelector("[data-room-join-box]").hidden = false;
             card.querySelector("[data-room-create-box]").hidden = true;
+            refreshJoinProfilePicker(card);
+        });
+        card.querySelector("[data-room-qr-scan-home]").addEventListener("click", function () {
+            openJoinScanner();
+        });
+        card.querySelector("[data-room-join-profile]").addEventListener("change", function () {
+            syncJoinNameFromPicker(card);
         });
         card.querySelector("[data-room-start]").addEventListener("click", function () {
             startHost(card).catch(function (e) { status((e && e.error) || "Could not start the room.", true); });
@@ -6013,22 +6094,16 @@
             return chain.then(function () { return info; });
         }).then(function (info) {
             ui.pendingJoin = s;
-            if (opts.autoJoin) {
-                // QR / join link: scanning was the decision. Enter
-                // now; the live room view states the distribution,
-                // and host-approval rooms still gate admission.
-                confirmJoin(ui.root);
-                return;
-            }
+            refreshJoinProfilePicker(ui.root);
             var box = ui.root.querySelector("[data-room-confirm]");
             box.hidden = false;
-            var joinIdentityPreview = ownProfileIdentity();
+            var joinIdentityPreview = selectedJoinProfile(ui.root);
             box.innerHTML =
                 '<p class="safety-hint">Room <strong>' + esc(code) + '</strong>, hosted by <strong>' + esc(info.hostName || "the host") + '</strong>. ' +
-                (joinIdentityPreview.recording
+                (joinIdentityPreview.pid
                     ? "You will join, record, and comment as <strong>" + esc(joinIdentityPreview.name) +
-                      "</strong> — the profile active on this phone. Switch profiles first if that is not you. "
-                    : "No own profile is active on this phone; joining creates your own blank profile to record into. ") +
+                      "</strong>. Change Join as profile above if that is not you. "
+                    : "Joining as a new guest creates a blank profile on this device to record into. ") +
                 "Your ratings are <strong>private by default</strong> — joining shares nothing. " +
                 (roomShareCeiling(info) === "group"
                     ? "Inside the room you may opt in to share agenda-topic ratings (or explicitly all-map) with the host or the whole group, and revoke any time."
@@ -6049,7 +6124,7 @@
                     : "") +
                 '<label class="safety-pre-item"><input type="checkbox" data-room-veil> <span>Veil: keep my values and completion private — this overrides any sharing choice</span></label>' +
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-confirm-join>Join this room</button></div>';
-            status("Check the room details, then join.");
+            status(opts.fromQr ? "QR captured. Choose Join as profile, then tap Join this room." : "Choose Join as profile, check the room details, then join.");
         }).catch(function (e) {
             ui.autoJoinCode = null;
             status((e && e.error) || "Could not open that room — check the code and key phrase.", true);
@@ -6096,8 +6171,22 @@
             status("This is an 18+ Sex room. Pass the age gate on sex.capades.io first, then scan the QR code again.", true);
             return;
         }
+        var pickedProfile = selectedJoinProfile(card);
+        if (pickedProfile.pid) {
+            try {
+                var joinStore = window.FlexcapadesStore;
+                if (joinStore && typeof joinStore.setActiveProfileId === "function")
+                    joinStore.setActiveProfileId(pickedProfile.pid);
+                if (window.SX && window.SX.State &&
+                    typeof window.SX.State.setActiveProfileId === "function")
+                    window.SX.State.setActiveProfileId(pickedProfile.pid);
+            } catch (e) { /* identity check below reports the truth */ }
+            var pickedName = card.querySelector("[data-room-name]");
+            if (pickedName) pickedName.value = pickedProfile.name;
+        }
         s.name = myName(card);
-        var joinIdentity = ensureOwnRecordingProfile(s.name);
+        var joinIdentity = ensureOwnRecordingProfile(s.name,
+            { forceNew: pickedProfile.isNew });
         if (joinIdentity && joinIdentity.name) s.name = joinIdentity.name;
         s.profileUuid = joinIdentity && joinIdentity.uuid || null;
         var seat = seatIdFor("client", s.code, joinIdentity);
@@ -9480,7 +9569,7 @@
         var expectedList = (s.info && s.info.expectedGroup) ||
             (s.role === "host" ? publicExpectedGroup(loadPreregistered()) : []);
         if (!bindingHtml && expectedList.length && s.role !== "host") {
-            // QR auto-join lands here with no seat selected: the
+            // QR join lands here with no seat selected: the
             // participant confirms their expected seat in the live
             // view (mismatch warning above if IDs differ).
             bindingHtml = '<div data-room-prereg-pick><label class="safety-field"><span>Expected group — I am</span>' +
@@ -9764,6 +9853,8 @@
         roomCode: roomCode, keyPhrase: keyPhrase, FREE_JOINERS: FREE_JOINERS,
         parseRoomQrPayload: parseRoomQrPayload, acceptRoomQrPayload: acceptRoomQrPayload,
         startRoomQrScan: startRoomQrScan, stopRoomQrScan: stopRoomQrScan,
+        openJoinScanner: openJoinScanner, joinProfileOptions: joinProfileOptions,
+        refreshJoinProfilePicker: refreshJoinProfilePicker, selectedJoinProfile: selectedJoinProfile,
         decodeRoomQrPhoto: decodeRoomQrPhoto,
         normalizeAgenda: normalizeAgenda, agendaQuestions: agendaQuestions,
         normalizeReasonRef: normalizeReasonRef,

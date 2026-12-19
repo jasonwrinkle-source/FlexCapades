@@ -44,7 +44,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(room.FREE_JOINERS, 5);
 
   // Joiner QR capture payload: ordinary Capades join link parses to
-  // code+key for auto-join; foreign/malformed QRs fail closed.
+  // code+key for profile-choice join; foreign/malformed QRs fail closed.
   const qrKey = "A".repeat(43);
   assert.deepStrictEqual(
     room.parseRoomQrPayload("https://quest.capades.io/hosted/app.html?ui=talk#room=K7QX&k=" + qrKey),
@@ -59,7 +59,18 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(qrRoomSrc, /capture="environment" data-room-qr-file/);
   assert.match(qrRoomSrc, /getUserMedia\(\{\s*video: \{ facingMode: \{ ideal: "environment" \} \}/);
   assert.match(qrRoomSrc, /No camera\? Type code \+ key phrase/);
-  assert.match(qrRoomSrc, /lookupRoom\(parsed\.code, null, parsed\.key, \{ autoJoin: true \}\)/);
+  assert.match(qrRoomSrc, /lookupRoom\(parsed\.code, null, parsed\.key, \{ fromQr: true \}\)/);
+  assert.doesNotMatch(qrRoomSrc, /autoJoin: true|confirmJoin\(ui\.root\);\s*return;/,
+    "QR capture must stop at profile choice, never auto-join as Guest");
+  assert.match(qrRoomSrc, /data-room-qr-scan-home[^>]*>Scan room QR to join/,
+    "in-app room QR scanner is visible on the Sentinel room card");
+  assert.match(qrRoomSrc, /data-room-join-profile[^>]*aria-label="Choose which profile joins this room"/);
+  assert.match(qrRoomSrc, /No saved profiles are in this browser\/app/);
+  assert.match(qrRoomSrc, /forceNew: pickedProfile\.isNew/);
+  const stagerSrc = require("node:fs").readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+  assert.match(stagerSrc, /data-group-join-qr-scan[^>]*>Scan room QR to join/,
+    "Scene Stager carries the visible in-app join scanner");
+  assert.match(stagerSrc, /joinApi\.openJoinScanner\(\)/);
 
   // Agenda bridge: timed Setter steps keep exact topic IDs; encounter
   // topics spread into steps; questions are unique and in step order.
