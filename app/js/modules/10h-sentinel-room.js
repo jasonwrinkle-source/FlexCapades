@@ -37,9 +37,15 @@
      values and completion stay private, no "done" mark is shown,
      and any previously shared room copy is revoked/cleared.
 
-   Roster cap: first 5 joiners free; a 6th gets the $5/30-day
-   registration-window prompt (existing roster-cap mechanism) and
-   the join is blocked. No payment is taken here.
+   Roster cap (Jason, 2026-12-19): the cap counts the union of
+   distinct individuals staged for the room and distinct admitted
+   participants. Free cap 5; the $5/30-day registration window
+   raises one room/roster to 25; a larger organization cap applies
+   only when an explicit verified entitlement carries that cap.
+   The next distinct person is held at the door — not admitted,
+   nobody kicked — until the host frees a slot or raises the cap
+   and explicitly admits them. Same profile ID on another device
+   and a console-only host consume no extra slot.
 
    Direction is never contracted: the two flanks (give/receive on
    the Sex map, advocacy/receptivity on stance maps) are recorded
@@ -116,6 +122,7 @@
     var MCP_ROOM_URL = "https://capades.io/mcp/room.php";
     var MCP_POLL_MS = 2000;
     var FREE_JOINERS = 5;
+    var WINDOW_JOINERS = 25;
     var POLL_MS = 1500;
     var WORDS = ("amber anchor apple arrow aspen atlas autumn bamboo banner basin beacon berry birch breeze bridge brook " +
         "cabin candle canyon cedar chalk charm cherry cider circle cliff clover cobalt comet copper coral creek crest " +
@@ -176,6 +183,281 @@
     }
     function cloneJson(x) {
         return x == null ? x : JSON.parse(JSON.stringify(x));
+    }
+
+    /* ---------- room cap: held at the door (Jason, 2026-12-19) ----------
+       Count = UNION of distinct individual identities staged for
+       this room (Scene Stager / preregistered entries) and distinct
+       admitted participants. Five staged + a sixth QR joiner is a
+       six-person room unless the sixth waits; likewise 25 + 26th.
+       Archetype/sample source profiles are not individual roster
+       members. A duplicate seat/device with the same profile ID is
+       already counted. Console-only consumes no slot. Nobody is
+       kicked when staging/importing or a lowered cap puts the room
+       over: new distinct admissions wait until it is back under. */
+    var ROOM_CAP_BUY_URL = "https://www.patreon.com/posts/roster-window-30-176571871";
+    var ROOM_CAP_LARGE_URL = "https://patreon.com/FlexCapadesIO";
+    function roomCapFreemium() {
+        try {
+            return (typeof window !== "undefined" && window.SX &&
+                window.SX.SX_ROSTER_FREEMIUM) || null;
+        } catch (e) { return null; }
+    }
+    function normalizeRoomCapEntitlement(raw, now) {
+        if (!raw || typeof raw !== "object") return null;
+        var cap = Math.floor(Number(raw.cap));
+        if (!Number.isFinite(cap) || cap <= WINDOW_JOINERS) return null;
+        if (raw.verified !== true && raw.tier !== "large") return null;
+        var exp = Number(raw.expiresAt || raw.exp || 0);
+        if (exp && exp <= (now || Date.now())) return null;
+        return { cap: cap, tier: "large", expiresAt: exp || null,
+            label: "Church / large group" };
+    }
+    function storedLargeGroupEntitlement() {
+        try {
+            var raw = window.localStorage.getItem("sxLargeGroupEntitlement");
+            return normalizeRoomCapEntitlement(raw ? JSON.parse(raw) : null);
+        } catch (e) { return null; }
+    }
+    function roomCapEntitlement(s, opts) {
+        opts = opts || {};
+        var fr = roomCapFreemium();
+        var cfg = {};
+        try { cfg = fr && fr.config ? fr.config() || {} : {}; } catch (e) { cfg = {}; }
+        var freeCap = Math.floor(Number(cfg.freeCapIndividuals)) || FREE_JOINERS;
+        var windowCap = Math.floor(Number(cfg.windowCapIndividuals)) || WINDOW_JOINERS;
+        var large = normalizeRoomCapEntitlement(opts.entitlement) ||
+            (s && s.role === "host" ? storedLargeGroupEntitlement() : null);
+        if (large) return Object.assign({}, large, {
+            freeCap: freeCap, windowCap: windowCap,
+            buyUrl: ROOM_CAP_LARGE_URL, canUseWindow: false });
+        var infoCap = s && s.info && s.info.roomCap;
+        /* A successor host inherits the room's already-established
+           cap; the original host recomputes from entitlements so an
+           expired window lowers the cap (without kicking anyone). */
+        if (s && s.inheritedHost && infoCap &&
+            Number.isFinite(Number(infoCap.cap)) && Number(infoCap.cap) >= freeCap) {
+            return { cap: Math.floor(Number(infoCap.cap)),
+                tier: infoCap.tier || "free", freeCap: freeCap,
+                windowCap: windowCap, buyUrl: ROOM_CAP_BUY_URL,
+                canUseWindow: false, label: infoCap.label || "" };
+        }
+        if (s && s.role === "host" && fr && typeof fr.hasWindow === "function") {
+            var keys = ["room:" + String(s.code || "")];
+            (opts.staged || []).forEach(function (e) {
+                if (e && e.rosterKey) keys.push(String(e.rosterKey));
+            });
+            var has = keys.some(function (k) {
+                try { return !!fr.hasWindow(k); } catch (e) { return false; }
+            });
+            if (has) return { cap: windowCap, tier: "window",
+                freeCap: freeCap, windowCap: windowCap,
+                buyUrl: cfg.patreonProductUrl || ROOM_CAP_BUY_URL,
+                canUseWindow: false, label: "Registration window" };
+            var available = null;
+            try { available = fr.availableWindow && fr.availableWindow(); }
+            catch (e) { available = null; }
+            return { cap: freeCap, tier: "free", freeCap: freeCap,
+                windowCap: windowCap,
+                buyUrl: cfg.patreonProductUrl || ROOM_CAP_BUY_URL,
+                canUseWindow: !!available, label: "Free" };
+        }
+        if (infoCap && Number.isFinite(Number(infoCap.cap))) {
+            return { cap: Math.max(freeCap, Math.floor(Number(infoCap.cap))),
+                tier: infoCap.tier || "free", freeCap: freeCap,
+                windowCap: windowCap, buyUrl: ROOM_CAP_BUY_URL,
+                canUseWindow: false, label: infoCap.label || "" };
+        }
+        return { cap: freeCap, tier: "free", freeCap: freeCap,
+            windowCap: windowCap, buyUrl: ROOM_CAP_BUY_URL,
+            canUseWindow: false, label: "Free" };
+    }
+    function stagedEntryCountsAsIndividual(e) {
+        if (!e || typeof e !== "object") return false;
+        var sc = String(e.sourceClass || "");
+        if (["archetype-reference", "catalog-sample", "local-sample",
+             "sample-unverified", "catalog-reference", "derived-group",
+             "archetype", "sample"].indexOf(sc) >= 0) return false;
+        return true;
+    }
+    function stagedEntryCapKey(e) {
+        if (!stagedEntryCountsAsIndividual(e)) return null;
+        if (e.profileUuid) return "uuid:" + String(e.profileUuid).toLowerCase();
+        if (e.entryId) return "entry:" + String(e.entryId);
+        if (e.profileLocalId) return "local:" + String(e.profileLocalId);
+        return e.name ? "name:" + String(e.name).trim().toLowerCase() : null;
+    }
+    function memberCapKey(id, m) {
+        if (!m || m.consoleOnly) return null;
+        if (m.capToken) return "token:" + m.capToken;
+        if (m.profileUuid) return "uuid:" + String(m.profileUuid).toLowerCase();
+        return "seat:" + String(id || m.id || "");
+    }
+    function roomCapState(s, opts) {
+        opts = opts || {};
+        s = s || { members: {}, info: null, role: "host", code: "" };
+        var staged = Array.isArray(opts.staged) ? opts.staged
+            : (s.role === "host" && !s.inheritedHost && typeof loadPreregisteredForRoom === "function"
+                ? loadPreregisteredForRoom(s.code)
+                : ((s.info && s.info.expectedGroup) || []));
+        var entitlement = roomCapEntitlement(s, Object.assign({}, opts, { staged: staged }));
+        var keys = {}, stagedKeys = [], admittedKeys = [];
+        var tokenMode = !!(s.inheritedHost && s.info && s.info.roomCap &&
+            Array.isArray(s.info.roomCap.stagedTokens));
+        if (tokenMode) {
+            s.info.roomCap.stagedTokens.forEach(function (t) {
+                var k = "token:" + String(t);
+                if (!keys[k]) { keys[k] = true; stagedKeys.push(k); }
+            });
+        } else {
+            staged.forEach(function (e) {
+                var k = stagedEntryCapKey(e);
+                if (k && !keys[k]) { keys[k] = true; stagedKeys.push(k); }
+            });
+        }
+        Object.keys(s.members || {}).forEach(function (id) {
+            var m = s.members[id];
+            if (!m || !m.admitted || m.consoleOnly) return;
+            if (opts.replaceSeatId && id === opts.replaceSeatId) return;
+            var k = memberCapKey(id, m);
+            /* In token mode an admitted member without a token is
+               still one distinct person; count the seat rather than
+               undercount after host transfer. */
+            if (k && !keys[k]) { keys[k] = true; admittedKeys.push(k); }
+            else if (k && admittedKeys.indexOf(k) < 0) admittedKeys.push(k);
+        });
+        var waiting = Object.keys(s.members || {}).filter(function (id) {
+            var m = s.members[id];
+            return m && !m.admitted && id !== s.me;
+        });
+        var count = Object.keys(keys).length;
+        var candidate = opts.candidate || null;
+        var candidateKey = null, alreadyCounted = false, allowed = true;
+        if (candidate) {
+            if (candidate.consoleOnly) {
+                allowed = true; alreadyCounted = true;
+            } else {
+                if (candidate.capToken) candidateKey = "token:" + candidate.capToken;
+                else if (candidate.entryId) {
+                    var claimed = staged.filter(function (e) {
+                        return e && e.entryId === candidate.entryId;
+                    })[0];
+                    candidateKey = claimed ? stagedEntryCapKey(claimed) : null;
+                }
+                if (!candidateKey && candidate.profileUuid)
+                    candidateKey = "uuid:" + String(candidate.profileUuid).toLowerCase();
+                if (!candidateKey && candidate.seatId)
+                    candidateKey = "seat:" + String(candidate.seatId);
+                alreadyCounted = !!(candidateKey && keys[candidateKey]);
+                allowed = alreadyCounted || count < entitlement.cap;
+            }
+        }
+        return {
+            cap: entitlement.cap, tier: entitlement.tier,
+            label: entitlement.label || "", freeCap: entitlement.freeCap,
+            windowCap: entitlement.windowCap, buyUrl: entitlement.buyUrl,
+            canUseWindow: !!entitlement.canUseWindow,
+            count: count, stagedCount: stagedKeys.length,
+            admittedCount: admittedKeys.length,
+            stagedKeys: stagedKeys, admittedKeys: admittedKeys,
+            waitingIds: waiting, waitingCount: waiting.length,
+            full: count >= entitlement.cap, over: count > entitlement.cap,
+            slotsOpen: Math.max(0, entitlement.cap - count),
+            candidateKey: candidateKey, alreadyCounted: alreadyCounted,
+            allowed: allowed,
+            reason: allowed ? "" : "room-full"
+        };
+    }
+    function roomCapGate(s, candidate, opts) {
+        return roomCapState(s, Object.assign({}, opts || {},
+            { candidate: candidate || {} }));
+    }
+    function roomCapSummaryText(state) {
+        if (!state) return "";
+        if (state.over) return "Room over its cap: " + state.count +
+            " distinct people staged or admitted, cap " + state.cap +
+            ". Nobody is kicked out; new distinct joiners wait until the room is back under the cap.";
+        if (state.full) return "Room full at " + state.cap + ": " +
+            state.count + " distinct people staged or admitted. " +
+            "The next distinct person waits at the door.";
+        return "Room cap: " + state.count + " of " + state.cap +
+            " distinct people staged or admitted.";
+    }
+    function syncRoomCapInfo(s) {
+        if (!s || s.role !== "host") return null;
+        var state = roomCapState(s);
+        s.info = s.info || {};
+        var prior = s.info.roomCap || {};
+        s.info.roomCap = {
+            cap: state.cap, tier: state.tier, label: state.label,
+            count: state.count, stagedCount: state.stagedCount,
+            admittedCount: state.admittedCount,
+            waitingCount: state.waitingCount,
+            full: state.full, over: state.over,
+            stagedTokens: prior.stagedTokens || []
+        };
+        return state;
+    }
+    function doorPayload(s, extra) {
+        var state = s && s.role === "host" ? syncRoomCapInfo(s) : null;
+        var info = (s && s.info) || {};
+        return Object.assign({
+            door: true, hostName: info.hostName || (s && s.name) || "the host",
+            hostPub: info.hostPub || null, skin: info.skin || null,
+            approval: !!info.approval, distribution: info.distribution || "host",
+            sharing: info.sharing || null,
+            roomCap: state ? { cap: state.cap, tier: state.tier,
+                count: state.count, full: state.full, over: state.over }
+                : (info.roomCap || null)
+        }, extra || {});
+    }
+    function postDoorState(s, seatId, extra) {
+        if (!s || s.role !== "host" || !s.key || !s.code) return Promise.resolve(null);
+        var payload = doorPayload(s, extra);
+        return seatId ? s.post("door", payload, seatId)
+            : s.post("door", payload);
+    }
+    function refreshRoomCap(s, opts) {
+        opts = opts || {};
+        if (!s || s.role !== "host") return Promise.resolve(null);
+        var state = syncRoomCapInfo(s);
+        var jobs = [];
+        if (s.key && s.code && opts.post !== false) {
+            jobs.push(postDoorState(s).catch(function () {}));
+            if (opts.info && s.info) jobs.push(s.post("info", s.info).catch(function () {}));
+            state.waitingIds.forEach(function (id) {
+                var m = s.members[id];
+                var gate = roomCapGate(s, { profileUuid: m.profileUuid,
+                    consoleOnly: !!m.consoleOnly, seatId: id,
+                    entryId: m.prereg && m.prereg.entryId,
+                    capToken: m.capToken || null });
+                m.waitingReason = gate.allowed
+                    ? (s.info && s.info.approval ? "approval" : m.waitingReason || "approval")
+                    : "room-full";
+                jobs.push(postDoorState(s, id, {
+                    waiting: true, waitingReason: m.waitingReason,
+                    roomCap: { cap: gate.cap, tier: gate.tier,
+                        count: gate.count, full: gate.full, over: gate.over }
+                }).catch(function () {}));
+            });
+        }
+        return Promise.all(jobs).then(function () { return state; });
+    }
+    function syncRoomCapTokens(s) {
+        if (!s || s.role !== "host") return Promise.resolve(null);
+        var state = syncRoomCapInfo(s);
+        var keys = state.stagedKeys.slice();
+        return Promise.all(keys.map(function (k) {
+            return sha256Hex(String(s.code || "") + "|" + k);
+        })).then(function (tokens) {
+            if (s.info && s.info.roomCap) s.info.roomCap.stagedTokens = tokens;
+            return tokens;
+        }).catch(function () { return null; });
+    }
+    function capTokenForKey(s, key) {
+        if (!key) return Promise.resolve(null);
+        return sha256Hex(String((s && s.code) || "") + "|" + key)
+            .catch(function () { return null; });
     }
 
     /* ---------- opt-in rating sharing ----------
@@ -608,9 +890,13 @@
             // Announce the new authority so every phone accepts
             // host controls from this seat and pairwise payloads
             // seal to this phone's key from here on.
+            syncRoomCapInfo(s);
             if (s.key && s.code && typeof s.post === "function") {
-                s._successionPromise = Promise.resolve()
+                s._successionPromise = relay({ action: "claim_host",
+                        room: s.code, me: s.me })
+                    .catch(function () { return null; })
                     .then(function () { return s.post("info", s.info); })
+                    .then(function () { return refreshRoomCap(s); })
                     .then(function () { return s.broadcastRoster(); })
                     .then(function () {
                         if (s.focus && typeof broadcastFocus === "function" &&
@@ -3446,7 +3732,10 @@
                 veil: !!s.veil, consoleOnly: isConsoleOnly(s),
                 profileUuid: isConsoleOnly(s) ? null : (s.profileUuid || null) }, extra || {});
             if (claim) msg.claim = claim;
-            return s.post("join", msg);
+            /* Join goes to the host seat only: a waiting person's
+               name/profile ID is not broadcast to the room. */
+            return s.role === "client" && s.hostId
+                ? s.post("join", msg, s.hostId) : s.post("join", msg);
         });
     }
 
@@ -3950,11 +4239,37 @@
         // sealing alone does not prove a control envelope came from
         // the host. Clients accept info/admit/reject/roster/step/
         // focus only from the host identity learned from room info.
-        var hostControl = ["info", "admit", "reject", "roster", "step", "focus", "reasons"].indexOf(env.kind) >= 0;
+        var hostControl = ["info", "door", "admit", "reject", "roster", "step", "focus", "reasons"].indexOf(env.kind) >= 0;
         if (this.role === "client" && hostControl && this.hostId && env.from !== this.hostId) return;
         if (this.role === "host" && hostControl && env.from !== this.me) return;
         switch (env.kind) {
+            case "door":
+                if (this.role === "client") {
+                    this.doorState = msg;
+                    this.waitingReason = msg.waitingReason || this.waitingReason || null;
+                    this.info = Object.assign({}, this.info || {}, {
+                        hostName: msg.hostName, hostPub: msg.hostPub,
+                        skin: msg.skin, approval: !!msg.approval,
+                        distribution: msg.distribution || "host",
+                        sharing: msg.sharing || (this.info && this.info.sharing),
+                        roomCap: msg.roomCap || (this.info && this.info.roomCap)
+                    });
+                }
+                break;
             case "info":
+                if (this.role === "client" && !this.admitted &&
+                    this.members[this.me] && this.members[this.me]._joinedOnce) {
+                    /* Held at the door: full room info (agenda,
+                       expected group, focus) is not applied until
+                       admission, even if an older relay delivered it. */
+                    this.info = Object.assign({}, this.info || {}, {
+                        hostName: msg.hostName, hostPub: msg.hostPub,
+                        skin: msg.skin, approval: !!msg.approval,
+                        distribution: msg.distribution,
+                        sharing: msg.sharing, roomCap: msg.roomCap
+                    });
+                    break;
+                }
                 if (this.role === "client") {
                     this.info = msg;
                     if (msg.hostAssignment) applyHostAssignment(this, msg.hostAssignment);
@@ -3972,6 +4287,9 @@
             case "join": {
                 m = this.member(env.from);
                 var rejoin = !!m.admitted || !!m._joinedOnce;
+                var wasAdmittedSeat = !!m.admitted;
+                var priorUuid = m.profileUuid || null;
+                var priorConsole = !!m.consoleOnly;
                 m._joinedOnce = true;
                 m.name = msg.name || m.name || "Guest";
                 if (msg.pub) m.pub = msg.pub;
@@ -4030,8 +4348,53 @@
                 // person's existing sharing choice; it never resets
                 // consent and never creates a second member.
                 if (m.veil) clearSharedMember(m);
-                if (this.role === "host") {
-                    if (env.from !== this.me && this.info && !this.info.approval) this.admit(env.from);
+                if (this.role === "host" && env.from !== this.me) {
+                    var capCandidate = { profileUuid: m.profileUuid,
+                        consoleOnly: !!m.consoleOnly, seatId: env.from,
+                        entryId: (match.entry && match.entry.entryId) ||
+                            msg.preregEntryId || null };
+                    var capGate = roomCapGate(this, capCandidate,
+                        wasAdmittedSeat ? { replaceSeatId: env.from } : {});
+                    var capKey = capGate.candidateKey ||
+                        (m.profileUuid ? "uuid:" + String(m.profileUuid).toLowerCase()
+                            : "seat:" + env.from);
+                    var selfSession = this;
+                    capTokenForKey(this, capKey).then(function (tok) {
+                        if (tok && selfSession.members[env.from]) {
+                            selfSession.members[env.from].capToken = tok;
+                            if (selfSession.members[env.from].admitted)
+                                selfSession.broadcastRoster().catch(function () {});
+                        }
+                    });
+                    if (wasAdmittedSeat && !capGate.allowed) {
+                        /* Identity switch on an admitted seat that
+                           would add a distinct person over cap:
+                           keep the prior identity, kick nobody. */
+                        m.profileUuid = priorUuid;
+                        m.consoleOnly = priorConsole;
+                        m.capBlockedIdentity = true;
+                        postDoorState(this, env.from, { waiting: false,
+                            waitingReason: "room-full-identity" }).catch(function () {});
+                    } else if (wasAdmittedSeat) {
+                        m.admitted = true; m.waitingReason = null;
+                        this.post("admit", { who: env.from }, env.from)
+                            .catch(function () {});
+                    } else if (!capGate.allowed) {
+                        m.admitted = false;
+                        m.waitingReason = "room-full";
+                        postDoorState(this, env.from, { waiting: true,
+                            waitingReason: "room-full",
+                            roomCap: { cap: capGate.cap, tier: capGate.tier,
+                                count: capGate.count, full: true,
+                                over: capGate.over } }).catch(function () {});
+                    } else if (this.info && !this.info.approval) {
+                        this.admit(env.from);
+                    } else {
+                        m.waitingReason = "approval";
+                        postDoorState(this, env.from, { waiting: true,
+                            waitingReason: "approval" }).catch(function () {});
+                    }
+                    syncRoomCapInfo(this);
                 } else if (env.from === this.hostId) {
                     m.admitted = true;
                 }
@@ -4064,7 +4427,10 @@
             }
             case "admit":
                 m = this.member(msg.who);
-                m.admitted = true;
+                m.admitted = true; m.waitingReason = null;
+                if (msg.who === this.me) {
+                    this.waitingReason = null; this.doorState = null;
+                }
                 if (msg.who === this.me) {
                     var wasAdmitted = this.admitted;
                     this.admitted = true;
@@ -4100,8 +4466,25 @@
                         mm.profileUuid = mm.consoleOnly ? null : (r.profileUuid || mm.profileUuid || null);
                         if (r.authority) mm.authority = r.authority;
                         if (r.prereg) mm.prereg = r.prereg;
+                        if (r.capToken) mm.capToken = r.capToken;
+                        mm.waitingReason = r.waitingReason || null;
                         if (r.id === self.me && r.admitted) self.admitted = true;
                     });
+                    (msg.waiting || []).forEach(function (r) {
+                        var wm = self.member(r.id);
+                        wm.name = r.name; wm.admitted = false;
+                        wm.veil = !!r.veil; wm.consoleOnly = !!r.consoleOnly;
+                        if (r.pub) wm.pub = r.pub;
+                        wm.profileUuid = wm.consoleOnly ? null : (r.profileUuid || null);
+                        if (r.authority) wm.authority = r.authority;
+                        if (r.prereg) wm.prereg = r.prereg;
+                        if (r.capToken) wm.capToken = r.capToken;
+                        wm.waitingReason = r.waitingReason || "approval";
+                    });
+                    if (msg.roomCap) {
+                        self.info = self.info || {};
+                        self.info.roomCap = msg.roomCap;
+                    }
                     // A late joiner missed earlier group snapshots.
                     // Only people who already opted in to group
                     // sharing resend; private/host-only sends nothing.
@@ -4732,7 +5115,29 @@
     };
     Session.prototype.admit = function (id) {
         var m = this.member(id);
-        m.admitted = true;
+        if (this.role === "host" && id !== this.me && !m.admitted) {
+            var gate = roomCapGate(this, { profileUuid: m.profileUuid,
+                consoleOnly: !!m.consoleOnly, seatId: id,
+                entryId: m.prereg && m.prereg.entryId,
+                capToken: m.capToken || null });
+            if (!gate.allowed) {
+                m.waitingReason = "room-full";
+                syncRoomCapInfo(this);
+                postDoorState(this, id, { waiting: true,
+                    waitingReason: "room-full",
+                    roomCap: { cap: gate.cap, tier: gate.tier,
+                        count: gate.count, full: true, over: gate.over } })
+                    .catch(function () {});
+                this.broadcastRoster().catch(function () {});
+                status("Room full at " + gate.cap + " — " +
+                    (m.name || "that person") +
+                    " is waiting at the door. Nobody was kicked out. " +
+                    "Remove someone, use a larger roster, or leave them waiting.");
+                this.onChange();
+                return false;
+            }
+        }
+        m.admitted = true; m.waitingReason = null;
         /* Host approval is the enrollment act (see enrollMemberDevice). */
         this.enrollMemberDevice(id);
         if (this.role === "host" && id !== this.me && m.profileUuid &&
@@ -4752,7 +5157,21 @@
         var self = this;
         var assigned = breakoutWithMember(this, id);
         if (assigned) this.applyBreakoutState(assigned);
-        this.post("admit", { who: id }).then(function () { return self.broadcastRoster(); })
+        syncRoomCapInfo(this);
+        if (this.info) {
+            this.info.breakout = cloneJson(this.breakout);
+            this.info.voice = cloneJson(this.voice);
+            this.info.focus = cloneJson(this.focus);
+            this.info.reasonHighlights = cloneJson(this.reasonHighlights);
+        }
+        /* Admit is addressed to that seat: the relay opens room
+           envelopes to it only from here, then fresh info/roster
+           land after admission — nothing room-shaped before. */
+        this.post("admit", { who: id }, id)
+            .then(function () {
+                return self.info ? self.post("info", self.info) : null;
+            })
+            .then(function () { return self.broadcastRoster(); })
             .then(function () {
                 return assigned ? self.post("breakout",
                     { action: "state", breakout: assigned }) : null;
@@ -4763,24 +5182,48 @@
             })
             .catch(function (e) { self.onError((e && e.error) || "Could not admit."); });
         this.onChange();
+        return true;
     };
     Session.prototype.broadcastRoster = function () {
         if (this.role !== "host") return Promise.resolve();
         var assignment = hostAssignmentOf(this);
-        var list = orderedMemberIds(this).map(function (id) {
+        var state = syncRoomCapInfo(this);
+        var entry = function (id) {
             var m = this.members[id];
-            return { id: id, name: m.name, admitted: m.admitted, veil: !!m.veil,
-                consoleOnly: !!m.consoleOnly,
+            return { id: id, name: m.name, admitted: !!m.admitted,
+                veil: !!m.veil, consoleOnly: !!m.consoleOnly,
                 cohost: assignment.cohostSeatIds.indexOf(id) >= 0,
                 profileUuid: m.veil || m.consoleOnly ? null : (m.profileUuid || null),
-                // Room public key: lets a subgroup member seal
-                // comments/floor/ghost pairwise to their facilitator.
                 pub: m.pub || null,
                 authority: m.veil ? null : (m.authority || null),
-                prereg: m.prereg || null };
-        }, this);
-        return this.post("roster", { members: list,
-            hostAssignment: cloneJson(assignment) });
+                prereg: m.prereg || null, capToken: m.capToken || null,
+                waitingReason: m.waitingReason || null };
+        }.bind(this);
+        var admitted = orderedMemberIds(this).filter(function (id) {
+            return this.members[id] && this.members[id].admitted;
+        }, this).map(entry);
+        var waiting = orderedMemberIds(this).filter(function (id) {
+            return id !== this.me && this.members[id] &&
+                !this.members[id].admitted;
+        }, this).map(entry);
+        var cap = { cap: state.cap, tier: state.tier, count: state.count,
+            full: state.full, over: state.over,
+            waitingCount: waiting.length };
+        var self = this;
+        return this.post("roster", { members: admitted,
+            hostAssignment: cloneJson(assignment), roomCap: cap })
+            .then(function () {
+                /* Waiting identities go only to checked co-hosts,
+                   addressed seat by seat — never broadcast. */
+                return Promise.all(assignment.cohostSeatIds.map(function (id) {
+                    if (!self.members[id] || !self.members[id].admitted)
+                        return null;
+                    return self.post("roster", { members: admitted,
+                        waiting: waiting,
+                        hostAssignment: cloneJson(assignment),
+                        roomCap: cap }, id).catch(function () {});
+                }));
+            });
     };
 
     /* ---------- flank labels (map's own terms) ---------- */
@@ -5818,10 +6261,12 @@
                 boundProfileUuid: typeof e.boundProfileUuid === "string" && UUID_RE.test(e.boundProfileUuid)
                     ? e.boundProfileUuid : null,
                 roomCode: e.roomCode ? String(e.roomCode).trim().toUpperCase().slice(0, 8) : null,
-                localOnly: !!e.localOnly
+                localOnly: !!e.localOnly,
+                sourceClass: e.sourceClass ? String(e.sourceClass).slice(0, 40) : null,
+                rosterKey: e.rosterKey ? String(e.rosterKey).slice(0, 120) : null
             });
         });
-        return out.slice(0, 24);
+        return out.slice(0, 200);
     }
     function loadPreregistered() {
         try {
@@ -5838,10 +6283,33 @@
         } catch (e) { /* storage unavailable: caller still gets clean list */ }
         return clean;
     }
+    function roomCapRemovedKeys(code) {
+        try {
+            var raw = window.localStorage.getItem("sxRoomCapRemoved:" + code);
+            var arr = raw ? JSON.parse(raw) : [];
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+    }
+    function markRoomCapRemoved(code, keys) {
+        var cur = roomCapRemovedKeys(code);
+        (keys || []).forEach(function (k) {
+            if (k && cur.indexOf(k) < 0) cur.push(k);
+        });
+        try {
+            window.localStorage.setItem("sxRoomCapRemoved:" + code,
+                JSON.stringify(cur.slice(-200)));
+        } catch (e) { /* removal still applies this session */ }
+        return cur;
+    }
     function loadPreregisteredForRoom(code) {
         var all = loadPreregistered();
         if (!code) return all;
-        return all.filter(function (e) { return !e.roomCode || e.roomCode === code; });
+        var removed = roomCapRemovedKeys(code);
+        return all.filter(function (e) {
+            if (e.roomCode && e.roomCode !== code) return false;
+            return removed.indexOf(stagedEntryCapKey(e)) < 0 &&
+                removed.indexOf("entry:" + e.entryId) < 0;
+        });
     }
     function adoptPreregisteredForRoom(code) {
         // Room shell created first: unscoped expected entries are
@@ -6097,6 +6565,20 @@
             if (!pick) {
                 status("No profile on this device to rate as — load or create your named profile first, or rate from your phone. Nothing was created for you.", true);
                 return Promise.resolve(null);
+            }
+            if (pick.uuid) {
+                var rateGate = roomCapGate(s, { profileUuid: pick.uuid,
+                    seatId: s.me }, { replaceSeatId: s.me });
+                var knownCount = s.info && s.info.roomCap
+                    ? Number(s.info.roomCap.count) || 0 : 0;
+                if (!rateGate.allowed ||
+                    (!rateGate.alreadyCounted && knownCount >= rateGate.cap &&
+                     s.role !== "host")) {
+                    status("Room full at " + rateGate.cap +
+                        " — this device stays console only until a slot opens or the cap rises. Nobody was kicked out.", true);
+                    renderLive(true);
+                    return Promise.resolve(null);
+                }
             }
             if (pick.sampleFlagged) {
                 /* Explicitly picking a sample-flagged loaded
@@ -7334,6 +7816,16 @@
                 else sendCohostIntent("admit", { who: t.getAttribute("data-room-admit") });
             }
             else if (t.matches("[data-room-reject]")) rejectMember(t.getAttribute("data-room-reject"));
+            else if (t.matches("[data-room-remove-person]")) removeRoomPerson({
+                seatId: t.getAttribute("data-room-remove-person"),
+                profileUuid: t.getAttribute("data-room-remove-uuid") || null,
+                name: t.getAttribute("data-room-remove-name") });
+            else if (t.matches("[data-room-remove-staged]")) removeRoomPerson({
+                entryId: t.getAttribute("data-room-remove-staged"),
+                profileUuid: t.getAttribute("data-room-remove-uuid") || null,
+                name: t.getAttribute("data-room-remove-name") });
+            else if (t.matches("[data-room-use-window]")) useRoomWindow();
+            else if (t.matches("[data-room-verify-window]")) verifyRoomWindow();
             else if (t.matches("[data-room-focus-topic]")) {
                 var sel = card.querySelector("[data-room-focus-select]");
                 if (sel && sel.value) {
@@ -7886,7 +8378,14 @@
         var s = ui.session;
         if (!s || s.role !== "host" || !s.info) return Promise.resolve(null);
         s.info.expectedGroup = publicExpectedGroup(loadPreregisteredForRoom(s.code));
-        return s.post("info", s.info).then(function () { renderLive(true); });
+        syncRoomCapInfo(s);
+        return syncRoomCapTokens(s).then(function () {
+            return s.post("info", s.info);
+        }).then(function () {
+            return refreshRoomCap(s);
+        }).then(function () {
+            return s.broadcastRoster();
+        }).then(function () { renderLive(true); });
     }
     /* Auto-load (Jason, 2026-12-18): no Bind button anywhere, and
        no visible "binding" language. The Setter/Scribe plan loads
@@ -7916,7 +8415,12 @@
             s.info.expectedGroup = publicExpectedGroup(loadPreregisteredForRoom(s.code));
         }
         ui.pendingAgenda = agenda;
-        return s.post("info", s.info).then(function () {
+        syncRoomCapInfo(s);
+        return syncRoomCapTokens(s).then(function () {
+            return s.post("info", s.info);
+        }).then(function () {
+            return refreshRoomCap(s);
+        }).then(function () {
             return s.broadcastRoster();
         }).then(function () {
             renderLive(true);
@@ -7988,7 +8492,12 @@
             self.authority = "none";
             self.prereg = { status: "none", entryId: null, entryName: null, warning: "" };
             self.share = cloneJson(s.share); self.veil = false;
-            return s.post("info", s.info);
+            syncRoomCapInfo(s);
+            return syncRoomCapTokens(s).then(function () {
+                return s.post("info", s.info);
+            }).then(function () {
+                return postDoorState(s);
+            });
         }).then(function () {
             return postJoin(s, {});
         }).then(function () {
@@ -8045,8 +8554,14 @@
             // when the agenda binds after planning. A late joiner
             // must land on the current expected group/agenda, not
             // the empty shell.
+            var doorEnvs = (res.envelopes || []).filter(function (e) { return e.kind === "door"; });
             var infoEnvs = (res.envelopes || []).filter(function (e) { return e.kind === "info"; });
-            var infoEnv = infoEnvs[infoEnvs.length - 1];
+            /* Door first: before admission a joiner gets host name,
+               skin, approval and cap state only — no agenda,
+               expected group, roster or profiles. Full info is the
+               fallback for rooms started before the door existed. */
+            var infoEnv = doorEnvs[doorEnvs.length - 1] ||
+                infoEnvs[infoEnvs.length - 1];
             if (!infoEnv) throw { error: "That room has no host yet — check the code." };
             s.hostId = infoEnv.from;
             s.lastSeen = res.last || 0;
@@ -8058,12 +8573,19 @@
             if (sexRoomGateBlocked(info.skin || (info.agenda && info.agenda.skin))) {
                 throw { error: "This is an 18+ Sex room. Pass the age gate on sex.capades.io first, then scan the QR code again." };
             }
-            s.agenda = info.agenda ? normalizeAgenda(info.agenda) : null;
-            s.questions = info.questions || agendaQuestions(s.agenda);
+            if (info.door) {
+                s.doorState = info;
+                s.agenda = null; s.questions = [];
+                info.expectedGroup = [];
+            } else {
+                s.agenda = info.agenda ? normalizeAgenda(info.agenda) : null;
+                s.questions = info.questions || agendaQuestions(s.agenda);
+            }
             // A late joiner lands on the current focus: replay host
             // control envelopes already in the room, in relay order.
             var chain = Promise.resolve();
             (s._lookupEnvelopes || []).forEach(function (env) {
+                if (info.door) return;
                 if (["step", "focus", "roster", "reasons"].indexOf(env.kind) < 0) return;
                 chain = chain.then(function () {
                     return open(s.key, env).then(function (msg) { s.apply(env, msg); }).catch(function () {});
@@ -8093,11 +8615,12 @@
                 (roomShareCeiling(info) === "group"
                     ? " (whole-group and all-map sharing are explicit choices there)."
                     : " (all-map sharing is an explicit choice there).") + " " +
-                (info.approval ? "The host approves each joiner before they take part."
-                               : "Holding the code is enough to join.") +
-                (s.agenda ? " Agenda: <strong>" + esc(s.agenda.source) + "</strong>, " +
-                    s.agenda.steps.length + " steps, " + s.agenda.topicIds.length + " topics. " +
-                    "The facilitator must move the shared topic widget before discussing any different topic." : "") + "</p>" +
+                (info.roomCap && info.roomCap.full
+                    ? "<strong>Room full at " + esc(info.roomCap.cap) + ".</strong> " +
+                      "You can join the waiting line at the door; the host admits you if a slot opens or the cap rises. Nobody already in is kicked out."
+                    : info.approval ? "The host approves each joiner before they take part."
+                               : "Holding the code is enough to join, while a slot is open.") +
+                " Room details appear after you are admitted.</p>" +
                 ((info.expectedGroup && info.expectedGroup.length)
                     ? '<label class="safety-field"><span title="Selecting your expected seat confirms it is you. A different profile ID than that seat warns you and the host — nothing merges, no ratings move." data-ui-tooltip="Confirms your seat; an ID mismatch warns — nothing merges.">Expected group — I am joining as</span>' +
                       '<select data-room-prereg-entry><option value="">Not preregistered / just myself</option>' +
@@ -8248,21 +8771,21 @@
             self.name = s.name; self.profileUuid = s.profileUuid;
             self.consoleOnly = false;
             self.share = cloneJson(s.share); self.veil = s.veil;
-            if (!s.info.approval) { s.admitted = true; self.admitted = true; }
-            if (s.admitted && s.share.audience !== "private" && !s.veil) {
-                s._shareSentOnAdmit = true;
-                sendShareSnapshot(s);
-            }
+            self._joinedOnce = true; self.admitted = false;
+            s.admitted = false;
+            s.waitingReason = s.info.roomCap && s.info.roomCap.full
+                ? "room-full" : "approval";
+            /* No optimistic admission and no profile relay while
+               waiting: the host admit envelope opens the room. */
             s.startPolling();
             renderLive();
-            status((s.resumedSeat ? "Welcome back — same seat resumed as " + s.name + ". " : "") +
-                (s.info.approval && !s.admitted ? "Waiting for the host to approve you… " : "You are in. Follow the host's step. ") +
-                (s.share.audience === "private" || s.veil
-                    ? "Your profile is not relayed to the host."
-                    : "Your profile and agenda-topic ratings are relayed to the host by default; revoke or widen sharing below."));
+            status(s.waitingReason === "room-full"
+                ? "Room full at " + ((s.info.roomCap || {}).cap || 5) +
+                  " — you are waiting at the door. The host can admit you if a slot opens or the cap rises; you can leave any time."
+                : "Waiting for the host to admit you…");
         }).catch(function (e) {
-            // Roster cap (402) and other refusals land here with the
-            // relay's plain-words prompt, buy link included.
+            // Join refusals land here in plain words. A full room
+            // is not a refusal: the join is stored and held.
             var msg = (e && e.error) || "Join was refused.";
             if (e && e.buy_url) msg += " Buy: " + e.buy_url;
             status(msg, true);
@@ -8532,21 +9055,107 @@
     function rejectMember(id) {
         var s = ui.session;
         if (!s || s.role !== "host") return;
+        var wasCohost = isCohost(s, id);
         delete s.members[id];
-        if (isCohost(s, id)) {
+        if (wasCohost) {
             applyHostAssignment(s, { hostSeatId: s.me,
                 cohostSeatIds: hostAssignmentOf(s).cohostSeatIds
                     .filter(function (x) { return x !== id; }),
                 seq: hostAssignmentOf(s).seq + 1 }, { force: true });
-            if (s.info) {
-                s.info.hostAssignment = cloneJson(hostAssignmentOf(s));
-                s.post("info", s.info).catch(function () {});
-            }
+            if (s.info) s.info.hostAssignment = cloneJson(hostAssignmentOf(s));
             forwardConfigToMcp();
         }
         handleFloorIntent("leave", id);
-        s.post("reject", { who: id }).then(function () { return s.broadcastRoster(); }).then(renderLive);
-        renderLive();
+        syncRoomCapInfo(s);
+        s.post("reject", { who: id }, id)
+            .then(function () {
+                return s.info ? s.post("info", s.info) : null;
+            })
+            .then(function () { return refreshRoomCap(s); })
+            .then(function () { return s.broadcastRoster(); })
+            .then(function () { renderLive(true); })
+            .catch(function () {});
+        renderLive(true);
+    }
+    /* Remove a PERSON (not just a seat) to free a cap slot:
+       their admitted seats and staged entry go, the profile tab
+       closes so Stager does not re-stage them, and the room
+       remembers the removal for this room code. Their own
+       profile and ratings on their device are untouched.
+       Waiting people are NOT auto-admitted — host admits. */
+    function removeRoomPerson(opts) {
+        opts = opts || {};
+        var s = ui.session;
+        if (!s || s.role !== "host") return false;
+        var name = opts.name || "that person";
+        if (typeof window !== "undefined" && window.confirm &&
+            !window.confirm("Remove " + name + " from this room to free a slot? " +
+                "Their own profile and ratings stay untouched on their device. " +
+                "Anyone waiting still needs you to admit them."))
+            return false;
+        var keys = [];
+        if (opts.profileUuid) keys.push("uuid:" + opts.profileUuid);
+        if (opts.entryId) keys.push("entry:" + opts.entryId);
+        var staged = loadPreregisteredForRoom(s.code);
+        staged.forEach(function (e) {
+            if ((opts.entryId && e.entryId === opts.entryId) ||
+                (opts.profileUuid && e.profileUuid === opts.profileUuid)) {
+                keys.push(stagedEntryCapKey(e));
+                if (e.profileLocalId && typeof document !== "undefined") {
+                    var btn = document.querySelector(
+                        '[data-group-close-profile="' + e.profileLocalId + '"]');
+                    if (btn) btn.click();
+                }
+            }
+        });
+        markRoomCapRemoved(s.code, keys);
+        savePreregistered(loadPreregistered().filter(function (e) {
+            return keys.indexOf(stagedEntryCapKey(e)) < 0 &&
+                keys.indexOf("entry:" + e.entryId) < 0;
+        }));
+        Object.keys(s.members).forEach(function (id) {
+            var m = s.members[id];
+            if (id === s.me) return;
+            if ((opts.seatId && id === opts.seatId) ||
+                (opts.profileUuid && m.profileUuid === opts.profileUuid)) {
+                rejectMember(id);
+            }
+        });
+        if (s.info) {
+            s.info.expectedGroup =
+                publicExpectedGroup(loadPreregisteredForRoom(s.code));
+        }
+        refreshExpectedGroupToRoom().catch(function () {});
+        status(name + " removed — a slot is open. Admit the waiting person when ready.");
+        renderLive(true);
+        return true;
+    }
+    function useRoomWindow() {
+        var s = ui.session;
+        if (!s || s.role !== "host") return false;
+        var free = roomCapFreemium();
+        if (!free || typeof free.useWindow !== "function") {
+            status("No registration window is available on this device yet — buy or verify one first.", true);
+            return false;
+        }
+        if (!free.useWindow("room:" + s.code)) {
+            status("That registration window could not be used for this room — it may already be bound to another roster.", true);
+            return false;
+        }
+        refreshExpectedGroupToRoom().catch(function () {});
+        status("Larger roster window in use — this room now holds up to 25 distinct people. Admit the waiting person when ready.");
+        renderLive(true);
+        return true;
+    }
+    function verifyRoomWindow() {
+        var free = roomCapFreemium();
+        if (free && typeof free.startPurchase === "function") {
+            free.startPurchase();
+            status("Verify the purchase with Patreon, then come back and tap Use larger roster window.");
+            return true;
+        }
+        status("Purchase verification is not available on this map yet.", true);
+        return false;
     }
     /* No Close room (Jason, 2026-12-18): the room persists so
        people can return and pick up the prompt to continue with
@@ -11314,6 +11923,8 @@
            first, checked Co-hosts next, then everyone else. */
         orderedMemberIds(s).forEach(function (id) {
             var m = s.members[id];
+            if (!m.admitted && id !== s.me && s.role !== "host" &&
+                !isCohost(s)) return;
             var topicId = s.focus ? s.focus.topicId : (s.step >= 0 && s.questions[s.step] ? s.questions[s.step].id : null);
             var consent = normalizeShareConsent(m.share, s.info);
             var entitled = id === s.me ||
@@ -12450,9 +13061,14 @@
             mcpBinding: ui.mcp && ui.mcp.bindingId ? ui.mcp.bindingId : null,
             timer: [s.agendaStartedAt, s.agendaPausedElapsed],
             share: s.share, veil: !!s.veil,
+            waitingReason: s.waitingReason || null,
+            door: s.doorState ? s.doorState.roomCap : null,
+            roomCap: s.role === "host" ? roomCapState(s)
+                : (s.info && s.info.roomCap) || null,
             members: Object.keys(s.members).sort().map(function (id) {
                 var m = s.members[id];
                 return [id, m.name, m.admitted, !!m.consoleOnly, isCohost(s, id),
+                    m.waitingReason || null,
                     m.prereg && m.prereg.status, m.prereg && m.prereg.entryId];
             })
         });
@@ -12583,20 +13199,75 @@
         var waitingHtml = "";
         var waitingCount = 0;
         if (s.role === "host" || isCohost(s)) {
+            var capState = roomCapState(s);
             var waiting = Object.keys(s.members).filter(function (id) {
                 return id !== s.me && !s.members[id].admitted;
             });
             waitingCount = waiting.length;
+            waitingHtml = '<div data-room-cap><p class="safety-hint"><strong>' +
+                esc(roomCapSummaryText(capState)) + '</strong> ' +
+                'Distinct people staged or admitted count once; a second device with the same profile and a console-only host consume no extra slot. Members never pay — the host or organization does.</p>';
             if (waiting.length) {
-                waitingHtml = '<div data-room-waiting><p class="safety-hint"><strong>Waiting to join</strong></p><ul class="gw-link-log">' +
+                waitingHtml += '<div data-room-waiting><p class="safety-hint"><strong>Waiting at the door</strong></p><ul class="gw-link-log">' +
                     waiting.map(function (id) {
-                        return "<li>" + esc(s.members[id].name) +
-                            ' <button type="button" class="action-btn" data-room-admit="' + esc(id) + '">Approve</button>' +
+                        var m = s.members[id];
+                        var gate = roomCapGate(s, {
+                            profileUuid: m.profileUuid,
+                            consoleOnly: !!m.consoleOnly, seatId: id,
+                            entryId: m.prereg && m.prereg.entryId,
+                            capToken: m.capToken || null });
+                        var reason = m.waitingReason === "room-full" || !gate.allowed
+                            ? " — held: room full at " + capState.cap
+                            : " — waiting for approval";
+                        return "<li>" + esc(m.name) + esc(reason) +
+                            ' <button type="button" class="action-btn primary" data-room-admit="' + esc(id) + '"' +
+                            (gate.allowed ? "" : " disabled") + '>Admit</button>' +
                             (s.role === "host"
                                 ? ' <button type="button" class="action-btn" data-room-reject="' + esc(id) + '">Turn away</button>'
                                 : "") + "</li>";
-                    }).join("") + "</ul></div>";
+                    }).join("") + "</ul>" +
+                    '<p class="safety-hint">Leave them waiting, free a slot below, or raise the cap — then tap Admit. Nobody already in is kicked out.</p></div>';
             }
+            if (s.role === "host") {
+                var stagedPeople = (s.inheritedHost ? [] :
+                    loadPreregisteredForRoom(s.code)).filter(stagedEntryCountsAsIndividual);
+                var admittedPeople = Object.keys(s.members).filter(function (id) {
+                    return id !== s.me && s.members[id].admitted &&
+                        !s.members[id].consoleOnly;
+                });
+                if (waiting.length && (stagedPeople.length || admittedPeople.length)) {
+                    waitingHtml += '<div data-room-cap-remove><p class="safety-hint"><strong>Free a slot</strong></p><ul class="gw-link-log">' +
+                        admittedPeople.map(function (id) {
+                            var m = s.members[id];
+                            return "<li>" + esc(m.name) + " (in room)" +
+                                ' <button type="button" class="action-btn" data-room-remove-person="' + esc(id) +
+                                '" data-room-remove-uuid="' + esc(m.profileUuid || "") +
+                                '" data-room-remove-name="' + esc(m.name) + '">Remove person</button></li>';
+                        }).join("") +
+                        stagedPeople.filter(function (e) {
+                            return !admittedPeople.some(function (id) {
+                                return e.profileUuid &&
+                                    s.members[id].profileUuid === e.profileUuid;
+                            });
+                        }).map(function (e) {
+                            return "<li>" + esc(e.name) + " (staged)" +
+                                ' <button type="button" class="action-btn" data-room-remove-staged="' + esc(e.entryId) +
+                                '" data-room-remove-uuid="' + esc(e.profileUuid || "") +
+                                '" data-room-remove-name="' + esc(e.name) + '">Remove staged</button></li>';
+                        }).join("") + "</ul></div>";
+                }
+                if (capState.canUseWindow) {
+                    waitingHtml += '<div class="safety-row"><button type="button" class="action-btn primary" data-room-use-window>Use larger roster window (up to 25)</button></div>';
+                } else if (capState.tier === "free" && (capState.full || waiting.length)) {
+                    waitingHtml += '<div class="safety-row">' +
+                        '<a class="action-btn" href="' + esc(capState.buyUrl) + '" target="_blank" rel="noopener">Buy roster window ($5, up to 25)</a> ' +
+                        '<button type="button" class="action-btn" data-room-verify-window>Verify my purchase</button></div>';
+                } else if (capState.tier === "window" && (capState.full || waiting.length)) {
+                    waitingHtml += '<p class="safety-hint">At the 25-person window cap the next distinct person waits. A Church / Large Group entitlement ($25/month, host or organization pays) can raise this room\'s cap when verified for the room — no larger number is assumed.</p>' +
+                        '<div class="safety-row"><a class="action-btn" href="' + esc(capState.largeUrl) + '" target="_blank" rel="noopener">Church / Large Group</a></div>';
+                }
+            }
+            waitingHtml += "</div>";
         }
         pendingHtml += syncConflictsHtml(s);
         if (s.role === "host" && s.pendingFocus) {
@@ -12719,7 +13390,22 @@
             // participant's own controls stay out — rate, rating
             // sharing opt-in, silent nudge, leave. Room code,
             // agenda, roster and receipt wait behind one disclosure.
-            html = (s.admitted ? "" : headerHtml) + identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml + waitingHtml +
+            if (!s.admitted) {
+                var doorCap = (s.doorState && s.doorState.roomCap) ||
+                    (s.info && s.info.roomCap) || {};
+                var doorReason = s.waitingReason ||
+                    (doorCap.full ? "room-full" : "approval");
+                html = identityHtml +
+                    '<div data-room-door-waiting><p class="safety-hint"><strong>' +
+                    (doorReason === "room-full"
+                        ? "Room full at " + esc(doorCap.cap || 5) + " — you are waiting at the door."
+                        : "Waiting for the host to admit you.") +
+                    '</strong></p><p class="safety-hint">' +
+                    (doorReason === "room-full"
+                        ? "Nobody already in is kicked out. The host can free a slot or use a larger roster, then admit you. Room content stays hidden while you wait."
+                        : "Room content stays hidden until the host admits you.") +
+                    '</p></div>' + leaveHtml;
+            } else html = identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml + waitingHtml +
                 floorHtml(s) + ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + leaveHtml +
                 '<details class="sentinel-disclosure" data-room-details' +
                 (detailsWasOpen ? " open" : "") + '>' +
@@ -12877,6 +13563,15 @@
         deviceAddress: deviceAddress, verificationCode: verificationCode, openPrivateCards: openPrivateCards,
         makeKeyPair: makeKeyPair, exportPub: exportPub, pairwiseKey: pairwiseKey,
         roomCode: roomCode, keyPhrase: keyPhrase, FREE_JOINERS: FREE_JOINERS,
+        WINDOW_JOINERS: WINDOW_JOINERS,
+        normalizeRoomCapEntitlement: normalizeRoomCapEntitlement,
+        roomCapEntitlement: roomCapEntitlement,
+        stagedEntryCountsAsIndividual: stagedEntryCountsAsIndividual,
+        roomCapState: roomCapState, roomCapGate: roomCapGate,
+        roomCapSummaryText: roomCapSummaryText,
+        syncRoomCapInfo: syncRoomCapInfo, refreshRoomCap: refreshRoomCap,
+        roomCapRemovedKeys: roomCapRemovedKeys,
+        removeRoomPerson: removeRoomPerson, useRoomWindow: useRoomWindow,
         parseRoomQrPayload: parseRoomQrPayload, acceptRoomQrPayload: acceptRoomQrPayload,
         startRoomQrScan: startRoomQrScan, stopRoomQrScan: stopRoomQrScan,
         openJoinScanner: openJoinScanner, joinProfileOptions: joinProfileOptions,

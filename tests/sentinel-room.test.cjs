@@ -1253,7 +1253,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   sender.info = { distribution: "host" };
   assert.ok(!room.sharingHtml(sender).includes("Whole group"),
     "host-only room offers no group audience");
-  assert.match(roomSrc, /relayed to the host by default/);
+  assert.match(roomSrc, /agenda-topic ratings are relayed to the host/);
+  assert.match(roomSrc, /No optimistic admission/);
   assert.match(roomSrc, /data-room-private/, "Private choice on the join screen");
   assert.match(roomSrc, /data-room-share-audience/);
   const relaySrc = fs.readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
@@ -1767,6 +1768,176 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(roomSrc, /rawFlags\[pickedProfile\.pid\] = false/,
     "explicitly joining as a sample-flagged tab profile claims it");
   delete global.document;
+
+
+  // ---- Held at the door (Jason, 2026-12-19 17:26 CST) ----
+  {
+    const capStore = {};
+    global.window = global.window || {};
+    global.window.localStorage = {
+      getItem: (k) => (k in capStore ? capStore[k] : null),
+      setItem: (k, v) => { capStore[k] = String(v); },
+      removeItem: (k) => { delete capStore[k]; },
+    };
+    const uuid = (n) => "00000000-0000-4000-8000-" + String(n).padStart(12, "0");
+    const staged = (n, extra) => Object.assign({
+      entryId: "entry-" + n, name: "Person " + n, profileUuid: uuid(n),
+      profileLocalId: "local-" + n, source: "existing", localOnly: true,
+      roomCode: "CAP1", sharingScope: "private",
+    }, extra || {});
+    const capHost = (code) => {
+      const h = new room.Session("host");
+      h.code = code; h.hostId = h.me; h.name = "Host"; h.key = {};
+      h.ratingParticipation = false; h.profileUuid = null;
+      h.info = { approval: false, distribution: "host", hostName: "Host" };
+      h.posts = [];
+      h.post = async (kind, msg, to) => {
+        h.posts.push({ kind, msg, to: to || null }); return { ok: true };
+      };
+      const self = h.member(h.me);
+      self.name = "Host"; self.admitted = true; self.consoleOnly = true;
+      return h;
+    };
+    const join = (h, seat, n, extra) => h.apply(
+      { from: seat, kind: "join" },
+      Object.assign({ name: "Person " + n, profileUuid: uuid(n) }, extra || {}));
+
+    // Five staged + sixth QR join held; console host no slot;
+    // archetype/sample staged source consumes no slot.
+    room.savePreregistered([1, 2, 3, 4, 5].map((n) => staged(n)).concat([
+      staged(90, { sourceClass: "archetype-reference" }),
+      staged(91, { sourceClass: "catalog-sample" }),
+    ]));
+    let h = capHost("CAP1");
+    let state = room.roomCapState(h);
+    assert.strictEqual(state.cap, 5);
+    assert.strictEqual(state.count, 5, "five staged count, console host + source profiles do not");
+    join(h, "seat-six", 6);
+    await new Promise((r) => setTimeout(r, 10));
+    assert.strictEqual(h.members["seat-six"].admitted, false, "sixth held at door");
+    assert.strictEqual(h.members["seat-six"].waitingReason, "room-full");
+    assert.ok(h.posts.some((x) => x.kind === "door" && x.to === "seat-six"),
+      "held joiner gets addressed door state");
+    assert.ok(!h.posts.some((x) => x.kind === "admit" && x.to === "seat-six"));
+    // Duplicate same-ID second device: no extra slot, admitted.
+    join(h, "seat-one-phone", 1);
+    assert.strictEqual(h.members["seat-one-phone"].admitted, true,
+      "same profile ID second device consumes no second slot");
+    assert.strictEqual(room.roomCapState(h).count, 5);
+    // Roster broadcast: waiting identity not broadcast; co-host direct only.
+    h.posts = [];
+    await h.broadcastRoster();
+    const bcast = h.posts.find((x) => x.kind === "roster" && !x.to);
+    assert.ok(bcast && !bcast.msg.members.some((m) => m.id === "seat-six"),
+      "waiting person absent from broadcast roster");
+    assert.ok(!("waiting" in bcast.msg), "waiting list never broadcast");
+    // Removal frees a slot; explicit admit then works (no auto-admit).
+    room.savePreregistered([1, 2, 3, 4].map((n) => staged(n)));
+    assert.strictEqual(h.members["seat-six"].admitted, false,
+      "slot opening does not auto-admit");
+    assert.strictEqual(h.admit("seat-six"), true, "host admits after removal");
+    assert.strictEqual(h.members["seat-six"].admitted, true);
+
+    // Fewer staged, admitted union reaches cap, next held.
+    room.savePreregistered([staged(1, { roomCode: "CAP2" }),
+      staged(2, { roomCode: "CAP2" })]);
+    h = capHost("CAP2");
+    join(h, "s3", 3); join(h, "s4", 4); join(h, "s5", 5);
+    assert.strictEqual(room.roomCapState(h).count, 5, "staged+admitted union");
+    join(h, "s6", 6);
+    assert.strictEqual(h.members.s6.admitted, false, "union cap holds next");
+    // Staging/importing after joins over cap: nobody kicked, next held.
+    room.savePreregistered([1, 2, 7].map((n) => staged(n, { roomCode: "CAP2" })));
+    state = room.roomCapState(h);
+    assert.strictEqual(state.over, true, "over-cap state surfaced");
+    assert.strictEqual(h.members.s5.admitted, true, "nobody kicked when staging goes over");
+    join(h, "s8", 8);
+    assert.strictEqual(h.members.s8.admitted, false, "new distinct held while over");
+    assert.match(room.roomCapSummaryText(state), /Nobody is kicked out/);
+
+    // Paid window cap 25: 25 union + 26th held.
+    global.window.SX = { SX_ROSTER_FREEMIUM: {
+      config: { freeCapIndividuals: 5, windowCapIndividuals: 25,
+        buyUrl: "https://example.invalid/window" },
+      hasWindow: (k) => k === "room:CAP25",
+      availableWindow: () => null,
+    } };
+    room.savePreregistered(Array.from({ length: 25 }, (_, i) =>
+      staged(i + 1, { roomCode: "CAP25" })));
+    h = capHost("CAP25");
+    state = room.roomCapState(h);
+    assert.strictEqual(state.cap, 25, "window cap respected");
+    assert.strictEqual(state.count, 25);
+    join(h, "seat-26", 26);
+    assert.strictEqual(h.members["seat-26"].admitted, false, "26th held at 25");
+    assert.strictEqual(h.members["seat-26"].waitingReason, "room-full");
+    // Explicit larger entitlement raises cap; no invented number.
+    capStore["sxLargeGroupEntitlement"] = JSON.stringify(
+      { cap: 40, verified: true, tier: "large" });
+    state = room.roomCapState(h);
+    assert.strictEqual(state.cap, 40, "explicit verified entitlement raises cap");
+    assert.strictEqual(h.admit("seat-26"), true, "cap increase lets host admit");
+    delete capStore["sxLargeGroupEntitlement"];
+    // Unverified / expired entitlement never raises cap.
+    assert.strictEqual(room.normalizeRoomCapEntitlement({ cap: 40 }), null);
+    assert.strictEqual(room.normalizeRoomCapEntitlement(
+      { cap: 40, verified: true, expiresAt: 1 }), null);
+    delete global.window.SX;
+
+    // Cap increase via window binding admits (free 5 -> window 25).
+    let bound = null;
+    global.window.SX = { SX_ROSTER_FREEMIUM: {
+      config: { freeCapIndividuals: 5, windowCapIndividuals: 25 },
+      hasWindow: (k) => k === bound,
+      availableWindow: () => bound ? null : { id: "w1" },
+      useWindow: (k) => { bound = k; return true; },
+    } };
+    room.savePreregistered([1, 2, 3, 4, 5].map((n) =>
+      staged(n, { roomCode: "CAP3" })));
+    h = capHost("CAP3");
+    join(h, "seat-six3", 6);
+    assert.strictEqual(h.members["seat-six3"].admitted, false);
+    assert.strictEqual(room.roomCapState(h).canUseWindow, true);
+    room._ui.session = h;
+    assert.strictEqual(room.useRoomWindow(), true, "host uses larger window");
+    assert.strictEqual(room.roomCapState(h).cap, 25);
+    assert.strictEqual(h.admit("seat-six3"), true, "admit after cap rise");
+    delete global.window.SX;
+    room._ui.session = null;
+
+    // Waiting joiner receives no room payload: full info ignored
+    // while not admitted; door state carries no agenda/roster.
+    const guest = new room.Session("client");
+    guest.code = "CAP1"; guest.hostId = "host-seat";
+    guest.info = { approval: false, hostName: "Host" };
+    guest.member(guest.me)._joinedOnce = true;
+    guest.apply({ from: "host-seat", kind: "info" },
+      { approval: false, hostName: "Host",
+        agenda: { topicIds: ["secret-topic"] },
+        expectedGroup: [{ name: "Secret Person" }],
+        roomCap: { cap: 5, count: 5, full: true } });
+    assert.strictEqual(guest.agenda, null, "agenda withheld while waiting");
+    assert.ok(!guest.info.expectedGroup, "expected group withheld while waiting");
+    guest.apply({ from: "host-seat", kind: "door" },
+      { door: true, hostName: "Host", approval: false,
+        waiting: true, waitingReason: "room-full",
+        roomCap: { cap: 5, count: 5, full: true } });
+    assert.strictEqual(guest.waitingReason, "room-full");
+    assert.ok(!JSON.stringify(guest.doorState).includes("secret-topic"));
+
+    // Relay door contract (source-pinned; PHP has no CLI on VM).
+    const relaySrc = require("node:fs").readFileSync(
+      "site-tree/public_html/hosted/api/relay.php", "utf8");
+    assert.ok(!relaySrc.includes("402"), "no 402 refusal — held, not refused");
+    assert.match(relaySrc, /room_seats/);
+    assert.match(relaySrc, /kind IN \('door', 'admit', 'reject'\)/);
+    assert.match(relaySrc, /claim_host/);
+    assert.match(relaySrc, /Waiting at the door/);
+    assert.match(roomSrc, /data-room-door-waiting/);
+    assert.match(roomSrc, /data-room-remove-person/);
+    assert.match(roomSrc, /data-room-use-window/);
+    assert.match(roomSrc, /Room full at/);
+  }
 
   room._setMcpTransport(null);
   room._ui.session = null;

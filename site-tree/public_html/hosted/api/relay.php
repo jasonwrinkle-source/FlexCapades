@@ -20,9 +20,13 @@
  *                                          addressed to `me`
  *   action=close   room, host           -> delete the room and its mail
  *
- * Roster cap (ruled): the first 5 joiners are free. A 6th distinct
- * joiner posting kind=join is refused with HTTP 402 and the $5/30-day
- * registration-window prompt; no payment is taken here.
+ * Room cap (Jason, 2026-12-19): the host app counts distinct
+ * people staged or admitted — five free, 25 with a roster window,
+ * more only under an explicit larger entitlement. A joiner past
+ * the cap is HELD AT THE DOOR, never refused and nobody kicked:
+ * their join is stored, the seat stays waiting, and the relay
+ * delivers only door/admit/reject envelopes to a waiting seat.
+ * Room content opens only when the host posts an addressed admit.
  *
  * Rooms expire after 6 hours without activity: posting/polling
  * slides the expiry forward (throttled), so a room with phones
@@ -54,9 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $ROOM_TTL_SECONDS = 6 * 3600;
-$FREE_JOINERS = 5;
 $MAX_CT_BYTES = 262144; // 256 KB of base64 ciphertext per envelope
-$KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus', 'rating', 'profile', 'share', 'roster', 'nudge', 'reasons', 'comment', 'floor', 'ghost', 'bye', 'breakout', 'voice', 'whisper', 'cohost', 'tabletop', 'tabletop-response', 'ix-request', 'ix-offer'];
+$KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus', 'rating', 'profile', 'share', 'roster', 'nudge', 'reasons', 'comment', 'floor', 'ghost', 'bye', 'breakout', 'voice', 'whisper', 'cohost', 'tabletop', 'tabletop-response', 'ix-request', 'ix-offer', 'door', 'profile-sync'];
 
 function fail($code, $msg, $extra = []) {
     http_response_code($code);
@@ -93,10 +96,35 @@ $db->exec('CREATE TABLE IF NOT EXISTS envelopes (
     created_at INTEGER NOT NULL
 )');
 $db->exec('CREATE INDEX IF NOT EXISTS idx_env_room_id ON envelopes(room, id)');
+$db->exec('CREATE TABLE IF NOT EXISTS room_seats (
+    room TEXT NOT NULL,
+    seat TEXT NOT NULL,
+    state TEXT NOT NULL,
+    updated_at INTEGER NOT NULL,
+    PRIMARY KEY (room, seat)
+)');
+function seatState($db, $room, $seat) {
+    $stmt = $db->prepare('SELECT state FROM room_seats WHERE room = :room AND seat = :seat');
+    $stmt->bindValue(':room', $room, SQLITE3_TEXT);
+    $stmt->bindValue(':seat', $seat, SQLITE3_TEXT);
+    $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    return $row ? $row['state'] : null;
+}
+function setSeatState($db, $room, $seat, $state, $now) {
+    $stmt = $db->prepare('INSERT INTO room_seats (room, seat, state, updated_at)
+        VALUES (:room, :seat, :state, :now)
+        ON CONFLICT(room, seat) DO UPDATE SET state = :state, updated_at = :now');
+    $stmt->bindValue(':room', $room, SQLITE3_TEXT);
+    $stmt->bindValue(':seat', $seat, SQLITE3_TEXT);
+    $stmt->bindValue(':state', $state, SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->execute();
+}
 
 // Expiry sweep.
 $now = time();
 $db->exec('DELETE FROM envelopes WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
+$db->exec('DELETE FROM room_seats WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM rooms WHERE expires_at < ' . $now);
 
 $input = json_decode(file_get_contents('php://input'), true);
@@ -135,6 +163,7 @@ if ($action === 'create') {
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
     $stmt->bindValue(':exp', $now + $ROOM_TTL_SECONDS, SQLITE3_INTEGER);
     $stmt->execute();
+    setSeatState($db, $room, $host, 'admitted', $now);
     echo json_encode(['ok' => true, 'room' => $room, 'expires_at' => $now + $ROOM_TTL_SECONDS]);
     exit;
 }
@@ -156,6 +185,26 @@ if (($action === 'post' || $action === 'poll')
     $stmt->bindValue(':exp', $now + $ROOM_TTL_SECONDS, SQLITE3_INTEGER);
     $stmt->bindValue(':room', $room, SQLITE3_TEXT);
     $stmt->execute();
+}
+
+if ($action === 'claim_host') {
+    $me = $input['me'] ?? '';
+    if (!validId($me)) {
+        fail(400, 'Invalid me');
+    }
+    // Succession only: an already-admitted seat may take the host
+    // chair once the old host has left (state 'left'). A waiting
+    // seat can never claim its way past the door.
+    if (seatState($db, $room, $roomRow['host']) !== 'left'
+        || seatState($db, $room, $me) !== 'admitted') {
+        fail(403, 'Only an admitted seat can succeed a departed host.');
+    }
+    $stmt = $db->prepare('UPDATE rooms SET host = :host WHERE room = :room');
+    $stmt->bindValue(':host', $me, SQLITE3_TEXT);
+    $stmt->bindValue(':room', $room, SQLITE3_TEXT);
+    $stmt->execute();
+    echo json_encode(['ok' => true, 'host' => $me]);
+    exit;
 }
 
 if ($action === 'post') {
@@ -181,27 +230,32 @@ if ($action === 'post') {
         fail(400, 'Invalid ciphertext');
     }
 
-    // Roster cap: first 5 distinct joiners free; the 6th is refused
-    // with the registration-window prompt (reuse of the roster-cap
-    // wording; the purchase itself lives in the existing Patreon flow).
-    if ($kind === 'join' && $from !== $roomRow['host']) {
-        $stmt = $db->prepare("SELECT COUNT(DISTINCT sender) AS n FROM envelopes WHERE room = :room AND kind = 'join' AND sender != :host");
-        $stmt->bindValue(':room', $room, SQLITE3_TEXT);
-        $stmt->bindValue(':host', $roomRow['host'], SQLITE3_TEXT);
-        $n = intval($stmt->execute()->fetchArray(SQLITE3_ASSOC)['n']);
-        $stmt = $db->prepare("SELECT COUNT(*) AS n FROM envelopes WHERE room = :room AND kind = 'join' AND sender = :from");
-        $stmt->bindValue(':room', $room, SQLITE3_TEXT);
-        $stmt->bindValue(':from', $from, SQLITE3_TEXT);
-        $already = intval($stmt->execute()->fetchArray(SQLITE3_ASSOC)['n']) > 0;
-        if (!$already && $n >= $FREE_JOINERS) {
-            fail(402, 'This room already has 5 people in it. A larger room needs a registration window — $5 for 30 days, one room of any size. Buy it on Patreon, then ask the host to start a new room.', [
-                'code' => 'roster_cap',
-                'free_cap' => $FREE_JOINERS,
-                'price_usd' => 5,
-                'window_days' => 30,
-                'buy_url' => 'https://www.patreon.com/posts/roster-window-30-176571871',
-            ]);
+    // Held at the door: a join is always stored. The seat waits
+    // until the host admits it; only door/admit/reject reach it.
+    $isHost = $from === $roomRow['host'];
+    $fromState = $isHost ? 'admitted' : seatState($db, $room, $from);
+    if (in_array($kind, ['admit', 'reject', 'door'], true) && !$isHost) {
+        fail(403, 'Only the host can admit, turn away, or post door state.');
+    }
+    if (!$isHost && $fromState !== 'admitted'
+        && !in_array($kind, ['join', 'bye'], true)) {
+        fail(403, 'Waiting at the door — room posts open after the host admits you.');
+    }
+    if ($kind === 'join') {
+        if ($isHost) {
+            setSeatState($db, $room, $from, 'admitted', $now);
+        } elseif ($fromState !== 'admitted') {
+            setSeatState($db, $room, $from, 'waiting', $now);
         }
+    }
+    if ($kind === 'admit' && $to !== null) {
+        setSeatState($db, $room, $to, 'admitted', $now);
+    }
+    if ($kind === 'reject' && $to !== null) {
+        setSeatState($db, $room, $to, 'rejected', $now);
+    }
+    if ($kind === 'bye') {
+        setSeatState($db, $room, $from, 'left', $now);
     }
 
     $stmt = $db->prepare('INSERT INTO envelopes (room, sender, recipient, kind, seq, iv, ct, created_at)
@@ -225,9 +279,17 @@ if ($action === 'poll') {
     if (!validId($me)) {
         fail(400, 'Invalid me');
     }
+    $admitted = $me === $roomRow['host']
+        || seatState($db, $room, $me) === 'admitted';
+    // A waiting/unknown seat receives only the door: broadcast
+    // door state plus addressed door/admit/reject. No agenda,
+    // roster, focus, profiles or ratings while held.
+    $doorFilter = $admitted ? '' :
+        " AND ((recipient IS NULL AND kind = 'door')
+            OR (recipient = :me AND kind IN ('door', 'admit', 'reject')))";
     $stmt = $db->prepare('SELECT id, sender, recipient, kind, seq, iv, ct FROM envelopes
         WHERE room = :room AND id > :after AND sender != :me
-          AND (recipient IS NULL OR recipient = :me)
+          AND (recipient IS NULL OR recipient = :me)' . $doorFilter . '
         ORDER BY id ASC LIMIT 200');
     $stmt->bindValue(':room', $room, SQLITE3_TEXT);
     $stmt->bindValue(':after', $after, SQLITE3_INTEGER);
@@ -259,6 +321,9 @@ if ($action === 'close') {
     $stmt = $db->prepare('DELETE FROM envelopes WHERE room = :room');
     $stmt->bindValue(':room', $room, SQLITE3_TEXT);
     $stmt->execute();
+    $stmt = $db->prepare('DELETE FROM room_seats WHERE room = :room');
+    $stmt->bindValue(':room', $room, SQLITE3_TEXT);
+    $stmt->execute();
     $stmt = $db->prepare('DELETE FROM rooms WHERE room = :room');
     $stmt->bindValue(':room', $room, SQLITE3_TEXT);
     $stmt->execute();
@@ -266,4 +331,4 @@ if ($action === 'close') {
     exit;
 }
 
-fail(400, 'Invalid action. Use create, post, poll, or close.');
+fail(400, 'Invalid action. Use create, post, poll, claim_host, or close.');

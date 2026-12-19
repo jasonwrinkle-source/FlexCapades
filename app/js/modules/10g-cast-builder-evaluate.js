@@ -314,6 +314,7 @@
             '<label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
             '</details>' +
             '<p data-group-room-shell></p>' +
+            '<p data-group-room-cap class="safety-hint"></p>' +
             '<div data-group-room-qr></div>' +
             '<h4 title="Order is transparent: Host first, checked Co-hosts next. Select Host with the radio or drag to the top; check Co-hosts. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
             '<ul data-group-profiles style="list-style:none;padding-left:0"></ul>' +
@@ -557,8 +558,15 @@
             var prior = entries();
             var priorByLocal = {};
             prior.forEach(function (e) { if (e.profileLocalId) priorByLocal[e.profileLocalId] = e; });
+            var capRemoved = shell && preregStore().roomCapRemovedKeys
+                ? preregStore().roomCapRemovedKeys(shell.code) : [];
             var list = orderedProfiles.filter(function (p) {
-                return p.id !== hostId && p.sourceClass !== "derived-group";
+                if (p.id === hostId || p.sourceClass === "derived-group")
+                    return false;
+                /* A person the host removed to free a cap slot is
+                   not re-staged by this render. */
+                return capRemoved.indexOf("uuid:" + p.uuid) < 0 &&
+                    capRemoved.indexOf("local:" + p.id) < 0;
             }).map(function (p) {
                 var old = priorByLocal[p.id] || {};
                 return { entryId: old.entryId || ("listed-" + (p.uuid || p.id)),
@@ -566,12 +574,34 @@
                     profileLocalId: p.id, source: "existing",
                     sharingScope: old.sharingScope === "group" ? "group" : "private",
                     roomCode: shell ? shell.code : (old.roomCode || null),
-                    localOnly: true };
+                    localOnly: true, sourceClass: p.sourceClass || null,
+                    rosterKey: p.rosterKey || old.rosterKey || null };
             });
-            var keptExpected = prior.filter(function (e) { return !e.localOnly && e.source === "placeholder"; });
+            var keptExpected = prior.filter(function (e) {
+                return !e.localOnly && e.source === "placeholder" &&
+                    capRemoved.indexOf("entry:" + e.entryId) < 0 &&
+                    capRemoved.indexOf("uuid:" + e.profileUuid) < 0;
+            });
             var merged = keptExpected.concat(list);
             if (JSON.stringify(merged) !== JSON.stringify(prior)) {
                 preregStore().savePreregistered(merged);
+                /* Staging/importing after joins counts at once:
+                   refresh the live room cap (nobody is kicked if
+                   this puts the room over; new joiners wait). */
+                var capApi = window.SX && window.SX.sxSentinelRoom;
+                if (shell && capApi && capApi.refreshExpectedGroupToRoom) {
+                    capApi.refreshExpectedGroupToRoom().catch(function () {});
+                }
+            }
+            var capSlot = panel.querySelector("[data-group-room-cap]");
+            if (capSlot) {
+                var capRoomApi = window.SX && window.SX.sxSentinelRoom;
+                var capState = shell && capRoomApi && capRoomApi.roomCapState
+                    ? capRoomApi.roomCapState(shell) : null;
+                capSlot.textContent = capState
+                    ? capRoomApi.roomCapSummaryText(capState) +
+                      " Archetype/sample source profiles do not consume a slot; a console-only host does not either."
+                    : "Room cap: five distinct people staged or admitted are free; the next distinct person waits at the door until the host frees a slot or uses a larger roster window (up to 25).";
             }
             var scopeByLocal = {};
             list.forEach(function (e) { scopeByLocal[e.profileLocalId] = e.sharingScope; });
