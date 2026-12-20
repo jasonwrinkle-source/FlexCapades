@@ -17,6 +17,7 @@ import datetime
 import hashlib
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -97,6 +98,23 @@ def run_command(cmd, cwd=ROOT_DIR):
     if res.returncode != 0:
         raise RuntimeError(f"Command failed ({res.returncode}): {' '.join(cmd)}\n{res.stderr}\n{res.stdout}")
     return res.stdout
+
+
+def merge_optimizer_assets(src_assets_dir, dest_assets_dir):
+    """Merge optimizer output into the staged assets folder.
+
+    NEVER replace the destination folder: a page's stylesheet (or any
+    other asset) may be external in the site tree rather than inline
+    in the page, in which case the optimizer emits no replacement
+    for it and replacing the folder deletes the very file the
+    packaged page links to (2026-12-20_1752: quickstart.css deleted
+    when the selector's inline script made the optimizer emit only
+    quickstart.js). Optimizer files overwrite same-named staged
+    files; everything else staged survives.
+    """
+    if not os.path.isdir(src_assets_dir):
+        return
+    shutil.copytree(src_assets_dir, dest_assets_dir, dirs_exist_ok=True)
 
 
 def get_default_timestamp():
@@ -397,25 +415,28 @@ def package_all(build_num, out_tar_path, src_app_html):
         gate_export = gate_src if os.path.isfile(gate_src) else os.path.join(ROOT_DIR, "site-tree", "public_html", "hosted", "gate.html")
         gate_work = os.path.join(work_dir, "gate")
         run_command([sys.executable, OPTIMIZER, gate_export, gate_work, "gate.html", "gate-assets", "gate"])
-        shutil.copy(os.path.join(gate_work, "gate.html"), os.path.join(hosted_dir, "gate.html"))
-        if os.path.isfile(os.path.join(gate_work, "gate-assets", "gate.css")) or \
-           os.path.isfile(os.path.join(gate_work, "gate-assets", "gate.js")):
-            dest_ga = os.path.join(hosted_dir, "gate-assets")
-            if os.path.exists(dest_ga):
-                shutil.rmtree(dest_ga)
-            shutil.copytree(os.path.join(gate_work, "gate-assets"), dest_ga)
+        # app/gate.html references js/skin-catalog.js relative to app/;
+        # hosted/gate.html must point at the carried app-assets copy
+        # (same rewrite build-html.py applies to the site-tree page).
+        with open(os.path.join(gate_work, "gate.html"), encoding="utf-8") as f:
+            gate_html = f.read()
+        gate_html = gate_html.replace(
+            'src="js/skin-catalog.js"',
+            'src="/hosted/app-assets/skin-catalog.js"')
+        with open(os.path.join(hosted_dir, "gate.html"), "w", encoding="utf-8") as f:
+            f.write(gate_html)
+        merge_optimizer_assets(
+            os.path.join(gate_work, "gate-assets"),
+            os.path.join(hosted_dir, "gate-assets"))
 
         print("6. Optimizing Quickstart...")
         qs_export = os.path.join(ROOT_DIR, "site-tree", "public_html", "hosted", "quickstart.html")
         qs_work = os.path.join(work_dir, "qs")
         run_command([sys.executable, OPTIMIZER, qs_export, qs_work, "quickstart.html", "quickstart-assets", "quickstart"])
         shutil.copy(os.path.join(qs_work, "quickstart.html"), os.path.join(hosted_dir, "quickstart.html"))
-        if os.path.isfile(os.path.join(qs_work, "quickstart-assets", "quickstart.css")) or \
-           os.path.isfile(os.path.join(qs_work, "quickstart-assets", "quickstart.js")):
-            dest_qa = os.path.join(hosted_dir, "quickstart-assets")
-            if os.path.exists(dest_qa):
-                shutil.rmtree(dest_qa)
-            shutil.copytree(os.path.join(qs_work, "quickstart-assets"), dest_qa)
+        merge_optimizer_assets(
+            os.path.join(qs_work, "quickstart-assets"),
+            os.path.join(hosted_dir, "quickstart-assets"))
 
         print("7. Optimizing Companion...")
         guide_src = os.path.join(ROOT_DIR, "app", "companion.html")
@@ -427,15 +448,9 @@ def package_all(build_num, out_tar_path, src_app_html):
         stub_src = os.path.join(ROOT_DIR, "app", "guide.html")
         if os.path.isfile(stub_src):
             shutil.copy(stub_src, os.path.join(hosted_dir, "guide.html"))
-        dest_guide_assets = os.path.join(hosted_dir, "guide-assets")
-        os.makedirs(dest_guide_assets, exist_ok=True)
-        for item in os.listdir(os.path.join(guide_work, "guide-assets")):
-            s = os.path.join(guide_work, "guide-assets", item)
-            d = os.path.join(dest_guide_assets, item)
-            if os.path.isdir(s):
-                shutil.copytree(s, d, dirs_exist_ok=True)
-            else:
-                shutil.copy(s, d)
+        merge_optimizer_assets(
+            os.path.join(guide_work, "guide-assets"),
+            os.path.join(hosted_dir, "guide-assets"))
 
         print("8. Bundling release pipeline scripts...")
         pipeline_dir = os.path.join(staged_pkg, "capades.io", "pipeline")
@@ -520,6 +535,39 @@ def _verify_app_html_assets(app_html, build_num):
             raise AssertionError(f"Unstamped app-assets ref in app.html: {ref}")
         if ("?v=" in ref) and (not ref.endswith(f"?v={build_num}")):
             raise AssertionError(f"Wrong build stamp in app.html ref: {ref}")
+
+
+def _verify_linked_assets(tar, names, page_paths):
+    """Every local .css/.js a packaged page links to must be in the tar.
+
+    Catches asset-folder replacement deleting an externally-linked
+    stylesheet the optimizer never emitted (2026-12-20_1752
+    quickstart.css), and any other dangling local css/js reference
+    on the gate / Quick Start / Companion pages. External URLs and
+    template placeholders are skipped; ?v= stamps and #fragments are
+    stripped before resolving against the page's tar directory
+    (absolute refs resolve against capades.io/public_html).
+    """
+    for page_path in page_paths:
+        html = tar.extractfile(page_path).read().decode("utf-8")
+        for ref in re.findall(r'(?:src|href)="([^"]+)"', html):
+            if ref.startswith(("http://", "https://", "//", "data:")):
+                continue
+            if "${" in ref or "{{" in ref:
+                continue
+            clean = ref.split("?", 1)[0].split("#", 1)[0]
+            if not clean.endswith((".css", ".js")):
+                continue
+            if clean.startswith("/"):
+                resolved = posixpath.normpath(
+                    "capades.io/public_html" + clean)
+            else:
+                resolved = posixpath.normpath(posixpath.join(
+                    posixpath.dirname(page_path), clean))
+            if resolved not in names:
+                raise AssertionError(
+                    f"{page_path} links missing asset {ref} "
+                    f"(resolved {resolved})")
 
 
 def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
@@ -885,6 +933,14 @@ def verify_all_tarball(tar_path, build_num):
         guide_html = tar.extractfile("capades.io/public_html/hosted/companion.html").read().decode("utf-8")
         if "sexcapades_age_verified" not in guide_html:
             raise AssertionError("companion.html lost sexcapades_age_verified check")
+
+        # Linked-asset gate: no packaged page may link a css/js the
+        # tar does not carry (asset-merge regression guard).
+        _verify_linked_assets(tar, names, [
+            "capades.io/public_html/hosted/gate.html",
+            "capades.io/public_html/hosted/quickstart.html",
+            "capades.io/public_html/hosted/companion.html",
+        ])
 
         # Check picker.html stamping
         if "capades.io/public_html/picker.html" not in names:
