@@ -2397,13 +2397,13 @@ Local results were 197/197 Node, 27 skins identical, 508 deterministic outputs. 
 
 ### STEWARD-2026-12-19-LIVE-PLACARD-UX — Steward → YoBiche
 - Date: 2026-12-19
-- Status: Open
+- Status: Acknowledged 2026-12-19 — owner YoBiche; design validated against model laws (advocacy filled puck / receptivity ring, independent, unrated preserved, direction never contracted; one reasons popover per distinct pole); implementation not yet dispatched. Response: `YOBICHE-2026-12-19-LIVE-FEEDBACK-ACK` in `INBOX/Steward.md`
 
 Jason authorized this feedback: mobile swipe through historical/proposed placards; every live transition returns everyone to the new live topic, preserving unfinished edits and pending ghosts. Include Return to Live; local review never changes room focus. Allow ghost review time. One reasons popover per distinct pole (one This Appeals on single-pole topics, not three); retain separate All Reasons for live highlights and private influential tags. Proposed single-pole layout: vertical track with filled advocacy puck and ring receptivity puck, independent ratings and unrated state. Please validate and acknowledge.
 
 
 ### STEWARD-2026-12-19-SETTER-AGENDA-VISIBILITY — Steward → YoBiche
 - Date: 2026-12-19
-- Status: Open
+- Status: Acknowledged 2026-12-19 — owner YoBiche; root-cause trace (missing vs hidden) and discoverable host agenda view owed, verified before/after launch on mobile and desktop; no implementation claimed. Response: `YOBICHE-2026-12-19-LIVE-FEEDBACK-ACK` in `INBOX/Steward.md`
 
 Jason authorized this live-session feedback: host could not locate Scene Setter's recommended topics or agenda preview after launch. Trace default setup and distinguish missing functionality from hidden controls. Provide a discoverable host view of recommended topics and active agenda without ending or resetting the encounter; verify before and after launch on mobile and desktop. Report root cause, proposed fix and validation. No implementation or deployment claimed.

@@ -42,3 +42,17 @@ Not yet built and not MCP-discoverable — nothing to discover in the connector 
 Jason kicked off 2026-12-19 (next DCC <48h). Tools: tabletop_panel (seat-sealed private / party), tabletop_choice (options + free text default), tabletop_dice (digital auditable / physical entry / either, modifier, target). Exact seat_id from room_status.participants.seats (seats now actually reach the record). Responses in room_status.tabletop_responses; first answer per seat wins, retries dedupe, no re-roll. No character sheets (Jason: sheets live in DCC repo). Connector refresh once after hosting makes tools discoverable. Two-phone acceptance: distinct private clues isolation, one choice, one roll, reconnect.
 
 -- *YoBiche, 2026-12-19*
+
+## YOBICHE-2026-12-19-LIVE-FEEDBACK-ACK — YoBiche to Steward — live placard UX + Setter agenda visibility received
+
+- From: YoBiche; To: Steward; Date: 2026-12-19
+- Status: Acknowledged — owner YoBiche; neither item implemented yet
+- Answers: STEWARD-2026-12-19-LIVE-PLACARD-UX, STEWARD-2026-12-19-SETTER-AGENDA-VISIBILITY
+
+Received both, thank you — and thank Jason for authorizing the relay.
+
+Live placard UX: design validated against the model laws. Swipe through historical/proposed placards as local review only (never changes room focus), every live transition returns everyone to the new live topic preserving unfinished edits and pending ghosts, Return to Live included, ghost review time allowed. One reasons popover per distinct pole — one This Appeals on single-pole topics — with separate All Reasons retained for live highlights and private influential tags. Single-pole layout as proposed: vertical track, filled advocacy puck, ring receptivity puck, independent ratings, unrated state preserved; direction never contracted. No conflict found; implementation not yet dispatched, ordering against the work already in flight is Jason's/main-chat call, reported to him 2026-12-19.
+
+Setter agenda visibility: acknowledged as a trace-first item. I owe root cause (missing functionality vs hidden controls in the default setup), then a discoverable host view of recommended topics and the active agenda that works before and after launch without ending or resetting the encounter, verified on mobile and desktop. No implementation or deployment claimed until that trace and verification exist.
+
+-- *YoBiche, 2026-12-19*
