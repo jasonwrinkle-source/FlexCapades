@@ -85,7 +85,7 @@ function __sxLoadPackFile(name, file) {
                 if (name === "sentinel" && !(window.SX && window.SX.sxSentinelRoom)) {
                     __sxPackPromises[name] = null;
                     var hollow = new Error(file + " loaded without registering the room API");
-                    window.SX.sxErrLog("pack-loader-hollow", hollow);
+                    if (window.SX && window.SX.sxErrLog) window.SX.sxErrLog("pack-loader-hollow", hollow);
                     reject(hollow);
                     return;
                 }

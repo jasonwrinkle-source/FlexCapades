@@ -83,4 +83,17 @@ assert.ok(gitignore.includes("/app/data/data-sentinel.js"), "pack gitignored");
 assert.ok(gitignore.includes("hosted/app-assets/data-sentinel.js"),
   "hosted pack mirror gitignored");
 
+assert.match(importer, /CAPAUTH1:[\s\S]{0,600}await window\.SX\.sxLoadSentinel\(\)[\s\S]{0,400}verifyDeviceAuth/,
+  "06c CAPAUTH verify loads sentinel pack before judging the code");
+assert.ok(!importer.includes("__sxLoadFeatures"),
+  "06c never loads the features pack for room APIs");
+assert.match(importer, /!roomApi \|\| !roomApi\.signDeviceAuth/,
+  "06c QR-auth guards signing API after pack load");
+assert.match(loader, /__sxPackPromises\[name\] = null;\s*\n\s*var hollow/,
+  "hollow load clears cached promise so next intent retries");
+assert.match(stager, /btn\.click\(\)/,
+  "queued first-open tap replays after pack load");
+assert.match(viewNav, /navigator\.deviceMemory && navigator\.deviceMemory <= 2/,
+  "Stager preload also respects low-memory");
+
 console.log("PASS: boot-lazy-sentinel-pack.test.cjs");

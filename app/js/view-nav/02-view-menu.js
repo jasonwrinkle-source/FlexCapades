@@ -269,7 +269,7 @@ window.SX.sxInit(function () {
     // handler, the Scribe pack carries the Steward prompt builders.
     var stewardLoads = [window.__sxLoadFeatures()];
     if (window.__sxLoadScribe) stewardLoads.push(window.__sxLoadScribe());
-    if (window.SX.sxLoadSentinel) stewardLoads.push(window.SX.sxLoadSentinel());
+    if (window.SX && window.SX.sxLoadSentinel) stewardLoads.push(window.SX.sxLoadSentinel());
     try { Promise.all(stewardLoads).then(function () { stewardRoomFlush(epoch); }, function (err) { stewardRoomLoadFailed(err, epoch); }); }
     catch (e) { stewardRoomLoadFailed(e, epoch); }
   }
@@ -305,7 +305,7 @@ window.SX.sxInit(function () {
        saveData with an unconditional room-pack preload; the pack
        loads on the explicit Start/Join tap instead. */
     var __stagerConn = (typeof navigator !== "undefined" && navigator.connection) || {};
-    if (window.SX.sxLoadSentinel && !__stagerConn.saveData
+    if (window.SX && window.SX.sxLoadSentinel && !__stagerConn.saveData
         && !(navigator.deviceMemory && navigator.deviceMemory <= 2)) {
       window.SX.sxLoadSentinel().catch(function(err) { __sxErrLog("stager-sentinel-preload", err); });
     }
@@ -378,7 +378,7 @@ window.SX.sxInit(function () {
       var loads = [];
       if (window.__sxLoadFeatures) loads.push(window.__sxLoadFeatures());
       if (window.__sxLoadScribe) loads.push(window.__sxLoadScribe());
-      if (window.SX.sxLoadSentinel) loads.push(window.SX.sxLoadSentinel());
+      if (window.SX && window.SX.sxLoadSentinel) loads.push(window.SX.sxLoadSentinel());
       await Promise.all(loads);
     } catch (err) {
       if (window.SX.sxErrLog) window.SX.sxErrLog("steward-room-load", err);
