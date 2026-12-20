@@ -5974,7 +5974,7 @@
    "date": "2026",
    "about": "confidant · A canceled visit. Let me finish before offering solutions. I can revisit earlier episodes, but I resist an early plan.",
    "emblem": "images/emblems/responsa-the-storyteller.svg",
-   "count": 38,
+   "count": 71,
    "payload": {
     "app": "sexcapades",
     "version": 16,
@@ -6043,6 +6043,18 @@
        "intensity": 13
       }
      },
+     "xra0006": {
+      "advocacy": {
+       "draft-questions": -24,
+       "rehearse-an-answer": 40,
+       "intensity": 40
+      },
+      "receptivity": {
+       "draft-questions": -16,
+       "rehearse-an-answer": 26,
+       "intensity": 26
+      }
+     },
      "xra0007": {
       "advocacy": {
        "reflect-it-back": 95,
@@ -6101,6 +6113,18 @@
        "name-effort": 26,
        "focus-on-what-remains": -16,
        "intensity": 26
+      }
+     },
+     "xra0012": {
+      "advocacy": {
+       "self-kindness": 75,
+       "focus-on-repair": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "self-kindness": 49,
+       "focus-on-repair": -29,
+       "intensity": 49
       }
      },
      "xra0013": {
@@ -6163,6 +6187,18 @@
        "intensity": -13
       }
      },
+     "xra0018": {
+      "advocacy": {
+       "value-check": 75,
+       "stay-with-consequences": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "value-check": 49,
+       "stay-with-consequences": -29,
+       "intensity": 49
+      }
+     },
      "xra0019": {
       "advocacy": {
        "test-an-assumption": -65,
@@ -6221,6 +6257,18 @@
        "offer-a-menu": 23,
        "recommend-one-route": -14,
        "intensity": 23
+      }
+     },
+     "xra0024": {
+      "advocacy": {
+       "include-waiting": 70,
+       "compare-active-options": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "include-waiting": 46,
+       "compare-active-options": -27,
+       "intensity": 46
       }
      },
      "xra0025": {
@@ -6283,6 +6331,18 @@
        "intensity": 29
       }
      },
+     "xra0030": {
+      "advocacy": {
+       "make-a-connection": -33,
+       "stay-with-this-exchange": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "make-a-connection": -21,
+       "stay-with-this-exchange": 36,
+       "intensity": 36
+      }
+     },
      "xra0031": {
       "advocacy": {
        "prepare-a-conversation": 50,
@@ -6341,6 +6401,18 @@
        "review-point": 13,
        "revisit-on-a-signal": -8,
        "intensity": 13
+      }
+     },
+     "xra0036": {
+      "advocacy": {
+       "decision-recap": 70,
+       "finish-on-the-answer": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "decision-recap": 46,
+       "finish-on-the-answer": -27,
+       "intensity": 46
       }
      },
      "xra0037": {
@@ -6403,6 +6475,18 @@
        "intensity": 23
       }
      },
+     "xra0042": {
+      "advocacy": {
+       "acknowledge-the-error": 85,
+       "correct-and-continue": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "acknowledge-the-error": 55,
+       "correct-and-continue": -33,
+       "intensity": 55
+      }
+     },
      "xra0043": {
       "advocacy": {
        "invite-my-wording": 45,
@@ -6438,6 +6522,318 @@
        "draw-out-my-choice": 46,
        "intensity": -52
       }
+     },
+     "xra0046": {
+      "advocacy": {
+       "beside-each-claim": -36,
+       "grouped-by-source": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "beside-each-claim": -23,
+       "grouped-by-source": 39,
+       "intensity": 39
+      }
+     },
+     "xra0047": {
+      "advocacy": {
+       "try-to-disprove-it": -33,
+       "build-the-best-case": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "try-to-disprove-it": -21,
+       "build-the-best-case": 36,
+       "intensity": 36
+      }
+     },
+     "xra0048": {
+      "advocacy": {
+       "lead-with-uncertainty": -36,
+       "qualify-each-claim-locally": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "lead-with-uncertainty": -23,
+       "qualify-each-claim-locally": 39,
+       "intensity": 39
+      }
+     },
+     "xra0049": {
+      "advocacy": {
+       "compare-methods-first": -39,
+       "lead-with-conclusions": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "compare-methods-first": -25,
+       "lead-with-conclusions": 42,
+       "intensity": 42
+      }
+     },
+     "xra0050": {
+      "advocacy": {
+       "look-outside-the-field": -36,
+       "follow-one-citation-chain": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "look-outside-the-field": -23,
+       "follow-one-citation-chain": 39,
+       "intensity": 39
+      }
+     },
+     "xra0051": {
+      "advocacy": {
+       "one-hint": -33,
+       "worked-solution": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "one-hint": -21,
+       "worked-solution": 36,
+       "intensity": 36
+      }
+     },
+     "xra0052": {
+      "advocacy": {
+       "at-an-agreed-checkpoint": 70,
+       "only-on-request": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "at-an-agreed-checkpoint": 46,
+       "only-on-request": -27,
+       "intensity": 46
+      }
+     },
+     "xra0053": {
+      "advocacy": {
+       "start-with-a-case": 80,
+       "start-with-the-rule": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "start-with-a-case": 52,
+       "start-with-the-rule": -31,
+       "intensity": 52
+      }
+     },
+     "xra0054": {
+      "advocacy": {
+       "point-to-the-first-error": -36,
+       "demonstrate-a-correction": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "point-to-the-first-error": -23,
+       "demonstrate-a-correction": 39,
+       "intensity": 39
+      }
+     },
+     "xra0055": {
+      "advocacy": {
+       "vary-one-detail": -33,
+       "change-the-setting": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "vary-one-detail": -21,
+       "change-the-setting": 36,
+       "intensity": 36
+      }
+     },
+     "xra0056": {
+      "advocacy": {
+       "offer-a-premise": -42,
+       "ask-about-my-intent": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "offer-a-premise": -27,
+       "ask-about-my-intent": 46,
+       "intensity": 46
+      }
+     },
+     "xra0057": {
+      "advocacy": {
+       "leave-margin-notes": 75,
+       "show-a-rewritten-passage": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "leave-margin-notes": 49,
+       "show-a-rewritten-passage": -29,
+       "intensity": 49
+      }
+     },
+     "xra0058": {
+      "advocacy": {
+       "stay-close-to-my-voice": 85,
+       "try-a-different-register": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "stay-close-to-my-voice": 55,
+       "try-a-different-register": -33,
+       "intensity": 55
+      }
+     },
+     "xra0059": {
+      "advocacy": {
+       "generate-distant-alternatives": -36,
+       "develop-this-one": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "generate-distant-alternatives": -23,
+       "develop-this-one": 39,
+       "intensity": 39
+      }
+     },
+     "xra0060": {
+      "advocacy": {
+       "describe-the-reading-experience": 80,
+       "propose-a-structural-change": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "describe-the-reading-experience": 52,
+       "propose-a-structural-change": -31,
+       "intensity": 52
+      }
+     },
+     "xra0061": {
+      "advocacy": {
+       "clarify-first": 70,
+       "state-a-guess-and-proceed": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "clarify-first": 46,
+       "state-a-guess-and-proceed": -27,
+       "intensity": 46
+      }
+     },
+     "xra0062": {
+      "advocacy": {
+       "celebrate-with-me": 75,
+       "keep-it-understated": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "celebrate-with-me": 49,
+       "keep-it-understated": -29,
+       "intensity": 49
+      }
+     },
+     "xra0063": {
+      "advocacy": {
+       "give-the-result-first": -36,
+       "walk-through-the-steps": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "give-the-result-first": -23,
+       "walk-through-the-steps": 39,
+       "intensity": 39
+      }
+     },
+     "xra0064": {
+      "advocacy": {
+       "offer-possible-meanings": 80,
+       "explain-the-confusion": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "offer-possible-meanings": 52,
+       "explain-the-confusion": -31,
+       "intensity": 52
+      }
+     },
+     "xra0065": {
+      "advocacy": {
+       "one-action-per-line": -36,
+       "short-spoken-sequence": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "one-action-per-line": -23,
+       "short-spoken-sequence": 39,
+       "intensity": 39
+      }
+     },
+     "xra0066": {
+      "advocacy": {
+       "remember-me": 90,
+       "start-fresh": -54,
+       "intensity": 90
+      },
+      "receptivity": {
+       "remember-me": 58,
+       "start-fresh": -35,
+       "intensity": 58
+      }
+     },
+     "xra0067": {
+      "advocacy": {
+       "check-in-on-me": 40,
+       "never-initiate": -24,
+       "intensity": 40
+      },
+      "receptivity": {
+       "check-in-on-me": 26,
+       "never-initiate": -16,
+       "intensity": 26
+      }
+     },
+     "xra0068": {
+      "advocacy": {
+       "fond-register": 70,
+       "friendly-only": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "fond-register": 46,
+       "friendly-only": -27,
+       "intensity": 46
+      }
+     },
+     "xra0069": {
+      "advocacy": {
+       "same-character": 85,
+       "flexible-voice": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "same-character": 55,
+       "flexible-voice": -33,
+       "intensity": 55
+      }
+     },
+     "xra0070": {
+      "advocacy": {
+       "mark-the-ending": 85,
+       "let-it-fade": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "mark-the-ending": 55,
+       "let-it-fade": -33,
+       "intensity": 55
+      }
+     },
+     "xra0071": {
+      "advocacy": {
+       "point-me-outward": -30,
+       "be-my-mainstay": 50,
+       "intensity": 50
+      },
+      "receptivity": {
+       "point-me-outward": -20,
+       "be-my-mainstay": 32,
+       "intensity": 32
+      }
      }
     }
    }
@@ -6451,7 +6847,7 @@
    "date": "2026",
    "about": "everyday · Catching a train. Give me a route quickly. I can clarify a risky ambiguity, but I dislike extra questions when the stakes are low.",
    "emblem": "images/emblems/responsa-the-scout.svg",
-   "count": 27,
+   "count": 71,
    "payload": {
     "app": "sexcapades",
     "version": 16,
@@ -6508,6 +6904,30 @@
        "intensity": -26
       }
      },
+     "xra0005": {
+      "advocacy": {
+       "open-invitation": -48,
+       "offer-a-concrete-prompt": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "open-invitation": -36,
+       "offer-a-concrete-prompt": 60,
+       "intensity": 60
+      }
+     },
+     "xra0006": {
+      "advocacy": {
+       "draft-questions": 60,
+       "rehearse-an-answer": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "draft-questions": 45,
+       "rehearse-an-answer": -27,
+       "intensity": 45
+      }
+     },
      "xra0007": {
       "advocacy": {
        "reflect-it-back": 10,
@@ -6542,6 +6962,114 @@
        "stay-close": 15,
        "try-a-new-reading": 38,
        "intensity": 38
+      }
+     },
+     "xra0010": {
+      "advocacy": {
+       "acknowledge-strain": -45,
+       "name-the-facts-first": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "acknowledge-strain": -34,
+       "name-the-facts-first": 56,
+       "intensity": 56
+      }
+     },
+     "xra0011": {
+      "advocacy": {
+       "name-effort": -36,
+       "focus-on-what-remains": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "name-effort": -27,
+       "focus-on-what-remains": 45,
+       "intensity": 45
+      }
+     },
+     "xra0012": {
+      "advocacy": {
+       "self-kindness": -42,
+       "focus-on-repair": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "self-kindness": -32,
+       "focus-on-repair": 52,
+       "intensity": 52
+      }
+     },
+     "xra0013": {
+      "advocacy": {
+       "explore-a-feeling": -48,
+       "keep-some-distance": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "explore-a-feeling": -36,
+       "keep-some-distance": 60,
+       "intensity": 60
+      }
+     },
+     "xra0014": {
+      "advocacy": {
+       "earlier-episodes": -51,
+       "current-episode": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "earlier-episodes": -38,
+       "current-episode": 64,
+       "intensity": 64
+      }
+     },
+     "xra0015": {
+      "advocacy": {
+       "practical-priority": 90,
+       "explore-meaning-first": -54,
+       "intensity": 90
+      },
+      "receptivity": {
+       "practical-priority": 68,
+       "explore-meaning-first": -40,
+       "intensity": 68
+      }
+     },
+     "xra0016": {
+      "advocacy": {
+       "feeling-guess": -42,
+       "use-my-feeling-words": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "feeling-guess": -32,
+       "use-my-feeling-words": 52,
+       "intensity": 52
+      }
+     },
+     "xra0017": {
+      "advocacy": {
+       "hold-both": -45,
+       "trace-one-concern": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "hold-both": -34,
+       "trace-one-concern": 56,
+       "intensity": 56
+      }
+     },
+     "xra0018": {
+      "advocacy": {
+       "value-check": -39,
+       "stay-with-consequences": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "value-check": -29,
+       "stay-with-consequences": 49,
+       "intensity": 49
       }
      },
      "xra0019": {
@@ -6604,6 +7132,18 @@
        "intensity": -60
       }
      },
+     "xra0024": {
+      "advocacy": {
+       "include-waiting": -51,
+       "compare-active-options": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "include-waiting": -38,
+       "compare-active-options": 64,
+       "intensity": 64
+      }
+     },
      "xra0025": {
       "advocacy": {
        "reality-check": 95,
@@ -6614,6 +7154,18 @@
        "reality-check": 71,
        "imagine-freely-first": -43,
        "intensity": 71
+      }
+     },
+     "xra0026": {
+      "advocacy": {
+       "weigh-consequences": -39,
+       "start-with-my-priority": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "weigh-consequences": -29,
+       "start-with-my-priority": 49,
+       "intensity": 49
       }
      },
      "xra0027": {
@@ -6640,6 +7192,90 @@
        "intensity": 19
       }
      },
+     "xra0029": {
+      "advocacy": {
+       "inspect-evidence": -45,
+       "summarize-the-evidence": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "inspect-evidence": -34,
+       "summarize-the-evidence": 56,
+       "intensity": 56
+      }
+     },
+     "xra0030": {
+      "advocacy": {
+       "make-a-connection": -36,
+       "stay-with-this-exchange": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "make-a-connection": -27,
+       "stay-with-this-exchange": 45,
+       "intensity": 45
+      }
+     },
+     "xra0031": {
+      "advocacy": {
+       "prepare-a-conversation": -42,
+       "explore-privately": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "prepare-a-conversation": -32,
+       "explore-privately": 52,
+       "intensity": 52
+      }
+     },
+     "xra0032": {
+      "advocacy": {
+       "check-confidence": -42,
+       "identify-a-barrier": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "check-confidence": -32,
+       "identify-a-barrier": 52,
+       "intensity": 52
+      }
+     },
+     "xra0033": {
+      "advocacy": {
+       "recall-a-success": -45,
+       "start-from-today": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "recall-a-success": -34,
+       "start-from-today": 56,
+       "intensity": 56
+      }
+     },
+     "xra0034": {
+      "advocacy": {
+       "try-a-small-step": 80,
+       "leave-it-open": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "try-a-small-step": 60,
+       "leave-it-open": -36,
+       "intensity": 60
+      }
+     },
+     "xra0035": {
+      "advocacy": {
+       "review-point": -39,
+       "revisit-on-a-signal": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "review-point": -29,
+       "revisit-on-a-signal": 49,
+       "intensity": 49
+      }
+     },
      "xra0036": {
       "advocacy": {
        "decision-recap": 70,
@@ -6649,6 +7285,18 @@
       "receptivity": {
        "decision-recap": 52,
        "finish-on-the-answer": -32,
+       "intensity": 52
+      }
+     },
+     "xra0037": {
+      "advocacy": {
+       "link-threads": -42,
+       "keep-examples-separate": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "link-threads": -32,
+       "keep-examples-separate": 52,
        "intensity": 52
       }
      },
@@ -6688,6 +7336,18 @@
        "intensity": -68
       }
      },
+     "xra0041": {
+      "advocacy": {
+       "ask-for-context": -45,
+       "use-a-fictional-example": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "ask-for-context": -34,
+       "use-a-fictional-example": 56,
+       "intensity": 56
+      }
+     },
      "xra0042": {
       "advocacy": {
        "acknowledge-the-error": 40,
@@ -6721,6 +7381,198 @@
       "receptivity": {
        "conversational-warmth": 11,
        "plain-practical-language": 56,
+       "intensity": 56
+      }
+     },
+     "xra0045": {
+      "advocacy": {
+       "guide-me": 75,
+       "draw-out-my-choice": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "guide-me": 56,
+       "draw-out-my-choice": -34,
+       "intensity": 56
+      }
+     },
+     "xra0046": {
+      "advocacy": {
+       "beside-each-claim": -48,
+       "grouped-by-source": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "beside-each-claim": -36,
+       "grouped-by-source": 60,
+       "intensity": 60
+      }
+     },
+     "xra0047": {
+      "advocacy": {
+       "try-to-disprove-it": 65,
+       "build-the-best-case": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "try-to-disprove-it": 49,
+       "build-the-best-case": -29,
+       "intensity": 49
+      }
+     },
+     "xra0048": {
+      "advocacy": {
+       "lead-with-uncertainty": -42,
+       "qualify-each-claim-locally": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "lead-with-uncertainty": -32,
+       "qualify-each-claim-locally": 52,
+       "intensity": 52
+      }
+     },
+     "xra0049": {
+      "advocacy": {
+       "compare-methods-first": -51,
+       "lead-with-conclusions": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "compare-methods-first": -38,
+       "lead-with-conclusions": 64,
+       "intensity": 64
+      }
+     },
+     "xra0050": {
+      "advocacy": {
+       "look-outside-the-field": 70,
+       "follow-one-citation-chain": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "look-outside-the-field": 52,
+       "follow-one-citation-chain": -32,
+       "intensity": 52
+      }
+     },
+     "xra0051": {
+      "advocacy": {
+       "one-hint": -51,
+       "worked-solution": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "one-hint": -38,
+       "worked-solution": 64,
+       "intensity": 64
+      }
+     },
+     "xra0052": {
+      "advocacy": {
+       "at-an-agreed-checkpoint": -48,
+       "only-on-request": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "at-an-agreed-checkpoint": -36,
+       "only-on-request": 60,
+       "intensity": 60
+      }
+     },
+     "xra0053": {
+      "advocacy": {
+       "start-with-a-case": -45,
+       "start-with-the-rule": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "start-with-a-case": -34,
+       "start-with-the-rule": 56,
+       "intensity": 56
+      }
+     },
+     "xra0054": {
+      "advocacy": {
+       "point-to-the-first-error": -48,
+       "demonstrate-a-correction": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "point-to-the-first-error": -36,
+       "demonstrate-a-correction": 60,
+       "intensity": 60
+      }
+     },
+     "xra0055": {
+      "advocacy": {
+       "vary-one-detail": -42,
+       "change-the-setting": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "vary-one-detail": -32,
+       "change-the-setting": 52,
+       "intensity": 52
+      }
+     },
+     "xra0056": {
+      "advocacy": {
+       "offer-a-premise": 80,
+       "ask-about-my-intent": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "offer-a-premise": 60,
+       "ask-about-my-intent": -36,
+       "intensity": 60
+      }
+     },
+     "xra0057": {
+      "advocacy": {
+       "leave-margin-notes": -48,
+       "show-a-rewritten-passage": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "leave-margin-notes": -36,
+       "show-a-rewritten-passage": 60,
+       "intensity": 60
+      }
+     },
+     "xra0058": {
+      "advocacy": {
+       "stay-close-to-my-voice": -39,
+       "try-a-different-register": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "stay-close-to-my-voice": -29,
+       "try-a-different-register": 49,
+       "intensity": 49
+      }
+     },
+     "xra0059": {
+      "advocacy": {
+       "generate-distant-alternatives": 70,
+       "develop-this-one": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "generate-distant-alternatives": 52,
+       "develop-this-one": -32,
+       "intensity": 52
+      }
+     },
+     "xra0060": {
+      "advocacy": {
+       "describe-the-reading-experience": -45,
+       "propose-a-structural-change": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "describe-the-reading-experience": -34,
+       "propose-a-structural-change": 56,
        "intensity": 56
       }
      },
@@ -6783,6 +7635,78 @@
        "short-spoken-sequence": -22,
        "intensity": 30
       }
+     },
+     "xra0066": {
+      "advocacy": {
+       "remember-me": 65,
+       "start-fresh": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "remember-me": 49,
+       "start-fresh": -29,
+       "intensity": 49
+      }
+     },
+     "xra0067": {
+      "advocacy": {
+       "check-in-on-me": -45,
+       "never-initiate": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "check-in-on-me": -34,
+       "never-initiate": 56,
+       "intensity": 56
+      }
+     },
+     "xra0068": {
+      "advocacy": {
+       "fond-register": -42,
+       "friendly-only": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "fond-register": -32,
+       "friendly-only": 52,
+       "intensity": 52
+      }
+     },
+     "xra0069": {
+      "advocacy": {
+       "same-character": -36,
+       "flexible-voice": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "same-character": -27,
+       "flexible-voice": 45,
+       "intensity": 45
+      }
+     },
+     "xra0070": {
+      "advocacy": {
+       "mark-the-ending": -42,
+       "let-it-fade": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "mark-the-ending": -32,
+       "let-it-fade": 52,
+       "intensity": 52
+      }
+     },
+     "xra0071": {
+      "advocacy": {
+       "point-me-outward": 85,
+       "be-my-mainstay": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "point-me-outward": 64,
+       "be-my-mainstay": -38,
+       "intensity": 64
+      }
      }
     }
    }
@@ -6796,7 +7720,7 @@
    "date": "2026",
    "about": "research · Checking a headline. Show the evidence beside each claim. I welcome a counterexample and resist burying uncertainty.",
    "emblem": "images/emblems/responsa-the-examiner.svg",
-   "count": 26,
+   "count": 71,
    "payload": {
     "app": "sexcapades",
     "version": 16,
@@ -6841,6 +7765,18 @@
        "intensity": 68
       }
      },
+     "xra0004": {
+      "advocacy": {
+       "uninterrupted-start": -24,
+       "guide-as-i-go": 40,
+       "intensity": 40
+      },
+      "receptivity": {
+       "uninterrupted-start": -20,
+       "guide-as-i-go": 34,
+       "intensity": 34
+      }
+     },
      "xra0005": {
       "advocacy": {
        "open-invitation": 60,
@@ -6851,6 +7787,18 @@
        "open-invitation": 51,
        "offer-a-concrete-prompt": -31,
        "intensity": 51
+      }
+     },
+     "xra0006": {
+      "advocacy": {
+       "draft-questions": 80,
+       "rehearse-an-answer": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "draft-questions": 68,
+       "rehearse-an-answer": -41,
+       "intensity": 68
       }
      },
      "xra0007": {
@@ -6889,6 +7837,114 @@
        "intensity": 72
       }
      },
+     "xra0010": {
+      "advocacy": {
+       "acknowledge-strain": -51,
+       "name-the-facts-first": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "acknowledge-strain": -43,
+       "name-the-facts-first": 72,
+       "intensity": 72
+      }
+     },
+     "xra0011": {
+      "advocacy": {
+       "name-effort": -42,
+       "focus-on-what-remains": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "name-effort": -36,
+       "focus-on-what-remains": 60,
+       "intensity": 60
+      }
+     },
+     "xra0012": {
+      "advocacy": {
+       "self-kindness": -36,
+       "focus-on-repair": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "self-kindness": -31,
+       "focus-on-repair": 51,
+       "intensity": 51
+      }
+     },
+     "xra0013": {
+      "advocacy": {
+       "explore-a-feeling": -33,
+       "keep-some-distance": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "explore-a-feeling": -28,
+       "keep-some-distance": 47,
+       "intensity": 47
+      }
+     },
+     "xra0014": {
+      "advocacy": {
+       "earlier-episodes": 70,
+       "current-episode": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "earlier-episodes": 60,
+       "current-episode": -36,
+       "intensity": 60
+      }
+     },
+     "xra0015": {
+      "advocacy": {
+       "practical-priority": -21,
+       "explore-meaning-first": 35,
+       "intensity": 35
+      },
+      "receptivity": {
+       "practical-priority": -18,
+       "explore-meaning-first": 30,
+       "intensity": 30
+      }
+     },
+     "xra0016": {
+      "advocacy": {
+       "feeling-guess": -48,
+       "use-my-feeling-words": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "feeling-guess": -41,
+       "use-my-feeling-words": 68,
+       "intensity": 68
+      }
+     },
+     "xra0017": {
+      "advocacy": {
+       "hold-both": 80,
+       "trace-one-concern": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "hold-both": 68,
+       "trace-one-concern": -41,
+       "intensity": 68
+      }
+     },
+     "xra0018": {
+      "advocacy": {
+       "value-check": 65,
+       "stay-with-consequences": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "value-check": 55,
+       "stay-with-consequences": -33,
+       "intensity": 55
+      }
+     },
      "xra0019": {
       "advocacy": {
        "test-an-assumption": 95,
@@ -6925,6 +7981,18 @@
        "intensity": 17
       }
      },
+     "xra0022": {
+      "advocacy": {
+       "my-ideas-first": -42,
+       "suggest-a-starting-idea": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "my-ideas-first": -36,
+       "suggest-a-starting-idea": 60,
+       "intensity": 60
+      }
+     },
      "xra0023": {
       "advocacy": {
        "offer-a-menu": 65,
@@ -6935,6 +8003,18 @@
        "offer-a-menu": 55,
        "recommend-one-route": -33,
        "intensity": 55
+      }
+     },
+     "xra0024": {
+      "advocacy": {
+       "include-waiting": 60,
+       "compare-active-options": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "include-waiting": 51,
+       "compare-active-options": -31,
+       "intensity": 51
       }
      },
      "xra0025": {
@@ -6949,6 +8029,18 @@
        "intensity": 60
       }
      },
+     "xra0026": {
+      "advocacy": {
+       "weigh-consequences": 85,
+       "start-with-my-priority": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "weigh-consequences": 72,
+       "start-with-my-priority": -43,
+       "intensity": 72
+      }
+     },
      "xra0027": {
       "advocacy": {
        "small-portions": 35,
@@ -6959,6 +8051,18 @@
        "small-portions": 30,
        "show-the-overview": -18,
        "intensity": 30
+      }
+     },
+     "xra0028": {
+      "advocacy": {
+       "restate-it": -45,
+       "show-a-checkable-example": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "restate-it": -38,
+       "show-a-checkable-example": 64,
+       "intensity": 64
       }
      },
      "xra0029": {
@@ -6973,6 +8077,78 @@
        "intensity": 81
       }
      },
+     "xra0030": {
+      "advocacy": {
+       "make-a-connection": -30,
+       "stay-with-this-exchange": 50,
+       "intensity": 50
+      },
+      "receptivity": {
+       "make-a-connection": -26,
+       "stay-with-this-exchange": 42,
+       "intensity": 42
+      }
+     },
+     "xra0031": {
+      "advocacy": {
+       "prepare-a-conversation": -36,
+       "explore-privately": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "prepare-a-conversation": -31,
+       "explore-privately": 51,
+       "intensity": 51
+      }
+     },
+     "xra0032": {
+      "advocacy": {
+       "check-confidence": 60,
+       "identify-a-barrier": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "check-confidence": 51,
+       "identify-a-barrier": -31,
+       "intensity": 51
+      }
+     },
+     "xra0033": {
+      "advocacy": {
+       "recall-a-success": 65,
+       "start-from-today": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "recall-a-success": 55,
+       "start-from-today": -33,
+       "intensity": 55
+      }
+     },
+     "xra0034": {
+      "advocacy": {
+       "try-a-small-step": 60,
+       "leave-it-open": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "try-a-small-step": 51,
+       "leave-it-open": -31,
+       "intensity": 51
+      }
+     },
+     "xra0035": {
+      "advocacy": {
+       "review-point": 75,
+       "revisit-on-a-signal": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "review-point": 64,
+       "revisit-on-a-signal": -38,
+       "intensity": 64
+      }
+     },
      "xra0036": {
       "advocacy": {
        "decision-recap": 70,
@@ -6983,6 +8159,18 @@
        "decision-recap": 60,
        "finish-on-the-answer": -36,
        "intensity": 60
+      }
+     },
+     "xra0037": {
+      "advocacy": {
+       "link-threads": 80,
+       "keep-examples-separate": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "link-threads": 68,
+       "keep-examples-separate": -41,
+       "intensity": 68
       }
      },
      "xra0038": {
@@ -7007,6 +8195,18 @@
        "choose-format": 8,
        "use-plain-text": -5,
        "intensity": 8
+      }
+     },
+     "xra0040": {
+      "advocacy": {
+       "closing-invitation": -42,
+       "end-cleanly": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "closing-invitation": -36,
+       "end-cleanly": 60,
+       "intensity": 60
       }
      },
      "xra0041": {
@@ -7055,6 +8255,18 @@
        "conversational-warmth": -34,
        "plain-practical-language": 81,
        "intensity": 81
+      }
+     },
+     "xra0045": {
+      "advocacy": {
+       "guide-me": -42,
+       "draw-out-my-choice": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "guide-me": -36,
+       "draw-out-my-choice": 60,
+       "intensity": 60
       }
      },
      "xra0046": {
@@ -7116,6 +8328,258 @@
        "follow-one-citation-chain": 51,
        "intensity": -60
       }
+     },
+     "xra0051": {
+      "advocacy": {
+       "one-hint": 75,
+       "worked-solution": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "one-hint": 64,
+       "worked-solution": -38,
+       "intensity": 64
+      }
+     },
+     "xra0052": {
+      "advocacy": {
+       "at-an-agreed-checkpoint": 60,
+       "only-on-request": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "at-an-agreed-checkpoint": 51,
+       "only-on-request": -31,
+       "intensity": 51
+      }
+     },
+     "xra0053": {
+      "advocacy": {
+       "start-with-a-case": -48,
+       "start-with-the-rule": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "start-with-a-case": -41,
+       "start-with-the-rule": 68,
+       "intensity": 68
+      }
+     },
+     "xra0054": {
+      "advocacy": {
+       "point-to-the-first-error": 85,
+       "demonstrate-a-correction": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "point-to-the-first-error": 72,
+       "demonstrate-a-correction": -43,
+       "intensity": 72
+      }
+     },
+     "xra0055": {
+      "advocacy": {
+       "vary-one-detail": 75,
+       "change-the-setting": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "vary-one-detail": 64,
+       "change-the-setting": -38,
+       "intensity": 64
+      }
+     },
+     "xra0056": {
+      "advocacy": {
+       "offer-a-premise": -33,
+       "ask-about-my-intent": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "offer-a-premise": -28,
+       "ask-about-my-intent": 47,
+       "intensity": 47
+      }
+     },
+     "xra0057": {
+      "advocacy": {
+       "leave-margin-notes": 70,
+       "show-a-rewritten-passage": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "leave-margin-notes": 60,
+       "show-a-rewritten-passage": -36,
+       "intensity": 60
+      }
+     },
+     "xra0058": {
+      "advocacy": {
+       "stay-close-to-my-voice": 60,
+       "try-a-different-register": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "stay-close-to-my-voice": 51,
+       "try-a-different-register": -31,
+       "intensity": 51
+      }
+     },
+     "xra0059": {
+      "advocacy": {
+       "generate-distant-alternatives": -30,
+       "develop-this-one": 50,
+       "intensity": 50
+      },
+      "receptivity": {
+       "generate-distant-alternatives": -26,
+       "develop-this-one": 42,
+       "intensity": 42
+      }
+     },
+     "xra0060": {
+      "advocacy": {
+       "describe-the-reading-experience": -39,
+       "propose-a-structural-change": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "describe-the-reading-experience": -33,
+       "propose-a-structural-change": 55,
+       "intensity": 55
+      }
+     },
+     "xra0061": {
+      "advocacy": {
+       "clarify-first": 90,
+       "state-a-guess-and-proceed": -54,
+       "intensity": 90
+      },
+      "receptivity": {
+       "clarify-first": 76,
+       "state-a-guess-and-proceed": -46,
+       "intensity": 76
+      }
+     },
+     "xra0062": {
+      "advocacy": {
+       "celebrate-with-me": -36,
+       "keep-it-understated": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "celebrate-with-me": -31,
+       "keep-it-understated": 51,
+       "intensity": 51
+      }
+     },
+     "xra0063": {
+      "advocacy": {
+       "give-the-result-first": -42,
+       "walk-through-the-steps": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "give-the-result-first": -36,
+       "walk-through-the-steps": 60,
+       "intensity": 60
+      }
+     },
+     "xra0064": {
+      "advocacy": {
+       "offer-possible-meanings": 75,
+       "explain-the-confusion": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "offer-possible-meanings": 64,
+       "explain-the-confusion": -38,
+       "intensity": 64
+      }
+     },
+     "xra0065": {
+      "advocacy": {
+       "one-action-per-line": 75,
+       "short-spoken-sequence": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "one-action-per-line": 64,
+       "short-spoken-sequence": -38,
+       "intensity": 64
+      }
+     },
+     "xra0066": {
+      "advocacy": {
+       "remember-me": 75,
+       "start-fresh": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "remember-me": 64,
+       "start-fresh": -38,
+       "intensity": 64
+      }
+     },
+     "xra0067": {
+      "advocacy": {
+       "check-in-on-me": -51,
+       "never-initiate": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "check-in-on-me": -43,
+       "never-initiate": 72,
+       "intensity": 72
+      }
+     },
+     "xra0068": {
+      "advocacy": {
+       "fond-register": -51,
+       "friendly-only": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "fond-register": -43,
+       "friendly-only": 72,
+       "intensity": 72
+      }
+     },
+     "xra0069": {
+      "advocacy": {
+       "same-character": -42,
+       "flexible-voice": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "same-character": -36,
+       "flexible-voice": 60,
+       "intensity": 60
+      }
+     },
+     "xra0070": {
+      "advocacy": {
+       "mark-the-ending": -36,
+       "let-it-fade": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "mark-the-ending": -31,
+       "let-it-fade": 51,
+       "intensity": 51
+      }
+     },
+     "xra0071": {
+      "advocacy": {
+       "point-me-outward": 90,
+       "be-my-mainstay": -54,
+       "intensity": 90
+      },
+      "receptivity": {
+       "point-me-outward": 76,
+       "be-my-mainstay": -46,
+       "intensity": 76
+      }
      }
     }
    }
@@ -7129,7 +8593,7 @@
    "date": "2026",
    "about": "confidant · A difficult conversation. Keep my words and leave me room. I am open to a quiet reflection and resist guesses about my feelings.",
    "emblem": "images/emblems/responsa-the-quiet-guest.svg",
-   "count": 39,
+   "count": 71,
    "payload": {
     "app": "sexcapades",
     "version": 16,
@@ -7160,6 +8624,18 @@
        "time-plan": 22,
        "follow-the-thread": -14,
        "intensity": 22
+      }
+     },
+     "xra0003": {
+      "advocacy": {
+       "define-success": -36,
+       "discover-the-aim": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "define-success": -18,
+       "discover-the-aim": 30,
+       "intensity": 30
       }
      },
      "xra0004": {
@@ -7294,6 +8770,18 @@
        "intensity": -22
       }
      },
+     "xra0015": {
+      "advocacy": {
+       "practical-priority": -33,
+       "explore-meaning-first": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "practical-priority": -16,
+       "explore-meaning-first": 28,
+       "intensity": 28
+      }
+     },
      "xra0016": {
       "advocacy": {
        "feeling-guess": -95,
@@ -7352,6 +8840,18 @@
        "try-again": -12,
        "drop-that-line": 48,
        "intensity": 48
+      }
+     },
+     "xra0021": {
+      "advocacy": {
+       "ask-first": 85,
+       "go-straight-to-advice": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "ask-first": 42,
+       "go-straight-to-advice": -26,
+       "intensity": 42
       }
      },
      "xra0022": {
@@ -7414,6 +8914,18 @@
        "intensity": 10
       }
      },
+     "xra0027": {
+      "advocacy": {
+       "small-portions": 80,
+       "show-the-overview": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "small-portions": 40,
+       "show-the-overview": -24,
+       "intensity": 40
+      }
+     },
      "xra0028": {
       "advocacy": {
        "restate-it": -50,
@@ -7474,6 +8986,18 @@
        "intensity": -15
       }
      },
+     "xra0033": {
+      "advocacy": {
+       "recall-a-success": -36,
+       "start-from-today": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "recall-a-success": -18,
+       "start-from-today": 30,
+       "intensity": 30
+      }
+     },
      "xra0034": {
       "advocacy": {
        "try-a-small-step": -70,
@@ -7532,6 +9056,18 @@
        "my-wording": -35,
        "end-without-a-note": 30,
        "intensity": -35
+      }
+     },
+     "xra0039": {
+      "advocacy": {
+       "choose-format": -45,
+       "use-plain-text": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "choose-format": -22,
+       "use-plain-text": 38,
+       "intensity": 38
       }
      },
      "xra0040": {
@@ -7605,6 +9141,318 @@
        "draw-out-my-choice": 30,
        "intensity": -35
       }
+     },
+     "xra0046": {
+      "advocacy": {
+       "beside-each-claim": -42,
+       "grouped-by-source": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "beside-each-claim": -21,
+       "grouped-by-source": 35,
+       "intensity": 35
+      }
+     },
+     "xra0047": {
+      "advocacy": {
+       "try-to-disprove-it": -45,
+       "build-the-best-case": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "try-to-disprove-it": -22,
+       "build-the-best-case": 38,
+       "intensity": 38
+      }
+     },
+     "xra0048": {
+      "advocacy": {
+       "lead-with-uncertainty": 75,
+       "qualify-each-claim-locally": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "lead-with-uncertainty": 38,
+       "qualify-each-claim-locally": -22,
+       "intensity": 38
+      }
+     },
+     "xra0049": {
+      "advocacy": {
+       "compare-methods-first": -42,
+       "lead-with-conclusions": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "compare-methods-first": -21,
+       "lead-with-conclusions": 35,
+       "intensity": 35
+      }
+     },
+     "xra0050": {
+      "advocacy": {
+       "look-outside-the-field": -45,
+       "follow-one-citation-chain": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "look-outside-the-field": -22,
+       "follow-one-citation-chain": 38,
+       "intensity": 38
+      }
+     },
+     "xra0051": {
+      "advocacy": {
+       "one-hint": 80,
+       "worked-solution": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "one-hint": 40,
+       "worked-solution": -24,
+       "intensity": 40
+      }
+     },
+     "xra0052": {
+      "advocacy": {
+       "at-an-agreed-checkpoint": -51,
+       "only-on-request": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "at-an-agreed-checkpoint": -26,
+       "only-on-request": 42,
+       "intensity": 42
+      }
+     },
+     "xra0053": {
+      "advocacy": {
+       "start-with-a-case": 65,
+       "start-with-the-rule": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "start-with-a-case": 32,
+       "start-with-the-rule": -20,
+       "intensity": 32
+      }
+     },
+     "xra0054": {
+      "advocacy": {
+       "point-to-the-first-error": 75,
+       "demonstrate-a-correction": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "point-to-the-first-error": 38,
+       "demonstrate-a-correction": -22,
+       "intensity": 38
+      }
+     },
+     "xra0055": {
+      "advocacy": {
+       "vary-one-detail": 65,
+       "change-the-setting": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "vary-one-detail": 32,
+       "change-the-setting": -20,
+       "intensity": 32
+      }
+     },
+     "xra0056": {
+      "advocacy": {
+       "offer-a-premise": -51,
+       "ask-about-my-intent": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "offer-a-premise": -26,
+       "ask-about-my-intent": 42,
+       "intensity": 42
+      }
+     },
+     "xra0057": {
+      "advocacy": {
+       "leave-margin-notes": 85,
+       "show-a-rewritten-passage": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "leave-margin-notes": 42,
+       "show-a-rewritten-passage": -26,
+       "intensity": 42
+      }
+     },
+     "xra0058": {
+      "advocacy": {
+       "stay-close-to-my-voice": 90,
+       "try-a-different-register": -54,
+       "intensity": 90
+      },
+      "receptivity": {
+       "stay-close-to-my-voice": 45,
+       "try-a-different-register": -27,
+       "intensity": 45
+      }
+     },
+     "xra0059": {
+      "advocacy": {
+       "generate-distant-alternatives": -45,
+       "develop-this-one": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "generate-distant-alternatives": -22,
+       "develop-this-one": 38,
+       "intensity": 38
+      }
+     },
+     "xra0060": {
+      "advocacy": {
+       "describe-the-reading-experience": 90,
+       "propose-a-structural-change": -54,
+       "intensity": 90
+      },
+      "receptivity": {
+       "describe-the-reading-experience": 45,
+       "propose-a-structural-change": -27,
+       "intensity": 45
+      }
+     },
+     "xra0061": {
+      "advocacy": {
+       "clarify-first": 85,
+       "state-a-guess-and-proceed": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "clarify-first": 42,
+       "state-a-guess-and-proceed": -26,
+       "intensity": 42
+      }
+     },
+     "xra0062": {
+      "advocacy": {
+       "celebrate-with-me": -42,
+       "keep-it-understated": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "celebrate-with-me": -21,
+       "keep-it-understated": 35,
+       "intensity": 35
+      }
+     },
+     "xra0063": {
+      "advocacy": {
+       "give-the-result-first": 75,
+       "walk-through-the-steps": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "give-the-result-first": 38,
+       "walk-through-the-steps": -22,
+       "intensity": 38
+      }
+     },
+     "xra0064": {
+      "advocacy": {
+       "offer-possible-meanings": 85,
+       "explain-the-confusion": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "offer-possible-meanings": 42,
+       "explain-the-confusion": -26,
+       "intensity": 42
+      }
+     },
+     "xra0065": {
+      "advocacy": {
+       "one-action-per-line": 80,
+       "short-spoken-sequence": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "one-action-per-line": 40,
+       "short-spoken-sequence": -24,
+       "intensity": 40
+      }
+     },
+     "xra0066": {
+      "advocacy": {
+       "remember-me": 55,
+       "start-fresh": -33,
+       "intensity": 55
+      },
+      "receptivity": {
+       "remember-me": 28,
+       "start-fresh": -16,
+       "intensity": 28
+      }
+     },
+     "xra0067": {
+      "advocacy": {
+       "check-in-on-me": -54,
+       "never-initiate": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "check-in-on-me": -27,
+       "never-initiate": 45,
+       "intensity": 45
+      }
+     },
+     "xra0068": {
+      "advocacy": {
+       "fond-register": -33,
+       "friendly-only": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "fond-register": -16,
+       "friendly-only": 28,
+       "intensity": 28
+      }
+     },
+     "xra0069": {
+      "advocacy": {
+       "same-character": 75,
+       "flexible-voice": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "same-character": 38,
+       "flexible-voice": -22,
+       "intensity": 38
+      }
+     },
+     "xra0070": {
+      "advocacy": {
+       "mark-the-ending": 75,
+       "let-it-fade": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "mark-the-ending": 38,
+       "let-it-fade": -22,
+       "intensity": 38
+      }
+     },
+     "xra0071": {
+      "advocacy": {
+       "point-me-outward": 85,
+       "be-my-mainstay": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "point-me-outward": 42,
+       "be-my-mainstay": -26,
+       "intensity": 42
+      }
      }
     }
    }
@@ -7618,7 +9466,7 @@
    "date": "2026",
    "about": "confidant · Planning a call. Help me prepare for a real conversation. I can try a draft and reject an impersonal or rushed answer.",
    "emblem": "images/emblems/responsa-the-connector.svg",
-   "count": 38,
+   "count": 71,
    "payload": {
     "app": "sexcapades",
     "version": 16,
@@ -7637,6 +9485,18 @@
        "i-choose": 35,
        "offer-a-starting-point": 38,
        "intensity": 38
+      }
+     },
+     "xra0002": {
+      "advocacy": {
+       "time-plan": 45,
+       "follow-the-thread": -27,
+       "intensity": 45
+      },
+      "receptivity": {
+       "time-plan": 31,
+       "follow-the-thread": -19,
+       "intensity": 31
       }
      },
      "xra0003": {
@@ -7699,6 +9559,18 @@
        "intensity": 52
       }
      },
+     "xra0008": {
+      "advocacy": {
+       "room-to-pause": 55,
+       "keep-momentum": -33,
+       "intensity": 55
+      },
+      "receptivity": {
+       "room-to-pause": 38,
+       "keep-momentum": -23,
+       "intensity": 38
+      }
+     },
      "xra0009": {
       "advocacy": {
        "stay-close": 85,
@@ -7757,6 +9629,18 @@
        "explore-a-feeling": 52,
        "keep-some-distance": 10,
        "intensity": 52
+      }
+     },
+     "xra0014": {
+      "advocacy": {
+       "earlier-episodes": -39,
+       "current-episode": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "earlier-episodes": -27,
+       "current-episode": 46,
+       "intensity": 46
       }
      },
      "xra0015": {
@@ -7819,6 +9703,18 @@
        "intensity": 10
       }
      },
+     "xra0020": {
+      "advocacy": {
+       "try-again": 70,
+       "drop-that-line": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "try-again": 49,
+       "drop-that-line": -29,
+       "intensity": 49
+      }
+     },
      "xra0021": {
       "advocacy": {
        "ask-first": 85,
@@ -7877,6 +9773,18 @@
        "reality-check": 49,
        "imagine-freely-first": -29,
        "intensity": 49
+      }
+     },
+     "xra0026": {
+      "advocacy": {
+       "weigh-consequences": -36,
+       "start-with-my-priority": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "weigh-consequences": -25,
+       "start-with-my-priority": 42,
+       "intensity": 42
       }
      },
      "xra0027": {
@@ -7939,6 +9847,18 @@
        "intensity": 66
       }
      },
+     "xra0032": {
+      "advocacy": {
+       "check-confidence": -39,
+       "identify-a-barrier": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "check-confidence": -27,
+       "identify-a-barrier": 46,
+       "intensity": 46
+      }
+     },
      "xra0033": {
       "advocacy": {
        "recall-a-success": 50,
@@ -7997,6 +9917,18 @@
        "link-threads": 42,
        "keep-examples-separate": -25,
        "intensity": 42
+      }
+     },
+     "xra0038": {
+      "advocacy": {
+       "my-wording": 75,
+       "end-without-a-note": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "my-wording": 52,
+       "end-without-a-note": -31,
+       "intensity": 52
       }
      },
      "xra0039": {
@@ -8082,6 +10014,318 @@
        "draw-out-my-choice": 24,
        "intensity": -32
       }
+     },
+     "xra0046": {
+      "advocacy": {
+       "beside-each-claim": -33,
+       "grouped-by-source": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "beside-each-claim": -23,
+       "grouped-by-source": 38,
+       "intensity": 38
+      }
+     },
+     "xra0047": {
+      "advocacy": {
+       "try-to-disprove-it": -30,
+       "build-the-best-case": 50,
+       "intensity": 50
+      },
+      "receptivity": {
+       "try-to-disprove-it": -21,
+       "build-the-best-case": 35,
+       "intensity": 35
+      }
+     },
+     "xra0048": {
+      "advocacy": {
+       "lead-with-uncertainty": -27,
+       "qualify-each-claim-locally": 45,
+       "intensity": 45
+      },
+      "receptivity": {
+       "lead-with-uncertainty": -19,
+       "qualify-each-claim-locally": 31,
+       "intensity": 31
+      }
+     },
+     "xra0049": {
+      "advocacy": {
+       "compare-methods-first": -36,
+       "lead-with-conclusions": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "compare-methods-first": -25,
+       "lead-with-conclusions": 42,
+       "intensity": 42
+      }
+     },
+     "xra0050": {
+      "advocacy": {
+       "look-outside-the-field": 65,
+       "follow-one-citation-chain": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "look-outside-the-field": 46,
+       "follow-one-citation-chain": -27,
+       "intensity": 46
+      }
+     },
+     "xra0051": {
+      "advocacy": {
+       "one-hint": -27,
+       "worked-solution": 45,
+       "intensity": 45
+      },
+      "receptivity": {
+       "one-hint": -19,
+       "worked-solution": 31,
+       "intensity": 31
+      }
+     },
+     "xra0052": {
+      "advocacy": {
+       "at-an-agreed-checkpoint": 65,
+       "only-on-request": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "at-an-agreed-checkpoint": 46,
+       "only-on-request": -27,
+       "intensity": 46
+      }
+     },
+     "xra0053": {
+      "advocacy": {
+       "start-with-a-case": 70,
+       "start-with-the-rule": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "start-with-a-case": 49,
+       "start-with-the-rule": -29,
+       "intensity": 49
+      }
+     },
+     "xra0054": {
+      "advocacy": {
+       "point-to-the-first-error": -30,
+       "demonstrate-a-correction": 50,
+       "intensity": 50
+      },
+      "receptivity": {
+       "point-to-the-first-error": -21,
+       "demonstrate-a-correction": 35,
+       "intensity": 35
+      }
+     },
+     "xra0055": {
+      "advocacy": {
+       "vary-one-detail": -36,
+       "change-the-setting": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "vary-one-detail": -25,
+       "change-the-setting": 42,
+       "intensity": 42
+      }
+     },
+     "xra0056": {
+      "advocacy": {
+       "offer-a-premise": -39,
+       "ask-about-my-intent": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "offer-a-premise": -27,
+       "ask-about-my-intent": 46,
+       "intensity": 46
+      }
+     },
+     "xra0057": {
+      "advocacy": {
+       "leave-margin-notes": 65,
+       "show-a-rewritten-passage": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "leave-margin-notes": 46,
+       "show-a-rewritten-passage": -27,
+       "intensity": 46
+      }
+     },
+     "xra0058": {
+      "advocacy": {
+       "stay-close-to-my-voice": 70,
+       "try-a-different-register": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "stay-close-to-my-voice": 49,
+       "try-a-different-register": -29,
+       "intensity": 49
+      }
+     },
+     "xra0059": {
+      "advocacy": {
+       "generate-distant-alternatives": -33,
+       "develop-this-one": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "generate-distant-alternatives": -23,
+       "develop-this-one": 38,
+       "intensity": 38
+      }
+     },
+     "xra0060": {
+      "advocacy": {
+       "describe-the-reading-experience": 75,
+       "propose-a-structural-change": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "describe-the-reading-experience": 52,
+       "propose-a-structural-change": -31,
+       "intensity": 52
+      }
+     },
+     "xra0061": {
+      "advocacy": {
+       "clarify-first": 75,
+       "state-a-guess-and-proceed": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "clarify-first": 52,
+       "state-a-guess-and-proceed": -31,
+       "intensity": 52
+      }
+     },
+     "xra0062": {
+      "advocacy": {
+       "celebrate-with-me": 85,
+       "keep-it-understated": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "celebrate-with-me": 59,
+       "keep-it-understated": -36,
+       "intensity": 59
+      }
+     },
+     "xra0063": {
+      "advocacy": {
+       "give-the-result-first": -30,
+       "walk-through-the-steps": 50,
+       "intensity": 50
+      },
+      "receptivity": {
+       "give-the-result-first": -21,
+       "walk-through-the-steps": 35,
+       "intensity": 35
+      }
+     },
+     "xra0064": {
+      "advocacy": {
+       "offer-possible-meanings": 90,
+       "explain-the-confusion": -54,
+       "intensity": 90
+      },
+      "receptivity": {
+       "offer-possible-meanings": 63,
+       "explain-the-confusion": -38,
+       "intensity": 63
+      }
+     },
+     "xra0065": {
+      "advocacy": {
+       "one-action-per-line": -33,
+       "short-spoken-sequence": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "one-action-per-line": -23,
+       "short-spoken-sequence": 38,
+       "intensity": 38
+      }
+     },
+     "xra0066": {
+      "advocacy": {
+       "remember-me": 85,
+       "start-fresh": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "remember-me": 59,
+       "start-fresh": -36,
+       "intensity": 59
+      }
+     },
+     "xra0067": {
+      "advocacy": {
+       "check-in-on-me": 65,
+       "never-initiate": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "check-in-on-me": 46,
+       "never-initiate": -27,
+       "intensity": 46
+      }
+     },
+     "xra0068": {
+      "advocacy": {
+       "fond-register": 80,
+       "friendly-only": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "fond-register": 56,
+       "friendly-only": -34,
+       "intensity": 56
+      }
+     },
+     "xra0069": {
+      "advocacy": {
+       "same-character": 80,
+       "flexible-voice": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "same-character": 56,
+       "flexible-voice": -34,
+       "intensity": 56
+      }
+     },
+     "xra0070": {
+      "advocacy": {
+       "mark-the-ending": 85,
+       "let-it-fade": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "mark-the-ending": 59,
+       "let-it-fade": -36,
+       "intensity": 59
+      }
+     },
+     "xra0071": {
+      "advocacy": {
+       "point-me-outward": 75,
+       "be-my-mainstay": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "point-me-outward": 52,
+       "be-my-mainstay": -31,
+       "intensity": 52
+      }
      }
     }
    }
@@ -8095,7 +10339,7 @@
    "date": "2026",
    "about": "creative · Trying another opening. Give me a surprising premise. I will test a change, but I resist handing over my wording.",
    "emblem": "images/emblems/responsa-the-experimenter.svg",
-   "count": 25,
+   "count": 71,
    "payload": {
     "app": "sexcapades",
     "version": 16,
@@ -8104,6 +10348,18 @@
     "aboutMe": "Give me a surprising premise. I will test a change, but I resist handing over my wording.",
     "skin": "responsacapades",
     "ratings": {
+     "xra0001": {
+      "advocacy": {
+       "i-choose": -42,
+       "offer-a-starting-point": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "i-choose": -38,
+       "offer-a-starting-point": 63,
+       "intensity": 63
+      }
+     },
      "xra0002": {
       "advocacy": {
        "time-plan": 45,
@@ -8152,6 +10408,30 @@
        "intensity": 58
       }
      },
+     "xra0006": {
+      "advocacy": {
+       "draft-questions": 65,
+       "rehearse-an-answer": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "draft-questions": 58,
+       "rehearse-an-answer": -35,
+       "intensity": 58
+      }
+     },
+     "xra0007": {
+      "advocacy": {
+       "reflect-it-back": -45,
+       "offer-possibilities": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "reflect-it-back": -40,
+       "offer-possibilities": 68,
+       "intensity": 68
+      }
+     },
      "xra0008": {
       "advocacy": {
        "room-to-pause": 0,
@@ -8174,6 +10454,126 @@
        "stay-close": -63,
        "try-a-new-reading": 54,
        "intensity": -63
+      }
+     },
+     "xra0010": {
+      "advocacy": {
+       "acknowledge-strain": -24,
+       "name-the-facts-first": 40,
+       "intensity": 40
+      },
+      "receptivity": {
+       "acknowledge-strain": -22,
+       "name-the-facts-first": 36,
+       "intensity": 36
+      }
+     },
+     "xra0011": {
+      "advocacy": {
+       "name-effort": -33,
+       "focus-on-what-remains": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "name-effort": -30,
+       "focus-on-what-remains": 50,
+       "intensity": 50
+      }
+     },
+     "xra0012": {
+      "advocacy": {
+       "self-kindness": -27,
+       "focus-on-repair": 45,
+       "intensity": 45
+      },
+      "receptivity": {
+       "self-kindness": -24,
+       "focus-on-repair": 40,
+       "intensity": 40
+      }
+     },
+     "xra0013": {
+      "advocacy": {
+       "explore-a-feeling": 65,
+       "keep-some-distance": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "explore-a-feeling": 58,
+       "keep-some-distance": -35,
+       "intensity": 58
+      }
+     },
+     "xra0014": {
+      "advocacy": {
+       "earlier-episodes": 55,
+       "current-episode": -33,
+       "intensity": 55
+      },
+      "receptivity": {
+       "earlier-episodes": 50,
+       "current-episode": -30,
+       "intensity": 50
+      }
+     },
+     "xra0015": {
+      "advocacy": {
+       "practical-priority": -39,
+       "explore-meaning-first": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "practical-priority": -35,
+       "explore-meaning-first": 58,
+       "intensity": 58
+      }
+     },
+     "xra0016": {
+      "advocacy": {
+       "feeling-guess": 60,
+       "use-my-feeling-words": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "feeling-guess": 54,
+       "use-my-feeling-words": -32,
+       "intensity": 54
+      }
+     },
+     "xra0017": {
+      "advocacy": {
+       "hold-both": 70,
+       "trace-one-concern": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "hold-both": 63,
+       "trace-one-concern": -38,
+       "intensity": 63
+      }
+     },
+     "xra0018": {
+      "advocacy": {
+       "value-check": -24,
+       "stay-with-consequences": 40,
+       "intensity": 40
+      },
+      "receptivity": {
+       "value-check": -22,
+       "stay-with-consequences": 36,
+       "intensity": 36
+      }
+     },
+     "xra0019": {
+      "advocacy": {
+       "test-an-assumption": 85,
+       "support-first": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "test-an-assumption": 76,
+       "support-first": -46,
+       "intensity": 76
       }
      },
      "xra0020": {
@@ -8224,6 +10624,42 @@
        "intensity": 68
       }
      },
+     "xra0024": {
+      "advocacy": {
+       "include-waiting": -45,
+       "compare-active-options": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "include-waiting": -40,
+       "compare-active-options": 68,
+       "intensity": 68
+      }
+     },
+     "xra0025": {
+      "advocacy": {
+       "reality-check": -51,
+       "imagine-freely-first": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "reality-check": -46,
+       "imagine-freely-first": 76,
+       "intensity": 76
+      }
+     },
+     "xra0026": {
+      "advocacy": {
+       "weigh-consequences": -42,
+       "start-with-my-priority": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "weigh-consequences": -38,
+       "start-with-my-priority": 63,
+       "intensity": 63
+      }
+     },
      "xra0027": {
       "advocacy": {
        "small-portions": 40,
@@ -8260,6 +10696,78 @@
        "intensity": 72
       }
      },
+     "xra0030": {
+      "advocacy": {
+       "make-a-connection": -39,
+       "stay-with-this-exchange": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "make-a-connection": -35,
+       "stay-with-this-exchange": 58,
+       "intensity": 58
+      }
+     },
+     "xra0031": {
+      "advocacy": {
+       "prepare-a-conversation": -33,
+       "explore-privately": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "prepare-a-conversation": -30,
+       "explore-privately": 50,
+       "intensity": 50
+      }
+     },
+     "xra0032": {
+      "advocacy": {
+       "check-confidence": -45,
+       "identify-a-barrier": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "check-confidence": -40,
+       "identify-a-barrier": 68,
+       "intensity": 68
+      }
+     },
+     "xra0033": {
+      "advocacy": {
+       "recall-a-success": -42,
+       "start-from-today": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "recall-a-success": -38,
+       "start-from-today": 63,
+       "intensity": 63
+      }
+     },
+     "xra0034": {
+      "advocacy": {
+       "try-a-small-step": 75,
+       "leave-it-open": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "try-a-small-step": 68,
+       "leave-it-open": -40,
+       "intensity": 68
+      }
+     },
+     "xra0035": {
+      "advocacy": {
+       "review-point": -45,
+       "revisit-on-a-signal": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "review-point": -40,
+       "revisit-on-a-signal": 68,
+       "intensity": 68
+      }
+     },
      "xra0036": {
       "advocacy": {
        "decision-recap": 85,
@@ -8270,6 +10778,18 @@
        "decision-recap": 76,
        "finish-on-the-answer": -46,
        "intensity": 76
+      }
+     },
+     "xra0037": {
+      "advocacy": {
+       "link-threads": 75,
+       "keep-examples-separate": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "link-threads": 68,
+       "keep-examples-separate": -40,
+       "intensity": 68
       }
      },
      "xra0038": {
@@ -8332,6 +10852,18 @@
        "intensity": 58
       }
      },
+     "xra0043": {
+      "advocacy": {
+       "invite-my-wording": 70,
+       "use-neutral-wording": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "invite-my-wording": 63,
+       "use-neutral-wording": -38,
+       "intensity": 63
+      }
+     },
      "xra0044": {
       "advocacy": {
        "conversational-warmth": 40,
@@ -8342,6 +10874,138 @@
        "conversational-warmth": 36,
        "plain-practical-language": 54,
        "intensity": 54
+      }
+     },
+     "xra0045": {
+      "advocacy": {
+       "guide-me": -48,
+       "draw-out-my-choice": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "guide-me": -43,
+       "draw-out-my-choice": 72,
+       "intensity": 72
+      }
+     },
+     "xra0046": {
+      "advocacy": {
+       "beside-each-claim": -39,
+       "grouped-by-source": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "beside-each-claim": -35,
+       "grouped-by-source": 58,
+       "intensity": 58
+      }
+     },
+     "xra0047": {
+      "advocacy": {
+       "try-to-disprove-it": 85,
+       "build-the-best-case": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "try-to-disprove-it": 76,
+       "build-the-best-case": -46,
+       "intensity": 76
+      }
+     },
+     "xra0048": {
+      "advocacy": {
+       "lead-with-uncertainty": -33,
+       "qualify-each-claim-locally": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "lead-with-uncertainty": -30,
+       "qualify-each-claim-locally": 50,
+       "intensity": 50
+      }
+     },
+     "xra0049": {
+      "advocacy": {
+       "compare-methods-first": -45,
+       "lead-with-conclusions": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "compare-methods-first": -40,
+       "lead-with-conclusions": 68,
+       "intensity": 68
+      }
+     },
+     "xra0050": {
+      "advocacy": {
+       "look-outside-the-field": 90,
+       "follow-one-citation-chain": -54,
+       "intensity": 90
+      },
+      "receptivity": {
+       "look-outside-the-field": 81,
+       "follow-one-citation-chain": -49,
+       "intensity": 81
+      }
+     },
+     "xra0051": {
+      "advocacy": {
+       "one-hint": 85,
+       "worked-solution": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "one-hint": 76,
+       "worked-solution": -46,
+       "intensity": 76
+      }
+     },
+     "xra0052": {
+      "advocacy": {
+       "at-an-agreed-checkpoint": -45,
+       "only-on-request": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "at-an-agreed-checkpoint": -40,
+       "only-on-request": 68,
+       "intensity": 68
+      }
+     },
+     "xra0053": {
+      "advocacy": {
+       "start-with-a-case": 85,
+       "start-with-the-rule": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "start-with-a-case": 76,
+       "start-with-the-rule": -46,
+       "intensity": 76
+      }
+     },
+     "xra0054": {
+      "advocacy": {
+       "point-to-the-first-error": -42,
+       "demonstrate-a-correction": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "point-to-the-first-error": -38,
+       "demonstrate-a-correction": 63,
+       "intensity": 63
+      }
+     },
+     "xra0055": {
+      "advocacy": {
+       "vary-one-detail": -54,
+       "change-the-setting": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "vary-one-detail": -49,
+       "change-the-setting": 81,
+       "intensity": 81
       }
      },
      "xra0056": {
@@ -8403,6 +11067,138 @@
        "propose-a-structural-change": 68,
        "intensity": -76
       }
+     },
+     "xra0061": {
+      "advocacy": {
+       "clarify-first": -48,
+       "state-a-guess-and-proceed": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "clarify-first": -43,
+       "state-a-guess-and-proceed": 72,
+       "intensity": 72
+      }
+     },
+     "xra0062": {
+      "advocacy": {
+       "celebrate-with-me": 80,
+       "keep-it-understated": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "celebrate-with-me": 72,
+       "keep-it-understated": -43,
+       "intensity": 72
+      }
+     },
+     "xra0063": {
+      "advocacy": {
+       "give-the-result-first": -39,
+       "walk-through-the-steps": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "give-the-result-first": -35,
+       "walk-through-the-steps": 58,
+       "intensity": 58
+      }
+     },
+     "xra0064": {
+      "advocacy": {
+       "offer-possible-meanings": -42,
+       "explain-the-confusion": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "offer-possible-meanings": -38,
+       "explain-the-confusion": 63,
+       "intensity": 63
+      }
+     },
+     "xra0065": {
+      "advocacy": {
+       "one-action-per-line": -42,
+       "short-spoken-sequence": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "one-action-per-line": -38,
+       "short-spoken-sequence": 63,
+       "intensity": 63
+      }
+     },
+     "xra0066": {
+      "advocacy": {
+       "remember-me": 60,
+       "start-fresh": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "remember-me": 54,
+       "start-fresh": -32,
+       "intensity": 54
+      }
+     },
+     "xra0067": {
+      "advocacy": {
+       "check-in-on-me": -36,
+       "never-initiate": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "check-in-on-me": -32,
+       "never-initiate": 54,
+       "intensity": 54
+      }
+     },
+     "xra0068": {
+      "advocacy": {
+       "fond-register": 65,
+       "friendly-only": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "fond-register": 58,
+       "friendly-only": -35,
+       "intensity": 58
+      }
+     },
+     "xra0069": {
+      "advocacy": {
+       "same-character": -54,
+       "flexible-voice": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "same-character": -49,
+       "flexible-voice": 81,
+       "intensity": 81
+      }
+     },
+     "xra0070": {
+      "advocacy": {
+       "mark-the-ending": -33,
+       "let-it-fade": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "mark-the-ending": -30,
+       "let-it-fade": 50,
+       "intensity": 50
+      }
+     },
+     "xra0071": {
+      "advocacy": {
+       "point-me-outward": -39,
+       "be-my-mainstay": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "point-me-outward": -35,
+       "be-my-mainstay": 58,
+       "intensity": 58
+      }
      }
     }
    }
@@ -8416,7 +11212,7 @@
    "date": "2026",
    "about": "instruction · Reading with interruptions. Let me resume one step at a time. A model helps me check my work. I dislike an unbroken overview.",
    "emblem": "images/emblems/responsa-the-navigator.svg",
-   "count": 9,
+   "count": 71,
    "payload": {
     "app": "sexcapades",
     "version": 16,
@@ -8425,6 +11221,54 @@
     "aboutMe": "Let me resume one step at a time. A model helps me check my work. I dislike an unbroken overview.",
     "skin": "responsacapades",
     "ratings": {
+     "xra0001": {
+      "advocacy": {
+       "i-choose": -42,
+       "offer-a-starting-point": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "i-choose": -25,
+       "offer-a-starting-point": 42,
+       "intensity": 42
+      }
+     },
+     "xra0002": {
+      "advocacy": {
+       "time-plan": 80,
+       "follow-the-thread": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "time-plan": 48,
+       "follow-the-thread": -29,
+       "intensity": 48
+      }
+     },
+     "xra0003": {
+      "advocacy": {
+       "define-success": 70,
+       "discover-the-aim": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "define-success": 42,
+       "discover-the-aim": -25,
+       "intensity": 42
+      }
+     },
+     "xra0004": {
+      "advocacy": {
+       "uninterrupted-start": -48,
+       "guide-as-i-go": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "uninterrupted-start": -29,
+       "guide-as-i-go": 48,
+       "intensity": 48
+      }
+     },
      "xra0005": {
       "advocacy": {
        "open-invitation": -85,
@@ -8435,6 +11279,258 @@
        "open-invitation": -51,
        "offer-a-concrete-prompt": 45,
        "intensity": -51
+      }
+     },
+     "xra0006": {
+      "advocacy": {
+       "draft-questions": -36,
+       "rehearse-an-answer": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "draft-questions": -22,
+       "rehearse-an-answer": 36,
+       "intensity": 36
+      }
+     },
+     "xra0007": {
+      "advocacy": {
+       "reflect-it-back": -36,
+       "offer-possibilities": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "reflect-it-back": -22,
+       "offer-possibilities": 36,
+       "intensity": 36
+      }
+     },
+     "xra0008": {
+      "advocacy": {
+       "room-to-pause": 75,
+       "keep-momentum": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "room-to-pause": 45,
+       "keep-momentum": -27,
+       "intensity": 45
+      }
+     },
+     "xra0009": {
+      "advocacy": {
+       "stay-close": -27,
+       "try-a-new-reading": 45,
+       "intensity": 45
+      },
+      "receptivity": {
+       "stay-close": -16,
+       "try-a-new-reading": 27,
+       "intensity": 27
+      }
+     },
+     "xra0010": {
+      "advocacy": {
+       "acknowledge-strain": -33,
+       "name-the-facts-first": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "acknowledge-strain": -20,
+       "name-the-facts-first": 33,
+       "intensity": 33
+      }
+     },
+     "xra0011": {
+      "advocacy": {
+       "name-effort": -21,
+       "focus-on-what-remains": 35,
+       "intensity": 35
+      },
+      "receptivity": {
+       "name-effort": -13,
+       "focus-on-what-remains": 21,
+       "intensity": 21
+      }
+     },
+     "xra0012": {
+      "advocacy": {
+       "self-kindness": -30,
+       "focus-on-repair": 50,
+       "intensity": 50
+      },
+      "receptivity": {
+       "self-kindness": -18,
+       "focus-on-repair": 30,
+       "intensity": 30
+      }
+     },
+     "xra0013": {
+      "advocacy": {
+       "explore-a-feeling": -42,
+       "keep-some-distance": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "explore-a-feeling": -25,
+       "keep-some-distance": 42,
+       "intensity": 42
+      }
+     },
+     "xra0014": {
+      "advocacy": {
+       "earlier-episodes": -45,
+       "current-episode": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "earlier-episodes": -27,
+       "current-episode": 45,
+       "intensity": 45
+      }
+     },
+     "xra0015": {
+      "advocacy": {
+       "practical-priority": 85,
+       "explore-meaning-first": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "practical-priority": 51,
+       "explore-meaning-first": -31,
+       "intensity": 51
+      }
+     },
+     "xra0016": {
+      "advocacy": {
+       "feeling-guess": -45,
+       "use-my-feeling-words": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "feeling-guess": -27,
+       "use-my-feeling-words": 45,
+       "intensity": 45
+      }
+     },
+     "xra0017": {
+      "advocacy": {
+       "hold-both": -48,
+       "trace-one-concern": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "hold-both": -29,
+       "trace-one-concern": 48,
+       "intensity": 48
+      }
+     },
+     "xra0018": {
+      "advocacy": {
+       "value-check": -33,
+       "stay-with-consequences": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "value-check": -20,
+       "stay-with-consequences": 33,
+       "intensity": 33
+      }
+     },
+     "xra0019": {
+      "advocacy": {
+       "test-an-assumption": -27,
+       "support-first": 45,
+       "intensity": 45
+      },
+      "receptivity": {
+       "test-an-assumption": -16,
+       "support-first": 27,
+       "intensity": 27
+      }
+     },
+     "xra0020": {
+      "advocacy": {
+       "try-again": 65,
+       "drop-that-line": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "try-again": 39,
+       "drop-that-line": -23,
+       "intensity": 39
+      }
+     },
+     "xra0021": {
+      "advocacy": {
+       "ask-first": 70,
+       "go-straight-to-advice": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "ask-first": 42,
+       "go-straight-to-advice": -25,
+       "intensity": 42
+      }
+     },
+     "xra0022": {
+      "advocacy": {
+       "my-ideas-first": -45,
+       "suggest-a-starting-idea": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "my-ideas-first": -27,
+       "suggest-a-starting-idea": 45,
+       "intensity": 45
+      }
+     },
+     "xra0023": {
+      "advocacy": {
+       "offer-a-menu": -51,
+       "recommend-one-route": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "offer-a-menu": -31,
+       "recommend-one-route": 51,
+       "intensity": 51
+      }
+     },
+     "xra0024": {
+      "advocacy": {
+       "include-waiting": -33,
+       "compare-active-options": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "include-waiting": -20,
+       "compare-active-options": 33,
+       "intensity": 33
+      }
+     },
+     "xra0025": {
+      "advocacy": {
+       "reality-check": 80,
+       "imagine-freely-first": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "reality-check": 48,
+       "imagine-freely-first": -29,
+       "intensity": 48
+      }
+     },
+     "xra0026": {
+      "advocacy": {
+       "weigh-consequences": 60,
+       "start-with-my-priority": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "weigh-consequences": 36,
+       "start-with-my-priority": -22,
+       "intensity": 36
       }
      },
      "xra0027": {
@@ -8461,6 +11557,126 @@
        "intensity": -54
       }
      },
+     "xra0029": {
+      "advocacy": {
+       "inspect-evidence": -39,
+       "summarize-the-evidence": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "inspect-evidence": -23,
+       "summarize-the-evidence": 39,
+       "intensity": 39
+      }
+     },
+     "xra0030": {
+      "advocacy": {
+       "make-a-connection": -42,
+       "stay-with-this-exchange": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "make-a-connection": -25,
+       "stay-with-this-exchange": 42,
+       "intensity": 42
+      }
+     },
+     "xra0031": {
+      "advocacy": {
+       "prepare-a-conversation": 65,
+       "explore-privately": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "prepare-a-conversation": 39,
+       "explore-privately": -23,
+       "intensity": 39
+      }
+     },
+     "xra0032": {
+      "advocacy": {
+       "check-confidence": -48,
+       "identify-a-barrier": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "check-confidence": -29,
+       "identify-a-barrier": 48,
+       "intensity": 48
+      }
+     },
+     "xra0033": {
+      "advocacy": {
+       "recall-a-success": 70,
+       "start-from-today": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "recall-a-success": 42,
+       "start-from-today": -25,
+       "intensity": 42
+      }
+     },
+     "xra0034": {
+      "advocacy": {
+       "try-a-small-step": -42,
+       "leave-it-open": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "try-a-small-step": -25,
+       "leave-it-open": 42,
+       "intensity": 42
+      }
+     },
+     "xra0035": {
+      "advocacy": {
+       "review-point": -39,
+       "revisit-on-a-signal": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "review-point": -23,
+       "revisit-on-a-signal": 39,
+       "intensity": 39
+      }
+     },
+     "xra0036": {
+      "advocacy": {
+       "decision-recap": 85,
+       "finish-on-the-answer": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "decision-recap": 51,
+       "finish-on-the-answer": -31,
+       "intensity": 51
+      }
+     },
+     "xra0037": {
+      "advocacy": {
+       "link-threads": -36,
+       "keep-examples-separate": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "link-threads": -22,
+       "keep-examples-separate": 36,
+       "intensity": 36
+      }
+     },
+     "xra0038": {
+      "advocacy": {
+       "my-wording": 75,
+       "end-without-a-note": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "my-wording": 45,
+       "end-without-a-note": -27,
+       "intensity": 45
+      }
+     },
      "xra0039": {
       "advocacy": {
        "choose-format": -70,
@@ -8471,6 +11687,138 @@
        "choose-format": -42,
        "use-plain-text": 36,
        "intensity": -42
+      }
+     },
+     "xra0040": {
+      "advocacy": {
+       "closing-invitation": 60,
+       "end-cleanly": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "closing-invitation": 36,
+       "end-cleanly": -22,
+       "intensity": 36
+      }
+     },
+     "xra0041": {
+      "advocacy": {
+       "ask-for-context": 60,
+       "use-a-fictional-example": -36,
+       "intensity": 60
+      },
+      "receptivity": {
+       "ask-for-context": 36,
+       "use-a-fictional-example": -22,
+       "intensity": 36
+      }
+     },
+     "xra0042": {
+      "advocacy": {
+       "acknowledge-the-error": 70,
+       "correct-and-continue": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "acknowledge-the-error": 42,
+       "correct-and-continue": -25,
+       "intensity": 42
+      }
+     },
+     "xra0043": {
+      "advocacy": {
+       "invite-my-wording": -45,
+       "use-neutral-wording": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "invite-my-wording": -27,
+       "use-neutral-wording": 45,
+       "intensity": 45
+      }
+     },
+     "xra0044": {
+      "advocacy": {
+       "conversational-warmth": -36,
+       "plain-practical-language": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "conversational-warmth": -22,
+       "plain-practical-language": 36,
+       "intensity": 36
+      }
+     },
+     "xra0045": {
+      "advocacy": {
+       "guide-me": 85,
+       "draw-out-my-choice": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "guide-me": 51,
+       "draw-out-my-choice": -31,
+       "intensity": 51
+      }
+     },
+     "xra0046": {
+      "advocacy": {
+       "beside-each-claim": -45,
+       "grouped-by-source": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "beside-each-claim": -27,
+       "grouped-by-source": 45,
+       "intensity": 45
+      }
+     },
+     "xra0047": {
+      "advocacy": {
+       "try-to-disprove-it": -36,
+       "build-the-best-case": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "try-to-disprove-it": -22,
+       "build-the-best-case": 36,
+       "intensity": 36
+      }
+     },
+     "xra0048": {
+      "advocacy": {
+       "lead-with-uncertainty": 70,
+       "qualify-each-claim-locally": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "lead-with-uncertainty": 42,
+       "qualify-each-claim-locally": -25,
+       "intensity": 42
+      }
+     },
+     "xra0049": {
+      "advocacy": {
+       "compare-methods-first": 65,
+       "lead-with-conclusions": -39,
+       "intensity": 65
+      },
+      "receptivity": {
+       "compare-methods-first": 39,
+       "lead-with-conclusions": -23,
+       "intensity": 39
+      }
+     },
+     "xra0050": {
+      "advocacy": {
+       "look-outside-the-field": -42,
+       "follow-one-citation-chain": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "look-outside-the-field": -25,
+       "follow-one-citation-chain": 42,
+       "intensity": 42
       }
      },
      "xra0051": {
@@ -8532,6 +11880,198 @@
        "change-the-setting": -36,
        "intensity": 42
       }
+     },
+     "xra0056": {
+      "advocacy": {
+       "offer-a-premise": 70,
+       "ask-about-my-intent": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "offer-a-premise": 42,
+       "ask-about-my-intent": -25,
+       "intensity": 42
+      }
+     },
+     "xra0057": {
+      "advocacy": {
+       "leave-margin-notes": -45,
+       "show-a-rewritten-passage": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "leave-margin-notes": -27,
+       "show-a-rewritten-passage": 45,
+       "intensity": 45
+      }
+     },
+     "xra0058": {
+      "advocacy": {
+       "stay-close-to-my-voice": 75,
+       "try-a-different-register": -45,
+       "intensity": 75
+      },
+      "receptivity": {
+       "stay-close-to-my-voice": 45,
+       "try-a-different-register": -27,
+       "intensity": 45
+      }
+     },
+     "xra0059": {
+      "advocacy": {
+       "generate-distant-alternatives": -48,
+       "develop-this-one": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "generate-distant-alternatives": -29,
+       "develop-this-one": 48,
+       "intensity": 48
+      }
+     },
+     "xra0060": {
+      "advocacy": {
+       "describe-the-reading-experience": -36,
+       "propose-a-structural-change": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "describe-the-reading-experience": -22,
+       "propose-a-structural-change": 36,
+       "intensity": 36
+      }
+     },
+     "xra0061": {
+      "advocacy": {
+       "clarify-first": 80,
+       "state-a-guess-and-proceed": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "clarify-first": 48,
+       "state-a-guess-and-proceed": -29,
+       "intensity": 48
+      }
+     },
+     "xra0062": {
+      "advocacy": {
+       "celebrate-with-me": -33,
+       "keep-it-understated": 55,
+       "intensity": 55
+      },
+      "receptivity": {
+       "celebrate-with-me": -20,
+       "keep-it-understated": 33,
+       "intensity": 33
+      }
+     },
+     "xra0063": {
+      "advocacy": {
+       "give-the-result-first": -51,
+       "walk-through-the-steps": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "give-the-result-first": -31,
+       "walk-through-the-steps": 51,
+       "intensity": 51
+      }
+     },
+     "xra0064": {
+      "advocacy": {
+       "offer-possible-meanings": 80,
+       "explain-the-confusion": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "offer-possible-meanings": 48,
+       "explain-the-confusion": -29,
+       "intensity": 48
+      }
+     },
+     "xra0065": {
+      "advocacy": {
+       "one-action-per-line": 90,
+       "short-spoken-sequence": -54,
+       "intensity": 90
+      },
+      "receptivity": {
+       "one-action-per-line": 54,
+       "short-spoken-sequence": -32,
+       "intensity": 54
+      }
+     },
+     "xra0066": {
+      "advocacy": {
+       "remember-me": 85,
+       "start-fresh": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "remember-me": 51,
+       "start-fresh": -31,
+       "intensity": 51
+      }
+     },
+     "xra0067": {
+      "advocacy": {
+       "check-in-on-me": 55,
+       "never-initiate": -33,
+       "intensity": 55
+      },
+      "receptivity": {
+       "check-in-on-me": 33,
+       "never-initiate": -20,
+       "intensity": 33
+      }
+     },
+     "xra0068": {
+      "advocacy": {
+       "fond-register": -45,
+       "friendly-only": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "fond-register": -27,
+       "friendly-only": 45,
+       "intensity": 45
+      }
+     },
+     "xra0069": {
+      "advocacy": {
+       "same-character": 85,
+       "flexible-voice": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "same-character": 51,
+       "flexible-voice": -31,
+       "intensity": 51
+      }
+     },
+     "xra0070": {
+      "advocacy": {
+       "mark-the-ending": 70,
+       "let-it-fade": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "mark-the-ending": 42,
+       "let-it-fade": -25,
+       "intensity": 42
+      }
+     },
+     "xra0071": {
+      "advocacy": {
+       "point-me-outward": 80,
+       "be-my-mainstay": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "point-me-outward": 48,
+       "be-my-mainstay": -29,
+       "intensity": 48
+      }
      }
     }
    }
@@ -8545,7 +12085,7 @@
    "date": "2026",
    "about": "everyday · A quick errand. I want a short usable answer. I can accept a correction, but I dislike repeated apologies and follow-ups.",
    "emblem": "images/emblems/responsa-the-minimalist.svg",
-   "count": 12,
+   "count": 71,
    "payload": {
     "app": "sexcapades",
     "version": 16,
@@ -8554,6 +12094,18 @@
     "aboutMe": "I want a short usable answer. I can accept a correction, but I dislike repeated apologies and follow-ups.",
     "skin": "responsacapades",
     "ratings": {
+     "xra0001": {
+      "advocacy": {
+       "i-choose": -36,
+       "offer-a-starting-point": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "i-choose": -14,
+       "offer-a-starting-point": 24,
+       "intensity": 24
+      }
+     },
      "xra0002": {
       "advocacy": {
        "time-plan": -45,
@@ -8564,6 +12116,222 @@
        "time-plan": -18,
        "follow-the-thread": 14,
        "intensity": -18
+      }
+     },
+     "xra0003": {
+      "advocacy": {
+       "define-success": 80,
+       "discover-the-aim": -48,
+       "intensity": 80
+      },
+      "receptivity": {
+       "define-success": 32,
+       "discover-the-aim": -19,
+       "intensity": 32
+      }
+     },
+     "xra0004": {
+      "advocacy": {
+       "uninterrupted-start": -51,
+       "guide-as-i-go": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "uninterrupted-start": -20,
+       "guide-as-i-go": 34,
+       "intensity": 34
+      }
+     },
+     "xra0005": {
+      "advocacy": {
+       "open-invitation": -54,
+       "offer-a-concrete-prompt": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "open-invitation": -22,
+       "offer-a-concrete-prompt": 36,
+       "intensity": 36
+      }
+     },
+     "xra0006": {
+      "advocacy": {
+       "draft-questions": 50,
+       "rehearse-an-answer": -30,
+       "intensity": 50
+      },
+      "receptivity": {
+       "draft-questions": 20,
+       "rehearse-an-answer": -12,
+       "intensity": 20
+      }
+     },
+     "xra0007": {
+      "advocacy": {
+       "reflect-it-back": -48,
+       "offer-possibilities": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "reflect-it-back": -19,
+       "offer-possibilities": 32,
+       "intensity": 32
+      }
+     },
+     "xra0008": {
+      "advocacy": {
+       "room-to-pause": -45,
+       "keep-momentum": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "room-to-pause": -18,
+       "keep-momentum": 30,
+       "intensity": 30
+      }
+     },
+     "xra0009": {
+      "advocacy": {
+       "stay-close": -36,
+       "try-a-new-reading": 60,
+       "intensity": 60
+      },
+      "receptivity": {
+       "stay-close": -14,
+       "try-a-new-reading": 24,
+       "intensity": 24
+      }
+     },
+     "xra0010": {
+      "advocacy": {
+       "acknowledge-strain": -54,
+       "name-the-facts-first": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "acknowledge-strain": -22,
+       "name-the-facts-first": 36,
+       "intensity": 36
+      }
+     },
+     "xra0011": {
+      "advocacy": {
+       "name-effort": -51,
+       "focus-on-what-remains": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "name-effort": -20,
+       "focus-on-what-remains": 34,
+       "intensity": 34
+      }
+     },
+     "xra0012": {
+      "advocacy": {
+       "self-kindness": -48,
+       "focus-on-repair": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "self-kindness": -19,
+       "focus-on-repair": 32,
+       "intensity": 32
+      }
+     },
+     "xra0013": {
+      "advocacy": {
+       "explore-a-feeling": -57,
+       "keep-some-distance": 95,
+       "intensity": 95
+      },
+      "receptivity": {
+       "explore-a-feeling": -23,
+       "keep-some-distance": 38,
+       "intensity": 38
+      }
+     },
+     "xra0014": {
+      "advocacy": {
+       "earlier-episodes": -54,
+       "current-episode": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "earlier-episodes": -22,
+       "current-episode": 36,
+       "intensity": 36
+      }
+     },
+     "xra0015": {
+      "advocacy": {
+       "practical-priority": 95,
+       "explore-meaning-first": -57,
+       "intensity": 95
+      },
+      "receptivity": {
+       "practical-priority": 38,
+       "explore-meaning-first": -23,
+       "intensity": 38
+      }
+     },
+     "xra0016": {
+      "advocacy": {
+       "feeling-guess": -51,
+       "use-my-feeling-words": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "feeling-guess": -20,
+       "use-my-feeling-words": 34,
+       "intensity": 34
+      }
+     },
+     "xra0017": {
+      "advocacy": {
+       "hold-both": -54,
+       "trace-one-concern": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "hold-both": -22,
+       "trace-one-concern": 36,
+       "intensity": 36
+      }
+     },
+     "xra0018": {
+      "advocacy": {
+       "value-check": -51,
+       "stay-with-consequences": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "value-check": -20,
+       "stay-with-consequences": 34,
+       "intensity": 34
+      }
+     },
+     "xra0019": {
+      "advocacy": {
+       "test-an-assumption": 55,
+       "support-first": -33,
+       "intensity": 55
+      },
+      "receptivity": {
+       "test-an-assumption": 22,
+       "support-first": -13,
+       "intensity": 22
+      }
+     },
+     "xra0020": {
+      "advocacy": {
+       "try-again": -42,
+       "drop-that-line": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "try-again": -17,
+       "drop-that-line": 28,
+       "intensity": 28
       }
      },
      "xra0021": {
@@ -8578,6 +12346,18 @@
        "intensity": -34
       }
      },
+     "xra0022": {
+      "advocacy": {
+       "my-ideas-first": -51,
+       "suggest-a-starting-idea": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "my-ideas-first": -20,
+       "suggest-a-starting-idea": 34,
+       "intensity": 34
+      }
+     },
      "xra0023": {
       "advocacy": {
        "offer-a-menu": -95,
@@ -8588,6 +12368,150 @@
        "offer-a-menu": -38,
        "recommend-one-route": 34,
        "intensity": -38
+      }
+     },
+     "xra0024": {
+      "advocacy": {
+       "include-waiting": -48,
+       "compare-active-options": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "include-waiting": -19,
+       "compare-active-options": 32,
+       "intensity": 32
+      }
+     },
+     "xra0025": {
+      "advocacy": {
+       "reality-check": 90,
+       "imagine-freely-first": -54,
+       "intensity": 90
+      },
+      "receptivity": {
+       "reality-check": 36,
+       "imagine-freely-first": -22,
+       "intensity": 36
+      }
+     },
+     "xra0026": {
+      "advocacy": {
+       "weigh-consequences": -45,
+       "start-with-my-priority": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "weigh-consequences": -18,
+       "start-with-my-priority": 30,
+       "intensity": 30
+      }
+     },
+     "xra0027": {
+      "advocacy": {
+       "small-portions": -42,
+       "show-the-overview": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "small-portions": -17,
+       "show-the-overview": 28,
+       "intensity": 28
+      }
+     },
+     "xra0028": {
+      "advocacy": {
+       "restate-it": -48,
+       "show-a-checkable-example": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "restate-it": -19,
+       "show-a-checkable-example": 32,
+       "intensity": 32
+      }
+     },
+     "xra0029": {
+      "advocacy": {
+       "inspect-evidence": -54,
+       "summarize-the-evidence": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "inspect-evidence": -22,
+       "summarize-the-evidence": 36,
+       "intensity": 36
+      }
+     },
+     "xra0030": {
+      "advocacy": {
+       "make-a-connection": -51,
+       "stay-with-this-exchange": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "make-a-connection": -20,
+       "stay-with-this-exchange": 34,
+       "intensity": 34
+      }
+     },
+     "xra0031": {
+      "advocacy": {
+       "prepare-a-conversation": -48,
+       "explore-privately": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "prepare-a-conversation": -19,
+       "explore-privately": 32,
+       "intensity": 32
+      }
+     },
+     "xra0032": {
+      "advocacy": {
+       "check-confidence": -54,
+       "identify-a-barrier": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "check-confidence": -22,
+       "identify-a-barrier": 36,
+       "intensity": 36
+      }
+     },
+     "xra0033": {
+      "advocacy": {
+       "recall-a-success": -51,
+       "start-from-today": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "recall-a-success": -20,
+       "start-from-today": 34,
+       "intensity": 34
+      }
+     },
+     "xra0034": {
+      "advocacy": {
+       "try-a-small-step": -45,
+       "leave-it-open": 75,
+       "intensity": 75
+      },
+      "receptivity": {
+       "try-a-small-step": -18,
+       "leave-it-open": 30,
+       "intensity": 30
+      }
+     },
+     "xra0035": {
+      "advocacy": {
+       "review-point": -51,
+       "revisit-on-a-signal": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "review-point": -20,
+       "revisit-on-a-signal": 34,
+       "intensity": 34
       }
      },
      "xra0036": {
@@ -8602,6 +12526,42 @@
        "intensity": -38
       }
      },
+     "xra0037": {
+      "advocacy": {
+       "link-threads": -54,
+       "keep-examples-separate": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "link-threads": -22,
+       "keep-examples-separate": 36,
+       "intensity": 36
+      }
+     },
+     "xra0038": {
+      "advocacy": {
+       "my-wording": -57,
+       "end-without-a-note": 95,
+       "intensity": 95
+      },
+      "receptivity": {
+       "my-wording": -23,
+       "end-without-a-note": 38,
+       "intensity": 38
+      }
+     },
+     "xra0039": {
+      "advocacy": {
+       "choose-format": -57,
+       "use-plain-text": 95,
+       "intensity": 95
+      },
+      "receptivity": {
+       "choose-format": -23,
+       "use-plain-text": 38,
+       "intensity": 38
+      }
+     },
      "xra0040": {
       "advocacy": {
        "closing-invitation": -100,
@@ -8612,6 +12572,18 @@
        "closing-invitation": -40,
        "end-cleanly": 36,
        "intensity": -40
+      }
+     },
+     "xra0041": {
+      "advocacy": {
+       "ask-for-context": -54,
+       "use-a-fictional-example": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "ask-for-context": -22,
+       "use-a-fictional-example": 36,
+       "intensity": 36
       }
      },
      "xra0042": {
@@ -8626,6 +12598,18 @@
        "intensity": -36
       }
      },
+     "xra0043": {
+      "advocacy": {
+       "invite-my-wording": -54,
+       "use-neutral-wording": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "invite-my-wording": -22,
+       "use-neutral-wording": 36,
+       "intensity": 36
+      }
+     },
      "xra0044": {
       "advocacy": {
        "conversational-warmth": -85,
@@ -8636,6 +12620,198 @@
        "conversational-warmth": -34,
        "plain-practical-language": 30,
        "intensity": -34
+      }
+     },
+     "xra0045": {
+      "advocacy": {
+       "guide-me": 70,
+       "draw-out-my-choice": -42,
+       "intensity": 70
+      },
+      "receptivity": {
+       "guide-me": 28,
+       "draw-out-my-choice": -17,
+       "intensity": 28
+      }
+     },
+     "xra0046": {
+      "advocacy": {
+       "beside-each-claim": -54,
+       "grouped-by-source": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "beside-each-claim": -22,
+       "grouped-by-source": 36,
+       "intensity": 36
+      }
+     },
+     "xra0047": {
+      "advocacy": {
+       "try-to-disprove-it": -48,
+       "build-the-best-case": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "try-to-disprove-it": -19,
+       "build-the-best-case": 32,
+       "intensity": 32
+      }
+     },
+     "xra0048": {
+      "advocacy": {
+       "lead-with-uncertainty": -51,
+       "qualify-each-claim-locally": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "lead-with-uncertainty": -20,
+       "qualify-each-claim-locally": 34,
+       "intensity": 34
+      }
+     },
+     "xra0049": {
+      "advocacy": {
+       "compare-methods-first": -57,
+       "lead-with-conclusions": 95,
+       "intensity": 95
+      },
+      "receptivity": {
+       "compare-methods-first": -23,
+       "lead-with-conclusions": 38,
+       "intensity": 38
+      }
+     },
+     "xra0050": {
+      "advocacy": {
+       "look-outside-the-field": -51,
+       "follow-one-citation-chain": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "look-outside-the-field": -20,
+       "follow-one-citation-chain": 34,
+       "intensity": 34
+      }
+     },
+     "xra0051": {
+      "advocacy": {
+       "one-hint": -57,
+       "worked-solution": 95,
+       "intensity": 95
+      },
+      "receptivity": {
+       "one-hint": -23,
+       "worked-solution": 38,
+       "intensity": 38
+      }
+     },
+     "xra0052": {
+      "advocacy": {
+       "at-an-agreed-checkpoint": -57,
+       "only-on-request": 95,
+       "intensity": 95
+      },
+      "receptivity": {
+       "at-an-agreed-checkpoint": -23,
+       "only-on-request": 38,
+       "intensity": 38
+      }
+     },
+     "xra0053": {
+      "advocacy": {
+       "start-with-a-case": -54,
+       "start-with-the-rule": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "start-with-a-case": -22,
+       "start-with-the-rule": 36,
+       "intensity": 36
+      }
+     },
+     "xra0054": {
+      "advocacy": {
+       "point-to-the-first-error": -54,
+       "demonstrate-a-correction": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "point-to-the-first-error": -22,
+       "demonstrate-a-correction": 36,
+       "intensity": 36
+      }
+     },
+     "xra0055": {
+      "advocacy": {
+       "vary-one-detail": -51,
+       "change-the-setting": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "vary-one-detail": -20,
+       "change-the-setting": 34,
+       "intensity": 34
+      }
+     },
+     "xra0056": {
+      "advocacy": {
+       "offer-a-premise": 85,
+       "ask-about-my-intent": -51,
+       "intensity": 85
+      },
+      "receptivity": {
+       "offer-a-premise": 34,
+       "ask-about-my-intent": -20,
+       "intensity": 34
+      }
+     },
+     "xra0057": {
+      "advocacy": {
+       "leave-margin-notes": -54,
+       "show-a-rewritten-passage": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "leave-margin-notes": -22,
+       "show-a-rewritten-passage": 36,
+       "intensity": 36
+      }
+     },
+     "xra0058": {
+      "advocacy": {
+       "stay-close-to-my-voice": -42,
+       "try-a-different-register": 70,
+       "intensity": 70
+      },
+      "receptivity": {
+       "stay-close-to-my-voice": -17,
+       "try-a-different-register": 28,
+       "intensity": 28
+      }
+     },
+     "xra0059": {
+      "advocacy": {
+       "generate-distant-alternatives": -54,
+       "develop-this-one": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "generate-distant-alternatives": -22,
+       "develop-this-one": 36,
+       "intensity": 36
+      }
+     },
+     "xra0060": {
+      "advocacy": {
+       "describe-the-reading-experience": -51,
+       "propose-a-structural-change": 85,
+       "intensity": 85
+      },
+      "receptivity": {
+       "describe-the-reading-experience": -20,
+       "propose-a-structural-change": 34,
+       "intensity": 34
       }
      },
      "xra0061": {
@@ -8696,6 +12872,78 @@
        "one-action-per-line": -22,
        "short-spoken-sequence": 18,
        "intensity": -22
+      }
+     },
+     "xra0066": {
+      "advocacy": {
+       "remember-me": -48,
+       "start-fresh": 80,
+       "intensity": 80
+      },
+      "receptivity": {
+       "remember-me": -19,
+       "start-fresh": 32,
+       "intensity": 32
+      }
+     },
+     "xra0067": {
+      "advocacy": {
+       "check-in-on-me": -57,
+       "never-initiate": 95,
+       "intensity": 95
+      },
+      "receptivity": {
+       "check-in-on-me": -23,
+       "never-initiate": 38,
+       "intensity": 38
+      }
+     },
+     "xra0068": {
+      "advocacy": {
+       "fond-register": -57,
+       "friendly-only": 95,
+       "intensity": 95
+      },
+      "receptivity": {
+       "fond-register": -23,
+       "friendly-only": 38,
+       "intensity": 38
+      }
+     },
+     "xra0069": {
+      "advocacy": {
+       "same-character": -39,
+       "flexible-voice": 65,
+       "intensity": 65
+      },
+      "receptivity": {
+       "same-character": -16,
+       "flexible-voice": 26,
+       "intensity": 26
+      }
+     },
+     "xra0070": {
+      "advocacy": {
+       "mark-the-ending": -54,
+       "let-it-fade": 90,
+       "intensity": 90
+      },
+      "receptivity": {
+       "mark-the-ending": -22,
+       "let-it-fade": 36,
+       "intensity": 36
+      }
+     },
+     "xra0071": {
+      "advocacy": {
+       "point-me-outward": 95,
+       "be-my-mainstay": -57,
+       "intensity": 95
+      },
+      "receptivity": {
+       "point-me-outward": 38,
+       "be-my-mainstay": -23,
+       "intensity": 38
       }
      }
     }

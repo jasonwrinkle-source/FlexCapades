@@ -292,3 +292,63 @@ assert.ok(fs.readFileSync("app/html/01-map.html", "utf8")
   .includes("data-responsa-context-picker"), "picker mount above the map");
 
 console.log("PASS: Responsacapades normal-skin integration (71/142/331, six contexts separate, companion/confidant private, visible picker, stop/override, mode-aware brief)");
+
+// Archetype sample payloads (Jason 2026-12-20 15:33 CST): all eight
+// archetypes rated across all 71 topics incl. the six Companion/
+// Confidant topics; sign-deep (real aversions, not emphasis-only);
+// contexts coherent; no context label or private answer leaks into a
+// sample payload. Ratings are authored positions; reasons stay
+// design hypotheses (asserted above), never holder-voice research.
+const archetypes = Object.values(skin.samples);
+assert.equal(archetypes.length, 8, "eight archetypes");
+const topicById = new Map(topics.map((t) => [t.id, t]));
+for (const sample of archetypes) {
+  const ratings = sample.payload.ratings;
+  assert.equal(sample.count, 71, sample.name + " count");
+  assert.deepEqual(Object.keys(ratings).sort(), [...ids].sort(),
+    sample.name + " rated on every topic");
+  for (const id of newIds) assert.ok(ratings[id], sample.name + " " + id);
+  let negatives = 0, poleValues = 0;
+  for (const [id, rating] of Object.entries(ratings)) {
+    const poleKeys = topicById.get(id).poles.map((p) => p.key);
+    for (const arm of ["advocacy", "receptivity"]) {
+      assert.deepEqual(Object.keys(rating[arm]).sort(),
+        [...poleKeys, "intensity"].sort(), sample.name + " " + id + " " + arm);
+      for (const key of poleKeys) {
+        const v = rating[arm][key];
+        assert.ok(Number.isInteger(v) && v >= -100 && v <= 100,
+          sample.name + " " + id + " " + arm + " " + key);
+        if (arm === "advocacy") { poleValues++; if (v < 0) negatives++; }
+      }
+      assert.ok(poleKeys.some((k) => rating[arm][k] === rating[arm].intensity),
+        sample.name + " " + id + " intensity is a pole value");
+    }
+  }
+  assert.ok(negatives / poleValues >= 0.4,
+    sample.name + " sign-deep: " + negatives + "/" + poleValues + " advocacy aversions");
+  // Confidant/Companion coherence: every routed topic rated, and the
+  // payload itself carries no context-namespaced (private) keys.
+  for (const ctx of ["confidant", "companion"]) {
+    assert.ok(skin.contexts[ctx].every((id) => ratings[id]),
+      sample.name + " covers " + ctx);
+  }
+  assert.ok(!Object.keys(ratings).some((k) => k.startsWith("responsa:")),
+    sample.name + " payload has no private context keys");
+  assert.equal(sample.payload.skin, "responsacapades");
+  assert.match(sample.emblem, /^images\/emblems\/responsa-the-[a-z-]+\.svg$/);
+}
+// Archetypes genuinely differ (not one profile reskinned): every pair
+// disagrees in sign on at least ten topics' advocacy.
+for (let i = 0; i < archetypes.length; i++) {
+  for (let j = i + 1; j < archetypes.length; j++) {
+    let differ = 0;
+    for (const t of topics) {
+      const a = archetypes[i].payload.ratings[t.id].advocacy[t.poles[0].key];
+      const b = archetypes[j].payload.ratings[t.id].advocacy[t.poles[0].key];
+      if (Math.sign(a) !== Math.sign(b)) differ++;
+    }
+    assert.ok(differ >= 10,
+      archetypes[i].name + " vs " + archetypes[j].name + " differ on " + differ);
+  }
+}
+console.log("PASS: Responsacapades archetypes (8 x 71 topics, sign-deep, confidant/companion covered, no private keys)");
