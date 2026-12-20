@@ -19,9 +19,21 @@ topics = {t["id"]: t for c in skin["categories"] for sc in c.get("subcategories"
 for k, e in family.items():
     assert e["links"] and e["history"] and e["count"] == len(e["payload"]["ratings"])
     if e["date"] == "present":
+        assert set(e["ratingEvidence"]) == set(e["payload"]["ratings"])
+        assert e["about"] == e["payload"]["aboutMe"]
+        links = {link["url"] for link in e["links"]}
         for tid, rating in e["payload"]["ratings"].items():
             assert set(rating["advocacy"]) - {"intensity"} <= {p["key"] for p in topics[tid]["poles"]}
-            assert "receptivity" not in rating
+            assert set(rating) == {"advocacy"}
+            poles = set(rating["advocacy"]) - {"intensity"}
+            evidence = e["ratingEvidence"][tid]
+            assert poles and set(evidence) == poles
+            assert rating["advocacy"]["intensity"] == max(rating["advocacy"][p] for p in poles)
+            for source in evidence.values():
+                assert source["source"] in links and source["source"].startswith("https://")
+                assert source["passage"] and source["scope"] in {
+                    "named-source", "alliance-example", "tradition-example", "historical-model"
+                }
 src = Path("app/js/skin-loader/03-taxonomy-loader-layout.js").read_text()
 menu = src[src.index("  function rebuildSampleMenu("):src.index("  function ensureRosterAddActions(")]
 print("Migration and rating schema checks passed")

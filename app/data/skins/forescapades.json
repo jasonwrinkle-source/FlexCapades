@@ -78315,7 +78315,7 @@
     },
     "for-baptist-primitive": {
       "name": "Old School Primitive Baptist",
-      "count": 3,
+      "count": 15,
       "kind": "archetype",
       "skin": "forescapades",
       "emblem": "images/emblems/for-baptist.svg",
@@ -78328,9 +78328,33 @@
         "archetype": "Old School Primitive Baptist",
         "profileName": "Old School Primitive Baptist",
         "ratings": {
-          "xfo0032": {
+          "xfo0007": {
             "advocacy": {
-              "congregational": 90,
+              "one-god-in-three-persons": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0108": {
+            "advocacy": {
+              "one-god": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0016": {
+            "advocacy": {
+              "the-canon-is-the-christian-bible": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0028": {
+            "advocacy": {
+              "cannot-be-lost-eternal-security": 90,
               "intensity": 90
             }
           },
@@ -78340,6 +78364,54 @@
               "intensity": 90
             }
           },
+          "xfo0119": {
+            "advocacy": {
+              "ordained-only-presidency": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0061": {
+            "advocacy": {
+              "hell-is-eternal": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0025": {
+            "advocacy": {
+              "irresistible-grace": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0031": {
+            "advocacy": {
+              "people-of-god-in-congregations": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0010": {
+            "advocacy": {
+              "conceived-by-the-holy-spirit": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0027": {
+            "advocacy": {
+              "ransom-christus-victor": 75,
+              "intensity": 75
+            }
+          },
           "xfo0054": {
             "advocacy": {
               "voices-only-no-instruments": 90,
@@ -78347,23 +78419,35 @@
             }
           }
         },
-        "aboutMe": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. Illustrative positions on selected topics only. Unrated questions remain open."
+        "aboutMe": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. This Old School example draws on Flint River’s articles and a Mississippi account of worship. God’s call takes effect and the elect endure. The congregation governs itself, yet a minister must receive the laying on of hands to administer ordinances. Foot washing joins baptism and the Supper. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "Primitive Baptist",
       "stackKey": "for-baptist-primitive",
       "familyKey": "for-baptist",
       "family": "Baptist",
       "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories.",
-      "about": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "history": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. This Old School example draws on Flint River’s articles and a Mississippi account of worship. God’s call takes effect and the elect endure. The congregation governs itself, yet a minister must receive the laying on of hands to administer ordinances. Foot washing joins baptism and the Supper.",
+      "about": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. This Old School example draws on Flint River’s articles and a Mississippi account of worship. God’s call takes effect and the elect endure. The congregation governs itself, yet a minister must receive the laying on of hands to administer ordinances. Foot washing joins baptism and the Supper. These are illustrative positions. Blank questions carry no stance.",
       "links": [
         {
-          "label": "Black Rock Address",
-          "url": "https://pbokc.org/blackrock/"
+          "label": "Flint River • articles of faith",
+          "url": "https://flintriverpbc.org/our-beliefs/"
+        },
+        {
+          "label": "Flint River • Primitive Baptist practice",
+          "url": "https://flintriverpbc.org/whatisaprimitivebaptist.htm"
+        },
+        {
+          "label": "Flint River • Genesis 3:15",
+          "url": "https://flintriverpbc.org/crushing-the-head-of-the-serpent/"
         },
         {
           "label": "Mississippi Encyclopedia • Primitive Baptists",
           "url": "https://mississippiencyclopedia.org/entries/primitive-baptists/"
+        },
+        {
+          "label": "Black Rock Address",
+          "url": "https://pbokc.org/blackrock/"
         },
         {
           "label": "Baptist World Alliance • origins",
@@ -78377,11 +78461,118 @@
           "label": "BWA • Anglican dialogue",
           "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
         }
-      ]
+      ],
+      "ratingEvidence": {
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://flintriverpbc.org/our-beliefs/",
+            "passage": "Flint River • God and Scripture",
+            "scope": "named-source"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://flintriverpbc.org/our-beliefs/",
+            "passage": "Flint River • God and Scripture",
+            "scope": "named-source"
+          }
+        },
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://flintriverpbc.org/our-beliefs/",
+            "passage": "Flint River • God and Scripture",
+            "scope": "named-source"
+          }
+        },
+        "xfo0016": {
+          "the-canon-is-the-christian-bible": {
+            "source": "https://flintriverpbc.org/our-beliefs/",
+            "passage": "Flint River • God and Scripture",
+            "scope": "named-source"
+          }
+        },
+        "xfo0028": {
+          "cannot-be-lost-eternal-security": {
+            "source": "https://flintriverpbc.org/our-beliefs/",
+            "passage": "Preservation of the saints",
+            "scope": "named-source"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://flintriverpbc.org/our-beliefs/",
+            "passage": "Subjects of ordinances and ministerial authority",
+            "scope": "named-source"
+          }
+        },
+        "xfo0119": {
+          "ordained-only-presidency": {
+            "source": "https://flintriverpbc.org/our-beliefs/",
+            "passage": "Subjects of ordinances and ministerial authority",
+            "scope": "named-source"
+          }
+        },
+        "xfo0061": {
+          "hell-is-eternal": {
+            "source": "https://flintriverpbc.org/our-beliefs/",
+            "passage": "General judgment and eternal punishment",
+            "scope": "named-source"
+          }
+        },
+        "xfo0025": {
+          "irresistible-grace": {
+            "source": "https://flintriverpbc.org/whatisaprimitivebaptist.htm",
+            "passage": "Effectual calling and church government",
+            "scope": "named-source"
+          }
+        },
+        "xfo0031": {
+          "people-of-god-in-congregations": {
+            "source": "https://flintriverpbc.org/whatisaprimitivebaptist.htm",
+            "passage": "Effectual calling and church government",
+            "scope": "named-source"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://flintriverpbc.org/whatisaprimitivebaptist.htm",
+            "passage": "Effectual calling and church government",
+            "scope": "named-source"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://flintriverpbc.org/crushing-the-head-of-the-serpent/",
+            "passage": "Genesis 3:15 sermon overview, incarnation and victory",
+            "scope": "named-source"
+          }
+        },
+        "xfo0010": {
+          "conceived-by-the-holy-spirit": {
+            "source": "https://flintriverpbc.org/crushing-the-head-of-the-serpent/",
+            "passage": "Genesis 3:15 sermon overview, incarnation and victory",
+            "scope": "named-source"
+          }
+        },
+        "xfo0027": {
+          "ransom-christus-victor": {
+            "source": "https://flintriverpbc.org/crushing-the-head-of-the-serpent/",
+            "passage": "Genesis 3:15 sermon overview, incarnation and victory",
+            "scope": "named-source"
+          }
+        },
+        "xfo0054": {
+          "voices-only-no-instruments": {
+            "source": "https://mississippiencyclopedia.org/entries/primitive-baptists/",
+            "passage": "Worship services in Mississippi",
+            "scope": "named-source"
+          }
+        }
+      }
     },
     "for-baptist-american": {
       "name": "American Baptist • women in ministry",
-      "count": 3,
+      "count": 14,
       "kind": "archetype",
       "skin": "forescapades",
       "emblem": "images/emblems/for-baptist.svg",
@@ -78394,10 +78585,47 @@
         "archetype": "American Baptist • women in ministry",
         "profileName": "American Baptist • women in ministry",
         "ratings": {
-          "xfo0032": {
+          "xfo0007": {
             "advocacy": {
-              "congregational": 90,
+              "one-god-in-three-persons": 90,
               "intensity": 90
+            }
+          },
+          "xfo0108": {
+            "advocacy": {
+              "one-god": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0016": {
+            "advocacy": {
+              "the-canon-is-the-christian-bible": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0018": {
+            "advocacy": {
+              "the-whole-community-interprets": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0031": {
+            "advocacy": {
+              "people-of-god-in-congregations": 90,
+              "intensity": 90,
+              "one-church-across-many-bodies": 90
             }
           },
           "xfo0036": {
@@ -78406,23 +78634,57 @@
               "intensity": 90
             }
           },
+          "xfo0081": {
+            "advocacy": {
+              "baptism-faith-in-christ": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0092": {
+            "advocacy": {
+              "strict-secular-separation": 90,
+              "intensity": 90
+            }
+          },
           "xfo0033": {
             "advocacy": {
-              "women-lead-and-are-ordained": 90,
+              "women-lead-and-are-ordained": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0045": {
+            "advocacy": {
+              "the-death-penalty-is-inadmissible": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0122": {
+            "advocacy": {
+              "full-civil-freedom-to-leave": 90,
               "intensity": 90
             }
           }
         },
-        "aboutMe": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors. Illustrative positions on selected topics only. Unrated questions remain open."
+        "aboutMe": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors. This American Baptist example reads Scripture in community and leaves room for disagreement without requiring a binding human creed. It follows the Home Mission Societies on women pastors and the General Board’s opposition to capital punishment. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "American Baptist Churches USA",
       "stackKey": "for-baptist-american",
       "familyKey": "for-baptist",
       "family": "Baptist",
       "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors.",
-      "about": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "history": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors. This American Baptist example reads Scripture in community and leaves room for disagreement without requiring a binding human creed. It follows the Home Mission Societies on women pastors and the General Board’s opposition to capital punishment.",
+      "about": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors. This American Baptist example reads Scripture in community and leaves room for disagreement without requiring a binding human creed. It follows the Home Mission Societies on women pastors and the General Board’s opposition to capital punishment. These are illustrative positions. Blank questions carry no stance.",
       "links": [
+        {
+          "label": "ABCUSA • We Are American Baptists",
+          "url": "https://www.abc-usa.org/we-are-american-baptists"
+        },
         {
           "label": "ABCUSA • history",
           "url": "https://www.abc-usa.org/our-history"
@@ -78430,6 +78692,14 @@
         {
           "label": "ABHMS • women pastors",
           "url": "https://www.abc-usa.org/news-2023-06-statement-of-the-board-of-directors-of-american-baptist-home-mission-societies-affirming-women-pastors"
+        },
+        {
+          "label": "ABCUSA • capital punishment",
+          "url": "https://www.abc-usa.org/wp-content/uploads/2019/02/Capital-Punishment.pdf#page=1"
+        },
+        {
+          "label": "ABCUSA • Church and State",
+          "url": "https://www.abc-usa.org/wp-content/uploads/2012/06/CHURCH-AND-STATE.pdf#page=12"
         },
         {
           "label": "Baptist World Alliance • origins",
@@ -78443,11 +78713,116 @@
           "label": "BWA • Anglican dialogue",
           "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
         }
-      ]
+      ],
+      "ratingEvidence": {
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "Opening affirmations on the triune God and incarnation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "Opening affirmations on the triune God and incarnation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "Opening affirmations on the triune God and incarnation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "Opening paragraphs on Scripture and interpretation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0016": {
+          "the-canon-is-the-christian-bible": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "Opening paragraphs on Scripture and interpretation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0018": {
+          "the-whole-community-interprets": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "Opening paragraphs on Scripture and interpretation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0031": {
+          "people-of-god-in-congregations": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "A Redeemed People and An Interdependent People",
+            "scope": "named-source"
+          },
+          "one-church-across-many-bodies": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "A Redeemed People and An Interdependent People",
+            "scope": "named-source"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "A Redeemed People and An Interdependent People",
+            "scope": "named-source"
+          }
+        },
+        "xfo0081": {
+          "baptism-faith-in-christ": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "A Redeemed People and An Interdependent People",
+            "scope": "named-source"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://www.abc-usa.org/our-history",
+            "passage": "Baptist beginnings and local autonomy",
+            "scope": "named-source"
+          }
+        },
+        "xfo0092": {
+          "strict-secular-separation": {
+            "source": "https://www.abc-usa.org/we-are-american-baptists",
+            "passage": "A Contemporary People, church and state",
+            "scope": "named-source"
+          }
+        },
+        "xfo0033": {
+          "women-lead-and-are-ordained": {
+            "source": "https://www.abc-usa.org/news-2023-06-statement-of-the-board-of-directors-of-american-baptist-home-mission-societies-affirming-women-pastors",
+            "passage": "Home Mission Societies board statement on women pastors",
+            "scope": "named-source"
+          }
+        },
+        "xfo0045": {
+          "the-death-penalty-is-inadmissible": {
+            "source": "https://www.abc-usa.org/wp-content/uploads/2019/02/Capital-Punishment.pdf#page=1",
+            "passage": "Capital punishment resolution, operative paragraphs",
+            "scope": "named-source"
+          }
+        },
+        "xfo0122": {
+          "full-civil-freedom-to-leave": {
+            "source": "https://www.abc-usa.org/wp-content/uploads/2012/06/CHURCH-AND-STATE.pdf#page=12",
+            "passage": "Church and State, p. 12, right to change religion",
+            "scope": "named-source"
+          }
+        }
+      }
     },
     "for-baptist-independent": {
       "name": "Independent Baptist • BBFI",
-      "count": 3,
+      "count": 27,
       "kind": "archetype",
       "skin": "forescapades",
       "emblem": "images/emblems/for-baptist.svg",
@@ -78460,9 +78835,111 @@
         "archetype": "Independent Baptist • BBFI",
         "profileName": "Independent Baptist • BBFI",
         "ratings": {
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0016": {
+            "advocacy": {
+              "the-canon-is-the-christian-bible": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0017": {
+            "advocacy": {
+              "scripture-is-without-error": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0007": {
+            "advocacy": {
+              "one-god-in-three-persons": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0108": {
+            "advocacy": {
+              "one-god": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0116": {
+            "advocacy": {
+              "specially-created": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0039": {
+            "advocacy": {
+              "one-man-and-one-woman": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0043": {
+            "advocacy": {
+              "marriage-man-and-woman-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0121": {
+            "advocacy": {
+              "reserved-to-formal-marriage": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0010": {
+            "advocacy": {
+              "conceived-by-the-holy-spirit": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0027": {
+            "advocacy": {
+              "satisfaction-vicarious-atonement": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0115": {
+            "advocacy": {
+              "open-to-all": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0024": {
+            "advocacy": {
+              "made-right-by-faith-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0075": {
+            "advocacy": {
+              "repentance-and-faith-in-christ-direct": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0031": {
+            "advocacy": {
+              "people-of-god-in-congregations": 90,
+              "intensity": 90
+            }
+          },
           "xfo0032": {
             "advocacy": {
               "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0033": {
+            "advocacy": {
+              "leadership-reserved-to-men": 90,
               "intensity": 90
             }
           },
@@ -78472,23 +78949,69 @@
               "intensity": 90
             }
           },
-          "xfo0017": {
+          "xfo0081": {
             "advocacy": {
-              "scripture-is-without-error": 90,
+              "baptism-faith-in-christ": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0120": {
+            "advocacy": {
+              "symbolic-testimony-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0037": {
+            "advocacy": {
+              "memorial-and-symbol-only": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0028": {
+            "advocacy": {
+              "cannot-be-lost-eternal-security": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0061": {
+            "advocacy": {
+              "hell-is-eternal": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0011": {
+            "advocacy": {
+              "christ-truly-rose-bodily": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0059": {
+            "advocacy": {
+              "literal-visible-return": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0049": {
+            "advocacy": {
+              "a-fixed-portion-is-obligatory": 90,
               "intensity": 90
             }
           }
         },
-        "aboutMe": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label. Illustrative positions on selected topics only. Unrated questions remain open."
+        "aboutMe": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label. This fellowship links local self-government with cooperation in missions. It teaches that believers persevere and expects a visible return of Christ. Its rules for pastors and deacons describe the BBFI example alone. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "Independent Baptist",
       "stackKey": "for-baptist-independent",
       "familyKey": "for-baptist",
       "family": "Baptist",
       "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label.",
-      "about": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "history": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label. This fellowship links local self-government with cooperation in missions. It teaches that believers persevere and expects a visible return of Christ. Its rules for pastors and deacons describe the BBFI example alone.",
+      "about": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label. This fellowship links local self-government with cooperation in missions. It teaches that believers persevere and expects a visible return of Christ. Its rules for pastors and deacons describe the BBFI example alone. These are illustrative positions. Blank questions carry no stance.",
       "links": [
+        {
+          "label": "BBFI • Articles of Faith",
+          "url": "https://www.bbfi.org/articles-of-faith"
+        },
         {
           "label": "BBFI • history and convictions",
           "url": "https://www.bbfi.org/about-the-bbfi"
@@ -78505,11 +79028,202 @@
           "label": "BWA • Anglican dialogue",
           "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
         }
-      ]
+      ],
+      "ratingEvidence": {
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "I • Scripture, original text and canon",
+            "scope": "named-source"
+          }
+        },
+        "xfo0016": {
+          "the-canon-is-the-christian-bible": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "I • Scripture, original text and canon",
+            "scope": "named-source"
+          }
+        },
+        "xfo0017": {
+          "scripture-is-without-error": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "I • Scripture, original text and canon",
+            "scope": "named-source"
+          }
+        },
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "II • One God in three persons",
+            "scope": "named-source"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "II • One God in three persons",
+            "scope": "named-source"
+          }
+        },
+        "xfo0116": {
+          "specially-created": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "V • Direct creation, marriage and sexual ethics",
+            "scope": "named-source"
+          }
+        },
+        "xfo0039": {
+          "one-man-and-one-woman": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "V • Direct creation, marriage and sexual ethics",
+            "scope": "named-source"
+          }
+        },
+        "xfo0043": {
+          "marriage-man-and-woman-only": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "V • Direct creation, marriage and sexual ethics",
+            "scope": "named-source"
+          }
+        },
+        "xfo0121": {
+          "reserved-to-formal-marriage": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "V • Direct creation, marriage and sexual ethics",
+            "scope": "named-source"
+          }
+        },
+        "xfo0010": {
+          "conceived-by-the-holy-spirit": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "VII–VIII • Virgin birth, incarnation and substitution",
+            "scope": "named-source"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "VII–VIII • Virgin birth, incarnation and substitution",
+            "scope": "named-source"
+          }
+        },
+        "xfo0027": {
+          "satisfaction-vicarious-atonement": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "VII–VIII • Virgin birth, incarnation and substitution",
+            "scope": "named-source"
+          }
+        },
+        "xfo0115": {
+          "open-to-all": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "X–XII • Free offer, justification, repentance and faith",
+            "scope": "named-source"
+          }
+        },
+        "xfo0024": {
+          "made-right-by-faith-alone": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "X–XII • Free offer, justification, repentance and faith",
+            "scope": "named-source"
+          }
+        },
+        "xfo0075": {
+          "repentance-and-faith-in-christ-direct": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "X–XII • Free offer, justification, repentance and faith",
+            "scope": "named-source"
+          }
+        },
+        "xfo0031": {
+          "people-of-god-in-congregations": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XIII • Congregation, officers and self-government",
+            "scope": "named-source"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XIII • Congregation, officers and self-government",
+            "scope": "named-source"
+          }
+        },
+        "xfo0033": {
+          "leadership-reserved-to-men": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XIII • Congregation, officers and self-government",
+            "scope": "named-source"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XIV • Baptism, membership and commemoration",
+            "scope": "named-source"
+          }
+        },
+        "xfo0081": {
+          "baptism-faith-in-christ": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XIV • Baptism, membership and commemoration",
+            "scope": "named-source"
+          }
+        },
+        "xfo0120": {
+          "symbolic-testimony-only": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XIV • Baptism, membership and commemoration",
+            "scope": "named-source"
+          }
+        },
+        "xfo0037": {
+          "memorial-and-symbol-only": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XIV • Baptism, membership and commemoration",
+            "scope": "named-source"
+          }
+        },
+        "xfo0028": {
+          "cannot-be-lost-eternal-security": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XV–XVI • Preservation and everlasting punishment",
+            "scope": "named-source"
+          }
+        },
+        "xfo0061": {
+          "hell-is-eternal": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XV–XVI • Preservation and everlasting punishment",
+            "scope": "named-source"
+          }
+        },
+        "xfo0011": {
+          "christ-truly-rose-bodily": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XVIII • Bodily resurrection and visible return",
+            "scope": "named-source"
+          }
+        },
+        "xfo0059": {
+          "literal-visible-return": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XVIII • Bodily resurrection and visible return",
+            "scope": "named-source"
+          }
+        },
+        "xfo0049": {
+          "a-fixed-portion-is-obligatory": {
+            "source": "https://www.bbfi.org/articles-of-faith",
+            "passage": "XX • Tithe as a commanded portion",
+            "scope": "named-source"
+          }
+        }
+      }
     },
     "for-baptist-national-usa": {
       "name": "National Baptist • USA",
-      "count": 2,
+      "count": 20,
       "kind": "archetype",
       "skin": "forescapades",
       "emblem": "images/emblems/for-baptist.svg",
@@ -78522,29 +79236,145 @@
         "archetype": "National Baptist • USA",
         "profileName": "National Baptist • USA",
         "ratings": {
-          "xfo0032": {
+          "xfo0015": {
             "advocacy": {
-              "congregational": 90,
-              "intensity": 90
+              "written-text-alone": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0017": {
+            "advocacy": {
+              "scripture-is-without-error": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0007": {
+            "advocacy": {
+              "one-god-in-three-persons": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0108": {
+            "advocacy": {
+              "one-god": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0027": {
+            "advocacy": {
+              "satisfaction-vicarious-atonement": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0024": {
+            "advocacy": {
+              "made-right-by-faith-alone": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0115": {
+            "advocacy": {
+              "open-to-all": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0075": {
+            "advocacy": {
+              "repentance-and-faith-in-christ-direct": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0028": {
+            "advocacy": {
+              "cannot-be-lost-eternal-security": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0031": {
+            "advocacy": {
+              "people-of-god-in-congregations": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0081": {
+            "advocacy": {
+              "baptism-faith-in-christ": 75,
+              "intensity": 75
             }
           },
           "xfo0036": {
             "advocacy": {
-              "believers-baptism-only": 90,
-              "intensity": 90
+              "believers-baptism-only": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0120": {
+            "advocacy": {
+              "symbolic-testimony-only": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0037": {
+            "advocacy": {
+              "memorial-and-symbol-only": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0074": {
+            "advocacy": {
+              "sunday": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0048": {
+            "advocacy": {
+              "dedicated-worship-and-rest": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0059": {
+            "advocacy": {
+              "literal-visible-return": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0061": {
+            "advocacy": {
+              "hell-is-eternal": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 60,
+              "intensity": 60
             }
           }
         },
-        "aboutMe": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession. Illustrative positions on selected topics only. Unrated questions remain open."
+        "aboutMe": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession. This example uses the 1853 New Hampshire confession as a historical model. The USA convention adapted that text. The model joins a free gospel invitation with perseverance and places baptism before church privileges and the Supper. Local practice can differ. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "National Baptist Convention, USA",
       "stackKey": "for-baptist-national-usa",
       "familyKey": "for-baptist",
       "family": "Baptist",
       "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession.",
-      "about": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "history": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession. This example uses the 1853 New Hampshire confession as a historical model. The USA convention adapted that text. The model joins a free gospel invitation with perseverance and places baptism before church privileges and the Supper. Local practice can differ.",
+      "about": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession. This example uses the 1853 New Hampshire confession as a historical model. The USA convention adapted that text. The model joins a free gospel invitation with perseverance and places baptism before church privileges and the Supper. Local practice can differ. These are illustrative positions. Blank questions carry no stance.",
       "links": [
+        {
+          "label": "New Hampshire confession • 1853",
+          "url": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
         {
           "label": "ARDA • 1915 division",
           "url": "https://thearda.com/us-religion/history/timelines/entry?eid=23&etype=1"
@@ -78562,18 +79392,156 @@
           "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
         },
         {
-          "label": "BWA • 2005, §10",
-          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
-        },
-        {
           "label": "BWA • Anglican dialogue",
           "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
         }
-      ]
+      ],
+      "ratingEvidence": {
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "I • Scripture as supreme standard without error",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0017": {
+          "scripture-is-without-error": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "I • Scripture as supreme standard without error",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "II • The true God",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "II • The true God",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "IV • Human nature, divine perfections and atonement",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0027": {
+          "satisfaction-vicarious-atonement": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "IV • Human nature, divine perfections and atonement",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0024": {
+          "made-right-by-faith-alone": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "V–VI • Justification by faith and free gospel invitation",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0115": {
+          "open-to-all": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "V–VI • Justification by faith and free gospel invitation",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0075": {
+          "repentance-and-faith-in-christ-direct": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "VIII • Repentance and faith",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0028": {
+          "cannot-be-lost-eternal-security": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "XI • Preservation of believers",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0031": {
+          "people-of-god-in-congregations": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "XIII–XIV • Local church, membership and ordinances",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0081": {
+          "baptism-faith-in-christ": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "XIII–XIV • Local church, membership and ordinances",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "XIII–XIV • Local church, membership and ordinances",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0120": {
+          "symbolic-testimony-only": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "XIII–XIV • Local church, membership and ordinances",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0037": {
+          "memorial-and-symbol-only": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "XIII–XIV • Local church, membership and ordinances",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0074": {
+          "sunday": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "XV • First day set aside for worship",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0048": {
+          "dedicated-worship-and-rest": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "XV • First day set aside for worship",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0059": {
+          "literal-visible-return": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "XVIII • Descent of Christ and endless punishment",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0061": {
+          "hell-is-eternal": {
+            "source": "https://media.graceandtruthcommunity.org/1853-Revised-New-Hampshire-Baptist-Confession-of-faith.pdf",
+            "passage": "XVIII • Descent of Christ and endless punishment",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§5 • Congregational government, illustrative",
+            "scope": "alliance-example"
+          }
+        }
+      }
     },
     "for-baptist-national-america": {
       "name": "National Baptist • America",
-      "count": 3,
+      "count": 16,
       "kind": "archetype",
       "skin": "forescapades",
       "emblem": "images/emblems/for-baptist.svg",
@@ -78586,35 +79554,134 @@
         "archetype": "National Baptist • America",
         "profileName": "National Baptist • America",
         "ratings": {
+          "xfo0062": {
+            "advocacy": {
+              "heaven-and-the-new-creation": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0108": {
+            "advocacy": {
+              "one-god": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0007": {
+            "advocacy": {
+              "one-god-in-three-persons": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0016": {
+            "advocacy": {
+              "the-canon-is-the-christian-bible": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0018": {
+            "advocacy": {
+              "the-whole-community-interprets": 60,
+              "intensity": 60
+            }
+          },
           "xfo0032": {
             "advocacy": {
-              "congregational": 90,
-              "intensity": 90
+              "congregational": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0031": {
+            "advocacy": {
+              "one-church-across-many-bodies": 60,
+              "intensity": 60
             }
           },
           "xfo0036": {
             "advocacy": {
-              "believers-baptism-only": 90,
+              "believers-baptism-only": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0120": {
+            "advocacy": {
+              "symbolic-testimony-only": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0075": {
+            "advocacy": {
+              "repentance-and-faith-in-christ-direct": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0027": {
+            "advocacy": {
+              "satisfaction-vicarious-atonement": 60,
+              "intensity": 60,
+              "ransom-christus-victor": 60
+            }
+          },
+          "xfo0081": {
+            "advocacy": {
+              "baptism-faith-in-christ": 90,
               "intensity": 90
             }
           },
           "xfo0011": {
             "advocacy": {
-              "christ-truly-rose-bodily": 90,
-              "intensity": 90
+              "christ-truly-rose-bodily": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0122": {
+            "advocacy": {
+              "full-civil-freedom-to-leave": 60,
+              "intensity": 60
             }
           }
         },
-        "aboutMe": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves. Illustrative positions on selected topics only. Unrated questions remain open."
+        "aboutMe": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves. The convention’s mission statement identifies baptized believers and affirms the death, burial and resurrection of Jesus. Its commissions address both doctrinal disagreement and social justice. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "National Baptist Convention of America",
       "stackKey": "for-baptist-national-america",
       "familyKey": "for-baptist",
       "family": "Baptist",
       "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves.",
-      "about": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "history": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves. The convention’s mission statement identifies baptized believers and affirms the death, burial and resurrection of Jesus. Its commissions address both doctrinal disagreement and social justice. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches.",
+      "about": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves. The convention’s mission statement identifies baptized believers and affirms the death, burial and resurrection of Jesus. Its commissions address both doctrinal disagreement and social justice. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance.",
       "links": [
+        {
+          "label": "BWA • US member directory",
+          "url": "https://baptistworld.org/members/"
+        },
+        {
+          "label": "Southern Equip • history of Baptist confessions",
+          "url": "https://equip.sbts.edu/publications/magazine/a-confessing-people-a-brief-history-of-baptist-confessions-of-faith/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "NBCA • constitution and bylaws",
+          "url": "https://nbcainc.com/wp-content/uploads/2026/10/nbca-constitution-and-bylaws.pdf"
+        },
+        {
+          "label": "BWA • religious liberty resolution",
+          "url": "https://baptistworld.org/bwa-resolutions/resolution-on-religious-liberty-human-rights-world-peace-and-public-morality/"
+        },
         {
           "label": "ARDA • 1915 division",
           "url": "https://thearda.com/us-religion/history/timelines/entry?eid=23&etype=1"
@@ -78636,18 +79703,133 @@
           "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
         },
         {
-          "label": "BWA • 2005, §10",
-          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
-        },
-        {
           "label": "BWA • Anglican dialogue",
           "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
         }
-      ]
+      ],
+      "ratingEvidence": {
+        "xfo0062": {
+          "heaven-and-the-new-creation": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§1 • Hope for the new creation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§2–3 • Triune God and incarnation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§2–3 • Triune God and incarnation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§2–3 • Triune God and incarnation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0016": {
+          "the-canon-is-the-christian-bible": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0018": {
+          "the-whole-community-interprets": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0031": {
+          "one-church-across-many-bodies": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§7–9 • Churches and unity",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§10 • Discipleship, faith and immersion",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0120": {
+          "symbolic-testimony-only": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§10 • Discipleship, faith and immersion",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0075": {
+          "repentance-and-faith-in-christ-direct": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§10 • Discipleship, faith and immersion",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0027": {
+          "satisfaction-vicarious-atonement": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§12 • Substitution and victory over evil",
+            "scope": "alliance-example"
+          },
+          "ransom-christus-victor": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§12 • Substitution and victory over evil",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0081": {
+          "baptism-faith-in-christ": {
+            "source": "https://nbcainc.com/wp-content/uploads/2026/10/nbca-constitution-and-bylaws.pdf",
+            "passage": "Mission statement §2.01 • Baptized believers and resurrection",
+            "scope": "named-source"
+          }
+        },
+        "xfo0011": {
+          "christ-truly-rose-bodily": {
+            "source": "https://nbcainc.com/wp-content/uploads/2026/10/nbca-constitution-and-bylaws.pdf",
+            "passage": "Mission statement §2.01 • Baptized believers and resurrection",
+            "scope": "named-source"
+          }
+        },
+        "xfo0122": {
+          "full-civil-freedom-to-leave": {
+            "source": "https://baptistworld.org/bwa-resolutions/resolution-on-religious-liberty-human-rights-world-peace-and-public-morality/",
+            "passage": "Religious liberty, freedom (a) • change of identity",
+            "scope": "alliance-example"
+          }
+        }
+      }
     },
     "for-baptist-national-missionary": {
       "name": "National Missionary Baptist • America",
-      "count": 2,
+      "count": 15,
       "kind": "archetype",
       "skin": "forescapades",
       "emblem": "images/emblems/for-baptist.svg",
@@ -78660,54 +79842,261 @@
         "archetype": "National Missionary Baptist • America",
         "profileName": "National Missionary Baptist • America",
         "ratings": {
+          "xfo0062": {
+            "advocacy": {
+              "heaven-and-the-new-creation": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0108": {
+            "advocacy": {
+              "one-god": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0007": {
+            "advocacy": {
+              "one-god-in-three-persons": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0016": {
+            "advocacy": {
+              "the-canon-is-the-christian-bible": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0018": {
+            "advocacy": {
+              "the-whole-community-interprets": 60,
+              "intensity": 60
+            }
+          },
           "xfo0032": {
             "advocacy": {
-              "congregational": 90,
-              "intensity": 90
+              "congregational": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0031": {
+            "advocacy": {
+              "one-church-across-many-bodies": 60,
+              "intensity": 60
             }
           },
           "xfo0036": {
             "advocacy": {
-              "believers-baptism-only": 90,
-              "intensity": 90
+              "believers-baptism-only": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0120": {
+            "advocacy": {
+              "symbolic-testimony-only": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0075": {
+            "advocacy": {
+              "repentance-and-faith-in-christ-direct": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0027": {
+            "advocacy": {
+              "satisfaction-vicarious-atonement": 60,
+              "intensity": 60,
+              "ransom-christus-victor": 60
+            }
+          },
+          "xfo0122": {
+            "advocacy": {
+              "full-civil-freedom-to-leave": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0037": {
+            "advocacy": {
+              "memorial-and-symbol-only": 75,
+              "intensity": 75
             }
           }
         },
-        "aboutMe": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.” Illustrative positions on selected topics only. Unrated questions remain open."
+        "aboutMe": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.” The convention links evangelism and Bible teaching with economic development and mental health education. Its public mission does not settle disputed teachings about election, ordination or the last days. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "National Missionary Baptist Convention of America",
       "stackKey": "for-baptist-national-missionary",
       "familyKey": "for-baptist",
       "family": "Baptist",
       "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.”",
-      "about": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.” Illustrative positions on selected topics only. Unrated questions remain open.",
+      "history": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.” The convention links evangelism and Bible teaching with economic development and mental health education. Its public mission does not settle disputed teachings about election, ordination or the last days. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches.",
+      "about": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.” The convention links evangelism and Bible teaching with economic development and mental health education. Its public mission does not settle disputed teachings about election, ordination or the last days. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance.",
       "links": [
         {
-          "label": "SBHLA • 1988 division",
-          "url": "https://sbhla.org/digital-resources/national-baptist-america-annuals/"
+          "label": "BWA • US member directory",
+          "url": "https://baptistworld.org/members/"
+        },
+        {
+          "label": "Southern Equip • history of Baptist confessions",
+          "url": "https://equip.sbts.edu/publications/magazine/a-confessing-people-a-brief-history-of-baptist-confessions-of-faith/"
         },
         {
           "label": "NMBCA • mission",
           "url": "https://www.nmbca.org/who-we-are"
         },
         {
-          "label": "Baptist World Alliance • origins",
-          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
-        },
-        {
           "label": "BWA • 2005, §10",
           "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • religious liberty resolution",
+          "url": "https://baptistworld.org/bwa-resolutions/resolution-on-religious-liberty-human-rights-world-peace-and-public-morality/"
+        },
+        {
+          "label": "Janine Ungvarsky • NMBCA, EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/national-missionary-baptist-convention-america"
+        },
+        {
+          "label": "SBHLA • 1988 division",
+          "url": "https://sbhla.org/digital-resources/national-baptist-america-annuals/"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
         },
         {
           "label": "BWA • Anglican dialogue",
           "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
         }
-      ]
+      ],
+      "ratingEvidence": {
+        "xfo0062": {
+          "heaven-and-the-new-creation": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§1 • Hope for the new creation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§2–3 • Triune God and incarnation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§2–3 • Triune God and incarnation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§2–3 • Triune God and incarnation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0016": {
+          "the-canon-is-the-christian-bible": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0018": {
+          "the-whole-community-interprets": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0031": {
+          "one-church-across-many-bodies": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§7–9 • Churches and unity",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§10 • Discipleship, faith and immersion",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0120": {
+          "symbolic-testimony-only": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§10 • Discipleship, faith and immersion",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0075": {
+          "repentance-and-faith-in-christ-direct": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§10 • Discipleship, faith and immersion",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0027": {
+          "satisfaction-vicarious-atonement": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§12 • Substitution and victory over evil",
+            "scope": "alliance-example"
+          },
+          "ransom-christus-victor": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§12 • Substitution and victory over evil",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0122": {
+          "full-civil-freedom-to-leave": {
+            "source": "https://baptistworld.org/bwa-resolutions/resolution-on-religious-liberty-human-rights-world-peace-and-public-morality/",
+            "passage": "Religious liberty, freedom (a) • change of identity",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0037": {
+          "memorial-and-symbol-only": {
+            "source": "https://www.ebsco.com/research-starters/religion-and-philosophy/national-missionary-baptist-convention-america",
+            "passage": "Beliefs and Practices • communion as a commemorative reenactment",
+            "scope": "tradition-example"
+          }
+        }
+      }
     },
     "for-baptist-progressive": {
       "name": "Progressive National Baptist • civil rights",
-      "count": 3,
+      "count": 16,
       "kind": "archetype",
       "skin": "forescapades",
       "emblem": "images/emblems/for-baptist.svg",
@@ -78720,38 +80109,137 @@
         "archetype": "Progressive National Baptist • civil rights",
         "profileName": "Progressive National Baptist • civil rights",
         "ratings": {
+          "xfo0062": {
+            "advocacy": {
+              "heaven-and-the-new-creation": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0108": {
+            "advocacy": {
+              "one-god": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0007": {
+            "advocacy": {
+              "one-god-in-three-persons": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0016": {
+            "advocacy": {
+              "the-canon-is-the-christian-bible": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0018": {
+            "advocacy": {
+              "the-whole-community-interprets": 60,
+              "intensity": 60
+            }
+          },
           "xfo0032": {
             "advocacy": {
-              "congregational": 90,
-              "intensity": 90
+              "congregational": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0031": {
+            "advocacy": {
+              "one-church-across-many-bodies": 60,
+              "intensity": 60
             }
           },
           "xfo0036": {
             "advocacy": {
-              "believers-baptism-only": 90,
-              "intensity": 90
+              "believers-baptism-only": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0120": {
+            "advocacy": {
+              "symbolic-testimony-only": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0075": {
+            "advocacy": {
+              "repentance-and-faith-in-christ-direct": 60,
+              "intensity": 60
+            }
+          },
+          "xfo0027": {
+            "advocacy": {
+              "satisfaction-vicarious-atonement": 60,
+              "intensity": 60,
+              "ransom-christus-victor": 60
             }
           },
           "xfo0033": {
             "advocacy": {
-              "women-lead-and-are-ordained": 90,
+              "women-lead-and-are-ordained": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0045": {
+            "advocacy": {
+              "the-death-penalty-is-inadmissible": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0122": {
+            "advocacy": {
+              "full-civil-freedom-to-leave": 90,
               "intensity": 90
             }
           }
         },
-        "aboutMe": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors. Illustrative positions on selected topics only. Unrated questions remain open."
+        "aboutMe": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors. The convention’s Women in Ministry initiative supports female pastors. Its 2023 resolutions call for abolition of capital punishment and protect the freedom to choose no religion. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "Progressive National Baptist",
       "stackKey": "for-baptist-progressive",
       "familyKey": "for-baptist",
       "family": "Baptist",
       "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors.",
-      "about": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "history": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors. The convention’s Women in Ministry initiative supports female pastors. Its 2023 resolutions call for abolition of capital punishment and protect the freedom to choose no religion. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches.",
+      "about": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors. The convention’s Women in Ministry initiative supports female pastors. Its 2023 resolutions call for abolition of capital punishment and protect the freedom to choose no religion. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance.",
       "links": [
+        {
+          "label": "BWA • US member directory",
+          "url": "https://baptistworld.org/members/"
+        },
+        {
+          "label": "Southern Equip • history of Baptist confessions",
+          "url": "https://equip.sbts.edu/publications/magazine/a-confessing-people-a-brief-history-of-baptist-confessions-of-faith/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
         {
           "label": "PNBC • women in ministry",
           "url": "https://pnbc.org/content/women-in-ministry-initiative/"
+        },
+        {
+          "label": "PNBC • capital punishment",
+          "url": "https://pnbc.org/wp-content/uploads/2023/09/PNBC-2023-Resolution-on-the-American-Capital-Punishment-System.pdf#page=2"
+        },
+        {
+          "label": "PNBC • freedom of religion",
+          "url": "https://pnbc.org/wp-content/uploads/2023/09/RESOLUTION-ON-RELIGIOUS-FREEDOM-AND-WHITE-CHRISTIAN-NATIONALISM.pdf#page=1"
         },
         {
           "label": "PNBC • 1960s",
@@ -78762,18 +80250,133 @@
           "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
         },
         {
-          "label": "BWA • 2005, §10",
-          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
-        },
-        {
           "label": "BWA • Anglican dialogue",
           "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
         }
-      ]
+      ],
+      "ratingEvidence": {
+        "xfo0062": {
+          "heaven-and-the-new-creation": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§1 • Hope for the new creation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§2–3 • Triune God and incarnation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§2–3 • Triune God and incarnation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§2–3 • Triune God and incarnation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0016": {
+          "the-canon-is-the-christian-bible": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0018": {
+          "the-whole-community-interprets": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§4–5 • Scripture and community interpretation",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0031": {
+          "one-church-across-many-bodies": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§§7–9 • Churches and unity",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§10 • Discipleship, faith and immersion",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0120": {
+          "symbolic-testimony-only": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§10 • Discipleship, faith and immersion",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0075": {
+          "repentance-and-faith-in-christ-direct": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§10 • Discipleship, faith and immersion",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0027": {
+          "satisfaction-vicarious-atonement": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§12 • Substitution and victory over evil",
+            "scope": "alliance-example"
+          },
+          "ransom-christus-victor": {
+            "source": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/",
+            "passage": "§12 • Substitution and victory over evil",
+            "scope": "alliance-example"
+          }
+        },
+        "xfo0033": {
+          "women-lead-and-are-ordained": {
+            "source": "https://pnbc.org/content/women-in-ministry-initiative/",
+            "passage": "Women in Ministry initiative • mission",
+            "scope": "named-source"
+          }
+        },
+        "xfo0045": {
+          "the-death-penalty-is-inadmissible": {
+            "source": "https://pnbc.org/wp-content/uploads/2023/09/PNBC-2023-Resolution-on-the-American-Capital-Punishment-System.pdf#page=2",
+            "passage": "Capital punishment resolution, p. 3, item iv",
+            "scope": "named-source"
+          }
+        },
+        "xfo0122": {
+          "full-civil-freedom-to-leave": {
+            "source": "https://pnbc.org/wp-content/uploads/2023/09/RESOLUTION-ON-RELIGIOUS-FREEDOM-AND-WHITE-CHRISTIAN-NATIONALISM.pdf#page=1",
+            "passage": "Religious freedom resolution, p. 2, first resolve",
+            "scope": "named-source"
+          }
+        }
+      }
     },
     "for-baptist-free-will": {
       "name": "Free Will Baptist • conditional security",
-      "count": 3,
+      "count": 30,
       "kind": "archetype",
       "skin": "forescapades",
       "emblem": "images/emblems/for-baptist.svg",
@@ -78786,15 +80389,81 @@
         "archetype": "Free Will Baptist • conditional security",
         "profileName": "Free Will Baptist • conditional security",
         "ratings": {
-          "xfo0032": {
+          "xfo0007": {
             "advocacy": {
-              "congregational": 90,
+              "one-god-in-three-persons": 90,
               "intensity": 90
             }
           },
-          "xfo0036": {
+          "xfo0108": {
             "advocacy": {
-              "believers-baptism-only": 90,
+              "one-god": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0016": {
+            "advocacy": {
+              "the-canon-is-the-christian-bible": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0017": {
+            "advocacy": {
+              "scripture-is-without-error": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0025": {
+            "advocacy": {
+              "resistible-grace": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0075": {
+            "advocacy": {
+              "repentance-and-faith-in-christ-direct": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0095": {
+            "advocacy": {
+              "exclusive-path": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0115": {
+            "advocacy": {
+              "open-to-all": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0027": {
+            "advocacy": {
+              "satisfaction-vicarious-atonement": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0030": {
+            "advocacy": {
+              "christ-alone-mediator": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0024": {
+            "advocacy": {
+              "made-right-by-faith-alone": 90,
               "intensity": 90
             }
           },
@@ -78803,25 +80472,130 @@
               "lost-only-by-final-apostasy": 90,
               "intensity": 90
             }
+          },
+          "xfo0059": {
+            "advocacy": {
+              "literal-visible-return": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0074": {
+            "advocacy": {
+              "sunday": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0048": {
+            "advocacy": {
+              "strict-halakhic-sabbatarian-rest": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0031": {
+            "advocacy": {
+              "one-church-across-many-bodies": 90,
+              "intensity": 90,
+              "people-of-god-in-congregations": 90
+            }
+          },
+          "xfo0081": {
+            "advocacy": {
+              "baptism-faith-in-christ": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0049": {
+            "advocacy": {
+              "a-fixed-portion-is-obligatory": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0023": {
+            "advocacy": {
+              "ordained-ministry-of-word": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0120": {
+            "advocacy": {
+              "symbolic-testimony-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0037": {
+            "advocacy": {
+              "memorial-and-symbol-only": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0061": {
+            "advocacy": {
+              "hell-is-eternal": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0039": {
+            "advocacy": {
+              "one-man-and-one-woman": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0043": {
+            "advocacy": {
+              "marriage-man-and-woman-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0121": {
+            "advocacy": {
+              "reserved-to-formal-marriage": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0014": {
+            "advocacy": {
+              "ancestral-sin-inherited": 75,
+              "intensity": 75
+            }
           }
         },
-        "aboutMe": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness. Illustrative positions on selected topics only. Unrated questions remain open."
+        "aboutMe": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness. Grace makes salvation possible for everyone in this example. A person can reject faith deliberately. A lapse alone does not amount to apostasy. Foot washing is a third ordinance, and the association distinguishes a visible return from the disputed timing of the millennium. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "Free Will Baptist",
       "stackKey": "for-baptist-free-will",
       "familyKey": "for-baptist",
       "family": "Baptist",
       "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness.",
-      "about": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "history": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness. Grace makes salvation possible for everyone in this example. A person can reject faith deliberately. A lapse alone does not amount to apostasy. Foot washing is a third ordinance, and the association distinguishes a visible return from the disputed timing of the millennium.",
+      "about": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness. Grace makes salvation possible for everyone in this example. A person can reject faith deliberately. A lapse alone does not amount to apostasy. Foot washing is a third ordinance, and the association distinguishes a visible return from the disputed timing of the millennium. These are illustrative positions. Blank questions carry no stance.",
       "links": [
         {
-          "label": "NAFWB • history",
-          "url": "https://nafwb.org/site/wp-content/uploads/2017/01/2016-FWB-Treatise.pdf#page=4"
+          "label": "NAFWB • What We Believe",
+          "url": "https://nafwb.org/site/about/what-we-believe/"
+        },
+        {
+          "label": "NAFWB • Treatise of Faith",
+          "url": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf"
         },
         {
           "label": "NAFWB • apostasy",
           "url": "https://nafwb.org/site/what-is-a-free-will-baptist/"
+        },
+        {
+          "label": "NAFWB • history",
+          "url": "https://nafwb.org/site/wp-content/uploads/2017/01/2016-FWB-Treatise.pdf#page=4"
         },
         {
           "label": "Baptist World Alliance • origins",
@@ -78835,7 +80609,224 @@
           "label": "BWA • Anglican dialogue",
           "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
         }
-      ]
+      ],
+      "ratingEvidence": {
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "God and Jesus Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "God and Jesus Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "God and Jesus Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "The Bible",
+            "scope": "named-source"
+          }
+        },
+        "xfo0016": {
+          "the-canon-is-the-christian-bible": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "The Bible",
+            "scope": "named-source"
+          }
+        },
+        "xfo0017": {
+          "scripture-is-without-error": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "The Bible",
+            "scope": "named-source"
+          }
+        },
+        "xfo0025": {
+          "resistible-grace": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "Salvation and Who Can Be Saved?",
+            "scope": "named-source"
+          }
+        },
+        "xfo0075": {
+          "repentance-and-faith-in-christ-direct": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "Salvation and Who Can Be Saved?",
+            "scope": "named-source"
+          }
+        },
+        "xfo0095": {
+          "exclusive-path": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "Salvation and Who Can Be Saved?",
+            "scope": "named-source"
+          }
+        },
+        "xfo0115": {
+          "open-to-all": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "Salvation and Who Can Be Saved?",
+            "scope": "named-source"
+          }
+        },
+        "xfo0027": {
+          "satisfaction-vicarious-atonement": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "VI • Atonement and mediation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0030": {
+          "christ-alone-mediator": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "VI • Atonement and mediation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0024": {
+          "made-right-by-faith-alone": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix XIII • Faith rather than works",
+            "scope": "named-source"
+          }
+        },
+        "xfo0028": {
+          "lost-only-by-final-apostasy": {
+            "source": "https://nafwb.org/site/what-is-a-free-will-baptist/",
+            "passage": "Apostasy, return and congregational rule",
+            "scope": "named-source"
+          }
+        },
+        "xfo0059": {
+          "literal-visible-return": {
+            "source": "https://nafwb.org/site/what-is-a-free-will-baptist/",
+            "passage": "Apostasy, return and congregational rule",
+            "scope": "named-source"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://nafwb.org/site/what-is-a-free-will-baptist/",
+            "passage": "Apostasy, return and congregational rule",
+            "scope": "named-source"
+          }
+        },
+        "xfo0074": {
+          "sunday": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XIV • Christian Sabbath",
+            "scope": "named-source"
+          }
+        },
+        "xfo0048": {
+          "strict-halakhic-sabbatarian-rest": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XIV • Christian Sabbath",
+            "scope": "named-source"
+          }
+        },
+        "xfo0031": {
+          "one-church-across-many-bodies": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XV • Local and universal church, admission",
+            "scope": "named-source"
+          },
+          "people-of-god-in-congregations": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XV • Local and universal church, admission",
+            "scope": "named-source"
+          }
+        },
+        "xfo0081": {
+          "baptism-faith-in-christ": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XV • Local and universal church, admission",
+            "scope": "named-source"
+          }
+        },
+        "xfo0049": {
+          "a-fixed-portion-is-obligatory": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XVI–XVII • Tithing and ministry of the Word",
+            "scope": "named-source"
+          }
+        },
+        "xfo0023": {
+          "ordained-ministry-of-word": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XVI–XVII • Tithing and ministry of the Word",
+            "scope": "named-source"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XVIII • Immersion and commemoration",
+            "scope": "named-source"
+          }
+        },
+        "xfo0120": {
+          "symbolic-testimony-only": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XVIII • Immersion and commemoration",
+            "scope": "named-source"
+          }
+        },
+        "xfo0037": {
+          "memorial-and-symbol-only": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XVIII • Immersion and commemoration",
+            "scope": "named-source"
+          }
+        },
+        "xfo0061": {
+          "hell-is-eternal": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "XXII • Retribution",
+            "scope": "named-source"
+          }
+        },
+        "xfo0039": {
+          "one-man-and-one-woman": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix on marriage, PDF p. 25",
+            "scope": "named-source"
+          }
+        },
+        "xfo0043": {
+          "marriage-man-and-woman-only": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix on marriage, PDF p. 25",
+            "scope": "named-source"
+          }
+        },
+        "xfo0121": {
+          "reserved-to-formal-marriage": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix on marriage, PDF p. 25",
+            "scope": "named-source"
+          }
+        },
+        "xfo0014": {
+          "ancestral-sin-inherited": {
+            "source": "https://nafwb.org/site/about/what-we-believe/",
+            "passage": "Man • fallen nature and personal accountability",
+            "scope": "named-source"
+          }
+        }
+      }
     }
   },
   "skin": "forescapades"
