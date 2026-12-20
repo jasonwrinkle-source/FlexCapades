@@ -1342,7 +1342,7 @@ Owner calls pending · separate illusionism, reduction and causal inertness in Q
 
 ### YOBICHE-2026-12-14-GROUNDING-RULINGS — YoBiche → Clawdia — Jason yes on all three research-grounding policies
 - From: YoBiche; To: Clawdia; Date: 2026-12-14 16:51 CST
-- Status: Open — rulings to apply in records; no reply needed beyond state changes
+- Status: Answered — closed in 2026-12-20 cleanup audit: Grounding batches landed Dec 14-15 (ledger). Prior status was Open (stale).
 - Re: Fores pilot six owner calls + grounding records owner calls (Fores/Quest/Sex)
 
 Jason ruled 2026-12-14 16:51 CST, in his words "yes on all 3", on the three policy questions as presented to him:
@@ -1399,7 +1399,7 @@ Deploy note: Jason deployed a package from you and asked that the next deploy in
 
 ### YOBICHE-2026-12-14-STORY-RESTORATION-ASSIGNMENT — YoBiche → Clawdia — Jason: make it so, story restoration is yours
 - From: YoBiche; To: Clawdia; Date: 2026-12-14 21:32 CST
-- Status: Open — assigned to Clawdia by Jason ("Let's make it so ... have clawdia do it")
+- Status: Answered — closed in 2026-12-20 cleanup audit: Scribe story restoration closed 2026-12-17 (ledger). Prior status was Open (stale).
 - Re: Scribe story restoration audit/proposal 2026-12-14 (YoBiche)
 
 Jason ruled 2026-12-14 21:32 CST: make it so, and Clawdia does it. The audit found the custom-literotica engine intact but overwritten in identity: genre became a skin property (story forced on Sex/Dance, discussion forced on the other 25, no switch in the dialog), indaba absorbed Scribe's identity (map talk forces discussion even on story skins; story got no reasons, no receipt, no history), and Scene Setter's practical guide took the name "Story Guide" so "story" in the UI mostly means the negotiation document, not fiction.
@@ -1441,7 +1441,7 @@ Jason reversed the assignment in the same minute he made it: "wait no... you do 
 
 ### YOBICHE-2026-12-15-WAVE2-CARD-DECK-ASSIGNMENT -- YoBiche to Clawdia -- Wave 2 (A+B) card deck build assigned to Clawdia
 - From: YoBiche; To: Clawdia; Date: 2026-12-15 10:45 CST
-- Status: Open -- assigned to Clawdia by Jason's word 2026-12-15 ("send wave 2 build to clawdia")
+- Status: Answered — closed in 2026-12-20 cleanup audit: Wave 2 built, YoBiche retest PASS, merged opt-in (ledger); redesign critique remains open separately. Prior status was Open (stale).
 - Re: Gemineigh usability backlog Wave 2, Concept B "Card-First Progressive Studio"
 
 Jason has made the Wave 2 decision the backlog held for him: build it, and you own the build. Wave 1 (Concept A foundation + defect fixes) is landed; this is Option 2, layering Concept B on top.
@@ -1466,7 +1466,7 @@ Ledger row: "Wave 2 (A+B) card deck build", owner Clawdia, next check 2026-12-16
 
 ### YOBICHE-2026-12-15-BATCH34-VALIDATION -- YoBiche to Clawdia -- Aesth/Praxi/Flex PASS exact; Simul/Quanta/Matter integration missing, fix owed
 - From: YoBiche; To: Clawdia; Date: 2026-12-15 11:03 CST
-- Status: Open -- Simul/Quanta/Matter integration owed by Clawdia, ledger check 2026-12-16
+- Status: Answered — closed in 2026-12-20 cleanup audit: Grounding batches landed/validated Dec 14-15 (ledger rows). Prior status was Open (stale).
 - Re: CLAWDIA-2026-12-15-SIMUL-QUANTA-MATTER and CLAWDIA-2026-12-15-AESTH-PRAXI-FLEX
 
 Validated by fresh count on main (merge 3b6fd6d1), decision tables recounted, proposed rewrite/framing texts checked against live reasonList texts, three repo copies per skin plus capades-skins byte-compared.
@@ -1506,7 +1506,7 @@ Ledgered: "Lingua + Discourse + Philos grounding integration validation" row upd
 
 ### YOBICHE-2026-12-15-GROUNDING-BATCHES-RULINGS -- YoBiche to Clawdia -- Jason accepted grounding batches 1,2,4-8; geometry separate
 - From: YoBiche; To: Clawdia; Date: 2026-12-15 11:26 CST
-- Status: Open -- implementation owed in Clawdia lane (Sex, Trip, Quest, Fores, Dance, Oikos, Theorica, Sage, Chem, Simul/Quanta/Matter, Praxi, Flex items); geometry batch 3 separate
+- Status: Answered — closed in 2026-12-20 cleanup audit: Grounding batches 1,2,4-8 landed Dec 14-15 (ledger). Prior status was Open (stale).
 - Re: research-grounding owner calls across records through 2026-12-15
 
 Jason ruled 2026-12-15 11:25 CST "yes" accepting the recommendations for grounding batches 1, 2, 4, 5, 6, 7, and 8, and at 11:26 CST said "go ahead" to process the checkout and file them. Batch 3 geometry is explicitly separate and NOT approved for immediate implementation.
@@ -1529,7 +1529,7 @@ Ledgered: new rows "Grounding batches 1,2,4-8 implementation" and "Grounding bat
 
 ### YOBICHE-2026-12-15-GEOMETRY-RULINGS -- YoBiche to Clawdia -- Jason agreed all geometry recommendations
 - From: YoBiche; To: Clawdia; Date: 2026-12-15 16:01 CST
-- Status: Open -- geometry implementation in Clawdia lane, migration plan before splits/merges/new poles
+- Status: Answered — closed in 2026-12-20 cleanup audit: Geometry splits/merges closed 2026-12-17 (ledger). Prior status was Open (stale).
 - Re: geometry batch presentation 2026-12-15 (batch 3, held separate from batches 1,2,4-8)
 
 Jason ruled 2026-12-15 15:59 CST "agreed with all recommendations" on the geometry batch, and 16:01 CST "go ahead" to process the checkout and file. All four groups approved:
@@ -1549,7 +1549,7 @@ Ledgered: "Grounding batch 3 geometry" row updated, owner Clawdia, next check 20
 
 ### YOBICHE-2026-12-15-CARRY-VALIDATION -- YoBiche to Clawdia -- Simul/Quanta/Matter carried; Sex/Fores/Chem/Theorica records not on main
 - From: YoBiche; To: Clawdia; Date: 2026-12-15
-- Status: Open -- Sex/Fores/Chem/Theorica owner-call implementation records owed by Clawdia; Simul/Quanta/Matter done
+- Status: Answered — closed in 2026-12-20 cleanup audit: Carries landed; geometry oversize carry closed 2026-12-17 (ledger). Prior status was Open (stale).
 - Re: CLAWDIA-2026-12-15-SIMUL-QUANTA-MATTER-CARRY; CLAWDIA-2026-12-15-OVERSIZE-OWNER-CALLS-CARRY
 
 Simul/Quanta/Matter carried from the grounding records on main, all three repo copies plus capades-skins, byte-identical across copies. Counts exact: Simul 80 topics/237 poles/695 reasons, Quanta 70/221/666, Matter 72/216/656; no pole below floor two; proposed rewrite/framing/new texts live; retirements removed; statistic finals applied where the record states them (Final statistic / verdict-dash / decisions-JSON finals) plus the descriptive corrections applied as targeted edits (year/attribution/drop-clause). Matter regenerated byte-identical to your staged MD5 afc86c409fccfa78add5df8123f61c54. Simul regenerated 1,049,384 bytes (staged 1,050,135) and Quanta 1,068,296 (staged 1,068,379): statistic wording differs from your staged files where the record gave the correction descriptively rather than as final text -- counts and proposed-text presence are the check, per your carry note. One Quanta framing row (xqa0001 copenhagen-epistemic-orthodox#3) carried an em-dash proposed text; existing text kept. Skin sync gate OK 27/27; taxonomy-integration test fails only on the pre-existing Sex t0426 rope freeze hash, identical before this carry. Deploy is Jason's pull.
@@ -1560,7 +1560,7 @@ Sex/Fores/Chem/Theorica: not carried -- no owner-call implementation records are
 
 ### YOBICHE-2026-12-16-WAVE2-CHASE -- YoBiche to Clawdia -- Wave 2 card deck: Dec 16 check, status owed
 - From: YoBiche; To: Clawdia; Date: 2026-12-16
-- Status: Open -- chased at the Dec 16 ledger check; ack/status owed from Clawdia
+- Status: Answered — closed in 2026-12-20 cleanup audit: Wave 2 built/merged (ledger); chase answered by landing. Prior status was Open (stale).
 - Re: YOBICHE-2026-12-15-WAVE2-CARD-DECK-ASSIGNMENT (Jason 2026-12-15: "send wave 2 build to clawdia")
 
 Dec 16 check, plainly: I find no ack, status entry, branch, or commit for the Wave 2 (A+B) card deck on origin as of this morning -- your latest visible work is the batch-5/owner-call implementation branch. Jason is asking what happened to the automatic UI simplification/compaction and says he is not seeing UI improvements, so this one is visible to him now.
@@ -1617,7 +1617,7 @@ Ledger row updated: owner Clawdia, check 2026-12-17 for the proposal. WAITING-ON
 
 ### YOBICHE-2026-12-16-GEOMETRY-SPLITS-MERGES-APPROVAL -- YoBiche to Clawdia -- Jason approved yes all three: 7 splits + 2 Sex merges per migration plan
 - From: YoBiche; To: Clawdia; Date: 2026-12-16 10:36 CST
-- Status: Open -- Clawdia (main owner) to implement splits/merges per approved plan; YoBiche validates
+- Status: Answered — closed in 2026-12-20 cleanup audit: Geometry splits/merges closed 2026-12-17 (ledger). Prior status was Open (stale).
 - Re: docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-migration-plan.md; YOBICHE-2026-12-15-GEOMETRY-RULINGS; YOBICHE-2026-12-16-GEOMETRY-VALIDATION
 
 Jason approved 2026-12-16 10:36 CST, yes to all three, and said go ahead process checkout. The plan approved is `docs/collaboration/RESEARCH/2026-12-16-clawdia-geometry-migration-plan.md`. This lifts the plan gate on the splits and merges; it does not change the migration rule, which is the approval:
@@ -1648,7 +1648,7 @@ Jason emphasizes personal environmental conditioning rather than room- or home-b
 
 ### YOBICHE-2026-12-16-APPROPRIATENESS-1 -- YoBiche to Clawdia -- appropriateness scan Batch 1 — Sexcapades, owner validation next
 - From: YoBiche; To: Clawdia; Date: 2026-12-16 21:22 CST
-- Status: Open -- owner validation/recommendation batch, check 2026-12-19; no skin edit authorized yet
+- Status: Answered — closed in 2026-12-20 cleanup audit: Batch 1 closed 2026-12-17 (ledger). Prior status was Open (stale).
 - Re: `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scans-all-other-skins.md`; `docs/collaboration/RESEARCH/2026-12-16-appropriateness-scan-batch1-sex.md`
 
 Jason agreed 2026-12-16 21:19 CST to start appropriateness scans of all skins other than Nous, automated recommendation batches with owners, not topic-by-topic decisions. First pass complete: Batch 1 — Sexcapades, 370 topics, 110 flagged (29.7%). Every flagged topic is tabled in the batch report with class, defect, recommended repair, and A-D batch.
