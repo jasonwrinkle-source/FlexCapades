@@ -1,7 +1,7 @@
 // Responsacapades host integration (accepted 2026-12-20; normal public
 // skin per Jason 13:06 CST — no pilot gate/hiding). Sensible basics kept:
 // consent semantics, stop/current-instruction overrides, contexts separate
-// in storage, crisis owner named, safety cannot be rated off, honest copy.
+// in storage, safety handling present-not-referral, safety cannot be rated off, honest copy.
 // Sharing follows ordinary profile/Veiled rules, same as other skins.
 const assert = require("node:assert");
 const fs = require("node:fs");
@@ -32,7 +32,9 @@ assert.equal(skin.pilotGate, undefined, "no pilot gate (Jason 2026-12-20)");
 assert.equal(skin.privacy.safetyCannotBeRatedOff, true);
 assert.equal(skin.privacy.stopOverrides, true);
 assert.equal(skin.privacy.currentInstructionOverridesStored, true);
-assert.equal(skin.privacy.crisisOwner, "host safety handler");
+assert.equal(skin.privacy.crisisOwner, undefined, "no crisis-owner/referral language (Jason 2026-12-20)");
+assert.match(skin.privacy.safetyHandling, /stays present/);
+assert.match(skin.privacy.safetyHandling, /no hotline\/number peppering/);
 assert.match(skin.privacy.consent, /never standing permission/);
 assert.match(skin.privacy.sharing, /excluded from shared artifacts/);
 assert.match(skin.privacy.sharing, /no confidentiality promise/);

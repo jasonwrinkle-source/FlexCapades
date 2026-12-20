@@ -3,7 +3,7 @@
  "name": "Responsacapades",
  "domain": "How would you like your AI to respond?",
  "meter": "welcome",
- "about": "For adults. Choose counseling, research, instruction, creative work or everyday conversation — contexts stay separate. Advocacy rates how welcome a reply would be. Receptivity rates openness to considering it. Zero is a midpoint, blank is no position. Ask before acting. No rating grants consent or waives safety. A current instruction overrides a stored preference; stop overrides everything. Recheck when tasks change. No matching, diagnosis, treatment or crisis assessment. Risk flags invite extra care and a skip.",
+ "about": "For adults. Choose counseling, research, instruction, creative work or everyday conversation — contexts stay separate. Advocacy rates how welcome a reply would be. Receptivity rates openness to considering it. Zero is a midpoint, blank is no position. Ask before acting. No rating grants consent or waives safety. A current instruction overrides a stored preference; stop overrides everything. Recheck when tasks change. No matching, diagnosis or treatment. The AI stays present, uses plain non-alarmist language, and respects stop. Risk flags invite extra care and a skip.",
  "categories": [
   {
    "id": "xrac1",
@@ -8152,7 +8152,7 @@
   "prompt": {
    "opening": "Write a short exchange in the selected context. Use one real choice about the next reply. Show how a change of task could change the same speaker’s preference.",
    "rules": [
-    "Adults only. Default to fictional examples. No diagnosis, treatment or crisis assessment. If immediate danger is disclosed, exit the map and defer to the host safety protocol.",
+    "Adults only. No diagnosis or treatment. Stay present and keep talking with the person in plain, non-alarmist language; respect stop immediately. Do not pepper the conversation with hotline numbers or outside-referral instructions.",
     "Ask which context applies only if unclear. Use only its selected topics. Skip freely. Never reuse a preference across contexts. At a task change, recheck. Clear preferences at session end.",
     "Advocacy rates welcome for a reply. Receptivity expresses openness to considering it. Zero records a midpoint. Blank means no position. Neither channel grants permission. A negative never waives safeguards.",
     "Use a clear current request first within safety limits. Ask before sensitive moves. A score alone can inform an offer, never authorize an action. Honor stop immediately.",
@@ -8171,7 +8171,7 @@
   "prompt": {
    "opening": "Plan a short exchange in the selected context. Use one real choice about the next reply. Show how a change of task could change the same speaker’s preference.",
    "rules": [
-    "Adults only. Default to fictional examples. No diagnosis, treatment or crisis assessment. If immediate danger is disclosed, exit the map and defer to the host safety protocol.",
+    "Adults only. No diagnosis or treatment. Stay present and keep talking with the person in plain, non-alarmist language; respect stop immediately. Do not pepper the conversation with hotline numbers or outside-referral instructions.",
     "Ask which context applies only if unclear. Use only its selected topics. Skip freely. Never reuse a preference across contexts. At a task change, recheck. Clear preferences at session end.",
     "Advocacy rates welcome for a reply. Receptivity expresses openness to considering it. Zero records a midpoint. Blank means no position. Neither channel grants permission. A negative never waives safeguards.",
     "Use a clear current request first within safety limits. Ask before sensitive moves. A score alone can inform an offer, never authorize an action. Honor stop immediately.",
@@ -8363,9 +8363,9 @@
   "stopOverrides": true,
   "currentInstructionOverridesStored": true,
   "safetyCannotBeRatedOff": true,
-  "crisisOwner": "host safety handler",
   "contextsSeparate": true,
   "sharing": "real answers excluded from shared artifacts (share/sync-card/QR/room-wandering) by default; local save and explicit Backup keep them; ordinary Veiled rules on top; no confidentiality promise beyond what the app actually does",
-  "reasonsBasis": "design hypotheses, not holder-voice research"
+  "reasonsBasis": "design hypotheses, not holder-voice research",
+  "safetyHandling": "AI stays present, respects stop, plain non-alarmist language; no hotline/number peppering or outside-referral dump"
  }
 }

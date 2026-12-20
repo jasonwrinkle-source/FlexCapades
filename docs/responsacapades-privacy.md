@@ -37,8 +37,10 @@ validation (check 2026-12-22); no deploy/package without Jason's word.
   (`SX_RESPONSA_CLEAR_CONTEXT`) deletes locally; nothing here can delete
   copies already sent to an AI provider or another person, and no such
   promise is made.
-- **Crisis owner named:** host safety handler, outside the map; no
-  diagnosis/treatment/crisis assessment; safety cannot be rated off.
+- **Safety handling, present not referral:** the AI stays present,
+  respects stop, uses plain non-alarmist language; no hotline/number
+  peppering and no outside-referral dump in copy or prompts (Jason
+  2026-12-20). No diagnosis or treatment; safety cannot be rated off.
 - **Honest copy:** no confidentiality promise beyond what the app does.
   Reasons are design hypotheses, not holder-voice research.
 
