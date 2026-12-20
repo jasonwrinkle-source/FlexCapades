@@ -224,8 +224,8 @@ test("no ratings to the LLM except own get/export on request; Sex adult-room-onl
         "adult-room binding gate exists");
     assert.ok(lib.includes("'age_gate_required'"),
         "Sex room creation refused without host 18+ attestation");
-    assert.ok(lib.includes("cap_wandering_allowed"),
-        "vanilla law: Sex topic refused server-side in a vanilla room");
+    assert.ok(lib.includes("$skin !== $defaultSkin"),
+        "agenda cannot smuggle another map into a room");
     assert.ok(mcp.includes("cap_require_adult_room_binding($args['room_binding'] ?? null, $skin)"),
         "show_topic Sex requires attested adult room");
     assert.ok(mcp.includes("Sex ratings are available only inside an age-gated adult room"),
@@ -324,7 +324,7 @@ test("mandatory topic-widget sync + bind_room token in primary text", () => {
     // structuredContent and _meta copies retained.
     assert.ok(mcp.includes("'room_binding=\"' . $bound['room_binding'] . '\" — copy that exact token '"),
         "bind_room primary text includes exact room_binding token");
-    assert.ok(mcp.includes("'room_binding' => $bound['room_binding'],\n                'room_code'"),
+    assert.ok(mcp.includes("'room_binding' => $bound['room_binding'],\n            'room_code'"),
         "bind_room structuredContent retained");
     assert.ok(mcp.includes("'_meta' => ['room_binding' => $bound['room_binding']]"),
         "bind_room _meta retained");
@@ -416,4 +416,23 @@ test("live room config Tier 1+2+3: one typed tool, Allow gates, consent keys imp
     assert.ok(lib.includes("guide/brief bodies stay on the host"));
     // A host focus move must not supersede a pending config request.
     assert.ok(lib.includes("if (($event['type'] ?? 'focus') !== 'focus') continue;"));
+});
+
+test("handler split: dispatchers stay thin, per-tool/per-action units exist", () => {
+    // 2026-12-20 refactor: call_tool (783 lines) and cap_handle_room
+    // (573) split into named units, bodies moved verbatim.
+    for (const fn of ["tool_bind_room", "tool_room_status", "tool_show_topic",
+        "tool_speak_to_room", "tool_tabletop", "tool_highlight_reasons",
+        "tool_record_note", "tool_propose_rating", "tool_export_receipt"])
+        assert.ok(mcp.includes(`function ${fn}(`), fn);
+    for (const fn of ["cap_room_create", "cap_room_host_action", "cap_host_close",
+        "cap_host_focus", "cap_host_floor", "cap_host_ack"])
+        assert.ok(lib.includes(`function ${fn}(`), fn);
+    const fnLines = (src, name) => {
+        const start = src.indexOf(`function ${name}(`);
+        const next = src.indexOf("\nfunction ", start + 1);
+        return src.slice(start, next === -1 ? src.length : next).split("\n").length;
+    };
+    assert.ok(fnLines(mcp, "call_tool") < 30, "call_tool is a thin dispatcher");
+    assert.ok(fnLines(lib, "cap_handle_room") < 30, "cap_handle_room is a thin dispatcher");
 });

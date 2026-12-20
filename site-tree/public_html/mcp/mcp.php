@@ -863,7 +863,7 @@ function tools_list(): array {
     return [
         ...ix_tools($bindingProp),
         ['name' => 'show_topic',
-         'description' => 'Show the person the rating widget for one map topic, inside this conversation. MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before generating any response that introduces, advances to, skips to, meanders to, or returns to a different topic, first resolve its exact ID, execute show_topic with skin, topic_id and the existing room_binding, inspect structuredContent.room_sync, and only then introduce/discuss it. Session opening, a participant saying next/skip/move on, your own decision to change topics, and returning to an earlier topic all require this; remaining on the same topic does not reload. Announcing a topic or promising to surface it is not advancing it. Outside-agenda topics need no host permission — explore any map topic freely, the host may veto after; never claim phones moved without room_sync confirmation (room_status if in doubt; in-chat render failure does not prove phones failed). Synchronization is conversationally invisible: call silently, never announce the tool, widget, sync, or IDs, and mention the widget only when genuinely helpful (a participant is lost or cannot see it); blocking synchronization and verification are unchanged. Facilitation is map-driven, not bound to a single topic or agenda order — meander across topics as the conversation discovers, with this blocking call on every topic change; outside-agenda topics need no host Allow. The widget renders itself; never describe widget code, never ask the person to copy anything mid-interview, and never read a receipt aloud; if they ask for their data in writing, call export_receipt and paste its block verbatim. Their rating values are not sent to you; only call get_ratings when the person asks for their own ratings. Find topic_id with list_topics. If bound to a room (bind_room), pass room_binding so the host phone sees the focus event; outside-agenda topics move every phone and join the agenda. Cross-map wandering: show_topic may name a topic on another map (skin=its home map); phones render its widget labelled with its home map and ratings land in each rater home-map profile partition. Vanilla law is hard: a vanilla room may NEVER surface a Sex topic (server refuses); a Sex room may surface vanilla topics; vanilla-to-vanilla is allowed.',
+         'description' => 'Show the person the rating widget for one map topic, inside this conversation. MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before generating any response that introduces, advances to, skips to, meanders to, or returns to a different topic, first resolve its exact ID, execute show_topic with skin, topic_id and the existing room_binding, inspect structuredContent.room_sync, and only then introduce/discuss it. Session opening, a participant saying next/skip/move on, your own decision to change topics, and returning to an earlier topic all require this; remaining on the same topic does not reload. Announcing a topic or promising to surface it is not advancing it. Outside-agenda topics need no host permission — explore any map topic freely, the host may veto after; never claim phones moved without room_sync confirmation (room_status if in doubt; in-chat render failure does not prove phones failed). Synchronization is conversationally invisible: call silently, never announce the tool, widget, sync, or IDs, and mention the widget only when genuinely helpful (a participant is lost or cannot see it); blocking synchronization and verification are unchanged. Facilitation is map-driven, not bound to a single topic or agenda order — meander across topics as the conversation discovers, with this blocking call on every topic change; outside-agenda topics need no host Allow. The widget renders itself; never describe widget code, never ask the person to copy anything mid-interview, and never read a receipt aloud; if they ask for their data in writing, call export_receipt and paste its block verbatim. Their rating values are not sent to you; only call get_ratings when the person asks for their own ratings. Find topic_id with list_topics. If bound to a room (bind_room), pass room_binding so the host phone sees the focus event; outside-agenda topics move every phone and join the agenda.',
          'inputSchema' => ['type' => 'object',
             'properties' => [
                 'skin' => ['type' => 'string', 'description' => 'Map id, e.g. questcapades'],
@@ -1303,790 +1303,818 @@ function auth_tool_error(string $scope): array {
     ];
 }
 
-function call_tool(string $name, array $args, array $auth): array {
-    if ($name === 'interaction_write' || $name === 'interaction_events') {
-        try {
-            $out = ix_call($name,$args,$auth);
-            return ['structuredContent'=>$out,'content'=>[['type'=>'text','text'=>json_encode($out, JSON_THROW_ON_ERROR)]]];
-        } catch (Throwable $e) {
-            return ['isError'=>true,'content'=>[['type'=>'text','text'=>'Interaction unavailable or invalid. Check binding, audience, revision and request. Never retry publicly.']]];
-        }
+function tool_interaction_write(string $name, array $args, array $auth): array {
+    try {
+        $out = ix_call($name,$args,$auth);
+        return ['structuredContent'=>$out,'content'=>[['type'=>'text','text'=>json_encode($out, JSON_THROW_ON_ERROR)]]];
+    } catch (Throwable $e) {
+        return ['isError'=>true,'content'=>[['type'=>'text','text'=>'Interaction unavailable or invalid. Check binding, audience, revision and request. Never retry publicly.']]];
     }
-    if ($name === 'bind_room') {
-        $bound = cap_bind_room((string)($args['room_code'] ?? ''),
-            (string)($args['bind_secret'] ?? ''), $auth['subject'] ?? null);
-        $room = $bound['room'];
-        /* Primary text carries the exact token too (2026-12-16,
-           Gemini): some hosts surface only content text to the
-           model, dropping structuredContent, which left the model
-           with no room_binding to pass to show_topic. Structured
-           and _meta copies stay for hosts that read them. */
-        return [
-            'content' => [['type' => 'text',
-                'text' => 'Bound to room ' . $room['room_code'] . ' on ' . $room['skin']
-                    . ' (' . count($room['agenda']) . ' agenda topics). '
-                    . 'room_binding="' . $bound['room_binding'] . '" — copy that exact token '
-                    . 'and pass it as room_binding in every show_topic, highlight_reasons and room_status call; '
-                    . 'do not read it aloud. The host phone sees each focus event and '
-                    . 'approves outside-agenda topics.']],
-            'structuredContent' => [
-                'room_binding' => $bound['room_binding'],
-                'room_code' => $room['room_code'], 'skin' => $room['skin'],
-                'agenda' => $room['agenda'],
-                'host_profile_uuid' => $room['host_profile_uuid'],
-                'expires_at' => gmdate('c', $room['expires_at']),
-            ],
-            '_meta' => ['room_binding' => $bound['room_binding']],
-        ];
+}
+
+function tool_bind_room(string $name, array $args, array $auth): array {
+    $bound = cap_bind_room((string)($args['room_code'] ?? ''),
+        (string)($args['bind_secret'] ?? ''), $auth['subject'] ?? null);
+    $room = $bound['room'];
+    /* Primary text carries the exact token too (2026-12-16,
+       Gemini): some hosts surface only content text to the
+       model, dropping structuredContent, which left the model
+       with no room_binding to pass to show_topic. Structured
+       and _meta copies stay for hosts that read them. */
+    return [
+        'content' => [['type' => 'text',
+            'text' => 'Bound to room ' . $room['room_code'] . ' on ' . $room['skin']
+                . ' (' . count($room['agenda']) . ' agenda topics). '
+                . 'room_binding="' . $bound['room_binding'] . '" — copy that exact token '
+                . 'and pass it as room_binding in every show_topic, highlight_reasons and room_status call; '
+                . 'do not read it aloud. The host phone sees each focus event and '
+                . 'approves outside-agenda topics.']],
+        'structuredContent' => [
+            'room_binding' => $bound['room_binding'],
+            'room_code' => $room['room_code'], 'skin' => $room['skin'],
+            'agenda' => $room['agenda'],
+            'host_profile_uuid' => $room['host_profile_uuid'],
+            'expires_at' => gmdate('c', $room['expires_at']),
+        ],
+        '_meta' => ['room_binding' => $bound['room_binding']],
+    ];
+}
+
+function tool_room_status(string $name, array $args, array $auth): array {
+    $resolved = cap_resolve_binding($args['room_binding'] ?? null);
+    if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
+    $room = $resolved['room'];
+    $picked = cap_pickup_comments($room['room_id']);
+    $pace = cap_pickup_pace($room);
+    $tabletopResponses = cap_pickup_tabletop_responses($room['room_id']);
+    $sinceSeq = isset($args['since_seq']) ? (int)$args['since_seq'] : null;
+    $status = cap_room_public($room, $sinceSeq) + ['decisions' => $room['decisions'],
+        'picked_up_comments' => $picked,
+        'agenda_clock' => $pace['clock'],
+        'picked_up_pace_events' => $pace['pace_events'],
+        'tabletop_responses' => $tabletopResponses];
+    $commentText = '';
+    foreach ($picked as $c) {
+        $commentText .= ' Push-to-talk comment from ' . $c['name']
+            . ($c['topic_id'] ? ' on ' . $c['topic_id'] : '')
+            . ': "' . $c['text'] . '" — address it by that name'
+            . ($c['anonymous'] ? ' (anonymous; do not try to identify them)' : '')
+            . ' in your next reply.';
     }
-    if ($name === 'room_status') {
-        $resolved = cap_resolve_binding($args['room_binding'] ?? null);
-        if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
-        $room = $resolved['room'];
-        $picked = cap_pickup_comments($room['room_id']);
-        $pace = cap_pickup_pace($room);
-        $tabletopResponses = cap_pickup_tabletop_responses($room['room_id']);
-        $sinceSeq = isset($args['since_seq']) ? (int)$args['since_seq'] : null;
-        $status = cap_room_public($room, $sinceSeq) + ['decisions' => $room['decisions'],
-            'picked_up_comments' => $picked,
-            'agenda_clock' => $pace['clock'],
-            'picked_up_pace_events' => $pace['pace_events'],
-            'tabletop_responses' => $tabletopResponses];
-        $commentText = '';
-        foreach ($picked as $c) {
-            $commentText .= ' Push-to-talk comment from ' . $c['name']
-                . ($c['topic_id'] ? ' on ' . $c['topic_id'] : '')
-                . ': "' . $c['text'] . '" — address it by that name'
-                . ($c['anonymous'] ? ' (anonymous; do not try to identify them)' : '')
-                . ' in your next reply.';
-        }
-        $tabletopText = '';
-        foreach ($tabletopResponses as $tr) {
-            $tabletopText .= ' Tabletop ' . $tr['kind'] . ' response from ' . $tr['name'] . ': '
-                . ($tr['kind'] === 'dice'
-                    ? $tr['notation'] . ' rolled [' . implode(',', $tr['values']) . '] total ' . $tr['total'] . ' (' . $tr['mode'] . ')'
-                    : (!empty($tr['choice_label']) ? $tr['choice_label'] : 'own action') . (!empty($tr['text']) ? ' — ' . $tr['text'] : ''))
-                . '.';
-        }
-        $paceText = '';
-        foreach ($pace['pace_events'] as $pe) {
-            $paceText .= ' Pace event: step ' . (int)$pe['step'] . ' of '
-                . (int)$pe['of'] . ' (' . ($pe['label'] ?: 'untitled step')
-                . '), elapsed ' . $pe['elapsed'] . 's, over_by '
-                . $pe['over_by'] . 's — the phones moved to this step; '
-                . 'catch the conversation up, linger/compress by judgment.';
-        }
-        if (is_array($pace['clock'])) {
-            $paceText .= ' Agenda clock: server, '
-                . ($pace['clock']['running'] ? 'running' : 'paused')
-                . ', elapsed ' . $pace['clock']['elapsed'] . 's, step '
-                . ($pace['clock']['step'] ?? 'none') . ' of '
-                . $pace['clock']['of'] . '.';
-        }
-        $participants = $status['participants'] ?? null;
-        $participantText = ' Participants: not reported by host phone yet.';
-        if (is_array($participants)) {
-            $host = $participants['host'] ?? null;
-            $participantText = ' Participants: host '
-                . (is_array($host) ? ($host['anonymous'] ? 'anonymous' : $host['name']) : 'unknown')
-                . '; addressable: '
-                . (!empty($participants['addressable'])
-                    ? implode(', ', $participants['addressable']) : 'none')
-                . '; veiled_count=' . (int)($participants['veiled_count'] ?? 0)
-                . '; admitted_count=' . (int)($participants['admitted_count'] ?? 0)
-                . '; pending_count=' . (int)($participants['pending_count'] ?? 0)
-                . '; distinct_profile_count=' . (int)($participants['distinct_profile_count'] ?? 0)
-                . '; duplicate_profile_seats=' . (int)($participants['duplicate_profile_seats'] ?? 0) . '.';
-        }
-        $floor = $status['floor'] ?? ['holder' => null, 'queue' => []];
-        $holder = $floor['holder'] ?? null;
-        $queueNames = [];
-        foreach (($floor['queue'] ?? []) as $queued) {
-            $queueNames[] = !empty($queued['anonymous'])
-                ? 'anonymous participant' : (string)($queued['name'] ?? 'a participant');
-        }
-        $ghost = $status['ghost_sync'] ?? [];
-        $ghostText = ' Ghost: state=' . ($ghost['state'] ?? 'none')
-            . '; posted=' . (int)($ghost['posted_count'] ?? 0)
-            . '; delivered=' . (int)($ghost['delivered_count'] ?? 0)
-            . '; confirmed=' . (int)($ghost['confirmed_count'] ?? 0)
-            . '; dismissed=' . (int)($ghost['dismissed_count'] ?? 0)
-            . '; rejected=' . (int)($ghost['rejected_count'] ?? 0)
-            . (!empty($ghost['latest_rejection_reason'])
-                ? '; latest_rejection_reason=' . $ghost['latest_rejection_reason'] : '')
+    $tabletopText = '';
+    foreach ($tabletopResponses as $tr) {
+        $tabletopText .= ' Tabletop ' . $tr['kind'] . ' response from ' . $tr['name'] . ': '
+            . ($tr['kind'] === 'dice'
+                ? $tr['notation'] . ' rolled [' . implode(',', $tr['values']) . '] total ' . $tr['total'] . ' (' . $tr['mode'] . ')'
+                : (!empty($tr['choice_label']) ? $tr['choice_label'] : 'own action') . (!empty($tr['text']) ? ' — ' . $tr['text'] : ''))
             . '.';
-        $pt = $status['proposed_topic_sync'] ?? [];
-        $proposedText = ' Proposed topic: state=' . ($pt['state'] ?? 'none')
-            . '; surfaced=' . (int)($pt['surfaced_count'] ?? 0)
-            . '; vetoed=' . (int)($pt['vetoed_count'] ?? 0) . '.';
-        $cfgSync = $status['config_sync'] ?? [];
-        $cfg = $status['config'] ?? null;
-        $configText = ' Config: state=' . ($cfgSync['state'] ?? 'none')
-            . '; config_seq=' . (int)($cfgSync['config_seq'] ?? 0)
-            . (is_array($cfg)
-                ? '; facilitator_mode=' . ($cfg['facilitator_mode'] ?? 'unset')
-                    . '; form=' . ($cfg['form'] ?? 'unset')
-                    . '; operation=' . ($cfg['operation'] ?? 'unset')
-                    . '; agenda_topics=' . count($cfg['agenda_topic_ids'] ?? $status['agenda'] ?? [])
-                : '; none reported yet') . '.';
-        $floorText = ' Current speaker: '
-            . (is_array($holder)
-                ? (!empty($holder['anonymous']) ? 'anonymous participant'
-                    : (string)($holder['name'] ?? 'a participant'))
-                : 'none identified')
-            . '; identification queue: '
-            . ($queueNames ? implode(', ', $queueNames) : 'empty') . '.';
-        return ['content' => [['type' => 'text',
-                    'text' => 'Room ' . $room['room_code'] . ' on ' . $room['skin']
-                        . ': ' . $room['status'] . ', room_sync=' . $status['room_sync']['state']
-                        . ', confirmed_topic_id=' . ($status['room_sync']['confirmed_topic_id'] ?? 'none')
-                        . ', latest_request=' . ($status['room_sync']['latest_request']['topic_id'] ?? 'none')
-                        . ', reason_sync=' . $status['reason_sync']['state']
-                        . ', focus events to seq ' . $room['seq']
-                        . ', host acked to ' . $room['acked_seq'] . '.'
-                        . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $commentText]],
-                'structuredContent' => $status];
     }
-    if ($name === 'update_room_config') {
-        if (empty($args['room_binding'])) {
-            throw new RuntimeException('update_room_config needs the room_binding from bind_room — only the host session connected chat AI may write config');
+    $paceText = '';
+    foreach ($pace['pace_events'] as $pe) {
+        $paceText .= ' Pace event: step ' . (int)$pe['step'] . ' of '
+            . (int)$pe['of'] . ' (' . ($pe['label'] ?: 'untitled step')
+            . '), elapsed ' . $pe['elapsed'] . 's, over_by '
+            . $pe['over_by'] . 's — the phones moved to this step; '
+            . 'catch the conversation up, linger/compress by judgment.';
+    }
+    if (is_array($pace['clock'])) {
+        $paceText .= ' Agenda clock: server, '
+            . ($pace['clock']['running'] ? 'running' : 'paused')
+            . ', elapsed ' . $pace['clock']['elapsed'] . 's, step '
+            . ($pace['clock']['step'] ?? 'none') . ' of '
+            . $pace['clock']['of'] . '.';
+    }
+    $participants = $status['participants'] ?? null;
+    $participantText = ' Participants: not reported by host phone yet.';
+    if (is_array($participants)) {
+        $host = $participants['host'] ?? null;
+        $participantText = ' Participants: host '
+            . (is_array($host) ? ($host['anonymous'] ? 'anonymous' : $host['name']) : 'unknown')
+            . '; addressable: '
+            . (!empty($participants['addressable'])
+                ? implode(', ', $participants['addressable']) : 'none')
+            . '; veiled_count=' . (int)($participants['veiled_count'] ?? 0)
+            . '; admitted_count=' . (int)($participants['admitted_count'] ?? 0)
+            . '; pending_count=' . (int)($participants['pending_count'] ?? 0)
+            . '; distinct_profile_count=' . (int)($participants['distinct_profile_count'] ?? 0)
+            . '; duplicate_profile_seats=' . (int)($participants['duplicate_profile_seats'] ?? 0) . '.';
+    }
+    $floor = $status['floor'] ?? ['holder' => null, 'queue' => []];
+    $holder = $floor['holder'] ?? null;
+    $queueNames = [];
+    foreach (($floor['queue'] ?? []) as $queued) {
+        $queueNames[] = !empty($queued['anonymous'])
+            ? 'anonymous participant' : (string)($queued['name'] ?? 'a participant');
+    }
+    $ghost = $status['ghost_sync'] ?? [];
+    $ghostText = ' Ghost: state=' . ($ghost['state'] ?? 'none')
+        . '; posted=' . (int)($ghost['posted_count'] ?? 0)
+        . '; delivered=' . (int)($ghost['delivered_count'] ?? 0)
+        . '; confirmed=' . (int)($ghost['confirmed_count'] ?? 0)
+        . '; dismissed=' . (int)($ghost['dismissed_count'] ?? 0)
+        . '; rejected=' . (int)($ghost['rejected_count'] ?? 0)
+        . (!empty($ghost['latest_rejection_reason'])
+            ? '; latest_rejection_reason=' . $ghost['latest_rejection_reason'] : '')
+        . '.';
+    $pt = $status['proposed_topic_sync'] ?? [];
+    $proposedText = ' Proposed topic: state=' . ($pt['state'] ?? 'none')
+        . '; surfaced=' . (int)($pt['surfaced_count'] ?? 0)
+        . '; vetoed=' . (int)($pt['vetoed_count'] ?? 0) . '.';
+    $cfgSync = $status['config_sync'] ?? [];
+    $cfg = $status['config'] ?? null;
+    $configText = ' Config: state=' . ($cfgSync['state'] ?? 'none')
+        . '; config_seq=' . (int)($cfgSync['config_seq'] ?? 0)
+        . (is_array($cfg)
+            ? '; facilitator_mode=' . ($cfg['facilitator_mode'] ?? 'unset')
+                . '; form=' . ($cfg['form'] ?? 'unset')
+                . '; operation=' . ($cfg['operation'] ?? 'unset')
+                . '; agenda_topics=' . count($cfg['agenda_topic_ids'] ?? $status['agenda'] ?? [])
+            : '; none reported yet') . '.';
+    $floorText = ' Current speaker: '
+        . (is_array($holder)
+            ? (!empty($holder['anonymous']) ? 'anonymous participant'
+                : (string)($holder['name'] ?? 'a participant'))
+            : 'none identified')
+        . '; identification queue: '
+        . ($queueNames ? implode(', ', $queueNames) : 'empty') . '.';
+    return ['content' => [['type' => 'text',
+                'text' => 'Room ' . $room['room_code'] . ' on ' . $room['skin']
+                    . ': ' . $room['status'] . ', room_sync=' . $status['room_sync']['state']
+                    . ', confirmed_topic_id=' . ($status['room_sync']['confirmed_topic_id'] ?? 'none')
+                    . ', latest_request=' . ($status['room_sync']['latest_request']['topic_id'] ?? 'none')
+                    . ', reason_sync=' . $status['reason_sync']['state']
+                    . ', focus events to seq ' . $room['seq']
+                    . ', host acked to ' . $room['acked_seq'] . '.'
+                    . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $commentText]],
+            'structuredContent' => $status];
+}
+
+function tool_update_room_config(string $name, array $args, array $auth): array {
+    if (empty($args['room_binding'])) {
+        throw new RuntimeException('update_room_config needs the room_binding from bind_room — only the host session connected chat AI may write config');
+    }
+    $resolved = cap_resolve_binding($args['room_binding']);
+    if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
+    $room = $resolved['room'];
+    if (!cap_room_age_gate_ok($room)) {
+        throw new RuntimeException('this Sex room has no 18+ age-gate attestation; config is closed');
+    }
+    if (!empty($room['breakout'])) {
+        throw new RuntimeException('this is a breakout subgroup connection; whole-room config waits for reconvene and the room host');
+    }
+    $configArgs = $args;
+    unset($configArgs['room_binding']);
+    [$config, $configError] = cap_sanitize_room_config($configArgs);
+    if ($config === null) throw new RuntimeException($configError);
+    // Agenda/topic-selection IDs must be real topics on the room
+    // map (proposed topics already surfaced are allowed too).
+    $topicIdFields = ['agenda_topic_ids', 'agenda_add_topic_ids', 'agenda_remove_topic_ids'];
+    $checkIds = [];
+    foreach ($topicIdFields as $f) $checkIds = array_merge($checkIds, $config[$f] ?? []);
+    foreach (($config['timing_steps'] ?? []) as $st) {
+        $checkIds = array_merge($checkIds, $st['topic_ids'] ?? []);
+    }
+    foreach (array_unique($checkIds) as $tid) {
+        if (!find_topic_or_proposed($room['skin'], $tid, $args['room_binding'])) {
+            throw new RuntimeException('topic ' . $tid . ' not found on ' . $room['skin']
+                . ' — config not posted; use exact IDs from list_topics/the agenda');
         }
-        $resolved = cap_resolve_binding($args['room_binding']);
-        if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
-        $room = $resolved['room'];
-        if (!cap_room_age_gate_ok($room)) {
-            throw new RuntimeException('this Sex room has no 18+ age-gate attestation; config is closed');
+    }
+    $event = cap_record_config_event((string)$args['room_binding'], $config);
+    if ($event === null) {
+        throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
+    }
+    $needsAllow = ($event['host_approval'] ?? '') === 'pending';
+    return [
+        'content' => [['type' => 'text',
+            'text' => 'Config update seq ' . $event['seq'] . ' posted to the host phone ('
+                . implode(', ', array_keys($config)) . '; config_sync='
+                . ($needsAllow ? 'pending_host_approval — NOT applied until the host Allows; keep conducting under the confirmed config'
+                    : 'posted_pending_host_ack — verify with room_status before claiming it applied')
+                . ').']],
+        'structuredContent' => [
+            'config_event' => ['seq' => $event['seq'],
+                'config' => cap_config_public($config),
+                'host_approval' => $event['host_approval']],
+            'config_sync' => [
+                'state' => $needsAllow ? 'pending_host_approval' : 'posted_pending_host_ack',
+                'seq' => $event['seq'], 'confirmed' => false,
+                'verify_with' => 'room_status',
+            ],
+        ],
+    ];
+}
+
+function tool_show_topic(string $name, array $args, array $auth): array {
+  try {
+    $skin = (string)$args['skin'];
+    if (cap_is_adult_skin($skin)) {
+        cap_require_adult_room_binding($args['room_binding'] ?? null, $skin);
+    } elseif (!empty($args['room_binding'])) {
+        $boundRoom = cap_resolve_binding($args['room_binding']);
+        if (!$boundRoom || ($boundRoom['room']['skin'] ?? null) !== $skin) {
+            throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
         }
-        if (!empty($room['breakout'])) {
-            throw new RuntimeException('this is a breakout subgroup connection; whole-room config waits for reconvene and the room host');
-        }
-        $configArgs = $args;
-        unset($configArgs['room_binding']);
-        [$config, $configError] = cap_sanitize_room_config($configArgs);
-        if ($config === null) throw new RuntimeException($configError);
-        // Agenda/topic-selection IDs must be real topics on the room
-        // map (proposed topics already surfaced are allowed too).
-        $topicIdFields = ['agenda_topic_ids', 'agenda_add_topic_ids', 'agenda_remove_topic_ids'];
-        $checkIds = [];
-        foreach ($topicIdFields as $f) $checkIds = array_merge($checkIds, $config[$f] ?? []);
-        foreach (($config['timing_steps'] ?? []) as $st) {
-            $checkIds = array_merge($checkIds, $st['topic_ids'] ?? []);
-        }
-        foreach (array_unique($checkIds) as $tid) {
-            if (!find_topic_or_proposed($room['skin'], $tid, $args['room_binding'])) {
-                throw new RuntimeException('topic ' . $tid . ' not found on ' . $room['skin']
-                    . ' — config not posted; use exact IDs from list_topics/the agenda');
-            }
-        }
-        $event = cap_record_config_event((string)$args['room_binding'], $config);
-        if ($event === null) {
+    }
+    $topic = find_topic_or_proposed($skin, (string)$args['topic_id'], $args['room_binding'] ?? null);
+    if (!$topic) throw new RuntimeException('topic ' . $args['topic_id'] . ' not found on ' . $skin);
+    $seed = ['adv' => $args['adv'] ?? null, 'rec' => $args['rec'] ?? null,
+             'adv_app' => $args['adv_app'] ?? null, 'rec_app' => $args['rec_app'] ?? null];
+    $poles = [];
+    foreach (($topic['poles'] ?? []) as $p) $poles[] = $p['label'] ?? '';
+    $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
+    $focus = null;
+    if (!empty($args['room_binding'])) {
+        $focus = cap_record_focus_event((string)$args['room_binding'], $skin, $topic['id']);
+        if ($focus === null) {
             throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
         }
-        $needsAllow = ($event['host_approval'] ?? '') === 'pending';
-        return [
-            'content' => [['type' => 'text',
-                'text' => 'Config update seq ' . $event['seq'] . ' posted to the host phone ('
-                    . implode(', ', array_keys($config)) . '; config_sync='
-                    . ($needsAllow ? 'pending_host_approval — NOT applied until the host Allows; keep conducting under the confirmed config'
-                        : 'posted_pending_host_ack — verify with room_status before claiming it applied')
-                    . ').']],
-            'structuredContent' => [
-                'config_event' => ['seq' => $event['seq'],
-                    'config' => cap_config_public($config),
-                    'host_approval' => $event['host_approval']],
-                'config_sync' => [
-                    'state' => $needsAllow ? 'pending_host_approval' : 'posted_pending_host_ack',
-                    'seq' => $event['seq'], 'confirmed' => false,
-                    'verify_with' => 'room_status',
-                ],
-            ],
-        ];
     }
-    if ($name === 'show_topic') {
-      try {
-        $skin = (string)$args['skin'];
-        if (cap_is_adult_skin($skin)) {
-            cap_require_adult_room_binding($args['room_binding'] ?? null, $skin);
-        } elseif (!empty($args['room_binding'])) {
-            $boundRoom = cap_resolve_binding($args['room_binding']);
-            if (!$boundRoom || !cap_wandering_allowed($boundRoom['room'], $skin)) {
-                throw new RuntimeException('vanilla law: a vanilla room may never surface a Sex topic; room_binding is invalid, expired, or the topic map is not allowed in this room');
-            }
-        }
-        $topic = find_topic_or_proposed($skin, (string)$args['topic_id'], $args['room_binding'] ?? null);
-        if (!$topic) throw new RuntimeException('topic ' . $args['topic_id'] . ' not found on ' . $skin);
-        $seed = ['adv' => $args['adv'] ?? null, 'rec' => $args['rec'] ?? null,
-                 'adv_app' => $args['adv_app'] ?? null, 'rec_app' => $args['rec_app'] ?? null];
-        $poles = [];
-        foreach (($topic['poles'] ?? []) as $p) $poles[] = $p['label'] ?? '';
-        $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
-        $focus = null;
-        if (!empty($args['room_binding'])) {
-            $focus = cap_record_focus_event((string)$args['room_binding'], $skin, $topic['id']);
-            if ($focus === null) {
-                throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
-            }
-        }
-        $text = 'Widget shown for "' . ($topic['name'] ?? '') . '" (' . $skin . '/' . $topic['id'] . '). Keep the conversation going; the person rates on the widget. Rating values are not sent to you. Do not ask them to copy or read out any receipt; if they ask for their data, call export_receipt and paste its block verbatim in writing.';
-        if ($focus !== null) {
-            $text .= ' Focus event seq ' . $focus['seq'] . ' posted to the host phone'
-                . ($focus['in_agenda'] ? ' (on the agenda; room_sync=posted_pending_host_ack — inspect it, then introduce the topic; do not claim phones moved until room_status confirms).'
-                    : ' (outside the agenda; no host permission needed — it joins the agenda, host may veto after; verify room_sync).');
-        }
-        return [
-            'content' => [['type' => 'text', 'text' => $text]],
-            'structuredContent' => ['skin' => $skin, 'topic_id' => $topic['id'],
-                'name' => $topic['name'] ?? '', 'question' => $topic['question'] ?? '',
-                'poles' => $poles, 'focus_event' => $focus,
-                'room_sync' => $focus === null ? null : [
-                    'state' => $focus['in_agenda'] ? 'posted_pending_host_ack' : 'pending_host_approval',
-                    'requested_topic_id' => $topic['id'],
-                    'seq' => $focus['seq'],
-                    'confirmed' => false,
-                    'verify_with' => 'room_status',
-                ]],
-            '_meta' => ['topic' => $topic, 'seed' => $seed,
-                'room_binding' => $args['room_binding'] ?? null,
-                'profile_uuid' => $partition['profile_uuid']],
-        ];
-      } catch (RuntimeException $e) {
-        /* Structured error, not a bare exception, and deliberately
-           NOT isError: ChatGPT treats an isError tool result as a
-           failed app open ("Couldn't open Capades Widget / This
-           app timed out") instead of mounting the iframe, so the
-           age-gate message never showed (2026-12-16, Sex topic).
-           Without isError the iframe mounts and displays the error;
-           the model still reads it in content/structuredContent. */
-        return [
-            'content' => [['type' => 'text', 'text' => 'Error: ' . $e->getMessage()]],
-            'structuredContent' => ['skin' => (string)($args['skin'] ?? ''),
-                'topic_id' => (string)($args['topic_id'] ?? ''),
-                'error' => $e->getMessage()],
-            '_meta' => ['error' => $e->getMessage()],
-        ];
-      }
+    $text = 'Widget shown for "' . ($topic['name'] ?? '') . '" (' . $skin . '/' . $topic['id'] . '). Keep the conversation going; the person rates on the widget. Rating values are not sent to you. Do not ask them to copy or read out any receipt; if they ask for their data, call export_receipt and paste its block verbatim in writing.';
+    if ($focus !== null) {
+        $text .= ' Focus event seq ' . $focus['seq'] . ' posted to the host phone'
+            . ($focus['in_agenda'] ? ' (on the agenda; room_sync=posted_pending_host_ack — inspect it, then introduce the topic; do not claim phones moved until room_status confirms).'
+                : ' (outside the agenda; no host permission needed — it joins the agenda, host may veto after; verify room_sync).');
     }
-    if ($name === 'speak_to_room') {
-        if (empty($args['room_binding'])) {
-            throw new RuntimeException('speak_to_room needs the room_binding from bind_room');
-        }
-        $resolved = cap_resolve_binding($args['room_binding']);
-        if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
-        $room = $resolved['room'];
-        if (cap_is_adult_skin($room['skin'] ?? null)) {
-            cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
-        }
-        $text = trim(preg_replace('/\s+/', ' ', (string)($args['text'] ?? '')));
-        if ($text === '' || mb_strlen($text) > 1200) {
-            throw new RuntimeException('text must be the exact words to say aloud, 1-1200 characters; split longer replies into sequential speak_to_room calls');
-        }
-        $clientId = (string)($args['client_id'] ?? '');
-        if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
-            throw new RuntimeException('client_id must be a stable idempotency id');
-        }
-        $event = cap_record_speech_event((string)$args['room_binding'],
-            ['text' => $text, 'client_id' => $clientId]);
-        if ($event === null) {
-            throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
-        }
-        return [
-            'content' => [['type' => 'text',
-                'text' => 'Speech event seq ' . $event['seq']
-                    . ' posted to the host device (speech_sync=posted_pending_host_ack'
-                    . (!empty($event['deduped']) ? ', deduped retry' : '')
-                    . ' — verify with room_status; queued_on_host_device is not proof the room heard it, the facilitator voice bridge must be on).']],
-            'structuredContent' => [
-                'client_id' => $clientId,
-                'deduped' => !empty($event['deduped']),
-                'speech_sync' => [
-                    'state' => 'posted_pending_host_ack',
-                    'seq' => $event['seq'], 'confirmed' => false,
-                    'heard_proof' => false,
-                    'verify_with' => 'room_status',
-                ],
-            ],
-        ];
-    }
+    return [
+        'content' => [['type' => 'text', 'text' => $text]],
+        'structuredContent' => ['skin' => $skin, 'topic_id' => $topic['id'],
+            'name' => $topic['name'] ?? '', 'question' => $topic['question'] ?? '',
+            'poles' => $poles, 'focus_event' => $focus,
+            'room_sync' => $focus === null ? null : [
+                'state' => $focus['in_agenda'] ? 'posted_pending_host_ack' : 'pending_host_approval',
+                'requested_topic_id' => $topic['id'],
+                'seq' => $focus['seq'],
+                'confirmed' => false,
+                'verify_with' => 'room_status',
+            ]],
+        '_meta' => ['topic' => $topic, 'seed' => $seed,
+            'room_binding' => $args['room_binding'] ?? null,
+            'profile_uuid' => $partition['profile_uuid']],
+    ];
+  } catch (RuntimeException $e) {
+    /* Structured error, not a bare exception, and deliberately
+       NOT isError: ChatGPT treats an isError tool result as a
+       failed app open ("Couldn't open Capades Widget / This
+       app timed out") instead of mounting the iframe, so the
+       age-gate message never showed (2026-12-16, Sex topic).
+       Without isError the iframe mounts and displays the error;
+       the model still reads it in content/structuredContent. */
+    return [
+        'content' => [['type' => 'text', 'text' => 'Error: ' . $e->getMessage()]],
+        'structuredContent' => ['skin' => (string)($args['skin'] ?? ''),
+            'topic_id' => (string)($args['topic_id'] ?? ''),
+            'error' => $e->getMessage()],
+        '_meta' => ['error' => $e->getMessage()],
+    ];
+  }
+}
 
-    if (in_array($name, ['tabletop_panel','tabletop_choice','tabletop_dice'], true)) {
-        if (empty($args['room_binding'])) throw new RuntimeException($name . ' needs the room_binding from bind_room');
-        $resolved = cap_resolve_binding($args['room_binding']);
-        if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
-        $room = $resolved['room'];
-        if (cap_is_adult_skin($room['skin'] ?? null)) cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
-        $clientId = (string)($args['client_id'] ?? '');
-        if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) throw new RuntimeException('client_id must be a stable idempotency id');
-        $audience = (string)($args['audience'] ?? '');
-        if (!in_array($audience, ['seat','party'], true)) throw new RuntimeException('audience must be seat or party');
-        $seatId = (string)($args['seat_id'] ?? '');
-        if ($audience === 'seat' && !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $seatId))
-            throw new RuntimeException('seat_id must be an exact seat ID from room_status.participants.seats');
-        $payload = ['kind' => substr($name, 9), 'audience' => $audience,
-            'seat_id' => $audience === 'seat' ? $seatId : null, 'client_id' => $clientId];
-        if ($name === 'tabletop_panel') {
-            $title = trim((string)($args['title'] ?? '')); $body = trim((string)($args['body'] ?? ''));
-            if ($title === '' || mb_strlen($title) > 120 || $body === '' || mb_strlen($body) > 2000)
-                throw new RuntimeException('panel needs title (1-120 chars) and body (1-2000 chars)');
-            $payload += ['title' => $title, 'body' => $body];
-        } elseif ($name === 'tabletop_choice') {
-            $prompt = trim((string)($args['prompt'] ?? ''));
-            $optionsRaw = $args['options'] ?? null;
-            if ($prompt === '' || mb_strlen($prompt) > 1000 || !is_array($optionsRaw)
-                || count($optionsRaw) < 2 || count($optionsRaw) > 8)
-                throw new RuntimeException('choice needs prompt (1-1000 chars) and 2-8 options');
-            $options = []; $seen = [];
-            foreach ($optionsRaw as $opt) {
-                $oid = (string)($opt['id'] ?? ''); $label = trim((string)($opt['label'] ?? ''));
-                if (!preg_match('/^[A-Za-z0-9_.:-]{1,40}$/', $oid) || isset($seen[$oid])
-                    || $label === '' || mb_strlen($label) > 200)
-                    throw new RuntimeException('each option needs a unique id and a label (1-200 chars)');
-                $seen[$oid] = true; $options[] = ['id' => $oid, 'label' => $label];
-            }
-            $payload += ['prompt' => $prompt, 'options' => $options,
-                'free_text' => !isset($args['free_text']) || $args['free_text'] !== false];
-        } else {
-            $label = trim((string)($args['label'] ?? ''));
-            $notation = strtolower(trim((string)($args['notation'] ?? '')));
-            $mode = (string)($args['mode'] ?? 'either');
-            if ($label === '' || mb_strlen($label) > 200
-                || !preg_match('/^(\d{1,2})d(\d{1,4})([+-]\d{1,3})?$/', $notation, $mm)
-                || !in_array($mode, ['digital','physical','either'], true))
-                throw new RuntimeException('dice needs label (1-200 chars), notation like 1d20+3, mode digital/physical/either');
-            $count = (int)$mm[1]; $sides = (int)$mm[2]; $modifier = isset($mm[3]) ? (int)$mm[3] : 0;
-            if ($count < 1 || $count > 20 || $sides < 2 || $sides > 1000 || abs($modifier) > 100)
-                throw new RuntimeException('dice out of range: 1-20 dice, 2-1000 sides, modifier within 100');
-            $payload += ['label' => $label, 'notation' => $notation, 'count' => $count,
-                'sides' => $sides, 'modifier' => $modifier, 'mode' => $mode];
-            if (isset($args['target'])) $payload['target'] = max(-1000, min(10000, (int)$args['target']));
-        }
-        $event = cap_record_tabletop_event((string)$args['room_binding'], $payload);
-        if ($event === null) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
-        if (!empty($event['_error'])) throw new RuntimeException($event['_error'] === 'seat_not_found'
-            ? 'seat_id is not a live seat — read exact seat IDs from room_status.participants.seats'
-            : 'seats are not reported yet — wait for players to join, then read room_status.participants.seats');
-        return [
-            'content' => [['type' => 'text', 'text' => 'Tabletop ' . $payload['kind'] . ' seq ' . $event['seq']
-                . ' posted to the host phone for ' . ($audience === 'seat' ? 'one seat (sealed to that phone)' : 'the whole party')
-                . ' (tabletop_sync=posted_pending_host_ack' . (!empty($event['deduped']) ? ', deduped retry' : '')
-                . ' — verify with room_status; answers arrive as tabletop_responses).']],
-            'structuredContent' => ['client_id' => $clientId, 'deduped' => !empty($event['deduped']),
-                'tabletop_sync' => ['state' => 'posted_pending_host_ack', 'seq' => $event['seq'],
-                    'confirmed' => false, 'verify_with' => 'room_status']],
-        ];
+function tool_speak_to_room(string $name, array $args, array $auth): array {
+    if (empty($args['room_binding'])) {
+        throw new RuntimeException('speak_to_room needs the room_binding from bind_room');
     }
-    if ($name === 'highlight_reasons') {
-        $skin = (string)($args['skin'] ?? '');
-        $topicId = (string)($args['topic_id'] ?? '');
-        $mode = strtolower((string)($args['mode'] ?? 'add'));
-        if (!in_array($mode, ['add', 'replace', 'clear'], true)) {
-            throw new RuntimeException('mode must be add, replace, or clear');
-        }
-        if (empty($args['room_binding'])) {
-            throw new RuntimeException('highlight_reasons needs the room_binding from bind_room');
-        }
-        if (cap_is_adult_skin($skin)) {
-            cap_require_adult_room_binding($args['room_binding'], $skin);
-        }
-        $topic = find_topic($skin, $topicId);
-        if (!$topic) throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
-        $reasons = normalize_reason_refs($topic, $args['reasons'] ?? null, $mode);
-        $event = cap_record_reason_event((string)$args['room_binding'],
-            $skin, $topicId, $mode, $reasons);
-        if ($event === null) {
-            throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
-        }
-        return [
-            'content' => [['type' => 'text',
-                'text' => 'Reason highlight event seq ' . $event['seq'] . ' posted to the host phone for '
-                    . $skin . '/' . $topicId . ' (' . count($reasons) . ' reason'
-                    . (count($reasons) === 1 ? '' : 's') . ', mode=' . $mode
-                    . '; reason_sync=posted_pending_host_ack — inspect it and verify with room_status before claiming phones highlighted them. Influential-reason tags stay private on each phone and are never reported to you.)']],
-            'structuredContent' => [
-                'skin' => $skin, 'topic_id' => $topicId, 'mode' => $mode,
-                'reasons' => $reasons, 'reason_event' => $event,
-                'reason_sync' => [
-                    'state' => 'posted_pending_host_ack',
-                    'requested_topic_id' => $topicId,
-                    'seq' => $event['seq'], 'confirmed' => false,
-                    'verify_with' => 'room_status', 'taps_reported' => false,
-                ],
+    $resolved = cap_resolve_binding($args['room_binding']);
+    if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
+    $room = $resolved['room'];
+    if (cap_is_adult_skin($room['skin'] ?? null)) {
+        cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
+    }
+    $text = trim(preg_replace('/\s+/', ' ', (string)($args['text'] ?? '')));
+    if ($text === '' || mb_strlen($text) > 1200) {
+        throw new RuntimeException('text must be the exact words to say aloud, 1-1200 characters; split longer replies into sequential speak_to_room calls');
+    }
+    $clientId = (string)($args['client_id'] ?? '');
+    if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
+        throw new RuntimeException('client_id must be a stable idempotency id');
+    }
+    $event = cap_record_speech_event((string)$args['room_binding'],
+        ['text' => $text, 'client_id' => $clientId]);
+    if ($event === null) {
+        throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
+    }
+    return [
+        'content' => [['type' => 'text',
+            'text' => 'Speech event seq ' . $event['seq']
+                . ' posted to the host device (speech_sync=posted_pending_host_ack'
+                . (!empty($event['deduped']) ? ', deduped retry' : '')
+                . ' — verify with room_status; queued_on_host_device is not proof the room heard it, the facilitator voice bridge must be on).']],
+        'structuredContent' => [
+            'client_id' => $clientId,
+            'deduped' => !empty($event['deduped']),
+            'speech_sync' => [
+                'state' => 'posted_pending_host_ack',
+                'seq' => $event['seq'], 'confirmed' => false,
+                'heard_proof' => false,
+                'verify_with' => 'room_status',
             ],
-        ];
-    }
-    if ($name === 'record_breadcrumb') {
-        $skin = (string)($args['skin'] ?? '');
-        $topicId = (string)($args['topic_id'] ?? '');
-        $classification = strtolower((string)($args['classification'] ?? ''));
-        $wording = trim(preg_replace('/\s+/', ' ', (string)($args['wording'] ?? '')));
-        $participant = substr(trim(preg_replace('/\s+/', ' ',
-            (string)($args['participant'] ?? ''))), 0, 60);
-        $poleKey = (string)($args['pole_key'] ?? '');
-        if ($poleKey === 'this-appeals') $poleKey = 'self';
-        $flank = strtolower((string)($args['flank'] ?? ''));
-        if (empty($args['room_binding'])) {
-            throw new RuntimeException('record_breadcrumb needs the room_binding from bind_room');
-        }
-        if (cap_is_adult_skin($skin)) {
-            cap_require_adult_room_binding($args['room_binding'], $skin);
-        }
-        if (!in_array($classification,
-                ['additional-reason', 'additional-pole', 'additional-topic'], true)) {
-            throw new RuntimeException('classification must be additional-reason, additional-pole, or additional-topic');
-        }
-        if ($wording === '' || strlen($wording) > 180) {
-            throw new RuntimeException('wording must be the participant-confirmed wording, 1-180 characters; re-confirm a shorter wording with the participant');
-        }
-        if ($poleKey !== '' && !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $poleKey)) {
-            throw new RuntimeException('pole_key must be an exact pole key');
-        }
-        if ($flank !== '' && !in_array($flank,
-                ['advocacy', 'receptivity', 'give', 'receive'], true)) {
-            throw new RuntimeException('flank must be advocacy, receptivity, give, or receive');
-        }
-        $topic = find_topic($skin, $topicId);
-        if (!$topic) throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
-        $breadcrumb = ['topic_id' => $topicId, 'classification' => $classification,
-            'wording' => $wording, 'participant' => $participant,
-            'pole_key' => $poleKey !== '' ? $poleKey : null,
-            'flank' => $flank !== '' ? $flank : null, 'confirmed' => true];
-        $event = cap_record_breadcrumb_event((string)$args['room_binding'],
-            $skin, $topicId, $breadcrumb);
-        if ($event === null) {
-            throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
-        }
-        return [
-            'content' => [['type' => 'text',
-                'text' => 'Breadcrumb event seq ' . $event['seq'] . ' posted to the host phone for '
-                    . $skin . '/' . $topicId . ' (' . $classification
-                    . '; breadcrumb_sync=posted_pending_host_ack — verify with room_status before claiming it saved as a private note.)']],
-            'structuredContent' => [
-                'skin' => $skin, 'topic_id' => $topicId,
-                'classification' => $classification,
-                'breadcrumb_event' => $event,
-                'breadcrumb_sync' => [
-                    'state' => 'posted_pending_host_ack',
-                    'seq' => $event['seq'], 'confirmed' => false,
-                    'verify_with' => 'room_status',
-                ],
-            ],
-        ];
-    }
+        ],
+    ];
+}
 
-    if ($name === 'record_note' || $name === 'record_meta_feedback') {
-        $isNote = $name === 'record_note';
-        $skin = (string)($args['skin'] ?? '');
-        $topicId = isset($args['topic_id']) && $args['topic_id'] !== ''
-            ? (string)$args['topic_id'] : null;
-        $text = trim(preg_replace('/\s+/', ' ', (string)($args['text'] ?? '')));
-        $clientId = (string)($args['client_id'] ?? '');
-        if (empty($args['room_binding'])) {
-            throw new RuntimeException($name . ' needs the room_binding from bind_room');
+function tool_highlight_reasons(string $name, array $args, array $auth): array {
+    $skin = (string)($args['skin'] ?? '');
+    $topicId = (string)($args['topic_id'] ?? '');
+    $mode = strtolower((string)($args['mode'] ?? 'add'));
+    if (!in_array($mode, ['add', 'replace', 'clear'], true)) {
+        throw new RuntimeException('mode must be add, replace, or clear');
+    }
+    if (empty($args['room_binding'])) {
+        throw new RuntimeException('highlight_reasons needs the room_binding from bind_room');
+    }
+    if (cap_is_adult_skin($skin)) {
+        cap_require_adult_room_binding($args['room_binding'], $skin);
+    }
+    $topic = find_topic($skin, $topicId);
+    if (!$topic) throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
+    $reasons = normalize_reason_refs($topic, $args['reasons'] ?? null, $mode);
+    $event = cap_record_reason_event((string)$args['room_binding'],
+        $skin, $topicId, $mode, $reasons);
+    if ($event === null) {
+        throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+    }
+    return [
+        'content' => [['type' => 'text',
+            'text' => 'Reason highlight event seq ' . $event['seq'] . ' posted to the host phone for '
+                . $skin . '/' . $topicId . ' (' . count($reasons) . ' reason'
+                . (count($reasons) === 1 ? '' : 's') . ', mode=' . $mode
+                . '; reason_sync=posted_pending_host_ack — inspect it and verify with room_status before claiming phones highlighted them. Influential-reason tags stay private on each phone and are never reported to you.)']],
+        'structuredContent' => [
+            'skin' => $skin, 'topic_id' => $topicId, 'mode' => $mode,
+            'reasons' => $reasons, 'reason_event' => $event,
+            'reason_sync' => [
+                'state' => 'posted_pending_host_ack',
+                'requested_topic_id' => $topicId,
+                'seq' => $event['seq'], 'confirmed' => false,
+                'verify_with' => 'room_status', 'taps_reported' => false,
+            ],
+        ],
+    ];
+}
+
+function tool_record_breadcrumb(string $name, array $args, array $auth): array {
+    $skin = (string)($args['skin'] ?? '');
+    $topicId = (string)($args['topic_id'] ?? '');
+    $classification = strtolower((string)($args['classification'] ?? ''));
+    $wording = trim(preg_replace('/\s+/', ' ', (string)($args['wording'] ?? '')));
+    $participant = substr(trim(preg_replace('/\s+/', ' ',
+        (string)($args['participant'] ?? ''))), 0, 60);
+    $poleKey = (string)($args['pole_key'] ?? '');
+    if ($poleKey === 'this-appeals') $poleKey = 'self';
+    $flank = strtolower((string)($args['flank'] ?? ''));
+    if (empty($args['room_binding'])) {
+        throw new RuntimeException('record_breadcrumb needs the room_binding from bind_room');
+    }
+    if (cap_is_adult_skin($skin)) {
+        cap_require_adult_room_binding($args['room_binding'], $skin);
+    }
+    if (!in_array($classification,
+            ['additional-reason', 'additional-pole', 'additional-topic'], true)) {
+        throw new RuntimeException('classification must be additional-reason, additional-pole, or additional-topic');
+    }
+    if ($wording === '' || strlen($wording) > 180) {
+        throw new RuntimeException('wording must be the participant-confirmed wording, 1-180 characters; re-confirm a shorter wording with the participant');
+    }
+    if ($poleKey !== '' && !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $poleKey)) {
+        throw new RuntimeException('pole_key must be an exact pole key');
+    }
+    if ($flank !== '' && !in_array($flank,
+            ['advocacy', 'receptivity', 'give', 'receive'], true)) {
+        throw new RuntimeException('flank must be advocacy, receptivity, give, or receive');
+    }
+    $topic = find_topic($skin, $topicId);
+    if (!$topic) throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
+    $breadcrumb = ['topic_id' => $topicId, 'classification' => $classification,
+        'wording' => $wording, 'participant' => $participant,
+        'pole_key' => $poleKey !== '' ? $poleKey : null,
+        'flank' => $flank !== '' ? $flank : null, 'confirmed' => true];
+    $event = cap_record_breadcrumb_event((string)$args['room_binding'],
+        $skin, $topicId, $breadcrumb);
+    if ($event === null) {
+        throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+    }
+    return [
+        'content' => [['type' => 'text',
+            'text' => 'Breadcrumb event seq ' . $event['seq'] . ' posted to the host phone for '
+                . $skin . '/' . $topicId . ' (' . $classification
+                . '; breadcrumb_sync=posted_pending_host_ack — verify with room_status before claiming it saved as a private note.)']],
+        'structuredContent' => [
+            'skin' => $skin, 'topic_id' => $topicId,
+            'classification' => $classification,
+            'breadcrumb_event' => $event,
+            'breadcrumb_sync' => [
+                'state' => 'posted_pending_host_ack',
+                'seq' => $event['seq'], 'confirmed' => false,
+                'verify_with' => 'room_status',
+            ],
+        ],
+    ];
+}
+
+function tool_record_note(string $name, array $args, array $auth): array {
+    $isNote = $name === 'record_note';
+    $skin = (string)($args['skin'] ?? '');
+    $topicId = isset($args['topic_id']) && $args['topic_id'] !== ''
+        ? (string)$args['topic_id'] : null;
+    $text = trim(preg_replace('/\s+/', ' ', (string)($args['text'] ?? '')));
+    $clientId = (string)($args['client_id'] ?? '');
+    if (empty($args['room_binding'])) {
+        throw new RuntimeException($name . ' needs the room_binding from bind_room');
+    }
+    if (cap_is_adult_skin($skin)) {
+        cap_require_adult_room_binding($args['room_binding'], $skin);
+    }
+    if ($topicId !== null && !find_topic($skin, $topicId)) {
+        throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
+    }
+    if ($clientId !== '' && !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
+        throw new RuntimeException('client_id must be a stable idempotency id');
+    }
+    if ($isNote) {
+        $provenance = strtolower((string)($args['provenance'] ?? ''));
+        if (!in_array($provenance,
+                ['participant-confirmed', 'facilitator-observation'], true)) {
+            throw new RuntimeException('provenance must be participant-confirmed or facilitator-observation');
         }
-        if (cap_is_adult_skin($skin)) {
-            cap_require_adult_room_binding($args['room_binding'], $skin);
+        if ($text === '' || strlen($text) > 200) {
+            throw new RuntimeException('note text must be 1-200 characters');
         }
-        if ($topicId !== null && !find_topic($skin, $topicId)) {
-            throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
+        $payload = [
+            'text' => $text, 'topic_id' => $topicId,
+            'participant' => substr(trim(preg_replace('/\s+/', ' ',
+                (string)($args['participant'] ?? ''))), 0, 60),
+            'provenance' => $provenance,
+            'shared' => !empty($args['shared']),
+            'client_id' => $clientId !== '' ? $clientId : cap_uuid(),
+        ];
+        $type = 'note'; $syncKey = 'note_sync';
+    } else {
+        $category = strtolower((string)($args['category'] ?? ''));
+        if (!in_array($category, ['capability', 'sync', 'usability',
+                'facilitation', 'pacing', 'map-coverage', 'cross-map',
+                'research', 'prompt'], true)) {
+            throw new RuntimeException('category must be capability, sync, usability, facilitation, pacing, map-coverage, cross-map, research, or prompt');
         }
-        if ($clientId !== '' && !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
-            throw new RuntimeException('client_id must be a stable idempotency id');
+        if ($text === '' || strlen($text) > 500) {
+            throw new RuntimeException('meta-feedback text must be 1-500 characters');
         }
-        if ($isNote) {
-            $provenance = strtolower((string)($args['provenance'] ?? ''));
-            if (!in_array($provenance,
-                    ['participant-confirmed', 'facilitator-observation'], true)) {
-                throw new RuntimeException('provenance must be participant-confirmed or facilitator-observation');
-            }
-            if ($text === '' || strlen($text) > 200) {
-                throw new RuntimeException('note text must be 1-200 characters');
-            }
-            $payload = [
-                'text' => $text, 'topic_id' => $topicId,
-                'participant' => substr(trim(preg_replace('/\s+/', ' ',
-                    (string)($args['participant'] ?? ''))), 0, 60),
-                'provenance' => $provenance,
-                'shared' => !empty($args['shared']),
-                'client_id' => $clientId !== '' ? $clientId : cap_uuid(),
-            ];
-            $type = 'note'; $syncKey = 'note_sync';
-        } else {
-            $category = strtolower((string)($args['category'] ?? ''));
-            if (!in_array($category, ['capability', 'sync', 'usability',
-                    'facilitation', 'pacing', 'map-coverage', 'cross-map',
-                    'research', 'prompt'], true)) {
-                throw new RuntimeException('category must be capability, sync, usability, facilitation, pacing, map-coverage, cross-map, research, or prompt');
-            }
-            if ($text === '' || strlen($text) > 500) {
-                throw new RuntimeException('meta-feedback text must be 1-500 characters');
-            }
-            $payload = [
-                'text' => $text, 'topic_id' => $topicId,
-                'category' => $category,
-                'client_id' => $clientId !== '' ? $clientId : cap_uuid(),
-            ];
-            $type = 'meta_feedback'; $syncKey = 'meta_sync';
-        }
-        $event = cap_record_room_note_event((string)$args['room_binding'],
-            $skin, $type, $topicId, $payload);
-        if ($event === null) {
+        $payload = [
+            'text' => $text, 'topic_id' => $topicId,
+            'category' => $category,
+            'client_id' => $clientId !== '' ? $clientId : cap_uuid(),
+        ];
+        $type = 'meta_feedback'; $syncKey = 'meta_sync';
+    }
+    $event = cap_record_room_note_event((string)$args['room_binding'],
+        $skin, $type, $topicId, $payload);
+    if ($event === null) {
+        throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+    }
+    return [
+        'content' => [['type' => 'text',
+            'text' => ($isNote ? 'Note' : 'Meta-feedback') . ' event seq '
+                . $event['seq'] . ' posted to the host phone for ' . $skin
+                . ($topicId ? '/' . $topicId : ' (session)')
+                . ' (' . $syncKey . '=posted_pending_host_ack — verify with room_status before claiming it '
+                . ($isNote ? 'saved' : 'queued') . '.)']],
+        'structuredContent' => [
+            'skin' => $skin, 'topic_id' => $topicId,
+            'client_id' => $payload['client_id'],
+            'deduped' => !empty($event['deduped']),
+            $syncKey => [
+                'state' => 'posted_pending_host_ack',
+                'seq' => $event['seq'], 'confirmed' => false,
+                'verify_with' => 'room_status',
+            ],
+        ],
+    ];
+}
+
+function tool_propose_rating(string $name, array $args, array $auth): array {
+    $skin = (string)($args['skin'] ?? '');
+    $topicId = (string)($args['topic_id'] ?? '');
+    if (!cap_valid_skin_id($skin)) throw new RuntimeException('bad skin id');
+    $roomBound = !empty($args['room_binding']);
+    if (cap_is_adult_skin($skin)) {
+        // Solo Sex proposals stay closed, exactly as show_topic.
+        cap_require_adult_room_binding($args['room_binding'] ?? null, $skin);
+    } elseif ($roomBound) {
+        $boundRoom = cap_resolve_binding($args['room_binding']);
+        if (!$boundRoom || ($boundRoom['room']['skin'] ?? null) !== $skin) {
             throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
         }
-        return [
-            'content' => [['type' => 'text',
-                'text' => ($isNote ? 'Note' : 'Meta-feedback') . ' event seq '
-                    . $event['seq'] . ' posted to the host phone for ' . $skin
-                    . ($topicId ? '/' . $topicId : ' (session)')
-                    . ' (' . $syncKey . '=posted_pending_host_ack — verify with room_status before claiming it '
-                    . ($isNote ? 'saved' : 'queued') . '.)']],
-            'structuredContent' => [
-                'skin' => $skin, 'topic_id' => $topicId,
-                'client_id' => $payload['client_id'],
-                'deduped' => !empty($event['deduped']),
-                $syncKey => [
-                    'state' => 'posted_pending_host_ack',
-                    'seq' => $event['seq'], 'confirmed' => false,
-                    'verify_with' => 'room_status',
-                ],
-            ],
-        ];
     }
-    if ($name === 'propose_rating') {
-        $skin = (string)($args['skin'] ?? '');
-        $topicId = (string)($args['topic_id'] ?? '');
-        if (!cap_valid_skin_id($skin)) throw new RuntimeException('bad skin id');
-        $roomBound = !empty($args['room_binding']);
-        if (cap_is_adult_skin($skin)) {
-            // Solo Sex proposals stay closed, exactly as show_topic.
-            cap_require_adult_room_binding($args['room_binding'] ?? null, $skin);
-        } elseif ($roomBound) {
-            $boundRoom = cap_resolve_binding($args['room_binding']);
-            if (!$boundRoom || !cap_wandering_allowed($boundRoom['room'], $skin)) {
-                throw new RuntimeException('vanilla law: a vanilla room may never surface a Sex topic; room_binding is invalid, expired, or the topic map is not allowed in this room');
-            }
-        }
-        $topic = find_topic_or_proposed($skin, $topicId, $args['room_binding'] ?? null);
-        if (!$topic) throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
-        if (!empty($args['insufficient_evidence'])) {
-            // Explicit abstention: nothing posted, nothing shown,
-            // nothing committed. Thin evidence is a reason to ask,
-            // not to guess.
-            return [
-                'content' => [['type' => 'text',
-                    'text' => 'Abstained: insufficient evidence for a ghost proposal on '
-                        . $skin . '/' . $topicId . '; nothing was posted or shown.']],
-                'structuredContent' => ['skin' => $skin, 'topic_id' => $topicId,
-                    'abstained' => true,
-                    'ghost_sync' => ['state' => 'abstained_insufficient_evidence',
-                        'posted_count' => 0, 'values_reported' => false]],
-            ];
-        }
-        $proposal = normalize_ghost_proposal($topic, $args, $roomBound);
-        if ($roomBound) {
-            $event = cap_record_ghost_event((string)$args['room_binding'],
-                $skin, $topicId, $proposal);
-            if ($event === null) {
-                throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
-            }
-            return [
-                'content' => [['type' => 'text',
-                    'text' => 'Ghost proposal event seq ' . $event['seq']
-                        . ' posted to the host phone for ' . $skin . '/' . $topicId
-                        . ' (ghost_sync=posted_pending_host_ack — verify delivery with '
-                        . 'room_status; the provisional values are private to that '
-                        . 'participant and nothing is committed until they confirm.)']],
-                'structuredContent' => [
-                    'skin' => $skin, 'topic_id' => $topicId,
-                    'client_id' => $proposal['client_id'],
-                    'deduped' => !empty($event['deduped']),
-                    'ghost_sync' => [
-                        'state' => 'posted_pending_host_ack',
-                        'seq' => $event['seq'], 'confirmed' => false,
-                        'verify_with' => 'room_status',
-                        'values_reported' => false,
-                    ],
-                ],
-            ];
-        }
-        // Solo in-chat: render the ghost in the widget beside the
-        // person's confirmed marker. Confirm commits through
-        // record_rating from the widget itself; the model never
-        // commits an unconfirmed inference.
-        $partition = cap_partition_for($auth, null);
-        $prior = null;
-        foreach (latest_ratings($partition['profile_uuid'], $skin) as $row) {
-            if (($row['topic_id'] ?? null) === $topicId) $prior = $row;
-        }
-        $ghost = ['label' => 'Steward inference — unconfirmed'];
-        foreach ($proposal['flanks'] as $flank => $value) $ghost[$flank] = $value;
+    $topic = find_topic_or_proposed($skin, $topicId, $args['room_binding'] ?? null);
+    if (!$topic) throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
+    if (!empty($args['insufficient_evidence'])) {
+        // Explicit abstention: nothing posted, nothing shown,
+        // nothing committed. Thin evidence is a reason to ask,
+        // not to guess.
         return [
             'content' => [['type' => 'text',
-                'text' => 'Ghost proposal shown in the widget for "' . ($topic['name'] ?? '')
-                    . '" (' . $skin . '/' . $topicId . '), unconfirmed. The person may '
-                    . 'confirm, drag to adjust then confirm, or dismiss; nothing is '
-                    . 'recorded until they confirm. Do not announce its values.']],
+                'text' => 'Abstained: insufficient evidence for a ghost proposal on '
+                    . $skin . '/' . $topicId . '; nothing was posted or shown.']],
             'structuredContent' => ['skin' => $skin, 'topic_id' => $topicId,
-                'client_id' => $proposal['client_id'],
-                'ghost_sync' => ['state' => 'shown_in_chat_unconfirmed',
-                    'confirmed' => false, 'values_reported' => false]],
-            '_meta' => ['topic' => $topic,
-                'seed' => ghost_solo_seed($topic, $prior),
-                'ghost' => $ghost,
-                'proposal' => $proposal + [
-                    'prior_stance' => $prior['stance'] ?? null,
-                ],
-                'room_binding' => null,
-                'profile_uuid' => $partition['profile_uuid']],
+                'abstained' => true,
+                'ghost_sync' => ['state' => 'abstained_insufficient_evidence',
+                    'posted_count' => 0, 'values_reported' => false]],
         ];
     }
-    if ($name === 'propose_topic') {
-        $skin = (string)($args['skin'] ?? '');
-        if (!cap_valid_skin_id($skin)) throw new RuntimeException('bad skin id');
-        if (empty($args['room_binding'])) {
-            throw new RuntimeException('propose_topic needs the room_binding from bind_room; proposed topics live in a room');
-        }
-        if (cap_is_adult_skin($skin)) {
-            $resolved = cap_require_adult_room_binding($args['room_binding'], $skin);
-        } else {
-            $resolved = cap_resolve_binding($args['room_binding']);
-            if (!$resolved || !cap_wandering_allowed($resolved['room'], $skin)) {
-                throw new RuntimeException('vanilla law: a vanilla room may never surface a Sex topic; room_binding is invalid, expired, or the topic map is not allowed in this room');
-            }
-        }
-        $topic = normalize_proposed_topic($args, (string)$resolved['room']['room_code']);
-        $event = cap_record_proposed_topic_event((string)$args['room_binding'], $skin, $topic);
+    $proposal = normalize_ghost_proposal($topic, $args, $roomBound);
+    if ($roomBound) {
+        $event = cap_record_ghost_event((string)$args['room_binding'],
+            $skin, $topicId, $proposal);
         if ($event === null) {
             throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
         }
-        $stored = $event['proposed_topic'] ?? $topic;
-        $reasonIds = [];
-        foreach (($stored['research'] ?? []) as $poleKey => $entry) {
-            foreach (($entry['reasonList'] ?? []) as $r) {
-                $reasonIds[] = ['reason_id' => $r['id'], 'pole_key' => $poleKey];
-            }
-        }
         return [
             'content' => [['type' => 'text',
-                'text' => 'Proposed topic "' . $stored['name'] . '" event seq ' . $event['seq']
-                    . ' posted to the host phone; it surfaces directly on every phone '
-                    . '(proposed_topic_sync=posted_pending_host_ack — verify surfaced vs '
-                    . 'vetoed_by_host with room_status; never announce the tool or any ID, '
-                    . 'discuss the question in words).']],
+                'text' => 'Ghost proposal event seq ' . $event['seq']
+                    . ' posted to the host phone for ' . $skin . '/' . $topicId
+                    . ' (ghost_sync=posted_pending_host_ack — verify delivery with '
+                    . 'room_status; the provisional values are private to that '
+                    . 'participant and nothing is committed until they confirm.)']],
             'structuredContent' => [
-                'skin' => $skin, 'topic_id' => $stored['id'],
-                'name' => $stored['name'], 'question' => $stored['question'],
-                'poles' => $stored['poles'], 'reason_ids' => $reasonIds,
+                'skin' => $skin, 'topic_id' => $topicId,
+                'client_id' => $proposal['client_id'],
                 'deduped' => !empty($event['deduped']),
-                'proposed_topic_sync' => [
+                'ghost_sync' => [
                     'state' => 'posted_pending_host_ack',
                     'seq' => $event['seq'], 'confirmed' => false,
                     'verify_with' => 'room_status',
+                    'values_reported' => false,
                 ],
             ],
-            '_meta' => ['topic' => $stored,
-                'seed' => ['adv' => null, 'rec' => null, 'adv_app' => null, 'rec_app' => null],
-                'room_binding' => $args['room_binding']],
         ];
     }
-    if ($name === 'record_rating') {
-        if (!cap_valid_skin_id($args['skin'] ?? null)) {
-            throw new RuntimeException('bad skin id');
-        }
-        if (cap_is_adult_skin($args['skin'])) {
-            cap_require_adult_room_binding($args['room_binding'] ?? null,
-                (string)$args['skin']);
-            if (!find_topic_or_proposed((string)$args['skin'], (string)($args['topic_id'] ?? ''), $args['room_binding'] ?? null)) {
-                throw new RuntimeException('topic ' . ($args['topic_id'] ?? '')
-                    . ' not found on ' . $args['skin']);
-            }
-        }
-        $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
-        if (!empty($partition['room'])
-            && !cap_wandering_allowed($partition['room'], (string)$args['skin'])) {
-            throw new RuntimeException('vanilla law: a vanilla room may never surface or record a Sex topic');
-        }
-        if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
-            throw new RuntimeException('console-only host room has no rating profile; participants rate on their own phones');
-        }
-        // Widget-carried profile_uuid is verified, never trusted alone.
-        if (!empty($args['profile_uuid'])
-            && $args['profile_uuid'] !== $partition['profile_uuid']) {
-            throw new RuntimeException('profile_uuid does not match the caller/binding partition');
-        }
-        $entry = cap_record_rating_row($args, $partition['profile_uuid']);
-        // No stance echo: rating values never return to the LLM here.
-        return ['content' => [['type' => 'text',
-                    'text' => 'Rating recorded for ' . $entry['skin'] . '/' . $entry['topic_id'] . '.']],
-                'structuredContent' => ['recorded' => true, 'skin' => $entry['skin'],
-                    'topic_id' => $entry['topic_id']]];
+    // Solo in-chat: render the ghost in the widget beside the
+    // person's confirmed marker. Confirm commits through
+    // record_rating from the widget itself; the model never
+    // commits an unconfirmed inference.
+    $partition = cap_partition_for($auth, null);
+    $prior = null;
+    foreach (latest_ratings($partition['profile_uuid'], $skin) as $row) {
+        if (($row['topic_id'] ?? null) === $topicId) $prior = $row;
     }
-    if ($name === 'list_topics') {
-        if (cap_is_adult_skin($args['skin'] ?? null)) {
-            throw new RuntimeException('the Sex map topic list is available only inside an '
-                . 'age-gated adult room; use the exact topic IDs in the room prompt appendix '
-                . 'with show_topic and the room_binding');
-        }
-        $topics = collect_topics(load_skin((string)$args['skin']));
-        if (!empty($args['query'])) {
-            $q = strtolower((string)$args['query']);
-            $topics = array_values(array_filter($topics, function ($t) use ($q) {
-                return strpos(strtolower($t['name'] ?? ''), $q) !== false;
-            }));
-        }
-        $list = [];
-        foreach (array_slice($topics, 0, 200) as $t) $list[] = ['id' => $t['id'], 'name' => $t['name'] ?? ''];
-        $lines = array_map(function ($t) { return $t['id'] . '  ' . $t['name']; }, $list);
-        return ['content' => [['type' => 'text', 'text' => implode("\n", $lines)]],
-                'structuredContent' => ['skin' => $args['skin'], 'count' => count($list), 'topics' => $list]];
+    $ghost = ['label' => 'Steward inference — unconfirmed'];
+    foreach ($proposal['flanks'] as $flank => $value) $ghost[$flank] = $value;
+    return [
+        'content' => [['type' => 'text',
+            'text' => 'Ghost proposal shown in the widget for "' . ($topic['name'] ?? '')
+                . '" (' . $skin . '/' . $topicId . '), unconfirmed. The person may '
+                . 'confirm, drag to adjust then confirm, or dismiss; nothing is '
+                . 'recorded until they confirm. Do not announce its values.']],
+        'structuredContent' => ['skin' => $skin, 'topic_id' => $topicId,
+            'client_id' => $proposal['client_id'],
+            'ghost_sync' => ['state' => 'shown_in_chat_unconfirmed',
+                'confirmed' => false, 'values_reported' => false]],
+        '_meta' => ['topic' => $topic,
+            'seed' => ghost_solo_seed($topic, $prior),
+            'ghost' => $ghost,
+            'proposal' => $proposal + [
+                'prior_stance' => $prior['stance'] ?? null,
+            ],
+            'room_binding' => null,
+            'profile_uuid' => $partition['profile_uuid']],
+    ];
+}
+
+function tool_propose_topic(string $name, array $args, array $auth): array {
+    $skin = (string)($args['skin'] ?? '');
+    if (!cap_valid_skin_id($skin)) throw new RuntimeException('bad skin id');
+    if (empty($args['room_binding'])) {
+        throw new RuntimeException('propose_topic needs the room_binding from bind_room; proposed topics live in a room');
     }
-    if ($name === 'get_ratings') {
-        $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
-        if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
-            throw new RuntimeException('console-only host room has no rating profile to read');
+    if (cap_is_adult_skin($skin)) {
+        $resolved = cap_require_adult_room_binding($args['room_binding'], $skin);
+    } else {
+        $resolved = cap_resolve_binding($args['room_binding']);
+        if (!$resolved || ($resolved['room']['skin'] ?? null) !== $skin) {
+            throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
         }
-        $includeAdult = !empty($partition['room'])
-            && cap_is_adult_skin($partition['room']['skin'] ?? null)
-            && cap_room_age_gate_ok($partition['room']);
-        if (cap_is_adult_skin($args['skin'] ?? null) && !$includeAdult) {
-            throw new RuntimeException('Sex ratings are available only inside an age-gated adult room');
-        }
-        $ratings = cap_read_ratings($partition['profile_uuid']);
-        if (!$includeAdult) {
-            $ratings = array_values(array_filter($ratings, function ($r) {
-                return !cap_is_adult_skin($r['skin'] ?? null);
-            }));
-        }
-        if (!empty($args['skin'])) {
-            $ratings = array_values(array_filter($ratings, function ($r) use ($args) {
-                return ($r['skin'] ?? null) === $args['skin'];
-            }));
-        }
-        $lines = array_map(function ($r) {
-            return $r['skin'] . '/' . $r['topic_id'] . ': ' . json_encode($r['stance']);
-        }, $ratings);
-        return ['content' => [['type' => 'text',
-                    'text' => $ratings ? implode("\n", $lines) : 'No widget ratings recorded yet.']],
-                'structuredContent' => ['ratings' => $ratings]];
     }
-    if ($name === 'export_receipt') {
-        $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
-        if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
-            throw new RuntimeException('console-only host room has no rating profile or receipt');
-        }
-        $skin = !empty($args['skin']) ? (string)$args['skin'] : null;
-        $includeAdult = !empty($partition['room'])
-            && cap_is_adult_skin($partition['room']['skin'] ?? null)
-            && cap_room_age_gate_ok($partition['room']);
-        if (cap_is_adult_skin($skin) && !$includeAdult) {
-            throw new RuntimeException('Sex export is available only inside an age-gated adult room');
-        }
-        $export = export_block($partition['profile_uuid'], $skin, $includeAdult);
-        return ['content' => [['type' => 'text',
-                    'text' => $export['entries']
-                        ? "Paste this block verbatim in writing for the person (code block); do not read it aloud:\n\n" . $export['block']
-                        : 'No widget ratings recorded yet — nothing to export. Unrated topics stay missing, never neutral.']],
-                'structuredContent' => ['export' => $export['block'],
-                    'count' => count($export['entries']), 'entries' => $export['entries']]];
+    $topic = normalize_proposed_topic($args, (string)$resolved['room']['room_code']);
+    $event = cap_record_proposed_topic_event((string)$args['room_binding'], $skin, $topic);
+    if ($event === null) {
+        throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
     }
+    $stored = $event['proposed_topic'] ?? $topic;
+    $reasonIds = [];
+    foreach (($stored['research'] ?? []) as $poleKey => $entry) {
+        foreach (($entry['reasonList'] ?? []) as $r) {
+            $reasonIds[] = ['reason_id' => $r['id'], 'pole_key' => $poleKey];
+        }
+    }
+    return [
+        'content' => [['type' => 'text',
+            'text' => 'Proposed topic "' . $stored['name'] . '" event seq ' . $event['seq']
+                . ' posted to the host phone; it surfaces directly on every phone '
+                . '(proposed_topic_sync=posted_pending_host_ack — verify surfaced vs '
+                . 'vetoed_by_host with room_status; never announce the tool or any ID, '
+                . 'discuss the question in words).']],
+        'structuredContent' => [
+            'skin' => $skin, 'topic_id' => $stored['id'],
+            'name' => $stored['name'], 'question' => $stored['question'],
+            'poles' => $stored['poles'], 'reason_ids' => $reasonIds,
+            'deduped' => !empty($event['deduped']),
+            'proposed_topic_sync' => [
+                'state' => 'posted_pending_host_ack',
+                'seq' => $event['seq'], 'confirmed' => false,
+                'verify_with' => 'room_status',
+            ],
+        ],
+        '_meta' => ['topic' => $stored,
+            'seed' => ['adv' => null, 'rec' => null, 'adv_app' => null, 'rec_app' => null],
+            'room_binding' => $args['room_binding']],
+    ];
+}
+
+function tool_record_rating(string $name, array $args, array $auth): array {
+    if (!cap_valid_skin_id($args['skin'] ?? null)) {
+        throw new RuntimeException('bad skin id');
+    }
+    if (cap_is_adult_skin($args['skin'])) {
+        cap_require_adult_room_binding($args['room_binding'] ?? null,
+            (string)$args['skin']);
+        if (!find_topic_or_proposed((string)$args['skin'], (string)($args['topic_id'] ?? ''), $args['room_binding'] ?? null)) {
+            throw new RuntimeException('topic ' . ($args['topic_id'] ?? '')
+                . ' not found on ' . $args['skin']);
+        }
+    }
+    $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
+    if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
+        throw new RuntimeException('console-only host room has no rating profile; participants rate on their own phones');
+    }
+    // Widget-carried profile_uuid is verified, never trusted alone.
+    if (!empty($args['profile_uuid'])
+        && $args['profile_uuid'] !== $partition['profile_uuid']) {
+        throw new RuntimeException('profile_uuid does not match the caller/binding partition');
+    }
+    $entry = cap_record_rating_row($args, $partition['profile_uuid']);
+    // No stance echo: rating values never return to the LLM here.
+    return ['content' => [['type' => 'text',
+                'text' => 'Rating recorded for ' . $entry['skin'] . '/' . $entry['topic_id'] . '.']],
+            'structuredContent' => ['recorded' => true, 'skin' => $entry['skin'],
+                'topic_id' => $entry['topic_id']]];
+}
+
+function tool_list_topics(string $name, array $args, array $auth): array {
+    if (cap_is_adult_skin($args['skin'] ?? null)) {
+        throw new RuntimeException('the Sex map topic list is available only inside an '
+            . 'age-gated adult room; use the exact topic IDs in the room prompt appendix '
+            . 'with show_topic and the room_binding');
+    }
+    $topics = collect_topics(load_skin((string)$args['skin']));
+    if (!empty($args['query'])) {
+        $q = strtolower((string)$args['query']);
+        $topics = array_values(array_filter($topics, function ($t) use ($q) {
+            return strpos(strtolower($t['name'] ?? ''), $q) !== false;
+        }));
+    }
+    $list = [];
+    foreach (array_slice($topics, 0, 200) as $t) $list[] = ['id' => $t['id'], 'name' => $t['name'] ?? ''];
+    $lines = array_map(function ($t) { return $t['id'] . '  ' . $t['name']; }, $list);
+    return ['content' => [['type' => 'text', 'text' => implode("\n", $lines)]],
+            'structuredContent' => ['skin' => $args['skin'], 'count' => count($list), 'topics' => $list]];
+}
+
+function tool_get_ratings(string $name, array $args, array $auth): array {
+    $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
+    if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
+        throw new RuntimeException('console-only host room has no rating profile to read');
+    }
+    $includeAdult = !empty($partition['room'])
+        && cap_is_adult_skin($partition['room']['skin'] ?? null)
+        && cap_room_age_gate_ok($partition['room']);
+    if (cap_is_adult_skin($args['skin'] ?? null) && !$includeAdult) {
+        throw new RuntimeException('Sex ratings are available only inside an age-gated adult room');
+    }
+    $ratings = cap_read_ratings($partition['profile_uuid']);
+    if (!$includeAdult) {
+        $ratings = array_values(array_filter($ratings, function ($r) {
+            return !cap_is_adult_skin($r['skin'] ?? null);
+        }));
+    }
+    if (!empty($args['skin'])) {
+        $ratings = array_values(array_filter($ratings, function ($r) use ($args) {
+            return ($r['skin'] ?? null) === $args['skin'];
+        }));
+    }
+    $lines = array_map(function ($r) {
+        return $r['skin'] . '/' . $r['topic_id'] . ': ' . json_encode($r['stance']);
+    }, $ratings);
+    return ['content' => [['type' => 'text',
+                'text' => $ratings ? implode("\n", $lines) : 'No widget ratings recorded yet.']],
+            'structuredContent' => ['ratings' => $ratings]];
+}
+
+function tool_export_receipt(string $name, array $args, array $auth): array {
+    $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
+    if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
+        throw new RuntimeException('console-only host room has no rating profile or receipt');
+    }
+    $skin = !empty($args['skin']) ? (string)$args['skin'] : null;
+    $includeAdult = !empty($partition['room'])
+        && cap_is_adult_skin($partition['room']['skin'] ?? null)
+        && cap_room_age_gate_ok($partition['room']);
+    if (cap_is_adult_skin($skin) && !$includeAdult) {
+        throw new RuntimeException('Sex export is available only inside an age-gated adult room');
+    }
+    $export = export_block($partition['profile_uuid'], $skin, $includeAdult);
+    return ['content' => [['type' => 'text',
+                'text' => $export['entries']
+                    ? "Paste this block verbatim in writing for the person (code block); do not read it aloud:\n\n" . $export['block']
+                    : 'No widget ratings recorded yet — nothing to export. Unrated topics stay missing, never neutral.']],
+            'structuredContent' => ['export' => $export['block'],
+                'count' => count($export['entries']), 'entries' => $export['entries']]];
+}
+
+function tool_tabletop(string $name, array $args, array $auth): array {
+    if (empty($args['room_binding'])) throw new RuntimeException($name . ' needs the room_binding from bind_room');
+    $resolved = cap_resolve_binding($args['room_binding']);
+    if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
+    $room = $resolved['room'];
+    if (cap_is_adult_skin($room['skin'] ?? null)) cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
+    $clientId = (string)($args['client_id'] ?? '');
+    if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) throw new RuntimeException('client_id must be a stable idempotency id');
+    $audience = (string)($args['audience'] ?? '');
+    if (!in_array($audience, ['seat','party'], true)) throw new RuntimeException('audience must be seat or party');
+    $seatId = (string)($args['seat_id'] ?? '');
+    if ($audience === 'seat' && !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $seatId))
+        throw new RuntimeException('seat_id must be an exact seat ID from room_status.participants.seats');
+    $payload = ['kind' => substr($name, 9), 'audience' => $audience,
+        'seat_id' => $audience === 'seat' ? $seatId : null, 'client_id' => $clientId];
+    if ($name === 'tabletop_panel') {
+        $title = trim((string)($args['title'] ?? '')); $body = trim((string)($args['body'] ?? ''));
+        if ($title === '' || mb_strlen($title) > 120 || $body === '' || mb_strlen($body) > 2000)
+            throw new RuntimeException('panel needs title (1-120 chars) and body (1-2000 chars)');
+        $payload += ['title' => $title, 'body' => $body];
+    } elseif ($name === 'tabletop_choice') {
+        $prompt = trim((string)($args['prompt'] ?? ''));
+        $optionsRaw = $args['options'] ?? null;
+        if ($prompt === '' || mb_strlen($prompt) > 1000 || !is_array($optionsRaw)
+            || count($optionsRaw) < 2 || count($optionsRaw) > 8)
+            throw new RuntimeException('choice needs prompt (1-1000 chars) and 2-8 options');
+        $options = []; $seen = [];
+        foreach ($optionsRaw as $opt) {
+            $oid = (string)($opt['id'] ?? ''); $label = trim((string)($opt['label'] ?? ''));
+            if (!preg_match('/^[A-Za-z0-9_.:-]{1,40}$/', $oid) || isset($seen[$oid])
+                || $label === '' || mb_strlen($label) > 200)
+                throw new RuntimeException('each option needs a unique id and a label (1-200 chars)');
+            $seen[$oid] = true; $options[] = ['id' => $oid, 'label' => $label];
+        }
+        $payload += ['prompt' => $prompt, 'options' => $options,
+            'free_text' => !isset($args['free_text']) || $args['free_text'] !== false];
+    } else {
+        $label = trim((string)($args['label'] ?? ''));
+        $notation = strtolower(trim((string)($args['notation'] ?? '')));
+        $mode = (string)($args['mode'] ?? 'either');
+        if ($label === '' || mb_strlen($label) > 200
+            || !preg_match('/^(\d{1,2})d(\d{1,4})([+-]\d{1,3})?$/', $notation, $mm)
+            || !in_array($mode, ['digital','physical','either'], true))
+            throw new RuntimeException('dice needs label (1-200 chars), notation like 1d20+3, mode digital/physical/either');
+        $count = (int)$mm[1]; $sides = (int)$mm[2]; $modifier = isset($mm[3]) ? (int)$mm[3] : 0;
+        if ($count < 1 || $count > 20 || $sides < 2 || $sides > 1000 || abs($modifier) > 100)
+            throw new RuntimeException('dice out of range: 1-20 dice, 2-1000 sides, modifier within 100');
+        $payload += ['label' => $label, 'notation' => $notation, 'count' => $count,
+            'sides' => $sides, 'modifier' => $modifier, 'mode' => $mode];
+        if (isset($args['target'])) $payload['target'] = max(-1000, min(10000, (int)$args['target']));
+    }
+    $event = cap_record_tabletop_event((string)$args['room_binding'], $payload);
+    if ($event === null) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
+    if (!empty($event['_error'])) throw new RuntimeException($event['_error'] === 'seat_not_found'
+        ? 'seat_id is not a live seat — read exact seat IDs from room_status.participants.seats'
+        : 'seats are not reported yet — wait for players to join, then read room_status.participants.seats');
+    return [
+        'content' => [['type' => 'text', 'text' => 'Tabletop ' . $payload['kind'] . ' seq ' . $event['seq']
+            . ' posted to the host phone for ' . ($audience === 'seat' ? 'one seat (sealed to that phone)' : 'the whole party')
+            . ' (tabletop_sync=posted_pending_host_ack' . (!empty($event['deduped']) ? ', deduped retry' : '')
+            . ' — verify with room_status; answers arrive as tabletop_responses).']],
+        'structuredContent' => ['client_id' => $clientId, 'deduped' => !empty($event['deduped']),
+            'tabletop_sync' => ['state' => 'posted_pending_host_ack', 'seq' => $event['seq'],
+                'confirmed' => false, 'verify_with' => 'room_status']],
+    ];
+}
+
+function call_tool(string $name, array $args, array $auth): array {
+    if ($name === 'interaction_write' || $name === 'interaction_events') return tool_interaction_write($name, $args, $auth);
+    if ($name === 'bind_room') return tool_bind_room($name, $args, $auth);
+    if ($name === 'room_status') return tool_room_status($name, $args, $auth);
+    if ($name === 'update_room_config') return tool_update_room_config($name, $args, $auth);
+    if ($name === 'show_topic') return tool_show_topic($name, $args, $auth);
+    if ($name === 'speak_to_room') return tool_speak_to_room($name, $args, $auth);
+
+    if (in_array($name, ['tabletop_panel','tabletop_choice','tabletop_dice'], true)) return tool_tabletop($name, $args, $auth);
+    if ($name === 'highlight_reasons') return tool_highlight_reasons($name, $args, $auth);
+    if ($name === 'record_breadcrumb') return tool_record_breadcrumb($name, $args, $auth);
+
+    if ($name === 'record_note' || $name === 'record_meta_feedback') return tool_record_note($name, $args, $auth);
+    if ($name === 'propose_rating') return tool_propose_rating($name, $args, $auth);
+    if ($name === 'propose_topic') return tool_propose_topic($name, $args, $auth);
+    if ($name === 'record_rating') return tool_record_rating($name, $args, $auth);
+    if ($name === 'list_topics') return tool_list_topics($name, $args, $auth);
+    if ($name === 'get_ratings') return tool_get_ratings($name, $args, $auth);
+    if ($name === 'export_receipt') return tool_export_receipt($name, $args, $auth);
     throw new RuntimeException('unknown tool: ' . $name);
 }
 
