@@ -8350,6 +8350,7 @@
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
             else if (t.matches("[data-room-facilitator-bridge]")) toggleFacilitatorBridge();
             else if (t.matches("[data-room-mcp-copy]")) copyMcpPrompt(card);
+            else if (t.matches("[data-room-interview-me]")) copyMcpPrompt(card);
             else if (t.matches("[data-room-mcp-stop]")) {
                 closeMcpBindingServer();
                 stopMcpBinding("Chat AI disconnected by the host. The room itself stays open.");
@@ -11038,6 +11039,7 @@
             '<p class="safety-hint" data-room-mcp-status>' + esc(mcpStatusText()) + "</p>" +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn primary" data-room-mcp-copy title="Copies the facilitator prompt and connects the chat AI automatically if needed. Paste it into a chat whose host account has the Capades connector." data-ui-tooltip="Connects automatically; paste into your chat AI.">Copy prompt for AI</button>' +
+            '<button type="button" class="action-btn primary" data-room-interview-me title="Interview Me over MCP: copies the facilitator prompt bound to this room. Paste it into your chat AI." data-ui-tooltip="Copies the MCP-bound interview prompt.">Interview Me</button>' +
             '<button type="button" class="action-btn" data-room-mcp-stop' +
             (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + ">Disconnect chat AI</button>" +
             "</div>" +
