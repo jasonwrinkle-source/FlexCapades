@@ -176,8 +176,9 @@
         // untouched flank diffs clean and is never rewritten:
         // unrated flanks report their rendered defaults (triangle
         // thirds at intensity 70, compass centre, zeros elsewhere);
-        // polygon reports are sign-normalized (radar magnitudes,
-        // triangle sign-of-sum times magnitudes).
+        // radar reports are signed per spoke (Batch 4 validation:
+        // magnitudes discarded opposition); triangle reports are
+        // sign-of-sum times magnitudes.
         function reportedRaw(bag) {
           var out = {};
           if (!bag) {
@@ -191,7 +192,7 @@
           keys.forEach(function(k) { sum += Number(bag[k]) || 0; });
           keys.forEach(function(k) {
             var v = Number(bag[k]) || 0;
-            out[k] = isRadar ? Math.abs(v)
+            out[k] = isRadar ? v
               : shape === "triangle" ? (sum < 0 ? -Math.abs(v) : Math.abs(v))
               : v;
           });

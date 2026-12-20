@@ -1218,12 +1218,18 @@ function render(container, topic, topicId, state, opts) {
         };
       }
       if (isRadar) {
+        /* Signed spokes (Batch 4 validation, 2026-12-20): a spoke
+           value is the pole's own signed rating, so approval of one
+           pole and opposition to another survive seeding, display,
+           and save. The old magnitude-only state discarded every
+           negative sign (80, -40, 0, 100, 70 seeded at intensity 80
+           reported back 64, 32, 0, 80, 56). Intensity stays a shared
+           scale on top; seeded pole values are already scaled, so
+           with no appetite seed the identity intensity is 100. */
         var seeded = vals.some(function (v) { return v != null; });
-        var rv = vals.map(function (v) { return clamp(Math.abs(v || 0), 0, 100); });
-        var strongest = rv.reduce(function (a, b) { return Math.max(a, b); }, 0);
         return {
-          vals: rv,
-          intensity: appSeed != null ? appSeed : seeded ? strongest : fallbackIntensity,
+          vals: vals.map(function (v) { return clamp(v || 0, -100, 100); }),
+          intensity: appSeed != null ? appSeed : seeded ? 100 : fallbackIntensity,
           rated: true
         };
       }
@@ -1541,7 +1547,7 @@ function render(container, topic, topicId, state, opts) {
         var st = shapeState[f[0]];
         ctx.beginPath();
         V.forEach(function (v, k) {
-          var s = clamp(st.vals[k], 0, 100) / 100;
+          var s = clamp(st.vals[k], -100, 100) / 100;
           var x = cx + (v.x - cx) * s, y = cy + (v.y - cy) * s;
           if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         });
@@ -1552,13 +1558,15 @@ function render(container, topic, topicId, state, opts) {
         ctx.stroke();
         if (mode === f[0]) {
           V.forEach(function (v, k) {
-            var s = clamp(st.vals[k], 0, 100) / 100;
+            var s = clamp(st.vals[k], -100, 100) / 100;
             ctx.beginPath();
             ctx.arc(cx + (v.x - cx) * s, cy + (v.y - cy) * s, 7, 0, 2 * Math.PI);
-            ctx.fillStyle = poleColor(k);
+            /* Negative spoke: point sits across the centre from its
+               pole; hollow handle so opposition reads at a glance. */
+            ctx.fillStyle = st.vals[k] < 0 ? "#ffffff" : poleColor(k);
             ctx.fill();
             ctx.lineWidth = 1.6;
-            ctx.strokeStyle = "#ffffff";
+            ctx.strokeStyle = st.vals[k] < 0 ? poleColor(k) : "#ffffff";
             ctx.stroke();
           });
         }
@@ -1717,11 +1725,11 @@ function render(container, topic, topicId, state, opts) {
           var RV = radarVertices(), cx = RV[0].cx, cy = RV[0].cy;
           ctx.beginPath();
           RV.forEach(function (vertex, k) {
-            var scale = clamp(Math.abs(ghost.poles[k]), 0, 100) / 100;
+            var scale = clamp(ghost.poles[k], -100, 100) / 100;
             var x = cx + (vertex.x - cx) * scale;
             var y = cy + (vertex.y - cy) * scale;
             if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-            var confirmedScale = clamp(shapeState[flank].vals[k], 0, 100) / 100;
+            var confirmedScale = clamp(shapeState[flank].vals[k], -100, 100) / 100;
             ctx.moveTo(cx + (vertex.x - cx) * confirmedScale,
               cy + (vertex.y - cy) * confirmedScale);
             ctx.lineTo(x, y);
@@ -1834,7 +1842,7 @@ function render(container, topic, topicId, state, opts) {
       } else if (isRadar) {
         var RV = radarVertices(), v = RV[drag.vertex];
         var dot = (pt.x - v.cx) * Math.cos(v.angle) + (pt.y - v.cy) * Math.sin(v.angle);
-        shapeState[mode].vals[drag.vertex] = clamp(Math.round(dot / v.r * 100), 0, 100);
+        shapeState[mode].vals[drag.vertex] = clamp(Math.round(dot / v.r * 100), -100, 100);
         draw();
       } else {
         var sq = compassSquare();
@@ -1857,7 +1865,7 @@ function render(container, topic, topicId, state, opts) {
         var V = radarVertices();
         var best = 0, bestD = Infinity;
         V.forEach(function (v, k) {
-          var s = clamp(shapeState[mode].vals[k], 0, 100) / 100;
+          var s = clamp(shapeState[mode].vals[k], -100, 100) / 100;
           var d = Math.hypot(pt.x - (v.cx + (v.x - v.cx) * s), pt.y - (v.cy + (v.y - v.cy) * s));
           if (d < bestD) { bestD = d; best = k; }
         });
