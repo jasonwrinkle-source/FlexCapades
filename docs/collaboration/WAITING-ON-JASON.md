@@ -2,11 +2,11 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-20 (Clawdia holds closeout, Jason order do mine today). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason. Case-first + Steward Phase A+B landed 2026-12-17, Sex/Nous carries landed, Batch 2 closed, Batch 5 implemented, Oikos hybrid validated; fresh package 2026-12-19_1842 built/hosted 2026-12-19 from current main incl. Batch 3 + MCP recipient queues (16/16 gates, skin-sync 27/27, MD5 bc566013b4ccbf0cc5d0099913601ea5); supersedes 1025/1815, do not pull those. LiveKit loader/Batch 6/Sentinel ride next package.
+Last updated: 2026-12-20 16:44 CST (Jason accepted six+Philia+Tech recommendations 1-3). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason. Case-first + Steward Phase A+B landed 2026-12-17, Sex/Nous carries landed, Batch 2 closed, Batch 5 implemented, Oikos hybrid validated; fresh package 2026-12-19_1842 built/hosted 2026-12-19 from current main incl. Batch 3 + MCP recipient queues (16/16 gates, skin-sync 27/27, MD5 bc566013b4ccbf0cc5d0099913601ea5); supersedes 1025/1815, do not pull those. LiveKit loader/Batch 6/Sentinel ride next package.
 
 ## Needs you now
 
-- **Deploy pull** -- package 2026-12-20_0956 is superseded by later merges (canonical description, Discord remainder, conversation edges/Pause, hotlist test fix, and more) — **do not pull 0956** or anything older. A fresh package is built only on Jason's word; say the word and agents build current main for one pull. Nothing else is Jason's on deploy.
+- **Deploy pull** -- **do not pull build 1530** (Responsa Confidant/Companion mode-brief group leak) or 0956/older. Jason ruled 2026-12-20 16:44: one package after six+Philia+Tech integration and Responsa leak fix merges/validates; agents build then for one pull, nothing else Jason's on deploy.
 
 ## Someday — no clock on any of these
 
@@ -26,7 +26,7 @@ Last updated: 2026-12-20 (Clawdia holds closeout, Jason order do mine today). Ba
 - Group strength alignment: min-of-bests merged to main 2026-12-20 after YoBiche revalidation PASS — ships in fresh package on your word; nothing on Jason.
 - Philiacapades subdomain: Jason wired philia.capades.io 2026-12-20, verified serving the picker 09:50 CST — wiring hold closed, nothing on Jason. Skin landing selection awaits the Philiacapades build/revision.
 - Five new skins (Labor/Kin/Soma/Topo/Thana): independent review + verification done (all revise), targeted fixes filed; Chatterine-Research reverifies Dec 27, your acceptance after — nothing on you now.
-- Six + Philiacapades revisions filed draft #50; YoBiche validates check 2026-12-22; acceptance after — nothing on you now.
+- Six + Philiacapades + Tech module ACCEPTED by Jason 2026-12-20 16:44 with remaining thin labelled; second grounding pass running, final integration after it returns/YoBiche revalidates, Tech existing eight archetypes rated; package once after integration + Responsa leak fix — nothing on you now.
 - Discord go-live ordered by Jason 2026-12-20 12:28 CST: remainder merged, bot on YoBiche's VM; YoBiche installs TTS, restarts, runs test-guild pass, check 2026-12-21 reconciles/reports — nothing due from you.
 - LiveKit voice-token/privacy validation: YoBiche validates, check 2026-12-22 reconciles/reports — nothing on Jason.
 - LiveKit facilitator worker: built real (not mocks), YoBiche validates, check 2026-12-23 reconciles — nothing on Jason now; real-phone proof someday, above.
