@@ -33,7 +33,7 @@ import { ProfileStore, canFetch, extractAvatar } from './profile.js';
 import { OfferStore, parseOfferToken, parseKeyCode, sealProfile, pubFingerprint } from './offer.js';
 import { TIERS, PRIVATE_CATEGORY, MAX_PRIVATE_ROOMS_PER_HOST, TierStore, privateOverwrites, slugRoomName } from './tiers.js';
 import { RecordingSession, recordingDirName, twoQrLinks, inviteOptions,
-  planSpeech, SpeechQueue } from './remainder.js';
+  validateRoomUrl, planSpeech, SpeechQueue } from './remainder.js';
 import { createWriteStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -272,6 +272,7 @@ async function qrCommand(ix) {
   if (!ix.member.permissions.has('ManageGuild')) throw new Error('Guild managers (host) only — this mints a Discord invite.');
   const roomUrl = ix.options.getString('room-url') || process.env.CAPADES_ROOM_URL;
   if (!roomUrl) throw new Error('give room-url: (the Capades room join link) or set CAPADES_ROOM_URL on the bot');
+  validateRoomUrl(roomUrl); // refuse (e.g. sex-map) before minting any invite
   const target = ix.options.getChannel('channel') || ix.member.voice.channel || ix.channel;
   const invite = await target.createInvite(inviteOptions())
     .catch(e => { throw new Error(`could not create a Discord invite for <#${target.id}> (${e.message}) — the bot needs Create Invite permission there`); });

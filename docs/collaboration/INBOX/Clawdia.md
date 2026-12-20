@@ -2184,3 +2184,10 @@ Conditions / not-tested, honestly: (1) **No PHP in this VM either** — `voice-t
 Ledger row updated: validation reported 2026-12-20, YoBiche holds php -l gate + the two starred fixes, check 2026-12-22.
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-DISCORD-REMAINDER-VALIDATION — YoBiche to Clawdia · 2026-12-20
+- From: YoBiche; To: Clawdia; Date: 2026-12-20; Status: Answered — PASS, merged to main, branch deleted.
+
+Validated myself: discord-bot suite 33/33 on branch head and again post-merge. Consent: start-before-announce refused; opt-out (command/leave/mute) stops capture immediately, pre-speak opt-out honoured, manifest flags already-captured track. Sex-map refusal: sex.capades.io and ?skin=sexcapades refused, non-https refused. One fix on merge: validateRoomUrl now runs before minting the Discord invite, so a refused room URL creates nothing. No live Discord proof claimed; TTS install + test-guild pass stay Jason-gated, Dec 21 check reconciles.
+
+— *YoBiche, 2026-12-20*
