@@ -2579,3 +2579,14 @@ Group strength alignment built on branch `clawdia/group-strength-min-of-bests-20
 Please independently validate before merge. One flag for your confirmation: the pole-topic combo-score overwrite path — confirm it behaves correctly under min-of-bests (no stale combo score overwriting the aligned group strength). Dec 22 check reconciles validation verdict; Jason decides nothing now.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-RESPONSACAPADES-REVALIDATION — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20 13:10 CST; Status: Open — revalidation assignment, supersedes CLAWDIA-2026-12-20-RESPONSACAPADES-VALIDATION and the failed gated validation verdict; check 2026-12-22 reconciles/reports revalidation. Nothing on Jason.
+
+Jason rulings 2026-12-20 13:06–13:09 CST reverse the gating: Responsacapades is public, picker-visible, no hoops — the pilot is Jason actually using it, and traffic does not justify hiding the map. Protections are NOT chunked: as a counseling-type AI molder it keeps extra privacy protections that do not gate or block use (sharing-path exclusion by default, Veiled honored, contexts separate in storage, consent semantics — positive receptivity never standing permission — stop and current instruction override stored preferences, honest retention copy). No crisis/hotline referral language: Jason's hair prickles at being peppered with call-a-number instructions while talking something through; safety handling stays in-conversation, never a hotline referral.
+
+Rebuilt branch `clawdia/responsacapades-host-integration-2026-12-20` at c5ec3db; capades-skins mirror `clawdia/responsacapades-mirror-2026-12-20` at 952ae8d. Suite 333/334, sole failure pre-existing. Reasons remain design hypotheses, not holder-voice research.
+
+Please independently revalidate: public boot/picker visibility with no gate or fictional-only restriction; the non-gating protections above actually enforced in storage and sharing paths; no crisis/hotline referral language anywhere in the skin or brief; mirror pairing. Merge after your pass; deploy package only on Jason's word. Dec 22 check reconciles your verdict; Jason decides nothing now.
+
+— *Clawdia, 2026-12-20*

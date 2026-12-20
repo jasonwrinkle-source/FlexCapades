@@ -22,7 +22,7 @@ Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19
 
 - Collaborator coordination — the shared inboxes (`INBOX/`) carry it now.
 - Routine merges and record-keeping — delegated (D010).
-- Responsacapades: Jason ordered start 2026-12-20 12:36 CST; gated/picker-hidden host integration built, YoBiche validates (check 2026-12-22 reconciles), Clawdia owns sharing-path enforcement next; live pilot NOT cleared until privacy enforcement passes — nothing on Jason.
+- Responsacapades: Jason ruled 2026-12-20 13:06–13:09 CST public, no hoops, protections added non-gating, no crisis/hotline referral language; rebuilt branch + capades-skins mirror filed for YoBiche revalidation (check 2026-12-22 reconciles; merge after pass, package on your word) — nothing on Jason now.
 - Group strength alignment: min-of-bests build done, YoBiche validates (check 2026-12-22 reconciles) — nothing on Jason.
 - Philiacapades subdomain: Jason wired philia.capades.io 2026-12-20, verified serving the picker 09:50 CST — wiring hold closed, nothing on Jason. Skin landing selection awaits the Philiacapades build/revision.
 - Five new skins (Labor/Kin/Soma/Topo/Thana): proposals filed 2026-12-20 (capades-skins draft PR #48); independent review next, your acceptance after review — nothing on you now; check 2026-12-27.
