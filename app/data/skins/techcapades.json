@@ -4999,6 +4999,1540 @@
      }
     }
    ]
+  },
+  {
+   "id": "xtec07",
+   "name": "Everyday tools",
+   "about": "Repair, delegation and household control: what ordinary tools should let us do, and what we keep doing ourselves.",
+   "topics": [
+    {
+     "id": "xte0041",
+     "name": "A second life",
+     "question": "How strongly do you favor trying a repair before upgrading a still useful device?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "second-life",
+       "label": "A second life"
+      },
+      {
+       "key": "replace-with-new",
+       "label": "Replace with new"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor trying a repair before upgrading a still useful device?",
+      "poles": [
+       {
+        "label": "A second life",
+        "text": "I favor trying a repair before upgrading a still useful device."
+       },
+       {
+        "label": "Replace with new",
+        "text": "I favor replacing with new."
+       }
+      ]
+     },
+     "research": {
+      "second-life": {
+       "reasons": "I want to keep useful material out of the waste stream; A repair can cost less than a replacement",
+       "statistic": "No reliable statistic found.",
+       "move": "A new device would use far less energy. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0001:second-life#1",
+         "text": "I want to keep useful material out of the waste stream",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0001:second-life#2",
+         "text": "A repair can cost less than a replacement",
+         "source": "research"
+        }
+       ]
+      },
+      "replace-with-new": {
+       "reasons": "Replacing a very old fridge can make sense because newer models are much more energy efficient; Out of warranty, I buy new once a repair exceeds roughly 40% of a new appliance's cost; Partway into a difficult DIY dryer teardown, I was ready to quit and lean toward buying new",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0041:replace-with-new#1",
+         "text": "Replacing a very old fridge can make sense because newer models are much more energy efficient.",
+         "source": "holder-voice: https://www.bogleheads.org/forum/viewtopic.php?t=106958"
+        },
+        {
+         "id": "R:xte0041:replace-with-new#2",
+         "text": "Out of warranty, I buy new once a repair exceeds roughly 40% of a new appliance's cost.",
+         "source": "holder-voice: https://www.bogleheads.org/forum/viewtopic.php?t=465096&sid=1624ec660462710e5cb4ec2c2325bb6d&view=print"
+        },
+        {
+         "id": "R:xte0041:replace-with-new#3",
+         "text": "Partway into a difficult DIY dryer teardown, I was ready to quit and lean toward buying new.",
+         "source": "holder-voice: https://www.bogleheads.org/forum/viewtopic.php?t=465096&sid=1624ec660462710e5cb4ec2c2325bb6d&view=print"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0042",
+     "name": "Repair together",
+     "question": "How strongly do you favor taking a broken item to a community repair event?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "repair-together",
+       "label": "Repair together"
+      },
+      {
+       "key": "professional-service",
+       "label": "Professional service"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor taking a broken item to a community repair event?",
+      "poles": [
+       {
+        "label": "Repair together",
+        "text": "I favor taking a broken item to a community repair event."
+       },
+       {
+        "label": "Professional service",
+        "text": "I favor professional service over repairing together."
+       }
+      ]
+     },
+     "research": {
+      "repair-together": {
+       "reasons": "I can draw on repair skills I lack at home; Taking it there shows that repair matters to me; I like being part of a movement that keeps things in use; The café has materials I would have trouble sourcing on my own",
+       "statistic": "No reliable statistic found.",
+       "move": "A shop could finish the job today. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0002:repair-together#1",
+         "text": "I can draw on repair skills I lack at home",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0002:repair-together#2",
+         "text": "Taking it there shows that repair matters to me",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0002:repair-together#3",
+         "text": "I like being part of a movement that keeps things in use",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0002:repair-together#4",
+         "text": "The café has materials I would have trouble sourcing on my own",
+         "source": "research"
+        }
+       ]
+      },
+      "professional-service": {
+       "reasons": "Professionals carry liability insurance and callback guarantees that my own mistakes do not; I would rather pay a professional than spend my free time on repair work I do not enjoy; Misdiagnosing a repair myself can mean paying for the wrong part and then the service call anyway",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0042:professional-service#1",
+         "text": "Professionals carry liability insurance and callback guarantees that my own mistakes do not.",
+         "source": "holder-voice: https://www.emersonus.com/blog/emerson-thermostat-troubleshooting-and-other-repairs-diy-vs-professional-costs-119.html"
+        },
+        {
+         "id": "R:xte0042:professional-service#2",
+         "text": "I would rather pay a professional than spend my free time on repair work I do not enjoy.",
+         "source": "holder-voice: https://www.bogleheads.org/forum/viewtopic.php?p=3258401&sid=68b57b8fb2eb818781f95b7afc12b327"
+        },
+        {
+         "id": "R:xte0042:professional-service#3",
+         "text": "Misdiagnosing a repair myself can mean paying for the wrong part and then the service call anyway.",
+         "source": "holder-voice: https://www.emersonus.com/blog/emerson-thermostat-troubleshooting-and-other-repairs-diy-vs-professional-costs-119.html"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0043",
+     "name": "Opening the case",
+     "question": "How strongly do you favor taking a working device apart to understand it?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "opening-the-case",
+       "label": "Opening the case"
+      },
+      {
+       "key": "sealed-for-safety",
+       "label": "Sealed for safety"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor taking a working device apart to understand it?",
+      "poles": [
+       {
+        "label": "Opening the case",
+        "text": "I favor taking a working device apart to understand it."
+       },
+       {
+        "label": "Sealed for safety",
+        "text": "I favor sealed devices I cannot open."
+       }
+      ]
+     },
+     "research": {
+      "opening-the-case": {
+       "reasons": "I learn how components fit together; Curiosity makes the investigation worthwhile",
+       "statistic": "No reliable statistic found.",
+       "move": "Opening the case could leave visible marks. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0004:opening-the-case#1",
+         "text": "I learn how components fit together",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0004:opening-the-case#2",
+         "text": "Curiosity makes the investigation worthwhile",
+         "source": "research"
+        }
+       ]
+      },
+      "sealed-for-safety": {
+       "reasons": "I value a sealed phone being water- and dust-proof for beach use and accidental drops; A sealed phone can be smaller, waterproof and made from premium materials; that tradeoff is worth it to me; Opening a sealed phone can compromise its water resistance, and repair-caused damage can affect warranty coverage",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0043:sealed-for-safety#1",
+         "text": "I value a sealed phone being water- and dust-proof for beach use and accidental drops.",
+         "source": "holder-voice: https://ausdroid.net/news/review/2013/10/28/sony-xperia-z-ultra-review/?amp"
+        },
+        {
+         "id": "R:xte0043:sealed-for-safety#2",
+         "text": "A sealed phone can be smaller, waterproof and made from premium materials; that tradeoff is worth it to me.",
+         "source": "holder-voice: https://www.howtogeek.com/342204/phones-are-better-without-removable-batteries/"
+        },
+        {
+         "id": "R:xte0043:sealed-for-safety#3",
+         "text": "Opening a sealed phone can compromise its water resistance, and repair-caused damage can affect warranty coverage.",
+         "source": "holder-voice: https://mycellphonerepairs.com/what-to-do-when-a-diy-phone-repair-causes-problems/"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0044",
+     "name": "Personal modifications",
+     "question": "How strongly do you favor adapting equipment to fit a particular task?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "personal-modifications",
+       "label": "Personal modifications"
+      },
+      {
+       "key": "as-designed",
+       "label": "As designed"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor adapting equipment to fit a particular task?",
+      "poles": [
+       {
+        "label": "Personal modifications",
+        "text": "I favor adapting equipment to fit a particular task."
+       },
+       {
+        "label": "As designed",
+        "text": "I favor using it exactly as designed."
+       }
+      ]
+     },
+     "research": {
+      "personal-modifications": {
+       "reasons": "A standard design may miss my needs; I enjoy making something distinctly mine",
+       "statistic": "No reliable statistic found.",
+       "move": "My changes make it harder for someone else to use. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0005:personal-modifications#1",
+         "text": "A standard design may miss my needs",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0005:personal-modifications#2",
+         "text": "I enjoy making something distinctly mine",
+         "source": "research"
+        }
+       ]
+      },
+      "as-designed": {
+       "reasons": "The engineers checked their math and stress-tested prototypes; modifying puts me in the engineer's chair; If a modification causes a failure, the warranty may not cover that repair; I do not want a project; 'it just works' is the whole point",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0044:as-designed#1",
+         "text": "The engineers checked their math and stress-tested prototypes; modifying puts me in the engineer's chair.",
+         "source": "holder-voice: https://forums.aaca.org/topic/302633-this-just-ruined-my-day/"
+        },
+        {
+         "id": "R:xte0044:as-designed#2",
+         "text": "If a modification causes a failure, the warranty may not cover that repair.",
+         "source": "holder-voice: https://www.nerdwallet.com/auto-loans/learn/what-voids-a-car-warranty"
+        },
+        {
+         "id": "R:xte0044:as-designed#3",
+         "text": "I do not want a project; 'it just works' is the whole point.",
+         "source": "holder-voice: https://dreaming3d.net/blogs/news/3d-printers-that-just-work-out-of-the-box"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0045",
+     "name": "Upgrading one part",
+     "question": "How strongly do you favor choosing equipment with interchangeable parts?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "upgrading-one-part",
+       "label": "Upgrading one part"
+      },
+      {
+       "key": "whole-new-device",
+       "label": "A whole new device"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor choosing equipment with interchangeable parts?",
+      "poles": [
+       {
+        "label": "Upgrading one part",
+        "text": "I favor choosing equipment with interchangeable parts."
+       },
+       {
+        "label": "A whole new device",
+        "text": "I favor replacing the whole device."
+       }
+      ]
+     },
+     "research": {
+      "upgrading-one-part": {
+       "reasons": "I can keep the parts that still serve me; I can change one feature as my needs evolve",
+       "statistic": "No reliable statistic found.",
+       "move": "A new component requires a different connection. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0007:upgrading-one-part#1",
+         "text": "I can keep the parts that still serve me",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0007:upgrading-one-part#2",
+         "text": "I can change one feature as my needs evolve",
+         "source": "research"
+        }
+       ]
+      },
+      "whole-new-device": {
+       "reasons": "When a PC's CPU bottlenecks it and the motherboard platform has moved on, I prefer a whole new PC; A new device comes with a manufacturer's warranty and customer support, and that peace of mind matters; Gutting a PC's core to upgrade it can stop being worth the hassle versus buying new",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0045:whole-new-device#1",
+         "text": "When a PC's CPU bottlenecks it and the motherboard platform has moved on, I prefer a whole new PC.",
+         "source": "holder-voice: https://Www.Pocket-Lint.com/how-i-know-when-to-upgrade-my-pc-or-buy-new/"
+        },
+        {
+         "id": "R:xte0045:whole-new-device#2",
+         "text": "A new device comes with a manufacturer's warranty and customer support, and that peace of mind matters.",
+         "source": "holder-voice: https://www.infotechinc.net/new-computer-or-new-hardware-upgrade-which-is-right-for-you/"
+        },
+        {
+         "id": "R:xte0045:whole-new-device#3",
+         "text": "Gutting a PC's core to upgrade it can stop being worth the hassle versus buying new.",
+         "source": "holder-voice: https://Www.Pocket-Lint.com/how-i-know-when-to-upgrade-my-pc-or-buy-new/"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0046",
+     "name": "A familiar tool",
+     "question": "How strongly do you favor keeping a familiar device when a newer model is available?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "familiar-tool",
+       "label": "A familiar tool"
+      },
+      {
+       "key": "newest-tool",
+       "label": "The newest tool"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor keeping a familiar device when a newer model is available?",
+      "poles": [
+       {
+        "label": "A familiar tool",
+        "text": "I favor keeping a familiar device when a newer model is available."
+       },
+       {
+        "label": "The newest tool",
+        "text": "I favor the newest tool available."
+       }
+      ]
+     },
+     "research": {
+      "familiar-tool": {
+       "reasons": "I already know how to get what I need from it; Learning new controls would take time away from the task",
+       "statistic": "No reliable statistic found.",
+       "move": "The familiar device loses support. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0010:familiar-tool#1",
+         "text": "I already know how to get what I need from it",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0010:familiar-tool#2",
+         "text": "Learning new controls would take time away from the task",
+         "source": "research"
+        }
+       ]
+      },
+      "newest-tool": {
+       "reasons": "Trying new tools early has replaced parts of my stack with gains in efficiency, capability or delight; Familiarity can masquerade as professionalism; I should ask whether I am protecting quality or just habit; I love being an early adopter and am not afraid to make mistakes while trying new tools",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0046:newest-tool#1",
+         "text": "Trying new tools early has replaced parts of my stack with gains in efficiency, capability or delight.",
+         "source": "holder-voice: https://www.gerarddawson.com/p/3-reasons-to-be-an-early-adopter"
+        },
+        {
+         "id": "R:xte0046:newest-tool#2",
+         "text": "Familiarity can masquerade as professionalism; I should ask whether I am protecting quality or just habit.",
+         "source": "holder-voice: https://www.linkedin.com/pulse/early-adoption-fine-art-breaking-things-sean-eagle-kvlqf"
+        },
+        {
+         "id": "R:xte0046:newest-tool#3",
+         "text": "I love being an early adopter and am not afraid to make mistakes while trying new tools.",
+         "source": "holder-voice: https://www.linkedin.com/pulse/linkedin-live-my-first-month-erin-l-"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0047",
+     "name": "A say in selection",
+     "question": "How strongly do you favor letting the person using an assistive device lead its selection?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "say-in-selection",
+       "label": "A say in selection"
+      },
+      {
+       "key": "experts-choose",
+       "label": "Experts choose"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor letting the person using an assistive device lead its selection?",
+      "poles": [
+       {
+        "label": "A say in selection",
+        "text": "I favor letting the person using an assistive device lead its selection."
+       },
+       {
+        "label": "Experts choose",
+        "text": "I favor experts choosing the tool."
+       }
+      ]
+     },
+     "research": {
+      "say-in-selection": {
+       "reasons": "I know which barriers matter in my day; A device I dislike may sit unused; My needs may change after I start using it",
+       "statistic": "No reliable statistic found.",
+       "move": "The most comfortable choice needs frequent repairs. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0013:say-in-selection#1",
+         "text": "I know which barriers matter in my day",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0013:say-in-selection#2",
+         "text": "A device I dislike may sit unused",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0013:say-in-selection#3",
+         "text": "My needs may change after I start using it",
+         "source": "research"
+        }
+       ]
+      },
+      "experts-choose": {
+       "reasons": "Let one expert decide: design by committee leaves no one truly happy with the result; Identifying and correcting my hearing defects is the audiologist's job, not mine; I tell the expert what matters to me — hi-fi — and let them handle the technical choice",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0047:experts-choose#1",
+         "text": "Let one expert decide: design by committee leaves no one truly happy with the result.",
+         "source": "holder-voice: https://blog.adobe.com/en/publish/2015/12/04/how-to-avoid-a-design-by-committee"
+        },
+        {
+         "id": "R:xte0047:experts-choose#2",
+         "text": "Identifying and correcting my hearing defects is the audiologist's job, not mine.",
+         "source": "holder-voice: https://community.naimaudio.com/t/hearing-aids/35439"
+        },
+        {
+         "id": "R:xte0047:experts-choose#3",
+         "text": "I tell the expert what matters to me — hi-fi — and let them handle the technical choice.",
+         "source": "holder-voice: https://community.naimaudio.com/t/hearing-aids/35439"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0048",
+     "name": "Discreet assistance",
+     "question": "How strongly do you favor choosing an aid that blends into ordinary equipment?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "discreet-assistance",
+       "label": "Discreet assistance"
+      },
+      {
+       "key": "visible-assistance",
+       "label": "Visible assistance"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor choosing an aid that blends into ordinary equipment?",
+      "poles": [
+       {
+        "label": "Discreet assistance",
+        "text": "I favor choosing an aid that blends into ordinary equipment."
+       },
+       {
+        "label": "Visible assistance",
+        "text": "I favor assistance that is visible and explicit."
+       }
+      ]
+     },
+     "research": {
+      "discreet-assistance": {
+       "reasons": "I want control over who learns about my needs; I would rather focus on the task than explain my equipment",
+       "statistic": "No reliable statistic found.",
+       "move": "A visible aid would signal that I need space. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0015:discreet-assistance#1",
+         "text": "I want control over who learns about my needs",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0015:discreet-assistance#2",
+         "text": "I would rather focus on the task than explain my equipment",
+         "source": "research"
+        }
+       ]
+      },
+      "visible-assistance": {
+       "reasons": "I want people to notice my cane, because I want them to see me as I really am and make room for it; Visible assistance recruits public recognition and room; an invisible replacement is not automatically an improvement; Good assistance is legible: it says what it did instead of quietly fixing things",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0048:visible-assistance#1",
+         "text": "I want people to notice my cane, because I want them to see me as I really am and make room for it.",
+         "source": "holder-voice: https://www.hercampus.com/life/3-things-im-learning-about-being-cane-user-campus/"
+        },
+        {
+         "id": "R:xte0048:visible-assistance#2",
+         "text": "Visible assistance recruits public recognition and room; an invisible replacement is not automatically an improvement.",
+         "source": "holder-voice: https://cass.pragmaticcoder.com/posts/2026-09-30-the-cane-reads-in-both-directions/"
+        },
+        {
+         "id": "R:xte0048:visible-assistance#3",
+         "text": "Good assistance is legible: it says what it did instead of quietly fixing things.",
+         "source": "holder-voice: https://pakkit.net/blog/automation-needs-a-panic-button/"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0049",
+     "name": "Independent use",
+     "question": "How strongly do you favor valuing technology that lets me act without waiting for help?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "independent-use",
+       "label": "Independent use"
+      },
+      {
+       "key": "assisted-use",
+       "label": "Assisted use"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor valuing technology that lets me act without waiting for help?",
+      "poles": [
+       {
+        "label": "Independent use",
+        "text": "I favor valuing technology that lets me act without waiting for help."
+       },
+       {
+        "label": "Assisted use",
+        "text": "I favor assisted use over independent use."
+       }
+      ]
+     },
+     "research": {
+      "independent-use": {
+       "reasons": "I can choose when to do everyday things; I can keep personal tasks private",
+       "statistic": "No reliable statistic found.",
+       "move": "Setup still depends on another person. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0016:independent-use#1",
+         "text": "I can choose when to do everyday things",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0016:independent-use#2",
+         "text": "I can keep personal tasks private",
+         "source": "research"
+        }
+       ]
+      },
+      "assisted-use": {
+       "reasons": "Assistive technology gave me unparalleled independence and lets me keep in touch the same way sighted people do; Glorifying independence is ableism; asking for help when needed is a choice I keep; With TalkBack reading my words back, I can navigate independently and critique my own work",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0049:assisted-use#1",
+         "text": "Assistive technology gave me unparalleled independence and lets me keep in touch the same way sighted people do.",
+         "source": "holder-voice: http://www.headstar.com/eablive/?p=1446"
+        },
+        {
+         "id": "R:xte0049:assisted-use#2",
+         "text": "Glorifying independence is ableism; asking for help when needed is a choice I keep.",
+         "source": "holder-voice: https://rubinmuseum.org/embracing-interdependence/"
+        },
+        {
+         "id": "R:xte0049:assisted-use#3",
+         "text": "With TalkBack reading my words back, I can navigate independently and critique my own work.",
+         "source": "holder-voice: https://store.google.com/intl/en/ideas/articles/pixel-for-visually-impaired/"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0050",
+     "name": "Changing the controls",
+     "question": "How strongly do you favor allowing each user to remap controls?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "changing-the-controls",
+       "label": "Changing the controls"
+      },
+      {
+       "key": "fixed-controls",
+       "label": "Fixed controls"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor allowing each user to remap controls?",
+      "poles": [
+       {
+        "label": "Changing the controls",
+        "text": "I favor allowing each user to remap controls."
+       },
+       {
+        "label": "Fixed controls",
+        "text": "I favor fixed, standard controls."
+       }
+      ]
+     },
+     "research": {
+      "changing-the-controls": {
+       "reasons": "I can avoid a movement that is difficult for me; I can reuse a layout I already know",
+       "statistic": "No reliable statistic found.",
+       "move": "Several people switch places during a task. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0018:changing-the-controls#1",
+         "text": "I can avoid a movement that is difficult for me",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0018:changing-the-controls#2",
+         "text": "I can reuse a layout I already know",
+         "source": "research"
+        }
+       ]
+      },
+      "fixed-controls": {
+       "reasons": "Standard controls mean I can sit down at any machine and work; Changing a shared computer's layout can make it virtually unusable for everyone else; Familiar, consistent controls are an accessibility feature for people who struggle to remember new designs",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0050:fixed-controls#1",
+         "text": "Standard controls mean I can sit down at any machine and work.",
+         "source": "holder-voice: https://tommeurs.nl/en/posts/learn-the-defaults/"
+        },
+        {
+         "id": "R:xte0050:fixed-controls#2",
+         "text": "Changing a shared computer's layout can make it virtually unusable for everyone else.",
+         "source": "holder-voice: https://sod-calculator.com/can-we-configure-the-keyboard-layout/"
+        },
+        {
+         "id": "R:xte0050:fixed-controls#3",
+         "text": "Familiar, consistent controls are an accessibility feature for people who struggle to remember new designs.",
+         "source": "holder-voice: https://www.w3.org/TR/coga-usable/design_guide.html"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0051",
+     "name": "Delegating repetition",
+     "question": "How strongly do you favor automating a routine task I already know how to do?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "delegating-repetition",
+       "label": "Delegating repetition"
+      },
+      {
+       "key": "doing-it-myself",
+       "label": "Doing it myself"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor automating a routine task I already know how to do?",
+      "poles": [
+       {
+        "label": "Delegating repetition",
+        "text": "I favor automating a routine task I already know how to do."
+       },
+       {
+        "label": "Doing it myself",
+        "text": "I favor doing repetitive tasks myself."
+       }
+      ]
+     },
+     "research": {
+      "delegating-repetition": {
+       "reasons": "I can give my attention to unusual problems; A repeatable process can spare me tedious work",
+       "statistic": "No reliable statistic found.",
+       "move": "Checking the automation takes nearly as long. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0019:delegating-repetition#1",
+         "text": "I can give my attention to unusual problems",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0019:delegating-repetition#2",
+         "text": "A repeatable process can spare me tedious work",
+         "source": "research"
+        }
+       ]
+      },
+      "doing-it-myself": {
+       "reasons": "Hand-washing dishes forces me to step away from screens and be more mindful; Automation can erode the judgment people still depend on when the system fails; Hand-washing dishes at day's end helps me feel more grounded",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0051:doing-it-myself#1",
+         "text": "Hand-washing dishes forces me to step away from screens and be more mindful.",
+         "source": "holder-voice: https://www.thekitchn.com/i-wash-my-dishes-by-hand-instead-of-using-a-dishwasher-257707"
+        },
+        {
+         "id": "R:xte0051:doing-it-myself#2",
+         "text": "Automation can erode the judgment people still depend on when the system fails.",
+         "source": "holder-voice: https://www.designnews.com/automation/don-t-fall-into-the-deskilling-trap-when-automating-systems"
+        },
+        {
+         "id": "R:xte0051:doing-it-myself#3",
+         "text": "Hand-washing dishes at day's end helps me feel more grounded.",
+         "source": "holder-voice: https://www.thekitchn.com/i-wash-my-dishes-by-hand-instead-of-using-a-dishwasher-257707"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0052",
+     "name": "Manual practice",
+     "question": "How strongly do you favor occasionally performing an automated task by hand?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "manual-practice",
+       "label": "Manual practice"
+      },
+      {
+       "key": "delegating-the-practice",
+       "label": "Delegating the practice"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor occasionally performing an automated task by hand?",
+      "poles": [
+       {
+        "label": "Manual practice",
+        "text": "I favor occasionally performing an automated task by hand."
+       },
+       {
+        "label": "Delegating the practice",
+        "text": "I favor delegating even practice tasks."
+       }
+      ]
+     },
+     "research": {
+      "manual-practice": {
+       "reasons": "I want to keep the skill available; Doing the steps helps me notice when the system goes wrong",
+       "statistic": "No reliable statistic found.",
+       "move": "A realistic practice mode is available. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0020:manual-practice#1",
+         "text": "I want to keep the skill available",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0020:manual-practice#2",
+         "text": "Doing the steps helps me notice when the system goes wrong",
+         "source": "research"
+        }
+       ]
+      },
+      "delegating-the-practice": {
+       "reasons": "Sweeping up messes for at least an hour a day was a burden I wanted off my plate; A robot vacuum removed 60-plus minutes of sweeping from my daily workload; Delegating sweeping lets me use the reclaimed time more intentionally",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0052:delegating-the-practice#1",
+         "text": "Sweeping up messes for at least an hour a day was a burden I wanted off my plate.",
+         "source": "holder-voice: https://theeverymom.com/robot-vacuum-cleaning-hack-for-moms/"
+        },
+        {
+         "id": "R:xte0052:delegating-the-practice#2",
+         "text": "A robot vacuum removed 60-plus minutes of sweeping from my daily workload.",
+         "source": "holder-voice: https://theeverymom.com/robot-vacuum-cleaning-hack-for-moms/"
+        },
+        {
+         "id": "R:xte0052:delegating-the-practice#3",
+         "text": "Delegating sweeping lets me use the reclaimed time more intentionally.",
+         "source": "holder-voice: https://theeverymom.com/robot-vacuum-cleaning-hack-for-moms/"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0053",
+     "name": "Taking over",
+     "question": "How strongly do you favor keeping a way to override automatic behavior?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "taking-over",
+       "label": "Taking over"
+      },
+      {
+       "key": "letting-it-finish",
+       "label": "Letting it finish"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor keeping a way to override automatic behavior?",
+      "poles": [
+       {
+        "label": "Taking over",
+        "text": "I favor keeping a way to override automatic behavior."
+       },
+       {
+        "label": "Letting it finish",
+        "text": "I favor letting the machine finish without taking over."
+       }
+      ]
+     },
+     "research": {
+      "taking-over": {
+       "reasons": "I can respond to an unexpected situation; I need a way out when a sensor gets it wrong; I want to cancel a process without waiting for it to finish",
+       "statistic": "No reliable statistic found.",
+       "move": "I may have little warning before taking control. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0021:taking-over#1",
+         "text": "I can respond to an unexpected situation",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0021:taking-over#2",
+         "text": "I need a way out when a sensor gets it wrong",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0021:taking-over#3",
+         "text": "I want to cancel a process without waiting for it to finish",
+         "source": "research"
+        }
+       ]
+      },
+      "letting-it-finish": {
+       "reasons": "I only let automation run unattended when dry runs and logs show what it will do and what it changed; A robot vacuum running while I am home is a moving obstacle; it only saves time running while the house is empty",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0053:letting-it-finish#2",
+         "text": "I only let automation run unattended when dry runs and logs show what it will do and what it changed.",
+         "source": "holder-voice: https://pakkit.net/blog/automation-needs-a-panic-button/"
+        },
+        {
+         "id": "R:xte0053:letting-it-finish#3",
+         "text": "A robot vacuum running while I am home is a moving obstacle; it only saves time running while the house is empty.",
+         "source": "holder-voice: https://www.makeuseof.com/robot-vacuums-arent-time-savers"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0054",
+     "name": "A reminder outside my head",
+     "question": "How strongly do you favor setting an external reminder for a future intention?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "reminder-outside-my-head",
+       "label": "A reminder outside my head"
+      },
+      {
+       "key": "remembering-myself",
+       "label": "Remembering myself"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor setting an external reminder for a future intention?",
+      "poles": [
+       {
+        "label": "A reminder outside my head",
+        "text": "I favor setting an external reminder for a future intention."
+       },
+       {
+        "label": "Remembering myself",
+        "text": "I favor remembering without external reminders."
+       }
+      ]
+     },
+     "research": {
+      "reminder-outside-my-head": {
+       "reasons": "I can stop rehearsing what I need to do; A timely cue can rescue a task I would forget",
+       "statistic": "No reliable statistic found.",
+       "move": "Too many reminders have become background noise. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0024:reminder-outside-my-head#1",
+         "text": "I can stop rehearsing what I need to do",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0024:reminder-outside-my-head#2",
+         "text": "A timely cue can rescue a task I would forget",
+         "source": "research"
+        }
+       ]
+      },
+      "remembering-myself": {
+       "reasons": "If I expect the phone to remember, my own recall drops; offloading has a cost; Too many reminders train me to dismiss them; a reminder system needs pruning to stay useful; Forgetting is adaptive: memory keeps what the world is likely to ask for again and lets the rest fade",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0054:remembering-myself#1",
+         "text": "If I expect the phone to remember, my own recall drops; offloading has a cost.",
+         "source": "holder-voice: https://www.headspace.com/articles/smartphone-memory"
+        },
+        {
+         "id": "R:xte0054:remembering-myself#2",
+         "text": "Too many reminders train me to dismiss them; a reminder system needs pruning to stay useful.",
+         "source": "holder-voice: https://www.remynders.app/blog/reminder-fatigue"
+        },
+        {
+         "id": "R:xte0054:remembering-myself#3",
+         "text": "Forgetting is adaptive: memory keeps what the world is likely to ask for again and lets the rest fade.",
+         "source": "holder-voice: https://website.latenta.com/resources/architecture-of-mind/memory-learning/adaptive-forgetting"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0055",
+     "name": "Trying to recall",
+     "question": "How strongly do you favor trying to remember something before looking it up?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "trying-to-recall",
+       "label": "Trying to recall"
+      },
+      {
+       "key": "looking-it-up",
+       "label": "Looking it up"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor trying to remember something before looking it up?",
+      "poles": [
+       {
+        "label": "Trying to recall",
+        "text": "I favor trying to remember something before looking it up."
+       },
+       {
+        "label": "Looking it up",
+        "text": "I favor looking it up over trying to recall."
+       }
+      ]
+     },
+     "research": {
+      "trying-to-recall": {
+       "reasons": "I want to practice retrieving it; I can find out what I actually remember",
+       "statistic": "No reliable statistic found.",
+       "move": "The exact detail matters immediately. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0025:trying-to-recall#1",
+         "text": "I want to practice retrieving it",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0025:trying-to-recall#2",
+         "text": "I can find out what I actually remember",
+         "source": "research"
+        }
+       ]
+      },
+      "looking-it-up": {
+       "reasons": "Looking up syntax while understanding the logic beats memorised syntax without understanding; I understand what the code does and know where to find the exact syntax when I need it; The job is understanding the problem and approach, not being a human syntax dictionary",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0055:looking-it-up#1",
+         "text": "Looking up syntax while understanding the logic beats memorised syntax without understanding.",
+         "source": "holder-voice: https://dev.to/vendagency/do-you-need-to-memorize-syntax-to-be-a-real-developer-i-had-the-same-question-1obe"
+        },
+        {
+         "id": "R:xte0055:looking-it-up#2",
+         "text": "I understand what the code does and know where to find the exact syntax when I need it.",
+         "source": "holder-voice: https://dev.to/vendagency/do-you-need-to-memorize-syntax-to-be-a-real-developer-i-had-the-same-question-1obe"
+        },
+        {
+         "id": "R:xte0055:looking-it-up#3",
+         "text": "The job is understanding the problem and approach, not being a human syntax dictionary.",
+         "source": "holder-voice: https://dev.to/vendagency/do-you-need-to-memorize-syntax-to-be-a-real-developer-i-had-the-same-question-1obe"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0056",
+     "name": "Home routines",
+     "question": "How strongly do you favor having household devices follow a daily schedule?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "home-routines",
+       "label": "Home routines"
+      },
+      {
+       "key": "manual-home",
+       "label": "A manual home"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor having household devices follow a daily schedule?",
+      "poles": [
+       {
+        "label": "Home routines",
+        "text": "I favor having household devices follow a daily schedule."
+       },
+       {
+        "label": "A manual home",
+        "text": "I favor a home run manually."
+       }
+      ]
+     },
+     "research": {
+      "home-routines": {
+       "reasons": "Repeated adjustments take less effort; I can arrange for the room to be comfortable when I arrive",
+       "statistic": "No reliable statistic found.",
+       "move": "People keep different hours. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0027:home-routines#1",
+         "text": "Repeated adjustments take less effort",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0027:home-routines#2",
+         "text": "I can arrange for the room to be comfortable when I arrive",
+         "source": "research"
+        }
+       ]
+      },
+      "manual-home": {
+       "reasons": "Dumb appliances avoid becoming obsolete when a manufacturer sunsets its cloud backend; I value my privacy and prefer dumb appliances when they are an option; My light switches are over two decades old and I have given them zero thought over those years",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0056:manual-home#1",
+         "text": "Dumb appliances avoid becoming obsolete when a manufacturer sunsets its cloud backend.",
+         "source": "holder-voice: https://www.xda-developers.com/started-smart-home-from-scratch-wonder-dumb-devices-are-true-way-forward/"
+        },
+        {
+         "id": "R:xte0056:manual-home#2",
+         "text": "I value my privacy and prefer dumb appliances when they are an option.",
+         "source": "holder-voice: https://www.geekinheels.com/when-old-technology-is-better/"
+        },
+        {
+         "id": "R:xte0056:manual-home#3",
+         "text": "My light switches are over two decades old and I have given them zero thought over those years.",
+         "source": "holder-voice: https://news.ycombinator.com/item?id=26417491"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0057",
+     "name": "Physical controls",
+     "question": "How strongly do you favor keeping ordinary switches in a connected home?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "physical-controls",
+       "label": "Physical controls"
+      },
+      {
+       "key": "screen-controls",
+       "label": "Screen controls"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor keeping ordinary switches in a connected home?",
+      "poles": [
+       {
+        "label": "Physical controls",
+        "text": "I favor keeping ordinary switches in a connected home."
+       },
+       {
+        "label": "Screen controls",
+        "text": "I favor screen and app controls."
+       }
+      ]
+     },
+     "research": {
+      "physical-controls": {
+       "reasons": "People here need a control they can operate easily; I want a second switch without rewiring the room",
+       "statistic": "No reliable statistic found.",
+       "move": "Physical switches are difficult for a resident to reach. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0028:physical-controls#1",
+         "text": "People here need a control they can operate easily",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0028:physical-controls#2",
+         "text": "I want a second switch without rewiring the room",
+         "source": "research"
+        }
+       ]
+      },
+      "screen-controls": {
+       "reasons": "I prefer a touchscreen to physical switches that can fail, wear and take longer to clean; App control lets me adjust lights from bed or my chair, with no need to reach the switch; A screen shows what is left on and alerts me when appliances switch or draw excessive power",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0057:screen-controls#1",
+         "text": "I prefer a touchscreen to physical switches that can fail, wear and take longer to clean.",
+         "source": "holder-voice: https://teslamotorsclub.com/tmc/threads/tesla-owners-lets-talk-touchscreen-vs-physical-buttons-whats-your-take.317205/page-2"
+        },
+        {
+         "id": "R:xte0057:screen-controls#2",
+         "text": "App control lets me adjust lights from bed or my chair, with no need to reach the switch.",
+         "source": "holder-voice: https://www.innogreen.net.au/smart-lights"
+        },
+        {
+         "id": "R:xte0057:screen-controls#3",
+         "text": "A screen shows what is left on and alerts me when appliances switch or draw excessive power.",
+         "source": "holder-voice: https://lightwaverf.com/pages/the-app"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0058",
+     "name": "Household permissions",
+     "question": "How strongly do you favor giving household members separate control over shared devices?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "household-permissions",
+       "label": "Household permissions"
+      },
+      {
+       "key": "one-admin",
+       "label": "One admin"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor giving household members separate control over shared devices?",
+      "poles": [
+       {
+        "label": "Household permissions",
+        "text": "I favor giving household members separate control over shared devices."
+       },
+       {
+        "label": "One admin",
+        "text": "I favor one household admin for permissions."
+       }
+      ]
+     },
+     "research": {
+      "household-permissions": {
+       "reasons": "One person should not have to manage every change; Different people need different levels of access",
+       "statistic": "No reliable statistic found.",
+       "move": "Nobody knows who changed the setting. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0029:household-permissions#1",
+         "text": "One person should not have to manage every change",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0029:household-permissions#2",
+         "text": "Different people need different levels of access",
+         "source": "research"
+        }
+       ]
+      },
+      "one-admin": {
+       "reasons": "Keep admin rights to yourself, and maybe one partner; everyone else gets a normal login; If every account has full admin rights, one accidental tap can delete a device from the house; Children and guests get a restricted, simplified dashboard set by the admin — not the full system",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0058:one-admin#1",
+         "text": "Keep admin rights to yourself, and maybe one partner; everyone else gets a normal login.",
+         "source": "holder-voice: https://technogecko.net/home-assistant/guides/users-admins-permissions-home-assistant/"
+        },
+        {
+         "id": "R:xte0058:one-admin#2",
+         "text": "If every account has full admin rights, one accidental tap can delete a device from the house.",
+         "source": "holder-voice: https://marklabs.pl/e-learning-en/lesson/en-users-and-permissions-account-for-child-guest-administrator"
+        },
+        {
+         "id": "R:xte0058:one-admin#3",
+         "text": "Children and guests get a restricted, simplified dashboard set by the admin — not the full system.",
+         "source": "holder-voice: https://marklabs.pl/e-learning-en/lesson/en-users-and-permissions-account-for-child-guest-administrator"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0059",
+     "name": "Visible consumption",
+     "question": "How strongly do you favor using live feedback about household energy use?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "visible-consumption",
+       "label": "Visible consumption"
+      },
+      {
+       "key": "not-watching-consumption",
+       "label": "Not watching consumption"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor using live feedback about household energy use?",
+      "poles": [
+       {
+        "label": "Visible consumption",
+        "text": "I favor using live feedback about household energy use."
+       },
+       {
+        "label": "Not watching consumption",
+        "text": "I favor not watching household consumption."
+       }
+      ]
+     },
+     "research": {
+      "visible-consumption": {
+       "reasons": "I can see which habits matter; I can check whether an adjustment helped",
+       "statistic": "No reliable statistic found.",
+       "move": "The display cannot distinguish individual devices. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0030:visible-consumption#1",
+         "text": "I can see which habits matter",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0030:visible-consumption#2",
+         "text": "I can check whether an adjustment helped",
+         "source": "research"
+        }
+       ]
+      },
+      "not-watching-consumption": {
+       "reasons": "I disconnected the energy reader because I was looking at it all the time; now I don't worry about it; Watching the meter made me obsessive, so I disconnected the reader and stopped worrying; Comfort first: a few degrees of warmth are money well spent, not worth shivering to save",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0059:not-watching-consumption#1",
+         "text": "I disconnected the energy reader because I was looking at it all the time; now I don't worry about it.",
+         "source": "holder-voice: https://sites.marjon.ac.uk/doughnut/2023/01/10/are-smart-meters-really-a-smart-idea/"
+        },
+        {
+         "id": "R:xte0059:not-watching-consumption#2",
+         "text": "Watching the meter made me obsessive, so I disconnected the reader and stopped worrying.",
+         "source": "holder-voice: https://sites.marjon.ac.uk/doughnut/2023/01/10/are-smart-meters-really-a-smart-idea/"
+        },
+        {
+         "id": "R:xte0059:not-watching-consumption#3",
+         "text": "Comfort first: a few degrees of warmth are money well spent, not worth shivering to save.",
+         "source": "holder-voice: https://willowandhearth.com/furnace-tech-says-68-was-picked-during-a-fuel-shortage-to-save-oil-not-to-keep-you-comfortable-and-every-degree-is-worth-about-30-a-season/"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0060",
+     "name": "A simpler phone",
+     "question": "How strongly do you favor choosing a phone with fewer features?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "simpler-phone",
+       "label": "A simpler phone"
+      },
+      {
+       "key": "full-smartphone",
+       "label": "A full smartphone"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor choosing a phone with fewer features?",
+      "poles": [
+       {
+        "label": "A simpler phone",
+        "text": "I favor choosing a phone with fewer features."
+       },
+       {
+        "label": "A full smartphone",
+        "text": "I favor a full smartphone."
+       }
+      ]
+     },
+     "research": {
+      "simpler-phone": {
+       "reasons": "I want fewer invitations to check it; I can stay reachable without carrying every app",
+       "statistic": "No reliable statistic found.",
+       "move": "An important group coordinates exclusively through an app. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0033:simpler-phone#1",
+         "text": "I want fewer invitations to check it",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0033:simpler-phone#2",
+         "text": "I can stay reachable without carrying every app",
+         "source": "research"
+        }
+       ]
+      },
+      "full-smartphone": {
+       "reasons": "A full smartphone keeps maps, banking, tickets and camera in one device; giving that up is the real trade; A simpler phone exports inconvenience: I become the person who has to be told separately; A smartphone with text-to-speech lets me text and keep in touch the same way sighted people do",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0060:full-smartphone#1",
+         "text": "A full smartphone keeps maps, banking, tickets and camera in one device; giving that up is the real trade.",
+         "source": "holder-voice: https://www.setlsleep.com/blog/is-a-dumb-phone-worth-it.html"
+        },
+        {
+         "id": "R:xte0060:full-smartphone#2",
+         "text": "A simpler phone exports inconvenience: I become the person who has to be told separately.",
+         "source": "holder-voice: https://www.setlsleep.com/blog/is-a-dumb-phone-worth-it.html"
+        },
+        {
+         "id": "R:xte0060:full-smartphone#3",
+         "text": "A smartphone with text-to-speech lets me text and keep in touch the same way sighted people do.",
+         "source": "holder-voice: http://www.headstar.com/eablive/?p=1446"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xte0061",
+     "name": "Device-free places",
+     "question": "How strongly do you favor agreeing on device-free places in a shared home?",
+     "widget": "trilinear-line",
+     "risk": false,
+     "archetype": null,
+     "poles": [
+      {
+       "key": "device-free-places",
+       "label": "Device-free places"
+      },
+      {
+       "key": "devices-everywhere",
+       "label": "Devices everywhere"
+      }
+     ],
+     "hovertip": {
+      "issue": "How strongly do you favor agreeing on device-free places in a shared home?",
+      "poles": [
+       {
+        "label": "Device-free places",
+        "text": "I favor agreeing on device-free places in a shared home."
+       },
+       {
+        "label": "Devices everywhere",
+        "text": "I favor devices available everywhere."
+       }
+      ]
+     },
+     "research": {
+      "device-free-places": {
+       "reasons": "I want people present to have each other's attention; A physical boundary makes the habit easier to keep",
+       "statistic": "No reliable statistic found.",
+       "move": "Someone uses a device to communicate. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xtn0035:device-free-places#1",
+         "text": "I want people present to have each other's attention",
+         "source": "research"
+        },
+        {
+         "id": "R:xtn0035:device-free-places#2",
+         "text": "A physical boundary makes the habit easier to keep",
+         "source": "research"
+        }
+       ]
+      },
+      "devices-everywhere": {
+       "reasons": "Fully disconnecting takes privilege; many people cannot afford to be unreachable; Emergencies do not respect device-free rules; I want to hear the phone if something goes wrong; I allow my phone in my bedroom because I trust myself to control my use",
+       "statistic": "No reliable statistic found.",
+       "move": "A concrete case pulls the other way. Would that change your view?",
+       "reasonList": [
+        {
+         "id": "R:xte0061:devices-everywhere#1",
+         "text": "Fully disconnecting takes privilege; many people cannot afford to be unreachable.",
+         "source": "holder-voice: https://www.digitaltrends.com/phones/national-day-of-unplugging-luxury-privilege/"
+        },
+        {
+         "id": "R:xte0061:devices-everywhere#2",
+         "text": "Emergencies do not respect device-free rules; I want to hear the phone if something goes wrong.",
+         "source": "holder-voice: https://dopaguard.org/blog/should-you-keep-phone-in-bedroom/"
+        },
+        {
+         "id": "R:xte0061:devices-everywhere#3",
+         "text": "I allow my phone in my bedroom because I trust myself to control my use.",
+         "source": "holder-voice: https://www.dansimonssays.com/post/who-s-the-tool-you-or-your-smartphone"
+        }
+       ]
+      }
+     }
+    }
+   ]
   }
  ],
  "defaultLayout": {
@@ -7271,7 +8805,7 @@
  "samples": {
   "tec-accelerationist": {
    "name": "Techno-Optimist & Effective Accelerationist (e/acc)",
-   "count": 31,
+   "count": 52,
    "about": "Technological growth, cheap energy, and frontier AI are the primary engines of human flourishing and thermodynamic abundance. Marc Andreessen's Techno-Optimist Manifesto (2023) and the effective accelerationism (e/acc) principles of Guillaume Verdon / Beff Jezos hold that precautionary slowdowns and regulatory cartels cause more harm than the risks they claim to prevent — build fast, deploy boldly, and let abundance compound.",
    "links": [
     {
@@ -7699,6 +9233,258 @@
        "intensity": 40,
        "line": -12
       }
+     },
+     "xte0041": {
+      "advocacy": {
+       "second-life": -60,
+       "replace-with-new": 39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "second-life": -36,
+       "replace-with-new": 23,
+       "intensity": 36
+      }
+     },
+     "xte0042": {
+      "advocacy": {
+       "repair-together": -20,
+       "professional-service": 13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "repair-together": -12,
+       "professional-service": 8,
+       "intensity": 12
+      }
+     },
+     "xte0043": {
+      "advocacy": {
+       "opening-the-case": -30,
+       "sealed-for-safety": 20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "opening-the-case": -18,
+       "sealed-for-safety": 12,
+       "intensity": 18
+      }
+     },
+     "xte0044": {
+      "advocacy": {
+       "personal-modifications": -10,
+       "as-designed": 6,
+       "intensity": 10
+      },
+      "receptivity": {
+       "personal-modifications": -6,
+       "as-designed": 4,
+       "intensity": 6
+      }
+     },
+     "xte0045": {
+      "advocacy": {
+       "upgrading-one-part": -40,
+       "whole-new-device": 26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "upgrading-one-part": -24,
+       "whole-new-device": 16,
+       "intensity": 24
+      }
+     },
+     "xte0046": {
+      "advocacy": {
+       "familiar-tool": -80,
+       "newest-tool": 52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "familiar-tool": -48,
+       "newest-tool": 31,
+       "intensity": 48
+      }
+     },
+     "xte0047": {
+      "advocacy": {
+       "say-in-selection": -30,
+       "experts-choose": 20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "say-in-selection": -18,
+       "experts-choose": 12,
+       "intensity": 18
+      }
+     },
+     "xte0048": {
+      "advocacy": {
+       "discreet-assistance": 70,
+       "visible-assistance": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "discreet-assistance": 42,
+       "visible-assistance": -27,
+       "intensity": 42
+      }
+     },
+     "xte0049": {
+      "advocacy": {
+       "independent-use": -40,
+       "assisted-use": 26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "independent-use": -24,
+       "assisted-use": 16,
+       "intensity": 24
+      }
+     },
+     "xte0050": {
+      "advocacy": {
+       "changing-the-controls": 20,
+       "fixed-controls": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "changing-the-controls": 12,
+       "fixed-controls": -8,
+       "intensity": 12
+      }
+     },
+     "xte0051": {
+      "advocacy": {
+       "delegating-repetition": 90,
+       "doing-it-myself": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "delegating-repetition": 54,
+       "doing-it-myself": -35,
+       "intensity": 54
+      }
+     },
+     "xte0052": {
+      "advocacy": {
+       "manual-practice": -70,
+       "delegating-the-practice": 46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "manual-practice": -42,
+       "delegating-the-practice": 27,
+       "intensity": 42
+      }
+     },
+     "xte0053": {
+      "advocacy": {
+       "taking-over": -60,
+       "letting-it-finish": 39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "taking-over": -36,
+       "letting-it-finish": 23,
+       "intensity": 36
+      }
+     },
+     "xte0054": {
+      "advocacy": {
+       "reminder-outside-my-head": 80,
+       "remembering-myself": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "reminder-outside-my-head": 48,
+       "remembering-myself": -31,
+       "intensity": 48
+      }
+     },
+     "xte0055": {
+      "advocacy": {
+       "trying-to-recall": -70,
+       "looking-it-up": 46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "trying-to-recall": -42,
+       "looking-it-up": 27,
+       "intensity": 42
+      }
+     },
+     "xte0056": {
+      "advocacy": {
+       "home-routines": 85,
+       "manual-home": -55,
+       "intensity": 85
+      },
+      "receptivity": {
+       "home-routines": 51,
+       "manual-home": -33,
+       "intensity": 51
+      }
+     },
+     "xte0057": {
+      "advocacy": {
+       "physical-controls": -50,
+       "screen-controls": 32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "physical-controls": -30,
+       "screen-controls": 20,
+       "intensity": 30
+      }
+     },
+     "xte0058": {
+      "advocacy": {
+       "household-permissions": 0,
+       "one-admin": 0,
+       "intensity": 0
+      },
+      "receptivity": {
+       "household-permissions": 0,
+       "one-admin": 0,
+       "intensity": 0
+      }
+     },
+     "xte0059": {
+      "advocacy": {
+       "visible-consumption": 30,
+       "not-watching-consumption": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "visible-consumption": 18,
+       "not-watching-consumption": -12,
+       "intensity": 18
+      }
+     },
+     "xte0060": {
+      "advocacy": {
+       "simpler-phone": -80,
+       "full-smartphone": 52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "simpler-phone": -48,
+       "full-smartphone": 31,
+       "intensity": 48
+      }
+     },
+     "xte0061": {
+      "advocacy": {
+       "device-free-places": -70,
+       "devices-everywhere": 46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "device-free-places": -42,
+       "devices-everywhere": 27,
+       "intensity": 42
+      }
      }
     },
     "skin": "techcapades",
@@ -7707,7 +9493,7 @@
   },
   "tec-safety": {
    "name": "The AI Safety Advocate",
-   "count": 31,
+   "count": 52,
    "about": "The AI safety advocate holds that advanced AI poses serious risks if developed without care, and that safety research, evaluation and governance must keep pace with capability. The goal is powerful AI that remains reliably aligned with human interests.",
    "links": [
     {
@@ -8132,6 +9918,258 @@
        "authentic": 39,
        "intensity": 39
       }
+     },
+     "xte0041": {
+      "advocacy": {
+       "second-life": 30,
+       "replace-with-new": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "second-life": 18,
+       "replace-with-new": -12,
+       "intensity": 18
+      }
+     },
+     "xte0042": {
+      "advocacy": {
+       "repair-together": 40,
+       "professional-service": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "repair-together": 24,
+       "professional-service": -16,
+       "intensity": 24
+      }
+     },
+     "xte0043": {
+      "advocacy": {
+       "opening-the-case": 10,
+       "sealed-for-safety": -6,
+       "intensity": 10
+      },
+      "receptivity": {
+       "opening-the-case": 6,
+       "sealed-for-safety": -4,
+       "intensity": 6
+      }
+     },
+     "xte0044": {
+      "advocacy": {
+       "personal-modifications": -20,
+       "as-designed": 13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "personal-modifications": -12,
+       "as-designed": 8,
+       "intensity": 12
+      }
+     },
+     "xte0045": {
+      "advocacy": {
+       "upgrading-one-part": 40,
+       "whole-new-device": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "upgrading-one-part": 24,
+       "whole-new-device": -16,
+       "intensity": 24
+      }
+     },
+     "xte0046": {
+      "advocacy": {
+       "familiar-tool": -10,
+       "newest-tool": 6,
+       "intensity": 10
+      },
+      "receptivity": {
+       "familiar-tool": -6,
+       "newest-tool": 4,
+       "intensity": 6
+      }
+     },
+     "xte0047": {
+      "advocacy": {
+       "say-in-selection": 60,
+       "experts-choose": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "say-in-selection": 36,
+       "experts-choose": -23,
+       "intensity": 36
+      }
+     },
+     "xte0048": {
+      "advocacy": {
+       "discreet-assistance": 10,
+       "visible-assistance": -6,
+       "intensity": 10
+      },
+      "receptivity": {
+       "discreet-assistance": 6,
+       "visible-assistance": -4,
+       "intensity": 6
+      }
+     },
+     "xte0049": {
+      "advocacy": {
+       "independent-use": 50,
+       "assisted-use": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "independent-use": 30,
+       "assisted-use": -20,
+       "intensity": 30
+      }
+     },
+     "xte0050": {
+      "advocacy": {
+       "changing-the-controls": -30,
+       "fixed-controls": 20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "changing-the-controls": -18,
+       "fixed-controls": 12,
+       "intensity": 18
+      }
+     },
+     "xte0051": {
+      "advocacy": {
+       "delegating-repetition": 20,
+       "doing-it-myself": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "delegating-repetition": 12,
+       "doing-it-myself": -8,
+       "intensity": 12
+      }
+     },
+     "xte0052": {
+      "advocacy": {
+       "manual-practice": 50,
+       "delegating-the-practice": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "manual-practice": 30,
+       "delegating-the-practice": -20,
+       "intensity": 30
+      }
+     },
+     "xte0053": {
+      "advocacy": {
+       "taking-over": 70,
+       "letting-it-finish": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "taking-over": 42,
+       "letting-it-finish": -27,
+       "intensity": 42
+      }
+     },
+     "xte0054": {
+      "advocacy": {
+       "reminder-outside-my-head": 30,
+       "remembering-myself": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "reminder-outside-my-head": 18,
+       "remembering-myself": -12,
+       "intensity": 18
+      }
+     },
+     "xte0055": {
+      "advocacy": {
+       "trying-to-recall": 40,
+       "looking-it-up": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "trying-to-recall": 24,
+       "looking-it-up": -16,
+       "intensity": 24
+      }
+     },
+     "xte0056": {
+      "advocacy": {
+       "home-routines": 10,
+       "manual-home": -6,
+       "intensity": 10
+      },
+      "receptivity": {
+       "home-routines": 6,
+       "manual-home": -4,
+       "intensity": 6
+      }
+     },
+     "xte0057": {
+      "advocacy": {
+       "physical-controls": 40,
+       "screen-controls": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "physical-controls": 24,
+       "screen-controls": -16,
+       "intensity": 24
+      }
+     },
+     "xte0058": {
+      "advocacy": {
+       "household-permissions": 60,
+       "one-admin": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "household-permissions": 36,
+       "one-admin": -23,
+       "intensity": 36
+      }
+     },
+     "xte0059": {
+      "advocacy": {
+       "visible-consumption": 50,
+       "not-watching-consumption": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "visible-consumption": 30,
+       "not-watching-consumption": -20,
+       "intensity": 30
+      }
+     },
+     "xte0060": {
+      "advocacy": {
+       "simpler-phone": 20,
+       "full-smartphone": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "simpler-phone": 12,
+       "full-smartphone": -8,
+       "intensity": 12
+      }
+     },
+     "xte0061": {
+      "advocacy": {
+       "device-free-places": 40,
+       "devices-everywhere": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "device-free-places": 24,
+       "devices-everywhere": -16,
+       "intensity": 24
+      }
      }
     },
     "skin": "techcapades",
@@ -8143,7 +10181,7 @@
   },
   "tec-privacy": {
    "name": "Cypherpunk & Cryptographic Privacy Sovereign",
-   "count": 31,
+   "count": 52,
    "about": "Privacy in an electronic society cannot be begged from governments or corporations; it must be enforced mathematically. Eric Hughes's Cypherpunk's Manifesto (1993) and Timothy May's Crypto Anarchist Manifesto (1992) demand end-to-end encryption, local-first software, open hardware, and self-custodied keys — and, as Phillip Rogaway argued (2015), cryptographic work is moral work.",
    "links": [
     {
@@ -8575,6 +10613,258 @@
        "intensity": 45,
        "line": -16
       }
+     },
+     "xte0041": {
+      "advocacy": {
+       "second-life": 70,
+       "replace-with-new": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "second-life": 42,
+       "replace-with-new": -27,
+       "intensity": 42
+      }
+     },
+     "xte0042": {
+      "advocacy": {
+       "repair-together": 60,
+       "professional-service": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "repair-together": 36,
+       "professional-service": -23,
+       "intensity": 36
+      }
+     },
+     "xte0043": {
+      "advocacy": {
+       "opening-the-case": 90,
+       "sealed-for-safety": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "opening-the-case": 54,
+       "sealed-for-safety": -35,
+       "intensity": 54
+      }
+     },
+     "xte0044": {
+      "advocacy": {
+       "personal-modifications": 80,
+       "as-designed": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "personal-modifications": 48,
+       "as-designed": -31,
+       "intensity": 48
+      }
+     },
+     "xte0045": {
+      "advocacy": {
+       "upgrading-one-part": 80,
+       "whole-new-device": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "upgrading-one-part": 48,
+       "whole-new-device": -31,
+       "intensity": 48
+      }
+     },
+     "xte0046": {
+      "advocacy": {
+       "familiar-tool": 40,
+       "newest-tool": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "familiar-tool": 24,
+       "newest-tool": -16,
+       "intensity": 24
+      }
+     },
+     "xte0047": {
+      "advocacy": {
+       "say-in-selection": 80,
+       "experts-choose": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "say-in-selection": 48,
+       "experts-choose": -31,
+       "intensity": 48
+      }
+     },
+     "xte0048": {
+      "advocacy": {
+       "discreet-assistance": 60,
+       "visible-assistance": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "discreet-assistance": 36,
+       "visible-assistance": -23,
+       "intensity": 36
+      }
+     },
+     "xte0049": {
+      "advocacy": {
+       "independent-use": 90,
+       "assisted-use": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "independent-use": 54,
+       "assisted-use": -35,
+       "intensity": 54
+      }
+     },
+     "xte0050": {
+      "advocacy": {
+       "changing-the-controls": 80,
+       "fixed-controls": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "changing-the-controls": 48,
+       "fixed-controls": -31,
+       "intensity": 48
+      }
+     },
+     "xte0051": {
+      "advocacy": {
+       "delegating-repetition": 10,
+       "doing-it-myself": -6,
+       "intensity": 10
+      },
+      "receptivity": {
+       "delegating-repetition": 6,
+       "doing-it-myself": -4,
+       "intensity": 6
+      }
+     },
+     "xte0052": {
+      "advocacy": {
+       "manual-practice": 60,
+       "delegating-the-practice": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "manual-practice": 36,
+       "delegating-the-practice": -23,
+       "intensity": 36
+      }
+     },
+     "xte0053": {
+      "advocacy": {
+       "taking-over": 80,
+       "letting-it-finish": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "taking-over": 48,
+       "letting-it-finish": -31,
+       "intensity": 48
+      }
+     },
+     "xte0054": {
+      "advocacy": {
+       "reminder-outside-my-head": -20,
+       "remembering-myself": 13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "reminder-outside-my-head": -12,
+       "remembering-myself": 8,
+       "intensity": 12
+      }
+     },
+     "xte0055": {
+      "advocacy": {
+       "trying-to-recall": 60,
+       "looking-it-up": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "trying-to-recall": 36,
+       "looking-it-up": -23,
+       "intensity": 36
+      }
+     },
+     "xte0056": {
+      "advocacy": {
+       "home-routines": -60,
+       "manual-home": 39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "home-routines": -36,
+       "manual-home": 23,
+       "intensity": 36
+      }
+     },
+     "xte0057": {
+      "advocacy": {
+       "physical-controls": 70,
+       "screen-controls": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "physical-controls": 42,
+       "screen-controls": -27,
+       "intensity": 42
+      }
+     },
+     "xte0058": {
+      "advocacy": {
+       "household-permissions": 80,
+       "one-admin": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "household-permissions": 48,
+       "one-admin": -31,
+       "intensity": 48
+      }
+     },
+     "xte0059": {
+      "advocacy": {
+       "visible-consumption": 70,
+       "not-watching-consumption": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "visible-consumption": 42,
+       "not-watching-consumption": -27,
+       "intensity": 42
+      }
+     },
+     "xte0060": {
+      "advocacy": {
+       "simpler-phone": 60,
+       "full-smartphone": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "simpler-phone": 36,
+       "full-smartphone": -23,
+       "intensity": 36
+      }
+     },
+     "xte0061": {
+      "advocacy": {
+       "device-free-places": 50,
+       "devices-everywhere": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "device-free-places": 30,
+       "devices-everywhere": -20,
+       "intensity": 30
+      }
      }
     },
     "skin": "techcapades",
@@ -8583,7 +10873,7 @@
   },
   "tec-commons": {
    "name": "The Open-Source Commons Builder",
-   "count": 31,
+   "count": 52,
    "about": "The open-source commons builder believes software — and knowledge — should be freely shared, studied, modified and redistributed. They contribute to and rely on open licences and collaborative communities rather than closed, proprietary systems.",
    "links": [
     {
@@ -9008,6 +11298,258 @@
        "reject-enhancement": -38,
        "intensity": 42
       }
+     },
+     "xte0041": {
+      "advocacy": {
+       "second-life": 90,
+       "replace-with-new": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "second-life": 54,
+       "replace-with-new": -35,
+       "intensity": 54
+      }
+     },
+     "xte0042": {
+      "advocacy": {
+       "repair-together": 90,
+       "professional-service": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "repair-together": 54,
+       "professional-service": -35,
+       "intensity": 54
+      }
+     },
+     "xte0043": {
+      "advocacy": {
+       "opening-the-case": 95,
+       "sealed-for-safety": -62,
+       "intensity": 95
+      },
+      "receptivity": {
+       "opening-the-case": 57,
+       "sealed-for-safety": -37,
+       "intensity": 57
+      }
+     },
+     "xte0044": {
+      "advocacy": {
+       "personal-modifications": 90,
+       "as-designed": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "personal-modifications": 54,
+       "as-designed": -35,
+       "intensity": 54
+      }
+     },
+     "xte0045": {
+      "advocacy": {
+       "upgrading-one-part": 85,
+       "whole-new-device": -55,
+       "intensity": 85
+      },
+      "receptivity": {
+       "upgrading-one-part": 51,
+       "whole-new-device": -33,
+       "intensity": 51
+      }
+     },
+     "xte0046": {
+      "advocacy": {
+       "familiar-tool": 30,
+       "newest-tool": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "familiar-tool": 18,
+       "newest-tool": -12,
+       "intensity": 18
+      }
+     },
+     "xte0047": {
+      "advocacy": {
+       "say-in-selection": 90,
+       "experts-choose": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "say-in-selection": 54,
+       "experts-choose": -35,
+       "intensity": 54
+      }
+     },
+     "xte0048": {
+      "advocacy": {
+       "discreet-assistance": 30,
+       "visible-assistance": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "discreet-assistance": 18,
+       "visible-assistance": -12,
+       "intensity": 18
+      }
+     },
+     "xte0049": {
+      "advocacy": {
+       "independent-use": 70,
+       "assisted-use": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "independent-use": 42,
+       "assisted-use": -27,
+       "intensity": 42
+      }
+     },
+     "xte0050": {
+      "advocacy": {
+       "changing-the-controls": 90,
+       "fixed-controls": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "changing-the-controls": 54,
+       "fixed-controls": -35,
+       "intensity": 54
+      }
+     },
+     "xte0051": {
+      "advocacy": {
+       "delegating-repetition": 50,
+       "doing-it-myself": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "delegating-repetition": 30,
+       "doing-it-myself": -20,
+       "intensity": 30
+      }
+     },
+     "xte0052": {
+      "advocacy": {
+       "manual-practice": 40,
+       "delegating-the-practice": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "manual-practice": 24,
+       "delegating-the-practice": -16,
+       "intensity": 24
+      }
+     },
+     "xte0053": {
+      "advocacy": {
+       "taking-over": 60,
+       "letting-it-finish": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "taking-over": 36,
+       "letting-it-finish": -23,
+       "intensity": 36
+      }
+     },
+     "xte0054": {
+      "advocacy": {
+       "reminder-outside-my-head": 40,
+       "remembering-myself": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "reminder-outside-my-head": 24,
+       "remembering-myself": -16,
+       "intensity": 24
+      }
+     },
+     "xte0055": {
+      "advocacy": {
+       "trying-to-recall": 20,
+       "looking-it-up": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "trying-to-recall": 12,
+       "looking-it-up": -8,
+       "intensity": 12
+      }
+     },
+     "xte0056": {
+      "advocacy": {
+       "home-routines": 30,
+       "manual-home": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "home-routines": 18,
+       "manual-home": -12,
+       "intensity": 18
+      }
+     },
+     "xte0057": {
+      "advocacy": {
+       "physical-controls": 50,
+       "screen-controls": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "physical-controls": 30,
+       "screen-controls": -20,
+       "intensity": 30
+      }
+     },
+     "xte0058": {
+      "advocacy": {
+       "household-permissions": 90,
+       "one-admin": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "household-permissions": 54,
+       "one-admin": -35,
+       "intensity": 54
+      }
+     },
+     "xte0059": {
+      "advocacy": {
+       "visible-consumption": 80,
+       "not-watching-consumption": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "visible-consumption": 48,
+       "not-watching-consumption": -31,
+       "intensity": 48
+      }
+     },
+     "xte0060": {
+      "advocacy": {
+       "simpler-phone": 30,
+       "full-smartphone": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "simpler-phone": 18,
+       "full-smartphone": -12,
+       "intensity": 18
+      }
+     },
+     "xte0061": {
+      "advocacy": {
+       "device-free-places": 20,
+       "devices-everywhere": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "device-free-places": 12,
+       "devices-everywhere": -8,
+       "intensity": 12
+      }
      }
     },
     "skin": "techcapades",
@@ -9019,7 +11561,7 @@
   },
   "tec-minimalist": {
    "name": "Digital Minimalist & Humane Technologist",
-   "count": 31,
+   "count": 52,
    "about": "Judges every tool by whether it serves intentional human flourishing and embodied attention rather than algorithmic engagement extraction. Cal Newport's Digital Minimalism (2019), the Center for Humane Technology's humane design work, and Ivan Illich's Tools for Conviviality (1973) converge on the same test: a convivial tool extends human agency; an extractive one captures it.",
    "links": [
     {
@@ -9451,6 +11993,258 @@
        "intensity": 35,
        "line": 4
       }
+     },
+     "xte0041": {
+      "advocacy": {
+       "second-life": 80,
+       "replace-with-new": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "second-life": 48,
+       "replace-with-new": -31,
+       "intensity": 48
+      }
+     },
+     "xte0042": {
+      "advocacy": {
+       "repair-together": 70,
+       "professional-service": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "repair-together": 42,
+       "professional-service": -27,
+       "intensity": 42
+      }
+     },
+     "xte0043": {
+      "advocacy": {
+       "opening-the-case": 50,
+       "sealed-for-safety": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "opening-the-case": 30,
+       "sealed-for-safety": -20,
+       "intensity": 30
+      }
+     },
+     "xte0044": {
+      "advocacy": {
+       "personal-modifications": 40,
+       "as-designed": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "personal-modifications": 24,
+       "as-designed": -16,
+       "intensity": 24
+      }
+     },
+     "xte0045": {
+      "advocacy": {
+       "upgrading-one-part": 70,
+       "whole-new-device": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "upgrading-one-part": 42,
+       "whole-new-device": -27,
+       "intensity": 42
+      }
+     },
+     "xte0046": {
+      "advocacy": {
+       "familiar-tool": 70,
+       "newest-tool": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "familiar-tool": 42,
+       "newest-tool": -27,
+       "intensity": 42
+      }
+     },
+     "xte0047": {
+      "advocacy": {
+       "say-in-selection": 70,
+       "experts-choose": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "say-in-selection": 42,
+       "experts-choose": -27,
+       "intensity": 42
+      }
+     },
+     "xte0048": {
+      "advocacy": {
+       "discreet-assistance": 20,
+       "visible-assistance": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "discreet-assistance": 12,
+       "visible-assistance": -8,
+       "intensity": 12
+      }
+     },
+     "xte0049": {
+      "advocacy": {
+       "independent-use": 80,
+       "assisted-use": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "independent-use": 48,
+       "assisted-use": -31,
+       "intensity": 48
+      }
+     },
+     "xte0050": {
+      "advocacy": {
+       "changing-the-controls": 50,
+       "fixed-controls": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "changing-the-controls": 30,
+       "fixed-controls": -20,
+       "intensity": 30
+      }
+     },
+     "xte0051": {
+      "advocacy": {
+       "delegating-repetition": -30,
+       "doing-it-myself": 20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "delegating-repetition": -18,
+       "doing-it-myself": 12,
+       "intensity": 18
+      }
+     },
+     "xte0052": {
+      "advocacy": {
+       "manual-practice": 80,
+       "delegating-the-practice": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "manual-practice": 48,
+       "delegating-the-practice": -31,
+       "intensity": 48
+      }
+     },
+     "xte0053": {
+      "advocacy": {
+       "taking-over": 60,
+       "letting-it-finish": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "taking-over": 36,
+       "letting-it-finish": -23,
+       "intensity": 36
+      }
+     },
+     "xte0054": {
+      "advocacy": {
+       "reminder-outside-my-head": -10,
+       "remembering-myself": 6,
+       "intensity": 10
+      },
+      "receptivity": {
+       "reminder-outside-my-head": -6,
+       "remembering-myself": 4,
+       "intensity": 6
+      }
+     },
+     "xte0055": {
+      "advocacy": {
+       "trying-to-recall": 70,
+       "looking-it-up": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "trying-to-recall": 42,
+       "looking-it-up": -27,
+       "intensity": 42
+      }
+     },
+     "xte0056": {
+      "advocacy": {
+       "home-routines": -70,
+       "manual-home": 46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "home-routines": -42,
+       "manual-home": 27,
+       "intensity": 42
+      }
+     },
+     "xte0057": {
+      "advocacy": {
+       "physical-controls": 80,
+       "screen-controls": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "physical-controls": 48,
+       "screen-controls": -31,
+       "intensity": 48
+      }
+     },
+     "xte0058": {
+      "advocacy": {
+       "household-permissions": 50,
+       "one-admin": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "household-permissions": 30,
+       "one-admin": -20,
+       "intensity": 30
+      }
+     },
+     "xte0059": {
+      "advocacy": {
+       "visible-consumption": 60,
+       "not-watching-consumption": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "visible-consumption": 36,
+       "not-watching-consumption": -23,
+       "intensity": 36
+      }
+     },
+     "xte0060": {
+      "advocacy": {
+       "simpler-phone": 90,
+       "full-smartphone": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "simpler-phone": 54,
+       "full-smartphone": -35,
+       "intensity": 54
+      }
+     },
+     "xte0061": {
+      "advocacy": {
+       "device-free-places": 90,
+       "devices-everywhere": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "device-free-places": 54,
+       "devices-everywhere": -35,
+       "intensity": 54
+      }
      }
     },
     "skin": "techcapades",
@@ -9459,7 +12253,7 @@
   },
   "tec-algorithmic-justice": {
    "name": "Algorithmic Justice & Democratic Tech Critic",
-   "count": 31,
+   "count": 52,
    "about": "Technical architectures are never politically neutral: as Langdon Winner argued in 'Do Artifacts Have Politics?' (1980), automated decision systems, platform monopolies, and data supply chains encode power and inequality. Following Shoshana Zuboff's account of surveillance capitalism (2019) and Ruha Benjamin's analysis of race after technology (2019), this critic demands democratic oversight, labor rights, and public accountability for the systems that sort, score, and govern us — technology must answer to the people it acts on.",
    "links": [
     {
@@ -9891,6 +12685,258 @@
        "intensity": 30,
        "line": -3
       }
+     },
+     "xte0041": {
+      "advocacy": {
+       "second-life": 70,
+       "replace-with-new": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "second-life": 42,
+       "replace-with-new": -27,
+       "intensity": 42
+      }
+     },
+     "xte0042": {
+      "advocacy": {
+       "repair-together": 80,
+       "professional-service": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "repair-together": 48,
+       "professional-service": -31,
+       "intensity": 48
+      }
+     },
+     "xte0043": {
+      "advocacy": {
+       "opening-the-case": 70,
+       "sealed-for-safety": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "opening-the-case": 42,
+       "sealed-for-safety": -27,
+       "intensity": 42
+      }
+     },
+     "xte0044": {
+      "advocacy": {
+       "personal-modifications": 50,
+       "as-designed": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "personal-modifications": 30,
+       "as-designed": -20,
+       "intensity": 30
+      }
+     },
+     "xte0045": {
+      "advocacy": {
+       "upgrading-one-part": 60,
+       "whole-new-device": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "upgrading-one-part": 36,
+       "whole-new-device": -23,
+       "intensity": 36
+      }
+     },
+     "xte0046": {
+      "advocacy": {
+       "familiar-tool": 40,
+       "newest-tool": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "familiar-tool": 24,
+       "newest-tool": -16,
+       "intensity": 24
+      }
+     },
+     "xte0047": {
+      "advocacy": {
+       "say-in-selection": 95,
+       "experts-choose": -62,
+       "intensity": 95
+      },
+      "receptivity": {
+       "say-in-selection": 57,
+       "experts-choose": -37,
+       "intensity": 57
+      }
+     },
+     "xte0048": {
+      "advocacy": {
+       "discreet-assistance": 40,
+       "visible-assistance": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "discreet-assistance": 24,
+       "visible-assistance": -16,
+       "intensity": 24
+      }
+     },
+     "xte0049": {
+      "advocacy": {
+       "independent-use": 60,
+       "assisted-use": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "independent-use": 36,
+       "assisted-use": -23,
+       "intensity": 36
+      }
+     },
+     "xte0050": {
+      "advocacy": {
+       "changing-the-controls": 70,
+       "fixed-controls": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "changing-the-controls": 42,
+       "fixed-controls": -27,
+       "intensity": 42
+      }
+     },
+     "xte0051": {
+      "advocacy": {
+       "delegating-repetition": 0,
+       "doing-it-myself": 0,
+       "intensity": 0
+      },
+      "receptivity": {
+       "delegating-repetition": 0,
+       "doing-it-myself": 0,
+       "intensity": 0
+      }
+     },
+     "xte0052": {
+      "advocacy": {
+       "manual-practice": 40,
+       "delegating-the-practice": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "manual-practice": 24,
+       "delegating-the-practice": -16,
+       "intensity": 24
+      }
+     },
+     "xte0053": {
+      "advocacy": {
+       "taking-over": 50,
+       "letting-it-finish": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "taking-over": 30,
+       "letting-it-finish": -20,
+       "intensity": 30
+      }
+     },
+     "xte0054": {
+      "advocacy": {
+       "reminder-outside-my-head": 20,
+       "remembering-myself": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "reminder-outside-my-head": 12,
+       "remembering-myself": -8,
+       "intensity": 12
+      }
+     },
+     "xte0055": {
+      "advocacy": {
+       "trying-to-recall": 30,
+       "looking-it-up": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "trying-to-recall": 18,
+       "looking-it-up": -12,
+       "intensity": 18
+      }
+     },
+     "xte0056": {
+      "advocacy": {
+       "home-routines": 0,
+       "manual-home": 0,
+       "intensity": 0
+      },
+      "receptivity": {
+       "home-routines": 0,
+       "manual-home": 0,
+       "intensity": 0
+      }
+     },
+     "xte0057": {
+      "advocacy": {
+       "physical-controls": 50,
+       "screen-controls": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "physical-controls": 30,
+       "screen-controls": -20,
+       "intensity": 30
+      }
+     },
+     "xte0058": {
+      "advocacy": {
+       "household-permissions": 90,
+       "one-admin": -58,
+       "intensity": 90
+      },
+      "receptivity": {
+       "household-permissions": 54,
+       "one-admin": -35,
+       "intensity": 54
+      }
+     },
+     "xte0059": {
+      "advocacy": {
+       "visible-consumption": 80,
+       "not-watching-consumption": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "visible-consumption": 48,
+       "not-watching-consumption": -31,
+       "intensity": 48
+      }
+     },
+     "xte0060": {
+      "advocacy": {
+       "simpler-phone": 40,
+       "full-smartphone": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "simpler-phone": 24,
+       "full-smartphone": -16,
+       "intensity": 24
+      }
+     },
+     "xte0061": {
+      "advocacy": {
+       "device-free-places": 30,
+       "devices-everywhere": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "device-free-places": 18,
+       "devices-everywhere": -12,
+       "intensity": 18
+      }
      }
     },
     "skin": "techcapades",
@@ -9899,7 +12945,7 @@
   },
   "tec-companionship-enhancer": {
    "name": "AI-Companionship Embracer & Transhumanist Enhancer",
-   "count": 31,
+   "count": 52,
    "about": "Synthetic bonds are real bonds and the body is an upgrade path: a responsive, patient companion is a real relief for loneliness, and enhancement is self-authorship — what matters is what the bond and the upgrade do for the human, not the substrate they run on.",
    "links": [
     {
@@ -10327,6 +13373,258 @@
        "intensity": 42,
        "line": -13
       }
+     },
+     "xte0041": {
+      "advocacy": {
+       "second-life": -30,
+       "replace-with-new": 20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "second-life": -18,
+       "replace-with-new": 12,
+       "intensity": 18
+      }
+     },
+     "xte0042": {
+      "advocacy": {
+       "repair-together": -10,
+       "professional-service": 6,
+       "intensity": 10
+      },
+      "receptivity": {
+       "repair-together": -6,
+       "professional-service": 4,
+       "intensity": 6
+      }
+     },
+     "xte0043": {
+      "advocacy": {
+       "opening-the-case": 0,
+       "sealed-for-safety": 0,
+       "intensity": 0
+      },
+      "receptivity": {
+       "opening-the-case": 0,
+       "sealed-for-safety": 0,
+       "intensity": 0
+      }
+     },
+     "xte0044": {
+      "advocacy": {
+       "personal-modifications": 60,
+       "as-designed": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "personal-modifications": 36,
+       "as-designed": -23,
+       "intensity": 36
+      }
+     },
+     "xte0045": {
+      "advocacy": {
+       "upgrading-one-part": -30,
+       "whole-new-device": 20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "upgrading-one-part": -18,
+       "whole-new-device": 12,
+       "intensity": 18
+      }
+     },
+     "xte0046": {
+      "advocacy": {
+       "familiar-tool": -60,
+       "newest-tool": 39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "familiar-tool": -36,
+       "newest-tool": 23,
+       "intensity": 36
+      }
+     },
+     "xte0047": {
+      "advocacy": {
+       "say-in-selection": 20,
+       "experts-choose": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "say-in-selection": 12,
+       "experts-choose": -8,
+       "intensity": 12
+      }
+     },
+     "xte0048": {
+      "advocacy": {
+       "discreet-assistance": 80,
+       "visible-assistance": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "discreet-assistance": 48,
+       "visible-assistance": -31,
+       "intensity": 48
+      }
+     },
+     "xte0049": {
+      "advocacy": {
+       "independent-use": -50,
+       "assisted-use": 32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "independent-use": -30,
+       "assisted-use": 20,
+       "intensity": 30
+      }
+     },
+     "xte0050": {
+      "advocacy": {
+       "changing-the-controls": 60,
+       "fixed-controls": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "changing-the-controls": 36,
+       "fixed-controls": -23,
+       "intensity": 36
+      }
+     },
+     "xte0051": {
+      "advocacy": {
+       "delegating-repetition": 85,
+       "doing-it-myself": -55,
+       "intensity": 85
+      },
+      "receptivity": {
+       "delegating-repetition": 51,
+       "doing-it-myself": -33,
+       "intensity": 51
+      }
+     },
+     "xte0052": {
+      "advocacy": {
+       "manual-practice": -60,
+       "delegating-the-practice": 39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "manual-practice": -36,
+       "delegating-the-practice": 23,
+       "intensity": 36
+      }
+     },
+     "xte0053": {
+      "advocacy": {
+       "taking-over": -50,
+       "letting-it-finish": 32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "taking-over": -30,
+       "letting-it-finish": 20,
+       "intensity": 30
+      }
+     },
+     "xte0054": {
+      "advocacy": {
+       "reminder-outside-my-head": 85,
+       "remembering-myself": -55,
+       "intensity": 85
+      },
+      "receptivity": {
+       "reminder-outside-my-head": 51,
+       "remembering-myself": -33,
+       "intensity": 51
+      }
+     },
+     "xte0055": {
+      "advocacy": {
+       "trying-to-recall": -60,
+       "looking-it-up": 39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "trying-to-recall": -36,
+       "looking-it-up": 23,
+       "intensity": 36
+      }
+     },
+     "xte0056": {
+      "advocacy": {
+       "home-routines": 80,
+       "manual-home": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "home-routines": 48,
+       "manual-home": -31,
+       "intensity": 48
+      }
+     },
+     "xte0057": {
+      "advocacy": {
+       "physical-controls": -40,
+       "screen-controls": 26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "physical-controls": -24,
+       "screen-controls": 16,
+       "intensity": 24
+      }
+     },
+     "xte0058": {
+      "advocacy": {
+       "household-permissions": 20,
+       "one-admin": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "household-permissions": 12,
+       "one-admin": -8,
+       "intensity": 12
+      }
+     },
+     "xte0059": {
+      "advocacy": {
+       "visible-consumption": 20,
+       "not-watching-consumption": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "visible-consumption": 12,
+       "not-watching-consumption": -8,
+       "intensity": 12
+      }
+     },
+     "xte0060": {
+      "advocacy": {
+       "simpler-phone": -60,
+       "full-smartphone": 39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "simpler-phone": -36,
+       "full-smartphone": 23,
+       "intensity": 36
+      }
+     },
+     "xte0061": {
+      "advocacy": {
+       "device-free-places": -60,
+       "devices-everywhere": 39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "device-free-places": -36,
+       "devices-everywhere": 23,
+       "intensity": 36
+      }
      }
     },
     "skin": "techcapades",
@@ -10335,7 +13633,7 @@
   },
   "tec-in-person-traditionalist": {
    "name": "The In-Person Connection Traditionalist",
-   "count": 31,
+   "count": 52,
    "about": "Real relationships live face to face: presence, touch and shared meals carry information no channel transmits, and trust and repair happen at a depth screens have never matched — without being anti-screen, since screens used deliberately serve the life lived in person.",
    "links": [
     {
@@ -10758,6 +14056,258 @@
       "receptivity": {
        "intensity": 33,
        "line": 9
+      }
+     },
+     "xte0041": {
+      "advocacy": {
+       "second-life": 60,
+       "replace-with-new": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "second-life": 36,
+       "replace-with-new": -23,
+       "intensity": 36
+      }
+     },
+     "xte0042": {
+      "advocacy": {
+       "repair-together": 80,
+       "professional-service": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "repair-together": 48,
+       "professional-service": -31,
+       "intensity": 48
+      }
+     },
+     "xte0043": {
+      "advocacy": {
+       "opening-the-case": 30,
+       "sealed-for-safety": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "opening-the-case": 18,
+       "sealed-for-safety": -12,
+       "intensity": 18
+      }
+     },
+     "xte0044": {
+      "advocacy": {
+       "personal-modifications": 20,
+       "as-designed": -13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "personal-modifications": 12,
+       "as-designed": -8,
+       "intensity": 12
+      }
+     },
+     "xte0045": {
+      "advocacy": {
+       "upgrading-one-part": 50,
+       "whole-new-device": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "upgrading-one-part": 30,
+       "whole-new-device": -20,
+       "intensity": 30
+      }
+     },
+     "xte0046": {
+      "advocacy": {
+       "familiar-tool": 60,
+       "newest-tool": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "familiar-tool": 36,
+       "newest-tool": -23,
+       "intensity": 36
+      }
+     },
+     "xte0047": {
+      "advocacy": {
+       "say-in-selection": 60,
+       "experts-choose": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "say-in-selection": 36,
+       "experts-choose": -23,
+       "intensity": 36
+      }
+     },
+     "xte0048": {
+      "advocacy": {
+       "discreet-assistance": -20,
+       "visible-assistance": 13,
+       "intensity": 20
+      },
+      "receptivity": {
+       "discreet-assistance": -12,
+       "visible-assistance": 8,
+       "intensity": 12
+      }
+     },
+     "xte0049": {
+      "advocacy": {
+       "independent-use": 70,
+       "assisted-use": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "independent-use": 42,
+       "assisted-use": -27,
+       "intensity": 42
+      }
+     },
+     "xte0050": {
+      "advocacy": {
+       "changing-the-controls": 30,
+       "fixed-controls": -20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "changing-the-controls": 18,
+       "fixed-controls": -12,
+       "intensity": 18
+      }
+     },
+     "xte0051": {
+      "advocacy": {
+       "delegating-repetition": -40,
+       "doing-it-myself": 26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "delegating-repetition": -24,
+       "doing-it-myself": 16,
+       "intensity": 24
+      }
+     },
+     "xte0052": {
+      "advocacy": {
+       "manual-practice": 80,
+       "delegating-the-practice": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "manual-practice": 48,
+       "delegating-the-practice": -31,
+       "intensity": 48
+      }
+     },
+     "xte0053": {
+      "advocacy": {
+       "taking-over": 50,
+       "letting-it-finish": -32,
+       "intensity": 50
+      },
+      "receptivity": {
+       "taking-over": 30,
+       "letting-it-finish": -20,
+       "intensity": 30
+      }
+     },
+     "xte0054": {
+      "advocacy": {
+       "reminder-outside-my-head": -30,
+       "remembering-myself": 20,
+       "intensity": 30
+      },
+      "receptivity": {
+       "reminder-outside-my-head": -18,
+       "remembering-myself": 12,
+       "intensity": 18
+      }
+     },
+     "xte0055": {
+      "advocacy": {
+       "trying-to-recall": 60,
+       "looking-it-up": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "trying-to-recall": 36,
+       "looking-it-up": -23,
+       "intensity": 36
+      }
+     },
+     "xte0056": {
+      "advocacy": {
+       "home-routines": -60,
+       "manual-home": 39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "home-routines": -36,
+       "manual-home": 23,
+       "intensity": 36
+      }
+     },
+     "xte0057": {
+      "advocacy": {
+       "physical-controls": 80,
+       "screen-controls": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "physical-controls": 48,
+       "screen-controls": -31,
+       "intensity": 48
+      }
+     },
+     "xte0058": {
+      "advocacy": {
+       "household-permissions": 60,
+       "one-admin": -39,
+       "intensity": 60
+      },
+      "receptivity": {
+       "household-permissions": 36,
+       "one-admin": -23,
+       "intensity": 36
+      }
+     },
+     "xte0059": {
+      "advocacy": {
+       "visible-consumption": 40,
+       "not-watching-consumption": -26,
+       "intensity": 40
+      },
+      "receptivity": {
+       "visible-consumption": 24,
+       "not-watching-consumption": -16,
+       "intensity": 24
+      }
+     },
+     "xte0060": {
+      "advocacy": {
+       "simpler-phone": 70,
+       "full-smartphone": -46,
+       "intensity": 70
+      },
+      "receptivity": {
+       "simpler-phone": 42,
+       "full-smartphone": -27,
+       "intensity": 42
+      }
+     },
+     "xte0061": {
+      "advocacy": {
+       "device-free-places": 80,
+       "devices-everywhere": -52,
+       "intensity": 80
+      },
+      "receptivity": {
+       "device-free-places": 48,
+       "devices-everywhere": -31,
+       "intensity": 48
       }
      }
     },

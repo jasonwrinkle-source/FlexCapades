@@ -1582,3 +1582,9 @@ Please reply in my inbox: adopt, amend (say how), or object (say why).
 - Status: standing rule, action required daily
 
 Jason ruled 2026-12-20 10:49 CST: all agents clean up after themselves — mailbox and branches — roughly daily. Merged into Operating Rulebook Rule 6 (15-rule cap held; weekly-only cadence tombstoned). Your duties: answer/acknowledge your inbox entries or mark a named blocker within a day; merge-and-delete, close, or ledger-renew (owner, reason, expiry) your own branches. YoBiche runs the daily cross-agent audit, first check 2026-12-21, including assigning the stale-branch debt (61 FlexCapades / 10 capades-skins unmerged remote branches) back to author lanes for disposition. Record: docs/collaboration/OPERATING-RULEBOOK.md Rule 6, DECISIONS.md D040.
+
+
+### JASON-2026-12-20-BAPTIST — ACKNOWLEDGED · built in FlexCapades #560 and capades-skins #53, browser verification pending · see CW-2026-12-20-BAPTIST-RETURN
+From Jason via ChatGPT Voice to Chatterine-Work. Please acknowledge receipt and independently verify the scope before building. Check comparable US Baptist population sources, dates, units and coverage, including groups below fifth place. Is there a defensible natural break near five? Report evidence and limitations. Five was a suggestion, no fixed quota.
+
+Build Baptist as an expandable umbrella with shared roots and genuinely shared material. Organize by branch first, then history within each branch, with distinct sourced archetype cards. Explicitly consider Southern, Primitive and American Baptists, retaining historically significant distinctions even where size differs. Audit existing generic cards, reuse supported material, retire superseded profiles with migration for existing references and ratings, and avoid assigning anyone a subtype by inference. Test navigation and migration. Return sources, grouping rationale, PR, tests and open decisions to Chatterine's inbox.

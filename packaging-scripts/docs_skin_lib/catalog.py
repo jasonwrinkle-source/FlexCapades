@@ -16,7 +16,11 @@ prefixes = [
     ("mattercapades", "matter"), ("philoscapades", "philo"), ("praxicapades", "praxi"), ("quantacapades", "quanta"),
     ("simulcapades", "simul"), ("techcapades", "tech"), ("theoricapades", "theori"), ("vocapades", "voca"),
     ("nouscapades", "nous"), ("biocapades", "bio"), ("linguacapades", "lingua"), ("fastcapades", "fast"),
-    ("dancecapades", "dance"), ("questcapades", "quest")
+    ("dancecapades", "dance"), ("questcapades", "quest"), ("oikoscapades", "oikos"),
+    ("metaindabacapades", "meta-indaba"), ("responsacapades", "responsa"), ("tripcapades", "trip"),
+    ("sagecapades", "sage"), ("discoursecapades", "discourse"), ("ludocapades", "ludo"),
+    ("chronocapades", "chrono"), ("philiacapades", "philia"), ("teleocapades", "teleo"),
+    ("nomocapades", "nomo")
 ]
 
 

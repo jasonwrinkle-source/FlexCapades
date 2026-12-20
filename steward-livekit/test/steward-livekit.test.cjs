@@ -54,7 +54,7 @@ test("facilitator worker scope isolation and Veiled anonymity", async () => {
   const w = new FacilitatorWorker({ room: "K7QX", scope: "group-2",
     mcp: { call: async (t, a) => { calls.push([t, a]); return {}; } },
     stt: async () => "hello", llm: async ({ speaker }) => "hi " + speaker,
-    tts: async (s) => "audio:" + s });
+    tts: async (s) => "audio:" + s, speak: async () => {} });
   assert.strictEqual(w.voiceRoom, "capades-K7QX-group-2");
   await assert.rejects(() => w.mcpCall("show_topic", { scope: "group-3" }),
     /cross_scope/);
@@ -67,17 +67,17 @@ test("facilitator worker scope isolation and Veiled anonymity", async () => {
   await assert.rejects(() => w.turn("x",
     { name: "Missing Room", nameSharedScopes: ["group-2"] }),
     /wrong_voice_room/);
-  const out = await w.turn("x", { voiceRoom: w.voiceRoom,
+  const out = await w.turn("x", { voiceRoom: w.voiceRoom, consentGranted: true,
     veiled: true, name: "Real Name", nameSharedScopes: ["group-2"] });
   assert.strictEqual(out.speech, "audio:hi a participant");
   // Speaker name only when shared in this exact scope.
-  const unshared = await w.turn("x", { voiceRoom: w.voiceRoom,
+  const unshared = await w.turn("x", { voiceRoom: w.voiceRoom, consentGranted: true,
     name: "Private Name" });
   assert.strictEqual(unshared.speech, "audio:hi a participant");
-  const otherScope = await w.turn("x", { voiceRoom: w.voiceRoom,
+  const otherScope = await w.turn("x", { voiceRoom: w.voiceRoom, consentGranted: true,
     name: "Whole Only", nameSharedScopes: ["whole"] });
   assert.strictEqual(otherScope.speech, "audio:hi a participant");
-  const shared = await w.turn("x", { voiceRoom: w.voiceRoom,
+  const shared = await w.turn("x", { voiceRoom: w.voiceRoom, consentGranted: true,
     name: "Shared Name", nameSharedScopes: ["group-2"] });
   assert.strictEqual(shared.speech, "audio:hi Shared Name");
 });

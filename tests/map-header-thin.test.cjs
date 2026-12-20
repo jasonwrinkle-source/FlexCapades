@@ -27,7 +27,7 @@ test("skin name carries a visible down arrow and menu semantics", () => {
   assert.match(css, /\.sx-brand-caret\{font-size:\.72em[^}]*color:var\(--ink\)/);
 });
 
-test("skin picker: three activity across top, stance below in three columns", () => {
+test("skin picker: action maps across top, then clusters in three columns", () => {
   assert.match(css, /\.skin-menu\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:700px\)\{\s*\.skin-menu\{grid-template-columns:repeat\(2/);
   const ctx = { window: {}, document: undefined, location: { hostname: "flex.capades.io", search: "" }, URLSearchParams };
@@ -37,9 +37,20 @@ test("skin picker: three activity across top, stance below in three columns", ()
   const menu = { innerHTML: "" };
   ctx.SX.SX_RENDER_SKIN_MENU(menu, "flexcapades");
   const ids = [...menu.innerHTML.matchAll(/data-skin="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(ids.length, 27);
+  assert.equal(ids.length, 33); // Ludo/Chrono/Philia/Teleo/Nomo picker-visible (Jason 2026-12-20)
   assert.deepEqual(ids.slice(0, 3), ["dancecapades", "questcapades", "sexcapades"]);
-  assert.ok(menu.innerHTML.indexOf("Activity Maps") < menu.innerHTML.indexOf('data-skin="dancecapades"'));
-  assert.ok(menu.innerHTML.indexOf("Stance Maps") > menu.innerHTML.indexOf('data-skin="sexcapades"'));
-  assert.ok(menu.innerHTML.indexOf("Stance Maps") < menu.innerHTML.indexOf('data-skin="aesthcapades"'));
+  // Five clusters (Jason, 2026-12-20): action on top, then science,
+  // belief, society, everyday — each skin under its own header.
+  const headers = ["Action maps — give / receive", "Science and math",
+    "Belief and ultimate questions", "Society, tech and dialogue", "Everyday life"];
+  const at = headers.map(h => menu.innerHTML.indexOf(h));
+  assert.ok(at.every((v, i) => v >= 0 && (i === 0 || v > at[i - 1])), "cluster headers in order");
+  assert.ok(at[0] < menu.innerHTML.indexOf('data-skin="dancecapades"'));
+  assert.ok(menu.innerHTML.indexOf('data-skin="chemcapades"') > at[1]);
+  assert.ok(menu.innerHTML.indexOf('data-skin="tripcapades"') > at[2]);
+  assert.ok(menu.innerHTML.indexOf('data-skin="tripcapades"') < at[3]);
+  assert.ok(menu.innerHTML.indexOf('data-skin="aesthcapades"') > at[4]);
+  assert.deepEqual(ids.slice(3, 6), ["chemcapades", "biocapades", "quantacapades"]);
+  for (const id of ids) assert.ok(ctx.SX.SX_SKINS[id].cluster, id + " carries a cluster");
+  assert.equal(ctx.SX.SX_SKIN_CLUSTERS.length, 5);
 });

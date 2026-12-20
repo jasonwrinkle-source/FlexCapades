@@ -1,10 +1,11 @@
-# Steward + LiveKit (mocks lane)
+# Steward + LiveKit facilitator worker
 
 Clawdia took over the Steward naming + LiveKit commission
 2026-12-19 (Jason confirmed; Chatterine-Work stopped, no code
-changes from that lane). This package is the mocks-only build:
-no production deployment, no signup, no spend, no secrets in
-Git or chat. It sits beside the existing voice lane
+changes from that lane). The facilitator worker is now a real participant service
+(2026-12-20, Jason's order; YoBiche validates, check 2026-12-23):
+no production deployment yet, no signup, no spend, no secrets in
+Git or chat, no live-voice claim until real-phone proof passes. It sits beside the existing voice lane
 (`docs/voice-breakout-livekit-2026-12-18.md`,
 `site-tree/public_html/hosted/api/voice-token.php`,
 `app/js/modules/10h-sentinel-room.js`) and does not edit it —
@@ -17,7 +18,7 @@ edited here; the loader diff is coordinated with YoBiche first
 Discord voice stays an optional alternative, transports are
 never bridged.
 
-## What is built (all mock-tested, `node --test`)
+## What is built (`node --test test/*.cjs`)
 
 - `src/tenant-admin.js` — host tenant administration: hashed
   admin key, server-side-only secrets (never serialized),
@@ -27,13 +28,57 @@ never bridged.
   first, host cannot grant for a guest, mute one tap) and
   hard session/concurrency/usage limits that fall back to
   nonvoice, never to a paid upgrade.
-- `src/facilitator-worker.js` — isolated per-scope worker
-  (`whole` | `group-N`), scoped MCP allowlist, cross-scope
-  refusal, Veiled seats unnamed, injected STT/LLM/TTS mocks.
-  Wrong/missing voice room is refused unconditionally on every
-  skin (default vanilla included; YoBiche validation fix), and
-  a speaker name reaches the LLM only when shared in that exact
-  scope.
+- `src/worker.js` — worker process: many isolated room sessions
+  at once, agent capability exchanged at `voice-token.php`
+  `join_token` with every returned field and the JWT grants
+  verified fail-closed (exact room/identity/scope, expiry,
+  microphone-only publish, no data/admin/recorder grants; the
+  LiveKit API secret never reaches the worker and an assignment
+  carrying a secret field is refused). Skin is required —
+  vanilla is verified, never assumed; sex maps are refused.
+  Free-tier hard caps (20 rooms, 100 connections, 5,000
+  participant-minutes, 1,000 agent-minutes) are enforced live
+  (`enforceCaps` on a 30s timer, plus per-session participant/
+  duration/token/rate caps), degrading plainly to nonvoice,
+  never silently billing. Assignments JSON via
+  `CAPADES_ASSIGNMENTS` file or stdin lines:
+  `{room, scope, skin, livekitUrl, capability, tokenUrl, seats}`
+  where `seats` maps seat identity to that seat's own explicit
+  mic-consent record (`{consentGranted:true, name,
+  nameSharedScopes, veiled}`); absent consent = that seat's
+  audio dropped unbuffered and untranscribed.
+- `src/livekit-adapter.js` — real LiveKit participant
+  (`@livekit/rtc-node`, `npm install` in this directory): joins
+  exactly `capades-<room>-<scope>` as `agent-<scope>`, refuses an
+  unnamed/mismatched room or identity after connect (fail
+  closed), consent is never fabricated (explicit seat record or
+  strict participant-metadata consent only; display names never
+  become speaker names), the consent announce must be spoken
+  before any transcription and re-announces for late joiners,
+  participant-cap refusals are honored (that seat is never
+  consumed), degrade/opt-out/pause results are spoken or sent
+  as room text via MCP, energy-VAD utterance chunking,
+  publishes facilitator speech as microphone-source audio.
+- `src/session.js` — session core owning every invariant:
+  wrong/missing voice room refused unconditionally on every skin,
+  sex-map rooms refused (vanilla law), consent announce + opt-out
+  drops audio before STT, speaker name to the LLM only when shared
+  in that exact scope, Veiled counted-never-named, capped
+  in-memory transcript ring cleared on close (nothing persisted),
+  Pause stops advance with one-line resume recap, steelman before
+  rebuttal, deference invitation only at 5+ seats unnamed,
+  counters/clocks only (no emotion/sincerity inference), no
+  hotline/referral peppering in prompt or output, participant/
+  duration/token/rate caps, STT/LLM/TTS failure degrades to
+  nonvoice text. `src/facilitator-worker.js` re-exports it.
+- `src/providers.js` — real STT/LLM/TTS adapters, env-configured
+  (`CAPADES_STT_URL`, `CAPADES_LLM_URL`/`CAPADES_LLM_MODEL`
+  OpenAI-compatible for the BYOK broker, `CAPADES_TTS_URL` or a
+  local espeak-ng engine); keys env-only (`CAPADES_*_KEY` /
+  `CAPADES_BROKER_KEY`), never repo/chat/logs.
+- `src/mcp-client.js` — scoped MCP JSON-RPC client
+  (`CAPADES_MCP_URL`, default `https://capades.io/mcp`); the
+  session allowlist stamps room+scope on every call.
 - `src/client-provider.js` — pinned client bundle hash
   verification (unvendored or mismatched = nonvoice),
   supported-provider config validation with keys never
@@ -68,6 +113,20 @@ never bridged.
    configured server-side per tenant; rotation bumps the
    tenant generation and kills old sessions.
 5. Run the connection test per tenant before enabling voice.
+
+## Token gate (Dec 22, YoBiche's voice lane — not done, not claimed)
+
+The worker now refuses what the current `voice-token.php` mints:
+its JWT has no `canPublishSources` (not microphone-only), the
+capability is reusable (`used_at` set, never checked, no
+`capability_next` rotation — the worker drops a spent capability
+and needs a fresh issue to rejoin), and participant metadata
+carries no consent flag. Remaining in the PHP lane: `php -l`
+pass, single-use claim + `capability_next`, microphone-only
+grants with `canUpdateOwnMetadata:false`, and the two starred
+fixes (display-name plaintext storage, minted-JWT revocation).
+Until those land the worker degrades to nonvoice at token
+verification; no live-voice claim rides on it.
 
 ## Remaining real-phone checks (not done, not claimed)
 

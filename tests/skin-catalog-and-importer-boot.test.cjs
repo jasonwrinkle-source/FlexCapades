@@ -37,7 +37,7 @@ const catalogKeys = [
     "SX_SKINS", "SX_SKIN_IDS", "SX_HOSTNAME_SKINS", "SX_SKIN_SUBDOMAIN",
     "SX_GATE_SKINS", "SX_SKIN_FOR_HOSTNAME", "SX_SKIN_PREFIX_FOR",
     "SX_SKIN_FROM_URL", "SX_TARGET_SKIN", "SX_RESOLVE_SKIN",
-    "SX_RENDER_SKIN_MENU", "SX_SET_INITIAL_TITLE", "SX_INJECT_PRELOAD",
+    "SX_RENDER_SKIN_MENU", "SX_SET_INITIAL_TITLE", "SX_INJECT_PRELOAD", "SX_SKIN_CLUSTERS",
 ];
 for (const key of catalogKeys) {
     assert.ok(ctx.window.SX[key] !== undefined, `skin-catalog.js must mirror window.SX.${key} before 01-dispatcher.js`);
@@ -50,7 +50,7 @@ assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("dance.capades.io"), "dancecapad
 // Picker/boot default (Jason, 2026-12-20): unknown/new hosts default
 // Flexcapades, not Sexcapades; known hosts keep their own skin and
 // ?skin= deep links still win.
-assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("philia.capades.io"), "flexcapades", "unknown/new host philia.capades.io must default flexcapades");
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("philia.capades.io"), "philiacapades", "philia.capades.io resolves Philiacapades (integrated 2026-12-20)");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("localhost"), "flexcapades", "localhost must default flexcapades");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("sex.capades.io"), "sexcapades", "sex.capades.io must still resolve to sexcapades");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("sexcapades.io"), "sexcapades", "sexcapades.io must still resolve to sexcapades");
@@ -102,7 +102,8 @@ for (const name of ["scribeLengthDisplay", "scribeLengthUnit", "scribeDetailLeve
 const pickerMenu = { innerHTML: "" };
 ctx.window.SX.SX_RENDER_SKIN_MENU(pickerMenu, "flexcapades");
 assert.ok(pickerMenu.innerHTML.includes('data-skin="tripcapades"'), "skin picker must render Trip");
-assert.ok(pickerMenu.innerHTML.indexOf("Stance Maps") < pickerMenu.innerHTML.indexOf('data-skin="tripcapades"'), "Trip must render under Stance Maps");
+assert.ok(pickerMenu.innerHTML.indexOf("Belief and ultimate questions") < pickerMenu.innerHTML.indexOf('data-skin="tripcapades"'), "Trip must render under Belief and ultimate questions");
+assert.ok(pickerMenu.innerHTML.indexOf('data-skin="tripcapades"') < pickerMenu.innerHTML.indexOf("Society, tech and dialogue"), "Trip must render before the Society cluster");
 for (const file of ["app/css/components/04-header-navigation-skins.css", "app/gate-assets/gate.css"]) {
     const css = readFileSync(file, "utf8");
     assert.ok(css.includes("max-height:calc(100dvh - 16px)") || css.includes("max-height: calc(100dvh - 16px)"), `${file} skin menu must be viewport-bounded`);

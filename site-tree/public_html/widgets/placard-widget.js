@@ -54,23 +54,29 @@
 (function () {
 "use strict";
 
-/* The 27 skins (ids + display names only — topic data itself is
-   always loaded same-origin from the skin JSON, never baked). */
+/* The skins, grouped by cluster (ids, display names, cluster —
+   topic data itself is always loaded same-origin from the skin
+   JSON, never baked). */
 var SKINS = [
-  ["aesthcapades", "Aesthcapades"], ["biocapades", "Biocapades"],
-  ["chemcapades", "Chemcapades"], ["dancecapades", "Dancecapades"],
-  ["dharmacapades", "Dharmacapades"], ["discoursecapades", "DiscourseCapades"],
-  ["expericapades", "Expericapades"], ["fastcapades", "Fastcapades"],
-  ["flexcapades", "Flexcapades"], ["forescapades", "Forescapades"],
-  ["linguacapades", "Linguacapades"], ["mattercapades", "Mattercapades"],
-  ["metaindabacapades", "Meta-IndabaCapades"], ["nouscapades", "Nouscapades"],
-  ["oikoscapades", "Oikos"], ["philoscapades", "Philoscapades"],
-  ["poliscapades", "Poliscapades"], ["praxicapades", "Praxicapades"],
-  ["quantacapades", "Quantacapades"], ["questcapades", "Questcapades"],
-  ["sagecapades", "SageCapades"], ["sexcapades", "Sexcapades"],
-  ["simulcapades", "Simulcapades"], ["techcapades", "Techcapades"],
-  ["theoricapades", "Theoricapades"], ["tripcapades", "Trip"],
-  ["vocapades", "Vocation"]
+  /* Action maps — give / receive */
+  ["dancecapades", "Dancecapades", "Action maps — give / receive"], ["questcapades", "Questcapades", "Action maps — give / receive"],
+  ["sexcapades", "Sexcapades", "Action maps — give / receive"],
+  /* Science and math */
+  ["chemcapades", "Chemcapades", "Science and math"], ["biocapades", "Biocapades", "Science and math"],
+  ["quantacapades", "Quantacapades", "Science and math"], ["expericapades", "Expericapades", "Science and math"],
+  ["simulcapades", "Simulcapades", "Science and math"], ["mattercapades", "Mattercapades", "Science and math"],
+  ["praxicapades", "Praxicapades", "Science and math"], ["theoricapades", "Theoricapades", "Science and math"],
+  /* Belief and ultimate questions */
+  ["forescapades", "Forescapades", "Belief and ultimate questions"], ["dharmacapades", "Dharmacapades", "Belief and ultimate questions"],
+  ["philoscapades", "Philoscapades", "Belief and ultimate questions"], ["nouscapades", "Nouscapades", "Belief and ultimate questions"],
+  ["tripcapades", "Trip", "Belief and ultimate questions"], ["fastcapades", "Fastcapades", "Belief and ultimate questions"],
+  /* Society, tech and dialogue */
+  ["poliscapades", "Poliscapades", "Society, tech and dialogue"], ["techcapades", "Techcapades", "Society, tech and dialogue"],
+  ["sagecapades", "SageCapades", "Society, tech and dialogue"], ["discoursecapades", "DiscourseCapades", "Society, tech and dialogue"],
+  ["metaindabacapades", "Meta-IndabaCapades", "Society, tech and dialogue"], ["flexcapades", "Flexcapades", "Society, tech and dialogue"],
+  /* Everyday life */
+  ["aesthcapades", "Aesthcapades", "Everyday life"], ["linguacapades", "Linguacapades", "Everyday life"],
+  ["vocapades", "Vocation", "Everyday life"], ["oikoscapades", "Oikos", "Everyday life"]
 ];
 
 var skinCache = {};

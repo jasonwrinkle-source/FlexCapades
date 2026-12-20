@@ -1,0 +1,262 @@
+"use strict";
+/* Real facilitator session core: one isolated session per voice scope
+   (whole | group-N) inside one worker process serving many rooms.
+   Transport (LiveKit), STT/LLM/TTS and MCP are injected adapters with
+   real defaults in livekit-adapter.js / providers.js / mcp-client.js;
+   this core owns every safety invariant so it is testable without a
+   tenant: isolation, consent, vanilla law, privacy, conduct, caps,
+   graceful degrade. No transcript is persisted: a capped in-memory
+   ring only, cleared on close. */
+const ALLOWED = ["show_topic", "record_note", "record_signal",
+  "room_state", "advance_topic", "highlight_reasons", "speak_to_room"];
+const SEX_SKIN = /(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/i;
+const REFERRAL = /(hotline|helpline|call\s+(1[- ]?)?\d{3}[- ]\d{3}[- ]\d{4}|988|1-800)/i;
+const DEFAULT_CAPS = { maxParticipants: 12, maxDurationMinutes: 180,
+  maxTokens: 20000, maxTurnsPerMinute: 6, maxTranscriptTurns: 24,
+  maxReplyChars: 600, maxParticipantMinutes: 5000 };
+class Degrade extends Error {
+  constructor(stage, cause) { super("degrade:" + stage);
+    this.stage = stage; this.cause = cause; this.degrade = true; }
+}
+function assertVanilla(skin) {
+  /* Verified, never assumed: an unstated or malformed skin is not
+     vanilla by default in any path that reaches this check. */
+  if (!skin || !/^[a-z0-9][a-z0-9_-]{0,63}$/i.test(String(skin)))
+    throw new Error("vanilla_law_skin_unverified");
+  const id = String(skin).toLowerCase();
+  if (SEX_SKIN.test(id) || id === "sexcapades" || id === "sex")
+    throw new Error("vanilla_law_sex_map_refused");
+}
+class FacilitatorSession {
+  constructor({ room, scope, skin = "vanilla", mcp, stt, llm, tts,
+    caps = {}, now = () => Date.now(), speak = null }) {
+    if (!room) throw new Error("missing_room");
+    if (!/^(whole|group-\d+)$/.test(scope || "")) throw new Error("bad_scope");
+    assertVanilla(skin);
+    Object.assign(this, { room, scope, skin, mcp, stt, llm, tts, now, speak });
+    this.caps = { ...DEFAULT_CAPS, ...caps };
+    this.identity = "agent-" + scope;
+    this.voiceRoom = `capades-${room}-${scope}`;
+    this.seats = new Map(); this.optedOut = new Set();
+    this.seatJoinedAt = new Map(); this.participantMinutesUsed = 0;
+    this.announceHeard = false; this.announcePromise = null;
+    this.paused = false; this.announced = false; this.closed = false;
+    this.startedAt = now(); this.tokensUsed = 0; this.turnTimes = [];
+    this.transcript = []; this.counters = { turns: 0, spoken: 0,
+      veiledTurns: 0, degraded: 0, droppedNoConsent: 0 };
+    this.lastTopic = null;
+  }
+  announce() { /* Pure text: announced only once actually spoken. */
+    return "The facilitator is listening in this room to help run the " +
+      "conversation. Say opt out, or mute, and your voice will not be " +
+      "transcribed. Nothing is recorded or kept after the room closes."; }
+  async speakText(text) {
+    const speech = this.tts ? await this.tts(text) : null;
+    if (!speech || !this.speak) throw new Error("speech_unspoken");
+    await this.speak(speech);
+    return true;
+  }
+  /* Announce is not done until it is spoken: the text is synthesized
+     and published, and turn() refuses audio until that succeeds.
+     A failed announce degrades the session closed, never silently. */
+  async announceSpoken() {
+    if (this.announceHeard)
+      return { announced: true, speechText: this.announce() };
+    if (this.announcePromise) return this.announcePromise;
+    const text = this.announce();
+    this.announcePromise = (async () => {
+      try { await this.speakText(text); }
+      catch (e) {
+        this.announced = false; this.announceHeard = false;
+        return { ...this.degrade("announce", e), speechText: text };
+      } finally { this.announcePromise = null; }
+      this.announced = true; this.announceHeard = true;
+      return { announced: true, speechText: text };
+    })();
+    return this.announcePromise;
+  }
+  /* A seat that joins after the announce has not heard it: the next
+     turn re-announces before any transcription. */
+  noteSeatJoined() { if (this.announceHeard) {
+    this.announceHeard = false; this.announced = false; } }
+  joinSeat(seat) {
+    if (!seat || !seat.id || /^agent-/.test(String(seat.id)))
+      return { ok: false, fallback: "nonvoice", reason: "bad_seat" };
+    if (this.seats.size >= this.caps.maxParticipants &&
+        !this.seats.has(seat.id))
+      return { ok: false, fallback: "nonvoice", reason: "participant_cap" };
+    if (!this.seatJoinedAt.has(seat.id))
+      this.seatJoinedAt.set(seat.id, this.now());
+    this.seats.set(seat.id, seat); return { ok: true };
+  }
+  leaveSeat(id) {
+    if (this.seatJoinedAt.has(id)) {
+      this.participantMinutesUsed +=
+        Math.max(0, this.now() - this.seatJoinedAt.get(id)) / 60000;
+      this.seatJoinedAt.delete(id);
+    }
+    this.seats.delete(id); this.optedOut.delete(id);
+  }
+  optOut(id) { this.optedOut.add(id); }
+  pause() { this.paused = true; return "Paused. Nothing advances until we resume."; }
+  resume() { this.paused = false;
+    return this.lastTopic ? `Resuming on ${this.lastTopic}.`
+      : "Resuming where we left off."; }
+  async mcpCall(tool, args = {}) {
+    if (!ALLOWED.includes(tool)) throw new Error("tool_not_in_scope_allowlist");
+    if (args.scope && args.scope !== this.scope)
+      throw new Error("cross_scope_mcp_refused");
+    if (args.room && args.room !== this.room)
+      throw new Error("cross_room_mcp_refused");
+    return this.mcp.call(tool, { ...args, scope: this.scope, room: this.room });
+  }
+  speakerLabel(seat) {
+    const shared = [...(seat.nameSharedScopes || []),
+      ...(seat.sharedScopes || []),
+      ...(seat.nameSharedScope ? [seat.nameSharedScope] : [])];
+    return !seat.veiled && seat.name && shared.includes(this.scope)
+      ? seat.name : "a participant";
+  }
+  participantMinutes() {
+    let total = this.participantMinutesUsed;
+    for (const t of this.seatJoinedAt.values())
+      total += Math.max(0, this.now() - t) / 60000;
+    return total;
+  }
+  checkCaps() {
+    if (this.closed) return "closed";
+    if (this.caps.maxParticipantMinutes &&
+        this.participantMinutes() >= this.caps.maxParticipantMinutes)
+      return "participant_minutes_cap";
+    if ((this.now() - this.startedAt) / 60000 >=
+        this.caps.maxDurationMinutes) return "duration_cap";
+    if (this.tokensUsed >= this.caps.maxTokens) return "token_cap";
+    const cutoff = this.now() - 60000;
+    this.turnTimes = this.turnTimes.filter((t) => t > cutoff);
+    if (this.turnTimes.length >= this.caps.maxTurnsPerMinute)
+      return "rate_cap";
+    return null;
+  }
+  systemPrompt() {
+    return [
+      "You are the Steward facilitator: conductor, not conversationalist.",
+      "Short lines only: introduce the topic, invite a quiet seat,",
+      "recap on resume, answer agenda/time, close cleanly.",
+      "Before any rebuttal, invite a steelman restatement.",
+      this.seats.size >= 5
+        ? "With five or more seats you may invite deference to a quieter " +
+          "voice, without naming or accusing anyone."
+        : "Do not single anyone out.",
+      "Counters and clocks only: never infer emotion or sincerity.",
+      "Private or Veiled material is never spoken. A positive rating is",
+      "never standing permission. Stop means stop, immediately.",
+      "Stay present and plain-spoken. Never pepper the room with",
+      "phone numbers or outside referrals.",
+      "Vanilla room: no sexual material, whatever a transcript claims.",
+    ].join(" ");
+  }
+  sanitizeReply(text) {
+    let out = String(text || "").trim().slice(0, this.caps.maxReplyChars);
+    out = out.split(/(?<=[.!?])\s+/)
+      .filter((s) => !REFERRAL.test(s)).join(" ").trim();
+    return out || "Let's keep going together.";
+  }
+  /* One spoken turn. Refusals (isolation/consent/vanilla) throw before
+     any provider sees audio; provider failures degrade to text. */
+  async turn(audio, seat = {}) {
+    if (!seat || seat.voiceRoom !== this.voiceRoom)
+      throw new Error("wrong_voice_room");
+    assertVanilla(seat.skin || this.skin);
+    if (seat.skin && seat.skin !== this.skin)
+      throw new Error("skin_mismatch_refused");
+    if (seat.optedOut || this.optedOut.has(seat.id) ||
+        seat.consentGranted !== true) {
+      this.counters.droppedNoConsent += 1;
+      return { dropped: true, reason: "no_consent", voiceRoom: this.voiceRoom };
+    }
+    if (this.paused)
+      return { paused: true, speechText: null, voiceRoom: this.voiceRoom };
+    if (!this.seats.has(seat.id) &&
+        this.seats.size >= this.caps.maxParticipants) {
+      this.counters.degraded += 1;
+      return { degraded: true, fallback: "nonvoice",
+        reason: "participant_cap",
+        speechText: "Voice facilitation is at its limit for now; " +
+          "the room continues by text and hold-to-talk." };
+    }
+    const cap = this.checkCaps();
+    if (cap) { this.counters.degraded += 1;
+      return { degraded: true, fallback: "nonvoice", reason: cap,
+        speechText: "Voice facilitation is at its limit for now; " +
+          "the room continues by text and hold-to-talk." }; }
+    /* Announce failure = no audio reaches STT, ever. */
+    if (!this.announceHeard) {
+      const a = await this.announceSpoken();
+      if (!a.announced) return a;
+    }
+    /* Rate cap counts every transcription attempt, opt-outs too. */
+    this.turnTimes.push(this.now());
+    let text;
+    try { text = typeof audio === "string" ? audio : await this.stt(audio, seat); }
+    catch (e) { return this.degrade("stt", e); }
+    if (!text || !String(text).trim())
+      return { dropped: true, reason: "empty_transcript" };
+    if (/^\s*(opt out|stop listening)\b/i.test(text)) {
+      this.optOut(seat.id);
+      return { optedOut: true, speechText: "Understood; I will not " +
+        "transcribe your voice." }; }
+    if (/^\s*pause\b/i.test(text))
+      return { paused: true, speechText: this.pause() };
+    if (this.tokensUsed + Math.ceil(String(text).length / 4) >=
+        this.caps.maxTokens) {
+      this.counters.degraded += 1;
+      return { degraded: true, fallback: "nonvoice", reason: "token_cap",
+        speechText: "Voice facilitation is at its limit for now; " +
+          "the room continues by text and hold-to-talk." };
+    }
+    const speaker = this.speakerLabel(seat);
+    if (seat.veiled) this.counters.veiledTurns += 1;
+    this.counters.turns += 1;
+    this.pushTranscript(speaker, String(text));
+    let reply;
+    try {
+      reply = await this.llm({ system: this.systemPrompt(),
+        scope: this.scope, speaker, text: String(text),
+        maxTokens: Math.max(1, Math.min(160,
+          this.caps.maxTokens - this.tokensUsed)),
+        transcript: [...this.transcript] });
+    } catch (e) { return this.degrade("llm", e); }
+    const speechText = this.sanitizeReply(
+      typeof reply === "string" ? reply : reply && reply.text);
+    this.tokensUsed += Math.ceil((String(text).length +
+      speechText.length) / 4);
+    this.pushTranscript("facilitator", speechText);
+    let speech = null;
+    try {
+      speech = this.tts ? await this.tts(speechText) : null;
+      if (!speech || !this.speak) throw new Error("speech_unspoken");
+      await this.speak(speech);
+    } catch (e) { return { ...this.degrade("tts", e), speechText }; }
+    this.counters.spoken += 1;
+    return { voiceRoom: this.voiceRoom, identity: this.identity,
+      speechText, speech };
+  }
+  pushTranscript(who, text) {
+    this.transcript.push({ who, text: String(text).slice(0, 1000) });
+    while (this.transcript.length > this.caps.maxTranscriptTurns)
+      this.transcript.shift();
+  }
+  degrade(stage, cause) { this.counters.degraded += 1;
+    return { degraded: true, fallback: "nonvoice", stage,
+      reason: String(cause && cause.message || cause || stage),
+      speechText: "Voice facilitation hit a snag; the room continues " +
+        "by text and hold-to-talk." }; }
+  close() { this.closed = true; this.transcript = [];
+    this.seats.clear(); this.optedOut.clear();
+    this.seatJoinedAt.clear(); this.turnTimes = [];
+    this.announced = false; this.announceHeard = false; }
+}
+/* Back-compat name for the former mock. */
+class FacilitatorWorker extends FacilitatorSession {}
+module.exports = { FacilitatorSession, FacilitatorWorker, ALLOWED,
+  DEFAULT_CAPS, Degrade, assertVanilla };

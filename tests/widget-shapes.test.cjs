@@ -47,8 +47,8 @@ assert.ok(topics > 1900, "census covers the corpus");
 // every declared shape has a faithful library rendering.
 assert.equal(Object.keys(census).filter(k => k.endsWith("-> notice")).length, 0,
   "no declared shape falls back to the notice");
-assert.equal(census["triangle -> triangle"], 236); // Batch 4 repairs, 2026-12-20
-assert.equal(census["trilinear-line -> cross"], 652); // Batch 4 repairs, 2026-12-20
+assert.equal(census["triangle -> triangle"], 245); // +9 six+Philia triangles, 2026-12-20
+assert.equal(census["trilinear-line -> cross"], 766); // +93 five skins +21 Tech Everyday tools, 2026-12-20
 assert.equal(census["nonad-radar -> nonad-radar"], 1); // Dietary Identity 9 poles, Jason 2026-12-17
 
 // Quest anchors stay triangle, pole order unchanged.

@@ -24,6 +24,11 @@
             if ("number" == typeof value) value = { line: Math.max(-100, Math.min(100, Math.round(value))) };
             if (!value || "object" != typeof value) return;
             const mode = "receptivity" === side ? "receptivity" : "advocacy";
+            // Responsacapades: ratings are context-namespaced
+            // (responsa:<context>:<topic>); no context chosen = refuse.
+            const storageKey = window.SX && typeof window.SX.SX_RESPONSA_STORAGE_KEY === "function"
+                ? window.SX.SX_RESPONSA_STORAGE_KEY(topicId) : topicId;
+            if (!storageKey) return;
             let r = profileId && vt[profileId] ? profileId : (Mt && vt[Mt] ? Mt : Et);
             if (typeof sxIsPseudoProfile === "function" && sxIsPseudoProfile(r)) return;
             if (r === Et && typeof sxAllocateProfileId === "function" && typeof SX_PROFILE_RECORD_LISTS !== "undefined") {
@@ -39,7 +44,7 @@
                 if (typeof sxRenderProfileTabs === "function") sxRenderProfileTabs();
             }
             const o = sxRatingsForProfile(r);
-            const existing = o[topicId] && typeof o[topicId] === "object" ? Object.assign({}, o[topicId]) : {};
+            const existing = o[storageKey] && typeof o[storageKey] === "object" ? Object.assign({}, o[storageKey]) : {};
             const isClassic = !window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades";
             if (isClassic) {
                 // Classic placements (2026-11-22): on the sex skin an
@@ -69,13 +74,13 @@
                         Object.keys(placement).forEach(k => { existing[k] = placement[k]; });
                         if (!Object.prototype.hasOwnProperty.call(placement, "intensity")) delete existing.intensity;
                     }
-                    o[topicId] = existing;
+                    o[storageKey] = existing;
                     sxTouchProfile(r);
                     sxDropAttentionNode(topicId, r);
                     return;
                 }
                 Object.keys(value).forEach(k => { existing[k] = value[k]; });
-                o[topicId] = existing;
+                o[storageKey] = existing;
                 sxTouchProfile(r);
                 sxDropAttentionNode(topicId, r);
                 return;
@@ -99,7 +104,7 @@
                 Object.keys(placement).forEach(k => { existing[k] = placement[k]; });
                 if (!Object.prototype.hasOwnProperty.call(placement, "intensity")) delete existing.intensity;
             }
-            o[topicId] = existing;
+            o[storageKey] = existing;
             sxTouchProfile(r);
             sxDropAttentionNode(topicId, r);
             return existing;
@@ -196,11 +201,14 @@
         window.sxStoreMapTriad = sxStoreMapTriad;
         window.sxStorePolygon = sxStorePolygon;
         function sxClearAdvocacyReceptivity(topicId, mode, profileId) {
+            const storageKey = window.SX && typeof window.SX.SX_RESPONSA_STORAGE_KEY === "function"
+                ? window.SX.SX_RESPONSA_STORAGE_KEY(topicId) : topicId;
+            if (!storageKey) return;
             let r = profileId && vt[profileId] ? profileId : (Mt && vt[Mt] ? Mt : Et);
-            if (!r || !vt[r] || !vt[r][topicId]) return;
-            const existing = vt[r][topicId];
+            if (!r || !vt[r] || !vt[r][storageKey]) return;
+            const existing = vt[r][storageKey];
             if (typeof existing !== "object") {
-                delete vt[r][topicId];
+                delete vt[r][storageKey];
             } else if (mode === "receptivity") {
                 delete existing.receptivity;
                 delete existing.receive;
@@ -210,7 +218,7 @@
                 const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(topicId, r) : null;
                 if (shape && shape.keys) shape.keys.forEach(k => delete existing[k]);
                 delete existing.intensity;
-                if (!existing.receptivity && !existing.receive) delete vt[r][topicId];
+                if (!existing.receptivity && !existing.receive) delete vt[r][storageKey];
             }
             sxTouchProfile(r);
             sxDropAttentionNode(topicId, r);

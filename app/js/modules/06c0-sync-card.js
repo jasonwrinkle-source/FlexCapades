@@ -577,7 +577,16 @@
                         // shared-only. `pid` captures the profile id because the filters below shadow `e`.
                         const pid = e;
                         const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
-                        const veilAllowed = "function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(pid, t) : t;
+                        let veilAllowed = "function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(pid, t) : t;
+                        // Responsacapades: compact QR is a shared
+                        // artifact; real answers excluded by default.
+                        if (veilAllowed && typeof veilAllowed.forEach === "function") {
+                            const gated = new Set();
+                            veilAllowed.forEach(id => {
+                                if (String(id).indexOf("responsa:") !== 0 && !/^xra\d{4}$/.test(String(id))) gated.add(id);
+                            });
+                            veilAllowed = gated;
+                        }
                         const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => { const k = idk(e); return hu.has(k) ? hu.get(k) : cu.length + s.get(k); }, c = e => "number" == typeof e && Number.isFinite(e) ? Math.round(e) : null;
                         // Compact v8 (2026-12-13): the back-QR encoder used to
                         // carry only numeric give/receive entries, silently
