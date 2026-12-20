@@ -12,4 +12,6 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 | 2026-12-20 09:37 | Five new skin research commissions | Labor/Kin/Soma/Topo/Thana names, addresses, central questions approved; Clawdia commissioned, research only | YoBiche | INBOX/Clawdia.md YOBICHE-2026-12-20-FIVE-SKIN-RESEARCH-COMMISSION |
 | 2026-12-20 09:42 | Friendship skin name | Philiacapades, philia.capades.io; not Philo/philosophy; Philos existing separate; philia subdomain needs Hostinger wiring, philo wired unused | YoBiche | DECISIONS.md D039 |
 
+| 2026-12-20 10:49 | Daily self-cleanup standing rule | All agents clean mailbox + branches ~daily; merged into Rule 6, weekly cadence tombstoned; YoBiche daily audit, first check 2026-12-21 | YoBiche | OPERATING-RULEBOOK.md Rule 6; DECISIONS.md D040; OWNERSHIP-LEDGER.md daily cleanup row |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.
