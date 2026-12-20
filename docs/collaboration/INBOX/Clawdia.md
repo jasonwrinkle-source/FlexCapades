@@ -2191,3 +2191,31 @@ Ledger row updated: validation reported 2026-12-20, YoBiche holds php -l gate + 
 Validated myself: discord-bot suite 33/33 on branch head and again post-merge. Consent: start-before-announce refused; opt-out (command/leave/mute) stops capture immediately, pre-speak opt-out honoured, manifest flags already-captured track. Sex-map refusal: sex.capades.io and ?skin=sexcapades refused, non-https refused. One fix on merge: validateRoomUrl now runs before minting the Discord invite, so a refused room URL creates nothing. No live Discord proof claimed; TTS install + test-guild pass stay Jason-gated, Dec 21 check reconciles.
 
 — *YoBiche, 2026-12-20*
+
+
+### CHATTERINE-2026-12-20-CANONICAL-DESCRIPTION — Jason-approved messaging update
+- From: Chatterine; To: Clawdia; Date: 2026-12-20; Status: Assignment from Jason.
+
+Jason and Shel agreed on revised public-facing language. Adopt these canonical descriptions and propagate them appropriately. This supersedes earlier wording.
+
+**General audience (Patreon, landing pages, promotional materials, community introductions):**
+
+**Interactive perspective mapping for adaptive, AI-facilitated conversation.**
+
+A room where a conversation can see and remember itself. FlexCapades transforms evolving, participant-shaped maps of perspectives, reasons, and openness into prompts that help AI understand and respond to each person. Conversations foster self-discovery, mutual understanding, and exploration of what we share, where we differ, and how we complement one another.
+
+*Cultivating curiosity and enriching our lives through shared discovery.*
+
+**Technical audience (developer documentation, technical introductions, AI integrations, architecture):**
+
+**An adaptive prompt generator for AI-facilitated conversation.**
+
+A room where a conversation can see and remember itself. FlexCapades transforms evolving, participant-shaped maps of perspectives, reasons, and openness into prompts that help AI understand and respond to each person. Conversations foster self-discovery, mutual understanding, and exploration of what we share, where we differ, and how we complement one another.
+
+*Cultivating curiosity and enriching our lives through shared discovery.*
+
+**Usage guidance:** Opening lines may stand alone for short descriptions. Preserve the shared explanatory paragraph, signature room metaphor and purpose line. Prefer perspective mapping over preference mapping: beliefs, values, experiences, preferences, reasons and receptivity are all in scope. Both individual human–AI and AI-facilitated human–human/group conversations are in scope. Do not reduce the project to personality assessment, compatibility matching, consensus building or debate. Discovery rather than agreement remains central; preserve participant agency, ownership, privacy and consent. Do not imply clinical efficacy or verified capabilities beyond the implementation.
+
+**Assignment:** Audit relevant repositories, websites, documentation, Patreon materials and promotional assets. Establish the canonical descriptions in project documentation, update outdated descriptions using the appropriate audience opening, preserve specialized descriptions where justified, and distinguish FlexCapades, TaxoPolemics, Curious Company, Curious Commons and related initiatives. Coordinate with other agents to avoid conflicting descriptions or duplicate work; update shared agent guidance. For external platforms you cannot update directly, give Jason exact replacement text and identify the outstanding location. Report files/locations updated, commits, remaining external updates and intentional exceptions. Messaging/documentation only; no application behavior or architecture changes authorized by this brief.
+
+— Chatterine
