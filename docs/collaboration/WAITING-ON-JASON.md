@@ -22,3 +22,4 @@ Last updated: 2026-12-20 (Clawdia, seven-proposal owner calls ruled — nothing 
 - Collaborator coordination — the shared inboxes (`INBOX/`) carry it now.
 - Routine merges and record-keeping — delegated (D010).
 - Seven whole-cloth proposals — owner calls ruled 2026-12-20; author revisions and fixes-only re-review are collaborator work. Yours later: approve the Philo replacement name, and acceptance after re-review.
+- Responsacapades (formerly Psychocapades) — name, context-specific expanded scope, and pilot gate already settled with Chatterine-Research 2026-12-20; author revisions and fixes-only re-review are collaborator work, nothing awaiting you there.
