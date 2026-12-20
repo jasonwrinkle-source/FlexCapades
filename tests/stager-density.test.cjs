@@ -25,7 +25,7 @@ assert.match(css, /#groupBuilderPanel p\{margin:2px 0/);
 assert.match(css, /#groupBuilderPanel \.action-btn\{min-height:34px/);
 
 // Prose moved to tooltips; labels stay.
-assert.match(html, /id="sceneScoutTitle" title="Create the room and show its QR/);
+assert.match(html, /id="sceneScoutTitle" data-ui-tooltip="Room \+ QR/);
 assert.doesNotMatch(html, /Room &amp; QR · profiles, top is Host/,
   "redundant subtitle dropped 2026-12-20; selector names the view");
 assert.doesNotMatch(js, /Stager — room &amp; profiles/,

@@ -293,7 +293,7 @@ assert.strictEqual((VIEWS.match(/id="scribePageCount"/g) || []).length, 1,
     "exactly one nuanced target-length control");
 assert.ok(!VIEWS.includes('id="scribePageCountHelp"'),
     "no length explanatory body text; explanation is the legend hover tip");
-assert.match(VIEWS, /id="scribeLengthLegend" title="Target length:/,
+assert.match(VIEWS, /id="scribeLengthLegend" data-ui-tooltip="Target length:/,
     "length explanation lives in the legend hover tip");
 const storyOpts = VIEWS.indexOf('id="scribeStoryOptions"');
 const advanced = VIEWS.indexOf('id="scribeAdvancedDetails"');

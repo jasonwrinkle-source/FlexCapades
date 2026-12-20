@@ -50,8 +50,8 @@ assert.doesNotMatch(preview, /data-room-agenda-focus/);
 assert.match(room.agendaPreviewHtml(null, {}), /Agenda — recommended topics/);
 
 // Placement: host main surface after Copy prompt, NOT in the drawer.
-assert.match(src, /mainPromptHtml \+ agendaPreview \+ bindingHtml/,
-  "agenda preview on host main surface after Copy prompt");
+assert.match(src, /html = mainPromptHtml \+ topicHtml[\s\S]*agendaPreview \+ bindingHtml/,
+  "Copy prompt forefront, agenda preview on host main surface after widget");
 assert.doesNotMatch(src, /breakoutHtml\(s, "controls"\) \+\s*agendaHtml/,
   "agenda no longer buried in Room controls drawer");
 // Pre-launch: facilitator/room-options html carries the preview;

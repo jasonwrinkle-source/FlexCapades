@@ -304,9 +304,9 @@
                Sentinel is the live room only and points
                back here when no room exists. Room options sit
                with Start, where they are chosen. */
-            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
-            '<button type="button" class="action-btn" data-group-copy-prompt title="Copy the facilitator prompt for your chat AI. Start a room first; solo flow: start room, copy prompt, paste into your LLM." data-ui-tooltip="Start room, copy prompt, paste into your LLM.">Copy prompt for AI</button> ' +
-            '<button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
+            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
+            '<button type="button" class="action-btn" data-group-copy-prompt data-ui-tooltip="Start room, copy prompt, paste into your LLM.">Copy prompt for AI</button> ' +
+            '<button type="button" class="action-btn primary" data-group-join-qr-scan data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
             '<p class="safety-hint" data-room-agenda-summary></p>' +
@@ -316,7 +316,7 @@
             '<p data-group-room-shell></p>' +
             '<p data-group-room-cap class="safety-hint"></p></div>' +
             '<div data-group-room-qr></div></div>' +
-            '<h4 title="Order is transparent: Host first, checked Co-hosts next. Select Host with the radio or drag to the top; check Co-hosts. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
+            '<h4 data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
             '<ul data-group-profiles style="list-style:none;padding-left:0"></ul>' +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn" data-group-add-profile aria-haspopup="true" aria-expanded="false" aria-label="Add a profile">+</button>' +
@@ -408,7 +408,7 @@
             if (sig === breakoutBuilderSig && slot.firstElementChild) return;
             breakoutBuilderSig = sig;
             if (displayProfiles.length < 2) {
-                slot.innerHTML = '<h4 title="Assign profiles into breakout small groups here, by drag or tap, or balanced auto-split. When breakout starts, people keep their staged group; anyone unassigned fills the smallest group." data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
+                slot.innerHTML = '<h4 data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
                     '<p class="safety-hint">Needs two+ profiles.</p>';
                 return;
             }
@@ -438,7 +438,7 @@
             };
             var byKey = {};
             displayProfiles.forEach(function (pr) { byKey[keyOf(pr)] = pr; });
-            var html = '<h4 title="Assign profiles into breakout small groups here, by drag or tap, or balanced auto-split. When breakout starts, people keep their staged group; anyone unassigned fills the smallest group, so sizes stay balanced." data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
+            var html = '<h4 data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
                 '<div class="safety-row"><label title="Target small-group size for balanced auto-split">Size ' +
                 '<input type="number" min="2" max="20" step="1" value="' + size +
                 '" data-breakout-size style="width:4em"></label> ' +
@@ -497,10 +497,10 @@
                 ? "Room: <strong>" + escHtml(shell.code) + "</strong>" +
                   (shell.agenda ? " · agenda loaded" : " · lobby (plan loads automatically on entry/start)") +
                   " — guests may already be waiting in its lobby. " +
-                  '<button type="button" class="action-btn" data-group-leave-room title="Leave this room on this device; it persists for others and for your return by code or QR. Then create or join a different room." data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
+                  '<button type="button" class="action-btn" data-group-leave-room data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
                 : sessState
                 ? "Joined room: <strong>" + escHtml(sessState.code) + "</strong> as guest. " +
-                  '<button type="button" class="action-btn" data-group-leave-room title="Leave this room on this device; it persists for your return by code or QR. Then create or join a different room." data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
+                  '<button type="button" class="action-btn" data-group-leave-room data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
                 : "No room yet — Start room above, or Join a room someone else started. Then arrange the profiles below.";
             var startBtn = panel.querySelector("[data-group-create-room]");
             if (startBtn) {

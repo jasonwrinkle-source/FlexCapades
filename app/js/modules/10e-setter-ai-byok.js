@@ -430,7 +430,14 @@ window.SX.sxInit(function initSceneSetterAi() {
     });
   }
 
+  function setterDialogOpen() {
+    var d = document.getElementById("negotiationDialog");
+    return !!(d && d.hasAttribute("open") && !d.hidden);
+  }
   function syncSentinelPlayStatus() {
+    /* Freeze guard (2026-12-20): no Setter work while Setter is
+       closed; the 500ms tick only serves the open Setter. */
+    if (!setterDialogOpen()) return;
     if (typeof window.SX.sxGetGuidePlayState !== "function") return;
     var st = window.SX.sxGetGuidePlayState();
     var sPlayBtn = document.getElementById("setterPlayBtn");
@@ -1367,6 +1374,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   }
   function refreshNegGuideSignatures() {
     if (!negGuideSigSection) return;
+    if (!setterDialogOpen()) return; /* freeze guard: 1s tick, open Setter only */
     // E-sign is sex-only (item 64): never render the written-guide
     // signature block on another skin.
     if (!negGuideIsSexSkin()) {

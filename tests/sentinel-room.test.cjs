@@ -1004,7 +1004,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 
   // ---- Rating sharing: client profile relays to host by
   // default within allowed extent; wider opt-in, Veil, revoke ----
-  assert.match(roomSrc, /title="Client profiles relay to the host by default/, "rating-sharing explanation lives in tooltip");
+  assert.match(roomSrc, /data-ui-tooltip="Relayed to the host by default/, "rating-sharing explanation lives in tooltip");
   assert.ok(!roomSrc.includes("<strong>Rating sharing</strong> — private by default"), "no rating-sharing explanation in body");
   assert.deepStrictEqual(
     room.defaultJoinShareConsent({ distribution: "host" }, "host-1", {}),
@@ -1259,7 +1259,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.ok(!guestControls.includes("data-room-share-scope"));
   assert.match(room.sharingScopeHtml(sender), /Agenda topics only/);
   assert.match(room.sharingScopeHtml(sender), /All-map \(explicit\)/);
-  assert.match(guestControls, /Veil overrides sharing/);
+  assert.match(guestControls, /Veil overrides;/);
   assert.match(guestControls, /Revoke sharing/);
   sender.info = { distribution: "host" };
   assert.ok(!room.sharingHtml(sender).includes("Whole group"),
@@ -1562,8 +1562,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     const drawerAt = roomSrc.indexOf("data-room-controls-drawer");
     assert.ok(drawerAt > -1, "host/co-host Room controls drawer exists");
     assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Room controls/);
-    assert.match(roomSrc, /html = topicHtml \+ floorHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*mainPromptHtml \+ agendaPreview[\s\S]*controlsHtml \+ leaveHtml/,
-      "widget first, hold-to-talk under it, Find/Choose, banner, then Copy prompt/agenda/drawer (Jason 2026-12-19)");
+    assert.match(roomSrc, /html = mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*agendaPreview[\s\S]*controlsHtml \+ leaveHtml/,
+      "Copy prompt forefront first, then widget, hold-to-talk, Find/Choose, banner, agenda/drawer (Jason 2026-12-20)");
     assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
       "QR/header, approvals and voice setup live in drawer");
     assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Copy prompt for AI</,

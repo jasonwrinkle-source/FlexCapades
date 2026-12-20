@@ -576,7 +576,18 @@ window.SX.sxInit(function () {
     });
   }
   function syncAll() { syncTabTitles(); syncTimerLabel(); enhanceA11y(); }
-  new MutationObserver(syncAll).observe(document.body, {
+  /* Freeze guard (2026-12-20): coalesce mutation floods (Setter
+     panel render, room re-renders) into one scan per frame instead
+     of three full-document scans per mutation batch. */
+  var syncQueued = false;
+  function syncAllSoon() {
+    if (syncQueued) return;
+    syncQueued = true;
+    var run = function () { syncQueued = false; syncAll(); };
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
+    else setTimeout(run, 50);
+  }
+  new MutationObserver(syncAllSoon).observe(document.body, {
     childList: true, subtree: true, attributes: true, attributeFilter: ['class']
   });
   syncAll();
