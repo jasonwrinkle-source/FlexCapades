@@ -28,4 +28,6 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 | 2026-12-20 12:32 | Nole branch-cleanup owner | Nole the agent (Android Studio) gets his shot at branch-cleanup remainder, Gemineigh fallback if silent by Dec 23; supersedes Gemineigh-primary correction | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-NOLE-CORRECTION-AND-HOLD-REMINDERS |
 | 2026-12-20 12:37 | Fetish harvest / analytics reset | Dropped entirely; Sexcapades going dormant, do not resurrect | Clawdia | WAITING-ON-JASON line removed same filing |
 
+| 2026-12-20 12:36 | Responsacapades start | Start host integration + privacy verification; gated/picker-hidden, fictional only, no live pilot until privacy enforcement passes | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-RESPONSACAPADES-VALIDATION |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.
