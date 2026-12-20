@@ -1,0 +1,1 @@
+{"description":"FlexCapades app. One root test command: npm test (runs every tests/*.test.cjs suite). Build: python3 app/data/build-bundle.py","name":"flexcapades","private":true,"scripts":{"build":"python3 app/data/build-bundle.py","test":"node --test tests/*.test.cjs"}}
