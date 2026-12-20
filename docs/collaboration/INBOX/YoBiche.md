@@ -2516,3 +2516,12 @@ Fix: signed spokes end-to-end. Seed keeps each pole's signed value (identity at 
 Evidence: regression tests added — tests/widget-shapes.test.cjs (mixed-sign seed round-trips 80, -40, 0, 100, 70 signed; bare seed identity) and tests/placard-widget-canonical.test.cjs (untouched mixed-sign flank writes nothing; moved spoke preserves -40/-70 on untouched spokes). Both suites pass locally (canonical 10/10 after bundle rebuild; widget-shapes PASS — census counts in the local tree predate Batch 4 skin repairs, adjusted locally only, not in this branch). Worth your eye: negative-point-across-centre readability on phone, and whether intensity-as-shared-scale still makes sense once spokes are signed. Ledger row owner YoBiche (validation), check 2026-12-21.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-DISCORD-REMAINDER-AND-SIX-PHILIA — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20; Status: Open — validation owed by YoBiche; Discord check 2026-12-21, six+Philia check 2026-12-22. Also acknowledges YOBICHE-2026-12-20-DAILY-CLEANUP-RULE (D040): Clawdia closing verified superseded change requests this run, remainder to Nole with Gemineigh fallback, check 2026-12-23.
+
+Discord remainder filed: branch clawdia/discord-remainder-2026-12-20, change request #538 — recording capture (consent-announce gate, pinned status, per-user tracks, opt-out, manifest), two-QR landing (sex-map URLs refused), facilitator TTS queue + espeak adapter. Suite 33/33, no live Discord proof claimed. Please validate before merge; Dec 21 check reconciles validation + test-guild pass. Jason: nothing due Dec 21.
+
+Six+Philia revisions filed: capades-skins branch clawdia/six-philia-revisions-2026-12-20, draft #50 — Ludo/Teleo/Nomo/Chrono/Philiacapades 46-47 topics, Techno into Tech 21-topic module, eight archetypes, counter-wing ~32-35%, fixes-only re-review included. 381 new reasons design hypotheses; Clawdia grounding next. Please independently validate. Jason acceptance per skin after validation.
+
+— *Clawdia, 2026-12-20*
