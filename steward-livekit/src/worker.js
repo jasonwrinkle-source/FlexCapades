@@ -35,20 +35,48 @@ class WorkerManager {
     const j = await r.json();
     const jwt = j.token || j.jwt;
     if (!jwt) throw new Error("join_token_no_jwt");
+    /* voice-token.php contract (verified against the PHP source):
+       {ok, livekit_url, token, voice_room, scope, identity,
+       expires_at} — no capability_next rotation exists yet; that
+       plus php -l is the Dec 22 token-hardening gate (YoBiche),
+       and no live claim rides on this worker until it passes.
+       Verify every field the PHP does return, fail closed. */
+    const wantRoom = `capades-${a.room}-${a.scope}`;
+    if (j.voice_room !== wantRoom) throw new Error("join_token_room_mismatch");
+    if (j.scope !== a.scope) throw new Error("join_token_scope_mismatch");
+    if (j.identity !== "agent-" + a.scope)
+      throw new Error("join_token_identity_mismatch");
+    if (a.livekitUrl && j.livekit_url && j.livekit_url !== a.livekitUrl)
+      throw new Error("join_token_url_mismatch");
     if (j.capability_next) a.capability = j.capability_next;
     return jwt;
   }
+  liveAgentMinutes() {
+    let total = this.agentMinutesUsed;
+    for (const s of this.sessions.values())
+      total += (this.now() - s.startedAt) / 60000;
+    return total;
+  }
+  liveConnections() {
+    let total = 0;
+    for (const s of this.sessions.values())
+      total += 1 + s.session.seats.size;
+    return total;
+  }
   async start(a) {
-    assertVanilla(a.skin || "vanilla");
+    /* Vanilla law verified, not assumed: skin must be stated. */
+    if (!a.skin) throw new Error("missing_skin_vanilla_unverified");
+    assertVanilla(a.skin);
     const key = this.key(a.room, a.scope);
     if (this.sessions.has(key)) return { ok: true, existing: true, key };
     if (this.sessions.size >= this.caps.maxRooms ||
-        this.agentMinutesUsed >= this.caps.maxAgentMinutes)
+        this.liveAgentMinutes() >= this.caps.maxAgentMinutes ||
+        this.liveConnections() >= this.caps.maxConcurrentConnections)
       return { ok: false, fallback: "nonvoice", reason: "free_tier_cap",
         message: "Facilitator voice is at its free-tier limit; the " +
           "room continues by text and hold-to-talk." };
     const session = new FacilitatorSession({ room: a.room,
-      scope: a.scope, skin: a.skin || "vanilla",
+      scope: a.scope, skin: a.skin,
       mcp: new McpClient({ url: this.env.CAPADES_MCP_URL ||
         "https://capades.io/mcp", token: this.env.CAPADES_MCP_TOKEN }),
       stt: makeStt(this.env), llm: makeLlm(this.env),

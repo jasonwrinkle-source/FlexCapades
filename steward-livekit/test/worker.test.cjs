@@ -10,7 +10,8 @@ function session(over = {}) {
   return new FacilitatorSession({ room: "K7QX", scope: "group-2",
     mcp: { call: async () => ({}) }, stt: async () => "hello room",
     llm: async () => "Welcome. Who would like to begin?",
-    tts: async (s) => Buffer.from("wav:" + s), ...over });
+    tts: async (s) => Buffer.from("wav:" + s),
+    speak: async () => {}, ...over });
 }
 const seat = (s, over = {}) => ({ id: "seat-1", voiceRoom: s.voiceRoom,
   consentGranted: true, ...over });
@@ -88,7 +89,7 @@ test("manager: many rooms isolated, free-tier cap degrades, sex refused", async 
   const m = new WorkerManager({ caps: { maxRooms: 2 }, log: () => {},
     adapterFactory: ({ session }) => ({ connect: async () => {
       joined.push(session.voiceRoom); }, disconnect: async () => {} }) });
-  const a = { room: "AAAA", scope: "whole", jwt: "j", livekitUrl: "wss://x" };
+  const a = { room: "AAAA", scope: "whole", skin: "flexcapades", jwt: "j", livekitUrl: "wss://x" };
   assert.ok((await m.start(a)).ok);
   assert.ok((await m.start({ ...a, room: "BBBB", scope: "group-1" })).ok);
   const third = await m.start({ ...a, room: "CCCC", scope: "whole" });
@@ -120,4 +121,61 @@ test("mcp client: JSON-RPC tools/call, errors surface", async () => {
     { ok: 1 });
   assert.strictEqual(seen.method, "tools/call");
   assert.strictEqual(seen.params.name, "room_state");
+});
+
+test("YoBiche FAIL: consent never fabricated in adapter", () => {
+  const src = require("node:fs").readFileSync(
+    require("node:path").join(__dirname, "../src/livekit-adapter.js"), "utf8");
+  assert.ok(!/consentGranted:\s*true/.test(src),
+    "adapter must not fabricate consentGranted:true");
+  assert.match(src, /consentGranted: meta\.consentGranted === true/);
+  assert.match(src, /if \(!room\.name \|\| room\.name !== this\.session\.voiceRoom\)/,
+    "room handling fails closed on unnamed room");
+  assert.match(src, /announceSpoken\(\)/, "announce result used on connect");
+  assert.match(src, /turn_degraded/, "degrade result not discarded");
+});
+test("YoBiche FAIL: announce unspoken refuses transcription", async () => {
+  let heard = 0;
+  const s = session({ speak: null,
+    stt: async () => { heard++; return "hi"; } });
+  const out = await s.turn(Buffer.from("a"), seat(s));
+  assert.strictEqual(out.degraded, true);
+  assert.strictEqual(out.stage, "announce");
+  assert.strictEqual(heard, 0);
+});
+test("YoBiche FAIL: caps enforced live (participant-minutes, connections)", async () => {
+  let t = 0;
+  const s = session({ now: () => t,
+    caps: { maxParticipantMinutes: 1 } });
+  s.joinSeat({ id: "a" }); s.joinSeat({ id: "b" });
+  t = 61000;
+  assert.strictEqual((await s.turn("x", seat(s))).reason,
+    "participant_minutes_cap");
+  const m = new WorkerManager({ caps: { maxConcurrentConnections: 1 },
+    log: () => {}, adapterFactory: () => ({ connect: async () => {},
+      disconnect: async () => {} }) });
+  const a = { room: "AAAA", scope: "whole", skin: "flexcapades",
+    jwt: "j", livekitUrl: "wss://x" };
+  assert.ok((await m.start(a)).ok);
+  assert.strictEqual((await m.start({ ...a, room: "BBBB" })).fallback,
+    "nonvoice");
+  await m.stopAll();
+});
+test("YoBiche FAIL: skin required, token PHP fields verified", async () => {
+  const m = new WorkerManager({ log: () => {},
+    adapterFactory: () => ({ connect: async () => {},
+      disconnect: async () => {} }) });
+  await assert.rejects(() => m.start({ room: "AAAA", scope: "whole",
+    jwt: "j" }), /missing_skin_vanilla_unverified/);
+  const realFetch = global.fetch;
+  try {
+    global.fetch = async () => ({ ok: true, json: async () => ({
+      ok: true, token: "jwt", livekit_url: "wss://x",
+      voice_room: "capades-AAAA-group-1", scope: "group-1",
+      identity: "seat-9" }) });
+    await assert.rejects(() => m.exchangeCapability(
+      { room: "AAAA", scope: "whole", capability: "c".repeat(24),
+        tokenUrl: "https://x/token", livekitUrl: "wss://x" }),
+      /join_token_room_mismatch/);
+  } finally { global.fetch = realFetch; }
 });
