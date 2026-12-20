@@ -2047,12 +2047,11 @@ function render(container, topic, topicId, state, opts) {
     var wrap = document.createElement("div"); wrap.className = "pw-tip-reasons";
     var head = document.createElement("div"); head.className = "pw-tip-reasons-head";
     head.textContent = (found.topicLevel ? "Reasons people give for this topic" : "Reasons for this pole") +
-      (opts.disabled ? " — read-only on this device"
-        : " — tap to tag influential in your pole selection (private; a tap sends nothing)");
+      (opts.disabled ? " — read-only on this device" : "");
     wrap.appendChild(head);
     var legend = document.createElement("div");
     legend.className = "pw-tip-reasons-legend";
-    legend.textContent = "● shaded = Steward is discussing/prompting it · ◐ violet dashed = Steward inferred it may be influential (unconfirmed) · ✓ = you tagged it influential. A highlight or inference is not endorsement.";
+    legend.textContent = "Tap a reason to tag it influential in your pole selection (private; a tap sends nothing). ● shaded = Steward is discussing/prompting it · ◐ violet dashed = Steward inferred it may be influential (unconfirmed) · ✓ = you tagged it influential. A highlight or inference is not endorsement.";
     wrap.appendChild(legend);
     /* Reasons live ONLY here (Jason 2026-12-19, triple-duplication
        cut): advocacy and receptivity both shown, discussed
@@ -2214,8 +2213,25 @@ function render(container, topic, topicId, state, opts) {
   container.__sxRefreshPoleTipReasons = refreshTipReasons;
   root.__sxRefreshPoleTipReasons = refreshTipReasons;
   tipClose.addEventListener("click", function (ev) { ev.stopPropagation(); hideTip(); });
-  /* Tap the overlay's own surface (not a reason) to dismiss. */
+  /* Tap the overlay's own surface (not a reason) to dismiss —
+     but a scroll drag is not a tap: movement past a few px
+     suppresses the click so scrolling never dismisses or tags. */
+  var tipPress = null;
+  tip.addEventListener("pointerdown", function (ev) {
+    tipPress = { x: ev.clientX, y: ev.clientY };
+  });
   tip.addEventListener("click", function (ev) {
+    if (tipPress && Math.hypot(ev.clientX - tipPress.x,
+        ev.clientY - tipPress.y) > 12) {
+      ev.stopPropagation(); ev.preventDefault();
+    }
+  }, true);
+  tip.addEventListener("click", function (ev) {
+    if (tipPress && Math.hypot(ev.clientX - tipPress.x,
+        ev.clientY - tipPress.y) > 12) {
+      ev.stopPropagation(); ev.preventDefault(); tipPress = null; return;
+    }
+    tipPress = null;
     if (tipState && tipState.pinned &&
         tip.classList.contains("pw-tip--overlay") &&
         !ev.target.closest("button")) hideTip();

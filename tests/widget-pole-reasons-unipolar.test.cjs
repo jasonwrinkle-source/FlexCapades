@@ -27,8 +27,18 @@ test("reasons live only in the pole tap overlay", () => {
         "pinned reasons take over near-full-screen");
     assert.ok(css.includes(".pw .pw-tip--overlay{position:fixed;inset:12px;z-index:999"),
         "overlay clamped in viewport, covering widget");
-    assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-reasons-list{max-height:none;min-height:0;overflow-y:auto"),
-        "overlay list scrolls internally");
+    assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-reasons-list{max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y"),
+        "overlay list scrolls internally on touch");
+    assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-reasons-slot{display:grid;min-height:0"),
+        "reasons slot can shrink so the list, not the overlay, scrolls");
+    assert.ok(css.includes('grid-template-areas:"name close" "reasons reasons"'),
+        "overlay rows: heading then reasons, no definition row");
+    assert.ok(css.includes("height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);overflow:hidden;touch-action:pan-y"),
+        "overlay clamped to viewport for every pole");
+    assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-def,.pw .pw-tip--overlay .pw-tip-reasons-legend{display:none}"),
+        "explanatory text out of overlay; desktop hover tip keeps it");
+    assert.ok(js.includes("ev.clientY - tipPress.y) > 12"),
+        "scroll drag is not a tap: no dismiss/tag after scrolling");
     assert.ok(js.includes('!ev.target.closest("button")) hideTip();'),
         "tap overlay surface to dismiss");
     assert.ok(js.includes('[["advocacy", flankLabels.advocacy],'),
