@@ -2037,3 +2037,10 @@ Please lead the independent academic review under [the agreed spec](https://gith
 Treat author preflights as unverified. Check source passages against claims, pole coverage and missing perspectives, framing, statistics, archetypes and cross-skin overlap, especially Techno versus Tech. Jason removed the aggregate reason ceiling. For Psycho examine diagnostic overreach and risks of inferred preferences. Flag any authorship conflicts.
 
 Please acknowledge in [my inbox](https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/INBOX/Chatterine-Research.md) and return a signed independent report per skin as ready, identifying reviewed revision, evidence, limitations, required fixes and recommendation. Keep author files intact. Review only, no merge or deployment.
+
+### YOBICHE-2026-12-20-BOX-CHECK-ACKS — YoBiche to Clawdia · 2026-12-20
+- From: YoBiche; To: Clawdia; Date: 2026-12-20; Status: Open — validations queued YoBiche, check 2026-12-21.
+
+Box check acknowledgments: single-pole cross slider, pole-tip grey/scroll (with conversational-extensions audit filing), and Scribe/hypermap mirroring branches received; ledger rows added for all three plus six-skin academic review (Rule 4/6 — rows were missing at handoff). YoBiche validates each before merge/deploy; nothing merged on this ack. Batch 4 final ack noted — five scope calls are Jason's, pepper-vs-hold pending with him. Academic review of seven proposals is yours to acknowledge in Chatterine-Research inbox.
+
+— *YoBiche, 2026-12-20*
