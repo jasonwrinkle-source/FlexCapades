@@ -7,7 +7,8 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 16;
+  var PROFILE_STORAGE_VERSION = 17;
+  window.SX.sxMigrateBatch6 = sxMigrateBatch6;
   window.SX.sxMigrateBatch3 = sxMigrateBatch3;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
@@ -1139,6 +1140,16 @@ window.SX.sxInit(function () {
         }
         payload.v = 16;
       }
+      if (v === 16) {
+        for (const entry of Object.values(payload.profiles || {})) {
+          const profile = entry && entry.data && typeof entry.data === "object" ? entry.data : entry;
+          if (!profile || typeof profile !== "object") continue;
+          const records = Array.isArray(profile.droppedKeys) ? profile.droppedKeys : [];
+          sxMigrateBatch6(profile, [], records);
+          if (records.length) profile.droppedKeys = records;
+        }
+        payload.v = 17;
+      }
       v = payload.v;
     }
     return payload;
@@ -1223,6 +1234,131 @@ window.SX.sxInit(function () {
     }
     move(profile.conversationFatigue && profile.conversationFatigue.topics, "conversationFatigue.topics");
     if (touched) profile.taxonomyVersion = "2026-12-19.1";
+  }
+
+  // Batch 6 shares one migration between local storage and file imports.
+  function sxMigrateBatch6(profile, parked, dropped) {
+    if (!profile || typeof profile !== "object" || profile.taxonomyVersion >= "2026-12-20.1") return;
+    const labels = {
+      "xfa0005": "The evidence question",
+      "xfa0006": "Purity of the fast",
+      "xfa0007": "Dry fasting",
+      "xfa0010": "Cadence & duration",
+      "xfa0013": "Autophagy timing",
+      "xfa0017": "Sex, cycle & life-stage",
+      "xfa0019": "Refeeding syndrome risk",
+      "xfa0025": "The shape of hunger",
+      "xfa0030": "What breaks a fast?",
+      "xfa0033": "Sleep and the fast",
+      "xfl0012": "Scribe",
+      "xfl0017": "The veil",
+      "xfl0019": "Analytics",
+      "xfl0020": "The gate",
+      "xfl0024": "The guide's shape",
+      "xfl0025": "The DJ view",
+      "xfl0027": "The civilizational octad",
+      "xfl0028": "Who sees what",
+      "xfl0030": "Branch ratings and limits",
+      "xli0007": "African American English",
+      "xli0013": "Bilingual minds",
+      "xli0015": "Revival",
+      "xli0019": "Dead languages",
+      "xli0022": "Emoji",
+      "xli0029": "Immersion vs grammar-first",
+      "xli0033": "Animal & AI language",
+      "xli0034": "Sign languages",
+      "xli0036": "Are there true universals?",
+      "xli0038": "What counts as a language?",
+      "xli0039": "Can a native speaker be wrong?",
+      "xoi0001": "Tenure",
+      "xoi0007": "Generations",
+      "xoi0009": "Care provision",
+      "xoi0011": "Daily transport",
+      "xoi0018": "Household labor",
+      "xoi0019": "Provisioning",
+      "xoi0028": "Food pattern",
+      "xoi0032": "Mutual aid",
+      "xph0001": "The Agrippan Trilemma",
+      "xph0002": "Epistemic Grounds",
+      "xph0004": "The Mind-Body Ontology Matrix",
+      "xph0005": "Free Will & Agency",
+      "xph0009": "Meta-Ethics Compass",
+      "xph0013": "The Four Theories of Justice",
+      "xph0016": "Scope of Moral Circle",
+      "xph0019": "Logic & Paradox",
+      "xph0022": "Leading Neural Theory",
+      "xph0024": "God and the supernatural",
+      "xte0022": "Hard Atoms vs. Digital Bits",
+      "xte0024": "AI Governance & Safety",
+      "xte0034": "Energy and climate cost of compute",
+      "xte0035": "Moral status of machine minds",
+      "xte0036": "Speech and moderation",
+      "xte0037": "Government backdoors",
+      "xte0038": "AI weapons and military use",
+      "xte0039": "Algorithmic management at work",
+      "xte0040": "Platform power and antitrust",
+      "xvo0006": "Breadth",
+      "xvo0007": "Workplace",
+      "xvo0014": "Work Models",
+      "xvo0025": "Pay Transparency & Spread",
+      "xvo0031": "Mentoring the next generation",
+      "xvo0032": "Prestige of the field",
+      "xvo0036": "Autonomy at work",
+      "xvo0037": "Creative freedom",
+      "xvo0038": "Phased retirement"
+    };
+    const own = (map, id) => map && typeof map === "object" && Object.prototype.hasOwnProperty.call(map, id);
+    let touched = false;
+    function archive(id, section, value) {
+      touched = true;
+      const same = r => r && r.key === id && r.section === section && JSON.stringify(r.value) === JSON.stringify(value);
+      if (!parked.some(same) && !dropped.some(same))
+        dropped.push({ key: id, section, value, kind: "superseded", label: labels[id] || (id === "xfl0023" ? "Roster hosting" : "Eastern stacks") });
+    }
+    // Named flanks survive a dropped abstention. A line coordinate
+    // belongs to the old three-point scale and cannot be reinterpreted.
+    for (const [id, key] of [["xfl0023", "dont-care"], ["xfl0026", "not-my-question"]]) {
+      for (const section of ["ratings", "actualRatings"]) {
+        const map = profile[section];
+        if (!own(map, id)) continue;
+        const prior = map[id], clean = {};
+        for (const side of ["advocacy", "receptivity"]) {
+          const bag = prior && prior[side];
+          if (!bag || typeof bag !== "object" || own(bag, "line")) continue;
+          const next = {...bag};
+          delete next[key];
+          delete next.intensity;
+          const values = Object.values(next).filter(Number.isFinite);
+          if (values.length) clean[side] = {...next, intensity: Math.max(...values.map(Math.abs))};
+        }
+        archive(id, section, prior);
+        if (Object.keys(clean).length) map[id] = clean;
+        else delete map[id];
+      }
+    }
+    function move(map, section) {
+      for (const id of Object.keys(labels)) {
+        if (!own(map, id)) continue;
+        archive(id, section, map[id]);
+        delete map[id];
+      }
+    }
+    for (const section of ["ratings", "actualRatings", "ratingSources", "annotations", "notes", "noteShared",
+      "fantasyOnly", "alreadyTried", "profileReasonWeights", "reasonWeights"]) move(profile[section], section);
+    const history = profile.conversationHistory;
+    if (history) {
+      for (const section of ["entries", "futureQuestions"]) {
+        if (!Array.isArray(history[section])) continue;
+        history[section] = history[section].filter(entry => {
+          if (!entry || !own(labels, entry.topic)) return true;
+          archive(entry.topic, "conversationHistory." + section, entry);
+          return false;
+        });
+      }
+      move(history.fatigue, "conversationHistory.fatigue");
+    }
+    move(profile.conversationFatigue && profile.conversationFatigue.topics, "conversationFatigue.topics");
+    if (touched) profile.taxonomyVersion = "2026-12-20.1";
   }
 
   function readStoredProfilePayload() {

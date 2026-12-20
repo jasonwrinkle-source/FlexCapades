@@ -39,7 +39,7 @@
         }
         function sxBuildAnonymousSurveyPayload(profileId) {
             const veilActive = "function" === typeof sxIsVeilEnabled && sxIsVeilEnabled(profileId);
-            const topicAllowed = cid => cid !== "xch0022" && (!veilActive || "function" !== typeof sxTopicPassesVeil || sxTopicPassesVeil(cid, profileId));
+            const topicAllowed = cid => cid !== "xch0022" && cid !== "xvo0018" && !(typeof sxNodeById === "function" && (sxNodeById(cid) || {}).summaryOnly) && (!veilActive || "function" !== typeof sxTopicPassesVeil || sxTopicPassesVeil(cid, profileId));
             const ratings = {};
             const rawRatings = vt[profileId] || {};
             Object.keys(rawRatings).forEach(k => {
@@ -226,7 +226,7 @@
         // substitute a private same-ID label or move canonical shares.
         function sxProjectionCanonicalMeta(id) {
             const meta = typeof sxNodeById === "function" ? sxNodeById(id) : null;
-            return meta && "Topic" === meta.kind ? meta : null;
+            return meta && "Topic" === meta.kind && !meta.summaryOnly && id !== "xvo0018" ? meta : null;
         }
         function sxProjectionCanonicalCatalog() {
             const ids = [], metas = {};

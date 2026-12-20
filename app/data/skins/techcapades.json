@@ -746,120 +746,115 @@
     {
      "id": "xte0024",
      "glyph": "M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4zm0 5v6m-3-3h6",
-     "glyphLabel": "ai safety shield",
-     "name": "AI Governance & Safety",
+     "glyphLabel": "AI safety enforcement",
+     "name": "AI safety enforcement",
      "risk": false,
      "poles": [
       {
-       "key": "open-weight-proliferation",
-       "label": "Open-Weight Proliferation"
+       "key": "civil-liability",
+       "label": "Civil liability"
       },
       {
-       "key": "compute-lab-licensing",
-       "label": "Compute & Lab Licensing"
+       "key": "licensing",
+       "label": "Licensing"
       },
       {
-       "key": "international-containment",
-       "label": "International Containment"
+       "key": "treaty-inspections",
+       "label": "Treaty inspections"
       }
      ],
      "widget": "triangle",
      "archetype": "simplex",
      "hovertip": {
-      "issue": "What governance architecture best prevents catastrophic misuse without entrenching a tiny monopoly?",
+      "issue": "Which mechanism should enforce safety duties for advanced AI developers?",
       "poles": [
        {
-        "label": "Open-Weight Proliferation",
-        "text": "Distributing open models lets thousands of researchers inspect flaws and prevents authoritarian lock-in."
+        "label": "Civil liability",
+        "text": "Those harmed should be able to recover damages from the developer."
        },
        {
-        "label": "Compute & Lab Licensing",
-        "text": "Auditing frontier training runs and safety evaluations keeps dangerous capabilities from reckless release."
+        "label": "Licensing",
+        "text": "Require evidence of safeguards before a high-impact deployment."
        },
        {
-        "label": "International Containment",
-        "text": "Treating frontier AI like nuclear enrichment is the only way to stop an unstable global race."
+        "label": "Treaty inspections",
+        "text": "Cross-border oversight can reduce incentives to relocate to avoid scrutiny."
        }
       ]
      },
-     "question": "What governance architecture best prevents catastrophic misuse without entrenching a tiny monopoly?",
+     "question": "Which mechanism should enforce safety duties for advanced AI developers?",
      "research": {
-      "open-weight-proliferation": {
-       "reasons": "distributing models lets thousands of researchers inspect flaws a lab would hide, so safety knowledge is not a trade secret; concentration of model control is itself the authoritarian risk, because whoever holds the only models holds a veto over the future; open weights are the only distribution a government cannot quietly revoke from its critics; the proliferation ship has sailed in any case — governance should govern use, not pretend weights can be uninvented.",
-       "statistic": "Hugging Face hosted more than 2 million public models and 13 million users in 2025 (Hugging Face, 2026).",
-       "move": "misuse of open weights causing serious harm that inspection by the many demonstrably failed to catch first.",
+      "civil-liability": {
+       "reasons": "Those harmed should be able to recover damages from the developer.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0024:open-weight-proliferation#1",
-         "text": "distributing models lets thousands of researchers inspect flaws a lab would hide, so safety knowledge is not a trade secret",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0024:open-weight-proliferation#2",
-         "text": "concentration of model control is itself the authoritarian risk, because whoever holds the only models holds a veto over the future",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0024:open-weight-proliferation#3",
-         "text": "open weights are the only distribution a government cannot quietly revoke from its critics",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0024:open-weight-proliferation#4",
-         "text": "the proliferation ship has sailed in any case — governance should govern use, not pretend weights can be uninvented.",
+         "id": "R:xte0024:civil-liability#1",
+         "text": "Those harmed should be able to recover damages from the developer.",
          "source": "research"
         }
        ]
       },
-      "compute-lab-licensing": {
-       "reasons": "frontier training runs are few, large and visible, making compute the natural chokepoint for audit; licensing safety evaluations is how other dangerous industries — aviation, pharmaceuticals, nuclear — are already governed; a compute threshold gives regulators a bright line instead of case-by-case discretion; the EU has already written exactly such a threshold into law, which shows the mechanism is administrable.",
-       "statistic": "the EU AI Act presumes a general-purpose model has systemic risk when its training compute exceeds 10^25 FLOPs (European Union, AI Act, 2024).",
-       "move": "licensing shown to function mainly as a moat protecting incumbents from competitors and critics.",
+      "licensing": {
+       "reasons": "Require evidence of safeguards before a high-impact deployment.; frontier training runs are few, large and visible, making compute the natural chokepoint for audit; licensing safety evaluations is how other dangerous industries — aviation, pharmaceuticals, nuclear — are already governed; a compute threshold gives regulators a bright line instead of case-by-case discretion; the EU has already written exactly such a threshold into law, which shows the mechanism is administrable.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0024:compute-lab-licensing#1",
+         "id": "R:xte0024:licensing#1",
+         "text": "Require evidence of safeguards before a high-impact deployment.",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0024:licensing#2",
          "text": "frontier training runs are few, large and visible, making compute the natural chokepoint for audit",
          "source": "research"
         },
         {
-         "id": "R:xte0024:compute-lab-licensing#2",
+         "id": "R:xte0024:licensing#3",
          "text": "licensing safety evaluations is how other dangerous industries — aviation, pharmaceuticals, nuclear — are already governed",
          "source": "research"
         },
         {
-         "id": "R:xte0024:compute-lab-licensing#3",
+         "id": "R:xte0024:licensing#4",
          "text": "a compute threshold gives regulators a bright line instead of case-by-case discretion",
          "source": "research"
         },
         {
-         "id": "R:xte0024:compute-lab-licensing#4",
+         "id": "R:xte0024:licensing#5",
          "text": "the EU has already written exactly such a threshold into law, which shows the mechanism is administrable.",
          "source": "research"
         }
        ]
       },
-      "international-containment": {
-       "reasons": "a capability race between states has no stable stopping point short of treaty and verification; nuclear enrichment is the precedent for containing a dual-use technology whose materials are countable; national licensing alone just relocates the race to the least scrupulous jurisdiction; verification technology — chip registries, datacentre inspection — is hard but not harder than arms-control verification was.",
-       "statistic": "The Council of Europe's Framework Convention on AI (CETS No. 225), described as the first legally binding international AI treaty, was negotiated by the 46 Council of Europe member states, the EU and 11 non-member states, opened for signature in September 2024, and had 21 signatories by September 2026, with the EU ratifying in May 2026 as its first Party; it was not yet in force. Separately, the UN General Assembly voted 166–3 in December 2024 to open talks on autonomous weapons.",
-       "move": "a containment regime collapsing into unverifiable national programmes racing faster and darker than before.",
+      "treaty-inspections": {
+       "reasons": "Cross-border oversight can reduce incentives to relocate to avoid scrutiny.; a capability race between states has no stable stopping point short of treaty and verification; nuclear enrichment is the precedent for containing a dual-use technology whose materials are countable; national licensing alone just relocates the race to the least scrupulous jurisdiction; verification technology — chip registries, datacentre inspection — is hard but not harder than arms-control verification was.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0024:international-containment#1",
+         "id": "R:xte0024:treaty-inspections#1",
+         "text": "Cross-border oversight can reduce incentives to relocate to avoid scrutiny.",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0024:treaty-inspections#2",
          "text": "a capability race between states has no stable stopping point short of treaty and verification",
          "source": "research"
         },
         {
-         "id": "R:xte0024:international-containment#2",
+         "id": "R:xte0024:treaty-inspections#3",
          "text": "nuclear enrichment is the precedent for containing a dual-use technology whose materials are countable",
          "source": "research"
         },
         {
-         "id": "R:xte0024:international-containment#3",
+         "id": "R:xte0024:treaty-inspections#4",
          "text": "national licensing alone just relocates the race to the least scrupulous jurisdiction",
          "source": "research"
         },
         {
-         "id": "R:xte0024:international-containment#4",
+         "id": "R:xte0024:treaty-inspections#5",
          "text": "verification technology — chip registries, datacentre inspection — is hard but not harder than arms-control verification was.",
          "source": "research"
         }
@@ -964,116 +959,71 @@
      "risk": false,
      "poles": [
       {
-       "key": "safety-issue",
-       "label": "Safety issue"
+       "key": "cap-use",
+       "label": "Cap use"
       },
       {
-       "key": "justice-issue",
-       "label": "Justice issue"
+       "key": "price-the-impact",
+       "label": "Price the impact"
       },
       {
-       "key": "price-worth-paying",
-       "label": "Price worth paying"
+       "key": "ordinary-tariffs",
+       "label": "Ordinary tariffs"
       }
      ],
      "widget": "triangle",
-     "archetype": "line",
+     "archetype": "simplex",
      "hovertip": {
-      "issue": "Is the energy cost of AI a safety problem, a justice problem, or the price of progress?",
+      "issue": "How should energy use by large computing facilities be governed?",
       "poles": [
        {
-        "label": "Safety issue",
-        "text": "Energy-hungry models concentrate power. The cost is a safety problem."
+        "label": "Cap use",
+        "text": "A ceiling reserves scarce capacity for other needs."
        },
        {
-        "label": "Justice issue",
-        "text": "The climate cost falls on people who do not get the benefit."
+        "label": "Price the impact",
+        "text": "Charge for the local costs of power use and let operators adapt."
        },
        {
-        "label": "Price worth paying",
-        "text": "The energy is the cost of progress, and progress is worth it."
+        "label": "Ordinary tariffs",
+        "text": "Use the same electricity terms as comparable industrial customers."
        }
       ]
      },
-     "question": "Is the energy cost of AI a safety problem, a justice problem, or the price of progress?",
+     "question": "How should energy use by large computing facilities be governed?",
      "research": {
-      "safety-issue": {
-       "reasons": "energy-hungry training concentrates capability wherever power and capital already pool, which is a control problem before it is a carbon problem; demand growing at about 15% a year outruns the grid planning meant to keep systems governable; a technology whose inputs only a few states and firms can supply is a technology only they can steer; the safety question is who can afford to build the frontier, and the answer is narrowing.",
-       "statistic": "data centres consumed about 415 TWh in 2024, roughly 1.5% of global electricity, with demand projected to reach about 945 TWh by 2030 (IEA, 2025).",
-       "move": "efficiency gains and clean-power buildout visibly decoupling capability growth from concentrated energy demand.",
+      "cap-use": {
+       "reasons": "A ceiling reserves scarce capacity for other needs.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0034:safety-issue#1",
-         "text": "energy-hungry training concentrates capability wherever power and capital already pool, which is a control problem before it is a carbon problem",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0034:safety-issue#2",
-         "text": "demand growing at about 15% a year outruns the grid planning meant to keep systems governable",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0034:safety-issue#3",
-         "text": "a technology whose inputs only a few states and firms can supply is a technology only they can steer",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0034:safety-issue#4",
-         "text": "the safety question is who can afford to build the frontier, and the answer is narrowing.",
+         "id": "R:xte0034:cap-use#1",
+         "text": "A ceiling reserves scarce capacity for other needs.",
          "source": "research"
         }
        ]
       },
-      "justice-issue": {
-       "reasons": "the climate and local grid costs fall on communities that receive little of the benefit, while the profits book elsewhere; siting decisions route noise, water use and price pressure to the politically weakest, as with earlier industrial waves; households near new datacentres compete with them for the same constrained grid connections; a transition paid for by those who gain least from it will not hold politically, however green the aggregate numbers look.",
-       "statistic": "data centres consumed about 415 TWh in 2024, roughly 1.5% of global electricity, with demand projected to reach about 945 TWh by 2030 (IEA, 2025).",
-       "move": "host communities demonstrably sharing in the gains through power prices, jobs and revenue they themselves endorse.",
+      "price-the-impact": {
+       "reasons": "Charge for the local costs of power use and let operators adapt.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0034:justice-issue#1",
-         "text": "the climate and local grid costs fall on communities that receive little of the benefit, while the profits book elsewhere",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0034:justice-issue#2",
-         "text": "siting decisions route noise, water use and price pressure to the politically weakest, as with earlier industrial waves",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0034:justice-issue#3",
-         "text": "households near new datacentres compete with them for the same constrained grid connections",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0034:justice-issue#4",
-         "text": "a transition paid for by those who gain least from it will not hold politically, however green the aggregate numbers look.",
+         "id": "R:xte0034:price-the-impact#1",
+         "text": "Charge for the local costs of power use and let operators adapt.",
          "source": "research"
         }
        ]
       },
-      "price-worth-paying": {
-       "reasons": "every general-purpose technology was energy-hungry at first and grew cleaner as it matured — the footprint is a phase, not a fate; AI also optimises grids, materials and fusion research, repaying part of its footprint in kind; at roughly 1.5% of global electricity, datacentres are a visible but modest share next to transport, heating and industry; refusing the compute does not save the energy — it exports the capability to whoever will burn it.",
-       "statistic": "data centres consumed about 415 TWh in 2024, roughly 1.5% of global electricity, with demand projected to reach about 945 TWh by 2030 (IEA, 2025).",
-       "move": "datacentre demand shown to be crowding out household electrification and climate targets rather than adding clean capacity.",
+      "ordinary-tariffs": {
+       "reasons": "Use the same electricity terms as comparable industrial customers.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0034:price-worth-paying#1",
-         "text": "every general-purpose technology was energy-hungry at first and grew cleaner as it matured — the footprint is a phase, not a fate",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0034:price-worth-paying#2",
-         "text": "AI also optimises grids, materials and fusion research, repaying part of its footprint in kind",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0034:price-worth-paying#3",
-         "text": "at roughly 1.5% of global electricity, datacentres are a visible but modest share next to transport, heating and industry",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0034:price-worth-paying#4",
-         "text": "refusing the compute does not save the energy — it exports the capability to whoever will burn it.",
+         "id": "R:xte0034:ordinary-tariffs#1",
+         "text": "Use the same electricity terms as comparable industrial customers.",
          "source": "research"
         }
        ]
@@ -1088,115 +1038,130 @@
      "risk": false,
      "poles": [
       {
-       "key": "ban",
-       "label": "Existential risk, ban"
+       "key": "prohibit",
+       "label": "Prohibit"
       },
       {
-       "key": "commons-problem",
-       "label": "Commons problem"
+       "key": "restrict",
+       "label": "Restrict"
       },
       {
-       "key": "inevitable",
-       "label": "Inevitable and useful"
+       "key": "permit",
+       "label": "Permit"
       }
      ],
      "widget": "triangle",
-     "archetype": "line",
+     "archetype": "simplex",
      "hovertip": {
-      "issue": "Should AI weapons be banned, held as a commons problem, or accepted as inevitable?",
+      "issue": "What policy should govern autonomous selection and engagement of military targets?",
       "poles": [
        {
-        "label": "Existential risk, ban",
-        "text": "Autonomous weapons are an existential risk and should be banned."
+        "label": "Prohibit",
+        "text": "People must remain responsible for lethal decisions."
        },
        {
-        "label": "Commons problem",
-        "text": "The question is who controls them, not only whether they exist."
+        "label": "Restrict",
+        "text": "Require human authorization and independent review."
        },
        {
-        "label": "Inevitable and useful",
-        "text": "Military AI is coming, and refusing it is how you lose."
+        "label": "Permit",
+        "text": "Existing rules of armed conflict should govern any system."
        }
       ]
      },
-     "question": "Should AI weapons be banned, held as a commons problem, or accepted as inevitable?",
+     "question": "What policy should govern autonomous selection and engagement of military targets?",
      "research": {
-      "ban": {
-       "reasons": "removing humans from kill decisions removes the last friction that limits war's speed and scale; autonomous weapons proliferate to actors no treaty of use can restrain once the design exists; a machine cannot be court-martialled, shamed or deterred, so accountability for a wrongful killing has nowhere to land; some lines — chemical weapons, blinding lasers — have been held by prohibition before, and this one is clearer than most.",
-       "statistic": "The ban has near-universal diplomatic backing but no treaty yet: on 2 December 2024, 166 countries voted in favour of the UN General Assembly resolution on lethal autonomous weapons systems, with only 3 against (Belarus, North Korea, Russia) and 15 abstaining — up from 152 in favour in 2023 — and Human Rights Watch counts more than 120 countries supporting negotiations on a binding treaty, which still does not exist.",
-       "move": "a verifiable enforcement regime with a record of catching and punishing violations, making a ban more than a declaration.",
+      "prohibit": {
+       "reasons": "People must remain responsible for lethal decisions.; removing humans from kill decisions removes the last friction that limits war's speed and scale; autonomous weapons proliferate to actors no treaty of use can restrain once the design exists; a machine cannot be court-martialled, shamed or deterred, so accountability for a wrongful killing has nowhere to land; some lines — chemical weapons, blinding lasers — have been held by prohibition before, and this one is clearer than most.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0038:ban#1",
+         "id": "R:xte0038:prohibit#1",
+         "text": "People must remain responsible for lethal decisions.",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0038:prohibit#2",
          "text": "removing humans from kill decisions removes the last friction that limits war's speed and scale",
          "source": "research"
         },
         {
-         "id": "R:xte0038:ban#2",
+         "id": "R:xte0038:prohibit#3",
          "text": "autonomous weapons proliferate to actors no treaty of use can restrain once the design exists",
          "source": "research"
         },
         {
-         "id": "R:xte0038:ban#3",
+         "id": "R:xte0038:prohibit#4",
          "text": "a machine cannot be court-martialled, shamed or deterred, so accountability for a wrongful killing has nowhere to land",
          "source": "research"
         },
         {
-         "id": "R:xte0038:ban#4",
+         "id": "R:xte0038:prohibit#5",
          "text": "some lines — chemical weapons, blinding lasers — have been held by prohibition before, and this one is clearer than most.",
          "source": "research"
         }
        ]
       },
-      "commons-problem": {
-       "reasons": "the weapons will exist; the governable question is custody, doctrine and accountability, which are commons problems of shared security; bans that only the law-abiding honour worsen the commons by disarming exactly the actors who would accept restraint; shared norms, incident registries and mutual inspection protect the commons the way fisheries and spectrum regimes do; the work is unglamorous governance, not a single treaty moment.",
-       "statistic": "The commons problem is structural, measured: binding rules must come from the Convention on Certain Conventional Weapons, which decides by consensus among 128 parties — any single state can block — and the states declining to support the 2025 UN resolution while holding that veto represent an estimated 58.5% of world military expenditure (Axis Intelligence, 2026); after nine years of expert-group meetings, the UN Secretary-General's 2026 treaty deadline arrived with no treaty, and in 2025 the United States flipped to voting against the resolution.",
-       "move": "evidence that control regimes legitimised and accelerated deployment rather than restraining it.",
+      "restrict": {
+       "reasons": "Require human authorization and independent review.; the weapons will exist; the governable question is custody, doctrine and accountability, which are commons problems of shared security; bans that only the law-abiding honour worsen the commons by disarming exactly the actors who would accept restraint; shared norms, incident registries and mutual inspection protect the commons the way fisheries and spectrum regimes do; the work is unglamorous governance, not a single treaty moment.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0038:commons-problem#1",
+         "id": "R:xte0038:restrict#1",
+         "text": "Require human authorization and independent review.",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0038:restrict#2",
          "text": "the weapons will exist; the governable question is custody, doctrine and accountability, which are commons problems of shared security",
          "source": "research"
         },
         {
-         "id": "R:xte0038:commons-problem#2",
+         "id": "R:xte0038:restrict#3",
          "text": "bans that only the law-abiding honour worsen the commons by disarming exactly the actors who would accept restraint",
          "source": "research"
         },
         {
-         "id": "R:xte0038:commons-problem#3",
+         "id": "R:xte0038:restrict#4",
          "text": "shared norms, incident registries and mutual inspection protect the commons the way fisheries and spectrum regimes do",
          "source": "research"
         },
         {
-         "id": "R:xte0038:commons-problem#4",
+         "id": "R:xte0038:restrict#5",
          "text": "the work is unglamorous governance, not a single treaty moment.",
          "source": "research"
         }
        ]
       },
-      "inevitable": {
-       "reasons": "adversaries are building military AI regardless, and unilateral refusal is how a state loses the next war; defensive uses — missile interception, mine clearance, precision strike — can reduce both soldier and civilian deaths compared with dumb weapons; speed is itself a military fact, and a human-in-the-loop requirement is a handicap an opponent will not share; the useful argument is about doctrine and safeguards inside an accepted reality, not about whether the reality arrives.",
-       "statistic": "Deployment is already at industrial scale: the global military AI market was $9.31 billion in 2024, projected to $19.29 billion by 2030 (Grand View Research); the Pentagon's Replicator initiative aimed to field thousands of autonomous systems, with about $500 million requested for fiscal 2024; and Ukraine produced about 2.2 million drones in 2024.",
-       "move": "an autonomous system causing a mass-casualty error that human-in-the-loop doctrine would have prevented.",
+      "permit": {
+       "reasons": "Existing rules of armed conflict should govern any system.; adversaries are building military AI regardless, and unilateral refusal is how a state loses the next war; defensive uses — missile interception, mine clearance, precision strike — can reduce both soldier and civilian deaths compared with dumb weapons; speed is itself a military fact, and a human-in-the-loop requirement is a handicap an opponent will not share; the useful argument is about doctrine and safeguards inside an accepted reality, not about whether the reality arrives.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0038:inevitable#1",
+         "id": "R:xte0038:permit#1",
+         "text": "Existing rules of armed conflict should govern any system.",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0038:permit#2",
          "text": "adversaries are building military AI regardless, and unilateral refusal is how a state loses the next war",
          "source": "research"
         },
         {
-         "id": "R:xte0038:inevitable#2",
+         "id": "R:xte0038:permit#3",
          "text": "defensive uses — missile interception, mine clearance, precision strike — can reduce both soldier and civilian deaths compared with dumb weapons",
          "source": "research"
         },
         {
-         "id": "R:xte0038:inevitable#3",
+         "id": "R:xte0038:permit#4",
          "text": "speed is itself a military fact, and a human-in-the-loop requirement is a handicap an opponent will not share",
          "source": "research"
         },
         {
-         "id": "R:xte0038:inevitable#4",
+         "id": "R:xte0038:permit#5",
          "text": "the useful argument is about doctrine and safeguards inside an accepted reality, not about whether the reality arrives.",
          "source": "research"
         }
@@ -1980,116 +1945,71 @@
      "risk": false,
      "poles": [
       {
-       "key": "commons-threat",
-       "label": "Threat to the commons"
+       "key": "no-exceptional-access",
+       "label": "No exceptional access"
       },
       {
-       "key": "safety-tool",
-       "label": "Safety tool"
+       "key": "metadata-by-warrant",
+       "label": "Metadata by warrant"
       },
       {
-       "key": "technically-impossible",
-       "label": "Technically impossible to do safely"
+       "key": "content-by-warrant",
+       "label": "Content by warrant"
       }
      ],
      "widget": "triangle",
-     "archetype": "line",
+     "archetype": "simplex",
      "hovertip": {
-      "issue": "Should governments have backdoors into encryption, or does that break security for everyone?",
+      "issue": "What access to encrypted communications should government be entitled to request?",
       "poles": [
        {
-        "label": "Threat to the commons",
-        "text": "A backdoor weakens security for everyone. It is a commons failure."
+        "label": "No exceptional access",
+        "text": "Private correspondence merits protection even in a difficult investigation."
        },
        {
-        "label": "Safety tool",
-        "text": "Lawful access is how a government stops serious harm."
+        "label": "Metadata by warrant",
+        "text": "Limited records can address a defined investigative need without releasing message contents."
        },
        {
-        "label": "Technically impossible to do safely",
-        "text": "A backdoor that only the good guys can use is not a thing we know how to build."
+        "label": "Content by warrant",
+        "text": "I would allow a court to order disclosure of particular messages."
        }
       ]
      },
-     "question": "Should governments have backdoors into encryption, or does that break security for everyone?",
+     "question": "What access to encrypted communications should government be entitled to request?",
      "research": {
-      "commons-threat": {
-       "reasons": "a deliberately weakened system is weakened for every user, including hospitals, dissidents and the government itself; the shared communications commons cannot carry a hole reserved for one party, because holes do not check credentials; every escrowed key becomes the single most valuable target on earth for foreign intelligence and organised crime; the commons framing matters — this is not one user's privacy against one warrant, but everyone's security against a permanent structural hole.",
-       "statistic": "No exceptional-access system has ever been deployed at scale with a clean record; the only large-scale attempt, the NSA's Clipper Chip key-escrow system of 1993, was abandoned after researchers showed it could be bypassed, and fifteen leading cryptographers (Abelson et al., 2015) concluded that exceptional access would force developers to reverse forward-secrecy practices that limit the damage of breaches.",
-       "move": "a deployed access system with years of operation and no discovered exploitation by unauthorised parties.",
+      "no-exceptional-access": {
+       "reasons": "Private correspondence merits protection even in a difficult investigation.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0037:commons-threat#1",
-         "text": "a deliberately weakened system is weakened for every user, including hospitals, dissidents and the government itself",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0037:commons-threat#2",
-         "text": "the shared communications commons cannot carry a hole reserved for one party, because holes do not check credentials",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0037:commons-threat#3",
-         "text": "every escrowed key becomes the single most valuable target on earth for foreign intelligence and organised crime",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0037:commons-threat#4",
-         "text": "the commons framing matters — this is not one user's privacy against one warrant, but everyone's security against a permanent structural hole.",
+         "id": "R:xte0037:no-exceptional-access#1",
+         "text": "Private correspondence merits protection even in a difficult investigation.",
          "source": "research"
         }
        ]
       },
-      "safety-tool": {
-       "reasons": "lawful access under warrant is how the state has always executed searches, and encryption should not create a zone permanently beyond law; serious harms — trafficking, terrorism, child exploitation — are planned in exactly that zone; every other communications technology in history accommodated lawful process, and the claim that this one uniquely cannot is a policy choice dressed as physics; the safeguards are the familiar ones — warrants, courts, audit — applied to a new medium.",
-       "statistic": "In 2025, US judges authorised 1,735 wiretaps; encryption was encountered in 525 of them and officials could not decrypt the plain text in 486 — 93% of those encountered, and more than a quarter of all authorised wiretaps. In 2015 the unreadable count was just 4. The FBI's earlier headline figure of 7,775 inaccessible devices in 2017 was corrected to about 1,200 (Washington Post, 2018).",
-       "move": "an access mechanism being abused by insiders or foreign services in a real deployment.",
+      "metadata-by-warrant": {
+       "reasons": "Limited records can address a defined investigative need without releasing message contents.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0037:safety-tool#1",
-         "text": "lawful access under warrant is how the state has always executed searches, and encryption should not create a zone permanently beyond law",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0037:safety-tool#2",
-         "text": "serious harms — trafficking, terrorism, child exploitation — are planned in exactly that zone",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0037:safety-tool#3",
-         "text": "every other communications technology in history accommodated lawful process, and the claim that this one uniquely cannot is a policy choice dressed as physics",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0037:safety-tool#4",
-         "text": "the safeguards are the familiar ones — warrants, courts, audit — applied to a new medium.",
+         "id": "R:xte0037:metadata-by-warrant#1",
+         "text": "Limited records can address a defined investigative need without releasing message contents.",
          "source": "research"
         }
        ]
       },
-      "technically-impossible": {
-       "reasons": "cryptography does not distinguish intentions — a key escrow is an attack surface whoever holds it; the field's specialists have examined exceptional access for decades and found no construction that serves only the good guys; the mathematics is indifferent to the warrant, so the policy question dissolves into an engineering fact; demanding the impossible does not produce safety, it produces either insecurity or theatre.",
-       "statistic": "Impossibility is a mathematical claim, not a countable one; the nearest evidence is expert consensus: fifteen leading cryptographers, including Diffie and Rivest (Abelson et al., 2015), concluded that building key-escrow systems at scale was beyond the technical state of the art in 1997 and that the damage from exceptional access would be greater today — and the Clipper Chip, the one attempt, was abandoned.",
-       "move": "a peer-reviewed construction giving exceptional access without systemic risk, surviving sustained adversarial attack.",
+      "content-by-warrant": {
+       "reasons": "I would allow a court to order disclosure of particular messages.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0037:technically-impossible#1",
-         "text": "cryptography does not distinguish intentions — a key escrow is an attack surface whoever holds it",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0037:technically-impossible#2",
-         "text": "the field's specialists have examined exceptional access for decades and found no construction that serves only the good guys",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0037:technically-impossible#3",
-         "text": "the mathematics is indifferent to the warrant, so the policy question dissolves into an engineering fact",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0037:technically-impossible#4",
-         "text": "demanding the impossible does not produce safety, it produces either insecurity or theatre.",
+         "id": "R:xte0037:content-by-warrant#1",
+         "text": "I would allow a court to order disclosure of particular messages.",
          "source": "research"
         }
        ]
@@ -3443,116 +3363,111 @@
      "risk": false,
      "poles": [
       {
-       "key": "for-the-commons",
-       "label": "Moderate for the commons"
+       "key": "only-legal-obligations",
+       "label": "Only legal obligations"
       },
       {
-       "key": "do-not-moderate",
-       "label": "Do not moderate"
+       "key": "prevent-harm",
+       "label": "Prevent harm"
       },
       {
-       "key": "for-safety",
-       "label": "Moderate for safety"
+       "key": "cultivate-discussion",
+       "label": "Cultivate discussion"
       }
      ],
      "widget": "triangle",
      "archetype": "simplex",
      "hovertip": {
-      "issue": "Should platforms moderate speech — for the commons, for safety, or not at all?",
+      "issue": "How far should a platform go in restricting speech?",
       "poles": [
        {
-        "label": "Moderate for the commons",
-        "text": "Speech has limits where it damages a shared space."
+        "label": "Only legal obligations",
+        "text": "Broad discretion can silence legitimate dissent."
        },
        {
-        "label": "Do not moderate",
-        "text": "Platforms should not decide what may be said."
+        "label": "Prevent harm",
+        "text": "Intervene against harassment even when it falls short of illegality."
        },
        {
-        "label": "Moderate for safety",
-        "text": "Harmful content comes down because it is dangerous, not because it is unpopular."
+        "label": "Cultivate discussion",
+        "text": "Enforce participation standards that keep conversation useful."
        }
       ]
      },
-     "question": "Should platforms moderate speech — for the commons, for safety, or not at all?",
+     "question": "How far should a platform go in restricting speech?",
      "research": {
-      "for-the-commons": {
-       "reasons": "speech that floods, harasses or deceives destroys the shared space for everyone else's speech; every functioning commons — parks, libraries, meetings — has always had keepers, and the kept space is what makes speech there possible; the commons standard judges speech by its effect on the space, not by its viewpoint; without keeping, the commons is not free but abandoned, and the loudest inherit it.",
-       "statistic": "A majority still backs moderation for the commons: 60% of Americans say tech companies should take steps to restrict false information online (down from 65% in 2023) and 58% say they should restrict extremely violent content (Pew, 2025); in a ten-country survey of about 13,500 people, 79% said incitements to violence should be removed (Oxford/TUM, 2025).",
-       "move": "commons-framed moderation repeatedly used to remove lawful, good-faith dissent.",
+      "only-legal-obligations": {
+       "reasons": "Broad discretion can silence legitimate dissent.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0036:for-the-commons#1",
-         "text": "speech that floods, harasses or deceives destroys the shared space for everyone else's speech",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0036:for-the-commons#2",
-         "text": "every functioning commons — parks, libraries, meetings — has always had keepers, and the kept space is what makes speech there possible",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0036:for-the-commons#3",
-         "text": "the commons standard judges speech by its effect on the space, not by its viewpoint",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0036:for-the-commons#4",
-         "text": "without keeping, the commons is not free but abandoned, and the loudest inherit it.",
+         "id": "R:xte0036:only-legal-obligations#1",
+         "text": "Broad discretion can silence legitimate dissent.",
          "source": "research"
         }
        ]
       },
-      "do-not-moderate": {
-       "reasons": "platforms are the era's speech infrastructure, and private censors are still censors; error and offence are the price of a sphere the powerful cannot tidy; every moderation regime drifts toward protecting the institution that runs it, so the safest number of speech police is none; the remedy for bad speech in an open space is departure and counter-speech, both of which moderation quietly abolishes.",
-       "statistic": "The no-moderation position is a minority everywhere it has been measured: only 14% of respondents across ten democracies believe threats should stay online so users can respond to them, and 17% think users should be permitted to post offensive content criticising groups — the US is the most permissive at 29% (Oxford/TUM, 2025) — and American support for restrictions has fallen since 2023 (Pew, 2025), so the pole is growing but still small.",
-       "move": "an unmoderated space they valued becoming unusable through spam, fraud and targeted harassment.",
+      "prevent-harm": {
+       "reasons": "Intervene against harassment even when it falls short of illegality.; some content is operational — instructions, incitement, exploitation material — and removing it is harm prevention, not opinion policing; the ground is danger, not unpopularity, and the category is narrower than the other two positions suppose; a platform that hosts a livestreamed massacre or a bomb manual has not defended free speech but neglected a duty of care; safety moderation is the fire exit and the food inspector — nobody's editorial line.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0036:do-not-moderate#1",
-         "text": "platforms are the era's speech infrastructure, and private censors are still censors",
+         "id": "R:xte0036:prevent-harm#1",
+         "text": "Intervene against harassment even when it falls short of illegality.",
          "source": "research"
         },
         {
-         "id": "R:xte0036:do-not-moderate#2",
-         "text": "error and offence are the price of a sphere the powerful cannot tidy",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0036:do-not-moderate#3",
-         "text": "every moderation regime drifts toward protecting the institution that runs it, so the safest number of speech police is none",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0036:do-not-moderate#4",
-         "text": "the remedy for bad speech in an open space is departure and counter-speech, both of which moderation quietly abolishes.",
-         "source": "research"
-        }
-       ]
-      },
-      "for-safety": {
-       "reasons": "some content is operational — instructions, incitement, exploitation material — and removing it is harm prevention, not opinion policing; the ground is danger, not unpopularity, and the category is narrower than the other two positions suppose; a platform that hosts a livestreamed massacre or a bomb manual has not defended free speech but neglected a duty of care; safety moderation is the fire exit and the food inspector — nobody's editorial line.",
-       "statistic": "Safety-first moderation commands the widest agreement in the debate: 79% of respondents across ten countries said incitements to violence should be removed — 86% in Germany, Brazil and Slovakia, 63% in the US (Oxford/TUM, 2025) — and 58% of Americans say tech companies should restrict extremely violent content, down from 71% in 2023 (Pew, 2025).",
-       "move": "safety rationales expanding, in documented cases, to cover ordinary political argument.",
-       "reasonList": [
-        {
-         "id": "R:xte0036:for-safety#1",
+         "id": "R:xte0036:prevent-harm#2",
          "text": "some content is operational — instructions, incitement, exploitation material — and removing it is harm prevention, not opinion policing",
          "source": "research"
         },
         {
-         "id": "R:xte0036:for-safety#2",
+         "id": "R:xte0036:prevent-harm#3",
          "text": "the ground is danger, not unpopularity, and the category is narrower than the other two positions suppose",
          "source": "research"
         },
         {
-         "id": "R:xte0036:for-safety#3",
+         "id": "R:xte0036:prevent-harm#4",
          "text": "a platform that hosts a livestreamed massacre or a bomb manual has not defended free speech but neglected a duty of care",
          "source": "research"
         },
         {
-         "id": "R:xte0036:for-safety#4",
+         "id": "R:xte0036:prevent-harm#5",
          "text": "safety moderation is the fire exit and the food inspector — nobody's editorial line.",
+         "source": "research"
+        }
+       ]
+      },
+      "cultivate-discussion": {
+       "reasons": "Enforce participation standards that keep conversation useful.; speech that floods, harasses or deceives destroys the shared space for everyone else's speech; every functioning commons — parks, libraries, meetings — has always had keepers, and the kept space is what makes speech there possible; the commons standard judges speech by its effect on the space, not by its viewpoint; without keeping, the commons is not free but abandoned, and the loudest inherit it.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
+       "reasonList": [
+        {
+         "id": "R:xte0036:cultivate-discussion#1",
+         "text": "Enforce participation standards that keep conversation useful.",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0036:cultivate-discussion#2",
+         "text": "speech that floods, harasses or deceives destroys the shared space for everyone else's speech",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0036:cultivate-discussion#3",
+         "text": "every functioning commons — parks, libraries, meetings — has always had keepers, and the kept space is what makes speech there possible",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0036:cultivate-discussion#4",
+         "text": "the commons standard judges speech by its effect on the space, not by its viewpoint",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0036:cultivate-discussion#5",
+         "text": "without keeping, the commons is not free but abandoned, and the loudest inherit it.",
          "source": "research"
         }
        ]
@@ -3571,34 +3486,34 @@
        "label": "Break them up"
       },
       {
-       "key": "earned",
-       "label": "They earned it"
+       "key": "utility-regulation",
+       "label": "Utility regulation"
       },
       {
-       "key": "concentration-danger",
-       "label": "Concentration is dangerous"
+       "key": "leave-intact",
+       "label": "Leave intact"
       }
      ],
      "widget": "triangle",
-     "archetype": "line",
+     "archetype": "simplex",
      "hovertip": {
-      "issue": "Are the big platforms monopolies to break up, winners who earned it, or a dangerous concentration of power?",
+      "issue": "What should governments do about dominant platforms?",
       "poles": [
        {
         "label": "Break them up",
         "text": "They are monopolies. Split them."
        },
        {
-        "label": "They earned it",
-        "text": "They are large because people chose them. Size is not a crime."
+        "label": "Utility regulation",
+        "text": "Require fair access while keeping a shared network intact."
        },
        {
-        "label": "Concentration is dangerous",
-        "text": "The danger is the concentration of power, whether or not the price is low."
+        "label": "Leave intact",
+        "text": "Scale can make a service more useful to everyone connected."
        }
       ]
      },
-     "question": "Are the big platforms monopolies to break up, winners who earned it, or a dangerous concentration of power?",
+     "question": "What should governments do about dominant platforms?",
      "research": {
       "break-up": {
        "reasons": "the platforms are monopolies in the classic pattern — they buy rivals, tax dependents and set the terms of whole markets; structural separation is the remedy that worked on earlier trusts, from oil to telephones; behavioural promises have been tried and gamed, so the structure itself must change; a firm that owns the marketplace, sells in it and ranks the sellers cannot be regulated into fairness.",
@@ -3627,56 +3542,26 @@
         }
        ]
       },
-      "earned": {
-       "reasons": "they are large because people chose them, repeatedly, over alternatives that existed and were one click away; size is not a crime, and punishing success teaches builders to aim smaller; the services are mostly free to users and were built at private risk, which the breakup case treats as irrelevant; every previous “permanent” tech monopoly was displaced by a technology shift, not a court — MySpace and Nokia are the precedent.",
-       "statistic": "No measure of 'earned' dominance exists; the nearest evidence cuts both ways: Google processes an estimated 8.5 billion search queries a day and the court acknowledged it offers the best search engine, yet found the monopoly was maintained by $26.3 billion a year in default-placement payments that foreclosed nearly half of US search volume to competitors (United States v. Google, 2024).",
-       "move": "evidence that dominance is maintained mainly by blocking exit and interoperability rather than by being chosen.",
+      "utility-regulation": {
+       "reasons": "Require fair access while keeping a shared network intact.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0040:earned#1",
-         "text": "they are large because people chose them, repeatedly, over alternatives that existed and were one click away",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0040:earned#2",
-         "text": "size is not a crime, and punishing success teaches builders to aim smaller",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0040:earned#3",
-         "text": "the services are mostly free to users and were built at private risk, which the breakup case treats as irrelevant",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0040:earned#4",
-         "text": "every previous “permanent” tech monopoly was displaced by a technology shift, not a court — MySpace and Nokia are the precedent.",
+         "id": "R:xte0040:utility-regulation#1",
+         "text": "Require fair access while keeping a shared network intact.",
          "source": "research"
         }
        ]
       },
-      "concentration-danger": {
-       "reasons": "the danger is concentrated private power over speech, commerce and identity itself, whether or not consumer prices are low; a power that can deplatform a head of state answers to no electorate; the cloud figures show the same shape underneath the apps — three firms holding most of the infrastructure everyone else rents; the position is agnostic on remedy — interoperability, public options, structural limits — because naming the danger correctly comes first.",
-       "statistic": "the top three cloud providers held about 63% of the global cloud infrastructure market in Q4 2024 — AWS 30%, Microsoft 21% and Google 12% — in a market worth $330 billion in 2024 (Synergy Research Group, 2024).",
-       "move": "concentrated platforms submitting to genuine external checks that survive a change of management.",
+      "leave-intact": {
+       "reasons": "Scale can make a service more useful to everyone connected.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0040:concentration-danger#1",
-         "text": "the danger is concentrated private power over speech, commerce and identity itself, whether or not consumer prices are low",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0040:concentration-danger#2",
-         "text": "a power that can deplatform a head of state answers to no electorate",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0040:concentration-danger#3",
-         "text": "the cloud figures show the same shape underneath the apps — three firms holding most of the infrastructure everyone else rents",
-         "source": "research"
-        },
-        {
-         "id": "R:xte0040:concentration-danger#4",
-         "text": "the position is agnostic on remedy — interoperability, public options, structural limits — because naming the danger correctly comes first.",
+         "id": "R:xte0040:leave-intact#1",
+         "text": "Scale can make a service more useful to everyone connected.",
          "source": "research"
         }
        ]
@@ -4596,80 +4481,90 @@
      "risk": false,
      "poles": [
       {
-       "key": "physical-infrastructure-energy",
-       "label": "Physical Infrastructure & Energy"
+       "key": "energy-and-materials",
+       "label": "Energy and materials"
       },
       {
-       "key": "software-information-layers",
-       "label": "Software & Information Layers"
+       "key": "software-and-information",
+       "label": "Software and information"
       }
      ],
      "widget": "linear-sliders",
      "archetype": null,
      "hovertip": {
-      "issue": "Where has modern innovation fallen short, and where should engineering talent concentrate next?",
+      "issue": "Which should get the next public investment dollar, physical infrastructure or digital infrastructure?",
       "poles": [
        {
-        "label": "Physical Infrastructure & Energy",
-        "text": "Screens cannot feed or house us; civilization needs breakthroughs in energy, materials, and manufacturing."
+        "label": "Energy and materials",
+        "text": "Reliable power and transport underpin everything else."
        },
        {
-        "label": "Software & Information Layers",
-        "text": "Better coordination, simulation, and intelligence multiply the efficiency of every physical atom."
+        "label": "Software and information",
+        "text": "Better coordination can make existing infrastructure more useful."
        }
       ]
      },
-     "question": "Where has modern innovation fallen short, and where should engineering talent concentrate next?",
+     "question": "Which should get the next public investment dollar, physical infrastructure or digital infrastructure?",
      "research": {
-      "physical-infrastructure-energy": {
-       "reasons": "screens cannot feed or house us — the physical world of energy, materials and manufacturing is where living standards are set; decades of talent went to advertising optimisation instead of atoms, and the backlog is visible in grids, fabs and housing; the AI boom itself has become an atoms problem — its datacentres now consume electricity on a national scale and wait years for grid connections; bits multiply atoms but cannot substitute for the ones never built.",
-       "statistic": "data centres consumed about 415 TWh in 2024, roughly 1.5% of global electricity, with demand projected to reach about 945 TWh by 2030 (IEA, 2025).",
-       "move": "physical buildout shown to be bottlenecked mainly by software and coordination, not engineering talent.",
+      "energy-and-materials": {
+       "reasons": "Reliable power and transport underpin everything else.; screens cannot feed or house us — the physical world of energy, materials and manufacturing is where living standards are set; decades of talent went to advertising optimisation instead of atoms, and the backlog is visible in grids, fabs and housing; the AI boom itself has become an atoms problem — its datacentres now consume electricity on a national scale and wait years for grid connections; bits multiply atoms but cannot substitute for the ones never built.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0022:physical-infrastructure-energy#1",
+         "id": "R:xte0022:energy-and-materials#1",
+         "text": "Reliable power and transport underpin everything else.",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0022:energy-and-materials#2",
          "text": "screens cannot feed or house us — the physical world of energy, materials and manufacturing is where living standards are set",
          "source": "research"
         },
         {
-         "id": "R:xte0022:physical-infrastructure-energy#2",
+         "id": "R:xte0022:energy-and-materials#3",
          "text": "decades of talent went to advertising optimisation instead of atoms, and the backlog is visible in grids, fabs and housing",
          "source": "research"
         },
         {
-         "id": "R:xte0022:physical-infrastructure-energy#3",
+         "id": "R:xte0022:energy-and-materials#4",
          "text": "the AI boom itself has become an atoms problem — its datacentres now consume electricity on a national scale and wait years for grid connections",
          "source": "research"
         },
         {
-         "id": "R:xte0022:physical-infrastructure-energy#4",
+         "id": "R:xte0022:energy-and-materials#5",
          "text": "bits multiply atoms but cannot substitute for the ones never built.",
          "source": "research"
         }
        ]
       },
-      "software-information-layers": {
-       "reasons": "better coordination, simulation and intelligence multiply the efficiency of every physical atom; the cheapest energy breakthrough is the waste software eliminates — the grid run smarter, the building modelled before it is poured; software scales at near-zero marginal cost, so an engineer-year there can out-produce one anywhere else; the atoms case quietly presupposes the software — no modern fab, grid or supply chain runs without it.",
-       "statistic": "No survey measures the stance that information layers matter more than atoms; the nearest measure is the size of the layer itself: the US digital economy was about 10% of GDP in 2022 — about $2.6 trillion in value added and 8.9 million jobs — with software its largest component at 24% of digital value added (BEA, 2023); on a broader definition the IAB put it at $4.9 trillion, 18% of GDP, supporting 28.4 million jobs in 2024.",
-       "move": "information-layer progress visibly stalling against unbuilt physical capacity — grids, fabs, housing.",
+      "software-and-information": {
+       "reasons": "Better coordination can make existing infrastructure more useful.; better coordination, simulation and intelligence multiply the efficiency of every physical atom; the cheapest energy breakthrough is the waste software eliminates — the grid run smarter, the building modelled before it is poured; software scales at near-zero marginal cost, so an engineer-year there can out-produce one anywhere else; the atoms case quietly presupposes the software — no modern fab, grid or supply chain runs without it.",
+       "statistic": "",
+       "move": "Which experience would lead you to reconsider this answer?",
        "reasonList": [
         {
-         "id": "R:xte0022:software-information-layers#1",
+         "id": "R:xte0022:software-and-information#1",
+         "text": "Better coordination can make existing infrastructure more useful.",
+         "source": "research"
+        },
+        {
+         "id": "R:xte0022:software-and-information#2",
          "text": "better coordination, simulation and intelligence multiply the efficiency of every physical atom",
          "source": "research"
         },
         {
-         "id": "R:xte0022:software-information-layers#2",
+         "id": "R:xte0022:software-and-information#3",
          "text": "the cheapest energy breakthrough is the waste software eliminates — the grid run smarter, the building modelled before it is poured",
          "source": "research"
         },
         {
-         "id": "R:xte0022:software-information-layers#3",
+         "id": "R:xte0022:software-and-information#4",
          "text": "software scales at near-zero marginal cost, so an engineer-year there can out-produce one anywhere else",
          "source": "research"
         },
         {
-         "id": "R:xte0022:software-information-layers#4",
+         "id": "R:xte0022:software-and-information#5",
          "text": "the atoms case quietly presupposes the software — no modern fab, grid or supply chain runs without it.",
          "source": "research"
         }
@@ -4875,8 +4770,8 @@
        "label": "Machines are tools"
       }
      ],
-     "widget": "trilinear-line",
-     "archetype": "line",
+     "widget": "triangle",
+     "archetype": "simplex",
      "hovertip": {
       "issue": "If a machine mind is conscious, do we owe it anything, or is it still a tool?",
       "poles": [
@@ -4999,10 +4894,10 @@
        "label": "Power problem"
       }
      ],
-     "widget": "triangle",
-     "archetype": "line",
+     "widget": "trilinear-sliders",
+     "archetype": null,
      "hovertip": {
-      "issue": "Is algorithmic management of workers exploitation, efficiency, or a power grab?",
+      "issue": "Which effects of algorithmic management do you see at work? Rate each independently.",
       "poles": [
        {
         "label": "Exploitation",
@@ -5018,7 +4913,7 @@
        }
       ]
      },
-     "question": "Is algorithmic management of workers exploitation, efficiency, or a power grab?",
+     "question": "Which effects of algorithmic management do you see at work? Rate each independently.",
      "research": {
       "exploitation": {
        "reasons": "algorithmic management is surveillance and control of workers dressed up as a schedule — pace set by systems workers cannot see or appeal; the information asymmetry is the point, and the surveyed reality matches it: large shares of app-based drivers say they cannot refuse work without repercussions; deactivation without due process is dismissal by software, with no manager to confront; the flexibility advertised to workers is the flexibility to be summoned, which is the employer's flexibility renamed.",
@@ -7376,7 +7271,7 @@
  "samples": {
   "tec-accelerationist": {
    "name": "Techno-Optimist & Effective Accelerationist (e/acc)",
-   "count": 40,
+   "count": 31,
    "about": "Technological growth, cheap energy, and frontier AI are the primary engines of human flourishing and thermodynamic abundance. Marc Andreessen's Techno-Optimist Manifesto (2023) and the effective accelerationism (e/acc) principles of Guillaume Verdon / Beff Jezos hold that precautionary slowdowns and regulatory cartels cause more harm than the risks they claim to prevent — build fast, deploy boldly, and let abundance compound.",
    "links": [
     {
@@ -7693,18 +7588,6 @@
        "line": 9
       }
      },
-     "xte0022": {
-      "advocacy": {
-       "physical-infrastructure-energy": 90,
-       "software-information-layers": 68,
-       "intensity": 90
-      },
-      "receptivity": {
-       "physical-infrastructure-energy": 45,
-       "software-information-layers": 34,
-       "intensity": 45
-      }
-     },
      "xte0023": {
       "advocacy": {
        "narrow-statistical-tools": 8,
@@ -7717,20 +7600,6 @@
        "transformative-general-partners": 21,
        "recursive-superintelligence": 46,
        "intensity": 46
-      }
-     },
-     "xte0024": {
-      "advocacy": {
-       "open-weight-proliferation": 72,
-       "compute-lab-licensing": 30,
-       "international-containment": 10,
-       "intensity": 72
-      },
-      "receptivity": {
-       "open-weight-proliferation": 36,
-       "compute-lab-licensing": 15,
-       "international-containment": 5,
-       "intensity": 36
       }
      },
      "xte0025": {
@@ -7830,112 +7699,15 @@
        "intensity": 40,
        "line": -12
       }
-     },
-     "xte0034": {
-      "advocacy": {
-       "safety-issue": -20,
-       "justice-issue": -10,
-       "price-worth-paying": 90,
-       "intensity": 90
-      },
-      "receptivity": {
-       "safety-issue": -10,
-       "justice-issue": -5,
-       "price-worth-paying": 45,
-       "intensity": 45
-      }
-     },
-     "xte0035": {
-      "advocacy": {
-       "conscious-counts": -30,
-       "relations-matter": -10,
-       "tools": 90,
-       "intensity": 90
-      },
-      "receptivity": {
-       "conscious-counts": -15,
-       "relations-matter": -5,
-       "tools": 45,
-       "intensity": 45
-      }
-     },
-     "xte0036": {
-      "advocacy": {
-       "for-the-commons": -25,
-       "do-not-moderate": 88,
-       "for-safety": -10,
-       "intensity": 88
-      },
-      "receptivity": {
-       "for-the-commons": -12,
-       "do-not-moderate": 44,
-       "for-safety": -5,
-       "intensity": 44
-      }
-     },
-     "xte0037": {
-      "advocacy": {
-       "commons-threat": 30,
-       "safety-tool": -15,
-       "technically-impossible": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "commons-threat": 15,
-       "safety-tool": -8,
-       "technically-impossible": 35,
-       "intensity": 35
-      }
-     },
-     "xte0038": {
-      "advocacy": {
-       "ban": -40,
-       "commons-problem": 10,
-       "inevitable": 88,
-       "intensity": 88
-      },
-      "receptivity": {
-       "ban": -20,
-       "commons-problem": 5,
-       "inevitable": 44,
-       "intensity": 44
-      }
-     },
-     "xte0039": {
-      "advocacy": {
-       "exploitation": -20,
-       "efficiency": 88,
-       "power-problem": 10,
-       "intensity": 88
-      },
-      "receptivity": {
-       "exploitation": -10,
-       "efficiency": 44,
-       "power-problem": 5,
-       "intensity": 44
-      }
-     },
-     "xte0040": {
-      "advocacy": {
-       "break-up": -45,
-       "earned": 90,
-       "concentration-danger": -15,
-       "intensity": 90
-      },
-      "receptivity": {
-       "break-up": -22,
-       "earned": 45,
-       "concentration-danger": -8,
-       "intensity": 45
-      }
      }
     },
-    "skin": "techcapades"
+    "skin": "techcapades",
+    "taxonomyVersion": "2026-12-20.1"
    }
   },
   "tec-safety": {
    "name": "The AI Safety Advocate",
-   "count": 40,
+   "count": 31,
    "about": "The AI safety advocate holds that advanced AI poses serious risks if developed without care, and that safety research, evaluation and governance must keep pace with capability. The goal is powerful AI that remains reliably aligned with human interests.",
    "links": [
     {
@@ -8193,18 +7965,6 @@
        "line": -3
       }
      },
-     "xte0022": {
-      "advocacy": {
-       "physical-infrastructure-energy": 45,
-       "software-information-layers": 65,
-       "intensity": 65
-      },
-      "receptivity": {
-       "physical-infrastructure-energy": 27,
-       "software-information-layers": 39,
-       "intensity": 39
-      }
-     },
      "xte0023": {
       "advocacy": {
        "narrow-statistical-tools": 20,
@@ -8216,20 +7976,6 @@
        "narrow-statistical-tools": 12,
        "transformative-general-partners": 33,
        "recursive-superintelligence": 45,
-       "intensity": 45
-      }
-     },
-     "xte0024": {
-      "advocacy": {
-       "open-weight-proliferation": 20,
-       "compute-lab-licensing": 75,
-       "international-containment": 65,
-       "intensity": 75
-      },
-      "receptivity": {
-       "open-weight-proliferation": 12,
-       "compute-lab-licensing": 45,
-       "international-containment": 39,
        "intensity": 45
       }
      },
@@ -8331,104 +8077,6 @@
        "line": 8
       }
      },
-     "xte0034": {
-      "advocacy": {
-       "safety-issue": 86,
-       "justice-issue": 35,
-       "price-worth-paying": -25,
-       "intensity": 86
-      },
-      "receptivity": {
-       "safety-issue": 52,
-       "justice-issue": 21,
-       "price-worth-paying": -15,
-       "intensity": 52
-      }
-     },
-     "xte0035": {
-      "advocacy": {
-       "conscious-counts": 85,
-       "relations-matter": 30,
-       "tools": -20,
-       "intensity": 85
-      },
-      "receptivity": {
-       "conscious-counts": 51,
-       "relations-matter": 18,
-       "tools": -12,
-       "intensity": 51
-      }
-     },
-     "xte0036": {
-      "advocacy": {
-       "for-the-commons": 25,
-       "do-not-moderate": -30,
-       "for-safety": 86,
-       "intensity": 86
-      },
-      "receptivity": {
-       "for-the-commons": 15,
-       "do-not-moderate": -18,
-       "for-safety": 52,
-       "intensity": 52
-      }
-     },
-     "xte0037": {
-      "advocacy": {
-       "commons-threat": 20,
-       "safety-tool": 65,
-       "technically-impossible": 25,
-       "intensity": 65
-      },
-      "receptivity": {
-       "commons-threat": 12,
-       "safety-tool": 39,
-       "technically-impossible": 15,
-       "intensity": 39
-      }
-     },
-     "xte0038": {
-      "advocacy": {
-       "ban": 92,
-       "commons-problem": 30,
-       "inevitable": -35,
-       "intensity": 92
-      },
-      "receptivity": {
-       "ban": 55,
-       "commons-problem": 18,
-       "inevitable": -21,
-       "intensity": 55
-      }
-     },
-     "xte0039": {
-      "advocacy": {
-       "exploitation": 25,
-       "efficiency": 15,
-       "power-problem": 78,
-       "intensity": 78
-      },
-      "receptivity": {
-       "exploitation": 15,
-       "efficiency": 9,
-       "power-problem": 47,
-       "intensity": 47
-      }
-     },
-     "xte0040": {
-      "advocacy": {
-       "break-up": 30,
-       "earned": -10,
-       "concentration-danger": 82,
-       "intensity": 82
-      },
-      "receptivity": {
-       "break-up": 18,
-       "earned": -6,
-       "concentration-danger": 49,
-       "intensity": 49
-      }
-     },
      "xte0009": {
       "advocacy": {
        "all-on": -55,
@@ -8486,7 +8134,8 @@
       }
      }
     },
-    "skin": "techcapades"
+    "skin": "techcapades",
+    "taxonomyVersion": "2026-12-20.1"
    },
    "skin": "techcapades",
    "kind": "archetype",
@@ -8494,7 +8143,7 @@
   },
   "tec-privacy": {
    "name": "Cypherpunk & Cryptographic Privacy Sovereign",
-   "count": 40,
+   "count": 31,
    "about": "Privacy in an electronic society cannot be begged from governments or corporations; it must be enforced mathematically. Eric Hughes's Cypherpunk's Manifesto (1993) and Timothy May's Crypto Anarchist Manifesto (1992) demand end-to-end encryption, local-first software, open hardware, and self-custodied keys — and, as Phillip Rogaway argued (2015), cryptographic work is moral work.",
    "links": [
     {
@@ -8815,18 +8464,6 @@
        "line": -1
       }
      },
-     "xte0022": {
-      "advocacy": {
-       "physical-infrastructure-energy": 52,
-       "software-information-layers": 78,
-       "intensity": 78
-      },
-      "receptivity": {
-       "physical-infrastructure-energy": 26,
-       "software-information-layers": 39,
-       "intensity": 39
-      }
-     },
      "xte0023": {
       "advocacy": {
        "narrow-statistical-tools": 38,
@@ -8839,20 +8476,6 @@
        "transformative-general-partners": 31,
        "recursive-superintelligence": 20,
        "intensity": 31
-      }
-     },
-     "xte0024": {
-      "advocacy": {
-       "open-weight-proliferation": 82,
-       "compute-lab-licensing": 32,
-       "international-containment": 15,
-       "intensity": 82
-      },
-      "receptivity": {
-       "open-weight-proliferation": 41,
-       "compute-lab-licensing": 16,
-       "international-containment": 8,
-       "intensity": 41
       }
      },
      "xte0025": {
@@ -8952,112 +8575,15 @@
        "intensity": 45,
        "line": -16
       }
-     },
-     "xte0034": {
-      "advocacy": {
-       "safety-issue": 20,
-       "justice-issue": 40,
-       "price-worth-paying": 5,
-       "intensity": 40
-      },
-      "receptivity": {
-       "safety-issue": 10,
-       "justice-issue": 20,
-       "price-worth-paying": 2,
-       "intensity": 20
-      }
-     },
-     "xte0035": {
-      "advocacy": {
-       "conscious-counts": 15,
-       "relations-matter": 25,
-       "tools": 40,
-       "intensity": 40
-      },
-      "receptivity": {
-       "conscious-counts": 8,
-       "relations-matter": 12,
-       "tools": 20,
-       "intensity": 20
-      }
-     },
-     "xte0036": {
-      "advocacy": {
-       "for-the-commons": -10,
-       "do-not-moderate": 78,
-       "for-safety": 10,
-       "intensity": 78
-      },
-      "receptivity": {
-       "for-the-commons": -5,
-       "do-not-moderate": 39,
-       "for-safety": 5,
-       "intensity": 39
-      }
-     },
-     "xte0037": {
-      "advocacy": {
-       "commons-threat": 95,
-       "safety-tool": -70,
-       "technically-impossible": 55,
-       "intensity": 95
-      },
-      "receptivity": {
-       "commons-threat": 48,
-       "safety-tool": -35,
-       "technically-impossible": 28,
-       "intensity": 48
-      }
-     },
-     "xte0038": {
-      "advocacy": {
-       "ban": 50,
-       "commons-problem": 25,
-       "inevitable": -10,
-       "intensity": 50
-      },
-      "receptivity": {
-       "ban": 25,
-       "commons-problem": 12,
-       "inevitable": -5,
-       "intensity": 25
-      }
-     },
-     "xte0039": {
-      "advocacy": {
-       "exploitation": 65,
-       "efficiency": -10,
-       "power-problem": 40,
-       "intensity": 65
-      },
-      "receptivity": {
-       "exploitation": 32,
-       "efficiency": -5,
-       "power-problem": 20,
-       "intensity": 32
-      }
-     },
-     "xte0040": {
-      "advocacy": {
-       "break-up": 40,
-       "earned": -15,
-       "concentration-danger": 68,
-       "intensity": 68
-      },
-      "receptivity": {
-       "break-up": 20,
-       "earned": -8,
-       "concentration-danger": 34,
-       "intensity": 34
-      }
      }
     },
-    "skin": "techcapades"
+    "skin": "techcapades",
+    "taxonomyVersion": "2026-12-20.1"
    }
   },
   "tec-commons": {
    "name": "The Open-Source Commons Builder",
-   "count": 40,
+   "count": 31,
    "about": "The open-source commons builder believes software — and knowledge — should be freely shared, studied, modified and redistributed. They contribute to and rely on open licences and collaborative communities rather than closed, proprietary systems.",
    "links": [
     {
@@ -9315,18 +8841,6 @@
        "line": 4
       }
      },
-     "xte0022": {
-      "advocacy": {
-       "physical-infrastructure-energy": 45,
-       "software-information-layers": 85,
-       "intensity": 85
-      },
-      "receptivity": {
-       "physical-infrastructure-energy": 32,
-       "software-information-layers": 60,
-       "intensity": 60
-      }
-     },
      "xte0023": {
       "advocacy": {
        "narrow-statistical-tools": 35,
@@ -9339,20 +8853,6 @@
        "transformative-general-partners": 49,
        "recursive-superintelligence": 28,
        "intensity": 49
-      }
-     },
-     "xte0024": {
-      "advocacy": {
-       "open-weight-proliferation": 90,
-       "compute-lab-licensing": 30,
-       "international-containment": 10,
-       "intensity": 90
-      },
-      "receptivity": {
-       "open-weight-proliferation": 63,
-       "compute-lab-licensing": 21,
-       "international-containment": 7,
-       "intensity": 63
       }
      },
      "xte0025": {
@@ -9453,104 +8953,6 @@
        "line": -8
       }
      },
-     "xte0034": {
-      "advocacy": {
-       "safety-issue": 25,
-       "justice-issue": 88,
-       "price-worth-paying": -30,
-       "intensity": 88
-      },
-      "receptivity": {
-       "safety-issue": 18,
-       "justice-issue": 62,
-       "price-worth-paying": -21,
-       "intensity": 62
-      }
-     },
-     "xte0035": {
-      "advocacy": {
-       "conscious-counts": 25,
-       "relations-matter": 80,
-       "tools": -15,
-       "intensity": 80
-      },
-      "receptivity": {
-       "conscious-counts": 18,
-       "relations-matter": 56,
-       "tools": -10,
-       "intensity": 56
-      }
-     },
-     "xte0036": {
-      "advocacy": {
-       "for-the-commons": 88,
-       "do-not-moderate": -20,
-       "for-safety": 30,
-       "intensity": 88
-      },
-      "receptivity": {
-       "for-the-commons": 62,
-       "do-not-moderate": -14,
-       "for-safety": 21,
-       "intensity": 62
-      }
-     },
-     "xte0037": {
-      "advocacy": {
-       "commons-threat": 84,
-       "safety-tool": -25,
-       "technically-impossible": 30,
-       "intensity": 84
-      },
-      "receptivity": {
-       "commons-threat": 59,
-       "safety-tool": -18,
-       "technically-impossible": 21,
-       "intensity": 59
-      }
-     },
-     "xte0038": {
-      "advocacy": {
-       "ban": 35,
-       "commons-problem": 82,
-       "inevitable": -15,
-       "intensity": 82
-      },
-      "receptivity": {
-       "ban": 24,
-       "commons-problem": 57,
-       "inevitable": -10,
-       "intensity": 57
-      }
-     },
-     "xte0039": {
-      "advocacy": {
-       "exploitation": 86,
-       "efficiency": -15,
-       "power-problem": 40,
-       "intensity": 86
-      },
-      "receptivity": {
-       "exploitation": 60,
-       "efficiency": -10,
-       "power-problem": 28,
-       "intensity": 60
-      }
-     },
-     "xte0040": {
-      "advocacy": {
-       "break-up": 86,
-       "earned": -30,
-       "concentration-danger": 45,
-       "intensity": 86
-      },
-      "receptivity": {
-       "break-up": 60,
-       "earned": -21,
-       "concentration-danger": 32,
-       "intensity": 60
-      }
-     },
      "xte0008": {
       "advocacy": {
        "screen-light": -35,
@@ -9608,7 +9010,8 @@
       }
      }
     },
-    "skin": "techcapades"
+    "skin": "techcapades",
+    "taxonomyVersion": "2026-12-20.1"
    },
    "skin": "techcapades",
    "kind": "archetype",
@@ -9616,7 +9019,7 @@
   },
   "tec-minimalist": {
    "name": "Digital Minimalist & Humane Technologist",
-   "count": 40,
+   "count": 31,
    "about": "Judges every tool by whether it serves intentional human flourishing and embodied attention rather than algorithmic engagement extraction. Cal Newport's Digital Minimalism (2019), the Center for Humane Technology's humane design work, and Ivan Illich's Tools for Conviviality (1973) converge on the same test: a convivial tool extends human agency; an extractive one captures it.",
    "links": [
     {
@@ -9937,18 +9340,6 @@
        "line": -17
       }
      },
-     "xte0022": {
-      "advocacy": {
-       "physical-infrastructure-energy": 62,
-       "software-information-layers": 42,
-       "intensity": 62
-      },
-      "receptivity": {
-       "physical-infrastructure-energy": 37,
-       "software-information-layers": 25,
-       "intensity": 37
-      }
-     },
      "xte0023": {
       "advocacy": {
        "narrow-statistical-tools": 50,
@@ -9961,20 +9352,6 @@
        "transformative-general-partners": 33,
        "recursive-superintelligence": 18,
        "intensity": 33
-      }
-     },
-     "xte0024": {
-      "advocacy": {
-       "open-weight-proliferation": 42,
-       "compute-lab-licensing": 62,
-       "international-containment": 42,
-       "intensity": 62
-      },
-      "receptivity": {
-       "open-weight-proliferation": 25,
-       "compute-lab-licensing": 37,
-       "international-containment": 25,
-       "intensity": 37
       }
      },
      "xte0025": {
@@ -10074,112 +9451,15 @@
        "intensity": 35,
        "line": 4
       }
-     },
-     "xte0034": {
-      "advocacy": {
-       "safety-issue": 40,
-       "justice-issue": 55,
-       "price-worth-paying": -35,
-       "intensity": 55
-      },
-      "receptivity": {
-       "safety-issue": 24,
-       "justice-issue": 33,
-       "price-worth-paying": -21,
-       "intensity": 33
-      }
-     },
-     "xte0035": {
-      "advocacy": {
-       "conscious-counts": 20,
-       "relations-matter": 50,
-       "tools": 25,
-       "intensity": 50
-      },
-      "receptivity": {
-       "conscious-counts": 12,
-       "relations-matter": 30,
-       "tools": 15,
-       "intensity": 30
-      }
-     },
-     "xte0036": {
-      "advocacy": {
-       "for-the-commons": 45,
-       "do-not-moderate": 15,
-       "for-safety": 20,
-       "intensity": 45
-      },
-      "receptivity": {
-       "for-the-commons": 27,
-       "do-not-moderate": 9,
-       "for-safety": 12,
-       "intensity": 27
-      }
-     },
-     "xte0037": {
-      "advocacy": {
-       "commons-threat": 50,
-       "safety-tool": -10,
-       "technically-impossible": 20,
-       "intensity": 50
-      },
-      "receptivity": {
-       "commons-threat": 30,
-       "safety-tool": -6,
-       "technically-impossible": 12,
-       "intensity": 30
-      }
-     },
-     "xte0038": {
-      "advocacy": {
-       "ban": 65,
-       "commons-problem": 25,
-       "inevitable": -20,
-       "intensity": 65
-      },
-      "receptivity": {
-       "ban": 39,
-       "commons-problem": 15,
-       "inevitable": -12,
-       "intensity": 39
-      }
-     },
-     "xte0039": {
-      "advocacy": {
-       "exploitation": 55,
-       "efficiency": -10,
-       "power-problem": 35,
-       "intensity": 55
-      },
-      "receptivity": {
-       "exploitation": 33,
-       "efficiency": -6,
-       "power-problem": 21,
-       "intensity": 33
-      }
-     },
-     "xte0040": {
-      "advocacy": {
-       "break-up": 35,
-       "earned": 5,
-       "concentration-danger": 55,
-       "intensity": 55
-      },
-      "receptivity": {
-       "break-up": 21,
-       "earned": 3,
-       "concentration-danger": 33,
-       "intensity": 33
-      }
      }
     },
-    "skin": "techcapades"
+    "skin": "techcapades",
+    "taxonomyVersion": "2026-12-20.1"
    }
   },
   "tec-algorithmic-justice": {
    "name": "Algorithmic Justice & Democratic Tech Critic",
-   "count": 40,
+   "count": 31,
    "about": "Technical architectures are never politically neutral: as Langdon Winner argued in 'Do Artifacts Have Politics?' (1980), automated decision systems, platform monopolies, and data supply chains encode power and inequality. Following Shoshana Zuboff's account of surveillance capitalism (2019) and Ruha Benjamin's analysis of race after technology (2019), this critic demands democratic oversight, labor rights, and public accountability for the systems that sort, score, and govern us — technology must answer to the people it acts on.",
    "links": [
     {
@@ -10500,18 +9780,6 @@
        "line": -13
       }
      },
-     "xte0022": {
-      "advocacy": {
-       "physical-infrastructure-energy": 70,
-       "software-information-layers": 40,
-       "intensity": 70
-      },
-      "receptivity": {
-       "physical-infrastructure-energy": 42,
-       "software-information-layers": 24,
-       "intensity": 42
-      }
-     },
      "xte0023": {
       "advocacy": {
        "narrow-statistical-tools": 50,
@@ -10524,20 +9792,6 @@
        "transformative-general-partners": 12,
        "recursive-superintelligence": -24,
        "intensity": 30
-      }
-     },
-     "xte0024": {
-      "advocacy": {
-       "open-weight-proliferation": 60,
-       "compute-lab-licensing": 50,
-       "international-containment": 40,
-       "intensity": 60
-      },
-      "receptivity": {
-       "open-weight-proliferation": 36,
-       "compute-lab-licensing": 30,
-       "international-containment": 24,
-       "intensity": 36
       }
      },
      "xte0025": {
@@ -10637,112 +9891,15 @@
        "intensity": 30,
        "line": -3
       }
-     },
-     "xte0034": {
-      "advocacy": {
-       "safety-issue": 30,
-       "justice-issue": 90,
-       "price-worth-paying": -40,
-       "intensity": 90
-      },
-      "receptivity": {
-       "safety-issue": 18,
-       "justice-issue": 54,
-       "price-worth-paying": -24,
-       "intensity": 54
-      }
-     },
-     "xte0035": {
-      "advocacy": {
-       "conscious-counts": 35,
-       "relations-matter": 75,
-       "tools": -25,
-       "intensity": 75
-      },
-      "receptivity": {
-       "conscious-counts": 21,
-       "relations-matter": 45,
-       "tools": -15,
-       "intensity": 45
-      }
-     },
-     "xte0036": {
-      "advocacy": {
-       "for-the-commons": 80,
-       "do-not-moderate": -15,
-       "for-safety": 35,
-       "intensity": 80
-      },
-      "receptivity": {
-       "for-the-commons": 48,
-       "do-not-moderate": -9,
-       "for-safety": 21,
-       "intensity": 48
-      }
-     },
-     "xte0037": {
-      "advocacy": {
-       "commons-threat": 70,
-       "safety-tool": -15,
-       "technically-impossible": 25,
-       "intensity": 70
-      },
-      "receptivity": {
-       "commons-threat": 42,
-       "safety-tool": -9,
-       "technically-impossible": 15,
-       "intensity": 42
-      }
-     },
-     "xte0038": {
-      "advocacy": {
-       "ban": 45,
-       "commons-problem": 70,
-       "inevitable": -25,
-       "intensity": 70
-      },
-      "receptivity": {
-       "ban": 27,
-       "commons-problem": 42,
-       "inevitable": -15,
-       "intensity": 42
-      }
-     },
-     "xte0039": {
-      "advocacy": {
-       "exploitation": 88,
-       "efficiency": -25,
-       "power-problem": 70,
-       "intensity": 88
-      },
-      "receptivity": {
-       "exploitation": 53,
-       "efficiency": -15,
-       "power-problem": 42,
-       "intensity": 53
-      }
-     },
-     "xte0040": {
-      "advocacy": {
-       "break-up": 90,
-       "earned": -35,
-       "concentration-danger": 50,
-       "intensity": 90
-      },
-      "receptivity": {
-       "break-up": 54,
-       "earned": -21,
-       "concentration-danger": 30,
-       "intensity": 54
-      }
      }
     },
-    "skin": "techcapades"
+    "skin": "techcapades",
+    "taxonomyVersion": "2026-12-20.1"
    }
   },
   "tec-companionship-enhancer": {
    "name": "AI-Companionship Embracer & Transhumanist Enhancer",
-   "count": 40,
+   "count": 31,
    "about": "Synthetic bonds are real bonds and the body is an upgrade path: a responsive, patient companion is a real relief for loneliness, and enhancement is self-authorship — what matters is what the bond and the upgrade do for the human, not the substrate they run on.",
    "links": [
     {
@@ -10825,20 +9982,6 @@
        "intensity": 58
       }
      },
-     "xte0024": {
-      "advocacy": {
-       "open-weight-proliferation": 85,
-       "compute-lab-licensing": 10,
-       "international-containment": -40,
-       "intensity": 85
-      },
-      "receptivity": {
-       "open-weight-proliferation": 55,
-       "compute-lab-licensing": 6,
-       "international-containment": -26,
-       "intensity": 55
-      }
-     },
      "xte0025": {
       "advocacy": {
        "intensity": 70,
@@ -10847,34 +9990,6 @@
       "receptivity": {
        "intensity": 46,
        "line": 20
-      }
-     },
-     "xte0034": {
-      "advocacy": {
-       "safety-issue": 20,
-       "justice-issue": 45,
-       "price-worth-paying": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "safety-issue": 13,
-       "justice-issue": 29,
-       "price-worth-paying": 46,
-       "intensity": 46
-      }
-     },
-     "xte0038": {
-      "advocacy": {
-       "ban": -40,
-       "commons-problem": 30,
-       "inevitable": 70,
-       "intensity": 70
-      },
-      "receptivity": {
-       "ban": -26,
-       "commons-problem": 20,
-       "inevitable": 46,
-       "intensity": 46
       }
      },
      "xte0004": {
@@ -10955,20 +10070,6 @@
       "receptivity": {
        "intensity": 46,
        "line": -20
-      }
-     },
-     "xte0037": {
-      "advocacy": {
-       "commons-threat": 15,
-       "safety-tool": 55,
-       "technically-impossible": 30,
-       "intensity": 55
-      },
-      "receptivity": {
-       "commons-threat": 10,
-       "safety-tool": 36,
-       "technically-impossible": 20,
-       "intensity": 36
       }
      },
      "xte0008": {
@@ -11113,34 +10214,6 @@
        "intensity": 52
       }
      },
-     "xte0036": {
-      "advocacy": {
-       "for-the-commons": 55,
-       "do-not-moderate": 35,
-       "for-safety": 30,
-       "intensity": 55
-      },
-      "receptivity": {
-       "for-the-commons": 36,
-       "do-not-moderate": 23,
-       "for-safety": 20,
-       "intensity": 36
-      }
-     },
-     "xte0040": {
-      "advocacy": {
-       "break-up": 25,
-       "earned": 45,
-       "concentration-danger": 20,
-       "intensity": 45
-      },
-      "receptivity": {
-       "break-up": 16,
-       "earned": 29,
-       "concentration-danger": 13,
-       "intensity": 29
-      }
-     },
      "xte0015": {
       "advocacy": {
        "anonymous": 30,
@@ -11235,18 +10308,6 @@
        "line": -16
       }
      },
-     "xte0022": {
-      "advocacy": {
-       "physical-infrastructure-energy": 45,
-       "software-information-layers": 85,
-       "intensity": 85
-      },
-      "receptivity": {
-       "physical-infrastructure-energy": 29,
-       "software-information-layers": 55,
-       "intensity": 55
-      }
-     },
      "xte0032": {
       "advocacy": {
        "intensity": 60,
@@ -11266,42 +10327,15 @@
        "intensity": 42,
        "line": -13
       }
-     },
-     "xte0035": {
-      "advocacy": {
-       "conscious-counts": 75,
-       "relations-matter": 85,
-       "tools": -20,
-       "intensity": 85
-      },
-      "receptivity": {
-       "conscious-counts": 49,
-       "relations-matter": 55,
-       "tools": -13,
-       "intensity": 55
-      }
-     },
-     "xte0039": {
-      "advocacy": {
-       "exploitation": 35,
-       "efficiency": 55,
-       "power-problem": 45,
-       "intensity": 55
-      },
-      "receptivity": {
-       "exploitation": 23,
-       "efficiency": 36,
-       "power-problem": 29,
-       "intensity": 36
-      }
      }
     },
-    "skin": "techcapades"
+    "skin": "techcapades",
+    "taxonomyVersion": "2026-12-20.1"
    }
   },
   "tec-in-person-traditionalist": {
    "name": "The In-Person Connection Traditionalist",
-   "count": 40,
+   "count": 31,
    "about": "Real relationships live face to face: presence, touch and shared meals carry information no channel transmits, and trust and repair happen at a depth screens have never matched — without being anti-screen, since screens used deliberately serve the life lived in person.",
    "links": [
     {
@@ -11380,20 +10414,6 @@
        "intensity": 39
       }
      },
-     "xte0024": {
-      "advocacy": {
-       "open-weight-proliferation": 35,
-       "compute-lab-licensing": 60,
-       "international-containment": 45,
-       "intensity": 60
-      },
-      "receptivity": {
-       "open-weight-proliferation": 21,
-       "compute-lab-licensing": 36,
-       "international-containment": 27,
-       "intensity": 36
-      }
-     },
      "xte0025": {
       "advocacy": {
        "intensity": 60,
@@ -11402,34 +10422,6 @@
       "receptivity": {
        "intensity": 36,
        "line": -15
-      }
-     },
-     "xte0034": {
-      "advocacy": {
-       "safety-issue": 45,
-       "justice-issue": 60,
-       "price-worth-paying": 20,
-       "intensity": 60
-      },
-      "receptivity": {
-       "safety-issue": 27,
-       "justice-issue": 36,
-       "price-worth-paying": 12,
-       "intensity": 36
-      }
-     },
-     "xte0038": {
-      "advocacy": {
-       "ban": 45,
-       "commons-problem": 60,
-       "inevitable": 10,
-       "intensity": 60
-      },
-      "receptivity": {
-       "ban": 27,
-       "commons-problem": 36,
-       "inevitable": 6,
-       "intensity": 36
       }
      },
      "xte0004": {
@@ -11510,20 +10502,6 @@
       "receptivity": {
        "intensity": 45,
        "line": -27
-      }
-     },
-     "xte0037": {
-      "advocacy": {
-       "commons-threat": 70,
-       "safety-tool": 20,
-       "technically-impossible": 40,
-       "intensity": 70
-      },
-      "receptivity": {
-       "commons-threat": 42,
-       "safety-tool": 12,
-       "technically-impossible": 24,
-       "intensity": 42
       }
      },
      "xte0008": {
@@ -11668,34 +10646,6 @@
        "intensity": 48
       }
      },
-     "xte0036": {
-      "advocacy": {
-       "for-the-commons": 60,
-       "do-not-moderate": 10,
-       "for-safety": 55,
-       "intensity": 60
-      },
-      "receptivity": {
-       "for-the-commons": 36,
-       "do-not-moderate": 6,
-       "for-safety": 33,
-       "intensity": 36
-      }
-     },
-     "xte0040": {
-      "advocacy": {
-       "break-up": 60,
-       "earned": -10,
-       "concentration-danger": 75,
-       "intensity": 75
-      },
-      "receptivity": {
-       "break-up": 36,
-       "earned": -6,
-       "concentration-danger": 45,
-       "intensity": 45
-      }
-     },
      "xte0015": {
       "advocacy": {
        "anonymous": 10,
@@ -11790,18 +10740,6 @@
        "line": -18
       }
      },
-     "xte0022": {
-      "advocacy": {
-       "physical-infrastructure-energy": 70,
-       "software-information-layers": 45,
-       "intensity": 70
-      },
-      "receptivity": {
-       "physical-infrastructure-energy": 42,
-       "software-information-layers": 27,
-       "intensity": 42
-      }
-     },
      "xte0032": {
       "advocacy": {
        "intensity": 70,
@@ -11821,37 +10759,10 @@
        "intensity": 33,
        "line": 9
       }
-     },
-     "xte0035": {
-      "advocacy": {
-       "conscious-counts": 30,
-       "relations-matter": 85,
-       "tools": 10,
-       "intensity": 85
-      },
-      "receptivity": {
-       "conscious-counts": 18,
-       "relations-matter": 51,
-       "tools": 6,
-       "intensity": 51
-      }
-     },
-     "xte0039": {
-      "advocacy": {
-       "exploitation": 70,
-       "efficiency": 15,
-       "power-problem": 65,
-       "intensity": 70
-      },
-      "receptivity": {
-       "exploitation": 42,
-       "efficiency": 9,
-       "power-problem": 39,
-       "intensity": 42
-      }
      }
     },
-    "skin": "techcapades"
+    "skin": "techcapades",
+    "taxonomyVersion": "2026-12-20.1"
    }
   }
  }

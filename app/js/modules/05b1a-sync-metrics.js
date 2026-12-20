@@ -231,7 +231,7 @@
                 m.poleReading = row.reading;
                 m.poleEnemies = row.enemies || [];
             }
-            return !m || "Category" === m.kind ? null : m;
+            return !m || m.summaryOnly === true || id === "xvo0018" || "Category" === m.kind ? null : m;
         }
         window.__sxMeta = sxMeta;
         function sxAnnoScope(profile, id, meta, value) {

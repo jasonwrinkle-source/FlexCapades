@@ -29,20 +29,20 @@
    "reasons": 448
   },
   "fastcapades": {
-   "poles": 82,
-   "reasons": 249
+   "poles": 81,
+   "reasons": 199
   },
   "flexcapades": {
-   "poles": 94,
-   "reasons": 379
+   "poles": 81,
+   "reasons": 300
   },
   "forescapades": {
    "poles": 354,
    "reasons": 1078
   },
   "linguacapades": {
-   "poles": 90,
-   "reasons": 366
+   "poles": 95,
+   "reasons": 342
   },
   "mattercapades": {
    "poles": 216,
@@ -57,12 +57,12 @@
    "reasons": 509
   },
   "oikoscapades": {
-   "poles": 80,
-   "reasons": 240
+   "poles": 87,
+   "reasons": 239
   },
   "philoscapades": {
-   "poles": 105,
-   "reasons": 323
+   "poles": 108,
+   "reasons": 313
   },
   "praxicapades": {
    "poles": 233,
@@ -86,7 +86,7 @@
   },
   "techcapades": {
    "poles": 113,
-   "reasons": 452
+   "reasons": 431
   },
   "theoricapades": {
    "poles": 219,
@@ -97,8 +97,8 @@
    "reasons": 287
   },
   "vocapades": {
-   "poles": 111,
-   "reasons": 226
+   "poles": 117,
+   "reasons": 228
   }
  },
  "poles": {
@@ -116,20 +116,6 @@
     "source": "research"
    }
   ],
-  "vocapades|xvo0036|choose-my-own-methods": [
-   {
-    "id": "R:xvo0036:choose-my-own-methods#1",
-    "text": "I want discretion over how I reach a goal, even when the result is routine.",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0036|follow-a-shared-method": [
-   {
-    "id": "R:xvo0036:follow-a-shared-method#1",
-    "text": "I value a predictable handoff more than choosing each step myself.",
-    "source": "research"
-   }
-  ],
   "vocapades|xvo0037|create-something-new": [
    {
     "id": "R:xvo0037:create-something-new#1",
@@ -141,20 +127,6 @@
    {
     "id": "R:xvo0037:refine-an-existing-craft#1",
     "text": "I find satisfaction in making something proven work exceptionally well.",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0038|reduce-hours-gradually": [
-   {
-    "id": "R:xvo0038:reduce-hours-gradually#1",
-    "text": "I would like time to hand over responsibilities and try a different weekly rhythm.",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0038|finish-on-a-set-date": [
-   {
-    "id": "R:xvo0038:finish-on-a-set-date#1",
-    "text": "I want a clear end to my old obligations so I can plan what follows.",
     "source": "research"
    }
   ],
@@ -9413,152 +9385,6 @@
     "source": "research"
    }
   ],
-  "fastcapades|xfa0005|clinically-proven": [
-   {
-    "id": "R:xfa0005:clinically-proven#1",
-    "text": "holders point to controlled human trials with real effects, from early time-restricted feeding improving insulin sensitivity and blood pressure without weight loss to fasting-mimicking cycles lowering IGF-1",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0005:clinically-proven#2",
-    "text": "clinicians can point to named trials, not testimonials, when they recommend a protocol",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0005:clinically-proven#3",
-    "text": "waiting for perfect evidence while metabolic disease spreads is itself a decision with costs.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0005|promising-mixed": [
-   {
-    "id": "R:xfa0005:promising-mixed#1",
-    "text": "animal data are strong and human data are genuinely coming, but headline claims run ahead of both",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0005:promising-mixed#2",
-    "text": "the biggest weight-loss trials find the window adds little beyond calorie restriction, which is a mixed verdict, not a vindication",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0005:promising-mixed#3",
-    "text": "small, short trials in selected volunteers cannot yet support therapy claims for the general public.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0005|mostly-tradition": [
-   {
-    "id": "R:xfa0005:mostly-tradition#1",
-    "text": "the practice is ancient and meaningful, carried by Ramadan, Lent and monastic rule for centuries before any laboratory existed",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0005:mostly-tradition#2",
-    "text": "the laboratory case remains thin, with no human trial yet showing fasting prevents heart attacks, strokes or death",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0005:mostly-tradition#3",
-    "text": "tradition, not the trial registry, is the honest ground for most fasting that actually happens.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0006|strict-zero-calorie-water-only": [
-   {
-    "id": "R:xfa0006:strict-zero-calorie-water-only#1",
-    "text": "holders hold that anything beyond water, even bitter compounds or sweeteners, may trigger cephalic digestive signalling and dilute the gut rest that is the point",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0006:strict-zero-calorie-water-only#2",
-    "text": "a bright line is easier to keep than a negotiable one, because every exception invites the next",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0006:strict-zero-calorie-water-only#3",
-    "text": "Ramadan's dry fast and the water-only clinics both show a strict form is humanly possible.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0006|clean-non-caloric-aids": [
-   {
-    "id": "R:xfa0006:clean-non-caloric-aids#1",
-    "text": "black coffee, plain tea and unflavoured electrolytes carry no meaningful calories, and holders take the trial evidence as showing fasting markers stay put while the fast becomes sustainable",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0006:clean-non-caloric-aids#2",
-    "text": "holders also use caffeine to blunt hunger and help complete the fast they planned",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0006:clean-non-caloric-aids#3",
-    "text": "purity that collapses on day one helps no one.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0006|pragmatic-dirty-fasting": [
-   {
-    "id": "R:xfa0006:pragmatic-dirty-fasting#1",
-    "text": "a splash of cream or bone broth under fifty calories keeps adherence high for many, and holders judge the metabolic cost small for most goals",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0006:pragmatic-dirty-fasting#2",
-    "text": "holders treat adherence as the ingredient that decides real-world results, and a kept imperfect fast beats an abandoned perfect one",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0006:pragmatic-dirty-fasting#3",
-    "text": "for weight and habit goals, the small buffer costs little and buys consistency.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0007|always-hydrate-generously": [
-   {
-    "id": "R:xfa0007:always-hydrate-generously#1",
-    "text": "water supports kidney clearance and circulation during ketone adaptation",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0007:always-hydrate-generously#2",
-    "text": "dehydration adds risk without adding any proven benefit",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0007:always-hydrate-generously#3",
-    "text": "the kidneys must excrete urea and ketones, and restricting water while doing so stresses exactly the organ doing the work",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0007:always-hydrate-generously#4",
-    "text": "heat, exercise or illness can turn a dry fast dangerous far faster than a water fast.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0007|dawn-to-dusk-or-short-dry-fasts": [
-   {
-    "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#1",
-    "text": "Ramadan and Yom Kippur sanctify complete abstention from food and water",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#2",
-    "text": "hundreds of millions keep the dawn-to-dusk form every year",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#3",
-    "text": "holders note the body produces some metabolic water from fat oxidation and conserves urine output during a short dry window",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0007:dawn-to-dusk-or-short-dry-fasts#4",
-    "text": "the shared, time-limited form ends at sunset with water and a meal, which bounds the risk.",
-    "source": "research"
-   }
-  ],
   "fastcapades|xfa0008|active-supplementation": [
    {
     "id": "R:xfa0008:active-supplementation#1",
@@ -9678,139 +9504,10 @@
     "source": "research"
    }
   ],
-  "fastcapades|xfa0030|anything-entering": [
-   {
-    "id": "R:xfa0030:anything-entering#1",
-    "text": "in strict Ramadan and monastic practice, deliberately taking in food or drink ends the fast, and holders take the clarity itself as the kindness",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0030:anything-entering#2",
-    "text": "an intention-based rule invites endless self-negotiation about what counted",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0030:anything-entering#3",
-    "text": "a bright physical line lets the faster stop auditing their own sincerity.",
-    "source": "research"
-   }
-  ],
   "fastcapades|xfa0030|intentional-eating": [
    {
     "id": "R:xfa0030:intentional-eating#1",
-    "text": "eating on purpose breaks the fast, while an accident, a forgotten sip or a medical necessity does not, because the fast is an act of will",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0030:intentional-eating#2",
-    "text": "most traditions excuse the forgetful faster explicitly rather than voiding the day",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0030:intentional-eating#3",
-    "text": "punishing accidents teaches scrupulosity, not discipline.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0030|the-spirit": [
-   {
-    "id": "R:xfa0030:the-spirit#1",
-    "text": "anger, gossip and contempt break the fast's purpose even when the stomach stays empty, as the prophets and the desert fathers both warned",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0030:the-spirit#2",
-    "text": "a fast that leaves a person crueller than it found them has failed at the thing it was for",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0030:the-spirit#3",
-    "text": "food is the training ground, not the whole contest.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0010|daily-time-restricted": [
-   {
-    "id": "R:xfa0010:daily-time-restricted#1",
-    "text": "a daily window is gentle enough that holders can fit it around work, family and daylight instead of fighting them",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0010:daily-time-restricted#2",
-    "text": "it needs no refeeding protocol and, for most healthy adults, no medical supervision or recovery days",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0010:daily-time-restricted#3",
-    "text": "consistency over years compounds further than heroic fasts repeated twice and abandoned.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0010|one-meal-a-day": [
-   {
-    "id": "R:xfa0010:one-meal-a-day#1",
-    "text": "compressing nourishment into one daily feast removes decision fatigue and constant snacking in a single move",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0010:one-meal-a-day#2",
-    "text": "one substantial meal is socially and culinarily satisfying in a way grazing windows are not",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0010:one-meal-a-day#3",
-    "text": "holders report appetite steadies once the body stops expecting food every few hours.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0010|alternate-day-36-48h": [
-   {
-    "id": "R:xfa0010:alternate-day-36-48h#1",
-    "text": "full fasting days separated by normal eating deliver longer insulin-low stretches without multi-day refeeding complexity",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0010:alternate-day-36-48h#2",
-    "text": "feast days make the rhythm socially livable, because nothing is postponed for long",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0010:alternate-day-36-48h#3",
-    "text": "the trial record shows weight loss equal to daily calorie restriction, so holders take the rhythm as a preference worth sustaining despite higher dropout.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0010|multi-day-extended": [
-   {
-    "id": "R:xfa0010:multi-day-extended#1",
-    "text": "holders say crossing seventy-two hours brings deep ketosis, stillness and hunger disappearance that short windows never reach, as supervised clinic cohorts describe",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0010:multi-day-extended#2",
-    "text": "hunger was absent in most participants in the large Buchinger cohort, so length is not simply more suffering",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0010:multi-day-extended#3",
-    "text": "some goods, like a genuine break from food-centred routine, only exist at this scale.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0010|liturgical-seasonal-calendars": [
-   {
-    "id": "R:xfa0010:liturgical-seasonal-calendars#1",
-    "text": "synchronising fasts with communal feasts and sacred seasons roots discipline in shared heritage rather than solitary willpower",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0010:liturgical-seasonal-calendars#2",
-    "text": "the calendar carries the faster on the days motivation fails, because everyone at the table is doing it too",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0010:liturgical-seasonal-calendars#3",
-    "text": "feasting and fasting define each other, and a calendar keeps both.",
+    "text": "I think intention determines whether the observance is broken.",
     "source": "research"
    }
   ],
@@ -10052,79 +9749,6 @@
     "source": "research"
    }
   ],
-  "fastcapades|xfa0017|cycle-synced-cautious-protocols": [
-   {
-    "id": "R:xfa0017:cycle-synced-cautious-protocols#1",
-    "text": "female reproductive hormones are sensitive to low energy availability, and holders read a sustained deficit as a signal the hypothalamus may answer by down-regulating fertility",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0017:cycle-synced-cautious-protocols#2",
-    "text": "most fasting trials enrolled mainly men or mixed groups too small to settle women's questions, so caution fills an evidence gap, not a prejudice",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0017:cycle-synced-cautious-protocols#3",
-    "text": "adjusting a window across the cycle keeps the practice sustainable instead of forcing a choice between fasting and hormonal health.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0017|uniform-human-physiology": [
-   {
-    "id": "R:xfa0017:uniform-human-physiology#1",
-    "text": "ancestral humans of both sexes endured unpredictable food gaps",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0017:uniform-human-physiology#2",
-    "text": "the core metabolic switch is not sex-specific",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0017:uniform-human-physiology#3",
-    "text": "moderate fasting trials including women have not produced a clear signal of unique harm, which holders take as reason not to single women out",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0017:uniform-human-physiology#4",
-    "text": "over-medicalising women's eating risks excluding them from a practice on suspicion rather than evidence.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0033|part-of-the-fast": [
-   {
-    "id": "R:xfa0033:part-of-the-fast#1",
-    "text": "night prayer, vigils and the pre-dawn suhoor meal belong to Ramadan and monastic fasting by design, so changed sleep is part of the observance, not an accident of it",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0033:part-of-the-fast#2",
-    "text": "traditions have always treated the night differently during a fast, and the faster consents to that reordering",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0033:part-of-the-fast#3",
-    "text": "judging a vigil by ordinary sleep metrics mistakes the practice for a malfunction.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0033|incidental": [
-   {
-    "id": "R:xfa0033:incidental#1",
-    "text": "broken sleep is a side effect to be managed, not a spiritual good to be celebrated",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0033:incidental#2",
-    "text": "in the Buchinger cohort, sleep disturbance was among the most commonly reported symptoms, recorded as a complaint rather than a benefit",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0033:incidental#3",
-    "text": "poor sleep carries its own metabolic costs, which holders worry can quietly offset the fast's gains.",
-    "source": "research"
-   }
-  ],
   "fastcapades|xfa0018|small-gentle": [
    {
     "id": "R:xfa0018:small-gentle#1",
@@ -10173,57 +9797,6 @@
    {
     "id": "R:xfa0018:the-planned-feast#3",
     "text": "a fast that fizzles into a snack denies the household the celebration the discipline was storing up.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0019|casual-at-any-length": [
-   {
-    "id": "R:xfa0019:casual-at-any-length#1",
-    "text": "refeeding syndrome in the literature belongs overwhelmingly to starvation, severe malnutrition and critical illness, not to healthy people ending a voluntary fast",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0019:casual-at-any-length#2",
-    "text": "healthy fasters in supervised cohorts refeed without refeeding syndrome appearing among reported outcomes",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0019:casual-at-any-length#3",
-    "text": "fear borrowed from famine medicine frightens well-nourished people away from a practice their bodies handle routinely.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0019|careful-past-48-hours": [
-   {
-    "id": "R:xfa0019:careful-past-48-hours#1",
-    "text": "after two days the gut and electrolyte balance have genuinely shifted, so staging the return — small, lower-carbohydrate, electrolytes first — is cheap insurance",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0019:careful-past-48-hours#2",
-    "text": "guidance built for reduced intake counts five days of little or no intake as a minor risk criterion, so holders take caution at two days as conservative, not alarmist",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0019:careful-past-48-hours#3",
-    "text": "the cost of care is a day of small meals, while the cost of carelessness is not symmetric.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0019|medical-past-5-days": [
-   {
-    "id": "R:xfa0019:medical-past-5-days#1",
-    "text": "past five days, refeeding meets the territory where clinical guidance starts counting days of negligible intake as a formal risk criterion",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0019:medical-past-5-days#2",
-    "text": "insulin-driven shifts of phosphate, potassium and magnesium on refeeding are the mechanism, and they are invisible without blood tests",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0019:medical-past-5-days#3",
-    "text": "treating long-fast refeeding as a medical procedure costs little and is how the supervised clinics already run it.",
     "source": "research"
    }
   ],
@@ -10482,57 +10055,6 @@
     "source": "research"
    }
   ],
-  "fastcapades|xfa0025|white-knuckle-endurance": [
-   {
-    "id": "R:xfa0025:white-knuckle-endurance#1",
-    "text": "for some bodies and some fasts, hunger is simply endurance, a wall to lean on until the clock releases you, and pretending otherwise gaslights the people living it",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0025:white-knuckle-endurance#2",
-    "text": "first fasts, lean bodies and high workloads can keep hunger high for days",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0025:white-knuckle-endurance#3",
-    "text": "honesty about difficulty respects the faster more than a promise that it will melt away.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0025|waves-that-pass": [
-   {
-    "id": "R:xfa0025:waves-that-pass#1",
-    "text": "hunger comes in waves tied to habit and ghrelin peaks, and holders report each wave passing without food",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0025:waves-that-pass#2",
-    "text": "the wave pattern is why experienced fasters advise riding it out with water, salt and a walk",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0025:waves-that-pass#3",
-    "text": "knowing the shape in advance is most of what separates a manageable fast from a miserable one.",
-    "source": "research"
-   }
-  ],
-  "fastcapades|xfa0025|the-clarity-window": [
-   {
-    "id": "R:xfa0025:the-clarity-window#1",
-    "text": "past the waves, many extended fasters report a lucid, quiet window of steady energy that they regard as the real prize of the fast",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0025:the-clarity-window#2",
-    "text": "the Buchinger cohort's rise in physical and emotional well-being alongside absent hunger matches that report at scale",
-    "source": "research"
-   },
-   {
-    "id": "R:xfa0025:the-clarity-window#3",
-    "text": "a state people cross hunger to reach explains why anyone fasts past a day at all.",
-    "source": "research"
-   }
-  ],
   "fastcapades|xfa0026|strict-exclusion-gatekeeping": [
    {
     "id": "R:xfa0026:strict-exclusion-gatekeeping#1",
@@ -10787,44 +10309,14 @@
   "flexcapades|xfl0003|two-lines-one-puck-each": [
    {
     "id": "R:xfl0003:two-lines-one-puck-each#1",
-    "text": "giving and receiving — or advocating a stance and being open to hearing it — are different acts with different leanings, and collapsing them averages away the exact asymmetry comparisons exist to reveal",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0003:two-lines-one-puck-each#2",
-    "text": "a person can argue a position fiercely and still love hearing it argued back, and one number cannot say both",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0003:two-lines-one-puck-each#3",
-    "text": "each side deserves its own line, puck and appetite, because each side meets a different side in a partner",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0003:two-lines-one-puck-each#4",
-    "text": "the extra puck is seconds, the hidden asymmetry costs evenings.",
+    "text": "I may strongly defend a view and still welcome alternatives.",
     "source": "research"
    }
   ],
   "flexcapades|xfl0003|one-number-is-enough": [
    {
     "id": "R:xfl0003:one-number-is-enough#1",
-    "text": "two lines and two pucks for one topic is clutter, and clutter is why profiles go unfinished",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0003:one-number-is-enough#2",
-    "text": "one number per topic says what I mean at the grain I actually think in",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0003:one-number-is-enough#3",
-    "text": "most topics are met whole, not split into a giving self and a receiving self",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0003:one-number-is-enough#4",
-    "text": "a finished one-number profile beats an abandoned two-puck one in every comparison it enters.",
+    "text": "I want a quick way to indicate an overall preference.",
     "source": "research"
    }
   ],
@@ -10914,6 +10406,26 @@
     "id": "R:xfl0030:branch-first#4",
     "text": "a finished broad map compares better than a perfect quarter of one.",
     "source": "research"
+   },
+   {
+    "id": "R:xfl0030:branch-first#5",
+    "text": "setting the branch hub first paints the broad strokes a real self actually has — most leaves under a hub do share the branch's answer",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0030:branch-first#6",
+    "text": "overriding only the leaves that differ is how a map of a hundred topics gets finished at all",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0030:branch-first#7",
+    "text": "the roll-down is honest because the exceptions are then rated deliberately, one by one",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0030:branch-first#8",
+    "text": "a finished broad map compares better than a perfect quarter of one.",
+    "source": "research"
    }
   ],
   "flexcapades|xfl0030|leaf-by-leaf": [
@@ -10936,93 +10448,46 @@
     "id": "R:xfl0030:leaf-by-leaf#4",
     "text": "branch shortcuts are how maps come to claim views their holder has never held.",
     "source": "research"
-   }
-  ],
-  "flexcapades|xfl0030|branch-limits-gate": [
+   },
    {
-    "id": "R:xfl0030:branch-limits-gate#1",
-    "text": "a branch Limit rules out whole territories in one tap, and limits are the ratings with consequences",
+    "id": "R:xfl0030:leaf-by-leaf#5",
+    "text": "a branch is a folder, not a single answer — rolling a hub rating down invents positions on topics never considered",
     "source": "research"
    },
    {
-    "id": "R:xfl0030:branch-limits-gate#2",
-    "text": "a branch Limit beating a topic Favorite is the safety property the whole tree exists to guarantee — no stray favourite can reopen a closed territory",
+    "id": "R:xfl0030:leaf-by-leaf#6",
+    "text": "the leaf is the unit of honesty, because each topic's question is its own",
     "source": "research"
    },
    {
-    "id": "R:xfl0030:branch-limits-gate#3",
-    "text": "gating at the branch matches how limits actually feel, as regions, not items",
+    "id": "R:xfl0030:leaf-by-leaf#7",
+    "text": "slow is not a defect when the product is a statement about yourself",
     "source": "research"
    },
    {
-    "id": "R:xfl0030:branch-limits-gate#4",
-    "text": "it also makes the limit auditable, one visible hub instead of a scatter of leaf marks.",
+    "id": "R:xfl0030:leaf-by-leaf#8",
+    "text": "branch shortcuts are how maps come to claim views their holder has never held.",
     "source": "research"
    }
   ],
   "flexcapades|xfl0005|cross-play": [
    {
     "id": "R:xfl0005:cross-play#1",
-    "text": "Cross is the first stop: what do we both want, for play — the night starts here because shared wanting is the scarcest fact in the room",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0005:cross-play#2",
-    "text": "talk can be found later, play must be found first",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0005:cross-play#3",
-    "text": "Cross answers with the overlap itself, not with promises about it",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0005:cross-play#4",
-    "text": "opening anywhere else spends the first energy of a meeting on something other than the point of it.",
+    "text": "I want to see where one person offers what the other welcomes.",
     "source": "research"
    }
   ],
   "flexcapades|xfl0005|straight-talk": [
    {
     "id": "R:xfl0005:straight-talk#1",
-    "text": "Straight is the first stop: what do we both want to talk about — the conversation starts here because shared curiosity is the safer and deeper opening",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0005:straight-talk#2",
-    "text": "play negotiated before talk is negotiation without a language",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0005:straight-talk#3",
-    "text": "on stance maps Straight is where the indaba's common ground is inventoried before anyone argues",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0005:straight-talk#4",
-    "text": "a good talk first is also how limits and appetites get said aloud.",
+    "text": "I want to start with common ground.",
     "source": "research"
    }
   ],
   "flexcapades|xfl0005|circle-minus-indaba": [
    {
     "id": "R:xfl0005:circle-minus-indaba#1",
-    "text": "Minus is the first stop: what needs talking through before anything else — the meeting starts here because an unspoken disagreement poisons every later view",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0005:circle-minus-indaba#2",
-    "text": "clearing the hard thing first is the indaba's whole method, a meeting to talk toward understanding",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0005:circle-minus-indaba#3",
-    "text": "Minus turns vague unease into a named list the two people can actually work through",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0005:circle-minus-indaba#4",
-    "text": "what survives the Minus conversation makes Cross and Straight trustworthy.",
+    "text": "I want to find questions worth discussing.",
     "source": "research"
    }
   ],
@@ -11408,66 +10873,14 @@
   "flexcapades|xfl0012|after": [
    {
     "id": "R:xfl0012:after#1",
-    "text": "use it after — turn the ratings we matched on into a story or a synthesis while the night is still warm",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0012:after#2",
-    "text": "the Scribe as memory and consolidation, writing what the night meant while it can still be checked against feeling",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0012:after#3",
-    "text": "an after-text gives the next meeting a shared record instead of two recollections",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0012:after#4",
-    "text": "narration of a finished night risks nothing the night itself has not already settled.",
+    "text": "I want a record I can revisit.",
     "source": "research"
    }
   ],
   "flexcapades|xfl0012|before": [
    {
     "id": "R:xfl0012:before#1",
-    "text": "use it before — generate a solo story, a preview of the chemistry, or a steelmanned discussion before meeting up",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0012:before#2",
-    "text": "the Scribe as rehearsal, letting people arrive already knowing the shape of the overlap",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0012:before#3",
-    "text": "on stance maps a before-discussion shows each side its strongest opposing case in advance, which is the indaba's homework",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0012:before#4",
-    "text": "a preview also tests whether the match on paper has any life in prose.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0012|dont-write": [
-   {
-    "id": "R:xfl0012:dont-write#1",
-    "text": "the map itself says everything I need — a generated story or discussion adds a narrator I didn't invite",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0012:dont-write#2",
-    "text": "the ratings are the text, and I read them fluently",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0012:dont-write#3",
-    "text": "generated prose smooths exactly the edges the map kept sharp",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0012:dont-write#4",
-    "text": "my key, my tokens and my evening are spent on the encounter, not on its retelling.",
+    "text": "I want to arrive with a starting point.",
     "source": "research"
    }
   ],
@@ -11804,21 +11217,26 @@
   "flexcapades|xfl0017|by-topic": [
    {
     "id": "R:xfl0017:by-topic#1",
-    "text": "some things are mine alone, whatever the room — topic-veiling is the stable kind of privacy, set once by subject rather than recalculated per audience",
+    "text": "I want to withhold individual answers.",
     "source": "research"
    },
    {
     "id": "R:xfl0017:by-topic#2",
-    "text": "it survives new rooms without new decisions, which is when privacy usually fails",
+    "text": "some things are mine alone, whatever the room — topic-veiling is the stable kind of privacy, set once by subject rather than recalculated per audience",
     "source": "research"
    },
    {
     "id": "R:xfl0017:by-topic#3",
-    "text": "a topic veil also protects against the audience I cannot foresee when I rate",
+    "text": "it survives new rooms without new decisions, which is when privacy usually fails",
     "source": "research"
    },
    {
     "id": "R:xfl0017:by-topic#4",
+    "text": "a topic veil also protects against the audience I cannot foresee when I rate",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0017:by-topic#5",
     "text": "the rule is simple enough to trust, and privacy you cannot summarise is privacy you will mis-set.",
     "source": "research"
    }
@@ -11826,44 +11244,27 @@
   "flexcapades|xfl0017|by-person": [
    {
     "id": "R:xfl0017:by-person#1",
-    "text": "what I show depends on who is looking — trust is personal, so privacy should be too",
+    "text": "I want to choose who sees my answers.",
     "source": "research"
    },
    {
     "id": "R:xfl0017:by-person#2",
-    "text": "the same topic is rightly open to a partner and closed to a stranger, and a topic-only veil cannot express that",
+    "text": "what I show depends on who is looking — trust is personal, so privacy should be too",
     "source": "research"
    },
    {
     "id": "R:xfl0017:by-person#3",
-    "text": "person-veiling matches disclosure to the relationship that earned it",
+    "text": "the same topic is rightly open to a partner and closed to a stranger, and a topic-only veil cannot express that",
     "source": "research"
    },
    {
     "id": "R:xfl0017:by-person#4",
+    "text": "person-veiling matches disclosure to the relationship that earned it",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0017:by-person#5",
     "text": "the work of maintaining it is the ordinary work of having different friendships.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0017|all-open": [
-   {
-    "id": "R:xfl0017:all-open#1",
-    "text": "no veil — what I rate is what I am, and I don't hide it",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0017:all-open#2",
-    "text": "openness is itself a filter, since the people who stay after seeing the whole map are the right people",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0017:all-open#3",
-    "text": "a dropped veil also ends the bookkeeping — nothing to set, audit or misconfigure",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0017:all-open#4",
-    "text": "holders treat the whole map as the honest introduction and let it do its work.",
     "source": "research"
    }
   ],
@@ -11933,72 +11334,6 @@
     "source": "research"
    }
   ],
-  "flexcapades|xfl0019|count-every-visit": [
-   {
-    "id": "R:xfl0019:count-every-visit#1",
-    "text": "a project that doesn't know its own numbers is flying blind — anonymous counts are how a small project learns whether anyone comes through the gate at all",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0019:count-every-visit#2",
-    "text": "holders value that the count carries no names and, as designed, takes nothing identifying from the visitor",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0019:count-every-visit#3",
-    "text": "without a count, every argument about growth, decline or redesign is anecdote against anecdote",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0019:count-every-visit#4",
-    "text": "knowing visits is also how dead pages and broken doors get noticed.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0019|count-nothing": [
-   {
-    "id": "R:xfl0019:count-nothing#1",
-    "text": "no counting, no tracking, no matter how anonymous — the promise of a private tool is kept by collecting nothing",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0019:count-nothing#2",
-    "text": "every collection regime in history has grown, and the only count that cannot grow is the one never taken",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0019:count-nothing#3",
-    "text": "a project about intimate maps should hold itself to the standard its users hold their profiles to",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0019:count-nothing#4",
-    "text": "if the gate cannot tell whether anyone came, that ignorance is the product working as promised.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0019|no-opinion": [
-   {
-    "id": "R:xfl0019:no-opinion#1",
-    "text": "counting doesn't change what the maps are — my stake is in the tool, not its telemetry",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0019:no-opinion#2",
-    "text": "either setting leaves my practice, my profile and my rooms untouched",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0019:no-opinion#3",
-    "text": "holders spend their opinions where the app touches their lives, and a visit counter never has",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0019:no-opinion#4",
-    "text": "an honest abstention here also keeps the argument for the people it actually affects.",
-    "source": "research"
-   }
-  ],
   "flexcapades|xfl0020|gate-first": [
    {
     "id": "R:xfl0020:gate-first#1",
@@ -12035,28 +11370,6 @@
    {
     "id": "R:xfl0020:straight-to-map#4",
     "text": "a tool opened weekly should open like a tool, not like a tour.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0020|skip-gate": [
-   {
-    "id": "R:xfl0020:skip-gate#1",
-    "text": "I skip the gate whenever I can — the map is the thing, and every screen between a person and the thing must justify itself daily",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0020:skip-gate#2",
-    "text": "skipping is also a vote, cast with behaviour, that the front matter has said what it has to say",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0020:skip-gate#3",
-    "text": "holders distinguish the gate from the guide: reference material earns revisits, a doorway does not",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0020:skip-gate#4",
-    "text": "if the gate held something I needed, it would not be a gate.",
     "source": "research"
    }
   ],
@@ -12307,99 +11620,6 @@
     "source": "research"
    }
   ],
-  "flexcapades|xfl0023|dont-care": [
-   {
-    "id": "R:xfl0023:dont-care#1",
-    "text": "a roster that loads is a roster that works — hosting is infrastructure, and my stake is in the night, not the plumbing",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0023:dont-care#2",
-    "text": "either home serves me identically, so the argument belongs to the people who run servers",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0023:dont-care#3",
-    "text": "holders ask only that the choice, once made, stays made, so links and habits survive",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0023:dont-care#4",
-    "text": "indifference here is a deliberate allocation of attention, not ignorance.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0024|five-oh": [
-   {
-    "id": "R:xfl0024:five-oh#1",
-    "text": "stay at 5.0 — steady beats new",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0024:five-oh#2",
-    "text": "the guide works as it is",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0024:five-oh#3",
-    "text": "every version step taxes every reader who learned the old shape",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0024:five-oh#4",
-    "text": "stability is a feature in a reference work, whose value is that people can cite and remember it",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0024:five-oh#5",
-    "text": "holders distrust change whose main product is a new number.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0024|five-one": [
-   {
-    "id": "R:xfl0024:five-one#1",
-    "text": "step to 5.1 — the new shape is the honest one, arranged around the app as it now is rather than as it was",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0024:five-one#2",
-    "text": "a guide that lags the app teaches a tool that no longer exists, which is worse than a re-learned shape",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0024:five-one#3",
-    "text": "version steps also signal to readers that the text is maintained, worth trusting and worth re-reading",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0024:five-one#4",
-    "text": "holders accept the one-time cost as maintenance, not churn.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0024|versions-dont-matter": [
-   {
-    "id": "R:xfl0024:versions-dont-matter#1",
-    "text": "the guide is the guide, whatever it's called — my practice reads the current text, not its number",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0024:versions-dont-matter#2",
-    "text": "versioning is the project's bookkeeping, not the reader's concern",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0024:versions-dont-matter#3",
-    "text": "what matters is that the words on the page match the app in the hand, a test any version can pass or fail",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0024:versions-dont-matter#4",
-    "text": "holders refuse to let a numbering argument stand in for that test.",
-    "source": "research"
-   }
-  ],
   "flexcapades|xfl0025|build-room-view": [
    {
     "id": "R:xfl0025:build-room-view#1",
@@ -12444,28 +11664,6 @@
     "source": "research"
    }
   ],
-  "flexcapades|xfl0025|not-for-me": [
-   {
-    "id": "R:xfl0025:not-for-me#1",
-    "text": "I don't DJ, and I don't dance to a room's average — a view built for a role I never play is clutter in my app",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0025:not-for-me#2",
-    "text": "my music, like my map, is personal, and a room aggregate answers nothing I ask",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0025:not-for-me#3",
-    "text": "holders do not begrudge the feature existing elsewhere, they decline to want it",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0025:not-for-me#4",
-    "text": "a 'not for me' honestly recorded keeps the project's priorities honest too.",
-    "source": "research"
-   }
-  ],
   "flexcapades|xfl0026|add-eastern": [
    {
     "id": "R:xfl0026:add-eastern#1",
@@ -12507,165 +11705,6 @@
    {
     "id": "R:xfl0026:keep-abrahamic#4",
     "text": "holders would rather the gap be admitted than decorated.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0026|not-my-question": [
-   {
-    "id": "R:xfl0026:not-my-question#1",
-    "text": "I haven't followed it and I don't have a view — declining to vote on an unexamined question is a position about voting, not about faiths",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0026:not-my-question#2",
-    "text": "the map is better served by honest abstention than by my guess dressed as a rating",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0026:not-my-question#3",
-    "text": "an abstention recorded as a rating also tells the project how many of its users this question has actually reached",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0026:not-my-question#4",
-    "text": "holders reserve their stake for questions they have done the reading for.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0027|home-it": [
-   {
-    "id": "R:xfl0027:home-it#1",
-    "text": "eight civilizations is a real question and it belongs on the map — Polis already carries the world's political argument",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0027:home-it#2",
-    "text": "the octad gives it the civilisational layer the party platforms quietly presuppose",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0027:home-it#3",
-    "text": "people do hold considered views about whole civilizations and argue them constantly — the topic merely gives the argument a shape",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0027:home-it#4",
-    "text": "a set-aside draft is a sunk cost the project can still recover.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0027|leave-it-out": [
-   {
-    "id": "R:xfl0027:leave-it-out#1",
-    "text": "a topic that big can't be rated honestly — it flattens whole worlds into single numbers",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0027:leave-it-out#2",
-    "text": "some questions are essays, not sliders, and the map's honesty depends on knowing the difference",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0027:leave-it-out#3",
-    "text": "an octad would also invite the worst kind of rating, the inherited slogan nobody has examined",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0027:leave-it-out#4",
-    "text": "leaving it out protects Polis's other topics from the suspicion that any of them are that coarse.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0027|havent-followed": [
-   {
-    "id": "R:xfl0027:havent-followed#1",
-    "text": "no view until I've seen the lines — the octad was drafted and set aside before my time",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0027:havent-followed#2",
-    "text": "ruling on an unseen draft would be voting on a rumour",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0027:havent-followed#3",
-    "text": "holders ask for the draft to be shown before the question is asked again, which is a procedural position, not an evasion",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0027:havent-followed#4",
-    "text": "abstention here protects the eventual decision, whichever way it goes.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0028|more-control": [
-   {
-    "id": "R:xfl0028:more-control#1",
-    "text": "I want finer say over who sees which part of my map — visibility is not one decision but dozens, and the veil should match that grain",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0028:more-control#2",
-    "text": "control is the privacy feature users actually ask for, because their real situations are specific: this topic, not that one, this person, not that room",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0028:more-control#3",
-    "text": "finer control also lets people share more in total, since they can carve out the exceptions instead of locking the whole",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0028:more-control#4",
-    "text": "holders accept configuration work as the price of precision.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0028|as-it-is": [
-   {
-    "id": "R:xfl0028:as-it-is#1",
-    "text": "the veil does the job — leave it alone",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0028:as-it-is#2",
-    "text": "working privacy, understood by its users, beats finer privacy that isn't",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0028:as-it-is#3",
-    "text": "every control added is a control that can be mis-set",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0028:as-it-is#4",
-    "text": "the current grain's failures are hypothetical while its successes are nightly",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0028:as-it-is#5",
-    "text": "holders also value that the veil can be explained in one sentence to a newcomer at a door.",
-    "source": "research"
-   }
-  ],
-  "flexcapades|xfl0028|more-open": [
-   {
-    "id": "R:xfl0028:more-open#1",
-    "text": "maps gain by being seen, and hiding should be the exception — openness by default grows the commons of comparable profiles that makes every individual map more useful",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0028:more-open#2",
-    "text": "most maps are not secrets, and treating them as secrets taxes everyone for the sensitive minority, who can still veil",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0028:more-open#3",
-    "text": "a default is a culture statement, and holders want the culture to be candour",
-    "source": "research"
-   },
-   {
-    "id": "R:xfl0028:more-open#4",
-    "text": "the app exists to be compared, and comparison needs visible maps.",
     "source": "research"
    }
   ],
@@ -13202,28 +12241,6 @@
     "source": "research"
    }
   ],
-  "linguacapades|xli0007|the-standard-first": [
-   {
-    "id": "R:xli0007:the-standard-first#1",
-    "text": "whatever its internal logic, the examinations, courts and employers a child will face are conducted in the standard, and a school that does not teach it first is gambling with someone else's child",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0007:the-standard-first#2",
-    "text": "the 1996 Oakland Ebonics controversy showed how quickly recognition talk collapses when parents hear it as lowering the target",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0007:the-standard-first#3",
-    "text": "contrastive teaching works best when it is honest that the standard is the destination for formal writing",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0007:the-standard-first#4",
-    "text": "time in a school day is finite, and every hour has an opportunity cost measured in the child's later options.",
-    "source": "research"
-   }
-  ],
   "linguacapades|xli0008|distinct": [
    {
     "id": "R:xli0008:distinct#1",
@@ -13554,28 +12571,6 @@
     "source": "research"
    }
   ],
-  "linguacapades|xli0036|stylistic-universals": [
-   {
-    "id": "R:xli0036:stylistic-universals#1",
-    "text": "any language can express any proposition — what differs is what it must express, what it can leave vague, and what its genres make easy",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0036:stylistic-universals#2",
-    "text": "every language has poetry, insult, prayer, baby-talk and formal oratory: the functions recur even where the forms diverge wildly",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0036:stylistic-universals#3",
-    "text": "translation between any two languages is always possible and never perfect, which is exactly the stylistic position",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0036:stylistic-universals#4",
-    "text": "universals live at the level of what humans do with language, diversity at the level of how.",
-    "source": "research"
-   }
-  ],
   "linguacapades|xli0014|revitalization": [
    {
     "id": "R:xli0014:revitalization#1",
@@ -13661,28 +12656,6 @@
    {
     "id": "R:xli0015:worth-the-cost#4",
     "text": "a revived language restores a people's access to its own songs, place-names, law and jokes without translation.",
-    "source": "research"
-   }
-  ],
-  "linguacapades|xli0015|a-loving-fiction": [
-   {
-    "id": "R:xli0015:a-loving-fiction#1",
-    "text": "Modern Hebrew's grammar and idiom owe as much to its revivers' European mother tongues as to Biblical Hebrew — scholars like Ghil'ad Zuckermann argue it is a hybrid, 'Israeli', not the ancient language resumed",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0015:a-loving-fiction#2",
-    "text": "Irish has been compulsory in Irish schools for a century, yet daily speakers outside education remain a small minority — the state produced a school subject, not a vernacular",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0015:a-loving-fiction#3",
-    "text": "revived Cornish speakers must choose which century's Cornish to revive, because the living chain is broken and the record underdetermines the language",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0015:a-loving-fiction#4",
-    "text": "what revival creates is a new language in honour of the old — worth loving, but honesty requires naming it as creation, not recovery.",
     "source": "research"
    }
   ],
@@ -13859,94 +12832,6 @@
    {
     "id": "R:xli0019:worth-learning#4",
     "text": "a majority of English's learned vocabulary is Latin and Greek in disguise, so the classical languages are also a master key to one's own.",
-    "source": "research"
-   }
-  ],
-  "linguacapades|xli0019|a-beautiful-luxury": [
-   {
-    "id": "R:xli0019:a-beautiful-luxury#1",
-    "text": "school hours are the scarcest resource in education, and a year of Latin is a year not spent on Spanish, Mandarin or coding — languages and skills with living interlocutors",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0019:a-beautiful-luxury#2",
-    "text": "the transfer claims for Latin have repeatedly shrunk under controlled study: it teaches Latin, mainly, as French teaches French",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0019:a-beautiful-luxury#3",
-    "text": "access to the classics no longer requires the languages — excellent translations and digital corpora serve all but the specialist",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0019:a-beautiful-luxury#4",
-    "text": "reverence for the classical curriculum is partly inheritance from an era when it rationed elite status, and rationing is not a pedagogy.",
-    "source": "research"
-   }
-  ],
-  "linguacapades|xli0038|community-speaks": [
-   {
-    "id": "R:xli0038:community-speaks#1",
-    "text": "the language-dialect line has never been drawn by linguistics — mutual intelligibility would merge Hindi and Urdu and split 'Chinese' into languages as separate as French and Spanish",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0038:community-speaks#2",
-    "text": "Max Weinreich's aphorism that a language is a dialect with an army and a navy records the actual criterion: communal and political recognition",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0038:community-speaks#3",
-    "text": "Serbian and Croatian, mutually intelligible, are languages because their communities say so, and Scots is diminished by being told it is not",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0038:community-speaks#4",
-    "text": "a community's own name for its speech is data no outside taxonomy should override.",
-    "source": "research"
-   }
-  ],
-  "linguacapades|xli0038|has-a-standard": [
-   {
-    "id": "R:xli0038:has-a-standard#1",
-    "text": "a standard — orthography, grammar, dictionary — is what lets a language be taught, printed, examined and used in law",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0038:has-a-standard#2",
-    "text": "varieties without one are at the mercy of the nearest standardised neighbour, which absorbs their speakers' writing first and their speech later",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0038:has-a-standard#3",
-    "text": "standardisation is how Occitan lost and Catalan kept institutional ground in the same century",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0038:has-a-standard#4",
-    "text": "the standard is also the community's gift to its own children: a portable, examinable form of their inheritance.",
-    "source": "research"
-   }
-  ],
-  "linguacapades|xli0038|mind-knows": [
-   {
-    "id": "R:xli0038:mind-knows#1",
-    "text": "on the I-language view, a language is the grammar internalised by a mind — 'English' as an external object is a convenient fiction over millions of similar grammars",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0038:mind-knows#2",
-    "text": "this is the only definition that makes acquisition explicable: the child targets the grammar in the minds around her, not an abstraction",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0038:mind-knows#3",
-    "text": "sign languages forced the definition's honesty — a language is whatever a mind can fully acquire, in any modality",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0038:mind-knows#4",
-    "text": "dialect continua, where village-to-village speech shades without a break, are unproblematic for minds and impossible for maps.",
     "source": "research"
    }
   ],
@@ -14488,28 +13373,6 @@
     "source": "research"
    }
   ],
-  "linguacapades|xli0029|both-in-turn": [
-   {
-    "id": "R:xli0029:both-in-turn#1",
-    "text": "the sequence is the insight: input builds the raw material, grammar instruction tunes it, and each rescues the other — immersion supplies what rules describe, rules repair what immersion fossilises",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0029:both-in-turn#2",
-    "text": "skill-acquisition theory predicts exactly this division — declarative knowledge proceduralises through practice, and practice without knowledge plateaus",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0029:both-in-turn#3",
-    "text": "the strongest programmes in the literature, from Canadian immersion with form-focused episodes to task-based courses with feedback, are hybrids wearing one label",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0029:both-in-turn#4",
-    "text": "asking which single method wins is asking whether a car needs its engine or its steering.",
-    "source": "research"
-   }
-  ],
   "linguacapades|xli0030|a-real-window": [
    {
     "id": "R:xli0030:a-real-window#1",
@@ -14650,98 +13513,32 @@
   "linguacapades|xli0033|continuity": [
    {
     "id": "R:xli0033:continuity#1",
-    "text": "bee dances encode distance and direction of absent food — displacement, once listed as uniquely human",
+    "text": "Shared signals and turn-taking suggest building blocks of language.",
     "source": "research"
    },
    {
     "id": "R:xli0033:continuity#2",
-    "text": "prairie-dog alarm calls encode predator type, size and speed",
+    "text": "bee dances encode distance and direction of absent food — displacement, once listed as uniquely human",
     "source": "research"
    },
    {
     "id": "R:xli0033:continuity#3",
-    "text": "Campbell's monkeys combine calls with a suffix that changes meaning, a rudimentary morphology",
+    "text": "prairie-dog alarm calls encode predator type, size and speed",
     "source": "research"
    },
    {
     "id": "R:xli0033:continuity#4",
-    "text": "whale song has hierarchical phrase structure transmitted culturally across ocean basins, with fashions that sweep populations like dialects",
+    "text": "Campbell's monkeys combine calls with a suffix that changes meaning, a rudimentary morphology",
     "source": "research"
    },
    {
     "id": "R:xli0033:continuity#5",
+    "text": "whale song has hierarchical phrase structure transmitted culturally across ocean basins, with fashions that sweep populations like dialects",
+    "source": "research"
+   },
+   {
+    "id": "R:xli0033:continuity#6",
     "text": "each generation's list of uniquely human features — tools, syntax, culture — has shrunk under fieldwork, and humility about the remainder is the empirical position.",
-    "source": "research"
-   }
-  ],
-  "linguacapades|xli0033|llm": [
-   {
-    "id": "R:xli0033:llm#1",
-    "text": "large language models handle novel questions, translate between languages they were never explicitly paired on, and explain their answers — behaviour that pure lookup cannot produce at this generality",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0033:llm#2",
-    "text": "distributional learning was always a serious theory of how meaning could be acquired: Firth's 'you shall know a word by the company it keeps' predates the machines by decades",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0033:llm#3",
-    "text": "models show internal structure that tracks syntax, entity states and even board positions in games they were only given transcripts of, suggesting representation, not parroting",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0033:llm#4",
-    "text": "the burden of proof has shifted — 'mere mimicry' must now explain the competence, not just name it.",
-    "source": "research"
-   }
-  ],
-  "linguacapades|xli0034|full-languages": [
-   {
-    "id": "R:xli0034:full-languages#1",
-    "text": "Stokoe's 1960 analysis showed American Sign Language has a phonology — handshape, location and movement combine as meaningless units into meaningful signs, the duality of patterning once claimed as speech's alone",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0034:full-languages#2",
-    "text": "sign languages have poetry, puns, registers, dialects and slang, and their users dream, joke and argue in them",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0034:full-languages#3",
-    "text": "deaf children exposed to sign from birth hit every language milestone on the spoken-language timetable, babbling with their hands first",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0034:full-languages#4",
-    "text": "new sign languages — Nicaraguan, Al-Sayyid Bedouin — emerge with full grammar within generations wherever deaf communities form.",
-    "source": "research"
-   }
-  ],
-  "linguacapades|xli0034|a-different-kind": [
-   {
-    "id": "R:xli0034:a-different-kind#1",
-    "text": "sign grammars exploit simultaneity — two hands, face and space at once — where spoken grammar is forced into sequence, so their organisation is genuinely unlike any spoken language's",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0034:a-different-kind#2",
-    "text": "spatial agreement and classifier constructions have no close spoken analogues",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0034:a-different-kind#3",
-    "text": "translation between sign and speech is notoriously lossy in both directions",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0034:a-different-kind#4",
-    "text": "calling them 'languages in the full sense' is right as politics and as dignity, but as description it can hide what is most interesting — a different solution to the problem of meaning",
-    "source": "research"
-   },
-   {
-    "id": "R:xli0034:a-different-kind#5",
-    "text": "the category stretches because the phenomenon is new to science, not because the phenomenon is deficient.",
     "source": "research"
    }
   ],
@@ -18797,40 +17594,6 @@
     "source": "research"
    }
   ],
-  "oikoscapades|xoi0011|car": [
-   {
-    "id": "R:xoi0011:car#1",
-    "text": "My car carries the shopping, tools, children and luggage in one trip, without my having to plan around what I can hold.",
-    "source": "research"
-   },
-   {
-    "id": "R:xoi0011:car#2",
-    "text": "Where homes, work and services are spread out, my car reaches them on my timetable rather than a network's.",
-    "source": "research"
-   },
-   {
-    "id": "R:xoi0011:car#3",
-    "text": "I value leaving when I choose, door to door, with my own space around me.",
-    "source": "research"
-   }
-  ],
-  "oikoscapades|xoi0011|car-light": [
-   {
-    "id": "R:xoi0011:car-light#1",
-    "text": "I would rather not hunt for, pay for and give house-room to parking for a vehicle that sits idle most of the day.",
-    "source": "research"
-   },
-   {
-    "id": "R:xoi0011:car-light#2",
-    "text": "Dropping a car drops its fixed costs — payment, insurance, repairs, fuel — and I pay only for the trips I actually take.",
-    "source": "research"
-   },
-   {
-    "id": "R:xoi0011:car-light#3",
-    "text": "Walking and cycling fold movement into the day itself, so getting there is also looking after myself.",
-    "source": "research"
-   }
-  ],
   "oikoscapades|xoi0012|nearby": [
    {
     "id": "R:xoi0012:nearby#1",
@@ -19066,40 +17829,6 @@
    {
     "id": "R:xoi0018:rotate#3",
     "text": "If one of us is ill, away or overwhelmed, a rotating household keeps working because no job has only one keeper.",
-    "source": "research"
-   }
-  ],
-  "oikoscapades|xoi0019|make": [
-   {
-    "id": "R:xoi0019:make#1",
-    "text": "Making it myself means I know and choose what goes in — ingredients, salt, quality — for my household's needs.",
-    "source": "research"
-   },
-   {
-    "id": "R:xoi0019:make#2",
-    "text": "There is pleasure in the craft itself, and things I make with my own hands satisfy me more.",
-    "source": "research"
-   },
-   {
-    "id": "R:xoi0019:make#3",
-    "text": "Home production often costs less than buying the finished thing, and the saving stays in the household.",
-    "source": "research"
-   }
-  ],
-  "oikoscapades|xoi0019|buy": [
-   {
-    "id": "R:xoi0019:buy#1",
-    "text": "Buying goods and services buys back my time and labour for the parts of life I value more.",
-    "source": "research"
-   },
-   {
-    "id": "R:xoi0019:buy#2",
-    "text": "Providers bring skill, equipment and scale I cannot match at home, and I would rather have the better result.",
-    "source": "research"
-   },
-   {
-    "id": "R:xoi0019:buy#3",
-    "text": "Outsourcing the tasks I dislike protects my mood and my relationships from time pressure.",
     "source": "research"
    }
   ],
@@ -19868,79 +18597,6 @@
     "source": "research"
    }
   ],
-  "philoscapades|xph0002|pure-rationalism": [
-   {
-    "id": "R:xph0002:pure-rationalism#1",
-    "text": "mathematics and logic are known without sensory input and with a certainty experience never delivers — the senses report that the stick bends in water, reason corrects them",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0002:pure-rationalism#2",
-    "text": "innate structure explains how experience becomes knowledge at all, since a truly blank mind could not organize a sensation",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0002:pure-rationalism#3",
-    "text": "Descartes' cogito and Leibniz's truths of reason show a class of truths whose denial is self-defeating, which no empiricist genealogy has ever reproduced.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0002|radical-empiricism": [
-   {
-    "id": "R:xph0002:radical-empiricism#1",
-    "text": "every concept can be traced to impressions, as Hume demanded — produce the impression or suspect the idea",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0002:radical-empiricism#2",
-    "text": "a posteriori verification is the only ground that has ever publicly settled a question of fact",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0002:radical-empiricism#3",
-    "text": "the tabula rasa keeps epistemology honest about its debts",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0002:radical-empiricism#4",
-    "text": "Locke's attack on innate ideas still stands unanswered in its simple form — no proposition is inscribed in every mind, including minds that have never entertained it.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0002|pragmatism": [
-   {
-    "id": "R:xph0002:pragmatism#1",
-    "text": "a belief's meaning and truth show themselves in what it lets us do — Peirce and James: inquiry ends in settled practice, not in contemplation of essences",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0002:pragmatism#2",
-    "text": "grounds that never cash out in problem-solving are grounds in name only",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0002:pragmatism#3",
-    "text": "Dewey extended the point to education and democracy — beliefs are habits of action, and habits are judged by the conduct they produce.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0002|skepticism": [
-   {
-    "id": "R:xph0002:skepticism#1",
-    "text": "the senses deceive, reason circles, and every certainty so far has had its century — Sextus's modes still have no agreed refutation",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0002:skepticism#2",
-    "text": "holding all knowledge as provisional is not despair but the only posture the track record licenses",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0002:skepticism#3",
-    "text": "the equipollence of opposing arguments, Sextus's core device, is itself a finding about our evidence, not a refusal to look at it.",
-    "source": "research"
-   }
-  ],
   "philoscapades|xph0014|correspondence": [
    {
     "id": "R:xph0014:correspondence#1",
@@ -20232,40 +18888,6 @@
    {
     "id": "R:xph0018:externalist-world-hooked#3",
     "text": "Kripke's causal-historical picture of names completes the account — reference is borrowed through a chain of use reaching back to an initial baptism, not fixed by any description in a head.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0019|classical-bivalence": [
-   {
-    "id": "R:xph0019:classical-bivalence#1",
-    "text": "excluded middle and non-contradiction are the rails of mathematics, law, and engineering — reasoning that tolerates true contradictions can prove anything, which is to say nothing",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0019:classical-bivalence#2",
-    "text": "two thousand years of successful inference is the classical logician's track record",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0019:classical-bivalence#3",
-    "text": "the classical holder adds that apparent gaps are usually ignorance, not metaphysics — excluded middle held through every previous obituary written for it.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0019|paraconsistent-intuitionist": [
-   {
-    "id": "R:xph0019:paraconsistent-intuitionist#1",
-    "text": "the liar paradox is a real sentence, not a trick, and classical logic's response — explosion from any contradiction — is a failure, not a solution",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0019:paraconsistent-intuitionist#2",
-    "text": "intuitionism adds that a proof of existence should construct the object, a demand classical existence proofs refuse without argument",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0019:paraconsistent-intuitionist#3",
-    "text": "Priest's dialetheism bites the bullet cleanly — some contradictions, the liar above all, are simply true, and a logic that can say so without explosion is strictly more expressive.",
     "source": "research"
    }
   ],
@@ -20570,91 +19192,6 @@
    {
     "id": "R:xph0007:eternalism#3",
     "text": "the Rietdijk–Putnam argument makes it concrete — observers in relative motion slice spacetime differently, so what is future for one is already determinate for another.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0024|theist": [
-   {
-    "id": "R:xph0024:theist#1",
-    "text": "the world's existence, order, and fine structure call for a ground beyond the world — contingency arguments ask why there is anything, and theism answers with a necessary being rather than a brute stop",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0024:theist#2",
-    "text": "religious experience, across cultures, is data a naturalist must discount wholesale to dismiss",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0024:theist#3",
-    "text": "the moral argument adds a second front — objective obligation, if it is real, fits a personal ground of value better than an impersonal universe that issues no commands.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0024|atheist": [
-   {
-    "id": "R:xph0024:atheist#1",
-    "text": "the evidence offered for a God beyond the world is, on inspection, explainable without one, and Ockham's razor then does its work",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0024:atheist#2",
-    "text": "the problem of evil — the scale and distribution of suffering — is positive evidence against an omnipotent, benevolent person, not merely an absence of evidence for one",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0024:atheist#3",
-    "text": "divine hiddenness is the companion argument — a perfectly loving God would leave evidence clearer than this to creatures whose eternal fate turned on finding it.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0024|agnostic": [
-   {
-    "id": "R:xph0024:agnostic#1",
-    "text": "the question outruns our evidence in both directions — the arguments for and against survey a reality we sample from inside, briefly",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0024:agnostic#2",
-    "text": "honest suspension, where the balance is genuinely unreadable, is a conclusion, not a shrug",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0024:agnostic#3",
-    "text": "the agnostic also notes the asymmetry of the burden — both the confident theist and the confident atheist claim to have surveyed evidence that specialists still dispute after millennia.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0024|pantheist": [
-   {
-    "id": "R:xph0024:pantheist#1",
-    "text": "God as the world itself — Spinoza's Deus sive Natura — keeps the reverence and unity theists seek without a person beyond nature issuing commands",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0024:pantheist#2",
-    "text": "the divine is the totality's necessity and intelligibility, encountered directly",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0024:pantheist#3",
-    "text": "Einstein's professed cosmic religious feeling is the modern witness — awe at the universe's rational order as a religious attitude needing no personal deity.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0024|deist": [
-   {
-    "id": "R:xph0024:deist#1",
-    "text": "a creator inferred from nature's rational order, who does not intervene, fits both the design evidence and the observed absence of miracles — the Enlightenment's settlement between science and faith",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0024:deist#2",
-    "text": "deism asks religion to live on what reason can actually show",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0024:deist#3",
-    "text": "the view also explains religious diversity without favouritism — a non-intervening creator predicts many human religions and no verified revelation, which is what we find.",
     "source": "research"
    }
   ],
@@ -21498,74 +20035,6 @@
    {
     "id": "R:xph0028:no-meaning#3",
     "text": "the position's calm is part of its evidence — its holders report that dropping the demand leaves purposes, loves and projects entirely intact, which suggests the demand was never load-bearing.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0013|distributive": [
-   {
-    "id": "R:xph0013:distributive#1",
-    "text": "the basic structure's allocation of wealth, opportunity, and the social bases of self-respect is justice's first question, and Rawls's difference principle — inequalities only where they benefit the least advantaged — is its most defended answer",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0013:distributive#2",
-    "text": "a society's justice is read off its worst-off lives",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0013:distributive#3",
-    "text": "the veil of ignorance is the view's decision procedure — principles chosen without knowing one's place in society cannot be rigged in one's own favour.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0013|retributive": [
-   {
-    "id": "R:xph0013:retributive#1",
-    "text": "wrongs create a moral ledger that only proportional desert settles — retribution respects the wrongdoer as an agent answerable for choices, where rehabilitation alone treats them as a patient",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0013:retributive#2",
-    "text": "victims, too, are owed the public statement that the wrong mattered",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0013:retributive#3",
-    "text": "Kant's version is the uncompromising form — even a society dissolving tomorrow must first execute the last murderer, lest justice itself be traded away.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0013|restorative": [
-   {
-    "id": "R:xph0013:restorative#1",
-    "text": "crime wounds relationships and communities, and rehabilitation, healing, and reconciliation repair what punishment merely records",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0013:restorative#2",
-    "text": "restorative practice's recidivism and victim-satisfaction record in the programmes studied is the pole's empirical brief",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0013:restorative#3",
-    "text": "Zehr's founding question reframes the whole topic — not what law was broken and what punishment fits, but who was harmed and what would repair it.",
-    "source": "research"
-   }
-  ],
-  "philoscapades|xph0013|procedural": [
-   {
-    "id": "R:xph0013:procedural#1",
-    "text": "justice is strict adherence to voluntary acquisition and transfer — Nozick's entitlement theory: a distribution is just if it arose justly, whatever pattern it shows",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0013:procedural#2",
-    "text": "pattern-checking requires continuous interference with free exchanges, which is itself the injustice",
-    "source": "research"
-   },
-   {
-    "id": "R:xph0013:procedural#3",
-    "text": "the Wilt Chamberlain argument is the engine — if people freely pay to watch him play, the resulting inequality arose from just transfers, and taxing it away restarts the interference.",
     "source": "research"
    }
   ],
@@ -32727,72 +31196,6 @@
     "source": "research"
    }
   ],
-  "techcapades|xte0024|open-weight-proliferation": [
-   {
-    "id": "R:xte0024:open-weight-proliferation#1",
-    "text": "distributing models lets thousands of researchers inspect flaws a lab would hide, so safety knowledge is not a trade secret",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0024:open-weight-proliferation#2",
-    "text": "concentration of model control is itself the authoritarian risk, because whoever holds the only models holds a veto over the future",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0024:open-weight-proliferation#3",
-    "text": "open weights are the only distribution a government cannot quietly revoke from its critics",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0024:open-weight-proliferation#4",
-    "text": "the proliferation ship has sailed in any case — governance should govern use, not pretend weights can be uninvented.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0024|compute-lab-licensing": [
-   {
-    "id": "R:xte0024:compute-lab-licensing#1",
-    "text": "frontier training runs are few, large and visible, making compute the natural chokepoint for audit",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0024:compute-lab-licensing#2",
-    "text": "licensing safety evaluations is how other dangerous industries — aviation, pharmaceuticals, nuclear — are already governed",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0024:compute-lab-licensing#3",
-    "text": "a compute threshold gives regulators a bright line instead of case-by-case discretion",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0024:compute-lab-licensing#4",
-    "text": "the EU has already written exactly such a threshold into law, which shows the mechanism is administrable.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0024|international-containment": [
-   {
-    "id": "R:xte0024:international-containment#1",
-    "text": "a capability race between states has no stable stopping point short of treaty and verification",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0024:international-containment#2",
-    "text": "nuclear enrichment is the precedent for containing a dual-use technology whose materials are countable",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0024:international-containment#3",
-    "text": "national licensing alone just relocates the race to the least scrupulous jurisdiction",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0024:international-containment#4",
-    "text": "verification technology — chip registries, datacentre inspection — is hard but not harder than arms-control verification was.",
-    "source": "research"
-   }
-  ],
   "techcapades|xte0025|human-provenance-copyright": [
    {
     "id": "R:xte0025:human-provenance-copyright#1",
@@ -32834,138 +31237,6 @@
    {
     "id": "R:xte0025:open-training-synthesis#4",
     "text": "synthesis is how culture has always renewed itself — the remix, the homage, the school of followers.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0034|safety-issue": [
-   {
-    "id": "R:xte0034:safety-issue#1",
-    "text": "energy-hungry training concentrates capability wherever power and capital already pool, which is a control problem before it is a carbon problem",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0034:safety-issue#2",
-    "text": "demand growing at about 15% a year outruns the grid planning meant to keep systems governable",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0034:safety-issue#3",
-    "text": "a technology whose inputs only a few states and firms can supply is a technology only they can steer",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0034:safety-issue#4",
-    "text": "the safety question is who can afford to build the frontier, and the answer is narrowing.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0034|justice-issue": [
-   {
-    "id": "R:xte0034:justice-issue#1",
-    "text": "the climate and local grid costs fall on communities that receive little of the benefit, while the profits book elsewhere",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0034:justice-issue#2",
-    "text": "siting decisions route noise, water use and price pressure to the politically weakest, as with earlier industrial waves",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0034:justice-issue#3",
-    "text": "households near new datacentres compete with them for the same constrained grid connections",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0034:justice-issue#4",
-    "text": "a transition paid for by those who gain least from it will not hold politically, however green the aggregate numbers look.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0034|price-worth-paying": [
-   {
-    "id": "R:xte0034:price-worth-paying#1",
-    "text": "every general-purpose technology was energy-hungry at first and grew cleaner as it matured — the footprint is a phase, not a fate",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0034:price-worth-paying#2",
-    "text": "AI also optimises grids, materials and fusion research, repaying part of its footprint in kind",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0034:price-worth-paying#3",
-    "text": "at roughly 1.5% of global electricity, datacentres are a visible but modest share next to transport, heating and industry",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0034:price-worth-paying#4",
-    "text": "refusing the compute does not save the energy — it exports the capability to whoever will burn it.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0038|ban": [
-   {
-    "id": "R:xte0038:ban#1",
-    "text": "removing humans from kill decisions removes the last friction that limits war's speed and scale",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0038:ban#2",
-    "text": "autonomous weapons proliferate to actors no treaty of use can restrain once the design exists",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0038:ban#3",
-    "text": "a machine cannot be court-martialled, shamed or deterred, so accountability for a wrongful killing has nowhere to land",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0038:ban#4",
-    "text": "some lines — chemical weapons, blinding lasers — have been held by prohibition before, and this one is clearer than most.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0038|commons-problem": [
-   {
-    "id": "R:xte0038:commons-problem#1",
-    "text": "the weapons will exist; the governable question is custody, doctrine and accountability, which are commons problems of shared security",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0038:commons-problem#2",
-    "text": "bans that only the law-abiding honour worsen the commons by disarming exactly the actors who would accept restraint",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0038:commons-problem#3",
-    "text": "shared norms, incident registries and mutual inspection protect the commons the way fisheries and spectrum regimes do",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0038:commons-problem#4",
-    "text": "the work is unglamorous governance, not a single treaty moment.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0038|inevitable": [
-   {
-    "id": "R:xte0038:inevitable#1",
-    "text": "adversaries are building military AI regardless, and unilateral refusal is how a state loses the next war",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0038:inevitable#2",
-    "text": "defensive uses — missile interception, mine clearance, precision strike — can reduce both soldier and civilian deaths compared with dumb weapons",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0038:inevitable#3",
-    "text": "speed is itself a military fact, and a human-in-the-loop requirement is a handicap an opponent will not share",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0038:inevitable#4",
-    "text": "the useful argument is about doctrine and safeguards inside an accepted reality, not about whether the reality arrives.",
     "source": "research"
    }
   ],
@@ -33340,72 +31611,6 @@
    {
     "id": "R:xte0027:sealed-appliance-security#4",
     "text": "the honest trade is repairability surrendered for a device that resists the thieves and scams its owner will actually meet.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0037|commons-threat": [
-   {
-    "id": "R:xte0037:commons-threat#1",
-    "text": "a deliberately weakened system is weakened for every user, including hospitals, dissidents and the government itself",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0037:commons-threat#2",
-    "text": "the shared communications commons cannot carry a hole reserved for one party, because holes do not check credentials",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0037:commons-threat#3",
-    "text": "every escrowed key becomes the single most valuable target on earth for foreign intelligence and organised crime",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0037:commons-threat#4",
-    "text": "the commons framing matters — this is not one user's privacy against one warrant, but everyone's security against a permanent structural hole.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0037|safety-tool": [
-   {
-    "id": "R:xte0037:safety-tool#1",
-    "text": "lawful access under warrant is how the state has always executed searches, and encryption should not create a zone permanently beyond law",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0037:safety-tool#2",
-    "text": "serious harms — trafficking, terrorism, child exploitation — are planned in exactly that zone",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0037:safety-tool#3",
-    "text": "every other communications technology in history accommodated lawful process, and the claim that this one uniquely cannot is a policy choice dressed as physics",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0037:safety-tool#4",
-    "text": "the safeguards are the familiar ones — warrants, courts, audit — applied to a new medium.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0037|technically-impossible": [
-   {
-    "id": "R:xte0037:technically-impossible#1",
-    "text": "cryptography does not distinguish intentions — a key escrow is an attack surface whoever holds it",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0037:technically-impossible#2",
-    "text": "the field's specialists have examined exceptional access for decades and found no construction that serves only the good guys",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0037:technically-impossible#3",
-    "text": "the mathematics is indifferent to the warrant, so the policy question dissolves into an engineering fact",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0037:technically-impossible#4",
-    "text": "demanding the impossible does not produce safety, it produces either insecurity or theatre.",
     "source": "research"
    }
   ],
@@ -34069,72 +32274,6 @@
     "source": "research"
    }
   ],
-  "techcapades|xte0036|for-the-commons": [
-   {
-    "id": "R:xte0036:for-the-commons#1",
-    "text": "speech that floods, harasses or deceives destroys the shared space for everyone else's speech",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0036:for-the-commons#2",
-    "text": "every functioning commons — parks, libraries, meetings — has always had keepers, and the kept space is what makes speech there possible",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0036:for-the-commons#3",
-    "text": "the commons standard judges speech by its effect on the space, not by its viewpoint",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0036:for-the-commons#4",
-    "text": "without keeping, the commons is not free but abandoned, and the loudest inherit it.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0036|do-not-moderate": [
-   {
-    "id": "R:xte0036:do-not-moderate#1",
-    "text": "platforms are the era's speech infrastructure, and private censors are still censors",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0036:do-not-moderate#2",
-    "text": "error and offence are the price of a sphere the powerful cannot tidy",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0036:do-not-moderate#3",
-    "text": "every moderation regime drifts toward protecting the institution that runs it, so the safest number of speech police is none",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0036:do-not-moderate#4",
-    "text": "the remedy for bad speech in an open space is departure and counter-speech, both of which moderation quietly abolishes.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0036|for-safety": [
-   {
-    "id": "R:xte0036:for-safety#1",
-    "text": "some content is operational — instructions, incitement, exploitation material — and removing it is harm prevention, not opinion policing",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0036:for-safety#2",
-    "text": "the ground is danger, not unpopularity, and the category is narrower than the other two positions suppose",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0036:for-safety#3",
-    "text": "a platform that hosts a livestreamed massacre or a bomb manual has not defended free speech but neglected a duty of care",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0036:for-safety#4",
-    "text": "safety moderation is the fire exit and the food inspector — nobody's editorial line.",
-    "source": "research"
-   }
-  ],
   "techcapades|xte0040|break-up": [
    {
     "id": "R:xte0040:break-up#1",
@@ -34154,50 +32293,6 @@
    {
     "id": "R:xte0040:break-up#4",
     "text": "a firm that owns the marketplace, sells in it and ranks the sellers cannot be regulated into fairness.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0040|earned": [
-   {
-    "id": "R:xte0040:earned#1",
-    "text": "they are large because people chose them, repeatedly, over alternatives that existed and were one click away",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0040:earned#2",
-    "text": "size is not a crime, and punishing success teaches builders to aim smaller",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0040:earned#3",
-    "text": "the services are mostly free to users and were built at private risk, which the breakup case treats as irrelevant",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0040:earned#4",
-    "text": "every previous “permanent” tech monopoly was displaced by a technology shift, not a court — MySpace and Nokia are the precedent.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0040|concentration-danger": [
-   {
-    "id": "R:xte0040:concentration-danger#1",
-    "text": "the danger is concentrated private power over speech, commerce and identity itself, whether or not consumer prices are low",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0040:concentration-danger#2",
-    "text": "a power that can deplatform a head of state answers to no electorate",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0040:concentration-danger#3",
-    "text": "the cloud figures show the same shape underneath the apps — three firms holding most of the infrastructure everyone else rents",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0040:concentration-danger#4",
-    "text": "the position is agnostic on remedy — interoperability, public options, structural limits — because naming the danger correctly comes first.",
     "source": "research"
    }
   ],
@@ -34638,50 +32733,6 @@
    {
     "id": "R:xte0021:humans-shape-every-outcome#4",
     "text": "determinism is a comforting story for the people who profit from the outcomes it calls inevitable.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0022|physical-infrastructure-energy": [
-   {
-    "id": "R:xte0022:physical-infrastructure-energy#1",
-    "text": "screens cannot feed or house us — the physical world of energy, materials and manufacturing is where living standards are set",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0022:physical-infrastructure-energy#2",
-    "text": "decades of talent went to advertising optimisation instead of atoms, and the backlog is visible in grids, fabs and housing",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0022:physical-infrastructure-energy#3",
-    "text": "the AI boom itself has become an atoms problem — its datacentres now consume electricity on a national scale and wait years for grid connections",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0022:physical-infrastructure-energy#4",
-    "text": "bits multiply atoms but cannot substitute for the ones never built.",
-    "source": "research"
-   }
-  ],
-  "techcapades|xte0022|software-information-layers": [
-   {
-    "id": "R:xte0022:software-information-layers#1",
-    "text": "better coordination, simulation and intelligence multiply the efficiency of every physical atom",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0022:software-information-layers#2",
-    "text": "the cheapest energy breakthrough is the waste software eliminates — the grid run smarter, the building modelled before it is poured",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0022:software-information-layers#3",
-    "text": "software scales at near-zero marginal cost, so an engineer-year there can out-produce one anywhere else",
-    "source": "research"
-   },
-   {
-    "id": "R:xte0022:software-information-layers#4",
-    "text": "the atoms case quietly presupposes the software — no modern fab, grid or supply chain runs without it.",
     "source": "research"
    }
   ],
@@ -40723,37 +38774,8 @@
   ],
   "vocapades|xvo0031|duty": [
    {
-    "id": "R:xvo0031:duty#4",
-    "text": "I mentor because I want to give back to the community that helped me",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0031:duty#5",
-    "text": "I want junior students to have someone in the community they can approach.",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0031|cost": [
-   {
-    "id": "R:xvo0031:cost#4",
-    "text": "Time I commit to a mentee has to come from somewhere in my working week",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0031:cost#5",
-    "text": "I need resources and institutional help to deal with the administrative side of mentoring",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0031|part-of-mission": [
-   {
-    "id": "R:xvo0031:part-of-mission#4",
-    "text": "I see the people I help develop as part of what I leave behind",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0031:part-of-mission#5",
-    "text": "Teaching somebody else is one way I keep developing my own skills.",
+    "id": "R:xvo0031:duty#1",
+    "text": "Every generation benefits from knowledge passed down by others.",
     "source": "research"
    }
   ],
@@ -40870,39 +38892,10 @@
     "source": "research"
    }
   ],
-  "vocapades|xvo0006|polymath-generalist": [
-   {
-    "id": "R:xvo0006:polymath-generalist#4",
-    "text": "I look outside my field for an analogy when familiar examples stop helping",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0006:polymath-generalist#5",
-    "text": "I want time to try several pursuits before choosing one to develop seriously.",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0006|unformed": [
-   {
-    "id": "R:xvo0006:unformed#4",
-    "text": "I am still testing possibilities before committing to one",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0006:unformed#5",
-    "text": "I would rather acknowledge uncertainty than adopt a direction I have never examined.",
-    "source": "research"
-   }
-  ],
   "vocapades|xvo0006|deep-specialist": [
    {
-    "id": "R:xvo0006:deep-specialist#4",
-    "text": "I like being able to work repeatedly on a specific weakness with feedback",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0006:deep-specialist#5",
-    "text": "I want the familiarity that lets me recognize and remember material in my field",
+    "id": "R:xvo0006:deep-specialist#1",
+    "text": "Concentrating on one field lets me tackle its hardest problems.",
     "source": "research"
    }
   ],
@@ -41332,71 +39325,6 @@
     "source": "research"
    }
   ],
-  "vocapades|xvo0014|full-time-employee": [
-   {
-    "id": "R:xvo0014:full-time-employee#4",
-    "text": "I want a job that gives me paid time away from work",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0014:full-time-employee#5",
-    "text": "I want employer support when family or medical needs interrupt my earnings.",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0014|freelancer-independent": [
-   {
-    "id": "R:xvo0014:freelancer-independent#4",
-    "text": "I want to decide when to take on work rather than inherit a fixed schedule",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0014:freelancer-independent#5",
-    "text": "I would give up some earnings to keep control of my hours",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0014|founder-entrepreneur": [
-   {
-    "id": "R:xvo0014:founder-entrepreneur#4",
-    "text": "I want to be my own boss",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0014:founder-entrepreneur#5",
-    "text": "I want a business I can organize around the hours I choose",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0014|part-time-portfolio": [
-   {
-    "id": "R:xvo0014:part-time-portfolio#4",
-    "text": "I want a second income stream to make my finances less fragile",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0014:part-time-portfolio#5",
-    "text": "I want another role where I can use abilities my main job leaves idle",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0014:part-time-portfolio#6",
-    "text": "I like the change of tasks that comes with moving between different jobs.",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0014|public-service-nonprofit": [
-   {
-    "id": "R:xvo0014:public-service-nonprofit#4",
-    "text": "I want my effort to contribute to the wider society",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0014:public-service-nonprofit#5",
-    "text": "I want to work for an organization whose particular mission I feel loyal to.",
-    "source": "research"
-   }
-  ],
   "vocapades|xvo0024|individual-merit-negotiation": [
    {
     "id": "R:xvo0024:individual-merit-negotiation#4",
@@ -41644,30 +39572,6 @@
    {
     "id": "R:xvo0023:present-tense-generosity#5",
     "text": "Giving helps me feel connected to people",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0025|compressed-egalitarian-pay": [
-   {
-    "id": "R:xvo0025:compressed-egalitarian-pay#4",
-    "text": "I want to protect cooperation when contributions are hard to compare",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0025:compressed-egalitarian-pay#5",
-    "text": "I do not want unexplained pay gaps to make people feel undervalued",
-    "source": "research"
-   }
-  ],
-  "vocapades|xvo0025|steep-performance-differentiation": [
-   {
-    "id": "R:xvo0025:steep-performance-differentiation#4",
-    "text": "I want extra output to earn extra pay",
-    "source": "research"
-   },
-   {
-    "id": "R:xvo0025:steep-performance-differentiation#5",
-    "text": "I want highly productive people to have a reason to join",
     "source": "research"
    }
   ],
@@ -74428,6 +72332,1201 @@
     "text": "Frequent releases give me quick feedback on a prediction.",
     "source": "research",
     "id": "R:xpr0022:tech#2"
+   }
+  ],
+  "linguacapades|xli0007|departure-from-a-standard": [
+   {
+    "id": "R:xli0007:departure-from-a-standard#1",
+    "text": "I use standard written English as my baseline and classify differences with respect to it.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0007|shared-grammar-with-variable-rules": [
+   {
+    "id": "R:xli0007:shared-grammar-with-variable-rules#1",
+    "text": "I look for which features vary systematically across related English varieties.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0013|interference-costs": [
+   {
+    "id": "R:xli0013:interference-costs#1",
+    "text": "Searching for an expression in one language can bring competing words from the other to mind.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0036|functional-universals": [
+   {
+    "id": "R:xli0036:functional-universals#1",
+    "text": "Shared constraints on memory and communication can explain recurring patterns across languages.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0015|archive-only": [
+   {
+    "id": "R:xli0015:archive-only#1",
+    "text": "I would spend limited resources preserving recordings and texts for future study.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0019|living-languages-first": [
+   {
+    "id": "R:xli0019:living-languages-first#1",
+    "text": "I would use that time to speak with people I can meet today.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0038|mutual-intelligibility": [
+   {
+    "id": "R:xli0038:mutual-intelligibility#1",
+    "text": "I would test how well unfamiliar speakers can understand one another.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0038|community-identity": [
+   {
+    "id": "R:xli0038:community-identity#1",
+    "text": "Speakers have a stake in naming their shared language.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0038|institutional-standard": [
+   {
+    "id": "R:xli0038:institutional-standard#1",
+    "text": "A separate literary and teaching tradition gives a practical boundary.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0022|a-language-in-its-own-right": [
+   {
+    "id": "R:xli0022:a-language-in-its-own-right#1",
+    "text": "I see recurring combinations that carry a message even without supporting text.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0029|translation-first": [
+   {
+    "id": "R:xli0029:translation-first#1",
+    "text": "Comparing parallel passages lets learners start from meanings they already understand.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0033|a-divide": [
+   {
+    "id": "R:xli0033:a-divide#1",
+    "text": "Open-ended combinations of symbols mark a qualitative break.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0041|understanding": [
+   {
+    "id": "R:xli0041:understanding#1",
+    "text": "Using a concept appropriately in unfamiliar situations counts as understanding for me.",
+    "source": "research"
+   },
+   {
+    "id": "R:xli0041:understanding#2",
+    "text": "large language models handle novel questions, translate between languages they were never explicitly paired on, and explain their answers — behaviour that pure lookup cannot produce at this generality",
+    "source": "research"
+   },
+   {
+    "id": "R:xli0041:understanding#3",
+    "text": "distributional learning was always a serious theory of how meaning could be acquired: Firth's 'you shall know a word by the company it keeps' predates the machines by decades",
+    "source": "research"
+   },
+   {
+    "id": "R:xli0041:understanding#4",
+    "text": "models show internal structure that tracks syntax, entity states and even board positions in games they were only given transcripts of, suggesting representation, not parroting",
+    "source": "research"
+   },
+   {
+    "id": "R:xli0041:understanding#5",
+    "text": "the burden of proof has shifted — 'mere mimicry' must now explain the competence, not just name it.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0041|simulation": [
+   {
+    "id": "R:xli0041:simulation#1",
+    "text": "Fluent prediction alone cannot establish that a model grasps its subject.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0034|shared-structure": [
+   {
+    "id": "R:xli0034:shared-structure#1",
+    "text": "I would start with common principles of grammar across modalities.",
+    "source": "research"
+   }
+  ],
+  "linguacapades|xli0034|spatial-grammar": [
+   {
+    "id": "R:xli0034:spatial-grammar#1",
+    "text": "I would start with the way signers use space and simultaneous expression.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0024|civil-liability": [
+   {
+    "id": "R:xte0024:civil-liability#1",
+    "text": "Those harmed should be able to recover damages from the developer.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0024|licensing": [
+   {
+    "id": "R:xte0024:licensing#1",
+    "text": "Require evidence of safeguards before a high-impact deployment.",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0024:licensing#2",
+    "text": "frontier training runs are few, large and visible, making compute the natural chokepoint for audit",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0024:licensing#3",
+    "text": "licensing safety evaluations is how other dangerous industries — aviation, pharmaceuticals, nuclear — are already governed",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0024:licensing#4",
+    "text": "a compute threshold gives regulators a bright line instead of case-by-case discretion",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0024:licensing#5",
+    "text": "the EU has already written exactly such a threshold into law, which shows the mechanism is administrable.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0024|treaty-inspections": [
+   {
+    "id": "R:xte0024:treaty-inspections#1",
+    "text": "Cross-border oversight can reduce incentives to relocate to avoid scrutiny.",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0024:treaty-inspections#2",
+    "text": "a capability race between states has no stable stopping point short of treaty and verification",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0024:treaty-inspections#3",
+    "text": "nuclear enrichment is the precedent for containing a dual-use technology whose materials are countable",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0024:treaty-inspections#4",
+    "text": "national licensing alone just relocates the race to the least scrupulous jurisdiction",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0024:treaty-inspections#5",
+    "text": "verification technology — chip registries, datacentre inspection — is hard but not harder than arms-control verification was.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0034|cap-use": [
+   {
+    "id": "R:xte0034:cap-use#1",
+    "text": "A ceiling reserves scarce capacity for other needs.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0034|price-the-impact": [
+   {
+    "id": "R:xte0034:price-the-impact#1",
+    "text": "Charge for the local costs of power use and let operators adapt.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0034|ordinary-tariffs": [
+   {
+    "id": "R:xte0034:ordinary-tariffs#1",
+    "text": "Use the same electricity terms as comparable industrial customers.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0038|prohibit": [
+   {
+    "id": "R:xte0038:prohibit#1",
+    "text": "People must remain responsible for lethal decisions.",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:prohibit#2",
+    "text": "removing humans from kill decisions removes the last friction that limits war's speed and scale",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:prohibit#3",
+    "text": "autonomous weapons proliferate to actors no treaty of use can restrain once the design exists",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:prohibit#4",
+    "text": "a machine cannot be court-martialled, shamed or deterred, so accountability for a wrongful killing has nowhere to land",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:prohibit#5",
+    "text": "some lines — chemical weapons, blinding lasers — have been held by prohibition before, and this one is clearer than most.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0038|restrict": [
+   {
+    "id": "R:xte0038:restrict#1",
+    "text": "Require human authorization and independent review.",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:restrict#2",
+    "text": "the weapons will exist; the governable question is custody, doctrine and accountability, which are commons problems of shared security",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:restrict#3",
+    "text": "bans that only the law-abiding honour worsen the commons by disarming exactly the actors who would accept restraint",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:restrict#4",
+    "text": "shared norms, incident registries and mutual inspection protect the commons the way fisheries and spectrum regimes do",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:restrict#5",
+    "text": "the work is unglamorous governance, not a single treaty moment.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0038|permit": [
+   {
+    "id": "R:xte0038:permit#1",
+    "text": "Existing rules of armed conflict should govern any system.",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:permit#2",
+    "text": "adversaries are building military AI regardless, and unilateral refusal is how a state loses the next war",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:permit#3",
+    "text": "defensive uses — missile interception, mine clearance, precision strike — can reduce both soldier and civilian deaths compared with dumb weapons",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:permit#4",
+    "text": "speed is itself a military fact, and a human-in-the-loop requirement is a handicap an opponent will not share",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0038:permit#5",
+    "text": "the useful argument is about doctrine and safeguards inside an accepted reality, not about whether the reality arrives.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0037|no-exceptional-access": [
+   {
+    "id": "R:xte0037:no-exceptional-access#1",
+    "text": "Private correspondence merits protection even in a difficult investigation.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0037|metadata-by-warrant": [
+   {
+    "id": "R:xte0037:metadata-by-warrant#1",
+    "text": "Limited records can address a defined investigative need without releasing message contents.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0037|content-by-warrant": [
+   {
+    "id": "R:xte0037:content-by-warrant#1",
+    "text": "I would allow a court to order disclosure of particular messages.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0036|only-legal-obligations": [
+   {
+    "id": "R:xte0036:only-legal-obligations#1",
+    "text": "Broad discretion can silence legitimate dissent.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0036|prevent-harm": [
+   {
+    "id": "R:xte0036:prevent-harm#1",
+    "text": "Intervene against harassment even when it falls short of illegality.",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0036:prevent-harm#2",
+    "text": "some content is operational — instructions, incitement, exploitation material — and removing it is harm prevention, not opinion policing",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0036:prevent-harm#3",
+    "text": "the ground is danger, not unpopularity, and the category is narrower than the other two positions suppose",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0036:prevent-harm#4",
+    "text": "a platform that hosts a livestreamed massacre or a bomb manual has not defended free speech but neglected a duty of care",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0036:prevent-harm#5",
+    "text": "safety moderation is the fire exit and the food inspector — nobody's editorial line.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0036|cultivate-discussion": [
+   {
+    "id": "R:xte0036:cultivate-discussion#1",
+    "text": "Enforce participation standards that keep conversation useful.",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0036:cultivate-discussion#2",
+    "text": "speech that floods, harasses or deceives destroys the shared space for everyone else's speech",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0036:cultivate-discussion#3",
+    "text": "every functioning commons — parks, libraries, meetings — has always had keepers, and the kept space is what makes speech there possible",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0036:cultivate-discussion#4",
+    "text": "the commons standard judges speech by its effect on the space, not by its viewpoint",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0036:cultivate-discussion#5",
+    "text": "without keeping, the commons is not free but abandoned, and the loudest inherit it.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0040|utility-regulation": [
+   {
+    "id": "R:xte0040:utility-regulation#1",
+    "text": "Require fair access while keeping a shared network intact.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0040|leave-intact": [
+   {
+    "id": "R:xte0040:leave-intact#1",
+    "text": "Scale can make a service more useful to everyone connected.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0022|energy-and-materials": [
+   {
+    "id": "R:xte0022:energy-and-materials#1",
+    "text": "Reliable power and transport underpin everything else.",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0022:energy-and-materials#2",
+    "text": "screens cannot feed or house us — the physical world of energy, materials and manufacturing is where living standards are set",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0022:energy-and-materials#3",
+    "text": "decades of talent went to advertising optimisation instead of atoms, and the backlog is visible in grids, fabs and housing",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0022:energy-and-materials#4",
+    "text": "the AI boom itself has become an atoms problem — its datacentres now consume electricity on a national scale and wait years for grid connections",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0022:energy-and-materials#5",
+    "text": "bits multiply atoms but cannot substitute for the ones never built.",
+    "source": "research"
+   }
+  ],
+  "techcapades|xte0022|software-and-information": [
+   {
+    "id": "R:xte0022:software-and-information#1",
+    "text": "Better coordination can make existing infrastructure more useful.",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0022:software-and-information#2",
+    "text": "better coordination, simulation and intelligence multiply the efficiency of every physical atom",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0022:software-and-information#3",
+    "text": "the cheapest energy breakthrough is the waste software eliminates — the grid run smarter, the building modelled before it is poured",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0022:software-and-information#4",
+    "text": "software scales at near-zero marginal cost, so an engineer-year there can out-produce one anywhere else",
+    "source": "research"
+   },
+   {
+    "id": "R:xte0022:software-and-information#5",
+    "text": "the atoms case quietly presupposes the software — no modern fab, grid or supply chain runs without it.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0001|cooperative-ownership": [
+   {
+    "id": "R:xoi0001:cooperative-ownership#1",
+    "text": "Member control can give residents a durable say in how their homes are managed.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0007|nearby-separate-homes": [
+   {
+    "id": "R:xoi0007:nearby-separate-homes#1",
+    "text": "Walking distance allows everyday help while keeping private space.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0009|public-or-community-care": [
+   {
+    "id": "R:xoi0009:public-or-community-care#1",
+    "text": "Shared provision spreads the burden beyond a single household.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0011|car-essential": [
+   {
+    "id": "R:xoi0011:car-essential#1",
+    "text": "I plan daily trips around a car being available.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0011|occasional-car-use": [
+   {
+    "id": "R:xoi0011:occasional-car-use#1",
+    "text": "I can cover routine trips without a car and borrow one for exceptions.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0011|car-free": [
+   {
+    "id": "R:xoi0011:car-free#1",
+    "text": "I want all my regular destinations reachable without driving.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0018|hire-outside-help": [
+   {
+    "id": "R:xoi0018:hire-outside-help#1",
+    "text": "I would trade some income for time the household can spend together.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0019|make-at-home": [
+   {
+    "id": "R:xoi0019:make-at-home#1",
+    "text": "Making something myself lets me adapt it to this home.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0019|buy-ready-made": [
+   {
+    "id": "R:xoi0019:buy-ready-made#1",
+    "text": "I prefer to spend my time elsewhere and pay for the finished item.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0028|animal-centered": [
+   {
+    "id": "R:xoi0028:animal-centered#1",
+    "text": "I build meals around animal foods and plan the sides afterward.",
+    "source": "research"
+   }
+  ],
+  "oikoscapades|xoi0032|public-provision": [
+   {
+    "id": "R:xoi0032:public-provision#1",
+    "text": "I want access to help to depend on need even when someone has few local connections.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0031|voluntary-gift": [
+   {
+    "id": "R:xvo0031:voluntary-gift#1",
+    "text": "I value the relationship most when both people freely choose it.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0031|designated-role": [
+   {
+    "id": "R:xvo0031:designated-role#1",
+    "text": "Mentoring should be expected only of people assigned time and responsibility for it.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0006|polymath": [
+   {
+    "id": "R:xvo0006:polymath#1",
+    "text": "I want to develop specialist depth in several fields.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0006|generalist": [
+   {
+    "id": "R:xvo0006:generalist#1",
+    "text": "I value being able to join up work across fields.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0006|t-shaped": [
+   {
+    "id": "R:xvo0006:t-shaped#1",
+    "text": "I want one deep specialty and enough breadth to collaborate across disciplines.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0007|field-or-mobile": [
+   {
+    "id": "R:xvo0007:field-or-mobile#1",
+    "text": "I prefer going where the work is, whether that is a client site or a changing landscape.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0014|employee": [
+   {
+    "id": "R:xvo0014:employee#1",
+    "text": "I want an employer to carry the operating risk.",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0014:employee#2",
+    "text": "I want a job that gives me paid time away from work",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0014:employee#3",
+    "text": "I want employer support when family or medical needs interrupt my earnings.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0014|independent-contractor": [
+   {
+    "id": "R:xvo0014:independent-contractor#1",
+    "text": "I prefer choosing clients and negotiating each engagement.",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0014:independent-contractor#2",
+    "text": "I want to decide when to take on work rather than inherit a fixed schedule",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0014:independent-contractor#3",
+    "text": "I would give up some earnings to keep control of my hours",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0014|business-owner": [
+   {
+    "id": "R:xvo0014:business-owner#1",
+    "text": "I want responsibility for building and directing the enterprise.",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0014:business-owner#2",
+    "text": "I want to be my own boss",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0014:business-owner#3",
+    "text": "I want a business I can organize around the hours I choose",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0041|one-full-time-role": [
+   {
+    "id": "R:xvo0041:one-full-time-role#1",
+    "text": "I want sustained attention on one role.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0041|one-part-time-role": [
+   {
+    "id": "R:xvo0041:one-part-time-role#1",
+    "text": "I want time reserved for commitments outside work.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0041|portfolio": [
+   {
+    "id": "R:xvo0041:portfolio#1",
+    "text": "I like variety across several concurrent roles.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0040|government": [
+   {
+    "id": "R:xvo0040:government#1",
+    "text": "I want to deliver a public mandate.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0040|nonprofit": [
+   {
+    "id": "R:xvo0040:nonprofit#1",
+    "text": "I want a mission to guide how surplus is used.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0040|commercial": [
+   {
+    "id": "R:xvo0040:commercial#1",
+    "text": "I want customers to decide whether the work is worth funding.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0025|narrow-range": [
+   {
+    "id": "R:xvo0025:narrow-range#1",
+    "text": "Shared success should lift everyone together.",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0025:narrow-range#2",
+    "text": "I want to protect cooperation when contributions are hard to compare",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0025:narrow-range#3",
+    "text": "I do not want unexplained pay gaps to make people feel undervalued",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0025|wide-range": [
+   {
+    "id": "R:xvo0025:wide-range#1",
+    "text": "I would allow large differences to attract hard-to-find skills.",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0025:wide-range#2",
+    "text": "I want extra output to earn extra pay",
+    "source": "research"
+   },
+   {
+    "id": "R:xvo0025:wide-range#3",
+    "text": "I want highly productive people to have a reason to join",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0042|individual-pay": [
+   {
+    "id": "R:xvo0042:individual-pay#1",
+    "text": "Named figures let colleagues examine disparities directly.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0042|salary-bands": [
+   {
+    "id": "R:xvo0042:salary-bands#1",
+    "text": "Ranges make progression clearer while preserving privacy.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0042|confidential-pay": [
+   {
+    "id": "R:xvo0042:confidential-pay#1",
+    "text": "I want control over who knows my earnings.",
+    "source": "research"
+   }
+  ],
+  "vocapades|xvo0037|maintain-or-execute": [
+   {
+    "id": "R:xvo0037:maintain-or-execute#1",
+    "text": "I like keeping an established service dependable day after day.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0005|strong": [
+   {
+    "id": "R:xfa0005:strong#1",
+    "text": "I find the evidence persuasive across the outcomes I care about.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfa0005:strong#2",
+    "text": "holders point to controlled human trials with real effects, from early time-restricted feeding improving insulin sensitivity and blood pressure without weight loss to fasting-mimicking cycles lowering IGF-1",
+    "source": "research"
+   },
+   {
+    "id": "R:xfa0005:strong#3",
+    "text": "clinicians can point to named trials, not testimonials, when they recommend a protocol",
+    "source": "research"
+   },
+   {
+    "id": "R:xfa0005:strong#4",
+    "text": "waiting for perfect evidence while metabolic disease spreads is itself a decision with costs.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0005|limited": [
+   {
+    "id": "R:xfa0005:limited#1",
+    "text": "I find evidence persuasive for a few specific claims.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfa0005:limited#2",
+    "text": "animal data are strong and human data are genuinely coming, but headline claims run ahead of both",
+    "source": "research"
+   },
+   {
+    "id": "R:xfa0005:limited#3",
+    "text": "the biggest weight-loss trials find the window adds little beyond calorie restriction, which is a mixed verdict, not a vindication",
+    "source": "research"
+   },
+   {
+    "id": "R:xfa0005:limited#4",
+    "text": "small, short trials in selected volunteers cannot yet support therapy claims for the general public.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0005|weak": [
+   {
+    "id": "R:xfa0005:weak#1",
+    "text": "I would need stronger comparisons before accepting the claims.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0006|water-alone": [
+   {
+    "id": "R:xfa0006:water-alone#1",
+    "text": "I value a simple boundary with no exceptions.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0006|noncaloric-drinks": [
+   {
+    "id": "R:xfa0006:noncaloric-drinks#1",
+    "text": "I draw the boundary at energy intake.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0006|limited-food": [
+   {
+    "id": "R:xfa0006:limited-food#1",
+    "text": "I judge a modified fast by the purpose of the observance.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0007|decisive": [
+   {
+    "id": "R:xfa0007:decisive#1",
+    "text": "Concern about dehydration settles the question for me.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0007|context-dependent": [
+   {
+    "id": "R:xfa0007:context-dependent#1",
+    "text": "I consider the circumstances before weighing that concern.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0007|secondary": [
+   {
+    "id": "R:xfa0007:secondary#1",
+    "text": "I give the ritual meaning more weight in my judgment.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0030|physical-intake": [
+   {
+    "id": "R:xfa0030:physical-intake#1",
+    "text": "I draw a boundary at consuming anything.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0030|conduct": [
+   {
+    "id": "R:xfa0030:conduct#1",
+    "text": "I consider conduct such as gossip a breach of the observance.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0010|under-a-day": [
+   {
+    "id": "R:xfa0010:under-a-day#1",
+    "text": "I think of a recurring window within a day.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0010|one-to-under-two-days": [
+   {
+    "id": "R:xfa0010:one-to-under-two-days#1",
+    "text": "I think of an interval that spans at least one full day.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0010|two-days-or-longer": [
+   {
+    "id": "R:xfa0010:two-days-or-longer#1",
+    "text": "I think of an extended observance spanning several days.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0017|separate-guidance": [
+   {
+    "id": "R:xfa0017:separate-guidance#1",
+    "text": "I want the guidance to address cycle-related concerns directly.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0017|common-guidance": [
+   {
+    "id": "R:xfa0017:common-guidance#1",
+    "text": "I prefer one framework with individual circumstances handled separately.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0034|separate-sections": [
+   {
+    "id": "R:xfa0034:separate-sections#1",
+    "text": "I want readers to find advice explicitly addressed to their stage of life.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0034|integrated-guidance": [
+   {
+    "id": "R:xfa0034:integrated-guidance#1",
+    "text": "I prefer relevant cautions alongside each general point.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0019|duration": [
+   {
+    "id": "R:xfa0019:duration#1",
+    "text": "I want guidance to explain how the preceding interval matters.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0019|individual-risk": [
+   {
+    "id": "R:xfa0019:individual-risk#1",
+    "text": "I want the discussion to include nutritional history and other personal factors.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0019|clinical-assessment": [
+   {
+    "id": "R:xfa0019:clinical-assessment#1",
+    "text": "I want clear guidance on when to seek professional assessment.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0025|persistent-hunger": [
+   {
+    "id": "R:xfa0025:persistent-hunger#1",
+    "text": "The effort of coping with hunger stands out most.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0025|waves-of-hunger": [
+   {
+    "id": "R:xfa0025:waves-of-hunger#1",
+    "text": "I remember hunger coming and going.",
+    "source": "research"
+   }
+  ],
+  "fastcapades|xfa0025|little-hunger": [
+   {
+    "id": "R:xfa0025:little-hunger#1",
+    "text": "I remember long stretches without thinking about food.",
+    "source": "research"
+   }
+  ],
+  "flexcapades|xfl0033|branch-takes-priority": [
+   {
+    "id": "R:xfl0033:branch-takes-priority#1",
+    "text": "I rely on a broad limit to cover every topic beneath it.",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0033:branch-takes-priority#2",
+    "text": "a branch Limit rules out whole territories in one tap, and limits are the ratings with consequences",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0033:branch-takes-priority#3",
+    "text": "a branch Limit beating a topic Favorite is the safety property the whole tree exists to guarantee — no stray favourite can reopen a closed territory",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0033:branch-takes-priority#4",
+    "text": "gating at the branch matches how limits actually feel, as regions, not items",
+    "source": "research"
+   },
+   {
+    "id": "R:xfl0033:branch-takes-priority#5",
+    "text": "it also makes the limit auditable, one visible hub instead of a scatter of leaf marks.",
+    "source": "research"
+   }
+  ],
+  "flexcapades|xfl0033|allow-explicit-exceptions": [
+   {
+    "id": "R:xfl0033:allow-explicit-exceptions#1",
+    "text": "I want to mark an exception without reopening the whole branch.",
+    "source": "research"
+   }
+  ],
+  "flexcapades|xfl0012|during-or-across-stages": [
+   {
+    "id": "R:xfl0012:during-or-across-stages#1",
+    "text": "I want live help as the discussion develops.",
+    "source": "research"
+   }
+  ],
+  "flexcapades|xfl0012|i-skip-the-write-up": [
+   {
+    "id": "R:xfl0012:i-skip-the-write-up#1",
+    "text": "I prefer to keep the conversation spontaneous.",
+    "source": "research"
+   }
+  ],
+  "flexcapades|xfl0017|by-layer": [
+   {
+    "id": "R:xfl0017:by-layer#1",
+    "text": "I want to share a rating while keeping accompanying notes private.",
+    "source": "research"
+   }
+  ],
+  "flexcapades|xfl0025|privacy-objection": [
+   {
+    "id": "R:xfl0025:privacy-objection#1",
+    "text": "I would avoid a shared preference display because a small group can reveal individual choices.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0001|skepticism": [
+   {
+    "id": "R:xph0001:skepticism#1",
+    "text": "If every stopping point needs further support, suspending judgment may be warranted.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0019|classical-logic": [
+   {
+    "id": "R:xph0019:classical-logic#1",
+    "text": "I rely on excluded middle and ordinary classical consequence.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0019|paraconsistent-logic": [
+   {
+    "id": "R:xph0019:paraconsistent-logic#1",
+    "text": "I need to reason with inconsistent information without deriving everything.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0019|intuitionistic-logic": [
+   {
+    "id": "R:xph0019:intuitionistic-logic#1",
+    "text": "I want a constructive justification before accepting a disjunction.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0004|dualism": [
+   {
+    "id": "R:xph0004:dualism#1",
+    "text": "I take mental and physical properties to be irreducibly different in kind.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0005|hard-incompatibilism": [
+   {
+    "id": "R:xph0005:hard-incompatibilism#1",
+    "text": "Neither causal necessity nor randomness gives me the kind of control required for free will.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0024|personal-theism": [
+   {
+    "id": "R:xph0024:personal-theism#1",
+    "text": "I understand divinity as a personal presence active in the world.",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:personal-theism#2",
+    "text": "the world's existence, order, and fine structure call for a ground beyond the world — contingency arguments ask why there is anything, and theism answers with a necessary being rather than a brute stop",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:personal-theism#3",
+    "text": "religious experience, across cultures, is data a naturalist must discount wholesale to dismiss",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:personal-theism#4",
+    "text": "the moral argument adds a second front — objective obligation, if it is real, fits a personal ground of value better than an impersonal universe that issues no commands.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0024|atheism": [
+   {
+    "id": "R:xph0024:atheism#1",
+    "text": "I do not affirm the existence of any deity.",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:atheism#2",
+    "text": "the evidence offered for a God beyond the world is, on inspection, explainable without one, and Ockham's razor then does its work",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:atheism#3",
+    "text": "the problem of evil — the scale and distribution of suffering — is positive evidence against an omnipotent, benevolent person, not merely an absence of evidence for one",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:atheism#4",
+    "text": "divine hiddenness is the companion argument — a perfectly loving God would leave evidence clearer than this to creatures whose eternal fate turned on finding it.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0024|pantheism": [
+   {
+    "id": "R:xph0024:pantheism#1",
+    "text": "I identify divinity with reality as a whole.",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:pantheism#2",
+    "text": "God as the world itself — Spinoza's Deus sive Natura — keeps the reverence and unity theists seek without a person beyond nature issuing commands",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:pantheism#3",
+    "text": "the divine is the totality's necessity and intelligibility, encountered directly",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:pantheism#4",
+    "text": "Einstein's professed cosmic religious feeling is the modern witness — awe at the universe's rational order as a religious attitude needing no personal deity.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0024|deism": [
+   {
+    "id": "R:xph0024:deism#1",
+    "text": "I affirm a creator without ongoing intervention.",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:deism#2",
+    "text": "a creator inferred from nature's rational order, who does not intervene, fits both the design evidence and the observed absence of miracles — the Enlightenment's settlement between science and faith",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:deism#3",
+    "text": "deism asks religion to live on what reason can actually show",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0024:deism#4",
+    "text": "the view also explains religious diversity without favouritism — a non-intervening creator predicts many human religions and no verified revelation, which is what we find.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0009|constructivism": [
+   {
+    "id": "R:xph0009:constructivism#1",
+    "text": "I think justified moral principles arise from a suitable procedure of practical reasoning.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0013|equality": [
+   {
+    "id": "R:xph0013:equality#1",
+    "text": "Equal standing creates a presumption of equal shares.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0013|priority-to-need": [
+   {
+    "id": "R:xph0013:priority-to-need#1",
+    "text": "A unit of help matters most to someone who lacks necessities.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0013|contribution": [
+   {
+    "id": "R:xph0013:contribution#1",
+    "text": "Rewarding contributions recognizes the work behind shared resources.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0013|fair-procedure": [
+   {
+    "id": "R:xph0013:fair-procedure#1",
+    "text": "I give weight to an allocation procedure everyone can contest on equal terms.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0031|retribution": [
+   {
+    "id": "R:xph0031:retribution#1",
+    "text": "Proportionate consequences recognize responsibility.",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0031:retribution#2",
+    "text": "wrongs create a moral ledger that only proportional desert settles — retribution respects the wrongdoer as an agent answerable for choices, where rehabilitation alone treats them as a patient",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0031:retribution#3",
+    "text": "victims, too, are owed the public statement that the wrong mattered",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0031:retribution#4",
+    "text": "Kant's version is the uncompromising form — even a society dissolving tomorrow must first execute the last murderer, lest justice itself be traded away.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0031|restoration": [
+   {
+    "id": "R:xph0031:restoration#1",
+    "text": "Repairing harm gives those affected a direct voice.",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0031:restoration#2",
+    "text": "crime wounds relationships and communities, and rehabilitation, healing, and reconciliation repair what punishment merely records",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0031:restoration#3",
+    "text": "restorative practice's recidivism and victim-satisfaction record in the programmes studied is the pole's empirical brief",
+    "source": "research"
+   },
+   {
+    "id": "R:xph0031:restoration#4",
+    "text": "Zehr's founding question reframes the whole topic — not what law was broken and what punishment fits, but who was harmed and what would repair it.",
+    "source": "research"
+   }
+  ],
+  "philoscapades|xph0031|prevention": [
+   {
+    "id": "R:xph0031:prevention#1",
+    "text": "Reducing future harm should guide the response.",
+    "source": "research"
    }
   ]
  },
@@ -114219,6 +113318,216 @@
    "xch0036",
    "xpr0002",
    "xpr0021"
+  ]
+ },
+ "batch6Appropriateness20261220": {
+  "editorialReasonIds": [
+   "R:xli0007:departure-from-a-standard#1",
+   "R:xli0007:shared-grammar-with-variable-rules#1",
+   "R:xli0013:interference-costs#1",
+   "R:xli0036:functional-universals#1",
+   "R:xli0015:archive-only#1",
+   "R:xli0019:living-languages-first#1",
+   "R:xli0038:mutual-intelligibility#1",
+   "R:xli0038:community-identity#1",
+   "R:xli0038:institutional-standard#1",
+   "R:xli0022:a-language-in-its-own-right#1",
+   "R:xli0029:translation-first#1",
+   "R:xli0033:continuity#1",
+   "R:xli0033:a-divide#1",
+   "R:xli0041:understanding#1",
+   "R:xli0041:simulation#1",
+   "R:xli0034:shared-structure#1",
+   "R:xli0034:spatial-grammar#1",
+   "R:xte0024:civil-liability#1",
+   "R:xte0024:licensing#1",
+   "R:xte0024:treaty-inspections#1",
+   "R:xte0034:cap-use#1",
+   "R:xte0034:price-the-impact#1",
+   "R:xte0034:ordinary-tariffs#1",
+   "R:xte0038:prohibit#1",
+   "R:xte0038:restrict#1",
+   "R:xte0038:permit#1",
+   "R:xte0037:no-exceptional-access#1",
+   "R:xte0037:metadata-by-warrant#1",
+   "R:xte0037:content-by-warrant#1",
+   "R:xte0036:only-legal-obligations#1",
+   "R:xte0036:prevent-harm#1",
+   "R:xte0036:cultivate-discussion#1",
+   "R:xte0040:utility-regulation#1",
+   "R:xte0040:leave-intact#1",
+   "R:xte0022:energy-and-materials#1",
+   "R:xte0022:software-and-information#1",
+   "R:xoi0001:cooperative-ownership#1",
+   "R:xoi0007:nearby-separate-homes#1",
+   "R:xoi0009:public-or-community-care#1",
+   "R:xoi0011:car-essential#1",
+   "R:xoi0011:occasional-car-use#1",
+   "R:xoi0011:car-free#1",
+   "R:xoi0018:hire-outside-help#1",
+   "R:xoi0019:make-at-home#1",
+   "R:xoi0019:buy-ready-made#1",
+   "R:xoi0028:animal-centered#1",
+   "R:xoi0032:public-provision#1",
+   "R:xvo0031:duty#1",
+   "R:xvo0031:voluntary-gift#1",
+   "R:xvo0031:designated-role#1",
+   "R:xvo0006:polymath#1",
+   "R:xvo0006:generalist#1",
+   "R:xvo0006:t-shaped#1",
+   "R:xvo0006:deep-specialist#1",
+   "R:xvo0007:field-or-mobile#1",
+   "R:xvo0014:employee#1",
+   "R:xvo0014:independent-contractor#1",
+   "R:xvo0014:business-owner#1",
+   "R:xvo0041:one-full-time-role#1",
+   "R:xvo0041:one-part-time-role#1",
+   "R:xvo0041:portfolio#1",
+   "R:xvo0040:government#1",
+   "R:xvo0040:nonprofit#1",
+   "R:xvo0040:commercial#1",
+   "R:xvo0025:narrow-range#1",
+   "R:xvo0025:wide-range#1",
+   "R:xvo0042:individual-pay#1",
+   "R:xvo0042:salary-bands#1",
+   "R:xvo0042:confidential-pay#1",
+   "R:xvo0037:maintain-or-execute#1",
+   "R:xfa0005:strong#1",
+   "R:xfa0005:limited#1",
+   "R:xfa0005:weak#1",
+   "R:xfa0006:water-alone#1",
+   "R:xfa0006:noncaloric-drinks#1",
+   "R:xfa0006:limited-food#1",
+   "R:xfa0007:decisive#1",
+   "R:xfa0007:context-dependent#1",
+   "R:xfa0007:secondary#1",
+   "R:xfa0030:physical-intake#1",
+   "R:xfa0030:intentional-eating#1",
+   "R:xfa0030:conduct#1",
+   "R:xfa0010:under-a-day#1",
+   "R:xfa0010:one-to-under-two-days#1",
+   "R:xfa0010:two-days-or-longer#1",
+   "R:xfa0017:separate-guidance#1",
+   "R:xfa0017:common-guidance#1",
+   "R:xfa0034:separate-sections#1",
+   "R:xfa0034:integrated-guidance#1",
+   "R:xfa0019:duration#1",
+   "R:xfa0019:individual-risk#1",
+   "R:xfa0019:clinical-assessment#1",
+   "R:xfa0025:persistent-hunger#1",
+   "R:xfa0025:waves-of-hunger#1",
+   "R:xfa0025:little-hunger#1",
+   "R:xfl0003:two-lines-one-puck-each#1",
+   "R:xfl0003:one-number-is-enough#1",
+   "R:xfl0033:branch-takes-priority#1",
+   "R:xfl0033:allow-explicit-exceptions#1",
+   "R:xfl0005:cross-play#1",
+   "R:xfl0005:straight-talk#1",
+   "R:xfl0005:circle-minus-indaba#1",
+   "R:xfl0012:after#1",
+   "R:xfl0012:before#1",
+   "R:xfl0012:during-or-across-stages#1",
+   "R:xfl0012:i-skip-the-write-up#1",
+   "R:xfl0017:by-topic#1",
+   "R:xfl0017:by-person#1",
+   "R:xfl0017:by-layer#1",
+   "R:xfl0025:privacy-objection#1",
+   "R:xph0001:skepticism#1",
+   "R:xph0019:classical-logic#1",
+   "R:xph0019:paraconsistent-logic#1",
+   "R:xph0019:intuitionistic-logic#1",
+   "R:xph0004:dualism#1",
+   "R:xph0005:hard-incompatibilism#1",
+   "R:xph0024:personal-theism#1",
+   "R:xph0024:atheism#1",
+   "R:xph0024:pantheism#1",
+   "R:xph0024:deism#1",
+   "R:xph0009:constructivism#1",
+   "R:xph0013:equality#1",
+   "R:xph0013:priority-to-need#1",
+   "R:xph0013:contribution#1",
+   "R:xph0013:fair-procedure#1",
+   "R:xph0031:retribution#1",
+   "R:xph0031:restoration#1",
+   "R:xph0031:prevention#1"
+  ],
+  "baseline": "2f76ce47d80ceff23a6382848f96999075d14544",
+  "superseded": [
+   "xfa0005",
+   "xfa0006",
+   "xfa0007",
+   "xfa0010",
+   "xfa0013",
+   "xfa0017",
+   "xfa0019",
+   "xfa0025",
+   "xfa0030",
+   "xfa0033",
+   "xfl0012",
+   "xfl0017",
+   "xfl0019",
+   "xfl0020",
+   "xfl0024",
+   "xfl0025",
+   "xfl0027",
+   "xfl0028",
+   "xfl0030",
+   "xli0007",
+   "xli0013",
+   "xli0015",
+   "xli0019",
+   "xli0022",
+   "xli0029",
+   "xli0033",
+   "xli0034",
+   "xli0036",
+   "xli0038",
+   "xli0039",
+   "xoi0001",
+   "xoi0007",
+   "xoi0009",
+   "xoi0011",
+   "xoi0018",
+   "xoi0019",
+   "xoi0028",
+   "xoi0032",
+   "xph0001",
+   "xph0002",
+   "xph0004",
+   "xph0005",
+   "xph0009",
+   "xph0013",
+   "xph0016",
+   "xph0019",
+   "xph0022",
+   "xph0024",
+   "xte0022",
+   "xte0024",
+   "xte0034",
+   "xte0035",
+   "xte0036",
+   "xte0037",
+   "xte0038",
+   "xte0039",
+   "xte0040",
+   "xvo0006",
+   "xvo0007",
+   "xvo0014",
+   "xvo0025",
+   "xvo0031",
+   "xvo0032",
+   "xvo0036",
+   "xvo0037",
+   "xvo0038"
+  ],
+  "added": [
+   "xfa0034",
+   "xfl0033",
+   "xli0041",
+   "xph0031",
+   "xvo0040",
+   "xvo0041",
+   "xvo0042"
   ]
  }
 }

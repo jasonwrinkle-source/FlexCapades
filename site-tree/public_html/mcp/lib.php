@@ -2515,7 +2515,7 @@ function cap_ratings_file(): string {
    or an older one) must never be read back or exported as if it meant
    the new question. The row stays in the private file as archive;
    reads skip it. New rows stamp the current taxonomy version. */
-const CAP_TAXONOMY_VERSION = '2026-12-19.1';
+const CAP_TAXONOMY_VERSION = '2026-12-20.1';
 const CAP_NOUS_ARCHIVED_TOPICS = [
     'xno0002' => true, 'xno0008' => true, 'xno0010' => true,
     'xno0030' => true, 'xno0035' => true, 'xno0040' => true,
@@ -2728,6 +2728,37 @@ function cap_is_archived_sex_labels_row(array $row): bool {
 
 
 // Retain original rows for rollback. Never reinterpret pre-repair marks.
+const CAP_BATCH6_ARCHIVED_TOPICS = [
+    'linguacapades' => ['xli0007', 'xli0013', 'xli0015', 'xli0019', 'xli0022', 'xli0029', 'xli0033', 'xli0034', 'xli0036', 'xli0038', 'xli0039'],
+    'techcapades' => ['xte0022', 'xte0024', 'xte0034', 'xte0035', 'xte0036', 'xte0037', 'xte0038', 'xte0039', 'xte0040'],
+    'oikoscapades' => ['xoi0001', 'xoi0007', 'xoi0009', 'xoi0011', 'xoi0018', 'xoi0019', 'xoi0028', 'xoi0032'],
+    'vocapades' => ['xvo0006', 'xvo0007', 'xvo0014', 'xvo0025', 'xvo0031', 'xvo0032', 'xvo0036', 'xvo0037', 'xvo0038'],
+    'fastcapades' => ['xfa0005', 'xfa0006', 'xfa0007', 'xfa0010', 'xfa0013', 'xfa0017', 'xfa0019', 'xfa0025', 'xfa0030', 'xfa0033'],
+    'flexcapades' => ['xfl0012', 'xfl0017', 'xfl0019', 'xfl0020', 'xfl0024', 'xfl0025', 'xfl0027', 'xfl0028', 'xfl0030'],
+    'philoscapades' => ['xph0001', 'xph0002', 'xph0004', 'xph0005', 'xph0009', 'xph0013', 'xph0016', 'xph0019', 'xph0022', 'xph0024'],
+];
+// Historical rows stay on disk. Never reassign a retired pole.
+function cap_batch6_reading(array $row): ?array {
+    if (is_string($row['taxonomy_version'] ?? null) && $row['taxonomy_version'] >= '2026-12-20.1') return $row;
+    $skin = $row['skin'] ?? '';
+    $id = $row['topic_id'] ?? '';
+    if (in_array($id, CAP_BATCH6_ARCHIVED_TOPICS[$skin] ?? [], true)) return null;
+    if ($skin !== 'flexcapades' || !in_array($id, ['xfl0023','xfl0026'], true)) return $row;
+    $drop = $id === 'xfl0023' ? 'dont-care' : 'not-my-question';
+    $clean = [];
+    foreach (['advocacy','receptivity'] as $side) {
+        $bag = $row['stance'][$side] ?? null;
+        if (!is_array($bag) || array_key_exists('line', $bag)) continue;
+        unset($bag[$drop], $bag['intensity']);
+        $values = array_filter($bag, 'is_numeric');
+        if ($values) $clean[$side] = $bag + ['intensity' => max(array_map('abs', $values))];
+    }
+    if (!$clean) return null;
+    $row['stance'] = $clean;
+    unset($row['receipt']);
+    return $row;
+}
+
 const CAP_BATCH3_ARCHIVED_TOPICS = [
     'dancecapades' => ['xda0020', 'xda0047', 'xda0069', 'xda0049', 'xda0054', 'xda0055', 'xda0076', 'xda0082', 'xda0083', 'xda0044', 'xda0045'],
     'simulcapades' => ['xsi0010', 'xsi0017', 'xsi0019', 'xsi0022', 'xsi0029', 'xsi0030', 'xsi0033', 'xsi0035', 'xsi0039', 'xsi0064', 'xsi0018'],
@@ -2792,6 +2823,8 @@ function cap_read_ratings(?string $profileUuid, int $limit = 200): array {
         if (cap_is_archived_sex_labels_row($row)) continue;
         if (cap_is_archived_batch5_row($row)) continue;
         if (cap_is_archived_batch3_row($row)) continue;
+        $row = cap_batch6_reading($row);
+        if ($row === null) continue;
         $out[] = $row;
     }
     return $limit > 0 ? array_slice($out, -$limit) : $out;

@@ -7224,6 +7224,8 @@
             var parts = receiptRatingParts(t.rating, labels);
             if (!parts.length) return; // unrated: absent, never neutral
             rated++;
+            if (opts.skin === "flexcapades" && /^xfl[0-9]{4}$/.test(t.id))
+                lines.push("advisory: " + t.id + " | For Jason’s review only. No settings changed.");
             lines.push("topic: " + t.id + " | " + (t.label || t.id) + " | " + parts.join(" | "));
         });
         (opts.comments || []).forEach(function (c) {

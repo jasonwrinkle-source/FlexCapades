@@ -335,6 +335,9 @@ function export_block(?string $profileUuid, ?string $skinFilter,
         $lines[] = 'map: ' . $e['map'];
         $lines[] = 'topic_id: ' . $e['topic_id'];
         $lines[] = 'topic_name: ' . $e['topic_name'];
+        if ($e['map'] === 'flexcapades' && preg_match('/^xfl[0-9]{4}$/D', $e['topic_id'])) {
+            $lines[] = 'advisory: For Jason to review. No automatic changes to defaults, configuration or order.';
+        }
         if ($e['recorded_at']) $lines[] = 'recorded_at: ' . $e['recorded_at'];
         if ($e['advocacy'] !== null) $lines[] = 'advocacy: ' . json_encode($e['advocacy']);
         if ($e['receptivity'] !== null) $lines[] = 'receptivity: ' . json_encode($e['receptivity']);
