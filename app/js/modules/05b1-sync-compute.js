@@ -21,7 +21,7 @@
                 const rec = {
                     id: id, label: meta.label, branch: meta.branch, limiters: limiters, groupLimited: limiters.length > 0,
                     playOutcome: "none", conversationCounts: !1, relevantPlayPairs: 0, relevantConvPairs: 0,
-                    pairOutcomes: [], strength: null, flags: flags
+                    pairOutcomes: [], strength: null, comboStrength: null, flags: flags
                 };
                 topics.push(rec), topicsById[id] = rec;
                 if (rec.groupLimited) return void (rec.playOutcome = "limit-blocked");
@@ -33,25 +33,41 @@
                     const mCount = relPlay.filter(pr => "match" === pr.topicsById[id].outcome).length,
                         cCount = relPlay.filter(pr => "match" === pr.topicsById[id].outcome || "curious-fit" === pr.topicsById[id].outcome).length;
                     rec.playOutcome = mCount > relPlay.length / 2 ? "match" : cCount > relPlay.length / 2 ? "curious-fit" : "mismatched";
-                    /* Group strength = the WEAKEST MEMBER's strength
-                       (owner ruling, 2026-11-30, replacing the weakest
-                       PAIR): each member is measured by their weakest
-                       relevant pairing, and the group's strength is the
-                       minimum over members. Two members who would never
-                       pair off in group activity no longer set the number
-                       between themselves; every member must still be well
-                       served by somebody. The per-pair records above are
-                       unchanged. In a two-person cast this coincides with
-                       the old pair minimum. */
-                    const memberMin = new Map();
+                    /* Group strength = min-of-bests (owner ruling,
+                       2026-12-01; alignment build ordered 2026-12-20):
+                       each member is measured by their BEST relevant
+                       pairing ("well served by somebody"), and the
+                       group's strength is the minimum over members.
+                       The previous construction took each member's
+                       weakest pairing first, which collapses to the
+                       weakest pair overall — a weak pairing between
+                       two members who are each well served by others
+                       no longer sets the number. Members with no
+                       relevant pairing carrying a strength are left
+                       out, as before. The per-pair records above are
+                       unchanged. In a two-person cast this coincides
+                       with the pair strength. memberBests and
+                       limitingMember travel with the number so a
+                       quoted group strength can show its spread and
+                       who limits it (two disconnected pairs can each
+                       look well served with no bridge between them). */
+                    const memberBest = new Map();
                     relPlay.forEach(pr => {
                         const s = pr.topicsById[id].strength;
                         if (null === s) return;
                         [pr.i, pr.j].forEach(m => {
-                            if (!memberMin.has(m) || s < memberMin.get(m)) memberMin.set(m, s);
+                            if (!memberBest.has(m) || s > memberBest.get(m)) memberBest.set(m, s);
                         });
                     });
-                    rec.strength = memberMin.size ? Math.min(...memberMin.values()) : null;
+                    rec.memberBests = [...memberBest.entries()]
+                        .sort((a, b) => a[0] - b[0])
+                        .map(([m, best]) => ({
+                            name: profiles[m].name || `Profile ${m + 1}`, best: best
+                        }));
+                    rec.strength = memberBest.size ? Math.min(...memberBest.values()) : null;
+                    rec.limitingMember = rec.memberBests.length
+                        ? rec.memberBests.reduce((lo, mb) => mb.best < lo.best ? mb : lo).name
+                        : null;
                 }
                 if (relConv.length) rec.conversationCounts = relConv.filter(pr => pr.topicsById[id].countClass).length > relConv.length / 2;
                 /* Play KF / Play MS group entries (six-scores
@@ -195,10 +211,22 @@
                         rec.debateKFEntry = gRole.enemy * gRole.debate;
                         rec.debateMSEntry = gRole.enemy;
                         const strong = poleMembers.every(m => m.intensity > sxClamp(35 - m.heat, 0, 85));
+                        /* Combo score is its own field, never rec.strength:
+                           strength is min-of-bests by owner ruling
+                           (2026-12-01) for every topic, pole or not.
+                           The whole-cast combo construction (every pole
+                           has its own person) answers a different
+                           question, so it travels as comboStrength
+                           beside roleCross/roleStraight instead of
+                           overwriting the ruled number. Null when the
+                           combo does not play (aversion/opposed/no
+                           cross), so a quoted combo is always a real
+                           combo. */
+                        rec.comboStrength = null;
                         if (gRole.aversion || gRole.opposed || !(playWeight > 0) || !(gRole.cross > 0)) rec.playOutcome = "mismatched";
                         else {
                             rec.playOutcome = strong && gRole.cross >= .5 ? "match" : "curious-fit";
-                            rec.strength = Math.round(gRole.cross * playWeight * 100);
+                            rec.comboStrength = Math.round(gRole.cross * playWeight * 100);
                         }
                     }
                     /* Line topics in a cast: no flanks and no poles,
