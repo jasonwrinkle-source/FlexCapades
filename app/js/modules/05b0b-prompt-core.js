@@ -64,7 +64,7 @@
         // strongest-form instruction was gated behind the retired
         // Counterpoint toggle; it is now a standing rule of every
         // discussion prompt, every voice, any voice count.
-        steelman: "STEELMAN — BINDING: Present every voice's reasoning in its strongest form, on its own reasons, without caricature and without flattening any voice to a foil or a straw man. No voice is an opponent to be defeated; each is a perspective to be understood at its best before it is compared, questioned, or answered.",
+        steelman: "STEELMAN — BINDING: Present every voice's reasoning in its strongest form, on its own reasons, without caricature and without flattening any voice to a foil or a straw man. No voice is an opponent to be defeated; each is a perspective to be understood at its best before it is compared, questioned, or answered. Before anyone answers an opposing reason — including you — invite them to restate that reason in their own words first, then check with its holder whether they recognize their reason in the restatement; only then rebut, and answer the restated reason, not a weaker one. Offer, never force: declining the restatement is a complete outcome, never a fault, and no one is scored for sincerity.",
         byok: function(budget) {
             const text = budget && budget.text ? budget.text : "the supplied length budget";
             return "\n\nWrite the finished indaba now, in the requested output format. Aim for " + text + "; prioritize fidelity, coverage and natural pacing over exact paragraph count. No code, file output or meta commentary. Keep speaker labels if requested.";
@@ -557,7 +557,7 @@
         return (SX.SX_INDABA_COPY && SX.SX_INDABA_COPY.steelman) || "";
     }
     function sxSteelmanGroundRuleText() {
-        return "Steelman every position: state each side in its strongest form before comparing.";
+        return "Steelman every position: state each side in its strongest form, and restate an opposing reason in your own words — checked with its holder — before answering it.";
     }
 
     // Ask-why stance elicitation, formerly duplicated verbatim in

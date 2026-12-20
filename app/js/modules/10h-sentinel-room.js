@@ -1784,7 +1784,7 @@
             "The host stores it as a private note (existing notes infrastructure), never as canonical map content. Malformed markers fail closed; never claim it saved unless the host result confirms.",
             stateText ? "\nCURRENT ROOM STATE (host-supplied; completion/values appear only where disclosure permits):\n" + stateText : "",
             "Participants may cast a silent democratic nudge — stay, next, or a suggested topic. Room state carries aggregate counts (names only for voters who opted in to group rating sharing and are not Veiled). Weigh the nudge when choosing whether to stay or move; it never moves the widget by itself, and never name who voted which way unless the state itself names them.",
-            "Conversational counters ride room state / room_status: steering against the original agenda, silence clocks, speaker-identification balance, aggregate shared-rating movement per flank, explicit say-that-again counts, unasked topics, and activity counters. Use them to pace and to invite quiet seats in by name where the state names them — invitation, never obligation; silence is not a position and a private response is invisible to the clocks. Deviation from the agenda is neutral information, not a fault. Movement is aggregate and sharers-only; never attribute it to a person, speaker, or reason, and never claim causation. Activity counters count acts, never emotion: never name an emotion for a participant from them, and never use safety signals as engagement data. A vetoed topic is counted only — never resurface it. PAUSE: anyone may pause you with the Pause button or by saying \"pause\" — stop mid-thought, hold your place and the current topic, say nothing new, and do not advance the agenda while conversational_counters.pause.paused is true (room and silence clocks hold too). On resume (\"go on\", the pauser, or the host resuming over), first give a one-line recap of your last point, then continue from where you stopped. Never name or shame who paused; pause count/duration are pacing data only."
+            "Conversational counters ride room state / room_status: steering against the original agenda, silence clocks, speaker-identification balance, aggregate shared-rating movement per flank, explicit say-that-again counts, unasked topics, activity counters, steelman offered/restated counts, a deference-pattern invitation signal, and pace signals. STEELMAN IN THE ROOM: before a participant answers an opposing reason, invite them to restate that reason in their own words and check its holder recognizes it; only then let the rebuttal proceed, answering the restated reason. Offer, never force — declining is complete, and the counters record only that an offer/restatement happened (host-marked), never the words and never a sincerity judgement. DEFERENCE: when conversational_counters.deference signals invite-quiet-seats, name it only as an open invitation (use its invitation wording), never as an accusation and never singling anyone out; quiet is not deference and passing is complete. PACE: follow conversational_counters.pace as tact — slow down and recap on repair clusters or repeated pauses, consider advancing when Next leans clear, invite or recap after long quiet, deepen when Stay leans; counters only, never a reading of feelings. Use them to pace and to invite quiet seats in by name where the state names them — invitation, never obligation; silence is not a position and a private response is invisible to the clocks. Deviation from the agenda is neutral information, not a fault. Movement is aggregate and sharers-only; never attribute it to a person, speaker, or reason, and never claim causation. Activity counters count acts, never emotion: never name an emotion for a participant from them, and never use safety signals as engagement data. A vetoed topic is counted only — never resurface it. PAUSE: anyone may pause you with the Pause button or by saying \"pause\" — stop mid-thought, hold your place and the current topic, say nothing new, and do not advance the agenda while conversational_counters.pause.paused is true (room and silence clocks hold too). On resume (\"go on\", the pauser, or the host resuming over), first give a one-line recap of your last point, then continue from where you stopped. Never name or shame who paused; pause count/duration are pacing data only."
         ].join("\n");
     }
 
@@ -6502,6 +6502,11 @@
             }
             else if (t.matches("[data-room-nudge-clear]")) sendNudge("clear");
             else if (t.matches("[data-room-repair]")) sendRepairSignal();
+            else if (t.matches("[data-room-steelman-offered]")) markSteelman("offered");
+            else if (t.matches("[data-room-steelman-completed]")) markSteelman("completed");
+            else if (t.matches("[data-room-followup-schedule]")) scheduleFollowup();
+            else if (t.matches("[data-room-followup-cancel]")) cancelFollowup(t.getAttribute("data-room-followup-cancel"));
+            else if (t.matches("[data-room-followup-return]")) recordFollowupReturn(t.getAttribute("data-room-followup-return"));
             else if (t.matches("[data-room-pause]")) sendPauseRequest("pause");
             else if (t.matches("[data-room-resume]")) sendPauseRequest("resume");
             else if (t.matches("[data-room-breakout-start]")) startBreakout();
@@ -7545,6 +7550,13 @@
         if (!s.applyReasonHighlights(msg)) {
             return Promise.resolve({ ok: false, error: "stale-reason-highlight", highlights: msg });
         }
+        // Discussed-flag linkage (edges 2026-12-20): count only.
+        convRecord(function (ledger) {
+            var discussed = (msg.reasons || []).filter(function (r) {
+                return r && r.state === "discussed";
+            }).length;
+            if (discussed) ledger.recordReasonsDiscussed({ count: discussed });
+        });
         updateReasonPanel();
         return broadcastReasonHighlights(s.reasonHighlights[msg.topicId] || {
             topicId: msg.topicId, mode: "clear", reasons: [], seq: msg.seq, source: msg.source
@@ -8775,6 +8787,159 @@
             status((e && e.error) || "Signal could not send.", true);
             return { ok: false, error: (e && e.error) || "send-failed" };
         });
+    }
+    /* Conversation edges (Jason 2026-12-20): steelman marking is
+       host/facilitator only and counters only — the restatement
+       words are never stored, nobody is scored, declining is
+       complete and uncounted. Follow-up check-ins are opt-in,
+       host-scheduled, and live only on this host device: no
+       server push, no message to anyone; they surface when the
+       host next opens the app or a room, and cancel deletes. */
+    function markSteelman(state) {
+        var s = ui.session;
+        if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) {
+            status("Only the host marks steelman offers/restatements.", true);
+            return Promise.resolve({ ok: false, error: "not-host" });
+        }
+        var discussed = 0;
+        var hl = s.focus && s.reasonHighlights[s.focus.topicId];
+        if (hl && Array.isArray(hl.reasons)) {
+            discussed = hl.reasons.filter(function (r) {
+                return r && r.state === "discussed";
+            }).length;
+        }
+        convRecord(function (ledger) {
+            ledger.recordSteelman({ state: state,
+                topicId: s.focus ? s.focus.topicId : null,
+                discussedReasonCount: state === "completed" ? discussed : 0 });
+        });
+        status(state === "offered"
+            ? "Steelman offer counted. Invite the restatement in their own words, checked with its holder, before any rebuttal."
+            : "Restatement counted — only the count; the words are not stored.");
+        renderLive(true);
+        return Promise.resolve({ ok: true });
+    }
+    var FOLLOWUP_KEY = "sx-followup-checkins-v1";
+    function followupApi() {
+        return typeof window !== "undefined" && window.SX
+            ? window.SX.sxFollowupCheckins : null;
+    }
+    function loadFollowups() {
+        try {
+            var raw = sxLocalStore().get(FOLLOWUP_KEY);
+            var rows = raw ? JSON.parse(raw) : [];
+            return Array.isArray(rows) ? rows.slice(0, 50) : [];
+        } catch (e) { return []; }
+    }
+    function saveFollowups(rows) {
+        try {
+            sxLocalStore().set(FOLLOWUP_KEY,
+                JSON.stringify((rows || []).slice(0, 50)));
+        } catch (e) { /* host-device storage unavailable */ }
+    }
+    function scheduleFollowup() {
+        var s = ui.session, api = followupApi();
+        if (!s || s.role !== "host" || !api) {
+            status("Only the host schedules follow-up check-ins, on this device.", true);
+            return Promise.resolve({ ok: false, error: "not-host" });
+        }
+        var days = [];
+        if (ui.root && ui.root.querySelector("[data-room-followup-2d]:checked")) days.push(2);
+        if (ui.root && ui.root.querySelector("[data-room-followup-7d]:checked")) days.push(7);
+        var consent = !!(ui.root &&
+            ui.root.querySelector("[data-room-followup-consent]:checked"));
+        var ledger = convLedger(s);
+        var close = ledger ? ledger.closeOut(Date.now()) : null;
+        var rec = api.createRecord({ consent: consent, days: days,
+            roomSkin: roomSkin(s),
+            topicsFocused: close ? close.topics_focused : 0,
+            baselineMovement: close ? close.movement_totals_by_flank : {} });
+        if (!rec) {
+            status("Follow-up needs your explicit consent tick and at least one of 2 or 7 days. Nothing was scheduled.", true);
+            return Promise.resolve({ ok: false, error: "consent-or-days" });
+        }
+        var rows = loadFollowups(); rows.push(rec); saveFollowups(rows);
+        status("Follow-up check-in scheduled on this host device only (" +
+            days.join(" and ") + " days). No server push and no message is sent — it surfaces here and in your host stats when due. Cancel any time below.");
+        renderLive(true);
+        return Promise.resolve({ ok: true, id: rec.id });
+    }
+    function cancelFollowup(id) {
+        var api = followupApi();
+        if (!api || !id) return Promise.resolve({ ok: false });
+        saveFollowups(api.cancelRecord(loadFollowups(), id));
+        status("Follow-up check-in cancelled and deleted from this device.");
+        renderLive(true);
+        return Promise.resolve({ ok: true });
+    }
+    function recordFollowupReturn(id) {
+        var s = ui.session, api = followupApi();
+        if (!s || s.role !== "host" || !api) return Promise.resolve({ ok: false });
+        var rows = loadFollowups();
+        var rec = rows.filter(function (r) { return r.id === id; })[0];
+        if (!rec) return Promise.resolve({ ok: false, error: "not-found" });
+        var due = api.dueRecords([rec], Date.now());
+        var day = due.length ? rec.days.filter(function (d, i) {
+            return rec.due_at[i] <= Date.now() &&
+                !(rec.returns || []).some(function (r) { return r.day === d; });
+        })[0] : rec.days.filter(function (d) {
+            return !(rec.returns || []).some(function (r) { return r.day === d; });
+        })[0];
+        var ledger = convLedger(s);
+        var close = ledger ? ledger.closeOut(Date.now()) : null;
+        var admitted = Object.keys(s.members || {}).filter(function (mid) {
+            return s.members[mid] && s.members[mid].admitted &&
+                !memberConsoleOnly(s, mid);
+        }).length;
+        var ret = api.recordReturn(rec, { day: day,
+            returnedSeats: admitted,
+            currentMovement: close ? close.movement_totals_by_flank : {} });
+        if (!ret) {
+            status("That follow-up return was already recorded.", true);
+            return Promise.resolve({ ok: false, error: "already-recorded" });
+        }
+        saveFollowups(rows);
+        status("Follow-up return recorded in aggregate only: " +
+            ret.returned_seats + " seats back, " +
+            ret.drift.total_changes +
+            " aggregate shared-rating changes since the baseline. No names, no private or Veiled material.");
+        renderLive(true);
+        return Promise.resolve({ ok: true, ret: ret });
+    }
+    function followupHtml(s) {
+        if (!s || s.role !== "host") return "";
+        var api = followupApi();
+        var rows = loadFollowups();
+        var due = api ? api.dueRecords(rows, Date.now()) : [];
+        var html = '<div data-room-followup style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
+            '<p class="safety-hint" style="margin-top:0"><strong>Steelman + follow-up (host only)</strong> — counters only; restatement words are never stored and nobody is scored.</p>' +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn" data-room-steelman-offered title="Count that a restate-in-your-own-words invitation was offered before a rebuttal. Declining is complete and uncounted.">Steelman offered</button>' +
+            '<button type="button" class="action-btn" data-room-steelman-completed title="Count a completed restatement the holder recognized. Only the count is kept.">Restated ✓</button></div>' +
+            '<p class="safety-hint">Follow-up check-in days later is opt-in and host-device only: no server push, no message sent to anyone — it surfaces on this device when due, and you can cancel any time. Drift and return are aggregate counts only; private and Veiled material never enters.</p>' +
+            '<div class="safety-row">' +
+            '<label class="safety-pre-item"><input type="checkbox" data-room-followup-consent> <span>I consent to schedule</span></label>' +
+            '<label class="safety-pre-item"><input type="checkbox" data-room-followup-2d> <span>in 2 days</span></label>' +
+            '<label class="safety-pre-item"><input type="checkbox" data-room-followup-7d checked> <span>in 7 days</span></label>' +
+            '<button type="button" class="action-btn" data-room-followup-schedule>Schedule follow-up</button></div>';
+        if (due.length) {
+            html += '<p class="safety-hint"><strong>Follow-up due</strong> on this device (' +
+                due.length + '). Reopen the conversation, then record the aggregate return.</p>';
+        }
+        rows.forEach(function (r) {
+            var when = (r.due_at || []).map(function (d) {
+                return new Date(d).toLocaleDateString();
+            }).join(", ");
+            var done = (r.returns || []).length;
+            html += '<div class="safety-row"><span class="safety-hint">Follow-up ' +
+                esc(r.room_skin || "") + " · due " + esc(when) +
+                (done ? " · returns recorded " + done : "") + '</span>' +
+                '<button type="button" class="action-btn" data-room-followup-return="' +
+                esc(r.id) + '">Record return (aggregate)</button>' +
+                '<button type="button" class="action-btn" data-room-followup-cancel="' +
+                esc(r.id) + '">Cancel</button></div>';
+        });
+        return html + "</div>";
     }
     function pauseGateSpeech(paused) {
         // Stop facilitator speech mid-thought: suspend the bridge
@@ -11759,6 +11924,7 @@
         if (pausedNow) html += '<span class="safety-hint">Paused — thinking time is not silence.</span>';
         if (mine) html += '<button type="button" class="action-btn" data-room-nudge-clear>Clear my nudge</button>';
         html += '</div><div data-room-nudge-tally>' + nudgeTallyHtml(s) + "</div></div>";
+        html += followupHtml(s);
         return html;
     }
     function updateNudgePanel() {

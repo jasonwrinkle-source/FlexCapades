@@ -272,7 +272,9 @@ foreach (['conv_floor_turns','conv_identified_seconds','conv_pace_votes',
           'conv_shared_rating_changes','conv_repair_signals',
           'conv_outside_agenda','conv_wandering','conv_vetoed',
           'conv_agenda_covered','conv_agenda_original',
-          'conv_comments_typed','conv_comments_dictated'] as $convCol) {
+          'conv_comments_typed','conv_comments_dictated',
+          'conv_steelman_offered','conv_steelman_completed',
+          'conv_reasons_discussed_linked','conv_deference_invite'] as $convCol) {
     if (!in_array($convCol, $roomCloseCols, true)) {
         $db->exec('ALTER TABLE room_close_stats ADD COLUMN ' . $convCol . ' INTEGER');
     }
@@ -557,7 +559,7 @@ if ($action === 'survey') {
         $convInt = function ($k) use ($conv, $convOk) {
             return $convOk ? max(0, min(100000, intval($conv[$k] ?? 0))) : 0;
         };
-        $stmt = $db->prepare('INSERT INTO room_close_stats (uuid, skin, room_size, facilitator_type, operation, completion, duration_seconds, topics_focused, catalog_version, conv_floor_turns, conv_identified_seconds, conv_pace_votes, conv_shared_rating_changes, conv_repair_signals, conv_outside_agenda, conv_wandering, conv_vetoed, conv_agenda_covered, conv_agenda_original, conv_comments_typed, conv_comments_dictated) VALUES (:uuid, :skin, :room_size, :facilitator_type, :operation, :completion, :duration_seconds, :topics_focused, :catalog_version, :cft, :cis, :cpv, :csrc, :crs, :coa, :cw, :cv, :cac, :cao, :cct, :ccd)');
+        $stmt = $db->prepare('INSERT INTO room_close_stats (uuid, skin, room_size, facilitator_type, operation, completion, duration_seconds, topics_focused, catalog_version, conv_floor_turns, conv_identified_seconds, conv_pace_votes, conv_shared_rating_changes, conv_repair_signals, conv_outside_agenda, conv_wandering, conv_vetoed, conv_agenda_covered, conv_agenda_original, conv_comments_typed, conv_comments_dictated, conv_steelman_offered, conv_steelman_completed, conv_reasons_discussed_linked, conv_deference_invite) VALUES (:uuid, :skin, :room_size, :facilitator_type, :operation, :completion, :duration_seconds, :topics_focused, :catalog_version, :cft, :cis, :cpv, :csrc, :crs, :coa, :cw, :cv, :cac, :cao, :cct, :ccd, :cso, :csc, :crdl, :cdi)');
         $stmt->bindValue(':uuid', $uuid, SQLITE3_TEXT);
         $stmt->bindValue(':skin', normalizeSkinId($input['skin'] ?? '', $PREFIX_TO_SKIN), SQLITE3_TEXT);
         $stmt->bindValue(':room_size', max(0, min(500, intval($input['room_size'] ?? 0))), SQLITE3_INTEGER);
@@ -579,6 +581,10 @@ if ($action === 'survey') {
         $stmt->bindValue(':cao', $convInt('agenda_topics_original'), SQLITE3_INTEGER);
         $stmt->bindValue(':cct', $convInt('comments_typed'), SQLITE3_INTEGER);
         $stmt->bindValue(':ccd', $convInt('comments_dictated'), SQLITE3_INTEGER);
+        $stmt->bindValue(':cso', $convInt('steelman_offered'), SQLITE3_INTEGER);
+        $stmt->bindValue(':csc', $convInt('steelman_completed'), SQLITE3_INTEGER);
+        $stmt->bindValue(':crdl', $convInt('reasons_discussed_linked'), SQLITE3_INTEGER);
+        $stmt->bindValue(':cdi', $convInt('deference_invite_signal'), SQLITE3_INTEGER);
         $stmt->execute();
         echo json_encode(['ok' => true, 'action' => 'room_close_logged']);
     } else {

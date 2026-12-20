@@ -154,7 +154,10 @@
                          "vetoed_count","revisits","identified_seconds_total","floor_turns",
                          "transfers_while_held","comments_typed","comments_dictated",
                          "pace_votes","shared_rating_changes","repair_signals",
-                         "agenda_never_focused_count","suggested_never_focused_count"]
+                         "agenda_never_focused_count","suggested_never_focused_count",
+                         "steelman_offered","steelman_completed",
+                         "reasons_discussed_linked","deference_invite_signal",
+                         "pause_count","pause_seconds"]
                         .forEach(function (k) {
                             conv[k] = (conv[k] || 0) + Math.max(0, Number(c[k]) || 0);
                         });
@@ -171,7 +174,21 @@
                     var h = hostStats();
                     if (!h.rooms) { el.textContent = "No rooms hosted on this device yet."; return; }
                     var mix = function (m) { return Object.keys(m || {}).map(function (k) { return k + " " + m[k]; }).join(", "); };
-                    el.textContent = h.rooms + " rooms hosted · " + (h.attendance || 0) +
+                    var fuDue = 0;
+                    try {
+                        var fuRows = JSON.parse(SexcapadesRuntime.Storage.local.get("sx-followup-checkins-v1") || "[]");
+                        if (Array.isArray(fuRows)) fuDue = fuRows.filter(function (r) {
+                            return r && !r.cancelled && r.consent === true &&
+                                (r.due_at || []).some(function (due, i) {
+                                    return due <= Date.now() &&
+                                        !(r.returns || []).some(function (ret) { return ret.day === r.days[i]; });
+                                });
+                        }).length;
+                    } catch (e) { fuDue = 0; }
+                    el.textContent = (fuDue
+                        ? "Follow-up check-in due on this device (" + fuDue +
+                          ") — open a room as host to record the aggregate return or cancel. No server push sent this; it lives only here. "
+                        : "") + h.rooms + " rooms hosted · " + (h.attendance || 0) +
                         " admitted seats total · " + Math.round((h.duration || 0) / 60) +
                         " minutes · " + (h.topics || 0) + " topics focused" +
                         (h.agendaSteps ? " of " + h.agendaSteps + " agenda steps" : "") +
@@ -184,7 +201,9 @@
                               (h.conversational.pace_votes || 0) + " pace votes, " +
                               (h.conversational.repair_signals || 0) + " say-that-again signals, agenda covered " +
                               (h.conversational.agenda_topics_covered || 0) + " of " +
-                              (h.conversational.agenda_topics_original || 0) + " original topics."
+                              (h.conversational.agenda_topics_original || 0) + " original topics, " +
+                              (h.conversational.steelman_completed || 0) + " steelman restatements of " +
+                              (h.conversational.steelman_offered || 0) + " offered."
                             : "") +
                         " Your rooms only, kept on this device; no content, no one else's data.";
                 } catch (e) { window.SX.sxErrLog("host-stats", e); }

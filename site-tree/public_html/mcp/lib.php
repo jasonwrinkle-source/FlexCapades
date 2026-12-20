@@ -2198,7 +2198,7 @@ function cap_host_conversational_counters(array &$store, array $room, string $ro
     $raw = $body['conversational_counters'] ?? null;
     if (!is_array($raw) || ($raw['kind'] ?? '') !== 'conversational_counters') {
         return ['_code' => 400, 'error' => 'invalid_conversational_counters',
-            'error_description' => 'host_conversational_counters needs conversational_counters {kind: conversational_counters, seq, steering, silence, airtime, movement, repair, unasked, activity_counters}'];
+            'error_description' => 'host_conversational_counters needs conversational_counters {kind: conversational_counters, seq, steering, silence, airtime, movement, repair, unasked, activity_counters, steelman, deference, pace}'];
     }
     $clean = cap_sanitize_conv_value($raw, 0);
     if (!is_array($clean)) {
@@ -2217,6 +2217,13 @@ function cap_host_conversational_counters(array &$store, array $room, string $ro
             foreach ($clean['movement']['by_topic'] as $tid => $entry) {
                 if (is_array($entry) && ($entry['skin'] ?? '') === 'sexcapades') {
                     unset($clean['movement']['by_topic'][$tid]);
+                }
+            }
+        }
+        if (is_array($clean['steelman']['by_topic'] ?? null)) {
+            foreach ($clean['steelman']['by_topic'] as $tid => $entry) {
+                if (is_array($entry) && ($entry['skin'] ?? '') === 'sexcapades') {
+                    unset($clean['steelman']['by_topic'][$tid]);
                 }
             }
         }

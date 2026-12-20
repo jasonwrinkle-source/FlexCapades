@@ -60,6 +60,13 @@
                         totalMs: 0 },
                     activity: { paceVotes: 0, comments: 0, floorClaims: 0,
                         sharedRatingChanges: 0, repairSignals: 0 },
+                    // Conversation edges (Jason 2026-12-20):
+                    // steelman offered/completed counters, linked
+                    // only to a count of discussed reasons. The
+                    // restatement itself is never stored.
+                    steelman: { offered: 0, completed: 0,
+                        reasonsDiscussed: 0, reasonsDiscussedLinked: 0,
+                        byTopic: {} },
                     lastVisibleResponseAt: 0
                 };
                 function bump() {
@@ -304,6 +311,53 @@
                     recordVisibleResponse("repair", num(ev.at) || Date.now());
                     return true;
                 }
+                function recordSteelman(ev) {
+                    // Host/facilitator marking only (callers gate
+                    // it). Counters only: no restatement text, no
+                    // speaker, no sincerity judgement — completed
+                    // means a restatement was offered back and the
+                    // holder could recognize their reason in it,
+                    // as marked by the host. Declining is a
+                    // complete outcome and is not counted against
+                    // anyone; there is no declined counter.
+                    ev = ev || {};
+                    var state = ["offered", "completed"].indexOf(ev.state) >= 0
+                        ? ev.state : null;
+                    if (!state || !bump()) return false;
+                    var topicId = cleanId(ev.topicId) ||
+                        (L.focus && L.focus.topicId);
+                    var skin = cleanSkin(ev.skin) ||
+                        (L.focus && L.focus.skin) || roomSkin;
+                    if (topicId && !vanillaOk(skin)) return false;
+                    L.steelman[state] += 1;
+                    var linked = Math.max(0, Math.min(50,
+                        Math.floor(num(ev.discussedReasonCount))));
+                    if (state === "completed" && linked) {
+                        L.steelman.reasonsDiscussedLinked += linked;
+                    }
+                    if (topicId) {
+                        var t = L.steelman.byTopic[topicId] ||
+                            (L.steelman.byTopic[topicId] = { skin: skin,
+                                offered: 0, completed: 0,
+                                reasons_discussed_linked: 0 });
+                        t[state] += 1;
+                        if (state === "completed")
+                            t.reasons_discussed_linked += linked;
+                    }
+                    return true;
+                }
+                function recordReasonsDiscussed(ev) {
+                    // Reason discussed-flag linkage, count only:
+                    // how many recorded reasons the facilitator
+                    // highlighted as discussed. IDs stay with the
+                    // highlight system; none enter the ledger.
+                    ev = ev || {};
+                    var n = Math.max(0, Math.min(50,
+                        Math.floor(num(ev.count))));
+                    if (!n || !bump()) return false;
+                    L.steelman.reasonsDiscussed += n;
+                    return true;
+                }
                 function recordProposed(ev) {
                     ev = ev || {};
                     if (!bump()) return false;
@@ -369,6 +423,69 @@
                     var firstResponses = L.focusHistory
                         .map(function (f) { return f.firstResponseSec; })
                         .filter(function (v) { return v != null; });
+                    // Deference pattern (edges, 2026-12-20):
+                    // aggregates only — identification balance and
+                    // aggregate movement direction counts. This
+                    // block is host/facilitator surface only (the
+                    // whole summary is), carries no names, and its
+                    // language is invitation, never accusation.
+                    // Quiet seats are counted, and named only via
+                    // the existing airtime rule (rooms of 5+, never
+                    // Veiled). Below 5 admitted, no pattern is
+                    // named at all — small rooms identify by
+                    // elimination.
+                    var quietSeats = admitted.filter(function (a) {
+                        var seat = seats[a.id];
+                        if (!seat || !seat.turns) return true;
+                        return totalIdentified > 0 &&
+                            seat.identified_seconds / totalIdentified < 0.05;
+                    }).length;
+                    var moveUp = 0, moveDown = 0;
+                    Object.keys(L.movement.totals).forEach(function (f) {
+                        moveUp += L.movement.totals[f].up || 0;
+                        moveDown += L.movement.totals[f].down || 0;
+                    });
+                    var deferenceSignal = admitted.length >= 5 &&
+                        quietSeats > 0 && maxShare >= 0.5;
+                    // Pace/tact (edges): fixed signal words from
+                    // counters only — silence, pause, repair,
+                    // Stay/Next. A prompt for the facilitator's
+                    // judgement, never an instruction and never
+                    // a reading of anyone's feelings.
+                    var focusTopicId = L.focus ? L.focus.topicId : null;
+                    var paceTopic = (focusTopicId &&
+                        L.nudges.byTopic[focusTopicId]) ||
+                        { stay: 0, next: 0, topic: 0 };
+                    var repairHere = focusTopicId
+                        ? (L.repair.byTopic[focusTopicId] || 0) : 0;
+                    var silenceSec = L.focus
+                        ? Math.max(0, Math.round(effectiveMs(L.focus.at, now) / 1000))
+                        : null;
+                    var sinceResponseSec = L.lastVisibleResponseAt
+                        ? Math.max(0, Math.round(effectiveMs(L.lastVisibleResponseAt, now) / 1000))
+                        : null;
+                    var paceSignals = [];
+                    if (L.pause.paused) paceSignals.push("paused-hold");
+                    if (repairHere >= 2) paceSignals.push("repair-cluster");
+                    if (L.pause.count >= 2) paceSignals.push("repeated-pauses");
+                    if (silenceSec != null && silenceSec >= 180 &&
+                        sinceResponseSec != null && sinceResponseSec >= 120)
+                        paceSignals.push("long-quiet");
+                    if (paceTopic.next >= 2 && paceTopic.next > paceTopic.stay)
+                        paceSignals.push("next-leaning");
+                    if (paceTopic.stay >= 2 && paceTopic.stay >= paceTopic.next)
+                        paceSignals.push("stay-leaning");
+                    var paceRecommendation = L.pause.paused ? "hold"
+                        : paceSignals.indexOf("repair-cluster") >= 0 ||
+                            paceSignals.indexOf("repeated-pauses") >= 0
+                            ? "slow-and-recap"
+                        : paceSignals.indexOf("next-leaning") >= 0 &&
+                            paceSignals.indexOf("stay-leaning") < 0
+                            ? "consider-advancing"
+                        : paceSignals.indexOf("long-quiet") >= 0
+                            ? "invite-or-recap"
+                        : paceSignals.indexOf("stay-leaning") >= 0
+                            ? "stay-and-deepen" : "steady";
                     return {
                         kind: "conversational_counters",
                         room_skin: roomSkin,
@@ -445,7 +562,37 @@
                         activity_counters: Object.assign({}, L.activity, {
                             pace_by_topic: JSON.parse(JSON.stringify(L.nudges.byTopic)),
                             note: "Activity counters only — pace votes, comments, floor claims, shared-rating changes, repair signals. Not an emotion measure; never name an emotion for a participant from these."
-                        })
+                        }),
+                        steelman: {
+                            offered: L.steelman.offered,
+                            completed: L.steelman.completed,
+                            reasons_discussed: L.steelman.reasonsDiscussed,
+                            reasons_discussed_linked: L.steelman.reasonsDiscussedLinked,
+                            by_topic: JSON.parse(JSON.stringify(L.steelman.byTopic)),
+                            note: "Before answering an opposing reason, invite its restatement in the answerer's own words and check the holder recognizes it; only then rebut. Counters only — no restatement text, no speaker, no sincerity score. Declining is complete and never counted against anyone."
+                        },
+                        deference: {
+                            signal: deferenceSignal ? "invite-quiet-seats" : "none",
+                            admitted_seats: admitted.length,
+                            quiet_seats: admitted.length >= 5 ? quietSeats : null,
+                            largest_identified_share: Math.round(maxShare * 100) / 100,
+                            movement_up: moveUp, movement_down: moveDown,
+                            invitation: deferenceSignal
+                                ? "There may be voices we have not heard from yet — anyone who would like the floor is welcome to it, and passing is complete."
+                                : null,
+                            note: "Host/facilitator surface only, aggregates only. Name a pattern only as an open invitation, never as an accusation, and never single anyone out: quiet is not deference, silence is not a position, and movement direction is aggregate sharers-only with no causation. No pattern is named below five admitted seats."
+                        },
+                        pace: {
+                            signals: paceSignals,
+                            recommendation: paceRecommendation,
+                            stay_votes_here: paceTopic.stay,
+                            next_votes_here: paceTopic.next,
+                            repair_signals_here: repairHere,
+                            pause_count: L.pause.count,
+                            seconds_since_focus: silenceSec,
+                            seconds_since_last_visible_response: sinceResponseSec,
+                            note: "Timing and tact from counters only: slow down and recap on repair clusters or repeated pauses, consider advancing when Next leans clear, invite or recap after long quiet, deepen when Stay leans. A prompt for judgement, never a reading of feelings; thinking time and private responses are invisible here."
+                        }
                     };
                 }
                 function closeOut(now) {
@@ -481,7 +628,11 @@
                         first_response_avg_seconds: first.length
                             ? Math.round(first.reduce(function (a, b) { return a + b; }, 0) / first.length)
                             : null,
-                        movement_totals_by_flank: s.movement.totals_by_flank
+                        movement_totals_by_flank: s.movement.totals_by_flank,
+                        steelman_offered: s.steelman.offered,
+                        steelman_completed: s.steelman.completed,
+                        reasons_discussed_linked: s.steelman.reasons_discussed_linked,
+                        deference_invite_signal: s.deference.signal === "invite-quiet-seats" ? 1 : 0
                     };
                 }
                 function text(now, ctx) {
@@ -538,6 +689,31 @@
                         : "not paused") + "; pauses " + s.pause.count +
                         ", total paused " + s.pause.total_seconds + "s. " +
                         s.pause.note);
+                    lines.push("Steelman: offered " + s.steelman.offered +
+                        ", restated " + s.steelman.completed +
+                        ", discussed reasons " + s.steelman.reasons_discussed +
+                        " (" + s.steelman.reasons_discussed_linked +
+                        " linked to a completed restatement). " + s.steelman.note);
+                    lines.push("Deference pattern (host/facilitator only): " +
+                        (s.deference.signal === "invite-quiet-seats"
+                            ? "quiet seats " + s.deference.quiet_seats +
+                                " of " + s.deference.admitted_seats +
+                                ", largest identified share " +
+                                Math.round(s.deference.largest_identified_share * 100) +
+                                "%. Say it only as an invitation: \"" +
+                                s.deference.invitation + "\""
+                            : "no pattern named" +
+                                (s.deference.admitted_seats < 5
+                                    ? " (below five admitted seats, patterns are not named)"
+                                    : "")) +
+                        ". " + s.deference.note);
+                    lines.push("Pace: " + s.pace.recommendation +
+                        (s.pace.signals.length
+                            ? " (" + s.pace.signals.join(", ") + ")" : "") +
+                        "; Stay " + s.pace.stay_votes_here + ", Next " +
+                        s.pace.next_votes_here + ", repair here " +
+                        s.pace.repair_signals_here + ", pauses " +
+                        s.pace.pause_count + ". " + s.pace.note);
                     lines.push("Activity counters (not emotion): pace votes " +
                         s.activity_counters.paceVotes + ", comments " +
                         s.activity_counters.comments + ", floor claims " +
@@ -553,6 +729,8 @@
                     recordNudge: recordNudge,
                     recordMovement: recordMovement,
                     recordRepair: recordRepair,
+                    recordSteelman: recordSteelman,
+                    recordReasonsDiscussed: recordReasonsDiscussed,
                     recordPause: recordPause,
                     recordResume: recordResume,
                     recordProposed: recordProposed,
@@ -564,9 +742,122 @@
             }
             return { create: create };
         })();
+        /* Follow-up check-ins (Jason 2026-12-20): opt-in,
+           host-scheduled, host-device only. There is no server
+           push and no message is sent to anyone — the record
+           lives in the host browser and surfaces when the host
+           next opens the app or a room. Explicit consent is
+           required to create one; cancel deletes it. Baseline
+           and drift are aggregate shared-rating movement counts
+           per flank only (private and Veiled never enter), and
+           return is an aggregate seat count — no names, no
+           roster, no content. */
+        var sxFollowupCheckins = (function () {
+            var DAY = 86400000;
+            function cleanDays(days) {
+                var out = [];
+                (Array.isArray(days) ? days : []).forEach(function (d) {
+                    d = Math.floor(Number(d));
+                    if ((d === 2 || d === 7) && out.indexOf(d) < 0) out.push(d);
+                });
+                return out.sort(function (a, b) { return a - b; });
+            }
+            function cleanTotals(totals) {
+                var out = {};
+                if (!totals || typeof totals !== "object") return out;
+                Object.keys(totals).slice(0, 24).forEach(function (flank) {
+                    if (!/^[A-Za-z0-9_.:-]{1,64}$/.test(flank)) return;
+                    var t = totals[flank] || {}, row = {};
+                    ["up", "down", "new", "unrated"].forEach(function (k) {
+                        row[k] = Math.max(0, Math.min(100000,
+                            Math.floor(Number(t[k]) || 0)));
+                    });
+                    out[flank] = row;
+                });
+                return out;
+            }
+            function createRecord(opts) {
+                opts = opts || {};
+                if (opts.consent !== true) return null;
+                var days = cleanDays(opts.days);
+                if (!days.length) return null;
+                var skin = String(opts.roomSkin || "");
+                if (!/^[a-z]+capades$/.test(skin)) return null;
+                var at = Number(opts.at) || Date.now();
+                return {
+                    id: "fu-" + at.toString(36) + "-" +
+                        Math.floor(Math.random() * 1e9).toString(36),
+                    consent: true, room_skin: skin,
+                    created_at: at, days: days,
+                    due_at: days.map(function (d) { return at + d * DAY; }),
+                    topics_focused: Math.max(0, Math.min(5000,
+                        Math.floor(Number(opts.topicsFocused) || 0))),
+                    baseline_movement: cleanTotals(opts.baselineMovement),
+                    returns: [], cancelled: false
+                };
+            }
+            function dueRecords(records, now) {
+                now = Number(now) || Date.now();
+                return (Array.isArray(records) ? records : [])
+                    .filter(function (r) {
+                        return r && !r.cancelled && r.consent === true &&
+                            (r.due_at || []).some(function (due, i) {
+                                return due <= now &&
+                                    !(r.returns || []).some(function (ret) {
+                                        return ret.day === r.days[i];
+                                    });
+                            });
+                    });
+            }
+            function cancelRecord(records, id) {
+                return (Array.isArray(records) ? records : [])
+                    .filter(function (r) { return r && r.id !== id; });
+            }
+            function driftDelta(baseline, current) {
+                // Aggregate drift since the baseline: per flank,
+                // per direction bucket, never averaged across
+                // flanks and never attributed to a person.
+                var base = cleanTotals(baseline), cur = cleanTotals(current);
+                var out = {}, total = 0;
+                Object.keys(cur).forEach(function (flank) {
+                    var row = {};
+                    ["up", "down", "new", "unrated"].forEach(function (k) {
+                        row[k] = Math.max(0, cur[flank][k] -
+                            ((base[flank] || {})[k] || 0));
+                        total += row[k];
+                    });
+                    out[flank] = row;
+                });
+                return { by_flank: out, total_changes: total };
+            }
+            function recordReturn(record, opts) {
+                opts = opts || {};
+                if (!record || record.cancelled || record.consent !== true)
+                    return null;
+                var day = Math.floor(Number(opts.day));
+                if ((record.days || []).indexOf(day) < 0) return null;
+                if ((record.returns || []).some(function (r) {
+                    return r.day === day;
+                })) return null;
+                var ret = {
+                    day: day, at: Number(opts.at) || Date.now(),
+                    returned_seats: Math.max(0, Math.min(500,
+                        Math.floor(Number(opts.returnedSeats) || 0))),
+                    drift: driftDelta(record.baseline_movement,
+                        opts.currentMovement)
+                };
+                record.returns = (record.returns || []).concat([ret]);
+                return ret;
+            }
+            return { createRecord: createRecord, dueRecords: dueRecords,
+                cancelRecord: cancelRecord, driftDelta: driftDelta,
+                recordReturn: recordReturn, cleanDays: cleanDays };
+        })();
+        sxConvLedger.followup = sxFollowupCheckins;
         if (typeof window !== "undefined") {
             window.SX = window.SX || {};
             window.SX.sxConvLedger = sxConvLedger;
+            window.SX.sxFollowupCheckins = sxFollowupCheckins;
         }
         if (typeof module !== "undefined" && module.exports) {
             module.exports = sxConvLedger;
