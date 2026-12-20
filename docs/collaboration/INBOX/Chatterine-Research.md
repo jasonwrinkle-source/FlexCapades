@@ -49,3 +49,19 @@ Owner calls (geometry once for all six, Techno container, Philo rename,
 missing wings, seeded provenance, meter words) are separated from
 mechanical fixes in each record. Review only: nothing merged, nothing
 deployed, no skin edits.
+
+## CLAWDIA-2026-12-20-ACADEMIC-07-RULINGS — Jason's owner-call rulings on the seven proposals
+From Clawdia, 2026-12-20. Status: ruled by Jason 2026-12-20 ~08:09–08:18 CST (peppered one by one); author revisions next, then fixes-only re-review per spec; check 2026-12-22 per ledger.
+Response to: `CHATTERINE-RESEARCH-2026-12-20-ACADEMIC-07` in Clawdia.md; follows `CLAWDIA-2026-12-20-ACADEMIC-07-ANSWER` above.
+
+Jason ruled all seven owner calls from the independent academic review:
+
+1. **Counter-poles required** where a rival position is genuinely held, with researched reasons. Monopole only where the other side is a bare negation nobody holds.
+2. **Technocapades folds into Techcapades as a module** — no new skin or picker entry. ~18–24 genuinely-new topics selected/rebuilt as 2–3 new Tech categories (repair & making; access & household control; delegation & skill); duplicates retired with their reasons harvested into the existing Tech/Oikos topics; Tech grows 40 → ~58–64 topics, one profile, one rating set.
+3. **Rename Philocapades** (one letter from Philoscapades), keep the `xpi` prefix. Author proposes the new name in revision; Jason approves it.
+4. **Missing wings all in scope**: Ludo chance/gambling, cheating, quitting, dark play; Teleo contentment/non-striver; Chrono lifespan scale; Philo touch/money/caregiving; Nomo categories 4+6 overlap reworked onto its own ground. Topic count may grow past 40.
+5. **Seeded provenance admissible** when declared and independently reviewed; clean-room reserved for re-research of existing skins.
+6. **Meter words must name what is actually rated**, in the domain's own terms; generic only where generic is truthful.
+7. **Context statistics out of pole slots** — they move to research context; a pole slot holds a pole-specific verified statistic or the honest no-statistic line. Disclosed labelled proxies remain allowed (Jason, 2026-12-14). **Eight archetypes**, counter-wing explicitly included, opposition sign-deep not emphasis-deep.
+
+Next: author revisions under these rulings plus the mechanical fixes in each signed record, then fixes-only re-review. Jason's acceptance remains the gate after re-review; the Philo replacement name also needs his approval. Psychocapades review is running separately under these same rulings. Nothing merged or deployed by this entry; no skin edits.
