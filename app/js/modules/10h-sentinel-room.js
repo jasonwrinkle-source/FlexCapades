@@ -13413,7 +13413,7 @@
                   'Signal Steward about ' + unsignaled.length + ' undiscussed pick' +
                   (unsignaled.length === 1 ? '' : 's') + '</button></p>'
                 : '') +
-            '<details data-room-all-reasons><summary title="Overview only — currently discussed first, earlier next, untouched after. The pole tips above are the main place to tag reasons.">All Reasons</summary>' +
+            '<details data-room-all-reasons><summary title="Overview only, collapsed by default (trial, Jason 2026-12-19) — reasons live under their poles in the widget and a highlighted pole flashes; tap it to surface its highlighted reasons. Currently discussed first, earlier next, untouched after.">All Reasons</summary>' +
             '<div data-room-reason-list>';
         entries.forEach(function (e) {
             var ref = e.ref, group = e.group, reason = e.reason;
@@ -13518,7 +13518,10 @@
         }
         if (panel) panel.setAttribute("data-room-reasons-topic", s.focus.topicId);
         var allReasons = panel && panel.querySelector("[data-room-all-reasons]");
-        if (allReasons && allReasonsWasOpen) allReasons.open = true;
+        // Collapsed by default trial (Jason 2026-12-19): an open
+        // All Reasons survives refreshes on the same topic only;
+        // every new topic starts compacted behind its triangle.
+        if (allReasons && allReasonsWasOpen && sameTopic) allReasons.open = true;
         var list = panel && panel.querySelector("[data-room-reason-list]");
         if (list && anchor) {
             var restored = false;

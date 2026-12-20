@@ -103,3 +103,13 @@ test("facilitator highlight flashes its pole; tap surfaces reasons", () => {
     assert.ok(css.includes("@media (prefers-reduced-motion:reduce)"),
         "reduced motion gets static outline");
 });
+
+test("All Reasons collapsed by default, trial not deletion", () => {
+    const room = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+    assert.ok(room.includes("<details data-room-all-reasons><summary"),
+        "disclosure present, no open attribute by default");
+    assert.ok(room.includes("collapsed by default (trial, Jason 2026-12-19)"),
+        "trial labelled");
+    assert.ok(room.includes("if (allReasons && allReasonsWasOpen && sameTopic) allReasons.open = true;"),
+        "open state survives same-topic refresh only; new topic re-collapses");
+});
