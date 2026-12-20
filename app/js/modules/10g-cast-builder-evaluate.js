@@ -298,7 +298,6 @@
         var panel = document.createElement("section");
         panel.id = "groupBuilderPanel";
         panel.innerHTML =
-            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Setter / Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Sentinel is the live room only. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Stager — room &amp; profiles</h3>' +
             '<div class="stager-top"><div class="stager-top-controls">' +
             '<p data-group-recording-as></p>' +
             /* Start/Join live only here (Jason, 2026-12-19):
@@ -856,6 +855,24 @@
                 });
                 return;
             }
+            var nameEl = t.closest ? t.closest("[data-group-profile-name]") : null;
+            if (nameEl) {
+                /* Clicking a name activates that profile (Ctrl/Cmd
+                   toggles group multi-select), as the removed
+                   Stager chips did; Host/Co-host stay on the
+                   radio/checkbox beside it. */
+                var liEl = nameEl.closest("[data-group-profile-id]");
+                var pid2 = liEl && liEl.getAttribute("data-group-profile-id");
+                var tab2 = pid2 && document.querySelector(
+                    '#profileTabs button[data-view="' + pid2 + '"]');
+                if ((ev.ctrlKey || ev.metaKey) && tab2) {
+                    tab2.dispatchEvent(new MouseEvent("click",
+                        { bubbles: true, ctrlKey: true, metaKey: !!ev.metaKey }));
+                } else if (tab2) tab2.click();
+                else if (pid2 && window.FlexcapadesStore)
+                    window.FlexcapadesStore.setActiveProfileId(pid2);
+                return;
+            }
             if (t.hasAttribute && t.hasAttribute("data-group-add-profile")) {
                 var menu = panel.querySelector("[data-group-add-menu]");
                 if (menu) {
@@ -877,7 +894,7 @@
             if (action) {
                 var target = document.getElementById(action);
                 if (target) { target.click(); status("Opened " + t.textContent + " — the profile lands back here in Stager."); }
-                else status(t.textContent + " is unavailable in this view; the + chip above adds profiles here.");
+                else status(t.textContent + " is unavailable in this view; the + button under Profiles on this device adds profiles here.");
                 return;
             }
         });
@@ -1383,12 +1400,14 @@
         });
     }
 
-    /* Profile chips everywhere (Jason, 2026-12-18): the hypermap
-       tab strip is not supreme — Setter, Scribe and Stager carry
-       the same active-profile chips, same order, draggable to
-       reorder (top is Host), closable, + at the right to add.
-       Chips mirror #profileTabs live and act through it, so
-       there is one order and one active profile everywhere. */
+    /* Profile chips in Setter and Scribe (Jason, 2026-12-18;
+       Stager chips removed 2026-12-20 as redundant — Stager's
+       own Profiles-on-this-device list carries selection, Host
+       radio, Co-host checks, drag order, close and add): same
+       active-profile chips, same order, draggable to reorder
+       (top is Host), closable, + at the right to add. Chips
+       mirror #profileTabs live and act through it, so there is
+       one order and one active profile everywhere. */
     function renderProfileChips() {
         if (typeof document === "undefined") return;
         var tabs = document.getElementById("profileTabs");
@@ -1402,7 +1421,7 @@
                     selected: b.classList.contains("is-multiselected"),
                     about: b.getAttribute("aria-label") || "" };
             });
-        ["sceneScoutProfiles", "negotiationProfiles", "scribeChoiceProfiles"].forEach(function (anchorId) {
+        ["negotiationProfiles", "scribeChoiceProfiles"].forEach(function (anchorId) {
             var anchor = document.getElementById(anchorId);
             if (!anchor || !anchor.parentNode) return;
             var strip = anchor.parentNode.querySelector(

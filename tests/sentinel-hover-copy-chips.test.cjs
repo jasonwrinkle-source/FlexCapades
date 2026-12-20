@@ -9,8 +9,9 @@ assert(!room.includes('Counts go to the host only, sealed, with no name attached
 assert(!html.includes('<p>Step 2 of the other-tab workflow'),'pasteback explanation in tip');
 assert(!html.includes('<small>Only the latest 12 turns'),'recap explanation in tip');
 assert(html.includes('Everyone named has agreed'),'consent stays visible');
-// chips consistent Setter/Scribe/Stager, draggable closable + right, multi-select
-for(const id of ['sceneScoutProfiles','negotiationProfiles','scribeChoiceProfiles'])assert(cast.includes(id),id);
+// chips consistent Setter/Scribe (Stager chips removed 2026-12-20, redundant with its profile list), draggable closable + right, multi-select
+for(const id of ['negotiationProfiles','scribeChoiceProfiles'])assert(cast.includes(id),id);
+assert(!cast.includes('["sceneScoutProfiles"'),'no Stager chips anchor');
 assert(cast.includes('draggable="true" data-chip-profile'),'draggable chips');
 assert(cast.includes('data-chip-close'),'closable chips');
 assert(cast.indexOf('data-chip-add')>cast.indexOf('profiles.map'),'plus at right');

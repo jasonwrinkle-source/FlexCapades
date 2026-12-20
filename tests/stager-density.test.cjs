@@ -26,7 +26,13 @@ assert.match(css, /#groupBuilderPanel \.action-btn\{min-height:34px/);
 
 // Prose moved to tooltips; labels stay.
 assert.match(html, /id="sceneScoutTitle" title="Create the room and show its QR/);
-assert.match(html, /Room &amp; QR · profiles, top is Host/);
+assert.doesNotMatch(html, /Room &amp; QR · profiles, top is Host/,
+  "redundant subtitle dropped 2026-12-20; selector names the view");
+assert.doesNotMatch(js, /Stager — room &amp; profiles/,
+  "redundant in-view heading dropped 2026-12-20");
+assert.doesNotMatch(js, /\["sceneScoutProfiles", "negotiationProfiles"/,
+  "no Stager profile chips; list below carries selection/host/co-host");
+assert.match(js, /data-group-profile-name/, "name click activates profile");
 assert.match(js, /title="Off: open rooms admit to capacity/);
 assert.match(js, /<span>Host approves each joiner first<\/span>/);
 assert.match(js, /title="Off: opt-in sharing with host/);
