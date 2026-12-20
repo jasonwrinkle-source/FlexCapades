@@ -38,7 +38,8 @@ assert.match(host, /__sxSetReasonWeight\(pid, topicId, ref\.reasonId, 100, "manu
 assert.match(host, /container\.__sxRefreshPoleTipReasons/);
 
 // --- Sentinel room: demoted list, Signal outside disclosure, wiring ---
-const roomSrc = read("app/js/modules/10h-sentinel-room.js");
+const roomSrc = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
 assert.ok(!roomSrc.includes("<details data-room-all-reasons>"),
   "All Reasons cut; reasons only in pole tap overlay");
 assert.match(roomSrc, /data-room-signal-reasons/,

@@ -19,7 +19,8 @@ const COMPAT = read("app/js/modules/05-compatibility.js");
 const SCRIBE = read("app/js/modules/05b-scribe.js");
 const PROMPTS = read("app/js/modules/05b2-scribe-prompts.js");
 const SETTER = read("app/js/modules/05d-scene-setter.js");
-const ROOM = read("app/js/modules/10h-sentinel-room.js");
+const ROOM = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
 const RELAY = read("site-tree/public_html/hosted/api/relay.php");
 const MCP = read("site-tree/public_html/mcp/lib.php");
 const MCP_PHP = read("site-tree/public_html/mcp/mcp.php");

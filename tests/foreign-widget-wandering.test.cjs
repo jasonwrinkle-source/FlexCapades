@@ -4,7 +4,8 @@ const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
 const lib = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
 const mcp = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
-const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+  fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
 const host = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
 const companion = fs.readFileSync("app/companion.html", "utf8");
 

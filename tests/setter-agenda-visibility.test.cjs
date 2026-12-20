@@ -7,7 +7,8 @@
 const assert = require("node:assert");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
-const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+  fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
 
 const agenda = room.normalizeAgenda({
   source: "Setter encounter topics",
