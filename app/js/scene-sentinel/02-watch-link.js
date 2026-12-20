@@ -52,6 +52,11 @@
     return gwSubMeta(entry).detail + " [" + tag + "]";
   }
   var GW_DOM_LABELS = ["Not enjoying", "Mixed", "Enjoying", "Loving it"];
+  var sxStore = (SexcapadesRuntime.Storage && SexcapadesRuntime.Storage.local) || {
+    get: function (k) { return window.localStorage.getItem(k); },
+    set: function (k, v) { window.localStorage.setItem(k, v); },
+    remove: function (k) { window.localStorage.removeItem(k); }
+  };
   var gwListenBtn = SexcapadesRuntime.DOM.byId("gwListenToggle"),
       gwListenStatus = SexcapadesRuntime.DOM.byId("gwListenStatus"),
       gwDecodeStatus = SexcapadesRuntime.DOM.byId("gwDecodeStatus"),
@@ -843,7 +848,7 @@
       var saved = false;
       if (typeof api.isSample === "function" && api.isSample(k)) saved = true;
       if (!saved && typeof api.isDirty === "function" && !api.isDirty(k)) saved = true;
-      if (!saved) { try { var stored = JSON.parse(window.localStorage.getItem("sexcapades_2x_remembered_profiles") || "{}"); if (stored && stored.profiles && stored.profiles[k]) saved = true; } catch (e) { window.SX.sxErrLog("02-watch-link:769", e); } }
+      if (!saved) { try { var stored = JSON.parse(sxStore.get("sexcapades_2x_remembered_profiles") || "{}"); if (stored && stored.profiles && stored.profiles[k]) saved = true; } catch (e) { window.SX.sxErrLog("02-watch-link:769", e); } }
       return saved ? gwKeyFromId(rawId) : "";
     } catch (e) { window.SX.sxErrLog("heat-watch-guard", e); return ""; }
   }

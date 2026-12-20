@@ -108,10 +108,21 @@
       },
       size: function () { return activeTimers.size; }
     };
+    var Storage = (function () {
+      function area(name) {
+        return {
+          get: function (key) { return window[name].getItem(key); },
+          set: function (key, value) { window[name].setItem(key, value); },
+          remove: function (key) { window[name].removeItem(key); }
+        };
+      }
+      return { local: area("localStorage"), session: area("sessionStorage") };
+    })();
     window.addEventListener("pagehide", function () { TimerManager.clearAll(); DOM.clear(); });
     window.SexcapadesRuntime = Object.freeze({
       DOM: DOM,
       TimerManager: TimerManager,
+      Storage: Storage,
       setHTML: function (target, html) {
         if (!target) throw new TypeError("setHTML requires a target element.");
         target.innerHTML = String(html == null ? "" : html);

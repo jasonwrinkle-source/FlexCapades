@@ -174,9 +174,20 @@ if (!window.SexcapadesRuntime) {
             clearAll: function() {},
             size: function() { return 0; }
         };
+        var Storage = (function() {
+            function area(name) {
+                return {
+                    get: function(key) { return window[name].getItem(key); },
+                    set: function(key, value) { window[name].setItem(key, value); },
+                    remove: function(key) { window[name].removeItem(key); }
+                };
+            }
+            return { local: area("localStorage"), session: area("sessionStorage") };
+        })();
         window.SexcapadesRuntime = Object.freeze({
             DOM: DOM,
             TimerManager: TimerManager,
+            Storage: Storage,
             setHTML: function(target, html) {
                 if (!target) throw new TypeError("setHTML requires a target element.");
                 target.innerHTML = String(html == null ? "" : html);
@@ -188,6 +199,9 @@ if (!window.SexcapadesRuntime) {
 if (window.SexcapadesRuntime) {
     window.TaxoPolemicsRuntime = window.SexcapadesRuntime;
     window.FlexcapadesRuntime = window.SexcapadesRuntime;
+    if (!window.SX.sxStorage && window.SexcapadesRuntime.Storage) {
+        window.SX.sxStorage = window.SexcapadesRuntime.Storage;
+    }
 }
 if (typeof window !== "undefined") {
     if (!window.SX.SEXCAPADES_LAYOUT_DEFAULTS || typeof window.SX.SEXCAPADES_LAYOUT_DEFAULTS !== "object") {

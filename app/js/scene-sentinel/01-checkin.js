@@ -19,6 +19,11 @@ window.SX.sxInit(function () {
   function syncBtn() { if (typeof window.SX.sxSyncViewButton === "function") window.SX.sxSyncViewButton(); }
 
   var safetyDlg = SexcapadesRuntime.DOM.byId("safetyDialog");
+  var sxStore = (SexcapadesRuntime.Storage && SexcapadesRuntime.Storage.local) || {
+    get: function (k) { return sxStore.get(k); },
+    set: function (k, v) { sxStore.set(k, v); },
+    remove: function (k) { window.localStorage.removeItem(k); }
+  };
   var LS_KEY = "sexcapades_sentinel_v1";
   var GRACE_MS = 120000;
   function nowMs() { return Date.now(); }
@@ -63,9 +68,9 @@ window.SX.sxInit(function () {
       if (!notifSupported()) return;
       if (Notification.permission === 'granted' || Notification.permission === 'denied') return;
       var asked = false;
-      try { asked = localStorage.getItem(NOTIF_ASKED_KEY) === '1'; } catch (e) { window.SX.sxErrLog("notif-storage", e); }
+      try { asked = sxStore.get(NOTIF_ASKED_KEY) === '1'; } catch (e) { window.SX.sxErrLog("notif-storage", e); }
       if (asked) return;
-      try { localStorage.setItem(NOTIF_ASKED_KEY, '1'); } catch (e) { window.SX.sxErrLog("notification-show", e); }
+      try { sxStore.set(NOTIF_ASKED_KEY, '1'); } catch (e) { window.SX.sxErrLog("notification-show", e); }
       Notification.requestPermission().catch(function (e) { window.SX.sxErrLog("notification-show", e); });
     } catch (e) { window.SX.sxErrLog("notification-show", e); }
   }
@@ -82,7 +87,7 @@ window.SX.sxInit(function () {
   if (notifBtn) notifBtn.addEventListener("click", function () {
     try {
       if (!notifSupported()) return;
-      try { localStorage.setItem(NOTIF_ASKED_KEY, '1'); } catch (e) { window.SX.sxErrLog("notif-storage", e); }
+      try { sxStore.set(NOTIF_ASKED_KEY, '1'); } catch (e) { window.SX.sxErrLog("notif-storage", e); }
       Notification.requestPermission().then(function () { renderNotifHint(); }).catch(function (e) { window.SX.sxErrLog("notification-permission", e); });
     } catch (e) { window.SX.sxErrLog("notification-permission", e); }
   });
@@ -102,7 +107,7 @@ window.SX.sxInit(function () {
   var state = defaultState();
   function load() {
     try {
-      var raw = window.localStorage.getItem(LS_KEY);
+      var raw = sxStore.get(LS_KEY);
       if (!raw) return;
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return;
@@ -117,7 +122,7 @@ window.SX.sxInit(function () {
       state = d;
     } catch (e) { window.SX.sxErrLog("sentinel-parse", e); }
   }
-  function save() { try { window.localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { window.SX.sxErrLog("sentinel-storage", e); } }
+  function save() { try { sxStore.set(LS_KEY, JSON.stringify(state)); } catch (e) { window.SX.sxErrLog("sentinel-storage", e); } }
 
   /* ---------------- Safe signal ---------------- */
   var signalBtn = SexcapadesRuntime.DOM.byId("safetySignalButton"), signalMain = SexcapadesRuntime.DOM.byId("safetySignalMain"),
