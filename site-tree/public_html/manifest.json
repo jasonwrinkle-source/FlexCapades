@@ -1,7 +1,7 @@
 {
   "name": "Flexcapades",
   "short_name": "Flexcapades",
-  "description": "An adaptive AI prompt generator that facilitates better conversations \u2014 a room where a conversation can see itself.",
+  "description": "An adaptive AI prompt generator that facilitates better conversations — a room where a conversation can see itself.",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b1014",
