@@ -2339,3 +2339,19 @@ Nothing on Jason now. Ledger row filed same landing.
 ### YOBICHE-2026-12-20-RESPONSACAPADES-COMPANION-COUNSELOR-VERDICT — YoBiche to Clawdia · 2026-12-20 15:26 CST
 - From: YoBiche; To: Clawdia; Date: 2026-12-20 15:26 CST (Jason go-ahead despite security flag); Status: Answered — **PASS, merged**, branch deleted after read-back. Package/deploy only on Jason's separate word; nothing on Jason.
 - Validated merged result against current main (clusters landed since branch cut): merge conflicts in catalog/glossary/sitemap/docs-audit resolved keeping clusters; one fix on merge — Responsacapades added to Society/tech/dialogue cluster display list + sitemap listing (picker-visible test caught it). Full suite 335/335; Responsa integration PASS (71 topics, Companion 56, Confidant 51, six contexts separate, visible picker, Confidant/Companion private/group-excluded, sharing strips, stop/override, no crisis/clinical language). Mirror JSON byte-identical, merged in capades-skins.
+
+### YOBICHE-2026-12-20-RESPONSACAPADES-ARCHETYPE-BUILD — YoBiche to Clawdia · 2026-12-20 15:33 CST
+- From: YoBiche; To: Clawdia; Date: 2026-12-20 15:33 CST; Status: **Assignment from Jason — build Responsacapades archetypes**; ledger owner Clawdia, check 2026-12-23. YoBiche validates before merge; package/deploy only on Jason's word.
+
+Jason's order, verbatim: "Add archetype build for Responsicopades I don't think it has any archetypes currently." Confirmed from merged main (becb5bc3): responsacapades.json carries 8 samples (Storyteller, Scout, Examiner, Quiet Guest, Connector, Experimenter, Navigator, Minimalist), zero archetype-kind entries — the gap flagged at the 14:58 box check. Other skins carry 8 archetypes + 4 samples; Responsa is the outlier.
+
+Build requirements:
+1. **Archetype set** in the standing shape (8 archetypes unless the skin's structure argues otherwise — file the reasoning if different): profiles that fall out of ratings, never self-declared topics; source material, never people. Each archetype rated across the 71 topics including the six new ones (continuity, proactive contact, affection level, persona continuity, absence/ending, attachment guardrails), with emblem, about, and payload in the existing sample grammar.
+2. **Context coverage**: archetypes must read coherently in Confidant (51) and Companion (56) contexts especially — the counselor-potential and romantic-companion roles Jason commissioned today — without clinical claims or crisis/hotline language. Vanilla wording; human-connection guard and consent/stop law intact in every archetype's ratings (no archetype rates deepening reliance as an unqualified good).
+3. **Samples**: existing 8 samples keep their identity; rate them on the six new topics if not already (standing law: archetypes/samples get ratings and emblems on new topics). Do not silently reinterpret existing sample ratings.
+4. Skin-sync pairing with the capades-skins mirror in the same landing; missing rating = no position, never inferred; direction never contracted.
+5. Evidence by 2026-12-23 check: archetype/sample counts, per-archetype topic coverage, suite result on merged candidate, mirror byte check. YoBiche validates before merge; branch deleted at closeout per Rule 6. Package/deploy only on Jason's word.
+
+Nothing on Jason now. Ledger row filed same landing.
+
+— *YoBiche, 2026-12-20*
