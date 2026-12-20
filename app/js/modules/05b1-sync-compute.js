@@ -21,7 +21,7 @@
                 const rec = {
                     id: id, label: meta.label, branch: meta.branch, limiters: limiters, groupLimited: limiters.length > 0,
                     playOutcome: "none", conversationCounts: !1, relevantPlayPairs: 0, relevantConvPairs: 0,
-                    pairOutcomes: [], strength: null, flags: flags
+                    pairOutcomes: [], strength: null, comboStrength: null, flags: flags
                 };
                 topics.push(rec), topicsById[id] = rec;
                 if (rec.groupLimited) return void (rec.playOutcome = "limit-blocked");
@@ -211,10 +211,22 @@
                         rec.debateKFEntry = gRole.enemy * gRole.debate;
                         rec.debateMSEntry = gRole.enemy;
                         const strong = poleMembers.every(m => m.intensity > sxClamp(35 - m.heat, 0, 85));
+                        /* Combo score is its own field, never rec.strength:
+                           strength is min-of-bests by owner ruling
+                           (2026-12-01) for every topic, pole or not.
+                           The whole-cast combo construction (every pole
+                           has its own person) answers a different
+                           question, so it travels as comboStrength
+                           beside roleCross/roleStraight instead of
+                           overwriting the ruled number. Null when the
+                           combo does not play (aversion/opposed/no
+                           cross), so a quoted combo is always a real
+                           combo. */
+                        rec.comboStrength = null;
                         if (gRole.aversion || gRole.opposed || !(playWeight > 0) || !(gRole.cross > 0)) rec.playOutcome = "mismatched";
                         else {
                             rec.playOutcome = strong && gRole.cross >= .5 ? "match" : "curious-fit";
-                            rec.strength = Math.round(gRole.cross * playWeight * 100);
+                            rec.comboStrength = Math.round(gRole.cross * playWeight * 100);
                         }
                     }
                     /* Line topics in a cast: no flanks and no poles,

@@ -18,10 +18,12 @@ assert.ok(end > start, "sxGroupCompute extent found");
 // Pair strengths by "i-j" key, set per scenario.
 let pairStrengths = {};
 let pairOutcomes = {};
+let topicData = {};
+let groupRole = { cross: 0, straight: 0, enemy: 0, factor: 0, debate: 0 };
 const ctx = {
     sxAllTopicIds: () => ["t1"],
     sxMeta: () => ({ label: "Topic One", branch: "b" }),
-    sxTopicData: () => ({}),
+    sxTopicData: () => topicData,
     sxPairFromData: (a, b) => {
         const key = a.idx + "-" + b.idx;
         return {
@@ -42,7 +44,7 @@ const ctx = {
     sxPlayTableFlags: () => 0,
     sxPlayGeoMean: () => 0,
     sxSplitMagnitude: () => null,
-    sxGroupRoleScore: () => ({ cross: 0, straight: 0, enemy: 0, factor: 0, debate: 0 }),
+    sxGroupRoleScore: () => groupRole,
     sxClamp: (v, lo, hi) => Math.max(lo, Math.min(hi, v)),
     sxDebateFactor: () => 0,
     sxLowestSet: () => ({ lowest: [] }),
@@ -96,5 +98,33 @@ pairOutcomes = { "0-1": "invisible" };
 pairStrengths = { "0-1": 70 };
 rec = group(["A", "B"]);
 assert.equal(rec.strength, null, "no relevant pairs -> null strength");
+
+// Pole topic, 3+ holders: whole-cast combo score must NOT overwrite
+// rec.strength (min-of-bests by ruling); it travels as comboStrength.
+// Pair bests 90/90/90 -> strength 90 even though combo reads 30.
+pairOutcomes = {};
+pairStrengths = { "0-1": 90, "0-2": 90, "1-2": 10 };
+topicData = { polesKnown: true, poles: [1, 0, 0], intensity: 80 };
+groupRole = { cross: 0.5, straight: 0.2, enemy: 0, factor: 0.6, debate: 0 };
+rec = group(["A", "B", "C"]);
+assert.equal(rec.strength, 90, "pole topic strength stays min-of-bests");
+assert.equal(rec.comboStrength, 30, "combo score in its own field");
+assert.equal(rec.playOutcome, "match", "combo still sets play outcome");
+
+// Pole combo that does not play (aversion): comboStrength null,
+// strength still min-of-bests, outcome mismatched.
+groupRole = { cross: 0.5, straight: 0, enemy: 0, factor: 0.6, debate: 0, aversion: true };
+rec = group(["A", "B", "C"]);
+assert.equal(rec.strength, 90, "aversion combo leaves strength alone");
+assert.equal(rec.comboStrength, null, "non-playing combo is null, not a number");
+assert.equal(rec.playOutcome, "mismatched", "aversion outcome unchanged");
+
+// Non-pole topic, 3+ holders: no combo construction, comboStrength
+// stays null and strength is min-of-bests.
+topicData = {};
+groupRole = { cross: 0.5, straight: 0.2, enemy: 0, factor: 0.6, debate: 0 };
+rec = group(["A", "B", "C"]);
+assert.equal(rec.strength, 90, "non-pole strength min-of-bests");
+assert.equal(rec.comboStrength, null, "non-pole comboStrength null");
 
 console.log("group-strength-min-of-bests: PASS");
