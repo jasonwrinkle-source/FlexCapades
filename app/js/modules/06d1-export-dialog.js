@@ -628,8 +628,12 @@
         }), e.byId("nextOpenerMessage") && e.byId("nextOpenerMessage").addEventListener("click", sxFillOpenerMessage), (function () {
             window.__sxResponsaSetterPrompt = function (text) {
                 if (!text || !window.SX) return text;
+                // Setter is a multi-profile surface by construction
+                // (its prompt needs two profiles): group:true always,
+                // so Confidant/Companion private briefs can never
+                // ride a Setter prompt (YoBiche defect 2026-12-20).
                 if (typeof window.SX.SX_RESPONSA_APPEND_BRIEF === "function")
-                    text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "setter", {});
+                    text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "setter", { group: true });
                 var castIds = setterParticipantIds().filter(function (id) { return vt[id]; });
                 if (castIds.length >= 2 &&
                     typeof window.SX.SX_RESPONSA_APPEND_ROSTER_BRIEF === "function") {
@@ -648,7 +652,7 @@
             };
             var chip = document.querySelector('[data-responsa-mode-chip="setter"]');
             if (chip && window.SX && typeof window.SX.SX_RESPONSA_RENDER_MODE_CHIP === "function")
-                window.SX.SX_RESPONSA_RENDER_MODE_CHIP(chip, "setter", {});
+                window.SX.SX_RESPONSA_RENDER_MODE_CHIP(chip, "setter", { group: true });
         })(), e.byId("copyNegotiation") && e.byId("copyNegotiation").addEventListener("click", async () => {
             await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:629", e); });
             setterParticipantIds(), await sxCopyText(window.__sxResponsaSetterPrompt ? window.__sxResponsaSetterPrompt(playGuidePromptText()) : playGuidePromptText(), e.byId("negotiationCopyStatus"), sxSetterIsModeration() ? "AI story-guide prompt copied" : "AI story-guide prompt copied", "Copy failed", e.byId("negotiationDialog"));
