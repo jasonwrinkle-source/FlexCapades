@@ -72,13 +72,15 @@
     if (host === "flex.capades.io" || host === "www.flex.capades.io" || host === "capades.io" || host === "www.capades.io") return "flexcapades";
     var prefix = /\.capades\.io$/.test(host) ? host.split(".")[0] : "";
     if (prefix && HOSTNAME_TO_SKIN[prefix]) return HOSTNAME_TO_SKIN[prefix];
-    return "sexcapades";
+    // Unknown/new host (e.g. philia.capades.io before its skin exists):
+    // default Flexcapades, not Sexcapades (Jason, 2026-12-20).
+    return "flexcapades";
   }
 
   function skinPrefixFor(skinId) {
     var sid = String(skinId || "");
     if (SKIN_TO_PREFIX[sid]) return SKIN_TO_PREFIX[sid];
-    return "sex";
+    return "flex";
   }
 
   function skinFromUrl() {
@@ -147,7 +149,7 @@
     try {
       if (typeof document === "undefined") return;
       var host = (location.hostname || "").toLowerCase();
-      var sid = skinFromUrl() || (/\.capades\.io$/.test(host) ? HOSTNAME_TO_SKIN[host.split(".")[0]] : null);
+      var sid = skinFromUrl() || skinForHostname(host);
       if (sid && sid !== "sexcapades") {
         var l = document.createElement("link");
         l.rel = "preload";

@@ -3,8 +3,9 @@
      its skin from the hostname: <prefix>.capades.io loads that skin at
      boot, sexcapades.io (legacy) loads Sexcapades, and flex.capades.io /
      capades.io boot the default skin (Flexcapades) with the skin menu open (the "no
-     skin picked" state). Anything else (localhost, unknown hosts) boots
-     Sexcapades, as before. The ?skin= query param (see skinFromUrl)
+     skin picked" state). Anything else (localhost, unknown/new hosts
+     such as philia.capades.io before its skin exists) boots Flexcapades
+     (Jason, 2026-12-20). The ?skin= query param (see skinFromUrl)
      wins over the hostname: it carries a skin selection across the
      age-gate round-trip. */
   var HOSTNAME_SKINS = (typeof window !== "undefined" && window.SX.SX_HOSTNAME_SKINS) || {};
@@ -19,7 +20,7 @@
     if (host === "flex.capades.io" || host === "www.flex.capades.io" || host === "capades.io" || host === "www.capades.io") return "flexcapades";
     var prefix = /\.capades\.io$/.test(host) ? host.split(".")[0] : "";
     if (prefix && HOSTNAME_SKINS[prefix]) return HOSTNAME_SKINS[prefix];
-    return "sexcapades";
+    return "flexcapades";
   }
   function skinPrefixFor(skinId) {
     if (typeof window !== "undefined" && typeof window.SX.SX_SKIN_PREFIX_FOR === "function" && window.SX.SX_SKIN_PREFIX_FOR !== skinPrefixFor) {
@@ -29,7 +30,7 @@
     for (var p in HOSTNAME_SKINS) {
       if (HOSTNAME_SKINS[p] === id) return p;
     }
-    return "sex";
+    return "flex";
   }
   function setManifestForSkin(skinId) {
     var prefix = skinPrefixFor(skinId);

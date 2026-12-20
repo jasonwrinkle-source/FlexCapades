@@ -47,6 +47,15 @@ assert.equal(ctx.window.SX.SX_SKIN_FROM_URL(), "poliscapades", "?skin=poliscapad
 assert.equal(ctx.window.SX.SX_TARGET_SKIN("localhost"), "poliscapades", "boot target on ?skin=poliscapades must be poliscapades");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("polis.capades.io"), "poliscapades", "polis.capades.io must resolve to poliscapades");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("dance.capades.io"), "dancecapades", "dance.capades.io must resolve to dancecapades");
+// Picker/boot default (Jason, 2026-12-20): unknown/new hosts default
+// Flexcapades, not Sexcapades; known hosts keep their own skin and
+// ?skin= deep links still win.
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("philia.capades.io"), "flexcapades", "unknown/new host philia.capades.io must default flexcapades");
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("localhost"), "flexcapades", "localhost must default flexcapades");
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("sex.capades.io"), "sexcapades", "sex.capades.io must still resolve to sexcapades");
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("sexcapades.io"), "sexcapades", "sexcapades.io must still resolve to sexcapades");
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("flex.capades.io"), "flexcapades", "flex.capades.io must resolve to flexcapades");
+assert.equal(ctx.window.SX.SX_SKIN_PREFIX_FOR("no-such-skin"), "flex", "unknown skin prefix must fall back to flex");
 assert.ok(ctx.window.SX.SX_SKIN_IDS.includes("poliscapades"), "SX_SKIN_IDS must include poliscapades");
 
 // shell-head.js must also mirror window.SX.sxErrLog before 01-dispatcher.js
