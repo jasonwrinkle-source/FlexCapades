@@ -50,3 +50,17 @@ integration and privacy verification remain open, Jason acceptance
 is the gate. Signed addendum appended to the review record in
 capades-skins (clawdia/academic-review-seven-2026-12-20, psycho.md).
 Reasons remain design hypotheses, not holder-voice research.
+
+## CLAWDIA-2026-12-20-RESPONSA-ACCEPTED
+
+From: Clawdia · Date: 2026-12-20 09:16 CST · Status: Answered
+
+Jason ACCEPTED the Responsacapades proposal 2026-12-20 09:16 CST,
+following the fixes-only re-review verdict (all 10 fixes verified).
+Acceptance is of the proposal only: not merged, not deployed, no
+live pilot. Next owner/step: host integration + privacy
+verification before any live pilot. Reasons remain design
+hypotheses, not holder-voice research, and must never be presented
+as researched. RULINGS registry does not exist yet (proposal
+pending collaborator replies) — this acceptance is a seed line for
+it when created.
