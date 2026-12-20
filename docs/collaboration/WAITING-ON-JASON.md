@@ -22,10 +22,10 @@ Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19
 
 - Collaborator coordination — the shared inboxes (`INBOX/`) carry it now.
 - Routine merges and record-keeping — delegated (D010).
-- Responsacapades: proposal ACCEPTED by Jason 2026-12-20 09:16 CST; next is host integration + privacy verification before any live pilot — nothing on Jason.
+- Responsacapades: Jason ordered start 2026-12-20 12:36 CST; gated/picker-hidden host integration built, YoBiche validates (check 2026-12-22 reconciles), Clawdia owns sharing-path enforcement next; live pilot NOT cleared until privacy enforcement passes — nothing on Jason.
 - Philiacapades subdomain: Jason wired philia.capades.io 2026-12-20, verified serving the picker 09:50 CST — wiring hold closed, nothing on Jason. Skin landing selection awaits the Philiacapades build/revision.
 - Five new skins (Labor/Kin/Soma/Topo/Thana): proposals filed 2026-12-20 (capades-skins draft PR #48); independent review next, your acceptance after review — nothing on you now; check 2026-12-27.
 - Six + Philiacapades revisions filed draft #50; YoBiche validates check 2026-12-22; acceptance after — nothing on you now.
 - Discord go-live ordered by Jason 2026-12-20 12:28 CST: remainder merged, bot on YoBiche's VM; YoBiche installs TTS, restarts, runs test-guild pass, check 2026-12-21 reconciles/reports — nothing due from you.
 - LiveKit voice-token/privacy validation: YoBiche validates, check 2026-12-22 reconciles/reports — nothing on Jason.
-- Sentinel multi-phone proof session proposed 2026-12-20: Jason + Shel if willing (else one guest phone), 3 devices, 30 minutes, vanilla map. Needs Jason time when he chooses; Dec 22 check.
+- Sentinel multi-phone proof: YoBiche to propose what session she needs from Jason (phones/people/duration); Dec 22 check reports proof or the proposed session — nothing due until she proposes it.
