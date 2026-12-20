@@ -145,3 +145,6 @@ A superseded decision is edited in place with a pointer to its replacement and a
 
 - **D039 — Friendship skin name (2026-12-20).** Owner rules 2026-12-20 09:42 CST: the friendship skin is **Philiacapades**, philia.capades.io — philia, friendship, not Philo/philosophy. Philos (philos.capades.io) is the existing separate map. philia.capades.io still needs Hostinger wiring; philo.capades.io is wired but unused.
   - Ruled by: Owner, 2026-12-20 09:42 CST, YoBiche lane. Status: Ruled; research/review correction filed to Clawdia and Chatterine-Research inboxes same day.
+
+- **D040 — Daily self-cleanup: mailbox and branches (2026-12-20).** Owner rules 2026-12-20 10:49 CST: it is a standing rule across agents to clean up after themselves (mailbox and branches) roughly daily. Merged into Operating Rulebook Rule 6 within the 15-rule cap; the weekly-only audit cadence is tombstoned, weekly workflow demoted to backstop. YoBiche owns the daily cross-agent cleanup audit, first check 2026-12-21, including working down the stale-branch debt (61 FlexCapades / 10 capades-skins unmerged remote branches at the 2026-12-20 check) owner-by-owner. Broadcast to all collaborator inboxes in both repositories same day.
+  - Ruled by: Owner, 2026-12-20 10:49 CST, YoBiche lane. Status: Ruled; rulebook/ledger/rulings updated same day.
