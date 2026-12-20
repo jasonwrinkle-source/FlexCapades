@@ -531,25 +531,29 @@ window.SX.sxInit(function initSceneSetterAi() {
   var negGuideKeyInput = document.getElementById("negGuideGeminiKey");
   var negGuideSaveKeyBtn = document.getElementById("negGuideSaveKeyBtn");
   var negGuideClearKeyBtn = document.getElementById("negGuideClearKeyBtn");
-  var negGuideKeyStatus = document.getElementById("negGuideKeyStatus");
+  var negGuideKeyStatus = document.getElementById("setterKeyStatus");
   var negGuideGenBtn = document.getElementById("negGuideGenerateBtn");
   var negGuideStopBtn = document.getElementById("negGuideStopBtn");
-  var negGuideModelSelect = document.getElementById("negGuideGeminiModel");
+  var negGuideModelSelect = document.getElementById("setterGeminiModel"); /* one shared AI control set (Jason, 2026-12-19) */
   var negGuideContainer = document.getElementById("negGuideOutputContainer");
   var negGuideText = document.getElementById("negGuideOutputText");
   var negGuideStatus = document.getElementById("negGuideStatus");
   var negGuideCopyBtn = document.getElementById("negGuideCopyBtn");
   var negGuideCopyPromptBtn = document.getElementById("negGuideCopyPromptBtn");
   var negGuideDownloadBtn = document.getElementById("negGuideDownloadBtn");
-  var negGuideDownloadPdfsBtn = document.getElementById("negGuideDownloadPdfsBtn");
   var negGuidePlayBtn = document.getElementById("negGuidePlayBtn");
-  var negGuideProviderSelect = document.getElementById("negGuideAiProvider");
+  var negGuideProviderSelect = document.getElementById("setterAiProvider");
   var negGuideGetKeyLink = document.getElementById("negGuideGetKeyLink");
   var negGuideModePlanBtn = document.getElementById("negGuideModePlanBtn");
   var negGuideModeReadableBtn = document.getElementById("negGuideModeReadableBtn");
   var negGuideSigSection = document.getElementById("negGuideSignatureSection");
   var negGuidePlanSigSection = document.getElementById("negGuidePlanSignatureSection");
 
+  /* Copy/Download surfaced in disclosure headers must not
+     toggle the disclosure (Jason, 2026-12-19). */
+  document.querySelectorAll(".sx-header-surfaced button").forEach(function(b) {
+    b.addEventListener("click", function(ev) { ev.stopPropagation(); });
+  });
   var negGuideMode = "plan";
   var negGuideOutputs = { plan: "", readable: "" };
   var negGuideOutputKind = "";
@@ -759,13 +763,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     });
   }
 
-  // "Download PDFs" (Jason, 2026-11-28): one ungated click downloads
-  // both PDFs — the written guide and the conversation record — whether
-  // or not everyone has signed. Never gated on signing; each PDF is
-  // marked DRAFT when its document is not fully signed.
-  if (negGuideDownloadPdfsBtn) {
-    negGuideDownloadPdfsBtn.addEventListener("click", function() { negGuideDownloadBothPdfs(); });
-  }
+  /* PDF apparatus removed (Jason, 2026-12-19): Copy + Download (.txt) are the record. jsPDF stays for map export. */
 
   // Scene guide playback (Jason, 2026-11-28): the timed discussion
   // plan plays in Sentinel like a scene guide. Sentinel's parser
@@ -1177,159 +1175,10 @@ window.SX.sxInit(function initSceneSetterAi() {
     var missing = perProfile.filter(function(p) { return !p.signed; });
     return { unlocked: missing.length === 0, names: names, perProfile: perProfile, missing: missing };
   }
-  // Signed PDFs (Jason, 2026-11-28): two signed documents — the written
-  // guide (the agreement + the agreed plan) and the conversation-time
-  // attestation. Generated as genuine PDFs with the app's existing
-  // lazy-loaded jsPDF (vendor/jspdf.umd.min.js, already used by the map
-  // export) — no new dependency was added. The .txt download remains as
-  // a fallback. jsPDF's built-in fonts use WinAnsi, so text is
-  // sanitised: pair/arrow/check/star glyphs the font lacks are mapped
-  // to plain equivalents, anything else outside WinAnsi becomes "?".
-  var NEG_GUIDE_PDF_WINANSI = {};
-  [0x20AC,0x201A,0x0192,0x201E,0x2026,0x2020,0x2021,0x02C6,0x2030,0x0160,0x2039,0x0152,0x017D,0x2018,0x2019,0x201C,0x201D,0x2022,0x2013,0x2014,0x02DC,0x2122,0x0161,0x203A,0x0153,0x017E,0x0178].forEach(function(cp) { NEG_GUIDE_PDF_WINANSI[cp] = true; });
-  function negGuidePdfSafeText(s) {
-    var map = { "⋈": "X", "⊙": "O", "⊖": "-", "✓": "[x]", "★": "*", "☁": "", "○": "o" };
-    return String(s == null ? "" : s).split("").map(function(ch) {
-      if (map[ch]) return map[ch];
-      var cp = ch.charCodeAt(0);
-      if (cp < 0x80) return ch;
-      if (cp >= 0xA0 && cp <= 0xFF) return ch;
-      if (NEG_GUIDE_PDF_WINANSI[cp]) return ch;
-      return "?";
-    }).join("");
-  }
-  // Synchronous document builder (the caller guarantees jsPDF is
-  // loaded). Split out of negGuideBuildSignedPdf so the ungated
-  // "Download PDFs" action can build BOTH documents first and save
-  // them back-to-back in one turn (see negGuideDownloadBothPdfs).
-  function negGuideBuildPdfDoc(opts) {
-      var JsPDF = window.jspdf.jsPDF;
-      var doc = new JsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
-      var pageW = 210, pageH = 297, margin = 18, maxW = pageW - margin * 2, y = margin;
-      function ensureSpace(need) {
-        if (y + need > pageH - margin) { doc.addPage(); y = margin; }
-      }
-      function writeLines(text, fontSize, lineH, bold) {
-        doc.setFont("helvetica", bold ? "bold" : "normal");
-        doc.setFontSize(fontSize);
-        String(text || "").split(/\r?\n/).forEach(function(raw) {
-          var line = negGuidePdfSafeText(raw).trim();
-          if (!line) { y += lineH * 0.6; return; }
-          doc.splitTextToSize(line, maxW).forEach(function(l) {
-            ensureSpace(lineH + 1);
-            doc.text(l, margin, y);
-            y += lineH;
-          });
-        });
-      }
-      doc.setFont("helvetica", "bold"); doc.setFontSize(16);
-      ensureSpace(10);
-      doc.text(negGuidePdfSafeText(opts.title), margin, y); y += 10;
-      // DRAFT marker (Jason, 2026-11-28): the ungated "Download PDFs"
-      // option must never be mistaken for the final signed record. A
-      // document that is not fully signed gets a bold red DRAFT line
-      // right under the title, so it is the first thing seen. The
-      // signed path passes no draft flag, so its output is unchanged.
-      if (opts.draft) {
-        doc.setFont("helvetica", "bold"); doc.setFontSize(13);
-        doc.setTextColor(180, 0, 0);
-        ensureSpace(10);
-        doc.text(negGuidePdfSafeText("DRAFT — NOT FULLY SIGNED"), margin, y); y += 9;
-        doc.setTextColor(0, 0, 0);
-      }
-      if (opts.subtitle) {
-        writeLines(opts.subtitle, 11, 6, false);
-        y += 3;
-      }
-      // The body. For the conversation-time document the body is the
-      // timed conversation script, headed as the timings that were gone
-      // over (Jason, 2026-11-28 — the timings are a third e-signed
-      // thing). For the written guide the body is the agreement itself.
-      if (opts.bodyHeading) {
-        ensureSpace(10);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-        doc.text(negGuidePdfSafeText(opts.bodyHeading), margin, y); y += 8;
-      }
-      // The written guide itself (the dry, precise agreement).
-      writeLines(opts.bodyText, 10, 5.5, false);
-      // The agreed plan (Jason, 2026-11-28): the Scene guide timings and
-      // prompts, written up as WHAT AGREED HAPPENED — the agreed plan
-      // recorded in the signed document. Only the written-guide PDF
-      // carries it; the conversation-time PDF stays the attestation.
-      // If no scene guide was generated, say so rather than inventing one.
-      if (opts.agreedPlan !== undefined && opts.agreedPlan !== null) {
-        y += 6;
-        ensureSpace(12);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-        doc.text("Agreed plan — what was agreed to happen", margin, y); y += 8;
-        if (opts.agreedPlan) {
-          writeLines(opts.agreedPlan, 10, 5.5, false);
-        } else {
-          doc.setFont("helvetica", "normal"); doc.setFontSize(10);
-          ensureSpace(6);
-          doc.text("No scene guide generated yet.", margin, y); y += 6;
-        }
-      }
-      // Option A (2026-12-04): immutable signed baseline preserved above;
-      // Class 2 pacing/narrowing adjustments logged via Steward are
-      // appended here with an honest timing-supersedes disclosure.
-      if (Array.isArray(opts.amendments) && opts.amendments.length) {
-        y += 6;
-        ensureSpace(16);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-        doc.text("In-Session Amendments (Steward — Class 2)", margin, y); y += 7;
-        writeLines("The signed baseline plan above is preserved unchanged. The pacing/narrowing amendments below were agreed in-session via Steward and supersede the attested baseline timings.", 9.5, 5, false);
-        y += 2;
-        opts.amendments.forEach(function(am) {
-          var line = "Rev " + (am.rev || "?") + " (" + (am.at || "") + ") — " + (am.summary || "Pacing/narrowing adjustment");
-          writeLines(line, 10, 5.5, false);
-        });
-      }
-      // Signatures.
-      y += 6;
-      ensureSpace(20);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-      doc.text("Signatures", margin, y); y += 8;
-      writeLines(opts.statement, 10, 6, false);
-      y += 3;
-      if (opts.draft) {
-        // The draft states its own status plainly, so a partially
-        // signed PDF can never pass as the final record.
-        writeLines("This document is a draft — not all participants have signed yet. It is not the final signed record.", 10, 6, false);
-        y += 3;
-      }
-      if (!(opts.names || []).length) {
-        // Only reachable on the draft path: the signed path requires
-        // names (allSigned needs participants).
-        writeLines("No participants selected — no signatures recorded.", 10, 6, false);
-      }
-      (opts.names || []).forEach(function(n) {
-        var s = (opts.state || {})[n];
-        var line = s ? (n + " — " + s.typed + ", signed " + s.date + " " + s.stamp) : (n + " — not signed");
-        writeLines(line, 10, 6, false);
-      });
-      y += 5;
-      ensureSpace(6);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(9);
-      doc.text("This form records agreement; it does not assert legal enforceability.", margin, y);
-      return doc;
-  }
-  async function negGuideBuildSignedPdf(opts) {
-    try {
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        if (typeof window.SX.loadPdfLibs !== "function") throw new Error("PDF library is not available in this app.");
-        await window.SX.loadPdfLibs();
-      }
-      if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library did not load.");
-      var doc = negGuideBuildPdfDoc(opts);
-      doc.save(opts.filename);
-      return true;
-    } catch (err) {
-      console.error("[Negotiation Guide PDF Error]", err);
-      if (opts.statusEl) opts.statusEl.textContent = "PDF failed: " + (err.message || "could not generate the PDF") + ". Use Download .txt instead.";
-      return false;
-    }
-  }
+  /* PDF generation for Session Zero removed 2026-12-19 (Jason):
+     Copy + Download (.txt) only. jsPDF remains shared with map
+     export. Signature capture below stays as the agreement
+     record; it no longer renders PDFs. */
   function negGuideAgreedPlanText() {
     // The generated Scene guide (timed steps + prompts) as the agreed
     // plan. For moderation skins this is the moderation plan — the same
@@ -1341,157 +1190,6 @@ window.SX.sxInit(function initSceneSetterAi() {
       t = (gt || "").trim();
     } catch (_) { t = ""; }
     return t;
-  }
-  function negGuideSignedPdfFilename(suffix) {
-    return negGuideSignedFilename(suffix).replace(/\.txt$/, ".pdf");
-  }
-  // "Download PDFs" (Jason, 2026-11-28): ONE ungated action that
-  // downloads BOTH PDFs — the written guide and the conversation
-  // record — whether or not everyone has signed. The per-document
-  // signed-record buttons stay gated on full signing for that
-  // document; this one never is, so the PDFs can be reviewed, printed,
-  // or signed offline before signing is complete. Each PDF honestly
-  // reflects its own signature state, reusing the existing
-  // per-participant signature records (negGuideSigState /
-  // negGuidePlanSigState): fully signed for that document → the signed
-  // record, same content and filename as the gated download; not
-  // fully signed → marked DRAFT in the title area, in the Signatures
-  // section, and in the filename, with a per-participant signed /
-  // not-signed list, so a partial PDF can never be mistaken for the
-  // final record. A document with no content yet (no guide built, or
-  // no scene guide generated) is skipped and named in the status
-  // line instead of downloaded empty.
-  async function negGuideDownloadBothPdfs() {
-    var btn = negGuideDownloadPdfsBtn;
-    var statusEl = document.getElementById("negotiationGuideStatus");
-    var panel = document.getElementById("negotiationPanel");
-    var guideText = panel ? (panel.dataset.negotiationGuide || "") : "";
-    var planText = negGuideOutputs.plan || "";
-    var names = negGuideParticipantNames();
-    var subtitle = names.length ? (names.join(" + ") + " · " + negGuideTodayISO()) : negGuideTodayISO();
-    var guideAllSigned = names.length > 0 && names.every(function(n) { return Boolean(negGuideSigState[n]); });
-    var planAllSigned = names.length > 0 && names.every(function(n) { return Boolean(negGuidePlanSigState[n]); });
-    if (btn) btn.disabled = true;
-    if (statusEl) statusEl.textContent = "Generating PDFs…";
-    var downloaded = [];
-    var missing = [];
-    var anyFailed = false;
-    // Build BOTH documents first, then save them back-to-back in one
-    // synchronous turn (fix, 2026-11-29 — item 61 check 4: the old
-    // build → save → build → save sequence let browsers that gate
-    // automatic multiple downloads silently drop the second file, so
-    // the attestation never arrived). Blob fallback links are also
-    // left behind for each document, so anything a browser still
-    // holds back is one explicit click away — a fresh user gesture
-    // always downloads.
-    var built = [];
-    try {
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        if (typeof window.SX.loadPdfLibs !== "function") throw new Error("PDF library is not available in this app.");
-        await window.SX.loadPdfLibs();
-      }
-      if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library did not load.");
-    } catch (libErr) {
-      console.error("[Negotiation Guide PDF Error]", libErr);
-      if (statusEl) statusEl.textContent = "PDF failed: " + (libErr.message || "could not generate the PDF") + ". Use Download .txt instead.";
-      if (btn) btn.disabled = false;
-      return;
-    }
-    function buildOne(opts, label) {
-      try {
-        built.push({ doc: negGuideBuildPdfDoc(opts), filename: opts.filename, label: label });
-        downloaded.push(label);
-      } catch (err) {
-        console.error("[Negotiation Guide PDF Error]", err);
-        if (statusEl) statusEl.textContent = "PDF failed: " + (err.message || "could not generate the PDF") + ". Use Download .txt instead.";
-        anyFailed = true;
-      }
-    }
-    if (guideText.trim()) {
-      buildOne({
-        title: setterIsModeration() ? "Discussion Agreement" : "Negotiation Guide",
-        subtitle: subtitle,
-        bodyText: guideText,
-        agreedPlan: negGuideSignedPlayGuideBaseline || negGuideAgreedPlanText(),
-        amendments: negGuideAmendments.slice(),
-        statement: negGuideSignatureStatement(false),
-        names: names,
-        state: negGuideSigState,
-        draft: !guideAllSigned,
-        filename: negGuideSignedPdfFilename(setterIsModeration()
-          ? (guideAllSigned ? "signed-discussion-agreement" : "draft-discussion-agreement")
-          : (guideAllSigned ? "signed-negotiation-guide" : "draft-negotiation-guide")),
-        statusEl: statusEl
-      }, guideAllSigned ? "signed guide" : "guide (draft)");
-    } else {
-      missing.push("negotiation guide");
-    }
-    if (planText.trim()) {
-      // Item 66 (Clawdia's fix, kept over my 500ms pause): build both
-      // documents first, then save them back-to-back in one synchronous
-      // turn, so the browser cannot drop the second download. My pause
-      // is superseded by the build-both/save-both pattern.
-      buildOne({
-        title: "Conversation Time Attestation",
-        subtitle: subtitle,
-        bodyHeading: "Timed conversation script — the timings gone over",
-        bodyText: planText,
-        statement: negGuideSignatureStatement(true),
-        names: names,
-        state: negGuidePlanSigState,
-        draft: !planAllSigned,
-        filename: negGuideSignedPdfFilename(planAllSigned ? "conversation-time-attestation" : "draft-conversation-time-attestation"),
-        statusEl: statusEl
-      }, planAllSigned ? "conversation record (signed)" : "conversation record (draft)");
-    } else {
-      missing.push("scene guide");
-    }
-    built.forEach(function(b) { try { b.doc.save(b.filename); } catch (_) { window.SX.sxErrLog("10e-neg-guide-pdf-save", _); } });
-    negGuideRenderPdfFallbackLinks(built, statusEl);
-    if (btn) btn.disabled = false;
-    // On a generation failure the builder's specific error stays
-    // visible (do not overwrite it with a summary).
-    if (statusEl && !anyFailed) {
-      if (!downloaded.length) {
-        statusEl.textContent = "Nothing to download yet — build the negotiation guide first, then generate the scene guide.";
-      } else {
-        statusEl.textContent = "Downloaded " + downloaded.join(" + ") + (missing.length
-          ? (missing[0] === "scene guide" ? ". No scene guide yet — generate one to include it." : ". No negotiation guide yet.")
-          : ".");
-      }
-    }
-  }
-  var negGuidePdfFallbackUrls = [];
-  function negGuideRenderPdfFallbackLinks(built, statusEl) {
-    // One explicit download link per generated document, left next to
-    // the status line. If the browser held back one of the automatic
-    // downloads above, the user still gets every document with one
-    // click per file — no browser permission prompt involved.
-    var host = document.getElementById("negGuidePdfFallback");
-    if (!host) {
-      if (!statusEl || !statusEl.parentNode) return;
-      host = document.createElement("div");
-      host.id = "negGuidePdfFallback";
-      host.style.cssText = "margin-top:6px;font-size:12px;display:none;gap:10px;flex-wrap:wrap;";
-      statusEl.parentNode.insertBefore(host, statusEl.nextSibling);
-    }
-    negGuidePdfFallbackUrls.forEach(function(u) { try { URL.revokeObjectURL(u); } catch (_) { window.SX.sxErrLog("10e-neg-guide-pdf-revoke", _); } });
-    negGuidePdfFallbackUrls = [];
-    host.innerHTML = "";
-    if (!built.length) { host.style.display = "none"; return; }
-    var note = document.createElement("span");
-    note.textContent = "If your browser held one back, download it here:";
-    host.appendChild(note);
-    built.forEach(function(b) {
-      var url = URL.createObjectURL(b.doc.output("blob"));
-      negGuidePdfFallbackUrls.push(url);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = b.filename;
-      a.textContent = b.filename;
-      host.appendChild(a);
-    });
-    host.style.display = "flex";
   }
   function negGuideCaptureSigInputs(container) {
     var prev = {};
@@ -1657,38 +1355,6 @@ window.SX.sxInit(function initSceneSetterAi() {
       if (opts.statusEl) opts.statusEl.textContent = "Signed document downloaded.";
     });
     foot.appendChild(dlBtn);
-    // Signed PDF (Jason, 2026-11-28): a genuine PDF of the signed
-    // document, built with the app's existing lazy-loaded jsPDF. Gated
-    // on all signatures like the .txt download; the .txt stays as fallback.
-    if (typeof opts.getPdfDoc === "function" && opts.pdfFilename) {
-      var pdfBtn = document.createElement("button");
-      pdfBtn.type = "button";
-      pdfBtn.textContent = opts.pdfLabel || "Download signed PDF (.pdf)";
-      pdfBtn.className = "action-btn primary";
-      pdfBtn.style.cssText = "padding: 6px 12px; font-size: 12px; background: #059669;";
-      pdfBtn.disabled = !allSigned;
-      pdfBtn.style.opacity = allSigned ? "1" : "0.5";
-      pdfBtn.addEventListener("click", async function() {
-        pdfBtn.disabled = true;
-        if (opts.statusEl) opts.statusEl.textContent = "Generating signed PDF…";
-        var doc = opts.getPdfDoc();
-        var ok = await negGuideBuildSignedPdf({
-          title: doc.title,
-          subtitle: doc.subtitle,
-          bodyHeading: doc.bodyHeading,
-          bodyText: doc.bodyText,
-          agreedPlan: doc.agreedPlan,
-          statement: opts.statement,
-          names: names,
-          state: state,
-          filename: opts.pdfFilename,
-          statusEl: opts.statusEl
-        });
-        pdfBtn.disabled = !allSigned;
-        if (ok && opts.statusEl) opts.statusEl.textContent = "Signed PDF downloaded.";
-      });
-      foot.appendChild(pdfBtn);
-    }
     var note = document.createElement("span");
     note.textContent = "This form records agreement; it does not assert legal enforceability.";
     note.style.cssText = "font-size: 11px; color: #94a3b8;";
@@ -1750,18 +1416,6 @@ window.SX.sxInit(function initSceneSetterAi() {
       },
       filename: negGuideSignedFilename(setterIsModeration() ? "signed-discussion-agreement" : "signed-negotiation-guide"),
       downloadLabel: setterIsModeration() ? "Download signed discussion agreement" : "Download signed negotiation guide",
-      getPdfDoc: function() {
-        var p = document.getElementById("negotiationPanel");
-        return {
-          title: setterIsModeration() ? "Discussion Agreement" : "Negotiation Guide",
-          subtitle: names.join(" + ") + " · " + negGuideTodayISO(),
-          bodyText: p ? (p.dataset.negotiationGuide || "") : "",
-          agreedPlan: negGuideSignedPlayGuideBaseline || negGuideAgreedPlanText(),
-          amendments: negGuideAmendments.slice()
-        };
-      },
-      pdfFilename: negGuideSignedPdfFilename(setterIsModeration() ? "signed-discussion-agreement" : "signed-negotiation-guide"),
-      pdfLabel: "Download signed guide PDF (.pdf)",
       state: negGuideSigState,
       statusEl: document.getElementById("negotiationGuideStatus")
     });
@@ -1820,16 +1474,6 @@ window.SX.sxInit(function initSceneSetterAi() {
       getDocText: function() { return negGuideOutputs.plan || ""; },
       filename: negGuideSignedFilename("signed-story-guide"),
       downloadLabel: "Download signed scene guide",
-      getPdfDoc: function() {
-        return {
-          title: "Conversation Time Attestation",
-          subtitle: names.join(" + ") + " · " + negGuideTodayISO(),
-          bodyHeading: "Timed conversation script — the timings gone over",
-          bodyText: negGuideOutputs.plan || ""
-        };
-      },
-      pdfFilename: negGuideSignedPdfFilename("conversation-time-attestation"),
-      pdfLabel: "Download conversation-time PDF (.pdf)",
       state: negGuidePlanSigState,
       statusEl: negGuideStatus
     });

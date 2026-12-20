@@ -70,3 +70,20 @@ test("LLM help request rides host+facilitator channel only", () => {
   assert.ok(room.includes("[HELP REQUEST]"));
   assert.ok(room.includes("CONTEXT-SENSITIVE HELP"));
 });
+
+test("Session Zero PDF apparatus gone; copy/download in header; one AI set", () => {
+  const html = read("app/html/03-views.html");
+  const js = read("app/js/modules/10e-setter-ai-byok.js");
+  assert.ok(!html.includes("negGuideDownloadPdfsBtn"));
+  assert.ok(!html.includes("Download PDFs"));
+  assert.ok(!js.includes("negGuideDownloadBothPdfs"));
+  assert.ok(!js.includes("getPdfDoc"));
+  assert.ok(html.includes("sx-header-surfaced"));
+  assert.ok(!html.includes('id="negGuideAiProvider"'));
+  assert.ok(!html.includes('id="negGuideGeminiModel"'));
+  assert.strictEqual((html.match(/id="setterAiProvider"/g) || []).length, 1);
+  assert.ok(js.includes('getElementById("setterAiProvider")'));
+  assert.ok(html.includes("Generate story guide with AI"));
+  assert.ok(html.includes("Conversation guide"));
+  assert.ok(html.includes('id="playGuideDetails"'));
+});

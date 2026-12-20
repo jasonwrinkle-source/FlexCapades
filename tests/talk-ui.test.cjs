@@ -260,14 +260,18 @@ assert.ok(!VIEWS.includes('id="setterManualPath"'),
 assert.match(VIEWS, /id="copyNegotiation"/, "copy prompt surfaced");
 assert.match(VIEWS, /id="downloadPlayGuide"/, "download prompt surfaced");
 outsideDetails(VIEWS, "scribeManualPath", "copyScenePrompt");
-// Copy Session zero / negotiation guide inline in its actions row,
-// not floating beside the disclosure (2026-12-18).
+// Copy Session zero surfaced in disclosure header row, normal
+// flow, never sticky/floating (Jason, 2026-12-19).
 {
     const d = VIEWS.indexOf('id="negotiationGuideDetails"');
     const btn = VIEWS.indexOf('id="copyNegotiationGuide"');
-    const actions = VIEWS.indexOf('class="setter-output-actions"', d);
-    assert.ok(d >= 0 && btn > actions && actions > d, "copy button inline in actions");
-    assert.ok(!VIEWS.includes("sx-primary-surfaced"), "no floating surfaced copy button");
+    const summaryEnd = VIEWS.indexOf("</summary>", d);
+    assert.ok(d >= 0 && btn > d && btn < summaryEnd,
+        "copy button in disclosure header");
+    assert.ok(!VIEWS.includes("sx-primary-surfaced"),
+        "no floating surfaced copy button");
+    assert.ok(!/\.sx-header-surfaced\{[^}]*sticky/.test(CSS),
+        "header-surfaced never sticky");
 }
 assert.match(CSS, /\.sx-disclosure-primary-row/);
 // Setter Documents cards must shrink inside their columns: long provider

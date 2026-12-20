@@ -384,7 +384,6 @@ vm.createContext(byokCtx);
     "negGuideVoidSignaturesForScopeExpansion",
     "negGuideHandleGuideRevision",
     "negGuideSceneUnlockState",
-    "negGuideBuildPdfDoc"
 ].forEach(fn => vm.runInContext(extractFunction(byokSrc, fn), byokCtx));
 
 // Connect Sentinel's revision hook to Setter's Option A handler
@@ -439,33 +438,7 @@ assert.equal(byokCtx.negGuideAmendments.length, 1, "Class 2 must append a timest
 assert.equal(sentinelCtx.state.journal.length, 2, "Prior journal entries must be preserved + GUIDE_REVISED appended");
 assert.equal(sentinelCtx.state.journal[0].code, "GUIDE_REVISED");
 
-// 2d. Verify PDF export includes immutable baseline AND In-Session Amendments with timing-supersedes note
-const pdfCalls = [];
-byokCtx.window.jspdf = {
-    jsPDF: function () {
-        this.setFont = () => {};
-        this.setFontSize = () => {};
-        this.setTextColor = () => {};
-        this.addPage = () => {};
-        this.splitTextToSize = s => [s];
-        this.text = txt => { pdfCalls.push(String(txt)); };
-    }
-};
-byokCtx.negGuideBuildPdfDoc({
-    title: "Negotiation Guide",
-    subtitle: "Alice + Bob · 2026-12-04",
-    bodyText: "Signed negotiation guide body",
-    agreedPlan: byokCtx.negGuideSignedPlayGuideBaseline,
-    amendments: byokCtx.negGuideAmendments,
-    statement: "We agree.",
-    names: ["Alice", "Bob"],
-    state: byokCtx.negGuideSigState
-});
-const pdfJoined = pdfCalls.join("\n");
-assert.ok(pdfJoined.includes("In-Session Amendments (Steward"), "PDF must include In-Session Amendments section");
-assert.ok(pdfJoined.includes("supersede the attested baseline timings"), "PDF must state honestly that timing amendments supersede attested timings");
-assert.ok(pdfJoined.includes("Shortened Impact play to 10 min"), "PDF must include amendment summary");
-
+// 2d. PDF apparatus removed (Jason, 2026-12-19): no PDF export.
 // 2e. Class 4 (removing safewords / weakening hard limits) is BLOCKED
 const class4Attempt = [
     "<<<SENTINEL_GUIDE_START rev=3>>>",
@@ -517,7 +490,7 @@ assert.equal(swapMod.ok, true);
 assert.equal(swapMod.revisionResult.signaturesVoided, false, "Moderation skins remain unsigned — no signature voiding");
 assert.equal(sentinelCtx.guidePlay.paused, false, "Moderation skin Class 3 must not pause Sentinel for e-sign");
 
-console.log("PASS: scene-steward.test.cjs (all Steward Phase 0, Veil egress, Option A e-sign, diff, hot-swap, and PDF assertions passed)");
+console.log("PASS: scene-steward.test.cjs (all Steward Phase 0, Veil egress, Option A e-sign, diff, hot-swap, assertions passed)");
 
  // D031 focused regressions
  const diff=(a,b)=>sentinelCtx.diffPlayGuides(sentinelCtx.parsePlayGuide(a).steps,sentinelCtx.parsePlayGuide(b).steps,{oldText:a,newText:b});

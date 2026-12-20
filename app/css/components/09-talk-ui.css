@@ -227,3 +227,8 @@ body.sx-help-mode, body.sx-help-mode * { cursor: help !important; }
    shifted right, flush with the Setter entry (Jason 2026-12-19). */
 body.sx-talk-mode .sx-talk-group-optional { margin-left: 22px; }
 body.sx-talk-mode .sx-talk-item-optional { margin-left: 22px; }
+
+/* Header-surfaced copy/download (Jason, 2026-12-19): in the
+   disclosure header row, normal flow — never sticky/floating. */
+.sx-header-surfaced{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin-left:10px}
+.sx-header-surfaced .action-btn{padding:4px 10px;font-size:12px}
