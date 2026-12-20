@@ -48,7 +48,7 @@
 .pw-xs-vals{font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--ink) 58%,transparent);font-size:.92rem;text-align:right}
 .pw-xs-vals b{color:var(--ink);font-weight:700}
 .pw-xs-vals .neg{color:var(--red)}
-.pw-xs-stage{position:relative;height:44px;overflow:visible;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pw-xs-stage{position:relative;height:44px;overflow:visible;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pw-xs-track{position:absolute;left:var(--track-inset);right:var(--track-inset);top:50%;height:8px;transform:translateY(-50%);z-index:3;background:color-mix(in srgb,var(--ink) 28%,transparent);border-radius:999px;touch-action:none;cursor:pointer;overflow:visible}
 .pw-xs-track::before,.pw-xs-track::after{content:"";position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--muted);opacity:.55;border-radius:2px;z-index:4;pointer-events:none}
 .pw-xs-track::before{left:0}
@@ -99,8 +99,9 @@
 .pw-shape{display:grid;gap:10px}
 .pw-shape[hidden]{display:none}
 .pw-shape-notice{margin:0;padding:14px;border:1px dashed var(--line-strong);border-radius:10px;color:color-mix(in srgb,var(--ink) 82%,transparent);line-height:1.5}
-.pw-stage{position:relative;width:min(540px,100%);margin:0 auto;touch-action:none;-webkit-user-select:none;user-select:none}
-.pw-stage canvas{display:block;width:100%;height:auto}
+.pw-stage{position:relative;width:min(540px,100%);margin:0 auto;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.pw-shape-hit{position:absolute;inset:0;z-index:1;touch-action:none;cursor:crosshair}
+.pw-stage canvas{display:block;width:100%;height:auto;touch-action:pan-y}
 .pw-corner{position:absolute;font-size:13px;font-weight:700;line-height:1.15;max-width:34%;cursor:help;z-index:2}
 .pw-corner:hover,.pw-corner:focus-visible{text-decoration:underline;outline:none}
 .pw button.pw-puck{position:absolute;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;transform:translate(-50%,-50%);cursor:grab;touch-action:none;z-index:3}

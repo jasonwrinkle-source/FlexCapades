@@ -177,3 +177,29 @@ test("triangle shading follows active/last-active puck", () => {
     assert.ok(js.includes('shadeFlank === "receptivity" ? 0.4 : 0.72'),
         "receptivity shading subtler than advocacy");
 });
+
+test("outside-shape drag scrolls; only inside-shape drag rates", () => {
+    // Jason 2026-12-19: dragging thumb down the placard outside
+    // the triangle must scroll, not control the puck.
+    assert.ok(js.includes('<div class="pw-shape-hit" aria-hidden="true"></div>'),
+        "shape hit layer in stage template");
+    assert.ok(js.includes("hit.style.clipPath = \"polygon(\""),
+        "hit layer clipped to the shape itself");
+    assert.ok(js.includes("pts = triVertices()") &&
+        js.includes("pts = radarVertices()") &&
+        js.includes("var sq = compassSquare()"),
+        "triangle, radar and compass all clipped to their shape");
+    assert.ok(css.includes(".pw-shape-hit{position:absolute;inset:0;z-index:1;touch-action:none"),
+        "inside shape: drag owns the touch");
+    assert.ok(css.includes(".pw-stage{position:relative;width:min(540px,100%);margin:0 auto;touch-action:pan-y"),
+        "stage outside shape: vertical scroll");
+    assert.ok(css.includes(".pw-stage canvas{display:block;width:100%;height:auto;touch-action:pan-y}"),
+        "canvas outside shape: vertical scroll");
+    assert.ok(js.includes('!e.target.closest(".pw-shape-hit,.pw-puck")) return;'),
+        "startDrag refuses outside-shape presses: no capture/preventDefault");
+    assert.ok(css.includes(".pw-xs-stage{position:relative;height:44px;overflow:visible;touch-action:pan-y"),
+        "cross-slider stage outside track/puck scrolls too");
+    assert.ok(css.includes(".pw-xs-track{position:absolute;left:var(--track-inset);right:var(--track-inset);top:50%;height:8px;transform:translateY(-50%);z-index:3;") &&
+        css.includes("touch-action:none;cursor:pointer;overflow:visible}"),
+        "cross track itself still owns its drag");
+});

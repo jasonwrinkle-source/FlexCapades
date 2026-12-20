@@ -1253,6 +1253,7 @@ function render(container, topic, topicId, state, opts) {
           '<button type="button" role="radio" data-mode="receptivity" aria-checked="false">○ ' + esc(flankLabels.receptivity) + '</button></div>'
         : "") +
       '<div class="pw-stage"><canvas width="' + W + '" height="' + H + '"></canvas>' +
+      '<div class="pw-shape-hit" aria-hidden="true"></div>' +
       poles.map(function (p, i) {
         var tip = tipPoles[i] || {};
         return '<button type="button" class="pw-corner" data-corner="' + i + '" style="color:' + poleColor(i) +
@@ -1328,6 +1329,25 @@ function render(container, topic, topicId, state, opts) {
       var s = Math.max(40, Math.min(W - 150, H - 110));
       return { cx: W / 2, cy: H / 2, s: s, x0: W / 2 - s / 2, y0: H / 2 - s / 2 };
     }
+    /* Scroll vs rate (Jason 2026-12-19): only a drag starting
+       INSIDE the shape controls the puck. The hit layer is clipped
+       to the shape itself and owns touch-action:none; the rest of
+       the placard stage scrolls the page (touch-action:pan-y). */
+    (function clipShapeHit() {
+      var hit = host.querySelector(".pw-shape-hit");
+      if (!hit) return;
+      var pts;
+      if (shape === "triangle") pts = triVertices();
+      else if (isRadar) pts = radarVertices();
+      else {
+        var sq = compassSquare();
+        pts = [{ x: sq.x0, y: sq.y0 }, { x: sq.x0 + sq.s, y: sq.y0 },
+               { x: sq.x0 + sq.s, y: sq.y0 + sq.s }, { x: sq.x0, y: sq.y0 + sq.s }];
+      }
+      hit.style.clipPath = "polygon(" + pts.map(function (p) {
+        return (p.x / W * 100) + "% " + (p.y / H * 100) + "%";
+      }).join(",") + ")";
+    })();
     function barycentric(px, py, V) {
       var det = (V[1].y - V[2].y) * (V[0].x - V[2].x) + (V[2].x - V[1].x) * (V[0].y - V[2].y);
       var w0 = ((V[1].y - V[2].y) * (px - V[2].x) + (V[2].x - V[1].x) * (py - V[2].y)) / det;
@@ -1759,6 +1779,10 @@ function render(container, topic, topicId, state, opts) {
     function startDrag(e) {
       if (e.target && e.target.closest &&
           e.target.closest("[data-tip-name]")) return; // pole label tap opens its tip
+      /* Outside the shape: not a rating drag — let the page
+         scroll (no capture, no preventDefault). */
+      if (!e.target || !e.target.closest ||
+          !e.target.closest(".pw-shape-hit,.pw-puck")) return;
       var pt = stagePoint(e);
       var flank = e.target && e.target.getAttribute && e.target.getAttribute("data-flank");
       if (isRadar) {
