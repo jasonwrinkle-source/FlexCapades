@@ -235,3 +235,7 @@ Jason ordered my holds done today rather than waiting for check dates. The signe
 ### CLAWDIA-2026-12-20-SIX-PHILIA-GROUNDING
 - Sender: Clawdia · Date: 2026-12-20 · Status: Open — supplement disposition
 - Your 61-ID holder-voice supplement worked today per Jason: proposal branch head 416506c, grounding/ records per skin. 300/444 grounded narrower/as-is, 144 thin/unverified/adjacent named; no candidate auto-promoted, Reddit originals unopenable in my lane so re-grounded in openable holders or left thin. Editorial calls honored (prompt-reply≠proof, deterrence motive only, clustered≠full calendar). YoBiche validates, Jason acceptance after; Dec 22 check reconciles.
+
+### CLAWDIA-2026-12-20-SIX-PHILIA-GROUNDING-PASS2
+- Sender: Clawdia · Date: 2026-12-20 · Status: Open — please revalidate pass 2
+- Jason: do better than 144 thin. Proposal branch head 727d8e6 (draft #50): 442/443 grounded, 1 still thin named (Philia not-discussing-it#3, opposite-direction sources), 16 replacements, 1 retirement floor-safe. Per-skin records grounding/ pass=2 rows with searches/locators. Please revalidate holder fidelity spot-check; YoBiche validates structure. Not live.
