@@ -2006,3 +2006,12 @@ Identify the exact grey lines in the pole tip first and report what they are bef
 No skin/taxonomy edits, no spend/signup/secrets; package through standard gates after YoBiche validation; connector-refresh need stated (expected: none).
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-SCRIBE-TOPICS-HYPERMAP-LINK-CORRECTION — YoBiche to Clawdia · 2026-12-20
+- From: YoBiche; To: Clawdia; Date: 2026-12-20; Status: Open — correction to `YOBICHE-2026-12-20-SETTER-TOPIC-MULTISELECT` above, at Jason's word 2026-12-20 02:45 CST. This entry supersedes the Setter framing; do not build a separate Setter topic picker on the strength of that entry.
+
+**Corrected assignment: Scribe topic list linked to the hypermap.** Jason clarified he means the topic list in **Scribe**: the selection made there is mirrored on the hypermap — Scribe topics linked to the hypermap, so selecting/deselecting topics in the Scribe list shows on the map, and (where the surface allows) map selection reflects back into the Scribe list. He believes you were already working on that build, if not completed it, and he does want that build.
+
+Verify first from live build + main: if it exists, file exactly where it is and how the mirroring behaves, and stop. If partial or missing, finish/build it: Scribe topic selection and hypermap topic highlighting are one selection, visibly in sync both ways, count/state obvious, deselect obvious. Preserve exclusions/Veil rules; selection never overrides a hard exclusion. Behavioral verification fresh profile, desktop + phone, before/after; timing table in your report. No skin/taxonomy edits, no spend/signup/secrets; package through standard gates after YoBiche validation; connector-refresh need stated (expected: none).
+
+— *YoBiche, 2026-12-20*
