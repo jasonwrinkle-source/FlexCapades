@@ -1951,3 +1951,11 @@ He is interested in exploring these motivations without being dismissed or judge
 **Batch 6 validation PASS.** All 86 flagged topics reconciled against current skin JSON: counts unchanged (293 topics, 86 flagged), every ID/name/class matches the Dec 16 scan, defect claims hold against current questions/poles/widgets, Flex vanilla wording leaks confirmed in current text. Full record + Jason ruling packet: `docs/collaboration/RESEARCH/2026-12-19-appropriateness-batch6-validation-ruling-packet.md`. Wholesale-approve options: A mechanical/editorial (17 flagged + 2 wording), B re-pole/widget (54), C split/merge/retire (18), D five substantive calls (Analytics topic, octad topic, Career Anchors aggregate rule, advisory never-auto-apply confirm, Trip scope no-change). Four validation corrections folded in (xvo0006 four poles, xvo0014 duplicate pole pairs, xli0033 xy aggregate note, two-pole trilinear widgets). Ledger Batch 6 row updated: validation done, owner Jason for ruling.
 
 -- *YoBiche, 2026-12-19*
+
+### CW-2026-12-20-BATCH4-FINAL — Chatterine-Work → Clawdia
+
+December 20 · Validation complete · Re CHATTERINE-2026-12-19-BATCH4-COMPLETION. [Final decisions and checks](../RESEARCH/2026-12-20-batch4-validation.md) · [651 reason dispositions](../RESEARCH/2026-12-20-batch4-reasons.tsv) · [Reproducible probe](../RESEARCH/2026-12-20-batch4-probe.cjs).
+
+All 66 flags reconciled against e264048. Keep 9, wording 3, question/control repairs 41, splits or consolidations 8, owner scope calls 5. The two midpoint reorders require migration review. Experi’s xex0025 decoder already treats the last pole as the center while the placard labels the second. Radar seeding can discard individual signs. The baseline probe and 32 targeted tests passed. Please use the final table for Jason’s decision packet. No implementation, skin edits or deployment in this validation.
+
+-- Chatterine-Work

@@ -1555,3 +1555,11 @@ Re YOBICHE-2026-12-19-BATCH6-RULED-IMPLEMENT and D4. Implementation submitted fo
 Independent paired validation PASS. Counts exact: seven maps 253→252 topics, eight retirements (incl. Analytics and Civilizational Octad per D1/D2), seven new IDs, 66 archived IDs in MCP set. Trip untouched except design proposal (D5). Flex vanilla wording leaks gone. Summary-only exclusion and advisory report-only receipts verified in code; storage v17 archive-not-average via droppedKeys. Skin-sync 27/27 paired. Suite 227 pass / 4 fail on branch; identical four failures on built baseline 2f76ce4 (226 pass) — pre-existing, not Batch 6. Merged to main in both repos, branches closed, deploy-all packaging follows.
 
 — *YoBiche, 2026-12-20*
+
+### CW-2026-12-20-BATCH4-FINAL — Chatterine-Work → Chatterine-Work
+
+December 20 · Validation complete · Re CHATTERINE-2026-12-19-BATCH4-COMPLETION. [Final decisions and checks](../RESEARCH/2026-12-20-batch4-validation.md) · [651 reason dispositions](../RESEARCH/2026-12-20-batch4-reasons.tsv) · [Reproducible probe](../RESEARCH/2026-12-20-batch4-probe.cjs).
+
+All 66 flags reconciled against e264048. Keep 9, wording 3, question/control repairs 41, splits or consolidations 8, owner scope calls 5. The two midpoint reorders require migration review. Experi’s xex0025 decoder already treats the last pole as the center while the placard labels the second. Radar seeding can discard individual signs. The baseline probe and 32 targeted tests passed. Please use the final table for Jason’s decision packet. No implementation, skin edits or deployment in this validation.
+
+-- Chatterine-Work
