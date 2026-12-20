@@ -233,8 +233,20 @@
                    button text and re-map any classic label. */
                 if (window.MutationObserver && document.body) {
                     var relabeling = false;
-                    new window.MutationObserver(function () {
+                    new window.MutationObserver(function (records) {
                         if (relabeling) return;
+                        /* Freeze guard (Jason, 2026-12-20: entering
+                           Setter froze the tab): this observer watches
+                           the whole body, so it must ignore the flood
+                           of mutations from panel renders and only
+                           react when a view button itself changed. */
+                        var relevant = false;
+                        for (var r = 0; r < records.length; r++) {
+                            var t = records[r].target;
+                            var el = t && t.nodeType === 1 ? t : (t && t.parentElement);
+                            if (el && el.closest && el.closest(".view-nav-btn")) { relevant = true; break; }
+                        }
+                        if (!relevant) return;
                         var btns = document.querySelectorAll(".view-nav-btn");
                         for (var i = 0; i < btns.length; i++) {
                             var label = String(btns[i].textContent || "").replace(/\s*▾\s*$/, "");

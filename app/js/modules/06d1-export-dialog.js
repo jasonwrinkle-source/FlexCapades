@@ -460,6 +460,13 @@
             });
             _g.open && sxCloseModalDialog(_g), !ft[t] && (sxFillOpenerMessage(), sxOpenModalDialog(e.byId("openerDialog")));
         }), e.byId("openNegotiation") && e.byId("openNegotiation").addEventListener("click", async function() {
+            /* Freeze guard (Jason, 2026-12-20: entering Setter froze
+               the tab): one Setter open at a time — repeat clicks
+               while the pack loads / panel composes must not stack
+               composes on the main thread. */
+            if (window.__sxSetterOpening) return;
+            window.__sxSetterOpening = true;
+            setTimeout(function () { window.__sxSetterOpening = false; }, 4000);
             /* Option B gate (2026-12-07): the Setter module
                rides in the lazy Scribe pack. Await the pack before
                any synchronous Setter compose runs, so a first click
@@ -477,6 +484,9 @@
                     persistent: !0
                 });
             }
+            /* Yield once so the loading toast paints before the
+               synchronous compose below takes the main thread. */
+            await new Promise(function (resolve) { setTimeout(resolve, 0); });
             const t = function() {
                 const e = sxListLiveSelections().filter(e => vt[e]);
                 if (e.length >= 1) return e;

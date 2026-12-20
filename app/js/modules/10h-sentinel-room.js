@@ -3037,7 +3037,7 @@
         else if (at < 0 && ids.length) nextLabel = topicLabel(ids[0]);
         var html = '<details class="sentinel-disclosure" data-room-agenda-preview' +
             (opts.open ? " open" : "") + '>' +
-            '<summary data-room-agenda-summary title="The Setter/Scribe recommended topics loaded as this room agenda. Tap a topic to show it on every phone." data-ui-tooltip="Recommended topics loaded as the agenda."><strong>Agenda — recommended topics</strong> · ' +
+            '<summary data-room-agenda-summary data-ui-tooltip="Recommended topics loaded as the agenda."><strong>Agenda — recommended topics</strong> · ' +
             ids.length + " topics" +
             (opts.stepLabel ? " · " + esc(opts.stepLabel) : "") +
             (nextLabel ? " · next: " + esc(nextLabel) : "") + "</summary>" +
@@ -7144,7 +7144,7 @@
         return '<div class="safety-row" data-room-rating-participation>' +
             '<label>' + seat + ' — recording as ' +
             '<select data-room-rate-profile ' +
-            'title="Every profile loaded on this device, which is every profile in the room by default. The seat profile and the recording profile are the same profile, always." ' +
+            ' ' +
             'data-ui-tooltip="Seat profile = recording profile. Console only runs the room without rating.">' +
             '<option value="__console__"' +
             (current === "__console__" ? " selected" : "") +
@@ -7426,7 +7426,7 @@
         var labels = flankLabels();
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
-            '<div class="sx-room-head"><h3 id="sxRoomTitle" title="Sentinel is the live room only. Start or join a room in Stager; arriving by a room QR/link lands here to finish joining. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Live room only — start or join in Stager. Sealed on each phone; the relay cannot read it.">Sentinel room — live room</h3>' +
+            '<div class="sx-room-head"><h3 id="sxRoomTitle" data-ui-tooltip="Live room only — start or join in Stager. Sealed on each phone; the relay cannot read it.">Sentinel room — live room</h3>' +
             /* The ONE scan-to-join QR (Jason, 2026-12-19): top-right
                of this heading, fixed-size slot reserved before the
                image resolves so the widget below never shifts when
@@ -7444,14 +7444,14 @@
             '  <div data-room-no-room><p class="safety-hint">No room yet. Start or join in Stager.</p>' +
             '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-go-group>Go to Stager</button></div></div>' +
             '  <div data-room-join-entry hidden>' +
-            '  <div class="safety-row"><label class="safety-field"><span title="Defaults to the first name in your profile, skipping a leading The. Type here only to override it in this room." data-ui-tooltip="Defaults to your first profile name; type only to override.">Display name in room</span>' +
+            '  <div class="safety-row"><label class="safety-field"><span data-ui-tooltip="Defaults to your first profile name; type only to override.">Display name in room</span>' +
             '  <input type="text" data-room-name maxlength="40" placeholder="e.g. Alex"></label></div>' +
             '  <div data-room-join-box hidden>' +
             '    <div class="safety-row"><label class="safety-field"><span>Join as profile</span>' +
             '    <select data-room-join-profile aria-label="Choose which profile joins this room"></select></label></div>' +
             '    <p class="safety-hint" data-room-join-profile-hint></p>' +
             '    <p class="safety-hint" data-room-join-diagnostic style="font-family:monospace;font-size:11px;opacity:.75;word-break:break-word"></p>' +
-            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-qr-scan title="Point this phone at the host QR code — then choose which profile joins; no room code or key phrase to type." data-ui-tooltip="Point at the host QR, then choose your profile.">Scan QR code</button>' +
+            '    <div class="safety-row"><button type="button" class="action-btn primary" data-room-qr-scan data-ui-tooltip="Point at the host QR, then choose your profile.">Scan QR code</button>' +
             '    <button type="button" class="action-btn" data-room-qr-photo>Capture / choose QR photo</button>' +
             '    <input type="file" accept="image/*" capture="environment" data-room-qr-file hidden></div>' +
             '    <div class="qr-camera" data-room-qr-panel hidden>' +
@@ -8440,8 +8440,8 @@
             else if (t.matches("[data-room-voice-toggle]")) toggleVoice();
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
             else if (t.matches("[data-room-facilitator-bridge]")) toggleFacilitatorBridge();
-            else if (t.matches("[data-room-mcp-copy]")) copyMcpPrompt(card);
-            else if (t.matches("[data-room-interview-me]")) copyMcpPrompt(card);
+            else if (t.closest && t.closest("[data-room-mcp-copy]")) copyMcpPrompt(card);
+            else if (t.closest && t.closest("[data-room-interview-me]")) copyMcpPrompt(card);
             else if (t.matches("[data-room-mcp-stop]")) {
                 closeMcpBindingServer();
                 stopMcpBinding("Chat AI disconnected by the host. The room itself stays open.");
@@ -9231,7 +9231,7 @@
                                : "Open rooms admit up to capacity. Roster guests need host approval.") +
                 " Room details appear after you are admitted.</p>" +
                 ((info.expectedGroup && info.expectedGroup.length)
-                    ? '<label class="safety-field"><span title="Selecting your expected seat confirms it is you. A different profile ID than that seat warns you and the host — nothing merges, no ratings move." data-ui-tooltip="Confirms your seat; an ID mismatch warns — nothing merges.">Expected group — I am joining as</span>' +
+                    ? '<label class="safety-field"><span data-ui-tooltip="Confirms your seat; an ID mismatch warns — nothing merges.">Expected group — I am joining as</span>' +
                       '<select data-room-prereg-entry><option value="">Not preregistered / just myself</option>' +
                       info.expectedGroup.map(function (e) {
                           return '<option value="' + esc(e.entryId) + '">' + esc(e.name) +
@@ -10552,8 +10552,7 @@
             : "Hold to talk \u2014 identifies me as speaking";
         var tip = "One control: press and hold to identify yourself as speaking (transfers from whoever was identified \u2014 steal, no waiting) and dictate a comment to the facilitator; release sends the comment and clears the identification. Identification only, not a gag: anyone may speak or comment at any time.";
         var btn = '<button type="button" class="action-btn primary" data-room-talk aria-pressed="' +
-            (mine || holding ? "true" : "false") + '" title="' + tip +
-            '" data-ui-tooltip="' + tip + '" style="touch-action:none;user-select:none;-webkit-user-select:none">' +
+            (mine || holding ? "true" : "false") + '" data-ui-tooltip="' + tip + '" style="touch-action:none;user-select:none;-webkit-user-select:none">' +
             label + "</button>";
         return '<div data-room-floor-panel style="margin:8px 0">' +
             '<div class="safety-row">' + btn + "</div></div>";
@@ -11177,11 +11176,11 @@
            visible, not sprawling: normal-sized primary button,
            auto width, standard padding/font. Host-only. */
         return '<div class="safety-card" data-room-mcp data-room-mcp-main><div>' +
-            '<h4 title="Add the Capades connector once in your chat AI (https://mcp.capades.io/mcp), then connect this room — guests need only the QR code. The copied prompt carries the full map and plan; ratings stay private unless a person opts in." data-ui-tooltip="Add the Capades connector once in your chat AI, then connect this room. Guests need only the QR.">Connect chat AI (MCP)</h4>' +
-            '<p class="safety-hint" data-room-mcp-status>' + esc(mcpStatusText()) + "</p>" +
+            '<h4 data-ui-tooltip="Add the Capades connector once in your chat AI, then connect this room. Guests need only the QR.">Connect chat AI (MCP)</h4>' +
+            '<p class="safety-hint" data-room-mcp-status role="status" aria-live="polite">' + esc(mcpStatusText()) + "</p>" +
             '<div class="safety-row">' +
-            '<button type="button" class="action-btn primary" data-room-mcp-copy title="Copies the facilitator prompt and connects the chat AI automatically if needed. Paste it into a chat whose host account has the Capades connector." data-ui-tooltip="Connects automatically; paste into your chat AI.">Copy prompt for AI</button>' +
-            '<button type="button" class="action-btn primary" data-room-interview-me title="Interview Me over MCP: copies the facilitator prompt bound to this room. Paste it into your chat AI." data-ui-tooltip="Copies the MCP-bound interview prompt.">Interview Me</button>' +
+            '<button type="button" class="action-btn primary" data-room-mcp-copy data-ui-tooltip="Connects automatically; paste into your chat AI.">Copy prompt for AI</button>' +
+            '<button type="button" class="action-btn primary" data-room-interview-me data-ui-tooltip="Copies the MCP-bound interview prompt.">Interview Me</button>' +
             '<button type="button" class="action-btn" data-room-mcp-stop' +
             (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + ">Disconnect chat AI</button>" +
             "</div>" +
@@ -11344,9 +11343,24 @@
                   promptContext: promptContextFor(s.agenda),
                   breakout: subgroup ? { id: subgroup.id, label: subgroup.label } : null });
         }
+        /* Visible feedback on the buttons themselves: a buried
+           status line made a working/failed copy look dead. */
+        var promptBtns = card ? card.querySelectorAll("[data-room-mcp-copy],[data-room-interview-me]") : [];
+        var setBtnLabel = function (label) {
+            promptBtns.forEach(function (b) {
+                if (!b._origLabel) b._origLabel = b.textContent;
+                b.textContent = label || b._origLabel;
+            });
+        };
+        var finishBtn = function (ok) {
+            setBtnLabel(ok ? "Copied ✓" : "Copy failed — see below");
+            setTimeout(function () { setBtnLabel(null); }, 2600);
+        };
         var m = ui.mcp;
         if (m && m.bindingCode && !m.stopped) {
-            return copyTextWithFallback(card, promptText(), fallbackSel, doneMsg, blockedMsg);
+            setBtnLabel("Copying…");
+            return copyTextWithFallback(card, promptText(), fallbackSel, doneMsg, blockedMsg)
+                .then(function (r) { finishBtn(!!(r && r.copied)); return r; });
         }
         /* First copy must create the connection over the network.
            Awaiting that fetch spends the click's clipboard
@@ -11355,6 +11369,7 @@
            the click, with a promise for the text (ClipboardItem);
            browsers without it get the live manual-copy box. */
         status("Connecting chat AI…");
+        setBtnLabel("Connecting…");
         var textPromise = createMcpBinding({ quiet: true }).then(function (created) {
             if (!created || !created.bindingCode) return null;
             return promptText();
@@ -11369,18 +11384,21 @@
             return navigator.clipboard.write([
                 new ClipboardItem({ "text/plain": blobPromise })
             ]).then(function () {
+                finishBtn(true);
                 status(doneMsg);
                 return textPromise.then(function (text) { return { copied: true, text: text }; });
             }).catch(function () {
                 return textPromise.then(function (text) {
-                    if (text == null) return null;
-                    return copyTextWithFallback(card, text, fallbackSel, doneMsg, blockedMsg);
+                    if (text == null) { finishBtn(false); return null; }
+                    return copyTextWithFallback(card, text, fallbackSel, doneMsg, blockedMsg)
+                        .then(function (r) { finishBtn(!!(r && r.copied)); return r; });
                 });
             });
         }
         return textPromise.then(function (text) {
-            if (text == null) return null;
-            return copyTextWithFallback(card, text, fallbackSel, doneMsg, blockedMsg);
+            if (text == null) { finishBtn(false); return null; }
+            return copyTextWithFallback(card, text, fallbackSel, doneMsg, blockedMsg)
+                .then(function (r) { finishBtn(!!(r && r.copied)); return r; });
         });
     }
     function ackMcpEvent(seq, ackStatus) {
@@ -11789,7 +11807,7 @@
         });
         return '<section data-room-group-overlay aria-label="Group overlay" ' +
             'style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong title="Aggregate shape from group-shared opt-ins only. Private, host-only and Veiled ratings are excluded; flanks and poles stay separate; a missing rating is no position, never neutral." data-ui-tooltip="Group-shared opt-ins only; private, host-only and Veiled excluded.">Group overlay</strong> · ' +
+            '<p class="safety-hint" style="margin-top:0"><strong data-ui-tooltip="Group-shared opt-ins only; private, host-only and Veiled excluded.">Group overlay</strong> · ' +
             overlay.contributors + ' sharing with the group</p>' +
             (current ? groupOverlayTopicHtml(current)
                 : '<p class="safety-hint">No agenda topic yet.</p>') +
@@ -12323,7 +12341,7 @@
               "</ul></details>"
             : "";
         return ' <button type="button" class="action-btn' + (b.on ? " primary" : "") +
-            '" data-room-facilitator-bridge title="Speak the bound chat AI into this voice room from this device. Its speak_to_room words are synthesized here (broker Gemini TTS) and published as the Facilitator; joining voice yourself is only your own mic and ears." data-ui-tooltip="Bound chat AI speaks into the voice room from this device.">' +
+            '" data-room-facilitator-bridge data-ui-tooltip="Bound chat AI speaks into the voice room from this device.">' +
             (b.on ? "Stop facilitator voice" : "Start facilitator voice") +
             "</button>" + log;
     }
@@ -12543,8 +12561,7 @@
         if (!s || !s.breakout || s.breakout.phase !== "reconvene") return "";
         var tip = "Proposed topics and breadcrumb reasons from the subgroups filter toward canonical only by explicit opt-in: tick to offer, host ticks again for the candidate packet. Nothing becomes canonical here.";
         var html = '<section data-room-canonical-filter style="border:1px solid #334155;border-radius:8px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong title="' + tip +
-            '" data-ui-tooltip="' + tip + '">Filter toward canonical</strong> — ' +
+            '<p class="safety-hint" style="margin-top:0"><strong data-ui-tooltip="' + tip + '">Filter toward canonical</strong> — ' +
             "nothing filters up unless you tick it. Ticking offers it to the host " +
             "for canonical review; it does not make it canonical.</p>";
         var own = ownCanonicalCandidates(s);
@@ -12561,7 +12578,7 @@
             });
             return html + '<div class="safety-row">' +
                 '<button type="button" class="action-btn" data-room-canonical-offer ' +
-                'title="Send only the ticked items, sealed to the host. No names or ratings ride along." ' +
+                ' ' +
                 'data-ui-tooltip="Only ticked items, sealed to the host.">Offer ticked to host</button>' +
                 "</div></section>";
         }
@@ -12584,7 +12601,7 @@
         });
         return html + '<div class="safety-row">' +
             '<button type="button" class="action-btn primary" data-room-canonical-copy ' +
-            'title="Copy a candidate packet of only the ticked items, for appropriateness check and batch ruling. It edits no skin." ' +
+            ' ' +
             'data-ui-tooltip="Only ticked items; review material, edits no skin.">Copy canonical candidate packet</button>' +
             '</div><textarea data-room-canonical-fallback hidden readonly rows="8" ' +
             'style="width:100%" aria-label="Canonical candidate packet for manual copy"></textarea></section>';
@@ -12650,13 +12667,11 @@
                 return '<p class="safety-hint" data-room-breakout-controls>Subgroups and voice setup are host controls. Join voice from the main room surface when the host enables it.</p>';
             }
             return '<p class="safety-hint" data-room-breakout-controls>' +
-                '<button type="button" class="action-btn" data-room-breakout-start title="' +
-                tip + '" data-ui-tooltip="' + tip + '">Split into subgroups (5-10)</button>' +
+                '<button type="button" class="action-btn" data-room-breakout-start data-ui-tooltip="' + tip + '">Split into subgroups (5-10)</button>' +
                 voiceHtml(s, "controls") + '</p>';
         }
         var own = ownBreakoutGroup(s);
-        var html = '<p class="safety-hint" data-room-breakout><strong title="' +
-            tip + '" data-ui-tooltip="' + tip + '">' +
+        var html = '<p class="safety-hint" data-room-breakout><strong data-ui-tooltip="' + tip + '">' +
             (breakoutActive(s) ? "Subgroups" : "Reconvened") + "</strong>";
         if (own) {
             var names = own.memberIds.map(function (id) {
@@ -12674,11 +12689,11 @@
                main surface, full-width; presentation stays in
                Room controls (Jason, 2026-12-19). */
             if (controls) html += " " + presentationLevelHtml();
-            else html += ' <button type="button" class="action-btn primary" data-room-breakout-copy style="margin-top:8px" title="Copies your subgroup facilitator prompt and connects your chat AI. Paste it into your own chat; it moves only your subgroup\'s phones." data-ui-tooltip="Your subgroup prompt; moves only your subgroup.">Copy subgroup prompt for AI</button>' +
+            else html += ' <button type="button" class="action-btn primary" data-room-breakout-copy style="margin-top:8px" data-ui-tooltip="Your subgroup prompt; moves only your subgroup.">Copy subgroup prompt for AI</button>' +
                 '<textarea data-room-breakout-fallback hidden readonly rows="6" style="width:100%" aria-label="Subgroup chat AI prompt for manual copy"></textarea>';
         }
         if (controls && s.role === "host" && breakoutActive(s)) {
-            html += ' <button type="button" class="action-btn primary" data-room-breakout-reconvene title="Bring every subgroup back together and discuss the pooled group-shared shape across groups." data-ui-tooltip="Whole room together; pooled shape in the overlay.">Reconvene whole room</button>';
+            html += ' <button type="button" class="action-btn primary" data-room-breakout-reconvene data-ui-tooltip="Whole room together; pooled shape in the overlay.">Reconvene whole room</button>';
         }
         html += voiceHtml(s, controls ? "controls" : "main");
         return html + "</p>" + (controls ? canonicalFilterHtml(s) : "");
@@ -12929,7 +12944,7 @@
                 }).join("") + "</select></label></div>";
         }
         return '<div data-room-whisper-panel>' +
-            '<p class="safety-hint"><strong title="Sealed pairwise to one phone. Never broadcast, never in the room record. For a quiet word instead of a public callout, or private information for one player." data-ui-tooltip="Sealed to one phone; never broadcast.">Private word</strong></p>' +
+            '<p class="safety-hint"><strong data-ui-tooltip="Sealed to one phone; never broadcast.">Private word</strong></p>' +
             list + compose +
             '<textarea data-room-whisper-text rows="2" maxlength="1000" style="width:100%" ' +
             'placeholder="' + (targets.length ? "Only they will read this" : "Private reply to the host / co-host / facilitator") +
@@ -13444,7 +13459,7 @@
         var cur = s.focus ? s.focus.topicId : null;
         var suggestions = s.questions.filter(function (q) { return q.id !== cur; });
         var html = '<div data-room-nudge style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong title="One vote each, sealed, counts to the host only with no name attached. Stay, move on, or suggest a topic; the count advises the host and Steward, it does not move the widget by itself." data-ui-tooltip="Sealed, host-only counts, no names. Advises — never moves the widget itself.">Silent nudge</strong></p>' +
+            '<p class="safety-hint" style="margin-top:0"><strong data-ui-tooltip="Sealed, host-only counts, no names. Advises — never moves the widget itself.">Silent nudge</strong></p>' +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn' + (mine && mine.choice === "stay" ? " primary" : "") +
             '" data-room-nudge-stay aria-pressed="' + !!(mine && mine.choice === "stay") + '">Stay here</button>' +
@@ -13505,9 +13520,7 @@
                 (consent.audience === "group" ? " selected" : "") + '>Whole group</option>';
         }
         return '<div data-room-sharing style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong title="Client profiles relay to the host by default within the allowed extent. Change or revoke here; share wider only if you want ' +
-            (ceiling === "group" ? 'the host or whole group' : 'the host') +
-            ' to see your ratings. Agenda topics only unless you explicitly choose all-map. Veil overrides sharing. Revoke any time; revoking clears the shared room copy." data-ui-tooltip="Relayed to the host by default \u2014 change, widen, or revoke; share with ' +
+            '<p class="safety-hint" style="margin-top:0"><strong data-ui-tooltip="Relayed to the host by default \u2014 change, widen, or revoke; share with ' +
             (ceiling === "group" ? 'the host or whole group' : 'the host') +
             '; Veil overrides; revoke clears the shared copy.">Rating sharing</strong></p>' +
             '<div class="safety-row">' +
@@ -13750,7 +13763,7 @@
         if (!slot.querySelector(".sx-room-qr-btn")) {
             slot.innerHTML = '<span class="sx-room-qr-label">Scan to join</span>' +
                 '<button type="button" class="sx-room-qr-btn" ' +
-                'title="Scan to join this room. Tap to enlarge." ' +
+                ' ' +
                 'data-ui-tooltip="Scan to join. Tap to enlarge." ' +
                 'aria-expanded="false" ' +
                 'aria-label="Enlarge the QR code to join this room"></button>';
@@ -13891,7 +13904,7 @@
         }
         var isLobby = !s.agenda;
         var lobbyHtml = isLobby
-            ? '<div data-room-lobby><p class="safety-hint"><strong title="The room shell exists before the plan. Arrange profiles in Stager and plan in Setter/Scribe; the plan loads as the agenda automatically on room entry/start. Guests who scan the QR wait here and confirm their expected seat." data-ui-tooltip="Room shell before the plan — a Setter/Scribe plan loads automatically on entry/start.">Room lobby</strong></p>' +
+            ? '<div data-room-lobby><p class="safety-hint"><strong data-ui-tooltip="Room shell before the plan — a Setter/Scribe plan loads automatically on entry/start.">Room lobby</strong></p>' +
               (s.role === "host"
                   ? '<div class="safety-row"><button type="button" class="action-btn" data-room-go-group>Stager — profiles &amp; room</button>' +
                     '<button type="button" class="action-btn" data-room-refresh-expected>Send expected group to room</button></div>'
@@ -13912,7 +13925,7 @@
                 '<button type="button" class="action-btn" data-room-prereg-confirm-select>Confirm my expected seat</button></div>';
         }
         var expectedHtml = expectedList.length
-            ? '<p class="safety-hint" data-room-expected><strong title="Expected is not live until that person joins and confirms their seat." data-ui-tooltip="Expected \u2260 live until confirmed.">Preregistered expected group</strong>: ' +
+            ? '<p class="safety-hint" data-room-expected><strong data-ui-tooltip="Expected \u2260 live until confirmed.">Preregistered expected group</strong>: ' +
               expectedList.map(function (e) {
                   var bound = Object.keys(s.members).some(function (id) {
                       var mm = s.members[id];
@@ -13939,7 +13952,7 @@
             agendaHtml += '</ol><p class="safety-hint" data-room-clock></p>';
         }
         var dupSeats = duplicateProfileSeats(s);
-        rosterHtml = '<p class="safety-hint"><strong title="Actual joined seats. Profiles named in the Setter/Scribe plan are source material, not participants, until that person joins here." data-ui-tooltip="Actual joined seats; plan profiles are source material until they join.">Live in this room</strong>' +
+        rosterHtml = '<p class="safety-hint"><strong data-ui-tooltip="Actual joined seats; plan profiles are source material until they join.">Live in this room</strong>' +
             (dupSeats.length ? ' Multiple enrolled devices sync as one profile.' : '') +
             '</p><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
         var waitingHtml = "";
@@ -14076,7 +14089,7 @@
         var nudge = nudgeHtml(s);
         var shareHtml = sharingHtml(s);
         if (!isConsoleOnly(s)) receiptHtml += '<div class="safety-row">' +
-            '<button type="button" class="action-btn" data-room-own-receipt title="Your own ratings on the room topics only, flanks separate; unrated topics stay absent." data-ui-tooltip="Your own room-topic ratings only; unrated stays absent."' +
+            '<button type="button" class="action-btn" data-room-own-receipt data-ui-tooltip="Your own room-topic ratings only; unrated stays absent."' +
             (identity.recording ? "" : " disabled") +
             ">Copy my room receipt</button></div>" +
             (isConsoleOnly(s)
@@ -14105,7 +14118,7 @@
             hostDetailsHtml += facilitatorModeHtml({ hideAgendaPreview: true });
         }
         {
-            leaveHtml = '<div class="safety-row"><button type="button" class="action-btn" data-room-leave title="Leave this device out of the room. The room itself persists — return with the code or QR, and copy the prompt to continue with your own LLM." data-ui-tooltip="Leave only; the room persists for return.">Leave room</button></div>';
+            leaveHtml = '<div class="safety-row"><button type="button" class="action-btn" data-room-leave data-ui-tooltip="Leave only; the room persists for return.">Leave room</button></div>';
         }
         if (canControlRoom(s)) {
             /* One clear Room controls drawer for host and
@@ -14127,7 +14140,7 @@
             var controlsHtml =
                 '<details class="sentinel-disclosure" data-room-controls-drawer' +
                 (controlsWasOpen ? " open" : "") + '>' +
-                '<summary data-room-controls-summary title="Roster, approvals, voice, facilitator setup, agenda and room navigation for the host and co-hosts. The scan-to-join QR sits at the top, beside the room heading." data-ui-tooltip="Roster, approvals, voice and facilitator setup.">Room controls' +
+                '<summary data-room-controls-summary data-ui-tooltip="Roster, approvals, voice and facilitator setup.">Room controls' +
                 (attention ? ' <strong>(' + attention + ' waiting)</strong>' : '') +
                 '</summary>' +
                 facilitatorHtml + headerHtml + lobbyHtml + waitingHtml + pendingHtml +
@@ -14140,8 +14153,12 @@
                 currentStepIndex: s.focus ? s.focus.stepIndex : -1,
                 stepLabel: s.focus && s.agenda && s.focus.stepIndex >= 0
                     ? "step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length : "" });
-            html = topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
-                mainPromptHtml + agendaPreview + bindingHtml + breakoutHtml(s, "main") +
+            /* Forefront (Jason, 2026-12-20): Copy prompt / Interview
+               Me first on the host surface — the 440px QR heading,
+               widget, floor and topic finder had pushed the panel
+               below the fold where it looked buried and dead. */
+            html = mainPromptHtml + topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
+                agendaPreview + bindingHtml + breakoutHtml(s, "main") +
                 ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
                 shareHtml + nudge + controlsHtml + leaveHtml;
         } else if (isBreakoutFacilitator(s)) {
@@ -14151,7 +14168,7 @@
             var subgroupControls =
                 '<details class="sentinel-disclosure" data-room-controls-drawer' +
                 (controlsWasOpen ? " open" : "") + '>' +
-                '<summary data-room-controls-summary title="Your subgroup facilitator prompt, presentation, voice bridge and room details." data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Room controls</summary>' +
+                '<summary data-room-controls-summary data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Room controls</summary>' +
                 breakoutHtml(s, "controls") + headerHtml + agendaHtml + expectedHtml +
                 rosterHtml + identityDetailsHtml(identity) + sharingScopeHtml(s) +
                 receiptHtml + "</details>";
