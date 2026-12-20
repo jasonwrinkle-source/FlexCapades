@@ -299,6 +299,7 @@
         panel.id = "groupBuilderPanel";
         panel.innerHTML =
             '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel is the live room only. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Scene Stager — room &amp; profiles</h3>' +
+            '<div class="stager-top"><div class="stager-top-controls">' +
             '<p data-group-recording-as></p>' +
             /* Start/Join live only here (Jason, 2026-12-19):
                Scene Sentinel is the live room only and points
@@ -309,12 +310,12 @@
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
             '<p class="safety-hint" data-room-agenda-summary></p>' +
-            '<label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: open rooms admit to capacity, roster guests still need approval)</span></label>' +
-            '<label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host &amp; facilitator only). Ratings are private by default either way — joining never shares them.</span></label>' +
+            '<label class="safety-pre-item" title="Off: open rooms admit to capacity; roster guests still need host approval either way."><input type="checkbox" data-room-approval> <span>Host approves each joiner first</span></label>' +
+            '<label class="safety-pre-item" title="Off: opt-in sharing with host &amp; facilitator only. Ratings are private by default either way — joining never shares them."><input type="checkbox" data-room-everyone> <span>Allow opt-in sharing with whole group</span></label>' +
             '</details>' +
             '<p data-group-room-shell></p>' +
-            '<p data-group-room-cap class="safety-hint"></p>' +
-            '<div data-group-room-qr></div>' +
+            '<p data-group-room-cap class="safety-hint"></p></div>' +
+            '<div data-group-room-qr></div></div>' +
             '<h4 title="Order is transparent: Host first, checked Co-hosts next. Select Host with the radio or drag to the top; check Co-hosts. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
             '<ul data-group-profiles style="list-style:none;padding-left:0"></ul>' +
             '<div class="safety-row">' +
@@ -353,7 +354,7 @@
             if (!shell) { slot.innerHTML = ""; qrForCode = null; return; }
             if (qrForCode === shell.code && slot.querySelector("img")) return;
             qrForCode = shell.code;
-            slot.innerHTML = '<p><strong>Guests scan to join room ' + escHtml(shell.code) + ':</strong></p>' +
+            slot.innerHTML = '<p class="stager-qr-label"><strong>Scan to join · ' + escHtml(shell.code) + '</strong></p>' +
                 '<div data-group-qr-img aria-label="QR code to join this room"></div>' +
                 '<p data-group-join-link style="word-break:break-all"></p>';
             var api = window.SX && window.SX.sxSentinelRoom;
@@ -361,12 +362,12 @@
             api.hostJoinLink().then(function (link) {
                 if (!link || qrForCode !== shell.code) return;
                 var linkEl = slot.querySelector("[data-group-join-link]");
-                if (linkEl) linkEl.textContent = "Join link: " + link;
+                if (linkEl) { linkEl.textContent = link; linkEl.title = "Join link: " + link; }
                 var imgSlot = slot.querySelector("[data-group-qr-img]");
                 if (imgSlot && window.QRCode && typeof window.QRCode.toDataURL === "function") {
-                    window.QRCode.toDataURL(link, { width: 240, margin: 2 }).then(function (url) {
+                    window.QRCode.toDataURL(link, { width: 200, margin: 2 }).then(function (url) {
                         if (qrForCode === shell.code)
-                            imgSlot.innerHTML = '<img alt="QR code to join this room" width="240" height="240" src="' + url + '">';
+                            imgSlot.innerHTML = '<img alt="QR code to join this room" width="200" height="200" src="' + url + '">';
                     }).catch(function () { /* link + code still work */ });
                 }
             }).catch(function () {});
@@ -408,7 +409,7 @@
             breakoutBuilderSig = sig;
             if (displayProfiles.length < 2) {
                 slot.innerHTML = '<h4 title="Assign profiles into breakout small groups here, by drag or tap, or balanced auto-split. When breakout starts, people keep their staged group; anyone unassigned fills the smallest group." data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
-                    '<p class="safety-hint">Open at least two profiles to stage breakout groups.</p>';
+                    '<p class="safety-hint">Needs two+ profiles.</p>';
                 return;
             }
             var size = plan.size || 5;
@@ -428,7 +429,7 @@
             };
             var box = function (index, label, members) {
                 return '<div data-breakout-group="' + index + '" ' +
-                    'style="border:1px dashed #475569;border-radius:8px;padding:8px;margin:6px 0" ' +
+                    'style="border:1px dashed #475569;border-radius:8px;padding:4px 6px;margin:3px 0" ' +
                     'title="Tap here to put the selected profile in ' + escHtml(label) + '">' +
                     "<strong>" + escHtml(label) + "</strong> (" + members.length + ") " +
                     (members.length ? members.map(chip).join(" ")
@@ -520,8 +521,7 @@
             var activeId = store && store.getActiveProfileId ? store.getActiveProfileId() : null;
             var active = profiles.filter(function (p) { return p.id === activeId; })[0];
             panel.querySelector("[data-group-recording-as]").innerHTML = active
-                ? "Recording as: <strong>" + escHtml(active.name) + "</strong>" +
-                  (active.uuid ? " · profile <code>" + escHtml(active.uuid) + "</code>" : "")
+                ? "Recording as: <strong" + (active.uuid ? ' title="Profile ' + escHtml(active.uuid) + '"' : "") + ">" + escHtml(active.name) + "</strong>"
                 : "Not recording — no own profile is active. Create or load one below.";
             /* Tab order is the group order (Jason, 2026-12-18):
                profiles show in hypermap tab order, each listed
@@ -590,11 +590,11 @@
                 var capRoomApi = window.SX && window.SX.sxSentinelRoom;
                 var capState = shell && capRoomApi && capRoomApi.roomCapState
                     ? capRoomApi.roomCapState(shell) : null;
+                capSlot.title = "Archetype/sample source profiles and a console-only host consume no slot. Over cap, the next distinct person waits at the door until the host frees a slot or uses a larger roster window (up to 25).";
                 capSlot.textContent = capState
                     ? capRoomApi.roomCapSummaryText(capState) +
-                      (capState.roster ? " Guests within cap: "+capState.guestCount+" / "+capState.guestLimit+"." : "") +
-                      " Archetype/sample source profiles do not consume a slot; a console-only host does not either."
-                    : "Room cap: five distinct people staged or admitted are free; the next distinct person waits at the door until the host frees a slot or uses a larger roster window (up to 25).";
+                      (capState.roster ? " Guests: "+capState.guestCount+" / "+capState.guestLimit+"." : "")
+                    : "Cap: 5 distinct people free; next waits at the door.";
             }
             var scopeByLocal = {};
             list.forEach(function (e) { scopeByLocal[e.profileLocalId] = e.sharingScope; });
@@ -624,8 +624,7 @@
                             '<label title="Checked co-host: assigned live when this person joins/admitted; can advance, admit, set facilitator mode, private-word, inherit first; never receives host-only sharing"><input type="checkbox" data-group-cohost-profile="' +
                             escHtml(p.id) + '" data-group-cohost-key="' + escHtml(p.uuid || p.id) + '"' +
                             (checked ? " checked" : "") + '> Co-host</label> ') +
-                        '<strong data-group-profile-name>' + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +
-                        (p.uuid ? " · <code>" + escHtml(p.uuid) + "</code>" : "") +
+                        '<strong data-group-profile-name' + (p.uuid ? ' title="Profile ' + escHtml(p.uuid) + '"' : "") + '>' + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +
                         (isHost ? " · <strong>Host · Recording as</strong>" :
                             (checked ? " · <strong>Co-host ✓</strong>" : "") +
                             ' <label>Topic sharing <select data-group-scope-profile="' + escHtml(p.id) + '">' +
@@ -644,9 +643,9 @@
                     topicLabel: function (tid) { return tid; }
                 }) : [];
             panel.querySelector("[data-group-contributed]").textContent = contributed.length
-                ? "Contributed planning topics (group-shared, Veil-allowed, host-local source): " +
-                  contributed.map(function (c) { return c.topicId + " (from " + c.from.join(", ") + ")"; }).join("; ")
-                : "No contributed topics yet — set a listed profile to group-shared opt-in and its Veil-allowed rated topics will contribute.";
+                ? "Contributed topics: " +
+                  contributed.map(function (c) { return c.topicId + " (" + c.from.join(", ") + ")"; }).join("; ")
+                : "No contributed topics — group-shared opt-in adds Veil-allowed rated topics.";
         }
         panel.addEventListener("change", function (ev) {
             var t = ev.target;
@@ -1068,8 +1067,7 @@
         if (!host || document.getElementById("castBuilderEvaluatePanel")) return;
         var panel = document.createElement("section");
         panel.id = "castBuilderEvaluatePanel";
-        panel.innerHTML = "<h3>Evaluate — Pair &amp; Role Fit</h3>" +
-            "<p>Transient pair/reference recommendations for six roles over the approved objectives. Manual selection always possible; nothing is added automatically. Complete/Build are not ready.</p>" +
+        panel.innerHTML = "<h3 title=\"Transient pair/reference recommendations for six roles over the approved objectives. Manual selection always possible; nothing is added automatically. Complete/Build are not ready.\">Evaluate — Pair &amp; Role Fit</h3>" +
             "<label>Role <select id=\"castBuilderRole\"></select></label> " +
             "<label>Subject <select id=\"castBuilderSubject\"></select></label> " +
             "<span class=\"cast-builder-targets\"><button type=\"button\" class=\"action-btn\" id=\"castBuilderTargetsBtn\" aria-haspopup=\"true\" aria-expanded=\"false\">Targets: all included \u25be</button>" +

@@ -116,7 +116,7 @@ const group = fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "ut
 const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 const widgetHost = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
 assert.match(views, /Create the room and show its QR, arrange the profiles \(top is Host\)/);
-assert.match(views, /<h2 id="sceneScoutTitle">Scene Stager<\/h2>/);
+assert.match(views, /<h2 id="sceneScoutTitle"[^>]*>Scene Stager<\/h2>/);
 assert.match(tail, /<strong>Scene Stager<\/strong><small>Start or join a room · casting &amp; profiles<\/small>/);
 assert.doesNotMatch(tail, /groupBuilderQuickOpen/); // single Scene Stager selector entry (Jason 2026-12-18)
 assert.ok(!/Cast builder|Cast a compatible/.test(views + tail), "no visible Cast Builder naming");
@@ -177,7 +177,7 @@ assert.doesNotMatch(viewMenu, /goGroupBuilderWithRoom|openRoomWithQr/);
 assert.match(viewMenu, /v === "scout"\) goScout\(\); \/\/ view only/);
 assert.match(viewMenu, /return "Scene Stager"/);
 assert.match(group, /data-group-room-qr/);
-assert.match(group, /Guests scan to join room/);
+assert.match(group, /Scan to join · /);
 assert.match(sentinel, /hostJoinLink: hostJoinLink/);
 console.log("group-builder-view + explicit Start/Join assertions passed");
 

@@ -182,3 +182,32 @@ body.sx-talk-mode .sx-talk-group-hint {
 }
 .sx-story-suboptions .scribe-length-field input,
 .sx-story-suboptions .scribe-length-field select { height: 32px; }
+
+/* Stager density (Jason, 2026-12-19): QR in first viewport,
+   no blank-space scrolling. Compact spacing, prose in tooltips,
+   two-column top on wide screens with sticky QR. */
+#sceneScoutDialog .dialog-head{padding:8px 14px 6px}
+#sceneScoutDialog .dialog-head h2{margin:0}
+#sceneScoutSubtitle{margin:2px 0 0;font-size:13px}
+#sceneScoutDialog>.dialog-body{padding:8px 14px 12px;gap:8px}
+#groupBuilderPanel h3,#groupBuilderPanel h4{margin:6px 0 2px}
+#groupBuilderPanel p{margin:2px 0;line-height:1.35}
+#groupBuilderPanel .safety-row{gap:6px}
+#groupBuilderPanel .action-btn{min-height:34px;padding:5px 10px}
+#groupBuilderPanel .safety-hint{font-size:12.5px;line-height:1.35}
+#groupBuilderPanel [data-group-profiles]{margin:2px 0}
+#groupBuilderPanel [data-group-profiles] li{padding:3px 0;line-height:1.35}
+#groupBuilderPanel .sentinel-disclosure>summary{padding:2px 0}
+.stager-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.stager-top-controls{display:grid;gap:4px;align-content:start;min-width:0}
+[data-group-room-qr]{position:sticky;top:0;text-align:center}
+[data-group-room-qr]:empty{display:none}
+.stager-qr-label{margin:0 0 2px}
+[data-group-room-qr] img{display:block;width:200px;height:200px}
+[data-group-join-link]{max-width:200px;margin:2px auto 0;font-size:11px;line-height:1.3;color:var(--muted)}
+#castBuilderEvaluatePanel h3{margin:6px 0 2px}
+#castBuilderEvaluatePanel p{margin:2px 0}
+@media(max-width:720px){
+  .stager-top{grid-template-columns:1fr}
+  [data-group-room-qr]{position:static;justify-self:center}
+}
