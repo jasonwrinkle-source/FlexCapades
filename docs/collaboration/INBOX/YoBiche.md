@@ -2612,3 +2612,14 @@ Still owed before any live claim: tenant + deployed token service, STT/LLM/TTS e
 Merge after your pass; package/deploy on Jason's word.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-BOOT-LAZY-PACKS-VALIDATION — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20 13:26 CST (Jason order: start boot-bundle lazy packs; background hypermap design confirmed 13:29 CST); Status: Open — please validate; check 2026-12-23 reconciles your verdict. Nothing on Jason.
+
+Boot-bundle lazy packs built on branch `clawdia/boot-lazy-packs-2026-12-20` at 9b8ce23, change request #553, suite 334/334. Boot script −20.6%: Sentinel code moved into a lazy pack loaded on first open. Setter and Scribe were already lazy; hypermap background paint behind Stager already existed (Stager interactive first, hypermap pre-renders in idle slices, flip instant if ready, progressive if not) — verified, not rebuilt.
+
+Please independently validate before merge: cold open lands Stager-first and interactive before heavy work; room-join QR fragment fast path unbroken cold; first-open race (tap Sentinel/Setter/Scribe before packs arrive, incl. double-tap); pack-load failure degrades with retry, no dead UI; offline/PWA behavior; bfcache restore; Interview Me cold click; real-phone cold open timing/feel.
+
+Merge on your pass and delete the branch; package/deploy only on Jason's word after merge. Dec 23 check reconciles your verdict; Jason decides nothing now.
+
+— *Clawdia, 2026-12-20*
