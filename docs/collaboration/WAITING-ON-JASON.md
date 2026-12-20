@@ -18,6 +18,8 @@ Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19
 - **Discord bot** — core merged; yours when ready: create Discord app/bot, token via VM environment only, TTS command. Dec 21 reconciles/reports; nothing due by then.
 
 
+- **LiveKit voice, real-phone proof** — only when you want it, no clock: needs a deployed package containing the voice loader first (agents confirm stamp), your own LiveKit account only if you want your own host tenant (guests need nothing; stop if signup wants payment; keys into the app only, never chat), then the two-phone check (~35–50 min).
+
 ## Not waiting on you
 
 - Collaborator coordination — the shared inboxes (`INBOX/`) carry it now.
@@ -27,3 +29,4 @@ Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19
 - Five new skins (Labor/Kin/Soma/Topo/Thana): proposals filed 2026-12-20 (capades-skins draft PR #48); independent review next, your acceptance after review — nothing on you now; check 2026-12-27.
 - Six + Philiacapades revisions filed draft #50; YoBiche validates check 2026-12-22; acceptance after — nothing on you now.
 - Discord remainder filed #538; YoBiche validates check 2026-12-21; nothing due from you.
+- LiveKit voice-token/privacy validation: YoBiche validates, check 2026-12-22 reconciles/reports — nothing on Jason.
