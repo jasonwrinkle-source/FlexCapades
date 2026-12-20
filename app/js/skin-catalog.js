@@ -69,14 +69,14 @@
 
 
   // Responsacapades (accepted 2026-12-20; normal public skin per
-  // Jason 13:06 CST — no pilot gate/hiding): five
+  // Jason 13:06 CST — no pilot gate/hiding): six
   // contexts reuse the same topic IDs, so ratings MUST be namespaced by
   // context or a confidant choice would overwrite a research choice.
   // "Confidant" (Jason 2026-12-20 13:19 CST) names the role, not a
   // clinical service or a privilege; honest retention copy stays.
   // "counseling" was the pre-rename label: kept as an alias so old
   // links and stored keys keep working, migrated on read.
-  var RESPONSA_CONTEXTS = ["confidant", "research", "instruction", "creative", "everyday"];
+  var RESPONSA_CONTEXTS = ["confidant", "companion", "research", "instruction", "creative", "everyday"];
   var RESPONSA_CONTEXT_ALIASES = { counseling: "confidant" };
   function responsaNormalizeContext(context) {
     var c = RESPONSA_CONTEXT_ALIASES[context] || context;
@@ -122,10 +122,81 @@
       responsaContext = responsaNormalizeContext(ctxParam);
     }
   } catch (_) { responsaContext = null; }
-  function responsaGetContext() { return responsaContext; }
+  // Context persists per profile (Jason 2026-12-20 14:31 CST: the
+  // blank-default-no-picker was a missing piece). Stored locally
+  // only, keyed by active profile id when known; the label itself
+  // never enters sharing/scoring (stripResponsa covers answers).
+  var RESPONSA_CONTEXT_STORE_KEY = "sxResponsaContext.v1";
+  function responsaContextProfileKey() {
+    try {
+      var store = typeof window !== "undefined" && window.FlexcapadesStore;
+      var pid = store && store.getActiveProfileId && store.getActiveProfileId();
+      return pid ? String(pid) : "_device";
+    } catch (_) { return "_device"; }
+  }
+  function responsaContextBag(write) {
+    var bag = {};
+    try { bag = JSON.parse(responsaModeStore() || "{}") || {}; } catch (_) { bag = {}; }
+    var contexts = bag[RESPONSA_CONTEXT_STORE_KEY];
+    if (!contexts || typeof contexts !== "object") contexts = {};
+    if (write !== undefined) {
+      contexts[responsaContextProfileKey()] = write;
+      bag[RESPONSA_CONTEXT_STORE_KEY] = contexts;
+      responsaModeStore(false, JSON.stringify(bag));
+    }
+    return contexts;
+  }
+  function responsaGetContext() {
+    if (responsaContext) return responsaContext;
+    var stored = responsaContextBag()[responsaContextProfileKey()];
+    responsaContext = responsaNormalizeContext(stored);
+    return responsaContext;
+  }
   function responsaSetContext(context) {
     responsaContext = responsaNormalizeContext(context);
+    responsaContextBag(responsaContext);
     return responsaContext;
+  }
+  // Visible rating-context picker (Jason 2026-12-20 14:31 CST):
+  // wherever Responsacapades ratings are made, the context is
+  // user-visible and user-settable; blank shows the choose prompt
+  // and writes stay refused until a context is picked.
+  function responsaRenderContextPicker(container, opts) {
+    if (!container || typeof document === "undefined") return;
+    opts = opts || {};
+    var current = responsaGetContext();
+    container.innerHTML = "";
+    container.classList.add("responsa-mode-chip");
+    container.classList.add("responsa-context-picker");
+    var label = document.createElement("span");
+    label.className = "responsa-mode-label";
+    label.textContent = "Rating context:";
+    label.title = "The role the AI responds in. Each context keeps " +
+      "its own answers; a Confidant choice never overwrites a " +
+      "Companion or Research choice.";
+    container.appendChild(label);
+    RESPONSA_CONTEXTS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "framing-chip responsa-mode-btn";
+      b.textContent = RESPONSA_MODE_LABELS[c];
+      b.setAttribute("data-responsa-context", c);
+      b.setAttribute("aria-pressed", c === current ? "true" : "false");
+      if (c === current) b.classList.add("is-active");
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        responsaSetContext(c);
+        responsaRenderContextPicker(container, opts);
+        if (typeof opts.onChange === "function") opts.onChange(c);
+      });
+      container.appendChild(b);
+    });
+    if (!current) {
+      var hint = document.createElement("span");
+      hint.className = "responsa-mode-label";
+      hint.textContent = "Choose a context to rate — answers stay separate per context.";
+      container.appendChild(hint);
+    }
   }
   // Storage key for a topic on the active skin: namespaced for
   // Responsacapades (null = refuse write, no context chosen), the bare
@@ -133,7 +204,7 @@
   function responsaStorageKey(topicId) {
     var active = (typeof window !== "undefined" && window.SX && window.SX.SX_ACTIVE_SKIN) || "";
     if (active !== "responsacapades") return topicId;
-    return responsaRatingKey(responsaContext, topicId);
+    return responsaRatingKey(responsaGetContext(), topicId);
   }
   // Extra protection for a confidant-type map (Jason 2026-12-20
   // 13:08): real answers are excluded from shared artifacts by
@@ -175,7 +246,7 @@
   // Mode-aware background brief (Jason, 2026-12-20 13:41 CST).
   // Originating question: a researcher, a person seeking a confidant,
   // and a person seeking companionship want different things from an
-  // AI — so the five contexts are MODES, never blended into one
+  // AI — so the six contexts are MODES, never blended into one
   // average brief. The map stays separate for rating; a compact
   // brief for the ONE selected mode rides prompts the user composes
   // (Stager / Setter / Scribe copy + download). Distinct from the
@@ -185,12 +256,13 @@
   // how-to-respond, persistent across sessions, appended as its own
   // headed section so the two compose without duplication.
   // Blank/unrated mode = no brief, never guessed. "None" = no brief.
-  // Confidant brief NEVER rides a group room or shared artifact.
-  var RESPONSA_MODE_LABELS = { confidant: "Confidant", research: "Research",
-    instruction: "Instruction", creative: "Creative", everyday: "Everyday" };
+  // Confidant/Companion briefs NEVER ride a group room or shared artifact.
+  var RESPONSA_MODE_LABELS = { confidant: "Confidant", companion: "Companion",
+    research: "Research", instruction: "Instruction", creative: "Creative",
+    everyday: "Everyday" };
   // Compact topic/pole labels so a brief is readable on any skin,
   // where the Responsacapades taxonomy is not loaded. Generated from
-  // app/data/skins/responsacapades.json (65 topics, pole pair each);
+  // app/data/skins/responsacapades.json (71 topics, pole pair each);
   // regenerate if topic names/pole labels change.
   var RESPONSA_TOPIC_LABELS = {};
   JSON.parse(
@@ -233,7 +305,7 @@
 "reading experience\",\"Propose a structural change\"],[\"xra0061\",\"Ambiguous request\",\"Clarify first\",\"State a gue" +
 "ss and proceed\"],[\"xra0062\",\"Small talk\",\"Celebrate with me\",\"Keep it understated\"],[\"xra0063\",\"Everyday expla" +
 "nations\",\"Give the result first\",\"Walk through the steps\"],[\"xra0064\",\"Recovering a request\",\"Offer possible m" +
-"eanings\",\"Explain the confusion\"],[\"xra0065\",\"Accessible layout\",\"One action per line\",\"Short spoken sequence\"" +
+"eanings\",\"Explain the confusion\"],[\"xra0065\",\"Accessible layout\",\"One action per line\",\"Short spoken sequence\"],[\"xra0066\",\"Continuity\",\"Remember me\",\"Start fresh\"],[\"xra0067\",\"Proactive contact\",\"Check in on me\",\"Never initiate\"],[\"xra0068\",\"Affection level\",\"Fond register\",\"Friendly only\"],[\"xra0069\",\"Persona continuity\",\"Same character\",\"Flexible voice\"],[\"xra0070\",\"Absence and ending\",\"Mark the ending\",\"Let it fade\"],[\"xra0071\",\"Attachment guardrails\",\"Point me outward\",\"Be my mainstay\"" +
 "]]").forEach(function (r) {
     RESPONSA_TOPIC_LABELS[r[0]] = { name: r[1], poles: [r[2], r[3]] };
   });
@@ -246,7 +318,7 @@
     var skin = String(opts.skin || (typeof window !== "undefined" &&
       window.SX && window.SX.SX_ACTIVE_SKIN) || "");
     var operation = String(opts.operation || "");
-    if (skin === "responsacapades") return responsaContext || "none";
+    if (skin === "responsacapades") return responsaGetContext() || "none";
     if (surface === "scribe") return "creative";
     if (surface === "setter") {
       // Discussion/moderation Setter is research-shaped; activity
@@ -330,7 +402,7 @@
     opts = opts || {};
     var m = responsaNormalizeContext(mode);
     if (!m) return "";
-    if (m === "confidant" && (opts.shared || opts.group)) return "";
+    if ((m === "confidant" || m === "companion") && (opts.shared || opts.group)) return "";
     var brief = responsaBrief(ratings, m, opts.currentInstruction);
     if (brief.stopped || !brief.choices.length) return "";
     var rows = brief.choices.map(function (c) {
@@ -401,7 +473,7 @@
   // level too. Derived from cast members' Responsa ratings in the
   // ONE selected mode: shared ground named as shared style,
   // conflicts named as facilitation tensions — never averaged away.
-  // Confidant mode and Veiled topics excluded; facilitator-only;
+  // Confidant/Companion modes and Veiled topics excluded; facilitator-only;
   // per-person briefs stay separate (above). Live-room participants'
   // answers stay on their phones (shared artifacts strip them), so
   // this roster brief is built only where cast profiles are local
@@ -410,7 +482,7 @@
   function responsaRosterBriefText(people, mode, opts) {
     opts = opts || {};
     var m = responsaNormalizeContext(mode);
-    if (!m || m === "confidant") return "";
+    if (!m || m === "confidant" || m === "companion") return "";
     var cast = (people || []).filter(function (p) { return p && p.ratings; });
     if (cast.length < 2) return "";
     var byTopic = {};
@@ -455,7 +527,7 @@
       "Roster-level reply style for this cast in this mode only " +
         "(Responsacapades). Facilitator-only: do not read aloud or " +
         "share with the group. Per-person briefs are separate; " +
-        "Confidant answers and Veiled topics are excluded. Blank " +
+        "Confidant/Companion answers and Veiled topics are excluded. Blank " +
         "topics are unanswered — do not infer them. A current " +
         "instruction overrides stored preferences; \"stop\" overrides " +
         "everything; no rating is standing permission or consent."
@@ -494,9 +566,10 @@
       b.setAttribute("data-responsa-mode", m);
       b.setAttribute("aria-pressed", m === current ? "true" : "false");
       if (m === current) b.classList.add("is-active");
-      if (m === "confidant" && (opts.shared || opts.group)) {
+      if ((m === "confidant" || m === "companion") && (opts.shared || opts.group)) {
         b.disabled = true;
-        b.title = "Confidant brief never rides a group room or shared artifact.";
+        b.title = RESPONSA_MODE_LABELS[m] +
+          " brief never rides a group room or shared artifact.";
       }
       b.addEventListener("click", function (ev) {
         ev.preventDefault();
@@ -635,6 +708,7 @@
       SX_RESPONSA_BRIEF_TEXT: responsaBriefText,
       SX_RESPONSA_APPEND_BRIEF: responsaAppendBrief,
       SX_RESPONSA_RENDER_MODE_CHIP: responsaRenderModeChip,
+      SX_RESPONSA_RENDER_CONTEXT_PICKER: responsaRenderContextPicker,
       SX_RESPONSA_ROSTER_BRIEF_TEXT: responsaRosterBriefText,
       SX_RESPONSA_APPEND_ROSTER_BRIEF: responsaAppendRosterBrief
     };
@@ -648,6 +722,16 @@
     if (typeof document !== "undefined" && document.head) {
       setInitialTabTitle();
       injectPreloadLink();
+      var initContextPicker = function () {
+        var mount = document.querySelector("[data-responsa-context-picker]");
+        if (!mount) return;
+        if (targetBootSkin() !== "responsacapades") { mount.hidden = true; return; }
+        mount.hidden = false;
+        responsaRenderContextPicker(mount, {});
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initContextPicker);
+      } else initContextPicker();
     }
   }
 })();

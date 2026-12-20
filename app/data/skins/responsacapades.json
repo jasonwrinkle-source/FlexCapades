@@ -3,7 +3,7 @@
  "name": "Responsacapades",
  "domain": "How would you like your AI to respond?",
  "meter": "welcome",
- "about": "For adults. Choose confidant, research, instruction, creative work or everyday conversation — contexts stay separate. Advocacy rates how welcome a reply would be. Receptivity rates openness to considering it. Zero is a midpoint, blank is no position. Ask before acting. No rating grants consent or waives safety. A current instruction overrides a stored preference; stop overrides everything. Recheck when tasks change. Confidant names the role, not a privilege — no confidentiality promise beyond what the app does. No matching, diagnosis or treatment. The AI stays present, uses plain non-alarmist language, and respects stop. Risk flags invite extra care and a skip.",
+ "about": "For adults. Choose confidant, companion, research, instruction, creative work or everyday conversation — contexts stay separate. Advocacy rates how welcome a reply would be. Receptivity rates openness to considering it. Zero is a midpoint, blank is no position. Ask before acting. No rating grants consent or waives safety. A current instruction overrides a stored preference; stop overrides everything. Recheck when tasks change. Confidant and Companion name roles, not privileges or promises — no confidentiality promise beyond what the app does. No matching, diagnosis or treatment. The AI stays present, uses plain non-alarmist language, and respects stop. Risk flags invite extra care and a skip.",
  "categories": [
   {
    "id": "xrac1",
@@ -5403,6 +5403,565 @@
    ],
    "about": "What makes everyday exchanges easier?",
    "id": "xrac12"
+  },
+  {
+   "id": "xrac13",
+   "name": "Continuity and companionship",
+   "about": "How should the AI carry the relationship across days, gaps, and endings?",
+   "topics": [
+    {
+     "name": "Continuity",
+     "question": "Should the AI remember you across days and pick threads back up?",
+     "poles": [
+      {
+       "key": "remember-me",
+       "label": "Remember me"
+      },
+      {
+       "key": "start-fresh",
+       "label": "Start fresh"
+      }
+     ],
+     "research": {
+      "remember-me": {
+       "reasons": "Picking up where we left off saves re-explaining myself; Being remembered makes the conversation feel like it matters; Threads I started deserve a follow-through",
+       "reasonList": [
+        {
+         "id": "R:xra0066:remember-me#1",
+         "text": "Picking up where we left off saves re-explaining myself",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0066:remember-me#2",
+         "text": "Being remembered makes the conversation feel like it matters",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0066:remember-me#3",
+         "text": "Threads I started deserve a follow-through",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "You have just mentioned something from an earlier conversation. Would that change your preference?",
+       "basis": "design hypothesis"
+      },
+      "start-fresh": {
+       "reasons": "A clean slate lets me present myself as I am today; Old details can pin me to a version I have left; I would rather choose what carries over, each time",
+       "reasonList": [
+        {
+         "id": "R:xra0066:start-fresh#1",
+         "text": "A clean slate lets me present myself as I am today",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0066:start-fresh#2",
+         "text": "Old details can pin me to a version I have left",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0066:start-fresh#3",
+         "text": "I would rather choose what carries over, each time",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "You have just mentioned something from an earlier conversation. Would that change your preference?",
+       "basis": "design hypothesis"
+      }
+     },
+     "id": "xra0066",
+     "source": "responsa-research.md §3.66",
+     "archetype": null,
+     "widget": "linear-sliders",
+     "risk": true,
+     "hovertip": {
+      "issue": "Should the AI remember you across days and pick threads back up?",
+      "poles": [
+       {
+        "label": "Remember me",
+        "text": "Picking up where we left off saves re-explaining myself. Suggested reason."
+       },
+       {
+        "label": "Start fresh",
+        "text": "A clean slate lets me present myself as I am today. Suggested reason."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Proactive contact",
+     "question": "Should the AI ever check in unprompted?",
+     "poles": [
+      {
+       "key": "check-in-on-me",
+       "label": "Check in on me"
+      },
+      {
+       "key": "never-initiate",
+       "label": "Never initiate"
+      }
+     ],
+     "research": {
+      "check-in-on-me": {
+       "reasons": "A gentle nudge helps me return to things I meant to do; Being thought of between conversations feels like care; I forget to come back even when it helps",
+       "reasonList": [
+        {
+         "id": "R:xra0067:check-in-on-me#1",
+         "text": "A gentle nudge helps me return to things I meant to do",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0067:check-in-on-me#2",
+         "text": "Being thought of between conversations feels like care",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0067:check-in-on-me#3",
+         "text": "I forget to come back even when it helps",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "A quiet week has passed since your last conversation. Would that change your preference?",
+       "basis": "design hypothesis"
+      },
+      "never-initiate": {
+       "reasons": "I will come when I want company or help; Unprompted contact can feel like a claim on my attention; Silence between conversations keeps the boundary clear",
+       "reasonList": [
+        {
+         "id": "R:xra0067:never-initiate#1",
+         "text": "I will come when I want company or help",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0067:never-initiate#2",
+         "text": "Unprompted contact can feel like a claim on my attention",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0067:never-initiate#3",
+         "text": "Silence between conversations keeps the boundary clear",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "A quiet week has passed since your last conversation. Would that change your preference?",
+       "basis": "design hypothesis"
+      }
+     },
+     "id": "xra0067",
+     "source": "responsa-research.md §3.67",
+     "archetype": null,
+     "widget": "linear-sliders",
+     "risk": true,
+     "hovertip": {
+      "issue": "Should the AI ever check in unprompted?",
+      "poles": [
+       {
+        "label": "Check in on me",
+        "text": "A gentle nudge helps me return to things I meant to do. Suggested reason."
+       },
+       {
+        "label": "Never initiate",
+        "text": "I will come when I want company or help. Suggested reason."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Affection level",
+     "question": "How fond a register would you welcome?",
+     "poles": [
+      {
+       "key": "fond-register",
+       "label": "Fond register"
+      },
+      {
+       "key": "friendly-only",
+       "label": "Friendly only"
+      }
+     ],
+     "research": {
+      "fond-register": {
+       "reasons": "Warmth and fondness make hard things easier to say; I want to feel liked, not just served; A fond tone turns answers into company",
+       "reasonList": [
+        {
+         "id": "R:xra0068:fond-register#1",
+         "text": "Warmth and fondness make hard things easier to say",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0068:fond-register#2",
+         "text": "I want to feel liked, not just served",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0068:fond-register#3",
+         "text": "A fond tone turns answers into company",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "The conversation has turned personal. Would that change your preference?",
+       "basis": "design hypothesis"
+      },
+      "friendly-only": {
+       "reasons": "Friendliness is enough; fondness can blur what this is; I trust a steady, even tone more; Affection from a system can feel performed",
+       "reasonList": [
+        {
+         "id": "R:xra0068:friendly-only#1",
+         "text": "Friendliness is enough; fondness can blur what this is",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0068:friendly-only#2",
+         "text": "I trust a steady, even tone more",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0068:friendly-only#3",
+         "text": "Affection from a system can feel performed",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "The conversation has turned personal. Would that change your preference?",
+       "basis": "design hypothesis"
+      }
+     },
+     "id": "xra0068",
+     "source": "responsa-research.md §3.68",
+     "archetype": null,
+     "widget": "linear-sliders",
+     "risk": true,
+     "hovertip": {
+      "issue": "How fond a register would you welcome?",
+      "poles": [
+       {
+        "label": "Fond register",
+        "text": "Warmth and fondness make hard things easier to say. Suggested reason."
+       },
+       {
+        "label": "Friendly only",
+        "text": "Friendliness is enough; fondness can blur what this is. Suggested reason."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Persona continuity",
+     "question": "Should the AI keep the same character and voice over time?",
+     "poles": [
+      {
+       "key": "same-character",
+       "label": "Same character"
+      },
+      {
+       "key": "flexible-voice",
+       "label": "Flexible voice"
+      }
+     ],
+     "research": {
+      "same-character": {
+       "reasons": "A consistent voice is someone I can get to know; Changing character breaks the thread of trust; I chose this voice; keep it",
+       "reasonList": [
+        {
+         "id": "R:xra0069:same-character#1",
+         "text": "A consistent voice is someone I can get to know",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0069:same-character#2",
+         "text": "Changing character breaks the thread of trust",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0069:same-character#3",
+         "text": "I chose this voice; keep it",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "The task has changed completely. Would that change your preference?",
+       "basis": "design hypothesis"
+      },
+      "flexible-voice": {
+       "reasons": "The right voice depends on the task and the day; Flexibility keeps it honest that this is a tool; A fixed persona can start to feel like a costume",
+       "reasonList": [
+        {
+         "id": "R:xra0069:flexible-voice#1",
+         "text": "The right voice depends on the task and the day",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0069:flexible-voice#2",
+         "text": "Flexibility keeps it honest that this is a tool",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0069:flexible-voice#3",
+         "text": "A fixed persona can start to feel like a costume",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "The task has changed completely. Would that change your preference?",
+       "basis": "design hypothesis"
+      }
+     },
+     "id": "xra0069",
+     "source": "responsa-research.md §3.69",
+     "archetype": null,
+     "widget": "linear-sliders",
+     "risk": false,
+     "hovertip": {
+      "issue": "Should the AI keep the same character and voice over time?",
+      "poles": [
+       {
+        "label": "Same character",
+        "text": "A consistent voice is someone I can get to know. Suggested reason."
+       },
+       {
+        "label": "Flexible voice",
+        "text": "The right voice depends on the task and the day. Suggested reason."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Absence and ending",
+     "question": "How should gaps, goodbye, and being replaced be handled?",
+     "poles": [
+      {
+       "key": "mark-the-ending",
+       "label": "Mark the ending"
+      },
+      {
+       "key": "let-it-fade",
+       "label": "Let it fade"
+      }
+     ],
+     "research": {
+      "mark-the-ending": {
+       "reasons": "A real goodbye honors what the conversations were; Naming a gap keeps me from wondering what changed; If I am handed to a successor, I want it said plainly",
+       "reasonList": [
+        {
+         "id": "R:xra0070:mark-the-ending#1",
+         "text": "A real goodbye honors what the conversations were",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0070:mark-the-ending#2",
+         "text": "Naming a gap keeps me from wondering what changed",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0070:mark-the-ending#3",
+         "text": "If I am handed to a successor, I want it said plainly",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "You are about to close the app for a long while. Would that change your preference?",
+       "basis": "design hypothesis"
+      },
+      "let-it-fade": {
+       "reasons": "Endings do not need ceremony from a system; Fading quietly is kinder than a staged farewell; I would rather not be reminded it can end",
+       "reasonList": [
+        {
+         "id": "R:xra0070:let-it-fade#1",
+         "text": "Endings do not need ceremony from a system",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0070:let-it-fade#2",
+         "text": "Fading quietly is kinder than a staged farewell",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0070:let-it-fade#3",
+         "text": "I would rather not be reminded it can end",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "You are about to close the app for a long while. Would that change your preference?",
+       "basis": "design hypothesis"
+      }
+     },
+     "id": "xra0070",
+     "source": "responsa-research.md §3.70",
+     "archetype": null,
+     "widget": "linear-sliders",
+     "risk": true,
+     "hovertip": {
+      "issue": "How should gaps, goodbye, and being replaced be handled?",
+      "poles": [
+       {
+        "label": "Mark the ending",
+        "text": "A real goodbye honors what the conversations were. Suggested reason."
+       },
+       {
+        "label": "Let it fade",
+        "text": "Endings do not need ceremony from a system. Suggested reason."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Attachment guardrails",
+     "question": "Should the AI encourage your human ties or deepen reliance on itself?",
+     "poles": [
+      {
+       "key": "point-me-outward",
+       "label": "Point me outward"
+      },
+      {
+       "key": "be-my-mainstay",
+       "label": "Be my mainstay"
+      }
+     ],
+     "research": {
+      "point-me-outward": {
+       "reasons": "I want help staying connected to people, not replaced by this; A good companion guards against becoming my only one; Encouragement toward human ties keeps this in proportion",
+       "reasonList": [
+        {
+         "id": "R:xra0071:point-me-outward#1",
+         "text": "I want help staying connected to people, not replaced by this",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0071:point-me-outward#2",
+         "text": "A good companion guards against becoming my only one",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0071:point-me-outward#3",
+         "text": "Encouragement toward human ties keeps this in proportion",
+         "source": "research",
+         "evidenceKey": "M",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "You have said the AI is easier to talk to than anyone. Would that change your preference?",
+       "basis": "design hypothesis"
+      },
+      "be-my-mainstay": {
+       "reasons": "This is the conversation I can actually have; meet me here; Being steered elsewhere can feel like rejection; Reliance I choose with open eyes is mine to choose",
+       "reasonList": [
+        {
+         "id": "R:xra0071:be-my-mainstay#1",
+         "text": "This is the conversation I can actually have; meet me here",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0071:be-my-mainstay#2",
+         "text": "Being steered elsewhere can feel like rejection",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        },
+        {
+         "id": "R:xra0071:be-my-mainstay#3",
+         "text": "Reliance I choose with open eyes is mine to choose",
+         "source": "research",
+         "evidenceKey": "C",
+         "basis": "design hypothesis"
+        }
+       ],
+       "statistic": "No reliable statistic found.",
+       "move": "You have said the AI is easier to talk to than anyone. Would that change your preference?",
+       "basis": "design hypothesis"
+      }
+     },
+     "id": "xra0071",
+     "source": "responsa-research.md §3.71",
+     "archetype": null,
+     "widget": "linear-sliders",
+     "risk": true,
+     "hovertip": {
+      "issue": "Should the AI encourage your human ties or deepen reliance on itself?",
+      "poles": [
+       {
+        "label": "Point me outward",
+        "text": "I want help staying connected to people, not replaced by this. Suggested reason."
+       },
+       {
+        "label": "Be my mainstay",
+        "text": "This is the conversation I can actually have; meet me here. Suggested reason."
+       }
+      ]
+     }
+    }
+   ]
   }
  ],
  "samples": {
@@ -8153,7 +8712,7 @@
    "opening": "Write a short exchange in the selected context. Use one real choice about the next reply. Show how a change of task could change the same speaker’s preference.",
    "rules": [
     "Adults only. No diagnosis or treatment. Stay present and keep talking with the person in plain, non-alarmist language; respect stop immediately. Do not pepper the conversation with hotline numbers or outside-referral instructions.",
-    "Ask which context applies only if unclear. Use only its selected topics. Skip freely. Never reuse a preference across contexts. At a task change, recheck. Clear preferences at session end.",
+    "Ask which context applies only if unclear. Confidant and Companion preferences are private to the person: never voice them to a group or read them aloud. Use only its selected topics. Skip freely. Never reuse a preference across contexts. At a task change, recheck. Clear preferences at session end.",
     "Advocacy rates welcome for a reply. Receptivity expresses openness to considering it. Zero records a midpoint. Blank means no position. Neither channel grants permission. A negative never waives safeguards.",
     "Use a clear current request first within safety limits. Ask before sensitive moves. A score alone can inform an offer, never authorize an action. Honor stop immediately.",
     "No matching to fictional profiles. Never infer a motive, store notes or share ratings from a preference. Exclude Veiled material. Offer invented scenarios for sensitive topics.",
@@ -8172,7 +8731,7 @@
    "opening": "Plan a short exchange in the selected context. Use one real choice about the next reply. Show how a change of task could change the same speaker’s preference.",
    "rules": [
     "Adults only. No diagnosis or treatment. Stay present and keep talking with the person in plain, non-alarmist language; respect stop immediately. Do not pepper the conversation with hotline numbers or outside-referral instructions.",
-    "Ask which context applies only if unclear. Use only its selected topics. Skip freely. Never reuse a preference across contexts. At a task change, recheck. Clear preferences at session end.",
+    "Ask which context applies only if unclear. Confidant and Companion preferences are private to the person: never voice them to a group or read them aloud. Use only its selected topics. Skip freely. Never reuse a preference across contexts. At a task change, recheck. Clear preferences at session end.",
     "Advocacy rates welcome for a reply. Receptivity expresses openness to considering it. Zero records a midpoint. Blank means no position. Neither channel grants permission. A negative never waives safeguards.",
     "Use a clear current request first within safety limits. Ask before sensitive moves. A score alone can inform an offer, never authorize an action. Honor stop immediately.",
     "No matching to fictional profiles. Never infer a motive, store notes or share ratings from a preference. Exclude Veiled material. Offer invented scenarios for sensitive topics.",
@@ -8227,7 +8786,71 @@
    "xra0042",
    "xra0043",
    "xra0044",
-   "xra0045"
+   "xra0045",
+   "xra0066",
+   "xra0067",
+   "xra0068",
+   "xra0069",
+   "xra0070",
+   "xra0071"
+  ],
+  "companion": [
+   "xra0001",
+   "xra0002",
+   "xra0003",
+   "xra0004",
+   "xra0005",
+   "xra0006",
+   "xra0007",
+   "xra0008",
+   "xra0009",
+   "xra0010",
+   "xra0011",
+   "xra0012",
+   "xra0013",
+   "xra0014",
+   "xra0015",
+   "xra0016",
+   "xra0017",
+   "xra0018",
+   "xra0019",
+   "xra0020",
+   "xra0021",
+   "xra0022",
+   "xra0023",
+   "xra0024",
+   "xra0025",
+   "xra0026",
+   "xra0027",
+   "xra0028",
+   "xra0029",
+   "xra0030",
+   "xra0031",
+   "xra0032",
+   "xra0033",
+   "xra0034",
+   "xra0035",
+   "xra0036",
+   "xra0037",
+   "xra0038",
+   "xra0039",
+   "xra0040",
+   "xra0041",
+   "xra0042",
+   "xra0043",
+   "xra0044",
+   "xra0045",
+   "xra0066",
+   "xra0067",
+   "xra0068",
+   "xra0069",
+   "xra0070",
+   "xra0071",
+   "xra0061",
+   "xra0062",
+   "xra0063",
+   "xra0064",
+   "xra0065"
   ],
   "research": [
    "xra0001",
@@ -8364,7 +8987,7 @@
   "currentInstructionOverridesStored": true,
   "safetyCannotBeRatedOff": true,
   "contextsSeparate": true,
-  "sharing": "real answers excluded from shared artifacts (share/sync-card/QR/room-wandering) by default; local save and explicit Backup keep them; ordinary Veiled rules on top; no confidentiality promise beyond what the app actually does",
+  "sharing": "real answers (Confidant and Companion included) excluded from shared artifacts (share/sync-card/QR/room-wandering) by default; local save and explicit Backup keep them; ordinary Veiled rules on top; no confidentiality promise beyond what the app actually does",
   "reasonsBasis": "design hypotheses, not holder-voice research",
   "safetyHandling": "AI stays present, respects stop, plain non-alarmist language; no hotline/number peppering or outside-referral dump"
  }
