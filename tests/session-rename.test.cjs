@@ -52,7 +52,11 @@ const flex = JSON.parse(read('app/data/skins/flexcapades.json'));
 const xfl0031 = flex.categories.flatMap(c => c.topics || [])
   .find(t => t.id === 'xfl0031');
 assert.equal(xfl0031.name, 'Scene Session');
-assert.ok(!JSON.stringify(xfl0031).includes('Sentinel'), 'xfl0031 clean');
+assert.equal(xfl0031.glyphLabel, 'session shield and clock');
+// Case-insensitive over user-facing text; the preserved Companion
+// anchor URL (#flex-scene-sentinel) is internal and stays.
+const xfl0031Text = JSON.stringify(xfl0031, (k, v) => k === 'url' ? undefined : v);
+assert.ok(!/sentinel/i.test(xfl0031Text), 'xfl0031 user-facing text clean, case-insensitive');
 const polis = read('app/data/skins/poliscapades.json');
 assert.ok(polis.includes('Sentinel ICBM'), 'Polis ICBM name untouched');
 
