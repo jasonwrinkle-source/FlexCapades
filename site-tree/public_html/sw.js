@@ -194,10 +194,10 @@ self.addEventListener('fetch', function (event) {
   );
 });
 
-// Scene Sentinel check-in notifications: tapping opens/focuses the app at Sentinel.
+// Scene Session check-in notifications: tapping opens/focuses the app at Session.
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
-  var url = '/hosted/app.html#sentinel';
+  var url = '/hosted/app.html#session';
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
       for (var i = 0; i < list.length; i++) {
