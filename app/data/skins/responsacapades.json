@@ -5967,7 +5967,7 @@
  "samples": {
   "responsa-the-storyteller": {
    "name": "The Storyteller",
-   "kind": "sample",
+   "kind": "archetype",
    "skin": "responsacapades",
    "stack": "A canceled visit",
    "stackKey": "responsa-the-storyteller",
@@ -6840,7 +6840,7 @@
   },
   "responsa-the-scout": {
    "name": "The Scout",
-   "kind": "sample",
+   "kind": "archetype",
    "skin": "responsacapades",
    "stack": "Catching a train",
    "stackKey": "responsa-the-scout",
@@ -7713,7 +7713,7 @@
   },
   "responsa-the-examiner": {
    "name": "The Examiner",
-   "kind": "sample",
+   "kind": "archetype",
    "skin": "responsacapades",
    "stack": "Checking a headline",
    "stackKey": "responsa-the-examiner",
@@ -8586,7 +8586,7 @@
   },
   "responsa-the-quiet-guest": {
    "name": "The Quiet Guest",
-   "kind": "sample",
+   "kind": "archetype",
    "skin": "responsacapades",
    "stack": "A difficult conversation",
    "stackKey": "responsa-the-quiet-guest",
@@ -9459,7 +9459,7 @@
   },
   "responsa-the-connector": {
    "name": "The Connector",
-   "kind": "sample",
+   "kind": "archetype",
    "skin": "responsacapades",
    "stack": "Planning a call",
    "stackKey": "responsa-the-connector",
@@ -10332,7 +10332,7 @@
   },
   "responsa-the-experimenter": {
    "name": "The Experimenter",
-   "kind": "sample",
+   "kind": "archetype",
    "skin": "responsacapades",
    "stack": "Trying another opening",
    "stackKey": "responsa-the-experimenter",
@@ -11205,7 +11205,7 @@
   },
   "responsa-the-navigator": {
    "name": "The Navigator",
-   "kind": "sample",
+   "kind": "archetype",
    "skin": "responsacapades",
    "stack": "Reading with interruptions",
    "stackKey": "responsa-the-navigator",
@@ -12078,7 +12078,7 @@
   },
   "responsa-the-minimalist": {
    "name": "The Minimalist",
-   "kind": "sample",
+   "kind": "archetype",
    "skin": "responsacapades",
    "stack": "A quick errand",
    "stackKey": "responsa-the-minimalist",

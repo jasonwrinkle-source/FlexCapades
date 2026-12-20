@@ -301,6 +301,8 @@ console.log("PASS: Responsacapades normal-skin integration (71/142/331, six cont
 // design hypotheses (asserted above), never holder-voice research.
 const archetypes = Object.values(skin.samples);
 assert.equal(archetypes.length, 8, "eight archetypes");
+assert.ok(archetypes.every((s) => s.kind === "archetype"),
+  "kind archetype, not sample (Archetypes menu, like Flex/Meta/Nous/Tech/Trip 8-archetype skins)");
 const topicById = new Map(topics.map((t) => [t.id, t]));
 for (const sample of archetypes) {
   const ratings = sample.payload.ratings;
