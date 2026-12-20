@@ -159,6 +159,12 @@ for (const f of readdirSync("app/data/skins").filter(x => x.endsWith(".json"))) 
         const c2 = makeCtx(ids, cat, r);
         const e2 = c2.compactSerialize(pid, new Set(ids), false, false, true);
         const d2 = c2.sxDecodeQrProfile(plain(e2), ids);
+        if (f === "responsacapades.json") {
+            // Extra protection: real answers excluded from shared
+            // artifacts by default; compact QR carries none.
+            assert.deepEqual(plain(d2.ratings), {}, "responsacapades sample stripped at compact egress");
+            continue;
+        }
         assert.deepEqual(plain(d2.ratings), plain(r), `${f} sample roundtrips losslessly`);
         maxDeflated = Math.max(maxDeflated, zlib.deflateSync(JSON.stringify(e2)).length);
     }

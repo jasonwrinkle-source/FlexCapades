@@ -1,5 +1,5 @@
 /* ---- Flexcapades Skin Catalog (Single Source of Truth) ----
-   Defines the authoritative catalog of all 28 hypermap skins (27 live + Responsacapades pilot-gated):
+   Defines the authoritative catalog of all 28 hypermap skins:
    - 3 Activity Maps (dancecapades, questcapades, sexcapades)
    - 24 Stance Maps (aesth, bio, chem, dharma, discourse, experi, fast, fores, lingua, matter,
      meta, meta-indaba, nous, oikos, philo, polis, praxi, quanta, responsa, sage, simul, tech, theori, trip, voca)
@@ -40,7 +40,7 @@
     poliscapades: { id: "poliscapades", prefix: "polis", name: "Poliscapades", desc: "politics", type: "stance" },
     praxicapades: { id: "praxicapades", prefix: "praxi", name: "Praxicapades", desc: "applied mathematics", type: "stance" },
     quantacapades: { id: "quantacapades", prefix: "quanta", name: "Quantacapades", desc: "theoretical physics", type: "stance" },
-    responsacapades: { id: "responsacapades", prefix: "responsa", name: "Responsacapades", desc: "how would you like your AI to respond?", type: "stance", pilotGated: true },
+    responsacapades: { id: "responsacapades", prefix: "responsa", name: "Responsacapades", desc: "how would you like your AI to respond?", type: "stance" },
     sagecapades: { id: "sagecapades", prefix: "sage", name: "Sagecapades", desc: "the AI models themselves", type: "stance" },
     simulcapades: { id: "simulcapades", prefix: "simul", name: "Simulcapades", desc: "computational physics", type: "stance" },
     techcapades: { id: "techcapades", prefix: "tech", name: "Techcapades", desc: "technology", type: "stance" },
@@ -68,7 +68,8 @@
   }
 
 
-  // Responsacapades (accepted proposal 2026-12-20; pilot-gated): five
+  // Responsacapades (accepted 2026-12-20; normal public skin per
+  // Jason 13:06 CST — no pilot gate/hiding): five
   // contexts reuse the same topic IDs, so ratings MUST be namespaced by
   // context or a counseling choice would overwrite a research choice.
   var RESPONSA_CONTEXTS = ["counseling", "research", "instruction", "creative", "everyday"];
@@ -79,7 +80,7 @@
   // Reply brief for one context: only recorded (non-blank) choices in that
   // context. A current instruction overrides stored preference; "stop"
   // overrides everything. Positive receptivity is never standing
-  // permission and no rating waives safeguards (encoded in skin pilotGate).
+  // permission and no rating waives safeguards (encoded in skin privacy block).
   function responsaBrief(ratings, context, currentInstruction) {
     if (typeof currentInstruction === "string" && currentInstruction.trim().toLowerCase() === "stop") {
       return { stopped: true, context: context, choices: [] };
@@ -92,6 +93,64 @@
       }
     });
     return { stopped: false, context: context, override: currentInstruction || null, choices: choices };
+  }
+
+  // Current Responsacapades context: blank (null) until explicitly
+  // chosen via ?context= or SX_RESPONSA_SET_CONTEXT. Blank is
+  // unanswered — rating writes without a context are refused, so a
+  // choice can never land in an unnamed context.
+  var responsaContext = null;
+  try {
+    if (typeof location !== "undefined") {
+      var ctxParam = new URLSearchParams(location.search || "").get("context");
+      if (RESPONSA_CONTEXTS.indexOf(ctxParam) >= 0) responsaContext = ctxParam;
+    }
+  } catch (_) { responsaContext = null; }
+  function responsaGetContext() { return responsaContext; }
+  function responsaSetContext(context) {
+    responsaContext = RESPONSA_CONTEXTS.indexOf(context) >= 0 ? context : null;
+    return responsaContext;
+  }
+  // Storage key for a topic on the active skin: namespaced for
+  // Responsacapades (null = refuse write, no context chosen), the bare
+  // topic id everywhere else.
+  function responsaStorageKey(topicId) {
+    var active = (typeof window !== "undefined" && window.SX && window.SX.SX_ACTIVE_SKIN) || "";
+    if (active !== "responsacapades") return topicId;
+    return responsaRatingKey(responsaContext, topicId);
+  }
+  // Extra protection for a counseling-type map (Jason 2026-12-20
+  // 13:08): real answers are excluded from shared artifacts by
+  // default. Strip Responsacapades keys from a profile-shaped record
+  // in place (share-mode serializer / compact QR call this; local
+  // save and explicit Backup keep them). Returns keys removed.
+  var RESPONSA_SECTIONS = ["ratings", "ratingSources", "annotations", "notes",
+    "noteShared", "fantasyOnly", "alreadyTried", "actualRatings",
+    "profileReasonWeights", "droppedKeys", "topicNames", "importedChildren"];
+  function stripResponsa(record) {
+    if (!record || typeof record !== "object") return 0;
+    var removed = 0;
+    var isResponsa = record.skin === "responsacapades";
+    RESPONSA_SECTIONS.forEach(function (section) {
+      var bag = record[section];
+      if (!bag || typeof bag !== "object") return;
+      Object.keys(bag).forEach(function (k) {
+        if (k.indexOf("responsa:") === 0 || (isResponsa && /^xra\d{4}$/.test(k))) {
+          delete bag[k]; removed++;
+        }
+      });
+    });
+    return removed;
+  }
+  // Deletion that actually deletes: clear one context's answers from a
+  // ratings bag (other contexts untouched).
+  function responsaClearContext(ratings, context) {
+    if (!ratings || RESPONSA_CONTEXTS.indexOf(context) < 0) return 0;
+    var prefix = "responsa:" + context + ":", removed = 0;
+    Object.keys(ratings).forEach(function (k) {
+      if (k.indexOf(prefix) === 0) { delete ratings[k]; removed++; }
+    });
+    return removed;
   }
 
   function skinForHostname(hostname) {
@@ -147,7 +206,7 @@
     html.push('<div class="skin-menu-section-header" role="presentation">Stance Maps</div>');
     SKIN_IDS.forEach(function (sid) {
       var s = SKINS[sid];
-      if (s.type !== "stance" || s.pilotGated) return;
+      if (s.type !== "stance") return;
       var isCur = (sid === active);
       html.push('<button aria-checked="' + (isCur ? "true" : "false") + '" class="view-nav-item' + (isCur ? " is-current" : "") + '" data-skin="' + s.id + '" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">' + s.name + '</span><span class="skin-desc">' + s.desc + '</span></span></button>');
     });
@@ -208,7 +267,12 @@
       SX_INJECT_PRELOAD: injectPreloadLink,
       SX_RESPONSA_CONTEXTS: RESPONSA_CONTEXTS,
       SX_RESPONSA_RATING_KEY: responsaRatingKey,
-      SX_RESPONSA_BRIEF: responsaBrief
+      SX_RESPONSA_BRIEF: responsaBrief,
+      SX_RESPONSA_GET_CONTEXT: responsaGetContext,
+      SX_RESPONSA_SET_CONTEXT: responsaSetContext,
+      SX_RESPONSA_STORAGE_KEY: responsaStorageKey,
+      SX_STRIP_RESPONSA: stripResponsa,
+      SX_RESPONSA_CLEAR_CONTEXT: responsaClearContext
     };
     window.SX = window.SX || {};
     for (var exportKey in exportsMap) {

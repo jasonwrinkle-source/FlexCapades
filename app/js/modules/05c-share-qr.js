@@ -706,7 +706,19 @@
             // a topic with a shared string never rides along). A note
             // string is private by default (owner's ruling); only an
             // explicit share includes it on shared surfaces.
-            const effAllowed = includePrivate ? t : ("function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(e, t) : t);
+            let effAllowed = includePrivate ? t : ("function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(e, t) : t);
+            // Responsacapades extra protection: real answers excluded
+            // from shared artifacts by default (share/export subset/
+            // sync-card/Discord push). Local remember-save and an
+            // explicit Backup file (includePrivate) keep them — that
+            // is the opt-in. Ordinary Veiled rules apply on top.
+            if (!includePrivate && effAllowed && typeof effAllowed.forEach === "function") {
+                const gated = new Set();
+                effAllowed.forEach(id => {
+                    if (String(id).indexOf("responsa:") !== 0 && !/^xra\d{4}$/.test(String(id))) gated.add(id);
+                });
+                effAllowed = gated;
+            }
             const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => effAllowed.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => effAllowed.has(e))), r = function(e, t = null) {
                 const n = {}, i = Ze[e] || {};
                 return Object.entries(vt[e] || {}).forEach(([e, a]) => {
@@ -875,6 +887,7 @@
             // unknown can never become a re-export back door.
             if (Array.isArray(out.droppedKeys)) out.droppedKeys = out.droppedKeys.filter(rec => !rec || (rec.section !== "conversationHistory" && rec.section !== "conversationFatigue" && rec.key !== "conversationHistory" && rec.key !== "conversationFatigue"));
             if ("function" == typeof sxHistoryAttach) sxHistoryAttach(out, e, { mode: includePrivate ? "local-backup" : "share", allowedIds: effAllowed });
+            if (!includePrivate && window.SX && typeof window.SX.SX_STRIP_RESPONSA === "function") window.SX.SX_STRIP_RESPONSA(out);
             return out;
         }
         function sxShareProfileSubset(e, t, n = !1, i = "", a = !1) {

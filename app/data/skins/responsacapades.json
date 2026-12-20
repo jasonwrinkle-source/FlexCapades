@@ -3,7 +3,7 @@
  "name": "Responsacapades",
  "domain": "How would you like your AI to respond?",
  "meter": "welcome",
- "about": "For adults. Use a fictional case. Choose counseling, research, instruction, creative work or everyday conversation. Advocacy rates how welcome a reply would be. Receptivity rates openness to considering it. Zero is a midpoint, blank is no position. Ask before acting. No rating grants consent or waives safety. Recheck when tasks change. No matching, diagnosis, treatment or crisis assessment. Risk flags invite extra care and a skip.",
+ "about": "For adults. Choose counseling, research, instruction, creative work or everyday conversation — contexts stay separate. Advocacy rates how welcome a reply would be. Receptivity rates openness to considering it. Zero is a midpoint, blank is no position. Ask before acting. No rating grants consent or waives safety. A current instruction overrides a stored preference; stop overrides everything. Recheck when tasks change. No matching, diagnosis, treatment or crisis assessment. Risk flags invite extra care and a skip.",
  "categories": [
   {
    "id": "xrac1",
@@ -8358,16 +8358,14 @@
    "xra0065"
   ]
  },
- "pilotGate": {
-  "status": "fictional-only",
-  "livePilot": false,
-  "fictionalCasesDefault": true,
-  "crisisOwner": "host safety handler",
-  "safetyCannotBeRatedOff": true,
+ "privacy": {
+  "consent": "positive receptivity is never standing permission",
   "stopOverrides": true,
   "currentInstructionOverridesStored": true,
-  "consent": "positive receptivity is never standing permission",
-  "sharing": "no room/sync/export sharing until privacy verification passes",
+  "safetyCannotBeRatedOff": true,
+  "crisisOwner": "host safety handler",
+  "contextsSeparate": true,
+  "sharing": "real answers excluded from shared artifacts (share/sync-card/QR/room-wandering) by default; local save and explicit Backup keep them; ordinary Veiled rules on top; no confidentiality promise beyond what the app actually does",
   "reasonsBasis": "design hypotheses, not holder-voice research"
  }
 }

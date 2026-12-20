@@ -3943,6 +3943,10 @@
        vanilla-to-vanilla allowed. */
     function wanderingAllowed(roomSkinId, topicSkinId) {
         if (!topicSkinId || !/^[a-z]+capades$/.test(topicSkinId)) return false;
+        // Responsacapades extra protection: its topics never wander
+        // into another skin's room. A Responsacapades room itself
+        // shares only under the ordinary explicit room consent.
+        if (topicSkinId === "responsacapades" && roomSkinId !== "responsacapades") return false;
         if (topicSkinId === "sexcapades") return roomSkinId === "sexcapades";
         return true;
     }

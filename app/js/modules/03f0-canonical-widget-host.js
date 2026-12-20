@@ -300,14 +300,18 @@
         } else if (act.kind === "scalar") {
           var ratings = window.SX.State && typeof window.SX.State.getRatings === "function"
             ? window.SX.State.getRatings(pid) : null;
-          if (ratings) { ratings[tid] = act.value; if (store && store.markDirty) store.markDirty(pid); }
+          var sk = window.SX && typeof window.SX.SX_RESPONSA_STORAGE_KEY === "function"
+            ? window.SX.SX_RESPONSA_STORAGE_KEY(tid) : tid;
+          if (ratings && sk) { ratings[sk] = act.value; if (store && store.markDirty) store.markDirty(pid); }
         } else if (act.kind === "clear") {
           if (window.SX.sxClearAdvocacyReceptivity) window.SX.sxClearAdvocacyReceptivity(tid, act.flank, pid);
           var ratings = window.SX.State && typeof window.SX.State.getRatings === "function"
             ? window.SX.State.getRatings(pid) : null;
-          if (ratings && ratings[tid] && typeof ratings[tid] === "object") {
-            if (act.flank === "advocacy") { delete ratings[tid].give; delete ratings[tid].giveIntensity; }
-            else { delete ratings[tid].receive; delete ratings[tid].receiveIntensity; }
+          var sk2 = window.SX && typeof window.SX.SX_RESPONSA_STORAGE_KEY === "function"
+            ? window.SX.SX_RESPONSA_STORAGE_KEY(tid) : tid;
+          if (ratings && sk2 && ratings[sk2] && typeof ratings[sk2] === "object") {
+            if (act.flank === "advocacy") { delete ratings[sk2].give; delete ratings[sk2].giveIntensity; }
+            else { delete ratings[sk2].receive; delete ratings[sk2].receiveIntensity; }
             if (store && store.markDirty) store.markDirty(pid);
           }
         }

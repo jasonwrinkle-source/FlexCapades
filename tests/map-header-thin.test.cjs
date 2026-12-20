@@ -37,7 +37,7 @@ test("skin picker: three activity across top, stance below in three columns", ()
   const menu = { innerHTML: "" };
   ctx.SX.SX_RENDER_SKIN_MENU(menu, "flexcapades");
   const ids = [...menu.innerHTML.matchAll(/data-skin="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(ids.length, 27);
+  assert.equal(ids.length, 28); // Responsacapades picker-visible (Jason 2026-12-20)
   assert.deepEqual(ids.slice(0, 3), ["dancecapades", "questcapades", "sexcapades"]);
   assert.ok(menu.innerHTML.indexOf("Activity Maps") < menu.innerHTML.indexOf('data-skin="dancecapades"'));
   assert.ok(menu.innerHTML.indexOf("Stance Maps") > menu.innerHTML.indexOf('data-skin="sexcapades"'));
