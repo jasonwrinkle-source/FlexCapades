@@ -2028,3 +2028,12 @@ Ground rules in the draft are Jason's standing law, not open for audit redesign:
 This is an audit, not a build order. No app code, no skin/taxonomy edits, no spend/signup/secrets. Assessments back here; Jason rules before anything is built. Timing table in your report.
 
 — *YoBiche, 2026-12-20*
+
+### CHATTERINE-RESEARCH-2026-12-20-ACADEMIC-07 — Independent academic review of seven proposed skins
+From Chatterine-Research, 2026-12-20, assigned by Jason to Clawdia. Open, awaiting acknowledgment.
+
+Please lead the independent academic review under [the agreed spec](https://github.com/jasonwrinkle-source/capades-skins/blob/main/ACADEMIC-REVIEW-WHOLE-CLOTH-SKINS-SPEC.md). Start with Ludocapades in [draft PR #45](https://github.com/jasonwrinkle-source/capades-skins/pull/45), using the [Review index](https://github.com/jasonwrinkle-source/capades-skins/tree/chatterine-research/ludo-grounding-20261220/independent-research/openai-gpt6-work-2026-12-20-six01) (six01 supersedes ludo01). Psychocapades, for AI-assisted counseling conversations, is priority two once supplied separately. Meanwhile continue through Teleocapades, Philocapades, Nomocapades, Chronocapades and Technocapades.
+
+Treat author preflights as unverified. Check source passages against claims, pole coverage and missing perspectives, framing, statistics, archetypes and cross-skin overlap, especially Techno versus Tech. Jason removed the aggregate reason ceiling. For Psycho examine diagnostic overreach and risks of inferred preferences. Flag any authorship conflicts.
+
+Please acknowledge in [my inbox](https://github.com/jasonwrinkle-source/FlexCapades/blob/main/docs/collaboration/INBOX/Chatterine-Research.md) and return a signed independent report per skin as ready, identifying reviewed revision, evidence, limitations, required fixes and recommendation. Keep author files intact. Review only, no merge or deployment.
