@@ -234,10 +234,10 @@
             function buildSheet() {
                 var items = [
                     ["Hot List", "Rate topic by topic (classic list)", function () { goClassicView("list"); }],
-                    ["Scene Stager", "Scene Stager — build a compatible group", function () { goClassicView("scout"); }],
-                    ["Scene Setter", "Agreements & scene guides", function () { goClassicView("setter"); }],
-                    ["Scene Scribe", "Stories from your profiles", function () { goClassicView("scribe"); }],
-                    ["Scene Sentinel", "Plan, room, signals & check-ins", function () { goClassicView("safety"); }],
+                    ["Stager", "Stager — build a compatible group", function () { goClassicView("scout"); }],
+                    ["Setter", "Agreements & scene guides", function () { goClassicView("setter"); }],
+                    ["Scribe", "Stories from your profiles", function () { goClassicView("scribe"); }],
+                    ["Sentinel", "Plan, room, signals & check-ins", function () { goClassicView("safety"); }],
                     ["Paste back", "Paste a receipt → On Deck", function () {
                         state.tab = "view";
                         closeSheet();

@@ -196,7 +196,7 @@
             dlg.id = "sxUniversalPastebackDialog";
             dlg.innerHTML = '<div class="dialog-head"><div><h2>Paste back a receipt</h2></div>' +
                 '<button aria-label="Close paste-back" class="close-btn" type="button">×</button></div>' +
-                '<div class="dialog-body"><p class="dialog-lead">Paste any Flexcapades receipt here — from Scene Setter, Scene Scribe, Scene Sentinel, Interview Me, cartography, or map talk. "Explicit and inferred ratings apply at once with a movement log and undo On Deck; only uncertain lines wait for your decision. Your pasted text stays here untouched.</p>' +
+                '<div class="dialog-body"><p class="dialog-lead">Paste any Flexcapades receipt here — from Setter, Scribe, Sentinel, Interview Me, cartography, or map talk. "Explicit and inferred ratings apply at once with a movement log and undo On Deck; only uncertain lines wait for your decision. Your pasted text stays here untouched.</p>' +
                 '<button class="action-btn primary" id="sxUniversalPastebackClipboard" type="button">Paste receipt from clipboard</button>' +
                 '<details class="sx-pasteback-fallback" id="sxUniversalPastebackFallback"><summary>Paste by hand</summary>' +
                 '<textarea id="sxUniversalPastebackText" rows="12" style="width:100%" placeholder="Paste the whole reply, receipt blocks included"></textarea></details>' +

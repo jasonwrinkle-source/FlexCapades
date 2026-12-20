@@ -62,14 +62,14 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(qrRoomSrc, /lookupRoom\(parsed\.code, null, parsed\.key, \{ fromQr: true \}\)/);
   assert.doesNotMatch(qrRoomSrc, /autoJoin: true|confirmJoin\(ui\.root\);\s*return;/,
     "QR capture must stop at profile choice, never auto-join as Guest");
-  // Start/Join only in Scene Stager (Jason, 2026-12-19):
+  // Start/Join only in Stager (Jason, 2026-12-19):
   // Sentinel is the live room only; no room points to Stager,
   // and the join entry surfaces only to finish a Join begun
   // in Stager or by room QR/link.
   assert.doesNotMatch(qrRoomSrc, /data-room-shell|data-room-join-open/,
     "no Start/Join doors in Sentinel");
-  assert.match(qrRoomSrc, /No room yet\. Start or join in Scene Stager\./);
-  assert.match(qrRoomSrc, /data-room-go-group[^>]*>Go to Scene Stager</);
+  assert.match(qrRoomSrc, /No room yet\. Start or join in Stager\./);
+  assert.match(qrRoomSrc, /data-room-go-group[^>]*>Go to Stager</);
   assert.match(qrRoomSrc, /data-room-join-entry hidden/);
   assert.match(qrRoomSrc, /setJoinEntryOpen\(card, true\)/);
   assert.doesNotMatch(qrRoomSrc, /data-room-qr-scan-home|data-room-shell-start|data-room-start>|Create room shell|Start room with agenda|Scan room QR to join/,
@@ -84,17 +84,17 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(qrRoomSrc, /forceNew: pickedProfile\.isNew/);
   const stagerSrc = require("node:fs").readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
   assert.match(stagerSrc, /data-group-create-room[^>]*>Start room</,
-    "Scene Stager carries the one Start room door");
+    "Stager carries the one Start room door");
   assert.match(stagerSrc, /data-group-join-qr-scan[^>]*>Join a room</,
-    "Scene Stager carries the one Join a room door");
+    "Stager carries the one Join a room door");
   assert.doesNotMatch(stagerSrc, /Create room here|Scan room QR to join/,
-    "duplicate room-entry doors removed from Scene Stager");
+    "duplicate room-entry doors removed from Stager");
   assert.match(stagerSrc, /joinApi\.openJoinScanner\(\)/);
   assert.match(stagerSrc, /data-room-create-box/, "Room options with Start in Stager");
   assert.match(stagerSrc, /data-room-approval/);
   assert.match(stagerSrc, /data-room-everyone/);
   assert.doesNotMatch(stagerSrc, /data-group-scribe-switch/,
-    "standalone duplicate Scribe control removed from Scene Stager (Jason 2026-12-19); Scribe lives in Room options only");
+    "standalone duplicate Scribe control removed from Stager (Jason 2026-12-19); Scribe lives in Room options only");
   assert.match(stagerSrc, /leaveRoom\(\)[\s\S]*openJoinScanner\(\)/,
     "Join a room leaves the current room first, then opens join flow");
   assert.match(stagerSrc, /joining did not start/,
@@ -108,7 +108,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     { id: "xqu0010", label: "Table-fit" },
   ];
   const agenda = room.normalizeAgenda({
-    skin: "questcapades", operation: "minus", source: "Scene Setter timed plan",
+    skin: "questcapades", operation: "minus", source: "Setter timed plan",
     steps: [
       { start: 0, end: 300, activity: "Opening", note: "Your seat", topicIds: ["xqu0001"] },
       { start: 300, end: 900, activity: "Where we differ", note: "", topicIds: [] },
@@ -377,7 +377,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   // payload only after the age gate, the prompt states the 18+
   // rule, and a phone without a gate pass is blocked fail-closed.
   const sexAgenda = room.normalizeAgenda({
-    skin: "sexcapades", source: "Scene Setter timed plan",
+    skin: "sexcapades", source: "Setter timed plan",
     steps: [{ start: 0, end: 300, activity: "Opening", note: "", topicIds: ["t0001"] }],
     topicIds: ["t0001"],
   }, [{ id: "t0001", label: "Topic One" }]);
@@ -745,8 +745,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(setterRich, /One-flush accumulation \(explicit\)/);
   assert.match(setterRich, /ONE-FLUSH PIPELINE EVALUATION/);
   assert.match(setterRich, /no intermediate LLM/i);
-  assert.match(setterRich, /Scene Scribe scope \(carried\)/);
-  assert.match(setterRich, /Scene Setter encounter topics \(carried\)/);
+  assert.match(setterRich, /Scribe scope \(carried\)/);
+  assert.match(setterRich, /Setter encounter topics \(carried\)/);
   assert.match(setterRich, /FORM — Story \(installments with prompting\)/,
     "Scribe form conducts even when Setter supplied timing/topics");
   assert.match(setterRich, /Opening \[0:00–5:00\]/);

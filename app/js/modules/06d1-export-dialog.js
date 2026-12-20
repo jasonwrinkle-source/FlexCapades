@@ -460,19 +460,19 @@
             });
             _g.open && sxCloseModalDialog(_g), !ft[t] && (sxFillOpenerMessage(), sxOpenModalDialog(e.byId("openerDialog")));
         }), e.byId("openNegotiation") && e.byId("openNegotiation").addEventListener("click", async function() {
-            /* Option B gate (2026-12-07): the Scene Setter module
+            /* Option B gate (2026-12-07): the Setter module
                rides in the lazy Scribe pack. Await the pack before
                any synchronous Setter compose runs, so a first click
                can never meet a pack load-stub (which silently flipped
                the play genre into moderation mode). A failed load is
                a visible error, not a half-open Setter. */
             const sxSetterPackPending = window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe");
-            if (sxSetterPackPending) sxShowStatusToast("Loading Scene Setter…", { persistent: !0 });
+            if (sxSetterPackPending) sxShowStatusToast("Loading Setter…", { persistent: !0 });
             try {
                 await window.SX.sxLoadScribe();
                 if (sxSetterPackPending) sxClearStatusToast();
             } catch (_) {
-                return void sxShowStatusToast("Scene Setter could not be loaded — check your connection and try again.", {
+                return void sxShowStatusToast("Setter could not be loaded — check your connection and try again.", {
                     tone: "error",
                     persistent: !0
                 });
@@ -509,7 +509,7 @@
                 else sxShowStatusToast("This map has no recorded archetype positions to talk about.", { tone: "error", persistent: !0 });
                 return;
             }
-            if (t.length < 1) return void sxShowStatusToast("Scene Setter needs a profile in play — load or select a profile, then open Scene Setter again.", { tone: "error", persistent: !0 });
+            if (t.length < 1) return void sxShowStatusToast("Setter needs a profile in play — load or select a profile, then open Setter again.", { tone: "error", persistent: !0 });
             // Personal Setter (2026-12-09): clear the zero-profile
             // marker here. The Setter dialog is a page section, not
             // a <dialog>, so its "close" listener never fires and the

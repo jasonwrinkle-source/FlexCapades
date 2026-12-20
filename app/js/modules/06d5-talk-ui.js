@@ -10,8 +10,8 @@
              ?ui=classic links alike. No layout toggle remains.
            - Same menu items, same data-view-target routes, same
              dialogs, no capability removed. The header button shows
-             the view's full name (Scene Stager, Scene Setter, Scene
-             Scribe, Scene Sentinel, Hypermap, Hot List), and the
+             the view's full name (Stager, Setter, Scene
+             Scribe, Sentinel, Hypermap, Hot List), and the
              selector items carry those same full Scene names.
            - ?ui=deck keeps its own surface and exits back here. */
         !function () {
@@ -25,22 +25,27 @@
             /* Sectioned selector (Jason, 2026-12-19): no numbers —
                they implied a mandatory sequence, and Setter/Scribe
                are optional. The two everyday doors come first,
-               Scene Stager then Scene Sentinel; one small
+               Stager then Sentinel; one small
                "Optional preparation" label covers Setter and
                Scribe together rather than spending "optional"
                beside each. Section names organize the menu only —
                the header button always displays the actual view
                name. */
             var VIEW_ORDER = ["scout", "safety", "setter", "scribe", "map", "list", "pasteback"];
+            /* Scene hierarchy (Jason, 2026-12-19): "Scene" is
+               the menu header; entries are short names (Stager,
+               Sentinel, Setter, Scribe). "Optional preparation"
+               is shifted right, flush with the Setter entry. */
             var VIEW_SECTIONS = [
-                { label: "", targets: ["scout", "safety"] },
-                { label: "Optional preparation", targets: ["setter", "scribe"] },
+                { label: "Scene", targets: ["scout", "safety"] },
+                { label: "Optional preparation", optional: true,
+                  targets: ["setter", "scribe"] },
                 { label: "Map & Rate", targets: ["map", "list"] },
                 { label: "Utility", targets: ["pasteback"] }
             ];
             var VIEW_NAMES = {
-                scout: "Scene Stager", setter: "Scene Setter",
-                scribe: "Scene Scribe", safety: "Scene Sentinel",
+                scout: "Stager", setter: "Setter",
+                scribe: "Scribe", safety: "Sentinel",
                 map: "Hypermap", list: "Hot List", pasteback: "Paste back"
             };
             /* Menu item names are the full Scene names from
@@ -53,15 +58,20 @@
                 setter: "Agreements & guides",
                 scribe: "Discussion & story",
                 pasteback: "Utility — paste a receipt",
-                safety: "Live room only — start or join in Scene Stager",
+                safety: "Live room only — start or join in Stager",
                 map: "The visual map, branch by branch",
                 list: "Review / edit ratings",
                 scout: "Start or join a room · profiles & group"
             };
             /* View-button label: the view's own full name. Only the
-               retired Scene Scout alias is translated. */
+               retired Scout alias is translated. */
+            /* Legacy full names map to short names (Jason,
+               2026-12-19: Scene survives only as the menu
+               hierarchy header and in the view selector). */
             var BUTTON_LABELS = {
-                "Scene Scout": "Scene Stager"
+                "Scene Scout": "Stager", "Scene Stager": "Stager",
+                "Scene Setter": "Setter", "Scene Scribe": "Scribe",
+                "Scene Sentinel": "Sentinel"
             };
             function buttonLabel(classicLabel) {
                 return BUTTON_LABELS[classicLabel] || classicLabel;
@@ -159,7 +169,9 @@
                     VIEW_SECTIONS.forEach(function (section) {
                         if (section.label) {
                             var header = document.createElement("div");
-                            header.className = "view-nav-group sx-talk-group";
+                            header.className = "view-nav-group sx-talk-group" +
+                                (section.optional
+                                    ? " sx-talk-group-optional" : "");
                             header.setAttribute("role", "presentation");
                             header.textContent = section.label;
                             frag.appendChild(header);
@@ -168,6 +180,11 @@
                             var item = itemFor(menu, target);
                             if (!item) return;
                             placed.push(item);
+                            if (item.classList && item.classList.toggle) {
+                                item.classList.toggle(
+                                    "sx-talk-item-optional",
+                                    !!section.optional);
+                            }
                             var strong = item.querySelector(".view-nav-text strong");
                             if (strong && VIEW_NAMES[target]) {
                                 strong.textContent = VIEW_NAMES[target];
@@ -242,7 +259,7 @@
                 }
                 wrapButtonSync(20);
                 /* A later menu refresh must not silently undo the
-                   ordering; re-apply if Scene Stager leaves first
+                   ordering; re-apply if Stager leaves first
                    place. */
                 if (window.MutationObserver) {
                     var menu = menuEl();
@@ -253,7 +270,8 @@
                             var firstItem = menu.querySelector ? menu.querySelector("[data-view-target]") : null;
                             var intact = !talkMode || (firstItem &&
                                 firstItem.getAttribute("data-view-target") === "scout" &&
-                                menu.firstElementChild === firstItem);
+                                menu.firstElementChild &&
+                                menu.firstElementChild.textContent === "Scene");
                             if (intact) return;
                             queued = true;
                             setTimeout(function () { queued = false; regroup(); }, 50);

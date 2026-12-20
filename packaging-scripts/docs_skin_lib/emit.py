@@ -204,7 +204,7 @@ TEMPLATE_TAIL = """;
         tag: "6/cat · round-robin",
         metric: pass2 + " topics total · " + formatEstMins(pass2M),
         title: "Deeper resolution",
-        body: "Continues round-robin across all " + c + " categories to 6 per branch—surfacing secondary fault lines so Scribe, Scene Setter, and group sync capture nuance beyond headline agreement."
+        body: "Continues round-robin across all " + c + " categories to 6 per branch—surfacing secondary fault lines so Scribe, Setter, and group sync capture nuance beyond headline agreement."
       });
     }
 
@@ -314,19 +314,19 @@ TEMPLATE_TAIL = """;
     var step5Desc = "";
     if (s.isSex) {
       step5Title = "Story & play";
-      step5Desc = "Scribe turns your map into stories; Scene Setter helps you plan and negotiate play.";
+      step5Desc = "Scribe turns your map into stories; Setter helps you plan and negotiate play.";
     } else if (s.prefix === "dance") {
       step5Title = "Floor & music";
-      step5Desc = "Scribe reflects on your floor style; Scene Setter helps plan partner tempos and dances.";
+      step5Desc = "Scribe reflects on your floor style; Setter helps plan partner tempos and dances.";
     } else if (s.prefix === "quest") {
       step5Title = "Campaign & session zero";
-      step5Desc = "Scribe turns your map into campaign hooks; Scene Setter drafts a session-zero agreement on death, tone, and table rules.";
+      step5Desc = "Scribe turns your map into campaign hooks; Setter drafts a session-zero agreement on death, tone, and table rules.";
     } else if (s.prefix === "flex") {
       step5Title = "Roadmap & consensus";
-      step5Desc = "Scribe drafts feature proposals and community feedback; Scene Setter helps align on Flexcapades roadmap priorities.";
+      step5Desc = "Scribe drafts feature proposals and community feedback; Setter helps align on Flexcapades roadmap priorities.";
     } else {
       step5Title = "Stories & dialectics";
-      step5Desc = "Scribe turns your map into arguments and perspectives; Scene Setter helps you plan structured discussions and find consensus.";
+      step5Desc = "Scribe turns your map into arguments and perspectives; Setter helps you plan structured discussions and find consensus.";
     }
     step5H2s.forEach(function (h2) { h2.textContent = step5Title; });
     step5Ps.forEach(function (p) { p.textContent = step5Desc; });
@@ -502,19 +502,19 @@ TEMPLATE_TAIL = """;
     var payoffPs = document.querySelectorAll(".payoff-intro p");
     var payoffText = "";
     if (s.isSex) {
-      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into a story or scene prompt, and Scene Setter turns two profiles into a plan for negotiating play. Scene Sentinel adds check-in timers and emergency contacts to help keep play safer.";
+      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into a story or scene prompt, and Setter turns two profiles into a plan for negotiating play. Sentinel adds check-in timers and emergency contacts to help keep play safer.";
     } else if (s.prefix === "dance") {
-      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into dance and floor reflections, and Scene Setter turns two profiles into a dance partnership plan for tempos, styles, and floor rotation.";
+      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into dance and floor reflections, and Setter turns two profiles into a dance partnership plan for tempos, styles, and floor rotation.";
     } else if (s.prefix === "quest") {
-      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into campaign pitches and adventure prompts, and Scene Setter turns multiple profiles into a session-zero agreement on death, tone, and table rules.";
+      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into campaign pitches and adventure prompts, and Setter turns multiple profiles into a session-zero agreement on death, tone, and table rules.";
     } else if (s.prefix === "flex") {
-      payoffText = "Your saved ratings feed two tools: Scribe drafts feature proposals and community feedback, and Scene Setter turns two profiles into an alignment map on Flexcapades roadmap priorities.";
+      payoffText = "Your saved ratings feed two tools: Scribe drafts feature proposals and community feedback, and Setter turns two profiles into an alignment map on Flexcapades roadmap priorities.";
     } else {
-      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into an informed dialectic or manifesto, and Scene Setter turns two profiles into a structured discussion agreement on where you agree, disagree, and explore together.";
+      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into an informed dialectic or manifesto, and Setter turns two profiles into a structured discussion agreement on where you agree, disagree, and explore together.";
     }
     payoffPs.forEach(function (p) { p.textContent = payoffText; });
 
-    // Output examples · Scene Setter
+    // Output examples · Setter
     var setterH3s = document.querySelectorAll(".output-examples .output-example:nth-child(2) h3");
     var setterUls = document.querySelectorAll(".output-examples .output-example:nth-child(2) ul");
     var setterTitle = "";

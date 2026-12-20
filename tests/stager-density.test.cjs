@@ -1,5 +1,5 @@
 "use strict";
-/* Jason 2026-12-19: Scene Stager spacing tightened so QR stays
+/* Jason 2026-12-19: Stager spacing tightened so QR stays
    in first viewport; prose in hover tips, controls preserved. */
 const assert = require("node:assert");
 const fs = require("node:fs");

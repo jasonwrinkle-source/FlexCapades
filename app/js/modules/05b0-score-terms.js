@@ -160,7 +160,7 @@
         function sxMissingDetailKeys(e) {
             // Gender/orientation NO LONGER REQUIRED (owner ruling,
             // 2026-11-16): the profile-details demand is relaxed -
-            // Scribe and Scene Setter pick pronouns from context
+            // Scribe and Setter pick pronouns from context
             // (hp() already falls back to they/them when no gender is
             // stored), so a profile without gender/sexuality is
             // complete as-is. od() stays as the "missing required

@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------
-// Scene Setter AI Scene Guide Generator (BYOK - Bring Your Own Key)
+// Setter AI Scene Guide Generator (BYOK - Bring Your Own Key)
 // Mirrors Scribe's compact direct-to-AI treatment without audio narration.
 // Uses shared helpers from 01b-ai-byok-core.js (window.SX.sxAiByokCore).
 // --------------------------------------------------------------------------
@@ -139,7 +139,7 @@ window.SX.sxInit(function initSceneSetterAi() {
 
   if (sendToScribeBtn) {
     sendToScribeBtn.addEventListener("click", async function() {
-      // Scene Setter -> Scribe: hand the guide to Scribe as an
+      // Setter -> Scribe: hand the guide to Scribe as an
       // optional creative brief (window.SX.sxSendGuideToScribe, core
       // bundle). The generated guide wins when present; otherwise
       // the stored negotiation guide / discussion agreement goes.
@@ -221,7 +221,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       // archetype voices are the talk's voices, not missing people.
       var isMapTalkGenerate = typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive();
       if (!prompt || (!isMapTalkGenerate && (!ids || ids.length < 1))) {
-        alert("Please select at least one profile in Scene Setter first.");
+        alert("Please select at least one profile in Setter first.");
         return;
       }
 
@@ -291,7 +291,7 @@ window.SX.sxInit(function initSceneSetterAi() {
           useGeminiSystemInstruction: false,
           signal: activeAbortController.signal,
           statusEl: guideStatus,
-          logPrefix: "Scene Setter",
+          logPrefix: "Setter",
           writingPrefix: isMod ? "Writing scene guide with " : "Writing scene guide with ",
           emptyErrorMsg: "Failed to generate scene guide across available models.",
           onStreamChunk: chunkHandler.onStreamChunk,
@@ -322,7 +322,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         if (err.name === "AbortError") {
           if (guideStatus) guideStatus.textContent = "Generation stopped by user.";
         } else {
-          console.error("[Scene Setter AI Error]", err);
+          console.error("[Setter AI Error]", err);
           if (guideStatus) guideStatus.textContent = "Error: " + (err.message || "Failed to generate scene guide.");
         }
       } finally {
@@ -356,7 +356,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   setterSyncGenerateLabel();
 
   // --------------------------------------------------------------------------
-  // Scene Guide Playback Linking (Scene Setter <-> Scene Sentinel)
+  // Scene Guide Playback Linking (Setter <-> Sentinel)
   // --------------------------------------------------------------------------
   function handleSetterPlayToggle() {
     var st = typeof window.SX.sxGetGuidePlayState === "function" ? window.SX.sxGetGuidePlayState() : null;
@@ -476,14 +476,14 @@ window.SX.sxInit(function initSceneSetterAi() {
       }
     } else {
       if (sPlayBtn) sPlayBtn.textContent = setterIsModeration() ? "▶ Run" : "▶ Play";
-      if (pgPlayBtn) pgPlayBtn.textContent = setterIsModeration() ? "▶ Run in Scene Sentinel" : "▶ Play in Scene Sentinel";
-      if (negGuidePlayBtn) negGuidePlayBtn.textContent = setterIsModeration() ? "▶ Run in Scene Sentinel" : "▶ Play in Scene Sentinel";
+      if (pgPlayBtn) pgPlayBtn.textContent = setterIsModeration() ? "▶ Run in Sentinel" : "▶ Play in Sentinel";
+      if (negGuidePlayBtn) negGuidePlayBtn.textContent = setterIsModeration() ? "▶ Run in Sentinel" : "▶ Play in Sentinel";
       if (dot) {
         dot.style.background = "#64748b";
         dot.style.boxShadow = "none";
       }
       if (live) {
-        live.textContent = setterIsModeration() ? "Scene Sentinel: Ready to run" : "Scene Sentinel: Ready to play";
+        live.textContent = setterIsModeration() ? "Sentinel: Ready to run" : "Sentinel: Ready to play";
         live.style.color = "#cbd5e1";
       }
     }
@@ -644,7 +644,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var isMapTalkSig = typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive();
       negGuidePlanSigSection.hidden = !(negGuideIsSexSkin() && !isMapTalkSig && negGuideMode === "plan" && negGuideOutputs.plan && negGuideOutputs.plan.trim());
     }
-    // Only the scene guide is timed and playable in Scene Sentinel;
+    // Only the scene guide is timed and playable in Sentinel;
     // the readable version has no timecodes.
     if (negGuidePlayBtn) negGuidePlayBtn.hidden = negGuideMode !== "plan";
     negGuideSyncGenerateLabel();
@@ -768,7 +768,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   }
 
   // Scene guide playback (Jason, 2026-11-28): the timed discussion
-  // plan plays in Scene Sentinel like a scene guide. Sentinel's parser
+  // plan plays in Sentinel like a scene guide. Sentinel's parser
   // accepts any step name before the dash and CHECK-IN EVERY is
   // optional (defaults to the panel's 5-min pulse), so the play-side
   // plan needs no format change; the moderation side already carries
@@ -830,7 +830,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         if (panel && panel.dataset.negotiationGuide) prompt = panel.dataset.negotiationGuide;
       }
       if (!prompt || !ids || ids.length < 1) {
-        alert("Please select at least one profile in Scene Setter first.");
+        alert("Please select at least one profile in Setter first.");
         return;
       }
       var prov = negGuideGetActiveProvider();
@@ -989,7 +989,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   // Conversation-complete gating (Jason, 2026-11-28): the e-signature is
   // the closing step of the conversation, not an "I agree" available any
   // time. The signature unlocks when the scene guide has played
-  // through in Scene Sentinel, or when the participants mark the
+  // through in Sentinel, or when the participants mark the
   // conversation complete by hand (for talks held without the timer).
   // The completion is keyed to the exact text it covers: if the plan or
   // guide text changes afterwards, the completion is void and the
@@ -1025,7 +1025,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     Object.keys(negGuidePlanSigState).forEach(function(n) { delete negGuidePlanSigState[n]; });
     negGuideSignedPlayGuideBaseline = "";
     negGuideAmendments = [];
-    negGuideStewardNoticeText = reasonText || "Scope expanded (Class 3) — active Scene Guide signatures cleared and Scene Sentinel paused. Re-sign before resuming.";
+    negGuideStewardNoticeText = reasonText || "Scope expanded (Class 3) — active Scene Guide signatures cleared and Sentinel paused. Re-sign before resuming.";
     var paused = false;
     if (typeof window.SX.sxPauseGuideIfRunning === "function") {
       try { paused = Boolean(window.SX.sxPauseGuideIfRunning()); } catch (_) {}
@@ -1050,7 +1050,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     var signed = negGuideHasAnySignature();
     if (mc === 3) {
       if (signed) {
-        return negGuideVoidSignaturesForScopeExpansion("Scope expanded (Class 3, Rev " + (cfg.revision || 1) + ") — Sexcapades Scene Guide signatures cleared and Scene Sentinel paused. Re-sign before resuming.");
+        return negGuideVoidSignaturesForScopeExpansion("Scope expanded (Class 3, Rev " + (cfg.revision || 1) + ") — Sexcapades Scene Guide signatures cleared and Sentinel paused. Re-sign before resuming.");
       }
       return { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
     }
@@ -1094,14 +1094,14 @@ window.SX.sxInit(function initSceneSetterAi() {
   function negGuideCheckPlanPlayedThrough(st) {
     if (!st || typeof negGuideOutputs === "undefined" || !negGuideOutputs) return;
     // Way B adoption (item 65, 2026-11-29): the scene guide was pasted
-    // into Scene Sentinel directly (no BYOK key) rather than generated in
+    // into Sentinel directly (no BYOK key) rather than generated in
     // the negotiation guide, so the guide never learned it — the
     // conversation-record form stayed hidden, the attestation PDF had no
     // content, and auto-detection could never match. Adopt the queued
     // Sentinel text as the scene guide so the form surfaces, the
     // attestation can be built, and playback completion is detected.
     // Only when the guide has no plan yet AND a written guide exists (the
-    // conversation is about that guide). Never adopt the Scene Setter's
+    // conversation is about that guide). Never adopt the Setter's
     // own scene guide — that is a scene, not a scene guide.
     if ((!negGuideOutputs.plan || !negGuideOutputs.plan.trim()) && st.queuedText && st.queuedText.trim()) {
       var adoptPanel = document.getElementById("negotiationPanel");
@@ -1271,14 +1271,14 @@ window.SX.sxInit(function initSceneSetterAi() {
         }
       }
       // Option A (2026-12-04): immutable signed baseline preserved above;
-      // Class 2 pacing/narrowing adjustments logged via Scene Steward are
+      // Class 2 pacing/narrowing adjustments logged via Steward are
       // appended here with an honest timing-supersedes disclosure.
       if (Array.isArray(opts.amendments) && opts.amendments.length) {
         y += 6;
         ensureSpace(16);
         doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-        doc.text("In-Session Amendments (Scene Steward — Class 2)", margin, y); y += 7;
-        writeLines("The signed baseline plan above is preserved unchanged. The pacing/narrowing amendments below were agreed in-session via Scene Steward and supersede the attested baseline timings.", 9.5, 5, false);
+        doc.text("In-Session Amendments (Steward — Class 2)", margin, y); y += 7;
+        writeLines("The signed baseline plan above is preserved unchanged. The pacing/narrowing amendments below were agreed in-session via Steward and supersede the attested baseline timings.", 9.5, 5, false);
         y += 2;
         opts.amendments.forEach(function(am) {
           var line = "Rev " + (am.rev || "?") + " (" + (am.at || "") + ") — " + (am.summary || "Pacing/narrowing adjustment");
@@ -1530,7 +1530,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     container.appendChild(notConsent);
     if (!names.length) {
       var empty = document.createElement("p");
-      empty.textContent = "Select two profiles in Scene Setter to sign.";
+      empty.textContent = "Select two profiles in Setter to sign.";
       empty.style.cssText = "font-size: 12px; color: #94a3b8; margin: 0;";
       container.appendChild(empty);
       return;
@@ -1541,7 +1541,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       // Sentinel, or marked complete by hand). Show the statement and
       // the way to complete — no sign inputs yet.
       var lockNote = document.createElement("p");
-      lockNote.textContent = opts.lockedNote || "Sign at the end of the conversation — play the scene guide in Scene Sentinel, or mark the conversation complete below.";
+      lockNote.textContent = opts.lockedNote || "Sign at the end of the conversation — play the scene guide in Sentinel, or mark the conversation complete below.";
       lockNote.style.cssText = "font-size: 12px; color: #fbbf24; margin: 0 0 10px 0;";
       container.appendChild(lockNote);
       var markBtn = document.createElement("button");
@@ -1741,7 +1741,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       title: setterIsModeration() ? "Sign the discussion agreement" : "Sign the negotiation guide",
       statement: negGuideSignatureStatement(false),
       locked: !complete,
-      lockedNote: "Sign at the end of the conversation — play the scene guide in Scene Sentinel, or mark the conversation complete below.",
+      lockedNote: "Sign at the end of the conversation — play the scene guide in Sentinel, or mark the conversation complete below.",
       onMarkComplete: function() { negGuideMarkConversationComplete("guide"); },
       names: names,
       getDocText: function() {
@@ -1814,7 +1814,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       title: "Sign the scene guide",
       statement: negGuideSignatureStatement(true),
       locked: !complete,
-      lockedNote: "Sign at the end of the conversation — play this scene guide in Scene Sentinel, or mark the conversation complete below.",
+      lockedNote: "Sign at the end of the conversation — play this scene guide in Sentinel, or mark the conversation complete below.",
       onMarkComplete: function() { negGuideMarkConversationComplete("plan"); },
       names: names,
       getDocText: function() { return negGuideOutputs.plan || ""; },
@@ -1858,7 +1858,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     });
   }
 
-  // Scene Steward Phase 0 controls in Scene Setter
+  // Steward Phase 0 controls in Setter
   var setterCopyStewardBtn = document.getElementById("setterCopyStewardBtn");
   var setterImportStewardBtn = document.getElementById("setterImportStewardBtn");
   var setterStewardIncludeExcl = document.getElementById("setterStewardIncludeExcl");
@@ -1898,7 +1898,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(promptText).then(function() {
           var stEl = document.getElementById("setterPlayGuideStatus");
-          if (stEl) stEl.textContent = "Scene Steward prompt copied for Muse / ChatGPT.";
+          if (stEl) stEl.textContent = "Steward prompt copied for Muse / ChatGPT.";
         }).catch(function() {
           var stEl = document.getElementById("setterPlayGuideStatus");
           if (stEl) stEl.textContent = "Clipboard copy blocked — please allow clipboard access.";
@@ -1986,15 +1986,15 @@ window.SX.sxInit(function initSceneSetterAi() {
     }
     function livePlanSteps() {
       // Plan source, smallest sensible default: the guide queued in
-      // Scene Sentinel first (the same plan Sentinel plays), else
-      // the generated guide text in the Scene Setter output.
+      // Sentinel first (the same plan Sentinel plays), else
+      // the generated guide text in the Setter output.
       var play = (typeof window.SX.sxGetGuidePlayState === "function") ? window.SX.sxGetGuidePlayState() : null;
       if (play && Array.isArray(play.steps) && play.steps.length) {
-        return { steps: play.steps, source: "Scene Sentinel", play: play };
+        return { steps: play.steps, source: "Sentinel", play: play };
       }
       if (guideText && guideText.value && typeof window.SX.sxParsePlayGuide === "function") {
         var parsed = window.SX.sxParsePlayGuide(guideText.value);
-        if (parsed && parsed.steps && parsed.steps.length) return { steps: parsed.steps, source: "Scene Setter", play: play };
+        if (parsed && parsed.steps && parsed.steps.length) return { steps: parsed.steps, source: "Setter", play: play };
       }
       return { steps: [], source: "", play: play };
     }
@@ -2166,7 +2166,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       if (!plan.steps.length) {
         if (liveDisc) liveDisc.open = false;
         controls.hidden = true;
-        statusEl.textContent = "The response form appears here when a timed plan is made in Scene Setter or queued in Scene Sentinel.";
+        statusEl.textContent = "The response form appears here when a timed plan is made in Setter or queued in Sentinel.";
         return;
       }
       live.steps = plan.steps;
@@ -2271,7 +2271,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         });
         wrap.appendChild(sec);
       });
-      // Mirror Scene Sentinel playback when it is already running;
+      // Mirror Sentinel playback when it is already running;
       // otherwise wait at the first step for Start timer / Next.
       if (plan.play && plan.play.on) {
         live.accum = plan.play.elapsedSec || 0;
@@ -2486,7 +2486,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var illEl = el("Illustration"); if (illEl) illEl.disabled=false;
       el("Active").hidden=true; el("Start").disabled=false; render();
     }
-    // The room merged into Scene Sentinel (2026-12-12): it is a
+    // The room merged into Sentinel (2026-12-12): it is a
     // card inside the Sentinel view, behind its own disclosure
     // triangle. Opening the room lands in Sentinel with the room
     // disclosure open; closing collapses the room and stays in
@@ -2575,9 +2575,9 @@ window.SX.sxInit(function initSceneSetterAi() {
       base.rev = rev;
       base.includeHardExcluded = false;
       base.pipeline = { mode: "one-flush", intermediateLlm: false, stages: [
-        { stage: "Scene Setter", status: setterGuideText ? "guide carried" : "no guide text yet", detail: setterGuideText ? "timed guide" : "" },
-        { stage: "Scene Scribe", status: scribe ? "details carried" : "no Scribe scope yet", detail: scribe ? (scribe.form || "discussion") : "" },
-        { stage: "Scene Sentinel room", status: "context carried", detail: "no intermediate LLM" },
+        { stage: "Setter", status: setterGuideText ? "guide carried" : "no guide text yet", detail: setterGuideText ? "timed guide" : "" },
+        { stage: "Scribe", status: scribe ? "details carried" : "no Scribe scope yet", detail: scribe ? (scribe.form || "discussion") : "" },
+        { stage: "Sentinel room", status: "context carried", detail: "no intermediate LLM" },
         { stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then start" }
       ]};
       return base;
@@ -2627,7 +2627,7 @@ window.SX.sxInit(function initSceneSetterAi() {
           var mtProvider = fromScribe ? core.getActiveProvider(document.getElementById("scribeAiProvider")) : getActiveProvider();
           var mtModel = fromScribe ? document.getElementById("scribeGeminiModel")?.value : modelSelect && modelSelect.value;
           var mtMissing = [];
-          if (!mtData.illustration.trim()) mtMissing.push("a Scribe illustration — generate one in Scene Scribe and send it to the room first");
+          if (!mtData.illustration.trim()) mtMissing.push("a Scribe illustration — generate one in Scribe and send it to the room first");
           if (!mtData.operation) mtMissing.push("an operation");
           if (!mtModel) mtMissing.push("an AI model");
           if (mtData.names.length !== mtCtx.archetypeIds.length || new Set(mtData.names).size !== mtCtx.archetypeIds.length) mtMissing.push("a distinct name for every voice");
@@ -2659,7 +2659,7 @@ window.SX.sxInit(function initSceneSetterAi() {
           // which of the four was absent (and a silent-looking room
           // when the missing piece was not obvious).
           var missing=[];
-          if(!text.trim())missing.push(fromSentinel?"a guide queued in Scene Sentinel (or drafted in the Scene Setter)":"a guide in the Scene Setter");
+          if(!text.trim())missing.push(fromSentinel?"a guide queued in Sentinel (or drafted in the Setter)":"a guide in the Setter");
           if(cast.length<1)missing.push("at least one selected participant");
           else if(data.names.length!==cast.length||new Set(data.names).size!==cast.length)missing.push("a distinct name for every participant (two participants share a name — rename one in its profile, then reopen)");
           if(!data.operation)missing.push("an operation");
@@ -2762,7 +2762,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         var key=await core.resolveApiKey(null,here.provider);
         if(signal.aborted||serial!==ticket)return;
         if(!contextMatches(here))return rejectContext("Disclosure changed or could not be verified before sending. Reopen and renew agreement.");
-        var result=await core.streamTextGeneration({provider:here.provider,model:here.model,apiKey:key,systemPrompt:window.SX.sxBuildSceneStewardPrompt(here.opts),messages:messages,fullPrompt:messages.map(function(m){return m.role+": "+m.content;}).join("\n\n"),useGeminiSystemInstruction:true,signal:signal,maxTokens:1600,temperature:0.5,logPrefix:"Scene Steward"});
+        var result=await core.streamTextGeneration({provider:here.provider,model:here.model,apiKey:key,systemPrompt:window.SX.sxBuildSceneStewardPrompt(here.opts),messages:messages,fullPrompt:messages.map(function(m){return m.role+": "+m.content;}).join("\n\n"),useGeminiSystemInstruction:true,signal:signal,maxTokens:1600,temperature:0.5,logPrefix:"Steward"});
         if(serial!==ticket||signal.aborted)return;
         if(!contextMatches(here))return rejectContext("Disclosure changed or could not be verified while awaiting reply. Reopen and renew agreement.");
         var reply=String(result.totalText||"").trim();if(!reply)throw Error("Empty reply");
@@ -2976,11 +2976,11 @@ window.SX.sxInit(function initSceneSetterAi() {
     if(a)a.onclick=function(){open(false);};if(b)b.onclick=function(){open(true);};
     var c=document.getElementById("scribeOpenStewardRoom");if(c)c.onclick=function(){open(false,true);};
     // Room entry: former Steward entry points land here, in
-    // Sentinel. Prefers a guide queued in Scene Sentinel, falls
-    // back to the Scene Setter's guide text.
+    // Sentinel. Prefers a guide queued in Sentinel, falls
+    // back to the Setter's guide text.
     window.SX.sxOpenStewardRoom = function() { open(true); };
     /* Prepare-a-guide button removed 2026-12-18: it only pointed
-       back to Scene Setter, which the numbered view selector already carries. */
+       back to Setter, which the numbered view selector already carries. */
   })();
 
   // Negotiation guide panel init: default provider to the scene guide

@@ -117,7 +117,7 @@
             return window.SX.__sxScribeMode || "co_explore";
         }
         window.SX.sxScribeMode = sxScribeMode;
-        // Mode & operation live in Scene Setter only (2026-12-18,
+        // Mode & operation live in Setter only (2026-12-18,
         // owner ruling): Scribe carries no duplicate Mode/Operation
         // controls and the hypermap carries no operation icons.
         // Scribe follows the Setter operation stored for its cast
@@ -135,7 +135,7 @@
             const label = e.byId("scribeOperationFromSetter");
             if (label) {
                 const opName = { exploration: "Co-explore the map", cross: "Explore each other · Communion (⋈)", straight: "Explore each other · Common ground (⊙)", minus: "Explore each other · Circle Minus (⊖)", full_arc: "Explore each other · Full arc (⋈⊙⊖)" }[op] || op;
-                label.textContent = "Mode & operation (Scene Setter): " + opName;
+                label.textContent = "Mode & operation (Setter): " + opName;
             }
         }
         window.SX.sxSyncScribeOperationField = sxSyncScribeOperationField;
@@ -219,7 +219,7 @@
             if (storyDisc) storyDisc.remove();
             const desc = e.byId("scribeModeDescription");
             if (desc) desc.textContent = "off" === form
-                ? "Scribe off: no script or document is written. The Scene Setter guide still rides unless Setter is also switched off — the two switches are independent, both on by default."
+                ? "Scribe off: no script or document is written. The Setter guide still rides unless Setter is also switched off — the two switches are independent, both on by default."
                 : "discussion" === form
                 ? "Discussion (indaba): voices state their positions with reasons, meeting points and gaps are named — same position, different reasons is itself a discovery. On this map too — reasons people hold their stances, in the open."
                 : (typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()
@@ -240,7 +240,7 @@
             });
         });
         function sxOpenScribeChoice(t, handoff = null) {
-            // Visiting Scene Scribe changes nothing: Scribe is on
+            // Visiting Scribe changes nothing: Scribe is on
             // by default and only its explicit Off segment stops it.
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
             if (!handoff || ![ "cross", "straight", "minus", "full_arc", "exploration" ].includes(handoff.operation || "")) window.SX.__sxScribeModeExplicit = false;
@@ -275,7 +275,7 @@
             }
             scribePartnerId = 2 === t.length ? t[1] : null;
             const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
-            // Mode & operation come from Scene Setter only.
+            // Mode & operation come from Setter only.
             sxSyncScribeOperationField();
             // The Disconnect button shows whenever a handoff is active,
             // legacy or not — the piped brief is what it drops.
@@ -293,13 +293,13 @@
             // section (window.SX.SX_SCRIBE, set by the loader). The
             // loader swaps the same strings at boot; this re-applies
             // them on open with the cast's real single/multi form. On a
-            // vanilla skin there is no Scene Setter pointer and no
+            // vanilla skin there is no Setter pointer and no
             // Literotica copy - the spec's discussion copy replaces it.
             if (window.SX.SX_SET_SCRIBE_PANEL) window.SX.SX_SET_SCRIBE_PANEL(window.SX.SX_SCRIBE, a);
             else {
                 const o = e.byId("scribeModeDescription"), s = e.byId("scribeChoiceIntro"), d = e.byId("scribePageCountHelp");
-                o && (o.textContent = a ? "Scribe turns your selected profiles into a Literotica-style erotic story featuring all partners’ shared desires and dynamics. For a practical play checklist and negotiation guide, use Scene Setter." : "One profile creates a Literotica-style erotic story for fantasy and enjoyment—not a real-world plan. For a practical play checklist and negotiation guide, use Scene Setter."),
-                d && (d.textContent = "Story length in word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs."),
+                o && (o.textContent = a ? "Scribe turns your selected profiles into a Literotica-style erotic story featuring all partners’ shared desires and dynamics. For a practical play checklist and negotiation guide, use Setter." : "One profile creates a Literotica-style erotic story for fantasy and enjoyment—not a real-world plan. For a practical play checklist and negotiation guide, use Setter."),
+                d && (d.textContent = "Story length in word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 30 minutes."),
                 s && (s.textContent = a ? "Multiple profiles selected: Scribe will create a Literotica-style erotic Story featuring all selected partners." : "One profile selected: Scribe will create a Literotica-style erotic Story.");
             }
             // Zero profiles: Scribe talks about the map itself, from
@@ -309,7 +309,7 @@
             // profile tab.
             if (!valid.length && e.byId("scribeChoiceIntro")) e.byId("scribeChoiceIntro").textContent = "No profiles selected: Generate talks about the map itself — its archetypes' recorded positions and the questions they raise. Use the brief below to guide it.";
             sxSyncScribeFormField();
-            // (Pre-existing syntax repair, 2026-12-07: the Scene Scout
+            // (Pre-existing syntax repair, 2026-12-07: the Scout
             // promotion put this `const` in the middle of a comma
             // expression, which is a syntax error and broke the whole
             // bundle. Terminating the expression with `;` so the `const`
@@ -337,7 +337,7 @@
             if (scope && l && scope.parentElement === l.closest(".action-row")) l.closest(".action-row").insertAdjacentElement("beforebegin", scope);
             if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p").forEach(x=>x.remove()); }
         }
-        // Scene Setter -> Scribe handoff (feature pack 10e calls
+        // Setter -> Scribe handoff (feature pack 10e calls
         // this): the Setter's guide enters Scribe as an optional
         // creative brief (sxGuideBriefText in 05b2). The guide text
         // is copied into the brief field - the Setter's own copy is
@@ -393,7 +393,7 @@
             ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
             const bd = e.byId("scribeAdvancedDetails");
             bd && (bd.open = true);
-            // Carry Scene Setter's talk-type chips and details into
+            // Carry Setter's talk-type chips and details into
             // Scribe's details box so Scribe honors Setter's framing
             // automatically when using Setter as input (2026-12-07).
             const sd = e.byId("scribeDetails");
@@ -433,14 +433,14 @@
             // opened a half-prepped panel and the Prompt button
             // then died silently. Await the pack first — with a
             // visible loading toast, so the click registers — the
-            // same Option B gate Scene Setter entry already carries.
+            // same Option B gate Setter entry already carries.
             if (window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe") && window.SX.sxLoadScribe) {
-                sxShowStatusToast("Loading Scene Scribe…", { persistent: !0 });
+                sxShowStatusToast("Loading Scribe…", { persistent: !0 });
                 window.SX.sxLoadScribe().then(function() {
                     sxClearStatusToast();
                     sxEnterScribeCast(e);
                 }).catch(function() {
-                    sxShowStatusToast("Scene Scribe could not be loaded — check your connection and try again.", {
+                    sxShowStatusToast("Scribe could not be loaded — check your connection and try again.", {
                         tone: "error",
                         persistent: !0
                     });
@@ -813,17 +813,17 @@
         function currentScribePrompt() {
             return String(e.byId("scenePromptText")?.value || scribePromptCache || "");
         }
-        // Filename slug shared by the Scribe and Scene Setter
+        // Filename slug shared by the Scribe and Setter
         // downloads (refactor F3).
         function sxFilenameSlug(text, fallback) {
             return String(text || fallback).replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 60) || fallback;
         }
         // Copy helper shared by the Scribe, NovelAI, opener, and
-        // Scene Setter copy sites (refactor F3): copies through the
+        // Setter copy sites (refactor F3): copies through the
         // existing clipboard helper ku(), then reports on the status
         // element and returns whether the copy succeeded. With no
         // opts.ta it uses a scratch textarea appended to hostEl (or
-        // the body), as the Scene Setter handlers did; with opts.ta
+        // the body), as the Setter handlers did; with opts.ta
         // it copies through the caller's own textarea, as the
         // Scribe, NovelAI, and opener handlers did. An empty text
         // reports failure without touching the clipboard unless
@@ -846,7 +846,7 @@
             // and the reinvoked builders threw async TypeErrors —
             // the click did nothing visible, the prompt stayed
             // empty, and Generate then said to generate a prompt
-            // first. Await the pack (the Scene Setter Option B
+            // first. Await the pack (the Setter Option B
             // gate) and name the wait in the availability line.
             if (window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe") && window.SX.sxLoadScribe) {
                 if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Loading Scribe…";
@@ -900,7 +900,7 @@
                 const lenUnit = e.byId("scribeLengthUnit"), lenDetail = e.byId("scribeDetailLevel"), lenCount = e.byId("scribePageCount");
                 if (lenUnit) scribeLengthUnit = [ "words", "paragraphs", "pages", "minutes", "chapters" ].includes(String(lenUnit.value || "")) ? lenUnit.value : "paragraphs";
                 if (lenDetail) scribeDetailLevel = [ "concise", "balanced", "detailed" ].includes(String(lenDetail.value || "")) ? lenDetail.value : "balanced";
-                if (lenCount) { const n = String(lenCount.value || "").trim(); scribeLengthValue = n || "5"; scribeLengthDisplay = n || "~5"; }
+                if (lenCount) { const n = String(lenCount.value || "").trim(); scribeLengthValue = n || "30"; scribeLengthDisplay = n || "~30"; }
                 const runMapTalk = async function () {
                     const b = window.SX && window.SX.sxBuildMapDiscussionFromDialog;
                     if (typeof b === "function") await b();
@@ -934,7 +934,7 @@
                 }();
                 if (!a) return false;
                 scribeLengthUnit = [ "words", "paragraphs", "pages", "minutes", "chapters" ].includes(String(u?.value || "")) ? u.value : "paragraphs", scribeDetailLevel = [ "concise", "balanced", "detailed" ].includes(String(d?.value || "")) ? d.value : "balanced",
-                scribeLengthValue = a, scribeLengthDisplay = String(i?.value || "").trim() ? a.replace(/–/g, "-") : "~5";
+                scribeLengthValue = a, scribeLengthDisplay = String(i?.value || "").trim() ? a.replace(/–/g, "-") : "~30";
                 const r = `Projected: ${scribeLengthDisplay} ${scribeLengthUnit}`;
                 e.byId("scenePageProjection").textContent = r, e.byId("novelAiPageProjection").textContent = r, 
                 ({ target: scribeTarget, mode: scribeMode } = sxResolveScribeMode(n, t));
@@ -953,7 +953,7 @@
                 // "single", which has no radio and no operation choice
                 // to cohere with, so it never blocks Generate.
                 if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation) && scribeEncounterHandoff.operation !== scribeOperation) {
-                    alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it."); return false;
+                    alert("The imported encounter was planned for a different operation. Return to Setter or open direct Scribe to change it."); return false;
                 }
                 const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]), sxSharedData = sxSharedIds.length ? sxScribeMatchData(sxSharedIds, 1 === sxSharedIds.length) : null;
                 const o = "porn" === scribeMode, s = e.byId("scribeTitle"), l = e.byId("scribeModeSummary");
@@ -1061,7 +1061,7 @@
             const ids = String(e.byId("negotiationDialog")?.dataset.participants || "").split(",").filter(Boolean);
             if (ids.length < 1) return;
             const st = sxSceneCastPrefs(ids), tg = ev.target, isNegotiationLength = "setterNegotiationLength" === tg.id || "setterNegotiationLengthUnit" === tg.id;
-            if ("setterLength" === tg.id) st.length = String(tg.value || "5").trim() || "5"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "paragraphs"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else if ("setterOperation" === tg.name) st.operation = String(tg.value || ""); else if ("setterMode" === tg.name) st.operation = tg.value === "co_explore" ? "exploration" : (typeof sxSetterOperationDefault === "function" ? sxSetterOperationDefault() : "cross"); else return;
+            if ("setterLength" === tg.id) st.length = String(tg.value || "30").trim() || "30"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "minutes"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else if ("setterOperation" === tg.name) st.operation = String(tg.value || ""); else if ("setterMode" === tg.name) st.operation = tg.value === "co_explore" ? "exploration" : (typeof sxSetterOperationDefault === "function" ? sxSetterOperationDefault() : "cross"); else return;
             sxStoreSceneGuide(ids), isNegotiationLength ? e.byId("negotiationGuideStatus") && (e.byId("negotiationGuideStatus").textContent = sxSetterIsModeration() ? "Discussion agreement length saved." : "Negotiation guide length saved.") : e.byId("negotiationCopyStatus") && (e.byId("negotiationCopyStatus").textContent = sxSetterIsModeration() ? "Scene guide settings saved." : "Scene guide settings saved.");
         }), 
         e.byId("copyScenePrompt") && e.byId("copyScenePrompt").addEventListener("click", async function() {

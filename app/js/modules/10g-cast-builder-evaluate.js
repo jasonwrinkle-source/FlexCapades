@@ -1,5 +1,5 @@
 /* ================================================================
-   10g-cast-builder-evaluate.js — Scene Stager, Evaluate stage
+   10g-cast-builder-evaluate.js — Stager, Evaluate stage
    (2026-12-05, owner-authorized initial technical stage).
 
    Transient eligible pair/reference recommendations only. This is
@@ -264,10 +264,10 @@
         };
     }
 
-    /* ---------- Scene Stager: preregistration + profiles ----------
-       (2026-12-17) Scene Stager is the primary group/roster/
+    /* ---------- Stager: preregistration + profiles ----------
+       (2026-12-17) Stager is the primary group/roster/
        profile selection-management interface. The hypermap keeps
-       the active-profile tabs (switch) and a Scene Stager link.
+       the active-profile tabs (switch) and a Stager link.
        Expected group persists via the Sentinel preregistration
        store (same localStorage record the room reads). */
     function preregStore() {
@@ -298,11 +298,11 @@
         var panel = document.createElement("section");
         panel.id = "groupBuilderPanel";
         panel.innerHTML =
-            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel is the live room only. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Scene Stager — room &amp; profiles</h3>' +
+            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Setter / Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Sentinel is the live room only. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Stager — room &amp; profiles</h3>' +
             '<div class="stager-top"><div class="stager-top-controls">' +
             '<p data-group-recording-as></p>' +
             /* Start/Join live only here (Jason, 2026-12-19):
-               Scene Sentinel is the live room only and points
+               Sentinel is the live room only and points
                back here when no room exists. Room options sit
                with Start, where they are chosen. */
             '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
@@ -794,7 +794,7 @@
                 t.disabled = true; status("Starting room…");
                 roomApi.createRoomShell().then(function (sess) {
                     render();
-                    status("Room " + (sess && sess.code ? sess.code : "") + " open — opening Scene Sentinel with the join QR shown.");
+                    status("Room " + (sess && sess.code ? sess.code : "") + " open — opening Sentinel with the join QR shown.");
                     var nav = document.querySelector('[data-view-target="safety"]');
                     if (nav) nav.click();
                 }).catch(function (e) {
@@ -876,7 +876,7 @@
             var action = t.getAttribute("data-group-action");
             if (action) {
                 var target = document.getElementById(action);
-                if (target) { target.click(); status("Opened " + t.textContent + " — the profile lands back here in Scene Stager."); }
+                if (target) { target.click(); status("Opened " + t.textContent + " — the profile lands back here in Stager."); }
                 else status(t.textContent + " is unavailable in this view; the + chip above adds profiles here.");
                 return;
             }
@@ -1045,7 +1045,7 @@
         var activeId = store && store.getActiveProfileId ? store.getActiveProfileId() : null;
         var activeName = activeId && store.getProfileName ? store.getProfileName(activeId) : "";
         var text = "Recording as: " + (activeName || "no own profile active") +
-            " · Scene Stager profiles: " +
+            " · Stager profiles: " +
             (list.length ? list.map(function (e) {
                 return e.name + (e.localOnly ? "" : e.boundSeatId ? " [live]" : " [expected]");
             }).join(", ") : "none listed yet") +
@@ -1069,7 +1069,7 @@
             if (el.textContent !== text) el.textContent = text;
         });
     }
-    // --- Panel (mounts in Scene Scout view when present; falls back to
+    // --- Panel (mounts in Scout view when present; falls back to
     // Scribe dialog for legacy/unit-test harnesses without #sceneScoutDialog) ---
     function mountPanel() {
         var view = document.getElementById("sceneScoutDialog") || document.getElementById("scribeChoiceDialog");

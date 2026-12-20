@@ -38,7 +38,7 @@ const setterSrc = readFileSync("app/js/modules/05d-scene-setter.js", "utf8");
 const guideSrc = readFileSync("app/js/scene-sentinel/03-guide.js", "utf8");
 const byokSrc = readFileSync("app/js/modules/10e-setter-ai-byok.js", "utf8");
 
-// 1. Test Scene Steward prompt builder + Veil egress strip + Option A closed-world default
+// 1. Test Steward prompt builder + Veil egress strip + Option A closed-world default
 const setterCtx = {
     window: {SX:{sxErrLog:()=>{}}},
     sxProfileNotes: {
@@ -100,12 +100,12 @@ const discDefault = setterCtx.sxSceneStewardDisclosure({
     rev: 1
 });
 
-assert.ok(promptDefault.includes("Scene Steward"), "Prompt must use Scene Steward user-facing name");
+assert.ok(promptDefault.includes("Steward"), "Prompt must use Steward user-facing name");
 assert.ok(promptDefault.includes("Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates"), "Prompt must carry the approved four-role framing");
 assert.ok(promptDefault.includes("Slow gentle start please"), "Explicitly shared + Veil-cleared note must be included");
 assert.ok(promptDefault.includes("Water and blanket ready"), "Bob's shared note must be included");
-assert.ok(!promptDefault.includes("SECRET_PRIVATE_NOTE_NEVER_EXPORT"), "Private notes must NEVER enter Scene Steward prompt");
-assert.ok(!promptDefault.includes("SECRET_VEILED_NOTE_NEVER_EXPORT"), "Veiled notes must NEVER enter Scene Steward prompt");
+assert.ok(!promptDefault.includes("SECRET_PRIVATE_NOTE_NEVER_EXPORT"), "Private notes must NEVER enter Steward prompt");
+assert.ok(!promptDefault.includes("SECRET_VEILED_NOTE_NEVER_EXPORT"), "Veiled notes must NEVER enter Steward prompt");
 assert.ok(!promptDefault.includes("Breathplay"), "Option A default: hard-excluded topic names must be omitted by default");
 assert.ok(!promptDefault.includes("Edgeplay"), "Option A default: mutual exclusion names must be omitted by default");
 assert.ok(promptDefault.includes("CLOSED-WORLD RULE"), "Closed-world rule must be stated");
@@ -131,7 +131,7 @@ const discSolo = setterCtx.sxSceneStewardDisclosure({
 assert.ok(promptSolo.includes("Participants (1): alice"), "Single-participant prompt must name the one voice");
 assert.ok(promptSolo.includes("FLEXIBLE TURN-TAKING"), "Single participant must use flexible turn-taking");
 assert.ok(!promptSolo.includes("CIRCLE-BATCH CADENCE"), "Single participant must not get circle-batch cadence");
-assert.ok(promptSolo.includes("Scene Steward"), "Single-participant prompt must use Scene Steward user-facing name");
+assert.ok(promptSolo.includes("Steward"), "Single-participant prompt must use Steward user-facing name");
 assert.ok(discSolo.includes("Included: 3 steps, 1 shared note, 0 Veiled ratings, 0 private notes"), "Single-participant disclosure must count one shared note");
 
 // Opt-in hard-excluded names + Circle-Batch for 4 participants
@@ -257,7 +257,7 @@ assert.ok(scribeOnlyIll.includes("SCRIBE ILLUSTRATION"), "Illustration must surv
 assert.ok(scribeOnlyIll.includes(illustrationText), "Illustration text must survive the discussion-only splice");
 assert.ok(!scribeOnlyIll.includes("<<<SENTINEL_GUIDE_START"), "Contract must still be removed in discussion-only mode");
 
-// 2. Test Scene Sentinel delimited parser, diff classifier, and hot-swap + Option A e-sign rules
+// 2. Test Sentinel delimited parser, diff classifier, and hot-swap + Option A e-sign rules
 let fakeNow = 1000000;
 let savedCount = 0;
 let renderedGuideCount = 0;
@@ -462,7 +462,7 @@ byokCtx.negGuideBuildPdfDoc({
     state: byokCtx.negGuideSigState
 });
 const pdfJoined = pdfCalls.join("\n");
-assert.ok(pdfJoined.includes("In-Session Amendments (Scene Steward"), "PDF must include In-Session Amendments section");
+assert.ok(pdfJoined.includes("In-Session Amendments (Steward"), "PDF must include In-Session Amendments section");
 assert.ok(pdfJoined.includes("supersede the attested baseline timings"), "PDF must state honestly that timing amendments supersede attested timings");
 assert.ok(pdfJoined.includes("Shortened Impact play to 10 min"), "PDF must include amendment summary");
 
@@ -517,7 +517,7 @@ assert.equal(swapMod.ok, true);
 assert.equal(swapMod.revisionResult.signaturesVoided, false, "Moderation skins remain unsigned — no signature voiding");
 assert.equal(sentinelCtx.guidePlay.paused, false, "Moderation skin Class 3 must not pause Sentinel for e-sign");
 
-console.log("PASS: scene-steward.test.cjs (all Scene Steward Phase 0, Veil egress, Option A e-sign, diff, hot-swap, and PDF assertions passed)");
+console.log("PASS: scene-steward.test.cjs (all Steward Phase 0, Veil egress, Option A e-sign, diff, hot-swap, and PDF assertions passed)");
 
  // D031 focused regressions
  const diff=(a,b)=>sentinelCtx.diffPlayGuides(sentinelCtx.parsePlayGuide(a).steps,sentinelCtx.parsePlayGuide(b).steps,{oldText:a,newText:b});

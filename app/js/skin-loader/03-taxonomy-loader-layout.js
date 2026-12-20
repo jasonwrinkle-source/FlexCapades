@@ -861,7 +861,7 @@
     // tab, view-nav item) carry the same Literotica copy; swap them
     // with the discussion wording on vanilla skins.
     var tip = function (node, value) { if (node) node.setAttribute("data-ui-tooltip", value); };
-    tip(viewSwitchTip, isDiscussion ? "Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Scene Setter for a moderated scene guide, Scene Sentinel for safe signals, check-in timers, and emergency contacts, or Scribe for an informed discussion between the recorded stances." : o.viewSwitchTip);
+    tip(viewSwitchTip, isDiscussion ? "Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Setter for a moderated scene guide, Sentinel for safe signals, check-in timers, and emergency contacts, or Scribe for an informed discussion between the recorded stances." : o.viewSwitchTip);
     tip(scribeTabTip, isDiscussion ? "Write an informed discussion between the recorded stances from one profile, or from a multi-select." : o.scribeTabTip);
     tip(scribeNavTip, isDiscussion ? "Generate an informed discussion between the recorded stances, based on selected profiles." : o.scribeNavTip);
     if (expLevels) {
@@ -892,11 +892,11 @@
 
   var sceneSetterPanelOriginal = null;
   function setSceneSetter(sceneSetter) {
-    /* Per-skin Scene Setter contract (2026-11-16): the skin JSON's
-       `sceneSetter` section is the single source for Scene Setter's
+    /* Per-skin Setter contract (2026-11-16): the skin JSON's
+       `sceneSetter` section is the single source for Setter's
        genre and copy. Sexcapades keeps its play-checklist contract
        (genre "play"); every vanilla skin is a stance/belief map, so
-       Scene Setter moderates a discussion between the stances (genre
+       Setter moderates a discussion between the stances (genre
        "moderation"), with the scene guide becoming a scene guide
        and the negotiation guide becoming a discussion agreement. The
        spec is exposed on window.SX.SX_SETTER for the prompt composer,
@@ -915,12 +915,12 @@
   }
 
   function setSceneSetterPanel(spec) {
-    /* Boot-time swap of the Scene Setter panel's static copy. The
+    /* Boot-time swap of the Setter panel's static copy. The
        Sexcapades originals are captured on first call and restored
        whenever the active spec is a scene guide (or absent), so
        switching back from a vanilla skin puts the play-checklist copy
        back byte-for-byte. The view-switch tooltip is NOT swapped here:
-       setScribePanel owns it (it names both Scribe and Scene Setter)
+       setScribePanel owns it (it names both Scribe and Setter)
        and already carries the moderated-discussion wording on vanilla
        skins. Exposed as window.SX.SX_SET_SETTER_PANEL so the dialog's
        open handler can re-apply the same swap. */

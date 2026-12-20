@@ -119,6 +119,7 @@ parts = [
     "06d-profile-sheet.js",
     "06d4-card-deck.js",
     "06d5-talk-ui.js",
+    "06d6-context-help.js",
     "06c1-profile-ingest.js",
     "06c2-profile-converter.js",
     "06c0-sync-card.js",

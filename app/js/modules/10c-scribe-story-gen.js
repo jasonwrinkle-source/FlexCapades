@@ -112,7 +112,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
   var illustrationPasteEl = document.getElementById("scribeIllustrationPaste");
   // Paste-back predicted ratings (owner ruling 2026-12-09 for the
   // talk about the map; owner order 2026-12-11 extending the same
-  // loop to a personal discussion Scribe, mirroring Scene Setter):
+  // loop to a personal discussion Scribe, mirroring Setter):
   // the AI's reply may carry a predicted-ratings block. Parse it
   // and offer a Go to Hot List button — confirming happens on
   // deck, not in the dialog, and nothing is recorded until each

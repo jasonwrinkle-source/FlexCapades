@@ -688,7 +688,7 @@
             });
         }
         // Operation icons/match tabs beside the hypermap profile tabs
-        // removed 2026-12-18: operations are chosen in Scene Setter only.
+        // removed 2026-12-18: operations are chosen in Setter only.
         function sxCurrentTab() {
             const reg = sxTabsReg();
             return reg.stageOn && reg.active ? reg.tabs.get(reg.active) || null : null;

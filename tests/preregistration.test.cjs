@@ -1,4 +1,4 @@
-/* Room preregistration + Scene Stager + identity clarity (2026-12-17).
+/* Room preregistration + Stager + identity clarity (2026-12-17).
    Run: node tests/preregistration.test.cjs */
 "use strict";
 const assert = require("node:assert");
@@ -107,7 +107,7 @@ assert.match(line, /Recording as: <strong>Alex<\/strong>/);
 assert.ok(line.includes(U1));
 assert.match(room.identityLineHtml({ recording: false, reason: "sample" }), /Not recording/);
 
-// Source-level UI contract: Scene Stager naming, hypermap link,
+// Source-level UI contract: Stager naming, hypermap link,
 // planning summaries, widget badge, join seat select.
 const views = fs.readFileSync("app/html/03-views.html", "utf8");
 const tail = fs.readFileSync("app/html/09-tail.html", "utf8");
@@ -116,9 +116,9 @@ const group = fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "ut
 const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 const widgetHost = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
 assert.match(views, /Create the room and show its QR, arrange the profiles \(top is Host\)/);
-assert.match(views, /<h2 id="sceneScoutTitle"[^>]*>Scene Stager<\/h2>/);
-assert.match(tail, /<strong>Scene Stager<\/strong><small>Start or join a room · casting &amp; profiles<\/small>/);
-assert.doesNotMatch(tail, /groupBuilderQuickOpen/); // single Scene Stager selector entry (Jason 2026-12-18)
+assert.match(views, /<h2 class="sr-only" id="sceneScoutTitle"[^>]*>Stager<\/h2>/);
+assert.match(tail, /<strong>Stager<\/strong><small>Start or join a room · casting &amp; profiles<\/small>/);
+assert.doesNotMatch(tail, /groupBuilderQuickOpen/); // single Stager selector entry (Jason 2026-12-18)
 assert.ok(!/Cast builder|Cast a compatible/.test(views + tail), "no visible Cast Builder naming");
 assert.doesNotMatch(head, /groupBuilderLink/); // tab-row button removed 2026-12-18: selector only
 assert.match(group, /id = "groupBuilderPanel"|groupBuilderPanel/);
@@ -145,37 +145,37 @@ console.log("preregistration.test.cjs: all assertions passed");
 
 // Room-shell-first sequence (2026-12-17 refinement).
 assert.doesNotMatch(sentinel, /data-room-shell|data-room-join-open/,
-  "Start/Join only in Scene Stager; Sentinel is the live room only");
-assert.match(sentinel, /No room yet\. Start or join in Scene Stager\./);
-assert.match(sentinel, /data-room-go-group[^>]*>Go to Scene Stager</);
+  "Start/Join only in Stager; Sentinel is the live room only");
+assert.match(sentinel, /No room yet\. Start or join in Stager\./);
+assert.match(sentinel, /data-room-go-group[^>]*>Go to Stager</);
 assert.match(group, /data-room-create-box/, "Room options live with Start in Stager");
 assert.match(group, /data-room-approval/);
 assert.match(group, /data-room-everyone/);
 assert.match(sentinel, /roomShellState: roomShellState/);
 assert.match(group, /data-group-create-room[^>]*>Start room</);
-assert.ok(!group.includes("data-group-bind"), "no Bind button in Scene Stager; auto-bind");
-assert.ok(!group.includes("data-group-open-room"), "no Open room button in Scene Stager; selector step 3 is the live room");
-assert.ok(!group.includes("data-group-plan"), "no Plan in Setter/Scribe buttons in Scene Stager; selector carries navigation");
-assert.ok(!group.includes("Plan in Scene Setter") && !group.includes("Plan in Scene Scribe"),
+assert.ok(!group.includes("data-group-bind"), "no Bind button in Stager; auto-bind");
+assert.ok(!group.includes("data-group-open-room"), "no Open room button in Stager; selector step 3 is the live room");
+assert.ok(!group.includes("data-group-plan"), "no Plan in Setter/Scribe buttons in Stager; selector carries navigation");
+assert.ok(!group.includes("Plan in Setter") && !group.includes("Plan in Scribe"),
   "redundant Plan buttons removed (Jason, 2026-12-18)");
 assert.match(group, /Room creation lives here/);
 assert.match(sentinel, /data-room-lobby/);
 assert.ok(!sentinel.includes("data-room-bind-agenda"), "no Bind button in Sentinel; auto-bind");
 assert.match(sentinel, /bindAgendaToRoom\(\{ quiet: true \}\)/, "auto-bind on entry/start");
 assert.match(sentinel, /adoptPreregisteredForRoom/);
-assert.ok(!views.includes("Room — start") && !views.includes("Room + Scene Stager"), "no room-entry maze labels");
+assert.ok(!views.includes("Room — start") && !views.includes("Room + Stager"), "no room-entry maze labels");
 const shellEntries = room.normalizePreregistered([
   { entryId: "e-room", name: "Roomy", source: "placeholder", roomCode: "k7qx" },
 ]);
 assert.strictEqual(shellEntries[0].roomCode, "K7QX");
 console.log("room-shell-first assertions passed");
 
-// Scene Stager own view; selecting it never auto-creates a room
+// Stager own view; selecting it never auto-creates a room
 // (2026-12-19) — Start/Join are explicit taps there.
 const viewMenu = fs.readFileSync("app/js/view-nav/02-view-menu.js", "utf8");
 assert.doesNotMatch(viewMenu, /goGroupBuilderWithRoom|openRoomWithQr/);
 assert.match(viewMenu, /v === "scout"\) goScout\(\); \/\/ view only/);
-assert.match(viewMenu, /return "Scene Stager"/);
+assert.match(viewMenu, /return "Stager"/);
 assert.match(group, /data-group-room-qr/);
 assert.match(group, /Scan to join · /);
 assert.match(sentinel, /hostJoinLink: hostJoinLink/);

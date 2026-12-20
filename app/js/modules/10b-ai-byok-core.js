@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------
-// Shared AI BYOK Core Helpers (Scribe & Scene Setter)
+// Shared AI BYOK Core Helpers (Scribe & Setter)
 // Provides unified provider metadata, localStorage key helpers, model discovery,
 // stopwatch UI management, and streaming completions (OpenAI/Grok, Anthropic & Gemini SSE).
 // --------------------------------------------------------------------------

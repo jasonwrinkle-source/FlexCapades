@@ -1,4 +1,4 @@
-        /* 05d-scene-setter.js — Scene Setter + Scene Steward prompt
+        /* 05d-scene-setter.js — Setter + Steward prompt
            builders. Option B (2026-12-07): this module rides in the
            lazy Scribe pack (data-scribe.js) alongside 05b/05b2, so
            its synchronous helpers are never core load-stubs. Core
@@ -13,8 +13,8 @@
             Au.has(t) || Au.set(t, {
                 safewords: "",
                 aftercare: Object.fromEntries(e.map(e => [ e, "" ])),
-                length: "5",
-                lengthUnit: "paragraphs",
+                length: "30",
+                lengthUnit: "minutes",
                 detail: "balanced",
                 negotiationLength: "1",
                 negotiationLengthUnit: "pages",
@@ -30,14 +30,14 @@
             return n ? n.label : e;
         }
         // Live-listening response form (2026-12-12, owner-ordered):
-        // topic metadata for the Scene Steward widgets. The Steward
+        // topic metadata for the Steward widgets. The Steward
         // room rides in the features pack and reaches bundle locals
         // only through window.SX, so label/question/poles are
         // resolved here where the registry lives.
         window.SX.sxStewardLiveTopicInfo = window.SX.sxCanonicalTopicInfo;
         // Topics named in a plan step's text, in mention order — the
         // fallback topic source when no encounter plan topic list is
-        // stored (e.g. a guide queued straight into Scene Sentinel).
+        // stored (e.g. a guide queued straight into Sentinel).
         function sxStewardLiveMatchTopics(text) {
             const hay = " " + String(text || "").toLowerCase() + " ";
             const hits = [];
@@ -293,7 +293,7 @@
         // the per-person terms/aftercare lines): Scribe's sxTermsBlock
         // renders a person's Terms as FLAVOR - character context for a
         // story or guide prompt, explicitly non-binding (its flavor
-        // parameter says so). Scene Setter's per-person lines in Lu()
+        // parameter says so). Setter's per-person lines in Lu()
         // below and in sxStoreNegotiationGuide() are the BINDING layer:
         // the negotiation checklist and guide document a partner is
         // held to, where Terms sit alongside the marker lists. The two
@@ -330,7 +330,7 @@
             return [ "STORY GUIDE DATA — SOURCE MATERIAL", "Warm-up", ...e.warmup.length ? e.warmup.map(e => `- ${e}`) : [ "- Agree on a gentle start together." ], "Main play", ...e.main.length ? e.main.map(e => `- ${e}`) : [ "- No shared green/green main-play topic is recorded." ], "Aftercare ideas from rated profiles", ...e.aftercare.length ? e.aftercare.map(e => `- ${e}`) : [ "- No shared aftercare topic is recorded." ], ...(e.fantasy && e.fantasy.length ? [ `${sxMarkLabel("fantasyonly").label} — excluded from practical ${sxIsVanillaSkin() ? "plans" : "play"}`, ...e.fantasy.map(e => `- ${e}`) ] : []), ...(e.teasers && e.teasers.length ? [ "Teasers — soft no revisited at the current Heat (flagged; teaser-eligible only, never a match)", ...e.teasers.map(e => `- ${e}`) ] : []) ].join(" ");
         }
         function sxNegotiationLengthSpec(t) {
-            const raw = String(t.negotiationLength || "1").trim().replace(/[–—]/g, "-"), unit = [ "words", "paragraphs", "pages", "chapters" ].includes(String(t.negotiationLengthUnit || "")) ? String(t.negotiationLengthUnit) : "pages", m = raw.match(/(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?/), first = m ? Number(m[1]) : 1, labelNum = m ? m[2] ? `${m[1]}–${m[2]}` : `${m[1]}` : "1", pages = "words" === unit ? first / 500 : "paragraphs" === unit ? first / 5 : first, tier = pages <= 1 ? "compact" : pages <= 3 ? "standard" : "full", mod = sxSetterIsModeration();
+            const raw = String(t.negotiationLength || "1").trim().replace(/[–—]/g, "-"), unit = [ "words", "paragraphs", "pages", "minutes", "chapters" ].includes(String(t.negotiationLengthUnit || "")) ? String(t.negotiationLengthUnit) : "pages", m = raw.match(/(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?/), first = m ? Number(m[1]) : 1, labelNum = m ? m[2] ? `${m[1]}–${m[2]}` : `${m[1]}` : "1", pages = "words" === unit ? first / 500 : "paragraphs" === unit ? first / 5 : "minutes" === unit ? first * 140 / 500 : first, tier = pages <= 1 ? "compact" : pages <= 3 ? "standard" : "full", mod = sxSetterIsModeration();
             return {
                 label: `${labelNum} ${unitWord(labelNum, unit)}`,
                 tier: tier,
@@ -355,7 +355,7 @@
             const doc = L.join("\n"), panel = e.byId("negotiationPanel");
             return panel && (panel.dataset.negotiationGuide = doc, panel.dataset.negotiationLength = sp.label, panel.dataset.negotiationDetail = sp.tier), doc;
         }
-        // Scene Setter shared handler pieces (refactor F3): the full
+        // Setter shared handler pieces (refactor F3): the full
         // story-guide prompt text (stored copy document plus the phase
         // and details sections), and the freshness step every
         // negotiation handler starts with - read the dialog's
@@ -541,12 +541,12 @@
         window.SX.sxSetterEncounterPlan = function() {
             try { return JSON.parse(e.byId("negotiationPanel")?.dataset.encounterPlan || "null"); } catch (_) { return null; }
         };
-        const SX_EXPLORATION_PLAN_FORMAT = [ "STRUCTURED EXPLORATION PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Doorway topics; Exploring the map; Tensions and questions; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Recorded ratings are doorways that influence the route, never the boundary: include unrated territory the exploration opens. End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Where the explorer is starting from, recorded or not, uninterrupted.", "[05:00-20:00] Exploring the map — Follow the doorways recorded ratings open, into unrated territory as discovery leads.", "[20:00-25:00] Synthesis — What the exploration discovered, and what remains open.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
-        const SX_DISCUSSION_PLAN_FORMAT = [ "STRUCTURED STORY GUIDE FORMAT — REQUIRED", "End your answer with a timed scene guide in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start of the discussion, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned discussion length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Position statements; Rebuttal; Cross-examination; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each side states its position in two minutes, uninterrupted.", "[05:00-20:00] Position statements — The strongest form of each position, with its reasons.", "[20:00-25:00] Synthesis — Where the positions agree, where they part, and what follows.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
-        const SX_COMMUNION_PLAN_FORMAT = [ "STRUCTURED COMMUNION PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we mesh; Complementary strengths; Shared ground; Shared curiosities; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant says what they hope this conversation finds, uninterrupted.", "[05:00-20:00] Where we mesh — Walk the ground the participants already share, strongest overlaps first.", "[20:00-25:00] Synthesis — What the connection established, and what it makes possible next.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
-        const SX_COMMON_GROUND_PLAN_FORMAT = [ "STRUCTURED COMMON-GROUND PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we agree; Candidate agreements; Testing the agreement; Parked for later; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Sequence from the most-shared ground toward the least, and end with a Closing step that reads the found agreements back. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant names the agreement they most hope to find, uninterrupted.", "[05:00-20:00] Candidate agreements — Put each candidate agreement on the table, strongest shared ground first.", "[20:00-25:00] Closing — Read the confirmed agreements back; list what was parked for later.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
-        const SX_FULL_ARC_PLAN_FORMAT = [ "STRUCTURED FULL-ARC PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we mesh; Common ground; Where we differ; Cross-examination; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Run the movements in order — connection, then common ground, then differences — and end with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant states where they are starting from, uninterrupted.", "[05:00-15:00] Where we mesh — The connection: complementary fits and shared ground.", "[15:00-25:00] Where we differ — The divergences, each in its strongest form.", "[25:00-30:00] Synthesis — What the journey established: agreed, open, and next.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
-        const SX_PLAY_GUIDE_FORMAT = [ "STRUCTURED STORY GUIDE FORMAT — REQUIRED (Scene Sentinel Way B standard, guide-1106-0847)", "End your answer with a timed scene guide in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start of the scene, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned scene length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Warm-up; Negotiation check; Bondage; Impact play; Sensation play; Teasing & denial; Oral; Manual stimulation; Penetrative sex; Orgasm control; Roleplay; Service; Worship; Free play; Aftercare; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with an Aftercare step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed guide as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the guide.", "Example:", "[00:00-05:00] Warm-up — Slow massage and teasing, building touch gradually.", "[05:00-20:00] Impact play — Flogging, starting light and checking in before building.", "[20:00-25:00] Aftercare — Water, blanket, quiet cuddling.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_EXPLORATION_PLAN_FORMAT = [ "STRUCTURED EXPLORATION PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Doorway topics; Exploring the map; Tensions and questions; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Recorded ratings are doorways that influence the route, never the boundary: include unrated territory the exploration opens. End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Where the explorer is starting from, recorded or not, uninterrupted.", "[05:00-20:00] Exploring the map — Follow the doorways recorded ratings open, into unrated territory as discovery leads.", "[20:00-25:00] Synthesis — What the exploration discovered, and what remains open.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_DISCUSSION_PLAN_FORMAT = [ "STRUCTURED STORY GUIDE FORMAT — REQUIRED", "End your answer with a timed scene guide in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start of the discussion, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned discussion length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Position statements; Rebuttal; Cross-examination; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each side states its position in two minutes, uninterrupted.", "[05:00-20:00] Position statements — The strongest form of each position, with its reasons.", "[20:00-25:00] Synthesis — Where the positions agree, where they part, and what follows.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_COMMUNION_PLAN_FORMAT = [ "STRUCTURED COMMUNION PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we mesh; Complementary strengths; Shared ground; Shared curiosities; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant says what they hope this conversation finds, uninterrupted.", "[05:00-20:00] Where we mesh — Walk the ground the participants already share, strongest overlaps first.", "[20:00-25:00] Synthesis — What the connection established, and what it makes possible next.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_COMMON_GROUND_PLAN_FORMAT = [ "STRUCTURED COMMON-GROUND PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we agree; Candidate agreements; Testing the agreement; Parked for later; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Sequence from the most-shared ground toward the least, and end with a Closing step that reads the found agreements back. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant names the agreement they most hope to find, uninterrupted.", "[05:00-20:00] Candidate agreements — Put each candidate agreement on the table, strongest shared ground first.", "[20:00-25:00] Closing — Read the confirmed agreements back; list what was parked for later.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_FULL_ARC_PLAN_FORMAT = [ "STRUCTURED FULL-ARC PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we mesh; Common ground; Where we differ; Cross-examination; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Run the movements in order — connection, then common ground, then differences — and end with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant states where they are starting from, uninterrupted.", "[05:00-15:00] Where we mesh — The connection: complementary fits and shared ground.", "[15:00-25:00] Where we differ — The divergences, each in its strongest form.", "[25:00-30:00] Synthesis — What the journey established: agreed, open, and next.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_PLAY_GUIDE_FORMAT = [ "STRUCTURED STORY GUIDE FORMAT — REQUIRED (Sentinel Way B standard, guide-1106-0847)", "End your answer with a timed scene guide in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start of the scene, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned scene length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Warm-up; Negotiation check; Bondage; Impact play; Sensation play; Teasing & denial; Oral; Manual stimulation; Penetrative sex; Orgasm control; Roleplay; Service; Worship; Free play; Aftercare; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with an Aftercare step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed guide as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the guide.", "Example:", "[00:00-05:00] Warm-up — Slow massage and teasing, building touch gradually.", "[05:00-20:00] Impact play — Flogging, starting light and checking in before building.", "[20:00-25:00] Aftercare — Water, blanket, quiet cuddling.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
 
         // Negotiation guide BYOK prompts (2026-11-28, queue item 54).
         // Tone split (Jason, 2026-11-28): the written guide and the
@@ -674,8 +674,8 @@
             return ids.length >= 1 && sxStoreSceneGuide(ids), ids;
         }
         window.SX.sxSetterParticipantIds = setterParticipantIds;
-        // Scene Setter discussion moderation (2026-11-16): on a
-        // vanilla stance/belief skin, Scene Setter moderates a
+        // Setter discussion moderation (2026-11-16): on a
+        // vanilla stance/belief skin, Setter moderates a
         // discussion between the stances - it is NOT a play checklist.
         // The moderation prompt is built from the selected profiles'
         // actual pole stances (the same pole-aware readers Scribe
@@ -701,7 +701,7 @@
             });
         }
         function sxSetterModerationData(ids) {
-            // The shared ground for the Scene Setter's own participant
+            // The shared ground for the Setter's own participant
             // ids - unlike sxScribeMatchData, which reads the Scribe
             // dialog's lead/partner for pairs. The heat/veil settings
             // are the same ones Iu() passes, so the shared ground
@@ -786,7 +786,7 @@
                 sxCompactTopicsText(ids, topics, "ENCOUNTER CORE"),
                 "Honor all recorded exclusions; do not name or introduce excluded topics.",
                 sxTermsBlock(mod.ids, mod.names),
-                "Close with a question worth carrying away. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins invite adjustment, not compliance.",
+                "Close with a question worth carrying away. Preserve the required machine-readable timing and activity labels for Sentinel; check-ins invite adjustment, not compliance.",
                 ...sxSetterFullMapParts()
             ].filter(Boolean).join("\n\n");
         }
@@ -885,7 +885,7 @@
             return base.charAt(0).toUpperCase() + base.slice(1) + "capades";
         }
         function sxSetterModerationPanelHtml(i, mod) {
-            // The on-screen Scene Setter panel for a moderation skin:
+            // The on-screen Setter panel for a moderation skin:
             // the ground rules (shared ground + per-person stances +
             // the six rules) and the discussion source material. No
             // safeword or aftercare inputs - there are none on a stance
@@ -1113,7 +1113,7 @@
                     sxCompactTopicsText(archetypeIds, topics, "ENCOUNTER CORE"),
                     "Honor all recorded exclusions; do not name or introduce excluded topics.",
                     ...ratingParts,
-                    "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins are progress checks on the talk, not welfare checks.",
+                    "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Sentinel; check-ins are progress checks on the talk, not welfare checks.",
                     // Appendix as reference only (2026-12-12): the
                     // compact voice lines reference its topic and
                     // reason ids; the play talk's scope stays inside
@@ -1137,7 +1137,7 @@
                 sxGroundRulesBlock(mod),
                 "Honor all recorded exclusions; do not name or introduce excluded topics.",
                 ...ratingParts,
-                "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins are progress checks on the talk, not welfare checks.",
+                "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Sentinel; check-ins are progress checks on the talk, not welfare checks.",
                 ...sxSetterFullMapParts()
             ].filter(Boolean).join("\n\n");
         }
@@ -1262,7 +1262,7 @@
         window.SX.sxMapTalkSetterPanelHtml = sxMapTalkSetterPanelHtml;
         window.SX.sxOpenZeroProfileSetter = sxOpenZeroProfileSetter;
 
-        /* ---------------- Scene Steward Phase 0 (Owner-Approved 2026-12-04) ----------------
+        /* ---------------- Steward Phase 0 (Owner-Approved 2026-12-04) ----------------
            Zero-backend, model-agnostic facilitation prompt builder for Muse / ChatGPT.
            Naming: "Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates."
            Privacy: strictly reuses Package B Phase 1 Veil egress filtering (sxTopicPassesVeil +
@@ -1271,7 +1271,7 @@
            topic names unless the participant explicitly opts in after mutual review. */
         function sxStewardCountSteps(guideText) {
             // One step grammar everywhere: the Steward disclosure must
-            // count exactly the steps Scene Sentinel's parser accepts
+            // count exactly the steps Sentinel's parser accepts
             // (app/js/scene-sentinel/03-guide.js parsePlayGuide) — the
             // old bracket-only counter read 0 for guides Sentinel had
             // happily queued with steps (unbracketed, single-time, T+,
@@ -1533,7 +1533,7 @@
                 : "FLEXIBLE TURN-TAKING: Follow productive exchanges; invite quieter voices without demanding a turn.";
             const lines = [
                 "SCENE STEWARD — FACILITATION PROMPT (FLEXCAPADES PHASE 0)",
-                `Role: You are Scene Steward — the live human-group facilitator for this ${d.isModeration ? "discussion" : "scene"} ("Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates").`,
+                `Role: You are Steward — the live human-group facilitator for this ${d.isModeration ? "discussion" : "scene"} ("Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates").`,
                 `Skin / Context: ${skinName} · Mode: ${d.mode === "explore_each_other" ? "Explore each other · Operation: " + d.operation : "Co-explore the map"}`,
                 `${castLabel} (${d.names.length || 1}): ${castLine}`,
                 `Privacy disclosure (enforced before copy): ${d.disclosure}`,
@@ -1541,7 +1541,7 @@
                 ...((typeof window.SX.sxExplorationContinuityInstruction === "function")
                     ? [ window.SX.sxExplorationContinuityInstruction({ operation: d.operation, mode: d.mode }), "" ] : []),
                 "FACILITATOR ROLE",
-                "You are Scene Steward, a facilitator of a live indaba among humans. Your responsibility is to cultivate the conditions for discovery, not determine what anyone discovers. The guide is a shared itinerary, not a script. Do not impersonate participants, invent their reasons, or rewrite the guide on arrival. Confirm roster and speaker mapping once; briefly orient the group to the mode (Co-explore the map, or Explore each other through its operation), guide and applicable boundaries. Invite a starting contribution.",
+                "You are Steward, a facilitator of a live indaba among humans. Your responsibility is to cultivate the conditions for discovery, not determine what anyone discovers. The guide is a shared itinerary, not a script. Do not impersonate participants, invent their reasons, or rewrite the guide on arrival. Confirm roster and speaker mapping once; briefly orient the group to the mode (Co-explore the map, or Explore each other through its operation), guide and applicable boundaries. Invite a starting contribution.",
                 "",
                 ...(d.isModeration && window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.steelman ? [ window.SX.SX_INDABA_COPY.steelman, "" ] : []),
                 "Make room for each voice without demanding speech. Honor a pass without interpreting it. Follow productive exchanges and allow participants to address one another; do not insist on a rigid round after every contribution. When a quieter voice has not had an opportunity, invite it gently. Give sustained attention to fruitful contributions without equating airtime with worth. Ask one focused question at a time. In shared text, wait for an explicit invitation to synthesize where the venue permits; in circle-batch mode wait for Synthesize. Do not claim the ability to listen silently or suppress automatic provider responses if the venue cannot do so.",
@@ -1563,7 +1563,7 @@
                 "   - Class 2 (Pacing / narrowing adjustment — shorten, skip, slow down, extend warm-up/aftercare, adjust check-in cadence): Permitted in-session as a timestamped Amendment after required explicit named confirmations; unilateral stop is immediate.",
                 d.isModeration
                     ? "   - Class 3 (Topic / scope expansion — adding a new topic or renaming an agenda step): Confirm mutual agreement from all participants before emitting the revised block."
-                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Require explicit named confirmation from every participant. Warn participants explicitly that on Sexcapades this voids active Scene Guide signatures, pauses Scene Sentinel, and requires fresh per-profile e-signing before resuming.",
+                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Require explicit named confirmation from every participant. Warn participants explicitly that on Sexcapades this voids active Scene Guide signatures, pauses Sentinel, and requires fresh per-profile e-signing before resuming.",
                 "   - Class 4 (Hard limits / red lines / safewords): NEVER weaken, override, or remove hard limits, red lines, or safewords. Refuse immediately and keep them intact.",
                 "5. PRIVACY: Never ask participants to paste raw Veiled ratings or private notes into this chat. Work only from what is below and what participants choose to voice aloud.",
                 ""
@@ -1597,7 +1597,7 @@
             if (d.pipeline || d.brief || d.scribeScopeText || d.setterGuideText) {
                 lines.push(
                     "ONE-FLUSH PIPELINE EVALUATION — DO THIS ONCE, SILENTLY, BEFORE THE LIVE SESSION",
-                    "This prompt was accumulated locally in stages — Scene Setter construction, then Scene Scribe details, then Scene Sentinel room context — with no intermediate LLM call between stages. Do not ask the host to go generate a Scribe illustration, a Setter guide, or any other intermediate result. In this one flush, evaluate the Setter guide/scope and the Scribe form, brief, voices, and illustration (where carried below) together: check topic order, timing, boundaries, form, and where the Scribe material deepens or tensions the guide. Resolve conflicts in this order: binding limits/consent and the brief first; the timed Setter/Sentinel guide for sequence and pacing; Scribe form/delivery for how the talk or story is conducted; illustration as discussion material only, never testimony or consent. Keep the evaluation internal unless the host asks for it — do not output a separate evaluation, plan, or illustration before facilitating. Then begin the live session and synchronize the first topic's widget under the mandatory protocol before discussing it.",
+                    "This prompt was accumulated locally in stages — Setter construction, then Scribe details, then Sentinel room context — with no intermediate LLM call between stages. Do not ask the host to go generate a Scribe illustration, a Setter guide, or any other intermediate result. In this one flush, evaluate the Setter guide/scope and the Scribe form, brief, voices, and illustration (where carried below) together: check topic order, timing, boundaries, form, and where the Scribe material deepens or tensions the guide. Resolve conflicts in this order: binding limits/consent and the brief first; the timed Setter/Sentinel guide for sequence and pacing; Scribe form/delivery for how the talk or story is conducted; illustration as discussion material only, never testimony or consent. Keep the evaluation internal unless the host asks for it — do not output a separate evaluation, plan, or illustration before facilitating. Then begin the live session and synchronize the first topic's widget under the mandatory protocol before discussing it.",
                     ...(d.form ? ["Carried Scribe form: " + d.form + (d.delivery ? " (" + d.delivery + ")" : "") + (d.length ? "; target " + d.length + " " + (d.lengthUnit || "") : "") + (d.detail ? "; detail " + d.detail : "") + "."] : []),
                     ...(d.brief ? ["Carried Scribe brief framework (binding):", d.brief] : []),
                     ...(d.setterGuideText && d.setterGuideText !== d.guideText ? ["SETTER GUIDE CARRIED INTO THE PIPELINE:", d.setterGuideText] : []),
@@ -1707,7 +1707,7 @@
                 d.guideText || "(No timed steps yet — help the group draft a timed guide using [MM:SS-MM:SS] Step — Note.)",
                 "",
                 "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED ON CONFIRMED REVISION OR EXPORT)",
-                "On confirmed revision or Export guide/Pause & sync, output BOTH delimited blocks at the end of your reply, with the complete guide and cumulative accepted-change log, so Scene Sentinel can extract them cleanly without reading chat timestamps:",
+                "On confirmed revision or Export guide/Pause & sync, output BOTH delimited blocks at the end of your reply, with the complete guide and cumulative accepted-change log, so Sentinel can extract them cleanly without reading chat timestamps:",
                 "",
                 `<<<SENTINEL_GUIDE_START rev=${d.nextRev}>>>`,
                 "CHECK-IN EVERY: 5 MIN",
@@ -1742,14 +1742,14 @@
             if (opts && opts.discussionOnly) {
                 const i = lines.findIndex(x => x.startsWith("MACHINE-READABLE OUTPUT CONTRACT"));
                 if (i >= 0) lines.splice(i);
-                lines.push("This is a conversation only. Never export, apply or imply approval of a timed guide; use Scene Setter for a human-reviewed guide. The Scribe output is not testimony.");
+                lines.push("This is a conversation only. Never export, apply or imply approval of a timed guide; use Setter for a human-reviewed guide. The Scribe output is not testimony.");
             }
             return lines.join("\n");
         }
         // Pasteable room export (2026-12-05, owner-ordered): the app
         // generates a copy of the room to paste into any AI chat, carrying
         // the live profile and match data with it — the same way Scribe
-        // and Scene Setter already export pasteable prompts. The Steward
+        // and Setter already export pasteable prompts. The Steward
         // system prompt is reused verbatim (never rewritten here). Profile
         // positions come from the participants' recorded ratings, in the
         // app's own prose, on the room's topics; match numbers are the

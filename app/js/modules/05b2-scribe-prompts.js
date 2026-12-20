@@ -102,7 +102,7 @@
             const kind = sxScribeIsDiscussion() ? "DISCUSSION" : e ? "STORY" : "STORY-GUIDE";
             return t ? [ `USER’S ${kind} REQUEST — CREATIVE DIRECTION`, t, "Honor this request — including any requested talk type, framing, or interactive live voice-chat format (for example, conducting a live one-question-at-a-time Socratic voice conversation instead of writing a pre-written transcript) — wherever it fits the selected hypermap data. If any part conflicts with a hard exclusion, recorded role, shared-ground boundary, consent rule, or other binding requirement below, omit the conflicting part and preserve the binding profile data." ].join("\n") : "";
         }
-        // Scene Setter guide brief (optional): the Setter's Play
+        // Setter guide brief (optional): the Setter's Play
         // Guide / Negotiation Guide (or a moderation skin's
         // scene guide / agreement), handed to Scribe by the
         // "Send to Scribe" action or pasted into the brief field.
@@ -115,7 +115,7 @@
             const t = String(scribeGuideBriefText || "").trim();
             if (!t) return "";
             const origin = String(scribeGuideBriefOrigin || "").trim() || "Scene Guide";
-            return [ `SCENE SETTER ${origin.toUpperCase()} — CREATIVE BRIEF`, t, "Elaborate this guide into the finished work: treat it as the brief for what happens, in what order, and to what end. Preserve any talk type, framing, or interactive voice-conversation format carried from Scene Setter or requested in the creative direction. Realise it in your own words - do not reproduce it verbatim, and do not treat it as a script the participants must follow. If any part conflicts with a hard exclusion, recorded role, shared-ground boundary, consent rule, or other binding requirement in the profile data, omit the conflicting part and preserve the binding profile data." ].join("\n");
+            return [ `SCENE SETTER ${origin.toUpperCase()} — CREATIVE BRIEF`, t, "Elaborate this guide into the finished work: treat it as the brief for what happens, in what order, and to what end. Preserve any talk type, framing, or interactive voice-conversation format carried from Setter or requested in the creative direction. Realise it in your own words - do not reproduce it verbatim, and do not treat it as a script the participants must follow. If any part conflicts with a hard exclusion, recorded role, shared-ground boundary, consent rule, or other binding requirement in the profile data, omit the conflicting part and preserve the binding profile data." ].join("\n");
         }
         function unitWord(e, t) {
             const n = {
@@ -964,7 +964,7 @@
         // commonalities of the bow-tie (Play/Commune) and circle-dot
         // (Conversation/Converse) profiles. It is NOT a story: no
         // Literotica framing, no erotic content, no give/receive roles,
-        // no Scene Setter pointer. The per-skin prompt template
+        // no Setter pointer. The per-skin prompt template
         // (opening, rules, rigor) comes from the skin JSON's
         // `scribe.prompt` section via window.SX.SX_SCRIBE. The Depth
         // slider (scribeRigor, 1-5) is the rigor knob: at 5 the

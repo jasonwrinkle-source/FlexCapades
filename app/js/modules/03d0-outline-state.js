@@ -500,7 +500,7 @@
                     title: "Deeper resolution",
                     shortLabel: "Deeper",
                     tag: "6/cat · round-robin",
-                    desc: "Secondary fault lines across every category for sharper Scribe & Scene Setter output.",
+                    desc: "Secondary fault lines across every category for sharper Scribe & Setter output.",
                     ids: p3Ids,
                     cumEnd: cum,
                     estMinutes: estMins(p3Ids.length),
@@ -644,7 +644,7 @@
                 milestoneMessage.textContent = "You’ve covered every category with its sharpest fault lines — your archetype projection is accurate and your map is ready to compare with a partner.";
             } else if (phaseMeta && phaseMeta.key === "deeper") {
                 milestoneTitle.textContent = `Deeper map reached (${n} topics)`;
-                milestoneMessage.textContent = "Your hypermap now captures secondary preferences across every category — ideal for Scribe, Scene Setter, or partner comparisons.";
+                milestoneMessage.textContent = "Your hypermap now captures secondary preferences across every category — ideal for Scribe, Setter, or partner comparisons.";
             } else {
                 milestoneTitle.textContent = `${n} topics rated`;
                 milestoneMessage.textContent = "Your hypermap has enough detail to be useful now. You can keep building it or put it to work.";
@@ -930,13 +930,31 @@
             const cur = window.SX.SX_ACTIVE_SKIN || null;
             const ids = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !cur || profileSkins[e] === cur)));
             if (!ids.length) { Oo.textContent = (activeId === Et ? "New profile" : wt[activeId] || "New profile"); return; }
-            Oo.innerHTML = ids.map(id => `<button type="button" draggable="true" class="outline-profile-tab${id === activeId ? " is-active" : ""}" data-outline-profile-tab="${sxEscapeTabText(id)}" aria-pressed="${id === activeId}" title="Show ${sxEscapeTabText(wt[id])} in the Hot List. Drag to reorder tabs.">${sxEscapeTabText(wt[id])}${yt[id] ? " *" : ""}</button>`).join("");
+            /* Chips, not tabs (Jason, 2026-12-19): tabs are
+               hypermap-only; Hot List carries the same profile
+               chips as Stager/Setter/Scribe — Host first, active
+               checked, + at the right, little × to close. */
+            Oo.classList.add("sx-profile-chips");
+            Oo.innerHTML = ids.map((id, i) => `<span class="sx-profile-chip${id === activeId ? " is-active" : ""}" draggable="true" data-outline-profile-tab="${sxEscapeTabText(id)}" title="Show ${sxEscapeTabText(wt[id])} in the Hot List. Drag to reorder (top is Host)."><button type="button" class="sx-profile-chip-name" aria-pressed="${id === activeId}">${sxEscapeTabText(wt[id])}${yt[id] ? " *" : ""}${i === 0 ? " <strong>Host</strong>" : ""}${id === activeId ? " \u2713" : ""}</button><button type="button" class="sx-profile-chip-close" data-outline-chip-close="${sxEscapeTabText(id)}" aria-label="Close ${sxEscapeTabText(wt[id])} profile">\u00d7</button></span>`).join("") +
+                `<button type="button" class="sx-profile-chip-add" data-outline-chip-add aria-label="Add or import a profile" title="Add or import a profile">+</button>`;
         }
         window.sxRenderOutlineProfileTabs = sxRenderOutlineProfileTabs;
         window.sxProfileDisplayOrderIds = sxProfileDisplayOrderIds;
         window.sxMoveProfileTab = sxMoveProfileTab;
         if (Oo) {
             Oo.addEventListener("click", ev => {
+                const close = ev.target.closest("[data-outline-chip-close]");
+                if (close) {
+                    const cb = document.querySelector('#profileTabs [data-close-profile="' +
+                        close.getAttribute("data-outline-chip-close") + '"]');
+                    if (cb) cb.click();
+                    return;
+                }
+                if (ev.target.closest("[data-outline-chip-add]")) {
+                    const add = document.querySelector("#profileTabs [data-add-profile]");
+                    if (add) add.click();
+                    return;
+                }
                 const btn = ev.target.closest("[data-outline-profile-tab]");
                 if (!btn) return;
                 const id = btn.dataset.outlineProfileTab;

@@ -180,7 +180,7 @@ for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?u
         return c.getAttribute("data-view-target") || c.id || c.className;
     });
     assert.deepEqual(shape, [
-        "scout", "safety",
+        "GROUP:Scene", "scout", "safety",
         "GROUP:Optional preparation", "setter", "scribe",
         "GROUP:Map & Rate", "map", "list",
         "GROUP:Utility", "sxUniversalPastebackItem"
@@ -188,21 +188,21 @@ for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?u
     const strongs = menu.children.filter((c) => c.getAttribute("data-view-target") || c.id)
         .map((c) => c.querySelector(".view-nav-text strong").textContent);
     assert.deepEqual(strongs, [
-        "Scene Stager", "Scene Sentinel", "Scene Setter",
-        "Scene Scribe", "Hypermap", "Hot List", "Paste back"
-    ], search + " full Scene names, no numbers");
+        "Stager", "Sentinel", "Setter",
+        "Scribe", "Hypermap", "Hot List", "Paste back"
+    ], search + " short names under Scene header, no numbers");
     const targets = menu.children.map((c) => c.getAttribute("data-view-target")).filter(Boolean).sort();
     assert.deepEqual(targets, ["list", "map", "safety", "scout", "scribe", "setter"],
         "every route still present exactly once, no capability loss");
     const list = menu.querySelector('[data-view-target="list"]');
     assert.match(list.textContent, /Hot List/);
     assert.match(list.textContent, /Review \/ edit ratings/);
-    assert.equal(viewBtn.textContent, "Scene Sentinel \u25be");
+    assert.equal(viewBtn.textContent, "Sentinel \u25be");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Hypermap"), "Hypermap");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Stager"), "Scene Stager");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Setter"), "Scene Setter");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Scribe"), "Scene Scribe");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Sentinel"), "Scene Sentinel");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Stager"), "Stager");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Setter"), "Setter");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Scribe"), "Scribe");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Sentinel"), "Sentinel");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Hot List"), "Hot List");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Unknown"), "Unknown");
 }
@@ -239,7 +239,7 @@ assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPan
     const { window } = run("?ui=talk");
     const ui = window.SX.sxTalkUi;
     assert.equal(ui.viewSections.map((x) => x.label).join("|"),
-        "|Optional preparation|Map & Rate|Utility");
+        "Scene|Optional preparation|Map & Rate|Utility");
     assert.equal(ui.viewOrder.join("|"),
         "scout|safety|setter|scribe|map|list|pasteback");
     assert.equal(ui.pipelineNext, undefined, "flowbar API gone");

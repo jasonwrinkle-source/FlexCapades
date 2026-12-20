@@ -211,3 +211,19 @@ body.sx-talk-mode .sx-talk-group-hint {
   .stager-top{grid-template-columns:1fr}
   [data-group-room-qr]{position:static;justify-self:center}
 }
+
+/* Context-sensitive help (Jason, 2026-12-19): ? opens menu and
+   arms click-to-help together. */
+body.sx-help-mode, body.sx-help-mode * { cursor: help !important; }
+.sx-help-highlight { outline: 3px solid #ffd166 !important; outline-offset: 2px; }
+.sx-help-hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  z-index: 4000; background: #1d2433; color: #fff; border: 1px solid #ffd166;
+  border-radius: 999px; padding: 10px 18px; font-size: 14px; max-width: 92vw;
+  text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+.sx-help-hint[hidden] { display: none; }
+.sx-help-context-item { border-bottom: 1px solid rgba(255,209,102,.5); }
+.sx-help-tip { font-style: italic; opacity: .85; }
+/* Scene hierarchy in view selector: Optional preparation label
+   shifted right, flush with the Setter entry (Jason 2026-12-19). */
+body.sx-talk-mode .sx-talk-group-optional { margin-left: 22px; }
+body.sx-talk-mode .sx-talk-item-optional { margin-left: 22px; }

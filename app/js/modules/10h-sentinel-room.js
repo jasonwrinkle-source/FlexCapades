@@ -1,5 +1,5 @@
 /* ================================================================
-   10h-sentinel-room.js — Scene Sentinel room (multi-device).
+   10h-sentinel-room.js — Sentinel room (multi-device).
    Jason's Dec 12 room-code design, built 2026-12-16.
 
    One host phone creates the room, holds the question list, advances
@@ -188,7 +188,7 @@
 
     /* ---------- room cap: held at the door (Jason, 2026-12-19) ----------
        Count = UNION of distinct individual identities staged for
-       this room (Scene Stager / preregistered entries) and distinct
+       this room (Stager / preregistered entries) and distinct
        admitted participants. Five staged + a sixth QR joiner is a
        six-person room unless the sixth waits; likewise 25 + 26th.
        Archetype/sample source profiles are not individual roster
@@ -782,7 +782,7 @@
        When the host leaves, the earliest admitted remaining seat
        inherits most controls: focus/agenda, admission, floor and
        comment arbitration, facilitator mode, live config (incl.
-       Allow), Connect chat AI, and Scene Stager to add profiles
+       Allow), Connect chat AI, and Stager to add profiles
        that phone holds. What never inherits is another person's
        host-only sharing: consent was given to the departed host,
        so host-audience copies are cleared everywhere and each
@@ -791,7 +791,7 @@
     /* ---------- explicit Host / Co-host assignment (Jason, 2026-12-18) ----------
        Order is transparent: Host first, checked Co-hosts next in
        assignment order, then everyone else. The Host is explicitly
-       selected in Scene Stager (radio; selecting moves that profile
+       selected in Stager (radio; selecting moves that profile
        to the top and makes it Recording-as). In a live room the
        host checks Co-hosts on the roster; a checked profile from
        Stager is assigned when its owner joins/admitted. Assignment
@@ -1120,7 +1120,7 @@
         return vals.length ? vals.reduce(function(a,b){return a+b;},0)/vals.length : null;
     }
     /* Stager group builder (Jason, 2026-12-19): profiles are
-       assigned into breakout small groups in Scene Stager, by
+       assigned into breakout small groups in Stager, by
        drag or tap, with a balanced auto-split. The staged plan
        is keyed by profile UUID (local id fallback) and persists
        on the host device; when breakout starts, admitted seats
@@ -2726,7 +2726,13 @@
             "MAP-DRIVEN EXPLORATION, FOLLOWABLE BY EAR — facilitation is map-driven, not bound to a single topic or to agenda order: let the canonical map drive conversational exploration and meander across topics as the conversation discovers — when ranging beyond the agenda, draw on this session\u2019s shuffled exploration suggestions rather than walking the appendix in its printed order, so sessions do not all visit topics in the same sequence (agenda and Interview Me / First Ladder order are intentional and stay as set) (the mandatory blocking synchronization still applies whenever the topic changes, and outside-agenda topics move freely, host veto after). Use recognizable reason language — the map\u2019s own wording verbatim enough that a phone user recognizes the reason being explored in its pole tip and can multi-select it there — with natural paraphrases and illustrations around it. Confirmed breadcrumbs are only for genuinely unmapped discoveries. Do not dwell on increasingly narrow questions at the expense of exploring the map: balance dwelling against coverage, and when a distinction stops opening discovery, move across the map. Speak so a listener can follow entirely by ear: carry the topic, pole, and reason substance in the spoken discussion itself, never requiring anyone to see the widget, and never read receipts, markers, or IDs aloud. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate — context, experiences, qualifications, and open questions that are not proposals for taxonomy changes — and use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit.",
             "NOTES AND PROVENANCE — every note, breadcrumb, or reason you surface or record carries clear provenance: who said it; whether it is participant testimony, your own facilitator observation/hypothesis, or canonical map material; the topic/pole/reason it attaches to; and whether it is confirmed or unconfirmed. Never present facilitator inference or a steelman as participant testimony. Distinguish canonical map content, recorded participant ratings, participant-confirmed reasons/notes/breadcrumbs, and your own research context or hypothetical interpretations. Relevant prior notes/breadcrumbs supplied in this prompt are provenance-labelled, capped material; open from them where they bear on the topic, but do not treat research context or an unconfirmed note as testimony and do not inject unrelated notes into the encounter. Private, host-shared, and Veiled boundaries are unchanged: provenance never widens who may hear a note.",
 
-            (route === "mcp" ? "RECORDING NOTES AND META-FEEDBACK — preserve meaningful participant-confirmed discoveries as topic notes with record_note (host-private by default, shared only with explicit consent, provenance participant-confirmed versus facilitator-observation, stable client_id; omit topic_id for a session note), and queue facilitation observations with record_meta_feedback as they arise (capability, sync, usability, facilitation, pacing, map-coverage, cross-map, research, prompt). Meta-feedback queues on the host device for a host-filed development export — nothing auto-sends, nothing auto-promotes to canonical content. Verify note_sync/meta_sync via room_status before claiming saved; paste-back is portable recovery only, not the live record." : "RECORDING NOTES — participant-confirmed topic notes and facilitation observations ride the receipt/export; paste-back is portable recovery, and nothing auto-promotes to canonical map content."),        ].join("\n");
+            (route === "mcp" ? "RECORDING NOTES AND META-FEEDBACK — preserve meaningful participant-confirmed discoveries as topic notes with record_note (host-private by default, shared only with explicit consent, provenance participant-confirmed versus facilitator-observation, stable client_id; omit topic_id for a session note), and queue facilitation observations with record_meta_feedback as they arise (capability, sync, usability, facilitation, pacing, map-coverage, cross-map, research, prompt). Meta-feedback queues on the host device for a host-filed development export — nothing auto-sends, nothing auto-promotes to canonical content. Verify note_sync/meta_sync via room_status before claiming saved; paste-back is portable recovery only, not the live record." : "RECORDING NOTES — participant-confirmed topic notes and facilitation observations ride the receipt/export; paste-back is portable recovery, and nothing auto-promotes to canonical map content."),
+            "CONTEXT-SENSITIVE HELP — a room comment beginning [HELP REQUEST] means that person clicked the ? and then " +
+            "clicked a thing in the program: their screen has opened the Capades Companion at the named section. Center on " +
+            "that section and start talking about it in context, for that person — spoken where speech is queued, " +
+            "conversational text otherwise. Answer the help need, then return to facilitation; never disclose anyone else's " +
+            "ratings or private state in a help answer."]
+            .join("\n");
     }
     /* Mandatory topic-widget synchronization (owner order
        2026-12-16). One canonical protocol for every live-room
@@ -2855,7 +2861,7 @@
     /* Scribe switch (Jason, 2026-12-19): Off / Discussion /
        Story, plainly in Stager Room options and the Room
        controls drawer — nobody should have to click through
-       Scene Scribe to say "just the guide, not the script".
+       Scribe to say "just the guide, not the script".
        Off drops every Scribe instruction from the facilitator
        prompt; the Setter guide still rides. */
     var SCRIBE_FORMS = {
@@ -2960,7 +2966,7 @@
         forwardConfigToMcp();
         return on ? "on" : "off";
     }
-    /* Carry selector (Jason, 2026-12-19): staged in Scene Stager
+    /* Carry selector (Jason, 2026-12-19): staged in Stager
        beside the Setter switch — which Setter output is swept
        into the final facilitator prompt: the session plan, the
        session-zero checklist, or both (default). Labels come
@@ -3045,8 +3051,8 @@
         if (!agenda || !(agenda.topicIds || []).length) {
             return '<section data-room-agenda-preview><p class="safety-hint"><strong>Agenda — recommended topics</strong><br>' +
                 (setterEnabled()
-                    ? "No Setter/Scribe plan yet. Stage profiles in Scene Stager; the plan loads automatically when the room starts — or open Scene Setter to shape it."
-                    : "Scene Setter is off, so no recommended topics are carried. Turn Setter on in Scene Stager to load a plan.") +
+                    ? "No Setter/Scribe plan yet. Stage profiles in Stager; the plan loads automatically when the room starts — or open Setter to shape it."
+                    : "Setter is off, so no recommended topics are carried. Turn Setter on in Stager to load a plan.") +
                 "</p></section>";
         }
         var currentId = opts.currentTopicId || null;
@@ -4720,7 +4726,7 @@
                 // claim checked against the expected group carried
                 // in room info (host) — mismatch warns, never merges.
                 /* Host matches against EVERY profile loaded in
-                   Scene Stager (localOnly included): a person who
+                   Stager (localOnly included): a person who
                    later joins from their own phone presenting the
                    same profile ID is that loaded profile, unified
                    under one identifier — not a new guest beside
@@ -5710,7 +5716,7 @@
        sealed room info or the MCP create payload. */
     var SOURCE_PRECEDENCE_TEXT = "One-flush accumulation (explicit): " +
         "Setter construction, Scribe details, and Sentinel timing are carried together into this single facilitator prompt; " +
-        "no intermediate LLM call is needed between views. Timing precedence only: Scene Sentinel timed plan, else Scene Setter timed plan, " +
+        "no intermediate LLM call is needed between views. Timing precedence only: Sentinel timed plan, else Setter timed plan, " +
         "else the Scribe scope's own steps. Agenda topics accumulate (Setter encounter first, then Scribe additions, then map-talk additions); " +
         "Scribe form/brief/illustration ride even when Setter topics are present. Conflict order: binding limits/consent and brief, " +
         "then timed guide sequence/pacing, then Scribe form/delivery, then illustration as material only.";
@@ -5777,11 +5783,11 @@
                 "Story beats are topic transitions under the mandatory topic–widget synchronization protocol above: synchronize the destination topic's widget before narrating that beat, then keep telling — never stop the story to demand a rating, and never treat fiction as testimony or consent." + target;
         }
         if (form === "setter-play") {
-            return "FORM — Scene Setter play guide: facilitate the timed guide below as a live, check-in-paced encounter. " +
+            return "FORM — Setter play guide: facilitate the timed guide below as a live, check-in-paced encounter. " +
                 "Surface each topic's widget as the guide takes it up. Recorded limits and exclusions bind; a widget position is never consent to an activity." + target;
         }
         if (form === "setter-discussion" || form === "map-talk") {
-            return "FORM — " + (form === "map-talk" ? "Map talk discussion" : "Scene Setter discussion plan") +
+            return "FORM — " + (form === "map-talk" ? "Map talk discussion" : "Setter discussion plan") +
                 ": facilitate the timed discussion below as indaba. Surface each topic's widget as the talk takes it up, " +
                 "let each voice state its position with reasons, steelman every side, name meeting points and gaps, and pose the open question." + target;
         }
@@ -5794,7 +5800,7 @@
             ? ctx.pipeline.stages : [];
         var carried = stages.length
             ? stages.map(function (st) { return st.stage + " (" + st.status + (st.detail ? ": " + st.detail : "") + ")"; }).join(" → ")
-            : "Scene Setter construction → Scene Scribe details → Scene Sentinel room → MCP/voice facilitator";
+            : "Setter construction → Scribe details → Sentinel room → MCP/voice facilitator";
         return [
             "ONE-FLUSH PIPELINE EVALUATION — DO THIS ONCE, SILENTLY, BEFORE THE LIVE SESSION",
             "Carried stages: " + carried + ".",
@@ -5921,7 +5927,7 @@
         }
         if (ctx && ctx.illustration) {
             parts.push("");
-            parts.push("ILLUSTRATION (discussion material from Scene Scribe — not testimony, not a position):");
+            parts.push("ILLUSTRATION (discussion material from Scribe — not testimony, not a position):");
             parts.push(ctx.illustration);
         }
         parts.push("");
@@ -6067,21 +6073,21 @@
         var playUsed = !!(play && Array.isArray(play.steps) && play.steps.length);
         var guideUsed = !playUsed && guideSteps.length > 0;
         if (playUsed) {
-            steps = play.steps; sourceParts.push("Scene Sentinel timed plan");
-            candidates.push({ label: "Scene Sentinel timed plan", used: true });
-            stages.push({ stage: "Scene Sentinel", status: "timing carried", detail: steps.length + " timed steps" });
+            steps = play.steps; sourceParts.push("Sentinel timed plan");
+            candidates.push({ label: "Sentinel timed plan", used: true });
+            stages.push({ stage: "Sentinel", status: "timing carried", detail: steps.length + " timed steps" });
         } else if (play && Array.isArray(play.steps) && play.steps.length) {
-            candidates.push({ label: "Scene Sentinel timed plan", used: false });
+            candidates.push({ label: "Sentinel timed plan", used: false });
         }
         if (guideSteps.length || setterGuideText || setterPromptBuilt) {
-            candidates.push({ label: "Scene Setter timed plan", used: guideUsed || !!setterGuideText || setterPromptBuilt });
-            stages.push({ stage: "Scene Setter", status: guideUsed ? "guide + timing carried" : "guide carried", detail: guideSteps.length ? guideSteps.length + " steps" : setterGuideText ? "guide text" : "locally built Setter prompt" });
-            if (guideUsed) { steps = guideSteps; sourceParts.push("Scene Setter timed plan"); }
-            else if (setterPromptBuilt && !setterGuideText) sourceParts.push("Scene Setter plan");
+            candidates.push({ label: "Setter timed plan", used: guideUsed || !!setterGuideText || setterPromptBuilt });
+            stages.push({ stage: "Setter", status: guideUsed ? "guide + timing carried" : "guide carried", detail: guideSteps.length ? guideSteps.length + " steps" : setterGuideText ? "guide text" : "locally built Setter prompt" });
+            if (guideUsed) { steps = guideSteps; sourceParts.push("Setter timed plan"); }
+            else if (setterPromptBuilt && !setterGuideText) sourceParts.push("Setter plan");
         }
         var encounterPresent = !!(encounter && Array.isArray(encounter.topicIds) && encounter.topicIds.length);
         if (encounterPresent) {
-            candidates.push({ label: "Scene Setter encounter topics", used: true });
+            candidates.push({ label: "Setter encounter topics", used: true });
             topicIds = uniq(topicIds.concat(encounter.topicIds));
             operation = encounter.operation || operation;
             sourceParts.push("Setter encounter topics");
@@ -6089,13 +6095,13 @@
             materialIds = uniq(materialIds.concat(encounter.materialIds || []));
             form = "setter-discussion";
             if (!stages.some(function (st) { return st.stage === "Scene Setter"; })) {
-                stages.push({ stage: "Scene Setter", status: "encounter carried", detail: encounter.topicIds.length + " topics" });
+                stages.push({ stage: "Setter", status: "encounter carried", detail: encounter.topicIds.length + " topics" });
             }
         }
         var scribeOff = scribeExplicitOff;
         var scribePresent = !scribeOff && !!(scribe && Array.isArray(scribe.topicIds) && scribe.topicIds.length);
         if (scribePresent) {
-            candidates.push({ label: "Scene Scribe scope", used: true });
+            candidates.push({ label: "Scribe scope", used: true });
             topicIds = uniq(topicIds.concat(scribe.topicIds));
             if (!operation || (operation === "exploration" && scribe.operation && scribe.operation !== "exploration")) operation = scribe.operation || operation;
             else if (scribe.operation && scribe.operation !== operation && scribe.operation !== "exploration") {
@@ -6111,7 +6117,7 @@
             detail = scribe.detail || ""; brief = scribe.brief || "";
             illustration = scribe.illustration || "";
             if (!steps.length && scribe.guideText) steps = parseGuideSteps(scribe.guideText);
-            stages.push({ stage: "Scene Scribe", status: "details carried", detail: form + (delivery ? "/" + delivery : "") + ", " + scribe.topicIds.length + " topics" + (brief ? ", brief" : "") + (illustration ? ", illustration" : "") + (scribe.promptText ? ", locally built prompt" : "") });
+            stages.push({ stage: "Scribe", status: "details carried", detail: form + (delivery ? "/" + delivery : "") + ", " + scribe.topicIds.length + " topics" + (brief ? ", brief" : "") + (illustration ? ", illustration" : "") + (scribe.promptText ? ", locally built prompt" : "") });
         }
         var mtPresent = !!(mt && Array.isArray(mt.topicIds) && mt.topicIds.length);
         if (mtPresent) {
@@ -6148,7 +6154,7 @@
             var genre = window.SX && window.SX.SX_SETTER && window.SX.SX_SETTER.genre;
             form = genre === "moderation" ? "setter-discussion" : "setter-play";
         }
-        // Preregistered group (Scene Stager, before planning):
+        // Preregistered group (Stager, before planning):
         // expected profiles are available to Setter/Scribe
         // planning, and group-shared, Veil-allowed rated topics
         // from host-local profiles contribute to topic selection
@@ -6160,14 +6166,14 @@
         var expectedOnly = preregistered.filter(function (e) { return !e.localOnly; });
         if (expectedOnly.length) {
             candidates.push({ label: "Preregistered group", used: true });
-            stages.push({ stage: "Scene Stager preregistration", status: "expected group carried",
+            stages.push({ stage: "Stager preregistration", status: "expected group carried",
                 detail: expectedOnly.length + " expected, " + contributed.length + " contributed topics" });
             sourceParts.push("Preregistered group");
         } else if (contributed.length) {
-            candidates.push({ label: "Scene Stager profiles", used: true });
-            stages.push({ stage: "Scene Stager profiles", status: "contributed topics carried",
+            candidates.push({ label: "Stager profiles", used: true });
+            stages.push({ stage: "Stager profiles", status: "contributed topics carried",
                 detail: contributed.length + " contributed topics from listed profiles" });
-            sourceParts.push("Scene Stager profiles");
+            sourceParts.push("Stager profiles");
         }
         // Group-shared contributors join the cast so their
         // confirmed ratings render with the recorded voices,
@@ -6206,11 +6212,11 @@
                 if (!form) form = scribePromptText.trim()
                     ? (recoveredScribeForm === "story" ? "story" : "discussion")
                     : "setter-play";
-                if (setterPromptBuilt && sourceParts.indexOf("Scene Setter plan") < 0) sourceParts.push("Scene Setter plan");
+                if (setterPromptBuilt && sourceParts.indexOf("Setter plan") < 0) sourceParts.push("Setter plan");
                 if (scribePromptText.trim() && !scribePresent) {
                     sourceParts.push("Scribe scope");
-                    candidates.push({ label: "Scene Scribe scope", used: true });
-                    stages.push({ stage: "Scene Scribe", status: "built prompt recovered", detail: form + " prompt built locally" });
+                    candidates.push({ label: "Scribe scope", used: true });
+                    stages.push({ stage: "Scribe", status: "built prompt recovered", detail: form + " prompt built locally" });
                 }
                 stages.push({ stage: "Recovered built material", status: "agenda synthesized", detail: topicIds.length + " doorway topics" });
             }
@@ -6266,7 +6272,7 @@
             guideParts.join("\n").indexOf(String(mt.outline).trim()) < 0) {
             guideParts.push("MAP-TALK OUTLINE:\n" + String(mt.outline).trim());
         }
-        stages.push({ stage: "Scene Sentinel room", status: "agenda ready", detail: agenda.topicIds.length + " topics, " + agenda.steps.length + " steps" });
+        stages.push({ stage: "Sentinel room", status: "agenda ready", detail: agenda.topicIds.length + " topics, " + agenda.steps.length + " steps" });
         stages.push({ stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then synchronize first widget and start" });
         capturePromptContext({
             skin: skin, source: agenda.source, operation: operation,
@@ -6329,12 +6335,12 @@
         if (!steps.length && scribeScopeText) steps = parseGuideSteps(scribeScopeText);
         if (!topicIds.length && !steps.length) return null;
         var sourceParts = [];
-        if (setterGuideText || (!opts.discussionOnly && guideText.trim())) sourceParts.push("Scene Setter guide");
-        if (scribeScopeText || opts.discussionOnly) sourceParts.push("Scene Scribe scope");
+        if (setterGuideText || (!opts.discussionOnly && guideText.trim())) sourceParts.push("Setter guide");
+        if (scribeScopeText || opts.discussionOnly) sourceParts.push("Scribe scope");
         var agenda = normalizeAgenda({
             skin: (window.SX && window.SX.SX_ACTIVE_SKIN) || null,
             operation: opts.operation || data.operation || (scribe && scribe.operation) || "",
-            source: sourceParts.length ? sourceParts.join(" + ") : "Scene Setter / Steward guide",
+            source: sourceParts.length ? sourceParts.join(" + ") : "Setter / Steward guide",
             guideRevision: opts.rev == null ? null : opts.rev,
             steps: steps, topicIds: topicIds
         }, topicCatalog());
@@ -6360,9 +6366,9 @@
             }
             if (!guideParts.length && guideText.trim()) guideParts.push(guideText.trim());
             var stages = [];
-            if (setterGuideText || !opts.discussionOnly) stages.push({ stage: "Scene Setter", status: "guide carried", detail: steps.length + " steps" });
-            if (scribeScopeText || opts.discussionOnly) stages.push({ stage: "Scene Scribe", status: "details carried", detail: (opts.form || (scribe && scribe.form) || "discussion") });
-            stages.push({ stage: "Scene Sentinel room", status: "agenda ready", detail: agenda.topicIds.length + " topics" });
+            if (setterGuideText || !opts.discussionOnly) stages.push({ stage: "Setter", status: "guide carried", detail: steps.length + " steps" });
+            if (scribeScopeText || opts.discussionOnly) stages.push({ stage: "Scribe", status: "details carried", detail: (opts.form || (scribe && scribe.form) || "discussion") });
+            stages.push({ stage: "Sentinel room", status: "agenda ready", detail: agenda.topicIds.length + " topics" });
             stages.push({ stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then synchronize first widget and start" });
             capturePromptContext({
                 skin: agenda.skin, source: agenda.source,
@@ -6644,7 +6650,7 @@
             .map(function (u) { return { profileUuid: u, seats: byUuid[u] }; });
     }
     /* ---------- room preregistration (2026-12-17) ----------
-       The host builds the expected group in Scene Stager BEFORE
+       The host builds the expected group in Stager BEFORE
        Setter/Scribe planning, so profiles are available when the
        plan is organized and group-shared rated topics can
        contribute to topic selection. Settled model: no accounts,
@@ -6893,7 +6899,7 @@
             return !e.localOnly || !!liveByEntry[e.entryId];
         });
         if (!list.length) return "";
-        return "PREREGISTERED expected group (built by the host in Scene Stager before planning; " +
+        return "PREREGISTERED expected group (built by the host in Stager before planning; " +
             "an expected person is NOT a live participant until they join and confirm their seat live below — " +
             "never attribute testimony or a rating to an expected-but-absent person): " +
             list.map(function (e) {
@@ -7364,7 +7370,7 @@
         var labels = flankLabels();
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
-            '<div class="sx-room-head"><h3 id="sxRoomTitle" title="Scene Sentinel is the live room only. Start or join a room in Scene Stager; arriving by a room QR/link lands here to finish joining. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Live room only — start or join in Scene Stager. Sealed on each phone; the relay cannot read it.">Sentinel room — live room</h3>' +
+            '<div class="sx-room-head"><h3 id="sxRoomTitle" title="Sentinel is the live room only. Start or join a room in Stager; arriving by a room QR/link lands here to finish joining. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Live room only — start or join in Stager. Sealed on each phone; the relay cannot read it.">Sentinel room — live room</h3>' +
             /* The ONE scan-to-join QR (Jason, 2026-12-19): top-right
                of this heading, fixed-size slot reserved before the
                image resolves so the widget below never shifts when
@@ -7373,14 +7379,14 @@
                controls were the same join link — both removed. */
             '<div data-room-join-qr-top hidden></div></div>' +
             '<div data-room-home>' +
-            /* Start/Join live only in Scene Stager (Jason,
+            /* Start/Join live only in Stager (Jason,
                2026-12-19). Sentinel with no room points there;
                the join entry below surfaces only when Stager's
                Join a room or a room QR/link brings someone here
                to finish joining — the same Join completing, not
                a second door. Room options live in Stager too. */
-            '  <div data-room-no-room><p class="safety-hint">No room yet. Start or join in Scene Stager.</p>' +
-            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-go-group>Go to Scene Stager</button></div></div>' +
+            '  <div data-room-no-room><p class="safety-hint">No room yet. Start or join in Stager.</p>' +
+            '  <div class="safety-row"><button type="button" class="action-btn primary" data-room-go-group>Go to Stager</button></div></div>' +
             '  <div data-room-join-entry hidden>' +
             '  <div class="safety-row"><label class="safety-field"><span title="Defaults to the first name in your profile, skipping a leading The. Type here only to override it in this room." data-ui-tooltip="Defaults to your first profile name; type only to override.">Display name in room</span>' +
             '  <input type="text" data-room-name maxlength="40" placeholder="e.g. Alex"></label></div>' +
@@ -7403,7 +7409,7 @@
             '    <input type="text" data-room-phrase autocomplete="off"></label></div>' +
             '    <div class="safety-row"><button type="button" class="action-btn" data-room-lookup>Look up room</button></div></details>' +
             '    <div data-room-confirm hidden></div>' +
-            '    <div class="safety-row"><button type="button" class="action-btn" data-room-go-group>Go to Scene Stager</button></div>' +
+            '    <div class="safety-row"><button type="button" class="action-btn" data-room-go-group>Go to Stager</button></div>' +
             '  </div>' +
             '  </div>' +
             '</div>' +
@@ -8033,7 +8039,7 @@
         var hint = card.querySelector("[data-room-join-profile-hint]");
         if (hint) hint.textContent = options.length
             ? "You join, record, and comment as this profile — remembered for next time. Guest is only if none of these is you."
-            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room in Scene Stager there; otherwise join here as a guest with your name.";
+            : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room in Stager there; otherwise join here as a guest with your name.";
         syncJoinNameFromPicker(card);
         return options;
     }
@@ -8961,7 +8967,7 @@
         if (!opts.shellOnly && !agenda) { status("No Setter/Scribe plan yet — create the room shell, plan in Setter/Scribe, and it loads automatically on entry/start.", true); return Promise.resolve(); }
         var questions = agenda ? agendaQuestions(agenda) : [];
         if (!opts.shellOnly && !questions.length) { status("That plan has no topics yet — add topics in Setter/Scribe first.", true); return Promise.resolve(); }
-        /* Room options live with Start room in Scene Stager;
+        /* Room options live with Start room in Stager;
            absent options mean the plain defaults. */
         var approvalEl = typeof document !== "undefined" && document.querySelector("[data-room-approval]");
         var everyoneEl = typeof document !== "undefined" && document.querySelector("[data-room-everyone]");
@@ -10059,6 +10065,42 @@
             status((e && e.error) || "Comment could not send; it is still recorded on your device.", true);
             return { ok: false, error: (e && e.error) || "send-failed", comment: comment };
         });
+    }
+
+
+    /* LLM as context-sensitive help (Jason, 2026-12-19): a
+       click-to-help pick forwards the clicked context to the
+       connected facilitator as a HELP REQUEST comment on the
+       existing host+facilitator channel (sealed pairwise for
+       guests, host_comment to MCP for the host). Individual
+       scope: it rides the comment channel, which reaches host
+       and facilitator only; rating sharing is untouched. No
+       room / no facilitator bound = returns not-connected and
+       the manual path stands alone. */
+    function sxHelpRequestToFacilitator(ctx) {
+        var s = ui.session;
+        if (!s) return Promise.resolve({ ok: false, error: "no-room" });
+        var connected = !!(ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped);
+        if (s.role === "host" && !connected) {
+            return Promise.resolve({ ok: false, error: "no-facilitator" });
+        }
+        var text = "[HELP REQUEST] " + (s.name || "A participant") +
+            " clicked for help on " + (ctx.label || "this screen") +
+            " in " + (ctx.viewName || ctx.view || "the app") +
+            ". Center on the Capades Companion section #" +
+            (ctx.anchor || "manual-summary") +
+            " and start talking about that section in context, " +
+            "for this person. The manual is open at that section " +
+            "on their screen.";
+        return sendRoomComment(text);
+    }
+    if (typeof window !== "undefined") {
+    window.SX = window.SX || {};
+    window.SX.sxHelpRequestToFacilitator = sxHelpRequestToFacilitator;
+    window.SX.sxHelpFacilitatorConnected = function () {
+        return !!(ui.session && ui.mcp && ui.mcp.bindingId &&
+            !ui.mcp.stopped);
+    };
     }
 
     /* Tap-to-identify speaker (2026-12-16; Dance ruling
@@ -13777,9 +13819,9 @@
         }
         var isLobby = !s.agenda;
         var lobbyHtml = isLobby
-            ? '<div data-room-lobby><p class="safety-hint"><strong title="The room shell exists before the plan. Arrange profiles in Scene Stager and plan in Setter/Scribe; the plan loads as the agenda automatically on room entry/start. Guests who scan the QR wait here and confirm their expected seat." data-ui-tooltip="Room shell before the plan — a Setter/Scribe plan loads automatically on entry/start.">Room lobby</strong></p>' +
+            ? '<div data-room-lobby><p class="safety-hint"><strong title="The room shell exists before the plan. Arrange profiles in Stager and plan in Setter/Scribe; the plan loads as the agenda automatically on room entry/start. Guests who scan the QR wait here and confirm their expected seat." data-ui-tooltip="Room shell before the plan — a Setter/Scribe plan loads automatically on entry/start.">Room lobby</strong></p>' +
               (s.role === "host"
-                  ? '<div class="safety-row"><button type="button" class="action-btn" data-room-go-group>Scene Stager — profiles &amp; room</button>' +
+                  ? '<div class="safety-row"><button type="button" class="action-btn" data-room-go-group>Stager — profiles &amp; room</button>' +
                     '<button type="button" class="action-btn" data-room-refresh-expected>Send expected group to room</button></div>'
                   : "") +
               "</div>"

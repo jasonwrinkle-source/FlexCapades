@@ -44,7 +44,7 @@
 <main aria-busy="true" class="shell">
 <header class="intro">
 <h1><button aria-controls="appAboutDialog" aria-haspopup="dialog" class="app-title-button sx-brand" id="openAppAbout" type="button"><span class="sx-brand-full">Sex.Capades.IO</span><span class="sx-brand-compact">Sex*</span><span aria-hidden="true" class="sx-brand-caret">▾</span></button></h1>
-<button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" data-ui-tooltip="Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Scene Setter for agreements and scene guides, Scene Sentinel for the live plan, response form, room, safe signals and check-ins, or Scene Scribe for Literotica-style stories." id="mapListViewButton" type="button">Hypermap ▾</button>
+<button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" data-ui-tooltip="Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Setter for agreements and scene guides, Sentinel for the live plan, response form, room, safe signals and check-ins, or Scribe for Literotica-style stories." id="mapListViewButton" type="button">Hypermap ▾</button>
 <div class="header-center">
 <div class="header-search-row">
 <label class="search"><input name="capades-search-input" type="search" aria-controls="searchDropdown" aria-expanded="false" aria-label="Find a topic" autocomplete="off" id="searchInput" placeholder="Find a topic" role="combobox"/><span>⌕</span><div class="topic-dropdown search-dropdown" hidden="" id="searchDropdown" role="listbox"></div></label>
@@ -56,9 +56,9 @@
 </div>
 </div>
 <div class="guide-cluster" id="guideCluster">
-<!-- Avatar is a plain link to the songbook (demoted 2026-12-17: culture, not manual); Horizon ring keeps its overlay seat; the guide text is its own door -->
+<!-- Avatar click plays the verse (restored 2026-12-19 at Jason's word: music is supposed to play when he clicks YoBiche's avatar); href is the no-JS songbook fallback. Horizon ring keeps its overlay seat. -->
 <span class="guide-avatar-wrap">
-<a aria-label="Songbook — songs from the room" class="avatar-music-btn" href="/songbook/" id="sxAvatarMusicBtn" title="Songbook">
+<a aria-label="Play the verse — click YoBiche's avatar for music" class="avatar-music-btn" href="/songbook/" id="sxAvatarMusicBtn" title="Play the verse">
 <img alt='Yolanda "Yo" Biche — close-up of her smiling face, one paw raised in a wave' decoding="async" src="images/img-0.webp"/>
 </a>
 <svg aria-label="Open Charted details" class="horizon-ring horizon-ring-interactive" id="headerHorizonRing" role="button" tabindex="0" viewbox="0 0 108 108">

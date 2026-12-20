@@ -1,11 +1,11 @@
 
 /* ---- module: scene-sentinel ---- */
 window.SX.sxInit(function () {
-/* Scene Sentinel: a top-level view (a dialog, like Popularity List)
+/* Sentinel: a top-level view (a dialog, like Popularity List)
    holding the safe signal, check-in timer, emergency contacts, pre-scene
    checklist, and post-scene check-in; all of its data lives in localStorage
    in this browser only. This module was split out of the old combined
-   view-nav + Scene Sentinel block with no behavior change: same state key,
+   view-nav + Sentinel block with no behavior change: same state key,
    same check-in phases and grace period, same notification and vibrate
    call sites; its timers run through SexcapadesRuntime.TimerManager.
    Everything runs inside boot(), gated on DOMContentLoaded through the
@@ -46,9 +46,9 @@ window.SX.sxInit(function () {
       if (Notification.permission !== 'granted') return;
       navigator.serviceWorker.ready.then(function (reg) {
         var isMissed = kind === 'missed';
-        var title = isMissed ? 'Scene Sentinel — MISSED CHECK-IN' : 'Scene Sentinel — Check-in due';
+        var title = isMissed ? 'Sentinel — MISSED CHECK-IN' : 'Sentinel — Check-in due';
         var opts = {
-          body: isMissed ? 'Check-in missed! Tap to open Scene Sentinel.' : "Check-in due — tap to confirm you're OK.",
+          body: isMissed ? 'Check-in missed! Tap to open Sentinel.' : "Check-in due — tap to confirm you're OK.",
           tag: isMissed ? 'sentinel-missed' : 'sentinel-due',
           icon: '/icons/icon-192.png',
           vibrate: isMissed ? [300, 80, 300, 80, 300] : [180, 80, 180, 80, 180]
@@ -87,7 +87,7 @@ window.SX.sxInit(function () {
     } catch (e) { window.SX.sxErrLog("notification-permission", e); }
   });
 
-  /* ---------------- Scene Sentinel state (localStorage) ---------------- */
+  /* ---------------- Sentinel state (localStorage) ---------------- */
   function defaultState() {
     return {
       signals: [],

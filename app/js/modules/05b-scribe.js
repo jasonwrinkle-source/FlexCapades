@@ -103,7 +103,7 @@
             if ("installments" === delivery || "oneshot" === delivery) window.SX.__sxScribeDeliveryChoice = delivery;
             return sxScribeForm();
         };
-        // The active skin's Scene Setter genre: "moderation" on the
+        // The active skin's Setter genre: "moderation" on the
         // vanilla stance/belief maps, "play" on Sexcapades. The loader
         // sets window.SX.SX_SETTER from the skin JSON's `sceneSetter`
         // section. A missing section reads as play (Sexcapades copy
@@ -578,7 +578,7 @@
             // a topic is established when pairs with a MATCH outcome are a
             // strict majority of the relevant pairs, curious when MATCH or
             // CURIOUS FIT pairs are a strict majority.
-            // sxSettings (Scene Setter only) carries the session's
+            // sxSettings (Setter only) carries the session's
             // per-profile Heat/Veil into the group compute; Scribe callers
             // pass nothing and keep the unheated default.
             const grp = sxGroupCompute(e.map(x => sxProfileById(x)), sxSettings ? {
@@ -640,13 +640,13 @@
         let scribeTarget = "grok";
         let scribeCastKey = "";
         let scribeLengthDisplay = "~5";
-        let scribeLengthUnit = "paragraphs";
+        let scribeLengthUnit = "minutes";
         let scribeDetailLevel = "balanced";
         let scribeRigor = 4;
         let scribePromptCache = "";
         let scribeIllustrationText = "";
         let scribeIllustrationBoundPrompt = null;
-        let scribeLengthValue = "5";
+        let scribeLengthValue = "30";
         let scribeRequestText = "";
         let scribeOperation = "exploration";
         let scribeGuideBriefText = "";
@@ -739,7 +739,7 @@
             }
         };
         // One-line expectation for each operation, shown under both
-        // operation choosers (Scribe and Scene Setter) so the user
+        // operation choosers (Scribe and Setter) so the user
         // knows what a choice will produce before picking it
         // (2026-11-29, Jason's ruling).
         function sxOperationExpectationText(op, castCount) {
@@ -791,7 +791,7 @@
         }
 
         // One parameterized phase-section builder (refactor F2): the
-        // Scribe and Scene Setter dialogs have identical phase controls
+        // Scribe and Setter dialogs have identical phase controls
         // apart from the element-ID prefix (scribePhase* / setterPhase*)
         // and one header sentence, both passed in here.
         function sxPhaseSection(prefix, header) {
@@ -804,7 +804,7 @@
             // Discussion phases (2026-11-16): on a vanilla skin the
             // Scribe dialog's phases are Opening / Development /
             // Closing (from the skin JSON's `scribe.phases` section),
-            // not Warm-up / Main phase / Cool-down. The Scene Setter
+            // not Warm-up / Main phase / Cool-down. The Setter
             // ("setter" prefix) is skinned the same way (2026-11-16):
             // on a moderation skin its phases are Opening / Development
             // / Closing from the skin JSON's `sceneSetter.phases`
@@ -1004,7 +1004,7 @@
                 isModeration: sxScribeIsDiscussion(), rev: 1, includeHardExcluded: false, discussionOnly: true};
         };
         // Personal Scribe paste-back (owner order 2026-12-11): the
-        // same predicted-ratings loop Scene Setter and the
+        // same predicted-ratings loop Setter and the
         // zero-profile talk already run, for a discussion Scribe
         // with profiles selected. The prompt asks for the talk plus
         // the predicted-ratings (and predicted-reasons) block in
@@ -1078,7 +1078,7 @@
             });
             const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()), selectedIds: scribeEncounterHandoff?.topicIds || Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x=>x.value), exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)}) : sxBudgetPromptMatchData(filteredMatchData);
             if (promptMatchData.unavailableSelected?.length) {
-                e.byId("sceneAvailability").textContent = scribeEncounterHandoff ? "The customized encounter contains topics no longer eligible. Return to Scene Setter and revise the plan before generating." : "One or more selected topics are no longer eligible. Refresh your topic selection before generating.";
+                e.byId("sceneAvailability").textContent = scribeEncounterHandoff ? "The customized encounter contains topics no longer eligible. Return to Setter and revise the plan before generating." : "One or more selected topics are no longer eligible. Refresh your topic selection before generating.";
                 e.byId("scenePromptText").value = ""; scribePromptCache = ""; scribePrivateScope = null;
                 if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
                 e.byId("sceneBrief").hidden = true; return;
@@ -1537,7 +1537,7 @@
         // to restore them — the personal prep itself is never
         // modified.
         function sxRestoreScribeChrome() {
-            // Mode & operation live in Scene Setter; nothing to restore.
+            // Mode & operation live in Setter; nothing to restore.
         }
         // Open the standard Scribe dialog with no profile loaded.
         // Awaits the pack (the Option B gate pattern) so the prep is

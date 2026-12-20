@@ -62,7 +62,7 @@ test("continuity instruction: one journey, operations only relational", () => {
 test("control hierarchy: Form in Scribe, operation pulldown at chips", () => {
     assert.match(HTML, /name="scribeForm" value="discussion"/);
     // Duplicate Scribe Mode/Operation controls removed 2026-12-18:
-    // operation choice is forced through Scene Setter.
+    // operation choice is forced through Setter.
     assert.doesNotMatch(HTML, /name="scribeMode"/);
     assert.doesNotMatch(HTML, /name="scribeOperation"/);
     assert.doesNotMatch(HTML, /id="scribeOperationField"/);

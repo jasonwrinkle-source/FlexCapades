@@ -1,7 +1,7 @@
         /* Canonical widget host (owner order 2026-12-16, Builder 2):
            the one app-side adapter every rating surface mounts --
            placard, Hot List rows + popup, hypermap chip popup, and
-           Scene Sentinel (which keeps its own mount behaviour and
+           Sentinel (which keeps its own mount behaviour and
            calls the seed/write-plan exported here). The renderer is
            SXPlacardWidget, the widget-library files inlined verbatim;
            this module owns only topic info, seeding, per-flank diff
@@ -37,7 +37,7 @@
                 if (cp.length >= 2) lineEnds = [cp[0].label || cp[0].key, cp[cp.length - 1].label || cp[cp.length - 1].key];
             }
             // Canonical widget record (owner order 2026-12-15):
-            // Scene Sentinel mounts the library widget with this
+            // Sentinel mounts the library widget with this
             // pre-loaded topic, built from the registries the skin
             // loader already publishes — no relative skin fetch.
             const catalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];

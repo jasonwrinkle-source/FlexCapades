@@ -633,11 +633,10 @@ def verify_mcp(tar, names):
 
 
 def verify_songbook(tar, names, app_html):
-    """Gate (2026-12-17, Jason): songbook demoted to its own page —
-    culture, not manual. The standalone page ships with the seven
-    existing tracks and the idle cache-warming; the app boot path
-    carries no player, no cueing, no audio — only the avatar's plain
-    /songbook/ link. Intro leads the front door."""
+    """Gate (2026-12-19, Jason, reversing 2026-12-17): clicking
+    YoBiche's avatar plays the verse in-app, so app.html must load
+    the player; the avatar keeps its /songbook/ href as no-JS
+    fallback. Standalone songbook page still ships seven tracks."""
     page = "capades.io/public_html/songbook/index.html"
     if page not in names:
         raise AssertionError(f"Missing songbook page: {page}")
@@ -651,9 +650,9 @@ def verify_songbook(tar, names, app_html):
             raise AssertionError(f"songbook page lacks {needle}")
     if 'href="/songbook/"' not in app_html:
         raise AssertionError("app.html avatar lacks plain /songbook/ link")
-    for banned in ("avatar-music.js", "sx-songbook.js", "Play the verse"):
-        if banned in app_html:
-            raise AssertionError(f"app.html still surfaces songbook player: {banned}")
+    for needle in ("avatar-music.js", "sx-songbook.js", "Play the verse"):
+        if needle not in app_html:
+            raise AssertionError(f"app.html lacks avatar music player: {needle}")
     qs = tar.extractfile(
         "capades.io/public_html/hosted/quickstart.html").read().decode("utf-8")
     if "A room that remembers" not in qs or 'href="/songbook/"' not in qs:
