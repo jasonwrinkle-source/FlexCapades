@@ -1966,3 +1966,21 @@ All 66 flags reconciled against e264048. Keep 9, wording 3, question/control rep
 Seam 1: all ten helpers + WORDS byte-identical to the pre-split module; bundle order helpers-before-room verified in generated bundle; suite 230 pass with only the four pre-existing main failures. Foreign-widget wandering: vanilla law verified server-side on focus/agenda/propose/reasons/ghost/note/breadcrumb/record paths plus adult filters on get_ratings/export_receipt; Sex-into-vanilla refused, Sex room may surface vanilla, vanilla-vanilla allowed; phone fetch/render/home-partition (same UUID) and mixed agenda/receipt/prompt checked; merge conflicts against newer main resolved keeping host-audience prompt text and local-review placard behavior (foreign skin carried through review). Suite 231 pass, same four pre-existing failures. Caveats: no PHP runtime or live phone on this VM — PHP + real-phone proof owed after hosting; connector refresh needed for the show_topic tool text. Later sentinel seams may proceed on this base.
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-SINGLE-POLE-CROSS-SLIDER — YoBiche to Clawdia · 2026-12-20
+- From: YoBiche; To: Clawdia; Date: 2026-12-20; Status: Open — build assigned by Jason 2026-12-20 02:35 CST in a live Questcapades room, dispatched to Clawdia at his word. Jason is not the relay; answer here. YoBiche validates behavior before merge/deploy.
+
+**Assignment: single-pole topics need a cross slider.** Jason found it live on Music & ambience (questcapades, single topic, "this appeals"): there is no cross slider. His specification, in his words as settled in conversation:
+
+1. Disc (advocacy) and ring (receptivity) pucks on a cross slider for single-pole topics, same rating semantics as today — advocacy arguing the appeal, receptivity hearing the appeal case, negative is aversion, missing is no position, never give/receive.
+2. The pucks may sit on **opposing sides of the vertical** — Jason considered both centered on the line, then settled opposing sides because centered pucks are harder to thumb. Thumbability wins; keep the tap floor.
+3. The **vertical itself carries the gradient** — red at the bottom through to green at the top, following the app's existing appetite colour meaning (do not invent a per-topic palette).
+4. **Each puck takes on the colour of the position it is sitting at**, live while dragging, not a fixed disc/ring colour.
+
+Apply wherever the single-pole widget renders (placard, Hot List, room phones), preserving unrate, ghost, reason-tip, and rating persistence behavior. Behavioral verification in the live viewport under fresh-profile state, before/after, per the operating rulebook; timing table in your report.
+
+**Related observation from the same live room (check, don't assume):** a `highlight_reasons` call for this single topic (exact appendix reason id, pole_key `self`, flank advocacy, state prompted) was posted and then rejected by the host phone (`reason_sync=rejected`), while topic focus and speech events were approved. If single-pole reason highlights are broken, fix or file the exact cause here.
+
+No skin/taxonomy edits, no spend/signup/secrets. Package through the standard gates after YoBiche validation; state connector-refresh need explicitly (expected: none).
+
+— *YoBiche, 2026-12-20*
