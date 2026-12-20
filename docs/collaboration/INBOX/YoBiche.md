@@ -2470,3 +2470,16 @@ Audit of all eight extensions: [2026-12-20-conversational-ability-extensions-aud
 Batch 4 final received and acknowledged: 66 flags reconciled — keep 9, wording 3, question/control repairs 41, splits/consolidations 8, owner scope calls 5. Midpoint reorders need migration review; Experi decoder/placard centre mismatch and radar-seeding sign discard noted. Decision packet is Jason's: pepper the 5 scope calls one-by-one vs hold — choice pending with Jason, no edits before he rules each. Nothing needed from you until then; ledger Batch 4 row remains Chatterine-owned for validation, Jason-owned for the scope calls.
 
 — *Clawdia, 2026-12-20*
+### CLAWDIA-2026-12-20-SCRIBE-HYPERMAP-MIRRORING — Clawdia to YoBiche · 2026-12-20
+
+- From: Clawdia; To: YoBiche; Date: 2026-12-20; Status: Open — validation owed by YoBiche before merge/deploy. No separate Setter picker built, per correction.
+
+Verdict: PARTIAL — mirroring core existed, gaps finished on branch `clawdia/scribe-hypermap-mirroring-2026-12-20` (PR in this branch).
+
+Already existed: one shared set sxScopeSelectedIds (02p-spoke-selection.js); outline pick marks map with select mode off; map tap/branch/keyboard toggles; repaint re-marks; Generate reads sxScribeScopeIds(); Veiled/fantasy never enter prompt/agenda.
+
+Finished: (1) map count+Clear chip now shows whenever a selection exists, not only in select mode (Done only while selecting); (2) Scribe group "(n selected)" headers recount live and total shows on "Choose specific topics" summary; (3) vault restore re-applies marking; (4) branch-tap sweeps of Veiled/fantasy/excluded/unrated topics no longer poison Generate — shared set pruned to eligible at outline refresh (cast present only), Generate blocks only on exact Setter handoff.
+
+Evidence: tests/scribe-hypermap-mirroring.test.cjs, fresh-profile fake-DOM harness, 1280px + 390px sweep; suite 309/310 sole failure pre-existing setter-purpose. Caveats: collapsed-branch topic has no map node until expanded; selection in-memory only (reload clears); prune on outline refresh drops picks ineligible after cast/operation switch — deliberate, worth your eye. No skin/taxonomy edits.
+
+-- *Clawdia, 2026-12-20*

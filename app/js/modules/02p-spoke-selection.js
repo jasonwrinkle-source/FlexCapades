@@ -55,8 +55,14 @@
             });
             const chip = e.byId("mapSelectChip"),
                 count = e.byId("mapSelectCount"),
-                btn = e.byId("mapSelectTopics");
-            if (chip) chip.hidden = !sxMapSelectMode;
+                btn = e.byId("mapSelectTopics"),
+                done = e.byId("mapSelectDone");
+            // Count + Clear stay obvious on the map whenever a
+            // selection exists, select mode or not; Done only
+            // means something while selecting.
+            if (chip) chip.hidden =
+                !sxMapSelectMode && !sxScopeSelectedIds.size;
+            if (done) done.hidden = !sxMapSelectMode;
             if (count) count.textContent =
                 sxScopeSelectedIds.size + " selected";
             if (btn) {
@@ -64,12 +70,49 @@
                 btn.textContent = sxMapSelectMode
                     ? "Selecting topics…" : "Select topics";
             }
-            // Outline agrees: any built picker checkboxes follow.
+            // Outline agrees: any built picker checkboxes follow,
+            // and every count on the Scribe surface is recounted
+            // live (group headers were build-time only, so a map
+            // pick left them stale).
             document.querySelectorAll(
                 '#scribeEncounterScope input[type="checkbox"]')
                 .forEach(cb => { cb.checked = sxScopeSelectedIds.has(cb.value); });
+            document.querySelectorAll(
+                "#scribeEncounterScope .scribe-scope-group")
+                .forEach(g => {
+                    const s = g.querySelector("summary");
+                    if (!s) return;
+                    const base = s.dataset.sxScopeName ||
+                        s.textContent.replace(/ \(\d+ selected\)$/, "");
+                    const n = g.querySelectorAll("input:checked").length;
+                    s.textContent = n
+                        ? base + " (" + n + " selected)" : base;
+                });
+            const scope = e.byId("scribeEncounterScope"),
+                scopeSummary = scope && scope.querySelector("summary");
+            if (scopeSummary) scopeSummary.textContent =
+                "Choose specific topics (optional)" +
+                (sxScopeSelectedIds.size
+                    ? " (" + sxScopeSelectedIds.size + " selected)" : "");
         }
         window.SX.sxApplyScopeMarking = sxApplyScopeMarking;
+        // One selection, eligibility included: a branch tap can
+        // sweep in topics Scribe cannot use for this cast
+        // (Veiled, fantasy-only, excluded, unrated). The outline
+        // refresh knows the eligible set; prune the shared set
+        // to it so marking, counts, outline, and Generate all
+        // describe the same selection. Returns removals.
+        window.SX.sxPruneScopeToEligible = function (eligibleIds) {
+            const keep = new Set(eligibleIds || []);
+            let removed = 0;
+            sxScopeSelectedIds.forEach(id => {
+                if (!keep.has(id)) {
+                    sxScopeSelectedIds.delete(id); removed++;
+                }
+            });
+            if (removed) sxApplyScopeMarking();
+            return removed;
+        };
         window.SX.sxScribeScopeIds = function () {
             const ids = new Set(sxScopeSelectedIds);
             document.querySelectorAll(
