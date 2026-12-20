@@ -11,7 +11,6 @@ Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19
 ## Someday — no clock on any of these
 
 - **Shel's profile copy** for the sync-card fit. Waiting on Shel; yours only to nudge.
-- **Fetish harvest, then analytics reset.** Needs your confirmation before anyone runs it.
 - **The watch track.** Whether GibberWear parks or proceeds is a direction call that is yours to make eventually.
 - **Roster freemium.** After a real purchase exists, confirm the exact Patreon purchase field.
 - **Wave 2 deck** — opt-in, classic default; probe/retire decided later per your 2026-12-16 ruling.
