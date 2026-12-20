@@ -118,3 +118,35 @@ test("browser question and targeted answer use only the sealed phone relay, with
     assert.equal(host.whispers[1].replyTo,q.clientId);
     assert.equal(host.whispers[1].text,"sample-secret reply");
 });
+
+test("bridge forwards quorum and polls delivery with the wire ID",async()=>{
+    const sent=[];
+    const local=bridge(async (_,args)=>{sent.push(args);return {delivery:"queued"};});
+    const base={room_binding:"fixture",audience:"party",id:"poll",expected_revision:0,
+        request_id:"A",op:"create",kind:"question",release:"together",title:"Vote",text:"Pick"};
+    await assert.rejects(local("interaction_write",base));
+    await local("interaction_write",{...base,expected_count:3});
+    assert.equal(sent[0].expected_count,3);
+    const status=await local("interaction_write",{...base,op:"status",request_id:"B",expected_revision:1});
+    assert.equal(status.id,"poll");
+    assert.equal(sent[1].id,sent[0].id);
+    assert.equal(sent[1].text,undefined);
+    await local("interaction_write",{...base,op:"close",expected_revision:1,request_id:"C",host_override:true});
+    assert.equal(sent[2].host_override,true);
+});
+
+test("local stdio discovery targets the direct PHP route and rejects redirects",()=>{
+    const {execFileSync}=require("node:child_process");
+    const script=`
+        global.fetch=async(url,init)=>{
+            if(url!=="https://capades.io/mcp/mcp.php" || init.redirect!=="error") throw Error();
+            return {ok:true,json:async()=>({result:{tools:["bind_room","interaction_write","interaction_events"].map(name=>({
+                name,inputSchema:{properties:{box:{}}}
+            }))}})};
+        };
+        require("node:module").runMain();
+    `;
+    const line=execFileSync(process.execPath,["-e",script,require.resolve("../scripts/private-room-mcp.cjs")],
+        {input:'{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n',env:{...process.env,CAPADES_MCP_TOKEN:"fixture"}});
+    assert.equal(JSON.parse(line).result.tools.length,3);
+});
