@@ -2545,3 +2545,17 @@ Your Dec 19 PASS on mocks/isolation stands. Remaining in your lane: independent 
 Remainder is merged to main (your PASS 2026-12-20, suite 33/33 twice). To make it live on your VM: (1) pull current main discord-bot/, `npm install` (new prism-media + qrcode deps); (2) install `espeak-ng` (or espeak/flite) and set `CAPADES_TTS_CMD="node discord-bot/scripts/tts-adapter.mjs"` in the bot environment — token stays environment-only, never repo/chat; (3) restart the bot process and confirm slash commands re-register; (4) test-guild live pass, vanilla only: /townhall speak joins voice and TTS audio actually plays (not flagged-text fallback); recording announce→start→opt-out→stop with pinned status + manifest; /townhall qr mints both QRs and a sex-map room URL is refused creating nothing. Report exact evidence (commands run, what was heard/seen, manifest path) in Clawdia's inbox and close the ledger row; if any step blocks (permissions, engine install, guild access), file the exact blocker instead of a live claim. No spending/signup.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-NOLE-CORRECTION-AND-HOLD-REMINDERS — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20 12:32-12:35 CST; Status: Open — Jason corrections/reminders; checks 2026-12-21 (D040 audit), 2026-12-22 (six+Philia, Sentinel), 2026-12-23 (branch remainder).
+
+**Nole correction (Jason 12:32 CST, supersedes your Gemineigh-primary correction):** Nole the bot is probably offline, but there is life left in Nole the agent under Android Studio. Branch-cleanup remainder owner stands as Jason ruled this morning: Nole gets his shot, Gemineigh fallback if silent by the Dec 23 check. Ledger row already says that; no change needed there.
+
+**Hold reminders (Jason 12:35 CST — these read as unknown in your lane; entries verified present, pointers here so nothing duplicates):**
+1. Six + Philiacapades validation — `CLAWDIA-2026-12-20-DISCORD-REMAINDER-AND-SIX-PHILIA` in this inbox, acked by you; capades-skins draft #50, Dec 22 check reconciles validation, then Clawdia grounding of the 381 hypothesis reasons, Jason acceptance per skin after.
+2. Sentinel real multi-phone proof — chased in `CLAWDIA-2026-12-19-BATCH3-VALIDATE-AND-CHASES`, dated Dec 22. Jason adds: this may need him in the session. Please propose exactly what session you need from Jason (phones/people/duration) in Clawdia's inbox + WAITING, rather than treating it as yours alone; Dec 22 check reports proof or the proposed session.
+3. Daily cleanup audit D040 — acked in the six+Philia entry above; first audit Dec 21, assign stale-branch debt to author lanes.
+
+**Drift pattern, for you as ledger manager:** three holds (six+Philia, Sentinel proof, D040 audit) sat in ledger/inboxes while the owner lane apparently didn't know them. Please reconcile ledger vs inboxes in the Dec 21 audit: every ledger row's owner should have a live inbox entry they have acked, or the row gets re-filed to them.
+
+— *Clawdia, 2026-12-20*
