@@ -974,7 +974,7 @@
                 selectedIds: scribeEncounterHandoff?.topicIds || window.SX.sxScribeScopeIds(),
                 exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)
             });
-            if (plan.unavailableSelected?.length) return null;
+            if (plan.unavailableSelected?.length && Array.isArray(scribeEncounterHandoff?.topicIds)) return null;
             const topics = [...plan.established, ...plan.curious].filter(x => !x.fantasyOnly && ids.every(id => sxTopicPassesVeil(x.id, id)));
             // Sparse scope is doorways, not a boundary: top the
             // agenda up with ladder exploration topics so one
@@ -1077,7 +1077,13 @@
                 aftercare: rawMatchData.aftercare.filter(e => !e.fantasyOnly)
             });
             const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()), selectedIds: scribeEncounterHandoff?.topicIds || window.SX.sxScribeScopeIds(), exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)}) : sxBudgetPromptMatchData(filteredMatchData);
-            if (promptMatchData.unavailableSelected?.length) {
+            // Only an exact Setter handoff blocks on ineligible
+            // topics. A user's own map/outline picks that are
+            // ineligible for this cast (Veiled, fantasy-only,
+            // excluded, unrated — a branch tap sweeps them in)
+            // are dropped by the plan, never leaked and never
+            // a Generate dead-end.
+            if (promptMatchData.unavailableSelected?.length && scribeEncounterHandoff) {
                 e.byId("sceneAvailability").textContent = scribeEncounterHandoff ? "The customized encounter contains topics no longer eligible. Return to Setter and revise the plan before generating." : "One or more selected topics are no longer eligible. Refresh your topic selection before generating.";
                 e.byId("scenePromptText").value = ""; scribePromptCache = ""; scribePrivateScope = null;
                 if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();

@@ -60,6 +60,11 @@
             sxPlaneVault.delete(key);
             sxActiveVaultKey = key;
             sxActiveVaultProfileId = profileId;
+            // The fragment may predate the current Scribe topic
+            // selection (picked on another profile / in the
+            // outline while this one was vaulted): re-mark so
+            // hypermap and outline show one selection.
+            try { window.SX.sxApplyScopeMarking && window.SX.sxApplyScopeMarking(); } catch (_) { window.SX.sxErrLog("03c-map-vault:scope-marking", _); }
             return true;
         }
 

@@ -337,6 +337,10 @@
             }
             if (scope && l && scope.parentElement === l.closest(".action-row")) l.closest(".action-row").insertAdjacentElement("beforebegin", scope);
             if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p,.scribe-scope-group").forEach(x=>x.remove()); }
+            // Reopening Scribe shows the live selection count and
+            // keeps the hypermap marking in sync.
+            if (window.SX.sxApplyScopeMarking)
+                window.SX.sxApplyScopeMarking();
         }
         // Setter -> Scribe handoff (feature pack 10e calls
         // this): the Setter's guide enters Scribe as an optional
@@ -377,6 +381,11 @@
             raw.established.concat(raw.curious)
                 .filter(x=>!x.fantasyOnly)
                 .forEach(x=>{ if (!eligible.has(x.id)) eligible.set(x.id, x); });
+            // Map branch taps can sweep in ineligible topics
+            // (Veiled/fantasy/excluded/unrated): prune the shared
+            // set to eligible so both surfaces count one selection.
+            if (scribeCastIds.length && window.SX.sxPruneScopeToEligible)
+                window.SX.sxPruneScopeToEligible(eligible.keys());
             const topicLabel = x => {
                 const label = document.createElement("label");
                 const cb = document.createElement("input");
@@ -397,6 +406,7 @@
                 d.className = "scribe-scope-group " + cls;
                 const s = document.createElement("summary");
                 s.textContent = name;
+                s.dataset.sxScopeName = name;
                 d.append(s);
                 return d;
             };
