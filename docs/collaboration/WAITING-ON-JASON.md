@@ -2,11 +2,11 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-19 (Clawdia). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason. Case-first + Steward Phase A+B landed 2026-12-17, Sex/Nous carries landed, Batch 2 closed, Batch 5 implemented, Oikos hybrid validated; fresh package 2026-12-19_1842 built/hosted 2026-12-19 from current main incl. Batch 3 + MCP recipient queues (16/16 gates, skin-sync 27/27, MD5 bc566013b4ccbf0cc5d0099913601ea5); supersedes 1025/1815, do not pull those. LiveKit loader/Batch 6/Sentinel ride next package.
+Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason. Case-first + Steward Phase A+B landed 2026-12-17, Sex/Nous carries landed, Batch 2 closed, Batch 5 implemented, Oikos hybrid validated; fresh package 2026-12-19_1842 built/hosted 2026-12-19 from current main incl. Batch 3 + MCP recipient queues (16/16 gates, skin-sync 27/27, MD5 bc566013b4ccbf0cc5d0099913601ea5); supersedes 1025/1815, do not pull those. LiveKit loader/Batch 6/Sentinel ride next package.
 
 ## Needs you now
 
-- **Deploy pull** -- fresh package 2026-12-19_1842 hosted, MD5 command in chat; one pull. Do not pull stale 1025/1815/2353. Link expires 2026-12-22 00:42 UTC.
+- **Deploy pull** -- latest packaged build handed to Jason in chat (2026-12-20_0956 spacing/selector); picker-default and Companion MCP-setup changes landed on main after it and ride the next package, agents to build. Do not pull Dec 19 packages.
 
 ## Someday — no clock on any of these
 
