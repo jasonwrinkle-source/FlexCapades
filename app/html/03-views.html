@@ -134,8 +134,9 @@
 <div class="gw-drawer-backdrop" id="gwGuideDrawerBackdrop" hidden></div>
 <section aria-labelledby="gwGuideDrawerTitle" class="safety-card gw-drawer guide-drawer" id="gwGuideDrawerPanel" aria-hidden="true" inert>
 <div class="gw-drawer-head"><h3 id="gwGuideDrawerTitle">Play-by-play &amp; scene guide</h3><button type="button" class="gw-drawer-close" id="gwGuideDrawerClose" aria-label="Close play-by-play and scene guide" title="Close the play-by-play and scene guide drawer." data-ui-tooltip="Close the guide drawer.">×</button></div>
-<section aria-labelledby="gwDomPanelTitle" class="safety-card gw-dom-panel" hidden="" id="gwDomPanel">
+<section aria-labelledby="gwDomPanelTitle" class="safety-card gw-dom-panel" id="gwDomPanel">
 <h3 id="gwDomPanelTitle">Play-by-play</h3>
+<p class="safety-status" id="gwDomEmpty">No guide queued yet — queue a scene guide below and the play-by-play (now/next, scene clock, Start/Pause/Stop, coming-up steps) appears here. No room needs to be live for this.</p>
 <div class="gw-dom-grid">
 <div class="gw-dom-now">
 <span class="gw-live-label">Now</span>
@@ -152,7 +153,7 @@
 <strong class="gw-dom-activity" id="gwSceneClock">0:00</strong>
 <span class="gw-dom-note" id="gwPulseStatus">Check-in pulse: not armed.</span>
 <div class="safety-row">
-<button class="action-btn primary" id="gwPlayBtn" type="button" title="Start playback." data-ui-tooltip="Start playback.">Start playback</button>
+<button class="action-btn primary" disabled="" id="gwPlayBtn" type="button" title="Start playback." data-ui-tooltip="Start playback.">Start playback</button>
 <button class="action-btn" disabled="" id="gwPauseBtn" type="button" title="Pause playback; you can resume from here." data-ui-tooltip="Pause playback; you can resume from here.">Pause</button>
 <button class="action-btn" disabled="" id="gwStopBtn" type="button" title="Stop the current generation or playback." data-ui-tooltip="Stop the current generation or playback.">Stop</button>
 </div>
@@ -168,7 +169,7 @@
 <!-- Review revised guide commented out (Jason, 2026-12-18): nobody does mid-session AI revised-guide review; code kept dormant. Reorder topics in Setter; plain guide queues from clipboard/box. <button class="action-btn" id="gwImportStewardBtn" type="button" title="Review a revised guide: paste an AI reply, see what changed against the current guide, then hot-swap it (timer and journal kept) or replace it. Queue scene guide below skips review and queues a plain timed guide directly." data-ui-tooltip="Review what changed before a revised guide replaces the current one.">Review revised guide…</button> -->
 </div>
 <label class="gw-guide-label" for="gwGuideInput" title="Plain timed guide, one step per line. Queue scene guide loads it directly." data-ui-tooltip="Plain timed guide — queues directly.">Scene guide text</label>
-<textarea id="gwGuideInput" placeholder="[00:00-05:00] Warm-up — …" rows="1" style="min-height:34px"></textarea>
+<textarea id="gwGuideInput" placeholder="[00:00-05:00] Warm-up — …" rows="4"></textarea>
 <div class="safety-row">
 <button class="action-btn primary" id="gwGuideQueueBtn" type="button" title="Queue this plain timed guide directly." data-ui-tooltip="Queue this timed guide directly.">Queue scene guide</button>
 <button class="action-btn" id="gwGuideClearBtn" type="button" title="Clear the loaded scene guide." data-ui-tooltip="Clear the loaded scene guide.">Clear guide</button>

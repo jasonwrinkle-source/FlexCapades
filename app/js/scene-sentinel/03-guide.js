@@ -214,10 +214,12 @@
       // a flag yet.
       var mtCtxLive = (typeof window.SX.sxZeroProfileActive === "function") ? window.SX.sxZeroProfileActive() : false;
       gwGuideStatus.textContent = g.steps.length
-        ? (guideIsMapTalk() ? "Talk outline queued: " : "Scene guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Press Start playback " + (guideIsMapTalk() ? "when the talk begins." : "in the Dom panel when the scene begins.")
+        ? (guideIsMapTalk() ? "Talk outline queued: " : "Scene guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Press Start playback " + (guideIsMapTalk() ? "when the talk begins." : "in the play-by-play above when the scene begins.")
         : (mtCtxLive ? "No talk outline queued — generate one in the Setter first." : "No scene guide queued.");
     }
-    if (gwDomPanel) gwDomPanel.hidden = !g.steps.length;
+    if (gwDomPanel) gwDomPanel.hidden = false; /* always visible in Guide drawer: empty state explains itself (Jason 2026-12-20) */
+    var gwDomEmpty = SexcapadesRuntime.DOM.byId("gwDomEmpty"); if (gwDomEmpty) gwDomEmpty.hidden = !!g.steps.length;
+    if (gwPlayBtn && !g.steps.length) gwPlayBtn.disabled = true;
     renderGuidePlayback();
   }
   function renderGuidePlayback() {
