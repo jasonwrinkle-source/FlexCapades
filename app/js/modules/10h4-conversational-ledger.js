@@ -56,6 +56,8 @@
                         byTopic: {}, suggested: {} },
                     movement: { byTopic: {}, totals: {} },
                     repair: { total: 0, byTopic: {} },
+                    pause: { paused: false, since: 0, count: 0,
+                        totalMs: 0 },
                     activity: { paceVotes: 0, comments: 0, floorClaims: 0,
                         sharedRatingChanges: 0, repairSignals: 0 },
                     lastVisibleResponseAt: 0
@@ -257,6 +259,38 @@
                     }
                     return changed;
                 }
+                function pausedMs(now) {
+                    return L.pause.totalMs + (L.pause.paused
+                        ? Math.max(0, now - L.pause.since) : 0);
+                }
+                function effectiveMs(from, now) {
+                    // Elapsed excluding paused time: room and
+                    // silence clocks hold while paused, so thinking
+                    // time is never read as silence.
+                    var paused = pausedMs(now);
+                    if (L.pause.paused && L.pause.since < from)
+                        paused -= Math.max(0, from - L.pause.since);
+                    // Pauses wholly before `from` are already in
+                    // totalMs; approximate by capping at span.
+                    return Math.max(0, (now - from) -
+                        Math.min(paused, Math.max(0, now - from)));
+                }
+                function recordPause(ev) {
+                    ev = ev || {};
+                    if (L.pause.paused || !bump()) return false;
+                    L.pause.paused = true;
+                    L.pause.since = num(ev.at) || Date.now();
+                    L.pause.count += 1;
+                    return true;
+                }
+                function recordResume(ev) {
+                    ev = ev || {};
+                    if (!L.pause.paused || !bump()) return false;
+                    var at = num(ev.at) || Date.now();
+                    L.pause.totalMs += Math.max(0, at - L.pause.since);
+                    L.pause.paused = false; L.pause.since = 0;
+                    return true;
+                }
                 function recordRepair(ev) {
                     // Explicit control only. No inferred confusion,
                     // no content, sender never stored.
@@ -338,7 +372,7 @@
                     return {
                         kind: "conversational_counters",
                         room_skin: roomSkin,
-                        room_seconds: Math.max(0, Math.round((now - startedAt) / 1000)),
+                        room_seconds: Math.max(0, Math.round(effectiveMs(startedAt, now) / 1000)),
                         truncated: L.truncated,
                         steering: {
                             focus_by_source: Object.assign({}, L.steering.focusBySource),
@@ -360,9 +394,9 @@
                         silence: {
                             current_topic_id: L.focus ? L.focus.topicId : null,
                             seconds_since_focus: L.focus
-                                ? Math.max(0, Math.round((now - L.focus.at) / 1000)) : null,
+                                ? Math.max(0, Math.round(effectiveMs(L.focus.at, now) / 1000)) : null,
                             seconds_since_last_visible_response: L.lastVisibleResponseAt
-                                ? Math.max(0, Math.round((now - L.lastVisibleResponseAt) / 1000))
+                                ? Math.max(0, Math.round(effectiveMs(L.lastVisibleResponseAt, now) / 1000))
                                 : null,
                             first_visible_response_seconds: firstResponses,
                             note: "Timing only. Silence is not a position; a private response is invisible here, so elapsed time never means refusal."
@@ -393,6 +427,14 @@
                             by_topic: Object.assign({}, L.repair.byTopic),
                             revisits: L.revisits,
                             note: "Explicit say-that-again signals only; nothing inferred from content."
+                        },
+                        pause: {
+                            paused: L.pause.paused,
+                            count: L.pause.count,
+                            total_seconds: Math.round(pausedMs(now) / 1000),
+                            current_seconds: L.pause.paused
+                                ? Math.round((now - L.pause.since) / 1000) : 0,
+                            note: "Anyone may pause the facilitator to think; the pauser or the host resumes with a one-line recap. Room and silence clocks hold while paused. Count and duration only — never who paused or why."
                         },
                         unasked: {
                             agenda_never_focused: neverFocused,
@@ -431,6 +473,8 @@
                         pace_votes: s.activity_counters.paceVotes,
                         shared_rating_changes: s.activity_counters.sharedRatingChanges,
                         repair_signals: s.repair.explicit_signals,
+                        pause_count: s.pause.count,
+                        pause_seconds: s.pause.total_seconds,
                         agenda_never_focused_count: s.unasked.agenda_never_focused.length,
                         suggested_never_focused_count: s.unasked.suggested_never_focused.length,
                         first_response_count: first.length,
@@ -488,6 +532,12 @@
                         (s.unasked.suggested_never_focused.join(", ") || "none") +
                         "; vetoed count " + s.unasked.vetoed_count +
                         " (never resurface a vetoed topic).");
+                    lines.push("Pause: " + (s.pause.paused
+                        ? "PAUSED for " + s.pause.current_seconds +
+                            "s — hold your place, say nothing new until resumed; on resume give a one-line recap of your last point, then continue."
+                        : "not paused") + "; pauses " + s.pause.count +
+                        ", total paused " + s.pause.total_seconds + "s. " +
+                        s.pause.note);
                     lines.push("Activity counters (not emotion): pace votes " +
                         s.activity_counters.paceVotes + ", comments " +
                         s.activity_counters.comments + ", floor claims " +
@@ -503,6 +553,8 @@
                     recordNudge: recordNudge,
                     recordMovement: recordMovement,
                     recordRepair: recordRepair,
+                    recordPause: recordPause,
+                    recordResume: recordResume,
                     recordProposed: recordProposed,
                     recordVisibleResponse: recordVisibleResponse,
                     snapshotAgenda: snapshotAgenda,

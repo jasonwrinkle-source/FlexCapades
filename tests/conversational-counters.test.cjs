@@ -167,3 +167,33 @@ assert.ok(methodology.includes("<strong>Conversational counters.</strong>"),
 assert.ok(methodology.includes("never as emotion"));
 
 console.log("conversational-counters: all checks pass");
+
+// Pause (Jason 2026-12-20): anyone pauses, clocks hold, counters only.
+{
+  const p = Ledger.create({ roomSkin: "questcapades",
+    agendaTopicIds: ["alpha"], startedAt: t0 });
+  p.recordFocus({ topicId: "alpha", skin: "questcapades", source: "host", at: t0 });
+  assert.strictEqual(p.recordPause({ at: t0 + 10000 }), true);
+  assert.strictEqual(p.recordPause({ at: t0 + 11000 }), false);
+  let ps = p.summary(t0 + 40000, { admitted: [] });
+  assert.strictEqual(ps.pause.paused, true);
+  assert.strictEqual(ps.pause.count, 1);
+  assert.strictEqual(ps.pause.current_seconds, 30);
+  assert.strictEqual(ps.silence.seconds_since_focus, 10);
+  assert.strictEqual(ps.room_seconds, 10);
+  assert.match(p.text(t0 + 40000, {}), /PAUSED/);
+  assert.strictEqual(p.recordResume({ at: t0 + 40000 }), true);
+  ps = p.summary(t0 + 50000, { admitted: [] });
+  assert.strictEqual(ps.pause.paused, false);
+  assert.strictEqual(ps.pause.total_seconds, 30);
+  assert.strictEqual(ps.silence.seconds_since_focus, 20);
+  const co = p.closeOut(t0 + 50000);
+  assert.strictEqual(co.pause_count, 1);
+  assert.strictEqual(co.pause_seconds, 30);
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  assert.match(room, /data-room-pause/);
+  assert.match(room, /pauseCommandOf/);
+  assert.match(room, /one-line recap/);
+  assert.match(read("site-tree/public_html/hosted/api/relay.php"),
+    /pause_request.*pause_state/);
+}

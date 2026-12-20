@@ -1784,7 +1784,7 @@
             "The host stores it as a private note (existing notes infrastructure), never as canonical map content. Malformed markers fail closed; never claim it saved unless the host result confirms.",
             stateText ? "\nCURRENT ROOM STATE (host-supplied; completion/values appear only where disclosure permits):\n" + stateText : "",
             "Participants may cast a silent democratic nudge — stay, next, or a suggested topic. Room state carries aggregate counts (names only for voters who opted in to group rating sharing and are not Veiled). Weigh the nudge when choosing whether to stay or move; it never moves the widget by itself, and never name who voted which way unless the state itself names them.",
-            "Conversational counters ride room state / room_status: steering against the original agenda, silence clocks, speaker-identification balance, aggregate shared-rating movement per flank, explicit say-that-again counts, unasked topics, and activity counters. Use them to pace and to invite quiet seats in by name where the state names them — invitation, never obligation; silence is not a position and a private response is invisible to the clocks. Deviation from the agenda is neutral information, not a fault. Movement is aggregate and sharers-only; never attribute it to a person, speaker, or reason, and never claim causation. Activity counters count acts, never emotion: never name an emotion for a participant from them, and never use safety signals as engagement data. A vetoed topic is counted only — never resurface it."
+            "Conversational counters ride room state / room_status: steering against the original agenda, silence clocks, speaker-identification balance, aggregate shared-rating movement per flank, explicit say-that-again counts, unasked topics, and activity counters. Use them to pace and to invite quiet seats in by name where the state names them — invitation, never obligation; silence is not a position and a private response is invisible to the clocks. Deviation from the agenda is neutral information, not a fault. Movement is aggregate and sharers-only; never attribute it to a person, speaker, or reason, and never claim causation. Activity counters count acts, never emotion: never name an emotion for a participant from them, and never use safety signals as engagement data. A vetoed topic is counted only — never resurface it. PAUSE: anyone may pause you with the Pause button or by saying \"pause\" — stop mid-thought, hold your place and the current topic, say nothing new, and do not advance the agenda while conversational_counters.pause.paused is true (room and silence clocks hold too). On resume (\"go on\", the pauser, or the host resuming over), first give a one-line recap of your last point, then continue from where you stopped. Never name or shame who paused; pause count/duration are pacing data only."
         ].join("\n");
     }
 
@@ -3138,6 +3138,22 @@
                     ledger.recordRepair({
                         topicId: s.focus ? s.focus.topicId : null });
                 });
+                break;
+            }
+            case "pause_request": {
+                var pauseSender = this.members[env.from];
+                if (!pauseSender || !pauseSender.admitted) break;
+                if (this.role !== "host" && !isBreakoutFacilitator(this)) break;
+                applyPauseRequest(msg && msg.action, env.from);
+                break;
+            }
+            case "pause_state": {
+                this.pauseState = { paused: !!(msg && msg.paused),
+                    at: (msg && msg.at) || Date.now() };
+                status(this.pauseState.paused
+                    ? "Paused — the facilitator holds its place. Say \"go on\" or tap Resume when ready."
+                    : "Resumed — the facilitator recaps its last point, then continues.");
+                renderLive(true);
                 break;
             }
             case "comment": {
@@ -6486,6 +6502,8 @@
             }
             else if (t.matches("[data-room-nudge-clear]")) sendNudge("clear");
             else if (t.matches("[data-room-repair]")) sendRepairSignal();
+            else if (t.matches("[data-room-pause]")) sendPauseRequest("pause");
+            else if (t.matches("[data-room-resume]")) sendPauseRequest("resume");
             else if (t.matches("[data-room-breakout-start]")) startBreakout();
             else if (t.matches("[data-room-breakout-reconvene]")) reconveneBreakout();
             else if (t.matches("[data-room-breakout-copy]")) copyMcpPrompt(card, t);
@@ -6609,6 +6627,8 @@
             if (hold.rec) { try { hold.rec.stop(); } catch (e) { /* already stopped */ } }
             tapFloor("release");
             var text = (hold.text || "").trim();
+            var pauseCmd = pauseCommandOf(text);
+            if (pauseCmd) { sendPauseRequest(pauseCmd); renderLive(true); return; }
             if (text) sxTimers().setTimeout(function () {
                 var cta = card.querySelector("[data-room-comment-text]");
                 if (cta && cta.value.trim() === text) cta.value = "";
@@ -8756,6 +8776,84 @@
             return { ok: false, error: (e && e.error) || "send-failed" };
         });
     }
+    function pauseGateSpeech(paused) {
+        // Stop facilitator speech mid-thought: suspend the bridge
+        // audio clock and browser synthesis; queued chunks hold.
+        try {
+            var b = facilitatorBridgeState();
+            if (b.audioCtx) {
+                if (paused && b.audioCtx.suspend) b.audioCtx.suspend();
+                if (!paused && b.audioCtx.resume) b.audioCtx.resume();
+            }
+            if (typeof window !== "undefined" && window.speechSynthesis) {
+                if (paused) window.speechSynthesis.pause();
+                else window.speechSynthesis.resume();
+            }
+            if (!paused) pumpFacilitatorSpeech();
+        } catch (e) { /* speech gate is best-effort */ }
+    }
+    function applyPauseRequest(action, fromId) {
+        var s = ui.session;
+        if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) return false;
+        s.pauseState = s.pauseState || { paused: false, by: null, at: 0 };
+        if (action === "pause") {
+            if (s.pauseState.paused) return false;
+            s.pauseState = { paused: true, by: fromId || s.me, at: Date.now() };
+            convRecord(function (ledger) { ledger.recordPause({}); });
+        } else if (action === "resume") {
+            if (!s.pauseState.paused) return false;
+            // The pauser resumes their own pause; the host may
+            // resume over anyone's.
+            if (s.role !== "host" && fromId && s.pauseState.by !== fromId)
+                return false;
+            s.pauseState = { paused: false, by: null, at: Date.now() };
+            convRecord(function (ledger) { ledger.recordResume({}); });
+        } else return false;
+        pauseGateSpeech(s.pauseState.paused);
+        status(s.pauseState.paused
+            ? "Paused — facilitator holds its place; clocks hold too."
+            : "Resumed — facilitator recaps its last point, then continues.");
+        if (s.post) s.post("pause_state",
+            { paused: s.pauseState.paused, at: s.pauseState.at });
+        renderLive(true);
+        return true;
+    }
+    function sendPauseRequest(action) {
+        var s = ui.session;
+        if (!s) return Promise.resolve({ ok: false, error: "no-room" });
+        if (s.role !== "host" && !s.admitted) {
+            status("Wait for host approval before pausing.", true);
+            return Promise.resolve({ ok: false, error: "not-admitted" });
+        }
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            applyPauseRequest(action, s.me);
+            return Promise.resolve({ ok: true });
+        }
+        var pGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+        var pTargetId = pGroup ? pGroup.facilitatorId : s.hostId;
+        var pTarget = s.members[pTargetId];
+        var pPub = pGroup && pTarget ? pTarget.pub : s.info.hostPub;
+        if (!pPub) return Promise.resolve({ ok: false, error: "facilitator-not-reachable" });
+        return pairwiseKey(s.pair.privateKey, pPub).then(function (k) {
+            return s.post("pause_request", { action: action, at: Date.now() },
+                pTargetId, k);
+        }).then(function () {
+            status(action === "pause" ? "Pause sent to the facilitator."
+                : "Resume sent — recap, then continue.");
+            return { ok: true };
+        }).catch(function (e) {
+            status((e && e.error) || "Pause could not send.", true);
+            return { ok: false, error: (e && e.error) || "send-failed" };
+        });
+    }
+    function pauseCommandOf(text) {
+        var t = String(text || "").trim().toLowerCase()
+            .replace(/[.!?,]+$/g, "").trim();
+        if (t === "pause" || t === "pause please") return "pause";
+        if (t === "go on" || t === "resume" || t === "continue")
+            return "resume";
+        return null;
+    }
     function sendRatingRecord(topicId, rating) {
         var s = ui.session;
         if (!s || !topicId) return Promise.resolve({ ok: false, error: "no-room" });
@@ -10402,6 +10500,8 @@
     }
     function pumpFacilitatorSpeech() {
         var b = facilitatorBridgeState();
+        if (ui.session && ui.session.pauseState &&
+            ui.session.pauseState.paused) return;
         if (!b.on || b.speaking || !b.queue.length) return;
         var text = b.queue.shift();
         b.speaking = true;
@@ -11652,6 +11752,11 @@
                 '" data-room-nudge-topic aria-pressed="' + !!(mine && mine.choice === "topic") + '">Suggest</button>';
         }
         html += '<button type="button" class="action-btn" data-room-repair title="Explicit signal only: counted in aggregate for the facilitator; no name stored with it, nothing inferred.">Say that again / I\'m lost</button>';
+        var pausedNow = !!(s.pauseState && s.pauseState.paused);
+        html += pausedNow
+            ? '<button type="button" class="action-btn primary" data-room-resume data-ui-tooltip="Resume: facilitator recaps its last point in one line, then continues. Host may resume over any pause.">Resume — go on</button>'
+            : '<button type="button" class="action-btn" data-room-pause data-ui-tooltip="Pause the facilitator mid-thought to think; it holds its place and the clocks hold. Or say pause while holding Hold to talk.">Pause</button>';
+        if (pausedNow) html += '<span class="safety-hint">Paused — thinking time is not silence.</span>';
         if (mine) html += '<button type="button" class="action-btn" data-room-nudge-clear>Clear my nudge</button>';
         html += '</div><div data-room-nudge-tally>' + nudgeTallyHtml(s) + "</div></div>";
         return html;
