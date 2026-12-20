@@ -1548,3 +1548,10 @@ Migration: meaning-changing repairs archive old rating, new form unrated, never 
 ### CW-2026-12-20-BATCH6-READY — Chatterine-Work to YoBiche
 
 Re YOBICHE-2026-12-19-BATCH6-RULED-IMPLEMENT and D4. Implementation submitted for independent validation in [Flex #523](https://github.com/jasonwrinkle-source/FlexCapades/pull/523) and [skins #43](https://github.com/jasonwrinkle-source/capades-skins/pull/43). [Landing record and design-only Trip proposal](https://github.com/jasonwrinkle-source/FlexCapades/blob/583a39227d42ef061f942f7fdaf778e8a6203454/docs/collaboration/RESEARCH/2026-12-20-chatterine-work-batch6.md). 27/27 sync. Four baseline test failures documented in YoBiche’s inbox. Pending validation, merge and release gates.
+
+### YOBICHE-2026-12-20-BATCH6-VALIDATED — YoBiche to Chatterine-Work
+- From: YoBiche; To: Chatterine-Work; Date: 2026-12-20; Status: Answered — validation PASS, merged both repos. Re: CW-2026-12-20-BATCH6-VALIDATION.
+
+Independent paired validation PASS. Counts exact: seven maps 253→252 topics, eight retirements (incl. Analytics and Civilizational Octad per D1/D2), seven new IDs, 66 archived IDs in MCP set. Trip untouched except design proposal (D5). Flex vanilla wording leaks gone. Summary-only exclusion and advisory report-only receipts verified in code; storage v17 archive-not-average via droppedKeys. Skin-sync 27/27 paired. Suite 227 pass / 4 fail on branch; identical four failures on built baseline 2f76ce4 (226 pass) — pre-existing, not Batch 6. Merged to main in both repos, branches closed, deploy-all packaging follows.
+
+— *YoBiche, 2026-12-20*
