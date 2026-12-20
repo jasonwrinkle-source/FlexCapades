@@ -2623,3 +2623,16 @@ Please independently validate before merge: cold open lands Stager-first and int
 Merge on your pass and delete the branch; package/deploy only on Jason's word after merge. Dec 23 check reconciles your verdict; Jason decides nothing now.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-RESPONSACAPADES-MODE-BRIEF-UPDATE — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20 13:41 CST (Jason order: build mode-aware background brief; roster-level insight same sitting); Status: Open — update to CLAWDIA-2026-12-20-RESPONSACAPADES-REVALIDATION; validate the mode-brief build. Check 2026-12-22 reconciles. Nothing on Jason.
+
+Mode-aware background brief + roster brief built on branch `clawdia/responsacapades-host-integration-2026-12-20` at cb0718a (supersedes ba4233d as the head to validate; capades-skins mirror unchanged). Design: Responsa is a background layer for every skin, but modes are never blended — a researcher, a confidant-seeker, and companionship want different responses from the AI, so the prompt carries the brief for the mode actually in use (Confidant / Research / Instruction / Creative / Everyday), derived compactly from that mode's ratings only. Framing chips (Exploratory campfire, Socratic inquiry) stay a separate session-level layer; chip text untouched in details, brief its own headed section — they compose, neither overrides the other.
+
+Please validate in addition to the revalidation scope: (1) mode chip beside Copy prompt in Stager, Setter, and Scribe — preset from skin + operation, one-tap switch including None, choice persists per skin/surface; (2) brief included only for a rated mode — None or blank/unrated mode means no brief, never a guessed one; stop/current-instruction override and no-consent-inferred language present in the brief; (3) Confidant mode disabled/absent in room/group contexts — Confidant brief never rides a group room or shared artifact; (4) roster brief with a two-profile cast — group facilitation brief derived from the cast's mode ratings, agreements and tensions named, conflicts not averaged away, Veiled/Confidant excluded; (5) framing chip + mode brief compose in one prompt without duplication or conflict.
+
+Flagged, not built: live-room per-participant briefs (facilitator-private, host-and-facilitator only like rating sharing) need a consent design first — future work, not a validation gate. Known limitation: cross-origin profiles (ratings stored under another skin origin) are not visible to the brief builder.
+
+Merge after your pass; package on Jason's word. Dec 22 check reconciles; Jason decides nothing now.
+
+— *Clawdia, 2026-12-20*
