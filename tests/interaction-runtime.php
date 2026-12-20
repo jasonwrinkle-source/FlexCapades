@@ -84,7 +84,7 @@ foreach (['hidden-canary','reply-canary',$a['reader'],$a['recipient_code']] as $
 check_ix(events_ix($private+['ack_through'=>1])['events']===[]);
 write_ix($private+['op'=>'dismiss','request_id'=>'gone','id'=>'clue','expected_revision'=>1]);
 check_ix(get_cards($a)['recipient']===[]);
-$poll=['kind'=>'allocation','release'=>'together','rows'=>['East','West'],'budget'=>4,
+$poll=['kind'=>'allocation','release'=>'together','expected_count'=>2,'rows'=>['East','West'],'budget'=>4,
     'id'=>'route','text'=>'Pick a route','title'=>'Route']+$card;
 write_ix($party+$poll);
 $vote=['audience'=>'party','id'=>'route','disclose_to'=>'party','answer'=>[1,3]]+$answer;
@@ -97,7 +97,7 @@ ix_phone($a+['request_id'=>'again']+$vote);
 ix_phone($b+['answer'=>[4,0]]+$vote);
 check_ix(events_ix($party)['events']===[]);
 check_ix(get_cards($host)['party'][0]['pending_count']===2);
-write_ix($party+['id'=>'route','op'=>'close','request_id'=>'finish','expected_revision'=>1,'expected_count'=>2]);
+write_ix($party+['id'=>'route','op'=>'close','request_id'=>'finish','expected_revision'=>1]);
 check_ix(count(get_cards($host)['party'][0]['released'])===2);
 check_ix(count(events_ix($party)['events'][0]['answers'])===2);
 refused(fn()=>ix_phone($host+$vote));
@@ -108,14 +108,14 @@ check_ix(write_ix(array_reverse($party+$map))['revision']===1);
 refused(fn()=>write_ix(['op'=>'update','expected_revision'=>1,'request_id'=>'bounds','points'=>[[0,101],[0,0]]]+$party+$map));
 check_ix(write_ix(['op'=>'update','expected_revision'=>1,'request_id'=>'edit','title'=>'Revised']+$party+$map)['revision']===2);
 refused(fn()=>write_ix(['op'=>'update','expected_revision'=>1,'request_id'=>'late']+$party+$map));
-write_ix(['id'=>'second','request_id'=>'newPoll']+$party+$poll);
+write_ix(array_merge($party,$poll,['id'=>'second','request_id'=>'newPoll','expected_count'=>3]));
 ix_phone(['id'=>'second','request_id'=>'secondAnswer']+$a+$vote);
 cap_store_update('rooms',function(&$store){
     $r=&$store['rooms']['session']; $r['participants']['seats'][0]['anonymous']=true; ix_prune($r);
 });
 refused(fn()=>ix_phone(['id'=>'second','request_id'=>'hidden']+$a+$vote));
 ix_phone(['id'=>'second','request_id'=>'onlyOne']+$b+$vote);
-write_ix($party+['id'=>'second','op'=>'close','request_id'=>'closeSecond','expected_revision'=>1,'expected_count'=>3]);
+write_ix($party+['id'=>'second','op'=>'close','request_id'=>'closeSecond','expected_revision'=>1,'expected_count'=>2]);
 check_ix(get_cards($host)['party'][2]['released']===[]);
 cap_store_update('rooms',function(&$store){
     $r=&$store['rooms']['session'];

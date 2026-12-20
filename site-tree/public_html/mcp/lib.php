@@ -1653,7 +1653,7 @@ function cap_tabletop_sync_state(array $room): array {
         $d=$room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
         $state=$d==='approve'?'host_approved_queued':($d===null?'posted_pending_host_ack':'rejected');
     }
-    return ['state'=>$state,'posted_count'=>$posted,'delivered_count'=>$delivered,
+    return ['state'=>$state,'posted_count'=>$posted,'host_approved_count'=>$delivered,
         'rejected_count'=>$rejected,'response_count'=>count($responses),
         'responses_pending_pickup'=>count(array_filter($responses,function($r){return empty($r['picked_up']);})),
         'latest'=>$latest===null?null:['seq'=>$latest['seq']??null,

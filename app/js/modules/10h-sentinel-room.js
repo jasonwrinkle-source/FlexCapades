@@ -12565,7 +12565,7 @@
                     html += '<p>Shared answer · '+esc(Array.isArray(answer) ? answer.map(function (v,i) {return c.rows[i]+" "+v;}).join(", ") : answer)+'</p>';
                 });
                 if (c.release === "together" && c.status === "open")
-                    html += '<p>Release together when everyone has answered, or on host override. '+Number(c.pending_count||0)+' answered so far; answers stay hidden until release. You can withdraw until then.</p>';
+                    html += '<p>Release together when everyone has answered, or on host override. '+Number(c.pending_count||0)+(c.expected_count?' of '+Number(c.expected_count):'')+' answered so far; answers stay hidden until release. You can withdraw until then.</p>';
                 if (open && scope === "party" && (c.release === "together" || !c.reply_key) && x.session.veil) {
                     html += '<p>Sharing is disabled while Veiled.</p>';
                 } else if (open) {

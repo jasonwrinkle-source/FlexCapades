@@ -88,6 +88,13 @@ function ix_body(array $args, bool $private): array {
     $mode = $args['release'] ?? 'immediate';
     ix_require(in_array($mode, ['immediate','together'],true));
     $body['release'] = $mode;
+    if ($mode === 'together') {
+        // Quorum is fixed at create, never asserted at close: reveal
+        // only when this many have answered (Jason ruling 2026-12-19).
+        $expected = $args['expected_count'] ?? null;
+        ix_require(is_int($expected) && $expected >= 2);
+        $body['expected_count'] = $expected;
+    }
     if ($kind === 'map') {
         // Bounded coordinates only. No external URLs, uploaded markup or HTML.
         $points = $args['points'] ?? [];
@@ -193,7 +200,7 @@ function ix_write(array &$stream, array $a, string $actor, bool $phone, bool $pr
                         // Jason ruling: reveal only when all expected
                         // have answered, or on explicit host override.
                         // Pending count was visible; content never was.
-                        $expected = $a['expected_count'] ?? null;
+                        $expected = $item['body']['expected_count'] ?? null;
                         $allAnswered = is_int($expected) && $expected >= 2
                             && count($answers) >= $expected;
                         $override = ($a['host_override'] ?? null) === true;
@@ -375,15 +382,15 @@ function ix_tools(array $binding): array {
                 'required'=>['sender','iv','ct'],'additionalProperties'=>false],
             'reply_key'=>['type'=>'string','description'=>'Public reply key supplied by local bridge only.'],
             'op'=>['type'=>'string','enum'=>['create','update','close','dismiss','status']],
-            'expected_count'=>['type'=>'integer','minimum'=>2,'description'=>'Together release: reveal only when this many have answered.'],
-            'host_override'=>['type'=>'boolean','description'=>'Together release: explicit host override of all-answered.'],
+            'expected_count'=>['type'=>'integer','minimum'=>2,'description'=>'Together release: required at create; reveal only when this many have answered. Fixed at create, cannot be lowered at close.'],
+            'host_override'=>['type'=>'boolean','description'=>'Together release: set only when the host explicitly instructed an override in the room.'],
             'id'=>['type'=>'string'],'request_id'=>['type'=>'string'],
             'expected_revision'=>['type'=>'integer','minimum'=>0],
             'kind'=>['type'=>'string','enum'=>['card','dashboard','timeline','map','question','choice','allocation','discovery']],
             'title'=>['type'=>'string'],'text'=>['type'=>'string'],
             'rows'=>['type'=>'array','items'=>['type'=>'string'],'maxItems'=>16],
             'release'=>['type'=>'string','enum'=>['immediate','together'],
-                'description'=>'Party only. Together holds voluntary answers until close, then publishes them simultaneously if at least two remain.'],
+                'description'=>'Party only. Together holds voluntary answers hidden (pending count visible, content never) and publishes them simultaneously only when expected_count have answered, or on explicit host-instructed override.'],
             'points'=>['type'=>'array','maxItems'=>16,'description'=>'Optional map positions. One [x,y] percentage pair per row, measured from upper left.',
                 'items'=>['type'=>'array','minItems'=>2,'maxItems'=>2,
                     'items'=>['type'=>'integer','minimum'=>0,'maximum'=>100]]],
