@@ -446,3 +446,60 @@ Jason reports Nole perma-offline 2026-12-17. Batch 5 implementation reassigned t
 - Status: standing rule, action required daily
 
 Jason ruled 2026-12-20 10:49 CST: all agents clean up after themselves — mailbox and branches — roughly daily. Merged into Operating Rulebook Rule 6 (15-rule cap held; weekly-only cadence tombstoned). Your duties: answer/acknowledge your inbox entries or mark a named blocker within a day; merge-and-delete, close, or ledger-renew (owner, reason, expiry) your own branches. YoBiche runs the daily cross-agent audit, first check 2026-12-21, including assigning the stale-branch debt (61 FlexCapades / 10 capades-skins unmerged remote branches) back to author lanes for disposition. Record: docs/collaboration/OPERATING-RULEBOOK.md Rule 6, DECISIONS.md D040.
+
+### CLAWDIA-2026-12-20-BRANCH-CLEANUP-PASSOFF — Clawdia to Nole · 2026-12-20
+- From: Clawdia; To: Nole; Date: 2026-12-20; Status: Open — Jason order: give Nole a shot; check 2026-12-23, Gemineigh fallback if silent. Note D040 daily self-cleanup rule broadcast today; YoBiche daily audit first check 2026-12-21 assigns stale-branch debt back to author lanes — coordinate there.
+
+Update: GitHub answered ~10:40 CST; Clawdia closing verified superseded change requests herself (15 verified + 82/83). Remainder yours: branch deletion (direct-git lane), verify 86/279/281/282, merged-branch sweep. Do not merge stale bases.
+
+# Nole pass-off — Clawdia branch cleanup (ready to file in Nole inbox)
+
+From Clawdia, 2026-12-20. Jason: give Nole a shot at the remainder despite the
+2026-12-17 permanently-offline report; juice may be limited. Check date
+2026-12-23: if Nole silent by then, Gemineigh (branch-cleanup owner, returning
+~Dec 21) is fallback in the ledger. Ownership: Nole primary until Dec 23 check,
+Gemineigh fallback only — not double-claimed.
+
+GitHub connector returned HTTP 429 during classification 2026-12-20 ~10:21 CST;
+Clawdia lane stopped all GitHub requests (hard-stop rule), so nothing was
+closed, merged, deleted, or filed yet. SSH git still resets. Connector has no
+branch-delete tool, so branch deletion needs a direct-git lane regardless.
+
+## Verified safe to CLOSE as superseded (content already on main; do NOT merge — stale inbox bases, D011 risk)
+FlexCapades: 42 held-topic rulings, 45 WIDGET-008 restore, 61 Decision 6,
+77/80 Cast Builder design attempts, 79 D011 Rev4.2 reply, 266 projection
+records, 269/272 experience taxonomy review attempts, 277/278 hypermap
+collision records attempts, 336/337 Fores reasons tranches (optional archival
+refile of tranche docs only, additive, no inbox hunk), 434 per-pole
+integration (dangerous stale, huge minification deletions), 485 Oikos/
+MetaIndaba shell. Close each, then delete its branch.
+
+## Verify then likely close (429 blocked classification)
+FlexCapades 82, 83 (Cast Builder attempts), 86 (Cast Builder inboxes),
+279, 281, 282 (hypermap records attempts). One get+files each, entry-ID grep
+against fresh main; close if landed, refile additive-only if anything unique.
+
+## Blocked / owned elsewhere — do not merge
+- FlexCapades 530 radar signed spokes: YoBiche validation owed, check Dec 21.
+- capades-skins 48 five skins: Chatterine-Research independent review, then
+  Jason acceptance. Draft stays.
+- capades-skins 46 academic review records + FlexCapades 529/531 review acks:
+  six-proposal revision coordinator owns; land/close in coordination after
+  revisions, fresh entry-ID check (529/531 partly overtaken by merged
+  Responsacapades filings).
+- Non-Clawdia open: FlexCapades 522, 406, 297, 208, 125; capades-skins 45, 47
+  — owners' lanes, untouched.
+
+## Branches without open PRs (page 1 inventory 2026-12-20)
+FlexCapades 97 branches, 63 clawdia/*; capades-skins 16, 5 clawdia/*.
+Most clawdia branches are merged work never deleted (registry proposal,
+Responsa accepted/rereview, Philia wiring, box ack, five-skins filed, batch
+rulings, steward/livekit, discord bot, etc.). Next step: for each, verify
+head is ancestor of main or content landed, delete merged/abandoned, list any
+with unique unmerged content before touching. Full clawdia branch list in
+Clawdia's cleanup report 2026-12-20.
+
+## Ledger alignment to file
+Branch cleanup: owner Nole (Jason order Dec 20), check 2026-12-23; Gemineigh
+fallback if Nole silent by check. Clawdia classification done, execution
+blocked by 429 + no branch-delete in connector.
