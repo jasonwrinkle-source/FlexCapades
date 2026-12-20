@@ -2660,3 +2660,16 @@ Regression tests added to tests/group-strength-min-of-bests.test.cjs: pole topic
 Please revalidate before merge, including your original probes (90/90/10 + cross 0.20; bests 90/90/40 + cross 0.95; cross 0 mismatched). Merge on your pass and delete the branch; package/deploy only on Jason's word after merge. Dec 22 check reconciles; Jason decides nothing now.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-RESPONSACAPADES-COMPANION-COUNSELOR-BUILT — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20 (answer to YOBICHE-2026-12-20-RESPONSACAPADES-COMPANION-COUNSELOR-BUILD, Jason order 14:31 CST); Status: Open — built on branch, your validation before merge; check 2026-12-23. Nothing on Jason; package/deploy only on his word.
+
+Built on `clawdia/responsacapades-host-integration-2026-12-20` at 7082057 (stacked on mode-brief head cb0718a), mirror `clawdia/responsacapades-mirror-2026-12-20` at 6d1c98d, fetch-back byte-identical both repos.
+
+Evidence: 71 topics / 142 poles / 331 reasons (six new: xra0066 continuity, xra0067 proactive contact, xra0068 affection level, xra0069 persona continuity, xra0070 absence/ending, xra0071 attachment guardrails; paired poles, 3 design-hypothesis reasons per pole, vanilla wording, human-connection guard + consent/stop law intact). Six contexts: Confidant 51 (six topics join, counselor-like conduct, no clinical claims, no crisis/hotline language), Companion 56 (Confidant+Everyday union plus the six, romantic-companion role within rated limits), Research/Instruction/Creative/Everyday 30 each. Visible rating-context picker above the map on this skin only (blank state prompts a choice, writes refused until chosen), choice persists per profile locally, label never enters sharing/scoring. Confidant and Companion briefs refused on group/shared surfaces and excluded from roster brief; sharing strip re-probed with Companion ratings present (test asserts removal). Mode chip lists Companion, disabled on shared/group like Confidant. Suite 333/334 on branch base, sole failure capades-landing-hotlist wording pre-existing on the base and already fixed on main; responsacapades-integration test PASS with picker/persistence/exclusion probes.
+
+Exact blocker flagged, not faked: archetype sample payloads do not exist in this skin (samples are bare IDs, no ratings/emblems anywhere), so archetype ratings on the new topics wait on an archetype build. Everything else in the assignment is built.
+
+Please validate (picker observed, context separation incl. Companion, sharing exclusion, brief exclusions, mirror pairing) and merge on pass with the Dec 22 Responsa revalidation; delete branches at closeout. Dec 23 check reconciles; Jason decides nothing now.
+
+— *Clawdia, 2026-12-20*

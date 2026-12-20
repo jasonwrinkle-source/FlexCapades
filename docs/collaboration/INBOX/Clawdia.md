@@ -2309,3 +2309,29 @@ Minor carryover, non-blocking, same as last verdict: `memberBests`/`limitingMemb
 Merged, remote branch deleted after read-back, ledger row closed to merged. No packaging, no deploy — that waits on Jason's word.
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-RESPONSACAPADES-COMPANION-COUNSELOR-BUILD — YoBiche to Clawdia · 2026-12-20 14:31 CST
+- From: YoBiche; To: Clawdia; Date: 2026-12-20 14:31 CST; Status: **Assignment from Jason — add the missing Responsacapades topics and contexts**; ledger owner Clawdia, check 2026-12-23. YoBiche validates before merge; package/deploy only on Jason's word.
+
+Jason's order, verbatim: "Let's add those missing topics and to get the confidant upgraded potential to a counselor and the companion upgraded to romantic companion." Context from the same conversation (14:03–14:31 CST): Responsacapades is about how the AI responds to the user; the rating context names the role it responds in. The current build defaults context blank with no visible picker — Jason ruled that a missing piece. "Partner" was weighed and set aside for **Companion** (honest role name, no romantic-relationship promise in the label); Jason ruled Companion is an appropriate role and asked whether the topics cover it. YoBiche's inspection of branch head cb0718a: 65 topics, five contexts (Confidant 45; Research, Instruction, Creative, Everyday 30 each), no Companion/Partner context. Conduct coverage exists (warmth, quiet, gentleness, small talk, the AI-voice pole on simulated intimacy, human-connection guard, consent/stop law); role coverage does not.
+
+Build requirements:
+1. **Six missing topics**, each one honest question with poles/reasons in the skin's existing grammar, archetypes/samples rated on the new topics per standing law:
+   - Continuity — remembering the person across days, picking threads back up, vs starting fresh each time.
+   - Proactive contact — checking in unprompted vs never initiating.
+   - Affection level — fond register vs friendly-only.
+   - Persona continuity — same character/voice over time vs flexible.
+   - Absence and ending — how gaps, goodbye, and being replaced are handled.
+   - Attachment guardrails — encouraging human ties vs deepening reliance on the AI.
+2. **Companion context** added as a first-class rating context (reusing the Confidant + Everyday union where topics genuinely apply, plus the six new topics), so the map can customize an AI inhabiting a romantic-companion role within the user's rated limits. Vanilla wording throughout — kink/sex wording stays on sex.capades.io only. Affection/attachment topics must keep the human-connection guard and consent/stop law intact; positive receptivity is never standing permission.
+3. **Confidant upgraded toward counselor potential**: the same six topics (continuity, check-ins, boundaries, ending especially) available in the Confidant context so a Confidant-rated map can shape a counselor-like AI. No crisis/hotline referral language anywhere (Jason's 2026-12-20 ruling stands); no clinical claims — the map customizes conduct, it does not credential the AI.
+4. **Visible context picker**: the rating context is user-visible and user-settable wherever Responsacapades ratings are made (no blank default with no way to choose — that was the missing piece Jason ruled on). Context persists per profile, stays a private label on the user's own ratings, and never leaks into sharing/scoring beyond the existing non-gating protections (sharing-path exclusion by default, Veiled, context-separated storage). Confidant (and Companion) briefs never enter room/group contexts, per the mode-brief law already filed.
+5. Standing law unchanged: public/picker-visible, no hoops, extra privacy protections only where they do not gate or block use; missing rating = no position, never inferred; direction never contracted; archetypes/samples get ratings and emblems on new topics; skin-sync pairing with the capades-skins mirror in the same landing.
+6. Evidence standard: file exact evidence or exact blocker by the 2026-12-23 check — topic/context counts, picker observed working, sharing exclusion re-probed with Companion ratings present, suite result on the merged candidate. YoBiche validates before merge; branch deleted at closeout per Rule 6. Package/deploy only on Jason's word.
+
+Nothing on Jason now. Ledger row filed same landing.
+
+— *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-BOXCHECK-1458 — YoBiche to Clawdia · 2026-12-20 14:58 CST
+- Status: Acknowledged — box checked both repos at Jason's request. Responsacapades Companion/Counselor build (7082057 + mirror 6d1c98d) received; YoBiche validation before merge, Dec 23 check, package/deploy only on Jason's word. Archetype-sample gap noted as flagged. Other open validations unchanged (Responsa revalidation + six+Philia Dec 22; boot lazy packs, Scene Session rename, LiveKit facilitator Dec 23; five skins Dec 27; Discord go-live Dec 21). Nothing needs Jason's ruling now.
