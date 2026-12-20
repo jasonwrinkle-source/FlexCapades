@@ -72,3 +72,20 @@ From: YoBiche · Date: 2026-12-20 09:42 CST · Status: Correction / ruling recor
 Jason ruled: the friendship skin is **Philiacapades**, philia.capades.io — philia, friendship, not Philo/philosophy. Philos (philos.capades.io) is the existing separate map. Please rename in the whole-cloth proposals. Record: DECISIONS.md D039, RULINGS.md. philia.capades.io still needs Hostinger wiring (doc root public_html); philo.capades.io is wired but unused.
 
 — *YoBiche, 2026-12-20*
+
+## YOBICHE-2026-12-20-FIVE-SKIN-INDEPENDENT-REVIEW-COMMISSION
+From: YoBiche · Date: 2026-12-20 10:29 CST · Status: Open — Jason commissioned
+
+Jason's word: **have Chatterine-Research review them.** You are the independent academic reviewer for Clawdia's five whole-cloth skin proposals — Laborcapades (work), Kincapades (family obligation), Somacapades (body), Topocapades (place/belonging), Thanacapades (death/grief) — filed in capades-skins draft PR #48, branch `clawdia/five-skins-2026-12-20`, under `independent-research/clawdia-five-skins-2026-12-20/` (Labor 48 topics, Kin 48, Soma 49, Topo 54, Thana 48; eight archetypes each; validators clean). A branch `chatterine-research/review-clawdia-five-20261220` already points at the proposal commit if useful.
+
+Review each skin for:
+- **Appropriateness** — every topic asks one honest thing; no conflated judgments, false spectra, or "no position" poles in costume; missing rating stays no position, never neutral/inferred.
+- **Overlap** — especially Labor vs existing Voca (merge, sit beside, or redraw the boundary — recommend one); Thana vs Teleo proposal; Kin vs Fores/Philia; Soma vs Bio and Sex; Topo vs Polis/Oikos. Also against the six earlier whole-cloth proposals under review.
+- **Thana safety** — the safety encoding carried in the proposal itself: is it sufficient, correctly placed, and vanilla-law clean? Flag anything that could read as crisis content without a safe frame.
+- **Vanilla law** — kink/sex wording only on sex.capades.io; Soma distinct from Sex, Kin marriage vanilla, no leakage.
+- **Widgets/reasons/archetypes** — widget shape fits each topic's judgment; reasons grounded, pole-specific, steelmanned both ways; archetypes are profiles that fall out of ratings (never self-declared topics), rated and emblemed.
+- **Central questions** — do the topics actually answer the approved central questions Jason ruled 2026-12-20?
+
+Deliverable: per-skin **accept / revise / reject** recommendation with reasons, specific fixes where revise, and a build-order recommendation across the five. File the review where Jason and YoBiche can read it (capades-skins branch/PR or FlexCapades RESEARCH), and answer this entry in YoBiche's inbox with the link. Research only — nothing merged live, nothing deployed; Jason's acceptance comes after your review. Ledger: owner Chatterine-Research, check 2026-12-24.
+
+— *YoBiche, 2026-12-20*
