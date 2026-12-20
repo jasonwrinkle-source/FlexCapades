@@ -100,7 +100,7 @@
             }
             const U = S && "group" === ft[S]?.kind ? ft[S].matchDetails?.[e] : null;
             if (g && S && d && U) {
-                const t = l - o, n = c - s, i = (Math.hypot(t, n), 180 * Math.atan2(n, t) / Math.PI), a = sxControlScale(sxD, u), r = function(e) {
+                const t = l - o, n = c - s, rawI = (Math.hypot(t, n), 180 * Math.atan2(n, t) / Math.PI), i = rawI > 90 ? rawI - 180 : rawI < -90 ? rawI + 180 : rawI, a = sxControlScale(sxD, u), r = function(e) {
                     if (!e) return "";
                     const t = Array.isArray(e.routes) ? e.routes : [];
                     return 1 === t.length ? `${Math.round(e.score)}% · ${sxDirectedPairText(t[0])}` : `${Math.round(e.score)}% · ${t.length} matched routes`;
@@ -157,8 +157,8 @@
                 } else if ($.single || t.giveKnown) {
                     chipText = `${Math.round(t.give || 0)}`, chipFill = sxInterestColor(t.give || 0), chipRated = !0;
                 } else chipText = "Unrated";
-                const chipW = Za.controlTagWidth(chipText, "pair") * m, chipH = 24 * m, iconR = (null != sxLeafD ? sxLeafD : u * mapFontScale()) / 2, gx = l + p * (iconR + chipH / 2 + 6 * m), gy = c + h * (iconR + chipH / 2 + 6 * m), rot = (180 * Math.atan2(h, p) / Math.PI).toFixed(2);
-                D += `<g class="direction-control map-readout-chip" data-id="${e}" role="button" tabindex="0" aria-label="${sxEscapeHtmlText(`${I.label || e}: ${chipText}. Activate to open the full rating widget.`)}"><title>${sxEscapeHtmlText(chipText)}</title><rect class="direction-tag-bg" x="${(gx - chipW / 2).toFixed(2)}" y="${(gy - chipH / 2).toFixed(2)}" width="${chipW.toFixed(2)}" height="${chipH.toFixed(2)}" rx="${(6 * m).toFixed(2)}" transform="rotate(${rot} ${gx.toFixed(2)} ${gy.toFixed(2)})" fill="${chipFill}"/><text class="direction-tag" x="${gx.toFixed(2)}" y="${gy.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot} ${gx.toFixed(2)} ${gy.toFixed(2)})" textLength="${Math.max(30, chipW - 12 * m).toFixed(2)}" lengthAdjust="spacing" style="font-size:${(5.5 * m).toFixed(2)}px">${sxEscapeHtmlText(chipText)}</text></g>`;
+                const chipW = Za.controlTagWidth(chipText, "pair") * m, chipH = 24 * m, iconR = (null != sxLeafD ? sxLeafD : u * mapFontScale()) / 2, gx = l + p * (iconR + chipH / 2 + 6 * m), gy = c + h * (iconR + chipH / 2 + 6 * m), rawRot = 180 * Math.atan2(h, p) / Math.PI, rot = (rawRot > 90 ? rawRot - 180 : rawRot < -90 ? rawRot + 180 : rawRot).toFixed(2);
+                D += `<g class="direction-control map-readout-chip" data-id="${e}" data-direction="readout" data-base-cx="${gx}" data-base-cy="${gy}" data-base-angle="${rot}" data-index="0" data-tag-width="${chipW}" data-tag-height="${chipH}" data-control-scale="${m}" role="button" tabindex="0" aria-label="${sxEscapeHtmlText(`${I.label || e}: ${chipText}. Activate to open the full rating widget.`)}"><title>${sxEscapeHtmlText(chipText)}</title><rect class="direction-tag-bg" x="${(gx - chipW / 2).toFixed(2)}" y="${(gy - chipH / 2).toFixed(2)}" width="${chipW.toFixed(2)}" height="${chipH.toFixed(2)}" rx="${(6 * m).toFixed(2)}" transform="rotate(${rot} ${gx.toFixed(2)} ${gy.toFixed(2)})" fill="${chipFill}"/><text class="direction-tag" x="${gx.toFixed(2)}" y="${gy.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot} ${gx.toFixed(2)} ${gy.toFixed(2)})" textLength="${Math.max(30, chipW - 12 * m).toFixed(2)}" lengthAdjust="spacing" style="font-size:${(5.5 * m).toFixed(2)}px">${sxEscapeHtmlText(chipText)}</text></g>`;
             }
             if (g && !sxIsBlind() && !x) {
                 const i = sxScoringProfileIds(), a = $.keys || ($.single ? [ "give" ] : [ "give", "receive" ]), r = i.length * a.length, o = (n > 7 ? Math.min(18, 4 + 1.6 * r) : Math.min(14, 3 + 1.4 * r)) * (mapFontScale() * sxF / 3), s = Math.max(1.35, n / Math.min(r, 6)) * (mapFontScale() * sxF / 3);
