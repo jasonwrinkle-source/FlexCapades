@@ -801,13 +801,45 @@
     sum.textContent = has ? "Scene guide brief \u2014 riding in the prompt" : "Scene guide brief \u2014 none";
   }
   window.SX.sxSyncGuideBriefLabel = syncGuideBriefLabel;
+  function syncOperationDocName(op) {
+    var names = { minus: "Statement of differences", straight: "Agreements", cross: "Communion" };
+    var name = names[op] || "Agreements";
+    var legend = document.getElementById("setterNegotiationLegend");
+    if (legend) legend.textContent = name + " length";
+    var title = document.getElementById("negotiationGuideOutputTitle");
+    if (title && !title.dataset.sxSkinTitle) title.textContent = name;
+    var copy = document.getElementById("copyNegotiationGuide");
+    if (copy) copy.textContent = "Copy " + name;
+    var dl = document.getElementById("downloadNegotiationGuide");
+    if (dl) dl.textContent = "Download " + name + " (.txt)";
+  }
+  window.SX.sxSyncOperationDocName = syncOperationDocName;
   if (typeof document !== "undefined" && !document._sxDiscussionBound) {
     document._sxDiscussionBound = true;
     document.addEventListener("input", function (ev) {
       if (ev.target && ev.target.id === "stagerDiscussionDetails") syncDiscussionDetails();
       if (ev.target && ev.target.id === "scribeGuideBrief") syncGuideBriefLabel();
+      if (ev.target && ev.target.id === "scribeExplicitness") ev.target.dataset.sxDepthTouched = "1";
+    });
+    document.addEventListener("change", function (ev) {
+      var t = ev.target;
+      if (t && t.matches && t.matches("[data-operation-pulldown]")) syncOperationDocName(t.value);
+      if (t && /^setterPhase/.test(t.id || "")) {
+        var twin = document.getElementById(t.id.replace("setterPhase", "scribePhase"));
+        if (twin) { if (t.type === "checkbox") twin.checked = t.checked; else twin.value = t.value; twin.dispatchEvent(new Event("change", { bubbles: true })); }
+        var preset = document.getElementById("setterPhasePreset");
+        var label = preset && preset.options[preset.selectedIndex] ? preset.options[preset.selectedIndex].textContent : "Custom";
+        document.querySelectorAll("[data-phases-summary]").forEach(function (b) { b.textContent = "Phases: " + label + " \u2014 edit in Stager"; });
+      }
     });
     document.addEventListener("click", function (ev) {
+      var pb = ev.target && ev.target.closest && ev.target.closest("[data-phases-summary]");
+      if (pb && window.SX.sxDialog && window.SX.sxDialog.openById) {
+        window.SX.sxDialog.openById("sceneScoutDialog");
+        var pw = document.getElementById("stagerPhasesDetails");
+        if (pw) { pw.open = true; pw.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+        return;
+      }
       var b = ev.target && ev.target.closest && ev.target.closest("[data-discussion-summary]");
       if (b && window.SX.sxDialog && window.SX.sxDialog.openById) {
         window.SX.sxDialog.openById("sceneScoutDialog");
@@ -911,7 +943,15 @@
     tip(scribeTabTip, isDiscussion ? "Write an informed discussion between the recorded stances from one profile, or from a multi-select." : o.scribeTabTip);
     tip(scribeNavTip, isDiscussion ? "Generate an informed discussion between the recorded stances, based on selected profiles." : o.scribeNavTip);
     if (expLevels) {
-      if (isDiscussion && ex && ex.levels) {
+      if (isDiscussion) {
+        var depthLevels = ["Overview", "Engaged", "Thorough", "Rigorous", "Dissertation defense"];
+        expLevels.innerHTML = depthLevels.map(function (lv, i) {
+          return "<span>" + (i + 1) + " \u00b7 " + lv + "</span>";
+        }).join("");
+        if (expSlider && !expSlider.dataset.sxDepthTouched) expSlider.value = "3";
+        if (expOut && expSlider) expOut.textContent = expSlider.value + " \u00b7 " + depthLevels[parseInt(expSlider.value, 10) - 1];
+        if (expLegend) expLegend.textContent = "Depth";
+      } else if (isDiscussion && ex && ex.levels) {
         expLevels.innerHTML = ex.levels.map(function (lv, i) {
           return "<span>" + (i + 1) + " · " + lv + "</span>";
         }).join("");

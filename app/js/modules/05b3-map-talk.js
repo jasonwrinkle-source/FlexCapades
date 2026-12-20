@@ -227,7 +227,7 @@
         function fail() {
             var msg = "No receipt found on the clipboard.";
             if (typeof sxShowStatusToast === "function")
-                sxShowStatusToast(msg, { tone: "error" });
+                sxShowStatusToast(msg, { duration: 3500 });
             else if (statusEl) statusEl.textContent = msg;
             return false;
         }

@@ -828,7 +828,7 @@
             const a = e.byId("toast"), r = e.byId("toastMessage"), o = !0 === i.persistent || "error" === i.tone;
             r.textContent = n, a.classList.toggle("is-persistent", o), i.tone ? a.dataset.tone = i.tone : a.removeAttribute("data-tone"),
             a.setAttribute("role", "error" === i.tone ? "alert" : "status"), a.classList.add("show"),
-            t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
+            t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), i.duration || 1800));
         }
         if (e.byId("toastDismiss")) e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
         // Prompt auto-copy (2026-12-14, Jason): hitting a button
