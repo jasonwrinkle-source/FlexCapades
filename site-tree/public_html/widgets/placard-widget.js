@@ -259,6 +259,7 @@ var TEMPLATE =
 '<div class="pw-xs" data-dir="advocacy"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="adv-name">Advocacy</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Advocacy: leaning along the line, appetite up and down"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
 '<div class="pw-xs" data-dir="receptivity"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="rec-name">Receptivity</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Receptivity: leaning along the line, appetite up and down"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
 '</div>' +
+'<div class="pw-pole-reasons" data-pw="pole-reasons"></div>' +
 '<label class="pw-note-field"><span>Your note</span><textarea maxlength="255" title="Notes are limited to 255 characters" placeholder="Add a note for this topic…"></textarea></label>' +
 '<label class="pw-note-share"><input type="checkbox"> <span>Share notes on this topic</span><small>Unchecked by default (private on this device). Check to allow Scribe and shared profiles to read every note on this topic. A note already shared can\'t be unshared from copies already sent.</small></label>' +
 '<p class="pw-description" data-pw="desc"></p>' +
@@ -435,7 +436,7 @@ function render(container, topic, topicId, state, opts) {
     : isSingle
     ? "● <b>" + esc(flankLabels.advocacy) + "</b> (filled) · ○ <b>" + esc(flankLabels.receptivity) + "</b> (ring) — <b>up the vertical track: This Appeals</b> (down = less appeal) · <b>pull a puck sideways: appetite</b>, separate from appeal (right = appetite, left = aversion). Each puck moves on its own; unrated stays unrated."
     : isGiveReceive
-    ? "Two <b>independent</b> appetites — <b>" + esc(poles[0].label || "Give") + "</b> and <b>" + esc(poles[1].label || "Receive") + "</b> do not trade off; both can be 100. <b>Along each line:</b> how much that side appeals (right = more, left = less or aversion) · <b>pull a puck up/down:</b> its separate appetite arm"
+    ? "Two <b>independent</b> appetites — <b>" + esc(poles[0].label || "Give") + "</b> and <b>" + esc(poles[1].label || "Receive") + "</b> do not trade off; both can be full. <b>Along each line:</b> how much that side appeals (right = more, left = less or aversion) · <b>pull a puck up/down:</b> its separate appetite arm"
     : "● <b>" + esc(flankLabels.advocacy) + "</b> (filled) · ○ <b>" + esc(flankLabels.receptivity) + "</b> (ring) — <b>along the line: leaning</b>, where you stand between the poles · <b>pull a puck up/down: appetite</b>, separate from leaning (up = appetite, down = aversion)";
   var baseHint = $("hint").innerHTML;
   function updateGhostHint() {
@@ -481,16 +482,16 @@ function render(container, topic, topicId, state, opts) {
        copies of the same pole. Less appeal is the same scale
        read downward, not a second pole, so it carries no tip. */
     $("poles").innerHTML =
-      '<span class="pw-pole pw-single-appeals" tabindex="0" style="color:' + COLORS[2] + '" data-tip-name="This Appeals" data-tip-def="' + esc(endTip) + '" data-tip-color="' + COLORS[2] + '" data-tip-pole="' + esc(poles[0].key) + '">This Appeals</span>' +
+      '<button type="button" class="pw-pole pw-single-appeals" style="color:' + COLORS[2] + '" data-tip-name="This Appeals" data-tip-def="' + esc(endTip) + '" data-tip-color="' + COLORS[2] + '" data-tip-pole="' + esc(poles[0].key) + '">This Appeals</button>' +
       '<span class="pw-pole-less" aria-hidden="true">less appeal ↓</span>';
   } else if (isGiveReceive) {
     $("poles").innerHTML =
-      '<span class="pw-pole pw-pole-less" tabindex="0" data-tip-name="aversion" data-tip-def="Left end of each independent slider: aversion, or none. Each side is rated on its own — sliding one never moves the other.">aversion</span>' +
-      '<span class="pw-pole" tabindex="0" style="color:' + COLORS[2] + '" data-tip-name="appetite" data-tip-def="Right end of each independent slider: full appetite for that side. Both sides can sit at 100 at once.">appetite</span>';
+      '<button type="button" class="pw-pole pw-pole-less" data-tip-name="aversion" data-tip-def="Left end of each independent slider: aversion, or none. Each side is rated on its own — sliding one never moves the other.">aversion</button>' +
+      '<button type="button" class="pw-pole" style="color:' + COLORS[2] + '" data-tip-name="appetite" data-tip-def="Right end of each independent slider: full appetite for that side. Both sides can sit at 100 at once.">appetite</button>';
   } else {
     $("poles").innerHTML = poles.map(function (p, i) {
       var tip = tipPoles[i] || {};
-      return '<span class="pw-pole" tabindex="0" style="color:' + poleColor(i) + '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") + '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '">' + esc(p.label || p.key) + "</span>";
+      return '<button type="button" class="pw-pole" style="color:' + poleColor(i) + '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") + '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '">' + esc(p.label || p.key) + "</button>";
     }).join("");
   }
   var question = topic.question || (topic.hovertip && topic.hovertip.issue) || "";
@@ -529,7 +530,7 @@ function render(container, topic, topicId, state, opts) {
       var d = document.createElement("div");
       d.className = "pw-xs-tick" + (t === 0 ? " zero" : "");
       d.dataset.tick = t;
-      d.innerHTML = "<span>" + (t > 0 ? "+" + t : t) + "</span>";
+      d.setAttribute("aria-hidden", "true"); // tick marks only, no numeric labels (Jason 2026-12-19)
       arm.appendChild(d);
     });
     var ghostMove = document.createElement("div");
@@ -664,12 +665,12 @@ function render(container, topic, topicId, state, opts) {
         bubble.style.left = "50%";
         bubble.style.top = puckY + "px";
         bubble.style.transform = "translate(64px,-50%)";
-        vals.innerHTML = "Appeal <b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>";
+        vals.innerHTML = ""; // no numeric readouts (Jason 2026-12-19)
         puck.setAttribute("aria-valuenow", String(Math.round(lean)));
         puck.setAttribute("aria-valuetext", !rated
           ? "Unrated. Drag up the vertical track toward This Appeals to rate; drag sideways for appetite."
           : (lean > 0 ? "leaning toward This Appeals" : lean < 0 ? "leaning away from This Appeals (less appeal)" : "neutral on appeal") +
-            "; appetite " + (app > 0 ? "+" : "") + Math.round(app) + " (separate sideways arm)");
+            "; appetite " + (app > 0 ? "toward appetite" : app < 0 ? "toward aversion" : "neutral") + " (separate sideways arm)");
         return;
       }
       puck.style.left = pct + "%";
@@ -729,15 +730,13 @@ function render(container, topic, topicId, state, opts) {
         ghostAppetite.hidden = true;
         el.classList.remove("pw-xs-has-ghost", "pw-xs-ghost-unrated");
       }
-      vals.innerHTML = isGiveReceive
-        ? "<b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>"
-        : "Leaning <b>" + Math.round(lean) + '</b> · Appetite <b class="' + (app < 0 ? "neg" : "") + '">' + (app > 0 ? "+" : "") + Math.round(app) + "</b>";
+      vals.innerHTML = ""; // no numeric readouts (Jason 2026-12-19)
       puck.setAttribute("aria-valuenow", String(Math.round(lean)));
       puck.setAttribute("aria-valuetext", (isGiveReceive
-        ? ((dir === "advocacy" ? (poles[0].label || "Give") : (poles[1].label || "Receive")) + " " + Math.round(lean) + ", independent of the other side")
+        ? ((dir === "advocacy" ? (poles[0].label || "Give") : (poles[1].label || "Receive")) + (lean > 0 ? " toward appetite" : lean < 0 ? " toward aversion" : " neutral") + ", independent of the other side")
         : isSingle
         ? (lean > 0 ? "leaning toward this appeals" : lean < 0 ? "leaning away from this appeals (less appeal)" : "neutral on appeal")
-        : "leaning toward " + poleAt(lean)) + "; appetite " + (app > 0 ? "+" : "") + Math.round(app) + " (separate up/down arm)");
+        : "leaning toward " + poleAt(lean)) + "; appetite " + (app > 0 ? "toward appetite" : app < 0 ? "toward aversion" : "neutral") + " (separate up/down arm)");
       if (!rated) puck.setAttribute("aria-valuetext", "Unrated. Drag along the line to rate.");
     }
     function commit(lean, app) {
@@ -949,6 +948,146 @@ function render(container, topic, topicId, state, opts) {
      compass, per-pole sliders, monopole/single, and the explicit
      notice for anything else. Returns the per-flank shape state
      the receipt reads. */
+
+  /* Unipolar advocacy/receptivity bar (Jason 2026-12-19): the
+     disc+ring design from the one-line cross widget, copied into
+     the slot underneath the three-pole (triangular) widget,
+     replacing the two stacked advocacy/receptivity intensity
+     sliders. ONE bar, two pucks: filled disc = advocacy, ring =
+     receptivity, each sliding independently; touching one never
+     moves or invents the other, and an unrated flank's puck stays
+     dashed at centre with no position. Coincident pucks stay
+     grabbable: the ring is larger than the disc so its edge is
+     always exposed, a press on the bar drags the nearer puck,
+     and repeated presses at a coincident pair alternate flanks.
+     No numeric readout — the graphic is the readout. */
+  function makeUnipolarBar(cfg) {
+    var wrap = document.createElement("div");
+    wrap.className = "pw-unipolar";
+    wrap.setAttribute("data-unipolar", cfg.id);
+    wrap.innerHTML =
+      '<div class="pw-unipolar-head"><span class="pw-unipolar-name">' +
+      esc(cfg.label) + '</span>' +
+      '<span class="pw-unipolar-legend">● ' + esc(flankLabels.advocacy) +
+      ' · ○ ' + esc(flankLabels.receptivity) + "</span></div>" +
+      '<div class="pw-unipolar-track">' +
+      '<span class="pw-unipolar-mid" aria-hidden="true"></span>' +
+      '<span class="pw-unipolar-ghost is-disc" hidden role="img"></span>' +
+      '<span class="pw-unipolar-ghost is-ring" hidden role="img"></span>' +
+      '<button type="button" class="pw-unipolar-puck is-ring" data-flank="receptivity" role="slider"></button>' +
+      '<button type="button" class="pw-unipolar-puck is-disc" data-flank="advocacy" role="slider"></button>' +
+      "</div>";
+    var track = wrap.querySelector(".pw-unipolar-track");
+    var pucks = {
+      advocacy: wrap.querySelector('[data-flank="advocacy"]'),
+      receptivity: wrap.querySelector('[data-flank="receptivity"]')
+    };
+    var ghosts = {
+      advocacy: wrap.querySelector(".pw-unipolar-ghost.is-disc"),
+      receptivity: wrap.querySelector(".pw-unipolar-ghost.is-ring")
+    };
+    function pctOf(v) {
+      return (clamp(v, cfg.min, cfg.max) - cfg.min) / (cfg.max - cfg.min) * 100;
+    }
+    function sync() {
+      ["advocacy", "receptivity"].forEach(function (flank) {
+        var st = cfg.get(flank), puck = pucks[flank];
+        puck.style.left = pctOf(st.value) + "%";
+        puck.classList.toggle("is-unrated", st.rated === false);
+        puck.setAttribute("aria-valuemin", String(cfg.min));
+        puck.setAttribute("aria-valuemax", String(cfg.max));
+        puck.setAttribute("aria-valuenow", String(Math.round(st.value)));
+        puck.setAttribute("aria-label", cfg.label + " — " +
+          (flank === "advocacy" ? flankLabels.advocacy + " (filled disc)"
+                                : flankLabels.receptivity + " (ring)"));
+        puck.setAttribute("aria-valuetext", st.rated === false
+          ? "Unrated. Drag along the bar to rate this flank; the other flank keeps its own position."
+          : st.value > 0 ? "toward the strong end of the bar"
+          : st.value < 0 ? "toward the aversion end of the bar"
+          : "at the centre of the bar");
+        var g = cfg.ghost ? cfg.ghost(flank) : null, gel = ghosts[flank];
+        if (g == null) gel.hidden = true;
+        else {
+          gel.hidden = false;
+          gel.style.left = pctOf(g) + "%";
+          gel.setAttribute("aria-label", (ghostState ? ghostState.label : "Steward inference") +
+            " for " + flankLabels[flank] + " " + cfg.label.toLowerCase() +
+            ": provisional, unconfirmed");
+        }
+      });
+    }
+    var drag = null, lastFlank = null;
+    function valueAt(clientX) {
+      var r = track.getBoundingClientRect();
+      var f = r.width ? (clientX - r.left) / r.width : 0.5;
+      return Math.round(cfg.min + clamp(f, 0, 1) * (cfg.max - cfg.min));
+    }
+    function pickFlank(clientX) {
+      var r = track.getBoundingClientRect();
+      var da = Math.abs(clientX - (r.left + pctOf(cfg.get("advocacy").value) / 100 * r.width));
+      var dr = Math.abs(clientX - (r.left + pctOf(cfg.get("receptivity").value) / 100 * r.width));
+      if (Math.abs(da - dr) < 8) {
+        // Coincident/near-coincident: alternate so both stay reachable.
+        return lastFlank === "advocacy" ? "receptivity" : "advocacy";
+      }
+      return da < dr ? "advocacy" : "receptivity";
+    }
+    function startDrag(e, flank) {
+      drag = { id: e.pointerId, flank: flank };
+      lastFlank = flank;
+      wrap.classList.add("dragging");
+      pucks[flank].classList.add("is-dragging");
+      try { track.setPointerCapture(e.pointerId); } catch (err) {}
+      cfg.set(flank, valueAt(e.clientX));
+      sync();
+      if (e.preventDefault) e.preventDefault();
+    }
+    track.addEventListener("pointerdown", function (e) {
+      var btn = e.target.closest ? e.target.closest(".pw-unipolar-puck") : null;
+      var flank = btn ? btn.getAttribute("data-flank") : pickFlank(e.clientX);
+      // Pressing the disc of a coincident pair alternates flanks,
+      // so the ring underneath is never permanently blocked.
+      if (btn && flank === "advocacy" &&
+          Math.abs(cfg.get("advocacy").value - cfg.get("receptivity").value) <=
+            (cfg.max - cfg.min) * 0.02 && lastFlank === "advocacy") {
+        flank = "receptivity";
+      }
+      startDrag(e, flank);
+    });
+    track.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      cfg.set(drag.flank, valueAt(e.clientX));
+      sync();
+    });
+    function endDrag(e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      pucks[drag.flank].classList.remove("is-dragging");
+      drag = null;
+      wrap.classList.remove("dragging");
+      sync();
+      if (typeof opts.onRelease === "function") opts.onRelease(detailOf());
+    }
+    track.addEventListener("pointerup", endDrag);
+    track.addEventListener("pointercancel", endDrag);
+    ["advocacy", "receptivity"].forEach(function (flank) {
+      pucks[flank].addEventListener("keydown", function (e) {
+        var step = (cfg.max - cfg.min) / (e.shiftKey ? 100 : 20);
+        var v = cfg.get(flank).value, handled = true;
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") v += step;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") v -= step;
+        else if (e.key === "Home") v = cfg.min;
+        else if (e.key === "End") v = cfg.max;
+        else handled = false;
+        if (!handled) return;
+        e.preventDefault();
+        lastFlank = flank;
+        cfg.set(flank, Math.round(clamp(v, cfg.min, cfg.max)));
+        sync();
+      });
+    });
+    sync();
+    return { el: wrap, sync: sync };
+  }
   function renderShapeWidget() {
     var host = $("shape");
     host.hidden = false;
@@ -1027,14 +1166,13 @@ function render(container, topic, topicId, state, opts) {
         var rows = poles.map(function (p, i) {
           var tip = tipPoles[i] || {};
           var label = p.label || p.key;
-          return '<div class="pw-pole-slider"><span class="pw-pole-slider-name" tabindex="0" style="color:' +
+          return '<div class="pw-pole-slider"><button type="button" class="pw-pole-slider-name" style="color:' +
             poleColor(i) + '" data-tip-name="' + esc(label) + '" data-tip-def="' + esc(tip.text || "") +
-            '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '" data-tip-flank="' + g[0] + '">' + esc(label) + '</span>' +
+            '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '" data-tip-flank="' + g[0] + '">' + esc(label) + '</button>' +
             '<span class="pw-pole-slider-track"><span class="pw-pole-ghost-move" hidden></span>' +
             '<span class="pw-pole-ghost" hidden role="img"></span>' +
             '<input type="range" min="-100" max="100" step="1" data-flank="' + g[0] + '" data-pole="' + i +
-            '" aria-label="' + esc(g[1].slice(2) + " — " + label) + '"></span>' +
-            '<span class="pw-pole-slider-val"></span></div>';
+            '" aria-label="' + esc(g[1].slice(2) + " — " + label) + '"></span></div>';
         }).join("");
         return '<div class="pw-shape-group"><div class="pw-shape-group-name">' + g[1] + "</div>" + rows + "</div>";
       }).join("");
@@ -1064,10 +1202,10 @@ function render(container, topic, topicId, state, opts) {
       shapeGhostDraw = syncPoleGhosts;
       host.querySelectorAll('input[type="range"]').forEach(function (input) {
         var flank = input.getAttribute("data-flank"), idx = parseInt(input.getAttribute("data-pole"), 10);
-        var valEl = input.closest(".pw-pole-slider").querySelector(".pw-pole-slider-val");
         function sync() {
           input.value = String(Math.round(shapeState[flank].vals[idx]));
-          valEl.textContent = String(Math.round(shapeState[flank].vals[idx]));
+          input.setAttribute("aria-valuetext",
+            "Position set on the graphic; no numeric readout");
           input.style.setProperty("--pole-color", poleColor(idx));
           syncPoleGhosts();
         }
@@ -1093,9 +1231,9 @@ function render(container, topic, topicId, state, opts) {
       '<div class="pw-stage"><canvas width="' + W + '" height="' + H + '"></canvas>' +
       poles.map(function (p, i) {
         var tip = tipPoles[i] || {};
-        return '<span class="pw-corner" tabindex="0" data-corner="' + i + '" style="color:' + poleColor(i) +
+        return '<button type="button" class="pw-corner" data-corner="' + i + '" style="color:' + poleColor(i) +
           '" data-tip-name="' + esc(p.label || p.key) + '" data-tip-def="' + esc(tip.text || "") +
-          '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '">' + esc(p.label || p.key) + "</span>";
+          '" data-tip-color="' + poleColor(i) + '" data-tip-pole="' + esc(p.key) + '">' + esc(p.label || p.key) + "</button>";
       }).join("") +
       '<button type="button" class="pw-puck pw-puck-adv" data-flank="advocacy" aria-label="' + esc(flankLabels.advocacy) + ' puck"></button>' +
       '<button type="button" class="pw-puck pw-puck-rec" data-flank="receptivity" aria-label="' + esc(flankLabels.receptivity) + ' puck"></button>' +
@@ -1103,12 +1241,13 @@ function render(container, topic, topicId, state, opts) {
       '<span class="pw-ghost-puck pw-ghost-puck-rec" hidden role="img"></span>' +
       "</div>" +
       '<div class="pw-shape-readout" data-pw="shape-readout"></div>' +
-      ["advocacy", "receptivity"].map(function (flank) {
-        var lim = shape === "triangle" ? 300 : 100;
-        return '<label class="pw-intensity"><span>' + (flank === "advocacy" ? "● " + esc(flankLabels.advocacy) : "○ " + esc(flankLabels.receptivity)) +
-          ' intensity</span><input type="range" min="' + (-lim) + '" max="' + lim + '" step="1" data-intensity="' +
-          flank + '"><span class="pw-intensity-val"></span></label>';
-      }).join("");
+      (shape === "triangle"
+        ? '<div data-pw="intensity-bar"></div>'
+        : ["advocacy", "receptivity"].map(function (flank) {
+            return '<label class="pw-intensity"><span>' + (flank === "advocacy" ? "● " + esc(flankLabels.advocacy) : "○ " + esc(flankLabels.receptivity)) +
+              ' intensity</span><input type="range" min="-100" max="100" step="1" data-intensity="' +
+              flank + '"></label>';
+          }).join(""));
 
     var stage = host.querySelector(".pw-stage");
     var canvas = host.querySelector("canvas");
@@ -1370,12 +1509,36 @@ function render(container, topic, topicId, state, opts) {
         el.classList.toggle("pw-puck-off", !!(dragPoint && dragPoint.flank === flank && dragPoint.outside));
       });
     }
+    var intensityBar = null;
     function syncIntensity() {
-      host.querySelectorAll("[data-intensity]").forEach(function (input) {
+      if (intensityBar) intensityBar.sync();
+      if (shape === "triangle") {
+      intensityBar = makeUnipolarBar({
+        id: "intensity", label: "Intensity", min: -300, max: 300,
+        get: function (flank) {
+          return { value: shapeState[flank].intensity,
+                   rated: shapeState[flank].rated !== false };
+        },
+        set: function (flank, value) {
+          shapeState[flank].intensity = value;
+          if (shapeState[flank].rated === false && value !== 0) {
+            shapeState[flank].rated = true;
+          }
+          draw();
+          renderReceipt();
+        },
+        ghost: function (flank) {
+          var g = ghostState && ghostState[flank];
+          return g && Array.isArray(g.poles) ? g.intensity : null;
+        }
+      });
+      host.querySelector('[data-pw="intensity-bar"]').appendChild(intensityBar.el);
+    }
+    host.querySelectorAll("[data-intensity]").forEach(function (input) {
         var flank = input.getAttribute("data-intensity");
         input.value = String(Math.round(shapeState[flank].intensity));
-        input.parentNode.querySelector(".pw-intensity-val").textContent =
-          shapeState[flank].rated === false ? "unrated" : String(Math.round(shapeState[flank].intensity));
+        input.setAttribute("aria-valuetext", shapeState[flank].rated === false
+          ? "Unrated" : "Intensity set on the graphic; no numeric readout");
       });
     }
     function ghostPoint(flank) {
@@ -1475,26 +1638,14 @@ function render(container, topic, topicId, state, opts) {
       placeCorners(V);
       placePucks(dragPoint);
       syncIntensity();
+      // No numeric pole values listed (Jason 2026-12-19): the
+      // graphic is the readout; names and rated state only.
       readout.innerHTML = ["advocacy", "receptivity"].map(function (flank) {
-        var parts = shapeFlankAssignments(shape, poles, flank, shapeState[flank])
-          .filter(function (a) { return a.indexOf("appetite@") !== 0; });
-        return "<span>" + (flank === "advocacy" ? "●" : "○") + " " +
-          (parts.length ? parts.map(function (a) {
-            var kv = a.split("=");
-            var idx = poles.findIndex(function (p) { return p.key + "@" + flank === kv[0]; });
-            return '<b style="color:' + poleColor(idx) + '">' + esc(poles[idx].label || poles[idx].key) +
-              " " + kv[1] + "</b>";
-          }).join(" · ") : "unrated") + "</span>";
+        var rated = shapeState[flank].rated !== false;
+        return "<span>" + (flank === "advocacy" ? "● " : "○ ") +
+          esc(flankLabels[flank]) + (rated ? "" : " — unrated") + "</span>";
       }).join("") + (ghostState
-        ? '<span class="pw-shape-ghost-readout">◐ ghost: ' +
-          ["advocacy", "receptivity"].filter(function (flank) {
-            return ghostState[flank] && Array.isArray(ghostState[flank].poles);
-          }).map(function (flank) {
-            return (flank === "advocacy" ? "● " : "○ ") + esc(flankLabels[flank]) + " " +
-              ghostState[flank].poles.map(function (v, i) {
-                return esc(poles[i].label || poles[i].key) + " " + v;
-              }).join(" · ");
-          }).join(" &nbsp; ") + " — unconfirmed</span>"
+        ? '<span class="pw-shape-ghost-readout">◐ ghost — unconfirmed</span>'
         : "");
     }
 
@@ -1557,6 +1708,8 @@ function render(container, topic, topicId, state, opts) {
       renderReceipt();
     }
     function startDrag(e) {
+      if (e.target && e.target.closest &&
+          e.target.closest("[data-tip-name]")) return; // pole label tap opens its tip
       var pt = stagePoint(e);
       var flank = e.target && e.target.getAttribute && e.target.getAttribute("data-flank");
       if (isRadar) {
@@ -1910,6 +2063,8 @@ function render(container, topic, topicId, state, opts) {
      without closing/reopening. Hosts call this through the mount
      container handle. */
   function refreshTipReasons() {
+    if (typeof buildPoleReasons === "function") buildPoleReasons();
+    if (typeof syncPoleFlash === "function") syncPoleFlash();
     if (!tipState || tip.hidden) return false;
     var oldList = tipSlot.querySelector(".pw-tip-reasons-list");
     var scrollTop = oldList ? oldList.scrollTop : 0;
@@ -1924,6 +2079,171 @@ function render(container, topic, topicId, state, opts) {
     }
     return true;
   }
+
+  /* Reasons listed on/under their poles (Jason 2026-12-19): every
+     pole carries its own reason list in the widget, grouped under
+     the pole's name — not only in the room's All Reasons overview
+     and not only inside a hard-to-activate hovertip. Same tagging
+     contract as the pole tip: tap tags influential on the person's
+     own profile for the chosen flank, sends nothing by itself,
+     Steward highlights/inferences stay visually distinct. Compact
+     row embeds skip the lists (row size); the tip still serves. */
+  var poleReasonFlank = {};
+  function buildPoleReasons() {
+    var slot = $("pole-reasons");
+    if (!slot) return;
+    slot.innerHTML = "";
+    if (opts.compact) return;
+    var any = false;
+    poles.forEach(function (pole, i) {
+      var found = poleReasons(pole.key);
+      if (!found.reasons.length) return;
+      any = true;
+      var flank = poleReasonFlank[pole.key] || "advocacy";
+      var section = document.createElement("section");
+      section.className = "pw-pole-reason-group";
+      section.setAttribute("data-pole-reasons", pole.key);
+      section.setAttribute("aria-label",
+        "Reasons for " + (pole.label || pole.key));
+      var head = document.createElement("div");
+      head.className = "pw-pole-reason-head";
+      var name = document.createElement("span");
+      name.className = "pw-pole-reason-name";
+      name.style.color = poleColor(i);
+      name.textContent = pole.label || pole.key;
+      head.appendChild(name);
+      if (pole.key !== "give" && pole.key !== "receive") {
+        var seg = document.createElement("div");
+        seg.className = "pw-tip-flanks pw-pole-reason-flanks";
+        seg.setAttribute("role", "group");
+        seg.setAttribute("aria-label", "Flank for reason tags");
+        [["advocacy", flankLabels.advocacy],
+         ["receptivity", flankLabels.receptivity]].forEach(function (pair) {
+          var fb = document.createElement("button");
+          fb.type = "button"; fb.className = "pw-tip-flank";
+          fb.textContent = pair[1];
+          fb.setAttribute("aria-pressed", String(flank === pair[0]));
+          fb.addEventListener("click", function () {
+            poleReasonFlank[pole.key] = pair[0];
+            buildPoleReasons();
+          });
+          seg.appendChild(fb);
+        });
+        head.appendChild(seg);
+      }
+      section.appendChild(head);
+      var list = document.createElement("div");
+      list.className = "pw-pole-reason-list";
+      var ordered = found.reasons.map(function (r, j) {
+        var st = reasonStateOf(r, pole.key, flank);
+        return { r: r, j: j, st: st,
+          bucket: st.current ? 0
+            : (st.inferred || st.highlightState || st.earlier) ? 1 : 2 };
+      }).sort(function (a, b) {
+        return a.bucket - b.bucket || a.j - b.j;
+      });
+      ordered.forEach(function (item) {
+        var r = item.r, st = item.st;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "pw-tip-reason" +
+          (st.selected ? " is-selected" : "") +
+          (st.inferred ? " is-inferred" +
+            (st.inferredIncluded ? " is-inferred-included"
+                                 : " is-inferred-excluded") : "") +
+          (st.highlightState ? " is-highlighted is-highlighted-" +
+            st.highlightState : "") +
+          (st.current ? " is-current" : st.earlier ? " is-earlier" : "") +
+          (st.flash ? " is-flash" : "");
+        b.setAttribute("data-pole-reason-id", r.id);
+        b.setAttribute("data-pole-reason-pole", pole.key);
+        b.setAttribute("data-pole-reason-flank", flank);
+        b.setAttribute("aria-pressed",
+          String(st.selected || (st.inferred && st.inferredIncluded)));
+        if (opts.disabled) b.disabled = true;
+        var mark = document.createElement("span");
+        mark.className = "pw-tip-reason-mark";
+        mark.setAttribute("aria-hidden", "true");
+        mark.textContent = st.selected ? "✓"
+          : (st.inferred ? "◐" : (st.highlightState ? "●" : "○"));
+        var text = document.createElement("span");
+        text.className = "pw-tip-reason-text";
+        text.textContent = r.text;
+        var meta = document.createElement("span");
+        meta.className = "pw-tip-reason-meta";
+        meta.textContent = (st.current ? "Steward is discussing this now"
+          : st.highlightState ? "Steward prompted this for consideration"
+          : "not discussed yet") +
+          (st.selected ? " · influential in your pole selection"
+          : st.inferred ? " · ◐ inferred influential — unconfirmed" : "");
+        b.appendChild(mark); b.appendChild(text); b.appendChild(meta);
+        b.addEventListener("click", function () {
+          var key = r.id + "|" + flank;
+          if (typeof opts.onReasonToggle === "function") {
+            opts.onReasonToggle({ reasonId: r.id, poleKey: pole.key,
+                                  flank: flank, text: r.text });
+          } else if (internalReasonSel[key]) delete internalReasonSel[key];
+          else internalReasonSel[key] = true;
+          buildPoleReasons();
+          refreshTipReasons();
+        });
+        list.appendChild(b);
+      });
+      section.appendChild(list);
+      slot.appendChild(section);
+    });
+    slot.hidden = !any;
+  }
+
+  /* Facilitator-highlight pole flash (Jason 2026-12-19): when the
+     facilitator highlights reasons, the pole each highlighted
+     reason belongs to flashes gently in the widget, so the
+     participant sees at a glance which pole is being talked
+     about. Tapping the flashing pole pins its tip, where that
+     pole's highlighted reasons surface first (existing ordering),
+     and stops the flash. Client-side only, from the existing
+     getReasonState highlight state — no new server contract.
+     Gentle pulse, a few cycles, never an infinite strobe;
+     reduced-motion gets a static outline instead. */
+  var poleFlashSeen = {};
+  function syncPoleFlash() {
+    var highlighted = {};
+    poles.forEach(function (pole) {
+      var found = poleReasons(pole.key);
+      var hit = found.reasons.some(function (r) {
+        return ["advocacy", "receptivity"].some(function (flank) {
+          var st = reasonStateOf(r, pole.key, flank);
+          return st.current || st.highlightState === "discussed" ||
+            st.highlightState === "prompted";
+        });
+      });
+      if (hit) highlighted[pole.key] = true;
+    });
+    Object.keys(poleFlashSeen).forEach(function (k) {
+      if (!highlighted[k]) delete poleFlashSeen[k];
+    });
+    root.querySelectorAll("[data-tip-pole]").forEach(function (el) {
+      var k = el.getAttribute("data-tip-pole");
+      var on = !!highlighted[k] && !poleFlashSeen[k];
+      el.classList.toggle("is-pole-flash", on);
+      if (on) {
+        el.setAttribute("data-pole-flash", "true");
+        var label = el.getAttribute("data-tip-name") || k;
+        el.setAttribute("aria-label", label +
+          " — the facilitator is discussing reasons for this pole; tap to see them");
+      } else {
+        el.removeAttribute("data-pole-flash");
+        el.removeAttribute("aria-label");
+      }
+    });
+    root.querySelectorAll("[data-pole-reasons]").forEach(function (el) {
+      var k = el.getAttribute("data-pole-reasons");
+      el.classList.toggle("is-pole-flash-group",
+        !!highlighted[k] && !poleFlashSeen[k]);
+    });
+  }
+  buildPoleReasons();
+  syncPoleFlash();
   container.__sxRefreshPoleTipReasons = refreshTipReasons;
   root.__sxRefreshPoleTipReasons = refreshTipReasons;
   tipClose.addEventListener("click", function (ev) { ev.stopPropagation(); hideTip(); });
@@ -2030,6 +2350,9 @@ function render(container, topic, topicId, state, opts) {
       }
       hideTip();
     }
+    el.addEventListener("pointerdown", function (ev) {
+      ev.stopPropagation();
+    });
     el.addEventListener("mouseenter", function () { show(false); });
     el.addEventListener("mouseleave", hide);
     el.addEventListener("focus", function () { show(false); });
@@ -2038,9 +2361,14 @@ function render(container, topic, topicId, state, opts) {
        be multi-selected; tapping the pole again closes it and
        selections are preserved either way. */
     el.addEventListener("click", function (ev) {
-      var poleKey = el.getAttribute("data-tip-pole");
-      if (!poleKey || !poleReasons(poleKey).reasons.length) return;
+      // Tap/click reliably pins the tip (Jason 2026-12-19: pole
+      // hovertips were almost impossible to activate on touch).
       ev.stopPropagation();
+      var flashPole = el.getAttribute("data-tip-pole");
+      if (flashPole && typeof syncPoleFlash === "function") {
+        poleFlashSeen[flashPole] = true;
+        syncPoleFlash();
+      }
       if (tipState && tipState.el === el && tipState.pinned && !tip.hidden) hideTip();
       else show(true);
     });

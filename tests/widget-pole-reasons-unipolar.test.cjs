@@ -1,0 +1,105 @@
+// Jason's live widget rulings (2026-12-19, Quest room phone):
+// (1) reasons listed on/under their poles in the widget, grouped
+//     by pole — not only in All Reasons / a hovertip;
+// (2) pole hovertips reliably activatable: pole labels are real
+//     buttons with a full touch target, tap pins the tip, and a
+//     label press is never swallowed by a drag surface;
+// (3) numeric pole values struck from the widget readout — the
+//     graphic is the readout (receipt grammar unchanged);
+// (4) underneath the three-pole (triangular) widget ONLY, the
+//     advocacy/receptivity intensity sliders are one unipolar
+//     bar: filled disc advocacy, ring receptivity, independent
+//     flanks, coincident pucks still grabbable.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+
+const js = readFileSync("site-tree/public_html/widgets/placard-widget.js", "utf8");
+const css = readFileSync("site-tree/public_html/widgets/placard-widget.css", "utf8");
+
+test("reasons grouped under their poles", () => {
+    assert.ok(js.includes('data-pw="pole-reasons"'), "pole-reasons slot in template");
+    assert.ok(js.includes("function buildPoleReasons()"), "pole reason builder");
+    assert.ok(js.includes('section.setAttribute("data-pole-reasons", pole.key)'),
+        "one group per pole, keyed by pole");
+    assert.ok(js.includes('"Reasons for " + (pole.label || pole.key)'),
+        "group labelled by its pole");
+    assert.ok(js.includes("buildPoleReasons();\n  syncPoleFlash();"),
+        "built on mount");
+    assert.ok(js.includes('if (typeof buildPoleReasons === "function") buildPoleReasons();'),
+        "highlight refresh rebuilds pole lists");
+    assert.ok(css.includes(".pw-pole-reason-group"), "pole reason group styled");
+    assert.ok(css.includes(".pw-compact .pw-pole-reasons{display:none}"),
+        "compact rows skip the lists");
+});
+
+test("pole hovertip targets are buttons with touch size, tap pins", () => {
+    assert.ok(js.includes('\'<button type="button" class="pw-corner"'),
+        "triangle corner poles are buttons");
+    assert.ok(js.includes('\'<button type="button" class="pw-pole"'),
+        "pole row labels are buttons");
+    assert.ok(js.includes('<button type="button" class="pw-pole-slider-name"'),
+        "slider pole names are buttons");
+    assert.ok(css.includes(".pw button.pw-pole,.pw button.pw-corner,.pw button.pw-pole-slider-name{min-height:44px"),
+        "44px touch target");
+    assert.ok(js.includes('el.addEventListener("pointerdown", function (ev) {\n      ev.stopPropagation();'),
+        "label press not swallowed by drag surfaces");
+    assert.ok(js.includes('e.target.closest("[data-tip-name]")) return; // pole label tap opens its tip'),
+        "stage drag yields to pole label taps");
+    assert.ok(!js.includes("if (!poleKey || !poleReasons(poleKey).reasons.length) return;"),
+        "tap pins tip even without reasons");
+});
+
+test("no numeric pole values in the widget readout", () => {
+    assert.ok(!js.includes("pw-pole-slider-val"), "pole slider numeric val gone");
+    assert.ok(!js.includes("pw-intensity-val"), "intensity numeric val gone");
+    assert.ok(js.includes("No numeric pole values listed (Jason 2026-12-19)"),
+        "shape readout names-only");
+    assert.ok(!js.includes('esc(poles[idx].label || poles[idx].key) +\n              " " + kv[1]'),
+        "readout no longer lists pole numbers");
+    assert.ok(js.includes('vals.innerHTML = ""; // no numeric readouts'),
+        "cross vals struck");
+    assert.ok(js.includes("tick marks only, no numeric labels"),
+        "appetite tick numbers struck");
+    assert.ok(js.includes('"Position set on the graphic; no numeric readout"'),
+        "aria text carries no numbers");
+});
+
+test("unipolar disc/ring bar only under the triangular widget", () => {
+    assert.ok(js.includes("function makeUnipolarBar(cfg)"), "unipolar bar factory");
+    assert.ok(js.includes('shape === "triangle"\n        ? \'<div data-pw="intensity-bar"></div>\''),
+        "bar slot only for triangle; other polygon shapes keep sliders");
+    assert.ok(js.includes('class="pw-unipolar-puck is-ring" data-flank="receptivity"'),
+        "ring puck is receptivity");
+    assert.ok(js.includes('class="pw-unipolar-puck is-disc" data-flank="advocacy"'),
+        "disc puck is advocacy");
+    assert.ok(css.includes(".pw button.pw-unipolar-puck.is-ring{width:42px"),
+        "ring larger than disc, edge grabbable when coincident");
+    assert.ok(css.includes(".pw button.pw-unipolar-puck.is-disc{width:28px"),
+        "disc rides inside the ring");
+    assert.ok(js.includes("Coincident/near-coincident: alternate so both stay reachable"),
+        "coincident press alternates flanks");
+    assert.ok(js.includes("function pickFlank(clientX)"),
+        "bar press drags the nearer puck");
+    assert.ok(js.includes("rated: shapeState[flank].rated !== false"),
+        "unrated flank stays unrated, never invented neutral");
+    assert.ok(js.includes('id: "intensity", label: "Intensity", min: -300, max: 300'),
+        "triangle intensity range preserved");
+});
+
+test("facilitator highlight flashes its pole; tap surfaces reasons", () => {
+    assert.ok(js.includes("function syncPoleFlash()"), "pole flash sync");
+    assert.ok(js.includes('el.classList.toggle("is-pole-flash", on)'),
+        "highlighted reason marks its pole flashing");
+    assert.ok(js.includes('st.current || st.highlightState === "discussed"'),
+        "flash derives from existing highlight state, no new contract");
+    assert.ok(js.includes("tap to see them"), "flashing pole announces tap target");
+    assert.ok(js.includes("poleFlashSeen[flashPole] = true"),
+        "tapping the flashing pole stops the flash");
+    assert.ok(js.includes("if (typeof syncPoleFlash === \"function\") syncPoleFlash();"),
+        "highlight refresh re-syncs flash");
+    assert.ok(css.includes("animation:pw-pole-flash 1.1s ease-in-out 3"),
+        "gentle pulse, three cycles, not infinite");
+    assert.ok(css.includes("@media (prefers-reduced-motion:reduce)"),
+        "reduced motion gets static outline");
+});
