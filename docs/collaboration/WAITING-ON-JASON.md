@@ -6,7 +6,7 @@ Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19
 
 ## Needs you now
 
-- **Deploy pull** -- latest packaged build handed to Jason in chat (2026-12-20_0956 spacing/selector); picker-default and Companion MCP-setup changes landed on main after it and ride the next package, agents to build. Do not pull Dec 19 packages.
+- **Deploy pull** -- package 2026-12-20_0956 is superseded by later merges (canonical description, Discord remainder, conversation edges/Pause, hotlist test fix, and more) — **do not pull 0956** or anything older. A fresh package is built only on Jason's word; say the word and agents build current main for one pull. Nothing else is Jason's on deploy.
 
 ## Someday — no clock on any of these
 
@@ -32,3 +32,4 @@ Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19
 - LiveKit facilitator worker: built real (not mocks), YoBiche validates, check 2026-12-23 reconciles — nothing on Jason now; real-phone proof someday, above.
 - Sentinel multi-phone proof: YoBiche to propose what session she needs from Jason (phones/people/duration); Dec 22 check reports proof or the proposed session — nothing due until she proposes it.
 - Boot-bundle lazy packs: built (boot −20.6%, Sentinel lazy), YoBiche validates, check 2026-12-23 reconciles — nothing on Jason; rides next package on his word after merge.
+- Scene Session rename: room view Sentinel renamed Scene Session per Jason 2026-12-20 13:53 CST (Salon/Symposium superseded); built on branch, YoBiche validates, check 2026-12-23 reconciles — nothing on Jason; merge after pass, package on his word.

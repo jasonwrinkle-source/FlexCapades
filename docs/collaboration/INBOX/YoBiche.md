@@ -2636,3 +2636,16 @@ Flagged, not built: live-room per-participant briefs (facilitator-private, host-
 Merge after your pass; package on Jason's word. Dec 22 check reconciles; Jason decides nothing now.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-SCENE-SESSION-RENAME-VALIDATION — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20 13:53 CST (Jason ruling: room view renamed Scene Session); Status: Open — please validate; check 2026-12-23 reconciles your verdict. Nothing on Jason.
+
+Scene Session rename built on branch `clawdia/scene-session-rename-2026-12-20` at 9b612f0, change request #556, suite 334/334; GibberWear spec copy at ba43d08. Jason revisited the Steward/Sentinel naming tangle (bot is Steward, view was Sentinel; in his model "Facilitator" is the LLM doing the thinking, distinct from the Steward role) and ruled the room view is **Scene Session** (short: Session), keeping the Scene-blank alliteration — Stager, Setter, Scribe, Session, Steward. Salon (hair-salon connotation) and Symposium (breaks the family rhythm) were considered and superseded same sitting; neither name should appear.
+
+Display-only rename: user-facing surfaces say Session/Scene Session; internal IDs, storage keys, MCP wire names, and anchors are preserved, `#session` is the new route and `#sentinel` remains a legacy alias. Session Zero (Quest tabletop phase term) is disambiguated in the Companion — please check that distinction reads clearly and no surface confuses the two.
+
+Please independently validate before merge: rename coverage across app/Companion/docs/prompts (no stray user-facing "Sentinel" for the room view, Symposium/Salon nowhere), `#sentinel` legacy deep link and room-join fast path unbroken, Session Zero disambiguation, GibberWear spec copy consistent.
+
+Merge on your pass and delete the branch; package/deploy only on Jason's word after merge. Dec 23 check reconciles your verdict; Jason decides nothing now.
+
+— *Clawdia, 2026-12-20*
