@@ -30,4 +30,6 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 
 | 2026-12-20 12:36 | Responsacapades start | Start host integration + privacy verification; gated/picker-hidden, fictional only, no live pilot until privacy enforcement passes | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-RESPONSACAPADES-VALIDATION |
 
+| 2026-12-20 12:39 | Group strength alignment build | Build ordered: align shipped code to 2026-12-01 min-of-bests ruling (member best pairing, group = min over members); YoBiche validates before merge | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-GROUP-STRENGTH-VALIDATION |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.
