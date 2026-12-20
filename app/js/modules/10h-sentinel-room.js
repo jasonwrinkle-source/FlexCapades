@@ -10976,12 +10976,14 @@
         if (!s || s.role !== "host") return "";
         /* Forefront main action (Jason, 2026-12-19): Copy prompt
            for AI sits at the top of the live room, never buried in
-           the Room controls drawer. Host-only, as before. */
+           the Room controls drawer. Prominent means up top and
+           visible, not sprawling: normal-sized primary button,
+           auto width, standard padding/font. Host-only. */
         return '<div class="safety-card" data-room-mcp data-room-mcp-main>' +
             '<h4 title="Add the Capades connector once in your chat AI (https://mcp.capades.io/mcp), then connect this room — guests need only the QR code. The copied prompt carries the full map and plan; ratings stay private unless a person opts in." data-ui-tooltip="Add the Capades connector once in your chat AI, then connect this room. Guests need only the QR.">Connect chat AI (MCP)</h4>' +
             '<p class="safety-hint" data-room-mcp-status>' + esc(mcpStatusText()) + "</p>" +
             '<div class="safety-row">' +
-            '<button type="button" class="action-btn primary" data-room-mcp-copy style="flex:1 1 100%;width:100%;font-size:1.15em;padding:14px 18px" title="Copies the facilitator prompt and connects the chat AI automatically if needed. Paste it into a chat whose host account has the Capades connector." data-ui-tooltip="Connects automatically; paste into your chat AI.">Copy prompt for AI</button>' +
+            '<button type="button" class="action-btn primary" data-room-mcp-copy title="Copies the facilitator prompt and connects the chat AI automatically if needed. Paste it into a chat whose host account has the Capades connector." data-ui-tooltip="Connects automatically; paste into your chat AI.">Copy prompt for AI</button>' +
             '<button type="button" class="action-btn" data-room-mcp-stop' +
             (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + ">Disconnect chat AI</button>" +
             "</div>" +
@@ -12474,7 +12476,7 @@
                main surface, full-width; presentation stays in
                Room controls (Jason, 2026-12-19). */
             if (controls) html += " " + presentationLevelHtml();
-            else html += ' <button type="button" class="action-btn primary" data-room-breakout-copy style="display:block;width:100%;font-size:1.15em;padding:14px 18px;margin-top:8px" title="Copies your subgroup facilitator prompt and connects your chat AI. Paste it into your own chat; it moves only your subgroup\'s phones." data-ui-tooltip="Your subgroup prompt; moves only your subgroup.">Copy subgroup prompt for AI</button>' +
+            else html += ' <button type="button" class="action-btn primary" data-room-breakout-copy style="margin-top:8px" title="Copies your subgroup facilitator prompt and connects your chat AI. Paste it into your own chat; it moves only your subgroup\'s phones." data-ui-tooltip="Your subgroup prompt; moves only your subgroup.">Copy subgroup prompt for AI</button>' +
                 '<textarea data-room-breakout-fallback hidden readonly rows="6" style="width:100%" aria-label="Subgroup chat AI prompt for manual copy"></textarea>';
         }
         if (controls && s.role === "host" && breakoutActive(s)) {

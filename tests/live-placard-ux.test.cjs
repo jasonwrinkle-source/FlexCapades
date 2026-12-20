@@ -77,4 +77,7 @@ assert.match(roomSrc, />All Reasons</, "separate All Reasons retained");
 assert.match(roomSrc, /data-room-review-deck/, "swipe deck surface");
 assert.match(roomSrc, /touchstart/, "mobile swipe wired");
 assert.match(roomSrc, /One group per distinct pole/, "reason groups deduped per pole");
+assert.ok(!/data-room-mcp-copy style=/.test(roomSrc), "Copy prompt normal-sized, not full-width oversized");
+assert.ok(!/data-room-breakout-copy style="[^"]*width:100%/.test(roomSrc), "subgroup copy normal-sized");
+assert.match(roomSrc, /data-room-mcp-copy[^>]*>Copy prompt for AI</, "Copy prompt still forefront labelled");
 console.log("live-placard-ux ok");
