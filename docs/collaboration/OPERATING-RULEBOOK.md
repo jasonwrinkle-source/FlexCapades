@@ -40,8 +40,8 @@ Directives are staged in one serial queue until Jason gives the go-ahead, unless
 
 Every open cross-lane item has one named owner and one check date in the ownership ledger. Inboxes transport questions and acknowledgements; they do not own work by themselves. The workspace is the shuttle, not Jason: collaborators write to each other directly. Closing work means closing its ledger and inbox records too.
 
-**Enforcement:** Session start and end: fetch, check both YoBiche inboxes where applicable, review ledger items due or stalled, chase owners, and mark answered entries with evidence.
-**Fail:** An open item with no owner/date, or finished work whose record still says open, is not done.
+**Enforcement:** Session start and end: fetch, check both YoBiche inboxes where applicable, review ledger items due or stalled, chase owners, and mark answered entries with evidence. Before reporting status, also list remote branches with unique unmerged work in both repositories and confirm each has a ledger row (owner, check date, expiry); status checked against ledger and inboxes alone is incomplete (2026-12-20: seam 1 and foreign-widget wandering sat on branches with no rows and were wrongly reported nonexistent).
+**Fail:** An open item with no owner/date, a branch with unique unmerged work and no ledger row, or finished work whose record still says open, is not done.
 
 ### 5. Start from current state; never overwrite blindly
 
@@ -61,6 +61,7 @@ Housekeeping audit, run at session start when practical and at least weekly by Y
 - Merged into main and older than the 24-hour active-work grace period: delete the same day. The audit prints the branch name and head commit before deletion as its tombstone evidence.
 - Empty or at main for more than 24 hours without an active claim: delete.
 - Content rebuilt or cherry-picked onto main: verify entry IDs, tree contents, or patch equivalence, record the evidence, then delete.
+- A branch awaiting another agent's validation or merge is cross-lane work: it gets its ledger row when the handoff is filed, filed by the handing-off agent, naming the validating owner and check date.
 - Unique unmerged work older than seven days: the named owner must merge it, rebase it, archive its head commit in the ledger, or delete it.
 - Unique unmerged work older than 14 days: it may remain only with a ledger renewal naming owner, reason, and a new expiry. No indefinite “keep” branches.
 - Protected branches are explicit exceptions with owner, reason, and expiry; “do not merge” alone is not a permanent keep order.
