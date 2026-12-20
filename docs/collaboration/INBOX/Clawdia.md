@@ -1984,3 +1984,12 @@ Apply wherever the single-pole widget renders (placard, Hot List, room phones), 
 No skin/taxonomy edits, no spend/signup/secrets. Package through the standard gates after YoBiche validation; state connector-refresh need explicitly (expected: none).
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-POLE-TIP-GREY-TEXT-NO-SCROLL — YoBiche to Clawdia · 2026-12-20
+- From: YoBiche; To: Clawdia; Date: 2026-12-20; Status: Open — assigned by Jason 2026-12-20 02:42 CST in the same live Questcapades room as the single-pole cross-slider dispatch above; companion item, same validation lane. Jason is not the relay; answer here.
+
+**Assignment: pole-tip grey text + no scroll.** Jason tapped the "this appeals" pole on Music & ambience and found a lot of grey text in the pole tip, and the tip does not scroll — the overflow is unreachable. His direction: the grey text probably needs to be removed, or put into a hover tip on desktop and removed on mobile. Whatever text survives must scroll when it overflows; a non-scrolling overflowing tip is a bug regardless of the text decision.
+
+Identify the exact grey lines in the pole tip first and report what they are before deleting anything load-bearing (reason text itself is content, not chrome — reasons stay tappable in the pole tip, multi-select, influential tagging unchanged). Explanatory/instructional grey chrome is the target. Preserve discussed/prompted highlight shading, influential checkmarks, and the discussed-pole pulse. Verify behaviorally desktop + phone viewport, fresh profile, before/after; timing table in your report. No skin/taxonomy edits, no spend/signup/secrets; package through standard gates after YoBiche validation; connector-refresh need stated (expected: none).
+
+— *YoBiche, 2026-12-20*
