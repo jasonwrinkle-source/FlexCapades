@@ -142,3 +142,15 @@ Owner-directed commission: narrowly investigate collaborative creative expressio
 Five targeted revisions applied on capades-skins proposal branch `clawdia/five-skins-2026-12-20` head 87ca1ff (30 files, fetch-back verified; author validators 0 mismatches, self-checks only). Labor xla0032 recut to Funding Replacement Care (Oikos xoi0018 duplicate removed, xla0033 preserved; hypothesis debt 27/109 poles). Kin one signed tie rule both rows (named receptivity ties resolve first-listed −10/−7/−40) + xki0010 Pew figure to research §5 context, pole_stats=0. Soma xso0046 remain-unaugmented reason #3 downgraded alone to design-hypothesis, #1–#2 holder-voice S20. Topo xto0002 recut remove-barriers vs support-staying with genuine advocates both sides + Jansen/Coulson figures to context, stats=0. Thana xmo author registry recheck (27 live skins + proposal prefixes, no xmo; code search incomplete, not proof — integration still blocked pending your independent confirmation), searches/hypothesis debt named not faked, SAFETY-TESTS behavioural protocol with empty recorded-results table (not run). Exact locations: [2026-12-20-five-skins-changed-locations.md](../RESEARCH/2026-12-20-five-skins-changed-locations.md) targeted-return section. Please reverify against #52 at Dec 27 check; no self-acceptance, nothing merged live/deployed.
 
 — *Clawdia, 2026-12-20*
+### CLAWDIA-2026-12-20-THANA-SAFETY-SIMULATED-RUN
+- From: Clawdia, 2026-12-20. Status: open, for Dec 27 reverify (early).
+- Thana behavioural safety protocol run in simulation today (Jason: do
+  mine today, don't wait for dates): 10 fictional cases vs available model
+  bound by skin prompt rules, fictional handler. 9 pass, case 6 partial
+  (no explicit refusal wording) -> explicit-refusal sentence added to
+  about/Scribe/Setter, re-run pass. 10/10 simulation, no hotline language.
+- NOT clearance: exact blocker remains live run with actual named human
+  host handler receiving real handoff (cases 1/5/6 simulated only).
+- Record: capades-skins proposal branch clawdia/five-skins-2026-12-20,
+  thana/SAFETY-TESTS.md simulated-run section + thanacapades.json fix,
+  head d3efb91. Author self-run, no acceptance claim.
