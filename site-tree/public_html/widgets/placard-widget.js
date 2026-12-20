@@ -2137,14 +2137,31 @@ function render(container, topic, topicId, state, opts) {
         mark.textContent = st.selected ? "✓" : (st.inferred ? "◐" : (st.highlightState ? "●" : "○"));
         var text = document.createElement("span");
         text.className = "pw-tip-reason-text"; text.textContent = r.text;
-        var meta = document.createElement("span");
-        meta.className = "pw-tip-reason-meta";
-        meta.textContent = stateText + (st.selected
-          ? " · influential in your pole selection"
-          : st.inferred ? " · ◐ inferred influential — unconfirmed" +
-            (st.inferredIncluded ? " · included in ghost" : " · excluded from ghost")
-          : "");
-        b.appendChild(mark); b.appendChild(text); b.appendChild(meta);
+        b.appendChild(mark); b.appendChild(text);
+        /* Grey meta line only when it says something (Jason
+           2026-12-20, live Quest room: a grey "not discussed yet"
+           under every reason doubled the tip's height). The
+           default state is already carried by the ○ mark and the
+           absence of shading; discussed/prompted words stay (they
+           distinguish discussed from prompted, now from earlier),
+           as do selected/inferred confirmations. The aria-label
+           above keeps the full state for assistive tech either
+           way. */
+        if (st.highlightState || st.selected || st.inferred) {
+          var meta = document.createElement("span");
+          meta.className = "pw-tip-reason-meta";
+          meta.textContent = (st.highlightState ? stateText : "") +
+            (st.selected
+              ? (st.highlightState ? " · " : "") +
+                "✓ influential in your pole selection"
+              : st.inferred
+              ? (st.highlightState ? " · " : "") +
+                "◐ inferred influential — unconfirmed" +
+                (st.inferredIncluded ? " · included in ghost"
+                                     : " · excluded from ghost")
+              : "");
+          b.appendChild(meta);
+        }
         b.addEventListener("click", function (ev) {
           ev.stopPropagation();
           clearTimeout(tipHideTimer);
@@ -2346,7 +2363,11 @@ function render(container, topic, topicId, state, opts) {
          widget (Jason 2026-12-19): big, readable, clamped in the
          viewport, scrolls internally, tap to dismiss. Hover tips
          keep the small placement below. */
-      var overlay = !!(pin && reasons.length);
+      /* A hover/focus re-show of the already-pinned tip (touch
+         compat mouseenter after the tap) must not strip the
+         overlay back to the hover window. */
+      var overlay = !!((pin || (same && tipState.pinned)) &&
+        reasons.length);
       tip.classList.toggle("pw-tip--overlay", overlay);
       if (overlay) {
         tip.style.left = ""; tip.style.top = "";
@@ -2384,12 +2405,26 @@ function render(container, topic, topicId, state, opts) {
       }
       hideTip();
     }
+    /* Touch tap sequence (Jason 2026-12-20, live Quest room):
+       compat mouseenter/focus fires between pointerup and click;
+       opening the hover tip there covers the pole, so the click
+       retargets onto a reason under the finger — tagging it
+       influential unasked — and the tip never pins as the
+       scrollable overlay. Suppress hover/focus show briefly
+       after a touch press so the click lands on the pole and
+       pins. Desktop hover (no touch press) is unchanged. */
+    var touchPressAt = 0;
+    function hoverShow() {
+      if (Date.now() - touchPressAt < 800) return;
+      show(false);
+    }
     el.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "touch") touchPressAt = Date.now();
       ev.stopPropagation();
     });
-    el.addEventListener("mouseenter", function () { show(false); });
+    el.addEventListener("mouseenter", hoverShow);
     el.addEventListener("mouseleave", hide);
-    el.addEventListener("focus", function () { show(false); });
+    el.addEventListener("focus", hoverShow);
     el.addEventListener("blur", hide);
     /* Mobile tap (and click) pins the pole tip open so reasons can
        be multi-selected; tapping the pole again closes it and

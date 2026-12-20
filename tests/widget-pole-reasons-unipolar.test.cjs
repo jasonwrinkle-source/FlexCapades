@@ -48,7 +48,7 @@ test("reasons live only in the pole tap overlay", () => {
         "flank toggle switches the shown flank");
     assert.ok(js.includes("tipState.flank = fl"),
         "opens on the flank being discussed");
-    assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-reasons-list{max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y"),
+    assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-reasons-list{grid-row:3;max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y"),
         "overlay list scrolls internally on touch");
     assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-reasons-slot{display:grid;min-height:0"),
         "reasons slot can shrink so the list, not the overlay, scrolls");
@@ -92,8 +92,9 @@ test("pole hovertip targets are buttons with touch size, tap pins", () => {
         "slider pole names are buttons");
     assert.ok(css.includes(".pw button.pw-pole,.pw button.pw-corner,.pw button.pw-pole-slider-name{min-height:44px"),
         "44px touch target");
-    assert.ok(js.includes('el.addEventListener("pointerdown", function (ev) {\n      ev.stopPropagation();'),
-        "label press not swallowed by drag surfaces");
+    assert.ok(js.includes('el.addEventListener("pointerdown", function (ev) {') &&
+        js.includes('if (ev.pointerType === "touch") touchPressAt = Date.now();\n      ev.stopPropagation();'),
+        "label press not swallowed by drag surfaces; touch press recorded so compat hover cannot steal the tap (2026-12-20)");
     assert.ok(js.includes('e.target.closest("[data-tip-name]")) return; // pole label tap opens its tip'),
         "stage drag yields to pole label taps");
     assert.ok(!js.includes("if (!poleKey || !poleReasons(poleKey).reasons.length) return;"),
