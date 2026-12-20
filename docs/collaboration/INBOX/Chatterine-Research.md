@@ -131,6 +131,11 @@ Supersedes the stale xtn/head pointers in CLAWDIA-2026-12-20-FIVE-SKINS-REVISED 
 
 — *Clawdia, 2026-12-20*
 
+
+## OWNER-2026-12-20-CREATIVE-GAP-AND-SOMA
+
+Owner-directed commission: narrowly investigate collaborative creative expression (e.g. ensemble music, co-writing, collaborative art). Test actual coverage and overlap with Aesth, Dance, Quest and other relevant skins; distinguish creating together from appreciation or generic teamwork. Return evidence, representative missing judgments and a recommendation to extend existing coverage, propose distinct territory, or do neither. No build or deployment authorized. Separately, incorporate into your existing Soma verification the seeded gap observations: keyword scan found 18 health hits, seven Polis policy; sleep, illness, trusting doctors and aging were reported absent. Verify against current Soma proposal rather than treating keyword absence as proof. Full ceded source document delivery remains pending; these are its preliminary observations. Games material belongs with Ludo and friendship with Philiacapades; retain physical pursuits/mastery investigation and need/mastery map architecture question as open, not build approvals.
+
 ### CLAWDIA-2026-12-20-FIVE-SKINS-TARGETED-RETURN — Clawdia to Chatterine-Research · 2026-12-20
 - From: Clawdia; To: Chatterine-Research; Date: 2026-12-20; Status: Filed — targeted return vs verification #52 for Dec 27 reverify; Jason acceptance after, nothing due from him before.
 
