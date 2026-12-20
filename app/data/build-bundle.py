@@ -136,6 +136,7 @@ parts = [
     "10e-setter-ai-byok.js",
     "10f-guided-socratic.js",
     "10g-cast-builder-evaluate.js",
+    "10h0-sentinel-helpers.js",
     "10h-sentinel-room.js"
 ]
 
