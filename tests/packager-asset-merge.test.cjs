@@ -25,13 +25,18 @@ with tempfile.TemporaryDirectory() as td:
     src = os.path.join(td, "optimizer", "quickstart-assets")
     os.makedirs(dest); os.makedirs(src)
     open(os.path.join(dest, "quickstart.css"), "w").write("css")
-    open(os.path.join(dest, "quickstart.js"), "w").write("stale")
-    open(os.path.join(src, "quickstart.js"), "w").write("fresh")
+    open(os.path.join(dest, "quickstart.js"), "w").write("external();")
+    open(os.path.join(src, "quickstart.js"), "w").write("inlineSelector();")
     mod.merge_optimizer_assets(src, dest)
     assert open(os.path.join(dest, "quickstart.css")).read() == "css", \\
         "merge deleted the external stylesheet"
-    assert open(os.path.join(dest, "quickstart.js")).read() == "fresh", \\
-        "optimizer output must overwrite same-named staged file"
+    merged = open(os.path.join(dest, "quickstart.js")).read()
+    assert "external();" in merged and "inlineSelector();" in merged, \\
+        "same-name js must keep external code AND extracted inline code"
+    # Merging again must not duplicate the extracted inline code.
+    mod.merge_optimizer_assets(src, dest)
+    merged = open(os.path.join(dest, "quickstart.js")).read()
+    assert merged.count("inlineSelector();") == 1, merged
     # Missing optimizer folder leaves the staged folder untouched.
     mod.merge_optimizer_assets(os.path.join(td, "nope"), dest)
     assert open(os.path.join(dest, "quickstart.css")).read() == "css"

@@ -109,12 +109,38 @@ def merge_optimizer_assets(src_assets_dir, dest_assets_dir):
     for it and replacing the folder deletes the very file the
     packaged page links to (2026-12-20_1752: quickstart.css deleted
     when the selector's inline script made the optimizer emit only
-    quickstart.js). Optimizer files overwrite same-named staged
-    files; everything else staged survives.
+    quickstart.js). Everything else staged survives.
+
+    Same-name .js/.css collision: the staged file is the page's
+    external script/style and the optimizer file is the page's
+    extracted inline blocks under the same name (2026-12-20_1757:
+    selector-only guide.js/quickstart.js overwriting the external
+    guide.js/quickstart.js). Neither may replace the other, so the
+    extracted inline code is appended to the external file, unless
+    it is already contained in it. Other files overwrite as usual.
     """
     if not os.path.isdir(src_assets_dir):
         return
-    shutil.copytree(src_assets_dir, dest_assets_dir, dirs_exist_ok=True)
+    for root, _dirs, files in os.walk(src_assets_dir):
+        rel = os.path.relpath(root, src_assets_dir)
+        dest_root = dest_assets_dir if rel == "." else os.path.join(
+            dest_assets_dir, rel)
+        os.makedirs(dest_root, exist_ok=True)
+        for name in files:
+            src_file = os.path.join(root, name)
+            dest_file = os.path.join(dest_root, name)
+            if (name.endswith((".js", ".css"))
+                    and os.path.isfile(dest_file)
+                    and os.path.getsize(dest_file) > 0):
+                with open(src_file, encoding="utf-8") as f:
+                    extracted = f.read()
+                with open(dest_file, encoding="utf-8") as f:
+                    external = f.read()
+                if extracted.strip() and extracted.strip() not in external:
+                    with open(dest_file, "w", encoding="utf-8") as f:
+                        f.write(external.rstrip("\n") + "\n\n" + extracted)
+                continue
+            shutil.copy(src_file, dest_file)
 
 
 def get_default_timestamp():
