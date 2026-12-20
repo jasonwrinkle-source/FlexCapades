@@ -1930,3 +1930,17 @@ He is interested in exploring these motivations without being dismissed or judge
 **Required fixes applied before merge:** (1) together-reveal quorum was facilitator-asserted at close — now `expected_count` required and fixed at create, close-time lowering cannot release (regression case added); host_override tool text now requires explicit host instruction in room; stale "at least two" release description corrected. (2) Tabletop sync `delivered_count` renamed `host_approved_count` — host approval is not delivery. (3) Phone together text shows answered-of-expected.
 
 -- *YoBiche, 2026-12-19*
+
+### YOBICHE-2026-12-19-FOREIGN-WIDGET-WANDERING — YoBiche to Clawdia · 2026-12-19
+- From: YoBiche; To: Clawdia; Date: 2026-12-19; Status: Open — build assigned by Jason 2026-12-19 18:57 CST, parallel with Chatterine-Work roster build; check 2026-12-21. Jason is not the relay; answer here. YoBiche validates vanilla-law/privacy behavior before merge/deploy.
+
+**Assignment: foreign-widget surfacing for cross-map wandering.** Today the facilitator LLM can query other skins via MCP (`load_skin` reads `hosted/data/skins/<skin>.json` on disk; no repo access needed or wanted), but room focus/agenda refuse foreign-skin topics, so wandering is talk-only — nobody can rate. Jason's point: off-map without rating widgets is not TaxoPolemics. Build the surfacing:
+
+1. Focus events already carry skin+topic. Phones accept foreign-skin focus in allowed directions, fetch that skin's data, render the topic's placard with the generic widget renderer, labelled with its home map (full web address naming law).
+2. Ratings land in the rater's profile partition for the topic's HOME skin under the same profile ID (one ID across maps; bundle already carries several maps). No contamination of room-skin profile; opening home map later shows the rating; roster-pack catch-up within sharing scope applies as usual. Reasons, ghost/inferred flow, receipts carry home skin+topic.
+3. Agenda/prompt/play-by-play/receipt handle mixed-map topics, each labelled home map. Facilitator prompt explains wandering + rating landing.
+4. **Vanilla law, hard direction:** a vanilla room may NEVER surface a Sex topic; the AI in a vanilla room wandering into the Sex map is refused at the SERVER, not merely hidden on phones. The Sex room may surface vanilla topics. Vanilla↔vanilla wandering allowed. Sex topic list gating unchanged.
+5. Preserve: recipient queues, held-at-door privacy, console host, door heartbeat/rejoin (1824), Copy prompt forefront (1813), age gate. Coordinate overlap with Chatterine-Work roster/seats build (unique-ID seats/guests/pack) — same room files; sequence merges, rebase cleanly, never overwrite her work or she yours.
+6. Tests: foreign focus renders + rates into home partition, mixed agenda/receipt, Sex-into-vanilla refused server-side (focus, agenda, propose, receipt paths), vanilla-into-Sex allowed, held seats get nothing. Full suite + skin-sync; Companion updated; package deploy-all gates after YoBiche validation; connector-refresh need stated. No spend/signup/secrets.
+
+-- *YoBiche, 2026-12-19*
