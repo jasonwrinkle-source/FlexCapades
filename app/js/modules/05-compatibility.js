@@ -275,6 +275,7 @@
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
             }
             scribePartnerId = 2 === t.length ? t[1] : null;
+            if (typeof window.__sxResponsaRefreshScribeChip === "function") window.__sxResponsaRefreshScribeChip();
             const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
             // Mode & operation come from Setter only.
             sxSyncScribeOperationField();
@@ -910,16 +911,33 @@
         // Mode-aware background brief (Jason, 2026-12-20): appended at
         // copy/download time as its own headed section; the prompt
         // textarea and session framing chips stay untouched.
+        function responsaScribeCastIds() {
+            return (scribeCastIds.length ? scribeCastIds : [scribeLeadId])
+                .filter(function (id) { return vt[id]; });
+        }
+        function renderResponsaScribeChip(castIds) {
+            var chip = document.querySelector('[data-responsa-mode-chip="scribe"]');
+            if (chip && window.SX &&
+                typeof window.SX.SX_RESPONSA_RENDER_MODE_CHIP === "function")
+                window.SX.SX_RESPONSA_RENDER_MODE_CHIP(chip, "scribe",
+                    { group: castIds.length >= 2 });
+        }
         function responsaScribePrompt() {
             var text = currentScribePrompt();
             if (!text || !window.SX) return text;
+            // Responsa group leak fix (YoBiche 2026-12-20 verdicts
+            // section 3): cast >= 2 is a group surface, so the brief
+            // entry carries group:true and the core withholds
+            // Confidant/Companion briefs there. Solo Scribe keeps
+            // its private brief.
+            var castIds = responsaScribeCastIds();
+            renderResponsaScribeChip(castIds);
             if (typeof window.SX.SX_RESPONSA_APPEND_BRIEF === "function")
-                text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "scribe", {});
+                text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "scribe",
+                    { group: castIds.length >= 2 });
             // Roster brief: cast profiles are local here, so shared
             // ground / facilitation tensions can be derived without
             // anything leaving the device. Veiled topics excluded.
-            var castIds = (scribeCastIds.length ? scribeCastIds : [scribeLeadId])
-                .filter(function (id) { return vt[id]; });
             if (castIds.length >= 2 &&
                 typeof window.SX.SX_RESPONSA_APPEND_ROSTER_BRIEF === "function") {
                 text = window.SX.SX_RESPONSA_APPEND_ROSTER_BRIEF(text,
@@ -936,9 +954,19 @@
             return text;
         }
         (function () {
-            var chip = document.querySelector('[data-responsa-mode-chip="scribe"]');
-            if (chip && window.SX && typeof window.SX.SX_RESPONSA_RENDER_MODE_CHIP === "function")
-                window.SX.SX_RESPONSA_RENDER_MODE_CHIP(chip, "scribe", {});
+            // Chip follows the cast: private modes disabled when
+            // cast >= 2 (refreshed on Scribe open and at copy time).
+            window.__sxResponsaRefreshScribeChip = function () {
+                try {
+                    renderResponsaScribeChip(responsaScribeCastIds());
+                } catch (_) {
+                    // Cast not readable yet (lazy module order):
+                    // fail closed, private modes disabled until a
+                    // solo cast is actually known.
+                    renderResponsaScribeChip([null, null]);
+                }
+            };
+            window.__sxResponsaRefreshScribeChip();
         })();
         // Filename slug shared by the Scribe and Setter
         // downloads (refactor F3).

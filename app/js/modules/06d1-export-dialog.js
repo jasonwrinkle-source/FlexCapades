@@ -583,7 +583,7 @@
             if (setterSugg) { setterSugg.replaceChildren(); setterSugg.hidden = true; }
             var setterRStatus = e.byId("setterRatingStatus");
             if (setterRStatus) setterRStatus.textContent = "";
-            sxStoreSceneGuide(t, i, mod), e.byId("negotiationDialog").dataset.participants = partKey, e.byId("negotiationDialog").dataset.setterSkinKey = skinKey, sxOpenModalDialog(e.byId("negotiationDialog"));
+            sxStoreSceneGuide(t, i, mod), e.byId("negotiationDialog").dataset.participants = partKey, e.byId("negotiationDialog").dataset.setterSkinKey = skinKey, window.__sxResponsaRefreshSetterChip && window.__sxResponsaRefreshSetterChip(), sxOpenModalDialog(e.byId("negotiationDialog"));
         }), e.byId("closeOpener").onclick = () => sxCloseModalDialog(ey), e.byId("closeNegotiation") && (e.byId("closeNegotiation").onclick = () => sxCloseModalDialog(ty)),
         // Setter paste-back (rating driver, owner ruling 2026-12-09):
         // the AI's single reply is pasted here; its predicted-ratings
@@ -626,11 +626,41 @@
                 throughOnEmpty: !0
             });
         }), e.byId("nextOpenerMessage") && e.byId("nextOpenerMessage").addEventListener("click", sxFillOpenerMessage), (function () {
+            // Responsa group leak fix (YoBiche 2026-12-20 verdicts
+            // section 3): a multi-profile Setter prompt is a group
+            // surface, so the brief entry carries group:true and the
+            // core withholds Confidant/Companion briefs there. Solo
+            // Setter (cast <= 1) keeps its private brief. The mode
+            // chip is rendered with the same group state, so the
+            // private modes are disabled in a group Setter.
+            function responsaSetterChipCastIds() {
+                var dlg = e.byId("negotiationDialog");
+                return String((dlg && dlg.dataset.participants) || "")
+                    .split(",").filter(function (id) { return id && vt[id]; });
+            }
+            function renderResponsaSetterChip(castIds) {
+                var chip = document.querySelector('[data-responsa-mode-chip="setter"]');
+                if (chip && window.SX &&
+                    typeof window.SX.SX_RESPONSA_RENDER_MODE_CHIP === "function")
+                    window.SX.SX_RESPONSA_RENDER_MODE_CHIP(chip, "setter",
+                        { group: castIds.length >= 2 });
+            }
+            window.__sxResponsaRefreshSetterChip = function () {
+                try {
+                    renderResponsaSetterChip(responsaSetterChipCastIds());
+                } catch (_) {
+                    // Participants not readable yet: fail closed,
+                    // private modes disabled until solo is known.
+                    renderResponsaSetterChip([null, null]);
+                }
+            };
             window.__sxResponsaSetterPrompt = function (text) {
                 if (!text || !window.SX) return text;
-                if (typeof window.SX.SX_RESPONSA_APPEND_BRIEF === "function")
-                    text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "setter", {});
                 var castIds = setterParticipantIds().filter(function (id) { return vt[id]; });
+                renderResponsaSetterChip(castIds);
+                if (typeof window.SX.SX_RESPONSA_APPEND_BRIEF === "function")
+                    text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "setter",
+                        { group: castIds.length >= 2 });
                 if (castIds.length >= 2 &&
                     typeof window.SX.SX_RESPONSA_APPEND_ROSTER_BRIEF === "function") {
                     text = window.SX.SX_RESPONSA_APPEND_ROSTER_BRIEF(text,
@@ -646,9 +676,7 @@
                 }
                 return text;
             };
-            var chip = document.querySelector('[data-responsa-mode-chip="setter"]');
-            if (chip && window.SX && typeof window.SX.SX_RESPONSA_RENDER_MODE_CHIP === "function")
-                window.SX.SX_RESPONSA_RENDER_MODE_CHIP(chip, "setter", {});
+            window.__sxResponsaRefreshSetterChip();
         })(), e.byId("copyNegotiation") && e.byId("copyNegotiation").addEventListener("click", async () => {
             await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:629", e); });
             setterParticipantIds(), await sxCopyText(window.__sxResponsaSetterPrompt ? window.__sxResponsaSetterPrompt(playGuidePromptText()) : playGuidePromptText(), e.byId("negotiationCopyStatus"), sxSetterIsModeration() ? "AI story-guide prompt copied" : "AI story-guide prompt copied", "Copy failed", e.byId("negotiationDialog"));
