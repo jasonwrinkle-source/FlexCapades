@@ -18,4 +18,6 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 | 2026-12-20 11:45 | Project description second sentence | Structured maps of where people stand and why, turned into prompts that find common ground, name differences, and discover where people complement each other. (prose surfaces only; meta/manifests tagline only) | Clawdia | README.md; app/companion.html; this registry |
 | 2026-12-20 11:46 | Canonical tagline correction | Final line: An adaptive prompt generator for AI-facilitated conversation — a room where a conversation can see and remember itself. (supersedes see-itself wording; room remembers profiles/history) | Clawdia | README.md; this registry |
 
+| 2026-12-20 11:52 | Extended project description | Full text adopted (adaptive prompt generator; room sees and remembers itself; evolving participant-shaped maps; share/differ/complement/discover together; cultivating curiosity through shared discovery) — full text on prose surfaces, short tagline adapted where it won't fit | Clawdia | README.md; app/companion.html; this registry |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.
