@@ -51,8 +51,8 @@
     "pair-compare":    { slug: "the-explainer/e1/verse-cast-compare.mp3", label: "Compare" },
     "group-compare":   { slug: null, label: "Group compare" },
     "scribe":          { slug: "the-explainer/e1/verse-writers.mp3", label: "Scribe" },
-    "scene-setter":    { slug: "the-explainer/e1/verse-writers.mp3", label: "Scene Setter" },
-    "scene-sentinel":  { slug: null, label: "Scene Sentinel" },
+    "scene-setter":    { slug: "the-explainer/e1/verse-writers.mp3", label: "Setter" },
+    "scene-sentinel":  { slug: null, label: "Sentinel" },
     "layout-editor":   { slug: null, label: "Layout editor" },
     "about":           { slug: "the-explainer/e1/explainer-fixed-cut.mp3", label: "About" },
     /* match-bowtie live via the active match tab; match-circledot GAP by design; ring rows still reserved */
@@ -98,8 +98,8 @@
 
   function haltAudio() {
     if (!audio) return;
-    try { audio.pause(); } catch (e) {}
-    try { audio.removeAttribute("src"); audio.load(); } catch (e) {}
+    try { audio.pause(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("avatar-music.js:101", e); }
+    try { audio.removeAttribute("src"); audio.load(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("avatar-music.js:102", e); }
     audio.removeAttribute("data-sx-attempt");
   }
 
@@ -311,7 +311,7 @@
     if (headerBtn && !headerBtn.getAttribute("data-sx-music-wired")) {
       headerBtn.setAttribute("data-sx-music-wired", "1");
       headerBtn.setAttribute("data-sx-music-fallback", "guide");
-      headerBtn.addEventListener("click", function () { onAvatarClick(headerBtn, currentDisplayKey); });
+      headerBtn.addEventListener("click", function (ev) { ev.preventDefault(); onAvatarClick(headerBtn, currentDisplayKey); });
       setBtnIdle(headerBtn);
     }
     Array.prototype.forEach.call(document.querySelectorAll("[data-guide-slot]"), wireSlot);
@@ -398,7 +398,7 @@
       if (typeof window.requestIdleCallback === "function") {
         window.requestIdleCallback(runCue, { timeout: 5000 });
       } else {
-        setTimeout(runCue, 1500);
+        SexcapadesRuntime.TimerManager.setTimeout(runCue, 1500);
       }
     };
     if (window.__sxFirstMapPaint) idle();

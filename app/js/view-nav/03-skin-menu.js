@@ -35,7 +35,7 @@ window.SX.sxInit(function () {
     note.textContent = text;
     note.hidden = false;
     if (noteTimer) clearTimeout(noteTimer);
-    noteTimer = setTimeout(function () {
+    noteTimer = SexcapadesRuntime.TimerManager.setTimeout(function () {
       note.hidden = true;
       noteTimer = null;
     }, 5000);
@@ -127,7 +127,12 @@ window.SX.sxInit(function () {
       var targetHost = prefix + ".capades.io";
       if (host !== targetHost) {
         var pagePath = window.location.pathname || "/hosted/app.html";
-        window.location.href = "https://" + targetHost + pagePath + (window.location.hash || "");
+        /* Landing (Jason, 2026-12-20): picking a skin enters that
+           skin on Stager. The current hash is leftover view/layout
+           state from the skin being left, not picker intent, so it
+           does not ride along — the new skin boots bare and lands
+           on Stager. */
+        window.location.href = "https://" + targetHost + pagePath;
         return;
       }
     }
@@ -137,6 +142,9 @@ window.SX.sxInit(function () {
     if (loader && typeof loader.load === "function") {
       loader.load(skin, skinName(item)).then(function () {
         markCurrent(skin);
+        /* Landing (Jason, 2026-12-20): an in-place skin pick lands
+           on Stager too, same as a fresh boot into that skin. */
+        if (typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
         var n = window.SX.SX_SKIN_TOPIC_COUNT || 0;
         var cats = 0;
         try { cats = window.TaxonomyLoader.loadTaxonomy().categories.length; } catch (e) { cats = 0; }
@@ -154,7 +162,8 @@ window.SX.sxInit(function () {
     try {
       var u = new URL(window.location.href);
       u.searchParams.set("skin", skin);
-      window.location.href = u.pathname + u.search + u.hash;
+      /* No hash: the pick lands on Stager (see cross-host pick). */
+      window.location.href = u.pathname + u.search;
     } catch (_) {
       window.location.href = "?skin=" + encodeURIComponent(skin);
     }
@@ -213,7 +222,7 @@ window.SX.sxInit(function () {
     if (brandClickTimer) clearTimeout(brandClickTimer);
     var clickX = ev.clientX, clickY = ev.clientY;
     var targetEl = hit;
-    brandClickTimer = setTimeout(function () {
+    brandClickTimer = SexcapadesRuntime.TimerManager.setTimeout(function () {
       brandClickTimer = null;
       if (menuOpen()) {
         closeMenu();

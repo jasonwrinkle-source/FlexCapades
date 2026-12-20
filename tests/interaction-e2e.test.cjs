@@ -81,7 +81,12 @@ test("direct room messages require the pairwise key and bound route",async () =>
 });
 
 test("browser question and targeted answer use only the sealed phone relay, without MCP",async () => {
-    const src=require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js","utf8");
+    const src=require("node:fs").readFileSync("app/js/modules/10h0-sentinel-helpers.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h1-sentinel-door.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h2-sentinel-agenda.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h3-sentinel-receipt.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js","utf8")
+            .replace("module.exports = api;","module.exports = {api,sendWhisper,whisperHtml};");
     const envelopes=[];
     const context={module:{exports:{}},crypto,TextEncoder,TextDecoder,URL,btoa,atob,
         fetch:async (url,req)=>{
@@ -91,8 +96,7 @@ test("browser question and targeted answer use only the sealed phone relay, with
             envelopes.push(env);
             return {status:200,json:async()=>({ok:true})};
         }};
-    require("node:vm").runInNewContext(src.replace("module.exports = api;",
-        "module.exports = {api,sendWhisper,whisperHtml};"),context);
+    require("node:vm").runInNewContext(src,context);
     context.window={location:{href:"https://example.invalid/"}};
     const {api:room,sendWhisper,whisperHtml}=context.module.exports;
     const host=new room.Session("host"), guest=new room.Session("client");

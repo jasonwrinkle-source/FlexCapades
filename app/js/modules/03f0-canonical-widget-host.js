@@ -1,7 +1,7 @@
         /* Canonical widget host (owner order 2026-12-16, Builder 2):
            the one app-side adapter every rating surface mounts --
            placard, Hot List rows + popup, hypermap chip popup, and
-           Scene Sentinel (which keeps its own mount behaviour and
+           Sentinel (which keeps its own mount behaviour and
            calls the seed/write-plan exported here). The renderer is
            SXPlacardWidget, the widget-library files inlined verbatim;
            this module owns only topic info, seeding, per-flank diff
@@ -37,7 +37,7 @@
                 if (cp.length >= 2) lineEnds = [cp[0].label || cp[0].key, cp[cp.length - 1].label || cp[cp.length - 1].key];
             }
             // Canonical widget record (owner order 2026-12-15):
-            // Scene Sentinel mounts the library widget with this
+            // Sentinel mounts the library widget with this
             // pre-loaded topic, built from the registries the skin
             // loader already publishes — no relative skin fetch.
             const catalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];
@@ -176,8 +176,9 @@
         // untouched flank diffs clean and is never rewritten:
         // unrated flanks report their rendered defaults (triangle
         // thirds at intensity 70, compass centre, zeros elsewhere);
-        // polygon reports are sign-normalized (radar magnitudes,
-        // triangle sign-of-sum times magnitudes).
+        // radar reports are signed per spoke (Batch 4 validation:
+        // magnitudes discarded opposition); triangle reports are
+        // sign-of-sum times magnitudes.
         function reportedRaw(bag) {
           var out = {};
           if (!bag) {
@@ -191,7 +192,7 @@
           keys.forEach(function(k) { sum += Number(bag[k]) || 0; });
           keys.forEach(function(k) {
             var v = Number(bag[k]) || 0;
-            out[k] = isRadar ? Math.abs(v)
+            out[k] = isRadar ? v
               : shape === "triangle" ? (sum < 0 ? -Math.abs(v) : Math.abs(v))
               : v;
           });
@@ -311,7 +312,7 @@
           }
         }
         if (window.SX.sxSetFlankSource) {
-          try { window.SX.sxSetFlankSource(pid, tid, act.flank, "manual"); } catch (_) {}
+          try { window.SX.sxSetFlankSource(pid, tid, act.flank, "manual"); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03f0-canonical-widget-host.js:314", _); }
         }
       });
       // Advance the snapshot to what was just written so the next
@@ -343,10 +344,47 @@
            provisional inferred overlay only; it never writes.
            No recording profile: visible, inert, dimmed, never writes.
            Returns true when mounted. */
+        /* Foreign-widget wandering (2026-12-19): a topic from
+           another map, fetched by the room, mounts through the
+           same canonical host. info is built from the home
+           skin's own topic record; profileId is the rater's
+           HOME-map partition record (same UUID), so writes
+           never contaminate the room-map profile. */
+        function sxForeignTopicInfo(skin, topic) {
+            if (!skin || !topic || !topic.id) return null;
+            var poles = (Array.isArray(topic.poles) ? topic.poles : [])
+                .map(function (pp) { return { key: pp.key, label: pp.label || pp.key }; });
+            var isGiveReceive = topic.widget === "give-receive" ||
+                (poles.length === 2 && poles[0].key === "give" && poles[1].key === "receive");
+            var rec = {
+                id: topic.id,
+                name: topic.name || topic.id,
+                question: topic.question || "",
+                type: topic.type || null,
+                widget: topic.widget || null,
+                poles: isGiveReceive && !poles.length ? [] : poles,
+                give_label: topic.giveLabel || topic.give_label || null,
+                receive_label: topic.receiveLabel || topic.receive_label || null,
+                glyph: topic.glyph || null,
+                hovertip: topic.hovertip && typeof topic.hovertip === "object"
+                    ? topic.hovertip : { issue: topic.question || "", poles: [] },
+                research: topic.research || undefined
+            };
+            return {
+                id: topic.id, label: topic.name || topic.id,
+                question: rec.question, poles: poles, lineEnds: null,
+                single: poles.length === 1,
+                stance: skin !== "sexcapades",
+                skin: skin, widget: rec.widget, type: rec.type,
+                topic: rec, foreign: true
+            };
+        }
         function sxMountCanonicalWidget(container, topicId, profileId, opts) {
             opts = opts || {};
             if (!container || !topicId) return false;
-            var info = sxCanonicalTopicInfo(topicId);
+            var info = opts.foreignTopic
+                ? sxForeignTopicInfo(opts.foreignTopic.skin, opts.foreignTopic.topic)
+                : sxCanonicalTopicInfo(topicId);
             if (!info || !window.SXPlacardWidget || typeof window.SXPlacardWidget.mount !== "function") {
                 container.textContent = (info ? info.label : topicId) + " — widget library unavailable.";
                 return false;
@@ -377,6 +415,7 @@
                 }
                 if (actions.length) {
                     liveApplyActions(pid, topicId, snap, raw, detail, actions);
+                    try { if (window.SX.sxStats) window.SX.sxStats.topicRated(topicId, opts.skin || undefined); } catch (e) { window.SX.sxErrLog("stats-rated", e); }
                     if (typeof opts.onWrite === "function") opts.onWrite(actions);
                 }
             };
@@ -392,6 +431,7 @@
             wopts.getReasonState = typeof opts.getReasonState === "function"
                 ? opts.getReasonState
                 : function(reasonId, poleKey, flank) {
+                    try { if (window.SX.sxStats) window.SX.sxStats.reasonExposure(topicId, reasonId, poleKey, flank, "shown", opts.skin || undefined); } catch (e) { window.SX.sxErrLog("stats-reason", e); }
                     if (!pid || typeof window.__sxGetReasonWeights !== "function") return {};
                     var w = (window.__sxGetReasonWeights(pid, topicId) || {})[reasonId];
                     return { selected: !!(w && w.source === "manual" &&
@@ -437,6 +477,7 @@
             hostEl.className = "sx-canonical-host";
             hostEl.setAttribute("data-canonical-topic", topicId);
             container.appendChild(hostEl);
+            try { if (window.SX.sxStats) window.SX.sxStats.topicShown(topicId, opts.skin || undefined); } catch (e) { window.SX.sxErrLog("stats-shown", e); }
             window.SXPlacardWidget.mount(hostEl, wopts);
             container.__sxCanonical = { topicId: topicId, profileId: pid, snap: snap, info: info };
             container.__sxSetGhost = function(ghost) {
@@ -459,9 +500,9 @@
            missing, never neutral); flanks are never blended.
            Returns the write actions applied (possibly empty when
            the ghost already matches the confirmed position). */
-        function sxApplyCanonicalCandidate(topicId, profileId, candidate) {
+        function sxApplyCanonicalCandidate(topicId, profileId, candidate, opts) {
             if (!topicId || !profileId || !candidate) return null;
-            var info = sxCanonicalTopicInfo(topicId);
+            var info = opts && opts.foreignTopic ? sxForeignTopicInfo(opts.foreignTopic.skin, opts.foreignTopic.topic) : sxCanonicalTopicInfo(topicId);
             if (!info) return null;
             var seeded = liveWidgetSeed(info, sxCanonicalRecord(profileId, topicId));
             var snap = seeded.snap;
@@ -518,4 +559,5 @@
             ]);
         }
         window.SX.sxMountCanonicalWidget = sxMountCanonicalWidget;
+        window.SX.sxForeignTopicInfo = sxForeignTopicInfo;
         window.SX.sxClearCanonicalTopic = sxClearCanonicalTopic;

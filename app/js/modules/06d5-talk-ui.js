@@ -10,8 +10,8 @@
              ?ui=classic links alike. No layout toggle remains.
            - Same menu items, same data-view-target routes, same
              dialogs, no capability removed. The header button shows
-             the view's full name (Scene Stager, Scene Setter, Scene
-             Scribe, Scene Sentinel, Hypermap, Hot List), and the
+             the view's full name (Stager, Setter, Scene
+             Scribe, Sentinel, Hypermap, Hot List), and the
              selector items carry those same full Scene names.
            - ?ui=deck keeps its own surface and exits back here. */
         !function () {
@@ -25,22 +25,27 @@
             /* Sectioned selector (Jason, 2026-12-19): no numbers —
                they implied a mandatory sequence, and Setter/Scribe
                are optional. The two everyday doors come first,
-               Scene Stager then Scene Sentinel; one small
+               Stager then Sentinel; one small
                "Optional preparation" label covers Setter and
                Scribe together rather than spending "optional"
                beside each. Section names organize the menu only —
                the header button always displays the actual view
                name. */
             var VIEW_ORDER = ["scout", "safety", "setter", "scribe", "map", "list", "pasteback"];
+            /* Scene hierarchy (Jason, 2026-12-19): "Scene" is
+               the menu header; entries are short names (Stager,
+               Sentinel, Setter, Scribe). "Optional preparation"
+               is shifted right, flush with the Setter entry. */
             var VIEW_SECTIONS = [
-                { label: "", targets: ["scout", "safety"] },
-                { label: "Optional preparation", targets: ["setter", "scribe"] },
+                { label: "Scene", targets: ["scout", "safety"] },
+                { label: "Optional preparation", optional: true,
+                  targets: ["setter", "scribe"] },
                 { label: "Map & Rate", targets: ["map", "list"] },
                 { label: "Utility", targets: ["pasteback"] }
             ];
             var VIEW_NAMES = {
-                scout: "Scene Stager", setter: "Scene Setter",
-                scribe: "Scene Scribe", safety: "Scene Sentinel",
+                scout: "Stager", setter: "Setter",
+                scribe: "Scribe", safety: "Sentinel",
                 map: "Hypermap", list: "Hot List", pasteback: "Paste back"
             };
             /* Menu item names are the full Scene names from
@@ -53,15 +58,20 @@
                 setter: "Agreements & guides",
                 scribe: "Discussion & story",
                 pasteback: "Utility — paste a receipt",
-                safety: "Live room only — start or join in Scene Stager",
+                safety: "Live room only — start or join in Stager",
                 map: "The visual map, branch by branch",
                 list: "Review / edit ratings",
                 scout: "Start or join a room · profiles & group"
             };
             /* View-button label: the view's own full name. Only the
-               retired Scene Scout alias is translated. */
+               retired Scout alias is translated. */
+            /* Legacy full names map to short names (Jason,
+               2026-12-19: Scene survives only as the menu
+               hierarchy header and in the view selector). */
             var BUTTON_LABELS = {
-                "Scene Scout": "Scene Stager"
+                "Scene Scout": "Stager", "Scene Stager": "Stager",
+                "Scene Setter": "Setter", "Scene Scribe": "Scribe",
+                "Scene Sentinel": "Sentinel"
             };
             function buttonLabel(classicLabel) {
                 return BUTTON_LABELS[classicLabel] || classicLabel;
@@ -87,8 +97,8 @@
             };
             function fireChange(el) {
                 if (!el || typeof Event !== "function") return;
-                try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (err) {}
-                try { el.dispatchEvent(new Event("change", { bubbles: true })); } catch (err) {}
+                try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (err) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d5-talk-ui.js:100", err); }
+                try { el.dispatchEvent(new Event("change", { bubbles: true })); } catch (err) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d5-talk-ui.js:101", err); }
             }
             function wirePresets() {
                 if (!document.getElementById) return;
@@ -159,7 +169,9 @@
                     VIEW_SECTIONS.forEach(function (section) {
                         if (section.label) {
                             var header = document.createElement("div");
-                            header.className = "view-nav-group sx-talk-group";
+                            header.className = "view-nav-group sx-talk-group" +
+                                (section.optional
+                                    ? " sx-talk-group-optional" : "");
                             header.setAttribute("role", "presentation");
                             header.textContent = section.label;
                             frag.appendChild(header);
@@ -168,6 +180,11 @@
                             var item = itemFor(menu, target);
                             if (!item) return;
                             placed.push(item);
+                            if (item.classList && item.classList.toggle) {
+                                item.classList.toggle(
+                                    "sx-talk-item-optional",
+                                    !!section.optional);
+                            }
                             var strong = item.querySelector(".view-nav-text strong");
                             if (strong && VIEW_NAMES[target]) {
                                 strong.textContent = VIEW_NAMES[target];
@@ -197,7 +214,7 @@
                 if (!talkMode) return;
                 var sync = window.SX.sxSyncViewButton;
                 if (typeof sync !== "function" || sync.__sxTalkWrapped) {
-                    if (tries > 0) setTimeout(function () { wrapButtonSync(tries - 1); }, 250);
+                    if (tries > 0) /* raw timer: must survive bfcache/pagehide — wiring retry: wrap view-button sync */ setTimeout(function () { wrapButtonSync(tries - 1); }, 250);
                     return;
                 }
                 var wrapped = function () {
@@ -216,8 +233,20 @@
                    button text and re-map any classic label. */
                 if (window.MutationObserver && document.body) {
                     var relabeling = false;
-                    new window.MutationObserver(function () {
+                    new window.MutationObserver(function (records) {
                         if (relabeling) return;
+                        /* Freeze guard (Jason, 2026-12-20: entering
+                           Setter froze the tab): this observer watches
+                           the whole body, so it must ignore the flood
+                           of mutations from panel renders and only
+                           react when a view button itself changed. */
+                        var relevant = false;
+                        for (var r = 0; r < records.length; r++) {
+                            var t = records[r].target;
+                            var el = t && t.nodeType === 1 ? t : (t && t.parentElement);
+                            if (el && el.closest && el.closest(".view-nav-btn")) { relevant = true; break; }
+                        }
+                        if (!relevant) return;
                         var btns = document.querySelectorAll(".view-nav-btn");
                         for (var i = 0; i < btns.length; i++) {
                             var label = String(btns[i].textContent || "").replace(/\s*▾\s*$/, "");
@@ -236,13 +265,13 @@
                 wirePresets();
                 if (!regroup()) {
                     var tries = 20;
-                    var timer = setInterval(function () {
+                    var timer = /* raw timer: must survive bfcache/pagehide — boot poll: talk regroup */ setInterval(function () {
                         if (regroup() || --tries <= 0) clearInterval(timer);
                     }, 250);
                 }
                 wrapButtonSync(20);
                 /* A later menu refresh must not silently undo the
-                   ordering; re-apply if Scene Stager leaves first
+                   ordering; re-apply if Stager leaves first
                    place. */
                 if (window.MutationObserver) {
                     var menu = menuEl();
@@ -253,10 +282,11 @@
                             var firstItem = menu.querySelector ? menu.querySelector("[data-view-target]") : null;
                             var intact = !talkMode || (firstItem &&
                                 firstItem.getAttribute("data-view-target") === "scout" &&
-                                menu.firstElementChild === firstItem);
+                                menu.firstElementChild &&
+                                menu.firstElementChild.textContent === "Scene");
                             if (intact) return;
                             queued = true;
-                            setTimeout(function () { queued = false; regroup(); }, 50);
+                            SexcapadesRuntime.TimerManager.setTimeout(function () { queued = false; regroup(); }, 50);
                         }).observe(menu, { childList: true });
                     }
                 }

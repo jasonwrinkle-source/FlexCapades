@@ -23,7 +23,7 @@ assert.match(widget, /" is-highlighted is-highlighted-" \+ st\.highlightState/);
 assert.match(widget, /is-selected/, "selection distinct from highlight");
 assert.match(widget, /Steward is discussing this now/);
 assert.match(widget, /you tagged it influential/);
-assert.match(widget, /data-tip-flank-choice/, "advocacy/receptivity flank choice in tip");
+assert.match(widget, /pw-tip-flanks/, "advocacy/receptivity flank toggle in tip (Jason 2026-12-19)");
 assert.match(widget, /Mobile tap \(and click\) pins the pole tip/);
 assert.match(widget, /ev\.key === "Escape"/, "escape closes, preserving selections");
 assert.match(widget, /poleReasons\(tipState\.poleKey\)/, "per-pole reasons only");
@@ -38,17 +38,16 @@ assert.match(host, /__sxSetReasonWeight\(pid, topicId, ref\.reasonId, 100, "manu
 assert.match(host, /container\.__sxRefreshPoleTipReasons/);
 
 // --- Sentinel room: demoted list, Signal outside disclosure, wiring ---
-const roomSrc = read("app/js/modules/10h-sentinel-room.js");
-assert.match(roomSrc, /Tap a pole label on the widget above/);
-assert.match(roomSrc, /<details data-room-all-reasons><summary title="Overview only[^"]*">All Reasons<\/summary>/);
-assert.match(roomSrc, /Overview only/);
-assert.ok(roomSrc.indexOf("data-room-signal-reasons") <
-  roomSrc.indexOf("<details data-room-all-reasons>"),
-  "Signal Steward stays discoverable outside the collapsed list");
+const roomSrc = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
+assert.ok(!roomSrc.includes("<details data-room-all-reasons>"),
+  "All Reasons cut; reasons only in pole tap overlay");
+assert.match(roomSrc, /data-room-signal-reasons/,
+  "Signal Steward consent button remains");
 assert.match(roomSrc, /getReasonState: function/);
 assert.match(roomSrc, /onReasonToggle: function \(ref\) \{\s*return toggleInfluentialReason\(ref\);/);
 assert.match(roomSrc, /refreshPoleTipReasons\(\);/, "highlight arrival refreshes open tip");
-assert.match(roomSrc, /a tap sends nothing unless you signal/);
+assert.ok(widget.includes("a tap sends nothing)"), "tap sends nothing by itself");
 
 // --- Prompt: invisible sync, map-driven, by-ear, provenance ---
 for (const phrase of [
@@ -130,19 +129,19 @@ vm.runInContext(ingest.slice(fnStart, fnEnd), ctx);
 }
 // Storage v10 -> v11.
 const storage = read("app/js/modules/09-profile-storage.js");
-assert.match(storage, /PROFILE_STORAGE_VERSION = 16/);
+assert.match(storage, /PROFILE_STORAGE_VERSION = 18/);
 const migStart = storage.indexOf("function migrateStoredProfilePayload");
 const migEnd = storage.indexOf("\n  function readStoredProfilePayload", migStart);
 const sctx = { console };
 vm.createContext(sctx);
-vm.runInContext("var PROFILE_STORAGE_VERSION = 16;\n" + storage.slice(migStart, migEnd), sctx);
+vm.runInContext("var PROFILE_STORAGE_VERSION = 18;\n" + storage.slice(migStart, migEnd), sctx);
 {
   const out = sctx.migrateStoredProfilePayload({ v: 10, profiles: {
     p1: { data: { skin: "poliscapades", taxonomyVersion: "2026-12-16.1",
       ratings: { xpo0023: { advocacy: { "independent-central-bank": 30 } },
                  xpo0001: { advocacy: { line: 5 } } } }, savedAt: 1 },
   } });
-  assert.equal(out.v, 16);
+  assert.equal(out.v, 18);
   assert.deepEqual(Object.keys(out.profiles.p1.data.ratings), ["xpo0001"]);
   assert.equal(out.profiles.p1.data.droppedKeys.length, 1);
   assert.equal(out.profiles.p1.data.taxonomyVersion, "2026-12-17");

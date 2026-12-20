@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 
 // Option B regression pin (2026-12-07, Gemineigh's packaged-QA HOLD
 // on the three-refactor merge): the lazy Scribe pack timing broke
-// Scene Setter. 05d-scene-setter.js sat in core while 20+ helpers it
+// Setter. 05d-scene-setter.js sat in core while 20+ helpers it
 // calls synchronously had moved into data-scribe.js behind
 // sxPackStub, which returns a Promise before the pack loads — so
 // sxSetterOperationDefault() read Boolean(Promise) === true and

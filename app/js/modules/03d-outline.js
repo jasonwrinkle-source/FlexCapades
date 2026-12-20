@@ -154,7 +154,7 @@
             if (!sxOutlineDescClickWillToggle(n)) { sxOutlineDescClickToggle(n, false); return; }
             e.preventDefault(), e.stopPropagation();
             const isClose = (Rs === n);
-            window.clearTimeout(sxOutlineClickTimer), sxOutlineClickTarget = n, sxOutlineClickTimer = window.setTimeout(() => {
+            window.clearTimeout(sxOutlineClickTimer), sxOutlineClickTarget = n, sxOutlineClickTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                 sxOutlineClickTimer = 0, sxOutlineClickTarget = null, sxOutlineDescClickToggle(n, isClose);
             }, 280);
         }), Ro.addEventListener("dblclick", e => {
@@ -433,13 +433,10 @@
         }, !0);
         let Zs = 0, Qs = !1;
         function sxLoadProfileMap(e, t = {}) {
-            // Tab-switch camera fix (2026-10-30): profile activation
-            // re-renders via Mr() but never refit, so the camera kept
-            // whatever zoom/pan the previous view left behind. Refit
-            // on activation, the same fitted state a fresh load ends
-            // in; Ih()'s settle chain re-fits again if this render
-            // paints in chunks. Detail level and profile data are
-            // untouched.
+            // Viewport preservation (Jason, 2026-12-19, reversing
+            // the 2026-10-30 tab-switch refit): the map backbone is
+            // stationary, so profile open/close/change keeps the
+            // current zoom and pan — no refit, no whiplash.
             if (!vt[e]) return;
             ft[e] && "group" === ft[e].kind ? (sxHoldExpansion(), sxExpandGroupMap()) : sxReleaseExpansion();
             sxCloseLoadMenu(), sxCloseAddMenu(), sxCloseSampleSubmenus(), sxDeactivateMatchStage(), wf && sxDismissClosePrompt(), It = e, Mt = e, Nt = null, sxRenderProfileTabs();
@@ -460,7 +457,6 @@
             if (sxVaultTryRestore(e)) {
                 try { sxRefreshSyncGlance(); } catch (_) { window.SX.sxErrLog("03d-outline:403", _); }
                 window.SX.sxLoad && window.SX.sxLoad(100);
-                try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03d-outline:405", _); }
                 return;
             }
 
@@ -471,15 +467,7 @@
                     label: "Loading " + name + "…"
                 });
             }
-            const r = sxRequestMapPaint({
-                animate: !1,
-                forceRepaint: !0
-            });
-            if (r && typeof r.then === "function") {
-                r.then(() => { sxApplyMapFit(); });
-            } else {
-                sxApplyMapFit();
-            }
+            sxRequestMapPaint({ animate: !1, forceRepaint: !0 });
         }
         function sxToggleCompareProfile(e) {
             if (!vt[e]) return;
@@ -493,15 +481,7 @@
                         label: "Comparing profiles…"
                     });
                 }
-                const r = sxRequestMapPaint({
-                    animate: !1,
-                    forceRepaint: !0
-                });
-                if (r && typeof r.then === "function") {
-                    r.then(() => { sxApplyMapFit(); });
-                } else {
-                    sxApplyMapFit();
-                }
+                sxRequestMapPaint({ animate: !1, forceRepaint: !0 });
             }
         }
         Ho && Ho.addEventListener("click", () => {
@@ -616,7 +596,7 @@
             // pass does not swap the description instantly.
             sxCancelTipSwitch();
             sxTipSwitchPending = el;
-            sxTipSwitchTimer = setTimeout(() => {
+            sxTipSwitchTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                 sxTipSwitchTimer = 0;
                 var pending = sxTipSwitchPending;
                 sxTipSwitchPending = null;
@@ -926,9 +906,9 @@
             };
             sxKeepOverlayControl();
             const painted = sxRequestMapPaint();
-            painted && "function" == typeof painted.then ? painted.then(() => {
-                sxKeepOverlayControl(), sxApplyMapFit();
-            }) : (sxKeepOverlayControl(), sxApplyMapFit());
+            painted && "function" == typeof painted.then
+                ? painted.then(() => { sxKeepOverlayControl(); })
+                : sxKeepOverlayControl();
         });
         e.all("[data-filter]").forEach(t => t.addEventListener("click", () => {
             "true" !== t.getAttribute("aria-disabled") && !Rt && (sxVaultInvalidate(), Pt = t.dataset.filter, e.all("[data-filter]").forEach(e => e.setAttribute("aria-pressed", String(e === t))),

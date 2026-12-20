@@ -259,7 +259,8 @@ assert.equal(overlay.receptivity, undefined);
   const mcp = read("site-tree/public_html/mcp/mcp.php");
   const lib = read("site-tree/public_html/mcp/lib.php");
   const relay = read("site-tree/public_html/hosted/api/relay.php");
-  const client = read("app/js/modules/10h-sentinel-room.js");
+  const client = read("app/js/modules/10h-sentinel-room.js") +
+    read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
   const hostCore = read("app/js/modules/03f0-canonical-widget-host.js");
   const widget = read("site-tree/public_html/widgets/placard-widget.js");
   const guide = read("docs/mcp-room-host-guide-2026-12-16.md");
@@ -337,7 +338,8 @@ assert.equal(overlay.receptivity, undefined);
 });
 
 {
-  const roomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  const roomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+    require("node:fs").readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
   assert.match(roomSrc, /participant-ambiguous/);
   assert.match(roomSrc, /m\.id === s\.floor\.holder\.id/);
   assert.match(roomSrc, /if \(!updateGhostPanel\(\)\) renderLive\(true\)/);

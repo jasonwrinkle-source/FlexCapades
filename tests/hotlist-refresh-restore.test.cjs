@@ -16,7 +16,7 @@ const render = readFileSync("app/js/modules/03d5-outline-render.js", "utf8");
 
 test("restore awaits each import before activating", () => {
     assert.ok(storage.includes("async function loadStoredProfiles()"));
-    assert.ok(storage.includes("var imported = await api.importData(profileId, data, { rememberRestore: true });"));
+    assert.ok(storage.includes("imported = await api.importData(profileId, attempt === 2 ? sanitizedRestoreData(data) : data, { rememberRestore: true });"));
     // Activation happens after the awaited loop, never inside it.
     const loopAt = storage.indexOf("for (const profileId of Object.keys(storedProfiles))");
     const activateAt = storage.indexOf("api.activate(targetId);");

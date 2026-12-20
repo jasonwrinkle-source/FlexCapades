@@ -309,7 +309,7 @@
                 ? s.poleKeys
                 : Object.keys(obj).filter(k => "intensity" !== k && "line" !== k && "known" !== k && Number.isFinite(Number(obj[k])));
             if (pk.length < 3) return null;
-            const midIdx = "xpo0029" === topicId || "xex0009" === topicId || "xex0025" === topicId ? 2 : 1;
+            const midIdx = "xpo0029" === topicId || "xex0009" === topicId ? 2 : 1;
             const aL = Number(obj[pk[0]]), aM = Number(obj[pk[midIdx]]), aR = Number(obj[pk[1 === midIdx ? 2 : 1]]);
             if (!Number.isFinite(aL) || !Number.isFinite(aM) || !Number.isFinite(aR)) return null;
             const mag = (100 - clamp100(aM)) / 2;

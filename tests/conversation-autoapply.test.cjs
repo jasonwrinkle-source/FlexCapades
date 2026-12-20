@@ -137,14 +137,15 @@ const ondeck = readFileSync("app/js/modules/03d4-outline-ondeck.js", "utf8");
 assert.ok(ondeck.includes("sxOnDeckMovementLog") && ondeck.includes("Undo whole batch"), "movement log UI");
 console.log("conversation-autoapply ok");
 
-// Clipboard placement (2026-12-14): Hot List main button, fallback
-// disclosure, copy/paste fields wrapped, On Deck collapsed.
+// Clipboard placement (Jason 2026-12-19, supersedes 2026-12-14):
+// universal paste-back reads the clipboard directly, no window,
+// no paste-by-hand duplicate; failure is a floating toast.
 const hotHtml = readFileSync("app/html/02-hot-list.html", "utf8");
-assert.ok(hotHtml.includes('id="sxHotListPastebackBtn"'), "Hot List clipboard button present");
-assert.ok(hotHtml.includes('<details class="sx-pasteback-fallback" id="sxHotListPastebackFallback">'), "fallback behind disclosure");
-assert.ok(!hotHtml.includes('id="sxHotListPastebackFallback" open'), "fallback collapsed");
+assert.ok(hotHtml.includes('id="interviewMeButton"') && hotHtml.includes('id="doneOutlineButton"'), "Hot List Interview + Submit present");
+assert.ok(!hotHtml.includes('id="sxHotListPastebackFallback"'), "no paste-by-hand duplicate on Hot List");
 assert.ok(src.includes("navigator.clipboard.readText"), "clipboard reading wired");
-assert.ok(src.includes("cannot read the clipboard") && src.includes("Paste by hand below instead"), "incompatible surface errors to fallback");
+assert.ok(src.includes("No receipt found on the clipboard."), "failure is a plain toast");
+assert.ok(src.includes("return sxClipboardPasteReceipt(null, null, null);"), "universal paste-back opens no window");
 assert.ok(src.includes("sxWrapCopyPasteFields") && src.includes("sx-copypaste-disclosure"), "copy/paste fields disclosure-wrapped");
 const ondeckSrc = readFileSync("app/js/modules/03d4-outline-ondeck.js", "utf8");
 assert.ok(ondeckSrc.includes('document.createElement("details")') && ondeckSrc.includes("sxOnDeckPastebackClipboard"), "On Deck panel collapsed disclosure + clipboard button");

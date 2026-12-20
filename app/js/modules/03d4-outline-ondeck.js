@@ -208,7 +208,7 @@
             const head = document.createElement("summary");
             head.textContent = "Paste back a receipt";
             const lead = document.createElement("p");
-            lead.textContent = "Paste any Flexcapades receipt here — from Scene Setter, Scene Scribe, Scene Sentinel, Interview Me, cartography, or map talk. Explicit and inferred ratings apply at once, shown in the movement log below with undo; only uncertain lines wait for your decision. Your pasted text stays here untouched.";
+            lead.textContent = "Paste any Flexcapades receipt here — from Setter, Scribe, Sentinel, Interview Me, cartography, or map talk. Explicit and inferred ratings apply at once, shown in the movement log below with undo; only uncertain lines wait for your decision. Your pasted text stays here untouched.";
             const text = document.createElement("textarea");
             text.id = "sxOnDeckPastebackText";
             text.rows = 6;
@@ -345,7 +345,7 @@
                 const cur = (typeof SX.sxMapTalkPending === "function") ? SX.sxMapTalkPending(profileId) : null;
                 if (!cur || !cur.ratings || !cur.ratings[topicId]) { box.remove(); if (typeof sxRenderHotList === "function") sxRenderHotList(); return; }
                 let skinType = "stance";
-                try { const sk = (typeof SX.sxMapTalkSkin === "function") ? SX.sxMapTalkSkin() : null; if (sk && (sk.id || sk.type)) skinType = sk.id || sk.type; } catch (e) {}
+                try { const sk = (typeof SX.sxMapTalkSkin === "function") ? SX.sxMapTalkSkin() : null; if (sk && (sk.id || sk.type)) skinType = sk.id || sk.type; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03d4-outline-ondeck.js:348", e); }
                 if (!SX.sxWritePredictedRating(profileId, topicId, cur.ratings[topicId].poles || {}, skinType, cur.ratings[topicId].receptivity || {}, cur.ratings[topicId].appetites || {})) { confirm.textContent = "Could not record — try again"; return; }
                 if (typeof SX.sxMapTalkClearPendingRating === "function") SX.sxMapTalkClearPendingRating(profileId, topicId);
                 confirm.disabled = true;

@@ -500,7 +500,7 @@
                     title: "Deeper resolution",
                     shortLabel: "Deeper",
                     tag: "6/cat · round-robin",
-                    desc: "Secondary fault lines across every category for sharper Scribe & Scene Setter output.",
+                    desc: "Secondary fault lines across every category for sharper Scribe & Setter output.",
                     ids: p3Ids,
                     cumEnd: cum,
                     estMinutes: estMins(p3Ids.length),
@@ -599,7 +599,7 @@
         }
         function milestonePersisted() {
             try {
-                const raw = localStorage.getItem(MILESTONE_SHOWN_KEY), parsed = raw && JSON.parse(raw);
+                const raw = SexcapadesRuntime.Storage.local.get(MILESTONE_SHOWN_KEY), parsed = raw && JSON.parse(raw);
                 return parsed && "object" == typeof parsed ? parsed : {};
             } catch (err) { return {}; }
         }
@@ -614,7 +614,7 @@
             milestoneShownByProfile.has(key) || milestoneShownByProfile.set(key, new Set), milestoneShownByProfile.get(key).add(t);
             try {
                 const all = milestonePersisted(), shown = Array.isArray(all[key]) ? all[key] : [];
-                shown.includes(t) || shown.push(t), all[key] = shown, localStorage.setItem(MILESTONE_SHOWN_KEY, JSON.stringify(all));
+                shown.includes(t) || shown.push(t), all[key] = shown, SexcapadesRuntime.Storage.local.set(MILESTONE_SHOWN_KEY, JSON.stringify(all));
             } catch (err) { window.SX.sxErrLog && window.SX.sxErrLog("milestone-shown-save", err); }
         }
         function sxSeedMilestoneBaseline(e) {
@@ -644,7 +644,7 @@
                 milestoneMessage.textContent = "You’ve covered every category with its sharpest fault lines — your archetype projection is accurate and your map is ready to compare with a partner.";
             } else if (phaseMeta && phaseMeta.key === "deeper") {
                 milestoneTitle.textContent = `Deeper map reached (${n} topics)`;
-                milestoneMessage.textContent = "Your hypermap now captures secondary preferences across every category — ideal for Scribe, Scene Setter, or partner comparisons.";
+                milestoneMessage.textContent = "Your hypermap now captures secondary preferences across every category — ideal for Scribe, Setter, or partner comparisons.";
             } else {
                 milestoneTitle.textContent = `${n} topics rated`;
                 milestoneMessage.textContent = "Your hypermap has enough detail to be useful now. You can keep building it or put it to work.";
@@ -828,7 +828,7 @@
             const a = e.byId("toast"), r = e.byId("toastMessage"), o = !0 === i.persistent || "error" === i.tone;
             r.textContent = n, a.classList.toggle("is-persistent", o), i.tone ? a.dataset.tone = i.tone : a.removeAttribute("data-tone"),
             a.setAttribute("role", "error" === i.tone ? "alert" : "status"), a.classList.add("show"),
-            t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
+            t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), i.duration || 1800));
         }
         if (e.byId("toastDismiss")) e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
         // Prompt auto-copy (2026-12-14, Jason): hitting a button
@@ -867,7 +867,7 @@
                 }
             } else {
                 if (opts.disclosure) opts.disclosure.open = true;
-                if (opts.textarea) { try { opts.textarea.focus(); opts.textarea.select(); } catch (_) {} }
+                if (opts.textarea) { try { opts.textarea.focus(); opts.textarea.select(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03d0-outline-state.js:870", _); } }
                 sxShowStatusToast("Clipboard blocked — " + label.toLowerCase() + " is shown below; copy it manually.", { tone: "error" });
                 if (opts.statusEl) opts.statusEl.textContent = "Clipboard blocked — copy the " + label.toLowerCase() + " manually.";
             }
@@ -885,14 +885,14 @@
         // resolution, and cast subject all keep their own order.
         const SX_PROFILE_TAB_ORDER_KEY = "sx_profile_tab_order_v1";
         function sxProfileTabOrderStored() {
-            try { const v = JSON.parse(localStorage.getItem(SX_PROFILE_TAB_ORDER_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => "string" == typeof x) : []; } catch (_) { return []; }
+            try { const v = JSON.parse(SexcapadesRuntime.Storage.local.get(SX_PROFILE_TAB_ORDER_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => "string" == typeof x) : []; } catch (_) { return []; }
         }
         function sxProfileDisplayOrderIds(ids) {
             const stored = sxProfileTabOrderStored(), set = new Set(ids);
             return stored.filter(id => set.has(id)).concat(ids.filter(id => !stored.includes(id)));
         }
         function sxSaveProfileTabOrder(ids) {
-            try { localStorage.setItem(SX_PROFILE_TAB_ORDER_KEY, JSON.stringify(ids)); } catch (_) {}
+            try { SexcapadesRuntime.Storage.local.set(SX_PROFILE_TAB_ORDER_KEY, JSON.stringify(ids)); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03d0-outline-state.js:895", _); }
         }
         function sxMoveProfileTab(id, targetId) {
             const cur = window.SX.SX_ACTIVE_SKIN || null;
@@ -930,13 +930,31 @@
             const cur = window.SX.SX_ACTIVE_SKIN || null;
             const ids = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !cur || profileSkins[e] === cur)));
             if (!ids.length) { Oo.textContent = (activeId === Et ? "New profile" : wt[activeId] || "New profile"); return; }
-            Oo.innerHTML = ids.map(id => `<button type="button" draggable="true" class="outline-profile-tab${id === activeId ? " is-active" : ""}" data-outline-profile-tab="${sxEscapeTabText(id)}" aria-pressed="${id === activeId}" title="Show ${sxEscapeTabText(wt[id])} in the Hot List. Drag to reorder tabs.">${sxEscapeTabText(wt[id])}${yt[id] ? " *" : ""}</button>`).join("");
+            /* Chips, not tabs (Jason, 2026-12-19): tabs are
+               hypermap-only; Hot List carries the same profile
+               chips as Stager/Setter/Scribe — Host first, active
+               checked, + at the right, little × to close. */
+            Oo.classList.add("sx-profile-chips");
+            Oo.innerHTML = ids.map((id, i) => `<span class="sx-profile-chip${id === activeId ? " is-active" : ""}" draggable="true" data-outline-profile-tab="${sxEscapeTabText(id)}" title="Show ${sxEscapeTabText(wt[id])} in the Hot List. Drag to reorder (top is Host)."><button type="button" class="sx-profile-chip-name" aria-pressed="${id === activeId}">${sxEscapeTabText(wt[id])}${yt[id] ? " *" : ""}${i === 0 ? " <strong>Host</strong>" : ""}${id === activeId ? " \u2713" : ""}</button><button type="button" class="sx-profile-chip-close" data-outline-chip-close="${sxEscapeTabText(id)}" aria-label="Close ${sxEscapeTabText(wt[id])} profile">\u00d7</button></span>`).join("") +
+                `<button type="button" class="sx-profile-chip-add" data-outline-chip-add aria-label="Add or import a profile" title="Add or import a profile">+</button>`;
         }
         window.sxRenderOutlineProfileTabs = sxRenderOutlineProfileTabs;
         window.sxProfileDisplayOrderIds = sxProfileDisplayOrderIds;
         window.sxMoveProfileTab = sxMoveProfileTab;
         if (Oo) {
             Oo.addEventListener("click", ev => {
+                const close = ev.target.closest("[data-outline-chip-close]");
+                if (close) {
+                    const cb = document.querySelector('#profileTabs [data-close-profile="' +
+                        close.getAttribute("data-outline-chip-close") + '"]');
+                    if (cb) cb.click();
+                    return;
+                }
+                if (ev.target.closest("[data-outline-chip-add]")) {
+                    const add = document.querySelector("#profileTabs [data-add-profile]");
+                    if (add) add.click();
+                    return;
+                }
                 const btn = ev.target.closest("[data-outline-profile-tab]");
                 if (!btn) return;
                 const id = btn.dataset.outlineProfileTab;

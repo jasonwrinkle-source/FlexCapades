@@ -1,5 +1,5 @@
 /* ================================================================
-   10g-cast-builder-evaluate.js — Scene Stager, Evaluate stage
+   10g-cast-builder-evaluate.js — Stager, Evaluate stage
    (2026-12-05, owner-authorized initial technical stage).
 
    Transient eligible pair/reference recommendations only. This is
@@ -264,10 +264,10 @@
         };
     }
 
-    /* ---------- Scene Stager: preregistration + profiles ----------
-       (2026-12-17) Scene Stager is the primary group/roster/
+    /* ---------- Stager: preregistration + profiles ----------
+       (2026-12-17) Stager is the primary group/roster/
        profile selection-management interface. The hypermap keeps
-       the active-profile tabs (switch) and a Scene Stager link.
+       the active-profile tabs (switch) and a Stager link.
        Expected group persists via the Sentinel preregistration
        store (same localStorage record the room reads). */
     function preregStore() {
@@ -276,13 +276,13 @@
         return {
             loadPreregistered: function () {
                 try {
-                    var o = JSON.parse(window.localStorage.getItem("sxPreregisteredGroup.v1") || "null");
+                    var o = JSON.parse(SexcapadesRuntime.Storage.local.get("sxPreregisteredGroup.v1") || "null");
                     return (o && o.entries) || [];
                 } catch (e) { return []; }
             },
             savePreregistered: function (entries) {
-                try { window.localStorage.setItem("sxPreregisteredGroup.v1",
-                    JSON.stringify({ version: 1, entries: entries })); } catch (e) {}
+                try { SexcapadesRuntime.Storage.local.set("sxPreregisteredGroup.v1",
+                    JSON.stringify({ version: 1, entries: entries })); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:285", e); }
                 return entries;
             },
             preregisteredContributedTopics: function () { return []; }
@@ -298,24 +298,25 @@
         var panel = document.createElement("section");
         panel.id = "groupBuilderPanel";
         panel.innerHTML =
-            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel is the live room only. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Scene Stager — room &amp; profiles</h3>' +
+            '<div class="stager-top"><div class="stager-top-controls">' +
             '<p data-group-recording-as></p>' +
             /* Start/Join live only here (Jason, 2026-12-19):
-               Scene Sentinel is the live room only and points
+               Sentinel is the live room only and points
                back here when no room exists. Room options sit
                with Start, where they are chosen. */
-            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
-            '<button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
+            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
+            '<button type="button" class="action-btn" data-group-copy-prompt data-ui-tooltip="Start room, copy prompt, paste into your LLM.">Copy prompt for AI</button> ' +
+            '<button type="button" class="action-btn primary" data-group-join-qr-scan data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
             '<p class="safety-hint" data-room-agenda-summary></p>' +
-            '<label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: open rooms admit to capacity, roster guests still need approval)</span></label>' +
-            '<label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host &amp; facilitator only). Ratings are private by default either way — joining never shares them.</span></label>' +
+            '<label class="safety-pre-item" title="Off: open rooms admit to capacity; roster guests still need host approval either way."><input type="checkbox" data-room-approval> <span>Host approves each joiner first</span></label>' +
+            '<label class="safety-pre-item" title="Off: opt-in sharing with host &amp; facilitator only. Ratings are private by default either way — joining never shares them."><input type="checkbox" data-room-everyone> <span>Allow opt-in sharing with whole group</span></label>' +
             '</details>' +
             '<p data-group-room-shell></p>' +
-            '<p data-group-room-cap class="safety-hint"></p>' +
-            '<div data-group-room-qr></div>' +
-            '<h4 title="Order is transparent: Host first, checked Co-hosts next. Select Host with the radio or drag to the top; check Co-hosts. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
+            '<p data-group-room-cap class="safety-hint"></p></div>' +
+            '<div data-group-room-qr></div></div>' +
+            '<h4 data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
             '<ul data-group-profiles style="list-style:none;padding-left:0"></ul>' +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn" data-group-add-profile aria-haspopup="true" aria-expanded="false" aria-label="Add a profile">+</button>' +
@@ -326,9 +327,12 @@
             '<button type="button" class="action-btn" data-group-action="loadSampleProfileChoice">Samples\u2026</button>' +
             "</span></div>" +
             '<div data-group-breakout-builder></div>' +
+            '<details class="sentinel-disclosure"><summary>Your hosting statistics</summary>' +
+            '<p class="safety-hint" data-host-stats>No rooms hosted on this device yet.</p></details>' +
             '<p data-group-contributed></p>' +
             '<p data-group-status role="status"></p>';
         host.insertBefore(panel, host.firstChild);
+        try { if (window.SX.sxStats) window.SX.sxStats.renderHostSummary(); } catch (e) { window.SX.sxErrLog("host-stats", e); }
         function status(msg) {
             var el = panel.querySelector("[data-group-status]");
             if (el) el.textContent = msg;
@@ -338,7 +342,7 @@
             preregStore().savePreregistered(list); render(); renderPlanningSummaries();
             var api = window.SX && window.SX.sxSentinelRoom;
             if (api && api.refreshExpectedGroupToRoom) {
-                api.refreshExpectedGroupToRoom().catch(function () {});
+                api.refreshExpectedGroupToRoom().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:342", e); });
             }
         }
         function roomShell() {
@@ -353,7 +357,7 @@
             if (!shell) { slot.innerHTML = ""; qrForCode = null; return; }
             if (qrForCode === shell.code && slot.querySelector("img")) return;
             qrForCode = shell.code;
-            slot.innerHTML = '<p><strong>Guests scan to join room ' + escHtml(shell.code) + ':</strong></p>' +
+            slot.innerHTML = '<p class="stager-qr-label"><strong>Scan to join · ' + escHtml(shell.code) + '</strong></p>' +
                 '<div data-group-qr-img aria-label="QR code to join this room"></div>' +
                 '<p data-group-join-link style="word-break:break-all"></p>';
             var api = window.SX && window.SX.sxSentinelRoom;
@@ -361,15 +365,15 @@
             api.hostJoinLink().then(function (link) {
                 if (!link || qrForCode !== shell.code) return;
                 var linkEl = slot.querySelector("[data-group-join-link]");
-                if (linkEl) linkEl.textContent = "Join link: " + link;
+                if (linkEl) { linkEl.textContent = link; linkEl.title = "Join link: " + link; }
                 var imgSlot = slot.querySelector("[data-group-qr-img]");
                 if (imgSlot && window.QRCode && typeof window.QRCode.toDataURL === "function") {
-                    window.QRCode.toDataURL(link, { width: 240, margin: 2 }).then(function (url) {
+                    window.QRCode.toDataURL(link, { width: 200, margin: 2 }).then(function (url) {
                         if (qrForCode === shell.code)
-                            imgSlot.innerHTML = '<img alt="QR code to join this room" width="240" height="240" src="' + url + '">';
+                            imgSlot.innerHTML = '<img alt="QR code to join this room" width="200" height="200" src="' + url + '">';
                     }).catch(function () { /* link + code still work */ });
                 }
-            }).catch(function () {});
+            }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:373", e); });
         }
         /* Breakout group builder (Jason, 2026-12-19): assign
            staged profiles into small groups by drag or tap
@@ -386,14 +390,14 @@
             var api = breakoutApi();
             if (api && api.loadStagedGroupPlan) return api.loadStagedGroupPlan();
             try {
-                var raw = JSON.parse(window.localStorage.getItem("sxBreakoutGroupPlan.v1") || "null");
+                var raw = JSON.parse(SexcapadesRuntime.Storage.local.get("sxBreakoutGroupPlan.v1") || "null");
                 return { size: (raw && raw.size) || 5, groups: (raw && raw.groups) || [] };
             } catch (e) { return { size: 5, groups: [] }; }
         }
         function saveBreakoutPlan(plan) {
             var api = breakoutApi();
             if (api && api.saveStagedGroupPlan) return api.saveStagedGroupPlan(plan);
-            try { window.localStorage.setItem("sxBreakoutGroupPlan.v1", JSON.stringify(plan)); } catch (e) {}
+            try { SexcapadesRuntime.Storage.local.set("sxBreakoutGroupPlan.v1", JSON.stringify(plan)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:397", e); }
             return plan;
         }
         function renderBreakoutBuilder(displayProfiles) {
@@ -407,8 +411,8 @@
             if (sig === breakoutBuilderSig && slot.firstElementChild) return;
             breakoutBuilderSig = sig;
             if (displayProfiles.length < 2) {
-                slot.innerHTML = '<h4 title="Assign profiles into breakout small groups here, by drag or tap, or balanced auto-split. When breakout starts, people keep their staged group; anyone unassigned fills the smallest group." data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
-                    '<p class="safety-hint">Open at least two profiles to stage breakout groups.</p>';
+                slot.innerHTML = '<h4 data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
+                    '<p class="safety-hint">Needs two+ profiles.</p>';
                 return;
             }
             var size = plan.size || 5;
@@ -428,7 +432,7 @@
             };
             var box = function (index, label, members) {
                 return '<div data-breakout-group="' + index + '" ' +
-                    'style="border:1px dashed #475569;border-radius:8px;padding:8px;margin:6px 0" ' +
+                    'style="border:1px dashed #475569;border-radius:8px;padding:4px 6px;margin:3px 0" ' +
                     'title="Tap here to put the selected profile in ' + escHtml(label) + '">' +
                     "<strong>" + escHtml(label) + "</strong> (" + members.length + ") " +
                     (members.length ? members.map(chip).join(" ")
@@ -437,7 +441,7 @@
             };
             var byKey = {};
             displayProfiles.forEach(function (pr) { byKey[keyOf(pr)] = pr; });
-            var html = '<h4 title="Assign profiles into breakout small groups here, by drag or tap, or balanced auto-split. When breakout starts, people keep their staged group; anyone unassigned fills the smallest group, so sizes stay balanced." data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
+            var html = '<h4 data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
                 '<div class="safety-row"><label title="Target small-group size for balanced auto-split">Size ' +
                 '<input type="number" min="2" max="20" step="1" value="' + size +
                 '" data-breakout-size style="width:4em"></label> ' +
@@ -496,10 +500,10 @@
                 ? "Room: <strong>" + escHtml(shell.code) + "</strong>" +
                   (shell.agenda ? " · agenda loaded" : " · lobby (plan loads automatically on entry/start)") +
                   " — guests may already be waiting in its lobby. " +
-                  '<button type="button" class="action-btn" data-group-leave-room title="Leave this room on this device; it persists for others and for your return by code or QR. Then create or join a different room." data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
+                  '<button type="button" class="action-btn" data-group-leave-room data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
                 : sessState
                 ? "Joined room: <strong>" + escHtml(sessState.code) + "</strong> as guest. " +
-                  '<button type="button" class="action-btn" data-group-leave-room title="Leave this room on this device; it persists for your return by code or QR. Then create or join a different room." data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
+                  '<button type="button" class="action-btn" data-group-leave-room data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
                 : "No room yet — Start room above, or Join a room someone else started. Then arrange the profiles below.";
             var startBtn = panel.querySelector("[data-group-create-room]");
             if (startBtn) {
@@ -520,8 +524,7 @@
             var activeId = store && store.getActiveProfileId ? store.getActiveProfileId() : null;
             var active = profiles.filter(function (p) { return p.id === activeId; })[0];
             panel.querySelector("[data-group-recording-as]").innerHTML = active
-                ? "Recording as: <strong>" + escHtml(active.name) + "</strong>" +
-                  (active.uuid ? " · profile <code>" + escHtml(active.uuid) + "</code>" : "")
+                ? "Recording as: <strong" + (active.uuid ? ' title="Profile ' + escHtml(active.uuid) + '"' : "") + ">" + escHtml(active.name) + "</strong>"
                 : "Not recording — no own profile is active. Create or load one below.";
             /* Tab order is the group order (Jason, 2026-12-18):
                profiles show in hypermap tab order, each listed
@@ -582,7 +585,7 @@
                    this puts the room over; new joiners wait). */
                 var capApi = window.SX && window.SX.sxSentinelRoom;
                 if (shell && capApi && capApi.refreshExpectedGroupToRoom) {
-                    capApi.refreshExpectedGroupToRoom().catch(function () {});
+                    capApi.refreshExpectedGroupToRoom().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:585", e); });
                 }
             }
             var capSlot = panel.querySelector("[data-group-room-cap]");
@@ -590,11 +593,11 @@
                 var capRoomApi = window.SX && window.SX.sxSentinelRoom;
                 var capState = shell && capRoomApi && capRoomApi.roomCapState
                     ? capRoomApi.roomCapState(shell) : null;
+                capSlot.title = "Archetype/sample source profiles and a console-only host consume no slot. Over cap, the next distinct person waits at the door until the host frees a slot or uses a larger roster window (up to 25).";
                 capSlot.textContent = capState
                     ? capRoomApi.roomCapSummaryText(capState) +
-                      (capState.roster ? " Guests within cap: "+capState.guestCount+" / "+capState.guestLimit+"." : "") +
-                      " Archetype/sample source profiles do not consume a slot; a console-only host does not either."
-                    : "Room cap: five distinct people staged or admitted are free; the next distinct person waits at the door until the host frees a slot or uses a larger roster window (up to 25).";
+                      (capState.roster ? " Guests: "+capState.guestCount+" / "+capState.guestLimit+"." : "")
+                    : "Cap: 5 distinct people free; next waits at the door.";
             }
             var scopeByLocal = {};
             list.forEach(function (e) { scopeByLocal[e.profileLocalId] = e.sharingScope; });
@@ -624,8 +627,7 @@
                             '<label title="Checked co-host: assigned live when this person joins/admitted; can advance, admit, set facilitator mode, private-word, inherit first; never receives host-only sharing"><input type="checkbox" data-group-cohost-profile="' +
                             escHtml(p.id) + '" data-group-cohost-key="' + escHtml(p.uuid || p.id) + '"' +
                             (checked ? " checked" : "") + '> Co-host</label> ') +
-                        '<strong data-group-profile-name>' + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +
-                        (p.uuid ? " · <code>" + escHtml(p.uuid) + "</code>" : "") +
+                        '<strong data-group-profile-name' + (p.uuid ? ' title="Profile ' + escHtml(p.uuid) + '"' : "") + '>' + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +
                         (isHost ? " · <strong>Host · Recording as</strong>" :
                             (checked ? " · <strong>Co-host ✓</strong>" : "") +
                             ' <label>Topic sharing <select data-group-scope-profile="' + escHtml(p.id) + '">' +
@@ -644,9 +646,9 @@
                     topicLabel: function (tid) { return tid; }
                 }) : [];
             panel.querySelector("[data-group-contributed]").textContent = contributed.length
-                ? "Contributed planning topics (group-shared, Veil-allowed, host-local source): " +
-                  contributed.map(function (c) { return c.topicId + " (from " + c.from.join(", ") + ")"; }).join("; ")
-                : "No contributed topics yet — set a listed profile to group-shared opt-in and its Veil-allowed rated topics will contribute.";
+                ? "Contributed topics: " +
+                  contributed.map(function (c) { return c.topicId + " (" + c.from.join(", ") + ")"; }).join("; ")
+                : "No contributed topics — group-shared opt-in adds Veil-allowed rated topics.";
         }
         panel.addEventListener("change", function (ev) {
             var t = ev.target;
@@ -794,10 +796,21 @@
                 t.disabled = true; status("Starting room…");
                 roomApi.createRoomShell().then(function (sess) {
                     render();
-                    status("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Arrange the profiles below or plan when ready; both optional.");
+                    status("Room " + (sess && sess.code ? sess.code : "") + " open — opening Sentinel with the join QR shown.");
+                    var nav = document.querySelector('[data-view-target="safety"]');
+                    if (nav) nav.click();
                 }).catch(function (e) {
                     t.disabled = false;
                     status((e && e.error) || "Could not start the room.", true);
+                });
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-copy-prompt")) {
+                var copyApi = window.SX && window.SX.sxSentinelRoom;
+                if (!copyApi || !copyApi.copyPromptForAi) { status("Room tools are still loading — try again in a moment."); return; }
+                copyApi.copyPromptForAi(t).then(function (res) {
+                    status(res && res.ok ? "Prompt copied — paste it into your chat AI."
+                        : ((res && res.error) || "Could not copy the prompt."));
                 });
                 return;
             }
@@ -845,6 +858,24 @@
                 });
                 return;
             }
+            var nameEl = t.closest ? t.closest("[data-group-profile-name]") : null;
+            if (nameEl) {
+                /* Clicking a name activates that profile (Ctrl/Cmd
+                   toggles group multi-select), as the removed
+                   Stager chips did; Host/Co-host stay on the
+                   radio/checkbox beside it. */
+                var liEl = nameEl.closest("[data-group-profile-id]");
+                var pid2 = liEl && liEl.getAttribute("data-group-profile-id");
+                var tab2 = pid2 && document.querySelector(
+                    '#profileTabs button[data-view="' + pid2 + '"]');
+                if ((ev.ctrlKey || ev.metaKey) && tab2) {
+                    tab2.dispatchEvent(new MouseEvent("click",
+                        { bubbles: true, ctrlKey: true, metaKey: !!ev.metaKey }));
+                } else if (tab2) tab2.click();
+                else if (pid2 && window.FlexcapadesStore)
+                    window.FlexcapadesStore.setActiveProfileId(pid2);
+                return;
+            }
             if (t.hasAttribute && t.hasAttribute("data-group-add-profile")) {
                 var menu = panel.querySelector("[data-group-add-menu]");
                 if (menu) {
@@ -859,14 +890,14 @@
                     '#profileTabs [data-close-profile="' + closeProfile + '"]');
                 if (closeBtn) { closeBtn.click(); status("Profile closed out."); }
                 else status("That profile has no open tab to close.");
-                setTimeout(render, 300);
+                SexcapadesRuntime.TimerManager.setTimeout(render, 300);
                 return;
             }
             var action = t.getAttribute("data-group-action");
             if (action) {
                 var target = document.getElementById(action);
-                if (target) { target.click(); status("Opened " + t.textContent + " — the profile lands back here in Scene Stager."); }
-                else status(t.textContent + " is unavailable in this view; the + chip above adds profiles here.");
+                if (target) { target.click(); status("Opened " + t.textContent + " — the profile lands back here in Stager."); }
+                else status(t.textContent + " is unavailable in this view; the + button under Profiles on this device adds profiles here.");
                 return;
             }
         });
@@ -1034,7 +1065,7 @@
         var activeId = store && store.getActiveProfileId ? store.getActiveProfileId() : null;
         var activeName = activeId && store.getProfileName ? store.getProfileName(activeId) : "";
         var text = "Recording as: " + (activeName || "no own profile active") +
-            " · Scene Stager profiles: " +
+            " · Stager profiles: " +
             (list.length ? list.map(function (e) {
                 return e.name + (e.localOnly ? "" : e.boundSeatId ? " [live]" : " [expected]");
             }).join(", ") : "none listed yet") +
@@ -1058,7 +1089,7 @@
             if (el.textContent !== text) el.textContent = text;
         });
     }
-    // --- Panel (mounts in Scene Scout view when present; falls back to
+    // --- Panel (mounts in Scout view when present; falls back to
     // Scribe dialog for legacy/unit-test harnesses without #sceneScoutDialog) ---
     function mountPanel() {
         var view = document.getElementById("sceneScoutDialog") || document.getElementById("scribeChoiceDialog");
@@ -1068,8 +1099,7 @@
         if (!host || document.getElementById("castBuilderEvaluatePanel")) return;
         var panel = document.createElement("section");
         panel.id = "castBuilderEvaluatePanel";
-        panel.innerHTML = "<h3>Evaluate — Pair &amp; Role Fit</h3>" +
-            "<p>Transient pair/reference recommendations for six roles over the approved objectives. Manual selection always possible; nothing is added automatically. Complete/Build are not ready.</p>" +
+        panel.innerHTML = "<h3 title=\"Transient pair/reference recommendations for six roles over the approved objectives. Manual selection always possible; nothing is added automatically. Complete/Build are not ready.\">Evaluate — Pair &amp; Role Fit</h3>" +
             "<label>Role <select id=\"castBuilderRole\"></select></label> " +
             "<label>Subject <select id=\"castBuilderSubject\"></select></label> " +
             "<span class=\"cast-builder-targets\"><button type=\"button\" class=\"action-btn\" id=\"castBuilderTargetsBtn\" aria-haspopup=\"true\" aria-expanded=\"false\">Targets: all included \u25be</button>" +
@@ -1299,7 +1329,7 @@
         // user interacted) and clears stale results on scope change;
         // refresh() is a no-op rebuild-wise when the signature holds.
         if (typeof setInterval === "function") {
-            setInterval(function () {
+            /* raw timer: must survive bfcache/pagehide — poll: roster refresh, no pageshow re-arm */ setInterval(function () {
                 refresh();
                 var gp = document.getElementById("groupBuilderPanel");
                 if (gp && gp.__sxRenderGroup &&
@@ -1373,12 +1403,14 @@
         });
     }
 
-    /* Profile chips everywhere (Jason, 2026-12-18): the hypermap
-       tab strip is not supreme — Setter, Scribe and Stager carry
-       the same active-profile chips, same order, draggable to
-       reorder (top is Host), closable, + at the right to add.
-       Chips mirror #profileTabs live and act through it, so
-       there is one order and one active profile everywhere. */
+    /* Profile chips in Setter and Scribe (Jason, 2026-12-18;
+       Stager chips removed 2026-12-20 as redundant — Stager's
+       own Profiles-on-this-device list carries selection, Host
+       radio, Co-host checks, drag order, close and add): same
+       active-profile chips, same order, draggable to reorder
+       (top is Host), closable, + at the right to add. Chips
+       mirror #profileTabs live and act through it, so there is
+       one order and one active profile everywhere. */
     function renderProfileChips() {
         if (typeof document === "undefined") return;
         var tabs = document.getElementById("profileTabs");
@@ -1392,7 +1424,7 @@
                     selected: b.classList.contains("is-multiselected"),
                     about: b.getAttribute("aria-label") || "" };
             });
-        ["sceneScoutProfiles", "negotiationProfiles", "scribeChoiceProfiles"].forEach(function (anchorId) {
+        ["negotiationProfiles", "scribeChoiceProfiles"].forEach(function (anchorId) {
             var anchor = document.getElementById(anchorId);
             if (!anchor || !anchor.parentNode) return;
             var strip = anchor.parentNode.querySelector(
@@ -1409,7 +1441,7 @@
                         var cb = document.querySelector('#profileTabs [data-close-profile="' +
                             close.getAttribute("data-chip-close") + '"]');
                         if (cb) cb.click();
-                        setTimeout(renderProfileChips, 60);
+                        SexcapadesRuntime.TimerManager.setTimeout(renderProfileChips, 60);
                         return;
                     }
                     if (ev.target.closest && ev.target.closest("[data-chip-add]")) {
@@ -1428,21 +1460,33 @@
                             tab.dispatchEvent(new MouseEvent("click",
                                 { bubbles: true, ctrlKey: true, metaKey: !!ev.metaKey }));
                         } else if (tab) tab.click();
-                        setTimeout(renderProfileChips, 60);
+                        SexcapadesRuntime.TimerManager.setTimeout(renderProfileChips, 60);
                     }
                 });
                 strip.addEventListener("change", function (ev) {
                     var psel = ev.target.closest && ev.target.closest("[data-purpose-pulldown]");
                     if (psel) {
                         var skin = String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase();
-                        try { localStorage.setItem("sx-setter-purpose-" + skin, psel.value); } catch (_) {}
+                        try { SexcapadesRuntime.Storage.local.set("sx-setter-purpose-" + skin, psel.value); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:1467", _); }
                         var applyPurpose = function () {
                             if (typeof window.SX.sxSetSetterPurpose === "function")
                                 window.SX.sxSetSetterPurpose(psel.value);
                         };
                         if (typeof window.SX.sxSetSetterPurpose === "function") applyPurpose();
                         else if (typeof window.SX.sxLoadScribe === "function")
-                            window.SX.sxLoadScribe().then(applyPurpose).catch(function () {});
+                            window.SX.sxLoadScribe().then(applyPurpose).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:1474", e); });
+                        return;
+                    }
+                    var soff = ev.target.closest && ev.target.closest("[data-setter-onoff]");
+                    if (soff) {
+                        if (typeof window.SX.sxSetSetterEnabled === "function") window.SX.sxSetSetterEnabled(soff.value !== "off");
+                        else window.SX.__sxSetterChoice = soff.value;
+                        return;
+                    }
+                    var sform = ev.target.closest && ev.target.closest("[data-scribe-form-pulldown]");
+                    if (sform) {
+                        var radio = document.querySelector('input[name="scribeForm"][value="' + sform.value + '"]');
+                        if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); }
                         return;
                     }
                     var sel = ev.target.closest && ev.target.closest("[data-operation-pulldown]");
@@ -1458,7 +1502,7 @@
                     // chips can render (via Stager) before it loads.
                     if (typeof window.SX.sxSetOperationFor === "function") apply();
                     else if (typeof window.SX.sxLoadScribe === "function")
-                        window.SX.sxLoadScribe().then(apply).catch(function () {});
+                        window.SX.sxLoadScribe().then(apply).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:1490", e); });
                 });
                 strip.addEventListener("dragstart", function (ev) {
                     var chip = ev.target.closest && ev.target.closest("[data-chip-profile]");
@@ -1480,7 +1524,7 @@
                     var target = chip.getAttribute("data-chip-profile");
                     if (id && id !== target && typeof window.sxMoveProfileTab === "function") {
                         window.sxMoveProfileTab(id, target);
-                        setTimeout(renderProfileChips, 60);
+                        SexcapadesRuntime.TimerManager.setTimeout(renderProfileChips, 60);
                     }
                 });
                 strip.addEventListener("dblclick", function (ev) {
@@ -1491,15 +1535,15 @@
                     var tab = document.querySelector('#profileTabs button[data-view="' + pid + '"]');
                     if (tab) tab.click();
                     var edit = document.getElementById("editCenterProfile");
-                    if (edit) setTimeout(function () { edit.click(); }, 60);
-                    setTimeout(renderProfileChips, 120);
+                    if (edit) SexcapadesRuntime.TimerManager.setTimeout(function () { edit.click(); }, 60);
+                    SexcapadesRuntime.TimerManager.setTimeout(renderProfileChips, 120);
                 });
                 var pressTimer = null, pressChip = null;
                 strip.addEventListener("pointerdown", function (ev) {
                     var chip = ev.target.closest && ev.target.closest("[data-chip-profile]");
                     if (!chip || (ev.target.closest && ev.target.closest("[data-chip-close]"))) return;
                     pressChip = chip;
-                    pressTimer = setTimeout(function () {
+                    pressTimer = SexcapadesRuntime.TimerManager.setTimeout(function () {
                         /* Long-press = about, as double-clicking the
                            hypermap tab/portrait opens about. */
                         var pid = pressChip.getAttribute("data-chip-profile");
@@ -1525,17 +1569,17 @@
                 ? window.SX.sxSetterOperationFor(profiles.map(function (x) { return x.id; }))
                 : "exploration";
             var purposeOptions = anchorId === "negotiationProfiles" ? ({
-                questcapades: [["campaign","Campaign guide"],["session_zero","Session zero"]],
-                sexcapades: [["scene","Scene guide"],["negotiation","Negotiation"],["aftercare_debrief","Aftercare & debrief"],["private_reflection","Private Reflection"]],
-                forescapades: [["explore_common","Explore & find common belief"],["propagate","Propagate / Sunday school"]],
-                dancecapades: [["social","Social dance"],["performance","Performance"],["teaching","Teaching a class"]]
+                questcapades: [["off","Off"],["campaign","Campaign guide"],["session_zero","Session zero"]],
+                sexcapades: [["off","Off"],["scene","Scene guide"],["negotiation","Negotiation"],["aftercare_debrief","Aftercare & debrief"],["private_reflection","Private Reflection"]],
+                forescapades: [["off","Off"],["explore_common","Explore & find common belief"],["propagate","Propagate / Sunday school"]],
+                dancecapades: [["off","Off"],["social","Social dance"],["performance","Performance"],["teaching","Teaching a class"]]
             })[String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()] : null;
             var curPurpose = "";
             if (purposeOptions) {
-                try { curPurpose = localStorage.getItem("sx-setter-purpose-" +
-                    String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) {}
+                try { curPurpose = SexcapadesRuntime.Storage.local.get("sx-setter-purpose-" +
+                    String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:1565", _); }
                 if (!purposeOptions.some(function (o) { return o[0] === curPurpose; }))
-                    curPurpose = purposeOptions[0][0];
+                    curPurpose = purposeOptions[1][0];
             }
             var sig = profiles.map(function (x) {
                 return x.id + ":" + x.name + ":" + (x.active ? 1 : 0) + (x.selected ? "s" : "") + ":" + x.about;
@@ -1558,6 +1602,21 @@
                   purposeOptions.map(function (o) {
                       return '<option value="' + o[0] + '"' +
                           (o[0] === curPurpose ? " selected" : "") + ">" + o[1] + "</option>";
+                  }).join("") + "</select>"
+                : "") +
+            (anchorId === "negotiationProfiles" && !purposeOptions
+                ? '<select class="sx-operation-pulldown sx-purpose-pulldown" data-setter-onoff aria-label="Setter on or off" title="Setter — On carries the guide and plan. Off drops them; Scribe is independent.">' +
+                  [["on","Setter on"],["off","Off"]].map(function (o) {
+                      var cur = (window.SX.__sxSetterChoice === "off") ? "off" : "on";
+                      return '<option value="' + o[0] + '"' + (o[0] === cur ? " selected" : "") + ">" + o[1] + "</option>";
+                  }).join("") + "</select>"
+                : "") +
+            (anchorId === "scribeChoiceProfiles"
+                ? '<select class="sx-operation-pulldown sx-purpose-pulldown" data-scribe-form-pulldown aria-label="Scribe form" title="Scribe — Off keeps the guide, no script. Discussion or Story writes.">' +
+                  [["off","Off"],["discussion","Discussion"],["story",(document.getElementById("scribeFormStoryText")||{}).textContent || "Story"]].map(function (o) {
+                      var checked = document.querySelector('input[name="scribeForm"]:checked');
+                      var cur = checked ? checked.value : "discussion";
+                      return '<option value="' + o[0] + '"' + (o[0] === cur ? " selected" : "") + ">" + o[1] + "</option>";
                   }).join("") + "</select>"
                 : "") +
 profiles.map(function (x, i) {

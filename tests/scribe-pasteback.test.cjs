@@ -1,6 +1,6 @@
 // Scribe paste-back predicted-ratings loop (owner order
 // 2026-12-11): a personal discussion Scribe asks for the same
-// predicted-ratings block Scene Setter and the zero-profile talk
+// predicted-ratings block Setter and the zero-profile talk
 // ask for, and the paste-back files the predictions under the cast
 // profile(s) — never the zero-profile "You" key, and nothing is
 // recorded until each suggestion is confirmed on the Hot List.

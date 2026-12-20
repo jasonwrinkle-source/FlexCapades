@@ -65,7 +65,7 @@
             }
             var desc = (typeof window !== "undefined" && window.SX) ? window.SX.SX_SKIN_DESCRIPTIONS : null;
             if (desc && desc[label]) question = String(desc[label]);
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:68", e); }
         if (!question) question = label;
         var poles = [];
         try {
@@ -79,7 +79,7 @@
                     poles.push({ key: k, label: lbl, text: line });
                 });
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:82", e); }
         return { id: topicId, label: label, branch: branch, question: question, poles: poles };
     }
 
@@ -118,7 +118,7 @@
                         }
                     });
                 } else if (SX && typeof SX.sxMapTalkSettledTopicIds === "function") settled = SX.sxMapTalkSettledTopicIds();
-            } catch (e) {}
+            } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:121", e); }
             var live = [], done = [];
             ordered.forEach(function (id) { (settled.has(id) ? done : live).push(id); });
             var ranked = live.concat(done);
@@ -150,21 +150,21 @@
             if (!store || typeof store.getAllProfiles !== "function") return out;
             var all = store.getAllProfiles() || {};
             var active = null;
-            try { active = (store.getActiveProfileId && store.getActiveProfileId()) || null; } catch (e) {}
+            try { active = (store.getActiveProfileId && store.getActiveProfileId()) || null; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:153", e); }
             var samples = (typeof window !== "undefined") ? (window.SEXCAPADES_SAMPLE_PROFILES || {}) : {};
             var sampleFlags = null;
-            try { sampleFlags = state && state.raw ? state.raw.sampleFlags : null; } catch (e) {}
+            try { sampleFlags = state && state.raw ? state.raw.sampleFlags : null; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:156", e); }
             Object.keys(all).forEach(function (id) {
                 var name = "";
-                try { name = store.getProfileName ? String(store.getProfileName(id) || "").trim() : ""; } catch (e) {}
+                try { name = store.getProfileName ? String(store.getProfileName(id) || "").trim() : ""; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:159", e); }
                 if (!name) return;
                 if (samples[id]) return;
                 if (sampleFlags && sampleFlags[id]) return;
                 if (typeof window.__sxIsPseudoProfile === "function") {
-                    try { if (window.__sxIsPseudoProfile(id)) return; } catch (e) {}
+                    try { if (window.__sxIsPseudoProfile(id)) return; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:164", e); }
                 }
                 var rec = null;
-                try { rec = state && typeof state.getComparisons === "function" ? state.getComparisons(id) : null; } catch (e) {}
+                try { rec = state && typeof state.getComparisons === "function" ? state.getComparisons(id) : null; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:167", e); }
                 if (rec) {
                     if (rec.pairOp != null || rec.isPseudoProfile || rec.sample || rec.archetype) return;
                     if (["group", "pair", "sample", "reference", "archetype"].indexOf(rec.kind) >= 0) return;
@@ -229,7 +229,7 @@
                 var shared = sharedStrings(profileId, tid);
                 if (shared && shared.some(function (n) { return typeof n === "string" && n.trim(); })) settled.add(tid);
             });
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:232", e); }
         return settled;
     }
 
@@ -323,7 +323,7 @@
                         var v = src[k];
                         if (typeof v === "number" && Number.isFinite(v) && Math.abs(v) >= 30) vals.push({ key: k, value: v });
                     });
-                } catch (e) {}
+                } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:326", e); }
                 if (!vals.length) continue;
                 vals.sort(function (a, b) { return Math.abs(b.value) - Math.abs(a.value); });
                 var bits = vals.slice(0, 2).map(function (v) {
@@ -333,7 +333,7 @@
                 });
                 return "One way people see this: they " + bits.join(", and ") + ".";
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:336", e); }
         return "";
     }
 
@@ -356,7 +356,7 @@
                     try {
                         var st0 = __sxCartography;
                         names = (st0 && st0.participants) ? st0.participants.map(function (p) { return p.name; }).join(" and ") : "";
-                    } catch (e) {}
+                    } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:359", e); }
                     return "We're just talking about this map together — " + names + ". No test, no score. I'll bring up the big questions, one at a time, and each of you speaks in turn. If someone speaks out of turn, start with \"This is your name:\" so I know who's talking. Here's the first one, for " + lead.name + " first:\n\n" + q + "\n\n" + agree;
                 }
                 return lead.name + ", you're up first on this one:\n\n" + q + "\n\n" + agree;
@@ -393,7 +393,7 @@
             var arch = (SX && typeof SX.sxMapTalkArchetypes === "function") ? SX.sxMapTalkArchetypes() : [];
             var archIds = arch.map(function (a) { return a.id; });
             if (SX && typeof SX.sxMapTalkSetReference === "function") SX.sxMapTalkSetReference(archIds);
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:396", e); }
         // The live speakers: the user profiles currently in the
         // store, active profile first. With more than one, the
         // conversation tracks turn order and attributes each turn to
@@ -456,7 +456,7 @@
             if (st.enc && st.enc.turns) {
                 st.enc.turns.push({ id: "cartography-q-" + tid + "-" + st.transcript.length, kind: "question", text: text, provenance: "cartography" });
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:459", e); }
         st.covered[tid] = true;
         st.askedCount = (st.askedCount || 0) + 1;
         sxCartographyRender();
@@ -495,7 +495,7 @@
             if (!clean) return { ok: false, reason: "empty" };
         }
         var api = socraticApi();
-        try { if (api && st.enc) api.answer(st.enc, clean); } catch (e) {}
+        try { if (api && st.enc) api.answer(st.enc, clean); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:498", e); }
         st.transcript.push({ role: "user", kind: "answer", text: clean, topicId: tid, speakerId: speakerId, speakerName: sxCartographySpeakerName(st, speakerId) });
         st.index += 1;
         if (!sxCartographyAskCurrent(false)) sxCartographyShowLookback();
@@ -511,7 +511,7 @@
         if (!st || st.status !== "active") return { ok: false, reason: "not-active" };
         var tid = sxCartographyCurrentTopicId();
         var api = socraticApi();
-        try { if (api && st.enc) api.pass(st.enc, kind === "decline" ? "decline" : "pass"); } catch (e) {}
+        try { if (api && st.enc) api.pass(st.enc, kind === "decline" ? "decline" : "pass"); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:514", e); }
         // A pass is by the person whose turn it was (the lead).
         var speakerId = (st.multi) ? sxCartographyCurrentLeadId(st) : null;
         st.transcript.push({ role: "user", kind: kind === "decline" ? "decline" : "pass", text: "", topicId: tid, speakerId: speakerId, speakerName: sxCartographySpeakerName(st, speakerId) });
@@ -531,7 +531,7 @@
         if (!st || st.status !== "active") return { ok: false, reason: "not-active" };
         var tid = sxCartographyCurrentTopicId();
         var api = socraticApi();
-        try { if (api && st.enc) api.pass(st.enc, "pass"); } catch (e) {}
+        try { if (api && st.enc) api.pass(st.enc, "pass"); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:534", e); }
         // "I don't know" is by the person whose turn it was.
         var speakerId = (st.multi) ? sxCartographyCurrentLeadId(st) : null;
         st.transcript.push({ role: "user", kind: "unknown", text: "I don't know.", topicId: tid, speakerId: speakerId, speakerName: sxCartographySpeakerName(st, speakerId) });
@@ -562,7 +562,7 @@
                 }
                 if (encAns) api.retract(st.enc, encAns.id);
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:565", e); }
         // Remove the answer and the guide question that prompted it
         // (it will be re-asked), and rewind the index to that topic.
         // The rotation rewinds with it, so the re-asked question
@@ -586,7 +586,7 @@
         var st = __sxCartography;
         if (!st) return { ok: false, reason: "not-active" };
         var api = socraticApi();
-        try { if (api && st.enc) api.yieldEncounter(st.enc); } catch (e) {}
+        try { if (api && st.enc) api.yieldEncounter(st.enc); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:589", e); }
         st.status = "yielded";
         sxCartographyRender();
         return { ok: true };
@@ -595,7 +595,7 @@
         var st = __sxCartography;
         if (!st || st.status !== "yielded") return { ok: false, reason: "not-yielded" };
         var api = socraticApi();
-        try { if (api && st.enc) { api.acknowledgeReview(st.enc); api.resume(st.enc); } } catch (e) {}
+        try { if (api && st.enc) { api.acknowledgeReview(st.enc); api.resume(st.enc); } } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:598", e); }
         st.status = "active";
         sxCartographyRender();
         return { ok: true };
@@ -608,7 +608,7 @@
         var st = __sxCartography;
         if (!st) return { ok: false, reason: "not-active" };
         var api = socraticApi();
-        try { if (api && st.enc) api.close(st.enc); } catch (e) {}
+        try { if (api && st.enc) api.close(st.enc); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:611", e); }
         st.status = "closed";
         sxCartographyShowLookback(ev);
         return { ok: true };
@@ -634,7 +634,7 @@
         try {
             var skin = (SX && typeof SX.sxMapTalkSkin === "function") ? SX.sxMapTalkSkin() : null;
             skinName = skin ? (skin.name || skin.id || "") : "";
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:637", e); }
         var parts = [];
         parts.push("CONVERSATIONAL CARTOGRAPHY — LOOK-BACK");
         if (multi) {
@@ -686,7 +686,7 @@
                 var known = SX.sxMapTalkKnownPositionsBlock(topicIds);
                 if (known) parts.push(known);
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:689", e); }
         if (parts[parts.length - 1] !== "") parts.push("");
         // The topics, in First Ladder order, with pole keys and labels
         // so the AI knows what each pole means.
@@ -709,20 +709,20 @@
                 if (appendix && typeof SX.sxPromptAppendOnce === "function") SX.sxPromptAppendOnce(parts, appendix, "FULL MAP — EVERY TOPIC");
                 else if (appendix) parts.push(appendix);
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:712", e); }
         parts.push("");
         var instrOpts = multi ? { participants: people } : null;
         try {
             if (SX && typeof SX.sxPredictedRatingsInstruction === "function") parts.push(SX.sxPredictedRatingsInstruction(topicIds, instrOpts));
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:717", e); }
         parts.push("");
         try {
             if (SX && typeof SX.sxPredictedReasonsInstruction === "function") parts.push(SX.sxPredictedReasonsInstruction(topicIds, instrOpts));
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:721", e); }
         parts.push("");
         try {
             if (SX && typeof SX.sxPredictedAnnotationsInstruction === "function") parts.push(SX.sxPredictedAnnotationsInstruction(topicIds, instrOpts));
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:725", e); }
         return parts.join("\n");
     }
 
@@ -743,7 +743,7 @@
             if (typeof window.SX.sxDialog !== "undefined" && window.SX.sxDialog.openById) { window.SX.sxDialog.openById("cartographyDialog"); return; }
             if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); }
             else dlg.setAttribute("open", "");
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:746", e); }
     }
     function sxCartographyCloseDialog() {
         try {
@@ -751,7 +751,7 @@
             if (!dlg) return;
             if (typeof dlg.close === "function" && dlg.open) dlg.close();
             else dlg.removeAttribute("open");
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:754", e); }
     }
 
     // Render the dialog from the state: transcript, current guide
@@ -885,7 +885,7 @@
         if (statusEl) statusEl.textContent = "Loading the conversation — one moment…";
         var loader = (SX && typeof SX.sxLoadFeatures === "function") ? SX.sxLoadFeatures() : null;
         if (loader && typeof loader.then === "function") loader.then(done, done);
-        else setTimeout(done, 500);
+        else /* raw timer: must survive bfcache/pagehide — fallback: loader completion guarantee */ setTimeout(done, 500);
         return null;
     }
 
@@ -943,7 +943,7 @@
             if (!p) return;
             var done = function () { var s = byId("cartographyPasteStatus"); if (s) s.textContent = "Look-back prompt copied. Paste it to your AI, then paste the reply back below."; };
             window.SX.sxCopyPromptText(p.value, p).then(function (ok) {
-                if (ok) done(); else { try { p.select(); } catch (e) {} }
+                if (ok) done(); else { try { p.select(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b4-conversational-cartography.js:946", e); } }
             });
         });
         var pasteEl = byId("cartographyPaste");

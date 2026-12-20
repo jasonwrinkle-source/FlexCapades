@@ -84,7 +84,8 @@ assert.ok(mcp.includes("'since_seq'"));
 assert.ok(!mcp.includes("Contains no ratings."), "stale room_status claim retired");
 
 // Client forwarding + prompt pins.
-const client = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const client = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+  readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
 assert.ok(client.includes('action: "host_rating_state"'));
 assert.ok(client.includes("LIVE RATING STATE"));
 assert.ok(client.includes("encounter_ledger"));

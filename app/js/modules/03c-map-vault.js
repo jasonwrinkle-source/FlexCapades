@@ -60,12 +60,20 @@
             sxPlaneVault.delete(key);
             sxActiveVaultKey = key;
             sxActiveVaultProfileId = profileId;
+            // The fragment may predate the current Scribe topic
+            // selection (picked on another profile / in the
+            // outline while this one was vaulted): re-mark so
+            // hypermap and outline show one selection.
+            try { window.SX.sxApplyScopeMarking && window.SX.sxApplyScopeMarking(); } catch (_) { window.SX.sxErrLog("03c-map-vault:scope-marking", _); }
             return true;
         }
 
         // Listener wiring stays between the memory vault and the warm-boot read: the restore rebinds this same tree.
         function sxWireMapListeners() {
             if (!In) return;
+            // Select-mode toggle wiring + re-mark chosen topics
+            // after every repaint (paint replaces the node DOM).
+            try { window.SX.sxWireMapSelect && window.SX.sxWireMapSelect(); } catch (_) { window.SX.sxErrLog("03c-map-vault:select", _); }
             In.querySelectorAll(".branch-icon,.topic-icon,.category-label,.map-label").forEach(sxBindMapTooltip);
             try { sxSyncEmptyDirectionHits(); sxUnhideLegendEntries(); sxRenderBlindMatchList(); } catch (_) { window.SX.sxErrLog("03c-map-vault:60", _); }
             In.querySelectorAll(".center-glance-ring-hit").forEach(e => {
@@ -118,6 +126,7 @@
                 if ("Enter" !== t.key && " " !== t.key) return;
                 t.preventDefault(), t.stopPropagation();
                 const n = e.dataset.id || e.dataset.topicId;
+                if (window.SX.sxMapSelectActive && window.SX.sxMapSelectActive()) { window.SX.sxToggleScopeNode(n); return; }
                 t.shiftKey ? sxOpenMarkPlacard(n, innerWidth / 2, innerHeight / 2) : e.classList.contains("concept-hit") ? selectSpokeNode(n, !0) : sxImportPeerOrToggle(n);
             }));
             In.querySelectorAll(".hidden-count-badge").forEach(e => e.addEventListener("keydown", t => {
@@ -180,7 +189,7 @@
                     sxCenterTapX = e.clientX;
                     sxCenterTapY = e.clientY;
                     if (sxCenterSingleTimer) clearTimeout(sxCenterSingleTimer);
-                    sxCenterSingleTimer = setTimeout(() => {
+                    sxCenterSingleTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                         sxCenterSingleTimer = null;
                         sxCenterFitViewport();
                     }, 280);
@@ -299,8 +308,8 @@
         function sxWarmBootInit() {
             try {
                 try {
-                    localStorage.removeItem("sx_hypermap_warm_boot_v1");
-                    sessionStorage.removeItem("sx_hypermap_warm_boot_v1");
+                    SexcapadesRuntime.Storage.local.remove("sx_hypermap_warm_boot_v1");
+                    SexcapadesRuntime.Storage.session.remove("sx_hypermap_warm_boot_v1");
                 } catch (_) { window.SX.sxErrLog("03c-map-vault:294", _); }
                 sxWarmBootPromise = sxIdbGet(sxWarmBootStorageKey()).then(res => {
                     sxWarmBootCachedObj = res;
@@ -322,7 +331,7 @@
             const markupSnapshot = In.innerHTML;
             if (!sxMapMarkupHasNodes(markupSnapshot)) return;
             if (sxWarmBootSaveTimer) clearTimeout(sxWarmBootSaveTimer);
-            sxWarmBootSaveTimer = setTimeout(() => {
+            sxWarmBootSaveTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                 sxWarmBootSaveTimer = null;
                 sxExecuteSaveWarmBootCache(profileId, markupSnapshot);
             }, 3000);
@@ -383,7 +392,7 @@
                             // Poisoned cache (avatar-only): drop it, fall
                             // through to a real paint instead of stranding.
                             sxWarmBootCachedObj = null;
-                            sxIdbDelete(sxWarmBootStorageKey(currentSkin)).catch(() => {});
+                            sxIdbDelete(sxWarmBootStorageKey(currentSkin)).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03c-map-vault.js:390", e); });
                             return false;
                         }
                         if (markup) {

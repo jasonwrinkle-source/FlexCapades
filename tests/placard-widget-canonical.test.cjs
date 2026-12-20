@@ -38,7 +38,7 @@ test("widget-pack duplicate stays deleted; character-mortality is a thin mount",
 
 test("canonical widget: disabled opt, flank labels, read-only reasons", () => {
     assert.ok(canonicalJs.includes("opts.disabled"), "disabled opt");
-    assert.ok(canonicalJs.includes("root.inert = true"), "disabled is inert");
+    assert.ok(!canonicalJs.includes("root.inert = true"), "disabled: poles live, only rating controls dead");
     assert.ok(canonicalJs.includes("flankLabels"), "flankLabels opt");
     assert.ok(!canonicalJs.includes("pw-reasons:"), "no self-selected reasons storage");
     assert.ok(!canonicalJs.includes("click to select yours"), "reasons read-only (2026-12-13 reversal)");
@@ -108,6 +108,26 @@ test("seed/write-plan: untouched seed writes nothing; triangle drag-off clears",
         { advocacy: { intensity: 100 }, receptivity: { claude: 23, chatgpt: 23, gemini: 23, intensity: 70 } }, null);
     assert.equal(cleared.map(a => a.kind + ":" + a.flank).join(","), "clear:advocacy");
     assert.equal(SX.sxLiveWidgetWritePlan(tri, t.snap, null, null).length, 2, "both off clears both");
+});
+
+test("seed/write-plan: mixed-sign radar flank untouched writes nothing, moved spoke keeps other signs", () => {
+    // Batch 4 validation defect (2026-12-20): radar seeding used to
+    // discard negative spoke signs, so touching one spoke rewrote
+    // opposition as approval on every other spoke.
+    const SX = loadAdapter();
+    const rec = { advocacy: { claude: 80, chatgpt: -40, gemini: 0, grok: -70, intensity: 80 } };
+    const { opts, snap } = SX.sxLiveWidgetSeed(sageDiamond, rec);
+    assert.ok(opts.advPoles.includes("chatgpt:-40"), "negative spoke seeded signed");
+    const same = { advocacy: { claude: 80, chatgpt: -40, gemini: 0, grok: -70, intensity: 100 },
+                   receptivity: { claude: 0, chatgpt: 0, gemini: 0, grok: 0, intensity: 100 } };
+    assert.equal(SX.sxLiveWidgetWritePlan(sageDiamond, snap, same, null).length, 0,
+        "untouched mixed-sign flank writes nothing");
+    const moved = { advocacy: { claude: 90, chatgpt: -40, gemini: 0, grok: -70, intensity: 100 },
+                    receptivity: same.receptivity };
+    const plan = SX.sxLiveWidgetWritePlan(sageDiamond, snap, moved, null);
+    assert.equal(plan.length, 1);
+    assert.equal(plan[0].bag.chatgpt, -40, "opposition preserved on untouched spoke");
+    assert.equal(plan[0].bag.grok, -70, "opposition preserved on untouched spoke");
 });
 
 test("seed/write-plan: pair common level preserved; give/receive sides independent", () => {

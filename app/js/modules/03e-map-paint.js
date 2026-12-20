@@ -137,7 +137,7 @@
         // a forced recovery paint (unrated tree bypasses the
         // no-profile early return); repeated failure surfaces the
         // explicit pause error instead of a silent stranded avatar.
-        let sxWatchdogTimer = 0, sxWatchdogUntil = 0, sxWatchdogAttempts = 0;
+        let sxWatchdogTimer = 0, sxWatchdogUntil = 0, sxWatchdogAttempts = 0, sxWatchdogBootAt = performance.now();
         function sxMapWatchdogArm() {
             sxWatchdogUntil = Math.max(sxWatchdogUntil, performance.now() + 20000);
             if (sxWatchdogTimer) return;
@@ -145,27 +145,35 @@
                 sxWatchdogTimer = 0;
                 try {
                     const topics = (typeof h !== "undefined" && h) ? h.reduce((n, c) => n + ((c.topics || []).length), 0) : 0;
-                    const nodes = In ? In.querySelectorAll(".node-group:not(.layout-exit-clone)").length : 0;
+                    const nodes = In ? In.querySelectorAll(".node-group:not(.is-hidden):not(.layout-exit-clone)").length : 0;
                     if (nodes > 0) {
                         sxWatchdogAttempts = 0;
-                        if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) {} }
+                        // Boot close-up strand (Jason, 2026-12-19:
+                        // opens to Adam's profile picture only): if
+                        // the boot pull-back is still pending seconds
+                        // after nodes landed, a spurious user-hold
+                        // must not strand the camera on the centre
+                        // portrait forever. Force the fit once.
+                        if (sxBootFitPending && (!fitSettleUserHold || performance.now() - sxWatchdogBootAt > 3500)) {
+                            sxBootFitPending = !1;
+                            try { sxApplyMapFit(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:159", _); }
+                        }
                     } else if (topics > 0 && !jn && !Rn && !(typeof dkCtx !== "undefined" && dkCtx)
-                        && (typeof Pt === "undefined" || "all" === Pt)
-                        && (typeof Sn === "undefined" || "all" === Sn)
-                        && !(typeof $n !== "undefined" && $n && $n.size)
-                        && !(In && In.querySelector("[data-center-branch-toggle]"))) {
+                        && (!window.__sxFirstMapPaint || ((typeof Pt === "undefined" || "all" === Pt)
+                        && (typeof Sn === "undefined" || "all" === Sn)))
+                        && (typeof $n === "undefined" || !$n || !$n.size || !window.__sxFirstMapPaint)) {
                         if (++sxWatchdogAttempts > 5) { sxPauseMapPaint(new Error("Map nodes did not render"), "rendering problem"); return; }
                         window.SX.SX_FORCE_UNRATED_TREE = !0;
                         sxBootFitPending = !0;
                         sxRequestMapPaint({ animate: !1, forceRepaint: !0, recovery: !0 });
                     }
                 } catch (_) { window.SX.sxErrLog("map-watchdog", _); }
-                if (performance.now() < sxWatchdogUntil) sxWatchdogTimer = setTimeout(tick, 700);
+                if (performance.now() < sxWatchdogUntil) sxWatchdogTimer = /* raw timer: must survive bfcache/pagehide — watchdog: map render recovery */ setTimeout(tick, 700);
             };
-            sxWatchdogTimer = setTimeout(tick, 700);
+            sxWatchdogTimer = /* raw timer: must survive bfcache/pagehide — watchdog: map render recovery */ setTimeout(tick, 700);
         }
         window.SX.sxMapWatchdogArm = sxMapWatchdogArm;
-        try { sxMapWatchdogArm(); } catch (_) {}
+        try { sxMapWatchdogArm(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:176", _); }
         // boot, route-entry, and list-close triggers each arm one
         // window flag with a budget; this consumes the first armed
         // flag (boot, then route, then close, so an earlier arm
@@ -246,7 +254,7 @@
                 sxGlideStatusEl.textContent = "Layout glide: " + count + " node" + (1 === count ? "" : "s") + " gliding";
                 sxGlideStatusEl.style.opacity = "1";
                 if (sxGlideStatusTimer) clearTimeout(sxGlideStatusTimer);
-                sxGlideStatusTimer = setTimeout(() => { if (sxGlideStatusEl) sxGlideStatusEl.style.opacity = "0"; }, 1500);
+                sxGlideStatusTimer = SexcapadesRuntime.TimerManager.setTimeout(() => { if (sxGlideStatusEl) sxGlideStatusEl.style.opacity = "0"; }, 1500);
             } catch (_) { window.SX.sxErrLog("03e-map-paint:205", _); }
         }
 
@@ -470,7 +478,7 @@
         // so a burst of Mr calls inside one frame draws once, latest.
         let sxInterimPaintPending = !1, sxInterimPaintGeo = null;
         function sxRequestMapPaint(e = {}) {
-            try { sxMapWatchdogArm(); } catch (_) {}
+            try { sxMapWatchdogArm(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:481", _); }
             sxInvalidatePairs(), layoutAutoSync(), refreshCenterRing(), sxSyncRailPx(), sxSyncMapFontBase();
             if (jn && !e.recovery) return !1;
             if (Rn) return On = {
@@ -598,7 +606,7 @@
                     try {
                         sxStemFinaliseHook && sxStemFinaliseHook();
                     } catch (_) { window.SX.sxErrLog("03e-map-paint:553", _); }
-                    if (!window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) {} } if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("boot-fit-pending", _); } }
+                    if (!window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:609", _); } } if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("boot-fit-pending", _); } }
                     return !0;
                 } catch (e) {
                     return sxPauseMapPaint(e), !1;
@@ -627,7 +635,7 @@
                         // Stale abort must never strand an empty map: if
                         // nothing queued behind us, request the repaint
                         // ourselves (boot-fit pending survives to it).
-                        if (!On) { let sxRetry = 0; const sxRetryPaint = () => { if (jn) return; if (!Rn) { sxRequestMapPaint({ animate: !1 }); return; } if (++sxRetry < 40) setTimeout(sxRetryPaint, 150); }; setTimeout(sxRetryPaint, 60); }
+                        if (!On) { let sxRetry = 0; const sxRetryPaint = () => { if (jn) return; if (!Rn) { sxRequestMapPaint({ animate: !1 }); return; } if (++sxRetry < 40) /* raw timer: must survive bfcache/pagehide — retry: repaint after stale abort */ setTimeout(sxRetryPaint, 150); }; /* raw timer: must survive bfcache/pagehide — retry: repaint after stale abort */ setTimeout(sxRetryPaint, 60); }
                         return void resolve(!1);
                     }
                     const t0 = performance.now();
@@ -644,7 +652,7 @@
                     const next = () => {
                         if (!fired) fired = !0, step();
                     };
-                    requestAnimationFrame(() => requestAnimationFrame(next)), setTimeout(next, 80);
+                    requestAnimationFrame(() => requestAnimationFrame(next)), SexcapadesRuntime.TimerManager.setTimeout(next, 80);
                 };
                 step();
             });
@@ -666,7 +674,7 @@
                 // A user camera move sets fitSettleUserHold via
                 // noteFitUserCamera(); when it is set, skip the
                 // pull-back and leave the user's camera alone.
-                if (ok && !window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) {} } if (ok && (sxBootFitPending || sxBootArm) && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03e-map-paint:615", _); } }
+                if (ok && !window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:677", _); } } if (ok && (sxBootFitPending || sxBootArm) && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03e-map-paint:615", _); } }
             });
             return window.sxPaintPromise = sxPaintPromise = p, p.then(ok => (release(), sxPaintPromise === p && (window.sxPaintPromise = sxPaintPromise = null), ok), () => (release(), window.sxPaintPromise = null, !1));
         }

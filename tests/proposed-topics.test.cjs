@@ -18,6 +18,11 @@ global.window = {
   },
 };
 global.localStorage = global.window.localStorage;
+global.SexcapadesRuntime = { Storage: { local: {
+  get: (k) => global.window.localStorage.getItem(k),
+  set: (k, v) => global.window.localStorage.setItem(k, v),
+  remove: (k) => { delete store[k]; }
+} } };
 eval(read("app/js/modules/03f2-local-topics.js"));
 const SX = global.window.SX;
 

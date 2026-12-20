@@ -231,7 +231,7 @@
                 m.poleReading = row.reading;
                 m.poleEnemies = row.enemies || [];
             }
-            return !m || "Category" === m.kind ? null : m;
+            return !m || m.summaryOnly === true || id === "xvo0018" || "Category" === m.kind ? null : m;
         }
         window.__sxMeta = sxMeta;
         function sxAnnoScope(profile, id, meta, value) {
@@ -851,7 +851,7 @@
             return {kept:allowed.size,discarded:candidates.size-allowed.size,groupSize:ids.length,failed};
         }
 
-        // Scene Stager Evaluate host bridge (2026-12-05; HOLD repairs):
+        // Stager Evaluate host bridge (2026-12-05; HOLD repairs):
         // window-mediated feature pack cannot see IIFE state, so scoped
         // canonical pair evidence is exposed read-only. Pair evidence is
         // computed ONLY from profile copies filtered to the authorized

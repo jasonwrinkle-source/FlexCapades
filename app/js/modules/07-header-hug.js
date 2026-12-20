@@ -36,5 +36,5 @@
     }
     if ("loading" === document.readyState) document.addEventListener("DOMContentLoaded", hug); else hug();
     window.addEventListener("load", hug), window.addEventListener("resize", hug);
-    setTimeout(hug, 300), setTimeout(hug, 1500);
+    SexcapadesRuntime.TimerManager.setTimeout(hug, 300), SexcapadesRuntime.TimerManager.setTimeout(hug, 1500);
 })();

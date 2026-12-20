@@ -288,6 +288,7 @@
                         label: sxName(n),
                         branch: t.name,
                         kind: "Topic",
+                        summaryOnly: n.summaryOnly === true,
                         risk: Boolean(((t.topics || []).find(topic => sxName(topic) === sxName(n)) || {}).risk),
                         parentId: i ? sxResolveSubcategoryId(t.name, i.name) : catId(t.name),
                         depth: i ? 3 : 2,

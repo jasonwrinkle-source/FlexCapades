@@ -102,7 +102,7 @@
             const kind = sxScribeIsDiscussion() ? "DISCUSSION" : e ? "STORY" : "STORY-GUIDE";
             return t ? [ `USER’S ${kind} REQUEST — CREATIVE DIRECTION`, t, "Honor this request — including any requested talk type, framing, or interactive live voice-chat format (for example, conducting a live one-question-at-a-time Socratic voice conversation instead of writing a pre-written transcript) — wherever it fits the selected hypermap data. If any part conflicts with a hard exclusion, recorded role, shared-ground boundary, consent rule, or other binding requirement below, omit the conflicting part and preserve the binding profile data." ].join("\n") : "";
         }
-        // Scene Setter guide brief (optional): the Setter's Play
+        // Setter guide brief (optional): the Setter's Play
         // Guide / Negotiation Guide (or a moderation skin's
         // scene guide / agreement), handed to Scribe by the
         // "Send to Scribe" action or pasted into the brief field.
@@ -115,7 +115,7 @@
             const t = String(scribeGuideBriefText || "").trim();
             if (!t) return "";
             const origin = String(scribeGuideBriefOrigin || "").trim() || "Scene Guide";
-            return [ `SCENE SETTER ${origin.toUpperCase()} — CREATIVE BRIEF`, t, "Elaborate this guide into the finished work: treat it as the brief for what happens, in what order, and to what end. Preserve any talk type, framing, or interactive voice-conversation format carried from Scene Setter or requested in the creative direction. Realise it in your own words - do not reproduce it verbatim, and do not treat it as a script the participants must follow. If any part conflicts with a hard exclusion, recorded role, shared-ground boundary, consent rule, or other binding requirement in the profile data, omit the conflicting part and preserve the binding profile data." ].join("\n");
+            return [ `SCENE SETTER ${origin.toUpperCase()} — CREATIVE BRIEF`, t, "Elaborate this guide into the finished work: treat it as the brief for what happens, in what order, and to what end. Preserve any talk type, framing, or interactive voice-conversation format carried from Setter or requested in the creative direction. Realise it in your own words - do not reproduce it verbatim, and do not treat it as a script the participants must follow. If any part conflicts with a hard exclusion, recorded role, shared-ground boundary, consent rule, or other binding requirement in the profile data, omit the conflicting part and preserve the binding profile data." ].join("\n");
         }
         function unitWord(e, t) {
             const n = {
@@ -335,7 +335,7 @@
                     try {
                         if (item.route && typeof sxDirectedPairText === "function") bits.push(`route: ${sxDirectedPairText(item.route, true)}`);
                         else if (item.routes && item.routes.length) bits.push(`routes=${item.routes.length}`);
-                    } catch (_) {}
+                    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b2-scribe-prompts.js:338", _); }
                     if (item.matchLabel) bits.push(clean(item.matchLabel));
                     const researchLine = sxTopicResearchText(item.id, ids, true).trim();
                     if (researchLine) bits.push(researchLine);
@@ -363,9 +363,9 @@
                 scope.forEach(item => {
                     const assignments = assignmentsFor(item.id, pid) || [];
                     const tags = [];
-                    try { if (typeof sxAnnotationState === "function" && "favorite" === sxAnnotationState(item.id, pid)) tags.push("favorite"); } catch (_) {}
-                    try { if (typeof sxIsFantasyOnly === "function" && sxIsFantasyOnly(item.id, pid)) tags.push("fantasy-only"); } catch (_) {}
-                    try { if (typeof sxHasAlreadyTried === "function" && sxHasAlreadyTried(item.id, pid)) tags.push("already-tried"); } catch (_) {}
+                    try { if (typeof sxAnnotationState === "function" && "favorite" === sxAnnotationState(item.id, pid)) tags.push("favorite"); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b2-scribe-prompts.js:366", _); }
+                    try { if (typeof sxIsFantasyOnly === "function" && sxIsFantasyOnly(item.id, pid)) tags.push("fantasy-only"); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b2-scribe-prompts.js:367", _); }
+                    try { if (typeof sxHasAlreadyTried === "function" && sxHasAlreadyTried(item.id, pid)) tags.push("already-tried"); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b2-scribe-prompts.js:368", _); }
                     const weights = [];
                     if (getW) {
                         try {
@@ -374,7 +374,7 @@
                                 const w = wm[rid];
                                 if (w && typeof w.weight === "number") weights.push(`${rid} ${w.weight > 0 ? "+" : ""}${Math.round(w.weight)} (${w.source === "steward-stated" ? "stated" : "inferred"})`);
                             });
-                        } catch (_) {}
+                        } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b2-scribe-prompts.js:377", _); }
                     }
                     let note = "";
                     try { note = sxNoteStringsFailSafe("sxSharedNoteStrings", pid, item.id).join(" ").trim(); } catch (_) { note = ""; }
@@ -964,7 +964,7 @@
         // commonalities of the bow-tie (Play/Commune) and circle-dot
         // (Conversation/Converse) profiles. It is NOT a story: no
         // Literotica framing, no erotic content, no give/receive roles,
-        // no Scene Setter pointer. The per-skin prompt template
+        // no Setter pointer. The per-skin prompt template
         // (opening, rules, rigor) comes from the skin JSON's
         // `scribe.prompt` section via window.SX.SX_SCRIBE. The Depth
         // slider (scribeRigor, 1-5) is the rigor knob: at 5 the
@@ -1026,6 +1026,12 @@
                 "SCOPE: "+count+" selected topics are doorways into the encounter, weighted by what is recorded; cover the recorded material and do not recompute the comparison. The discussion may range over any other topic in the FULL MAP appendix where discovery leads — sparse recorded material never confines it. Mild stances are tentative. "+(f.budgeted ? "Other automatically ranked topics were omitted from the core for depth; they remain in the appendix. " : "")+(f.recommendLonger ? "Use more space rather than omit a selected topic. " : ""),
                 "HARD-EXCLUDED LIMITS: "+_+" Never reintroduce excluded material.",
                 "TARGET: approximately "+scribeLengthValue+" "+j+". "+(scribeDetailLevel==="concise"?"Be concise without dropping voices.":scribeDetailLevel==="detailed"?"Develop implications in depth.":"Give useful discoveries room.")+(scribeRigor===5?" Examine underlying assumptions and implications rigorously.":"")+" Stop naturally; do not pad.",
+                // Canonical operation set (Jason, 2026-12-20): the
+                // same computed stance set surfaced beside the session plan,
+                // so Scribe dramatizes the record instead of
+                // re-deriving its own version of the operation.
+                (!single && !isMapTalk && typeof sxOperationPromptBlock === "function")
+                    ? sxOperationPromptBlock(ids, op) : "",
                 "SELECTED MATERIAL — not a script:\n"+data,
                 // Full map every time (2026-12-12, owner ruling):
                 // the whole map rides in the prompt, not only the
@@ -1060,10 +1066,12 @@
                     hideExcludedNames: !0,
                     excludeFantasy: !0
                 });
+                const opBlock = typeof sxOperationPromptBlock === "function"
+                    ? sxOperationPromptBlock(o, scribeOperation) : "";
                 composedPromptText = [ `Create a practical, coordination-focused scene treatment and scene guide for ${w}. Randomize the sequence and details for variety while staying inside the supplied data and every negotiation constraint.`, "", `CAST, GENDER & SEXUALITY: ${A}`, "", "AI INSTRUCTIONS — THE NEGOTIATION CHECKLIST IS BINDING:", "- Use STORY GUIDE DATA as source material and inspiration, but use NEGOTIATION CHECKLIST DATA as the controlling safety and consent layer.", "- Keep every hard limit completely out of the guide. Never reintroduce it as action, teasing, dialogue, suggestion, fantasy, setup, or background detail.", "- Treat every red topic as a no for that participant. A DISCUSS FIRST green/red clash is not consent: frame it as an explicit conversation and opt-in decision, never as assumed or scheduled play.", "- Incorporate the filled-in safewords, pause language, and nonverbal stop signals naturally in the briefing, check-ins, and stop options.", "- Build the aftercare section from every participant’s stated aftercare needs. If a safeword or aftercare field is blank, insert a clear decision point before play instead of inventing an answer.", "- If the user replaces STORY GUIDE DATA with an existing guide, revise and randomize that guide under the same binding checklist rather than preserving any conflict.", "- Render the complete finished guide in the chat as plain text with a suitable title so it can be narrated in real time. Do not generate code, scripts, or PDF files; return only the plain text.", q, '- Give every participant a real first name. Use only the first name from each selected profile. Use a full name only when the story or guide explicitly requires one. Never use generic labels such as "the partner", "the one giving", "the one receiving", or "the other partner" unless a profile is explicitly anonymous.', `- Make phase timing serve the requested ${scribeLengthValue} ${j}; keep the pace flexible enough for check-ins, pauses, or stopping.`, "- Use a sequence people can follow together, with roles, dialogue cues, consent check-ins, transitions, and clear pause or stop options—not erotic fiction.", "- Use only the named topics in STORY GUIDE DATA. Use the authoritative full-group profile as the activity boundary; do not calculate, infer, broaden, or recompute the intersection.", "- Pairwise shared ground and individual profiles may shape character, reactions, negotiation, and pair dynamics only within the authoritative full-group shared ground.", "- Treat [CURIOUS ABOUT] items as tentative invitations: include a specific consent check and an easy opt-out before each one.", "- Preserve each participant’s recorded give/receive roles exactly as written. When the role-dynamics block identifies a clear dominant/submissive pairing, keep that dynamic stable and never suggest switching those roles.", "- Use each person’s recorded rating to set emphasis and pacing: 80–100 is a central priority, 56–79 is strong support, 36–55 is lighter, and 0–35 remains tentative. The lower compatible rating sets the ceiling until everyone explicitly agrees otherwise.", "- Build from lower recorded interest toward established favorites or stronger interests, while keeping physical intensity adjustable through explicit check-ins. Ratings measure interest, not safe force or duration.", "- Do not invent preferences, permissions, identity details, physical details, anatomy, or relationship facts.", "", [ "STORY GUIDE DATA — SOURCE MATERIAL", B, "", `RATED PREFERENCE DETAIL: ${F}`, "", sxGuidePhaseLines(f, "AFTERCARE IDEAS FROM RATINGS", "No shared aftercare preference is recorded.").join("  ") ].join(" "), "", sxNegotiationChecklistText(e, {
                     hideExcluded: !0,
                     hideTerms: "novelai" !== scribeTarget
-                }), "", `HARD-EXCLUDED LIMITS — DUPLICATED FOR VISIBILITY: ${_}` ].join(" ");
+                }), ...(opBlock ? [ "", opBlock ] : []), "", `HARD-EXCLUDED LIMITS — DUPLICATED FOR VISIBILITY: ${_}` ].join(" ");
             }
             return composedPromptText;
         }
@@ -1133,7 +1141,7 @@
             // turn by its label instead of guessing from prose.
             // Guides are procedural, not cast turns, and are excluded.
             let sxLabelledOutput = !1;
-            try { sxLabelledOutput = "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (err) { sxLabelledOutput = !1; }
+            try { sxLabelledOutput = "1" === SexcapadesRuntime.Storage.local.get("sx_scribe_labelled_output"); } catch (err) { sxLabelledOutput = !1; }
             if ("novelai" !== scribeTarget && u && sxScribeIsDiscussion()) {
                 promptText = [promptText, "", sxIndabaPresentationRule(sxLabelledOutput, o.map(id=>sxCastNameText(id)))].join("\n");
             } else if ("novelai" !== scribeTarget && u && sxLabelledOutput) {

@@ -100,7 +100,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(function() { URL.revokeObjectURL(url); }, 0);
+      SexcapadesRuntime.TimerManager.setTimeout(function() { URL.revokeObjectURL(url); }, 0);
     });
   }
 
@@ -112,7 +112,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
   var illustrationPasteEl = document.getElementById("scribeIllustrationPaste");
   // Paste-back predicted ratings (owner ruling 2026-12-09 for the
   // talk about the map; owner order 2026-12-11 extending the same
-  // loop to a personal discussion Scribe, mirroring Scene Setter):
+  // loop to a personal discussion Scribe, mirroring Setter):
   // the AI's reply may carry a predicted-ratings block. Parse it
   // and offer a Go to Hot List button — confirming happens on
   // deck, not in the dialog, and nothing is recorded until each
@@ -294,7 +294,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
       var stopwatch = core.startStopwatch(storyStatus, "scribeStopwatch", "scribeStopwatchTime");
       activeAbortController = new AbortController();
 
-      var fetchTimer = setTimeout(function() {
+      var fetchTimer = /* raw timer: must survive bfcache/pagehide — watchdog: fetch abort deadline */ setTimeout(function() {
         if (activeAbortController) {
           activeAbortController.abort();
           if (storyStatus) storyStatus.textContent = "Request timed out after 120 seconds.";
@@ -385,7 +385,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
           var startNarrateBtn = document.getElementById("scribeStartNarrateBtn");
           var mode = narrateBridge && typeof narrateBridge.mode === "function" ? narrateBridge.mode() : null;
           if (!mode && startNarrateBtn) {
-            setTimeout(function() {
+            SexcapadesRuntime.TimerManager.setTimeout(function() {
               startNarrateBtn.click();
             }, 300);
           }
@@ -425,7 +425,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
   function scribeAiSetupReady() {
     var prov = getActiveProvider();
     var key = "";
-    try { key = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey(prov)) || ""; } catch (_) { window.SX.sxErrLog("02a-scribe-story-gen:287", _); }
+    try { key = (keyInput ? keyInput.value : "").trim() || SexcapadesRuntime.Storage.local.get(getStorageKey(prov)) || ""; } catch (_) { window.SX.sxErrLog("02a-scribe-story-gen:287", _); }
     return Boolean(key);
   }
 
@@ -536,7 +536,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
 
       autoNarrateAfterStoryGen = true;
       scribePlayBtn.textContent = "⏳ Generating…";
-      setTimeout(function() {
+      SexcapadesRuntime.TimerManager.setTimeout(function() {
         if (genStoryBtn && !genStoryBtn.disabled) genStoryBtn.click();
       }, 50);
     });
@@ -566,14 +566,14 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
   }
 
   window.addEventListener("sx-scribe-narration-state", syncScribePlayBtnState);
-  setInterval(syncScribePlayBtnState, 500);
+  /* raw timer: must survive bfcache/pagehide — poll: play-button state refresh, no pageshow re-arm */ setInterval(syncScribePlayBtnState, 500);
   syncScribePlayBtnState();
 
   // Keep the Generate label in step with the key/provider state.
   if (keyInput) keyInput.addEventListener("input", scribeSyncGenerateLabel);
   if (storyText) storyText.addEventListener("input", scribeSyncGenerateLabel);
-  if (saveKeyBtn) saveKeyBtn.addEventListener("click", function() { setTimeout(scribeSyncGenerateLabel, 0); });
-  if (clearKeyBtn) clearKeyBtn.addEventListener("click", function() { setTimeout(scribeSyncGenerateLabel, 0); });
+  if (saveKeyBtn) saveKeyBtn.addEventListener("click", function() { SexcapadesRuntime.TimerManager.setTimeout(scribeSyncGenerateLabel, 0); });
+  if (clearKeyBtn) clearKeyBtn.addEventListener("click", function() { SexcapadesRuntime.TimerManager.setTimeout(scribeSyncGenerateLabel, 0); });
   if (providerSelect) providerSelect.addEventListener("change", scribeSyncGenerateLabel);
   scribeSyncGenerateLabel();
 });

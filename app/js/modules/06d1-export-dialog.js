@@ -460,23 +460,33 @@
             });
             _g.open && sxCloseModalDialog(_g), !ft[t] && (sxFillOpenerMessage(), sxOpenModalDialog(e.byId("openerDialog")));
         }), e.byId("openNegotiation") && e.byId("openNegotiation").addEventListener("click", async function() {
-            /* Option B gate (2026-12-07): the Scene Setter module
+            /* Freeze guard (Jason, 2026-12-20: entering Setter froze
+               the tab): one Setter open at a time — repeat clicks
+               while the pack loads / panel composes must not stack
+               composes on the main thread. */
+            if (window.__sxSetterOpening) return;
+            window.__sxSetterOpening = true;
+            /* raw timer: must survive bfcache/pagehide — flag reset: setter opening latch */ setTimeout(function () { window.__sxSetterOpening = false; }, 4000);
+            /* Option B gate (2026-12-07): the Setter module
                rides in the lazy Scribe pack. Await the pack before
                any synchronous Setter compose runs, so a first click
                can never meet a pack load-stub (which silently flipped
                the play genre into moderation mode). A failed load is
                a visible error, not a half-open Setter. */
             const sxSetterPackPending = window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe");
-            if (sxSetterPackPending) sxShowStatusToast("Loading Scene Setter…", { persistent: !0 });
+            if (sxSetterPackPending) sxShowStatusToast("Loading Setter…", { persistent: !0 });
             try {
                 await window.SX.sxLoadScribe();
                 if (sxSetterPackPending) sxClearStatusToast();
             } catch (_) {
-                return void sxShowStatusToast("Scene Setter could not be loaded — check your connection and try again.", {
+                return void sxShowStatusToast("Setter could not be loaded — check your connection and try again.", {
                     tone: "error",
                     persistent: !0
                 });
             }
+            /* Yield once so the loading toast paints before the
+               synchronous compose below takes the main thread. */
+            await new Promise(function (resolve) { SexcapadesRuntime.TimerManager.setTimeout(resolve, 0); });
             const t = function() {
                 const e = sxListLiveSelections().filter(e => vt[e]);
                 if (e.length >= 1) return e;
@@ -509,7 +519,7 @@
                 else sxShowStatusToast("This map has no recorded archetype positions to talk about.", { tone: "error", persistent: !0 });
                 return;
             }
-            if (t.length < 1) return void sxShowStatusToast("Scene Setter needs a profile in play — load or select a profile, then open Scene Setter again.", { tone: "error", persistent: !0 });
+            if (t.length < 1) return void sxShowStatusToast("Setter needs a profile in play — load or select a profile, then open Setter again.", { tone: "error", persistent: !0 });
             // Personal Setter (2026-12-09): clear the zero-profile
             // marker here. The Setter dialog is a page section, not
             // a <dialog>, so its "close" listener never fires and the
@@ -525,7 +535,7 @@
             e.byId("negotiationSubtitle").textContent = isMod ? `${(setterSpec && setterSpec.panel && setterSpec.panel.subtitleSuffix) || "the ground rules stay in every scene guide."}` : "Limits stay out of every play suggestion.", e.byId("negotiationProfiles").textContent = i.names.join(" + ");
             const reuseExistingPanel = Boolean(a && a.children.length > 0 && ty && ty.dataset.participants === partKey && ty.dataset.setterSkinKey === skinKey);
             if (!reuseExistingPanel) {
-                n(a, isMod ? sxSetterModerationPanelHtml(i, mod) : `<p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(i.ids))}</p><fieldset class="guide-block guide-block-limits"><legend>${sxMarkHeading("limit")} + red topics</legend><div class="guide-limits-grid">${i.names.map((e, t) => `<div class="guide-limit-group"><h5>${sxEscapeHtmlText(e)} · ${sxMarkLabel("limit").label.toLowerCase()}s</h5><ul>${sxListItemMarkup(i.terms[t] ? i.limits[t].concat(`Terms (binding): "${i.terms[t]}"`) : i.limits[t], "None marked.")}</ul></div><div class="guide-limit-group"><h5>${sxEscapeHtmlText(e)} · red topics</h5><ul>${sxListItemMarkup(i.reds[t], "None rated red.")}</ul></div>`).join("")}</div></fieldset><section class="guide-block guide-block-mutual"><h4>Mutual exclusions — both partners rated deep-red</h4><ul>${sxListItemMarkup(i.mutuals, "No topic is rated deep-red by both partners.")}</ul></section><section class="guide-block guide-block-discuss"><h4>Discuss first</h4><ul>${sxListItemMarkup(i.discuss, "No green-versus-red clashes found.")}</ul></section><section class="guide-block"><h4>Fill out before play</h4><div class="negotiation-fields"><label class="negotiation-field"><span>Safewords + nonverbal stop signals</span><small>Choose a shared system, define exactly what slows or stops play, and name a backup signal for anyone who cannot speak.</small><div class="signal-presets" role="group" aria-label="Common stop-signal starters"><label class="signal-preset"><input data-signal-preset="Stoplight: green = continue, yellow = slow down/check in, red = stop." type="checkbox"/>Stoplight</label><label class="signal-preset"><input data-signal-preset="Nonverbal stop: drop a held object." type="checkbox"/>Drop object</label><label class="signal-preset"><input data-signal-preset="Nonverbal stop: three firm taps." type="checkbox"/>Three taps</label></div><textarea data-negotiation-safewords placeholder="Example: green = continue; yellow = slow and check in; red = stop. If speech is difficult, dropping the held object or three firm taps means stop.">${sxEscapeHtmlText(r.safewords)}</textarea></label>${i.names.map((e, t) => `<label class="negotiation-field"><span>${sxEscapeHtmlText(e)} · aftercare needs</span><small>Write what ${sxEscapeHtmlText(e)} needs immediately after play and later: touch or space, reassurance, water or food, cleanup, medication or accessibility needs, check-in timing, and anything to avoid.</small><textarea data-negotiation-aftercare="${sxEscapeHtmlText(i.ids[t])}" placeholder="Example: water first, then quiet cuddling; no debrief until tomorrow; text check-in by noon…">${sxEscapeHtmlText(r.aftercare[i.ids[t]] || "")}</textarea></label>`).join("")}</div><h5>Rated aftercare preferences from the map</h5><p class="guide-source-intro">These suggestions come from each profile’s <strong>Connection &amp; aftercare</strong> ratings. Put lasting personal aftercare details in a note on an aftercare map topic; use the boxes above to confirm what applies to this specific plan.</p>${i.names.map((e, t) => `<strong>${sxEscapeHtmlText(e)}</strong><ul>${sxListItemMarkup(i.ratedAftercare[t], "None recorded.")}</ul>`).join("")}</section><section class="guide-block"><h4>Scene guide source material</h4><p class="guide-source-intro">This is the profile-derived idea pool the AI may arrange into a guide. It is not an agreement: the limits, stop signals, aftercare fields, and decisions above are the binding checklist.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Warm-up ideas</h5><ul>${sxListItemMarkup(i.warmup, "Agree on a gentle start together.")}</ul></div><div class="guide-source-group"><h5>Main-play ideas</h5><ul>${sxListItemMarkup(i.main, "No shared green/green main-play topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Aftercare ideas</h5><ul>${sxListItemMarkup(i.aftercare, "Agree on aftercare before starting.")}</ul></div><div class="guide-source-group"><h5>${sxIsVanillaSkin() ? "Red-line-excluded" : "Hard-excluded"}</h5><ul>${sxListItemMarkup([ ...new Set(i.excluded.concat(i.mutuals)) ].concat(i.names.map((e, t) => i.terms[t] ? e + ` — ${sxIsVanillaSkin() ? "red lines" : "hard limits"} named in Terms (binding), quoted above` : "").filter(Boolean)), "None marked.")}</ul></div><div class="guide-source-group"><h5>${sxMarkLabel("fantasyonly").label} — excluded from practical ${sxIsVanillaSkin() ? "plans" : "play"}</h5><ul>${sxListItemMarkup(i.fantasy || [], `No ${sxMarkLabel("fantasyonly").label.toLowerCase().replace(" ", "-")} topics are in the shared pool.`)}</ul></div><div class="guide-source-group"><h5>Teasers — soft no revisited at the current Heat</h5><ul>${sxListItemMarkup(i.teasers || [], "No soft-no topics are teaser-eligible at the current settings.")}</ul></div></div></section>`);
+                n(a, isMod ? sxSetterModerationPanelHtml(i, mod) : `${sxCompareSettingsBlockHtml(i.ids)}<fieldset class="guide-block guide-block-limits"><legend>${sxMarkHeading("limit")} + red topics</legend><div class="guide-limits-grid">${i.names.map((e, t) => `<div class="guide-limit-group"><h5>${sxEscapeHtmlText(e)} · ${sxMarkLabel("limit").label.toLowerCase()}s</h5><ul>${sxListItemMarkup(i.terms[t] ? i.limits[t].concat(`Terms (binding): "${i.terms[t]}"`) : i.limits[t], "None marked.")}</ul></div><div class="guide-limit-group"><h5>${sxEscapeHtmlText(e)} · red topics</h5><ul>${sxListItemMarkup(i.reds[t], "None rated red.")}</ul></div>`).join("")}</div></fieldset><section class="guide-block guide-block-mutual"><h4>Mutual exclusions — both partners rated deep-red</h4><ul>${sxListItemMarkup(i.mutuals, "No topic is rated deep-red by both partners.")}</ul></section><section class="guide-block guide-block-discuss"><h4>Discuss first</h4><ul>${sxListItemMarkup(i.discuss, "No green-versus-red clashes found.")}</ul></section><section class="guide-block"><h4>Fill out before play</h4><div class="negotiation-fields"><label class="negotiation-field"><span>Safewords + nonverbal stop signals</span><small>Choose a shared system, define exactly what slows or stops play, and name a backup signal for anyone who cannot speak.</small><div class="signal-presets" role="group" aria-label="Common stop-signal starters"><label class="signal-preset"><input data-signal-preset="Stoplight: green = continue, yellow = slow down/check in, red = stop." type="checkbox"/>Stoplight</label><label class="signal-preset"><input data-signal-preset="Nonverbal stop: drop a held object." type="checkbox"/>Drop object</label><label class="signal-preset"><input data-signal-preset="Nonverbal stop: three firm taps." type="checkbox"/>Three taps</label></div><textarea data-negotiation-safewords placeholder="Example: green = continue; yellow = slow and check in; red = stop. If speech is difficult, dropping the held object or three firm taps means stop.">${sxEscapeHtmlText(r.safewords)}</textarea></label>${i.names.map((e, t) => `<label class="negotiation-field"><span>${sxEscapeHtmlText(e)} · aftercare needs</span><small>Write what ${sxEscapeHtmlText(e)} needs immediately after play and later: touch or space, reassurance, water or food, cleanup, medication or accessibility needs, check-in timing, and anything to avoid.</small><textarea data-negotiation-aftercare="${sxEscapeHtmlText(i.ids[t])}" placeholder="Example: water first, then quiet cuddling; no debrief until tomorrow; text check-in by noon…">${sxEscapeHtmlText(r.aftercare[i.ids[t]] || "")}</textarea></label>`).join("")}</div><h5>Rated aftercare preferences from the map</h5><p class="guide-source-intro">These suggestions come from each profile’s <strong>Connection &amp; aftercare</strong> ratings. Put lasting personal aftercare details in a note on an aftercare map topic; use the boxes above to confirm what applies to this specific plan.</p>${i.names.map((e, t) => `<strong>${sxEscapeHtmlText(e)}</strong><ul>${sxListItemMarkup(i.ratedAftercare[t], "None recorded.")}</ul>`).join("")}</section><section class="guide-block"><h4>Scene guide source material</h4><p class="guide-source-intro">This is the profile-derived idea pool the AI may arrange into a guide. It is not an agreement: the limits, stop signals, aftercare fields, and decisions above are the binding checklist.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Warm-up ideas</h5><ul>${sxListItemMarkup(i.warmup, "Agree on a gentle start together.")}</ul></div><div class="guide-source-group"><h5>Main-play ideas</h5><ul>${sxListItemMarkup(i.main, "No shared green/green main-play topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Aftercare ideas</h5><ul>${sxListItemMarkup(i.aftercare, "Agree on aftercare before starting.")}</ul></div><div class="guide-source-group"><h5>${sxIsVanillaSkin() ? "Red-line-excluded" : "Hard-excluded"}</h5><ul>${sxListItemMarkup([ ...new Set(i.excluded.concat(i.mutuals)) ].concat(i.names.map((e, t) => i.terms[t] ? e + ` — ${sxIsVanillaSkin() ? "red lines" : "hard limits"} named in Terms (binding), quoted above` : "").filter(Boolean)), "None marked.")}</ul></div><div class="guide-source-group"><h5>${sxMarkLabel("fantasyonly").label} — excluded from practical ${sxIsVanillaSkin() ? "plans" : "play"}</h5><ul>${sxListItemMarkup(i.fantasy || [], `No ${sxMarkLabel("fantasyonly").label.toLowerCase().replace(" ", "-")} topics are in the shared pool.`)}</ul></div><div class="guide-source-group"><h5>Teasers — soft no revisited at the current Heat</h5><ul>${sxListItemMarkup(i.teasers || [], "No soft-no topics are teaser-eligible at the current settings.")}</ul></div></div></section>`);
                 // The safeword/aftercare inputs exist only on Sexcapades:
                 // a moderation skin has no safewords or aftercare to save,
                 // so the listener (which reads the safewords textarea) is
@@ -616,31 +626,71 @@
                 throughOnEmpty: !0
             });
         }), e.byId("nextOpenerMessage") && e.byId("nextOpenerMessage").addEventListener("click", sxFillOpenerMessage), e.byId("copyNegotiation") && e.byId("copyNegotiation").addEventListener("click", async () => {
-            await window.SX.sxLoadScribe().catch(() => {});
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:629", e); });
             setterParticipantIds(), await sxCopyText(playGuidePromptText(), e.byId("negotiationCopyStatus"), sxSetterIsModeration() ? "AI story-guide prompt copied" : "AI story-guide prompt copied", "Copy failed", e.byId("negotiationDialog"));
         }), e.byId("copyNegotiationGuide") && e.byId("copyNegotiationGuide").addEventListener("click", async () => {
-            await window.SX.sxLoadScribe().catch(() => {});
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:632", e); });
             const t = e.byId("negotiationPanel");
             setterParticipantIds(), await sxCopyText(t.dataset.negotiationGuide || "", e.byId("negotiationGuideStatus"), sxSetterIsModeration() ? "Discussion agreement copied" : "Negotiation guide copied", "Copy failed", e.byId("negotiationDialog"));
         }), e.byId("downloadNegotiationGuide") && e.byId("downloadNegotiationGuide").addEventListener("click", async () => {
-            await window.SX.sxLoadScribe().catch(() => {});
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:636", e); });
             const ids = setterParticipantIds();
             const t = e.byId("negotiationPanel"), text = t?.dataset.negotiationGuide || "", status = e.byId("negotiationGuideStatus");
             if (!text) return void (status && (status.textContent = "Select two profiles first."));
             const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
                 type: "text/plain;charset=utf-8"
             }), url = URL.createObjectURL(blob), a = document.createElement("a");
-            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "discussion-agreement" : "negotiation-guide"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Discussion agreement downloaded." : "Negotiation guide downloaded.");
+            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "discussion-agreement" : "negotiation-guide"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), SexcapadesRuntime.TimerManager.setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Discussion agreement downloaded." : "Negotiation guide downloaded.");
         }), e.byId("downloadPlayGuide") && e.byId("downloadPlayGuide").addEventListener("click", async () => {
-            await window.SX.sxLoadScribe().catch(() => {});
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:645", e); });
             const ids = setterParticipantIds();
             const t = e.byId("negotiationPanel"), text = playGuidePromptText(), status = e.byId("negotiationCopyStatus");
             if (!text) return void (status && (status.textContent = "Select two profiles first."));
             const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
                 type: "text/plain;charset=utf-8"
             }), url = URL.createObjectURL(blob), a = document.createElement("a");
-            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "story-guide-prompt" : "story-guide-prompt"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Scene guide prompt downloaded." : "Scene guide prompt downloaded.");
-        }), exportPhotoGrid.addEventListener("click", e => {
+            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "story-guide-prompt" : "story-guide-prompt"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), SexcapadesRuntime.TimerManager.setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Scene guide prompt downloaded." : "Scene guide prompt downloaded.");
+        }), (() => {
+            // Operation stance set (Jason, 2026-12-20, pared):
+            // ONE set surfaced, following the chosen operation.
+            // Copy stance set, Copy prose prompt and Download
+            // sit in its header, present open or closed, normal
+            // flow — the same convention as the Agreements and
+            // session plan headers. The text is the stored
+            // canonical stance set (or set + prose addendum) for
+            // the chosen operation; setterParticipantIds()
+            // refreshes it first so a copy never carries a stale
+            // cast or a stale operation.
+            const refresh = async (tag) => {
+                await window.SX.sxLoadScribe().catch((err) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:" + tag, err); });
+                return setterParticipantIds();
+            };
+            const copyBtn = e.byId("copyOpSet"), dlBtn = e.byId("downloadOpSet");
+            copyBtn && copyBtn.addEventListener("click", async () => {
+                await refresh("op-set-copy");
+                const t = e.byId("negotiationPanel");
+                const title = t?.dataset.operationStanceSetTitle || "Operation";
+                await sxCopyText(t?.dataset.operationStanceSet || "", e.byId("opSetStatus"), title + " stance set copied", "Copy failed", e.byId("negotiationDialog"));
+            });
+            const proseBtn = e.byId("copyOpSetProse");
+            proseBtn && proseBtn.addEventListener("click", async () => {
+                await refresh("op-set-prose-copy");
+                const t = e.byId("negotiationPanel");
+                const title = t?.dataset.operationStanceSetTitle || "Operation";
+                await sxCopyText(t?.dataset.operationStanceSetProse || "", e.byId("opSetStatus"), title + " prose prompt copied", "Copy failed", e.byId("negotiationDialog"));
+            });
+            dlBtn && dlBtn.addEventListener("click", async () => {
+                const ids = await refresh("op-set-download");
+                const t = e.byId("negotiationPanel"), text = t?.dataset.operationStanceSet || "", status = e.byId("opSetStatus");
+                if (!text) return void (status && (status.textContent = "Select two profiles and an operation first."));
+                const title = t?.dataset.operationStanceSetTitle || "Operation";
+                const slug = t?.dataset.operationStanceSetSlug || "operation-stance-set";
+                const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
+                    type: "text/plain;charset=utf-8"
+                }), url = URL.createObjectURL(blob), a = document.createElement("a");
+                a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${slug}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), SexcapadesRuntime.TimerManager.setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = title + " stance set downloaded.");
+            });
+        })(), exportPhotoGrid.addEventListener("click", e => {
             const t = __sxClosestAction(e.target, "exportPhoto");
             if (!t || t.disabled) return;
             const n = Number(t.dataset.exportPhoto);

@@ -13,8 +13,8 @@ const timer = readFileSync("app/js/modules/03d2-outline-timer.js", "utf8");
 
 test("shown-state persists per profile+skin in localStorage", () => {
     assert.ok(state.includes('MILESTONE_SHOWN_KEY = "sx_milestone_shown_v1"'));
-    assert.ok(state.includes("localStorage.setItem(MILESTONE_SHOWN_KEY"));
-    assert.ok(state.includes("localStorage.getItem(MILESTONE_SHOWN_KEY"));
+    assert.ok(state.includes("SexcapadesRuntime.Storage.local.set(MILESTONE_SHOWN_KEY"));
+    assert.ok(state.includes("SexcapadesRuntime.Storage.local.get(MILESTONE_SHOWN_KEY"));
     assert.ok(/function milestoneKey\(e\)[\s\S]*?SX_ACTIVE_SKIN/.test(state));
 });
 

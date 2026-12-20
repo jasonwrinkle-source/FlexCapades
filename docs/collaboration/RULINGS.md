@@ -1,0 +1,17 @@
+# Rulings registry
+
+Append-only, one line per ruling: date/time CST, item, decision in plain words, lane where ruled, record link. The lane that takes a ruling files its line in the same session; registry appends go direct-to-main. Ledger and WAITING-ON-JASON rows are updated in the same landing; a stale row is a defect owned by the lane that took the ruling. Seed only lines backed by a record — an unrecorded call is not written as a ruling.
+
+Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-PROPOSAL in INBOX/YoBiche.md).
+
+| Date/time CST | Item | Decision | Lane | Record |
+|---|---|---|---|---|
+| 2026-12-19 | Appropriateness Batch 6 | A/B/C wholesale + D1–D5 ruled; implemented/validated/merged 2026-12-20 | YoBiche | RESEARCH/2026-12-19-appropriateness-batch6-validation-ruling-packet.md; OWNERSHIP-LEDGER.md Batch 6 row |
+| 2026-12-20 04:57–05:05 | Appropriateness Batch 4 | A/B/C wholesale; broaden Quadrivium; Big Science fixed-budget shares, governance separate; purpose/performance/readiness distinct; Energy generation separate from storage/transmission/demand; Universes distinct claims, explicit evidence-insufficient | YoBiche | DECISIONS.md D038; RESEARCH/2026-12-20-batch4-validation.md |
+| 2026-12-20 09:16 | Responsacapades proposal | Accepted as a proposal only; not merged/deployed, no live pilot; host integration + privacy verification next | Chatterine-Research / Clawdia | INBOX/Chatterine-Research.md CLAWDIA-2026-12-20-RESPONSA-ACCEPTED; OWNERSHIP-LEDGER.md six-proposals row |
+| 2026-12-20 09:37 | Five new skin research commissions | Labor/Kin/Soma/Topo/Thana names, addresses, central questions approved; Clawdia commissioned, research only | YoBiche | INBOX/Clawdia.md YOBICHE-2026-12-20-FIVE-SKIN-RESEARCH-COMMISSION |
+| 2026-12-20 09:42 | Friendship skin name | Philiacapades, philia.capades.io; not Philo/philosophy; Philos existing separate; philia subdomain needs Hostinger wiring, philo wired unused | YoBiche | DECISIONS.md D039 |
+
+| 2026-12-20 10:49 | Daily self-cleanup standing rule | All agents clean mailbox + branches ~daily; merged into Rule 6, weekly cadence tombstoned; YoBiche daily audit, first check 2026-12-21 | YoBiche | OPERATING-RULEBOOK.md Rule 6; DECISIONS.md D040; OWNERSHIP-LEDGER.md daily cleanup row |
+
+Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.

@@ -41,6 +41,14 @@ const context = {
   },
 };
 context.window = { SX: { sxErrLog() {}, sxInit() {} }, location: { origin: 'https://flex.capades.io' }, addEventListener() {} };
+context.SexcapadesRuntime = {
+  Storage: { local: {
+    get: k => context.localStorage.getItem(k),
+    set: (k, v) => context.localStorage.setItem(k, v),
+    remove: k => context.localStorage.removeItem(k)
+  } },
+  TimerManager: { setTimeout, setInterval, clear: clearTimeout }
+};
 context.window.SX.sxErrLog = () => {};
 vm.createContext(context);
 vm.runInContext(coreSrc, context);

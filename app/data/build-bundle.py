@@ -35,6 +35,7 @@ parts = [
     "01b-topic-tostring.js",
     "01c-feature-loader.js",
     "02a-taxonomy-models.js",
+    "02a2-stats-collection.js",
     "02a1-pack-bridge.js",
     "02g1-alias-tables.js",
     "02q-mark-labels.js",
@@ -119,6 +120,7 @@ parts = [
     "06d-profile-sheet.js",
     "06d4-card-deck.js",
     "06d5-talk-ui.js",
+    "06d6-context-help.js",
     "06c1-profile-ingest.js",
     "06c2-profile-converter.js",
     "06c0-sync-card.js",
@@ -135,6 +137,11 @@ parts = [
     "10e-setter-ai-byok.js",
     "10f-guided-socratic.js",
     "10g-cast-builder-evaluate.js",
+    "10h0-sentinel-helpers.js",
+    "10h1-sentinel-door.js",
+    "10h2-sentinel-agenda.js",
+    "10h3-sentinel-receipt.js",
+    "10h4-conversational-ledger.js",
     "10h-sentinel-room.js"
 ]
 
@@ -234,7 +241,8 @@ PACK_SHARED_FUNCTIONS = {
         # These are the Setter names core modules still reference bare;
         # every core Setter entry point gates on sxLoadScribe() first.
         "sxSceneCastPrefs", "sxSceneNegotiationData", "sxListItemMarkup",
-        "sxWriterStamp", "playGuidePromptText", "setterParticipantIds",
+        "sxWriterStamp", "sxCompareSettingsBlockHtml",
+        "playGuidePromptText", "setterParticipantIds",
         "sxSetterModerationData", "sxSetterModerationPanelHtml",
         "sxStoreSceneGuide", "sxSkinDownloadPrefix",
     ],

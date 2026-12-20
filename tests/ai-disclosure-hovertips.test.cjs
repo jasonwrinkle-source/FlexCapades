@@ -6,7 +6,7 @@ assert(!/<details[^>]+id="setterDetailsWrap"[^>]*\bopen=/.test(html),'setter det
 const buttons=[...html.matchAll(/<button\b[^>]*>/g)].map(m=>m[0]);
 assert(buttons.length>100);assert(buttons.every(t=>/title=|data-ui-tooltip=/.test(t)),'every AI-view button has a hovertip');
 const selects=[...html.matchAll(/<select\b[^>]*>/g)].map(m=>m[0]);
-assert(selects.every(t=>/title=/.test(t)),'every AI-view select has a hovertip');
+assert(selects.every(t=>/title=|data-ui-tooltip=/.test(t)),'every AI-view select has a hovertip');
 assert((html.match(/sx-ai-disclosure/g)||[]).length>=12,'disclosures present (nested triangles streamlined out 2026-12-16)');
 assert(!/<details[^>]+id="setterDetailsWrap"/.test(html),'no nested scene-details triangle');
 assert(!/<details[^>]+id="scribeBriefDetails"/.test(html),'no nested brief triangle');

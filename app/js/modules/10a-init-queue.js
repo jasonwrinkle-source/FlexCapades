@@ -25,7 +25,7 @@ if (document.readyState === "loading") {
   if (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager) {
     SexcapadesRuntime.TimerManager.setTimeout(window.SX.sxFlushInit, 0);
   } else {
-    setTimeout(window.SX.sxFlushInit, 0);
+    /* raw timer: must survive bfcache/pagehide — fallback: TimerManager absent */ setTimeout(window.SX.sxFlushInit, 0);
   }
 }
 

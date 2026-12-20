@@ -159,7 +159,7 @@ window.__sxProgressWidget=function(refs){
   }
   document.addEventListener("DOMContentLoaded",function(){
     armFailTimer();
-    if(!bootWatchdog)bootWatchdog=setInterval(sxBootWatchdogTick,1000);
+    if(!bootWatchdog)bootWatchdog=/* raw timer: must survive bfcache/pagehide — pre-runtime: shell-runtime not loaded yet; boot watchdog */ setInterval(sxBootWatchdogTick,1000);
   });
   var SX_BOOT_FILES={
     bootstrap:{patterns:[/\/data-bootstrap\.js(\?|#|$)/,/\/app-data\.embedded\.js(\?|#|$)/],stream:true},
@@ -257,7 +257,7 @@ window.__sxProgressWidget=function(refs){
     try{
       var sxPo=new PerformanceObserver(function(list){var es=list.getEntries();for(var i=0;i<es.length;i++)sxMilestone(sxResKey(es[i].name));});
       sxPo.observe({type:"resource",buffered:true});
-    }catch(sxPoErr){}
+    }catch (sxPoErr) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("shell-boot.js:260", sxPoErr); }
   }
   document.addEventListener("DOMContentLoaded",function(){
     if(document.querySelector("script[src*=\"app-assets/\"]")){sxMilestone("html");}

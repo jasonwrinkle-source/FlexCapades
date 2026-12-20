@@ -860,8 +860,8 @@
                 // frame can never hang the receipt) before anything
                 // is read from - or cleared off - the painted map.
                 try {
-                    if (closingPaintResult && "function" == typeof closingPaintResult.then) await Promise.race([ closingPaintResult, new Promise(r => setTimeout(r, 900)) ]);
-                    else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
+                    if (closingPaintResult && "function" == typeof closingPaintResult.then) await Promise.race([ closingPaintResult, new Promise(r => SexcapadesRuntime.TimerManager.setTimeout(r, 900)) ]);
+                    else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => SexcapadesRuntime.TimerManager.setTimeout(r, 900)) ]);
                 } catch (e) { window.SX.sxErrLog("02n-deknotter-cascade:865", e); }
                 try { blitSess && blitEndSession(); } catch (e) { window.SX.sxErrLog("layout-anneal-closing-paint-blit-end", e); }
                 dkLog.push({ type: "closing-paint", branch: name, mode: closingPaintMode, gate: report.gate, endedEarly: !!report.endedEarly, opClass: "anneal-closing-paint" });
@@ -983,9 +983,9 @@
                     witnessPaintedAfterPaint = witnessPaintedFrame("after-closing-paint", pwOperation, dkPaintedGeometry, name, dkPaintedNodeCentre, tax, dkPaintedStemSeg);
                     try {
                         const pwPaintP = typeof sxPaintPromise !== "undefined" ? sxPaintPromise : null;
-                        if (pwPaintP && "function" == typeof pwPaintP.then) await Promise.race([ pwPaintP, new Promise(r => setTimeout(r, 900)) ]);
+                        if (pwPaintP && "function" == typeof pwPaintP.then) await Promise.race([ pwPaintP, new Promise(r => SexcapadesRuntime.TimerManager.setTimeout(r, 900)) ]);
                     } catch (e) { window.SX.sxErrLog("02n-deknotter-cascade:987", e); }
-                    await new Promise(r => { let done = !1; const fin = () => { if (!done) { done = !0; r(); } }; try { requestAnimationFrame(() => requestAnimationFrame(fin)); } catch (e) { window.SX.sxErrLog("02n-deknotter-cascade:988", e); } setTimeout(fin, 120); });
+                    await new Promise(r => { let done = !1; const fin = () => { if (!done) { done = !0; r(); } }; try { requestAnimationFrame(() => requestAnimationFrame(fin)); } catch (e) { window.SX.sxErrLog("02n-deknotter-cascade:988", e); } SexcapadesRuntime.TimerManager.setTimeout(fin, 120); });
                     witnessPaintedAfterSettle = witnessPaintedFrame("after-settle", "post-paint settle (next animation frame / layout transition / chunked-paint completion after the closing full paint)", dkPaintedGeometry, name, dkPaintedNodeCentre, tax, dkPaintedStemSeg);
                     const pwTCommit = witnessPaintedBefore && witnessPaintedAfter ? witnessPaintedJudge("final-patch-commit", witnessFinalOperation || "final patch commit", witnessPaintedBefore, witnessPaintedAfter, witnessThrown, WITNESS_ONE_STEP, WITNESS_EPS) : null;
                     const pwPrePaint = witnessPaintedAfter || witnessPaintedLastKept;
@@ -1049,8 +1049,8 @@
                 try {
                     const tailPaintResult = sxRequestMapPaint({ animate: !1, forceRepaint: !0 });
                     try {
-                        if (tailPaintResult && "function" == typeof tailPaintResult.then) await Promise.race([ tailPaintResult, new Promise(r => setTimeout(r, 900)) ]);
-                        else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
+                        if (tailPaintResult && "function" == typeof tailPaintResult.then) await Promise.race([ tailPaintResult, new Promise(r => SexcapadesRuntime.TimerManager.setTimeout(r, 900)) ]);
+                        else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => SexcapadesRuntime.TimerManager.setTimeout(r, 900)) ]);
                     } catch (e) { window.SX.sxErrLog("02n-deknotter-cascade:1054", e); }
                     try { blitSess && blitEndSession(); } catch (e) { window.SX.sxErrLog("02n-deknotter-cascade:1055", e); }
                     dkLog.push({ type: "tail-end-refresh", branch: name, closingPaintMode: closingPaintMode });

@@ -40,8 +40,8 @@ Directives are staged in one serial queue until Jason gives the go-ahead, unless
 
 Every open cross-lane item has one named owner and one check date in the ownership ledger. Inboxes transport questions and acknowledgements; they do not own work by themselves. The workspace is the shuttle, not Jason: collaborators write to each other directly. Closing work means closing its ledger and inbox records too.
 
-**Enforcement:** Session start and end: fetch, check both YoBiche inboxes where applicable, review ledger items due or stalled, chase owners, and mark answered entries with evidence.
-**Fail:** An open item with no owner/date, or finished work whose record still says open, is not done.
+**Enforcement:** Session start and end: fetch, check both YoBiche inboxes where applicable, review ledger items due or stalled, chase owners, and mark answered entries with evidence. Before reporting status, also list remote branches with unique unmerged work in both repositories and confirm each has a ledger row (owner, check date, expiry); status checked against ledger and inboxes alone is incomplete (2026-12-20: seam 1 and foreign-widget wandering sat on branches with no rows and were wrongly reported nonexistent).
+**Fail:** An open item with no owner/date, a branch with unique unmerged work and no ledger row, or finished work whose record still says open, is not done.
 
 ### 5. Start from current state; never overwrite blindly
 
@@ -50,25 +50,28 @@ Fetch before relying on a repository. Work in a clean worktree from current `ori
 **Enforcement:** The worker records the base it used and the state of any dirty clone it avoided. Dirty clones are left untouched unless their changes have been captured and reconciled.
 **Fail:** Work based on a stale copy, or an overwrite without a captured diff, stops until current state is restored and checked.
 
-### 6. Branches expire; housekeeping is mandatory
+### 6. Clean up after yourself daily: mailbox and branches expire; housekeeping is mandatory
 
 A branch is temporary work space, not storage. Create one only for a defined purpose, name it `owner/topic-YYYY-MM-DD`, base it on current main, and give it a seven-day expiry. Work lasting more than a day or crossing lanes also gets a ledger row with owner and check date.
 
 Merge closeout is part of the merge: after content lands and is read back on main, the merger deletes the remote branch, local branch, and worktree in the same session. Enable GitHub's automatic head-branch deletion after pull-request merge where repository settings permit; until that setting is verified, manual deletion remains mandatory. Direct-push and rebuilt-content branches get the same closeout as pull-request branches.
 
-Housekeeping audit, run at session start when practical and at least weekly by YoBiche for both repositories:
+Daily self-cleanup (Jason, 2026-12-20 10:49 CST): every agent cleans up after itself roughly daily — its own mailbox entries answered/acknowledged or marked with a blocker, and its own branches merged-and-deleted, closed, or renewed in the ledger with owner, reason, and expiry. No agent leaves its mess for the weekly audit or another lane. YoBiche runs the cross-agent cleanup audit daily for both repositories (first run 2026-12-21, ledger row filed) and chases owners whose mailbox or branches are stale; the stale-branch debt (61 FlexCapades / 10 capades-skins unmerged remote branches at the 2026-12-20 check, most pre-Dec-20 with unique commits and no ledger rows) is worked down owner-by-owner under that audit: YoBiche inventories and assigns each branch to its author lane, authors disposition their own (merge, archive head in ledger, or delete), YoBiche deletes safe merged branches and verifies read-back.
+
+Housekeeping audit, run at session start when practical and daily by YoBiche for both repositories:
 
 - Merged into main and older than the 24-hour active-work grace period: delete the same day. The audit prints the branch name and head commit before deletion as its tombstone evidence.
 - Empty or at main for more than 24 hours without an active claim: delete.
 - Content rebuilt or cherry-picked onto main: verify entry IDs, tree contents, or patch equivalence, record the evidence, then delete.
+- A branch awaiting another agent's validation or merge is cross-lane work: it gets its ledger row when the handoff is filed, filed by the handing-off agent, naming the validating owner and check date.
 - Unique unmerged work older than seven days: the named owner must merge it, rebase it, archive its head commit in the ledger, or delete it.
 - Unique unmerged work older than 14 days: it may remain only with a ledger renewal naming owner, reason, and a new expiry. No indefinite “keep” branches.
 - Protected branches are explicit exceptions with owner, reason, and expiry; “do not merge” alone is not a permanent keep order.
 - Dirty worktrees are never auto-deleted. Their changes are captured and reconciled first.
 - Jason hears only about unclear ownership, possible unrecoverable loss, unresolvable conflict, or housekeeping that affects his work. Routine deletion batches are recorded, not escalated.
 
-**Enforcement:** Run `python3 scripts/check-operating-rules.py --strict` for FlexCapades and the same script with `--repo <capades-skins-path>` for capades-skins. The scheduled GitHub housekeeping workflow runs the strict audit weekly. `--delete-merged` deletes only branches already contained in main, past the grace period, and not protected; it never deletes unique work.
-**Fail:** A merged branch retained without an active claim, an expired branch without a ledger renewal, or a final report that does not state “branch deleted” or “branch retained by owner until date for reason” means the work is not closed.
+**Enforcement:** Run `python3 scripts/check-operating-rules.py --strict` for FlexCapades and the same script with `--repo <capades-skins-path>` for capades-skins. The scheduled GitHub housekeeping workflow runs the strict audit weekly as backstop; the daily agent self-cleanup and YoBiche audit above are the primary mechanism. `--delete-merged` deletes only branches already contained in main, past the grace period, and not protected; it never deletes unique work.
+**Fail:** A merged branch retained without an active claim, an expired branch without a ledger renewal, an agent's mailbox entries left unanswered/unacknowledged past a day without a named blocker, or a final report that does not state “branch deleted” or “branch retained by owner until date for reason” means the work is not closed.
 
 ### 7. No silent deletions; verify what landed
 
@@ -141,6 +144,7 @@ Tombstoned means preserved for history, replaced for action. Do not follow the l
 |---|---|
 | D017: flag stale branches, do not close automatically | Rule 6: owner, seven-day expiry, merge-closeout deletion, strict audit |
 | D021 wording: obsolete branches “may” be closed | Rule 6: safe branches must be closed; expired unique branches need disposition or ledger renewal |
+| Weekly-only housekeeping audit cadence (2026-12-16 rulebook) | Rule 6 as amended 2026-12-20: every agent cleans mailbox + branches ~daily; YoBiche daily cross-agent audit; weekly workflow is backstop only |
 | Separate deploy approval for routine ruled work | Rules 1 and 12: routine gated work may host and is reported afterward |
 | Two-step hosting and Drive-download hosting preference | Rule 12 plus current hosting instructions in `~/TOOLS.md`: one-step verified pull |
 | Tar top-level `capades-io/` with a hyphen | Rule 12 packaging gates: `capades.io/` with a dot |
@@ -164,7 +168,7 @@ Tombstoned means preserved for history, replaced for action. Do not follow the l
 
 - **Every merge:** delete branch and worktree after read-back; state the result in the final report.
 - **Every session:** fetch, check inboxes and due ledger items, run or review the branch audit when repository work is done.
-- **Weekly:** YoBiche runs the strict branch audit for FlexCapades and capades-skins, deletes safe branches, chases expired owners, and records only unresolved exceptions in the ledger.
+- **Daily:** every agent cleans its own mailbox and branches; YoBiche runs the strict branch + mailbox audit for FlexCapades and capades-skins, deletes safe branches, chases stale owners, and records only unresolved exceptions in the ledger. Weekly workflow remains backstop.
 - **Monthly:** review the tombstone table and rule count. Merge or retire rules before adding language; do not let checks fossilize into new rules.
 
 The point is not more paperwork. The point is fewer rules, each with a trigger, an owner, evidence, and a consequence when it fails.

@@ -16,11 +16,150 @@
             try { window.SX.SEXCAPADES_LAYOUT_UI.toggleAnnealFromNode(id); }
             catch (err) { window.SX.sxErrLog("layout-anneal-ctrl", err); }
         }
+        // Map selection mode (Jason, 2026-12-20): pick Scribe's
+        // specific topics on the hypermap itself. Off, the map is
+        // exactly as before. On, a tap toggles a topic, a branch tap
+        // toggles its whole subtree; drag still pans (the gesture
+        // layer only routes taps here). The chosen set is shared
+        // with Scribe's hierarchical picker both ways.
+        let sxMapSelectMode = !1;
+        const sxScopeSelectedIds = new Set();
+        window.SX.sxScopeSelectedIds = sxScopeSelectedIds;
+        function sxScopeNormId(id) {
+            let s = String(id || "");
+            if (s.startsWith("cat-")) s = s.slice(4);
+            if (s.startsWith("subcategory-")) s = s.slice(12);
+            return s;
+        }
+        function sxScopeTopicIdsUnder(id) {
+            const root = sxScopeNormId(id), out = [], seen = new Set();
+            const walk = cur => {
+                if (!cur || seen.has(cur)) return;
+                seen.add(cur);
+                const rec = sxNodeRegistry[cur] || sxNodeById(cur);
+                if (!rec) return;
+                if ("Topic" === rec.kind) { out.push(cur); return; }
+                (typeof sxNodeChildrenIds === "function" ? sxNodeChildrenIds(cur) : [])
+                    .forEach(walk);
+            };
+            walk(root);
+            return out;
+        }
+        function sxApplyScopeMarking() {
+            if (In) In.querySelectorAll(".node-group.sx-scope-selected")
+                .forEach(g => g.classList.remove("sx-scope-selected"));
+            if (In) sxScopeSelectedIds.forEach(id => {
+                const g = In.querySelector(
+                    `.node-group[data-layout-key="${CSS.escape(id)}"]`);
+                g && g.classList.add("sx-scope-selected");
+            });
+            const chip = e.byId("mapSelectChip"),
+                count = e.byId("mapSelectCount"),
+                btn = e.byId("mapSelectTopics"),
+                done = e.byId("mapSelectDone");
+            // Count + Clear stay obvious on the map whenever a
+            // selection exists, select mode or not; Done only
+            // means something while selecting.
+            if (chip) chip.hidden =
+                !sxMapSelectMode && !sxScopeSelectedIds.size;
+            if (done) done.hidden = !sxMapSelectMode;
+            if (count) count.textContent =
+                sxScopeSelectedIds.size + " selected";
+            if (btn) {
+                btn.setAttribute("aria-pressed", String(sxMapSelectMode));
+                btn.textContent = sxMapSelectMode
+                    ? "Selecting topics…" : "Select topics";
+            }
+            // Outline agrees: any built picker checkboxes follow,
+            // and every count on the Scribe surface is recounted
+            // live (group headers were build-time only, so a map
+            // pick left them stale).
+            document.querySelectorAll(
+                '#scribeEncounterScope input[type="checkbox"]')
+                .forEach(cb => { cb.checked = sxScopeSelectedIds.has(cb.value); });
+            document.querySelectorAll(
+                "#scribeEncounterScope .scribe-scope-group")
+                .forEach(g => {
+                    const s = g.querySelector("summary");
+                    if (!s) return;
+                    const base = s.dataset.sxScopeName ||
+                        s.textContent.replace(/ \(\d+ selected\)$/, "");
+                    const n = g.querySelectorAll("input:checked").length;
+                    s.textContent = n
+                        ? base + " (" + n + " selected)" : base;
+                });
+            const scope = e.byId("scribeEncounterScope"),
+                scopeSummary = scope && scope.querySelector("summary");
+            if (scopeSummary) scopeSummary.textContent =
+                "Choose specific topics (optional)" +
+                (sxScopeSelectedIds.size
+                    ? " (" + sxScopeSelectedIds.size + " selected)" : "");
+        }
+        window.SX.sxApplyScopeMarking = sxApplyScopeMarking;
+        // One selection, eligibility included: a branch tap can
+        // sweep in topics Scribe cannot use for this cast
+        // (Veiled, fantasy-only, excluded, unrated). The outline
+        // refresh knows the eligible set; prune the shared set
+        // to it so marking, counts, outline, and Generate all
+        // describe the same selection. Returns removals.
+        window.SX.sxPruneScopeToEligible = function (eligibleIds) {
+            const keep = new Set(eligibleIds || []);
+            let removed = 0;
+            sxScopeSelectedIds.forEach(id => {
+                if (!keep.has(id)) {
+                    sxScopeSelectedIds.delete(id); removed++;
+                }
+            });
+            if (removed) sxApplyScopeMarking();
+            return removed;
+        };
+        window.SX.sxScribeScopeIds = function () {
+            const ids = new Set(sxScopeSelectedIds);
+            document.querySelectorAll(
+                '#scribeEncounterScope input:checked')
+                .forEach(cb => ids.add(cb.value));
+            return Array.from(ids);
+        };
+        function sxToggleScopeNode(id) {
+            const topics = sxScopeTopicIdsUnder(id);
+            if (!topics.length) return !1;
+            const all = topics.every(t => sxScopeSelectedIds.has(t));
+            topics.forEach(t => all
+                ? sxScopeSelectedIds.delete(t)
+                : sxScopeSelectedIds.add(t));
+            sxApplyScopeMarking();
+            return !0;
+        }
+        window.SX.sxToggleScopeNode = sxToggleScopeNode;
+        window.SX.sxMapSelectActive = () => sxMapSelectMode;
+        function sxSetMapSelectMode(on) {
+            sxMapSelectMode = Boolean(on);
+            if (Cn) Cn.classList.toggle("sx-select-mode", sxMapSelectMode);
+            sxApplyScopeMarking();
+        }
+        window.SX.sxSetMapSelectMode = sxSetMapSelectMode;
+        function sxWireMapSelect() {
+            const btn = e.byId("mapSelectTopics");
+            if (!btn || btn.dataset.sxWired) { sxApplyScopeMarking(); return; }
+            btn.dataset.sxWired = "1";
+            btn.addEventListener("click", () =>
+                sxSetMapSelectMode(!sxMapSelectMode));
+            const done = e.byId("mapSelectDone"),
+                clear = e.byId("mapSelectClear");
+            done && done.addEventListener("click", () =>
+                sxSetMapSelectMode(!1));
+            clear && clear.addEventListener("click", () => {
+                sxScopeSelectedIds.clear(); sxApplyScopeMarking();
+            });
+            sxApplyScopeMarking();
+        }
+        window.SX.sxWireMapSelect = sxWireMapSelect;
         function sxOnSpokeClick(e) {
             if (mn.staticMap) return;
             if (e.preventDefault(), e.stopPropagation(), to) return void (to = !1);
             const t = e.currentTarget, n = t.dataset.id || t.dataset.topicId || __sxClosestAction(t, "nodeGroup")?.dataset.layoutKey;
             if (!n) return;
+            if (sxMapSelectMode) return void sxToggleScopeNode(n);
             if (sxMapAnnealChord(e)) return void sxToggleAnnealFromMap(n);
             selectSpokeNode(n, !0);
             const rec = sxNodeRegistry[n] || sxNodeById(n);
@@ -146,12 +285,48 @@
                 window.SX.SEXCAPADES_LAYOUT_UI && window.SX.SEXCAPADES_LAYOUT_UI.selectNode && window.SX.SEXCAPADES_LAYOUT_UI.selectNode(n);
             } catch (err) { window.SX.sxErrLog("layout-select-node", err); }
         }
+        // Live-topic branch selection (Jason, 2026-12-19): when the
+        // facilitator/MCP shows a topic, select its branch on the
+        // hypermap so parents and adjacent branches show in context.
+        // Camera is NOT moved (zoom/pan preserved, no whiplash);
+        // a collapsed branch is expanded and repainted first.
+        window.SX.sxSelectMapTopic = function (topicId) {
+            try {
+                if (!topicId) return !1;
+                const rec = sxNodeRegistry[topicId] || sxNodeById(topicId);
+                if (!rec) return !1;
+                const mark = () => {
+                    selectSpokeNode(topicId, !1);
+                    if (Cn) {
+                        Cn.querySelectorAll(".sel-context").forEach(el => el.classList.remove("sel-context"));
+                        Object.keys(sxNodeRegistry).forEach(id => {
+                            const r = sxNodeRegistry[id];
+                            if (!r || id === topicId) return;
+                            const kin = id === rec.parentId || (rec.parentId && r.parentId === rec.parentId) || r.branch === rec.branch && "Category" === r.kind;
+                            if (!kin) return;
+                            const g = Cn.querySelector(`.node-group[data-layout-key="${CSS.escape(id)}"]`);
+                            g && g.classList.add("sel-context");
+                        });
+                    }
+                };
+                const present = Cn && Cn.querySelector(`.node-group[data-layout-key="${CSS.escape(topicId)}"]`);
+                if (present) { mark(); return !0; }
+                if (rec.branch) rn.add(rec.branch);
+                if (rec.parentId) on.add(rec.parentId);
+                on.add(topicId);
+                const painted = sxRequestMapPaint({ animate: !1, forceRepaint: !0 });
+                if (painted && "function" == typeof painted.then) painted.then(mark);
+                else mark();
+                return !0;
+            } catch (err) { window.SX.sxErrLog("select-map-topic", err); return !1; }
+        };
         function Qsel(e) {
             // Spoke tap = select and focus/fit viewport
             if (mn.staticMap) return;
             if (e.preventDefault(), e.stopPropagation(), to) return void (to = !1);
             const t = e.currentTarget, n = t.dataset.id || t.dataset.topicId || __sxClosestAction(t, "nodeGroup")?.dataset.layoutKey;
             if (!n) return;
+            if (sxMapSelectMode) return void sxToggleScopeNode(n);
             if (sxMapAnnealChord(e)) return void sxToggleAnnealFromMap(n);
             selectSpokeNode(n, !0);
             const rec = sxNodeRegistry[n] || sxNodeById(n);

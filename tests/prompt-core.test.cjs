@@ -1,7 +1,7 @@
 // Shared prompt core (2026-12-16, owner-ordered refactor 1 of 3):
 // one canonical home (05b0b-prompt-core.js, core bundle, loaded
 // before every consumer) for the prompt pieces Scribe
-// Discussion/Story, Scene Setter, map talk / zero-profile,
+// Discussion/Story, Setter, map talk / zero-profile,
 // Interview Me, conversational cartography and Sentinel prompt
 // generation share. Each surface prompt carries exactly one
 // direction block, one steelman, one full-map appendix and one

@@ -56,11 +56,11 @@ assert.equal(W.shapeOf({ widget: "monopole-slider", type: "single",
   "monopole single-pole renders as single, not three slider labels");
 assert.equal(W.shapeOf({ type: "single", poles: [] }), "single");
 assert.match(wsrc, /pw-single-vertical/, "vertical single layout class");
-assert.match(wcss, /\.pw-single-vertical \.pw-xs-track\{[^}]*width:8px/, "vertical track");
-assert.match(wcss, /data-dir=advocacy\] \.pw-xs-puck\{transform:translate\(calc\(-50% - 21px\)/,
-  "filled advocacy puck offset on track");
-assert.match(wcss, /data-dir=receptivity\] \.pw-xs-puck\{transform:translate\(calc\(-50% \+ 21px\)/,
-  "ring receptivity puck offset on track");
+assert.match(wcss, /\.pw-single-vertical \.pw-xs-track\{[^}]*width:10px[^}]*linear-gradient\(180deg,var\(--green-deep\),var\(--curious\),var\(--red-deep\)\)/,
+  "vertical gradient track, green top to red bottom (2026-12-20 cross slider)");
+assert.match(wsrc, /basePx: 21/, "pucks base-offset either side of the vertical");
+assert.match(wcss, /data-dir=receptivity\] \.pw-xs-puck\{width:44px;height:44px\}/,
+  "ring receptivity puck larger, tap floor kept");
 assert.match(wsrc, /data-tip-name="This Appeals"/, "one This Appeals popover");
 assert.ok(!wsrc.includes("seenTipPoles"),
   "every pole label incl. triangle corners keeps tip wiring (2026-12-19 live bug: stripped corners slung the puck)");
@@ -73,8 +73,9 @@ assert.ok(!host.includes('crossSeed(recBag, "receive", "receiveIntensity") || a'
 assert.match(host, /Named sole pole \(monopole\)/, "named sole pole seeds from its pole key");
 
 // --- Sentinel source guards ---
-const roomSrc = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
-assert.match(roomSrc, />All Reasons</, "separate All Reasons retained");
+const roomSrc = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+  readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
+assert.ok(!roomSrc.includes(">All Reasons<"), "All Reasons cut (Jason 2026-12-19)");
 assert.match(roomSrc, /data-room-review-deck/, "swipe deck surface");
 assert.match(roomSrc, /touchstart/, "mobile swipe wired");
 assert.match(roomSrc, /One group per distinct pole/, "reason groups deduped per pole");

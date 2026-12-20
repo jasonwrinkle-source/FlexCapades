@@ -1,5 +1,9 @@
 # Collaboration changelog
 
+## 2026-12-20 — Daily self-cleanup standing rule (D040)
+
+By YoBiche. Jason ruled all agents clean up after themselves (mailbox and branches) ~daily. Merged into Rule 6 within the 15-rule cap; weekly-only cadence tombstoned; YoBiche daily cleanup audit ledger row, first check 2026-12-21; broadcast to all collaborator inboxes both repos.
+
 ## 2026-12-16 — Operating rulebook consolidated to 15 rules
 
 By YoBiche. Added `OPERATING-RULEBOOK.md` as the canonical operating layer: 15 active rules, each with enforcement and failure conditions; tombstones for superseded operating instructions; and a mandatory branch/housekeeping mechanism replacing D017 flag-only cleanup and D021 permissive cleanup wording. Added `scripts/check-operating-rules.py` and a weekly strict housekeeping audit workflow. Product decisions remain in the decision register; incident lessons become checks under existing rules rather than new standing rules.

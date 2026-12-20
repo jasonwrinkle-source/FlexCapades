@@ -1,5 +1,5 @@
   /* ---------------- Scene guide Way B: paste-back, Dom playback, GibberLink check-in pulse (guide-1106-0847) ----------------
-     The Scene Setter story-guide prompt now requires ONE structured format
+     The Setter story-guide prompt now requires ONE structured format
      from every AI (see STRUCTURED STORY GUIDE FORMAT in the Setter prompt):
        [MM:SS-MM:SS] Activity name — guidance for the Dom
      Time codes are elapsed time from scene start (MM:SS or H:MM:SS).
@@ -127,7 +127,7 @@
           resolve(true);
         }
         srcNode.onended = finish;
-        setTimeout(finish, Math.ceil(durationSec * 1000) + 150);
+        /* raw timer: must survive bfcache/pagehide — fallback: guide transmit finish guarantee */ setTimeout(finish, Math.ceil(durationSec * 1000) + 150);
         srcNode.start();
       } catch (e) {
         window.SX.sxErrLog("guide-tx", e);
@@ -214,10 +214,12 @@
       // a flag yet.
       var mtCtxLive = (typeof window.SX.sxZeroProfileActive === "function") ? window.SX.sxZeroProfileActive() : false;
       gwGuideStatus.textContent = g.steps.length
-        ? (guideIsMapTalk() ? "Talk outline queued: " : "Scene guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Press Start playback " + (guideIsMapTalk() ? "when the talk begins." : "in the Dom panel when the scene begins.")
-        : (mtCtxLive ? "No talk outline queued — generate one in the Scene Setter first." : "No scene guide queued.");
+        ? (guideIsMapTalk() ? "Talk outline queued: " : "Scene guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Press Start playback " + (guideIsMapTalk() ? "when the talk begins." : "in the play-by-play above when the scene begins.")
+        : (mtCtxLive ? "No talk outline queued — generate one in the Setter first." : "No scene guide queued.");
     }
-    if (gwDomPanel) gwDomPanel.hidden = !g.steps.length;
+    if (gwDomPanel) gwDomPanel.hidden = false; /* always visible in Guide drawer: empty state explains itself (Jason 2026-12-20) */
+    var gwDomEmpty = SexcapadesRuntime.DOM.byId("gwDomEmpty"); if (gwDomEmpty) gwDomEmpty.hidden = !!g.steps.length;
+    if (gwPlayBtn && !g.steps.length) gwPlayBtn.disabled = true;
     renderGuidePlayback();
   }
   function renderGuidePlayback() {
@@ -272,7 +274,7 @@
     }
     if (safetyDlg && safetyDlg.open) renderGuidePlayback();
   }
-  /* ---------------- Scene Steward Phase 0: delimited parser, diff classifier, hot-swap ---------------- */
+  /* ---------------- Steward Phase 0: delimited parser, diff classifier, hot-swap ---------------- */
   function extractDelimitedGuideBlock(rawText) {
     var src = String(rawText || "");
     var tokenRe = /<<<SENTINEL_(GUIDE|CHANGELOG)_(START|END)(?:\s+rev=(\d+))?>>>/gi;
@@ -603,7 +605,7 @@
     renderGuidePlayback();
   });
 
-  /* ---------------- Scene Steward Import / Diff Dialog ---------------- */
+  /* ---------------- Steward Import / Diff Dialog ---------------- */
   var stewardDlg = SexcapadesRuntime.DOM.byId("stewardImportDialog"),
       stewardCloseBtn = SexcapadesRuntime.DOM.byId("closeStewardImport"),
       stewardInput = SexcapadesRuntime.DOM.byId("stewardImportInput"),
@@ -686,7 +688,7 @@
         stewardSignNotice.textContent = diff.blockReason;
       } else if (isSex && diff.mutationClass === 3) {
         stewardSignNotice.hidden = false;
-        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Scene Guide signatures, pauses Scene Sentinel if running, and requires fresh per-profile e-signing before resuming.";
+        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Scene Guide signatures, pauses Sentinel if running, and requires fresh per-profile e-signing before resuming.";
       } else if (isSex && diff.mutationClass === 2) {
         stewardSignNotice.hidden = false;
         stewardSignNotice.textContent = "Sexcapades Option A rule: Pacing/narrowing adjustment (Class 2) logs a timestamped Amendment alongside your immutable signed baseline without voiding signatures.";
@@ -697,7 +699,7 @@
     }
     if (stewardHotSwapBtn) {
       stewardHotSwapBtn.disabled = diff.blocked || !guidePlay.on;
-      stewardHotSwapBtn.title = guidePlay.on ? "Swap upcoming steps while keeping the live timer and scene journal" : "Available while Scene Sentinel playback is running";
+      stewardHotSwapBtn.title = guidePlay.on ? "Swap upcoming steps while keeping the live timer and scene journal" : "Available while Sentinel playback is running";
     }
     if (stewardReplaceBtn) stewardReplaceBtn.disabled = diff.blocked;
   }
@@ -801,9 +803,9 @@
   }
   window.SX.sxSentinelRenderAll = renderAll;
 
-  // Link Scene Guide playback between Scene Setter and Scene Sentinel.
-  // Playing a guide ENTERS Scene Sentinel (Jason report 2026-12-13:
-  // "program still doesn't want to enter Scene Sentinel" — playback
+  // Link Scene Guide playback between Setter and Sentinel.
+  // Playing a guide ENTERS Sentinel (Jason report 2026-12-13:
+  // "program still doesn't want to enter Sentinel" — playback
   // started, status ticked in the Setter, but the Sentinel view never
   // opened, so the timed plan ran hidden behind the Setter). Every
   // Play/Run handoff routes through here, so the entry lives here:

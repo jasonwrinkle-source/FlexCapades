@@ -557,16 +557,15 @@ def verify_talk_pipeline(tar, app_html):
     ).read().decode("utf-8")
     for needle in ("06d5-talk-ui", "sxTalkUi", "VIEW_SECTIONS",
                    "Optional preparation", "Map & Rate", "Utility",
-                   "Scene Stager", "Scene Setter",
-                   "Scene Scribe", "Scene Sentinel",
-                   "No room yet. Start or join in Scene Stager."):
+                   "Stager", "Setter", "Scribe", "Sentinel",
+                   "No room yet. Start or join in Stager."):
         if needle not in boot and needle not in app_html:
             raise AssertionError(
                 f"Selector regression: packaged app lacks {needle}")
     for retired in ("Scene flow", "0 \u00b7 Stager", "1 \u00b7 Setter",
                     "2 \u00b7 Scribe", "3 \u00b7 Sentinel",
                     "Try Talk layout", "Back to classic",
-                    "Continue to Scene Scribe", "Continue to Room",
+                    "Continue to Scribe", "Continue to Room",
                     "sx-pipeline", "data-pipeline",
                     "data-room-shell", "data-room-join-open"):
         if retired in boot or retired in app_html:
@@ -633,11 +632,10 @@ def verify_mcp(tar, names):
 
 
 def verify_songbook(tar, names, app_html):
-    """Gate (2026-12-17, Jason): songbook demoted to its own page —
-    culture, not manual. The standalone page ships with the seven
-    existing tracks and the idle cache-warming; the app boot path
-    carries no player, no cueing, no audio — only the avatar's plain
-    /songbook/ link. Intro leads the front door."""
+    """Gate (2026-12-19, Jason, reversing 2026-12-17): clicking
+    YoBiche's avatar plays the verse in-app, so app.html must load
+    the player; the avatar keeps its /songbook/ href as no-JS
+    fallback. Standalone songbook page still ships seven tracks."""
     page = "capades.io/public_html/songbook/index.html"
     if page not in names:
         raise AssertionError(f"Missing songbook page: {page}")
@@ -651,9 +649,9 @@ def verify_songbook(tar, names, app_html):
             raise AssertionError(f"songbook page lacks {needle}")
     if 'href="/songbook/"' not in app_html:
         raise AssertionError("app.html avatar lacks plain /songbook/ link")
-    for banned in ("avatar-music.js", "sx-songbook.js", "Play the verse"):
-        if banned in app_html:
-            raise AssertionError(f"app.html still surfaces songbook player: {banned}")
+    for needle in ("avatar-music.js", "sx-songbook.js", "Play the verse"):
+        if needle not in app_html:
+            raise AssertionError(f"app.html lacks avatar music player: {needle}")
     qs = tar.extractfile(
         "capades.io/public_html/hosted/quickstart.html").read().decode("utf-8")
     if "A room that remembers" not in qs or 'href="/songbook/"' not in qs:
@@ -917,7 +915,14 @@ def main():
     parser.add_argument("--src", default=os.path.join(ROOT_DIR, "app", "sexcapades-5.0.html"), help="Source app HTML")
     parser.add_argument("--deploy", action="store_true", help="Stream tarball to Hostinger via SSH")
     parser.add_argument("--skip-bundle", action="store_true", help="Skip running build-bundle.py")
-    parser.add_argument("--skip-skin-check", action="store_true", help="Skip the cross-repo skin sync check")
+    parser.add_argument("--skip-skin-check", "--skip-skin-sync", dest="skip_skin_check",
+                        action="store_true",
+                        help="Explicitly skip the cross-repo skin sync check; "
+                             "recorded as SKIN-SYNC SKIPPED in output and deploy record")
+    parser.add_argument("--skins-repo", default=None,
+                        help="Path to the capades-skins checkout for the skin-sync "
+                             "gate (or set CAPADES_SKINS_REPO); gate fails loudly "
+                             "if no sibling checkout can be found")
     args = parser.parse_args()
 
     ts = args.timestamp or get_default_timestamp()
@@ -933,17 +938,32 @@ def main():
         print("1. --skip-bundle: verifying generated outputs exist...")
     verify_generated_outputs()
 
-    if not args.skip_skin_check:
+    # Skin-sync gate (fail-loud, 2026-12-20): a missing capades-skins
+    # sibling checkout fails the package instead of silently skipping the
+    # cross-repo side. The only way past it is an explicit skip, recorded
+    # prominently in the output and the deploy record.
+    skin_sync_status = "passed"
+    skip_skin = args.skip_skin_check or os.environ.get("SKIP_SKIN_SYNC") == "1"
+    if skip_skin:
+        skin_sync_status = "SKIN-SYNC SKIPPED (explicit --skip-skin-sync)"
+        print("\n" + "=" * 72)
+        print("!! SKIN-SYNC SKIPPED — cross-repo skin check NOT run for this package.")
+        print("!! FlexCapades skins were NOT verified against capades-skins.")
+        print("=" * 72 + "\n")
+    else:
         print("1.5. Checking skin sync across repos (check-skin-sync.py)...")
-        out = run_command([sys.executable, SKIN_CHECK])
+        cmd = [sys.executable, SKIN_CHECK]
+        if args.skins_repo:
+            cmd += ["--skins-repo", args.skins_repo]
+        out = run_command(cmd)
         print("    " + out.strip().splitlines()[-1] if out.strip() else "    [SkinSync] OK")
 
-        # Jason 2026-12-16: the indaba.capades.io MetaIndaba shell tracks the
-        # app skin's questions automatically — regenerate before staging so a
-        # package can never ship a drifted shell.
-        print("1.6. Syncing MetaIndaba shell questions from the app skin...")
-        out = run_command([sys.executable, METAINDABA_SHELL_SYNC])
-        print("    " + out.strip().splitlines()[-1] if out.strip() else "    [MetaIndabaShell] OK")
+    # Jason 2026-12-16: the indaba.capades.io MetaIndaba shell tracks the
+    # app skin's questions automatically — regenerate before staging so a
+    # package can never ship a drifted shell.
+    print("1.6. Syncing MetaIndaba shell questions from the app skin...")
+    out = run_command([sys.executable, METAINDABA_SHELL_SYNC])
+    print("    " + out.strip().splitlines()[-1] if out.strip() else "    [MetaIndabaShell] OK")
 
     print(f"2. Bumping build to timestamp: {ts}...")
     run_command([sys.executable, BUMP_SCRIPT, ts])
@@ -959,7 +979,12 @@ def main():
     tar_bytes = open(out_tar_path, "rb").read()
     md5 = hashlib.md5(tar_bytes).hexdigest()
     size_mb = os.path.getsize(out_tar_path) / (1024 * 1024)
+    if skin_sync_status != "passed":
+        print("\n" + "=" * 72)
+        print(f"!! {skin_sync_status} — this package is NOT skin-sync verified.")
+        print("=" * 72)
     print(f"\nPackage generated: {out_tar_path}")
+    print(f"Skin-sync: {skin_sync_status}")
     print(f"Size: {size_mb:.2f} MB")
     print(f"MD5: {md5}")
     # Deploy record (2026-12-16): generated outputs are untracked, so
@@ -975,6 +1000,7 @@ def main():
         "build": build_num, "mode": args.mode, "tar": tar_name,
         "md5": md5, "sha256": hashlib.sha256(tar_bytes).hexdigest(),
         "size_bytes": len(tar_bytes), "version_manifest": manifest,
+        "skin_sync": skin_sync_status,
     }
     record_path = out_tar_path + ".record.json"
     with open(record_path, "w", encoding="utf-8") as rf:

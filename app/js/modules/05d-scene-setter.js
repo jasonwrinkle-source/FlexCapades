@@ -1,4 +1,4 @@
-        /* 05d-scene-setter.js — Scene Setter + Scene Steward prompt
+        /* 05d-scene-setter.js — Setter + Steward prompt
            builders. Option B (2026-12-07): this module rides in the
            lazy Scribe pack (data-scribe.js) alongside 05b/05b2, so
            its synchronous helpers are never core load-stubs. Core
@@ -13,8 +13,8 @@
             Au.has(t) || Au.set(t, {
                 safewords: "",
                 aftercare: Object.fromEntries(e.map(e => [ e, "" ])),
-                length: "5",
-                lengthUnit: "paragraphs",
+                length: "30",
+                lengthUnit: "minutes",
                 detail: "balanced",
                 negotiationLength: "1",
                 negotiationLengthUnit: "pages",
@@ -30,14 +30,14 @@
             return n ? n.label : e;
         }
         // Live-listening response form (2026-12-12, owner-ordered):
-        // topic metadata for the Scene Steward widgets. The Steward
+        // topic metadata for the Steward widgets. The Steward
         // room rides in the features pack and reaches bundle locals
         // only through window.SX, so label/question/poles are
         // resolved here where the registry lives.
         window.SX.sxStewardLiveTopicInfo = window.SX.sxCanonicalTopicInfo;
         // Topics named in a plan step's text, in mention order — the
         // fallback topic source when no encounter plan topic list is
-        // stored (e.g. a guide queued straight into Scene Sentinel).
+        // stored (e.g. a guide queued straight into Sentinel).
         function sxStewardLiveMatchTopics(text) {
             const hay = " " + String(text || "").toLowerCase() + " ";
             const hits = [];
@@ -271,6 +271,16 @@
             }), veil = ids.map((id, i) => `${names[i]} ${sxVeilFor(id)}`);
             return `COMPARE SETTINGS — Mode: ${"play" === sxcv.mode ? sxTerm("playMode") : sxTerm("conversationMode")} · Heat: ${heat.join(" · ")} · Veil: ${veil.join(" · ")}`;
         }
+        // The one Compare settings block (Jason, 2026-12-20 symmetry
+        // audit): the read-only stamp — mode plus each profile's
+        // Heat and Veil — rendered identically in the discussion
+        // panel, the map-talk panel and the play panel. It is a
+        // stamp, not controls; the controls disclosure at the top
+        // of Setter is "Details, lengths & phases" so the two no
+        // longer share a name.
+        function sxCompareSettingsBlockHtml(ids) {
+            return `<details class="guide-block" data-help="view-setter-compare-settings"><summary><h4 style="display:inline;">Compare settings</h4></summary><p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(ids))}</p></details>`;
+        }
         // Shared plain-text lines for the BINDING surfaces only
         // (refactor F11): the per-person binding Terms line and the
         // stated-aftercare-needs line are byte-identical in Lu()'s
@@ -293,7 +303,7 @@
         // the per-person terms/aftercare lines): Scribe's sxTermsBlock
         // renders a person's Terms as FLAVOR - character context for a
         // story or guide prompt, explicitly non-binding (its flavor
-        // parameter says so). Scene Setter's per-person lines in Lu()
+        // parameter says so). Setter's per-person lines in Lu()
         // below and in sxStoreNegotiationGuide() are the BINDING layer:
         // the negotiation checklist and guide document a partner is
         // held to, where Terms sit alongside the marker lists. The two
@@ -330,7 +340,7 @@
             return [ "STORY GUIDE DATA — SOURCE MATERIAL", "Warm-up", ...e.warmup.length ? e.warmup.map(e => `- ${e}`) : [ "- Agree on a gentle start together." ], "Main play", ...e.main.length ? e.main.map(e => `- ${e}`) : [ "- No shared green/green main-play topic is recorded." ], "Aftercare ideas from rated profiles", ...e.aftercare.length ? e.aftercare.map(e => `- ${e}`) : [ "- No shared aftercare topic is recorded." ], ...(e.fantasy && e.fantasy.length ? [ `${sxMarkLabel("fantasyonly").label} — excluded from practical ${sxIsVanillaSkin() ? "plans" : "play"}`, ...e.fantasy.map(e => `- ${e}`) ] : []), ...(e.teasers && e.teasers.length ? [ "Teasers — soft no revisited at the current Heat (flagged; teaser-eligible only, never a match)", ...e.teasers.map(e => `- ${e}`) ] : []) ].join(" ");
         }
         function sxNegotiationLengthSpec(t) {
-            const raw = String(t.negotiationLength || "1").trim().replace(/[–—]/g, "-"), unit = [ "words", "paragraphs", "pages", "chapters" ].includes(String(t.negotiationLengthUnit || "")) ? String(t.negotiationLengthUnit) : "pages", m = raw.match(/(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?/), first = m ? Number(m[1]) : 1, labelNum = m ? m[2] ? `${m[1]}–${m[2]}` : `${m[1]}` : "1", pages = "words" === unit ? first / 500 : "paragraphs" === unit ? first / 5 : first, tier = pages <= 1 ? "compact" : pages <= 3 ? "standard" : "full", mod = sxSetterIsModeration();
+            const raw = String(t.negotiationLength || "1").trim().replace(/[–—]/g, "-"), unit = [ "words", "paragraphs", "pages", "minutes", "chapters" ].includes(String(t.negotiationLengthUnit || "")) ? String(t.negotiationLengthUnit) : "pages", m = raw.match(/(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?/), first = m ? Number(m[1]) : 1, labelNum = m ? m[2] ? `${m[1]}–${m[2]}` : `${m[1]}` : "1", pages = "words" === unit ? first / 500 : "paragraphs" === unit ? first / 5 : "minutes" === unit ? first * 140 / 500 : first, tier = pages <= 1 ? "compact" : pages <= 3 ? "standard" : "full", mod = sxSetterIsModeration();
             return {
                 label: `${labelNum} ${unitWord(labelNum, unit)}`,
                 tier: tier,
@@ -355,7 +365,7 @@
             const doc = L.join("\n"), panel = e.byId("negotiationPanel");
             return panel && (panel.dataset.negotiationGuide = doc, panel.dataset.negotiationLength = sp.label, panel.dataset.negotiationDetail = sp.tier), doc;
         }
-        // Scene Setter shared handler pieces (refactor F3): the full
+        // Setter shared handler pieces (refactor F3): the full
         // story-guide prompt text (stored copy document plus the phase
         // and details sections), and the freshness step every
         // negotiation handler starts with - read the dialog's
@@ -387,20 +397,24 @@
         // collapses into propagating, so it is not a third purpose.
         const SX_SETTER_PURPOSES = {
             questcapades: [
+                { id: "off", label: "Off", prompt: "" },
                 { id: "campaign", label: "Campaign guide", prompt: "" },
                 { id: "session_zero", label: "Session zero", prompt: "PURPOSE — SESSION ZERO: This plan is the table's constitution, not a campaign session. Restrict the work to tone, boundaries and expectations agreed before they are needed: what kind of game this is, what is off the table, how character death, dice rulings and spotlight time are handled, and how a player calls a pause. Surface the splits over dice, death and tone now, while they are cheap, and end with the agreements written plainly enough to be quoted back mid-campaign. Do not plan adventures, encounters or plot." },
             ],
             sexcapades: [
+                { id: "off", label: "Off", prompt: "" },
                 { id: "scene", label: "Scene guide", prompt: "" },
                 { id: "negotiation", label: "Negotiation", prompt: "PURPOSE — NEGOTIATION: This plan is the pre-scene interview itself, not the scene. Sequence the conversation where each person says what they want, what they like, their limits, safewords and stop signals, and how they like to be touched — detailed and purposeful, warm where warmth helps, with every limit stated exactly as agreed and never softened or blurred. Discuss-first clashes are negotiation points to resolve or explicitly park, never assumed consent. End with the agreement restated crisply enough to sign." },
                 { id: "aftercare_debrief", label: "Aftercare & debrief", prompt: "PURPOSE — AFTERCARE & DEBRIEF: This plan looks back at a scene already played. Lead with care: physical needs, emotional state, drop, and what each person needs now. Then debrief without blame — what landed, what surprised, what to repeat, what to change or retire — and record any limit or preference that moved as an explicit update to the agreement. Do not plan the next scene unless both people ask for it." },
                 { id: "private_reflection", label: "Private Reflection", prompt: "PURPOSE — PRIVATE REFLECTION (PRIVATE INDABA): This is a private, solo reflection for one person, not a scene, negotiation, group discussion or therapy. Keep it private by default: do not distribute it to a room, address other participants, or turn it into a shared agenda unless the person explicitly chooses that. Slow the conversation down and help them notice what their desires mean to them: when a desire first appeared, what it gives them, what it costs, whether it seeks sensation, power, intimacy, acceptance, transgression, repair, repetition or freedom, what enough would look like, and what must never happen. Reasons are self-chosen only — desire, curiosity, identity, past experience, trauma, healing, shame or acceptance may be named by the person, never inferred from ratings. Never diagnose, pathologize, hunt for a wound, or declare that a kink came from trauma or a psychological problem; kink itself is not a disorder. Reflect and ask; let the person name their own reasons. 'It's just hot' is a complete answer. End only with what the person themselves recognises, in their own terms, and leave anything unresolved respectfully open." }
             ],
             forescapades: [
+                { id: "off", label: "Off", prompt: "" },
                 { id: "explore_common", label: "Explore & find common belief", prompt: "" },
                 { id: "propagate", label: "Propagate / Sunday school", prompt: "PURPOSE — PROPAGATE: This plan teaches toward a stated belief structure under stated standards of authority; it is propagation, not neutral exploration. Name the teaching aim and its authority up front, sequence topics so each prepares the next, and give the tradition's own reasons in their strongest form. Mark honestly where recorded positions differ from the teaching — those gaps are the lesson's real subject, never hidden or argued away. Name the unfair split plainly: Sunday school too often propagates to children while adults reserve exploring and finding common belief for themselves. A child is their own connection portal to the divine, not a vessel for the adults' conclusions — teach in a way that strengthens the child's own connection, invites their real questions, and never treats their assent as the goal or their doubt as failure. Close with what learners are invited to practice or carry into the week." }
             ],
             dancecapades: [
+                { id: "off", label: "Off", prompt: "" },
                 { id: "social", label: "Social dance", prompt: "" },
                 { id: "performance", label: "Performance", prompt: "PURPOSE — PERFORMANCE: This plan prepares a piece for an audience. Work from the outside in: what the room should see and feel, entrances and exits, musical structure, unison against contrast, and rehearsal checkpoints with a run-through under performance conditions. Partner comfort and consent still bind exactly as recorded; choreography never overrides a limit. Close with a performance-day checklist." },
                 { id: "teaching", label: "Teaching a class", prompt: "PURPOSE — TEACHING: This plan is a class, not a dance. Sequence by learnability: warm-up, one concept at a time with a drill for each, partner rotation that keeps everyone moving, and checks that the room has it before building on it. Name common errors kindly and early. Close with what students should practice before the next class." }
@@ -414,8 +428,8 @@
             const list = sxSetterPurposesForSkin();
             if (!list) return null;
             let saved = "";
-            try { saved = localStorage.getItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) {}
-            return list.find(p => p.id === saved) || list[0];
+            try { saved = SexcapadesRuntime.Storage.local.get("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:417", _); }
+            return list.find(p => p.id === saved) || list.find(p => p.id !== "off") || list[0];
         }
         function sxSetterPurposeBlock() {
             const purpose = sxSetterPurpose();
@@ -429,10 +443,10 @@
         window.SX.sxSetSetterPurpose = function(id) {
             const list = sxSetterPurposesForSkin();
             if (!list || !list.some(p => p.id === id)) return;
-            try { localStorage.setItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase(), id); } catch (_) {}
+            try { SexcapadesRuntime.Storage.local.set("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase(), id); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:432", _); }
             const dlg = e.byId("negotiationDialog");
             const participants = String(dlg && dlg.dataset.participants || "").split(",").filter(Boolean);
-            if (participants.length) { try { sxStoreSceneGuide(participants); } catch (_) {} }
+            if (participants.length) { try { sxStoreSceneGuide(participants); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:435", _); } }
             if (window.__sxCastBuilder && window.__sxCastBuilder.renderProfileChips) window.__sxCastBuilder.renderProfileChips();
         };
         function sxSetterRatingCounts(ids) {
@@ -482,7 +496,7 @@
             var dlg = e.byId("negotiationDialog");
             var participants = String(dlg && dlg.dataset.participants || "").split(",").filter(Boolean);
             if (participants.length && participants.slice().sort().join("|") === ids.slice().sort().join("|")) {
-                try { sxStoreSceneGuide(ids); } catch (_) {}
+                try { sxStoreSceneGuide(ids); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:485", _); }
             }
             if (typeof window.SX.sxSyncScribeOperationField === "function") window.SX.sxSyncScribeOperationField();
             if (window.__sxCastBuilder && window.__sxCastBuilder.renderProfileChips) window.__sxCastBuilder.renderProfileChips();
@@ -501,7 +515,7 @@
             return {
                 cross: "OPERATION — COMMUNION (⋈): Build this plan around the connection between the participants: where their positions mesh, what each brings that complements the other, and the shared ground they already stand on. Differences are context, not the subject; name them only where they bear on the connection.",
                 straight: "OPERATION — COMMON GROUND (⊙): Build this plan as a search for agreement. Sequence it from the most-shared ground toward the least: surface candidate agreements early, test each one explicitly (do we actually agree on this?), and park every divergence in a named 'not this conversation' list instead of arguing it. The plan succeeds if it ends with agreements the participants have actually found and confirmed. Do not manufacture consensus where none is recorded; if the shared ground is thin, the plan says so and works with what is there.",
-                minus: "OPERATION — INDABA (⊖): Build this guide around the differences: the discuss-first clashes and the places where the participants' positions pull apart. Give each side its strongest form, schedule the hard conversations explicitly with check-ins around them, and treat agreement as something discovered through the differences, not assumed before them. Every binding limit still binds, exactly as recorded.",
+                minus: "OPERATION — CIRCLE MINUS (⊖): Build this guide around the differences: the discuss-first clashes and the places where the participants' positions pull apart. Give each side its strongest form, schedule the hard conversations explicitly with check-ins around them, and treat agreement as something discovered through the differences, not assumed before them. Every binding limit still binds, exactly as recorded.",
                 full_arc: "OPERATION — FULL ARC (⋈⊙⊖): Build this plan as a journey in three movements, in order: (1) connection — where the participants mesh and what they share; (2) common ground — the agreements they can confirm together; (3) differences — the divergences, each in its strongest form. Close by returning to what the journey established: what is agreed, what remains open, and what happens next. Keep the movements distinct and in sequence."
             }[op] || "";
         }
@@ -526,7 +540,7 @@
                         if (m.kind === "play") return SX_PLAY_GUIDE_FORMAT;
                         return { exploration: SX_EXPLORATION_PLAN_FORMAT, cross: SX_COMMUNION_PLAN_FORMAT, straight: SX_COMMON_GROUND_PLAN_FORMAT, minus: SX_DISCUSSION_PLAN_FORMAT, full_arc: SX_FULL_ARC_PLAN_FORMAT }[mop] || SX_EXPLORATION_PLAN_FORMAT;
                     }
-                } catch (_) {}
+                } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:529", _); }
             }
             const op = sxSetterOperation(ids), mod = sxSetterIsModeration();
             if (mod) return { exploration: SX_EXPLORATION_PLAN_FORMAT, cross: SX_COMMUNION_PLAN_FORMAT, straight: SX_COMMON_GROUND_PLAN_FORMAT, minus: SX_DISCUSSION_PLAN_FORMAT, full_arc: SX_FULL_ARC_PLAN_FORMAT }[op];
@@ -535,18 +549,23 @@
         }
         function playGuidePromptText() {
             const t = e.byId("negotiationPanel"), x = [ setterPhaseSection(), setterDetailsSection() ].filter(Boolean).join("\n"), ids = setterParticipantIds(), framing = sxSetterOperationFraming(ids);
-            return (t?.dataset.copy || "") + (x ? "\n" + x : "") + (framing ? "\n\n" + framing : "") + "\n\n" + sxSetterPlanFormat(ids, "guide");
+            // The canonical operation set rides the session plan
+            // prompt on play skins too (moderation skins carry it
+            // inside the composed plan itself, so it is not added
+            // twice there).
+            const opBlock = sxSetterIsModeration() ? "" : sxOperationPromptBlock(ids, sxSetterOperation(ids));
+            return (t?.dataset.copy || "") + (x ? "\n" + x : "") + (framing ? "\n\n" + framing : "") + (opBlock ? "\n\n" + opBlock : "") + "\n\n" + sxSetterPlanFormat(ids, "guide");
         }
         window.SX.sxPlayGuidePromptText = playGuidePromptText;
         window.SX.sxSetterEncounterPlan = function() {
             try { return JSON.parse(e.byId("negotiationPanel")?.dataset.encounterPlan || "null"); } catch (_) { return null; }
         };
-        const SX_EXPLORATION_PLAN_FORMAT = [ "STRUCTURED EXPLORATION PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Doorway topics; Exploring the map; Tensions and questions; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Recorded ratings are doorways that influence the route, never the boundary: include unrated territory the exploration opens. End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Where the explorer is starting from, recorded or not, uninterrupted.", "[05:00-20:00] Exploring the map — Follow the doorways recorded ratings open, into unrated territory as discovery leads.", "[20:00-25:00] Synthesis — What the exploration discovered, and what remains open.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
-        const SX_DISCUSSION_PLAN_FORMAT = [ "STRUCTURED STORY GUIDE FORMAT — REQUIRED", "End your answer with a timed scene guide in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start of the discussion, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned discussion length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Position statements; Rebuttal; Cross-examination; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each side states its position in two minutes, uninterrupted.", "[05:00-20:00] Position statements — The strongest form of each position, with its reasons.", "[20:00-25:00] Synthesis — Where the positions agree, where they part, and what follows.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
-        const SX_COMMUNION_PLAN_FORMAT = [ "STRUCTURED COMMUNION PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we mesh; Complementary strengths; Shared ground; Shared curiosities; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant says what they hope this conversation finds, uninterrupted.", "[05:00-20:00] Where we mesh — Walk the ground the participants already share, strongest overlaps first.", "[20:00-25:00] Synthesis — What the connection established, and what it makes possible next.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
-        const SX_COMMON_GROUND_PLAN_FORMAT = [ "STRUCTURED COMMON-GROUND PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we agree; Candidate agreements; Testing the agreement; Parked for later; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Sequence from the most-shared ground toward the least, and end with a Closing step that reads the found agreements back. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant names the agreement they most hope to find, uninterrupted.", "[05:00-20:00] Candidate agreements — Put each candidate agreement on the table, strongest shared ground first.", "[20:00-25:00] Closing — Read the confirmed agreements back; list what was parked for later.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
-        const SX_FULL_ARC_PLAN_FORMAT = [ "STRUCTURED FULL-ARC PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we mesh; Common ground; Where we differ; Cross-examination; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Run the movements in order — connection, then common ground, then differences — and end with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant states where they are starting from, uninterrupted.", "[05:00-15:00] Where we mesh — The connection: complementary fits and shared ground.", "[15:00-25:00] Where we differ — The divergences, each in its strongest form.", "[25:00-30:00] Synthesis — What the journey established: agreed, open, and next.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
-        const SX_PLAY_GUIDE_FORMAT = [ "STRUCTURED STORY GUIDE FORMAT — REQUIRED (Scene Sentinel Way B standard, guide-1106-0847)", "End your answer with a timed scene guide in EXACTLY this format, so Scene Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start of the scene, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned scene length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Warm-up; Negotiation check; Bondage; Impact play; Sensation play; Teasing & denial; Oral; Manual stimulation; Penetrative sex; Orgasm control; Roleplay; Service; Worship; Free play; Aftercare; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with an Aftercare step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed guide as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the guide.", "Example:", "[00:00-05:00] Warm-up — Slow massage and teasing, building touch gradually.", "[05:00-20:00] Impact play — Flogging, starting light and checking in before building.", "[20:00-25:00] Aftercare — Water, blanket, quiet cuddling.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_EXPLORATION_PLAN_FORMAT = [ "STRUCTURED EXPLORATION PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Doorway topics; Exploring the map; Tensions and questions; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Recorded ratings are doorways that influence the route, never the boundary: include unrated territory the exploration opens. End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Where the explorer is starting from, recorded or not, uninterrupted.", "[05:00-20:00] Exploring the map — Follow the doorways recorded ratings open, into unrated territory as discovery leads.", "[20:00-25:00] Synthesis — What the exploration discovered, and what remains open.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_DISCUSSION_PLAN_FORMAT = [ "STRUCTURED STORY GUIDE FORMAT — REQUIRED", "End your answer with a timed scene guide in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start of the discussion, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned discussion length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Position statements; Rebuttal; Cross-examination; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each side states its position in two minutes, uninterrupted.", "[05:00-20:00] Position statements — The strongest form of each position, with its reasons.", "[20:00-25:00] Synthesis — Where the positions agree, where they part, and what follows.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_COMMUNION_PLAN_FORMAT = [ "STRUCTURED COMMUNION PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we mesh; Complementary strengths; Shared ground; Shared curiosities; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant says what they hope this conversation finds, uninterrupted.", "[05:00-20:00] Where we mesh — Walk the ground the participants already share, strongest overlaps first.", "[20:00-25:00] Synthesis — What the connection established, and what it makes possible next.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_COMMON_GROUND_PLAN_FORMAT = [ "STRUCTURED COMMON-GROUND PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we agree; Candidate agreements; Testing the agreement; Parked for later; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Sequence from the most-shared ground toward the least, and end with a Closing step that reads the found agreements back. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant names the agreement they most hope to find, uninterrupted.", "[05:00-20:00] Candidate agreements — Put each candidate agreement on the table, strongest shared ground first.", "[20:00-25:00] Closing — Read the confirmed agreements back; list what was parked for later.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_FULL_ARC_PLAN_FORMAT = [ "STRUCTURED FULL-ARC PLAN FORMAT — REQUIRED", "End your answer with a timed plan in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Opening; Where we mesh; Common ground; Where we differ; Cross-examination; Synthesis; Closing; Other. Put anything else in the guidance after the dash, never in the activity name. (3) Run the movements in order — connection, then common ground, then differences — and end with a Synthesis or Closing step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed plan as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the plan.", "Example:", "[00:00-05:00] Opening — Each participant states where they are starting from, uninterrupted.", "[05:00-15:00] Where we mesh — The connection: complementary fits and shared ground.", "[15:00-25:00] Where we differ — The divergences, each in its strongest form.", "[25:00-30:00] Synthesis — What the journey established: agreed, open, and next.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
+        const SX_PLAY_GUIDE_FORMAT = [ "STRUCTURED STORY GUIDE FORMAT — REQUIRED (Sentinel Way B standard, guide-1106-0847)", "End your answer with a timed scene guide in EXACTLY this format, so Sentinel can read it back and run its timers. One step per line, every line in this shape:", "[MM:SS-MM:SS] Activity name — what happens in this step, in one or two sentences.", "Rules: (1) Time codes are elapsed time from the start of the scene, zero-based: the first step starts at 00:00, steps run back to back with no gaps or overlaps, and the last step ends at the planned scene length. Use MM:SS under an hour, H:MM:SS over an hour. (2) The activity name MUST be one of this fixed set, spelled exactly: Warm-up; Negotiation check; Bondage; Impact play; Sensation play; Teasing & denial; Oral; Manual stimulation; Penetrative sex; Orgasm control; Roleplay; Service; Worship; Free play; Aftercare; Other. Put anything else in the guidance after the dash, never in the activity name. (3) End with an Aftercare step. (4) After the timed steps, add one line: CHECK-IN EVERY: N MINUTES, with N between 1 and 15, so the app knows how often to pulse the watch for a check-in. (5) Keep the timed guide as plain lines — no tables, no bullet markers, no extra time formats anywhere else in the guide.", "Example:", "[00:00-05:00] Warm-up — Slow massage and teasing, building touch gradually.", "[05:00-20:00] Impact play — Flogging, starting light and checking in before building.", "[20:00-25:00] Aftercare — Water, blanket, quiet cuddling.", "CHECK-IN EVERY: 5 MINUTES" ].join("\n");
 
         // Negotiation guide BYOK prompts (2026-11-28, queue item 54).
         // Tone split (Jason, 2026-11-28): the written guide and the
@@ -589,6 +608,8 @@
             }
             const opFraming = sxSetterOperationFraming(ids);
             if (opFraming) parts.push("", opFraming);
+            const opBlock = sxOperationPromptBlock(ids, sxSetterOperation(ids));
+            if (opBlock) parts.push("", opBlock);
             // Live rating-widget surfacing (2026-12-12, owner
             // order): discussion plans — moderation and negotiation
             // discussion alike — surface each topic's rating widget
@@ -668,14 +689,14 @@
                         // form downstream as if they were people.
                         return [];
                     }
-                } catch (_) {}
+                } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:671", _); }
                 delete dlg.dataset.mapTalk;
             }
             return ids.length >= 1 && sxStoreSceneGuide(ids), ids;
         }
         window.SX.sxSetterParticipantIds = setterParticipantIds;
-        // Scene Setter discussion moderation (2026-11-16): on a
-        // vanilla stance/belief skin, Scene Setter moderates a
+        // Setter discussion moderation (2026-11-16): on a
+        // vanilla stance/belief skin, Setter moderates a
         // discussion between the stances - it is NOT a play checklist.
         // The moderation prompt is built from the selected profiles'
         // actual pole stances (the same pole-aware readers Scribe
@@ -701,7 +722,7 @@
             });
         }
         function sxSetterModerationData(ids) {
-            // The shared ground for the Scene Setter's own participant
+            // The shared ground for the Setter's own participant
             // ids - unlike sxScribeMatchData, which reads the Scribe
             // dialog's lead/partner for pairs. The heat/veil settings
             // are the same ones Iu() passes, so the shared ground
@@ -758,13 +779,209 @@
             lines.push("", "GROUND RULES", ...(rules.length ? rules.map(r => `- ${r}`) : [ "- " + window.SX.sxSteelmanGroundRuleText() ]));
             return lines.join(" ");
         }
-        function sxDiscussionDataBlock(e) {
-            // The discussion source material: the same phase-grouped
-            // shared topics Iu() computes, relabelled Opening /
-            // Development / Closing. The fantasy/teasers groups are
-            // Sexcapades concepts; they are included only if
-            // non-empty, under neutral labels.
-            return [ "DISCUSSION DATA — SOURCE MATERIAL", "Opening", ...e.warmup.length ? e.warmup.map(x => `- ${x}`) : [ "- Agree on a gentle opening together." ], "Development", ...e.main.length ? e.main.map(x => `- ${x}`) : [ "- No shared development topic is recorded." ], "Closing", ...e.aftercare.length ? e.aftercare.map(x => `- ${x}`) : [ "- No shared closing topic is recorded." ], ...(e.fantasy && e.fantasy.length ? [ "Excluded from the discussion", ...e.fantasy.map(x => `- ${x}`) ] : []), ...(e.teasers && e.teasers.length ? [ "Flagged — revisit only after an explicit check-in", ...e.teasers.map(x => `- ${x}`) ] : []) ].join(" ");
+
+        // Operation stance sets (Jason, 2026-12-20): each
+        // operation's computed set surfaced alongside the session
+        // plan, and the same canonical set fed to the prompts, so
+        // the two performances of an operation are synced to one
+        // computed source and cannot drift. These are NOT
+        // documents in Jason's definition: they are prompts in
+        // themselves — stances you can talk to an AI with outside
+        // prose form. A further prompt addendum (below) is what
+        // turns a stance set into prose: the creed in prose, the
+        // statement of differences in prose. The stance set
+        // states; Scribe dramatizes. Stance sets state POSITIONS
+        // ONLY, never reasons: reasons are Scribe's material, and
+        // a shared position may hide different reasons (Circle
+        // Minus work inside Common ground).
+        // Deterministic, computed from recorded ratings, no AI:
+        // same input, same stance set. Full arc is the three sets in
+        // sequence, not a fourth computed set. The sets come from
+        // the same encounter engine the prompts already use, with
+        // the session Heat/Veil settings; fantasy-only topics and
+        // topics that do not pass a participant's Veil stay out,
+        // exactly as in the encounter plan. Rating sharing is
+        // untouched: these are local stance sets the person copies
+        // or downloads themselves, like the Agreements.
+        const SX_OPERATION_STANCE_SETS = {
+            cross: {
+                glyph: "⋈", operation: "Communion",
+                title: "What weaves together",
+                slug: "communion-what-weaves-together",
+                intro: "The mutuals and complementary fits: where these positions mesh, and what each brings that completes the other.",
+                empty: "No mutual or complementary fit is recorded."
+            },
+            straight: {
+                glyph: "⊙", operation: "Common ground",
+                title: "Common creed",
+                slug: "common-ground-common-creed",
+                intro: "The overlap, stated plainly: we hold these things. Nothing one-sided is included. A shared position may still hide different reasons; finding those is Circle Minus work.",
+                empty: "No shared established stance is recorded."
+            },
+            minus: {
+                glyph: "⊖", operation: "Circle Minus",
+                title: "Statement of differences",
+                slug: "circle-minus-statement-of-differences",
+                intro: "Where these positions genuinely part, each side stated as recorded, in its strongest form. An honest impasse is a valid result.",
+                empty: "No genuine parting is recorded."
+            },
+            full_arc: {
+                glyph: "⋈⊙⊖", operation: "Full arc",
+                title: "Full arc",
+                slug: "full-arc",
+                intro: "The three operation stance sets in sequence: what weaves together, then the common creed, then the statement of differences.",
+                empty: ""
+            }
+        };
+        const SX_OPERATION_ORDER = [ "cross", "straight", "minus" ];
+        function sxOperationPositionLine(ids, names, item) {
+            const stances = ids.map((id, i) => {
+                let prose = "";
+                try {
+                    prose = sxRatingProseText(sxDecodeTopicStance(item.id, id), item.id);
+                } catch (_) {
+                    if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:operation-positions", _);
+                }
+                return prose ? `${names[i]}: ${prose}` : "";
+            }).filter(Boolean);
+            const score = null != item.score ? ` (${Math.round(item.score)}%)` : "";
+            return `- ${item.label}${stances.length ? " — " + stances.join(" · ") : ""}${score}`;
+        }
+        // The one canonical computation. Every stance set, prose
+        // addendum and operation prompt block renders from this.
+        function sxOperationSets(ids) {
+            ids = [ ...new Set((ids || []).filter(id => vt[id])) ];
+            if (ids.length < 2) return null;
+            const settings = Object.fromEntries(ids.map(id => [ id, { heat: sxHeatFor(id), veil: sxVeilFor(id) } ]));
+            const names = sxCollisionAwareNames(ids);
+            const sets = {};
+            SX_OPERATION_ORDER.forEach(op => {
+                const raw = sxEncounterMatchData(ids, op, settings);
+                const seen = new Set();
+                sets[op] = (raw.established || []).concat(raw.curious || [])
+                    .filter(x => x && x.id && !x.fantasyOnly && !seen.has(x.id) && seen.add(x.id))
+                    .filter(x => ids.every(id => typeof sxTopicPassesVeil !== "function" || sxTopicPassesVeil(x.id, id)))
+                    .map(x => ({
+                        id: x.id, label: x.label, score: x.score, kind: x.kind,
+                        line: sxOperationPositionLine(ids, names, x)
+                    }));
+            });
+            return { ids, names, sets };
+        }
+        function sxOperationSetLines(built, op) {
+            const items = built.sets[op] || [];
+            return items.length ? items.map(x => x.line)
+                : [ `- ${SX_OPERATION_STANCE_SETS[op].empty}` ];
+        }
+        function sxOperationStanceSetText(ids, op, built) {
+            built = built || sxOperationSets(ids);
+            if (!built || !SX_OPERATION_STANCE_SETS[op]) return "";
+            const spec = SX_OPERATION_STANCE_SETS[op];
+            const head = [
+                `${spec.title.toUpperCase()} — ${spec.glyph} ${spec.operation.toUpperCase()}`,
+                built.names.join(" + "),
+                sxWriterStamp(built.ids),
+                spec.intro,
+                "Positions only: this stance set states where each person stands, never why. It is prompt material — stances to talk to an AI with outside prose form. Reasons are Scribe's material to explore. Computed from the recorded ratings; no AI wrote it."
+            ];
+            if ("full_arc" === op) {
+                const body = SX_OPERATION_ORDER.flatMap(one => [
+                    "",
+                    `${SX_OPERATION_STANCE_SETS[one].title} — ${SX_OPERATION_STANCE_SETS[one].glyph} ${SX_OPERATION_STANCE_SETS[one].operation}`,
+                    SX_OPERATION_STANCE_SETS[one].intro,
+                    ...sxOperationSetLines(built, one)
+                ]);
+                return [ ...head, ...body, "", "End of full arc." ].join("\n");
+            }
+            return [ ...head, "", ...sxOperationSetLines(built, op),
+                "", `End of ${spec.title.toLowerCase()}.` ].join("\n");
+        }
+        // The prompt form of the same set: identical position
+        // lines to the stance set, framed so the AI works from
+        // the computed set instead of re-deriving its own version.
+        function sxOperationPromptBlock(ids, op, built) {
+            if (!SX_OPERATION_STANCE_SETS[op] || "exploration" === op) return "";
+            built = built || sxOperationSets(ids);
+            if (!built) return "";
+            const ops = "full_arc" === op ? SX_OPERATION_ORDER : [ op ];
+            return ops.map(one => {
+                const spec = SX_OPERATION_STANCE_SETS[one];
+                return [
+                    `CANONICAL ${spec.glyph} ${spec.operation.toUpperCase()} STANCE SET — computed from the recorded ratings; this is the same set surfaced beside the session plan as "${spec.title}". Work from this set: do not recompute, broaden, or replace it. Positions only — the reasons behind them are material to explore with the participants, never invented as theirs.`,
+                    ...sxOperationSetLines(built, one)
+                ].join("\n");
+            }).join("\n\n");
+        }
+        // The prose addendum: appended to a stance set, it turns
+        // the stances into prose — the creed in prose, the
+        // statement of differences in prose. Still positions
+        // only; reasons remain Scribe's dramatization material.
+        const SX_OPERATION_PROSE_ADDENDA = {
+            cross: "PROSE ADDENDUM — Render the stance set above into prose: what weaves together between these people. Name the mutuals and the complementary fits plainly, in flowing prose a person could read aloud. Positions only: do not invent reasons why anyone holds a position, and do not add fits that are not in the set.",
+            straight: "PROSE ADDENDUM — Render the stance set above into prose as a common creed: shared affirmations stated plainly enough to sign off on, in the voice of 'we hold these things.' Nothing one-sided, nothing beyond the set. Positions only: do not invent reasons why anyone holds a position — a shared position may hide different reasons, and the creed does not claim otherwise.",
+            minus: "PROSE ADDENDUM — Render the stance set above into prose as a statement of differences: where these people genuinely part, each side in its strongest form, neither side speaking for the other. An honest impasse is a valid result; do not paper over a parting or manufacture agreement. Positions only: do not invent reasons beyond what is recorded.",
+            full_arc: "PROSE ADDENDUM — Render the three stance sets above into prose in sequence: first what weaves together, then the common creed ('we hold these things,' nothing one-sided), then the statement of differences (each side in its strongest form, no manufactured agreement). Keep the three movements distinct and in order. Positions only throughout: do not invent reasons why anyone holds a position."
+        };
+        function sxOperationProsePromptText(ids, op, built) {
+            const setText = sxOperationStanceSetText(ids, op, built);
+            if (!setText) return "";
+            return setText + "\n\n" + SX_OPERATION_PROSE_ADDENDA[op];
+        }
+        // Pared surface (Jason, 2026-12-20): ONE stance set is
+        // surfaced, following the chosen operation — not all
+        // four. The map genre picks the default operation (play
+        // ⋈ Communion, discussion ⊖ Circle Minus) through
+        // sxSetterOperation; the operation chooser changes it
+        // and the surfaced set follows. Full arc surfaces the
+        // three sets in sequence, that being its shape.
+        // Co-explore surfaces none: the operations need two
+        // sets of ratings. The canonical computation and prompt
+        // consumption are unchanged — only the surface pared.
+        function sxSurfacedOperationStanceSet(ids) {
+            ids = [ ...new Set((ids || []).filter(id => vt[id])) ];
+            if (ids.length < 2) return null;
+            const op = typeof sxSetterOperation === "function"
+                ? sxSetterOperation(ids) : sxSetterOperationDefault();
+            return SX_OPERATION_STANCE_SETS[op] ? op : null;
+        }
+        window.SX.sxSurfacedOperationStanceSet =
+            sxSurfacedOperationStanceSet;
+        window.SX.sxOperationSets = sxOperationSets;
+        window.SX.sxOperationProsePromptText = sxOperationProsePromptText;
+        window.SX.sxOperationStanceSetText = sxOperationStanceSetText;
+        window.SX.sxOperationPromptBlock = sxOperationPromptBlock;
+        // Store and surface the ONE chosen operation's stance
+        // set (and its prose prompt) beside the Agreements and
+        // the session plan, filling the card's title, intro and
+        // body. Re-run on every guide store, so changing the
+        // operation chooser re-renders the card to that
+        // operation's set. Solo, private-reflection and
+        // co-explore casts surface none: the operations need
+        // two sets of ratings to operate on.
+        function sxStoreOperationStanceSets(ids) {
+            const panel = e.byId("negotiationPanel");
+            if (!panel) return null;
+            const op = sxSurfacedOperationStanceSet(ids);
+            const built = op ? sxOperationSets(ids) : null;
+            const spec = op ? SX_OPERATION_STANCE_SETS[op] : null;
+            const text = built ? sxOperationStanceSetText(ids, op, built) : "";
+            panel.dataset.operationStanceSet = text;
+            panel.dataset.operationStanceSetProse = built
+                ? sxOperationProsePromptText(ids, op, built) : "";
+            panel.dataset.operationStanceSetTitle = spec ? spec.title : "";
+            panel.dataset.operationStanceSetSlug = spec ? spec.slug : "";
+            panel.dataset.operationStanceSetOp = op || "";
+            const title = e.byId("opSetTitle");
+            if (title) title.textContent = spec
+                ? `${spec.glyph} ${spec.operation} — ${spec.title}`
+                : "Chosen operation — stance set";
+            const intro = e.byId("opSetIntro");
+            if (intro) intro.textContent = spec ? spec.intro
+                : "Choose Explore each other and an operation: the stance set follows the chosen operation.";
+            const body = e.byId("opSetBody");
+            if (body) body.textContent = text
+                || "Choose two profiles with recorded ratings and an operation: the operations work on two sets of positions.";
+            return built;
         }
         function sxComposeSetterModeration(ids, iuData, mod) {
             const prefs = sxSceneCastPrefs(ids);
@@ -781,12 +998,24 @@
                 (typeof window.SX.sxExplorationContinuityInstruction === "function") ? window.SX.sxExplorationContinuityInstruction({ operation: plan.operation, mode: plan.operation === "exploration" ? "co_explore" : "explore_each_other" }) : "",
                 window.SX.SX_INDABA_COPY.steelman,
                 `CAST: ${mod.names.join(" + ")}. Target ${prefs.length} ${prefs.lengthUnit}; detail ${prefs.detail}.`,
+                // Stamp + ground rules (Jason, 2026-12-20): the
+                // session plan prompt carries the same compare-
+                // settings stamp and the same binding ground-rules
+                // block as the Agreements, so the AI writing the
+                // plan sees the binding layer. Copy, download and
+                // generate all read this one composed prompt, so
+                // they cannot diverge; the conversation-guide
+                // prompt injects the block separately and is not
+                // double-fed from here.
+                sxWriterStamp(ids),
                 "Start with a particular question that makes these perspectives worth bringing together. Invite participants to explain their reasons before challenge. Offer concrete follow-up questions, possible connections and an honest place to pause. Never prescribe an answer, concession or emotional reaction. Distinguish research possibilities from personal testimony; do not infer receptivity from advocacy. Missing reasons are invitations, not blanks to fill.",
                 plan.budgeted ? `Scope: ${topics.length} selected of ${plan.totalEstablished+plan.totalCurious} eligible topics form the core of this encounter; the FULL MAP appendix carries the rest of the map.` : "",
                 sxCompactTopicsText(ids, topics, "ENCOUNTER CORE"),
+                sxOperationPromptBlock(ids, plan.operation),
+                sxGroundRulesBlock(mod),
                 "Honor all recorded exclusions; do not name or introduce excluded topics.",
                 sxTermsBlock(mod.ids, mod.names),
-                "Close with a question worth carrying away. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins invite adjustment, not compliance.",
+                "Close with a question worth carrying away. Preserve the required machine-readable timing and activity labels for Sentinel; check-ins invite adjustment, not compliance.",
                 ...sxSetterFullMapParts()
             ].filter(Boolean).join("\n\n");
         }
@@ -885,7 +1114,7 @@
             return base.charAt(0).toUpperCase() + base.slice(1) + "capades";
         }
         function sxSetterModerationPanelHtml(i, mod) {
-            // The on-screen Scene Setter panel for a moderation skin:
+            // The on-screen Setter panel for a moderation skin:
             // the ground rules (shared ground + per-person stances +
             // the six rules) and the discussion source material. No
             // safeword or aftercare inputs - there are none on a stance
@@ -893,7 +1122,7 @@
             // attached (06d). Called from the dialog's open handler.
             const spec = window.SX.SX_SETTER || null,
                 rules = (spec && Array.isArray(spec.groundRules)) ? spec.groundRules : [];
-            return `<details class="guide-block"><summary><h4 style="display:inline;">Compare settings</h4></summary><p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(i.ids))}</p></details><details class="guide-block"><summary><h4 style="display:inline;">Ground rules</h4></summary><p class="guide-source-intro">The ground rules below are the binding layer for the scene guide. The shared ground and the per-person stances come from the selected profiles' recorded ratings.</p><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(e => null == e.agreement ? e.label : `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(e => `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance where they part.")}</ul><details class="guide-voices-details"><summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Recorded stances</summary>${mod.perPerson.map((p, pi) => `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort((x, y) => Math.abs(y.score) - Math.abs(x.score)).slice(0, 5).map(e => `${e.label} (${Math.round(e.score)}%)`), "No established stance recorded.")}</ul>`).join("")}</details><h5>Ground rules</h5><ul>${sxListItemMarkup(rules, window.SX.sxSteelmanGroundRuleText())}</ul></details><details class="guide-block"><summary><h4 style="display:inline;">Discussion source material</h4></summary><p class="guide-source-intro">This is the profile-derived idea pool the AI may arrange into a plan. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(i.warmup, "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(i.main, "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(i.aftercare, "No shared closing topic is recorded.")}</ul></div><div class="guide-source-group"><h5>${sxIsVanillaSkin() ? "Red-line-excluded" : "Hard-excluded"}</h5><ul>${sxListItemMarkup([ ...new Set(i.excluded.concat(i.mutuals)) ].concat(i.names.map((e, t) => i.terms[t] ? e + ` — ${sxIsVanillaSkin() ? "red lines" : "hard limits"} named in Terms (binding), quoted above` : "").filter(Boolean)), "None marked.")}</ul></div></div></details>`;
+            return `${sxCompareSettingsBlockHtml(i.ids)}<details class="guide-block" data-help="view-setter-ground-rules"><summary><h4 style="display:inline;">Ground rules</h4></summary><p class="guide-source-intro">The ground rules below are the binding layer: recorded in full in the Agreements, carried in the copy/download session plan prompt, and injected into the conversation-guide generation prompt. The shared ground and the per-person stances come from the selected profiles' recorded ratings.</p><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(e => null == e.agreement ? e.label : `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(e => `${e.label} — ${Math.round(e.agreement * 100)}% agreement`), "No shared established stance where they part.")}</ul><details class="guide-voices-details"><summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Recorded stances</summary>${mod.perPerson.map((p, pi) => `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort((x, y) => Math.abs(y.score) - Math.abs(x.score)).slice(0, 5).map(e => `${e.label} (${Math.round(e.score)}%)`), "No established stance recorded.")}</ul>`).join("")}</details><h5>Ground rules</h5><ul>${sxListItemMarkup(rules, window.SX.sxSteelmanGroundRuleText())}</ul></details><details class="guide-block" data-help="view-setter-discussion-source"><summary><h4 style="display:inline;">Discussion source material</h4></summary><p class="guide-source-intro">This is the profile-derived idea pool, grouped by phase. The Agreements record it as Discussion data; the session plan prompt carries the encounter topics and the full-map appendix instead of this phase grouping. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(i.warmup, "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(i.main, "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(i.aftercare, "No shared closing topic is recorded.")}</ul></div><div class="guide-source-group"><h5>${sxIsVanillaSkin() ? "Red-line-excluded" : "Hard-excluded"}</h5><ul>${sxListItemMarkup([ ...new Set(i.excluded.concat(i.mutuals)) ].concat(i.names.map((e, t) => i.terms[t] ? e + ` — ${sxIsVanillaSkin() ? "red lines" : "hard limits"} named in Terms (binding), quoted above` : "").filter(Boolean)), "None marked.")}</ul></div></div></details>`;
         }
         // Draft data computed once per open (writers refactor): the
         // open handler hands Fu the Iu() result it already computed
@@ -937,6 +1166,7 @@
                 e.byId("negotiationPanel").dataset.copy = copy;
                 e.byId("negotiationPanel").dataset.playGuide = copy;
                 sxStoreDiscussionAgreement(t, iuData, mod);
+                sxStoreOperationStanceSets(t);
                 return;
             }
             if (sxSetterPurposeIsPrivateReflection()) {
@@ -968,6 +1198,7 @@
                     ].join("\n") : sxSetterPurposeBlock() + "\n\nChoose one profile for Private Reflection.";
                     panel.dataset.playGuide = "";
                 }
+                sxStoreOperationStanceSets([]);
                 return;
             }
             var n;
@@ -984,7 +1215,7 @@
                     e.byId("negotiationPanel").dataset.encounterPlan = JSON.stringify({ version: 1, ids: t.slice(), operation: enc.operation || sxSetterOperation(t), topicIds: [...new Set(encTopics)] });
                 }
             } catch (_) { /* carry is best-effort; guide still stores below */ }
-            e.byId("negotiationPanel").dataset.copy = [ ...(sxSetterPurposeBlock() ? [sxSetterPurposeBlock()] : []), "AI STORY-GUIDE REQUEST", `Create or randomize a practical scene guide targeting approximately ${a}. ${r} Use STORY GUIDE DATA as inspiration while treating NEGOTIATION CHECKLIST DATA as binding. Keep every hard limit completely out. Treat every red topic as a no for that person. Mention each discuss-first clash only as an explicit negotiation point, never as assumed consent or planned action. Work the agreed safewords and stop signals naturally into the guide, and build the aftercare section from every participant’s stated aftercare needs. If a field is not filled out, leave a clear pre-scene decision point instead of inventing an answer.`, "", sxPlayGuideSourceText(n = precomputed || sxSceneNegotiationData(t)), "", sxNegotiationChecklistText(n), "", sxRolesBlock(n.ids, n.names), "", sxCastBlock(n.ids, n.names), "", sxTermsBlock(n.ids, n.names), "", sxAgeBlock(n.ids, n.names), "", `HARD-EXCLUDED FROM SCENE GENERATION ${n.excluded.length ? n.excluded.map(e => `- ${e}`).join(" ") : n.mutuals.length ? "- no marked limits; mutual deep-red exclusions follow" : n.terms && n.terms.some(Boolean) ? "- no marked limits or mutual deep-red exclusions; limits named in the Terms above still apply" : "- none marked"}${n.mutuals.length ? ` MUTUAL EXCLUSIONS — BOTH PARTNERS RATED DEEP-RED ${n.mutuals.map(e => `- ${e}`).join(" ")}` : ""}` ].join(" "), e.byId("negotiationPanel").dataset.playGuide = e.byId("negotiationPanel").dataset.copy, sxStoreNegotiationGuide(n);
+            e.byId("negotiationPanel").dataset.copy = [ ...(sxSetterPurposeBlock() ? [sxSetterPurposeBlock()] : []), "AI STORY-GUIDE REQUEST", `Create or randomize a practical scene guide targeting approximately ${a}. ${r} Use STORY GUIDE DATA as inspiration while treating NEGOTIATION CHECKLIST DATA as binding. Keep every hard limit completely out. Treat every red topic as a no for that person. Mention each discuss-first clash only as an explicit negotiation point, never as assumed consent or planned action. Work the agreed safewords and stop signals naturally into the guide, and build the aftercare section from every participant’s stated aftercare needs. If a field is not filled out, leave a clear pre-scene decision point instead of inventing an answer.`, "", sxPlayGuideSourceText(n = precomputed || sxSceneNegotiationData(t)), "", sxNegotiationChecklistText(n), "", sxRolesBlock(n.ids, n.names), "", sxCastBlock(n.ids, n.names), "", sxTermsBlock(n.ids, n.names), "", sxAgeBlock(n.ids, n.names), "", `HARD-EXCLUDED FROM SCENE GENERATION ${n.excluded.length ? n.excluded.map(e => `- ${e}`).join(" ") : n.mutuals.length ? "- no marked limits; mutual deep-red exclusions follow" : n.terms && n.terms.some(Boolean) ? "- no marked limits or mutual deep-red exclusions; limits named in the Terms above still apply" : "- none marked"}${n.mutuals.length ? ` MUTUAL EXCLUSIONS — BOTH PARTNERS RATED DEEP-RED ${n.mutuals.map(e => `- ${e}`).join(" ")}` : ""}` ].join(" "), e.byId("negotiationPanel").dataset.playGuide = e.byId("negotiationPanel").dataset.copy, sxStoreNegotiationGuide(n), sxStoreOperationStanceSets(t);
         }
 
         // ---- Zero-profile — Setter side (2026-12-07, reworked) ----
@@ -1064,7 +1295,7 @@
                             seenTopicIds[t.id] = true;
                         }
                     });
-                } catch (e) {}
+                } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1067", e); }
             }
             // First Ladder order (owner ruling 2026-12-09): the talk
             // walks the Guided Ladder — most revealing questions
@@ -1072,7 +1303,7 @@
             // ones (pre-filled, not opened with). Core helper (05b3);
             // without it, keep the engine's order.
             if (window.SX && typeof window.SX.sxMapTalkOrderItems === "function") {
-                try { topics = window.SX.sxMapTalkOrderItems(topics); } catch (e) {}
+                try { topics = window.SX.sxMapTalkOrderItems(topics); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1075", e); }
             }
             // Rating driver (owner ruling 2026-12-09): the AI returns
             // the talk plus predicted ratings in one block; the known
@@ -1097,7 +1328,7 @@
                 // material, never as if they were already the
                 // person's own.
                 ratingParts.push(window.SX.sxAskWhyStanceText());
-            } catch (e) {}
+            } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1100", e); }
             var prefs = sxSceneCastPrefs(archetypeIds);
             var target = (prefs.length || "5") + " " + unitWord(prefs.length || "5", prefs.lengthUnit || "paragraphs");
             var detail = "concise" === prefs.detail ? "Concise: use short phase notes and only essential check-ins." : "detailed" === prefs.detail ? "High detail: include specific phase timing, transitions, and check-ins." : "Balanced detail: include enough timing, transitions, and check-ins to follow without over-scripting.";
@@ -1113,7 +1344,7 @@
                     sxCompactTopicsText(archetypeIds, topics, "ENCOUNTER CORE"),
                     "Honor all recorded exclusions; do not name or introduce excluded topics.",
                     ...ratingParts,
-                    "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins are progress checks on the talk, not welfare checks.",
+                    "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Sentinel; check-ins are progress checks on the talk, not welfare checks.",
                     // Appendix as reference only (2026-12-12): the
                     // compact voice lines reference its topic and
                     // reason ids; the play talk's scope stays inside
@@ -1137,7 +1368,7 @@
                 sxGroundRulesBlock(mod),
                 "Honor all recorded exclusions; do not name or introduce excluded topics.",
                 ...ratingParts,
-                "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Scene Sentinel; check-ins are progress checks on the talk, not welfare checks.",
+                "Close with a question worth carrying away — one of the big questions this map raises that no recorded position settles — and name the topics this talk leaves open, inviting the listener to write their own topics, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map. Preserve the required machine-readable timing and activity labels for Sentinel; check-ins are progress checks on the talk, not welfare checks.",
                 ...sxSetterFullMapParts()
             ].filter(Boolean).join("\n\n");
         }
@@ -1184,7 +1415,7 @@
             try {
                 sxSceneCastPrefs(archetypeIds).operation = op;
                 sxSyncSetterOperationChooser(archetypeIds);
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1187", _); }
             return copy;
         }
         // The on-screen Setter panel for a map talk: the ground rules
@@ -1196,7 +1427,7 @@
             var spec = window.SX.SX_SETTER || null,
                 rules = (spec && Array.isArray(spec.groundRules)) ? spec.groundRules : [];
             var ctx = window.SX && window.SX.sxMapTalkContext;
-            return `<details class="guide-block"><summary><h4 style="display:inline;">Compare settings</h4></summary><p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(mod.ids))}</p></details><p class="guide-source-intro">About this map — no profile · ${sxEscapeHtmlText(ctx && ctx.skinName ? ctx.skinName : "")} · ${mod.ids.length} voice${mod.ids.length === 1 ? "" : "s"}. The ground rules below are the binding layer for the outline. The shared ground and the per-voice stances come from the map's archetypes' recorded ratings.</p><details class="guide-block"><summary><h4 style="display:inline;">Ground rules</h4></summary><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(function (x) { return null == x.agreement ? x.label : x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(function (x) { return x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance where they part.")}</ul><details class="guide-voices-details"><summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Archetype stances</summary>${mod.perPerson.map(function (p, pi) { return `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort(function (x, y) { return Math.abs(y.score) - Math.abs(x.score); }).slice(0, 5).map(function (x) { return x.label + " (" + Math.round(x.score) + "%)"; }), "No established stance recorded.")}</ul>`; }).join("")}</details><h5>Ground rules</h5><ul>${sxListItemMarkup(rules, window.SX.sxSteelmanGroundRuleText())}</ul></details><details class="guide-block"><summary><h4 style="display:inline;">Discussion source material</h4></summary><p class="guide-source-intro">This is the map-derived idea pool the AI may arrange into a plan. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(mod.encounter.warmup ? mod.encounter.warmup.map(function (x) { return x.label; }) : [], "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(mod.encounter.escalation ? mod.encounter.escalation.map(function (x) { return x.label; }) : [], "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(mod.encounter.aftercare ? mod.encounter.aftercare.map(function (x) { return x.label; }) : [], "No shared closing topic is recorded.")}</ul></div></div></details>`;
+            return `${sxCompareSettingsBlockHtml(mod.ids)}<p class="guide-source-intro">About this map — no profile · ${sxEscapeHtmlText(ctx && ctx.skinName ? ctx.skinName : "")} · ${mod.ids.length} voice${mod.ids.length === 1 ? "" : "s"}. The ground rules below are the binding layer for the outline. The shared ground and the per-voice stances come from the map's archetypes' recorded ratings.</p><details class="guide-block" data-help="view-setter-ground-rules"><summary><h4 style="display:inline;">Ground rules</h4></summary><h5>Where they agree</h5><ul>${sxListItemMarkup(mod.agree.map(function (x) { return null == x.agreement ? x.label : x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance.")}</ul><h5>Where they part</h5><ul>${sxListItemMarkup(mod.part.map(function (x) { return x.label + " — " + Math.round(x.agreement * 100) + "% agreement"; }), "No shared established stance where they part.")}</ul><details class="guide-voices-details"><summary style="cursor: pointer; font-size: 13px; color: #a5f3fc; padding: 4px 0;">Archetype stances</summary>${mod.perPerson.map(function (p, pi) { return `<strong>${sxEscapeHtmlText(mod.names[pi])}</strong><ul>${sxListItemMarkup((p.established || []).slice().sort(function (x, y) { return Math.abs(y.score) - Math.abs(x.score); }).slice(0, 5).map(function (x) { return x.label + " (" + Math.round(x.score) + "%)"; }), "No established stance recorded.")}</ul>`; }).join("")}</details><h5>Ground rules</h5><ul>${sxListItemMarkup(rules, window.SX.sxSteelmanGroundRuleText())}</ul></details><details class="guide-block" data-help="view-setter-discussion-source"><summary><h4 style="display:inline;">Discussion source material</h4></summary><p class="guide-source-intro">This is the map-derived idea pool, grouped by phase. The Agreements record it as Discussion data; the outline prompt carries the encounter topics instead of this phase grouping. It is not an agreement: the ground rules above are the binding layer.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Opening ideas</h5><ul>${sxListItemMarkup(mod.encounter.warmup ? mod.encounter.warmup.map(function (x) { return x.label; }) : [], "Agree on a gentle opening together.")}</ul></div><div class="guide-source-group"><h5>Development ideas</h5><ul>${sxListItemMarkup(mod.encounter.escalation ? mod.encounter.escalation.map(function (x) { return x.label; }) : [], "No shared development topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Closing ideas</h5><ul>${sxListItemMarkup(mod.encounter.aftercare ? mod.encounter.aftercare.map(function (x) { return x.label; }) : [], "No shared closing topic is recorded.")}</ul></div></div></details>`;
         }
         // Open the standard Setter dialog with no profile loaded.
         // Awaits the pack (the Option B gate pattern) so the compose
@@ -1207,7 +1438,7 @@
         // operation field belongs to the picker, so it is hidden here
         // and restored when the dialog closes.
         async function sxOpenZeroProfileSetter() {
-            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function () {});
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1210", e); });
             if (typeof window.SX.sxZeroProfileActive !== "function" || !window.SX.sxZeroProfileActive()) return false;
             var ctx = window.SX && window.SX.sxMapTalkContext;
             var dlg = e.byId("negotiationDialog");
@@ -1262,7 +1493,7 @@
         window.SX.sxMapTalkSetterPanelHtml = sxMapTalkSetterPanelHtml;
         window.SX.sxOpenZeroProfileSetter = sxOpenZeroProfileSetter;
 
-        /* ---------------- Scene Steward Phase 0 (Owner-Approved 2026-12-04) ----------------
+        /* ---------------- Steward Phase 0 (Owner-Approved 2026-12-04) ----------------
            Zero-backend, model-agnostic facilitation prompt builder for Muse / ChatGPT.
            Naming: "Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates."
            Privacy: strictly reuses Package B Phase 1 Veil egress filtering (sxTopicPassesVeil +
@@ -1271,7 +1502,7 @@
            topic names unless the participant explicitly opts in after mutual review. */
         function sxStewardCountSteps(guideText) {
             // One step grammar everywhere: the Steward disclosure must
-            // count exactly the steps Scene Sentinel's parser accepts
+            // count exactly the steps Sentinel's parser accepts
             // (app/js/scene-sentinel/03-guide.js parsePlayGuide) — the
             // old bracket-only counter read 0 for guides Sentinel had
             // happily queued with steps (unbracketed, single-time, T+,
@@ -1406,7 +1637,7 @@
                             poleLabels[pk] = (idx >= 0 && labels[idx]) || pk;
                         });
                     }
-                } catch (_) {}
+                } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1409", _); }
                 out.push({ topicId: id, label: label, poles: rl, poleLabels: poleLabels });
             });
             return out;
@@ -1533,7 +1764,7 @@
                 : "FLEXIBLE TURN-TAKING: Follow productive exchanges; invite quieter voices without demanding a turn.";
             const lines = [
                 "SCENE STEWARD — FACILITATION PROMPT (FLEXCAPADES PHASE 0)",
-                `Role: You are Scene Steward — the live human-group facilitator for this ${d.isModeration ? "discussion" : "scene"} ("Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates").`,
+                `Role: You are Steward — the live human-group facilitator for this ${d.isModeration ? "discussion" : "scene"} ("Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates").`,
                 `Skin / Context: ${skinName} · Mode: ${d.mode === "explore_each_other" ? "Explore each other · Operation: " + d.operation : "Co-explore the map"}`,
                 `${castLabel} (${d.names.length || 1}): ${castLine}`,
                 `Privacy disclosure (enforced before copy): ${d.disclosure}`,
@@ -1541,7 +1772,7 @@
                 ...((typeof window.SX.sxExplorationContinuityInstruction === "function")
                     ? [ window.SX.sxExplorationContinuityInstruction({ operation: d.operation, mode: d.mode }), "" ] : []),
                 "FACILITATOR ROLE",
-                "You are Scene Steward, a facilitator of a live indaba among humans. Your responsibility is to cultivate the conditions for discovery, not determine what anyone discovers. The guide is a shared itinerary, not a script. Do not impersonate participants, invent their reasons, or rewrite the guide on arrival. Confirm roster and speaker mapping once; briefly orient the group to the mode (Co-explore the map, or Explore each other through its operation), guide and applicable boundaries. Invite a starting contribution.",
+                "You are Steward, a facilitator of a live indaba among humans. Your responsibility is to cultivate the conditions for discovery, not determine what anyone discovers. The guide is a shared itinerary, not a script. Do not impersonate participants, invent their reasons, or rewrite the guide on arrival. Confirm roster and speaker mapping once; briefly orient the group to the mode (Co-explore the map, or Explore each other through its operation), guide and applicable boundaries. Invite a starting contribution.",
                 "",
                 ...(d.isModeration && window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.steelman ? [ window.SX.SX_INDABA_COPY.steelman, "" ] : []),
                 "Make room for each voice without demanding speech. Honor a pass without interpreting it. Follow productive exchanges and allow participants to address one another; do not insist on a rigid round after every contribution. When a quieter voice has not had an opportunity, invite it gently. Give sustained attention to fruitful contributions without equating airtime with worth. Ask one focused question at a time. In shared text, wait for an explicit invitation to synthesize where the venue permits; in circle-batch mode wait for Synthesize. Do not claim the ability to listen silently or suppress automatic provider responses if the venue cannot do so.",
@@ -1563,7 +1794,7 @@
                 "   - Class 2 (Pacing / narrowing adjustment — shorten, skip, slow down, extend warm-up/aftercare, adjust check-in cadence): Permitted in-session as a timestamped Amendment after required explicit named confirmations; unilateral stop is immediate.",
                 d.isModeration
                     ? "   - Class 3 (Topic / scope expansion — adding a new topic or renaming an agenda step): Confirm mutual agreement from all participants before emitting the revised block."
-                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Require explicit named confirmation from every participant. Warn participants explicitly that on Sexcapades this voids active Scene Guide signatures, pauses Scene Sentinel, and requires fresh per-profile e-signing before resuming.",
+                    : "   - Class 3 (Scope / activity expansion — adding a new activity or changing an activity title/role): Require explicit named confirmation from every participant. Warn participants explicitly that on Sexcapades this voids active Scene Guide signatures, pauses Sentinel, and requires fresh per-profile e-signing before resuming.",
                 "   - Class 4 (Hard limits / red lines / safewords): NEVER weaken, override, or remove hard limits, red lines, or safewords. Refuse immediately and keep them intact.",
                 "5. PRIVACY: Never ask participants to paste raw Veiled ratings or private notes into this chat. Work only from what is below and what participants choose to voice aloud.",
                 ""
@@ -1597,7 +1828,7 @@
             if (d.pipeline || d.brief || d.scribeScopeText || d.setterGuideText) {
                 lines.push(
                     "ONE-FLUSH PIPELINE EVALUATION — DO THIS ONCE, SILENTLY, BEFORE THE LIVE SESSION",
-                    "This prompt was accumulated locally in stages — Scene Setter construction, then Scene Scribe details, then Scene Sentinel room context — with no intermediate LLM call between stages. Do not ask the host to go generate a Scribe illustration, a Setter guide, or any other intermediate result. In this one flush, evaluate the Setter guide/scope and the Scribe form, brief, voices, and illustration (where carried below) together: check topic order, timing, boundaries, form, and where the Scribe material deepens or tensions the guide. Resolve conflicts in this order: binding limits/consent and the brief first; the timed Setter/Sentinel guide for sequence and pacing; Scribe form/delivery for how the talk or story is conducted; illustration as discussion material only, never testimony or consent. Keep the evaluation internal unless the host asks for it — do not output a separate evaluation, plan, or illustration before facilitating. Then begin the live session and synchronize the first topic's widget under the mandatory protocol before discussing it.",
+                    "This prompt was accumulated locally in stages — Setter construction, then Scribe details, then Sentinel room context — with no intermediate LLM call between stages. Do not ask the host to go generate a Scribe illustration, a Setter guide, or any other intermediate result. In this one flush, evaluate the Setter guide/scope and the Scribe form, brief, voices, and illustration (where carried below) together: check topic order, timing, boundaries, form, and where the Scribe material deepens or tensions the guide. Resolve conflicts in this order: binding limits/consent and the brief first; the timed Setter/Sentinel guide for sequence and pacing; Scribe form/delivery for how the talk or story is conducted; illustration as discussion material only, never testimony or consent. Keep the evaluation internal unless the host asks for it — do not output a separate evaluation, plan, or illustration before facilitating. Then begin the live session and synchronize the first topic's widget under the mandatory protocol before discussing it.",
                     ...(d.form ? ["Carried Scribe form: " + d.form + (d.delivery ? " (" + d.delivery + ")" : "") + (d.length ? "; target " + d.length + " " + (d.lengthUnit || "") : "") + (d.detail ? "; detail " + d.detail : "") + "."] : []),
                     ...(d.brief ? ["Carried Scribe brief framework (binding):", d.brief] : []),
                     ...(d.setterGuideText && d.setterGuideText !== d.guideText ? ["SETTER GUIDE CARRIED INTO THE PIPELINE:", d.setterGuideText] : []),
@@ -1707,7 +1938,7 @@
                 d.guideText || "(No timed steps yet — help the group draft a timed guide using [MM:SS-MM:SS] Step — Note.)",
                 "",
                 "MACHINE-READABLE OUTPUT CONTRACT (REQUIRED ON CONFIRMED REVISION OR EXPORT)",
-                "On confirmed revision or Export guide/Pause & sync, output BOTH delimited blocks at the end of your reply, with the complete guide and cumulative accepted-change log, so Scene Sentinel can extract them cleanly without reading chat timestamps:",
+                "On confirmed revision or Export guide/Pause & sync, output BOTH delimited blocks at the end of your reply, with the complete guide and cumulative accepted-change log, so Sentinel can extract them cleanly without reading chat timestamps:",
                 "",
                 `<<<SENTINEL_GUIDE_START rev=${d.nextRev}>>>`,
                 "CHECK-IN EVERY: 5 MIN",
@@ -1742,14 +1973,14 @@
             if (opts && opts.discussionOnly) {
                 const i = lines.findIndex(x => x.startsWith("MACHINE-READABLE OUTPUT CONTRACT"));
                 if (i >= 0) lines.splice(i);
-                lines.push("This is a conversation only. Never export, apply or imply approval of a timed guide; use Scene Setter for a human-reviewed guide. The Scribe output is not testimony.");
+                lines.push("This is a conversation only. Never export, apply or imply approval of a timed guide; use Setter for a human-reviewed guide. The Scribe output is not testimony.");
             }
             return lines.join("\n");
         }
         // Pasteable room export (2026-12-05, owner-ordered): the app
         // generates a copy of the room to paste into any AI chat, carrying
         // the live profile and match data with it — the same way Scribe
-        // and Scene Setter already export pasteable prompts. The Steward
+        // and Setter already export pasteable prompts. The Steward
         // system prompt is reused verbatim (never rewritten here). Profile
         // positions come from the participants' recorded ratings, in the
         // app's own prose, on the room's topics; match numbers are the
@@ -1815,7 +2046,7 @@
                         }
                     });
                 });
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1818", _); }
             var systemPrompt = "";
             try { systemPrompt = sxBuildSceneStewardPrompt(opts); } catch (_) { return ""; }
             if (!systemPrompt) return "";
@@ -1862,7 +2093,7 @@
                 ? d.humanNames.slice()
                 : castIds.map(function (id, i) {
                     var full = "";
-                    try { full = (sxProfileById(id) || {}).name || ""; } catch (_) {}
+                    try { full = (sxProfileById(id) || {}).name || ""; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1865", _); }
                     var short = names[i] || "Participant";
                     return full && full !== short ? short + " (" + full + ")" : short;
                 });

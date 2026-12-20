@@ -736,7 +736,7 @@
           var activeSkin = (function() {
             if (typeof window.__SX_SKIN_FOR_HOSTNAME === "function") return window.__SX_SKIN_FOR_HOSTNAME();
             if (gateSkinPrefix && GATE_SKINS[gateSkinPrefix]) return GATE_SKINS[gateSkinPrefix][0].toLowerCase();
-            return "sexcapades";
+            return "flexcapades";
           })();
 
           function markCurrent(skin) {
@@ -755,7 +755,7 @@
               y = r.bottom;
             }
             positionMenu(x, y);
-            var cur = menu.querySelector('[data-skin="' + activeSkin + '"]') || menu.querySelector('[data-skin="sexcapades"]');
+            var cur = menu.querySelector('[data-skin="' + activeSkin + '"]') || menu.querySelector('[data-skin="flexcapades"]');
             if (cur) { try { cur.focus({ preventScroll: true }); } catch (e) { cur.focus(); } }
             markCurrent(activeSkin);
           }

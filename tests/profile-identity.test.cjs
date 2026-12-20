@@ -181,6 +181,11 @@ function makeCtx(skin) {
             getItem: (k) => (k in store ? store[k] : null),
             setItem: (k, v) => { store[k] = String(v); },
         },
+        SexcapadesRuntime: { Storage: { local: {
+            get: (k) => (k in store ? store[k] : null),
+            set: (k, v) => { store[k] = String(v); },
+            remove: (k) => { delete store[k]; }
+        } } },
         cache: {},
         rebuildSampleMenu: () => {},
         activeSkin: "questcapades",

@@ -46,12 +46,17 @@
   }
   function gwIsRevision(entry) { return !!(entry && entry.code === "GUIDE_REVISED"); }
   function gwEntrySubText(entry) {
-    if (gwIsRevision(entry)) return "Scene Steward revision" + (entry.sched ? " — " + entry.sched : "");
+    if (gwIsRevision(entry)) return "Steward revision" + (entry.sched ? " — " + entry.sched : "");
     var tag = entry.code + (entry.source === "ble" ? ", Bluetooth" : "") + (entry.profileId ? ", profile " + entry.profileId : ", broadcast (no key)");
     if (gwIsMetric(entry)) return GW_METRICS[entry.metric].name + " " + gwFmtVal(+entry.value || 0) + " [" + tag + "]";
     return gwSubMeta(entry).detail + " [" + tag + "]";
   }
   var GW_DOM_LABELS = ["Not enjoying", "Mixed", "Enjoying", "Loving it"];
+  var sxStore = (SexcapadesRuntime.Storage && SexcapadesRuntime.Storage.local) || {
+    get: function (k) { return /* raw storage: fallback: Storage absent */ window.localStorage.getItem(k); },
+    set: function (k, v) { /* raw storage: fallback: Storage absent */ window.localStorage.setItem(k, v); },
+    remove: function (k) { /* raw storage: fallback: Storage absent */ window.localStorage.removeItem(k); }
+  };
   var gwListenBtn = SexcapadesRuntime.DOM.byId("gwListenToggle"),
       gwListenStatus = SexcapadesRuntime.DOM.byId("gwListenStatus"),
       gwDecodeStatus = SexcapadesRuntime.DOM.byId("gwDecodeStatus"),
@@ -66,6 +71,72 @@
       gwMetricH = SexcapadesRuntime.DOM.byId("gwMetricH"), gwMetricHTime = SexcapadesRuntime.DOM.byId("gwMetricHTime"),
       gwMetricN = SexcapadesRuntime.DOM.byId("gwMetricN"), gwMetricNTime = SexcapadesRuntime.DOM.byId("gwMetricNTime"),
       gwAftercareList = SexcapadesRuntime.DOM.byId("gwAftercareList"), gwJournalEmpty = SexcapadesRuntime.DOM.byId("gwJournalEmpty");
+  /* Left slide drawers (Jason, 2026-12-19/20): GibberWear listener,
+     play-by-play + scene guide, and check-in (pre-scene checklist,
+     check-in timer, post-scene check-in — before/during/after).
+     Container only — every
+     control, ID and wire inside is unchanged. Closed = off-canvas
+     left, no layout space, slim edge handle. Open = overlay from
+     the left; room/widget never reflows. Opening one closes the
+     other. */
+  var sxLeftDrawers = [];
+  function sxWireLeftDrawer(handleId, panelId, backdropId, closeId, label) {
+    var handle = SexcapadesRuntime.DOM.byId(handleId);
+    var panel = SexcapadesRuntime.DOM.byId(panelId);
+    var backdrop = SexcapadesRuntime.DOM.byId(backdropId);
+    var closeBtn = SexcapadesRuntime.DOM.byId(closeId);
+    if (!handle || !panel) return;
+    var drawer = { open: false, setOpen: null };
+    function setOpen(next, focusBack) {
+      var open = !!next;
+      if (open) {
+        sxLeftDrawers.forEach(function (other) {
+          if (other !== drawer && other.open) other.setOpen(false, false);
+        });
+      }
+      drawer.open = open;
+      panel.classList.toggle("is-open", open);
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      if ("inert" in panel) panel.inert = !open;
+      handle.setAttribute("aria-expanded", open ? "true" : "false");
+      handle.setAttribute("aria-label", (open ? "Close " : "Open ") + label);
+      if (backdrop) backdrop.hidden = !open;
+      if (open && closeBtn) closeBtn.focus();
+      else if (!open && focusBack) handle.focus();
+    }
+    drawer.setOpen = setOpen;
+    sxLeftDrawers.push(drawer);
+    handle.addEventListener("click", function () { setOpen(!drawer.open, true); });
+    if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false, true); });
+    if (backdrop) backdrop.addEventListener("click", function () { setOpen(false, true); });
+    document.addEventListener("keydown", function (ev) {
+      if (drawer.open && (ev.key === "Escape" || ev.key === "Esc")) setOpen(false, true);
+    });
+    /* Swipe-to-close: a clear leftward swipe starting on the panel
+       closes it; vertical scrolling inside is untouched (the gesture
+       must be mostly horizontal and travel at least 64px). */
+    var touchX = null, touchY = null;
+    panel.addEventListener("touchstart", function (ev) {
+      var t = ev.changedTouches && ev.changedTouches[0];
+      touchX = t ? t.clientX : null; touchY = t ? t.clientY : null;
+    }, { passive: true });
+    panel.addEventListener("touchend", function (ev) {
+      var t = ev.changedTouches && ev.changedTouches[0];
+      if (!drawer.open || !t || touchX == null) return;
+      var dx = t.clientX - touchX, dy = t.clientY - touchY;
+      touchX = touchY = null;
+      if (dx < -64 && Math.abs(dx) > Math.abs(dy) * 1.6) setOpen(false, true);
+    }, { passive: true });
+    setOpen(false, false);
+  }
+  sxWireLeftDrawer("gwDrawerHandle", "gwDrawerPanel", "gwDrawerBackdrop",
+    "gwDrawerClose", "GibberWear listener — live scene");
+  sxWireLeftDrawer("gwGuideDrawerHandle", "gwGuideDrawerPanel",
+    "gwGuideDrawerBackdrop", "gwGuideDrawerClose",
+    "play-by-play and scene guide");
+  sxWireLeftDrawer("safetyCheckinDrawerHandle", "safetyCheckinDrawerPanel",
+    "safetyCheckinDrawerBackdrop", "safetyCheckinDrawerClose",
+    "check-in — before, during, and after");
   var gwPromptEntryId = null;
   function fmtCT(ts) {
     try { return new Date(ts).toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" }) + " CT"; }
@@ -79,7 +150,7 @@
     return entry.code === "DBL" && entry.domEnjoy === 0;
   }
   function gwAlignment(entry) {
-    if (gwIsRevision(entry)) return { tone: "aligned", label: "Guide revised (Scene Steward)" };
+    if (gwIsRevision(entry)) return { tone: "aligned", label: "Guide revised (Steward)" };
     if (!entry || entry.domEnjoy === null || entry.domEnjoy === undefined) return { tone: "pending", label: "Waiting on " + gwRole("roleLead") + " rating" };
     if (gwIsMismatch(entry)) return { tone: "mismatch", label: "Mismatch — should have stopped" };
     var sub = gwSubLevel(entry);
@@ -149,7 +220,7 @@
         if (gwPendingCfgTimer) { try { SexcapadesRuntime.TimerManager.clear(gwPendingCfgTimer); } catch (e) { window.SX.sxErrLog("02-watch-link:138", e); } gwPendingCfgTimer = null; }
         if (typeof pendingHeat === "number" && isFinite(pendingHeat)) {
           gwCfgSetStatus("Setup confirmed by " + confirmedKey + ". Syncing heat in 1.5s…");
-          var delayTimer = (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager && SexcapadesRuntime.TimerManager.setTimeout) ? SexcapadesRuntime.TimerManager.setTimeout : setTimeout;
+          var delayTimer = (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager && SexcapadesRuntime.TimerManager.setTimeout) ? SexcapadesRuntime.TimerManager.setTimeout : /* raw timer: fallback: TimerManager absent */ setTimeout;
           delayTimer(function () {
             var heatPayload = "HEAT:" + confirmedKey + ":" + Math.max(-100, Math.min(100, Math.round(pendingHeat)));
             gwSendBoth(heatPayload).then(function (hres) {
@@ -322,7 +393,7 @@
   });
   var gwExportBtn = SexcapadesRuntime.DOM.byId("gwExportBtn"), gwClearBtn = SexcapadesRuntime.DOM.byId("gwClearBtn");
   if (gwExportBtn) gwExportBtn.addEventListener("click", function () {
-    var lines = ["Scene Sentinel — scene journal (times in Central)", ""];
+    var lines = ["Sentinel — scene journal (times in Central)", ""];
     if (state.guide && state.guide.steps && state.guide.steps.length) { lines.push("STORY GUIDE (Way B) — scheduled steps:"); state.guide.steps.forEach(function (st) { lines.push(guideFmtClock(st.start) + "-" + guideFmtClock(st.end) + " | " + st.activity + (st.note ? " — " + st.note : "")); }); lines.push(""); }
     state.journal.slice().reverse().forEach(function (entry) {
       var align = gwAlignment(entry);
@@ -334,7 +405,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a"); a.href = url; a.download = "scene-journal.txt";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      SexcapadesRuntime.TimerManager.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
     } catch (e) { window.SX.sxErrLog("gw-export", e); }
   });
   if (gwClearBtn) gwClearBtn.addEventListener("click", function () {
@@ -554,7 +625,7 @@
     ble.attempts++;
     var delay = Math.min(3000 * ble.attempts, 15000);
     bleSetStatus("Watch link: Bluetooth dropped — reconnecting in " + Math.round(delay / 1000) + "s (attempt " + ble.attempts + "). GGWave chirps carry the scene meanwhile.");
-    ble.timer = setTimeout(function () {
+    ble.timer = /* raw timer: must survive bfcache/pagehide — reconnect: BLE attach backoff */ setTimeout(function () {
       ble.timer = null;
       if (!ble.want || ble.on || !ble.device) return;
       bleAttach(ble.device).then(function (ok) { if (!ok) bleScheduleReconnect(); });
@@ -654,7 +725,7 @@
      incoming unkeyed messages still count as broadcast, so older
      unkeyed watches keep working). The same
      setup send is offered from the heat slider for a saved profile
-     (a shortcut for those in the know); Scene Sentinel stays its home. */
+     (a shortcut for those in the know); Sentinel stays its home. */
   var gwCfgKeyEl = SexcapadesRuntime.DOM.byId("gwCfgKey"), gwCfgTimerEl = SexcapadesRuntime.DOM.byId("gwCfgTimer"),
       gwCfgSendBtn = SexcapadesRuntime.DOM.byId("gwCfgSend"), gwCfgStatusEl = SexcapadesRuntime.DOM.byId("gwCfgStatus"),
       gwChkTargetEl = SexcapadesRuntime.DOM.byId("gwChkTarget"), gwChkTypeEl = SexcapadesRuntime.DOM.byId("gwChkType"),
@@ -723,7 +794,7 @@
 
       /* Arm microphone listener after playback finishes (with a brief 50ms guard) */
       if (!gwAudio.on && (!ble.on || !ble.rxChar)) {
-        setTimeout(function () {
+        SexcapadesRuntime.TimerManager.setTimeout(function () {
           if (gwPendingCfgKey === key) gwStartListening(true);
         }, 50);
       }
@@ -777,7 +848,7 @@
       var saved = false;
       if (typeof api.isSample === "function" && api.isSample(k)) saved = true;
       if (!saved && typeof api.isDirty === "function" && !api.isDirty(k)) saved = true;
-      if (!saved) { try { var stored = JSON.parse(window.localStorage.getItem("sexcapades_2x_remembered_profiles") || "{}"); if (stored && stored.profiles && stored.profiles[k]) saved = true; } catch (e) { window.SX.sxErrLog("02-watch-link:769", e); } }
+      if (!saved) { try { var stored = JSON.parse(sxStore.get("sexcapades_2x_remembered_profiles") || "{}"); if (stored && stored.profiles && stored.profiles[k]) saved = true; } catch (e) { window.SX.sxErrLog("02-watch-link:769", e); } }
       return saved ? gwKeyFromId(rawId) : "";
     } catch (e) { window.SX.sxErrLog("heat-watch-guard", e); return ""; }
   }

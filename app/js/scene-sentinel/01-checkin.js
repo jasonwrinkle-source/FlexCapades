@@ -1,11 +1,11 @@
 
 /* ---- module: scene-sentinel ---- */
 window.SX.sxInit(function () {
-/* Scene Sentinel: a top-level view (a dialog, like Popularity List)
+/* Sentinel: a top-level view (a dialog, like Popularity List)
    holding the safe signal, check-in timer, emergency contacts, pre-scene
    checklist, and post-scene check-in; all of its data lives in localStorage
    in this browser only. This module was split out of the old combined
-   view-nav + Scene Sentinel block with no behavior change: same state key,
+   view-nav + Sentinel block with no behavior change: same state key,
    same check-in phases and grace period, same notification and vibrate
    call sites; its timers run through SexcapadesRuntime.TimerManager.
    Everything runs inside boot(), gated on DOMContentLoaded through the
@@ -19,6 +19,12 @@ window.SX.sxInit(function () {
   function syncBtn() { if (typeof window.SX.sxSyncViewButton === "function") window.SX.sxSyncViewButton(); }
 
   var safetyDlg = SexcapadesRuntime.DOM.byId("safetyDialog");
+  var sxStore = (SexcapadesRuntime.Storage && SexcapadesRuntime.Storage.local) || {
+    /* raw storage: fallback: Storage absent */
+    get: function (k) { return window.localStorage.getItem(k); },
+    set: function (k, v) { window.localStorage.setItem(k, v); },
+    remove: function (k) { window.localStorage.removeItem(k); }
+  };
   var LS_KEY = "sexcapades_sentinel_v1";
   var GRACE_MS = 120000;
   function nowMs() { return Date.now(); }
@@ -46,9 +52,9 @@ window.SX.sxInit(function () {
       if (Notification.permission !== 'granted') return;
       navigator.serviceWorker.ready.then(function (reg) {
         var isMissed = kind === 'missed';
-        var title = isMissed ? 'Scene Sentinel — MISSED CHECK-IN' : 'Scene Sentinel — Check-in due';
+        var title = isMissed ? 'Sentinel — MISSED CHECK-IN' : 'Sentinel — Check-in due';
         var opts = {
-          body: isMissed ? 'Check-in missed! Tap to open Scene Sentinel.' : "Check-in due — tap to confirm you're OK.",
+          body: isMissed ? 'Check-in missed! Tap to open Sentinel.' : "Check-in due — tap to confirm you're OK.",
           tag: isMissed ? 'sentinel-missed' : 'sentinel-due',
           icon: '/icons/icon-192.png',
           vibrate: isMissed ? [300, 80, 300, 80, 300] : [180, 80, 180, 80, 180]
@@ -63,9 +69,9 @@ window.SX.sxInit(function () {
       if (!notifSupported()) return;
       if (Notification.permission === 'granted' || Notification.permission === 'denied') return;
       var asked = false;
-      try { asked = localStorage.getItem(NOTIF_ASKED_KEY) === '1'; } catch (e) { window.SX.sxErrLog("notif-storage", e); }
+      try { asked = sxStore.get(NOTIF_ASKED_KEY) === '1'; } catch (e) { window.SX.sxErrLog("notif-storage", e); }
       if (asked) return;
-      try { localStorage.setItem(NOTIF_ASKED_KEY, '1'); } catch (e) { window.SX.sxErrLog("notification-show", e); }
+      try { sxStore.set(NOTIF_ASKED_KEY, '1'); } catch (e) { window.SX.sxErrLog("notification-show", e); }
       Notification.requestPermission().catch(function (e) { window.SX.sxErrLog("notification-show", e); });
     } catch (e) { window.SX.sxErrLog("notification-show", e); }
   }
@@ -82,12 +88,12 @@ window.SX.sxInit(function () {
   if (notifBtn) notifBtn.addEventListener("click", function () {
     try {
       if (!notifSupported()) return;
-      try { localStorage.setItem(NOTIF_ASKED_KEY, '1'); } catch (e) { window.SX.sxErrLog("notif-storage", e); }
+      try { sxStore.set(NOTIF_ASKED_KEY, '1'); } catch (e) { window.SX.sxErrLog("notif-storage", e); }
       Notification.requestPermission().then(function () { renderNotifHint(); }).catch(function (e) { window.SX.sxErrLog("notification-permission", e); });
     } catch (e) { window.SX.sxErrLog("notification-permission", e); }
   });
 
-  /* ---------------- Scene Sentinel state (localStorage) ---------------- */
+  /* ---------------- Sentinel state (localStorage) ---------------- */
   function defaultState() {
     return {
       signals: [],
@@ -102,7 +108,7 @@ window.SX.sxInit(function () {
   var state = defaultState();
   function load() {
     try {
-      var raw = window.localStorage.getItem(LS_KEY);
+      var raw = sxStore.get(LS_KEY);
       if (!raw) return;
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return;
@@ -117,7 +123,7 @@ window.SX.sxInit(function () {
       state = d;
     } catch (e) { window.SX.sxErrLog("sentinel-parse", e); }
   }
-  function save() { try { window.localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { window.SX.sxErrLog("sentinel-storage", e); } }
+  function save() { try { sxStore.set(LS_KEY, JSON.stringify(state)); } catch (e) { window.SX.sxErrLog("sentinel-storage", e); } }
 
   /* ---------------- Safe signal ---------------- */
   var signalBtn = SexcapadesRuntime.DOM.byId("safetySignalButton"), signalMain = SexcapadesRuntime.DOM.byId("safetySignalMain"),
@@ -327,6 +333,17 @@ window.SX.sxInit(function () {
   var checkinToggle = SexcapadesRuntime.DOM.byId("safetyCheckinToggle"), checkinStatus = SexcapadesRuntime.DOM.byId("safetyCheckinStatus"),
       checkinDue = SexcapadesRuntime.DOM.byId("safetyCheckinDue"), checkinMissed = SexcapadesRuntime.DOM.byId("safetyCheckinMissed"),
       checkinInterval = SexcapadesRuntime.DOM.byId("safetyCheckinInterval");
+  /* Due/missed check-ins live in the closed Check-in drawer now
+     (Jason, 2026-12-20): light its handle so the alert is visible
+     without opening anything. Post-scene follow-up due counts too. */
+  function renderCheckinDrawerAttention() {
+    var h = SexcapadesRuntime.DOM.byId("safetyCheckinDrawerHandle"); if (!h) return;
+    var ci = state.checkin, postDue = !!(state.post.dueAt && state.post.dueAt <= nowMs());
+    var attn = ci.phase === "due" || ci.phase === "missed" || postDue;
+    h.classList.toggle("is-attention", attn);
+    if (attn) h.setAttribute("data-attention", ci.phase === "missed" ? "missed" : "due");
+    else h.removeAttribute("data-attention");
+  }
   function renderCheckin() {
     var ci = state.checkin, n = nowMs();
     if (checkinInterval && document.activeElement !== checkinInterval) checkinInterval.value = String(ci.intervalMin);
@@ -352,6 +369,7 @@ window.SX.sxInit(function () {
       if (checkinDue) checkinDue.hidden = true;
       if (checkinMissed) checkinMissed.hidden = true;
     }
+    renderCheckinDrawerAttention();
   }
   function startCheckins() {
     state.checkin.phase = "running";
@@ -394,6 +412,7 @@ window.SX.sxInit(function () {
       if (!postPromptOpen && postMoods) postMoods.hidden = true;
     }
     renderPostLog();
+    renderCheckinDrawerAttention();
   }
   function renderPostLog() {
     if (!postLogEl) return;

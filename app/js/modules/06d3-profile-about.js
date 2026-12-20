@@ -39,7 +39,7 @@
         }
         function sxBuildAnonymousSurveyPayload(profileId) {
             const veilActive = "function" === typeof sxIsVeilEnabled && sxIsVeilEnabled(profileId);
-            const topicAllowed = cid => cid !== "xch0022" && (!veilActive || "function" !== typeof sxTopicPassesVeil || sxTopicPassesVeil(cid, profileId));
+            const topicAllowed = cid => cid !== "xch0022" && cid !== "xvo0018" && !(typeof sxNodeById === "function" && (sxNodeById(cid) || {}).summaryOnly) && (!veilActive || "function" !== typeof sxTopicPassesVeil || sxTopicPassesVeil(cid, profileId));
             const ratings = {};
             const rawRatings = vt[profileId] || {};
             Object.keys(rawRatings).forEach(k => {
@@ -78,7 +78,37 @@
             Object.keys(trd).forEach(k => {
                 if (hasFlag(trd[k])) addMark(k, "alreadytried");
             });
-            return { ratings, marks };
+            /* Reasons (Jason ruling 2026-12-20): IDs only, pole/flank,
+               discussed flag, weight, source. No reason text, no free
+               text, Veil-filtered like ratings. Pole derived from the
+               topic reason list; orphaned IDs (not in current list)
+               are dropped fail-closed. */
+            const reasons = {};
+            try {
+                const rw = (typeof sxReasonWeights !== "undefined" && sxReasonWeights && sxReasonWeights[profileId]) || {};
+                Object.keys(rw).forEach(tid => {
+                    const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(tid) : tid;
+                    if (!cid || !topicAllowed(cid)) return;
+                    let poleOf = {};
+                    try {
+                        const rl = "function" === typeof sxTopicReasonList ? sxTopicReasonList(cid) : null;
+                        if (rl) Object.keys(rl).forEach(pk => (rl[pk] || []).forEach(r => { if (r && r.id) poleOf[r.id] = pk; }));
+                    } catch (e) { window.SX.sxErrLog("survey-reasons", e); }
+                    const list = [];
+                    Object.keys(rw[tid] || {}).forEach(rid => {
+                        const w = rw[tid][rid] || {};
+                        if (!/^[a-zA-Z0-9_-]+$/.test(rid)) return;
+                        if (Object.keys(poleOf).length && !poleOf[rid]) return;
+                        list.push({ reason_id: rid, pole_key: poleOf[rid] || "",
+                            flank: String(w.flank || "").slice(0, 16),
+                            weight: Math.max(-100, Math.min(100, Math.round(Number(w.weight) || 0))),
+                            source: String(w.source || "").slice(0, 24),
+                            discussed: w.source !== "manual" ? 1 : 0 });
+                    });
+                    if (list.length) reasons[cid] = list;
+                });
+            } catch (e) { window.SX.sxErrLog("survey-reasons", e); }
+            return { ratings, marks, reasons };
         }
         async function sxSendConsentedSurvey(e = "save", t = Go) {
             if ("save" !== e) return;
@@ -107,6 +137,9 @@
                     skin,
                     ratings: JSON.stringify(payload.ratings),
                     marks: JSON.stringify(payload.marks),
+                    reasons: JSON.stringify(payload.reasons || {}),
+                    reason_set_version: (window.SX.sxStats ? window.SX.sxStats.catalogVersion(skin) : skin),
+                    catalog_version: (window.SX.sxStats ? window.SX.sxStats.catalogVersion(skin) : skin),
                     app_version: "3.5",
                     app_build: document.querySelector('meta[name="sexcapades-build"]')?.getAttribute("content") || "",
                     topic_count: sentCount,
@@ -226,7 +259,7 @@
         // substitute a private same-ID label or move canonical shares.
         function sxProjectionCanonicalMeta(id) {
             const meta = typeof sxNodeById === "function" ? sxNodeById(id) : null;
-            return meta && "Topic" === meta.kind ? meta : null;
+            return meta && "Topic" === meta.kind && !meta.summaryOnly && id !== "xvo0018" ? meta : null;
         }
         function sxProjectionCanonicalCatalog() {
             const ids = [], metas = {};
@@ -414,7 +447,7 @@
             const best = top[0], bestTieCount = tieCounts[best.score] || 1;
             const bestText = bestTieCount > 1 ? `your closest result is tied at ${best.score}% among ${bestTieCount} archetypes` : `your closest archetype is ${sxEscapeHtmlText(best.name)} at ${best.score}%`;
             const catalogName = window.__SX_ACTIVE_SKIN || "current map", catalogRevision = "undefined" !== typeof TAXONOMY_VERSION && TAXONOMY_VERSION ? ` (taxonomy ${TAXONOMY_VERSION})` : "";
-            let html = rows + `<p class="profile-archetype-note" title="Resemblance, not interpersonal compatibility (−100% to +100%). Sparse evidence reduces the magnitude toward zero and is labelled insufficient evidence." data-ui-tooltip="Resemblance, not compatibility; sparse evidence shrinks toward zero.">Compared against ${scored.length} archetype${1 === scored.length ? "" : "s"} in the ${sxEscapeHtmlText(catalogName)} archetype catalog${sxEscapeHtmlText(catalogRevision)} · ${bestText} on ${best.shared} shared topic${1 === best.shared ? "" : "s"}${best.ramp < 1 ? ` · insufficient evidence (sparse-overlap attenuation ${Math.round(best.ramp * 100)}%)` : ""}${best.fallback ? " · share-weight fallback (zero dispersion)" : ""} · you rated ${userRated} canonical topic${1 === userRated ? "" : "s"}.</p>`;
+            let html = rows + `<p class="profile-archetype-note" data-ui-tooltip="Resemblance, not compatibility; sparse evidence shrinks toward zero.">Compared against ${scored.length} archetype${1 === scored.length ? "" : "s"} in the ${sxEscapeHtmlText(catalogName)} archetype catalog${sxEscapeHtmlText(catalogRevision)} · ${bestText} on ${best.shared} shared topic${1 === best.shared ? "" : "s"}${best.ramp < 1 ? ` · insufficient evidence (sparse-overlap attenuation ${Math.round(best.ramp * 100)}%)` : ""}${best.fallback ? " · share-weight fallback (zero dispersion)" : ""} · you rated ${userRated} canonical topic${1 === userRated ? "" : "s"}.</p>`;
             // Secondary readout: the best-matching historical layer
             // across every stack in the pool - which era of which
             // identity sits closest, even though only top layers
@@ -729,7 +762,7 @@
                     a.download = skin + "-" + rosterKey + ".json";
                     document.body.appendChild(a);
                     a.click();
-                    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+                    SexcapadesRuntime.TimerManager.setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
                 } catch (err) { /* the roster is saved even if the download fails */ window.SX.sxErrLog("06d3-profile-about:602", err); }
             }
             var parts = [];
@@ -828,7 +861,7 @@
                     (win.keyLifetimeHours ? win.keyLifetimeHours + " hours" : "their default span") + ".";
             };
             if (window.SX.sxSharingSummary) fill();
-            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(fill).catch(() => {});
+            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(fill).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:831", e); });
         }
         function sxRenderDeviceAuth(profileUuid) {
             const host = e.byId("profileDeviceAuth");
@@ -837,7 +870,7 @@
             const api = window.SX && window.SX.sxSentinelRoom;
             if (!profileUuid) return;
             if (!api || !api.authenticateThisDevice) {
-                if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => sxRenderDeviceAuth(profileUuid)).catch(() => {});
+                if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => sxRenderDeviceAuth(profileUuid)).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:840", e); });
                 return;
             }
             const line = document.createElement("p");
@@ -902,7 +935,7 @@
             winNote.textContent = "Share via Steward manages scope, QR keys (revoke and un-revoke), who got copies, and revoking or restoring the share. About shows the status.";
             host.append(winRow, winNote);
             if (window.SX.sxSharingWindow) applyWin();
-            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(applyWin).catch(() => {});
+            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(applyWin).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:905", e); });
             const pending = api.pendingDeviceClaims ? api.pendingDeviceClaims(profileUuid) : [];
             pending.forEach(claim => {
                 const row = document.createElement("p");

@@ -145,7 +145,7 @@
                 var n = notes[tid];
                 if (n && (typeof n !== "object" || Object.keys(n).length)) rated[tid] = true;
             });
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b5-interview-me.js:148", e); }
         return rated;
     }
 
@@ -161,7 +161,7 @@
                     settled[tid] = true;
                 });
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b5-interview-me.js:164", e); }
         var phases = [], byPhase = {}, nextUnrated = null, ratedCount = 0;
         order.forEach(function (t, i) {
             var label = t.phase || "Full map";
@@ -402,25 +402,43 @@
     }
 
     function sxInterviewMeOpen(ev) {
-        var dialog = byId("interviewMeDialog");
-        var promptEl = byId("interviewMePrompt");
-        var statusEl = byId("interviewMeStatus");
+        // Trusted clicks only: programmatic opens never clobber
+        // the clipboard (prompt auto-copy rule, 2026-12-14).
+        if (ev && !ev.isTrusted) return false;
+        /* No window (Jason 2026-12-19): click copies the prompt,
+           toast confirms. MCP first: start/reuse the room and
+           copy the facilitator prompt so the chat AI drives the
+           live widgets; paste-back interview prompt is fallback
+           only. */
+        var room = window.SX && window.SX.sxSentinelRoom;
+        if (room && room.createRoomShell && room.copyPromptForAi) {
+            // Capture the pressed button now: currentTarget is gone
+            // by the async copy, and only this button may flip.
+            var pressedBtn = ev && ev.target && ev.target.closest
+                ? ev.target.closest("button") : (ev && ev.target) || null;
+            return room.createRoomShell().then(function () {
+                return room.copyPromptForAi(pressedBtn);
+            }).then(function (res) {
+                if (res && res.ok) {
+                    if (typeof sxShowStatusToast === "function")
+                        sxShowStatusToast("Interview prompt copied — paste it into your chat AI; it runs the room over MCP.");
+                    return true;
+                }
+                return sxInterviewMeCopyFallback(ev);
+            }).catch(function () { return sxInterviewMeCopyFallback(ev); });
+        }
+        return sxInterviewMeCopyFallback(ev);
+    }
+    function sxInterviewMeCopyFallback(ev) {
         var text = sxInterviewMePromptText();
-        if (promptEl) promptEl.value = text;
-        if (statusEl) {
-            statusEl.textContent = text
-                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time, naming each topic as you just talk — the AI rates from the conversation; paste the receipt back below and it applies, with a movement log and undo On Deck."
-                : "The map is still loading — try again in a moment.";
+        if (!text) {
+            if (typeof sxShowStatusToast === "function")
+                sxShowStatusToast("The map is still loading — try again in a moment.", { tone: "error" });
+            return false;
         }
-        if (dialog && typeof dialog.showModal === "function" && !dialog.open) {
-            try { dialog.showModal(); } catch (e) { dialog.setAttribute("open", ""); }
-        }
-        // Prompt auto-copy (2026-12-14, Jason): opening Interview
-        // Me generates the prompt, so it lands on the clipboard
-        // too. Trusted clicks only.
-        if (ev && ev.isTrusted && text && window.SX && window.SX.sxAutoCopyPrompt) {
-            window.SX.sxAutoCopyPrompt(text, { label: "Interview prompt", statusEl: statusEl, textarea: promptEl, copyBtn: byId("interviewMeCopy") });
-        }
+        if (window.SX && window.SX.sxAutoCopyPrompt)
+            return window.SX.sxAutoCopyPrompt(text, { label: "Interview prompt" });
+        return false;
     }
 
     function sxInterviewMeCopy() {
@@ -431,7 +449,7 @@
             if (statusEl) statusEl.textContent = "Interview prompt copied. Paste it to your AI and answer at your own pace — skip, ask, or stop anytime.";
         };
         window.SX.sxCopyPromptText(promptEl.value, promptEl).then(function (ok) {
-            if (ok) done(); else { try { promptEl.select(); } catch (e) {} }
+            if (ok) done(); else { try { promptEl.select(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b5-interview-me.js:445", e); } }
         });
     }
 
@@ -445,7 +463,7 @@
         });
         document.addEventListener("scroll", function () {
             if (__sxInterviewScrollTimer) clearTimeout(__sxInterviewScrollTimer);
-            __sxInterviewScrollTimer = setTimeout(sxInterviewMeSnapshotViewport, 250);
+            __sxInterviewScrollTimer = SexcapadesRuntime.TimerManager.setTimeout(sxInterviewMeSnapshotViewport, 250);
         }, true);
         var btn = byId("interviewMeButton");
         if (btn) {

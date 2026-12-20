@@ -108,7 +108,7 @@
                             ev.preventDefault();
                             ev.stopPropagation();
                             sxOpenProfileDetails(sxActiveProfileId(), { mode: "about" });
-                            setTimeout(() => {
+                            SexcapadesRuntime.TimerManager.setTimeout(() => {
                                 document.getElementById("profileArchetypeBtn")?.click();
                                 document.getElementById("profileArchetypeSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
                             }, 120);
@@ -634,7 +634,7 @@
                 run();
                 if (!armed) pillDone();
             };
-            if (armed && window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(doClose, 0))); else doClose();
+            if (armed && window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(() => SexcapadesRuntime.TimerManager.setTimeout(doClose, 0))); else doClose();
         }
         function sxCloseOutlinePayoff() {
             as = null, sxCloseModalDialog(e.byId("outlinePayoffDialog"));
@@ -808,7 +808,7 @@
                             const t = e?.dataset?.tooltipName;
                             if (t) return t;
                             const n = e?.getAttribute?.("aria-label") || "";
-                            return n ? n.replace(/\.(?:\s|$)[\s\S]*$/, "").replace(/\s+(?:concept line|topic symbol|branch symbol)$/i, "").trim() : String(e?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 90) || "Details";
+                            return n ? n.replace(/\.(?:\s|$)[\s\S]*$/, "").replace(/\s+(?:concept line|topic symbol|branch symbol)$/i, "").trim() : String(e?.querySelector?.("h1,h2,h3,h4")?.textContent || Array.from(e?.childNodes || []).filter(n => 3 === n.nodeType).map(n => n.textContent).join(" ") || e?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 90) || "Details";
                         }(e), r = i.definition ?? n.tooltipDefinition ?? n.uiTooltip ?? "", o = i.value ?? n.tooltipValue ?? "";
                         return {
                             name: String(a || "Details"),

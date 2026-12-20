@@ -12,7 +12,7 @@
   var revealTimer=0;
   function armReveal(ms){
     clearTimeout(revealTimer);
-    revealTimer=setTimeout(function(){
+    revealTimer=/* raw timer: must survive bfcache/pagehide — pre-runtime: shell-runtime not loaded yet */ setTimeout(function(){
       if(done)return;
       visible=true;
       overlay.hidden=false;
@@ -49,7 +49,7 @@
   }
   function dismissOverlay(holdMs){
     overlay.classList.add("is-done");
-    setTimeout(function(){overlay.hidden=true;},holdMs);
+    /* raw timer: must survive bfcache/pagehide — pre-runtime: shell-runtime not loaded yet */ setTimeout(function(){overlay.hidden=true;},holdMs);
   }
   function gatePoll(){
     var count=liveGroupCount(),pending=blitSettlePending();
@@ -72,7 +72,7 @@
     }else if(sessionMsg&&labelEl)labelEl.textContent=sessionMsg;
     var cb=sessionOnDone;sessionOnDone=null;
     if(cb)cb();
-    if(unlanded&&typeof window.__sxAutofitOnGateDismiss==="function"){try{window.__sxAutofitOnGateDismiss()}catch(e){}}
+    if(unlanded&&typeof window.__sxAutofitOnGateDismiss==="function"){try{window.__sxAutofitOnGateDismiss()}catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("shell-overlay.js:75", e); }}
     dismissOverlay(unlanded?3200:(sessionMsg?1600:380));
   }
   function finish(abort){
@@ -88,7 +88,7 @@
       gateStartedAt=Date.now();gatePollCount=0;gateUnlanded=false;
       if(labelEl)labelEl.textContent="Finishing…";
       if(finishTimer)clearInterval(finishTimer);
-      finishTimer=setInterval(gatePoll,250);
+      finishTimer=/* raw timer: must survive bfcache/pagehide — pre-runtime: shell-runtime not loaded yet; gate poll */ setInterval(gatePoll,250);
       return;
     }
     if(!abort&&!sessionBoot&&sessionMsg&&labelEl)labelEl.textContent=sessionMsg;
@@ -173,7 +173,7 @@
     pill.hidden=false;
     void pill.offsetWidth;
     pill.classList.add("is-visible");
-    tickTimer=setInterval(tick,100);
+    tickTimer=/* raw timer: must survive bfcache/pagehide — pre-runtime: shell-runtime not loaded yet */ setInterval(tick,100);
     return token;
   };
   window.__sxPillSessionFinish=function(token){

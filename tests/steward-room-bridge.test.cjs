@@ -55,7 +55,7 @@ const code = NAMES.map(n => extractFunction(src, n)).join("\n");
 function makeWorld(loaderImpl) {
     const listeners = {};
     const btn = {
-        textContent: "Open Scene Steward room",
+        textContent: "Open Steward room",
         disabled: false,
         onclick: null,
         addEventListener: (ev, fn) => { listeners[ev] = fn; },
@@ -130,7 +130,7 @@ const tick = () => new Promise(r => setImmediate(r));
         await tick(); await tick();
         assert.equal(roomOpens, 1, "queued intent opens the room exactly once when the pack lands");
         assert.equal(world.btn.disabled, false, "button restored after flush");
-        assert.equal(world.btn.textContent, "Open Scene Steward room");
+        assert.equal(world.btn.textContent, "Open Steward room");
         assert.equal(world.status.textContent, "", "status line cleared once the queued open completes");
     }
     // 2. Pack already loaded: bridge steps aside, handler owns the click.
@@ -203,7 +203,7 @@ const tick = () => new Promise(r => setImmediate(r));
         rejectLoader();
         await tick(); await tick();
         assert.equal(world.btn.disabled, false, "button stays usable after a stale failure");
-        assert.equal(world.btn.textContent, "Open Scene Steward room", "stale failure must not paint a retry label");
+        assert.equal(world.btn.textContent, "Open Steward room", "stale failure must not paint a retry label");
         assert.equal(world.status.textContent, "", "stale failure must not name itself in the status line");
     }
     // 8. A fresh click in the new visit still works after the old
@@ -256,7 +256,7 @@ const tick = () => new Promise(r => setImmediate(r));
         assert.match(roomSrc, /function mcpPanelHtml\(s\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/);
         // MCP events go through the existing focus path, outside
         // agenda still pending the host's Allow.
-        assert.match(roomSrc, /focusTopic\(topicId, \{ source: "mcp-chat", mcpSeq: seq \}\)/);
+        assert.match(roomSrc, /focusTopic\(topicId, \{ source: "mcp-chat", mcpSeq: seq, skin: ev\.skin \|\| skin \}\)/);
         assert.match(roomSrc, /"pending-allow"/);
         // Acks carry aggregate state only.
         assert.match(roomSrc, /state_text: roomStateAggregateText\(\)/);

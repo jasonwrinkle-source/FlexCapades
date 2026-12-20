@@ -4,11 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<meta content="The Sexcapades hypermap: rate 400+ kinks across 18 categories on the visual map or in the Hot list, compare profiles with a partner, and generate stories and scene guides." name="description"/>
+<meta content="An adaptive AI prompt generator that facilitates better conversations — a room where a conversation can see itself." name="description"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="2026-12-19_2023" name="sexcapades-build"/>
-<meta content="release-5.0-1219-2023" name="sexcapades-build-tag"/>
-<!-- BUILD-MANIFEST {"build": "2026-12-19_2023", "version": "5.0", "channel": "release"} -->
+<meta content="2026-12-20_0930" name="sexcapades-build"/>
+<meta content="release-5.0-1220-0930" name="sexcapades-build-tag"/>
+<!-- BUILD-MANIFEST {"build": "2026-12-20_0930", "version": "5.0", "channel": "release"} -->
 <link href="/hosted/favicon.ico" rel="icon"/>
 <title>Sex.Capades.IO</title>
 <script src="js/skin-catalog.js"></script>
@@ -43,8 +43,8 @@
 <a class="skip-link" href="#listViewDialog">Skip to Hot list</a>
 <main aria-busy="true" class="shell">
 <header class="intro">
-<h1><button aria-controls="appAboutDialog" aria-haspopup="dialog" class="app-title-button sx-brand" id="openAppAbout" type="button"><span class="sx-brand-full">Sex.Capades.IO</span><span class="sx-brand-compact">Sex*</span><span aria-hidden="true" class="sx-brand-caret">▾</span></button></h1>
-<button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" data-ui-tooltip="Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Scene Setter for agreements and scene guides, Scene Sentinel for the live plan, response form, room, safe signals and check-ins, or Scene Scribe for Literotica-style stories." id="mapListViewButton" type="button">Hypermap ▾</button>
+<h1><button aria-controls="skinMenu" aria-haspopup="menu" class="app-title-button sx-brand" id="openAppAbout" data-ui-tooltip="Choose a map. Double-click for About." type="button"><span class="sx-brand-full">Sex.Capades.IO</span><span class="sx-brand-compact">Sex*</span><span aria-hidden="true" class="sx-brand-caret">▾</span></button></h1>
+<button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" data-ui-tooltip="Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Setter for agreements and scene guides, Sentinel for the live plan, response form, room, safe signals and check-ins, or Scribe for Literotica-style stories." id="mapListViewButton" type="button">Hypermap ▾</button>
 <div class="header-center">
 <div class="header-search-row">
 <label class="search"><input name="capades-search-input" type="search" aria-controls="searchDropdown" aria-expanded="false" aria-label="Find a topic" autocomplete="off" id="searchInput" placeholder="Find a topic" role="combobox"/><span>⌕</span><div class="topic-dropdown search-dropdown" hidden="" id="searchDropdown" role="listbox"></div></label>
@@ -56,9 +56,9 @@
 </div>
 </div>
 <div class="guide-cluster" id="guideCluster">
-<!-- Avatar is a plain link to the songbook (demoted 2026-12-17: culture, not manual); Horizon ring keeps its overlay seat; the guide text is its own door -->
+<!-- Avatar click plays the verse (restored 2026-12-19 at Jason's word: music is supposed to play when he clicks YoBiche's avatar); href is the no-JS songbook fallback. Horizon ring keeps its overlay seat. -->
 <span class="guide-avatar-wrap">
-<a aria-label="Songbook — songs from the room" class="avatar-music-btn" href="/songbook/" id="sxAvatarMusicBtn" title="Songbook">
+<a aria-label="Play the verse — click YoBiche's avatar for music" class="avatar-music-btn" href="/songbook/" id="sxAvatarMusicBtn" title="Play the verse">
 <img alt='Yolanda "Yo" Biche — close-up of her smiling face, one paw raised in a wave' decoding="async" src="images/img-0.webp"/>
 </a>
 <svg aria-label="Open Charted details" class="horizon-ring horizon-ring-interactive" id="headerHorizonRing" role="button" tabindex="0" viewbox="0 0 108 108">
@@ -96,7 +96,7 @@
 <p hidden="" id="glanceSummary"></p>
 </div>
 <div aria-label="At a glance rating totals and guide" class="glance-numbers-popover" hidden="" id="glanceNumbersPopover" role="dialog">
-<div class="glance-popover-head"><strong title="Touch a number for the full topic list." data-ui-tooltip="Touch a number for the full topic list.">At a glance</strong><button aria-label="Close at a glance" class="glance-popover-close" id="closeGlanceNumbers" type="button">×</button></div>
+<div class="glance-popover-head"><strong data-ui-tooltip="Touch a number for the full topic list.">At a glance</strong><button aria-label="Close at a glance" class="glance-popover-close" id="closeGlanceNumbers" type="button">×</button></div>
 <div class="glance-ring-summary" id="glanceRingSummary"></div>
 <a class="glance-guide-link" href="/hosted/companion.html" rel="noopener" target="_blank">Open the Capades Companion</a>
 </div>

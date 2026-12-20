@@ -84,7 +84,7 @@
       var MAP_FILES;
       if (skinPrefix === 'sex' || !SKIN_FACTS[skinPrefix]) {
         MAP_FILES = {
-          unrated: { svgz: '/hosted/guide-assets/unrated-map.svgz', lowres: '/hosted/guide-assets/unrated-map-thumb.png', hires: '/hosted/guide-assets/unrated-map-full.png' },
+          unrated: { svgz: '/hosted/assets/sample-maps/unrated-map.svgz', lowres: '/hosted/guide-assets/unrated-map-thumb.png', hires: '/hosted/guide-assets/unrated-map-full.png' },
           adam: { svgz: '/hosted/assets/sample-maps/adam-map.svgz', lowres: '/hosted/assets/sample-maps/adam-map-lowres.png', hires: '/hosted/assets/sample-maps/adam-map-hires.png' }
         };
       } else {
@@ -188,6 +188,41 @@
 
       var anchorToPage = {
         'contents':1,
+        'manual-summary':'views',
+        'view-help':'views',
+        'view-hot-list':'views',
+        'view-hot-list-interview':'views',
+        'view-hot-list-rating':'views',
+        'view-hypermap':'views',
+        'view-hypermap-find-topic':'views',
+        'view-hypermap-map':'views',
+        'view-hypermap-profiles':'views',
+        'view-hypermap-toolbar':'views',
+        'view-paste-back':'views',
+        'view-scribe':'views',
+        'view-scribe-discussion':'views',
+        'view-scribe-length':'views',
+        'view-selector':'views',
+        'view-sentinel':'views',
+        'view-sentinel-connect-ai':'views',
+        'view-sentinel-gibberwear':'views',
+        'view-sentinel-guide-drawer':'views',
+        'view-sentinel-pole-reasons':'views',
+        'view-sentinel-qr':'views',
+        'view-sentinel-room':'views',
+        'view-sentinel-room-controls':'views',
+        'view-sentinel-widget':'views',
+        'view-setter':'views',
+        'view-setter-agenda':'views',
+        'view-setter-compare-settings':'views',
+        'view-setter-discussion-source':'views',
+        'view-setter-documents':'views',
+        'view-setter-ground-rules':'views',
+        'view-setter-length':'views',
+        'view-stager':'views',
+        'view-stager-casting':'views',
+        'view-stager-profiles':'views',
+        'view-stager-room':'views',
         'contents-title':1,
         'find-your-people':'community',
         'find-your-people-title':'community',

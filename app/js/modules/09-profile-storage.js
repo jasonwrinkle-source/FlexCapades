@@ -7,7 +7,9 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 16;
+  var PROFILE_STORAGE_VERSION = 18;
+  window.SX.sxMigrateBatch6 = sxMigrateBatch6;
+  window.SX.sxMigrateBatch4 = sxMigrateBatch4;
   window.SX.sxMigrateBatch3 = sxMigrateBatch3;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
@@ -23,6 +25,12 @@ window.SX.sxInit(function () {
 
   var storageEverLoaded = false;
   var isRestoring = false;
+  // Restore fail-safe (2026-12-20 Quest banner): a profile that fails
+  // to restore stays in storage untouched. saveNow must never prune
+  // it just because it is not open, and the bottom restore prompt
+  // must not re-offer what the banner already reported.
+  var failedRestoreIds = {};
+  var restoreAttempted = false;
 
   function migrateStoredProfilePayload(payload) {
     if (!payload || typeof payload !== "object") return payload;
@@ -1139,6 +1147,26 @@ window.SX.sxInit(function () {
         }
         payload.v = 16;
       }
+      if (v === 16) {
+        for (const entry of Object.values(payload.profiles || {})) {
+          const profile = entry && entry.data && typeof entry.data === "object" ? entry.data : entry;
+          if (!profile || typeof profile !== "object") continue;
+          const records = Array.isArray(profile.droppedKeys) ? profile.droppedKeys : [];
+          sxMigrateBatch6(profile, [], records);
+          if (records.length) profile.droppedKeys = records;
+        }
+        payload.v = 17;
+      }
+      if (v === 17) {
+        for (const entry of Object.values(payload.profiles || {})) {
+          const profile = entry && entry.data && typeof entry.data === "object" ? entry.data : entry;
+          if (!profile || typeof profile !== "object") continue;
+          const records = Array.isArray(profile.droppedKeys) ? profile.droppedKeys : [];
+          sxMigrateBatch4(profile, [], records);
+          if (records.length) profile.droppedKeys = records;
+        }
+        payload.v = 18;
+      }
       v = payload.v;
     }
     return payload;
@@ -1225,9 +1253,230 @@ window.SX.sxInit(function () {
     if (touched) profile.taxonomyVersion = "2026-12-19.1";
   }
 
+  // Batch 6 shares one migration between local storage and file imports.
+  function sxMigrateBatch6(profile, parked, dropped) {
+    if (!profile || typeof profile !== "object" || profile.taxonomyVersion >= "2026-12-20.1") return;
+    const labels = {
+      "xfa0005": "The evidence question",
+      "xfa0006": "Purity of the fast",
+      "xfa0007": "Dry fasting",
+      "xfa0010": "Cadence & duration",
+      "xfa0013": "Autophagy timing",
+      "xfa0017": "Sex, cycle & life-stage",
+      "xfa0019": "Refeeding syndrome risk",
+      "xfa0025": "The shape of hunger",
+      "xfa0030": "What breaks a fast?",
+      "xfa0033": "Sleep and the fast",
+      "xfl0012": "Scribe",
+      "xfl0017": "The veil",
+      "xfl0019": "Analytics",
+      "xfl0020": "The gate",
+      "xfl0024": "The guide's shape",
+      "xfl0025": "The DJ view",
+      "xfl0027": "The civilizational octad",
+      "xfl0028": "Who sees what",
+      "xfl0030": "Branch ratings and limits",
+      "xli0007": "African American English",
+      "xli0013": "Bilingual minds",
+      "xli0015": "Revival",
+      "xli0019": "Dead languages",
+      "xli0022": "Emoji",
+      "xli0029": "Immersion vs grammar-first",
+      "xli0033": "Animal & AI language",
+      "xli0034": "Sign languages",
+      "xli0036": "Are there true universals?",
+      "xli0038": "What counts as a language?",
+      "xli0039": "Can a native speaker be wrong?",
+      "xoi0001": "Tenure",
+      "xoi0007": "Generations",
+      "xoi0009": "Care provision",
+      "xoi0011": "Daily transport",
+      "xoi0018": "Household labor",
+      "xoi0019": "Provisioning",
+      "xoi0028": "Food pattern",
+      "xoi0032": "Mutual aid",
+      "xph0001": "The Agrippan Trilemma",
+      "xph0002": "Epistemic Grounds",
+      "xph0004": "The Mind-Body Ontology Matrix",
+      "xph0005": "Free Will & Agency",
+      "xph0009": "Meta-Ethics Compass",
+      "xph0013": "The Four Theories of Justice",
+      "xph0016": "Scope of Moral Circle",
+      "xph0019": "Logic & Paradox",
+      "xph0022": "Leading Neural Theory",
+      "xph0024": "God and the supernatural",
+      "xte0022": "Hard Atoms vs. Digital Bits",
+      "xte0024": "AI Governance & Safety",
+      "xte0034": "Energy and climate cost of compute",
+      "xte0035": "Moral status of machine minds",
+      "xte0036": "Speech and moderation",
+      "xte0037": "Government backdoors",
+      "xte0038": "AI weapons and military use",
+      "xte0039": "Algorithmic management at work",
+      "xte0040": "Platform power and antitrust",
+      "xvo0006": "Breadth",
+      "xvo0007": "Workplace",
+      "xvo0014": "Work Models",
+      "xvo0025": "Pay Transparency & Spread",
+      "xvo0031": "Mentoring the next generation",
+      "xvo0032": "Prestige of the field",
+      "xvo0036": "Autonomy at work",
+      "xvo0037": "Creative freedom",
+      "xvo0038": "Phased retirement"
+    };
+    const own = (map, id) => map && typeof map === "object" && Object.prototype.hasOwnProperty.call(map, id);
+    let touched = false;
+    function archive(id, section, value) {
+      touched = true;
+      const same = r => r && r.key === id && r.section === section && JSON.stringify(r.value) === JSON.stringify(value);
+      if (!parked.some(same) && !dropped.some(same))
+        dropped.push({ key: id, section, value, kind: "superseded", label: labels[id] || (id === "xfl0023" ? "Roster hosting" : "Eastern stacks") });
+    }
+    // Named flanks survive a dropped abstention. A line coordinate
+    // belongs to the old three-point scale and cannot be reinterpreted.
+    for (const [id, key] of [["xfl0023", "dont-care"], ["xfl0026", "not-my-question"]]) {
+      for (const section of ["ratings", "actualRatings"]) {
+        const map = profile[section];
+        if (!own(map, id)) continue;
+        const prior = map[id], clean = {};
+        for (const side of ["advocacy", "receptivity"]) {
+          const bag = prior && prior[side];
+          if (!bag || typeof bag !== "object" || own(bag, "line")) continue;
+          const next = {...bag};
+          delete next[key];
+          delete next.intensity;
+          const values = Object.values(next).filter(Number.isFinite);
+          if (values.length) clean[side] = {...next, intensity: Math.max(...values.map(Math.abs))};
+        }
+        archive(id, section, prior);
+        if (Object.keys(clean).length) map[id] = clean;
+        else delete map[id];
+      }
+    }
+    function move(map, section) {
+      for (const id of Object.keys(labels)) {
+        if (!own(map, id)) continue;
+        archive(id, section, map[id]);
+        delete map[id];
+      }
+    }
+    for (const section of ["ratings", "actualRatings", "ratingSources", "annotations", "notes", "noteShared",
+      "fantasyOnly", "alreadyTried", "profileReasonWeights", "reasonWeights"]) move(profile[section], section);
+    const history = profile.conversationHistory;
+    if (history) {
+      for (const section of ["entries", "futureQuestions"]) {
+        if (!Array.isArray(history[section])) continue;
+        history[section] = history[section].filter(entry => {
+          if (!entry || !own(labels, entry.topic)) return true;
+          archive(entry.topic, "conversationHistory." + section, entry);
+          return false;
+        });
+      }
+      move(history.fatigue, "conversationHistory.fatigue");
+    }
+    move(profile.conversationFatigue && profile.conversationFatigue.topics, "conversationFatigue.topics");
+    if (touched) profile.taxonomyVersion = "2026-12-20.1";
+  }
+
+  // Batch 4 (Jason rulings 2026-12-20): Theorica/Experi/Matter/Quanta
+  // questions whose meaning changed, split, or retired. Old answers
+  // archive whole; split children and reframed questions start blank.
+  // Never infer, divide, or reinterpret a prior rating. A-class
+  // wording-only and K-class kept topics are not listed and survive.
+  function sxMigrateBatch4(profile, parked, dropped) {
+    if (!profile || typeof profile !== "object" || profile.taxonomyVersion >= "2026-12-20.2") return;
+    const labels = {
+      "xth0001": "Foundations of Mathematics: schools",
+      "xth0006": "Infinity",
+      "xth0034": "One true mathematics or many?",
+      "xth0037": "Adopting New Axioms Beyond ZFC",
+      "xth0071": "What Do Gödel's Incompleteness Theorems Mean?",
+      "xth0017": "Computer Proof",
+      "xth0019": "Axiom of Choice (AC) Stance",
+      "xth0025": "Hardy's stance",
+      "xth0050": "AI & Automated Theorem Proving in Pure Math",
+      "xth0063": "Classical Manifolds vs. Noncommutative & Synthetic Metric Spaces",
+      "xth0073": "Authorship & Credit in Collaboration",
+      "xth0032": "Can mathematics be revised?",
+      "xth0021": "Proof",
+      "xth0013": "The Quadrivium of Pure Mathematics",
+      "xex0034": "How Experiments End (Closure Criterion)",
+      "xex0008": "The Four Detection Modalities",
+      "xex0014": "Null Results",
+      "xex0025": "Collaboration",
+      "xex0059": "Dark Matter Search Complementarity Strategy",
+      "xex0013": "Discovery standard",
+      "xex0017": "Anomaly status",
+      "xex0026": "Credit",
+      "xex0051": "Commissioning Risk & Schedule Philosophy",
+      "xex0032": "Big Science funding",
+      "xma0003": "TRL horizon",
+      "xma0037": "Critical Minerals & Material Circularity Constraint",
+      "xma0006": "Miniaturization",
+      "xma0039": "Integrated Frequency Combs & Thin-Film Lithium Niobate Photonics",
+      "xma0011": "Expectations",
+      "xma0013": "Fusion",
+      "xma0014": "Baseload",
+      "xma0031": "Nuclear waste, safety, and proliferation",
+      "xma0057": "Solid-State Cooling & Waste-Heat Recovery (Thermoelectrics & Caloric Materials)",
+      "xma0018": "2D materials",
+      "xma0022": "Semiconductors",
+      "xma0024": "Medical physics",
+      "xma0028": "Intellectual property",
+      "xma0012": "Energy",
+      "xma0001": "Applied goal",
+      "xqa0003": "Measurement",
+      "xqa0005": "Bell's theorem",
+      "xqa0033": "Can your interpretation be tested?",
+      "xqa0007": "Spacetime",
+      "xqa0008": "Supersymmetry (SUSY) Stance",
+      "xqa0011": "Ambition",
+      "xqa0045": "Cosmic Censorship Conjecture (Weak & Strong)",
+      "xqa0012": "Cosmic origin",
+      "xqa0018": "Time",
+      "xqa0026": "Black hole information",
+      "xqa0058": "Mechanism of Color Confinement in QCD",
+      "xqa0063": "Non-Empirical Theory Assessment vs. Strict Falsifiability",
+      "xqa0009": "Singularities",
+      "xqa0065": "Toy Models vs. Realistic Complexity & Analytic vs. Symbolic Tools",
+      "xqa0016": "Universes"
+    };
+    const own = (map, id) => map && typeof map === "object" && Object.prototype.hasOwnProperty.call(map, id);
+    let touched = false;
+    function archive(id, section, value) {
+      touched = true;
+      const same = r => r && r.key === id && r.section === section && JSON.stringify(r.value) === JSON.stringify(value);
+      if (!parked.some(same) && !dropped.some(same))
+        dropped.push({ key: id, section, value, kind: "superseded", label: labels[id] });
+    }
+    function move(map, section) {
+      for (const id of Object.keys(labels)) {
+        if (!own(map, id)) continue;
+        archive(id, section, map[id]);
+        delete map[id];
+      }
+    }
+    for (const section of ["ratings", "actualRatings", "ratingSources", "annotations", "notes", "noteShared",
+      "fantasyOnly", "alreadyTried", "profileReasonWeights", "reasonWeights"]) move(profile[section], section);
+    const history = profile.conversationHistory;
+    if (history) {
+      for (const section of ["entries", "futureQuestions"]) {
+        if (!Array.isArray(history[section])) continue;
+        history[section] = history[section].filter(entry => {
+          if (!entry || !own(labels, entry.topic)) return true;
+          archive(entry.topic, "conversationHistory." + section, entry);
+          return false;
+        });
+      }
+      move(history.fatigue, "conversationHistory.fatigue");
+    }
+    move(profile.conversationFatigue && profile.conversationFatigue.topics, "conversationFatigue.topics");
+    if (touched) profile.taxonomyVersion = "2026-12-20.2";
+  }
+
   function readStoredProfilePayload() {
     try {
-      var stored = localStorage.getItem(storageKey);
+      var stored = SexcapadesRuntime.Storage.local.get(storageKey);
       return migrateStoredProfilePayload((stored && JSON.parse(stored)) || null);
     } catch (error) {
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
@@ -1241,7 +1490,7 @@ window.SX.sxInit(function () {
   }
 
   function readRememberFlag() {
-    try { return localStorage.getItem(rememberFlagKey) === "1"; }
+    try { return SexcapadesRuntime.Storage.local.get(rememberFlagKey) === "1"; }
     catch (error) {
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
       return false;
@@ -1252,8 +1501,8 @@ window.SX.sxInit(function () {
     try {
       // "0" records an explicit opt-out so a first-run default (below)
       // never overrides a user who deliberately turned remembering off.
-      if (on) localStorage.setItem(rememberFlagKey, "1");
-      else localStorage.setItem(rememberFlagKey, "0");
+      if (on) SexcapadesRuntime.Storage.local.set(rememberFlagKey, "1");
+      else SexcapadesRuntime.Storage.local.set(rememberFlagKey, "0");
     } catch (error) {
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
     }
@@ -1264,7 +1513,7 @@ window.SX.sxInit(function () {
       try { SexcapadesRuntime.TimerManager.clear(saveTimer); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("timer-clear", error); }
       saveTimer = null;
     }
-    try { localStorage.removeItem(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+    try { SexcapadesRuntime.Storage.local.remove(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
     writeRememberFlag(false);
   }
 
@@ -1300,11 +1549,11 @@ window.SX.sxInit(function () {
     close.focus({ preventScroll: true });
   }
 
-  function showRestoreError(failedCount) {
-    rememberEnabled = false;
-    writeRememberFlag(false);
-    var control = checkbox();
-    if (control) control.checked = false;
+  function showRestoreError(failedCount, details) {
+    // Do NOT turn Remember off here: that rewrote the user's flag,
+    // made the bottom "Found N saved profiles" prompt re-offer the
+    // same failed restore, and hid the real error. The stored copy
+    // is preserved by failedRestoreIds in saveNow.
     if (SexcapadesRuntime.DOM.byId("rememberProfilesRestoreError")) return;
 
     var banner = document.createElement("aside");
@@ -1317,7 +1566,10 @@ window.SX.sxInit(function () {
     title.style.cssText = "display:block;font-size:20px;margin-bottom:4px;";
     title.textContent = "Saved profiles could not be restored";
     var message = document.createElement("span");
-    message.textContent = failedCount + (failedCount === 1 ? " saved profile" : " saved profiles") + " on this device could not be restored. Nothing was deleted. Check the error log for the detail, and keep any open profiles exported before leaving.";
+    message.textContent = failedCount + (failedCount === 1 ? " saved profile" : " saved profiles") + " on this device could not be restored. Nothing was deleted; the saved copy stays on this device. Keep any open profiles exported before leaving.";
+    var detail = document.createElement("span");
+    detail.style.cssText = "display:block;margin-top:6px;font-size:13px;font-weight:400;opacity:.92;word-break:break-word;";
+    detail.textContent = "Detail: " + ((details && details.length) ? details.join(" · ") : "unknown restore error (see error log)");
     var close = document.createElement("button");
     close.type = "button";
     close.setAttribute("aria-label", "Dismiss restore error");
@@ -1327,6 +1579,7 @@ window.SX.sxInit(function () {
 
     banner.appendChild(title);
     banner.appendChild(message);
+    banner.appendChild(detail);
     banner.appendChild(close);
     document.body.appendChild(banner);
     close.focus({ preventScroll: true });
@@ -1336,7 +1589,7 @@ window.SX.sxInit(function () {
     try {
       var api = profilesApi();
       var activeId = api && typeof api.getActiveId === "function" ? api.getActiveId() : null;
-      localStorage.setItem(storageKey, JSON.stringify({
+      SexcapadesRuntime.Storage.local.set(storageKey, JSON.stringify({
         v: PROFILE_STORAGE_VERSION,
         savedAt: Date.now(),
         activeProfileId: activeId,
@@ -1363,6 +1616,7 @@ window.SX.sxInit(function () {
 
       if (storageEverLoaded) {
         Object.keys(storedProfiles).forEach(function (profileId) {
+          if (failedRestoreIds[profileId]) return; // unrestored != deleted
           if (!Object.prototype.hasOwnProperty.call(currentProfiles, profileId)) {
             delete storedProfiles[profileId];
             changed = true;
@@ -1427,7 +1681,7 @@ window.SX.sxInit(function () {
     });
     if (count) {
       try {
-        localStorage.setItem(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
+        SexcapadesRuntime.Storage.local.set(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
       } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); return 0; }
       syncSavedMenu();
     }
@@ -1456,49 +1710,89 @@ window.SX.sxInit(function () {
      view was re-entered. Await every import, THEN activate: the
      activation re-opens an already-open Hot List for the restored
      profile, so ratings display without re-entering the view. */
+  function restoreErrorText(error) {
+    return String((error && error.message) || error || "unknown error").slice(0, 240);
+  }
+
+  // Second-chance restore: strip the sections most likely to throw
+  // in ingest (imported children, local topics, history, loader
+  // state) and retry with identity + ratings + notes intact. The
+  // stored original is never modified; a successful fallback still
+  // counts as restored, and saveNow then rewrites from the live
+  // profile. Ratings are never invented or reinterpreted here.
+  function sanitizedRestoreData(data) {
+    var copy = JSON.parse(JSON.stringify(data));
+    delete copy.importedChildren;
+    delete copy.localTopics;
+    delete copy.conversationHistory;
+    delete copy.conversationFatigue;
+    delete copy.loaderState;
+    delete copy.importAttention;
+    delete copy.blind; // a stored reveal flag must not block local restore
+    if (!copy.ratings || typeof copy.ratings !== "object" || Array.isArray(copy.ratings)) copy.ratings = {};
+    return copy;
+  }
+
   async function loadStoredProfiles() {
     var api = profilesApi();
     if (!api || !api.importData) {
-      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profiles could not be restored: the profile store is unavailable."));
-      showRestoreError(1);
+      var unavailable = new Error("Stored profiles could not be restored: the profile store is unavailable.");
+      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", unavailable);
+      showRestoreError(1, [restoreErrorText(unavailable)]);
       return 0;
     }
     if (isRestoring) return 0;
     isRestoring = true;
+    restoreAttempted = true;
     var loaded = 0;
     var failed = 0;
+    var details = [];
     var restoredIds = [];
     try {
       var payload = readStoredProfilePayload();
       var storedProfiles = (payload && payload.profiles) || {};
       var preferredActiveId = (payload && payload.activeProfileId) || null;
       try {
-        var rawStored = localStorage.getItem(storageKey);
+        var rawStored = SexcapadesRuntime.Storage.local.get(storageKey);
         if (rawStored) JSON.parse(rawStored);
       } catch (error) {
         if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
         failed++;
+        details.push(restoreErrorText(error));
       }
       for (const profileId of Object.keys(storedProfiles)) {
         var entry = storedProfiles[profileId];
         var data = entry && typeof entry === "object" && "data" in entry ? entry.data : entry;
-        if (!data) {
+        if (!data || typeof data !== "object") {
           failed++;
+          failedRestoreIds[profileId] = true;
+          details.push(profileId + ": no data to restore");
           if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profile " + profileId + " has no data to restore."));
           continue;
         }
-        try {
-          var imported = await api.importData(profileId, data, { rememberRestore: true });
-          if (imported) {
-            loaded++;
-            restoredIds.push(typeof imported === "string" ? imported : profileId);
-          } else {
-            failed++;
-            if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profile " + profileId + " could not be restored (importData returned false)."));
+        var imported = null;
+        var lastError = null;
+        // Attempt 1 as stored; attempt 2 after a beat (skin/importers
+        // may still be settling on first load); attempt 3 sanitized.
+        for (var attempt = 0; attempt < 3 && !imported; attempt++) {
+          try {
+            if (attempt === 1) await new Promise(function (resolve) { SexcapadesRuntime.TimerManager.setTimeout(resolve, 1200); });
+            imported = await api.importData(profileId, attempt === 2 ? sanitizedRestoreData(data) : data, { rememberRestore: true });
+            if (!imported) lastError = new Error("importData returned false");
+          } catch (error) {
+            lastError = error;
+            if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error);
           }
-        } catch (error) {
+        }
+        if (imported) {
+          loaded++;
+          delete failedRestoreIds[profileId];
+          restoredIds.push(typeof imported === "string" ? imported : profileId);
+        } else {
           failed++;
-          if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error);
+          failedRestoreIds[profileId] = true;
+          details.push((data.profileName || profileId) + ": " + restoreErrorText(lastError));
+          if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profile " + profileId + " could not be restored: " + restoreErrorText(lastError)));
         }
       }
 
@@ -1513,7 +1807,7 @@ window.SX.sxInit(function () {
         }
       }
 
-      if (failed) showRestoreError(failed);
+      if (failed) showRestoreError(failed, details);
       return loaded;
     } finally {
       isRestoring = false;
@@ -1619,7 +1913,7 @@ window.SX.sxInit(function () {
     if (first) first.focus({ preventScroll: true });
   }
 
-  function loadOneSavedProfile(profileId) {
+  async function loadOneSavedProfile(profileId) {
     var api = profilesApi();
     if (!api || !api.importData) return;
     var stored = readStoredProfiles();
@@ -1629,7 +1923,8 @@ window.SX.sxInit(function () {
     if (!data) return;
     var result = null;
     try {
-      result = api.importData(profileId, data, {autoSelect: !0, rememberRestore: true});
+      result = await api.importData(profileId, data, {autoSelect: !0, rememberRestore: true});
+      if (!result) result = await api.importData(profileId, sanitizedRestoreData(data), {autoSelect: !0, rememberRestore: true});
     } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error); }
     closeSavedMenu();
     var addMenu = SexcapadesRuntime.DOM.byId("profileAddMenu");
@@ -1637,9 +1932,12 @@ window.SX.sxInit(function () {
     var addButton = document.querySelector("[data-add-profile]");
     if (addButton) addButton.setAttribute("aria-expanded", "false");
     if (!result) {
+      failedRestoreIds[profileId] = true;
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Saved profile " + profileId + " could not be loaded (importData returned false)."));
+      showRestoreError(1, [profileId + ": importData returned false"]);
       return;
     }
+    delete failedRestoreIds[profileId];
     var loadedId = typeof result === "string" ? result : profileId;
     var tab = document.querySelector('[data-view="' + loadedId + '"]');
     if (tab) tab.click();
@@ -1652,9 +1950,9 @@ window.SX.sxInit(function () {
     delete stored[profileId];
     try {
       if (Object.keys(stored).length) {
-        localStorage.setItem(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
+        SexcapadesRuntime.Storage.local.set(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
       } else {
-        localStorage.removeItem(storageKey);
+        SexcapadesRuntime.Storage.local.remove(storageKey);
       }
     } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
     syncSavedMenu();
@@ -1742,7 +2040,7 @@ window.SX.sxInit(function () {
         loadStoredProfiles();
         saveNow();
       } else {
-        try { localStorage.removeItem(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+        try { SexcapadesRuntime.Storage.local.remove(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
         if (saveTimer) {
           try { SexcapadesRuntime.TimerManager.clear(saveTimer); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("timer-clear", error); }
           saveTimer = null;
@@ -1752,7 +2050,7 @@ window.SX.sxInit(function () {
     suppressRememberChange = true;
     control.checked = false;
     var storedRememberFlag = null;
-    try { storedRememberFlag = localStorage.getItem(rememberFlagKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+    try { storedRememberFlag = SexcapadesRuntime.Storage.local.get(rememberFlagKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
     if (storedRememberFlag === null) {
       // M1 (usability Wave 1A): first run on this device — remember by
       // default so anonymous and sample-profile ratings survive a reload
@@ -1803,7 +2101,7 @@ window.SX.sxInit(function () {
     }, 2000);
 
     SexcapadesRuntime.TimerManager.setTimeout(function () {
-      if (rememberEnabled) return;
+      if (rememberEnabled || restoreAttempted) return;
       var count = Object.keys(readStoredProfiles()).length;
       if (count > 0 && !SexcapadesRuntime.DOM.byId("rememberProfilesPrompt")) {
         var prompt = document.createElement("div");

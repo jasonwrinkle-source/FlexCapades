@@ -8,7 +8,7 @@ const nodes = new Map();
 function node(id) {
   if (!nodes.has(id)) {
     const el = {value:'',checked:false,disabled:false,hidden:false,selectedIndex:-1,children:[],listeners:{},attrs:{},showModalCalls:0,replaceChildren(){this.children=[];},appendChild(x){this.children.push(x);},addEventListener(k,v){this.listeners[k]=v;},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},hasAttribute(k){return k in this.attrs;},click(){if(typeof this.onclick==='function')this.onclick();}};
-    // #stewardRoom is a card inside Scene Sentinel (merged
+    // #stewardRoom is a card inside Sentinel (merged
     // 2026-12-12), NOT a <dialog> or view, so it must NOT expose
     // showModal()/close() in the mock either.
     if (id !== 'stewardRoom') {
@@ -191,11 +191,11 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  const tailHtml = fs.readFileSync('app/html/09-tail.html', 'utf8');
  assert.doesNotMatch(tailHtml, /data-view-target="steward"/);
  assert.match(tailHtml, /data-view-target="safety"/);
- // The view selector lists Scribe as "Scene Scribe" (label only — the
+ // The view selector lists Scribe as "Scribe" (label only — the
  // view id, functions, and files are still "scribe").
- assert.match(tailHtml, /data-tooltip-name="Scene Scribe"/);
- assert.match(tailHtml, />Scene Scribe<\/strong>/); // W1B-3: view menu items carry name in <strong> + subtitle <small>
- assert.doesNotMatch(tailHtml, /data-tooltip-name="Scribe"/);
+ assert.match(tailHtml, /data-tooltip-name="Scribe"/);
+ assert.match(tailHtml, />Scribe<\/strong>/); // W1B-3: view menu items carry name in <strong> + subtitle <small>
+ assert.doesNotMatch(tailHtml, /data-tooltip-name="Scene Scribe"/);
  assert.match(html, /<section aria-labelledby="stewardRoomTitle" class="safety-card" id="stewardRoom">/);
  assert.doesNotMatch(html, /<dialog id="stewardRoom"/);
  assert.ok(html.indexOf('id="safetyDialog"') < html.indexOf('id="stewardRoom"') && html.indexOf('id="stewardRoom"') < html.indexOf('id="sceneScoutDialog"'), 'room card lives inside Sentinel');
@@ -213,15 +213,15 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.match(viewNavMenu, /sxOpenSteward = goSteward/);
  assert.match(viewNavMenu, /async function goSteward/);
  // One profile is enough for all scene views — Setter,
- // Scribe, and Scene Sentinel — with no special case by count; zero
+ // Scribe, and Sentinel — with no special case by count; zero
  // profiles is enough too (reworked 2026-12-07: the views talk about
  // the map itself, with no per-view profile-count gate at all). The
- // current-view label for Scribe is "Scene Scribe".
+ // current-view label for Scribe is "Scribe".
  assert.doesNotMatch(viewNavMenu, /Requires at least 1 profile/);
  assert.doesNotMatch(viewNavMenu, /getMultiSelectCount/);
  assert.match(viewNavMenu, /no per-view profile-count gates/);
  assert.doesNotMatch(viewNavMenu, /Requires 2 or more profiles/);
- assert.match(viewNavMenu, /return "Scene Scribe"/);
+ assert.match(viewNavMenu, /return "Scribe"/);
  // The Setter stores a scene guide and builds negotiation data for a
  // single profile; the Steward room export allows one participant.
  // The Setter's AI guide buttons also accept one profile.
@@ -236,8 +236,8 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  // participants separation: archetype voices are not missing people).
  assert.match(byokSrc, /if \(!prompt \|\| \(!isMapTalkGenerate && \(!ids \|\| ids\.length < 1\)\)\) \{/);
  assert.match(byokSrc, /var isMapTalkGenerate = typeof window\.SX\.sxZeroProfileActive === "function" && window\.SX\.sxZeroProfileActive\(\);/);
- assert.match(byokSrc, /Please select at least one profile in Scene Setter first/);
- assert.doesNotMatch(byokSrc, /at least two profiles in Scene Setter/);
+ assert.match(byokSrc, /Please select at least one profile in Setter first/);
+ assert.doesNotMatch(byokSrc, /at least two profiles in Setter/);
  assert.doesNotMatch(byokSrc, /ids\.length < 2/);
  // The Setter dialog itself opens for one profile: its participant
  // resolution, early return, checklist save, chip visibility, and
@@ -249,7 +249,7 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  assert.match(exportDlgSrc, /if \(t\.length < 1\) return void sxShowStatusToast\(/, "no participants is a visible message, never a silent refusal");
  assert.match(exportDlgSrc, /if \(curIds\.length < 1\) return;/);
  const sheetSrc = fs.readFileSync('app/js/modules/06d-profile-sheet.js', 'utf8');
- // #openNegotiation stays hidden on the hypermap toolbar (owner-ordered button removal); Scene Setter opens via the View menu.
+ // #openNegotiation stays hidden on the hypermap toolbar (owner-ordered button removal); Setter opens via the View menu.
  assert.match(sheetSrc, /b && \(b\.hidden = !0\);/);
  const compatSrc = fs.readFileSync('app/js/modules/05-compatibility.js', 'utf8');
  assert.match(compatSrc, /const ids = String\(e\.byId\("negotiationDialog"\)\?\.dataset\.participants \|\| ""\)\.split\(","\)\.filter\(Boolean\);\n            if \(ids\.length < 1\) return;/);

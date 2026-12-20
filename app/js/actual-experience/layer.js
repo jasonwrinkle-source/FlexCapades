@@ -73,7 +73,7 @@
             !(options.allowedIds instanceof Set) || typeof options.passesVeil !== "function") return {};
         const out = {};
         for (const [id,value] of Object.entries(actual)) {
-            try { if (options.allowedIds.has(id) && options.passesVeil(id) === true) out[id] = value; } catch (_) {}
+            try { if (options.allowedIds.has(id) && options.passesVeil(id) === true) out[id] = value; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("layer.js:76", _); }
         }
         return out;
     }

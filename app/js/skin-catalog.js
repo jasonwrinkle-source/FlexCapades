@@ -72,13 +72,15 @@
     if (host === "flex.capades.io" || host === "www.flex.capades.io" || host === "capades.io" || host === "www.capades.io") return "flexcapades";
     var prefix = /\.capades\.io$/.test(host) ? host.split(".")[0] : "";
     if (prefix && HOSTNAME_TO_SKIN[prefix]) return HOSTNAME_TO_SKIN[prefix];
-    return "sexcapades";
+    // Unknown/new host (e.g. philia.capades.io before its skin exists):
+    // default Flexcapades, not Sexcapades (Jason, 2026-12-20).
+    return "flexcapades";
   }
 
   function skinPrefixFor(skinId) {
     var sid = String(skinId || "");
     if (SKIN_TO_PREFIX[sid]) return SKIN_TO_PREFIX[sid];
-    return "sex";
+    return "flex";
   }
 
   function skinFromUrl() {
@@ -86,7 +88,7 @@
       if (typeof location === "undefined") return null;
       var q = new URLSearchParams(location.search || "").get("skin");
       if (q && SKINS[q]) return q;
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("skin-catalog.js:89", _); }
     return null;
   }
 
@@ -139,7 +141,7 @@
       } else {
         document.title = domain + " \u2014 " + s.name;
       }
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("skin-catalog.js:142", _); }
   }
 
   // Preload link injector: injects link rel="preload" for non-default skin taxonomy
@@ -147,7 +149,7 @@
     try {
       if (typeof document === "undefined") return;
       var host = (location.hostname || "").toLowerCase();
-      var sid = skinFromUrl() || (/\.capades\.io$/.test(host) ? HOSTNAME_TO_SKIN[host.split(".")[0]] : null);
+      var sid = skinFromUrl() || skinForHostname(host);
       if (sid && sid !== "sexcapades") {
         var l = document.createElement("link");
         l.rel = "preload";
@@ -156,7 +158,7 @@
         l.crossOrigin = "anonymous";
         document.head.appendChild(l);
       }
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("skin-catalog.js:159", _); }
   }
 
   // Export onto window and window.SX (early scripts such as skin-loader.js

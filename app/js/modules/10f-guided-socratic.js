@@ -772,12 +772,12 @@
           reject(te);
         };
       });
-      timeoutPromise.catch(function () {});
-      var timer = setTimeout(function () { if (fireTimeout) fireTimeout(); }, timeoutMs);
+      timeoutPromise.catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10f-guided-socratic.js:775", e); });
+      var timer = /* raw timer: must survive bfcache/pagehide — watchdog: questioner timeout */ setTimeout(function () { if (fireTimeout) fireTimeout(); }, timeoutMs);
       $("gsStatus").textContent = "Waiting for the questioner…";
       try {
         var keyPromise = Promise.resolve(core.resolveApiKey(null, begun.request.provider));
-        keyPromise.catch(function () {});
+        keyPromise.catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10f-guided-socratic.js:780", e); });
         var apiKey = await Promise.race([keyPromise, timeoutPromise]);
         // Egress gate: participant/Veil/source/provider/model/visibility
         // or Close/yield/retract during the pending key invalidates the
@@ -820,7 +820,7 @@
           temperature: 0.6, maxTokens: 800, logPrefix: "Guided Socratic",
           signal: controller && controller.signal
         }));
-        streamPromise.catch(function () {});
+        streamPromise.catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10f-guided-socratic.js:823", e); });
         var result = await Promise.race([streamPromise, timeoutPromise]);
         live = liveBinding(encounter, core);
         if (enc !== encounter) return;
@@ -913,7 +913,7 @@
 
   // UI unmounted (owner instruction, 2026-12-07): Guided Socratic belongs
   // as a Scribe prompt output (for voice AI chat), not an in-app Q&A widget
-  // inside Scene Scribe's view. Engine API stays on window.__sxGuidedSocratic;
+  // inside Scribe's view. Engine API stays on window.__sxGuidedSocratic;
   // mountUi is exposed only for explicit callers.
   api.mountUi = initUi;
 })();

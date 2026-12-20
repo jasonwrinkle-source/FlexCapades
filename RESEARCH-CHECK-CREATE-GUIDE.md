@@ -367,5 +367,47 @@ Keep filenames exactly as shown — no dates, no version suffixes.
 
 If a box is unchecked, fix it before delivering.
 
+### 5.1 Lessons from the 2026-12-20 whole-cloth reviews (amendment, owner-ruled)
+
+*The seven-proposal review of 2026-12-20 found research that was honest
+about its limits and still not grounded. These rules are the fix; they
+bind CREATE, and CHECK flags their absence.*
+
+- [ ] **Holder voice, gathered — not inferred.** Every reason traces to
+  a source where holders say it, with a passage-level locator. A reason
+  coded from editorial inference is a hypothesis: label it a design
+  proposal in the data or replace it. Beware the **technique-inversion
+  trap** — practitioner guidelines say what the practitioner should do,
+  not why the holder wants it; inverting one into the other without
+  holder-side evidence is invention wearing a citation. One small study
+  cannot carry a quarter of a skin's reasons.
+- [ ] **Searches discover; they do not confirm.** Log queries that could
+  have found the counter-position: holders' own synonyms, the
+  harms/dislike angle, the other side's vocabulary — and how each
+  source was actually found. A search log embedding finished reason
+  text is circular and backs nothing, including no-statistic markers.
+- [ ] **Thin poles are deepened or flagged, never padded.** Reasons at
+  the floor, single-source, skin-wide, mean the research stopped early.
+  Deepen from real sources (floor 2, typically 3–5, no maximum, no
+  padding) or name the pole thin in §5 with what would fill it.
+- [ ] **Context statistics stay out of pole slots.** Domain-general
+  numbers belong in the research as context. A pole's statistic slot
+  holds a pole-specific verified number (source, year, population,
+  caveats) or `No reliable statistic found.` — never a context figure
+  endorsing one side, and never asymmetrically: one pole carrying a
+  number while its counter-pole carries the no-statistic line is a
+  halo, not evidence. Disclosed labelled proxies remain allowed.
+- [ ] **The artifact carries what the research promises.** Scope,
+  exclusions, subtitle, and guards stated in prose must appear, at the
+  same strength, in the skin JSON the app reads. CHECK compares
+  proposal, research, and artifact against each other and flags every
+  weakening in transit — including consent semantics: what a rating
+  authorizes and what it never does must be encoded, not implied.
+- [ ] **Verify numbers independently.** Recompute counts and placements
+  outside the author's own validator; trace every statistic to its
+  source before reporting it verified. An author preflight, however
+  careful, is a self-check — CHECK and review records say so and do
+  not treat it as independent review.
+
 ---
 *End of Guide 2.*

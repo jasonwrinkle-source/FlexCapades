@@ -237,7 +237,10 @@ main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;
 @media(max-width:620px){
 main.shell>header.intro .sx-brand-full{display:inline}
 main.shell>header.intro .sx-brand-compact{display:none}
-main.shell>header.intro .header-search-row .topic-picker{display:none}
+main.shell>header.intro .header-search-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6px}
+main.shell>header.intro .header-search-row .topic-picker{display:block;min-width:0}
+main.shell>header.intro .guide-cluster{flex:0 0 auto;overflow:visible}
+main.shell>header.intro #reviewLink{display:inline-flex;flex:0 0 auto}
 main.shell>header.intro .header-search-row .search{flex:1 1 auto}
 main.shell>header.intro .header-search-row .search input{min-height:44px}
 main.shell>header.intro #mapListViewButton{min-height:44px}
@@ -253,3 +256,48 @@ main.shell>header.intro #reviewLink .guide-qmark{font-family:inherit;font-weight
 .view-nav-group{padding:8px 12px 3px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .scribe-phase-row label:not(.scribe-phase-toggle){display:inline-flex;flex-direction:column;gap:2px}
 .scribe-phase-row label:not(.scribe-phase-toggle)>span.sr-only{position:static;width:auto;height:auto;clip:auto;clip-path:none;font-size:11px;color:var(--muted);white-space:normal}
+
+/* Map header thinning (Jason 2026-12-20): controls flush to the very
+   top (no wasted character-height above Find/Choose/view selector),
+   thinner bar, view selector as plain menu text like the skin name —
+   no button box, down arrow denotes the menu. Brand caret made
+   plainly visible for the same reason. */
+:root{--sx-view-header-height:46px}
+main.shell{padding-top:0}
+main.shell>header.intro{align-items:start;padding:0 4px}
+main.shell>header.intro h1{padding-top:5px}
+main.shell>header.intro>.header-center{align-self:start;padding-top:4px}
+main.shell>header.intro>.map-view-switch{align-self:start;width:auto;min-width:0;min-height:44px;margin-top:0;padding:6px 4px 2px;border:0;border-radius:4px;background:transparent;box-shadow:none;color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-size:clamp(19px,1.7vw,23px);font-weight:700;line-height:1;letter-spacing:.01em;text-align:left;justify-content:flex-start}
+main.shell>header.intro>.map-view-switch:hover{text-decoration:underline;text-decoration-color:var(--focus);text-decoration-thickness:2px;text-underline-offset:5px}
+main.shell>header.intro>.map-view-switch:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+main.shell>header.intro .sx-brand-caret{font-size:.72em;margin-left:3px;color:var(--ink);vertical-align:baseline}
+main.shell>header.intro .guide-avatar-wrap{margin-top:0}
+@media(max-width:620px){
+main.shell{padding-top:0}
+main.shell>header.intro{padding:0 2px;row-gap:4px}
+main.shell>header.intro h1{padding-top:8px}
+main.shell>header.intro>.map-view-switch{width:auto;padding-top:10px;font-size:19px}
+main.shell>header.intro>.header-center{padding-top:0}
+}
+/* Skin picker three columns (Jason 2026-12-20, superseding the
+   two-column grid): the three activity maps across the top row,
+   stance maps below in three columns, compact rows aiming at no
+   scrolling on desktop. Phone drops to two columns and scrolls. */
+.skin-menu{grid-template-columns:repeat(3,minmax(0,1fr));width:min(880px,calc(100vw - 16px));max-width:min(880px,calc(100vw - 16px))}
+.skin-menu-section-header{padding:6px 10px 2px}
+.skin-menu .view-nav-item{min-height:38px;padding:5px 9px}
+.skin-menu .skin-desc{font-size:11px}
+@media(max-width:700px){
+.skin-menu{grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100vw - 16px)}
+.skin-menu .view-nav-item{min-height:44px}
+}
+/* Tighten header->filters->profile tabs (Jason 2026-12-20 screenshot):
+   toolbar flex row-gap was stacking dead black space above tabs. */
+main.shell>.toolbar{margin-top:-4px}
+main.shell .toolbar-main{row-gap:2px}
+main.shell .viewpoint-tabs-row{margin-top:0}
+@media(max-width:620px){main.shell>.toolbar{margin-top:0}main.shell .toolbar-main{row-gap:3px}}
+/* View selector fixed width (Jason 2026-12-20): reserve longest name
+   Hypermap so header does not shift between views. */
+main.shell>header.intro>.map-view-switch{width:148px;flex:0 0 148px;box-sizing:border-box;white-space:nowrap}
+@media(max-width:620px){main.shell>header.intro>.map-view-switch{width:118px;flex-basis:118px}}

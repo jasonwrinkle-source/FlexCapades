@@ -2,16 +2,16 @@
 window.SX.sxInit(function () {
 /* View navigation dropdown: the view selector is the app's main
    navigation — a pull-down menu (not a modal) listing the six views
-   in owner-ruled order: Hot List, Hypermap, Scene Stager,
-   Scene Setter, Scene Scribe, Scene Sentinel. (Scene Steward merged
-   into Scene Sentinel 2026-12-12: the room and live-listening form
+   in owner-ruled order: Hot List, Hypermap, Stager,
+   Setter, Scribe, Sentinel. (Steward merged
+   into Sentinel 2026-12-12: the room and live-listening form
    live inside Sentinel.) Scan or
    Import is NOT a view: profile import lives on the Add menu
    (#importProfileChoice), never in this selector. Every view carries the
    same button naming the current view; clicking it opens the menu under the
    button, arrow keys move through the options, and Enter or a tap selects.
    The bundle's direct-to-list handler on the header button is intercepted
-   in the capture phase so the menu always wins. Opening Scene Sentinel opens its dialog through the shared
+   in the capture phase so the menu always wins. Opening Sentinel opens its dialog through the shared
    dialog helpers (window.SX.sxDialog) and lets the scene-sentinel module
    render it (window.SX.sxSentinelRenderAll); this module also publishes
    window.SX.sxOpenSentinel for the notification deep-link. Everything in
@@ -218,7 +218,7 @@ window.SX.sxInit(function () {
       // is assigned during that same execution; allow a short grace
       // period rather than dropping the intent on a scheduling edge.
       stewardRoomFlushWaits++;
-      if (stewardRoomFlushWaits <= 20) { setTimeout(function () { stewardRoomFlush(epoch); }, 50); return; }
+      if (stewardRoomFlushWaits <= 20) { /* raw timer: must survive bfcache/pagehide — retry: steward room flush */ setTimeout(function () { stewardRoomFlush(epoch); }, 50); return; }
       stewardRoomLoadFailed(new Error("feature pack loaded without the Steward room handler"), epoch);
       return;
     }
@@ -228,7 +228,7 @@ window.SX.sxInit(function () {
     // The loading notice is spent whether the room opens or the
     // intent is dropped: clear it here so it never outlives the
     // completed click (YoBiche canary: the line still read "Loading
-    // the Scene Steward room…" after a queued open completed).
+    // the Steward room…" after a queued open completed).
     stewardRoomStatus("");
     // Complete the intent only while the originating view is still
     // up: if the user left Sentinel while the pack loaded, drop the
@@ -268,11 +268,11 @@ window.SX.sxInit(function () {
     }
   })();
 
-  /* Scene Scout (owner ruling, 2026-12-07): dedicated Scene Stager view
+  /* Scout (owner ruling, 2026-12-07): dedicated Stager view
      (Evaluate stage today; Complete/Build room ahead). Lives in the lazy
      features pack (10g-cast-builder-evaluate.js), so opening the view
      awaits __sxLoadFeatures() and mounts the panel inside #sceneScoutDialog
-     with explicit handoffs to Scene Setter and Scene Scribe. */
+     with explicit handoffs to Setter and Scribe. */
   async function goScout() {
     closeMenu();
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
@@ -282,7 +282,7 @@ window.SX.sxInit(function () {
     if (scoutDlg) openDialog(scoutDlg);
     var st = SexcapadesRuntime.DOM.byId("sceneScoutStatus");
     if (window.__sxLoadFeatures && !document.getElementById("castBuilderEvaluatePanel")) {
-      if (st) st.textContent = "Loading Scene Stager…";
+      if (st) st.textContent = "Loading Stager…";
       try {
         await window.__sxLoadFeatures();
         if (window.__sxCastBuilder && typeof window.__sxCastBuilder.mountPanel === "function") {
@@ -291,7 +291,7 @@ window.SX.sxInit(function () {
         if (st) st.textContent = "";
       } catch (err) {
         if (window.SX.sxErrLog) window.SX.sxErrLog("scout-view-load", err);
-        if (st) st.textContent = "Scene Stager could not be loaded — check your connection, then reopen this view to retry.";
+        if (st) st.textContent = "Stager could not be loaded — check your connection, then reopen this view to retry.";
       }
     } else if (window.__sxCastBuilder && typeof window.__sxCastBuilder.mountPanel === "function") {
       window.__sxCastBuilder.mountPanel();
@@ -300,7 +300,7 @@ window.SX.sxInit(function () {
     syncBtn();
   }
   window.SX.sxOpenScout = goScout;
-  /* Selecting Scene Stager only opens the view (Jason,
+  /* Selecting Stager only opens the view (Jason,
      2026-12-19): Start room / Join a room are explicit taps
      there — navigation never silently creates a room. */
   (function bindSceneScoutHandoffs() {
@@ -336,7 +336,7 @@ window.SX.sxInit(function () {
     syncBtn();
   }
 
-  /* Room entry (Scene Steward merged into Scene Sentinel,
+  /* Room entry (Steward merged into Sentinel,
      2026-12-12): former Steward entry points land in Sentinel with
      the room disclosure open. Both lazy packs are awaited first —
      the room wiring rides in the feature pack, the prompt builders
@@ -368,6 +368,42 @@ window.SX.sxInit(function () {
   }
   window.SX.sxOpenSteward = goSteward;
   window.SX.sxOpenList = goList;
+
+  /* Landing (Jason, 2026-12-20): every skin opens on Stager, not
+     the hypermap. The pure decision lives in 00-landing.js
+     (window.SX.sxLandingView): only explicit URL intent — a
+     view/topic/room deep link, the deck shell, a share-target
+     import — overrides it, and those paths keep their existing
+     handlers untouched. Boot opens Stager through the same goScout
+     the view menu uses (view only; Start/Join stay explicit taps,
+     2026-12-19), and only when no other view already claimed the
+     boot. The hypermap still paints behind Stager at boot (skin
+     apply / warm restore); deferring that paint until first map
+     entry is a separate, riskier change — see the landing report.
+     #stager / #setter are explicit view deep links (the picker
+     already links #setter; it landed on the hypermap before this):
+     honored at boot and on hashchange, like the list/map routes.
+     #sentinel keeps its existing boot handler in the labels module
+     below; #scribe stays removed (owner ruling 2026-10-27) and
+     lands on Stager like the plain app route. */
+  function landingDecision() {
+    if (typeof window.SX.sxLandingView !== "function") return "map";
+    return window.SX.sxLandingView(String(location.hash || ""), String(location.search || ""));
+  }
+  (function bootLanding() {
+    if (window.SX.SX_HEADLESS) return;
+    var view = landingDecision();
+    if (view === "stager") {
+      if (currentView() === "map") goScout();
+    } else if (view === "setter") {
+      if (currentView() === "map") goSetter();
+    }
+  })();
+  window.addEventListener("hashchange", function () {
+    var view = landingDecision();
+    if (view === "stager" && currentView() !== "scout") goScout();
+    else if (view === "setter" && currentView() !== "setter") goSetter();
+  });
 
   /* -------- View navigation dropdown (pull-down menu, not a modal) -------- */
   function menuItems() {
@@ -500,7 +536,7 @@ window.SX.sxInit(function () {
   // Only a page-level scroll detaches the fixed menu from its button.
   // Inner scrollers (the Hot List behind the menu, a reasons tooltip)
   // scrolling — momentum included — must not close the menu before
-  // the click lands; that made Scene Sentinel unreachable whenever
+  // the click lands; that made Sentinel unreachable whenever
   // the list was still settling (Jason report 2026-12-13).
   window.addEventListener("scroll", function (ev) {
     if (!menu || menu.hidden) return;
@@ -534,10 +570,10 @@ window.SX.sxInit(function () {
     return "Hot List";
   }
   function currentLabel() {
-    if (scoutDlg && scoutDlg.open) return "Scene Stager";
-    if (setterDlg && setterDlg.open) return "Scene Setter";
-    if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "Scene Scribe";
-    if (safetyDlg && safetyDlg.open) return "Scene Sentinel";
+    if (scoutDlg && scoutDlg.open) return "Stager";
+    if (setterDlg && setterDlg.open) return "Setter";
+    if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "Scribe";
+    if (safetyDlg && safetyDlg.open) return "Sentinel";
     if (listDlg && listDlg.open) return listLabel();
     if (/^#\/?(?:app\/)?compare\/?$/i.test(String(location.hash || ""))) return "Compare";
     return "Hypermap";
@@ -557,13 +593,13 @@ window.SX.sxInit(function () {
   try {
     if (String(location.hash || '') === '#sentinel') {
       try { history.replaceState(null, '', '#app/map'); } catch (e) { window.SX.sxErrLog("sentinel-route", e); }
-      setTimeout(function () { if (window.SX.sxOpenSentinel) window.SX.sxOpenSentinel(); }, 400);
+      SexcapadesRuntime.TimerManager.setTimeout(function () { if (window.SX.sxOpenSentinel) window.SX.sxOpenSentinel(); }, 400);
     }
   } catch (e) { window.SX.sxErrLog("sentinel-open", e); }
   window.addEventListener('message', function (ev) {
     try {
       // Origin check (BYOK plan Phase 0.3): only this app's own origin —
-      // the service worker's notification click — may open Scene Sentinel.
+      // the service worker's notification click — may open Sentinel.
       if (!ev || ev.origin !== window.location.origin) return;
       if (ev.data && ev.data.type === 'sexcapades-open-sentinel' && window.SX.sxOpenSentinel) window.SX.sxOpenSentinel();
     } catch (e) { window.SX.sxErrLog("sentinel-message", e); }

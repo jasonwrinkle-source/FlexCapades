@@ -14,10 +14,13 @@ assert(paint.includes('Stale abort must never strand'),'stale abort repaint');
 // player or cueing on the boot path, avatar is a plain /songbook/ link,
 // cache-warming for the seven existing tracks lives on the songbook page
 // itself, after load at idle, failure-silent.
-assert(!tail.includes('avatar-music.js'),'app boot loads no avatar-music');
-assert(!tail.includes('sx-songbook.js'),'app boot loads no sx-songbook');
+// Avatar music restored (Jason 2026-12-19: clicking YoBiche's
+// avatar is supposed to play music and was not) — boot loads
+// the songbook + avatar-music again, avatar still links /songbook/.
+assert(tail.includes('avatar-music.js'),'app boot loads avatar-music (restored 2026-12-19)');
+assert(tail.includes('sx-songbook.js'),'app boot loads sx-songbook (restored 2026-12-19)');
 assert(head.includes('href="/songbook/"'),'avatar links to songbook page');
-assert(!head.includes('Play the verse'),'no in-app verse player surfacing');
+assert(head.includes('Play the verse'),'avatar verse player surfacing restored');
 assert((songbook.match(/<audio /g)||[]).length===7,'songbook page carries seven tracks');
 assert(songbook.includes('requestIdleCallback'),'warming at idle on songbook page');
 assert(songbook.includes('preload="none"'),'tracks lazy until play/warm');

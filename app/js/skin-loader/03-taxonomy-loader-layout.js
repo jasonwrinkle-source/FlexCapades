@@ -3,8 +3,9 @@
      its skin from the hostname: <prefix>.capades.io loads that skin at
      boot, sexcapades.io (legacy) loads Sexcapades, and flex.capades.io /
      capades.io boot the default skin (Flexcapades) with the skin menu open (the "no
-     skin picked" state). Anything else (localhost, unknown hosts) boots
-     Sexcapades, as before. The ?skin= query param (see skinFromUrl)
+     skin picked" state). Anything else (localhost, unknown/new hosts
+     such as philia.capades.io before its skin exists) boots Flexcapades
+     (Jason, 2026-12-20). The ?skin= query param (see skinFromUrl)
      wins over the hostname: it carries a skin selection across the
      age-gate round-trip. */
   var HOSTNAME_SKINS = (typeof window !== "undefined" && window.SX.SX_HOSTNAME_SKINS) || {};
@@ -19,7 +20,7 @@
     if (host === "flex.capades.io" || host === "www.flex.capades.io" || host === "capades.io" || host === "www.capades.io") return "flexcapades";
     var prefix = /\.capades\.io$/.test(host) ? host.split(".")[0] : "";
     if (prefix && HOSTNAME_SKINS[prefix]) return HOSTNAME_SKINS[prefix];
-    return "sexcapades";
+    return "flexcapades";
   }
   function skinPrefixFor(skinId) {
     if (typeof window !== "undefined" && typeof window.SX.SX_SKIN_PREFIX_FOR === "function" && window.SX.SX_SKIN_PREFIX_FOR !== skinPrefixFor) {
@@ -29,7 +30,7 @@
     for (var p in HOSTNAME_SKINS) {
       if (HOSTNAME_SKINS[p] === id) return p;
     }
-    return "sex";
+    return "flex";
   }
   function setManifestForSkin(skinId) {
     var prefix = skinPrefixFor(skinId);
@@ -72,8 +73,8 @@
       if (document.cookie.split(";").some(function (p) { return p.trim() === "sexcapades_age_verified=1"; })) return true;
     } catch (e) { /* no cookie */ window.SX.sxErrLog("03-taxonomy-loader-layout:70", e); }
     try {
-      if (window.localStorage.getItem("sexcapades_age_verified") === "true") return true;
-      if (window.localStorage.getItem("sexcapades_uuid")) return true;
+      if (SexcapadesRuntime.Storage.local.get("sexcapades_age_verified") === "true") return true;
+      if (SexcapadesRuntime.Storage.local.get("sexcapades_uuid")) return true;
     } catch (e) { /* no storage */ window.SX.sxErrLog("03-taxonomy-loader-layout:74", e); }
     if (window.SX.SEXCAPADES_MEMORY_ONLY) return true;
     return false;
@@ -87,7 +88,7 @@
     try {
       var q = new URLSearchParams(window.location.search || "");
       if (q.get("verified") !== "1") return;
-      try { window.localStorage.setItem("sexcapades_age_verified", "true"); } catch (e) { window.SX.SEXCAPADES_MEMORY_ONLY = true; }
+      try { SexcapadesRuntime.Storage.local.set("sexcapades_age_verified", "true"); } catch (e) { window.SX.SEXCAPADES_MEMORY_ONLY = true; }
       q.delete("verified");
       q.delete("gate_attempt");
       var clean = window.location.pathname + (q.toString() ? "?" + q.toString() : "") + (window.location.hash || "");
@@ -128,6 +129,7 @@
      topics in order). A flat category (no subcategories) is unchanged. */
   function mergedTopic(t) {
     var topic = { id: t.id, name: t.name, risk: !!t.risk };
+    if (t.summaryOnly === true) topic.summaryOnly = true;
     if (t.type) topic.type = t.type;
     if (t.give_label) topic.give_label = t.give_label;
     if (t.receive_label) topic.receive_label = t.receive_label;
@@ -771,6 +773,83 @@
     box.hidden = false;
   }
 
+  /* Discussion details single surface (Jason, 2026-12-20): Stager
+     owns the block; Setter/Scribe show a one-line summary and tap
+     through. Hidden setter/scribe textareas stay as prompt anchors,
+     synced from the one Stager text (Scribe gets the translated
+     wording), so every prompt path reads the same state. */
+  function syncDiscussionDetails() {
+    var src = document.getElementById("stagerDiscussionDetails");
+    if (!src) return;
+    var setter = document.getElementById("setterDetails");
+    var scribe = document.getElementById("scribeDetails");
+    if (setter && setter.value !== src.value) { setter.value = src.value; setter.dispatchEvent(new Event("input", { bubbles: true })); }
+    var translated = window.SX.sxTranslateSetterDetailsToScribe ? window.SX.sxTranslateSetterDetailsToScribe(src.value) : src.value;
+    if (scribe && scribe.value !== translated) { scribe.value = translated; scribe.dispatchEvent(new Event("input", { bubbles: true })); }
+    var list = _activeChipLists.setter.length ? _activeChipLists.setter : DEFAULT_DETAILS_CHIPS.moderationSetter;
+    var active = list.filter(function (c) { return src.value.indexOf(c.text) !== -1; }).map(function (c) { return c.label; });
+    var label = "Discussion details: " + (active.length ? active.join(" \u00b7 ") : (src.value.trim() ? "custom" : "none")) + " \u2014 edit in Stager";
+    ["setterDiscussionSummary", "scribeDiscussionSummary"].forEach(function (id) {
+      var b = document.getElementById(id); if (b) b.textContent = label;
+    });
+  }
+  window.SX.sxSyncDiscussionDetails = syncDiscussionDetails;
+  function syncGuideBriefLabel() {
+    var ta = document.getElementById("scribeGuideBrief");
+    var sum = document.getElementById("scribeGuideBriefSummary");
+    if (!ta || !sum) return;
+    var has = String(ta.value || "").trim().length > 0;
+    sum.textContent = has ? "Scene guide brief \u2014 riding in the prompt" : "Scene guide brief \u2014 none";
+  }
+  window.SX.sxSyncGuideBriefLabel = syncGuideBriefLabel;
+  function syncOperationDocName(op) {
+    var names = { minus: "Statement of differences", straight: "Agreements", cross: "Communion" };
+    var name = names[op] || "Agreements";
+    var legend = document.getElementById("setterNegotiationLegend");
+    if (legend) legend.textContent = name + " length";
+    var title = document.getElementById("negotiationGuideOutputTitle");
+    if (title && !title.dataset.sxSkinTitle) title.textContent = name;
+    var copy = document.getElementById("copyNegotiationGuide");
+    if (copy) copy.textContent = "Copy " + name;
+    var dl = document.getElementById("downloadNegotiationGuide");
+    if (dl) dl.textContent = "Download " + name + " (.txt)";
+  }
+  window.SX.sxSyncOperationDocName = syncOperationDocName;
+  if (typeof document !== "undefined" && !document._sxDiscussionBound) {
+    document._sxDiscussionBound = true;
+    document.addEventListener("input", function (ev) {
+      if (ev.target && ev.target.id === "stagerDiscussionDetails") syncDiscussionDetails();
+      if (ev.target && ev.target.id === "scribeGuideBrief") syncGuideBriefLabel();
+      if (ev.target && ev.target.id === "scribeExplicitness") ev.target.dataset.sxDepthTouched = "1";
+    });
+    document.addEventListener("change", function (ev) {
+      var t = ev.target;
+      if (t && t.matches && t.matches("[data-operation-pulldown]")) syncOperationDocName(t.value);
+      if (t && /^setterPhase/.test(t.id || "")) {
+        var twin = document.getElementById(t.id.replace("setterPhase", "scribePhase"));
+        if (twin) { if (t.type === "checkbox") twin.checked = t.checked; else twin.value = t.value; twin.dispatchEvent(new Event("change", { bubbles: true })); }
+        var preset = document.getElementById("setterPhasePreset");
+        var label = preset && preset.options[preset.selectedIndex] ? preset.options[preset.selectedIndex].textContent : "Custom";
+        document.querySelectorAll("[data-phases-summary]").forEach(function (b) { b.textContent = "Phases: " + label + " \u2014 edit in Stager"; });
+      }
+    });
+    document.addEventListener("click", function (ev) {
+      var pb = ev.target && ev.target.closest && ev.target.closest("[data-phases-summary]");
+      if (pb && window.SX.sxDialog && window.SX.sxDialog.openById) {
+        window.SX.sxDialog.openById("sceneScoutDialog");
+        var pw = document.getElementById("stagerPhasesDetails");
+        if (pw) { pw.open = true; pw.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+        return;
+      }
+      var b = ev.target && ev.target.closest && ev.target.closest("[data-discussion-summary]");
+      if (b && window.SX.sxDialog && window.SX.sxDialog.openById) {
+        window.SX.sxDialog.openById("sceneScoutDialog");
+        var wrap = document.getElementById("stagerDiscussionDetailsWrap");
+        if (wrap) { wrap.open = true; wrap.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+      }
+    });
+  }
+
   function setScribePanel(spec, isMulti) {
     /* Boot-time swap of the Scribe panel's static copy. The Sexcapades
        originals are captured on first call and restored whenever the
@@ -861,11 +940,19 @@
     // tab, view-nav item) carry the same Literotica copy; swap them
     // with the discussion wording on vanilla skins.
     var tip = function (node, value) { if (node) node.setAttribute("data-ui-tooltip", value); };
-    tip(viewSwitchTip, isDiscussion ? "Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Scene Setter for a moderated scene guide, Scene Sentinel for safe signals, check-in timers, and emergency contacts, or Scribe for an informed discussion between the recorded stances." : o.viewSwitchTip);
+    tip(viewSwitchTip, isDiscussion ? "Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Setter for a moderated scene guide, Sentinel for safe signals, check-in timers, and emergency contacts, or Scribe for an informed discussion between the recorded stances." : o.viewSwitchTip);
     tip(scribeTabTip, isDiscussion ? "Write an informed discussion between the recorded stances from one profile, or from a multi-select." : o.scribeTabTip);
     tip(scribeNavTip, isDiscussion ? "Generate an informed discussion between the recorded stances, based on selected profiles." : o.scribeNavTip);
     if (expLevels) {
-      if (isDiscussion && ex && ex.levels) {
+      if (isDiscussion) {
+        var depthLevels = ["Overview", "Engaged", "Thorough", "Rigorous", "Dissertation defense"];
+        expLevels.innerHTML = depthLevels.map(function (lv, i) {
+          return "<span>" + (i + 1) + " \u00b7 " + lv + "</span>";
+        }).join("");
+        if (expSlider && !expSlider.dataset.sxDepthTouched) expSlider.value = "3";
+        if (expOut && expSlider) expOut.textContent = expSlider.value + " \u00b7 " + depthLevels[parseInt(expSlider.value, 10) - 1];
+        if (expLegend) expLegend.textContent = "Depth";
+      } else if (isDiscussion && ex && ex.levels) {
         expLevels.innerHTML = ex.levels.map(function (lv, i) {
           return "<span>" + (i + 1) + " · " + lv + "</span>";
         }).join("");
@@ -892,11 +979,11 @@
 
   var sceneSetterPanelOriginal = null;
   function setSceneSetter(sceneSetter) {
-    /* Per-skin Scene Setter contract (2026-11-16): the skin JSON's
-       `sceneSetter` section is the single source for Scene Setter's
+    /* Per-skin Setter contract (2026-11-16): the skin JSON's
+       `sceneSetter` section is the single source for Setter's
        genre and copy. Sexcapades keeps its play-checklist contract
        (genre "play"); every vanilla skin is a stance/belief map, so
-       Scene Setter moderates a discussion between the stances (genre
+       Setter moderates a discussion between the stances (genre
        "moderation"), with the scene guide becoming a scene guide
        and the negotiation guide becoming a discussion agreement. The
        spec is exposed on window.SX.SX_SETTER for the prompt composer,
@@ -915,12 +1002,12 @@
   }
 
   function setSceneSetterPanel(spec) {
-    /* Boot-time swap of the Scene Setter panel's static copy. The
+    /* Boot-time swap of the Setter panel's static copy. The
        Sexcapades originals are captured on first call and restored
        whenever the active spec is a scene guide (or absent), so
        switching back from a vanilla skin puts the play-checklist copy
        back byte-for-byte. The view-switch tooltip is NOT swapped here:
-       setScribePanel owns it (it names both Scribe and Scene Setter)
+       setScribePanel owns it (it names both Scribe and Setter)
        and already carries the moderated-discussion wording on vanilla
        skins. Exposed as window.SX.SX_SET_SETTER_PANEL so the dialog's
        open handler can re-apply the same swap. */
@@ -983,6 +1070,8 @@
     if (detailsLabel) detailsLabel.innerHTML = isModeration && p && p.detailsLabel ? p.detailsLabel : o.detailsLabel;
     if (details) details.placeholder = isModeration && p && p.detailsPlaceholder ? p.detailsPlaceholder : o.detailsPlaceholder;
     renderDetailsChips("setterDetailsChips", "setterDetails", resolveDetailsChips(p && p.detailsChips, "setter", isModeration));
+    renderDetailsChips("stagerDiscussionChips", "stagerDiscussionDetails", _activeChipLists.setter);
+    syncDiscussionDetails();
     text(detailsHelp, isModeration && p && p.detailsHelp ? p.detailsHelp : o.detailsHelp);
     text(playGuideLegend, isModeration && p && p.playGuideLegend ? p.playGuideLegend : o.playGuideLegend);
     text(playGuideHelp, isModeration && p && p.playGuideHelp ? p.playGuideHelp : o.playGuideHelp);
@@ -1022,17 +1111,7 @@
     // loads before this file and exposes the sync on window; the
     // guard covers a boot where it has not run yet.
     if (typeof window.SX.sxSetterSyncGenerateLabel === "function") window.SX.sxSetterSyncGenerateLabel();
-    // Quest: Session zero (the negotiation document) under
-    // Documents is expanded by default (2026-12-18) — once, so
-    // closing it stays closed. Copy sits inline in its actions.
-    if (String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase() === "questcapades") {
-      var docs = el("setterDocumentsDetails"), sess = el("negotiationGuideDetails");
-      if (docs && !docs.dataset.sxQuestDefaultOpen) {
-        docs.dataset.sxQuestDefaultOpen = "1";
-        docs.open = true;
-        if (sess) sess.open = true;
-      }
-    }
+    // Documents defaults closed on every skin (Jason, 2026-12-20).
   }
   window.SX.SX_SET_SETTER_PANEL = setSceneSetterPanel;
 

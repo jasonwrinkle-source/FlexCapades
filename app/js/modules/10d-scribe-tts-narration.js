@@ -60,7 +60,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
       return oa - ob;
     });
     var savedChoice = "";
-    try { savedChoice = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:63", _); }
+    try { savedChoice = SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_model") || ""; } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:63", _); }
     select.innerHTML = "";
     models.forEach(function(m) {
       var opt = document.createElement("option");
@@ -107,14 +107,14 @@ window.SX.sxInit(function initScribeTtsNarration() {
 
   if (narrateSpeedSelect) {
     try {
-      var savedSpeed = localStorage.getItem("sx_scribe_narrate_speed");
+      var savedSpeed = SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_speed");
       if (savedSpeed && narrateSpeedSelect.querySelector('option[value="' + savedSpeed + '"]')) {
         narrateSpeedSelect.value = savedSpeed;
       }
     } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:97", _); }
     narrateSpeedSelect.addEventListener("change", function() {
       var sp = getNarrateSpeed();
-      try { localStorage.setItem("sx_scribe_narrate_speed", String(sp)); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:100", _); }
+      try { SexcapadesRuntime.Storage.local.set("sx_scribe_narrate_speed", String(sp)); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:100", _); }
       sxBrokerSyncOut();
       if (audioPlayer && !audioPlayer.hidden) {
         applyAudioPlayerSpeed();
@@ -133,13 +133,13 @@ window.SX.sxInit(function initScribeTtsNarration() {
   // deterministic instead of heuristic. When off, nothing changes.
   var labelledOutputToggle = document.getElementById("scribeLabelledOutput");
   function sxLabelledOutputOn() {
-    try { return "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:read", _); }
+    try { return "1" === SexcapadesRuntime.Storage.local.get("sx_scribe_labelled_output"); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:read", _); }
     return false;
   }
   if (labelledOutputToggle) {
     try { labelledOutputToggle.checked = sxLabelledOutputOn(); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:init", _); }
     labelledOutputToggle.addEventListener("change", function() {
-      try { localStorage.setItem("sx_scribe_labelled_output", labelledOutputToggle.checked ? "1" : "0"); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:save", _); }
+      try { SexcapadesRuntime.Storage.local.set("sx_scribe_labelled_output", labelledOutputToggle.checked ? "1" : "0"); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:save", _); }
       if (typeof window.SX.sxSyncScribePresentation === "function") {
         window.SX.sxSyncScribePresentation(true);
       } else {
@@ -407,12 +407,12 @@ window.SX.sxInit(function initScribeTtsNarration() {
       window.dispatchEvent(new CustomEvent("sx-scribe-narration-state", {
         detail: { active: narrateActive, paused: narratePaused, mode: narratePlaybackMode }
       }));
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:410", _); }
   }
 
   async function waitIfPaused(token) {
     while (narratePaused && token === narrateGenToken) {
-      await new Promise(function(r) { setTimeout(r, 100); });
+      await new Promise(function(r) { /* raw timer: must survive bfcache/pagehide — sleep loop: narration pause wait */ setTimeout(r, 100); });
     }
   }
 
@@ -453,7 +453,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         if (audioPlayer.src && !audioPlayer.ended) {
           try {
             var playRes = audioPlayer.play();
-            if (playRes && typeof playRes.catch === "function") playRes.catch(function() {});
+            if (playRes && typeof playRes.catch === "function") playRes.catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:456", e); });
           } catch (_) { window.SX.sxErrLog("10d-narration:audio-resume", _); }
         }
         if (narrateStatus) {
@@ -470,7 +470,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         }
       } else {
         if (narrateAudioCtx && narrateAudioCtx.state === "suspended") {
-          try { narrateAudioCtx.resume(); } catch (_) {}
+          try { narrateAudioCtx.resume(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:473", _); }
         }
         if (narrateStatus) {
           narrateStatus.textContent = "Resuming…";
@@ -583,7 +583,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
 
   function narrateStartPump() {
     if (narratePumpTimer) return;
-    narratePumpTimer = setInterval(function() {
+    narratePumpTimer = /* raw timer: must survive bfcache/pagehide — pump: narration playback, re-arms only on start */ setInterval(function() {
       if (!narrateActive || narratePlaybackMode !== "webaudio") {
         narrateStopPump();
         return;
@@ -597,8 +597,8 @@ window.SX.sxInit(function initScribeTtsNarration() {
     narrateScheduledNodes = [];
     narrateActiveSources = 0;
     for (var i = 0; i < nodes.length; i++) {
-      try { nodes[i].onended = null; nodes[i].stop(0); } catch (_) {}
-      try { nodes[i].disconnect(); } catch (_) {}
+      try { nodes[i].onended = null; nodes[i].stop(0); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:600", _); }
+      try { nodes[i].disconnect(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:601", _); }
     }
   }
 
@@ -967,7 +967,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
       // Strictly respect user pause! Never auto-resume a paused AudioContext.
       if (narratePaused) {
         if (narrateAudioCtx.state === "running") {
-          try { narrateAudioCtx.suspend(); } catch (_) {}
+          try { narrateAudioCtx.suspend(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:970", _); }
         }
       } else if (narrateAudioCtx.state === "suspended") {
         narrateAudioCtx.resume();
@@ -1131,7 +1131,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
     }
     var audioUrl = URL.createObjectURL(audioBlob);
     if (narrateAudioElUrl) {
-      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) {}
+      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:1134", _); }
     }
     narrateAudioElUrl = audioUrl;
 
@@ -1216,11 +1216,11 @@ window.SX.sxInit(function initScribeTtsNarration() {
   var narrateModelSelect = document.getElementById("scribeNarrateModel");
   if (narrateModelSelect) {
     narrateModelSelect.addEventListener("change", function() {
-      try { localStorage.setItem("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:475", _); }
+      try { SexcapadesRuntime.Storage.local.set("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:475", _); }
       sxBrokerSyncOut();
     });
     try {
-      var savedInit = localStorage.getItem("sx_scribe_narrate_model") || "";
+      var savedInit = SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_model") || "";
       if (savedInit) narrateModelSelect.value = savedInit;
     } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:480", _); }
   }
@@ -1313,14 +1313,14 @@ window.SX.sxInit(function initScribeTtsNarration() {
   var SX_CAST_STORE_KEY = "sx_scribe_cast_v1";
   function sxCastLoadStore() {
     try {
-      var raw = localStorage.getItem(SX_CAST_STORE_KEY);
+      var raw = SexcapadesRuntime.Storage.local.get(SX_CAST_STORE_KEY);
       var parsed = raw ? JSON.parse(raw) : null;
       if (parsed && typeof parsed === "object" && parsed.voices && typeof parsed.voices === "object") return parsed;
     } catch (_) { window.SX.sxErrLog("10d-narration-cast:store-load", _); }
     return { voices: {} };
   }
   function sxCastSaveStore(store) {
-    try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(store)); } catch (_) { window.SX.sxErrLog("10d-narration-cast:store-save", _); }
+    try { SexcapadesRuntime.Storage.local.set(SX_CAST_STORE_KEY, JSON.stringify(store)); } catch (_) { window.SX.sxErrLog("10d-narration-cast:store-save", _); }
     sxBrokerSyncOut();
   }
 
@@ -1330,8 +1330,8 @@ window.SX.sxInit(function initScribeTtsNarration() {
   // only what local lacks, and local saves write through.
   function sxBrokerSettingsSnapshot() {
     var model = "", speed = "";
-    try { model = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-snap", _); }
-    try { speed = localStorage.getItem("sx_scribe_narrate_speed") || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-snap", _); }
+    try { model = SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_model") || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-snap", _); }
+    try { speed = SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_speed") || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-snap", _); }
     return { ttsModel: model, ttsSpeed: speed, cast: sxCastLoadStore() };
   }
   function sxBrokerSyncOut() {
@@ -1348,11 +1348,11 @@ window.SX.sxInit(function initScribeTtsNarration() {
             var merged = Object.assign({}, s.cast.voices, local.voices);
             if (JSON.stringify(merged) !== JSON.stringify(local.voices)) {
               local.voices = merged;
-              try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(local)); } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-in", _); }
+              try { SexcapadesRuntime.Storage.local.set(SX_CAST_STORE_KEY, JSON.stringify(local)); } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-in", _); }
             }
           }
-          if (s.ttsModel && !localStorage.getItem("sx_scribe_narrate_model")) localStorage.setItem("sx_scribe_narrate_model", s.ttsModel);
-          if (s.ttsSpeed && !localStorage.getItem("sx_scribe_narrate_speed")) localStorage.setItem("sx_scribe_narrate_speed", s.ttsSpeed);
+          if (s.ttsModel && !SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_model")) SexcapadesRuntime.Storage.local.set("sx_scribe_narrate_model", s.ttsModel);
+          if (s.ttsSpeed && !SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_speed")) SexcapadesRuntime.Storage.local.set("sx_scribe_narrate_speed", s.ttsSpeed);
         } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-in", _); }
       });
     } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-in", _); }
@@ -2002,14 +2002,14 @@ window.SX.sxInit(function initScribeTtsNarration() {
       liveNarrator = null;
     }
     if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (_) {}
+      try { window.speechSynthesis.cancel(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:2005", _); }
     }
     if (audioPlayer) {
-      try { audioPlayer.pause(); } catch (_) {}
+      try { audioPlayer.pause(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:2008", _); }
       audioPlayer.hidden = true;
     }
     if (narrateAudioElUrl) {
-      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) {}
+      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:2012", _); }
       narrateAudioElUrl = null;
     }
     if (audioAbortController) {
@@ -2401,7 +2401,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
     var sxCastRefreshTimer = null;
     storyText.addEventListener("input", function() {
       if (sxCastRefreshTimer) clearTimeout(sxCastRefreshTimer);
-      sxCastRefreshTimer = setTimeout(sxRefreshCastPanel, 400);
+      sxCastRefreshTimer = SexcapadesRuntime.TimerManager.setTimeout(sxRefreshCastPanel, 400);
     });
   }
   var castToggleBtn = document.getElementById("scribeCastToggleBtn");

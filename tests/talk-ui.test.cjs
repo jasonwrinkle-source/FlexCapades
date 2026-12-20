@@ -180,7 +180,7 @@ for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?u
         return c.getAttribute("data-view-target") || c.id || c.className;
     });
     assert.deepEqual(shape, [
-        "scout", "safety",
+        "GROUP:Scene", "scout", "safety",
         "GROUP:Optional preparation", "setter", "scribe",
         "GROUP:Map & Rate", "map", "list",
         "GROUP:Utility", "sxUniversalPastebackItem"
@@ -188,21 +188,21 @@ for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?u
     const strongs = menu.children.filter((c) => c.getAttribute("data-view-target") || c.id)
         .map((c) => c.querySelector(".view-nav-text strong").textContent);
     assert.deepEqual(strongs, [
-        "Scene Stager", "Scene Sentinel", "Scene Setter",
-        "Scene Scribe", "Hypermap", "Hot List", "Paste back"
-    ], search + " full Scene names, no numbers");
+        "Stager", "Sentinel", "Setter",
+        "Scribe", "Hypermap", "Hot List", "Paste back"
+    ], search + " short names under Scene header, no numbers");
     const targets = menu.children.map((c) => c.getAttribute("data-view-target")).filter(Boolean).sort();
     assert.deepEqual(targets, ["list", "map", "safety", "scout", "scribe", "setter"],
         "every route still present exactly once, no capability loss");
     const list = menu.querySelector('[data-view-target="list"]');
     assert.match(list.textContent, /Hot List/);
     assert.match(list.textContent, /Review \/ edit ratings/);
-    assert.equal(viewBtn.textContent, "Scene Sentinel \u25be");
+    assert.equal(viewBtn.textContent, "Sentinel \u25be");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Hypermap"), "Hypermap");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Stager"), "Scene Stager");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Setter"), "Scene Setter");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Scribe"), "Scene Scribe");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Sentinel"), "Scene Sentinel");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Stager"), "Stager");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Setter"), "Setter");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Scribe"), "Scribe");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Sentinel"), "Sentinel");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Hot List"), "Hot List");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Unknown"), "Unknown");
 }
@@ -239,7 +239,7 @@ assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPan
     const { window } = run("?ui=talk");
     const ui = window.SX.sxTalkUi;
     assert.equal(ui.viewSections.map((x) => x.label).join("|"),
-        "|Optional preparation|Map & Rate|Utility");
+        "Scene|Optional preparation|Map & Rate|Utility");
     assert.equal(ui.viewOrder.join("|"),
         "scout|safety|setter|scribe|map|list|pasteback");
     assert.equal(ui.pipelineNext, undefined, "flowbar API gone");
@@ -260,14 +260,18 @@ assert.ok(!VIEWS.includes('id="setterManualPath"'),
 assert.match(VIEWS, /id="copyNegotiation"/, "copy prompt surfaced");
 assert.match(VIEWS, /id="downloadPlayGuide"/, "download prompt surfaced");
 outsideDetails(VIEWS, "scribeManualPath", "copyScenePrompt");
-// Copy Session zero / negotiation guide inline in its actions row,
-// not floating beside the disclosure (2026-12-18).
+// Copy Session zero surfaced in disclosure header row, normal
+// flow, never sticky/floating (Jason, 2026-12-19).
 {
     const d = VIEWS.indexOf('id="negotiationGuideDetails"');
     const btn = VIEWS.indexOf('id="copyNegotiationGuide"');
-    const actions = VIEWS.indexOf('class="setter-output-actions"', d);
-    assert.ok(d >= 0 && btn > actions && actions > d, "copy button inline in actions");
-    assert.ok(!VIEWS.includes("sx-primary-surfaced"), "no floating surfaced copy button");
+    const summaryEnd = VIEWS.indexOf("</summary>", d);
+    assert.ok(d >= 0 && btn > d && btn < summaryEnd,
+        "copy button in disclosure header");
+    assert.ok(!VIEWS.includes("sx-primary-surfaced"),
+        "no floating surfaced copy button");
+    assert.ok(!/\.sx-header-surfaced\{[^}]*sticky/.test(CSS),
+        "header-surfaced never sticky");
 }
 assert.match(CSS, /\.sx-disclosure-primary-row/);
 // Setter Documents cards must shrink inside their columns: long provider
@@ -289,7 +293,7 @@ assert.strictEqual((VIEWS.match(/id="scribePageCount"/g) || []).length, 1,
     "exactly one nuanced target-length control");
 assert.ok(!VIEWS.includes('id="scribePageCountHelp"'),
     "no length explanatory body text; explanation is the legend hover tip");
-assert.match(VIEWS, /id="scribeLengthLegend" title="Target length:/,
+assert.match(VIEWS, /id="scribeLengthLegend" data-ui-tooltip="Target length:/,
     "length explanation lives in the legend hover tip");
 const storyOpts = VIEWS.indexOf('id="scribeStoryOptions"');
 const advanced = VIEWS.indexOf('id="scribeAdvancedDetails"');
@@ -352,8 +356,8 @@ assert.ok(!VIEWS.includes('data-pipeline-room-action'), "pipeline open-agenda bu
 assert.match(VIEWS, /id="setterOpenStewardRoom"[^>]*>Open facilitation</,
     "Setter door is facilitation, not a second Start room");
 
-assert.equal((VIEWS.match(/data-sx-sex-only/g) || []).length, 4,
-    "contacts/check-in timer/pre/post-scene are Sex-only");
+assert.equal((VIEWS.match(/data-sx-sex-only/g) || []).length, 7,
+    "contacts/check-in timer/pre/post-scene + check-in drawer handle/backdrop/panel are Sex-only");
 
 // BYOK autofill (Jason, 2026-12-18): Chrome paired unnamed search
 // (username-like) with password key and filled search with the key,

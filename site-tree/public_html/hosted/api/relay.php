@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $ROOM_TTL_SECONDS = 6 * 3600;
 $MAX_CT_BYTES = 262144; // 256 KB of base64 ciphertext per envelope
-$KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus', 'rating', 'profile', 'share', 'roster', 'nudge', 'reasons', 'comment', 'floor', 'ghost', 'bye', 'breakout', 'voice', 'whisper', 'cohost', 'tabletop', 'tabletop-response', 'ix-request', 'ix-offer', 'door', 'profile-sync'];
+$KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus', 'rating', 'profile', 'share', 'roster', 'nudge', 'reasons', 'comment', 'floor', 'ghost', 'bye', 'breakout', 'voice', 'whisper', 'cohost', 'tabletop', 'tabletop-response', 'ix-request', 'ix-offer', 'door', 'profile-sync', 'repair'];
 
 function fail($code, $msg, $extra = []) {
     http_response_code($code);
@@ -126,9 +126,44 @@ function setSeatState($db, $room, $seat, $state, $now) {
     $stmt->execute();
 }
 
+/* Room-close aggregate counters (Jason ruling 2026-12-20): when a
+   room expires or is closed, keep only anonymous aggregates — size,
+   duration, envelope-kind counts. No room code, no seat ids, no
+   content. Facilitator/operation/completion are host-reported to
+   collect.php separately (the relay is blind and cannot know them). */
+$db->exec('CREATE TABLE IF NOT EXISTS room_close_stats (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, closed_at INTEGER, duration_seconds INTEGER,
+    seats_admitted INTEGER, seats_waiting INTEGER, envelopes INTEGER,
+    focus_count INTEGER, rating_count INTEGER, comment_count INTEGER, close_kind TEXT)');
+function recordRoomCloseStats($db, $room, $now, $closeKind) {
+    $stmt = $db->prepare('SELECT created_at FROM rooms WHERE room = :room');
+    $stmt->bindValue(':room', $room, SQLITE3_TEXT);
+    $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    if (!$row) return;
+    $q = function ($sql) use ($db, $room) {
+        $st = $db->prepare($sql); $st->bindValue(':room', $room, SQLITE3_TEXT);
+        return intval($st->execute()->fetchArray(SQLITE3_NUM)[0] ?? 0);
+    };
+    $stmt = $db->prepare('INSERT INTO room_close_stats (closed_at, duration_seconds, seats_admitted, seats_waiting, envelopes, focus_count, rating_count, comment_count, close_kind) VALUES (:now, :dur, :adm, :wait, :env, :focus, :rating, :comment, :kind)');
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->bindValue(':dur', max(0, $now - intval($row['created_at'])), SQLITE3_INTEGER);
+    $stmt->bindValue(':adm', $q("SELECT COUNT(*) FROM room_seats WHERE room = :room AND state = 'admitted'"), SQLITE3_INTEGER);
+    $stmt->bindValue(':wait', $q("SELECT COUNT(*) FROM room_seats WHERE room = :room AND state = 'waiting'"), SQLITE3_INTEGER);
+    $stmt->bindValue(':env', $q('SELECT COUNT(*) FROM envelopes WHERE room = :room'), SQLITE3_INTEGER);
+    $stmt->bindValue(':focus', $q("SELECT COUNT(*) FROM envelopes WHERE room = :room AND kind = 'focus'"), SQLITE3_INTEGER);
+    $stmt->bindValue(':rating', $q("SELECT COUNT(*) FROM envelopes WHERE room = :room AND kind = 'rating'"), SQLITE3_INTEGER);
+    $stmt->bindValue(':comment', $q("SELECT COUNT(*) FROM envelopes WHERE room = :room AND kind = 'comment'"), SQLITE3_INTEGER);
+    $stmt->bindValue(':kind', $closeKind, SQLITE3_TEXT);
+    $stmt->execute();
+}
+
 // Expiry sweep.
 $now = time();
 clock_ensure_tables($db);
+$expiredRooms = [];
+$expRes = $db->query('SELECT room FROM rooms WHERE expires_at < ' . $now);
+while ($expRow = $expRes->fetchArray(SQLITE3_ASSOC)) $expiredRooms[] = $expRow['room'];
+foreach ($expiredRooms as $expiredRoom) recordRoomCloseStats($db, $expiredRoom, $now, 'expired');
 $db->exec('DELETE FROM room_clocks WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM pace_events WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM envelopes WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
@@ -383,6 +418,7 @@ if ($action === 'close') {
     if ($host !== $roomRow['host']) {
         fail(403, 'Only the host can close the room.');
     }
+    recordRoomCloseStats($db, $room, $now, 'closed');
     $stmt = $db->prepare('DELETE FROM envelopes WHERE room = :room');
     $stmt->bindValue(':room', $room, SQLITE3_TEXT);
     $stmt->execute();

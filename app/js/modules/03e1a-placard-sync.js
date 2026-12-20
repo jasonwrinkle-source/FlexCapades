@@ -170,7 +170,7 @@
             try {
                 const snap = JSON.parse(Zr.dataset.sxNoteSnapshot || "null");
                 if (snap && snap.profileId === e && snap.topicId === Qr && snap.text === t && snap.shared === (_noteShared ? _noteShared.checked : false)) return;
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e1a-placard-sync.js:173", _); }
             tt[e] || (tt[e] = {});
             if (t) {
                 tt[e][Qr] = [ t ];
@@ -236,7 +236,7 @@
                     const rl = research[pk] && research[pk].reasonList;
                     if (Array.isArray(rl)) rl.forEach(r => { if (r && r.id && !byId[r.id]) byId[r.id] = { text: r.text, poleKey: pk }; });
                 });
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e1a-placard-sync.js:239", _); }
             const sourceLabel = src => src === "manual" ? "selected by you" : src === "steward-stated" ? "you said it" : "inferred from your words";
             const flankLabel = f => f ? f.charAt(0).toUpperCase() + f.slice(1) : null;
             list.replaceChildren();

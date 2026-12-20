@@ -7,7 +7,8 @@
 const assert = require("node:assert");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
-const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+  fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
 
 const agenda = room.normalizeAgenda({
   source: "Setter encounter topics",
@@ -50,8 +51,8 @@ assert.doesNotMatch(preview, /data-room-agenda-focus/);
 assert.match(room.agendaPreviewHtml(null, {}), /Agenda — recommended topics/);
 
 // Placement: host main surface after Copy prompt, NOT in the drawer.
-assert.match(src, /mainPromptHtml \+ agendaPreview \+ bindingHtml/,
-  "agenda preview on host main surface after Copy prompt");
+assert.match(src, /html = mainPromptHtml \+ topicHtml[\s\S]*agendaPreview \+ bindingHtml/,
+  "Copy prompt forefront, agenda preview on host main surface after widget");
 assert.doesNotMatch(src, /breakoutHtml\(s, "controls"\) \+\s*agendaHtml/,
   "agenda no longer buried in Room controls drawer");
 // Pre-launch: facilitator/room-options html carries the preview;

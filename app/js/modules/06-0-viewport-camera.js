@@ -54,7 +54,7 @@
         let roxyAboutBound = !1;
         function roxyProfileRegister() {
             vt[ROXY_PROFILE_ID] = {}, Ze[ROXY_PROFILE_ID] = {}, Qe[ROXY_PROFILE_ID] = {}, Je[ROXY_PROFILE_ID] = {}, et[ROXY_PROFILE_ID] = {}, tt[ROXY_PROFILE_ID] = {}, sxNoteShared[ROXY_PROFILE_ID] = {}, at[ROXY_PROFILE_ID] = {}, gt[ROXY_PROFILE_ID] = {}, mt[ROXY_PROFILE_ID] = {}, wt[ROXY_PROFILE_ID] = 'Yolanda "Yo" Biche', rt[ROXY_PROFILE_ID] = [], pz[ROXY_PROFILE_ID] = "", ot[ROXY_PROFILE_ID] = [], st[ROXY_PROFILE_ID] = [], lt[ROXY_PROFILE_ID] = "", ct[ROXY_PROFILE_ID] = "", ut[ROXY_PROFILE_ID] = {
-                email: "help@sexcapades.io"
+                email: "jason.wrinkle.personal@gmail.com"
             }, nt[ROXY_PROFILE_ID] = ROXY_ABOUT, it[ROXY_PROFILE_ID] = ROXY_TERMS, vpt[ROXY_PROFILE_ID] = 50, vht[ROXY_PROFILE_ID] = !1, sampleProfileFlags[ROXY_PROFILE_ID] = !0;
             const img = document.querySelector("#sxCenterAvatarSource") || document.querySelector(".guide-avatar img"), src = img && img.getAttribute("src");
             dt[ROXY_PROFILE_ID] = src ? [ {
@@ -404,6 +404,10 @@
             };
         }
         function sxApplyMapFit() {
+            // Never "fit" an avatar-only layer (Jason, 2026-12-19):
+            // with zero visible nodes the frame seeds on the centre
+            // disc and strands the camera on the profile picture.
+            if (In && !In.querySelector(".node-group:not(.is-hidden):not(.layout-exit-clone)")) return;
             const f = sxFitFrame();
             $p = f.scale, Ep = f.x, Ap = f.y, sxFitScaleCache = f.scale, sxRestViewportCamera(), armFitSettleRefit(), sxZoomGateCheck();
         }
@@ -422,7 +426,7 @@
                 sxCenterPointerTapX = clientX || 0;
                 sxCenterPointerTapY = clientY || 0;
                 if (sxCenterPointerSingleTimer) clearTimeout(sxCenterPointerSingleTimer);
-                sxCenterPointerSingleTimer = setTimeout(() => {
+                sxCenterPointerSingleTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                     sxCenterPointerSingleTimer = null;
                     sxApplyMapFit();
                 }, 280);
@@ -570,7 +574,7 @@
                     sxRequestMapPaint();
                     const runner = () => sxFrameNodeInCamera(sid, rec.branch);
                     if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                    else window.setTimeout(runner, 80);
+                    else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                     return;
                 }
                 if (rec.parentId && !on.has(rec.parentId)) {
@@ -578,7 +582,7 @@
                     sxRequestMapPaint();
                     const runner = () => sxFrameNodeInCamera(sid, rec.branch);
                     if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                    else window.setTimeout(runner, 80);
+                    else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                     return;
                 }
             }
@@ -593,7 +597,7 @@
                 sxRequestMapPaint();
                 const runner = () => sxFrameNodeInCamera(cat ? cat.id : sid, branchName);
                 if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                else window.setTimeout(runner, 80);
+                else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                 return;
             }
             if (isSub && branchName && (!rn.has(branchName) || !on.has(sid))) {
@@ -602,7 +606,7 @@
                 sxRequestMapPaint();
                 const runner = () => sxFrameNodeInCamera(sid, branchName);
                 if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                else window.setTimeout(runner, 80);
+                else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                 return;
             }
 

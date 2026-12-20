@@ -1,6 +1,6 @@
 // Shared prompt core (2026-12-16, owner-ordered refactor 1 of 3):
 // the one canonical home for the prompt-assembly pieces every
-// surface shares — Scribe Discussion/Story, Scene Setter
+// surface shares — Scribe Discussion/Story, Setter
 // discussion/play/negotiation prompts, map talk / zero-profile,
 // Interview Me, conversational cartography, and Sentinel prompt
 // generation where it exists.
@@ -45,7 +45,7 @@
             if (typeof SX.sxMapTalkLadderRatingOrder === "function") {
                 return SX.sxMapTalkLadderRatingOrder(ids);
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b0b-prompt-core.js:48", e); }
         return ids.slice();
     }
 
@@ -173,12 +173,12 @@
     // Sentinel sessions -> the Setter/Sentinel question list.
     function sxRatingWidgetInstructionText(surface) {
         var place = surface === "ondeck" ? "On Deck"
-            : surface === "sentinel" ? "the Scene Setter / Scene Sentinel question list"
+            : surface === "sentinel" ? "the Setter / Sentinel question list"
             : "the Hot List";
         var open = surface === "ondeck"
             ? "- The person pastes your receipt back into the app when the conversation closes. Explicit and inferred ratings then apply automatically, with a visible before-to-after movement log and one-tap undo per topic or for the whole batch; only lines you mark uncertain wait On Deck for their decision. They do not rate by hand to make this work — rating is your job, from what they say."
             : surface === "sentinel"
-            ? "- Scene Sentinel may be open in a second browser tab beside this conversation, its question list naming every topic for this session in order. It is a companion surface, not homework: do not send anyone there to rate by hand. You infer the ratings from the conversation and return them in the receipt."
+            ? "- Sentinel may be open in a second browser tab beside this conversation, its question list naming every topic for this session in order. It is a companion surface, not homework: do not send anyone there to rate by hand. You infer the ratings from the conversation and return them in the receipt."
             : "- The Hot List may be open in a second browser tab beside this conversation, but it is a companion surface, not homework: do not send the person there to rate by hand, topic by topic. You infer the ratings from what they say and return them in the receipt; they just talk.";
         return [
             "CONVERSATION FIRST — this conversation is the instrument; " + place + " is only where the receipt lands:",
@@ -342,12 +342,12 @@
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
         var names = people ? people.map(function (p) { return p.name; }) : [];
         var skinId = "";
-        try { skinId = sxPromptCoreSkinId() || ""; } catch (e) {}
+        try { skinId = sxPromptCoreSkinId() || ""; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b0b-prompt-core.js:345", e); }
         return [
             "PASTEBACK CONTRACT — how discoveries return to Flexcapades (read before the encounter; produce this whenever a participant asks for a pasteback receipt, and at the end):",
             "- Map identification: the first line inside the ratings block is MAP: " + (skinId || "<skin-id from this prompt>") + " — exactly that skin id. A receipt naming a different map is rejected, never applied to the wrong map.",
             "- Profile identification: " + (names.length > 1 ? "each participant gets their own PROFILE: <name> section (" + names.join(", ") + ") in every block, so each person can review and import only their own discoveries; lines before the first PROFILE line belong to no one." : "one person here; ratings lines carry no name, reason-weight lines carry the name You, annotation lines carry no name.") + " Never attribute one person's discovery to another.",
-            "- Blocks, each exactly once, delimiters on their own lines: <<<PREDICTED_RATINGS_START>>>...<<<PREDICTED_RATINGS_END>>> (ratings), <<<REASON_WEIGHTS_START>>>...<<<REASON_WEIGHTS_END>>> (existing reason weights), <<<ANNOTATIONS_START>>>...<<<ANNOTATIONS_END>>> (new personal reasons, notes, movement conditions), <<<MENTIONED_START>>>...<<<MENTIONED_END>>> (discussed, no opinion), <<<FUTURE_QUESTIONS_START>>>...<<<FUTURE_QUESTIONS_END>>> (questions for pondering / the next conversation). Nothing else goes inside a block. The blocks coexist with any scene guide in the same reply: keep them outside the guide's own structure, after it, so Scene Sentinel parses the guide and the receipt independently.",
+            "- Blocks, each exactly once, delimiters on their own lines: <<<PREDICTED_RATINGS_START>>>...<<<PREDICTED_RATINGS_END>>> (ratings), <<<REASON_WEIGHTS_START>>>...<<<REASON_WEIGHTS_END>>> (existing reason weights), <<<ANNOTATIONS_START>>>...<<<ANNOTATIONS_END>>> (new personal reasons, notes, movement conditions), <<<MENTIONED_START>>>...<<<MENTIONED_END>>> (discussed, no opinion), <<<FUTURE_QUESTIONS_START>>>...<<<FUTURE_QUESTIONS_END>>> (questions for pondering / the next conversation). Nothing else goes inside a block. The blocks coexist with any scene guide in the same reply: keep them outside the guide's own structure, after it, so Sentinel parses the guide and the receipt independently.",
             "- Ratings line: topic-id | assignments | basis: reason. Basis is exactly one of explicit: (the person stated the value or position in their own words), inferred: (your reasonable inference from their testimony — permitted, they need not set numbers by hand), set by hand (they set it on the widget/Hot List), or uncertain: (evidence is thin — say what is missing; an uncertain line is a question for confirmation, not a rating to apply blindly).",
             "- Assignments, integers -100..100, advocacy and receptivity independent — never infer receptivity merely from advocacy: named poles pole@advocacy=value and/or pole@receptivity=value; line topics only line@advocacy=value and/or line@receptivity=value; single topics this-appeals@advocacy=value and/or this-appeals@receptivity=value (or the named sole pole key); give/receive topics give=value and/or receive=value with no @advocacy/@receptivity. Appetite rides in the grammar: appetite@advocacy=value, appetite@receptivity=value, or appetite@give=value / appetite@receive=value — only where actually set or clearly testified.",
             "- Omitted means unchanged, never zero: leave out any value, topic, or flank the encounter did not establish; missing values must not become zeroes, and existing profile data is preserved unless your line proposes a supported update. Unchanged ratings need no line. A topic discussed with no opinion goes in MENTIONED, not ratings.",
@@ -603,14 +603,14 @@
                 if (typeof document !== "undefined" && document.execCommand) {
                     return !!document.execCommand("copy");
                 }
-            } catch (e) {}
+            } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b0b-prompt-core.js:606", e); }
             return false;
         }
         try {
             if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
                 return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallback(); });
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b0b-prompt-core.js:613", e); }
         return Promise.resolve(fallback());
     }
 

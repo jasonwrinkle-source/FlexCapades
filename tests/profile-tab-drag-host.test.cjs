@@ -19,7 +19,7 @@ assert(!cast.includes('it moves to the top as Host'),'no false move-to-top claim
 console.log('profile-tab-drag-host PASS');
 
 // Operations beside profile tabs removed from hypermap (2026-12-18):
-// operation choice is forced through Scene Setter.
+// operation choice is forced through Setter.
 assert(!sheet.includes('sxMatchIconsHtml()'),'no operation icons in tab strip');
 assert(!sheet.includes('sxMatchTabsHtml()'),'no match tabs in tab strip');
 assert(!pair.includes('function sxMatchIconsHtml'),'icon renderer removed');

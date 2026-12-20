@@ -62,14 +62,14 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(qrRoomSrc, /lookupRoom\(parsed\.code, null, parsed\.key, \{ fromQr: true \}\)/);
   assert.doesNotMatch(qrRoomSrc, /autoJoin: true|confirmJoin\(ui\.root\);\s*return;/,
     "QR capture must stop at profile choice, never auto-join as Guest");
-  // Start/Join only in Scene Stager (Jason, 2026-12-19):
+  // Start/Join only in Stager (Jason, 2026-12-19):
   // Sentinel is the live room only; no room points to Stager,
   // and the join entry surfaces only to finish a Join begun
   // in Stager or by room QR/link.
   assert.doesNotMatch(qrRoomSrc, /data-room-shell|data-room-join-open/,
     "no Start/Join doors in Sentinel");
-  assert.match(qrRoomSrc, /No room yet\. Start or join in Scene Stager\./);
-  assert.match(qrRoomSrc, /data-room-go-group[^>]*>Go to Scene Stager</);
+  assert.match(qrRoomSrc, /No room yet\. Start or join in Stager\./);
+  assert.match(qrRoomSrc, /data-room-go-group[^>]*>Go to Stager</);
   assert.match(qrRoomSrc, /data-room-join-entry hidden/);
   assert.match(qrRoomSrc, /setJoinEntryOpen\(card, true\)/);
   assert.doesNotMatch(qrRoomSrc, /data-room-qr-scan-home|data-room-shell-start|data-room-start>|Create room shell|Start room with agenda|Scan room QR to join/,
@@ -84,17 +84,17 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(qrRoomSrc, /forceNew: pickedProfile\.isNew/);
   const stagerSrc = require("node:fs").readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
   assert.match(stagerSrc, /data-group-create-room[^>]*>Start room</,
-    "Scene Stager carries the one Start room door");
+    "Stager carries the one Start room door");
   assert.match(stagerSrc, /data-group-join-qr-scan[^>]*>Join a room</,
-    "Scene Stager carries the one Join a room door");
+    "Stager carries the one Join a room door");
   assert.doesNotMatch(stagerSrc, /Create room here|Scan room QR to join/,
-    "duplicate room-entry doors removed from Scene Stager");
+    "duplicate room-entry doors removed from Stager");
   assert.match(stagerSrc, /joinApi\.openJoinScanner\(\)/);
   assert.match(stagerSrc, /data-room-create-box/, "Room options with Start in Stager");
   assert.match(stagerSrc, /data-room-approval/);
   assert.match(stagerSrc, /data-room-everyone/);
   assert.doesNotMatch(stagerSrc, /data-group-scribe-switch/,
-    "standalone duplicate Scribe control removed from Scene Stager (Jason 2026-12-19); Scribe lives in Room options only");
+    "standalone duplicate Scribe control removed from Stager (Jason 2026-12-19); Scribe lives in Room options only");
   assert.match(stagerSrc, /leaveRoom\(\)[\s\S]*openJoinScanner\(\)/,
     "Join a room leaves the current room first, then opens join flow");
   assert.match(stagerSrc, /joining did not start/,
@@ -108,7 +108,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     { id: "xqu0010", label: "Table-fit" },
   ];
   const agenda = room.normalizeAgenda({
-    skin: "questcapades", operation: "minus", source: "Scene Setter timed plan",
+    skin: "questcapades", operation: "minus", source: "Setter timed plan",
     steps: [
       { start: 0, end: 300, activity: "Opening", note: "Your seat", topicIds: ["xqu0001"] },
       { start: 300, end: 900, activity: "Where we differ", note: "", topicIds: [] },
@@ -377,7 +377,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   // payload only after the age gate, the prompt states the 18+
   // rule, and a phone without a gate pass is blocked fail-closed.
   const sexAgenda = room.normalizeAgenda({
-    skin: "sexcapades", source: "Scene Setter timed plan",
+    skin: "sexcapades", source: "Setter timed plan",
     steps: [{ start: 0, end: 300, activity: "Opening", note: "", topicIds: ["t0001"] }],
     topicIds: ["t0001"],
   }, [{ id: "t0001", label: "Topic One" }]);
@@ -443,12 +443,12 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   ack = acks().at(-1);
   assert.deepStrictEqual([ack.seq, ack.status, ack.decision], [2, "applied", "approve"]);
 
-  // Wrong skin and unknown topic fail closed with named acks.
+  // Sex topic into a vanilla (Quest) room fails closed: vanilla law.
   pollResponse = { ok: true,
     events: [{ seq: 3, skin: "sexcapades", topic_id: "xqu0001", at: "2026-12-16T18:57:00Z" }] };
   await room.pollMcpOnce();
   assert.strictEqual(mcpHost.focus.topicId, "xqu9999");
-  assert.strictEqual(acks().at(-1).status, "rejected-wrong-skin");
+  assert.strictEqual(acks().at(-1).status, "rejected-vanilla-law");
   pollResponse = { ok: true,
     events: [{ seq: 4, skin: "questcapades", topic_id: "xqu0000", at: "2026-12-16T18:58:00Z" }] };
   await room.pollMcpOnce();
@@ -544,11 +544,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(acks().at(-1).state_text, /Highlighted discussed reasons:/);
   assert.match(acks().at(-1).state_text, /influential-reason tags are private and never reported/);
   let panel = room.reasonPanelHtml(mcpHost, "xqu0076");
-  assert.match(panel, /is-discussed is-discussed is-current is-flash|is-discussed is-prompted is-current is-flash/);
-  assert.match(panel, /data-reason-id="R:xqu0076:plot-armored-arcs#1"[^>]*aria-pressed="false"/);
-  assert.doesNotMatch(panel, /data-reason-id="R:xqu0076:plot-armored-arcs#2"[^>]*disabled/,
-    "undiscussed reason is tappable");
-  assert.match(panel, /not discussed yet — tap to tag influential/);
+  assert.strictEqual(panel, "",
+    "no All Reasons panel; reasons only in pole tap overlay, signal button only for undiscussed picks");
   const postsBeforeTap = postedKinds.length;
   const bodiesBeforeTap = mcpBodies.length;
   const fakeBtn = (rid, pole, flank, state) => ({
@@ -589,7 +586,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "R:xqu0076:plot-armored-arcs#2", "plot-armored-arcs", "advocacy", "")), true);
   assert.ok(!reasonWeights["p-host"].xqu0076["R:xqu0076:plot-armored-arcs#2"]);
   panel = room.reasonPanelHtml(mcpHost, "xqu0076");
-  assert.match(panel, /influential in your pole selection/);
+  assert.strictEqual(panel, "", "no reason list panel; overlay only");
   assert.strictEqual(room.toggleInfluentialReason(fakeBtn(
     "R:xqu0076:plot-armored-arcs#1", "plot-armored-arcs", "advocacy", "discussed")), true);
   assert.ok(!reasonWeights["p-host"].xqu0076["R:xqu0076:plot-armored-arcs#1"],
@@ -605,14 +602,18 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   orderGuest.applyReasonHighlights(hl("R:xqu0076:plot-armored-arcs#2", "plot-armored-arcs"));
   orderGuest.applyReasonHighlights(hl("R:xqu0076:telegraphed-fair-lethality#1", "telegraphed-fair-lethality"));
   orderGuest.applyReasonHighlights(hl("R:xqu0076:plot-armored-arcs#1", "plot-armored-arcs"));
-  let orderPanel = room.reasonPanelHtml(orderGuest, "xqu0076");
-  let ids = [...orderPanel.matchAll(/data-reason-id="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(ids.slice(0, 3), [
-    "R:xqu0076:plot-armored-arcs#1",
-    "R:xqu0076:telegraphed-fair-lethality#1",
-    "R:xqu0076:plot-armored-arcs#2"], "current, earlier reverse-chronological");
-  assert.match(orderPanel, /data-reason-bucket="current"/);
-  assert.match(orderPanel, /tags are private, never move your rating/);
+  // Ordering now lives in the pole overlay (current lifted
+  // first); state carries current vs earlier for it.
+  const orderState = orderGuest.reasonHighlights.xqu0076;
+  assert.deepStrictEqual(orderState.currentReasons.map((r) => r.reasonId),
+    ["R:xqu0076:plot-armored-arcs#1"], "latest batch is current");
+  assert.deepStrictEqual(
+    orderState.historyReasons.slice().sort((a, b) =>
+      b.addressedOrder - a.addressedOrder).map((r) => r.reasonId),
+    ["R:xqu0076:plot-armored-arcs#1",
+     "R:xqu0076:telegraphed-fair-lethality#1",
+     "R:xqu0076:plot-armored-arcs#2"],
+    "earlier discussed newest-first behind current");
   // this-appeals alias canonicalizes to stored self pole.
   assert.strictEqual(room.validateReasonHighlights({ topicId: "xqu0076", reasons: [
     { reasonId: "R:xqu0076:plot-armored-arcs#1", poleKey: "this-appeals",
@@ -744,8 +745,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(setterRich, /One-flush accumulation \(explicit\)/);
   assert.match(setterRich, /ONE-FLUSH PIPELINE EVALUATION/);
   assert.match(setterRich, /no intermediate LLM/i);
-  assert.match(setterRich, /Scene Scribe scope \(carried\)/);
-  assert.match(setterRich, /Scene Setter encounter topics \(carried\)/);
+  assert.match(setterRich, /Scribe scope \(carried\)/);
+  assert.match(setterRich, /Setter encounter topics \(carried\)/);
   assert.match(setterRich, /FORM — Story \(installments with prompting\)/,
     "Scribe form conducts even when Setter supplied timing/topics");
   assert.match(setterRich, /Opening \[0:00–5:00\]/);
@@ -990,12 +991,17 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   // Guest phone: widget primary, details behind one disclosure,
   // GibberWear/setup cards out of the guest viewport.
   const fs = require("node:fs");
-  const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+    // Seam 3 (2026-12-20): agenda/focus bodies live in the agenda module.
+    fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8");
+  // Seam 2 (2026-12-20): room cap / door bodies live in the door module.
+  const roomAndDoorSrc = roomSrc +
+    fs.readFileSync("app/js/modules/10h1-sentinel-door.js", "utf8");
   const cssSrc = fs.readFileSync(
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.match(roomSrc, /data-room-details/);
   assert.match(roomSrc, /sx-room-guest-focus/);
-  const guestHtmlAt = roomSrc.indexOf('identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml');
+  const guestHtmlAt = roomSrc.indexOf('topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml');
   assert.ok(guestHtmlAt > -1 && guestHtmlAt <
     roomSrc.indexOf("data-room-details", guestHtmlAt),
     "guest topic/widget renders before Room details disclosure");
@@ -1003,7 +1009,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 
   // ---- Rating sharing: client profile relays to host by
   // default within allowed extent; wider opt-in, Veil, revoke ----
-  assert.match(roomSrc, /title="Client profiles relay to the host by default/, "rating-sharing explanation lives in tooltip");
+  assert.match(roomSrc, /data-ui-tooltip="Relayed to the host by default/, "rating-sharing explanation lives in tooltip");
   assert.ok(!roomSrc.includes("<strong>Rating sharing</strong> — private by default"), "no rating-sharing explanation in body");
   assert.deepStrictEqual(
     room.defaultJoinShareConsent({ distribution: "host" }, "host-1", {}),
@@ -1258,7 +1264,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.ok(!guestControls.includes("data-room-share-scope"));
   assert.match(room.sharingScopeHtml(sender), /Agenda topics only/);
   assert.match(room.sharingScopeHtml(sender), /All-map \(explicit\)/);
-  assert.match(guestControls, /Veil overrides sharing/);
+  assert.match(guestControls, /Veil overrides;/);
   assert.match(guestControls, /Revoke sharing/);
   sender.info = { distribution: "host" };
   assert.ok(!room.sharingHtml(sender).includes("Whole group"),
@@ -1514,8 +1520,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     /^\[breadcrumb:additional-reason\] continuity of the friendships.*confirmed by Jason/);
   assert.ok(!roomSrc.includes("list.scrollTop = 0"),
     "reason list never force-scrolls to top on refresh/selection");
-  assert.match(roomSrc, /data-room-reasons-topic/,
-    "scroll anchor preserved per topic");
+  assert.ok(!roomSrc.includes("data-room-all-reasons"),
+    "All Reasons cut; overlay scrolls internally");
 
   // ---- Room identity continuity (2026-12-17 live failure) ----
   const seatStore = {};
@@ -1561,8 +1567,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     const drawerAt = roomSrc.indexOf("data-room-controls-drawer");
     assert.ok(drawerAt > -1, "host/co-host Room controls drawer exists");
     assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Room controls/);
-    assert.match(roomSrc, /html = identityHtml \+ mainPromptHtml \+ agendaPreview \+ bindingHtml \+ breakoutHtml\(s, "main"\) \+ topicHtml \+[\s\S]*controlsHtml \+ leaveHtml/,
-      "Copy prompt forefront, then named Agenda preview, before topic and drawer");
+    assert.match(roomSrc, /html = mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*agendaPreview[\s\S]*controlsHtml \+ leaveHtml/,
+      "Copy prompt forefront first, then widget, hold-to-talk, Find/Choose, banner, agenda/drawer (Jason 2026-12-20)");
     assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
       "QR/header, approvals and voice setup live in drawer");
     assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Copy prompt for AI</,
@@ -1600,7 +1606,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "Rate on this device is a picker over host-loaded profiles");
     assert.match(roomSrc, /data-room-rate-profile[\s\S]*joinProfileOptions/,
       "picker unions every host-loaded/room profile");
-    assert.match(roomSrc, /Seat profile · Recording as/,
+    assert.match(roomSrc, /Rating as <strong>/,
       "host seat and recording-as are one identity, never two");
     assert.strictEqual(room.sharingHtml(consoleHost), "", "console has no rating sharing controls");
     assert.strictEqual(room.nudgeTally(consoleHost).admitted, 1,
@@ -1959,7 +1965,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.match(roomSrc, /data-room-door-waiting/);
     assert.match(roomSrc, /data-room-remove-person/);
     assert.match(roomSrc, /data-room-use-window/);
-    assert.match(roomSrc, /Room full at/);
+    assert.match(roomAndDoorSrc, /Room full at/);
   }
 
   // Server agenda clock (Jason, 2026-12-19): step math, transition

@@ -222,7 +222,7 @@ minor note — same rule as the research check.
   review checks whether it is a real gap or an evasion).
 - [ ] **No wing is thin.** No category is a single topic where the domain plainly
   has more to say. Flag any thin category by name.
-- [ ] **Archetypes span the domain.** At least 6–12 archetypes (whole-cloth guide
+- [ ] **Archetypes span the domain.** Eight archetypes, counter-wing included (whole-cloth guide
   §2.4), and together they span the domain's positions — not clustered in one
   wing. Flag any wing with no archetype embodying it.
 - [ ] **Gaps are named, not hidden.** The research §5 names the positions with no
@@ -533,6 +533,41 @@ reasoning is visible.
    **RULED: agreed** — fixes-only, unless the fixes were extensive (§7.3).
 4. **Is the word "academic" the right word?** **RULED: it is fine.** The
    word "academic" stays, in the rigorous-evidence-based sense (§0).
+
+## 12. Amendment — lessons from the 2026-12-20 seven-proposal review (owner-ruled)
+
+The first full run of this spec reviewed seven whole-cloth proposals on
+2026-12-20: all revise, none reject, same structural failures. The
+owner ruled the open calls that day; reviewers apply them as standard,
+not as fresh questions:
+
+- **Counter-poles required** where a rival position is genuinely held,
+  with researched reasons; monopole only where the other side is bare
+  negation. A cast rating its own monopoles strongly negative is
+  evidence the counter-position exists unpoled.
+- **Missing wings in scope**; topic count may grow past template
+  numbers. Template-shaped packages (round counts, floor-pinned
+  reasons, sympathy-only casts) are themselves a finding.
+- **Eight archetypes, counter-wing included**, opposition sign-deep in
+  the numbers, not emphasis-deep in prose.
+- **Meter words name what is actually rated**; generic
+  preference/importance/appeal fails unless truthful.
+- **Context statistics out of pole slots** — pole-specific verified
+  statistic or the honest no-statistic line; disclosed proxies allowed.
+- **Seeded provenance admissible when declared** and independently
+  reviewed; clean-room reserved for re-research of existing skins.
+  Undeclared exposure, or a clean-room claim the work does not support,
+  remains a finding.
+- **Author preflights are not independent review**, whatever they are
+  named; set them aside and say so in the record.
+- **Proposal-to-artifact coherence is checked at full strength**:
+  subtitle, scope, exclusions, and guards must survive into the JSON
+  the app reads, including encoded consent semantics where receptivity
+  could be misread as permission.
+- **Reasons are holder voice or labelled hypotheses**; technique
+  inverted into motive, confirmation-shaped search logs, and
+  floor-pinned single-source reasons are grounding failures even when
+  honestly declared.
 
 ---
 *End of spec. Agreed by the owner, 2026-11-30.*

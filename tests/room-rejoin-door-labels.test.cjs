@@ -6,7 +6,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 (async () => {
   const agenda = room.normalizeAgenda({
     skin: "questcapades",
-    source: "Scene Setter timed plan",
+    source: "Setter timed plan",
     steps: [{ start: 0, end: 600, activity: "Opening", note: "", topicIds: ["xqu0001"] }],
     topicIds: ["xqu0001", "xqu0076"],
   }, [
