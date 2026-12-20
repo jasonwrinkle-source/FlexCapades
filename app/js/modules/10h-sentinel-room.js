@@ -10493,11 +10493,14 @@
     }
     function mcpPanelHtml(s) {
         if (!s || s.role !== "host") return "";
-        return '<div class="safety-card" data-room-mcp>' +
+        /* Forefront main action (Jason, 2026-12-19): Copy prompt
+           for AI sits at the top of the live room, never buried in
+           the Room controls drawer. Host-only, as before. */
+        return '<div class="safety-card" data-room-mcp data-room-mcp-main>' +
             '<h4 title="Add the Capades connector once in your chat AI (https://mcp.capades.io/mcp), then connect this room — guests need only the QR code. The copied prompt carries the full map and plan; ratings stay private unless a person opts in." data-ui-tooltip="Add the Capades connector once in your chat AI, then connect this room. Guests need only the QR.">Connect chat AI (MCP)</h4>' +
             '<p class="safety-hint" data-room-mcp-status>' + esc(mcpStatusText()) + "</p>" +
             '<div class="safety-row">' +
-            '<button type="button" class="action-btn primary" data-room-mcp-copy title="Copies the facilitator prompt and connects the chat AI automatically if needed. Paste it into a chat whose host account has the Capades connector." data-ui-tooltip="Connects automatically; paste into your chat AI.">Copy prompt for chat AI</button>' +
+            '<button type="button" class="action-btn primary" data-room-mcp-copy style="flex:1 1 100%;width:100%;font-size:1.15em;padding:14px 18px" title="Copies the facilitator prompt and connects the chat AI automatically if needed. Paste it into a chat whose host account has the Capades connector." data-ui-tooltip="Connects automatically; paste into your chat AI.">Copy prompt for AI</button>' +
             '<button type="button" class="action-btn" data-room-mcp-stop' +
             (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + ">Disconnect chat AI</button>" +
             "</div>" +
@@ -11985,9 +11988,12 @@
         } else if (s.role === "host") {
             html += " · " + s.breakout.groups.length + " subgroups";
         }
-        if (controls && breakoutActive(s) && isBreakoutFacilitator(s) && s.role !== "host") {
-            html += " " + presentationLevelHtml() +
-                ' <button type="button" class="action-btn primary" data-room-breakout-copy title="Copies your subgroup facilitator prompt and connects your chat AI. Paste it into your own chat; it moves only your subgroup\'s phones." data-ui-tooltip="Your subgroup prompt; moves only your subgroup.">Copy subgroup prompt</button>' +
+        if (breakoutActive(s) && isBreakoutFacilitator(s) && s.role !== "host") {
+            /* Subgroup copy is that facilitator's main button:
+               main surface, full-width; presentation stays in
+               Room controls (Jason, 2026-12-19). */
+            if (controls) html += " " + presentationLevelHtml();
+            else html += ' <button type="button" class="action-btn primary" data-room-breakout-copy style="display:block;width:100%;font-size:1.15em;padding:14px 18px;margin-top:8px" title="Copies your subgroup facilitator prompt and connects your chat AI. Paste it into your own chat; it moves only your subgroup\'s phones." data-ui-tooltip="Your subgroup prompt; moves only your subgroup.">Copy subgroup prompt for AI</button>' +
                 '<textarea data-room-breakout-fallback hidden readonly rows="6" style="width:100%" aria-label="Subgroup chat AI prompt for manual copy"></textarea>';
         }
         if (controls && s.role === "host" && breakoutActive(s)) {
@@ -13477,16 +13483,20 @@
         }
         if (canControlRoom(s)) {
             /* One clear Room controls drawer for host and
-               co-host alike (Jason, 2026-12-19). Everyone lands
-               on the topic/widget first; QR, roster, approvals,
-               voice setup, facilitator setup, agenda and receipt
-               wait behind the drawer. A co-host on their only
-               phone still rates on the main surface. */
+               co-host alike (Jason, 2026-12-19). QR, roster,
+               approvals, voice setup, agenda and receipt wait
+               behind the drawer — but Copy prompt for AI is the
+               main button and sits forefront at the top of the
+               live room for the host (Jason, 2026-12-19 evening),
+               above the QR and room details. A co-host on their
+               only phone still rates on the main surface and
+               gains no connection authority. */
             var attention = waitingCount +
                 (s.pendingFocus ? 1 : 0) + (s.pendingConfig ? 1 : 0);
-            var facilitatorHtml = s.role === "host" ? mcpPanelHtml(s)
+            var mainPromptHtml = s.role === "host" ? mcpPanelHtml(s) : "";
+            var facilitatorHtml = s.role === "host" ? ""
                 : '<p class="safety-hint" data-room-cohost-facilitator>Connect chat AI is a host control' +
-                  (isBreakoutFacilitator(s) ? " — your subgroup prompt is below." : ".") + "</p>";
+                  (isBreakoutFacilitator(s) ? " — your subgroup prompt is on the main surface." : ".") + "</p>";
             var controlsHtml =
                 '<details class="sentinel-disclosure" data-room-controls-drawer' +
                 (controlsWasOpen ? " open" : "") + '>' +
@@ -13497,7 +13507,7 @@
                 hostHtml + hostDetailsHtml + breakoutHtml(s, "controls") +
                 agendaHtml + expectedHtml + rosterHtml + identityDetailsHtml(identity) +
                 sharingScopeHtml(s) + receiptHtml + "</details>";
-            html = identityHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml +
+            html = identityHtml + mainPromptHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml +
                 floorHtml(s) + ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
                 shareHtml + nudge + controlsHtml + leaveHtml;
         } else if (isBreakoutFacilitator(s)) {
