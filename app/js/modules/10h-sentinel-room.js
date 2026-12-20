@@ -1247,7 +1247,8 @@
         if (!raw || typeof raw !== "object" || raw.enabled !== true) return null;
         return { enabled: true,
             sessionId: String(raw.sessionId || "").slice(0, 64),
-            endpoint: String(raw.endpoint || "api/voice-token.php").slice(0, 200),
+            endpoint: raw.endpoint === "api/voice-token.php"
+                ? raw.endpoint : "api/voice-token.php",
             maxParticipants: Math.max(2, Math.min(200,
                 Math.floor(Number(raw.maxParticipants) || 12))) };
     }
@@ -10298,9 +10299,8 @@
         }).catch(function () { return false; });
     }
     function loadLivekitClient() {
-        var existing = window.LivekitClient || window.LiveKitClient;
-        if (existing && typeof existing.Room === "function")
-            return Promise.resolve(existing);
+        // A pre-existing LivekitClient global is unverified bytes;
+        // only the pinned bundle fetched and hashed below may run.
         if (livekitClientPromise) return livekitClientPromise;
         livekitClientPromise = fetch(livekitClientUrl(window.location.pathname),
             { cache: "no-cache" }).then(function (r) {
@@ -10525,6 +10525,9 @@
             return voicePost(s, { action: "join_token", capability: cap.capability })
             .then(function (res) {
             if (!res.ok) { status(res.error || "Voice join refused.", true); return null; }
+            if (res.capability_next && s.voiceCapability &&
+                s.voiceCapability.scope === scope)
+                s.voiceCapability.capability = String(res.capability_next);
             var room = new LK.Room({ adaptiveStream: true, dynacast: true });
             ui.voiceRoom = { room: room, scope: scope, muted: false,
                 voiceRoom: res.voice_room };
@@ -10734,6 +10737,8 @@
                 return voicePost(s, { action: "join_token",
                     capability: agentCap }).then(function (res) {
                     if (!res.ok) throw new Error(res.error || "agent join refused");
+                    if (res.capability_next && ui.voiceAgentCaps)
+                        ui.voiceAgentCaps[scope] = String(res.capability_next);
                     var room = new LK.Room({ adaptiveStream: true, dynacast: true });
                     return room.connect(res.livekit_url, res.token)
                         .then(function () { return { LK: LK, room: room }; });

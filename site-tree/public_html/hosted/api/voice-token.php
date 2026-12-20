@@ -22,7 +22,8 @@
  *  2. issue: host session asks for per-seat capabilities for the
  *     current scope (whole room, or one breakout subgroup). The
  *     host phone seals each capability to its seat over the room
- *     relay; capabilities are single-scope, seat-bound, expiring.
+ *     relay; capabilities are single-scope, seat-bound, expiring and
+ *     single-use (join_token rotates a fresh one for rejoin).
  *  3. join_token: a phone presents its capability and receives a
  *     LiveKit JWT for exactly one voice room:
  *       capades-<room>-whole        (before split / after reconvene)
@@ -185,8 +186,10 @@ function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, 
             'roomJoin' => true,
             'room' => $roomName,
             'canPublish' => true,
+            'canPublishSources' => ['microphone'],
             'canSubscribe' => true,
             'canPublishData' => false,
+            'canUpdateOwnMetadata' => false,
         ],
         'metadata' => json_encode(['capades' => true,
             'max_participants' => $maxParticipants]),
@@ -304,8 +307,26 @@ if ($action === 'host_register') {
         vfail(503, 'No host voice account yet. Set up voice with your LiveKit details first.',
             ['code' => 'voice_not_configured']);
     }
+    $regIpHash = vHash((string)($_SERVER['REMOTE_ADDR'] ?? '')
+        . '|voice-host-register-fail');
+    $stmt = $db->prepare('SELECT COUNT(*) AS n FROM voice_setup_attempts
+        WHERE ip_hash = :h AND created_at > :since');
+    $stmt->bindValue(':h', $regIpHash, SQLITE3_TEXT);
+    $stmt->bindValue(':since', $now - 3600, SQLITE3_INTEGER);
+    $regFails = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    if ($regFails && intval($regFails['n']) >= 30) {
+        vfail(429, 'Too many host voice key attempts. Try again in an hour.',
+            ['code' => 'host_register_rate_limited']);
+    }
     $found = tenantForKey($tenants, $input['tenant_key'] ?? '');
-    if (!$found) vfail(403, 'That host voice key was not recognized.', ['code' => 'bad_tenant_key']);
+    if (!$found) {
+        $stmt = $db->prepare('INSERT INTO voice_setup_attempts
+            (ip_hash, created_at) VALUES (:h, :now)');
+        $stmt->bindValue(':h', $regIpHash, SQLITE3_TEXT);
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $stmt->execute();
+        vfail(403, 'That host voice key was not recognized.', ['code' => 'bad_tenant_key']);
+    }
     [$tenantName, $tenant] = $found;
     if (!tenantConfigReady($tenant, $dataDir)) {
         vfail(503, 'Host voice account is incomplete.', ['code' => 'voice_not_configured']);
@@ -361,6 +382,18 @@ if ($action === 'issue') {
         vfail(400, 'Subgroup voice room is capped at ' . $maxP . ' seats.', ['code' => 'voice_room_cap']);
     }
     $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
+    $seenSeats = []; $agentCount = 0;
+    foreach ($seats as $seat) {
+        $seatId = is_array($seat) ? ($seat['id'] ?? '') : '';
+        if (!vId($seatId) || isset($seenSeats[$seatId])) {
+            vfail(400, 'Duplicate or invalid seat');
+        }
+        $seenSeats[$seatId] = true;
+        if (is_array($seat) && ($seat['kind'] ?? '') === 'agent') {
+            $agentCount++;
+            if ($agentCount > 1) vfail(400, 'One facilitator agent per voice scope');
+        }
+    }
     $out = [];
     foreach ($seats as $seat) {
         $seatId = is_array($seat) ? ($seat['id'] ?? '') : '';
@@ -391,17 +424,42 @@ if ($action === 'issue') {
 if ($action === 'join_token') {
     $cap = $input['capability'] ?? '';
     if (!is_string($cap) || strlen($cap) < 20) vfail(400, 'Capability required');
-    $stmt = $db->prepare('SELECT c.*, s.tenant, s.room FROM voice_capabilities c
+    $stmt = $db->prepare('SELECT c.*, s.tenant, s.room,
+        s.expires_at AS session_expires_at FROM voice_capabilities c
         JOIN voice_sessions s ON s.session_id = c.session_id
         WHERE c.cap_hash = :hash');
     $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
     $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
-    if (!$row) vfail(403, 'Voice capability not recognized or expired.', ['code' => 'bad_capability']);
+    if (!$row || intval($row['expires_at']) < $now
+        || intval($row['session_expires_at']) < $now) {
+        vfail(403, 'Voice capability not recognized or expired.', ['code' => 'bad_capability']);
+    }
     $tenant = $tenants[$row['tenant']] ?? null;
     if (!tenantConfigReady($tenant, $dataDir)) vfail(503, 'Host voice account gone or incomplete.', ['code' => 'voice_not_configured']);
-    $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now WHERE cap_hash = :hash');
+    // Single-use: atomically claim the capability. A replayed or
+    // concurrently presented capability loses here and mints no
+    // second JWT. The response carries a rotated capability (same
+    // seat, scope, kind and original expiry) so leaving and
+    // rejoining voice still works without extending the window.
+    $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now
+        WHERE cap_hash = :hash AND used_at IS NULL AND expires_at >= :now');
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
     $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
+    $stmt->execute();
+    if ($db->changes() !== 1) {
+        vfail(403, 'Voice capability already used or expired.', ['code' => 'bad_capability']);
+    }
+    $nextCap = vB64u(random_bytes(32));
+    $stmt = $db->prepare('INSERT INTO voice_capabilities
+        (cap_hash, session_id, seat, scope, kind, display_name, expires_at)
+        VALUES (:hash, :sid, :seat, :scope, :kind, :name, :exp)');
+    $stmt->bindValue(':hash', vHash($nextCap), SQLITE3_TEXT);
+    $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $row['scope'], SQLITE3_TEXT);
+    $stmt->bindValue(':kind', $row['kind'], SQLITE3_TEXT);
+    $stmt->bindValue(':name', $row['display_name'], SQLITE3_TEXT);
+    $stmt->bindValue(':exp', intval($row['expires_at']), SQLITE3_INTEGER);
     $stmt->execute();
     $roomName = 'capades-' . $row['room'] . '-' . $row['scope'];
     $identity = $row['kind'] === 'agent'
@@ -414,7 +472,8 @@ if ($action === 'join_token') {
             tenantLivekitSecret($tenant, $dataDir), $roomName, $identity,
             (string)$row['display_name'], $ttl, $maxP),
         'voice_room' => $roomName, 'scope' => $row['scope'],
-        'identity' => $identity, 'expires_at' => $now + $ttl]);
+        'identity' => $identity, 'expires_at' => $now + $ttl,
+        'capability_next' => $nextCap]);
     exit;
 }
 
