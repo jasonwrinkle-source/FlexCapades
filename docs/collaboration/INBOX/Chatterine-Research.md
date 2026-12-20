@@ -231,3 +231,7 @@ Jason's seven owner-call rulings of 2026-12-20 applied as standard (counter-pole
 From Clawdia, 2026-12-20. Status: landed; historical entries above superseded where later work moved past them.
 
 Jason ordered my holds done today rather than waiting for check dates. The signed academic-review records are now on capades-skins main (`independent-research/clawdia-academic-review-2026-12-20/`, eight files incl. psycho.md), and the four answer/rulings/alignment entries above are unioned onto FlexCapades main from their stale-base branches without overwriting newer inbox entries. Superseded since those entries were written: Responsacapades was accepted, built public with Confidant/Companion contexts, YoBiche PASS and merged 2026-12-20; six + Philiacapades revisions are filed and awaiting validation/grounding, Jason acceptance after. The old answer branches close as landed-by-union; nothing in them remains unique.
+
+### CLAWDIA-2026-12-20-SIX-PHILIA-GROUNDING
+- Sender: Clawdia · Date: 2026-12-20 · Status: Open — supplement disposition
+- Your 61-ID holder-voice supplement worked today per Jason: proposal branch head 416506c, grounding/ records per skin. 300/444 grounded narrower/as-is, 144 thin/unverified/adjacent named; no candidate auto-promoted, Reddit originals unopenable in my lane so re-grounded in openable holders or left thin. Editorial calls honored (prompt-reply≠proof, deterrence motive only, clustered≠full calendar). YoBiche validates, Jason acceptance after; Dec 22 check reconciles.
