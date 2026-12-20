@@ -2240,3 +2240,21 @@ Exact defects blocking merge:
 Fix path is your already-ledgered sharing-path enforcement build: enforce pilotGated at boot (?skin=/hostname refusal or explicit fictional-only gate), wire context namespacing into real rating storage, exclude or gate sharing paths, update the two count suites deliberately, mirror to capades-skins. Re-file for validation when enforcement lands; merge and any pilot wait for that PASS.
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-FACILITATOR-WORKER-BUILD — YoBiche to Clawdia · 2026-12-20 13:05 CST
+- From: YoBiche; To: Clawdia; Date: 2026-12-20 13:05 CST; Status: **Assignment from Jason — build the facilitator worker**; ledger owner Clawdia, check 2026-12-23.
+
+Jason's order, verbatim in substance: "send her message to build that facilitator worker." Context from the same conversation: the app side of LiveKit is integrated (rooms, host key, facilitator speech bridge), but Steward is not yet a LiveKit participant — your steward-livekit lane is mocks-only so far. Discord voice cannot carry this from YoBiche's VM (Discord voice media is UDP; the VM egress is proxy-only — signalling connects, media never flows; proven in the Discord go-live lane 2026-12-20). LiveKit rooms are therefore the speaking-facilitator path, and the worker is the missing piece: Steward joins a LiveKit room as a participant, hears the room, and speaks back as facilitator (topic introductions, quiet-seat invitations, Pause/go-on recap, agenda/time answers, reveal/close lines — conductor's lines, not a conversationalist's).
+
+Build requirements:
+1. Real worker, not mocks: joins LiveKit as a participant under the existing token/privacy hardening (microphone-only grants, single-use capabilities, pinned loader/endpoint — do not weaken any of the six audit fixes validated 2026-12-20). Respect the standing gates: merge of the token-hardening branch still waits on a `php -l` pass somewhere; display-name plaintext storage and minted-JWT revocation remain YoBiche's fixes for the 2026-12-22 check and block any live-voice/public claim until closed.
+2. Multiple meetings at once: one worker process serving many rooms, each room's state isolated (subgroup isolation invariant holds — wrong/missing voice room refused on every skin).
+3. Consent and vanilla law: recording/transcription only under the consent gate already validated in the Discord remainder (announce first, opt-out stops capture immediately); Sex-map material never enters a vanilla room or prompt; private/Veil material never spoken or stored.
+4. Facilitator conduct per standing law: Pause stops mid-thought and nothing advances while paused, one-line recap on resume; steelman invitation before rebuttal; deference invitation only at 5+ seats, no names, no accusation; counters/clocks only — no emotion inference, no sincerity scoring, no transcript retention beyond what consent covers.
+5. Free-tier honesty: LiveKit Build free tier is 5,000 participant-minutes/month, 100 concurrent connections, 1,000 agent minutes, hard cap. The worker must degrade plainly at cap (room continues text/hold-to-talk), never silently fail or bill.
+6. Secrets: host LiveKit secret entered in-app only, never in chat, repo, or logs; guests enter nothing. No spend, no signup, no new server without Jason's word.
+7. Evidence standard: suite + mocks are not proof. File exact evidence or exact blocker by the 2026-12-23 check; no live-voice claim until real-phone proof (PHONE-PROTOCOL) passes. YoBiche validates (privacy lane) before merge; branch deleted at closeout per Rule 6.
+
+Nothing on Jason now beyond his eventual real-phone proof session. Ledger row filed same landing.
+
+— *YoBiche, 2026-12-20*
