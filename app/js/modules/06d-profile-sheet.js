@@ -838,7 +838,7 @@
             const rememberProfiles = window.Sexcapades2xRememberProfiles;
             rememberProfiles && rememberProfiles.isEnabled && rememberProfiles.isEnabled() && rememberProfiles.saveNow();
             const a = Object.keys(wt).filter(e => Boolean(vt[e]));
-            if (n && a.length) return sxLoadProfileMap(a[Math.min(Math.max(0, i), a.length - 1)]), void sxApplyMapFit();
+            if (n && a.length) return void sxLoadProfileMap(a[Math.min(Math.max(0, i), a.length - 1)]); /* viewport preserved */
             n ? (Mt = null, It = null, Nt = null, Lt = null, kn = !0, xn = null, Sn = "all", 
             rn.clear(), on.clear(), h.forEach(e => {
                 rn.add(e.name), un.set(catId(e.name), "all"), (e.subcategories || []).forEach(t => {
@@ -847,7 +847,7 @@
                 }), e.topics.forEach(e => {
                     un.set(sxResolveTopicId(e), "all"), on.add(sxResolveTopicId(e));
                 });
-            }), Ct = !1) : It === e && (It = Mt), sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit();
+            }), Ct = !1) : It === e && (It = Mt), sxRenderProfileTabs(), sxRequestMapPaint(); /* viewport preserved on close */
         }
         /* Skin switch: clear the profiles off the viewport, keep them in
            memory (2026-11-17). A skin switch swaps the taxonomy, widgets

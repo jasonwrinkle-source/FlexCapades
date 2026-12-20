@@ -349,3 +349,5 @@ textarea{font-size:16px}
 #outlineDialog .outline-profile-tab{border:1px solid transparent;background:transparent;color:var(--muted,#9fb3c8);font:inherit;font-weight:650;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
 #outlineDialog .outline-profile-tab:hover{color:var(--ink,#fff)}
 #outlineDialog .outline-profile-tab.is-active{color:var(--focus);border-color:color-mix(in srgb,var(--focus) 55%,transparent);background:color-mix(in srgb,var(--focus) 14%,transparent)}
+
+#mapSvg.has-selection .node-group.sel-context{opacity:.85!important}

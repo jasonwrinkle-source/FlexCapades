@@ -75,7 +75,7 @@
             // persists the group like any other profile; that timer's
             // own Vt then finishes the cleanup. Later edits re-mark
             // through zt as usual.
-            delete yt[o], sxSyncUnsavedFlag(), sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit(), !0;
+            delete yt[o], sxSyncUnsavedFlag(), sxRenderProfileTabs(), sxRequestMapPaint(), !0; /* viewport preserved */
         }
         // Drop a Setter handoff and return Scribe to its independent
         // brief (2026-12-09, owner ruling): clearing the Scene Guide

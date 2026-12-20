@@ -2542,7 +2542,17 @@
         /* Live transition returns everyone to the new live topic.
            Ghost proposals and adjusted ghosts are per-topic and
            deliberately NOT cleared here. */
-        if (transition) s.localReviewTopicId = null;
+        if (transition) {
+            s.localReviewTopicId = null;
+            // Hypermap follows the talked-about topic (Jason,
+            // 2026-12-19): select its branch on every participant's
+            // map, camera untouched. Best-effort; widget sync is
+            // unaffected if the map is not painted.
+            try {
+                if (window.SX && typeof window.SX.sxSelectMapTopic === "function")
+                    window.SX.sxSelectMapTopic(focus.topicId);
+            } catch (e) {}
+        }
     }
     function reviewNavHtml(s, shownId) {
         var deck = reviewDeck(s);

@@ -137,7 +137,7 @@
         // a forced recovery paint (unrated tree bypasses the
         // no-profile early return); repeated failure surfaces the
         // explicit pause error instead of a silent stranded avatar.
-        let sxWatchdogTimer = 0, sxWatchdogUntil = 0, sxWatchdogAttempts = 0;
+        let sxWatchdogTimer = 0, sxWatchdogUntil = 0, sxWatchdogAttempts = 0, sxWatchdogBootAt = performance.now();
         function sxMapWatchdogArm() {
             sxWatchdogUntil = Math.max(sxWatchdogUntil, performance.now() + 20000);
             if (sxWatchdogTimer) return;
@@ -145,15 +145,23 @@
                 sxWatchdogTimer = 0;
                 try {
                     const topics = (typeof h !== "undefined" && h) ? h.reduce((n, c) => n + ((c.topics || []).length), 0) : 0;
-                    const nodes = In ? In.querySelectorAll(".node-group:not(.layout-exit-clone)").length : 0;
+                    const nodes = In ? In.querySelectorAll(".node-group:not(.is-hidden):not(.layout-exit-clone)").length : 0;
                     if (nodes > 0) {
                         sxWatchdogAttempts = 0;
-                        if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) {} }
+                        // Boot close-up strand (Jason, 2026-12-19:
+                        // opens to Adam's profile picture only): if
+                        // the boot pull-back is still pending seconds
+                        // after nodes landed, a spurious user-hold
+                        // must not strand the camera on the centre
+                        // portrait forever. Force the fit once.
+                        if (sxBootFitPending && (!fitSettleUserHold || performance.now() - sxWatchdogBootAt > 3500)) {
+                            sxBootFitPending = !1;
+                            try { sxApplyMapFit(); } catch (_) {}
+                        }
                     } else if (topics > 0 && !jn && !Rn && !(typeof dkCtx !== "undefined" && dkCtx)
-                        && (typeof Pt === "undefined" || "all" === Pt)
-                        && (typeof Sn === "undefined" || "all" === Sn)
-                        && !(typeof $n !== "undefined" && $n && $n.size)
-                        && !(In && In.querySelector("[data-center-branch-toggle]"))) {
+                        && (!window.__sxFirstMapPaint || ((typeof Pt === "undefined" || "all" === Pt)
+                        && (typeof Sn === "undefined" || "all" === Sn)))
+                        && (typeof $n === "undefined" || !$n || !$n.size || !window.__sxFirstMapPaint)) {
                         if (++sxWatchdogAttempts > 5) { sxPauseMapPaint(new Error("Map nodes did not render"), "rendering problem"); return; }
                         window.SX.SX_FORCE_UNRATED_TREE = !0;
                         sxBootFitPending = !0;

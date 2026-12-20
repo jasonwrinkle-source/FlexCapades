@@ -404,6 +404,10 @@
             };
         }
         function sxApplyMapFit() {
+            // Never "fit" an avatar-only layer (Jason, 2026-12-19):
+            // with zero visible nodes the frame seeds on the centre
+            // disc and strands the camera on the profile picture.
+            if (In && !In.querySelector(".node-group:not(.is-hidden):not(.layout-exit-clone)")) return;
             const f = sxFitFrame();
             $p = f.scale, Ep = f.x, Ap = f.y, sxFitScaleCache = f.scale, sxRestViewportCamera(), armFitSettleRefit(), sxZoomGateCheck();
         }

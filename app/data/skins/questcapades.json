@@ -11182,25 +11182,25 @@
       "detailsHelp": "Don’t re-enter your tastes here. Scene Setter already uses the selected hypermap data, and the ground rules below still control the plan.",
       "playGuideLegend": "Session plan length",
       "playGuideHelp": "Length for the AI session-plan prompt only: a word count, paragraphs, or pages. Enter only what you need.",
-      "negotiationLegend": "Session zero length",
-      "negotiationHelp": "Length for the standalone session-zero document only. One page (or 500 words) is compact; larger values have room for per-topic agreements.",
+      "negotiationLegend": "Agreements length",
+      "negotiationHelp": "Length for the standalone Agreements document only. One page (or 500 words) is compact; larger values have room for per-topic agreements.",
       "phasesLegend": "Session phases",
       "phasesHelp": "Enabled phases are added to the generated session-plan prompt as a Session structure section, in session-zero, play, and debrief order.",
       "outputsTitle": "Documents",
-      "outputsIntro": "Two separate outputs. Take either one on its own; each carries the compare-settings stamp and the same ground-rules content.",
-      "negotiationTitle": "Session zero",
-      "negotiationDesc": "The completed checklist as a finished, standalone session-zero document — not an AI prompt. Share it with the table before the first roll.",
+      "outputsIntro": "Two separate outputs. Take either one on its own; each carries the compare-settings stamp and the same ground-rules content. Both are AI-input artifacts.",
+      "negotiationTitle": "Agreements",
+      "negotiationDesc": "Input for an AI, like the session plan beside it — copy the Agreements into a chat, or download them as the record. Session zero is the opening phase of the session plan, where these agreements are restated.",
       "playGuideTitle": "Session plan",
-      "playGuideDesc": "The AI session-plan prompt, with the session-zero agreements embedded as its binding layer.",
-      "copyNegotiationGuide": "Copy session zero",
-      "downloadNegotiationGuide": "Download session zero (.txt)",
+      "playGuideDesc": "The AI session-plan prompt, with the Agreements embedded as its binding layer. Its opening phase is Session zero.",
+      "copyNegotiationGuide": "Copy Agreements",
+      "downloadNegotiationGuide": "Download Agreements (.txt)",
       "copyPlayGuide": "Copy session plan prompt",
       "downloadPlayGuide": "Download session plan prompt (.txt)",
       "aiNote": "<strong>How this differs from Scribe:</strong> this workspace puts agreements, lines and veils, and table fit first — it plans a real table, not a chronicle.",
       "playGuideTextPlaceholder": "Your generated session plan will stream here in real time…",
-      "openNegotiationTip": "Build a shared session-zero document and an AI-ready session plan from two or more selected profiles.",
-      "viewNavTip": "Build a binding session-zero checklist and practical session plan for a whole table.",
-      "legendRow": "<b>Scene Setter</b> — Planning a real table: a shared session-zero checklist and a practical session plan."
+      "openNegotiationTip": "Build shared Agreements and an AI-ready session plan from two or more selected profiles.",
+      "viewNavTip": "Build binding Agreements and a practical session plan for a whole table.",
+      "legendRow": "<b>Setter</b> — Planning a real table: shared Agreements and a practical session plan."
     },
     "groundRules": [
       "Present each recorded stance fairly and in its strongest form — steelman, don't strawman.",
@@ -11211,9 +11211,9 @@
       "What the profiles agree on is common ground — start there, and return to it when the discussion stalls."
     ],
     "prompt": {
-      "opening": "Create a practical session plan and session-zero agenda.",
+      "opening": "Create a practical session plan from the Agreements.",
       "rules": [
-        "Use SESSION PLAN DATA as source material, but use SESSION ZERO DATA as binding: lines stay lines and veils stay veils.",
+        "Use SESSION PLAN DATA as source material, but use AGREEMENTS DATA as binding: lines stay lines and veils stay veils.",
         "Where the table’s maps split — player-versus-player, dice honesty, tone — put the split on the agenda instead of deciding it silently."
       ],
       "rigor": "At full detail, write at dissertation-defense standard: state each position precisely, raise the strongest objections to each, answer them, and defend the conclusion against a skeptical examiner."

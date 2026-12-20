@@ -146,6 +146,41 @@
                 window.SX.SEXCAPADES_LAYOUT_UI && window.SX.SEXCAPADES_LAYOUT_UI.selectNode && window.SX.SEXCAPADES_LAYOUT_UI.selectNode(n);
             } catch (err) { window.SX.sxErrLog("layout-select-node", err); }
         }
+        // Live-topic branch selection (Jason, 2026-12-19): when the
+        // facilitator/MCP shows a topic, select its branch on the
+        // hypermap so parents and adjacent branches show in context.
+        // Camera is NOT moved (zoom/pan preserved, no whiplash);
+        // a collapsed branch is expanded and repainted first.
+        window.SX.sxSelectMapTopic = function (topicId) {
+            try {
+                if (!topicId) return !1;
+                const rec = sxNodeRegistry[topicId] || sxNodeById(topicId);
+                if (!rec) return !1;
+                const mark = () => {
+                    selectSpokeNode(topicId, !1);
+                    if (Cn) {
+                        Cn.querySelectorAll(".sel-context").forEach(el => el.classList.remove("sel-context"));
+                        Object.keys(sxNodeRegistry).forEach(id => {
+                            const r = sxNodeRegistry[id];
+                            if (!r || id === topicId) return;
+                            const kin = id === rec.parentId || (rec.parentId && r.parentId === rec.parentId) || r.branch === rec.branch && "Category" === r.kind;
+                            if (!kin) return;
+                            const g = Cn.querySelector(`.node-group[data-layout-key="${CSS.escape(id)}"]`);
+                            g && g.classList.add("sel-context");
+                        });
+                    }
+                };
+                const present = Cn && Cn.querySelector(`.node-group[data-layout-key="${CSS.escape(topicId)}"]`);
+                if (present) { mark(); return !0; }
+                if (rec.branch) rn.add(rec.branch);
+                if (rec.parentId) on.add(rec.parentId);
+                on.add(topicId);
+                const painted = sxRequestMapPaint({ animate: !1, forceRepaint: !0 });
+                if (painted && "function" == typeof painted.then) painted.then(mark);
+                else mark();
+                return !0;
+            } catch (err) { window.SX.sxErrLog("select-map-topic", err); return !1; }
+        };
         function Qsel(e) {
             // Spoke tap = select and focus/fit viewport
             if (mn.staticMap) return;
