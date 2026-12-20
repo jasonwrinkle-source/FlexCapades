@@ -2028,7 +2028,8 @@ function render(container, topic, topicId, state, opts) {
       inferredIncluded: st.inferredIncluded !== false,
       highlightState: st.highlightState === "discussed" || st.highlightState === "prompted"
         ? st.highlightState : null,
-      current: !!st.current, earlier: !!st.earlier, flash: !!st.flash
+      current: !!st.current, earlier: !!st.earlier, flash: !!st.flash,
+      highlightSeq: st.highlightSeq != null ? st.highlightSeq : null
     };
   }
   function buildTipReasons() {
@@ -2268,36 +2269,55 @@ function render(container, topic, topicId, state, opts) {
     slot.hidden = !any;
   }
 
-  /* Facilitator-highlight pole flash (Jason 2026-12-19): when the
-     facilitator highlights reasons, the pole each highlighted
-     reason belongs to flashes gently in the widget, so the
-     participant sees at a glance which pole is being talked
-     about. Tapping the flashing pole pins its tip, where that
-     pole's highlighted reasons surface first (existing ordering),
-     and stops the flash. Client-side only, from the existing
-     getReasonState highlight state — no new server contract.
-     Gentle pulse, a few cycles, never an infinite strobe;
-     reduced-motion gets a static outline instead. */
+  /* Facilitator pole pulse (Jason 2026-12-19, live-ratified):
+     while the facilitator is talking about a pole — its reasons
+     are the CURRENT highlight batch — that pole pulses
+     continuously, so the participant sees at a glance which pole
+     is being talked about. Only currently-discussed poles pulse:
+     earlier highlighted reasons stay marked in the lists but
+     their pole stops pulsing when discussion moves on, and a
+     general discussion with no current pole pulses nothing.
+     Tapping the pulsing pole pins its tip (discussed reasons
+     lifted first there) and stops its pulse; a fresh highlight
+     batch for that pole (new highlightSeq, e.g. re-highlighting
+     the same reasons) pulses it again. Client-side only, from
+     the existing getReasonState highlight state — no new server
+     traffic. Reduced-motion gets a static outline instead.
+     Live bug this replaces: a 3-cycle flash gated by a "seen"
+     flag that a pole tap set permanently while the pole stayed
+     highlighted, so re-highlights never pulsed again and the
+     brief flash was simply never seen on the phone. */
   var poleFlashSeen = {};
+  var polePulseEpisode = {};
   function syncPoleFlash() {
-    var highlighted = {};
+    var current = {};
     poles.forEach(function (pole) {
       var found = poleReasons(pole.key);
+      var episode = null;
       var hit = found.reasons.some(function (r) {
-        return ["advocacy", "receptivity"].some(function (flank) {
+        return ["advocacy", "receptivity", "give", "receive"].some(function (flank) {
           var st = reasonStateOf(r, pole.key, flank);
-          return st.current || st.highlightState === "discussed" ||
-            st.highlightState === "prompted";
+          if (!st.current) return false;
+          episode = st.highlightSeq != null ? "seq:" + st.highlightSeq
+            : "reasons:" + r.id + "|" + flank;
+          return true;
         });
       });
-      if (hit) highlighted[pole.key] = true;
+      if (hit) current[pole.key] = episode;
     });
-    Object.keys(poleFlashSeen).forEach(function (k) {
-      if (!highlighted[k]) delete poleFlashSeen[k];
+    poles.forEach(function (pole) {
+      var k = pole.key;
+      if (!(k in current)) {
+        delete poleFlashSeen[k];
+        delete polePulseEpisode[k];
+      } else if (polePulseEpisode[k] !== current[k]) {
+        polePulseEpisode[k] = current[k];
+        delete poleFlashSeen[k];
+      }
     });
     root.querySelectorAll("[data-tip-pole]").forEach(function (el) {
       var k = el.getAttribute("data-tip-pole");
-      var on = !!highlighted[k] && !poleFlashSeen[k];
+      var on = (k in current) && !poleFlashSeen[k];
       el.classList.toggle("is-pole-flash", on);
       if (on) {
         el.setAttribute("data-pole-flash", "true");
@@ -2312,7 +2332,7 @@ function render(container, topic, topicId, state, opts) {
     root.querySelectorAll("[data-pole-reasons]").forEach(function (el) {
       var k = el.getAttribute("data-pole-reasons");
       el.classList.toggle("is-pole-flash-group",
-        !!highlighted[k] && !poleFlashSeen[k]);
+        (k in current) && !poleFlashSeen[k]);
     });
   }
   buildPoleReasons();

@@ -14153,6 +14153,7 @@
                             inferredIncluded: !inferred || inferred.included !== false,
                             highlightState: historyRef ? historyRef.state : null,
                             current: isCurrent,
+                            highlightSeq: cur && cur.seq != null ? cur.seq : null,
                             earlier: !!historyRef && !isCurrent,
                             flash: (s._flashReasonKeys[q2.id + "|" + key] || 0) > Date.now()
                         };

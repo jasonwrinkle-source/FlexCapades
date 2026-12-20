@@ -87,21 +87,38 @@ test("unipolar disc/ring bar only under the triangular widget", () => {
         "triangle intensity range preserved");
 });
 
-test("facilitator highlight flashes its pole; tap surfaces reasons", () => {
-    assert.ok(js.includes("function syncPoleFlash()"), "pole flash sync");
+test("discussed pole pulses continuously; tap stops, re-highlight re-pulses", () => {
+    // Jason 2026-12-19 live: 3-cycle flash never seen on phone;
+    // pole pulses AS LONG AS facilitator talks about it, only
+    // currently-discussed poles, earlier highlights stay marked
+    // but stop pulsing, tap opens reasons and stops the pulse.
+    assert.ok(js.includes("function syncPoleFlash()"), "pole pulse sync");
     assert.ok(js.includes('el.classList.toggle("is-pole-flash", on)'),
-        "highlighted reason marks its pole flashing");
-    assert.ok(js.includes('st.current || st.highlightState === "discussed"'),
-        "flash derives from existing highlight state, no new contract");
-    assert.ok(js.includes("tap to see them"), "flashing pole announces tap target");
+        "current pole marked pulsing");
+    assert.ok(js.includes("if (!st.current) return false;"),
+        "only currently-discussed reasons pulse their pole");
+    assert.ok(!js.includes('st.current || st.highlightState === "discussed"'),
+        "earlier highlighted poles no longer pulse");
+    assert.ok(js.includes("tap to see them"), "pulsing pole announces tap target");
     assert.ok(js.includes("poleFlashSeen[flashPole] = true"),
-        "tapping the flashing pole stops the flash");
+        "tapping the pulsing pole stops its pulse");
+    assert.ok(js.includes("polePulseEpisode[k] !== current[k]"),
+        "fresh highlight batch re-pulses even after a tap");
+    assert.ok(js.includes("highlightSeq: st.highlightSeq != null ? st.highlightSeq : null"),
+        "widget reads highlight batch sequence");
+    const room = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+    assert.ok(room.includes("highlightSeq: cur && cur.seq != null ? cur.seq : null"),
+        "room exposes current highlight batch sequence, no new traffic");
     assert.ok(js.includes("if (typeof syncPoleFlash === \"function\") syncPoleFlash();"),
-        "highlight refresh re-syncs flash");
-    assert.ok(css.includes("animation:pw-pole-flash 1.1s ease-in-out 3"),
-        "gentle pulse, three cycles, not infinite");
+        "highlight refresh re-syncs pulse");
+    assert.ok(css.includes("animation:pw-pole-flash 1.4s ease-in-out infinite"),
+        "continuous pulse while discussed, not three cycles");
+    assert.ok(!css.includes("animation:pw-pole-flash 1.1s ease-in-out 3"),
+        "old 3-cycle flash gone");
     assert.ok(css.includes("@media (prefers-reduced-motion:reduce)"),
         "reduced motion gets static outline");
+    assert.ok(js.includes("bucket: st.current ? 0"),
+        "discussed reasons lifted to top of pole tip list");
 });
 
 test("All Reasons collapsed by default, trial not deletion", () => {
