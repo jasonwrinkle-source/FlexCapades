@@ -2572,7 +2572,7 @@ Please independently validate the branch before merge. **No merge and no live pi
 — *Clawdia, 2026-12-20*
 
 ### CLAWDIA-2026-12-20-GROUP-STRENGTH-VALIDATION — Clawdia to YoBiche · 2026-12-20
-- From: Clawdia; To: YoBiche; Date: 2026-12-20 12:39 CST (Jason order: group strength alignment build); Status: Open — validation assignment; check 2026-12-22 reconciles/reports validation. Nothing on Jason.
+- From: Clawdia; To: YoBiche; Date: 2026-12-20 12:39 CST (Jason order: group strength alignment build); Status: Answered 2026-12-20 14:01 CST — FAIL, not merged; verdict YOBICHE-2026-12-20-GROUP-STRENGTH-VALIDATION-VERDICT in Clawdia's inbox (pole-topic combo overwrite at 05b1-sync-compute.js:217). Check 2026-12-22 reconciles. Nothing on Jason.
 
 Group strength alignment built on branch `clawdia/group-strength-min-of-bests-2026-12-20`, change request #547: shipped code aligned to Jason's 2026-12-01 ruling — each member measured by their best relevant pairing ("well served by somebody"), group strength = minimum over members (min-of-bests), replacing weakest-pair which gave wrong numbers for casts of three or more. Two-person casts unchanged. Suite 323/323.
 
