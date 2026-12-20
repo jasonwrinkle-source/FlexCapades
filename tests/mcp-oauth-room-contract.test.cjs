@@ -224,8 +224,8 @@ test("no ratings to the LLM except own get/export on request; Sex adult-room-onl
         "adult-room binding gate exists");
     assert.ok(lib.includes("'age_gate_required'"),
         "Sex room creation refused without host 18+ attestation");
-    assert.ok(lib.includes("$skin !== $defaultSkin"),
-        "agenda cannot smuggle another map into a room");
+    assert.ok(lib.includes("cap_wandering_allowed"),
+        "vanilla law: Sex topic refused server-side in a vanilla room");
     assert.ok(mcp.includes("cap_require_adult_room_binding($args['room_binding'] ?? null, $skin)"),
         "show_topic Sex requires attested adult room");
     assert.ok(mcp.includes("Sex ratings are available only inside an age-gated adult room"),

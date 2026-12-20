@@ -101,10 +101,12 @@ assert.match(roster, /Alex \[live as Alex\]/);
 assert.match(roster, /Bea \[expected, not yet live\] \(invite placeholder\)/);
 assert.match(roster, /never attribute testimony/);
 
-// Identity clarity: Recording as + profile ID; not-recording plain.
+// Identity clarity: plain "Rating as <name>" (Jason 2026-12-19
+// declutter: seat/profile banner in plain words, no technical
+// profile ID); not-recording plain.
 const line = room.identityLineHtml({ recording: true, name: "Alex", uuid: U1 });
-assert.match(line, /Recording as: <strong>Alex<\/strong>/);
-assert.ok(line.includes(U1));
+assert.match(line, /Rating as <strong>Alex<\/strong>/);
+assert.ok(!line.includes(U1), "no technical profile ID in the banner");
 assert.match(room.identityLineHtml({ recording: false, reason: "sample" }), /Not recording/);
 
 // Source-level UI contract: Stager naming, hypermap link,
@@ -115,7 +117,7 @@ const head = fs.readFileSync("app/html/00-head.html", "utf8");
 const group = fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
 const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 const widgetHost = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
-assert.match(views, /Create the room and show its QR, arrange the profiles \(top is Host\)/);
+assert.match(views, /Room \+ QR, profiles \(top is Host\)/); // Stager tooltip shortened 2026-12-20
 assert.match(views, /<h2 class="sr-only" id="sceneScoutTitle"[^>]*>Stager<\/h2>/);
 assert.match(tail, /<strong>Stager<\/strong><small>Start or join a room · casting &amp; profiles<\/small>/);
 assert.doesNotMatch(tail, /groupBuilderQuickOpen/); // single Stager selector entry (Jason 2026-12-18)
@@ -158,7 +160,7 @@ assert.ok(!group.includes("data-group-open-room"), "no Open room button in Stage
 assert.ok(!group.includes("data-group-plan"), "no Plan in Setter/Scribe buttons in Stager; selector carries navigation");
 assert.ok(!group.includes("Plan in Setter") && !group.includes("Plan in Scribe"),
   "redundant Plan buttons removed (Jason, 2026-12-18)");
-assert.match(group, /Room creation lives here/);
+assert.match(group, /data-room-create-box><summary>Room options<\/summary>/); // decluttered copy, 2026-12-19
 assert.match(sentinel, /data-room-lobby/);
 assert.ok(!sentinel.includes("data-room-bind-agenda"), "no Bind button in Sentinel; auto-bind");
 assert.match(sentinel, /bindAgendaToRoom\(\{ quiet: true \}\)/, "auto-bind on entry/start");

@@ -84,7 +84,7 @@
       var MAP_FILES;
       if (skinPrefix === 'sex' || !SKIN_FACTS[skinPrefix]) {
         MAP_FILES = {
-          unrated: { svgz: '/hosted/guide-assets/unrated-map.svgz', lowres: '/hosted/guide-assets/unrated-map-thumb.png', hires: '/hosted/guide-assets/unrated-map-full.png' },
+          unrated: { svgz: '/hosted/assets/sample-maps/unrated-map.svgz', lowres: '/hosted/guide-assets/unrated-map-thumb.png', hires: '/hosted/guide-assets/unrated-map-full.png' },
           adam: { svgz: '/hosted/assets/sample-maps/adam-map.svgz', lowres: '/hosted/assets/sample-maps/adam-map-lowres.png', hires: '/hosted/assets/sample-maps/adam-map-hires.png' }
         };
       } else {

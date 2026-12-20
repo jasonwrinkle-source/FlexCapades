@@ -402,6 +402,9 @@
     }
 
     function sxInterviewMeOpen(ev) {
+        // Trusted clicks only: programmatic opens never clobber
+        // the clipboard (prompt auto-copy rule, 2026-12-14).
+        if (ev && !ev.isTrusted) return false;
         /* No window (Jason 2026-12-19): click copies the prompt,
            toast confirms. MCP first: start/reuse the room and
            copy the facilitator prompt so the chat AI drives the
