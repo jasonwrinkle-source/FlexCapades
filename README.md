@@ -1,6 +1,6 @@
 # FlexCapades
 
-An adaptive AI prompt generator that facilitates better conversations — a room where a conversation can see itself.
+An adaptive AI conversation facilitator — a room where a conversation can see itself.
 
 Maps of where people stand, with researched reasons for every side, turned into prompts that help an AI facilitate the conversation — solo, in pairs, or in a live room where the facilitator adapts to the room's state.
 
