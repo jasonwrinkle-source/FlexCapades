@@ -167,7 +167,8 @@ function makeHost(n) {
   assert.ok(!guestHtml.includes("data-room-breakout-reconvene"));
   assert.ok(!guestHtml.includes("data-room-breakout-copy"),
     "non-facilitator guest gets no controls");
-  assert.match(room.breakoutHtml(facSession, "controls"), /data-room-breakout-copy/);
+  assert.match(room.breakoutHtml(facSession, "main"), /data-room-breakout-copy[^>]*>Copy subgroup prompt for AI</, "facilitator copy forefront on main surface");
+  assert.ok(!room.breakoutHtml(facSession, "controls").includes("data-room-breakout-copy"), "no duplicate copy button in drawer");
   assert.match(room.breakoutHtml(host, "controls"), /data-room-breakout-reconvene/);
   const plainHost = makeHost(3);
   assert.match(room.breakoutHtml(plainHost, "controls"), /data-room-breakout-start/);

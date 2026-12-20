@@ -1556,12 +1556,21 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     const drawerAt = roomSrc.indexOf("data-room-controls-drawer");
     assert.ok(drawerAt > -1, "host/co-host Room controls drawer exists");
     assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Room controls/);
-    assert.match(roomSrc, /html = identityHtml \+ bindingHtml \+ breakoutHtml\(s, "main"\) \+ topicHtml \+[\s\S]*controlsHtml \+ leaveHtml/,
-      "topic/widget renders before the Room controls drawer");
+    assert.match(roomSrc, /html = identityHtml \+ mainPromptHtml \+ bindingHtml \+ breakoutHtml\(s, "main"\) \+ topicHtml \+[\s\S]*controlsHtml \+ leaveHtml/,
+      "Copy prompt panel renders forefront, before topic and drawer");
     assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
-      "QR/header, approvals, facilitator and voice setup live in drawer");
-    assert.ok(!roomSrc.includes("Connect chat AI sits at the top of Sentinel"),
-      "facilitator setup no longer sits above the topic");
+      "QR/header, approvals and voice setup live in drawer");
+    assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Copy prompt for AI</,
+      "main button labelled Copy prompt for AI");
+    assert.match(roomSrc, /var mainPromptHtml = s\.role === "host" \? mcpPanelHtml\(s\) : "";/,
+      "copy prompt forefront for host only; co-host/guest gain no authority");
+    assert.match(roomSrc, /function mcpPanelHtml\(s\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/,
+      "mcp panel itself refuses non-hosts");
+    assert.strictEqual((roomSrc.match(/data-room-mcp-copy/g) || []).length >= 2, true);
+    assert.ok(!roomSrc.includes(">Copy prompt for chat AI<"),
+      "old buried label gone; one main button");
+    assert.match(roomSrc, /data-room-breakout-copy[^>]*>Copy subgroup prompt for AI</,
+      "subgroup facilitator copy on main surface");
 
     const consoleHost = new room.Session("host");
     consoleHost.code = "CTRL"; consoleHost.hostId = consoleHost.me;
