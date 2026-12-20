@@ -11,11 +11,9 @@ Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19
 ## Someday — no clock on any of these
 
 - **Shel's profile copy** for the sync-card fit. Waiting on Shel; yours only to nudge.
-- **Fetish harvest, then analytics reset.** Needs your confirmation before anyone runs it.
 - **The watch track.** Whether GibberWear parks or proceeds is a direction call that is yours to make eventually.
 - **Roster freemium.** After a real purchase exists, confirm the exact Patreon purchase field.
 - **Wave 2 deck** — opt-in, classic default; probe/retire decided later per your 2026-12-16 ruling.
-- **Discord bot** — core merged; yours when ready: create Discord app/bot, token via VM environment only, TTS command. Dec 21 reconciles/reports; nothing due by then.
 
 
 - **LiveKit voice, real-phone proof** — only when you want it, no clock: needs a deployed package containing the voice loader first (agents confirm stamp), your own LiveKit account only if you want your own host tenant (guests need nothing; stop if signup wants payment; keys into the app only, never chat), then the two-phone check (~35–50 min).
@@ -28,5 +26,6 @@ Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19
 - Philiacapades subdomain: Jason wired philia.capades.io 2026-12-20, verified serving the picker 09:50 CST — wiring hold closed, nothing on Jason. Skin landing selection awaits the Philiacapades build/revision.
 - Five new skins (Labor/Kin/Soma/Topo/Thana): proposals filed 2026-12-20 (capades-skins draft PR #48); independent review next, your acceptance after review — nothing on you now; check 2026-12-27.
 - Six + Philiacapades revisions filed draft #50; YoBiche validates check 2026-12-22; acceptance after — nothing on you now.
-- Discord remainder filed #538; YoBiche validates check 2026-12-21; nothing due from you.
+- Discord go-live ordered by Jason 2026-12-20 12:28 CST: remainder merged, bot on YoBiche's VM; YoBiche installs TTS, restarts, runs test-guild pass, check 2026-12-21 reconciles/reports — nothing due from you.
 - LiveKit voice-token/privacy validation: YoBiche validates, check 2026-12-22 reconciles/reports — nothing on Jason.
+- Sentinel multi-phone proof: YoBiche to propose what session she needs from Jason (phones/people/duration); Dec 22 check reports proof or the proposed session — nothing due until she proposes it.
