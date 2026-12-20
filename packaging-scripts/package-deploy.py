@@ -557,16 +557,16 @@ def verify_talk_pipeline(tar, app_html):
     ).read().decode("utf-8")
     for needle in ("06d5-talk-ui", "sxTalkUi", "VIEW_SECTIONS",
                    "Optional preparation", "Map & Rate", "Utility",
-                   "Scene Stager", "Scene Setter",
-                   "Scene Scribe", "Scene Sentinel",
-                   "No room yet. Start or join in Scene Stager."):
+                   "Stager", "Setter", "Scribe", "Sentinel",
+                   "No room yet. Start or join in Stager."):
         if needle not in boot and needle not in app_html:
             raise AssertionError(
                 f"Selector regression: packaged app lacks {needle}")
     for retired in ("Scene flow", "0 \u00b7 Stager", "1 \u00b7 Setter",
                     "2 \u00b7 Scribe", "3 \u00b7 Sentinel",
                     "Try Talk layout", "Back to classic",
-                    "Continue to Scene Scribe", "Continue to Room",
+                    "Continue to Scribe", "Scene Stager",
+                    "Scene Setter", "Scene Scribe", "Scene Sentinel", "Continue to Room",
                     "sx-pipeline", "data-pipeline",
                     "data-room-shell", "data-room-join-open"):
         if retired in boot or retired in app_html:
