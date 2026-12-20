@@ -26,7 +26,9 @@ for (const p of ['site-tree/public_html/hosted/quickstart.html',
   'site-tree/public_html/picker.html',
   'site-tree/public_html/sw.js',
   'app/gate.html',
-  'app/js/modules/06d2a-identity-pickers.js']) {
+  'app/js/modules/06d2a-identity-pickers.js',
+  'app/js/avatar-music.js',
+  'site-tree/indaba.capades.io/data/metaindabacapades.json']) {
   assert.ok(!standalone.test(read(p)), p + ' still says Sentinel');
 }
 assert.ok(read('site-tree/public_html/picker.html').includes('#session'),

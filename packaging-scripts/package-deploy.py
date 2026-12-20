@@ -547,7 +547,7 @@ def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
 def verify_talk_pipeline(tar, app_html):
     """Regression gate (2026-12-17; Talk-only 2026-12-18; flowbar
     and selector numbers retired 2026-12-19): the unnumbered,
-    sectioned view selector (Stager, Sentinel, then Setter and
+    sectioned view selector (Stager, Session, then Setter and
     Scribe under "Optional preparation") must survive merges and
     packaging, the flowbar and duplicate
     Start/Join doors must stay gone, and classic layout stays
@@ -557,7 +557,7 @@ def verify_talk_pipeline(tar, app_html):
     ).read().decode("utf-8")
     for needle in ("06d5-talk-ui", "sxTalkUi", "VIEW_SECTIONS",
                    "Optional preparation", "Map & Rate", "Utility",
-                   "Stager", "Setter", "Scribe", "Sentinel",
+                   "Stager", "Setter", "Scribe", "Session",
                    "No room yet. Start or join in Stager."):
         if needle not in boot and needle not in app_html:
             raise AssertionError(
