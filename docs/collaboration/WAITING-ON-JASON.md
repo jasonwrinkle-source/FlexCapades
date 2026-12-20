@@ -24,3 +24,4 @@ Last updated: 2026-12-19 (Clawdia). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D
 - Routine merges and record-keeping — delegated (D010).
 - Responsacapades: proposal ACCEPTED by Jason 2026-12-20 09:16 CST; next is host integration + privacy verification before any live pilot — nothing on Jason.
 - Philiacapades subdomain: Jason wired philia.capades.io 2026-12-20, verified serving the picker 09:50 CST — wiring hold closed, nothing on Jason. Skin landing selection awaits the Philiacapades build/revision.
+- Five new skins (Labor/Kin/Soma/Topo/Thana): proposals filed 2026-12-20 (capades-skins draft PR #48); independent review next, your acceptance after review — nothing on you now; check 2026-12-27.
