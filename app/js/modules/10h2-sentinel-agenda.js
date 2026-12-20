@@ -294,10 +294,34 @@
             var groupKey = singlePole ? "__single__" : poleKey;
             var group = byPole[groupKey];
             if (!group) {
+                /* Canonical single-pole key (live rejection
+                   2026-12-20, Music & ambience): the app widget
+                   config collapses a type-single topic's keys to
+                   ["give"], so taking topicPoles[0].key made the
+                   group expect pole_key=give and validateReason-
+                   Highlights rejected the correct self/this-
+                   appeals calls (reason_sync=rejected while focus
+                   and speech approved). A named monopole pole
+                   keeps its key; self/give/receive canonicalize
+                   to the research key, else "self". Aliases ride
+                   on the group so a legacy caller naming give/
+                   receive is canonicalized, never rejected for a
+                   naming mismatch on a correct reason. */
+                var declaredKey = singlePole && topicPoles.length === 1
+                    ? topicPoles[0].key : null;
+                var canonicalKey = !singlePole ? poleKey
+                    : declaredKey && ["give", "receive"].indexOf(declaredKey) < 0
+                        ? declaredKey
+                        : ["give", "receive"].indexOf(poleKey) < 0 ? poleKey : "self";
                 group = byPole[groupKey] = {
-                    poleKey: singlePole && topicPoles.length === 1 ? topicPoles[0].key : poleKey,
+                    poleKey: canonicalKey,
                     poleLabel: singlePole ? "This Appeals"
                         : (poleLabels[poleKey] || poleKey),
+                    single: !!singlePole,
+                    poleAliases: singlePole
+                        ? ["self", "this-appeals", "give", "receive",
+                           declaredKey, poleKey].filter(Boolean)
+                        : [poleKey],
                     reasons: [], _seen: {}
                 };
                 groups.push(group);
@@ -319,15 +343,37 @@
         if (!groups.length) return null;
         var byId = {};
         groups.forEach(function (g) {
-            g.reasons.forEach(function (r) { byId[r.reasonId] = r; });
+            g.reasons.forEach(function (r) {
+                byId[r.reasonId] = { reason: r, group: g };
+            });
         });
         var all = msg.reasons.concat(msg.currentReasons || [], msg.historyReasons || []);
         for (var i = 0; i < all.length; i++) {
-            var ref = all[i], found = byId[ref.reasonId];
-            if (!found) return null;
-            if (ref.poleKey && ref.poleKey !== found.poleKey) return null;
+            var ref = all[i], hit = byId[ref.reasonId];
+            if (!hit) return null;
+            var found = hit.reason, group = hit.group;
+            if (ref.poleKey && ref.poleKey !== found.poleKey &&
+                (group.poleAliases || []).indexOf(ref.poleKey) < 0) return null;
             ref.poleKey = found.poleKey;
+            /* Single-pole flank vocabulary is advocacy/
+               receptivity, never give/receive: a legacy caller
+               (the old widget tip) naming give/receive flank on
+               a single topic is canonicalized so phone-side
+               apply matches the advocacy/receptivity tip,
+               instead of landing where nothing reads it. Give/
+               receive topics are untouched. */
+            if (group.single && ref.flank === "give") ref.flank = "advocacy";
+            if (group.single && ref.flank === "receive") ref.flank = "receptivity";
         }
+        ["reasons", "currentReasons", "historyReasons"].forEach(function (k) {
+            var seenKeys = {};
+            msg[k] = (msg[k] || []).filter(function (ref) {
+                var key = reasonHighlightKey(ref);
+                if (seenKeys[key]) return false;
+                seenKeys[key] = true;
+                return true;
+            });
+        });
         return msg;
     }
     function extractRoomReasons(reply) {
@@ -951,7 +997,6 @@
             }
         } catch (e) { /* rating + reasons already committed */ }
         delete s.ghostProposals[topicId];
-        try { if (typeof window !== "undefined" && window.SX && window.SX.sxStats) window.SX.sxStats.counter("ghost_confirmed"); } catch (e) { if (typeof window !== "undefined" && window.SX) window.SX.sxErrLog("stats-hook", e); }
         sendGhostState(proposal.clientId, "confirmed");
         if (hasRating) queueCanonicalSend(topicId);
         renderLive(true);
@@ -968,7 +1013,6 @@
         var proposal = ownGhostProposal(topicId);
         if (!proposal) return { ok: false, error: "no-ghost" };
         delete s.ghostProposals[topicId];
-        try { if (typeof window !== "undefined" && window.SX && window.SX.sxStats) window.SX.sxStats.counter("ghost_dismissed"); } catch (e) { if (typeof window !== "undefined" && window.SX) window.SX.sxErrLog("stats-hook", e); }
         sendGhostState(proposal.clientId, "dismissed");
         // Remount reverts any provisional adjustment drag.
         renderLive(true);

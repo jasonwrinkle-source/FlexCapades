@@ -236,6 +236,48 @@ function shapeFlankAssignments(shape, poles, flank, st) {
   return out;
 }
 
+/* Classic slider colouration (Jason 2026-12-19): red-yellow-
+   green scale, same stops as the app sliders (sxInterestColor:
+   curious yellow centre, green positive, red negative).
+   frac -1..1; strength < 1 quiets the response (receptivity
+   is subtler than advocacy). */
+function interestColorAt(frac, strength) {
+  var stops = { curious: [215, 189, 85], positive: [61, 168, 116],
+                negative: [189, 79, 81] };
+  var n = Math.min(1, Math.abs(frac)) * (strength == null ? 1 : strength);
+  var a = frac > 0 ? stops.positive : stops.negative, c = stops.curious;
+  return "rgb(" + Math.round(c[0] + (a[0] - c[0]) * n) + "," +
+    Math.round(c[1] + (a[1] - c[1]) * n) + "," +
+    Math.round(c[2] + (a[2] - c[2]) * n) + ")";
+}
+
+/* Single-pole cross slider geometry (Jason 2026-12-20, live
+   Quest room, Music & ambience "this appeals"): the vertical
+   is appeal (up = this appeals, down = less/aversion, missing
+   = no position, never give/receive) and carries the appetite
+   gradient, red at the bottom to green at the top; the
+   horizontal is appetite (right) vs aversion (left), the same
+   two numbers the receipt has always carried. Each puck sits
+   at its own cross position and takes the gradient colour of
+   its vertical position, live while dragging — filled disc
+   advocacy at full strength, ring receptivity subtler, the
+   three-pole widget's disc/ring grammar. The flanks keep a
+   base offset either side of the vertical (thumbability won
+   over both centred), so neutral pucks never coincide, yet a
+   strong appetite/aversion carries a puck across the vertical
+   to the opposing side. */
+var SINGLE_CROSS = { basePx: 21, pxPerAppetite: 0.76 };
+function singleCrossGeometry(dir, lean, appetite) {
+  var app = clampNum(Number(appetite) || 0, -100, 100);
+  var ln = clampNum(Number(lean) || 0, -100, 100);
+  return {
+    xPx: (dir === "receptivity" ? SINGLE_CROSS.basePx : -SINGLE_CROSS.basePx) +
+      app * SINGLE_CROSS.pxPerAppetite,
+    topPct: (100 - (ln + 100) / 2),
+    color: interestColorAt(ln / 100, dir === "receptivity" ? 0.55 : 1)
+  };
+}
+
 var TEMPLATE =
 '<div class="pw-head"><div class="pw-heading">' +
 '<div aria-label="Topic marker" class="pw-toggle" role="radiogroup">' +
@@ -348,6 +390,19 @@ function render(container, topic, topicId, state, opts) {
     : topicPoles(topic);
   var isLine = topic.widget === "trilinear-line" || topic.archetype === "line";
   var isSingle = shape === "single";
+  /* Canonical single-pole key: the app widget config collapses a
+     type-single topic's keys to ["give"] (labelled "this
+     appeals"), and that storage key must never leak into the
+     receipt, the reason tip, or highlight matching as if the
+     topic were give/receive (live rejection 2026-12-20: a
+     highlight_reasons call naming pole_key=self was rejected
+     because the phone expected "give"). A named monopole pole
+     keeps its own key; self/give/receive all canonicalize to
+     "self" here, receipted as this-appeals. */
+  var singlePoleKey = isSingle
+    ? (["self", "give", "receive"].indexOf(poles[0].key) >= 0
+        ? "self" : poles[0].key)
+    : null;
   var isGiveReceive = isCross && !isLine && !isSingle && poles.length === 2 && poles[0].key === "give" && poles[1].key === "receive";
   /* Pole colours mirror the app's sxPoleColor (03f1), the single
      source of truth: line topics wear the spectrum (red/amber/
@@ -437,7 +492,7 @@ function render(container, topic, topicId, state, opts) {
     : shape === "notice"
     ? "This topic declares a <b>" + esc(topic.widget || "unknown") + "</b> widget."
     : isSingle
-    ? "● <b>" + esc(flankLabels.advocacy) + "</b> (filled) · ○ <b>" + esc(flankLabels.receptivity) + "</b> (ring) — <b>up the vertical track: This Appeals</b> (down = less appeal) · <b>pull a puck sideways: appetite</b>, separate from appeal (right = appetite, left = aversion). Each puck moves on its own; unrated stays unrated."
+    ? "● <b>" + esc(flankLabels.advocacy) + "</b> (filled) · ○ <b>" + esc(flankLabels.receptivity) + "</b> (ring) on one cross — <b>up the gradient: This Appeals</b> (down toward red = less appeal or aversion) · <b>sideways: appetite</b>, separate from appeal (right = appetite, left = aversion). Each puck moves on its own and takes the colour of its height; unrated stays unrated, drag a puck off the top or bottom and let go to unrate it."
     : isGiveReceive
     ? "Two <b>independent</b> appetites — <b>" + esc(poles[0].label || "Give") + "</b> and <b>" + esc(poles[1].label || "Receive") + "</b> do not trade off; both can be full. <b>Along each line:</b> how much that side appeals (right = more, left = less or aversion) · <b>pull a puck up/down:</b> its separate appetite arm"
     : "● <b>" + esc(flankLabels.advocacy) + "</b> (filled) · ○ <b>" + esc(flankLabels.receptivity) + "</b> (ring) — <b>along the line: leaning</b>, where you stand between the poles · <b>pull a puck up/down: appetite</b>, separate from leaning (up = appetite, down = aversion)";
@@ -478,14 +533,14 @@ function render(container, topic, topicId, state, opts) {
        second pole and never give/receive. */
     var poleLabel = poles[0].label || poles[0].key;
     var endTip = ((tipPoles[0] && tipPoles[0].text) ? tipPoles[0].text + " " : "") +
-      (poles[0].key === "self" ? "" : poleLabel + " — ") +
-      "Slide a puck up the vertical track toward This Appeals for more appeal; down for less or none. Filled disc = " + flankLabels.advocacy + ", ring = " + flankLabels.receptivity + "; pull a puck sideways for appetite, separate from appeal. One reasons popover for this one pole.";
+      (singlePoleKey === "self" ? "" : poleLabel + " — ") +
+      "Slide a puck up the gradient toward This Appeals for more appeal; down toward red for less or none. Filled disc = " + flankLabels.advocacy + ", ring = " + flankLabels.receptivity + "; sideways is appetite, separate from appeal. One reasons popover for this one pole.";
     /* One reasons popover per distinct pole (Jason 2026-12-19):
        single-pole topics get ONE "This Appeals", never three
        copies of the same pole. Less appeal is the same scale
        read downward, not a second pole, so it carries no tip. */
     $("poles").innerHTML =
-      '<button type="button" class="pw-pole pw-single-appeals" style="color:' + COLORS[2] + '" data-tip-name="This Appeals" data-tip-def="' + esc(endTip) + '" data-tip-color="' + COLORS[2] + '" data-tip-pole="' + esc(poles[0].key) + '">This Appeals</button>' +
+      '<button type="button" class="pw-pole pw-single-appeals" style="color:' + COLORS[2] + '" data-tip-name="This Appeals" data-tip-def="' + esc(endTip) + '" data-tip-color="' + COLORS[2] + '" data-tip-pole="' + esc(singlePoleKey) + '">This Appeals</button>' +
       '<span class="pw-pole-less" aria-hidden="true">less appeal ↓</span>';
   } else if (isGiveReceive) {
     $("poles").innerHTML =
@@ -519,6 +574,10 @@ function render(container, topic, topicId, state, opts) {
     return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * n) + "," + Math.round(a[1] + (b[1] - a[1]) * n) + "," + Math.round(a[2] + (b[2] - a[2]) * n) + ")";
   }
   var INSET = 38, sliders = {};
+  function crossLeft(xPx) {
+    return "calc(50% " + (xPx < 0 ? "- " : "+ ") +
+      Math.abs(xPx).toFixed(1) + "px)";
+  }
   function poleAt(lean) {
     if (poles.length === 1) return poles[0].label || poles[0].key;
     var pos = (clamp(lean, -100, 100) + 100) / 200 * (poles.length - 1);
@@ -616,14 +675,20 @@ function render(container, topic, topicId, state, opts) {
       el.classList.toggle("pw-xs-unrated", !rated);
       var pct = (clamp(lean, -100, 100) + 100) / 2;
       if (isSingle) {
-        /* Vertical single-pole track (Jason 2026-12-19): up =
-           This Appeals, down = less appeal. Filled advocacy and
-           ring receptivity ride side by side on the one track,
-           each independent; unrated puck stays ghosted at centre
-           with no position. Appetite is the sideways arm. */
-        puck.style.left = "50%";
-        puck.style.top = (100 - pct) + "%";
-        el.style.setProperty("--dir-color", crossColor(app));
+        /* Single-pole cross slider (Jason 2026-12-20): up the
+           gradient = This Appeals, down = less/aversion;
+           sideways = appetite. Filled advocacy disc and ring
+           receptivity sit at their own cross positions, base-
+           offset either side of the vertical so neutral pucks
+           never coincide, each taking the gradient colour of
+           its height (disc full strength, ring subtler).
+           Unrated puck stays ghosted at centre with no
+           position and no colour claim. */
+        var geo = singleCrossGeometry(dir, lean, app);
+        puck.style.left = crossLeft(geo.xPx);
+        puck.style.top = geo.topPct + "%";
+        el.style.setProperty("--dir-color",
+          rated ? geo.color : "#57534a");
         var sRect = stage.getBoundingClientRect(), pRect = puck.getBoundingClientRect();
         var puckY = sRect.height && pRect.height
           ? (pRect.top + pRect.height / 2 - sRect.top) : (stage.clientHeight || 260) * (100 - pct) / 100;
@@ -638,11 +703,11 @@ function render(container, topic, topicId, state, opts) {
         var ghostS = ghostState && ghostState[dir];
         if (ghostS && Number.isFinite(ghostS.leaning)) {
           var gPct = (clamp(ghostS.leaning, -100, 100) + 100) / 2;
+          var gGeo = singleCrossGeometry(dir, ghostS.leaning, ghostS.appetite);
           ghostPuck.hidden = false;
-          ghostPuck.style.left = "50%";
-          ghostPuck.style.top = (100 - gPct) + "%";
-          ghostPuck.style.transform = "translate(calc(-50% + " +
-            Math.round(clamp(ghostS.appetite, -100, 100) * 0.11) + "px), -50%)";
+          ghostPuck.style.left = crossLeft(gGeo.xPx);
+          ghostPuck.style.top = gGeo.topPct + "%";
+          ghostPuck.style.transform = "translate(-50%,-50%)";
           ghostPuck.setAttribute("aria-label", (ghostState.label || "Steward inference") +
             " for " + (dir === "advocacy" ? flankLabels.advocacy : flankLabels.receptivity) +
             ": provisional, unconfirmed" + (rated
@@ -665,9 +730,10 @@ function render(container, topic, topicId, state, opts) {
           el.classList.remove("pw-xs-has-ghost", "pw-xs-ghost-unrated");
         }
         bubble.textContent = app === 0 ? "neutral" : app > 0 ? "appetite" : "aversion";
-        bubble.style.left = "50%";
+        bubble.style.left = crossLeft(geo.xPx);
         bubble.style.top = puckY + "px";
-        bubble.style.transform = "translate(64px,-50%)";
+        bubble.style.transform = geo.xPx > 40
+          ? "translate(calc(-100% - 26px),-50%)" : "translate(26px,-50%)";
         vals.innerHTML = ""; // no numeric readouts (Jason 2026-12-19)
         puck.setAttribute("aria-valuenow", String(Math.round(lean)));
         puck.setAttribute("aria-valuetext", !rated
@@ -791,7 +857,9 @@ function render(container, topic, topicId, state, opts) {
           }
         }
         var hEff = Math.abs(dx) > 10 ? dx - Math.sign(dx) * 10 : 0;
-        var appS = drag.armEngaged ? clamp(drag.startApp + hEff * (200 / Math.max(80, (arm.clientWidth || 192) - 32)), -100, 100) : drag.startApp;
+        /* Appetite follows the finger at the puck's own cross
+           scale, so the puck stays under the thumb sideways. */
+        var appS = drag.armEngaged ? clamp(drag.startApp + hEff / SINGLE_CROSS.pxPerAppetite, -100, 100) : drag.startApp;
         var rawPctS = (drag.startLean + 100) / 2 + (-dy / Math.max(1, drag.rect.height)) * 100;
         if (drag.wasUnrated && !drag.moved) return;
         if (rawPctS < 0 || rawPctS > 100) {
@@ -801,6 +869,10 @@ function render(container, topic, topicId, state, opts) {
           var rpS = 38 / Math.max(1, drag.rect.height) * 100;
           var tS = clamp(overS / rpS, 0, 1);
           puck.style.top = (100 - clamp(rawPctS, -rpS, 100 + rpS)) + "%";
+          var offGeo = singleCrossGeometry(dir,
+            clamp(rawPctS, 0, 100) * 2 - 100, appS);
+          puck.style.left = crossLeft(offGeo.xPx);
+          el.style.setProperty("--dir-color", offGeo.color);
           puck.style.filter = "grayscale(" + tS + ")";
           puck.style.opacity = String(1 - 0.55 * tS);
           return;
@@ -879,8 +951,10 @@ function render(container, topic, topicId, state, opts) {
       var other = sliders[dir === "advocacy" ? "receptivity" : "advocacy"];
       if (!other || !other.puckEl) return;
       var mine = puck.getBoundingClientRect(), theirs = other.puckEl.getBoundingClientRect();
-      var dMine = Math.abs(e.clientX - (mine.left + mine.width / 2));
-      var dTheirs = Math.abs(e.clientX - (theirs.left + theirs.width / 2));
+      var dMine = Math.hypot(e.clientX - (mine.left + mine.width / 2),
+        e.clientY - (mine.top + mine.height / 2));
+      var dTheirs = Math.hypot(e.clientX - (theirs.left + theirs.width / 2),
+        e.clientY - (theirs.top + theirs.height / 2));
       if (dTheirs < dMine) other.openHover(); else openHover();
     });
     track.addEventListener("pointerdown", function (e) { if (e.target === puck) return; start(e, true); });
@@ -935,7 +1009,7 @@ function render(container, topic, topicId, state, opts) {
        appetite@receive on a give/receive topic — never in the
        reason text, and never silently dropped. */
     if (isLine) return [["line@" + flank + "=" + lean], ["appetite@" + flank + "=" + app]];
-    if (isSingle) return [[(poles[0].key === "self" ? "this-appeals" : poles[0].key) + "@" + flank + "=" + lean], ["appetite@" + flank + "=" + app]];
+    if (isSingle) return [[(singlePoleKey === "self" ? "this-appeals" : singlePoleKey) + "@" + flank + "=" + lean], ["appetite@" + flank + "=" + app]];
     if (isGiveReceive) {
       var role = flank === "advocacy" ? "give" : "receive";
       return [[role + "=" + lean], ["appetite@" + role + "=" + app]];
@@ -964,19 +1038,8 @@ function render(container, topic, topicId, state, opts) {
      always exposed, a press on the bar drags the nearer puck,
      and repeated presses at a coincident pair alternate flanks.
      No numeric readout — the graphic is the readout. */
-  /* Classic slider colouration (Jason 2026-12-19): red-yellow-
-     green scale, same stops as the app sliders (sxInterestColor:
-     curious yellow centre, green positive, red negative).
-     frac -1..1; strength < 1 quiets the response (receptivity
-     is subtler than advocacy). */
   function interestColor(frac, strength) {
-    var stops = { curious: [215, 189, 85], positive: [61, 168, 116],
-                  negative: [189, 79, 81] };
-    var n = Math.min(1, Math.abs(frac)) * (strength == null ? 1 : strength);
-    var a = frac > 0 ? stops.positive : stops.negative, c = stops.curious;
-    return "rgb(" + Math.round(c[0] + (a[0] - c[0]) * n) + "," +
-      Math.round(c[1] + (a[1] - c[1]) * n) + "," +
-      Math.round(c[2] + (a[2] - c[2]) * n) + ")";
+    return interestColorAt(frac, strength);
   }
   function makeUnipolarBar(cfg) {
     var wrap = document.createElement("div");
@@ -2059,7 +2122,7 @@ function render(container, topic, topicId, state, opts) {
        below — the same control on desktop hover and the mobile
        overlay — never a stacked advocacy-then-receptivity list.
        Discussed reasons are lifted to the top of their flank. */
-    var flanks = (poleKey === "give" || poleKey === "receive")
+    var flanks = (!isSingle && (poleKey === "give" || poleKey === "receive"))
       ? [[poleKey, poleKey === "give" ? "Give" : "Receive"]]
       : [["advocacy", flankLabels.advocacy],
          ["receptivity", flankLabels.receptivity]];
@@ -2205,21 +2268,22 @@ function render(container, topic, topicId, state, opts) {
   function syncPoleFlash() {
     var current = {};
     poles.forEach(function (pole) {
-      var found = poleReasons(pole.key);
+      var effKey = isSingle ? singlePoleKey : pole.key;
+      var found = poleReasons(effKey);
       var episode = null;
       var hit = found.reasons.some(function (r) {
         return ["advocacy", "receptivity", "give", "receive"].some(function (flank) {
-          var st = reasonStateOf(r, pole.key, flank);
+          var st = reasonStateOf(r, effKey, flank);
           if (!st.current) return false;
           episode = st.highlightSeq != null ? "seq:" + st.highlightSeq
             : "reasons:" + r.id + "|" + flank;
           return true;
         });
       });
-      if (hit) current[pole.key] = episode;
+      if (hit) current[effKey] = episode;
     });
     poles.forEach(function (pole) {
-      var k = pole.key;
+      var k = isSingle ? singlePoleKey : pole.key;
       if (!(k in current)) {
         delete poleFlashSeen[k];
         delete polePulseEpisode[k];
@@ -2309,7 +2373,7 @@ function render(container, topic, topicId, state, opts) {
   root.querySelectorAll("[data-tip-name]").forEach(function (el) {
     function show(pin) {
       var poleKey = el.getAttribute("data-tip-pole");
-      var flank = (poleKey === "give" || poleKey === "receive") ? poleKey
+      var flank = (!isSingle && (poleKey === "give" || poleKey === "receive")) ? poleKey
         : (el.getAttribute("data-tip-flank") || "advocacy");
       var same = tipState && tipState.el === el && !tip.hidden;
       tipState = { el: el, poleKey: poleKey, flank: same ? tipState.flank : flank,
@@ -2418,6 +2482,7 @@ window.SXPlacardWidget = {
   /* Pure helpers, exposed for the Node census/receipt suite. */
   shapeOf: shapeOf,
   parsePoleSeeds: parsePoleSeeds,
-  shapeFlankAssignments: shapeFlankAssignments
+  shapeFlankAssignments: shapeFlankAssignments,
+  singleCrossGeometry: singleCrossGeometry
 };
 })();

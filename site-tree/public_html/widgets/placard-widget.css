@@ -264,26 +264,32 @@
 .pw button.pw-tip-reason.is-inferred .pw-tip-reason-mark{color:#d8b4fe;font-weight:900}
 .pw button.pw-tip-reason.is-inferred-excluded{opacity:.62;border-style:dotted}
 
-/* Single-pole vertical track (Jason 2026-12-19): one pole,
-   "This Appeals" at the top, less appeal at the bottom. Filled
-   advocacy puck and ring receptivity puck ride side by side on
-   the one vertical track, independent; appetite is sideways. */
+/* Single-pole cross slider (Jason 2026-12-20): one pole,
+   "This Appeals" at the top. The vertical carries the appetite
+   gradient — green at the top, curious at the middle, red at
+   the bottom; the horizontal rail through the middle is
+   appetite (right, green) vs aversion (left, red). Filled
+   advocacy disc and larger ring receptivity puck sit at their
+   own cross positions (JS geometry: base offset either side of
+   the vertical, appetite carries a puck across it), each
+   coloured by its height. Tap floor kept: disc 34px as before,
+   ring 44px so a coincident ring's edge stays grabbable. */
 .pw-single-vertical .pw-poles{flex-direction:column;align-items:center;gap:2px;padding:0;text-align:center}
 .pw-single-vertical .pw-single-appeals{font-weight:800;font-size:14px}
 .pw-single-vertical .pw-pole-less{font-size:11px}
 .pw-single-vertical.pw-one-line .pw-sliders{height:264px}
 .pw-single-vertical .pw-xs-stage{height:264px}
-.pw-single-vertical .pw-xs-track{left:50%;right:auto;top:22px;bottom:22px;width:8px;height:auto;transform:translateX(-50%)}
+.pw-single-vertical .pw-xs-stage::before{content:"";position:absolute;left:calc(50% - 97px);right:calc(50% - 97px);top:50%;height:6px;transform:translateY(-50%);background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep));border-radius:999px;opacity:.5;z-index:1;pointer-events:none}
+.pw-single-vertical .pw-xs[data-dir=advocacy] .pw-xs-stage::after{content:"← aversion · appetite →";position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:.58rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
+.pw-single-vertical .pw-xs-track{left:50%;right:auto;top:22px;bottom:22px;width:10px;height:auto;transform:translateX(-50%);background:linear-gradient(180deg,var(--green-deep),var(--curious),var(--red-deep))}
 .pw-single-vertical .pw-xs-track::before,.pw-single-vertical .pw-xs-track::after{left:-4px;right:-4px;top:auto;bottom:auto;width:auto;height:2px}
 .pw-single-vertical .pw-xs-track::before{top:0}
 .pw-single-vertical .pw-xs-track::after{bottom:0}
 .pw-single-vertical .pw-xs-mid{left:-5px;right:-5px;top:50%;bottom:auto;width:auto;height:1px}
-.pw-single-vertical .pw-xs-puck{top:50%}
-.pw-single-vertical .pw-xs[data-dir=advocacy] .pw-xs-puck{transform:translate(calc(-50% - 21px),-50%)}
-.pw-single-vertical .pw-xs[data-dir=receptivity] .pw-xs-puck{transform:translate(calc(-50% + 21px),-50%)}
+.pw-single-vertical .pw-xs-puck{top:50%;transform:translate(-50%,-50%)}
+.pw-single-vertical .pw-xs[data-dir=receptivity] .pw-xs-puck{width:44px;height:44px}
+.pw-single-vertical.pw-compact .pw-xs[data-dir=receptivity] .pw-xs-puck{width:36px;height:36px}
 .pw-single-vertical .pw-xs-ghost-puck{top:50%}
-.pw-single-vertical .pw-xs[data-dir=advocacy] .pw-xs-ghost-puck{margin-left:-21px}
-.pw-single-vertical .pw-xs[data-dir=receptivity] .pw-xs-ghost-puck{margin-left:21px}
 .pw-single-vertical .pw-xs-ghost-move{top:auto;width:5px;height:0;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#c084fc 0 7px,transparent 7px 12px)}
 .pw-single-vertical .pw-xs-ghost-move::after{display:none}
 .pw-single-vertical .pw-xs-arm{width:192px;height:78px;transform:translate(-50%,-50%) scaleX(.28)}

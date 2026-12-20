@@ -19,7 +19,7 @@ test("receipt carries appetite in the authoritative grammar, every shape", () =>
     assert.ok(js.includes('"line@" + flank + "=" + lean'), "line leaning assignment");
     assert.ok(js.includes('"appetite@" + flank + "=" + app'), "appetite@advocacy/receptivity assignment");
     assert.ok(js.includes('"appetite@" + role + "=" + app'), "appetite@give/receive assignment");
-    assert.ok(js.includes('? "this-appeals" : poles[0].key'), "single pole human receipt key this-appeals / named sole pole key");
+    assert.ok(js.includes('? "this-appeals" : singlePoleKey'), "single pole human receipt key this-appeals / named sole pole key");
     assert.ok(!js.includes("self@"), "no self@ emitted or taught in widget");
     assert.ok(!js.includes("line-appetite@"), "no superseded line-appetite grammar");
 });
@@ -28,7 +28,7 @@ test("single topics get one self pole labelled this appeals, no give/receive fal
     assert.ok(js.includes('topic.type === "single"'), "single detection by type");
     assert.ok(js.includes('{ key: "self", label: "This Appeals" }'), "one self pole, This Appeals label");
     assert.ok(js.includes("less appeal"), "far end of the single line is less appeal");
-    assert.ok(js.includes("up the vertical track: This Appeals"), "single axis vertical, This Appeals at top");
+    assert.ok(js.includes("up the gradient: This Appeals"), "single axis vertical, This Appeals at top");
     assert.ok(js.includes("separate from appeal"), "appetite labelled separate from appeal");
     assert.ok(js.includes("separate from leaning"), "appetite labelled separate from leaning");
 });
