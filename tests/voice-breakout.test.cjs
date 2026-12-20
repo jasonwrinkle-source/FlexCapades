@@ -204,6 +204,38 @@ assert.strictEqual(room.livekitClientUrl("/sexcapades-5.0.html"),
   "vendor/livekit-client.umd.js");
 const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 assert.ok(!/https?:\/\/[^"'\s]*livekit/i.test(src), "no CDN fallback for LiveKit");
+
+// Token/privacy regression (2026-12-20 hold audit): JWT is
+// microphone-only, capabilities are single-use with rotation,
+// descriptor endpoint cannot be redirected, loader never trusts
+// a pre-existing unverified LivekitClient global.
+assert.match(php, /'canPublishSources' => \['microphone'\]/,
+  "JWT publish restricted to microphone (no camera/screen)");
+assert.match(php, /'canPublishData' => false/);
+assert.match(php, /'canUpdateOwnMetadata' => false/);
+assert.ok(!/'roomAdmin'|'roomCreate'|'hidden' => true|'recorder' => true/.test(php),
+  "no admin/create/hidden/recorder grants");
+assert.match(php, /used_at IS NULL AND expires_at >= :now/,
+  "capability claim is atomic single-use");
+assert.match(php, /\$db->changes\(\) !== 1/,
+  "replayed capability mints no second JWT");
+assert.match(php, /'capability_next' => \$nextCap/,
+  "join rotates a fresh capability for rejoin");
+assert.match(php, /session_expires_at/,
+  "join checks host session expiry explicitly");
+assert.match(php, /Duplicate or invalid seat/);
+assert.match(php, /One facilitator agent per voice scope/);
+assert.match(php, /host_register_rate_limited/,
+  "host key guessing is rate limited");
+assert.strictEqual(
+  room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1",
+    endpoint: "https://evil.example/collect" }).endpoint,
+  "api/voice-token.php", "descriptor endpoint cannot leave the token service");
+assert.ok(!/var existing = window\.LivekitClient/.test(roomSrc),
+  "loader never trusts a pre-existing unverified global");
+assert.match(roomSrc, /res\.capability_next/,
+  "client stores the rotated capability");
+
 const bundle = fs.readFileSync("app/vendor/livekit-client.umd.js");
 (async () => {
   const bytes = bundle.buffer.slice(bundle.byteOffset,
