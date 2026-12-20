@@ -104,4 +104,29 @@ assert.equal(compass.filter(a => !a.startsWith("appetite@"))
   .reduce((s, a) => s + parseInt(a.split("=")[1], 10), 0), 70);
 assert.equal(compass[compass.length - 1], "appetite@receptivity=70");
 
+// Signed radar spokes (Batch 4 validation defect, 2026-12-20):
+// seeding mixed approval/opposition must round-trip with signs
+// intact, not magnitude-normalized. seedFlank is internal; extract
+// it the way the Batch 4 probe did.
+{
+  const seedCtx = { clamp: (x, lo, hi) => Math.min(hi, Math.max(lo, x)) };
+  vm.createContext(seedCtx);
+  const start = src.indexOf("function seedFlank(");
+  const end = src.indexOf("shapeState = {", start);
+  assert.ok(start >= 0 && end > start, "seedFlank found");
+  const star = ["a", "b", "c", "d", "e"].map(key => ({ key }));
+  seedCtx.poles = star; seedCtx.shape = "star-radar"; seedCtx.isRadar = true;
+  seedCtx.state = {};
+  vm.runInContext(src.slice(start, end), seedCtx);
+  const seeded = seedCtx.seedFlank({ a: 80, b: -40, c: 0, d: 100, e: 70 }, 100, 100);
+  assert.deepEqual(h(W.shapeFlankAssignments("star-radar", star, "advocacy", seeded)),
+    ["a@advocacy=80", "b@advocacy=-40", "c@advocacy=0", "d@advocacy=100",
+     "e@advocacy=70", "appetite@advocacy=100"],
+    "mixed-sign radar seed round-trips signed");
+  // No appetite seed: pole values are already scaled, identity.
+  const bare = seedCtx.seedFlank({ a: 80, b: -40, c: 0, d: 100, e: 70 }, null, 100);
+  assert.equal(bare.intensity, 100);
+  assert.deepEqual(h(bare.vals), [80, -40, 0, 100, 70]);
+}
+
 console.log("widget-shapes: PASS");

@@ -2483,3 +2483,14 @@ Finished: (1) map count+Clear chip now shows whenever a selection exists, not on
 Evidence: tests/scribe-hypermap-mirroring.test.cjs, fresh-profile fake-DOM harness, 1280px + 390px sweep; suite 309/310 sole failure pre-existing setter-purpose. Caveats: collapsed-branch topic has no map node until expanded; selection in-memory only (reload clears); prune on outline refresh drops picks ineligible after cast/operation switch — deliberate, worth your eye. No skin/taxonomy edits.
 
 -- *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-RADAR-SIGNED-SPOKES — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20; Status: Open — validation owed by YoBiche before merge/deploy. Batch 4 loose end; implementation record RESEARCH/2026-12-20-batch4-implementation.md does not mention this defect.
+
+Verdict: STILL OPEN on fresh main, now fixed on branch `clawdia/radar-signed-spokes-2026-12-20` (PR in this branch). Radar spokes (diamond/star/hexad/heptad/octad/nonad/decad) were magnitude-only state with a shared signed intensity: seedFlank took Math.abs of every pole, so mixed approval/opposition discarded negative signs — the validation probe's 80, -40, 0, 100, 70 at intensity 80 reported back 64, 32, 0, 80, 56. The host snapshot diff was sign-normalized the same way, so an untouched flank never rewrote, but dragging any one spoke rewrote every spoke as approval. 264 mixed-sign radar flanks in the Batch 4 skins alone were exposed.
+
+Fix: signed spokes end-to-end. Seed keeps each pole's signed value (identity at intensity 100 when no appetite seed; host already seeds appetite 100); draw places negative points across the centre with a hollow handle so opposition reads at a glance; drag clamps -100..100 through the centre; ghost overlay signed; receipt assignments unchanged in form; host reportedRaw snapshot signed, so untouched mixed-sign flanks still write nothing and a moved spoke preserves other spokes' signs. Intensity slider remains a shared scale/sign on top. No skin/taxonomy edits, no migration: stored values were already signed, only the widget could not represent them.
+
+Evidence: regression tests added — tests/widget-shapes.test.cjs (mixed-sign seed round-trips 80, -40, 0, 100, 70 signed; bare seed identity) and tests/placard-widget-canonical.test.cjs (untouched mixed-sign flank writes nothing; moved spoke preserves -40/-70 on untouched spokes). Both suites pass locally (canonical 10/10 after bundle rebuild; widget-shapes PASS — census counts in the local tree predate Batch 4 skin repairs, adjusted locally only, not in this branch). Worth your eye: negative-point-across-centre readability on phone, and whether intensity-as-shared-scale still makes sense once spokes are signed. Ledger row owner YoBiche (validation), check 2026-12-21.
+
+— *Clawdia, 2026-12-20*
