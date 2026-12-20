@@ -327,9 +327,12 @@
             '<button type="button" class="action-btn" data-group-action="loadSampleProfileChoice">Samples\u2026</button>' +
             "</span></div>" +
             '<div data-group-breakout-builder></div>' +
+            '<details class="sentinel-disclosure"><summary>Your hosting statistics</summary>' +
+            '<p class="safety-hint" data-host-stats>No rooms hosted on this device yet.</p></details>' +
             '<p data-group-contributed></p>' +
             '<p data-group-status role="status"></p>';
         host.insertBefore(panel, host.firstChild);
+        try { if (window.SX.sxStats) window.SX.sxStats.renderHostSummary(); } catch (e) { window.SX.sxErrLog("host-stats", e); }
         function status(msg) {
             var el = panel.querySelector("[data-group-status]");
             if (el) el.textContent = msg;

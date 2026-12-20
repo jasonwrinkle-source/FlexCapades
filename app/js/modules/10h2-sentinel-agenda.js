@@ -951,6 +951,7 @@
             }
         } catch (e) { /* rating + reasons already committed */ }
         delete s.ghostProposals[topicId];
+        try { if (typeof window !== "undefined" && window.SX && window.SX.sxStats) window.SX.sxStats.counter("ghost_confirmed"); } catch (e) { if (typeof window !== "undefined" && window.SX) window.SX.sxErrLog("stats-hook", e); }
         sendGhostState(proposal.clientId, "confirmed");
         if (hasRating) queueCanonicalSend(topicId);
         renderLive(true);
@@ -967,6 +968,7 @@
         var proposal = ownGhostProposal(topicId);
         if (!proposal) return { ok: false, error: "no-ghost" };
         delete s.ghostProposals[topicId];
+        try { if (typeof window !== "undefined" && window.SX && window.SX.sxStats) window.SX.sxStats.counter("ghost_dismissed"); } catch (e) { if (typeof window !== "undefined" && window.SX) window.SX.sxErrLog("stats-hook", e); }
         sendGhostState(proposal.clientId, "dismissed");
         // Remount reverts any provisional adjustment drag.
         renderLive(true);

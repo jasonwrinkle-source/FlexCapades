@@ -414,6 +414,7 @@
                 }
                 if (actions.length) {
                     liveApplyActions(pid, topicId, snap, raw, detail, actions);
+                    try { if (window.SX.sxStats) window.SX.sxStats.topicRated(topicId, opts.skin || undefined); } catch (e) { window.SX.sxErrLog("stats-rated", e); }
                     if (typeof opts.onWrite === "function") opts.onWrite(actions);
                 }
             };
@@ -429,6 +430,7 @@
             wopts.getReasonState = typeof opts.getReasonState === "function"
                 ? opts.getReasonState
                 : function(reasonId, poleKey, flank) {
+                    try { if (window.SX.sxStats) window.SX.sxStats.reasonExposure(topicId, reasonId, poleKey, flank, "shown", opts.skin || undefined); } catch (e) { window.SX.sxErrLog("stats-reason", e); }
                     if (!pid || typeof window.__sxGetReasonWeights !== "function") return {};
                     var w = (window.__sxGetReasonWeights(pid, topicId) || {})[reasonId];
                     return { selected: !!(w && w.source === "manual" &&
@@ -474,6 +476,7 @@
             hostEl.className = "sx-canonical-host";
             hostEl.setAttribute("data-canonical-topic", topicId);
             container.appendChild(hostEl);
+            try { if (window.SX.sxStats) window.SX.sxStats.topicShown(topicId, opts.skin || undefined); } catch (e) { window.SX.sxErrLog("stats-shown", e); }
             window.SXPlacardWidget.mount(hostEl, wopts);
             container.__sxCanonical = { topicId: topicId, profileId: pid, snap: snap, info: info };
             container.__sxSetGhost = function(ghost) {

@@ -2940,6 +2940,7 @@
                 if (msg.who === this.me) {
                     var wasAdmitted = this.admitted;
                     this.admitted = true;
+                    if (!wasAdmitted) { try { if (typeof window !== "undefined" && window.SX && window.SX.sxStats) window.SX.sxStats.counter("room_joined"); } catch (e) { if (typeof window !== "undefined" && window.SX) window.SX.sxErrLog("stats-hook", e); } }
                     if (!wasAdmitted && !this._syncExchanged &&
                         this.members[this.me] &&
                         this.members[this.me].authority === "enrolled") {
@@ -7845,6 +7846,23 @@
         });
     }
     function leaveRoom() {
+        try {
+            if (window.SX.sxStats && ui.session) {
+                window.SX.sxStats.counter("room_stayed");
+                if (ui.session.role === "host") {
+                    var _m = ui.session.members || {};
+                    var _size = Object.keys(_m).filter(function (k) { return _m[k] && _m[k].admitted; }).length;
+                    window.SX.sxStats.roomClose({ room_size: _size,
+                        facilitator_type: ui.mcp ? "ai" : "human",
+                        operation: (ui.session.agenda && ui.session.agenda.operation) || "",
+                        completion: "left",
+                        topics_focused: (ui.session.focus && ui.session.focus.stepIndex != null) ? ui.session.focus.stepIndex + 1 : 0,
+                        agenda_steps: (ui.session.agenda && ui.session.agenda.steps) ? ui.session.agenda.steps.length : 0,
+                        subgroups: (ui.session.breakout && ui.session.breakout.groups) ? ui.session.breakout.groups.length : 0 });
+                }
+                window.SX.sxStats.flush();
+            }
+        } catch (e) { window.SX.sxErrLog("stats-room-close", e); }
         ixReset(true);
         if (ui.session && ui.session.role === "host") closeMcpBindingServer();
         var s = ui.session;
@@ -8595,6 +8613,7 @@
     }
 
     function queueCanonicalSend(topicId) {
+        try { if (typeof window !== "undefined" && window.SX && window.SX.sxStats) window.SX.sxStats.counter("room_rated"); } catch (e) { if (typeof window !== "undefined" && window.SX) window.SX.sxErrLog("stats-hook", e); }
         if (isConsoleOnly(ui.session)) return;
         if (ui.sendTimer) clearTimeout(ui.sendTimer);
         ui.sendTimer = sxTimers().setTimeout(function () {
@@ -12228,6 +12247,7 @@
                         (cur ? cur.currentReasons || [] : []).forEach(function (r) {
                             if (reasonHighlightKey(r) === key) isCurrent = true;
                         });
+                        try { if (typeof window !== "undefined" && window.SX && window.SX.sxStats) window.SX.sxStats.reasonExposure(q2.id, reasonId, poleKey, flank, historyRef ? historyRef.state : "shown"); } catch (e) { if (typeof window !== "undefined" && window.SX) window.SX.sxErrLog("stats-hook", e); }
                         var w = ownReasonWeights(q2.id)[reasonId];
                         var proposal = ownGhostProposal(q2.id);
                         var inferred = null;

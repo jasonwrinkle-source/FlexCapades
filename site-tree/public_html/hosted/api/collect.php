@@ -231,6 +231,37 @@ if (!in_array('created_at', $surveyCols, true)) {
 $db->exec('CREATE INDEX IF NOT EXISTS idx_surveys_profile_uuid_lookup ON surveys(profile_uuid)');
 $db->exec('CREATE INDEX IF NOT EXISTS idx_surveys_skin ON surveys(skin)');
 
+/* Statistics collection (Jason ruling 2026-12-20: collect the lot).
+   Append-only survey snapshots, topic/reason exposure, room-close
+   aggregate counters, stamped events. IDs/counts/buckets only —
+   never private words, Veiled material, or free text. */
+foreach (['app_build','catalog_version','device_class','entry_view','language','return_interval','skin_path'] as $col) {
+    if (!in_array($col, $eventCols, true)) $db->exec("ALTER TABLE events ADD COLUMN $col TEXT");
+}
+foreach (['reasons','reason_set_version','catalog_version'] as $col) {
+    if (!in_array($col, $surveyCols, true)) $db->exec("ALTER TABLE surveys ADD COLUMN $col TEXT");
+}
+$db->exec('CREATE TABLE IF NOT EXISTS survey_snapshots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, browser_uuid TEXT, profile_uuid TEXT,
+    skin TEXT, ratings TEXT, marks TEXT, reasons TEXT, reason_set_version TEXT,
+    catalog_version TEXT, app_version TEXT, app_build TEXT, topic_count INTEGER,
+    catalog_total INTEGER, utm_source TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP)');
+$db->exec('CREATE TABLE IF NOT EXISTS topic_exposures (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, skin TEXT, topic_id TEXT,
+    catalog_version TEXT, order_index INTEGER, shown_count INTEGER, rated INTEGER,
+    revisions INTEGER, dwell_ms INTEGER, latency_ms INTEGER,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP)');
+$db->exec('CREATE INDEX IF NOT EXISTS idx_exposure_skin_topic ON topic_exposures(skin, topic_id)');
+$db->exec('CREATE TABLE IF NOT EXISTS reason_exposures (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, skin TEXT, topic_id TEXT,
+    reason_id TEXT, pole_key TEXT, flank TEXT, state TEXT, shown_count INTEGER,
+    catalog_version TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP)');
+$db->exec('CREATE TABLE IF NOT EXISTS room_close_stats (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, uuid TEXT, skin TEXT, room_size INTEGER,
+    facilitator_type TEXT, operation TEXT, completion TEXT, duration_seconds INTEGER,
+    topics_focused INTEGER, catalog_version TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP)');
+
 // Parse input
 $input = json_decode(file_get_contents('php://input'), true);
 if (!$input) {
@@ -334,6 +365,35 @@ if ($action === 'survey') {
         }
     }
 
+    // Reasons: IDs only, pole/flank/discussed/weight/source whitelist.
+    $reasonsJson = '';
+    $rawReasons = $input['reasons'] ?? null;
+    if ($rawReasons !== null && $rawReasons !== '') {
+        $decodedReasons = is_string($rawReasons) ? (strlen($rawReasons) <= 120000 ? json_decode($rawReasons, true) : null) : $rawReasons;
+        if (is_array($decodedReasons)) {
+            $cleanReasons = [];
+            foreach ($decodedReasons as $tid => $list) {
+                if (!is_string($tid) || !preg_match('/^[a-zA-Z0-9_-]+$/', $tid) || !is_array($list)) continue;
+                $kept = [];
+                foreach (array_slice($list, 0, 64) as $r) {
+                    if (!is_array($r)) continue;
+                    $rid = (string)($r['reason_id'] ?? '');
+                    if (!preg_match('/^[a-zA-Z0-9_-]+$/', $rid)) continue;
+                    $kept[] = ['reason_id' => $rid,
+                        'pole_key' => substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($r['pole_key'] ?? '')), 0, 64),
+                        'flank' => substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($r['flank'] ?? '')), 0, 16),
+                        'weight' => max(-100, min(100, intval($r['weight'] ?? 0))),
+                        'source' => substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($r['source'] ?? '')), 0, 24),
+                        'discussed' => !empty($r['discussed']) ? 1 : 0];
+                }
+                if ($kept) $cleanReasons[$tid] = $kept;
+            }
+            $reasonsJson = json_encode($cleanReasons);
+            if ($reasonsJson === false || strlen($reasonsJson) > 120000) $reasonsJson = '';
+        }
+    }
+    $reasonSetVersion = substr((string)($input['reason_set_version'] ?? ''), 0, 64);
+    $catalogVersion = substr((string)($input['catalog_version'] ?? ''), 0, 64);
     $appVersion = substr((string)($input['app_version'] ?? ''), 0, 32);
     $appBuild = substr((string)($input['app_build'] ?? ''), 0, 32);
     $topicCount = max(0, min(5000, intval($input['topic_count'] ?? 0)));
@@ -369,14 +429,17 @@ if ($action === 'survey') {
         $delStmt->execute();
     }
 
-    $stmt = $db->prepare('INSERT INTO surveys (uuid, browser_uuid, profile_uuid, skin, ratings, marks, app_version, app_build, topic_count, catalog_total, utm_source, created_at, updated_at)
-        VALUES (:row_key, :browser_uuid, :profile_uuid, :skin, :ratings, :marks, :app_version, :app_build, :topic_count, :catalog_total, :utm_source, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    $stmt = $db->prepare('INSERT INTO surveys (uuid, browser_uuid, profile_uuid, skin, ratings, marks, reasons, reason_set_version, catalog_version, app_version, app_build, topic_count, catalog_total, utm_source, created_at, updated_at)
+        VALUES (:row_key, :browser_uuid, :profile_uuid, :skin, :ratings, :marks, :reasons, :reason_set_version, :catalog_version, :app_version, :app_build, :topic_count, :catalog_total, :utm_source, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
         ON CONFLICT(uuid) DO UPDATE SET
             browser_uuid = :browser_uuid,
             profile_uuid = :profile_uuid,
             skin = :skin,
             ratings = :ratings,
             marks = CASE WHEN :marks != "" THEN :marks ELSE surveys.marks END,
+            reasons = CASE WHEN :reasons != "" THEN :reasons ELSE surveys.reasons END,
+            reason_set_version = CASE WHEN :reason_set_version != "" THEN :reason_set_version ELSE surveys.reason_set_version END,
+            catalog_version = CASE WHEN :catalog_version != "" THEN :catalog_version ELSE surveys.catalog_version END,
             app_version = :app_version,
             app_build = :app_build,
             topic_count = :topic_count,
@@ -390,6 +453,9 @@ if ($action === 'survey') {
     $stmt->bindValue(':skin', $skin, SQLITE3_TEXT);
     $stmt->bindValue(':ratings', $ratings, SQLITE3_TEXT);
     $stmt->bindValue(':marks', $marksJson, SQLITE3_TEXT);
+    $stmt->bindValue(':reasons', $reasonsJson, SQLITE3_TEXT);
+    $stmt->bindValue(':reason_set_version', $reasonSetVersion, SQLITE3_TEXT);
+    $stmt->bindValue(':catalog_version', $catalogVersion, SQLITE3_TEXT);
     $stmt->bindValue(':app_version', $appVersion, SQLITE3_TEXT);
     $stmt->bindValue(':app_build', $appBuild, SQLITE3_TEXT);
     $stmt->bindValue(':topic_count', $topicCount, SQLITE3_INTEGER);
@@ -397,6 +463,23 @@ if ($action === 'survey') {
     $stmt->bindValue(':utm_source', $utmSource, SQLITE3_TEXT);
     $stmt->execute();
 
+    // Append-only snapshot: history survives the upsert.
+    $snap = $db->prepare('INSERT INTO survey_snapshots (uuid, browser_uuid, profile_uuid, skin, ratings, marks, reasons, reason_set_version, catalog_version, app_version, app_build, topic_count, catalog_total, utm_source) VALUES (:row_key, :browser_uuid, :profile_uuid, :skin, :ratings, :marks, :reasons, :reason_set_version, :catalog_version, :app_version, :app_build, :topic_count, :catalog_total, :utm_source)');
+    $snap->bindValue(':row_key', $rowKey, SQLITE3_TEXT);
+    $snap->bindValue(':browser_uuid', $uuid, SQLITE3_TEXT);
+    $snap->bindValue(':profile_uuid', $profileUuid, SQLITE3_TEXT);
+    $snap->bindValue(':skin', $skin, SQLITE3_TEXT);
+    $snap->bindValue(':ratings', $ratings, SQLITE3_TEXT);
+    $snap->bindValue(':marks', $marksJson, SQLITE3_TEXT);
+    $snap->bindValue(':reasons', $reasonsJson, SQLITE3_TEXT);
+    $snap->bindValue(':reason_set_version', $reasonSetVersion, SQLITE3_TEXT);
+    $snap->bindValue(':catalog_version', $catalogVersion, SQLITE3_TEXT);
+    $snap->bindValue(':app_version', $appVersion, SQLITE3_TEXT);
+    $snap->bindValue(':app_build', $appBuild, SQLITE3_TEXT);
+    $snap->bindValue(':topic_count', $topicCount, SQLITE3_INTEGER);
+    $snap->bindValue(':catalog_total', $catalogTotal, $catalogTotal === null ? SQLITE3_NULL : SQLITE3_INTEGER);
+    $snap->bindValue(':utm_source', $utmSource, SQLITE3_TEXT);
+    $snap->execute();
     echo json_encode(['ok' => true, 'action' => 'survey_upserted', 'skin' => $skin]);
     
 } elseif ($action === 'event') {
@@ -405,7 +488,7 @@ if ($action === 'survey') {
     $utmSource = $input['utm_source'] ?? '';
     
     // Validate event type (whitelist)
-    $allowedEvents = ['quickstart_started', 'quickstart_completed', 'qr_sheet_shared', 'gate_passed', 'scan_started', 'session_stats', 'picker_landing', 'engine_landing'];
+    $allowedEvents = ['quickstart_started', 'quickstart_completed', 'qr_sheet_shared', 'gate_passed', 'scan_started', 'session_stats', 'picker_landing', 'engine_landing', 'ghost_confirmed', 'ghost_dismissed', 'room_joined', 'room_rated', 'room_stayed', 'skin_switched'];
     if (!in_array($eventType, $allowedEvents)) {
         http_response_code(400);
         echo json_encode(['error' => 'Invalid event type']);
@@ -427,17 +510,81 @@ if ($action === 'survey') {
     $elapsedSeconds = isset($input['elapsed_seconds']) ? max(0, intval($input['elapsed_seconds'])) : null;
     $statTopicCount = isset($input['topic_count']) ? max(0, intval($input['topic_count'])) : null;
     
-    $stmt = $db->prepare('INSERT INTO events (uuid, event_type, utm_source, skin, elapsed_seconds, topic_count) VALUES (:uuid, :event_type, :utm_source, :skin, :elapsed_seconds, :topic_count)');
+    $stamp = function ($k, $n) use ($input) { return substr(preg_replace('/[^a-zA-Z0-9@._>:\/-]/', '', (string)($input[$k] ?? '')), 0, $n); };
+    $stmt = $db->prepare('INSERT INTO events (uuid, event_type, utm_source, skin, elapsed_seconds, topic_count, app_build, catalog_version, device_class, entry_view, language, return_interval, skin_path) VALUES (:uuid, :event_type, :utm_source, :skin, :elapsed_seconds, :topic_count, :app_build, :catalog_version, :device_class, :entry_view, :language, :return_interval, :skin_path)');
     $stmt->bindValue(':uuid', $uuid, SQLITE3_TEXT);
     $stmt->bindValue(':event_type', $eventType, SQLITE3_TEXT);
     $stmt->bindValue(':utm_source', $utmSource, SQLITE3_TEXT);
     $stmt->bindValue(':skin', $skin, SQLITE3_TEXT);
     $stmt->bindValue(':elapsed_seconds', $elapsedSeconds, $elapsedSeconds === null ? SQLITE3_NULL : SQLITE3_INTEGER);
     $stmt->bindValue(':topic_count', $statTopicCount, $statTopicCount === null ? SQLITE3_NULL : SQLITE3_INTEGER);
+    $stmt->bindValue(':app_build', $stamp('app_build', 32), SQLITE3_TEXT);
+    $stmt->bindValue(':catalog_version', $stamp('catalog_version', 64), SQLITE3_TEXT);
+    $stmt->bindValue(':device_class', $stamp('device_class', 16), SQLITE3_TEXT);
+    $stmt->bindValue(':entry_view', $stamp('entry_view', 32), SQLITE3_TEXT);
+    $stmt->bindValue(':language', $stamp('language', 16), SQLITE3_TEXT);
+    $stmt->bindValue(':return_interval', $stamp('return_interval', 16), SQLITE3_TEXT);
+    $stmt->bindValue(':skin_path', $stamp('skin_path', 256), SQLITE3_TEXT);
     $stmt->execute();
     
     echo json_encode(['ok' => true, 'action' => 'event_logged', 'skin' => $skin]);
     
+} elseif ($action === 'exposure' || $action === 'reason_exposure' || $action === 'room_close') {
+    $catalogVersion = substr((string)($input['catalog_version'] ?? ''), 0, 64);
+    $cleanId = function ($v, $n = 64) { return substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)$v), 0, $n); };
+    if ($action === 'room_close') {
+        $stmt = $db->prepare('INSERT INTO room_close_stats (uuid, skin, room_size, facilitator_type, operation, completion, duration_seconds, topics_focused, catalog_version) VALUES (:uuid, :skin, :room_size, :facilitator_type, :operation, :completion, :duration_seconds, :topics_focused, :catalog_version)');
+        $stmt->bindValue(':uuid', $uuid, SQLITE3_TEXT);
+        $stmt->bindValue(':skin', normalizeSkinId($input['skin'] ?? '', $PREFIX_TO_SKIN), SQLITE3_TEXT);
+        $stmt->bindValue(':room_size', max(0, min(500, intval($input['room_size'] ?? 0))), SQLITE3_INTEGER);
+        $stmt->bindValue(':facilitator_type', $cleanId($input['facilitator_type'] ?? 'none', 16), SQLITE3_TEXT);
+        $stmt->bindValue(':operation', $cleanId($input['operation'] ?? '', 16), SQLITE3_TEXT);
+        $stmt->bindValue(':completion', $cleanId($input['completion'] ?? '', 16), SQLITE3_TEXT);
+        $stmt->bindValue(':duration_seconds', max(0, min(86400, intval($input['duration_seconds'] ?? 0))), SQLITE3_INTEGER);
+        $stmt->bindValue(':topics_focused', max(0, min(5000, intval($input['topics_focused'] ?? 0))), SQLITE3_INTEGER);
+        $stmt->bindValue(':catalog_version', $catalogVersion, SQLITE3_TEXT);
+        $stmt->execute();
+        echo json_encode(['ok' => true, 'action' => 'room_close_logged']);
+    } else {
+        $rows = is_array($input['rows'] ?? null) ? array_slice($input['rows'], 0, 600) : [];
+        $count = 0;
+        $db->exec('BEGIN');
+        foreach ($rows as $r) {
+            if (!is_array($r)) continue;
+            $skin = normalizeSkinId($r['skin'] ?? '', $PREFIX_TO_SKIN);
+            $topicId = $cleanId($r['topic_id'] ?? '');
+            if ($topicId === '') continue;
+            if ($action === 'exposure') {
+                $stmt = $db->prepare('INSERT INTO topic_exposures (uuid, skin, topic_id, catalog_version, order_index, shown_count, rated, revisions, dwell_ms, latency_ms) VALUES (:uuid, :skin, :topic_id, :catalog_version, :order_index, :shown_count, :rated, :revisions, :dwell_ms, :latency_ms)');
+                $stmt->bindValue(':order_index', max(0, intval($r['order_index'] ?? 0)), SQLITE3_INTEGER);
+                $stmt->bindValue(':shown_count', max(0, min(10000, intval($r['shown_count'] ?? 0))), SQLITE3_INTEGER);
+                $stmt->bindValue(':rated', !empty($r['rated']) ? 1 : 0, SQLITE3_INTEGER);
+                $stmt->bindValue(':revisions', max(0, min(10000, intval($r['revisions'] ?? 0))), SQLITE3_INTEGER);
+                $stmt->bindValue(':dwell_ms', max(0, min(86400000, intval($r['dwell_ms'] ?? 0))), SQLITE3_INTEGER);
+                $lat = isset($r['latency_ms']) && $r['latency_ms'] !== null ? max(0, min(86400000, intval($r['latency_ms']))) : null;
+                $stmt->bindValue(':latency_ms', $lat, $lat === null ? SQLITE3_NULL : SQLITE3_INTEGER);
+            } else {
+                $reasonId = $cleanId($r['reason_id'] ?? '');
+                if ($reasonId === '') continue;
+                $stmt = $db->prepare('INSERT INTO reason_exposures (uuid, skin, topic_id, reason_id, pole_key, flank, state, shown_count, catalog_version) VALUES (:uuid, :skin, :topic_id, :reason_id, :pole_key, :flank, :state, :shown_count, :catalog_version)');
+                $stmt->bindValue(':reason_id', $reasonId, SQLITE3_TEXT);
+                $stmt->bindValue(':pole_key', $cleanId($r['pole_key'] ?? ''), SQLITE3_TEXT);
+                $stmt->bindValue(':flank', $cleanId($r['flank'] ?? '', 16), SQLITE3_TEXT);
+                $state = $cleanId($r['state'] ?? 'shown', 16);
+                $stmt->bindValue(':state', in_array($state, ['shown','highlighted','discussed','prompted'], true) ? $state : 'shown', SQLITE3_TEXT);
+                $stmt->bindValue(':shown_count', max(0, min(10000, intval($r['shown_count'] ?? 0))), SQLITE3_INTEGER);
+            }
+            $stmt->bindValue(':uuid', $uuid, SQLITE3_TEXT);
+            $stmt->bindValue(':skin', $skin, SQLITE3_TEXT);
+            $stmt->bindValue(':topic_id', $topicId, SQLITE3_TEXT);
+            $stmt->bindValue(':catalog_version', $catalogVersion, SQLITE3_TEXT);
+            $stmt->execute();
+            $count++;
+        }
+        $db->exec('COMMIT');
+        echo json_encode(['ok' => true, 'action' => $action . '_logged', 'count' => $count]);
+    }
+
 } elseif ($action === 'unmapped') {
     // Anonymous unmapped fetish name collection for importer mapping improvement
     // Expects: fetishes = array of {name, list_type} (already decoded from JSON body)

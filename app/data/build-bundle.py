@@ -35,6 +35,7 @@ parts = [
     "01b-topic-tostring.js",
     "01c-feature-loader.js",
     "02a-taxonomy-models.js",
+    "02a2-stats-collection.js",
     "02a1-pack-bridge.js",
     "02g1-alias-tables.js",
     "02q-mark-labels.js",

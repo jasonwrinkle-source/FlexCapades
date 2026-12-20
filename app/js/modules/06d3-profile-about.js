@@ -78,7 +78,37 @@
             Object.keys(trd).forEach(k => {
                 if (hasFlag(trd[k])) addMark(k, "alreadytried");
             });
-            return { ratings, marks };
+            /* Reasons (Jason ruling 2026-12-20): IDs only, pole/flank,
+               discussed flag, weight, source. No reason text, no free
+               text, Veil-filtered like ratings. Pole derived from the
+               topic reason list; orphaned IDs (not in current list)
+               are dropped fail-closed. */
+            const reasons = {};
+            try {
+                const rw = (typeof sxReasonWeights !== "undefined" && sxReasonWeights && sxReasonWeights[profileId]) || {};
+                Object.keys(rw).forEach(tid => {
+                    const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(tid) : tid;
+                    if (!cid || !topicAllowed(cid)) return;
+                    let poleOf = {};
+                    try {
+                        const rl = "function" === typeof sxTopicReasonList ? sxTopicReasonList(cid) : null;
+                        if (rl) Object.keys(rl).forEach(pk => (rl[pk] || []).forEach(r => { if (r && r.id) poleOf[r.id] = pk; }));
+                    } catch (e) { window.SX.sxErrLog("survey-reasons", e); }
+                    const list = [];
+                    Object.keys(rw[tid] || {}).forEach(rid => {
+                        const w = rw[tid][rid] || {};
+                        if (!/^[a-zA-Z0-9_-]+$/.test(rid)) return;
+                        if (Object.keys(poleOf).length && !poleOf[rid]) return;
+                        list.push({ reason_id: rid, pole_key: poleOf[rid] || "",
+                            flank: String(w.flank || "").slice(0, 16),
+                            weight: Math.max(-100, Math.min(100, Math.round(Number(w.weight) || 0))),
+                            source: String(w.source || "").slice(0, 24),
+                            discussed: w.source !== "manual" ? 1 : 0 });
+                    });
+                    if (list.length) reasons[cid] = list;
+                });
+            } catch (e) { window.SX.sxErrLog("survey-reasons", e); }
+            return { ratings, marks, reasons };
         }
         async function sxSendConsentedSurvey(e = "save", t = Go) {
             if ("save" !== e) return;
@@ -107,6 +137,9 @@
                     skin,
                     ratings: JSON.stringify(payload.ratings),
                     marks: JSON.stringify(payload.marks),
+                    reasons: JSON.stringify(payload.reasons || {}),
+                    reason_set_version: (window.SX.sxStats ? window.SX.sxStats.catalogVersion(skin) : skin),
+                    catalog_version: (window.SX.sxStats ? window.SX.sxStats.catalogVersion(skin) : skin),
                     app_version: "3.5",
                     app_build: document.querySelector('meta[name="sexcapades-build"]')?.getAttribute("content") || "",
                     topic_count: sentCount,

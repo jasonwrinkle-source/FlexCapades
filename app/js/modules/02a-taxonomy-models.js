@@ -515,6 +515,7 @@ var TAXONOMY_CATEGORIES = [];
                session_stats, quickstart_* and scan_started all carry it
                without touching their call sites. */
             try { if (e && typeof e === "object" && !e.skin) e.skin = sxAnalyticsSkin(); } catch (err) { window.SX.sxErrLog("analytics-skin", err); }
+            try { if (window.SX.sxStats) window.SX.sxStats.stamp(e); } catch (err) { window.SX.sxErrLog("analytics-stamp", err); }
             try {
                 if ("sent" === SexcapadesRuntime.Storage.session.get(t)) return;
             } catch (e) { window.SX.sxErrLog("storage", e); }
