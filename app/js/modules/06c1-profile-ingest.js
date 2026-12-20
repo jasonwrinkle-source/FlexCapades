@@ -233,6 +233,7 @@
             window.SX.sxMigrateBatch6(e, parked, dropped);
             window.SX.sxMigrateBatch4(e, parked, dropped);
             sxMigrateWidgetFitShapes(e, r);
+            if (!e.ratings || "object" != typeof e.ratings || Array.isArray(e.ratings)) e.ratings = {};
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
                 delete e.ratings[k];
@@ -1847,6 +1848,11 @@
             return { currentSkin: curSkin, fileSkin: fileSkin, crossMap: fileSkin !== curSkin };
         }
         function sxIngestProfileFile(e, n = {}) {
+            // Fail-safe restore (2026-12-20): a stored profile with a
+            // missing/non-object ratings field is an empty profile,
+            // not a restore failure. Normalize once at the door so
+            // every migration below can assume an object.
+            if (!e.ratings || "object" != typeof e.ratings || Array.isArray(e.ratings)) e.ratings = {};
             sxClearStatusToast();
             const i = ("string" == typeof e.profileName && e.profileName.trim() ? e.profileName : e.identity && "string" == typeof e.identity.defaultName ? e.identity.defaultName : "").trim().replace(/\s+/g, " ").slice(0, 40);
             if (!i) throw new Error("This profile file does not include a profile name.");

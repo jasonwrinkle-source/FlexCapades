@@ -25,6 +25,12 @@ window.SX.sxInit(function () {
 
   var storageEverLoaded = false;
   var isRestoring = false;
+  // Restore fail-safe (2026-12-20 Quest banner): a profile that fails
+  // to restore stays in storage untouched. saveNow must never prune
+  // it just because it is not open, and the bottom restore prompt
+  // must not re-offer what the banner already reported.
+  var failedRestoreIds = {};
+  var restoreAttempted = false;
 
   function migrateStoredProfilePayload(payload) {
     if (!payload || typeof payload !== "object") return payload;
@@ -1543,11 +1549,11 @@ window.SX.sxInit(function () {
     close.focus({ preventScroll: true });
   }
 
-  function showRestoreError(failedCount) {
-    rememberEnabled = false;
-    writeRememberFlag(false);
-    var control = checkbox();
-    if (control) control.checked = false;
+  function showRestoreError(failedCount, details) {
+    // Do NOT turn Remember off here: that rewrote the user's flag,
+    // made the bottom "Found N saved profiles" prompt re-offer the
+    // same failed restore, and hid the real error. The stored copy
+    // is preserved by failedRestoreIds in saveNow.
     if (SexcapadesRuntime.DOM.byId("rememberProfilesRestoreError")) return;
 
     var banner = document.createElement("aside");
@@ -1560,7 +1566,10 @@ window.SX.sxInit(function () {
     title.style.cssText = "display:block;font-size:20px;margin-bottom:4px;";
     title.textContent = "Saved profiles could not be restored";
     var message = document.createElement("span");
-    message.textContent = failedCount + (failedCount === 1 ? " saved profile" : " saved profiles") + " on this device could not be restored. Nothing was deleted. Check the error log for the detail, and keep any open profiles exported before leaving.";
+    message.textContent = failedCount + (failedCount === 1 ? " saved profile" : " saved profiles") + " on this device could not be restored. Nothing was deleted; the saved copy stays on this device. Keep any open profiles exported before leaving.";
+    var detail = document.createElement("span");
+    detail.style.cssText = "display:block;margin-top:6px;font-size:13px;font-weight:400;opacity:.92;word-break:break-word;";
+    detail.textContent = "Detail: " + ((details && details.length) ? details.join(" · ") : "unknown restore error (see error log)");
     var close = document.createElement("button");
     close.type = "button";
     close.setAttribute("aria-label", "Dismiss restore error");
@@ -1570,6 +1579,7 @@ window.SX.sxInit(function () {
 
     banner.appendChild(title);
     banner.appendChild(message);
+    banner.appendChild(detail);
     banner.appendChild(close);
     document.body.appendChild(banner);
     close.focus({ preventScroll: true });
@@ -1606,6 +1616,7 @@ window.SX.sxInit(function () {
 
       if (storageEverLoaded) {
         Object.keys(storedProfiles).forEach(function (profileId) {
+          if (failedRestoreIds[profileId]) return; // unrestored != deleted
           if (!Object.prototype.hasOwnProperty.call(currentProfiles, profileId)) {
             delete storedProfiles[profileId];
             changed = true;
@@ -1699,17 +1710,43 @@ window.SX.sxInit(function () {
      view was re-entered. Await every import, THEN activate: the
      activation re-opens an already-open Hot List for the restored
      profile, so ratings display without re-entering the view. */
+  function restoreErrorText(error) {
+    return String((error && error.message) || error || "unknown error").slice(0, 240);
+  }
+
+  // Second-chance restore: strip the sections most likely to throw
+  // in ingest (imported children, local topics, history, loader
+  // state) and retry with identity + ratings + notes intact. The
+  // stored original is never modified; a successful fallback still
+  // counts as restored, and saveNow then rewrites from the live
+  // profile. Ratings are never invented or reinterpreted here.
+  function sanitizedRestoreData(data) {
+    var copy = JSON.parse(JSON.stringify(data));
+    delete copy.importedChildren;
+    delete copy.localTopics;
+    delete copy.conversationHistory;
+    delete copy.conversationFatigue;
+    delete copy.loaderState;
+    delete copy.importAttention;
+    delete copy.blind; // a stored reveal flag must not block local restore
+    if (!copy.ratings || typeof copy.ratings !== "object" || Array.isArray(copy.ratings)) copy.ratings = {};
+    return copy;
+  }
+
   async function loadStoredProfiles() {
     var api = profilesApi();
     if (!api || !api.importData) {
-      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profiles could not be restored: the profile store is unavailable."));
-      showRestoreError(1);
+      var unavailable = new Error("Stored profiles could not be restored: the profile store is unavailable.");
+      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", unavailable);
+      showRestoreError(1, [restoreErrorText(unavailable)]);
       return 0;
     }
     if (isRestoring) return 0;
     isRestoring = true;
+    restoreAttempted = true;
     var loaded = 0;
     var failed = 0;
+    var details = [];
     var restoredIds = [];
     try {
       var payload = readStoredProfilePayload();
@@ -1721,27 +1758,41 @@ window.SX.sxInit(function () {
       } catch (error) {
         if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
         failed++;
+        details.push(restoreErrorText(error));
       }
       for (const profileId of Object.keys(storedProfiles)) {
         var entry = storedProfiles[profileId];
         var data = entry && typeof entry === "object" && "data" in entry ? entry.data : entry;
-        if (!data) {
+        if (!data || typeof data !== "object") {
           failed++;
+          failedRestoreIds[profileId] = true;
+          details.push(profileId + ": no data to restore");
           if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profile " + profileId + " has no data to restore."));
           continue;
         }
-        try {
-          var imported = await api.importData(profileId, data, { rememberRestore: true });
-          if (imported) {
-            loaded++;
-            restoredIds.push(typeof imported === "string" ? imported : profileId);
-          } else {
-            failed++;
-            if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profile " + profileId + " could not be restored (importData returned false)."));
+        var imported = null;
+        var lastError = null;
+        // Attempt 1 as stored; attempt 2 after a beat (skin/importers
+        // may still be settling on first load); attempt 3 sanitized.
+        for (var attempt = 0; attempt < 3 && !imported; attempt++) {
+          try {
+            if (attempt === 1) await new Promise(function (resolve) { SexcapadesRuntime.TimerManager.setTimeout(resolve, 1200); });
+            imported = await api.importData(profileId, attempt === 2 ? sanitizedRestoreData(data) : data, { rememberRestore: true });
+            if (!imported) lastError = new Error("importData returned false");
+          } catch (error) {
+            lastError = error;
+            if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error);
           }
-        } catch (error) {
+        }
+        if (imported) {
+          loaded++;
+          delete failedRestoreIds[profileId];
+          restoredIds.push(typeof imported === "string" ? imported : profileId);
+        } else {
           failed++;
-          if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error);
+          failedRestoreIds[profileId] = true;
+          details.push((data.profileName || profileId) + ": " + restoreErrorText(lastError));
+          if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Stored profile " + profileId + " could not be restored: " + restoreErrorText(lastError)));
         }
       }
 
@@ -1756,7 +1807,7 @@ window.SX.sxInit(function () {
         }
       }
 
-      if (failed) showRestoreError(failed);
+      if (failed) showRestoreError(failed, details);
       return loaded;
     } finally {
       isRestoring = false;
@@ -1862,7 +1913,7 @@ window.SX.sxInit(function () {
     if (first) first.focus({ preventScroll: true });
   }
 
-  function loadOneSavedProfile(profileId) {
+  async function loadOneSavedProfile(profileId) {
     var api = profilesApi();
     if (!api || !api.importData) return;
     var stored = readStoredProfiles();
@@ -1872,7 +1923,8 @@ window.SX.sxInit(function () {
     if (!data) return;
     var result = null;
     try {
-      result = api.importData(profileId, data, {autoSelect: !0, rememberRestore: true});
+      result = await api.importData(profileId, data, {autoSelect: !0, rememberRestore: true});
+      if (!result) result = await api.importData(profileId, sanitizedRestoreData(data), {autoSelect: !0, rememberRestore: true});
     } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error); }
     closeSavedMenu();
     var addMenu = SexcapadesRuntime.DOM.byId("profileAddMenu");
@@ -1880,9 +1932,12 @@ window.SX.sxInit(function () {
     var addButton = document.querySelector("[data-add-profile]");
     if (addButton) addButton.setAttribute("aria-expanded", "false");
     if (!result) {
+      failedRestoreIds[profileId] = true;
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Saved profile " + profileId + " could not be loaded (importData returned false)."));
+      showRestoreError(1, [profileId + ": importData returned false"]);
       return;
     }
+    delete failedRestoreIds[profileId];
     var loadedId = typeof result === "string" ? result : profileId;
     var tab = document.querySelector('[data-view="' + loadedId + '"]');
     if (tab) tab.click();
@@ -2046,7 +2101,7 @@ window.SX.sxInit(function () {
     }, 2000);
 
     SexcapadesRuntime.TimerManager.setTimeout(function () {
-      if (rememberEnabled) return;
+      if (rememberEnabled || restoreAttempted) return;
       var count = Object.keys(readStoredProfiles()).length;
       if (count > 0 && !SexcapadesRuntime.DOM.byId("rememberProfilesPrompt")) {
         var prompt = document.createElement("div");
