@@ -32,6 +32,9 @@ import { assertVanillaRoom, anonymizeSignal, assignSubgroups, advanceTopic, Reco
 import { ProfileStore, canFetch, extractAvatar } from './profile.js';
 import { OfferStore, parseOfferToken, parseKeyCode, sealProfile, pubFingerprint } from './offer.js';
 import { TIERS, PRIVATE_CATEGORY, MAX_PRIVATE_ROOMS_PER_HOST, TierStore, privateOverwrites, slugRoomName } from './tiers.js';
+import { RecordingSession, recordingDirName, twoQrLinks, inviteOptions,
+  planSpeech, SpeechQueue } from './remainder.js';
+import { createWriteStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const profileDir = process.env.CAPADES_PROFILE_DIR ||
@@ -80,10 +83,21 @@ export const commands = [
       .addIntegerOption(o => o.setName('size').setDescription('Subgroup size'))
       .addStringOption(o => o.setName('primary').setDescription('viewpoint | age-cognitive')))
     .addSubcommand(s => s.setName('reconvene').setDescription('Move everyone back to whole-room channel'))
-    .addSubcommand(s => s.setName('speak').setDescription('Facilitator line into your voice channel')
-      .addStringOption(o => o.setName('text').setDescription('Line').setRequired(true)))
+    .addSubcommand(s => s.setName('speak').setDescription('Facilitator line into a voice channel')
+      .addStringOption(o => o.setName('text').setDescription('Line').setRequired(true))
+      .addChannelOption(o => o.setName('channel').setDescription('Voice channel (default: yours; use for subgroups)')))
     .addSubcommand(s => s.setName('vote').setDescription('Silent Stay/Next/Suggest')
       .addStringOption(o => o.setName('choice').setDescription('stay|next|suggest').setRequired(true)))
+    .addSubcommand(s => s.setName('record').setDescription('Recording capture (host; consent announced first)')
+      .addStringOption(o => o.setName('action').setDescription('announce | start | stop | status').setRequired(true)
+        .addChoices({ name: 'announce — consent announcement first', value: 'announce' },
+          { name: 'start — begin capture (after announce)', value: 'start' },
+          { name: 'stop — end capture, write manifest', value: 'stop' },
+          { name: 'status', value: 'status' })))
+    .addSubcommand(s => s.setName('record-optout').setDescription('Opt out of recording capture for this session'))
+    .addSubcommand(s => s.setName('qr').setDescription('Two QR codes: Capades room + Discord channel (host)')
+      .addStringOption(o => o.setName('room-url').setDescription('Capades room join URL (default: CAPADES_ROOM_URL)'))
+      .addChannelOption(o => o.setName('channel').setDescription('Discord channel the invite lands in (default: your voice channel)')))
     .addSubcommand(s => s.setName('tiers').setDescription('Freemium tiers, pricing, and your entitlements'))
     .addSubcommand(s => s.setName('private').setDescription('Your private voice room (private-voice or church tier)')
       .addStringOption(o => o.setName('name').setDescription('Room name')))
@@ -129,20 +143,152 @@ const client = new Client({
 client.on('error', e => console.error('client error:', e.message));
 client.on('shardError', e => console.error('shard error:', e.message));
 
+const speechQueue = new SpeechQueue();
+function runTtsCmd(cmd, text) {
+  const [program, ...args] = cmd.trim().split(/\s+/);
+  return new Promise((res, rej) => {
+    const child = execFile(program, args,
+      (e, out) => e ? rej(new Error(e.message)) : res(out));
+    child.stdin.end(text);
+  });
+}
 async function speak(voiceChannel, text) {
-  assertVanillaRoom({ text });
-  if (!process.env.CAPADES_TTS_CMD) return { spoken: false, fallback: 'text', text };
-  const file = await new Promise((res, rej) =>
-    execFile(process.env.CAPADES_TTS_CMD, [], (e, out) => e ? rej(e) : res(out.trim())).stdin.end(text));
-  const conn = joinVoiceChannel({ channelId: voiceChannel.id, guildId: voiceChannel.guild.id,
-    adapterCreator: voiceChannel.guild.voiceAdapterCreator });
-  const player = createAudioPlayer();
-  conn.subscribe(player);
-  player.play(createAudioResource(file));
-  await new Promise(res => player.once(AudioPlayerStatus.Idle, res));
-  return { spoken: true };
+  if (!voiceChannel) throw new Error('join a voice channel first (or pass channel: for a subgroup)');
+  return speechQueue.enqueue(voiceChannel.id, async () => {
+    const plan = await planSpeech({ text, ttsCmd: process.env.CAPADES_TTS_CMD,
+      run: runTtsCmd, exists: existsSync,
+      timeoutMs: Number(process.env.CAPADES_TTS_TIMEOUT_MS) || 30000 });
+    if (!plan.spoken) return plan;
+    const conn = joinVoiceChannel({ channelId: voiceChannel.id, guildId: voiceChannel.guild.id,
+      adapterCreator: voiceChannel.guild.voiceAdapterCreator, selfDeaf: false });
+    try {
+      const player = createAudioPlayer();
+      conn.subscribe(player);
+      player.play(createAudioResource(plan.file));
+      await new Promise((res, rej) => {
+        player.once(AudioPlayerStatus.Idle, res);
+        player.once('error', rej);
+      });
+    } finally {
+      if (!recording || recording.session.channelId !== voiceChannel.id) conn.destroy();
+    }
+    return plan;
+  });
 }
 
+// Recording capture: one session per bot process (one townhall at a time).
+// Consent announced in-channel first, visible while running (pinned status
+// message), leave/mute/opt-out honoured per user. Per-user Ogg/Opus tracks
+// + manifest under CAPADES_RECORDING_DIR (default data/recordings/<guild>/).
+// Local recording remains the master; this is the convenience copy.
+let recording = null; // { session, conn, dir, streams: Map, statusMsg }
+const recordingRoot = process.env.CAPADES_RECORDING_DIR ||
+  join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'recordings');
+async function recordCommand(ix) {
+  const action = ix.options.getString('action');
+  if (action === 'status') {
+    return ix.reply({ content: recording ? recording.session.statusLine() : 'Not recording.', ephemeral: true });
+  }
+  if (!ix.member.permissions.has('ManageGuild')) throw new Error('Guild managers (host) only — recording is a host action.');
+  if (action === 'announce') {
+    if (recording?.session.recording) throw new Error('already recording — stop first');
+    const voice = ix.member.voice.channel;
+    if (!voice) throw new Error('join the voice channel to record first');
+    const session = new RecordingSession({ guildId: ix.guild.id, channelId: voice.id, startedBy: ix.user.id });
+    const line = session.announce();
+    recording = { session, conn: null, dir: null, streams: new Map(), statusMsg: null };
+    const msg = await ix.channel.send(`📣 ${line} Host will start capture in <#${voice.id}> only after this announcement.`);
+    recording.statusMsg = msg;
+    return ix.reply({ content: 'Consent announcement posted. Start with /townhall record action:start when ready.', ephemeral: true });
+  }
+  if (action === 'start') {
+    if (!recording || recording.session.gate.state !== 'announced') {
+      throw new Error('announce first: /townhall record action:announce — no announce, no record');
+    }
+    const { session } = recording;
+    const voice = ix.guild.channels.cache.get(session.channelId);
+    if (!voice) throw new Error('the announced voice channel is gone — announce again');
+    let prism;
+    try { prism = await import('prism-media'); }
+    catch { throw new Error('prism-media not installed — run npm install in discord-bot/ (recording capture dependency)'); }
+    const line = session.start();
+    recording.dir = join(recordingRoot, ix.guild.id, recordingDirName(session));
+    mkdirSync(recording.dir, { recursive: true });
+    const conn = joinVoiceChannel({ channelId: voice.id, guildId: ix.guild.id,
+      adapterCreator: voice.guild.voiceAdapterCreator, selfDeaf: false });
+    recording.conn = conn;
+    conn.receiver.speaking.on('start', userId => {
+      if (!session.mayCapture(userId) || recording.streams.has(userId)) return;
+      const opus = conn.receiver.subscribe(userId, { end: { behavior: 0 } }); // manual end: opt-out/stop
+      const ogg = new prism.opus.OggLogicalBitstream({
+        opusHead: new prism.opus.OpusHead({ channelCount: 2, sampleRate: 48000 }),
+        pageSizeControl: { maxPackets: 10 } });
+      const out = createWriteStream(join(recording.dir, session.trackFile(userId)));
+      opus.on('data', chunk => { if (!session.noteChunk(userId, chunk.length)) stopTrack(userId); });
+      opus.pipe(ogg).pipe(out);
+      recording.streams.set(userId, { opus, ogg, out });
+    });
+    const msg = await ix.channel.send(`🔴 ${line} ${session.statusLine()}`);
+    recording.statusMsg = msg;
+    await msg.pin().catch(() => {}); // visible while running; pin is best-effort
+    return ix.reply({ content: `Recording. Tracks + manifest land in ${recording.dir} on stop.`, ephemeral: true });
+  }
+  if (action === 'stop') {
+    if (!recording?.session.recording) throw new Error('not recording');
+    const { session, dir } = recording;
+    for (const userId of [...recording.streams.keys()]) stopTrack(userId);
+    session.stop();
+    writeFileSync(join(dir, 'manifest.json'), JSON.stringify(session.manifest(), null, 2));
+    recording.conn?.destroy();
+    await recording.statusMsg?.unpin().catch(() => {});
+    await ix.channel.send(`⏹️ Recording stopped. ${session.manifest().tracks.length} track(s), ` +
+      `${session.manifest().optOuts.length} opt-out(s) honoured. Local recording remains the master.`);
+    recording = null;
+    return ix.reply({ content: `Stopped. Manifest: ${join(dir, 'manifest.json')}`, ephemeral: true });
+  }
+}
+function stopTrack(userId) {
+  const t = recording?.streams.get(userId);
+  if (!t) return;
+  recording.streams.delete(userId);
+  t.opus.destroy(); t.ogg.end(); t.out.end();
+}
+// Leave or mute during capture = opt out, honoured immediately.
+client.on('voiceStateUpdate', (oldState, newState) => {
+  if (!recording?.session.recording) return;
+  const userId = newState.id;
+  const left = oldState.channelId === recording.session.channelId &&
+    newState.channelId !== recording.session.channelId;
+  const muted = newState.channelId === recording.session.channelId &&
+    (newState.selfMute || newState.serverMute) && !oldState.selfMute && !oldState.serverMute;
+  if (left || muted) {
+    recording.session.optOut(userId, left ? 'leave' : 'mute');
+    stopTrack(userId);
+  }
+});
+
+// Two QR codes (host): room QR + Discord QR landing in the right channel.
+async function qrCommand(ix) {
+  if (!ix.member.permissions.has('ManageGuild')) throw new Error('Guild managers (host) only — this mints a Discord invite.');
+  const roomUrl = ix.options.getString('room-url') || process.env.CAPADES_ROOM_URL;
+  if (!roomUrl) throw new Error('give room-url: (the Capades room join link) or set CAPADES_ROOM_URL on the bot');
+  const target = ix.options.getChannel('channel') || ix.member.voice.channel || ix.channel;
+  const invite = await target.createInvite(inviteOptions())
+    .catch(e => { throw new Error(`could not create a Discord invite for <#${target.id}> (${e.message}) — the bot needs Create Invite permission there`); });
+  const links = twoQrLinks({ roomUrl, discordInviteUrl: invite.url });
+  let QRCode;
+  try { QRCode = (await import('qrcode')).default; }
+  catch { throw new Error('qrcode not installed — run npm install in discord-bot/ (two-QR dependency)'); }
+  const files = [];
+  for (const link of links) {
+    files.push(new AttachmentBuilder(await QRCode.toBuffer(link.url, { width: 512 }),
+      { name: `qr-${link.key}.png` }));
+  }
+  const lines = links.map(l => `**${l.label}** — ${l.url}\n${l.instruction}`);
+  return ix.reply({ content: lines.join('\n\n') +
+    `\n\nDiscord invite lands in <#${target.id}>, expires in 4h or 100 uses — re-run /townhall qr for a fresh pair.`,
+    files, ephemeral: true });
+}
 
 // Private rooms live under a collapsed "Private rooms" category at the
 // bottom; Discord hides channels a member cannot access, so they never
@@ -213,8 +359,18 @@ client.on('interactionCreate', async ix => {
         await ch.delete().catch(() => {});
       }
       await ix.reply({ content: 'Reconvened.', ephemeral: true });
+    } else if (sub === 'record') {
+      return await recordCommand(ix);
+    } else if (sub === 'record-optout') {
+      if (!recording?.session.recording) throw new Error('not recording — nothing to opt out of');
+      recording.session.optOut(ix.user.id, 'command');
+      stopTrack(ix.user.id);
+      await ix.reply({ content: 'Opted out — your audio will not be captured for the rest of this recording.', ephemeral: true });
+    } else if (sub === 'qr') {
+      return await qrCommand(ix);
     } else if (sub === 'speak') {
-      const r = await speak(ix.member.voice.channel, ix.options.getString('text'));
+      const r = await speak(ix.options.getChannel('channel') || ix.member.voice.channel,
+        ix.options.getString('text'));
       await ix.reply({ content: r.spoken ? 'Spoken.' : `No TTS configured — line posted: ${r.text}`, ephemeral: !r.spoken });
       if (!r.spoken) await ix.channel.send(r.text);
     } else if (sub === 'tiers') {
