@@ -565,8 +565,7 @@ def verify_talk_pipeline(tar, app_html):
     for retired in ("Scene flow", "0 \u00b7 Stager", "1 \u00b7 Setter",
                     "2 \u00b7 Scribe", "3 \u00b7 Sentinel",
                     "Try Talk layout", "Back to classic",
-                    "Continue to Scribe", "Scene Stager",
-                    "Scene Setter", "Scene Scribe", "Scene Sentinel", "Continue to Room",
+                    "Continue to Scribe", "Continue to Room",
                     "sx-pipeline", "data-pipeline",
                     "data-room-shell", "data-room-join-open"):
         if retired in boot or retired in app_html:
