@@ -2,7 +2,7 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason. Case-first + Steward Phase A+B landed 2026-12-17, Sex/Nous carries landed, Batch 2 closed, Batch 5 implemented, Oikos hybrid validated; fresh package 2026-12-19_1842 built/hosted 2026-12-19 from current main incl. Batch 3 + MCP recipient queues (16/16 gates, skin-sync 27/27, MD5 bc566013b4ccbf0cc5d0099913601ea5); supersedes 1025/1815, do not pull those. LiveKit loader/Batch 6/Sentinel ride next package.
+Last updated: 2026-12-20 (Clawdia holds closeout, Jason order do mine today). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason. Case-first + Steward Phase A+B landed 2026-12-17, Sex/Nous carries landed, Batch 2 closed, Batch 5 implemented, Oikos hybrid validated; fresh package 2026-12-19_1842 built/hosted 2026-12-19 from current main incl. Batch 3 + MCP recipient queues (16/16 gates, skin-sync 27/27, MD5 bc566013b4ccbf0cc5d0099913601ea5); supersedes 1025/1815, do not pull those. LiveKit loader/Batch 6/Sentinel ride next package.
 
 ## Needs you now
 
@@ -22,10 +22,10 @@ Last updated: 2026-12-20 (YoBiche box check 10:29 CST). Batch 3 ruled 2026-12-19
 
 - Collaborator coordination — the shared inboxes (`INBOX/`) carry it now.
 - Routine merges and record-keeping — delegated (D010).
-- Responsacapades: public, no hoops, non-gating protections, no crisis/hotline referral language; mode-aware background brief + roster brief built 2026-12-20 per Jason's order (brief per mode, never blended; Confidant never in a group room); YoBiche revalidates the whole branch (check 2026-12-22 reconciles; merge after pass, package on your word) — nothing on Jason now.
-- Group strength alignment: min-of-bests build done, YoBiche validates (check 2026-12-22 reconciles) — nothing on Jason.
+- Responsacapades: public, no hoops, Confidant + Companion contexts, mode/roster briefs; YoBiche PASS and merged to main 2026-12-20 (335/335) — ships in fresh package on your word. Archetypes built, YoBiche validates Dec 23 — nothing on Jason now.
+- Group strength alignment: min-of-bests merged to main 2026-12-20 after YoBiche revalidation PASS — ships in fresh package on your word; nothing on Jason.
 - Philiacapades subdomain: Jason wired philia.capades.io 2026-12-20, verified serving the picker 09:50 CST — wiring hold closed, nothing on Jason. Skin landing selection awaits the Philiacapades build/revision.
-- Five new skins (Labor/Kin/Soma/Topo/Thana): proposals filed 2026-12-20 (capades-skins draft PR #48); independent review next, your acceptance after review — nothing on you now; check 2026-12-27.
+- Five new skins (Labor/Kin/Soma/Topo/Thana): independent review + verification done (all revise), targeted fixes filed; Chatterine-Research reverifies Dec 27, your acceptance after — nothing on you now.
 - Six + Philiacapades revisions filed draft #50; YoBiche validates check 2026-12-22; acceptance after — nothing on you now.
 - Discord go-live ordered by Jason 2026-12-20 12:28 CST: remainder merged, bot on YoBiche's VM; YoBiche installs TTS, restarts, runs test-guild pass, check 2026-12-21 reconciles/reports — nothing due from you.
 - LiveKit voice-token/privacy validation: YoBiche validates, check 2026-12-22 reconciles/reports — nothing on Jason.
