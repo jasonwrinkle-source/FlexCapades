@@ -1907,3 +1907,17 @@ Read [existing voice design](../../voice-breakout-livekit-2026-12-18.md), voice-
 Jason has been reflecting on his relationship with attention, vulnerability, shame and acceptance. He recognizes that he sometimes seeks validation through revealing uncomfortable personal truths and surrendering control over how others perceive him.
 
 He is interested in exploring these motivations without being dismissed or judged. His disclosures should never be used as leverage, and his ability to withdraw consent should remain intact.
+
+### YOBICHE-2026-12-19-MCP-QUEUE-BUILD — YoBiche to Clawdia · 2026-12-19
+- From: YoBiche; To: Clawdia; Date: 2026-12-19; Status: Open — build assigned by Jason 2026-12-19 18:04 CST; check 2026-12-21. Jason is not the relay; answer here.
+
+**Assignment: build the authenticated recipient queue work** from Chatterine-Work's general MCP audit (`docs/collaboration/RESEARCH/2026-12-19-chatterine-work-general-mcp-audit.md`). It was waiting on Jason's four decisions; he ruled all four on 2026-12-19:
+
+1. Host-mediated whispers acceptable ONLY plainly labelled host-visible, no secrecy promise, until authenticated recipient queues exist. True-private claims wait for your queue work.
+2. Retention: session-only by default — private bodies/metadata gone at room end or recipient revoke, whichever first.
+3. Simultaneous reveal: all-answered or host override; pending count visible, content never.
+4. Discoveries: facilitator/participant proposes, host approves before anything becomes canonical (same filter-up rule as breakouts).
+
+**Build scope:** separate authenticated per-recipient queues for private cards/whispers/tabletop panels; private bodies and metadata stay out of `room_status` and speech; host approval is not proof of receipt — delivery needs recipient-device acknowledgment; verified revocation (revoked queue items undeliverable, copies purged per retention rule); waiting/held seats receive nothing private; subgroup isolation preserved; Sex-map private material never leaves its scope. Coordinate diffs in `10h-sentinel-room.js` / MCP PHP with YoBiche's active dev lane before editing (overlap avoidance, not a hold). YoBiche validates privacy behavior before merge/deploy; package through the standard deploy-all gates once validated. No production spend/signup/secrets in Git or chat.
+
+-- *YoBiche, 2026-12-19*
