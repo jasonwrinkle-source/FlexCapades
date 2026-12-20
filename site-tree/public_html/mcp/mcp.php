@@ -860,7 +860,7 @@ function tools_list(): array {
     return [
         ...ix_tools($bindingProp),
         ['name' => 'show_topic',
-         'description' => 'Show the person the rating widget for one map topic, inside this conversation. MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before generating any response that introduces, advances to, skips to, meanders to, or returns to a different topic, first resolve its exact ID, execute show_topic with skin, topic_id and the existing room_binding, inspect structuredContent.room_sync, and only then introduce/discuss it. Session opening, a participant saying next/skip/move on, your own decision to change topics, and returning to an earlier topic all require this; remaining on the same topic does not reload. Announcing a topic or promising to surface it is not advancing it. Outside-agenda topics need no host permission — explore any map topic freely, the host may veto after; never claim phones moved without room_sync confirmation (room_status if in doubt; in-chat render failure does not prove phones failed). Synchronization is conversationally invisible: call silently, never announce the tool, widget, sync, or IDs, and mention the widget only when genuinely helpful (a participant is lost or cannot see it); blocking synchronization and verification are unchanged. Facilitation is map-driven, not bound to a single topic or agenda order — meander across topics as the conversation discovers, with this blocking call on every topic change; outside-agenda topics need no host Allow. The widget renders itself; never describe widget code, never ask the person to copy anything mid-interview, and never read a receipt aloud; if they ask for their data in writing, call export_receipt and paste its block verbatim. Their rating values are not sent to you; only call get_ratings when the person asks for their own ratings. Find topic_id with list_topics. If bound to a room (bind_room), pass room_binding so the host phone sees the focus event; outside-agenda topics move every phone and join the agenda.',
+         'description' => 'Show the person the rating widget for one map topic, inside this conversation. MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before generating any response that introduces, advances to, skips to, meanders to, or returns to a different topic, first resolve its exact ID, execute show_topic with skin, topic_id and the existing room_binding, inspect structuredContent.room_sync, and only then introduce/discuss it. Session opening, a participant saying next/skip/move on, your own decision to change topics, and returning to an earlier topic all require this; remaining on the same topic does not reload. Announcing a topic or promising to surface it is not advancing it. Outside-agenda topics need no host permission — explore any map topic freely, the host may veto after; never claim phones moved without room_sync confirmation (room_status if in doubt; in-chat render failure does not prove phones failed). Synchronization is conversationally invisible: call silently, never announce the tool, widget, sync, or IDs, and mention the widget only when genuinely helpful (a participant is lost or cannot see it); blocking synchronization and verification are unchanged. Facilitation is map-driven, not bound to a single topic or agenda order — meander across topics as the conversation discovers, with this blocking call on every topic change; outside-agenda topics need no host Allow. The widget renders itself; never describe widget code, never ask the person to copy anything mid-interview, and never read a receipt aloud; if they ask for their data in writing, call export_receipt and paste its block verbatim. Their rating values are not sent to you; only call get_ratings when the person asks for their own ratings. Find topic_id with list_topics. If bound to a room (bind_room), pass room_binding so the host phone sees the focus event; outside-agenda topics move every phone and join the agenda. Cross-map wandering: show_topic may name a topic on another map (skin=its home map); phones render its widget labelled with its home map and ratings land in each rater home-map profile partition. Vanilla law is hard: a vanilla room may NEVER surface a Sex topic (server refuses); a Sex room may surface vanilla topics; vanilla-to-vanilla is allowed.',
          'inputSchema' => ['type' => 'object',
             'properties' => [
                 'skin' => ['type' => 'string', 'description' => 'Map id, e.g. questcapades'],
@@ -1506,8 +1506,8 @@ function call_tool(string $name, array $args, array $auth): array {
             cap_require_adult_room_binding($args['room_binding'] ?? null, $skin);
         } elseif (!empty($args['room_binding'])) {
             $boundRoom = cap_resolve_binding($args['room_binding']);
-            if (!$boundRoom || ($boundRoom['room']['skin'] ?? null) !== $skin) {
-                throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+            if (!$boundRoom || !cap_wandering_allowed($boundRoom['room'], $skin)) {
+                throw new RuntimeException('vanilla law: a vanilla room may never surface a Sex topic; room_binding is invalid, expired, or the topic map is not allowed in this room');
             }
         }
         $topic = find_topic_or_proposed($skin, (string)$args['topic_id'], $args['room_binding'] ?? null);
@@ -1857,8 +1857,8 @@ function call_tool(string $name, array $args, array $auth): array {
             cap_require_adult_room_binding($args['room_binding'] ?? null, $skin);
         } elseif ($roomBound) {
             $boundRoom = cap_resolve_binding($args['room_binding']);
-            if (!$boundRoom || ($boundRoom['room']['skin'] ?? null) !== $skin) {
-                throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+            if (!$boundRoom || !cap_wandering_allowed($boundRoom['room'], $skin)) {
+                throw new RuntimeException('vanilla law: a vanilla room may never surface a Sex topic; room_binding is invalid, expired, or the topic map is not allowed in this room');
             }
         }
         $topic = find_topic_or_proposed($skin, $topicId, $args['room_binding'] ?? null);
@@ -1945,8 +1945,8 @@ function call_tool(string $name, array $args, array $auth): array {
             $resolved = cap_require_adult_room_binding($args['room_binding'], $skin);
         } else {
             $resolved = cap_resolve_binding($args['room_binding']);
-            if (!$resolved || ($resolved['room']['skin'] ?? null) !== $skin) {
-                throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+            if (!$resolved || !cap_wandering_allowed($resolved['room'], $skin)) {
+                throw new RuntimeException('vanilla law: a vanilla room may never surface a Sex topic; room_binding is invalid, expired, or the topic map is not allowed in this room');
             }
         }
         $topic = normalize_proposed_topic($args, (string)$resolved['room']['room_code']);
@@ -1997,6 +1997,10 @@ function call_tool(string $name, array $args, array $auth): array {
             }
         }
         $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
+        if (!empty($partition['room'])
+            && !cap_wandering_allowed($partition['room'], (string)$args['skin'])) {
+            throw new RuntimeException('vanilla law: a vanilla room may never surface or record a Sex topic');
+        }
         if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
             throw new RuntimeException('console-only host room has no rating profile; participants rate on their own phones');
         }

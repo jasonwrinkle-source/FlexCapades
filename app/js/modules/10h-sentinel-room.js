@@ -1430,8 +1430,12 @@
         (topicCatalog || []).forEach(function (t) {
             if (t && t.id) labels[t.id] = t.label || t.name || t.id;
         });
+        var topicSkins = {};
         (raw.topics || []).forEach(function (t) {
-            if (t && t.id) labels[t.id] = t.label || t.name || labels[t.id] || t.id;
+            if (t && t.id) {
+                labels[t.id] = t.label || t.name || labels[t.id] || t.id;
+                if (t.skin) topicSkins[t.id] = t.skin;
+            }
         });
         var steps = (Array.isArray(raw.steps) ? raw.steps : []).map(function (st, i) {
             st = st && typeof st === "object" ? st : {};
@@ -1479,19 +1483,19 @@
             guideRevision: raw.guideRevision == null ? null : raw.guideRevision,
             steps: steps,
             topicIds: topicIds,
-            topics: topicIds.map(function (tid) { return { id: tid, label: labels[tid] || tid }; })
+            topics: topicIds.map(function (tid) { return { id: tid, label: labels[tid] || tid, skin: topicSkins[tid] || raw.skin || null }; })
         };
     }
     function agendaQuestions(agenda) {
         if (!agenda) return [];
-        var labels = {};
-        (agenda.topics || []).forEach(function (t) { labels[t.id] = t.label || t.id; });
+        var labels = {}; var skins = {};
+        (agenda.topics || []).forEach(function (t) { labels[t.id] = t.label || t.id; if (t.skin) skins[t.id] = t.skin; });
         var ordered = [];
         (agenda.steps || []).forEach(function (st) {
             (st.topicIds || []).forEach(function (tid) { if (ordered.indexOf(tid) < 0) ordered.push(tid); });
         });
         (agenda.topicIds || []).forEach(function (tid) { if (ordered.indexOf(tid) < 0) ordered.push(tid); });
-        return ordered.map(function (tid) { return { id: tid, label: labels[tid] || tid }; });
+        return ordered.map(function (tid) { return { id: tid, label: labels[tid] || tid, skin: skins[tid] || agenda.skin || null }; });
     }
     function agendaStepForTopic(agenda, topicId, preferredStep) {
         if (!agenda || !Array.isArray(agenda.steps)) return -1;
@@ -1629,6 +1633,8 @@
             }
         } catch (e) { info = null; }
         var topic = info && info.topic ? info.topic : null;
+        var foreign = foreignTopicRecord(topicId);
+        if (foreign) topic = foreign.topic;
         var research = topic && topic.research ? topic.research : {};
         var poleLabels = {};
         ((topic && topic.poles) || (info && info.poles) || []).forEach(function (pole) {
@@ -1904,7 +1910,7 @@
             return m.clientId === meta.clientId;
         })) return { ok: true, deduped: true, meta: meta };
         var entry = Object.assign({}, meta, {
-            skin: roomSkin(s), roomCode: s.code || null,
+            skin: focus.skin || roomSkin(s), roomCode: s.code || null,
             at: new Date().toISOString()
         });
         s.metaFeedback.push(entry);
@@ -2263,7 +2269,10 @@
             var candidate = proposal.adjusted
                 ? { raw: proposal.adjusted.raw, detail: proposal.adjusted.detail }
                 : { flanks: proposal.flanks };
-            actions = window.SX.sxApplyCanonicalCandidate(topicId, identity.pid, candidate);
+            var foreign = foreignTopicRecord(topicId);
+            actions = window.SX.sxApplyCanonicalCandidate(topicId,
+                foreign ? homeProfilePid(foreign.skin) : identity.pid, candidate,
+                foreign ? { foreignTopic: foreign } : undefined);
             if (actions == null) {
                 status("That ghost could not be applied; nothing was confirmed.", true);
                 return { ok: false, error: "apply-failed" };
@@ -2568,6 +2577,7 @@
             "SPEAKER IDENTIFICATION (hold-to-talk) — holding the one Hold to talk control identifies who is speaking and dictates their comment; releasing sends the comment and clears the identification. It is not seizure, permission, or a gag, and there is no enforced speaking order. Exactly one identified speaker at a time on every phone; pressing when someone else is identified transfers identification to the holder at once (steal), and a quiet/left identification clears itself. Before each reply, check room_status.floor: it names the one identified speaker (anonymous when Veiled — never try to identify them). Use it to attribute testimony to the right username and to invite the identified speaker by name — never to silence, scold, or skip anyone: anyone may speak or comment at any time, identified or not, and a comment from a non-identified participant is still testimony to address. The host may identify themselves as speaking the same way. Speaker identification is attribution help, not consent, agreement, or a rating.",
             "HOLD-TO-TALK COMMENTS — participant phones have one Hold to talk control (speaker identification and dictation together) plus a typed comment box. Before each reply, check room_status for picked_up_comments and address every new comment by its sender username (anonymous comments stay anonymous; never try to identify a Veiled sender). A comment beginning [undiscussed influential reason] is an explicit Signal Steward consent for only the reasons named in it: highlight the exact reason(s) from the appendix before discussing them, then discuss them — unanimous assent or matching ratings never justify skipping a signaled reason, since the same rating may rest on different reasons; explore underneath first, reading it through the mode — Co-explore for discovery with no forced operation; Explore each other through Cross similarity, Straight complementarity, Circle Minus difference (full arc: all three) — and move on only once that is understood. Never treat it as consent to reveal or discuss the sender's other tags or rating. Other comments are participant testimony in their own words, recorded on their device and in their receipt; treat them as sourced material for banter and discovery, and never claim a comment was received until room_status actually delivered it.",
             (route === "mcp" ? "LIVE RATING STATE — room_status.rating_state forwards completion counts and GROUP-shared ratings only, under the existing opt-in consent: private, host-only, and Veiled ratings are never in it, advocacy and receptivity are separate flanks, and an unrated topic or flank is absent — no position, never neutral. Check it before transitions and at close; pass since_seq with the last rating_state.seq you saw to read changed_topic_ids deltas instead of re-reading everything. Use completion to pace (who among group opt-ins has answered), never to pressure: a missing rating is not resistance, and influential-reason taps are never reported. At close, verify persistence against room_status.encounter_ledger — events by type/decision, comments picked up, rating_state freshness — and say plainly what the ledger does and does not confirm." : "LIVE RATING STATE — completion and group-shared ratings in the room state cover group-sharing opt-ins only; private, host-only, and Veiled ratings are withheld, advocacy/receptivity stay separate, and unrated means no position, never neutral."),
+            "CROSS-MAP WANDERING — you may meander to a topic on another map: synchronize it with its home map skin; phones render its widget labelled with its home map address and ratings land in each rater home-map profile partition (same profile ID). Vanilla law is hard: a vanilla room may NEVER surface a Sex topic and the server refuses it; a Sex room may surface vanilla topics; vanilla-to-vanilla wandering is allowed. Agenda, play-by-play and receipt label mixed-map topics with their home map.",
             "MAP-DRIVEN EXPLORATION, FOLLOWABLE BY EAR — facilitation is map-driven, not bound to a single topic or to agenda order: let the canonical map drive conversational exploration and meander across topics as the conversation discovers — when ranging beyond the agenda, draw on this session\u2019s shuffled exploration suggestions rather than walking the appendix in its printed order, so sessions do not all visit topics in the same sequence (agenda and Interview Me / First Ladder order are intentional and stay as set) (the mandatory blocking synchronization still applies whenever the topic changes, and outside-agenda topics move freely, host veto after). Use recognizable reason language — the map\u2019s own wording verbatim enough that a phone user recognizes the reason being explored in its pole tip and can multi-select it there — with natural paraphrases and illustrations around it. Confirmed breadcrumbs are only for genuinely unmapped discoveries. Do not dwell on increasingly narrow questions at the expense of exploring the map: balance dwelling against coverage, and when a distinction stops opening discovery, move across the map. Speak so a listener can follow entirely by ear: carry the topic, pole, and reason substance in the spoken discussion itself, never requiring anyone to see the widget, and never read receipts, markers, or IDs aloud. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate — context, experiences, qualifications, and open questions that are not proposals for taxonomy changes — and use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit.",
             "NOTES AND PROVENANCE — every note, breadcrumb, or reason you surface or record carries clear provenance: who said it; whether it is participant testimony, your own facilitator observation/hypothesis, or canonical map material; the topic/pole/reason it attaches to; and whether it is confirmed or unconfirmed. Never present facilitator inference or a steelman as participant testimony. Distinguish canonical map content, recorded participant ratings, participant-confirmed reasons/notes/breadcrumbs, and your own research context or hypothetical interpretations. Relevant prior notes/breadcrumbs supplied in this prompt are provenance-labelled, capped material; open from them where they bear on the topic, but do not treat research context or an unconfirmed note as testimony and do not inject unrelated notes into the encounter. Private, host-shared, and Veiled boundaries are unchanged: provenance never widens who may hear a note.",
 
@@ -5063,14 +5073,18 @@
         }
         var stepIndex = Number.isInteger(focus.stepIndex)
             ? focus.stepIndex : agendaStepForTopic(this.agenda, focus.topicId);
+        if (focus.skin && !wanderingAllowed(roomSkin(this), focus.skin)) return false;
         this.focus = {
-            topicId: focus.topicId,
+            topicId: focus.topicId, skin: focus.skin || roomSkin(this),
             stepIndex: stepIndex,
             seq: Number.isFinite(seq) ? seq : this.focusSeq,
             source: focus.source || "host",
             outsideAgenda: !!focus.outsideAgenda,
             at: focus.at || null
         };
+        if (focus.skin && focus.skin !== roomSkin(this)) {
+            ensureForeignTopic(focus.skin, focus.topicId);
+        }
         var qi = this.questions.findIndex(function (q) { return q.id === focus.topicId; });
         if (qi >= 0) this.step = qi;
         else if (stepIndex >= 0) this.step = stepIndex;
@@ -5278,6 +5292,9 @@
         return [];
     }
     function topicLabel(topicId) {
+        var foreign = foreignTopicRecord(topicId);
+        if (foreign) return (foreign.topic.name || topicId) +
+            " (" + homeMapAddress(foreign.skin) + ")";
         var local = proposedTopicRecord(topicId);
         if (local) return local.name;
         var hit = topicCatalog().filter(function (t) { return t.id === topicId; })[0];
@@ -5294,10 +5311,114 @@
         if (!topicId) return false;
         if (proposedTopicRecord(topicId)) return true;
         if (topicCatalog().some(function (t) { return t.id === topicId; })) return true;
+        if (foreignTopicRecord(topicId)) return true;
+        var s0 = ui.session;
+        if (s0 && s0.questions.some(function (q) {
+            return q.id === topicId && q.skin && q.skin !== roomSkin(s0) &&
+                wanderingAllowed(roomSkin(s0), q.skin);
+        })) return true;
         try {
             return !!(window.SX && typeof window.SX.sxCanonicalTopicInfo === "function" &&
                 window.SX.sxCanonicalTopicInfo(topicId));
         } catch (e) { return false; }
+    }
+    /* Foreign-widget wandering (Jason, 2026-12-19): the room
+       may surface a topic from another map; phones fetch that
+       map's data, render its placard labelled with its home
+       map address, and ratings land in the rater's HOME-map
+       profile partition (same UUID, separate record). Vanilla
+       law, hard direction: a vanilla room NEVER surfaces a Sex
+       topic — refused at the server, and refused again here
+       as defense in depth. Sex room may surface vanilla;
+       vanilla-to-vanilla allowed. */
+    function wanderingAllowed(roomSkinId, topicSkinId) {
+        if (!topicSkinId || !/^[a-z]+capades$/.test(topicSkinId)) return false;
+        if (topicSkinId === "sexcapades") return roomSkinId === "sexcapades";
+        return true;
+    }
+    function homeMapAddress(skinId) {
+        if (!skinId) return "";
+        var prefix = skinId.replace(/capades$/, "");
+        return prefix + ".capades.io";
+    }
+    var foreignSkinCache = {};
+    function fetchForeignTopic(skinId, topicId) {
+        if (!wanderingAllowed(roomSkin(ui.session), skinId)) {
+            return Promise.resolve(null);
+        }
+        if (!foreignSkinCache[skinId]) {
+            var urls = ["/hosted/data/skins/" + skinId + ".json",
+                "https://flex.capades.io/hosted/data/skins/" + skinId + ".json"];
+            foreignSkinCache[skinId] = urls.reduce(function (chain, url) {
+                return chain.catch(function () {
+                    return fetch(url).then(function (r) {
+                        if (!r.ok) throw new Error("skin fetch " + r.status);
+                        return r.json();
+                    });
+                });
+            }, Promise.reject(new Error("start"))).catch(function () { return null; });
+        }
+        return foreignSkinCache[skinId].then(function (data) {
+            if (!data) return null;
+            var found = null;
+            (function walk(cat) {
+                if (!cat || found) return;
+                ["parentTopics", "topics"].forEach(function (k) {
+                    (cat[k] || []).forEach(function (tp) {
+                        if (tp && tp.id === topicId) found = tp;
+                    });
+                });
+                (cat.subcategories || []).forEach(walk);
+            })({ subcategories: data.categories || [] });
+            return found ? { skin: skinId, topic: found } : null;
+        });
+    }
+    function ensureForeignTopic(skinId, topicId) {
+        ui.foreignTopics = ui.foreignTopics || {};
+        var key = skinId + "/" + topicId;
+        if (ui.foreignTopics[key]) return Promise.resolve(ui.foreignTopics[key]);
+        return fetchForeignTopic(skinId, topicId).then(function (rec) {
+            if (rec) {
+                ui.foreignTopics[key] = rec;
+                var s = ui.session;
+                if (s) {
+                    s.questions.forEach(function (q) {
+                        if (q.id === topicId && q.skin === skinId) q.label = rec.topic.name || q.label;
+                    });
+                    if (s.agenda) s.agenda.topics.forEach(function (tp) {
+                        if (tp.id === topicId && tp.skin === skinId) tp.label = rec.topic.name || tp.label;
+                    });
+                }
+                renderLive(true);
+            }
+            return rec;
+        });
+    }
+    function homeProfilePid(skinId) {
+        var identity = ownProfileIdentity();
+        if (!identity.recording || !identity.uuid) return null;
+        if (!skinId || skinId === roomSkin(ui.session)) return identity.pid;
+        try {
+            var store = window.FlexcapadesStore;
+            var existing = store && store.findProfileByUuid
+                ? store.findProfileByUuid(identity.uuid, { skin: skinId }) : null;
+            if (existing) return existing;
+            var ident = store && store.getProfileIdentity
+                ? store.getProfileIdentity(identity.pid) : null;
+            if (ident && store.createIdentityProfile) {
+                return store.createIdentityProfile(ident,
+                    { skin: skinId, select: false });
+            }
+        } catch (e) { /* fail plainly below */ }
+        return null;
+    }
+    function foreignTopicRecord(topicId) {
+        var s = ui.session;
+        var q = s && s.questions.filter(function (x) { return x.id === topicId; })[0];
+        var skinId = (s && s.focus && s.focus.topicId === topicId && s.focus.skin)
+            || (q && q.skin) || null;
+        if (!skinId || skinId === roomSkin(s)) return null;
+        return (ui.foreignTopics || {})[skinId + "/" + topicId] || null;
     }
     function parseGuideSteps(text) {
         if (!text || !window.SX || typeof window.SX.sxParsePlayGuide !== "function") return [];
@@ -6019,8 +6140,11 @@
             return pid;
         } catch (e) { return null; }
     }
-    function ownRatingRecord(topicId) {
-        var pid = ownProfileId();
+    function ownRatingRecord(topicId, skinId) {
+        var foreign = skinId ? null : foreignTopicRecord(topicId);
+        var pid = skinId && skinId !== roomSkin(ui.session)
+            ? homeProfilePid(skinId)
+            : foreign ? homeProfilePid(foreign.skin) : ownProfileId();
         var store = window.FlexcapadesStore;
         if (!pid || !store || typeof store.getRating !== "function") return null;
         var rec = store.getRating(pid, topicId);
@@ -6828,7 +6952,12 @@
             ? s.agenda.topicIds.slice()
             : (s ? s.questions.map(function (q) { return q.id; }) : []);
         if (s && s.focus && ids.indexOf(s.focus.topicId) < 0) ids.push(s.focus.topicId);
-        return uniq(ids).map(function (tid) { return { id: tid, label: topicLabel(tid) }; });
+        return uniq(ids).map(function (tid) {
+            var q = s.questions.filter(function (x) { return x.id === tid; })[0];
+            var skinId = (s.focus && s.focus.topicId === tid && s.focus.skin) || (q && q.skin) || roomSkin(s);
+            return { id: tid, skin: skinId,
+                label: topicLabel(tid) + (skinId !== roomSkin(s) ? " [" + homeMapAddress(skinId) + "]" : "") };
+        });
     }
     function ownReceiptText() {
         var s = ui.session;
@@ -6858,7 +6987,7 @@
                 skin: skin, profileName: identity.name || s.name,
                 profileId: identity.uuid || identity.pid, labels: flankLabels(),
                 comments: s.myComments || [], topics: topics.map(function (t) {
-                    return { id: t.id, label: t.label, rating: ownRatingRecord(t.id) };
+                    return { id: t.id, label: t.label, skin: t.skin, rating: ownRatingRecord(t.id, t.skin) };
                 })
             });
         };
@@ -8917,6 +9046,17 @@
         if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) {
             return Promise.resolve({ ok: false, error: "Only the host can move the room focus." });
         }
+        var topicSkin = opts.skin || roomSkin(s);
+        if (!wanderingAllowed(roomSkin(s), topicSkin)) {
+            status("Vanilla law: a vanilla room may never surface a Sex topic; focus did not move.", true);
+            return Promise.resolve({ ok: false, error: "vanilla-law", topicId: topicId });
+        }
+        if (topicSkin !== roomSkin(s) && !foreignTopicRecord(topicId)) {
+            return ensureForeignTopic(topicSkin, topicId).then(function (rec) {
+                if (!rec) return { ok: false, error: "unknown-topic", topicId: topicId };
+                return focusTopic(topicId, opts);
+            });
+        }
         if (!isMapTopic(topicId)) {
             status((opts.source === "mcp-chat" ? "Chat AI" : "Steward") +
                 " named a topic that is not on this map; focus did not move.", true);
@@ -8935,7 +9075,12 @@
         if (!inAgenda) {
             var base = s.agenda || normalizeAgenda({ source: "Room agenda", topicIds: s.questions.map(function (q) { return q.id; }) }, topicCatalog());
             base.topicIds = uniq(base.topicIds.concat([topicId]));
-            base.topics = base.topicIds.map(function (tid) { return { id: tid, label: topicLabel(tid) }; });
+            var skinById = {};
+            (base.topics || []).forEach(function (tp) { if (tp.skin) skinById[tp.id] = tp.skin; });
+            skinById[topicId] = topicSkin;
+            base.topics = base.topicIds.map(function (tid) {
+                return { id: tid, label: topicLabel(tid), skin: skinById[tid] || roomSkin(s) };
+            });
             base.steps.push({ start: null, end: null, activity: topicLabel(topicId),
                 note: "Added by the facilitator during the room.", topicIds: [topicId] });
             s.agenda = normalizeAgenda(base, topicCatalog());
@@ -8946,7 +9091,7 @@
         var scopedGroup = breakoutActive(s) && isBreakoutFacilitator(s)
             ? ownBreakoutGroup(s) : null;
         var focus = {
-            topicId: topicId,
+            topicId: topicId, skin: topicSkin,
             stepIndex: stepIndex,
             seq: scopedGroup
                 ? (s._breakoutFocusSeq[scopedGroup.id] =
@@ -10015,7 +10160,7 @@
             renderLive();
             return Promise.resolve({ ok: true, shared: false, share: cloneJson(consent) });
         }
-        var payload = { topicId: topicId, rating: cloneJson(rating),
+        var payload = { topicId: topicId, skin: (foreignTopicRecord(topicId) || {}).skin || roomSkin(s), rating: cloneJson(rating),
             veiled: false, share: cloneJson(consent) };
         return postSharePayload(s, "rating", payload).then(function () {
             return sendShareSnapshot(s);
@@ -10283,7 +10428,7 @@
         if (agenda) {
             return {
                 topicIds: agenda.topicIds.slice(),
-                topics: agenda.topics.map(function (t) { return { id: t.id, label: t.label }; }),
+                topics: agenda.topics.map(function (t) { return { id: t.id, label: t.label, skin: t.skin || agenda.skin || null }; }),
                 steps: agenda.steps.map(function (st) {
                     return { start: st.start, end: st.end, activity: st.activity,
                         note: st.note, topicIds: (st.topicIds || []).slice() };
@@ -10294,7 +10439,7 @@
         var questions = s ? s.questions : [];
         return {
             topicIds: questions.map(function (q) { return q.id; }),
-            topics: questions.map(function (q) { return { id: q.id, label: q.label }; }),
+            topics: questions.map(function (q) { return { id: q.id, label: q.label, skin: q.skin || null }; }),
             steps: questions.map(function (q) {
                 return { start: null, end: null, activity: q.label, note: "", topicIds: [q.id] };
             }),
@@ -10313,7 +10458,7 @@
             // The room service takes the agenda as {skin, topic_id}
             // entries; agenda_detail carries the full steps/labels
             // shape alongside for any consumer that reads it.
-            agenda: detail.topicIds.map(function (tid) { return { skin: skin, topic_id: tid }; }),
+            agenda: detail.topics.map(function (tp) { return { skin: tp.skin || skin, topic_id: tp.id }; }),
             agenda_detail: detail,
             // Sex rooms: host phone attests it passed the 18+ age
             // gate; the server refuses Sex room creation without it.
@@ -10790,10 +10935,10 @@
         m.bound = true; // an event proves the chat bound and is driving
         m.lastEventAt = ev.at || new Date().toISOString();
         var skin = roomSkin(s);
-        if (ev.skin && skin && ev.skin !== skin) {
-            status("Chat AI named a topic on another map (" + ev.skin + "); focus did not move.", true);
+        if (ev.skin && skin && !wanderingAllowed(skin, ev.skin)) {
+            status("Vanilla law: a vanilla room may never surface a Sex topic; focus did not move.", true);
             updateMcpPanel();
-            return ackMcpEvent(seq, "rejected-wrong-skin");
+            return ackMcpEvent(seq, "rejected-vanilla-law");
         }
         if (ev.type === "breadcrumb" || ev.kind === "breadcrumb") {
             var crumbRes = recordBreadcrumbAsHost(ev.breadcrumb || ev);
@@ -10901,7 +11046,7 @@
                     return ackMcpEvent(seq, ackStatus).then(function () { return res; });
                 });
         }
-        return focusTopic(topicId, { source: "mcp-chat", mcpSeq: seq }).then(function (res) {
+        return focusTopic(topicId, { source: "mcp-chat", mcpSeq: seq, skin: ev.skin || skin }).then(function (res) {
             var ackStatus = res && res.ok ? "applied"
                 : (res && res.needsApproval ? "pending-allow"
                 : (res && res.error === "unknown-topic" ? "rejected-unknown-topic" : "error"));
@@ -13471,8 +13616,13 @@
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-allow-config>Allow setup change</button>' +
                 '<button type="button" class="action-btn" data-room-reject-config>Keep current setup</button></div></div>';
         }
-        var q2 = s.focus ? { id: s.focus.topicId, label: topicLabel(s.focus.topicId) }
+        var q2 = s.focus ? { id: s.focus.topicId, label: topicLabel(s.focus.topicId),
+                skin: s.focus.skin || roomSkin(s) }
             : (s.step >= 0 ? s.questions[s.step] : null);
+        var foreignRec = q2 ? foreignTopicRecord(q2.id) : null;
+        if (q2 && q2.skin && q2.skin !== roomSkin(s) && !foreignRec) {
+            ensureForeignTopic(q2.skin, q2.id);
+        }
         if (!q2) {
             topicHtml += '<p class="safety-hint">' + (s.role === "host"
                 ? "When your group is in, start the first topic — or invite the Steward and let it meander."
@@ -13485,7 +13635,12 @@
             topicHtml += '<p data-room-step><strong>' + esc(stepLabel) + esc(q2.label) + "</strong></p>";
             if (s.role === "host" || s.admitted) {
                 if (isMapTopic(q2.id)) {
-                    topicHtml += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>' +
+                    topicHtml += (foreignRec
+                        ? '<p class="safety-hint" data-room-foreign-home>From ' +
+                          esc(homeMapAddress(foreignRec.skin)) +
+                          ' — rating saves to your profile on that map.</p>' : "") +
+                        '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) +
+                        '" data-topic-skin="' + esc(q2.skin || roomSkin(s)) + '"></div>' +
                         (pid ? '<p class="safety-hint" title="Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is relayed to the host within your sharing extent below." data-ui-tooltip="Seeded from your profile; moving saves; relayed within your sharing extent.">Your widget</p>'
                             : isConsoleOnly(s) ? '<p class="safety-hint" data-room-console-widget>Console view — this device is not rating. Participants rate this topic on their phones.</p>' : "");
                     topicHtml += proposedTopicPanelHtml(s, q2.id);
@@ -13627,7 +13782,9 @@
         if (widgetHost && q2) {
             var mounted = false;
             if (window.SX && typeof window.SX.sxMountCanonicalWidget === "function") {
-                mounted = window.SX.sxMountCanonicalWidget(widgetHost, q2.id, pid, {
+                mounted = window.SX.sxMountCanonicalWidget(widgetHost, q2.id,
+                    foreignRec ? homeProfilePid(foreignRec.skin) : pid, {
+                    foreignTopic: foreignRec || undefined,
                     hideIdentity: true, // persistent Recording-as line sits directly above the widget
                     ghost: ghostWidgetOverlay(ownGhostProposal(q2.id)),
                     deferWrites: function () { return !!ownGhostProposal(q2.id); },
@@ -13865,6 +14022,10 @@
             normalizeRoomComment: normalizeRoomComment, sendRoomComment: sendRoomComment,
         hasAgeGatePass: hasAgeGatePass, sexRoomGateBlocked: sexRoomGateBlocked,
         mcpCreatePayload: mcpCreatePayload, mcpAgendaPayload: mcpAgendaPayload,
+        wanderingAllowed: wanderingAllowed, homeMapAddress: homeMapAddress,
+        fetchForeignTopic: fetchForeignTopic, ensureForeignTopic: ensureForeignTopic,
+        homeProfilePid: homeProfilePid, normalizeAgenda: normalizeAgenda,
+        agendaQuestions: agendaQuestions, focusTopic: focusTopic,
         mcpPromptText: mcpPromptText, createMcpBinding: createMcpBinding,
         pollMcpOnce: pollMcpOnce, applyMcpEvent: applyMcpEvent,
         registerProposedTopic: registerProposedTopic,
