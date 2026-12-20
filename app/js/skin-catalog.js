@@ -1,8 +1,8 @@
 /* ---- Flexcapades Skin Catalog (Single Source of Truth) ----
-   Defines the authoritative catalog of all 27 hypermap skins:
+   Defines the authoritative catalog of all 28 hypermap skins (27 live + Responsacapades pilot-gated):
    - 3 Activity Maps (dancecapades, questcapades, sexcapades)
    - 24 Stance Maps (aesth, bio, chem, dharma, discourse, experi, fast, fores, lingua, matter,
-     meta, meta-indaba, nous, oikos, philo, polis, praxi, quanta, sage, simul, tech, theori, trip, voca)
+     meta, meta-indaba, nous, oikos, philo, polis, praxi, quanta, responsa, sage, simul, tech, theori, trip, voca)
    Provides unified resolution for hostnames, subdomains, preload links,
    initial tab title painting, analytics skin tagging, and menu rendering.
 */
@@ -40,6 +40,7 @@
     poliscapades: { id: "poliscapades", prefix: "polis", name: "Poliscapades", desc: "politics", type: "stance" },
     praxicapades: { id: "praxicapades", prefix: "praxi", name: "Praxicapades", desc: "applied mathematics", type: "stance" },
     quantacapades: { id: "quantacapades", prefix: "quanta", name: "Quantacapades", desc: "theoretical physics", type: "stance" },
+    responsacapades: { id: "responsacapades", prefix: "responsa", name: "Responsacapades", desc: "how would you like your AI to respond?", type: "stance", pilotGated: true },
     sagecapades: { id: "sagecapades", prefix: "sage", name: "Sagecapades", desc: "the AI models themselves", type: "stance" },
     simulcapades: { id: "simulcapades", prefix: "simul", name: "Simulcapades", desc: "computational physics", type: "stance" },
     techcapades: { id: "techcapades", prefix: "tech", name: "Techcapades", desc: "technology", type: "stance" },
@@ -64,6 +65,33 @@
         item.prefix.charAt(0).toUpperCase() + item.prefix.slice(1) + ".Capades.IO"
       ];
     }
+  }
+
+
+  // Responsacapades (accepted proposal 2026-12-20; pilot-gated): five
+  // contexts reuse the same topic IDs, so ratings MUST be namespaced by
+  // context or a counseling choice would overwrite a research choice.
+  var RESPONSA_CONTEXTS = ["counseling", "research", "instruction", "creative", "everyday"];
+  function responsaRatingKey(context, topicId) {
+    if (RESPONSA_CONTEXTS.indexOf(context) < 0) return null;
+    return "responsa:" + context + ":" + String(topicId || "");
+  }
+  // Reply brief for one context: only recorded (non-blank) choices in that
+  // context. A current instruction overrides stored preference; "stop"
+  // overrides everything. Positive receptivity is never standing
+  // permission and no rating waives safeguards (encoded in skin pilotGate).
+  function responsaBrief(ratings, context, currentInstruction) {
+    if (typeof currentInstruction === "string" && currentInstruction.trim().toLowerCase() === "stop") {
+      return { stopped: true, context: context, choices: [] };
+    }
+    var prefix = "responsa:" + context + ":";
+    var choices = [];
+    Object.keys(ratings || {}).sort().forEach(function (k) {
+      if (k.indexOf(prefix) === 0 && ratings[k] !== null && ratings[k] !== undefined && ratings[k] !== "") {
+        choices.push({ topic: k.slice(prefix.length), value: ratings[k] });
+      }
+    });
+    return { stopped: false, context: context, override: currentInstruction || null, choices: choices };
   }
 
   function skinForHostname(hostname) {
@@ -119,7 +147,7 @@
     html.push('<div class="skin-menu-section-header" role="presentation">Stance Maps</div>');
     SKIN_IDS.forEach(function (sid) {
       var s = SKINS[sid];
-      if (s.type !== "stance") return;
+      if (s.type !== "stance" || s.pilotGated) return;
       var isCur = (sid === active);
       html.push('<button aria-checked="' + (isCur ? "true" : "false") + '" class="view-nav-item' + (isCur ? " is-current" : "") + '" data-skin="' + s.id + '" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">' + s.name + '</span><span class="skin-desc">' + s.desc + '</span></span></button>');
     });
@@ -177,7 +205,10 @@
       SX_RESOLVE_SKIN: activeOrDefaultSkin,
       SX_RENDER_SKIN_MENU: renderSkinMenu,
       SX_SET_INITIAL_TITLE: setInitialTabTitle,
-      SX_INJECT_PRELOAD: injectPreloadLink
+      SX_INJECT_PRELOAD: injectPreloadLink,
+      SX_RESPONSA_CONTEXTS: RESPONSA_CONTEXTS,
+      SX_RESPONSA_RATING_KEY: responsaRatingKey,
+      SX_RESPONSA_BRIEF: responsaBrief
     };
     window.SX = window.SX || {};
     for (var exportKey in exportsMap) {
