@@ -2,11 +2,11 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-19 (Clawdia). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason. Case-first + Steward Phase A+B landed 2026-12-17, Sex/Nous carries landed, Batch 2 closed, Batch 5 implemented, Oikos hybrid validated; package 2026-12-16_2353 is stale, do not pull it — one fresh package, one pull.
+Last updated: 2026-12-19 (Clawdia). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason. Case-first + Steward Phase A+B landed 2026-12-17, Sex/Nous carries landed, Batch 2 closed, Batch 5 implemented, Oikos hybrid validated; fresh package 2026-12-19_1025 built/hosted 2026-12-19 (16/16 gates, MD5 6d37a60839ef9356d31a9dda0586fde7), Jason ruled ship now; Batch 3 implementation/loader ride next package after Dec 22 validations.
 
 ## Needs you now
 
-- **Deploy pull** -- do not pull stale package 2026-12-16_2353. Gate landings are in; yours is one pull of the fresh package with MD5 command in chat when handed over.
+- **Deploy pull** -- fresh package 2026-12-19_1025 hosted, MD5 command in chat; one pull. Do not pull stale 2026-12-16_2353. Link expires 2026-12-21 16:26 UTC.
 
 ## Someday — no clock on any of these
 

@@ -130,7 +130,7 @@ window.SX.sxLoadImporters = function() {
             window.addEventListener("pointerdown", kickFeatures, { once: true });
             window.addEventListener("keydown", kickFeatures, { once: true });
         }
-        if (/#(share=|import|kinktest)/i.test(hash)) {
+        if (/#(share=|import|kinktest|load-profile=)/i.test(hash)) {
             window.SX.sxLoadImporters().catch(function() {});
         }
         /* Sexcapades tables only for a Sexcapades session; other skins'

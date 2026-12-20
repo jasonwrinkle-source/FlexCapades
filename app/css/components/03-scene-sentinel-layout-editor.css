@@ -421,6 +421,11 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 #sxSentinelRoom [data-room-canonical-widget]{width:100%}
 #sxSentinelRoom [data-room-details]{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 #sxSentinelRoom [data-room-details]>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);padding:6px 0}
+/* Host/co-host Room controls drawer: one clear button-like summary;
+   the topic/widget stays first on every device. */
+#sxSentinelRoom [data-room-controls-drawer]{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel)}
+#sxSentinelRoom [data-room-controls-drawer]>summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);list-style-position:outside}
+#sxSentinelRoom [data-room-controls-drawer]>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media(max-width:620px){
   body.sx-room-guest-focus #safetyDialog .safety-sections{padding:6px}
   #sxSentinelRoom [data-room-step]{font-size:20px}

@@ -298,10 +298,23 @@
         var panel = document.createElement("section");
         panel.id = "groupBuilderPanel";
         panel.innerHTML =
-            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel keeps a straight-to-room shortcut. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Scene Stager — room &amp; profiles</h3>' +
+            '<h3 title="Room creation lives here. Create the room, arrange the profiles, plan in Scene Setter / Scene Scribe — the plan loads automatically on room entry/start — one place, no bouncing. Every step past creating the room is optional depth; Scene Sentinel is the live room only. Select Host explicitly with the radio — that profile moves to the top and is Recording-as. Check Co-hosts below the Host; when that person joins from their own phone they are assigned live. Group-shared, Veil-allowed rated topics from listed profiles contribute to topic selection; private and Veiled topics never do. No accounts; one profile ID per person." data-ui-tooltip="Select Host with the radio (top, Recording-as); check Co-hosts. Plan loads automatically.">Scene Stager — room &amp; profiles</h3>' +
             '<p data-group-recording-as></p>' +
-            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan inside the app, then choose your profile.">Scan room QR to join</button></div>' +
+            /* Start/Join live only here (Jason, 2026-12-19):
+               Scene Sentinel is the live room only and points
+               back here when no room exists. Room options sit
+               with Start, where they are chosen. */
+            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
+            '<button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
+            '<div data-group-scribe-switch></div>' +
+            '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
+            '<div data-group-room-options></div>' +
+            '<p class="safety-hint" data-room-agenda-summary></p>' +
+            '<label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: holding the code is enough)</span></label>' +
+            '<label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
+            '</details>' +
             '<p data-group-room-shell></p>' +
+            '<p data-group-room-cap class="safety-hint"></p>' +
             '<div data-group-room-qr></div>' +
             '<h4 title="Order is transparent: Host first, checked Co-hosts next. Select Host with the radio or drag to the top; check Co-hosts. Double-click a profile to edit it. \u00d7 closes it out." data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
             '<ul data-group-profiles style="list-style:none;padding-left:0"></ul>' +
@@ -313,6 +326,7 @@
             '<button type="button" class="action-btn" data-group-action="loadSavedProfileChoice">Load saved profile\u2026</button> ' +
             '<button type="button" class="action-btn" data-group-action="loadSampleProfileChoice">Samples\u2026</button>' +
             "</span></div>" +
+            '<div data-group-breakout-builder></div>' +
             '<p data-group-contributed></p>' +
             '<p data-group-status role="status"></p>';
         host.insertBefore(panel, host.firstChild);
@@ -358,12 +372,125 @@
                 }
             }).catch(function () {});
         }
+        /* Breakout group builder (Jason, 2026-12-19): assign
+           staged profiles into small groups by drag or tap
+           (tap a name, tap a group), or balanced auto-split.
+           The plan persists on this device and breakout start
+           honors it; unassigned people fill the smallest group. */
+        var breakoutSelectedKey = null;
+        var breakoutDragKey = null;
+        var breakoutBuilderSig = "";
+        function breakoutApi() {
+            return window.SX && window.SX.sxSentinelRoom || null;
+        }
+        function breakoutPlan() {
+            var api = breakoutApi();
+            if (api && api.loadStagedGroupPlan) return api.loadStagedGroupPlan();
+            try {
+                var raw = JSON.parse(window.localStorage.getItem("sxBreakoutGroupPlan.v1") || "null");
+                return { size: (raw && raw.size) || 5, groups: (raw && raw.groups) || [] };
+            } catch (e) { return { size: 5, groups: [] }; }
+        }
+        function saveBreakoutPlan(plan) {
+            var api = breakoutApi();
+            if (api && api.saveStagedGroupPlan) return api.saveStagedGroupPlan(plan);
+            try { window.localStorage.setItem("sxBreakoutGroupPlan.v1", JSON.stringify(plan)); } catch (e) {}
+            return plan;
+        }
+        function renderBreakoutBuilder(displayProfiles) {
+            var slot = panel.querySelector("[data-group-breakout-builder]");
+            if (!slot) return;
+            var plan = breakoutPlan();
+            var keyOf = function (pr) { return pr.uuid || pr.id; };
+            var sig = JSON.stringify([displayProfiles.map(function (pr) {
+                return [keyOf(pr), pr.name];
+            }), plan, breakoutSelectedKey]);
+            if (sig === breakoutBuilderSig && slot.firstElementChild) return;
+            breakoutBuilderSig = sig;
+            if (displayProfiles.length < 2) {
+                slot.innerHTML = '<h4 title="Assign profiles into breakout small groups here, by drag or tap, or balanced auto-split. When breakout starts, people keep their staged group; anyone unassigned fills the smallest group." data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
+                    '<p class="safety-hint">Open at least two profiles to stage breakout groups.</p>';
+                return;
+            }
+            var size = plan.size || 5;
+            var groupCount = Math.max(plan.groups.length,
+                Math.ceil(displayProfiles.length / size), 1);
+            var assigned = {};
+            plan.groups.forEach(function (g, gi) {
+                g.forEach(function (k) { assigned[k] = gi; });
+            });
+            var chip = function (pr) {
+                var k = keyOf(pr);
+                var sel = breakoutSelectedKey === k;
+                return '<button type="button" class="action-btn' + (sel ? " primary" : "") +
+                    '" draggable="true" data-breakout-chip="' + escHtml(k) +
+                    '" aria-pressed="' + sel + '" title="Drag into a group, or tap to select then tap a group">' +
+                    escHtml(pr.name) + "</button>";
+            };
+            var box = function (index, label, members) {
+                return '<div data-breakout-group="' + index + '" ' +
+                    'style="border:1px dashed #475569;border-radius:8px;padding:8px;margin:6px 0" ' +
+                    'title="Tap here to put the selected profile in ' + escHtml(label) + '">' +
+                    "<strong>" + escHtml(label) + "</strong> (" + members.length + ") " +
+                    (members.length ? members.map(chip).join(" ")
+                        : '<span class="safety-hint">empty — drag or tap a name here</span>') +
+                    "</div>";
+            };
+            var byKey = {};
+            displayProfiles.forEach(function (pr) { byKey[keyOf(pr)] = pr; });
+            var html = '<h4 title="Assign profiles into breakout small groups here, by drag or tap, or balanced auto-split. When breakout starts, people keep their staged group; anyone unassigned fills the smallest group, so sizes stay balanced." data-ui-tooltip="Drag or tap names into small groups; auto-split balances sizes.">Breakout groups</h4>' +
+                '<div class="safety-row"><label title="Target small-group size for balanced auto-split">Size ' +
+                '<input type="number" min="2" max="20" step="1" value="' + size +
+                '" data-breakout-size style="width:4em"></label> ' +
+                '<label title="Grouping strategy. Views use group-shared ratings only. Age and material/mental level use only what each person stated themselves in their profile (write e.g. \'material level: 3\' in About) — never inferred; unstated groups last, unguessed.">Strategy ' +
+                '<select data-breakout-strategy>' +
+                [["balanced","Balanced"],["similar","Similar views"],
+                 ["complementary","Complementary views"],["different","Different views"],
+                 ["age","Age (self-stated)"],["material","Material level (self-provided)"],
+                 ["mental","Mental level (self-provided)"]].map(function (o) {
+                    return '<option value="' + o[0] + '"' +
+                        ((plan.strategy || "balanced") === o[0] ? " selected" : "") +
+                        ">" + o[1] + "</option>";
+                }).join("") + "</select></label> " +
+                '<button type="button" class="action-btn primary" data-breakout-autosplit title="Split everyone by the chosen strategy — sizes differ by at most one">Auto-split</button> ' +
+                '<button type="button" class="action-btn" data-breakout-add-group>Add group</button> ' +
+                '<button type="button" class="action-btn" data-breakout-clear>Clear</button></div>';
+            var pool = displayProfiles.filter(function (pr) {
+                return !(keyOf(pr) in assigned);
+            });
+            html += box(-1, "Unassigned", pool);
+            for (var gi = 0; gi < groupCount; gi++) {
+                var members = (plan.groups[gi] || [])
+                    .map(function (k) { return byKey[k]; }).filter(Boolean);
+                html += box(gi, "Group " + (gi + 1), members);
+            }
+            slot.innerHTML = html;
+        }
+        function assignBreakoutKey(key, groupIndex) {
+            var api = breakoutApi();
+            var plan = breakoutPlan();
+            if (api && api.assignStagedGroup) {
+                plan = api.assignStagedGroup(plan, key, groupIndex < 0 ? null : groupIndex);
+            } else {
+                plan.groups = plan.groups.map(function (g) {
+                    return g.filter(function (k) { return k !== key; });
+                });
+                if (groupIndex >= 0) {
+                    while (plan.groups.length <= groupIndex) plan.groups.push([]);
+                    plan.groups[groupIndex].push(key);
+                }
+            }
+            saveBreakoutPlan(plan);
+            breakoutSelectedKey = null;
+            breakoutBuilderSig = "";
+            render();
+        }
         function render() {
             var shell = roomShell();
             renderRoomQr(shell);
-            /* No Plan/Open-room buttons here (Jason, 2026-12-18):
-               the flow bar at the top carries Setter, Scribe, and
-               Room — start; duplicating them in this line is clutter. */
+            /* No Plan/Open-room buttons here: the numbered view
+               selector carries Setter, Scribe, and Sentinel;
+               duplicating them in this line is clutter. */
             var sessApi = window.SX && window.SX.sxSentinelRoom;
             var sessState = sessApi && sessApi.roomSessionState ? sessApi.roomSessionState() : null;
             panel.querySelector("[data-group-room-shell]").innerHTML = shell
@@ -374,8 +501,27 @@
                 : sessState
                 ? "Joined room: <strong>" + escHtml(sessState.code) + "</strong> as guest. " +
                   '<button type="button" class="action-btn" data-group-leave-room title="Leave this room on this device; it persists for your return by code or QR. Then create or join a different room." data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
-                : 'No room yet — <button type="button" class="action-btn primary" data-group-create-room>Create room here (code + QR)</button> ' +
-                  "or scan above to join a different room, then arrange the profiles below.";
+                : "No room yet — Start room above, or Join a room someone else started. Then arrange the profiles below.";
+            var startBtn = panel.querySelector("[data-group-create-room]");
+            if (startBtn) {
+                startBtn.disabled = !!(shell || sessState);
+                startBtn.textContent = shell ? "Room open: " + shell.code
+                    : sessState ? "Joined room: " + sessState.code : "Start room";
+            }
+            var scribeSlot = panel.querySelector("[data-group-scribe-switch]");
+            if (scribeSlot && !scribeSlot.firstElementChild) {
+                var scribeSwitchApi = window.SX && window.SX.sxSentinelRoom;
+                if (scribeSwitchApi && scribeSwitchApi.scribeSwitchHtml) {
+                    scribeSlot.innerHTML = scribeSwitchApi.scribeSwitchHtml();
+                }
+            }
+            var optionsSlot = panel.querySelector("[data-group-room-options]");
+            if (optionsSlot && !optionsSlot.firstElementChild) {
+                var roomOptionsApi = window.SX && window.SX.sxSentinelRoom;
+                if (roomOptionsApi && roomOptionsApi.facilitatorModeHtml) {
+                    optionsSlot.innerHTML = roomOptionsApi.facilitatorModeHtml();
+                }
+            }
             var b = window.__sxCastBuilderHost || null;
             var profiles = b && b.profiles ? b.profiles() : [];
             var store = window.FlexcapadesStore;
@@ -412,8 +558,15 @@
             var prior = entries();
             var priorByLocal = {};
             prior.forEach(function (e) { if (e.profileLocalId) priorByLocal[e.profileLocalId] = e; });
+            var capRemoved = shell && preregStore().roomCapRemovedKeys
+                ? preregStore().roomCapRemovedKeys(shell.code) : [];
             var list = orderedProfiles.filter(function (p) {
-                return p.id !== hostId && p.sourceClass !== "derived-group";
+                if (p.id === hostId || p.sourceClass === "derived-group")
+                    return false;
+                /* A person the host removed to free a cap slot is
+                   not re-staged by this render. */
+                return capRemoved.indexOf("uuid:" + p.uuid) < 0 &&
+                    capRemoved.indexOf("local:" + p.id) < 0;
             }).map(function (p) {
                 var old = priorByLocal[p.id] || {};
                 return { entryId: old.entryId || ("listed-" + (p.uuid || p.id)),
@@ -421,12 +574,34 @@
                     profileLocalId: p.id, source: "existing",
                     sharingScope: old.sharingScope === "group" ? "group" : "private",
                     roomCode: shell ? shell.code : (old.roomCode || null),
-                    localOnly: true };
+                    localOnly: true, sourceClass: p.sourceClass || null,
+                    rosterKey: p.rosterKey || old.rosterKey || null };
             });
-            var keptExpected = prior.filter(function (e) { return !e.localOnly && e.source === "placeholder"; });
+            var keptExpected = prior.filter(function (e) {
+                return !e.localOnly && e.source === "placeholder" &&
+                    capRemoved.indexOf("entry:" + e.entryId) < 0 &&
+                    capRemoved.indexOf("uuid:" + e.profileUuid) < 0;
+            });
             var merged = keptExpected.concat(list);
             if (JSON.stringify(merged) !== JSON.stringify(prior)) {
                 preregStore().savePreregistered(merged);
+                /* Staging/importing after joins counts at once:
+                   refresh the live room cap (nobody is kicked if
+                   this puts the room over; new joiners wait). */
+                var capApi = window.SX && window.SX.sxSentinelRoom;
+                if (shell && capApi && capApi.refreshExpectedGroupToRoom) {
+                    capApi.refreshExpectedGroupToRoom().catch(function () {});
+                }
+            }
+            var capSlot = panel.querySelector("[data-group-room-cap]");
+            if (capSlot) {
+                var capRoomApi = window.SX && window.SX.sxSentinelRoom;
+                var capState = shell && capRoomApi && capRoomApi.roomCapState
+                    ? capRoomApi.roomCapState(shell) : null;
+                capSlot.textContent = capState
+                    ? capRoomApi.roomCapSummaryText(capState) +
+                      " Archetype/sample source profiles do not consume a slot; a console-only host does not either."
+                    : "Room cap: five distinct people staged or admitted are free; the next distinct person waits at the door until the host frees a slot or uses a larger roster window (up to 25).";
             }
             var scopeByLocal = {};
             list.forEach(function (e) { scopeByLocal[e.profileLocalId] = e.sharingScope; });
@@ -467,6 +642,7 @@
                         "</li>";
                 }).join("")
                 : "<li>No profiles opened yet.</li>";
+            renderBreakoutBuilder(displayProfiles);
             var api = preregStore();
             var contributed = api.preregisteredContributedTopics && b
                 ? api.preregisteredContributedTopics(list, {
@@ -479,19 +655,156 @@
                   contributed.map(function (c) { return c.topicId + " (from " + c.from.join(", ") + ")"; }).join("; ")
                 : "No contributed topics yet — set a listed profile to group-shared opt-in and its Veil-allowed rated topics will contribute.";
         }
+        panel.addEventListener("change", function (ev) {
+            var t = ev.target;
+            if (t && t.matches && t.matches("[data-breakout-strategy]")) {
+                var stratPlan = breakoutPlan();
+                stratPlan.strategy = t.value;
+                saveBreakoutPlan(stratPlan);
+                breakoutBuilderSig = "";
+                render();
+                return;
+            }
+            if (t && t.matches && t.matches("[data-breakout-size]")) {
+                var sizePlan = breakoutPlan();
+                sizePlan.size = Math.max(2, Math.min(20, Number(t.value) || 5));
+                saveBreakoutPlan(sizePlan);
+                breakoutBuilderSig = "";
+                render();
+                return;
+            }
+            if (t && t.matches && t.matches("[data-room-presentation-level]")) {
+                var roomApi = window.SX && window.SX.sxSentinelRoom;
+                if (roomApi && roomApi.setPresentationLevel) roomApi.setPresentationLevel(t.value);
+            }
+        });
         panel.addEventListener("click", function (ev) {
             var t = ev.target;
             if (!t || !t.getAttribute) return;
+            var chipEl = t.closest ? t.closest("[data-breakout-chip]") : null;
+            if (chipEl) {
+                var ck = chipEl.getAttribute("data-breakout-chip");
+                breakoutSelectedKey = breakoutSelectedKey === ck ? null : ck;
+                breakoutBuilderSig = "";
+                render();
+                if (breakoutSelectedKey) status("Selected — now tap a group to put them there, or Unassigned to take them out.");
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-breakout-autosplit")) {
+                var bApi = breakoutApi();
+                var bHost = window.__sxCastBuilderHost || null;
+                var profs = bHost && bHost.profiles ? bHost.profiles() : [];
+                var sizeEl = panel.querySelector("[data-breakout-size]");
+                var splitSize = Math.max(2, Math.min(20, Number(sizeEl && sizeEl.value) || 5));
+                var strategyEl = panel.querySelector("[data-breakout-strategy]");
+                var strategy = strategyEl ? strategyEl.value : "balanced";
+                var listed = profs.filter(function (pr) {
+                    return pr.sourceClass !== "derived-group";
+                });
+                var scopeByLocal = {};
+                entries().forEach(function (e) {
+                    if (e.profileLocalId) scopeByLocal[e.profileLocalId] = e.sharingScope;
+                });
+                var sess = bApi && bApi._ui && bApi._ui.session;
+                var memberByUuid = {};
+                if (sess && sess.members) Object.keys(sess.members).forEach(function (id) {
+                    var m = sess.members[id];
+                    if (m && m.profileUuid) memberByUuid[m.profileUuid] = m;
+                });
+                var leafMean = function (ratings) {
+                    var vals = [];
+                    var walk = function (v) {
+                        if (typeof v === "number" && Number.isFinite(v)) vals.push(v);
+                        else if (v && typeof v === "object")
+                            Object.keys(v).forEach(function (k) { walk(v[k]); });
+                    };
+                    walk(ratings || {});
+                    return vals.length
+                        ? vals.reduce(function (a, b) { return a + b; }, 0) / vals.length
+                        : null;
+                };
+                var splitEntries = listed.map(function (pr) {
+                    var member = pr.uuid ? memberByUuid[pr.uuid] : null;
+                    var details = member && member.details || null;
+                    var ageText = details && details.ageLocation
+                        ? String(details.ageLocation.age || details.ageLocation) : "";
+                    var ageMatch = ageText.match(/\b(\d{1,3})\b/);
+                    var ratings = null;
+                    try {
+                        var st = window.SX && window.SX.State;
+                        if (st && st.getRatings) ratings = st.getRatings(pr.id);
+                    } catch (e) { ratings = null; }
+                    return { key: pr.uuid || pr.id,
+                        // Views: group-shared opt-in only, as in-room.
+                        score: scopeByLocal[pr.id] === "group" ? leafMean(ratings) : null,
+                        age: ageMatch ? Number(ageMatch[1]) : null,
+                        material: bApi && bApi.selfProvidedLevel
+                            ? bApi.selfProvidedLevel(details, "material") : null,
+                        mental: bApi && bApi.selfProvidedLevel
+                            ? bApi.selfProvidedLevel(details, "mental") : null };
+                });
+                var split = bApi && bApi.strategySplitEntries
+                    ? bApi.strategySplitEntries(splitEntries, splitSize, strategy)
+                    : { size: splitSize, strategy: strategy,
+                        groups: [splitEntries.map(function (e) { return e.key; })] };
+                saveBreakoutPlan(split);
+                breakoutSelectedKey = null;
+                breakoutBuilderSig = "";
+                render();
+                status("Auto-split (" + strategy + "): " + split.groups.length +
+                    " group" + (split.groups.length === 1 ? "" : "s") +
+                    " of " + split.groups.map(function (g) { return g.length; }).join("/") +
+                    ". Drag or tap names to adjust.");
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-breakout-add-group")) {
+                var addPlan = breakoutPlan();
+                addPlan.groups.push([]);
+                saveBreakoutPlan(addPlan);
+                breakoutBuilderSig = "";
+                render();
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-breakout-clear")) {
+                var clearPlan = breakoutPlan();
+                saveBreakoutPlan({ size: clearPlan.size, groups: [] });
+                breakoutSelectedKey = null;
+                breakoutBuilderSig = "";
+                render();
+                status("Breakout groups cleared — everyone is unassigned.");
+                return;
+            }
+            var groupEl = t.closest ? t.closest("[data-breakout-group]") : null;
+            if (groupEl && breakoutSelectedKey) {
+                assignBreakoutKey(breakoutSelectedKey,
+                    Number(groupEl.getAttribute("data-breakout-group")));
+                status("Assigned. Breakout start keeps staged groups; unassigned fill the smallest.");
+                return;
+            }
+            if (t.matches && t.matches("[data-room-scribe-form]")) {
+                var scribeApi = window.SX && window.SX.sxSentinelRoom;
+                if (scribeApi && scribeApi.setScribeForm) {
+                    scribeApi.setScribeForm(t.getAttribute("data-room-scribe-form"));
+                }
+                return;
+            }
+            if (t.matches && t.matches("[data-room-facilitator-mode]")) {
+                var facilitatorApi = window.SX && window.SX.sxSentinelRoom;
+                if (facilitatorApi && facilitatorApi.setFacilitatorMode) {
+                    facilitatorApi.setFacilitatorMode(t.getAttribute("data-room-facilitator-mode"));
+                }
+                return;
+            }
             if (t.hasAttribute && t.hasAttribute("data-group-create-room")) {
                 var roomApi = window.SX && window.SX.sxSentinelRoom;
                 if (!roomApi || !roomApi.createRoomShell) { status("Room tools are still loading — try again in a moment."); return; }
-                t.disabled = true; status("Creating room…");
+                t.disabled = true; status("Starting room…");
                 roomApi.createRoomShell().then(function (sess) {
                     render();
                     status("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Arrange the profiles below or plan when ready; both optional.");
                 }).catch(function (e) {
                     t.disabled = false;
-                    status((e && e.error) || "Could not create the room.", true);
+                    status((e && e.error) || "Could not start the room.", true);
                 });
                 return;
             }
@@ -501,7 +814,7 @@
                 t.disabled = true;
                 Promise.resolve(leaveApi.leaveRoom()).then(function () {
                     render();
-                    status("You left the room — it persists for return by code or QR. Create a room here or scan above to join a different one.");
+                    status("You left the room — it persists for return by code or QR. Start room or Join a room above for a different one.");
                 });
                 return;
             }
@@ -565,6 +878,13 @@
             var beforeTop = panel.querySelector("[data-group-profile-id]");
             var beforeHostId = beforeTop && beforeTop.getAttribute("data-group-profile-id");
             window.sxMoveProfileTab(id, targetId);
+            var optionsSlot = panel.querySelector("[data-group-room-options]");
+            if (optionsSlot && !optionsSlot.firstElementChild) {
+                var roomOptionsApi = window.SX && window.SX.sxSentinelRoom;
+                if (roomOptionsApi && roomOptionsApi.facilitatorModeHtml) {
+                    optionsSlot.innerHTML = roomOptionsApi.facilitatorModeHtml();
+                }
+            }
             var b = window.__sxCastBuilderHost || null;
             var profs = b && b.profiles ? b.profiles() : [];
             var order = typeof window.sxProfileDisplayOrderIds === "function"
@@ -584,6 +904,32 @@
             render();
         });
         panel.addEventListener("dragend", function () { dragProfileId = null; });
+        panel.addEventListener("dragstart", function (ev) {
+            var chipEl = ev.target && ev.target.closest
+                ? ev.target.closest("[data-breakout-chip]") : null;
+            if (!chipEl) return;
+            breakoutDragKey = chipEl.getAttribute("data-breakout-chip");
+            if (ev.dataTransfer) {
+                ev.dataTransfer.setData("text/plain", breakoutDragKey);
+                ev.dataTransfer.effectAllowed = "move";
+            }
+        });
+        panel.addEventListener("dragover", function (ev) {
+            var groupEl = ev.target && ev.target.closest
+                ? ev.target.closest("[data-breakout-group]") : null;
+            if (groupEl && breakoutDragKey) ev.preventDefault();
+        });
+        panel.addEventListener("drop", function (ev) {
+            var groupEl = ev.target && ev.target.closest
+                ? ev.target.closest("[data-breakout-group]") : null;
+            if (!groupEl || !breakoutDragKey) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            var key = breakoutDragKey;
+            breakoutDragKey = null;
+            assignBreakoutKey(key, Number(groupEl.getAttribute("data-breakout-group")));
+            status("Assigned. Breakout start keeps staged groups; unassigned fill the smallest.");
+        });
         panel.addEventListener("dblclick", function (ev) {
             var li = ev.target && ev.target.closest
                 ? ev.target.closest("[data-group-profile-id]") : null;
@@ -1006,39 +1352,6 @@
         });
     }
 
-    /* One click (2026-12-18): open Scene Stager with the room
-       already open and its join QR displayed. Creates the shell
-       when none exists; casting below stays optional. */
-    function openRoomWithQr() {
-        mountPanel();
-        var panel = document.getElementById("groupBuilderPanel");
-        var statusEl = panel && panel.querySelector("[data-group-status]");
-        function say(msg) { if (statusEl) statusEl.textContent = msg; }
-        var api = window.SX && window.SX.sxSentinelRoom;
-        if (!api || !api.createRoomShell) { say("Room tools are still loading — try again in a moment."); return Promise.resolve(null); }
-        var existing = api.roomSessionState ? api.roomSessionState() : null;
-        if (existing && existing.role !== "host") {
-            if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
-            say("Joined room " + existing.code + " as guest — Leave room here to create or join a different one.");
-            return Promise.resolve(existing);
-        }
-        if (!existing && api.leftRoomCode && api.leftRoomCode()) {
-            if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
-            say("You left room " + api.leftRoomCode() + " — it persists for return by code or QR. Create a room here or scan above to join a different one.");
-            return Promise.resolve(null);
-        }
-        say("Opening room…");
-        return api.createRoomShell().then(function (sess) {
-            if (panel && typeof panel.__sxRenderGroup === "function") panel.__sxRenderGroup();
-            say("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Arrange the profiles below or plan when ready; both optional.");
-            if (panel && panel.scrollIntoView) panel.scrollIntoView({ block: "start" });
-            return sess;
-        }).catch(function (e) {
-            say((e && e.error) || "Could not open the room.");
-            return null;
-        });
-    }
-
     /* Profile chips everywhere (Jason, 2026-12-18): the hypermap
        tab strip is not supreme — Setter, Scribe and Stager carry
        the same active-profile chips, same order, draggable to
@@ -1192,7 +1505,7 @@
                 : "exploration";
             var purposeOptions = anchorId === "negotiationProfiles" ? ({
                 questcapades: [["campaign","Campaign guide"],["session_zero","Session zero"]],
-                sexcapades: [["scene","Scene guide"],["negotiation","Negotiation"],["aftercare_debrief","Aftercare & debrief"]],
+                sexcapades: [["scene","Scene guide"],["negotiation","Negotiation"],["aftercare_debrief","Aftercare & debrief"],["private_reflection","Private Reflection"]],
                 forescapades: [["explore_common","Explore & find common belief"],["propagate","Propagate / Sunday school"]],
                 dancecapades: [["social","Social dance"],["performance","Performance"],["teaching","Teaching a class"]]
             })[String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()] : null;
@@ -1244,7 +1557,7 @@ profiles.map(function (x, i) {
     }
     window.__sxCastBuilder = { evaluate: evaluate, ROLES: ROLES, version: 2, mountPanel: mountPanel,
         mountGroupBuilder: mountGroupBuilder, renderPlanningSummaries: renderPlanningSummaries,
-        openRoomWithQr: openRoomWithQr, renderProfileChips: renderProfileChips };
+        renderProfileChips: renderProfileChips };
     if (typeof document !== "undefined") {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPanel);
         else mountPanel();

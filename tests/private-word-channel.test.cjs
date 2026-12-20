@@ -23,6 +23,6 @@ test("never forwarded to MCP room record", () => {
   assert.ok(!seg.includes("mcpPost") && !seg.includes("host_comment"));
 });
 test("UI panel both host and guest", () => {
-  assert.equal((ROOM.match(/whisperHtml\(s\)/g) || []).length, 3);
+  assert.equal((ROOM.match(/whisperHtml\(s\)/g) || []).length, 4, "host/co-host, subgroup facilitator, guest, definition");
   assert.ok(ROOM.includes("data-room-send-whisper"));
 });

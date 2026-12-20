@@ -61,7 +61,19 @@
             return window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion";
         }
         function sxScribeForm() {
-            const c = sxScribeFormChoiceGet(); return "discussion" === c || "story" === c ? c : sxScribeSkinDefaultForm();
+            // Default ON (Jason, 2026-12-19): Setter and Scribe are
+            // independent switches, both on by default. Skipping a
+            // view changes nothing; only the explicit Off segment
+            // turns Scribe off. The skin genre preselects the form.
+            const c = sxScribeFormChoiceGet();
+            return "off" === c || "discussion" === c || "story" === c ? c : sxScribeSkinDefaultForm();
+        }
+        function sxEnableScribeOnVisit() {
+            // Visiting Scribe no longer flips the switch either way.
+            return sxScribeForm();
+        }
+        function sxScribeIsOff() {
+            return "off" === sxScribeForm();
         }
         function sxScribeIsDiscussion() {
             return "discussion" === sxScribeForm();
@@ -81,10 +93,13 @@
         }
         window.SX.sxScribeForm = sxScribeForm;
         window.SX.sxScribeIsDiscussion = sxScribeIsDiscussion;
+        window.SX.sxScribeIsOff = sxScribeIsOff;
+        window.SX.sxEnableScribeOnVisit = sxEnableScribeOnVisit;
         window.SX.sxScribeDelivery = sxScribeDelivery;
         window.SX.sxScribeExplicitCeiling = sxScribeExplicitCeiling;
         window.SX.sxSetScribeForm = function(form, delivery) {
-            sxScribeFormChoiceSet("discussion" === form || "story" === form ? form : null);
+            sxScribeFormChoiceSet("off" === form || "discussion" === form || "story" === form ? form : null);
+            if ("discussion" === form || "story" === form) window.SX.__sxScribeLastForm = form;
             if ("installments" === delivery || "oneshot" === delivery) window.SX.__sxScribeDeliveryChoice = delivery;
             return sxScribeForm();
         };

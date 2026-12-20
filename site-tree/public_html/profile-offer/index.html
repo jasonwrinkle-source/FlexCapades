@@ -4,54 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capades profile offer</title>
-<meta name="description" content="Claim a Capades profile offered by QR code, sealed to your recipient key.">
+<meta name="description" content="Load a Capades profile offered by QR code, sealed to your device.">
 <style>
 body{font-family:system-ui,sans-serif;background:#101418;color:#e8ecef;margin:0;padding:2rem 1rem}
 main{max-width:36rem;margin:0 auto}
 a.btn,button{display:inline-block;background:#2b6cb0;color:#fff;border:0;border-radius:.5rem;
-padding:.7rem 1.1rem;font-size:1rem;text-decoration:none;cursor:pointer;margin:.3rem .3rem .3rem 0}
+padding:.9rem 1.4rem;font-size:1.1rem;text-decoration:none;cursor:pointer;margin:.3rem .3rem .3rem 0}
 code,textarea{background:#1a2027;color:#e8ecef;border-radius:.4rem;padding:.6rem;display:block;
 width:100%;box-sizing:border-box;word-break:break-all;white-space:pre-wrap}
-ol li{margin:.6rem 0}
+details{margin-top:2rem;color:#aeb8c0}
 </style>
 </head>
 <body>
 <main>
 <h1>A profile was offered to you</h1>
 <p id="offer-line">Someone offered you their Capades profile. It is not in
-this QR code — it waits with Steward in the capades.io Discord, and it
-will be sealed to your recipient key, so only your device can open it.</p>
+this QR code — Steward holds it and seals it to your device when you load it.</p>
+<p><a class="btn" id="load-btn" href="#">Load this profile</a></p>
+<p>No copying, no Discord login. One tap opens the map and the profile
+loads itself.</p>
+<p id="note"></p>
+<details>
+<summary>Advanced: claim in Discord instead</summary>
 <ol>
-<li><a class="btn" href="https://discord.gg/7Be3HVd26B" rel="noopener">Join the capades.io Discord</a>
-then open the channel for this map.</li>
-<li>In the app, open <strong>Edit profile</strong> and copy your key codes;
-register them once with Steward: <code>/profile key</code></li>
-<li>Run the claim command below in that channel. Steward replies privately
-with the sealed profile file.</li>
-<li>Or load it in one step: open the app for this map, <strong>+ → Scan / Import</strong>, and scan this QR key — Steward seals the profile to your device and it imports automatically.</li>
+<li><a href="https://discord.gg/7Be3HVd26B" rel="noopener">Join the capades.io Discord</a>
+and open the channel for this map.</li>
+<li>Copy the claim command below and run it there. Steward replies
+privately with the sealed profile file.</li>
 </ol>
 <p><button id="copy-claim" type="button">Copy claim command</button></p>
 <textarea id="claim" rows="5" readonly></textarea>
-<p id="note"></p>
+</details>
 </main>
 <script>
 (function () {
   var token = (location.hash || "").replace(/^#/, "");
   var claim = document.getElementById("claim");
   var note = document.getElementById("note");
-  if (!token) { note.textContent = "This link carries no offer code — scan the QR code again."; return; }
+  var loadBtn = document.getElementById("load-btn");
+  if (!token) {
+    note.textContent = "This link carries no offer code — scan the QR code again.";
+    loadBtn.style.display = "none";
+    return;
+  }
+  var skin = "";
   try {
     var json = atob(token.replace(/-/g, "+").replace(/_/g, "/"));
     var offer = JSON.parse(json);
     if (offer && offer.kind === "capades-profile-offer") {
+      skin = String(offer.skin || "").toLowerCase();
       document.getElementById("offer-line").textContent =
-        (offer.name || "Someone") + " offered you their " + offer.skin +
-        " profile. It waits with Steward in the capades.io Discord and will be " +
+        (offer.name || "Someone") + " offered you their " + skin +
+        " profile. Steward holds it and will seal it to your device" +
         (offer.recipientPub
-          ? "sealed to your recipient key — only your device can open it."
-          : "sealed to the recipient key you supply when you claim it. One claim only.");
+          ? " — only your device can open it."
+          : " when you load it.");
     }
   } catch (e) { /* Steward verifies the code; this page only carries it. */ }
+  // One tap into the right map; the app loads the profile from the
+  // fragment itself. The key never reaches a server in the URL.
+  var prefix = skin.replace(/capades$/, "");
+  if (!/^[a-z]+$/.test(prefix) || prefix === "sex") prefix = "flex";
+  loadBtn.href = "https://" + prefix +
+    ".capades.io/hosted/app.html#load-profile=" + token;
   claim.value = "/profile claim code:" + token;
   document.getElementById("copy-claim").addEventListener("click", function () {
     claim.select();

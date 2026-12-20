@@ -166,6 +166,10 @@ test("room contract: create/poll/ack/close, hashed secrets, expiry, agenda", () 
     assert.ok(lib.includes("cap_hash($hostSecret)") && lib.includes("cap_hash($bindSecret)"));
     assert.ok(lib.includes("CAP_ROOM_TTL_MAX"), "room expiry capped");
     assert.ok(lib.includes("host_profile_uuid"), "host profile UUID carried");
+    assert.ok(lib.includes("host_profile_uuid must be a UUID or null for a console-only host"),
+      "console-only host may connect facilitator with no profile");
+    assert.ok(mcp.includes("console-only host room has no rating profile"),
+      "profile tools fail closed for console-only binding");
     assert.ok(lib.includes("cap_normalize_agenda"), "agenda normalized");
     assert.ok(lib.includes("since_seq"), "poll cursor");
     assert.ok(lib.includes("'decision'"), "ack approve/reject");
@@ -313,7 +317,7 @@ test("mandatory topic-widget sync + bind_room token in primary text", () => {
     assert.ok(mcp.includes("MANDATORY TOPIC-WIDGET SYNCHRONIZATION"), "tool/instructions protocol");
     assert.ok(mcp.includes("'room_sync' => $focus === null ? null"), "show_topic room_sync result");
     assert.ok(mcp.includes("confirmed_topic_id actually on participants phones"), "room_status verification guidance");
-    assert.ok(mcp.includes("'version' => '0.5.0'"), "MCP version bump");
+    assert.ok(mcp.includes("'version' => '0.6.0'"), "MCP version bump");
     assert.ok(!mcp.includes("when the conversation takes up a map topic, call show_topic"),
         "weaker MCP instruction replaced");
     // Gemini may surface only content text: exact token there too,

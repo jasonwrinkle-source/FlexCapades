@@ -55,22 +55,44 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(room.parseRoomQrPayload("https://quest.capades.io/#room=K7QX"), null);
   assert.strictEqual(room.parseRoomQrPayload("not a room qr"), null);
   const qrRoomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
-  assert.match(qrRoomSrc, /data-room-qr-scan[^>]*>Scan host QR code/);
+  assert.match(qrRoomSrc, /data-room-qr-scan[^>]*>Scan QR code/);
   assert.match(qrRoomSrc, /capture="environment" data-room-qr-file/);
   assert.match(qrRoomSrc, /getUserMedia\(\{\s*video: \{ facingMode: \{ ideal: "environment" \} \}/);
   assert.match(qrRoomSrc, /No camera\? Type code \+ key phrase/);
   assert.match(qrRoomSrc, /lookupRoom\(parsed\.code, null, parsed\.key, \{ fromQr: true \}\)/);
   assert.doesNotMatch(qrRoomSrc, /autoJoin: true|confirmJoin\(ui\.root\);\s*return;/,
     "QR capture must stop at profile choice, never auto-join as Guest");
-  assert.match(qrRoomSrc, /data-room-qr-scan-home[^>]*>Scan room QR to join/,
-    "in-app room QR scanner is visible on the Sentinel room card");
+  // Start/Join only in Scene Stager (Jason, 2026-12-19):
+  // Sentinel is the live room only; no room points to Stager,
+  // and the join entry surfaces only to finish a Join begun
+  // in Stager or by room QR/link.
+  assert.doesNotMatch(qrRoomSrc, /data-room-shell|data-room-join-open/,
+    "no Start/Join doors in Sentinel");
+  assert.match(qrRoomSrc, /No room yet\. Start or join in Scene Stager\./);
+  assert.match(qrRoomSrc, /data-room-go-group[^>]*>Go to Scene Stager</);
+  assert.match(qrRoomSrc, /data-room-join-entry hidden/);
+  assert.match(qrRoomSrc, /setJoinEntryOpen\(card, true\)/);
+  assert.doesNotMatch(qrRoomSrc, /data-room-qr-scan-home|data-room-shell-start|data-room-start>|Create room shell|Start room with agenda|Scan room QR to join/,
+    "duplicate room-entry doors removed from Sentinel");
   assert.match(qrRoomSrc, /data-room-join-profile[^>]*aria-label="Choose which profile joins this room"/);
+  // Named profile easy/default, guest explicit fallback (2026-12-19).
+  assert.match(qrRoomSrc, /sxJoinProfilePid/, "chosen join profile is remembered");
+  assert.match(qrRoomSrc, /data-guest-explicit/, "guest sticks only when explicitly chosen");
+  assert.match(qrRoomSrc, /Join as guest \(new profile\)/, "guest is the labelled fallback, last");
+  assert.doesNotMatch(qrRoomSrc, /"Guest-" \+/, "no Guest-XXXX profile rename");
   assert.match(qrRoomSrc, /No saved profiles are in this browser\/app/);
   assert.match(qrRoomSrc, /forceNew: pickedProfile\.isNew/);
   const stagerSrc = require("node:fs").readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
-  assert.match(stagerSrc, /data-group-join-qr-scan[^>]*>Scan room QR to join/,
-    "Scene Stager carries the visible in-app join scanner");
+  assert.match(stagerSrc, /data-group-create-room[^>]*>Start room</,
+    "Scene Stager carries the one Start room door");
+  assert.match(stagerSrc, /data-group-join-qr-scan[^>]*>Join a room</,
+    "Scene Stager carries the one Join a room door");
+  assert.doesNotMatch(stagerSrc, /Create room here|Scan room QR to join/,
+    "duplicate room-entry doors removed from Scene Stager");
   assert.match(stagerSrc, /joinApi\.openJoinScanner\(\)/);
+  assert.match(stagerSrc, /data-room-create-box/, "Room options with Start in Stager");
+  assert.match(stagerSrc, /data-room-approval/);
+  assert.match(stagerSrc, /data-room-everyone/);
 
   // Agenda bridge: timed Setter steps keep exact topic IDs; encounter
   // topics spread into steps; questions are unique and in step order.
@@ -737,6 +759,27 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.ok(!/ignored by precedence|Setter topics outrank/.test(setterRich),
     "either/or precedence wording is gone");
 
+  // Shuffled exploration: only the unordered outside-agenda pool is
+  // randomized; agenda order (intentional) never moves, and agenda
+  // topics never appear in the draw.
+  room._ui.topicCatalogOverride = catalog.concat(
+    ["xqu1001","xqu1002","xqu1003","xqu1004","xqu1005","xqu1006"]
+      .map(id => ({ id, label: "Pool " + id })));
+  let seed = 42;
+  const rng = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const shuffled = room.shuffledExplorationText(setterAgenda, rng);
+  assert.match(shuffled, /SHUFFLED EXPLORATION SUGGESTIONS/);
+  assert.match(shuffled, /agenda steps and topics keep the order/);
+  assert.match(shuffled, /Interview Me \/ First Ladder sequence is never shuffled/);
+  for (const tid of setterAgenda.topicIds)
+    assert.ok(!shuffled.includes(tid + " ("), "agenda topic " + tid + " not in shuffled pool");
+  assert.deepStrictEqual(setterAgenda.topicIds, ["xqu0001", "xqu0076", "xqu0010"],
+    "agenda order untouched by shuffle");
+  const draws = new Set();
+  for (let i = 0; i < 20; i++) draws.add(room.shuffledExplorationText(setterAgenda));
+  assert.ok(draws.size > 1, "draw varies session to session");
+  room._ui.topicCatalogOverride = catalog.concat([{ id: "xqu9999", label: "Outside Topic" }]);
+
   // Scribe alone: Story installments, brief, illustration, target.
   window.SX.sxSetterEncounterPlan = () => null;
   window.SX.sxGetGuidePlayState = () => null;
@@ -919,13 +962,17 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     activePid === "p-guest" ? "Ada Guest" : "Host Person";
   activePid = null; sampleFlags = {};
   let ensured = room.ensureOwnRecordingProfile("Ada Guest");
+  assert.strictEqual(ensured.recording, false,
+    "no silent guest creation without an explicit tap");
+  assert.deepStrictEqual(createdProfiles, []);
+  ensured = room.ensureOwnRecordingProfile("Ada Guest", { createExplicit: true });
   assert.deepStrictEqual([ensured.recording, ensured.pid, ensured.name],
     [true, "p-guest", "Ada Guest"]);
   assert.deepStrictEqual(createdProfiles, ["Ada Guest"]);
   ensured = room.ensureOwnRecordingProfile("Ada Guest");
   assert.strictEqual(createdProfiles.length, 1, "no duplicate profile per render");
   activePid = "p-sample"; sampleFlags = { "p-sample": true };
-  ensured = room.ensureOwnRecordingProfile("Ada Guest");
+  ensured = room.ensureOwnRecordingProfile("Ada Guest", { createExplicit: true });
   assert.strictEqual(ensured.recording, true);
   assert.strictEqual(ensured.pid, "p-guest", "sample never records; own profile activated");
   assert.strictEqual(createdProfiles.length, 2);
@@ -942,16 +989,30 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.match(roomSrc, /data-room-details/);
   assert.match(roomSrc, /sx-room-guest-focus/);
-  const guestHtmlAt = roomSrc.indexOf("identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s) + topicHtml");
+  const guestHtmlAt = roomSrc.indexOf('identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml');
   assert.ok(guestHtmlAt > -1 && guestHtmlAt <
     roomSrc.indexOf("data-room-details", guestHtmlAt),
     "guest topic/widget renders before Room details disclosure");
   assert.match(cssSrc, /body\.sx-room-guest-focus #safetyDialog \.safety-sections>\*:not\(#sxSentinelRoom\)\{display:none!important\}/);
 
-  // ---- Opt-in rating sharing: private default, host/group,
-  // agenda/all-map scope, Veil override, revoke ----
-  assert.match(roomSrc, /title="Private by default\. Opt in only if you want/, "rating-sharing explanation lives in tooltip");
+  // ---- Rating sharing: client profile relays to host by
+  // default within allowed extent; wider opt-in, Veil, revoke ----
+  assert.match(roomSrc, /title="Client profiles relay to the host by default/, "rating-sharing explanation lives in tooltip");
   assert.ok(!roomSrc.includes("<strong>Rating sharing</strong> — private by default"), "no rating-sharing explanation in body");
+  assert.deepStrictEqual(
+    room.defaultJoinShareConsent({ distribution: "host" }, "host-1", {}),
+    { audience: "host", scope: "agenda", veiled: false, seq: 1,
+      hostId: "host-1", detailFields: [] },
+    "join default: host audience, agenda scope, no detail fields");
+  assert.strictEqual(room.defaultJoinShareConsent(
+    { distribution: "group" }, "host-1", {}).audience, "host",
+    "never group by default, even in a group room");
+  assert.strictEqual(room.defaultJoinShareConsent(
+    { distribution: "host" }, "host-1", { privateChoice: true }).audience,
+    "private", "Private tick at join stops the relay");
+  assert.strictEqual(room.defaultJoinShareConsent(
+    { distribution: "host" }, "host-1", { veiled: true }).audience,
+    "private", "Veil at join stops the relay");
   assert.match(roomSrc, /data-room-share-audience/, "sharing controls stay visible");
   assert.deepStrictEqual(room.defaultShareConsent(),
     { audience: "private", scope: "agenda", veiled: false, seq: 0, detailFields: [] });
@@ -1017,6 +1078,33 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   });
   assert.strictEqual(otherAda.ratings.xqu9999.a, 44, "explicit all-map scope shares outside topic");
   assert.strictEqual(otherAda.profile.ratings.xqu0076.a, 65);
+  // Host interface auto-load: a relayed client profile loads
+  // into the host interface automatically (no activation).
+  const loadedImports = [];
+  global.window = global.window || {};
+  global.window.Sexcapades2xProfiles = {
+    importData: (id, data, opts) => {
+      loadedImports.push({ id, data, opts }); return id; } };
+  shareHost.apply({ kind: "profile", from: "guest-share" }, {
+    name: "Ada", share: { audience: "host", scope: "agenda", seq: 4,
+      hostId: shareHost.me },
+    profile: { name: "Ada", fullName: "Ada Lovelace",
+      uuid: "11111111-2222-4333-8444-555555555555",
+      ratings: { xqu0076: { a: 70, b: null }, xqu9999: { a: 1, b: 1 } },
+      details: { about: "secret about" } },
+    chunk: { index: 0, count: 1 } });
+  assert.strictEqual(loadedImports.length, 1,
+    "host auto-loads the relayed client profile");
+  assert.strictEqual(loadedImports[0].data.profileName, "Ada Lovelace");
+  assert.strictEqual(loadedImports[0].data.ratings.xqu0076.a, 70);
+  assert.strictEqual(loadedImports[0].data.ratings.xqu9999, undefined,
+    "auto-load respects agenda scope extent");
+  assert.strictEqual(loadedImports[0].data.aboutMe, undefined,
+    "detail fields not relayed without per-field tick");
+  assert.strictEqual(loadedImports[0].opts.autoSelect, false,
+    "auto-load never activates/takes over the host seat");
+  assert.strictEqual(shareGuest.loadedProfileId, loadedImports[0].id);
+  delete global.window.Sexcapades2xProfiles;
   // Agenda-scope profile filters outside topics even if sent.
   const groupAgenda = { audience: "group", scope: "agenda", veiled: false, seq: 4 };
   otherGuest.apply({ kind: "profile", from: "guest-share" }, {
@@ -1153,7 +1241,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 
   // Controls + relay contract.
   const guestControls = room.sharingHtml(sender);
-  assert.match(guestControls, /Private — share nothing \(default\)/);
+  assert.match(guestControls, /Private — share nothing/);
   assert.match(guestControls, /Host only/);
   assert.match(guestControls, /Whole group/);
   // Scope select lives in Room details since 2026-12-17 cleanup.
@@ -1165,7 +1253,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   sender.info = { distribution: "host" };
   assert.ok(!room.sharingHtml(sender).includes("Whole group"),
     "host-only room offers no group audience");
-  assert.match(roomSrc, /private by default/);
+  assert.match(roomSrc, /agenda-topic ratings are relayed to the host/);
+  assert.match(roomSrc, /No optimistic admission/);
+  assert.match(roomSrc, /data-room-private/, "Private choice on the join screen");
   assert.match(roomSrc, /data-room-share-audience/);
   const relaySrc = fs.readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
   assert.match(relaySrc, /'share'/, "relay accepts sealed share/revoke envelopes");
@@ -1200,6 +1290,57 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   room.setFacilitatorMode("guide");
   assert.match(roomSrc, /data-room-facilitator-mode/,
     "host button wired in room UI");
+
+  // Scribe switch (Jason, 2026-12-19): Off/Discussion/Story in
+  // Room options; Off = guide only, no script.
+  for (const label of ["Off", "Discussion", "Story"]) {
+    assert.match(modeHtml, new RegExp(">" + label + "</button>"),
+      "Scribe switch shows " + label);
+  }
+  assert.match(modeHtml, /data-room-scribe-form="off"/);
+  assert.strictEqual(room.setScribeForm("off"), "off");
+  assert.strictEqual(room.currentScribeForm(), "off");
+  assert.match(roomSrc, /SCRIBE — OFF: no Scribe script/,
+    "off drops script instructions, guide remains");
+  assert.match(roomSrc, /form: \["off", "discussion", "story"\]/,
+    "live config carries off");
+  assert.match(roomSrc, /Default ON: independent of Setter/,
+    "Scribe defaults on; skipping the view changes nothing");
+  assert.match(roomSrc, /data-room-setter/, "Setter switch beside Scribe");
+  assert.strictEqual(room.setterEnabled(), true, "Setter defaults on");
+  assert.strictEqual(room.setSetterEnabled("off"), "off");
+  assert.strictEqual(room.setterEnabled(), false);
+  assert.strictEqual(room.currentScribeForm(), "off",
+    "Setter off does not touch Scribe (independent)");
+  assert.strictEqual(room.setSetterEnabled("on"), "on");
+  assert.match(roomSrc, /SETTER — OFF/, "Setter-off prompt instruction");
+  assert.match(roomSrc, /plain facilitated room/,
+    "both off still a meaningful prompt");
+  room.setScribeForm("discussion");
+
+  // Carry selector (Jason, 2026-12-19): staged in Stager beside
+  // the Setter switch; session zero alone is a discussion.
+  assert.match(modeHtml, /Carry into prompt/, "carry selector staged in Stager");
+  assert.match(modeHtml, /data-room-carry="both"/);
+  assert.match(modeHtml, /data-room-carry="plan"/);
+  assert.match(modeHtml, /data-room-carry="zero"/);
+  assert.strictEqual(room.currentCarry(), "both", "carry defaults to both");
+  assert.strictEqual(room.setCarry("zero"), "zero");
+  assert.strictEqual(room.currentCarry(), "zero");
+  assert.strictEqual(room.setCarry("plan"), "plan");
+  assert.strictEqual(room.setCarry("bogus"), "plan", "invalid carry keeps current");
+  assert.strictEqual(room.setCarry("both"), "both");
+  assert.match(room.sessionZeroDiscussionText("CHECKLIST BODY"),
+    /DISCUSSION: conduct .* as a live discussion, not a document hand-over/,
+    "session zero alone is conducted as a discussion");
+  assert.match(room.sessionZeroDiscussionText("CHECKLIST BODY"), /CHECKLIST BODY/,
+    "checklist rides as the binding layer");
+  assert.match(roomSrc, /carry: \["both", "plan", "zero"\]/,
+    "live config carries the carry choice");
+  assert.match(roomSrc, /CHECKLIST \(binding layer\)/,
+    "both carries the checklist beside the plan");
+  assert.match(roomSrc, /deliberately not carried/,
+    "plan-only excludes the checklist explicitly");
 
 
 
@@ -1320,7 +1461,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "Guide pacing softened for discovery");
   assert.match(roomSrc, /never measure success/);
   assert.match(prompt, /ADDRESSING, BANTER, AND ATTRIBUTION/);
-  assert.match(prompt, /copied from each phone's own profile/);
+  assert.match(prompt, /Host\/co-host is permission to run the room, not proof that device rates/);
   assert.match(prompt, /Banter and playful references must be sourced/);
   assert.match(prompt, /uncertain speaker stays unattributed/);
   assert.match(prompt, /Speaker introductions and name tags/);
@@ -1344,7 +1485,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(roomSrc, /LIVE participants/);
   assert.match(roomSrc, /Veiled participants: /);
   assert.match(roomSrc, /veil: !!m\.veil/, "roster carries veil flag for attribution privacy");
-  assert.match(roomSrc, /hostIdentity\.name/, "host username copied from profile");
+  assert.match(roomSrc, /s\.ratingParticipation = false;/, "host device defaults console-only, no profile claimed");
   assert.match(roomSrc, /joinIdentity\.name/, "guest username copied from profile");
   assert.match(room.focusInstruction(agenda, ""), /ROOM-BREADCRUMB MARKER/);
   const crumb = room.extractRoomBreadcrumb(
@@ -1408,6 +1549,459 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(snap.duplicate_profile_seats, 1);
   assert.ok(snap.addressable.includes(label1) && snap.addressable.includes(label2),
     "facilitator sees seat labels, so ghosts can address the right phone");
+
+
+  // ---- Room controls drawer + role/profile separation ----
+  {
+    const drawerAt = roomSrc.indexOf("data-room-controls-drawer");
+    assert.ok(drawerAt > -1, "host/co-host Room controls drawer exists");
+    assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Room controls/);
+    assert.match(roomSrc, /html = identityHtml \+ bindingHtml \+ breakoutHtml\(s, "main"\) \+ topicHtml \+[\s\S]*controlsHtml \+ leaveHtml/,
+      "topic/widget renders before the Room controls drawer");
+    assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
+      "QR/header, approvals, facilitator and voice setup live in drawer");
+    assert.ok(!roomSrc.includes("Connect chat AI sits at the top of Sentinel"),
+      "facilitator setup no longer sits above the topic");
+
+    const consoleHost = new room.Session("host");
+    consoleHost.code = "CTRL"; consoleHost.hostId = consoleHost.me;
+    consoleHost.name = "Host"; consoleHost.ratingParticipation = false;
+    consoleHost.info = { approval: true, distribution: "everyone", hostName: "Host" };
+    const chSelf = consoleHost.member(consoleHost.me);
+    chSelf.name = "Host"; chSelf.admitted = true; chSelf.consoleOnly = true;
+    const co = consoleHost.member("cohost-phone");
+    co.name = "Co"; co.admitted = true; co.profileUuid = idA.uuid;
+    room.applyHostAssignment(consoleHost,
+      { hostSeatId: consoleHost.me, cohostSeatIds: ["cohost-phone"], seq: 2 }, { force: true });
+    assert.strictEqual(room.canControlRoom(consoleHost), true);
+    assert.strictEqual(room.isConsoleOnly(consoleHost), true);
+    assert.strictEqual(room.memberConsoleOnly(consoleHost, "cohost-phone"), false,
+      "co-host phone still rates by default");
+    const identity = room.syncOwnIdentity(consoleHost);
+    assert.deepStrictEqual([identity.recording, identity.pid, identity.reason],
+      [false, null, "console-only"], "console sync claims no profile");
+    assert.match(room.identityLineHtml(identity, consoleHost), /Console only/);
+    assert.match(room.identityLineHtml(identity, consoleHost), /Host seat profile — recording as/);
+    assert.match(room.identityLineHtml(identity, consoleHost), /data-room-rate-profile/,
+      "Rate on this device is a picker over host-loaded profiles");
+    assert.match(roomSrc, /data-room-rate-profile[\s\S]*joinProfileOptions/,
+      "picker unions every host-loaded/room profile");
+    assert.match(roomSrc, /Seat profile · Recording as/,
+      "host seat and recording-as are one identity, never two");
+    assert.strictEqual(room.sharingHtml(consoleHost), "", "console has no rating sharing controls");
+    assert.strictEqual(room.nudgeTally(consoleHost).admitted, 1,
+      "console seat excluded from nudge denominator; co-host counts");
+    const snap2 = room.buildParticipantsSnapshot(consoleHost);
+    assert.strictEqual(snap2.host.console_only, true);
+    assert.strictEqual(snap2.seats.find((x) => x.role === "cohost").console_only, false);
+    assert.ok(!snap2.addressable.includes("Host"), "console host is not a rating participant");
+    room._ui.session = consoleHost;
+    assert.deepStrictEqual(await room.sendRatingRecord("xqu0076", { a: 1, b: 2 }),
+      { ok: false, error: "console-only", shared: false });
+    assert.deepStrictEqual(await room.sendNudge("stay"),
+      { ok: false, error: "console-only" });
+    const payload = room.mcpCreatePayload(consoleHost, null);
+    assert.strictEqual(payload.host_profile_uuid, null,
+      "console host connects facilitator without a profile");
+    assert.match(room.mcpPromptText("BIND", "questcapades",
+      room.mcpAgendaPayload(consoleHost), { consoleOnly: true }),
+      /HOST CONSOLE ONLY/);
+    // Join/roster wire carries console-only and clears profile claim.
+    const wireHost = new room.Session("host");
+    wireHost.code = "CTRL"; wireHost.hostId = wireHost.me;
+    wireHost.info = { approval: false, distribution: "host" };
+    wireHost.post = async () => ({ ok: true });
+    wireHost.member(wireHost.me).admitted = true;
+    wireHost.apply({ from: "console-seat", kind: "join" },
+      { name: "Console", consoleOnly: true, profileUuid: idA.uuid });
+    assert.strictEqual(wireHost.members["console-seat"].consoleOnly, true);
+    assert.strictEqual(wireHost.members["console-seat"].profileUuid, null);
+    assert.strictEqual(wireHost.members["console-seat"].authority, "none");
+  }
+
+  // Room display name: first real token, skipping leading
+  // "The"; explicit override only (Jason, 2026-12-19).
+  assert.strictEqual(room.roomDisplayNameFor("Jason Mark Wrinkle"), "Jason");
+  assert.strictEqual(room.roomDisplayNameFor("The Exhibitionist Jason"), "Exhibitionist");
+  assert.strictEqual(room.roomDisplayNameFor("the  Shel Healy"), "Shel");
+  assert.strictEqual(room.roomDisplayNameFor("The The"), "The");
+  assert.strictEqual(room.roomDisplayNameFor("Jason Mark", "  Jay  W  "), "Jay W",
+    "explicit override wins");
+  assert.strictEqual(room.roomDisplayNameFor(""), "");
+  assert.match(roomSrc, /Display name in room/);
+  assert.match(roomSrc, /data-room-name-explicit/,
+    "override exists only when typed");
+  assert.ok(!roomSrc.includes("pickedName.value = pickedProfile.name"),
+    "join never overwrites display name with the full profile name");
+
+  // Join picker eligibility: one profile open on the phone must
+  // be offered even before its ratings record materializes;
+  // samples and pair/group pseudo-profiles never join.
+  global.window.FlexcapadesStore = {
+    getAllProfiles: () => ({}),
+    getActiveProfileId: () => "jason-1",
+    getProfileName: (id) => ({ "jason-1": "Jason Mark Wrinkle" })[id] || ""
+  };
+  global.window.SX = { State: {
+    getNames: () => ({ "jason-1": "Jason Mark Wrinkle",
+      "arch-1": "The Exhibitionist", "pair-1": "Jason + Shel" }),
+    getSampleFlags: () => ({ "arch-1": true }),
+    raw: { comparisons: { "pair-1": { kind: "group",
+      isPseudoProfile: true, sourceIds: ["jason-1", "shel-1"] } } }
+  } };
+  assert.deepStrictEqual(room.joinProfileOptions(),
+    [{ pid: "jason-1", name: "Jason Mark Wrinkle", active: true }],
+    "open named profile offered; sample and group excluded");
+
+  // Lone saved profile, nothing loaded (Jason, 2026-12-19): the
+  // picker must offer the saved named profile, never guest-only.
+  global.window.FlexcapadesStore = {
+    getAllProfiles: () => ({}),
+    getActiveProfileId: () => null,
+    getProfileName: () => ""
+  };
+  global.window.SX = { SX_ACTIVE_SKIN: "flexcapades", State: {
+    getNames: () => ({}), getSampleFlags: () => ({}),
+    raw: { comparisons: {} } } };
+  global.window.localStorage = { getItem: (k) =>
+    k === "sexcapades_2x_remembered_profiles" ? JSON.stringify({
+      v: 15, profiles: {
+        "profile-jason": { data: { profileName: "Jason Mark Wrinkle",
+          skin: "flexcapades", identity: { id: "11111111-2222-4333-8444-555555555555",
+            defaultName: "Jason Mark Wrinkle" }, ratings: {} } },
+        "arch-9": { data: { profileName: "The Exhibitionist",
+          sampleProfile: true, ratings: {} } }
+      } }) : null };
+  const loneOpts = room.joinProfileOptions();
+  assert.strictEqual(loneOpts.length, 1, "lone saved profile offered");
+  assert.strictEqual(loneOpts[0].name, "Jason Mark Wrinkle");
+  assert.strictEqual(loneOpts[0].saved, true,
+    "saved-not-loaded profile loads on join, guest not forced");
+  assert.match(roomSrc, /loadSavedJoinProfile\(pickedProfile\)/,
+    "confirm join loads the saved profile first");
+
+  // Still forced to guest after 1609 (Jason, 2026-12-19): every
+  // remaining hole — loaded profile only in raw state/export API,
+  // unnamed loaded profile, stale pair metadata, a throwing
+  // accessor, stale guest picker value, and an explicit guest
+  // tap from an earlier attempt — must still offer/default the
+  // named loaded profile.
+  global.window.localStorage = { getItem: () => null };
+  global.window.FlexcapadesStore = {
+    getAllProfiles: () => { throw new Error("store boom"); },
+    getActiveProfileId: () => null,
+    getProfileName: () => ""
+  };
+  global.window.Sexcapades2xProfiles = {
+    getActiveId: () => "jason-2",
+    getAll: () => ({ "jason-2": { profileName: "Jason Mark Wrinkle",
+      identity: { id: "11111111-2222-4333-8444-555555555555" } } }),
+    getIds: () => ["jason-2", "unnamed-1"]
+  };
+  global.window.SX = { State: {
+    getNames: () => ({}), getSampleFlags: () => ({}),
+    raw: { comparisons: { "jason-2": { pairOp: "bowtie" } },
+      ratings: { "unnamed-1": {} }, names: {}, identities: {},
+      uuids: {} } } };
+  const hardenedOpts = room.joinProfileOptions();
+  assert.deepStrictEqual(hardenedOpts.map((o) => o.pid),
+    ["jason-2", "unnamed-1"],
+    "loaded profiles offered despite throwing store/stale pair meta");
+  assert.strictEqual(hardenedOpts[0].active, true);
+  assert.strictEqual(hardenedOpts[1].name, "Unnamed profile",
+    "unnamed loaded profile still offered, never guest-only");
+
+  // Stale guest value in the select: named profile wins.
+  const fakeSel = { value: "__new__", attrs: {},
+    getAttribute(k) { return this.attrs[k] || null; },
+    setAttribute(k, v) { this.attrs[k] = v; },
+    removeAttribute(k) { delete this.attrs[k]; } };
+  const fakeCard = { querySelector: (q) =>
+    q === "[data-room-join-profile]" ? fakeSel : null };
+  assert.strictEqual(room.selectedJoinProfile(fakeCard).pid, "jason-2",
+    "stale guest value never shadows a loaded named profile");
+  // Explicit guest in THIS attempt is honoured...
+  fakeSel.value = "__new__"; fakeSel.attrs["data-guest-explicit"] = "1";
+  assert.strictEqual(room.selectedJoinProfile(fakeCard).isNew, true,
+    "explicit guest tap in this attempt still works");
+  // ...but a fresh join attempt resets it back to named.
+  room.resetGuestExplicit(fakeCard);
+  assert.strictEqual(room.selectedJoinProfile(fakeCard).pid, "jason-2",
+    "fresh join attempt defaults back to the named profile");
+  delete global.window.Sexcapades2xProfiles;
+
+  // Still guest-only after 1623 (Jason, 2026-12-19): a profile
+  // visible as a tab must be offered even when every store
+  // source misses it or sample-flags it, and the join box
+  // carries a visible diagnostic readout as evidence.
+  global.window.FlexcapadesStore = {
+    getAllProfiles: () => ({}),
+    getActiveProfileId: () => "tab-1",
+    getProfileName: () => ""
+  };
+  global.window.SX = { SX_ACTIVE_SKIN: "flexcapades", State: {
+    getNames: () => ({}), getSampleFlags: () => ({ "tab-1": true }),
+    raw: { comparisons: {}, sampleFlags: { "tab-1": true } } } };
+  global.document = {
+    querySelector: () => null,
+    querySelectorAll: (q) => q.includes("data-profile-tab-id") ? [{
+      getAttribute: (k) => k === "data-profile-tab-id" ? "tab-1" : null,
+      querySelector: () => ({
+        getAttribute: () => "Jason Mark Wrinkle",
+        textContent: "Jason Mark Wrinkle" })
+    }] : []
+  };
+  const tabOpts = room.joinProfileOptions();
+  assert.strictEqual(tabOpts.length, 1,
+    "tab-visible profile offered, never guest-only");
+  assert.strictEqual(tabOpts[0].name, "Jason Mark Wrinkle",
+    "tab label names the offered profile");
+  assert.strictEqual(tabOpts[0].sampleFlagged, true,
+    "sample flag shown, not used to hide a tab profile");
+  const diag = room.joinPickerDiagnostic(tabOpts);
+  assert.match(diag, /picker check/);
+  assert.match(diag, /tabs 1/);
+  assert.match(diag, /sample-flagged/);
+  assert.match(diag, /offered: Jason Mark Wrinkle/);
+  assert.match(roomSrc, /data-room-join-diagnostic/,
+    "diagnostic readout is visible in the join box");
+  assert.match(roomSrc, /rawFlags\[pickedProfile\.pid\] = false/,
+    "explicitly joining as a sample-flagged tab profile claims it");
+  delete global.document;
+
+
+  // ---- Held at the door (Jason, 2026-12-19 17:26 CST) ----
+  {
+    const capStore = {};
+    global.window = global.window || {};
+    global.window.localStorage = {
+      getItem: (k) => (k in capStore ? capStore[k] : null),
+      setItem: (k, v) => { capStore[k] = String(v); },
+      removeItem: (k) => { delete capStore[k]; },
+    };
+    const uuid = (n) => "00000000-0000-4000-8000-" + String(n).padStart(12, "0");
+    const staged = (n, extra) => Object.assign({
+      entryId: "entry-" + n, name: "Person " + n, profileUuid: uuid(n),
+      profileLocalId: "local-" + n, source: "existing", localOnly: true,
+      roomCode: "CAP1", sharingScope: "private",
+    }, extra || {});
+    const capHost = (code) => {
+      const h = new room.Session("host");
+      h.code = code; h.hostId = h.me; h.name = "Host"; h.key = {};
+      h.ratingParticipation = false; h.profileUuid = null;
+      h.info = { approval: false, distribution: "host", hostName: "Host" };
+      h.posts = [];
+      h.post = async (kind, msg, to) => {
+        h.posts.push({ kind, msg, to: to || null }); return { ok: true };
+      };
+      const self = h.member(h.me);
+      self.name = "Host"; self.admitted = true; self.consoleOnly = true;
+      return h;
+    };
+    const join = (h, seat, n, extra) => h.apply(
+      { from: seat, kind: "join" },
+      Object.assign({ name: "Person " + n, profileUuid: uuid(n) }, extra || {}));
+
+    // Five staged + sixth QR join held; console host no slot;
+    // archetype/sample staged source consumes no slot.
+    room.savePreregistered([1, 2, 3, 4, 5].map((n) => staged(n)).concat([
+      staged(90, { sourceClass: "archetype-reference" }),
+      staged(91, { sourceClass: "catalog-sample" }),
+    ]));
+    let h = capHost("CAP1");
+    let state = room.roomCapState(h);
+    assert.strictEqual(state.cap, 5);
+    assert.strictEqual(state.count, 5, "five staged count, console host + source profiles do not");
+    join(h, "seat-six", 6);
+    await new Promise((r) => setTimeout(r, 10));
+    assert.strictEqual(h.members["seat-six"].admitted, false, "sixth held at door");
+    assert.strictEqual(h.members["seat-six"].waitingReason, "room-full");
+    assert.ok(h.posts.some((x) => x.kind === "door" && x.to === "seat-six"),
+      "held joiner gets addressed door state");
+    assert.ok(!h.posts.some((x) => x.kind === "admit" && x.to === "seat-six"));
+    // Duplicate same-ID second device: no extra slot, admitted.
+    join(h, "seat-one-phone", 1);
+    assert.strictEqual(h.members["seat-one-phone"].admitted, true,
+      "same profile ID second device consumes no second slot");
+    assert.strictEqual(room.roomCapState(h).count, 5);
+    // Roster broadcast: waiting identity not broadcast; co-host direct only.
+    h.posts = [];
+    await h.broadcastRoster();
+    const bcast = h.posts.find((x) => x.kind === "roster" && !x.to);
+    assert.ok(bcast && !bcast.msg.members.some((m) => m.id === "seat-six"),
+      "waiting person absent from broadcast roster");
+    assert.ok(!("waiting" in bcast.msg), "waiting list never broadcast");
+    // Removal frees a slot; explicit admit then works (no auto-admit).
+    room.savePreregistered([1, 2, 3, 4].map((n) => staged(n)));
+    assert.strictEqual(h.members["seat-six"].admitted, false,
+      "slot opening does not auto-admit");
+    assert.strictEqual(h.admit("seat-six"), true, "host admits after removal");
+    assert.strictEqual(h.members["seat-six"].admitted, true);
+
+    // Fewer staged, admitted union reaches cap, next held.
+    room.savePreregistered([staged(1, { roomCode: "CAP2" }),
+      staged(2, { roomCode: "CAP2" })]);
+    h = capHost("CAP2");
+    join(h, "s3", 3); join(h, "s4", 4); join(h, "s5", 5);
+    assert.strictEqual(room.roomCapState(h).count, 5, "staged+admitted union");
+    join(h, "s6", 6);
+    assert.strictEqual(h.members.s6.admitted, false, "union cap holds next");
+    // Staging/importing after joins over cap: nobody kicked, next held.
+    room.savePreregistered([1, 2, 7].map((n) => staged(n, { roomCode: "CAP2" })));
+    state = room.roomCapState(h);
+    assert.strictEqual(state.over, true, "over-cap state surfaced");
+    assert.strictEqual(h.members.s5.admitted, true, "nobody kicked when staging goes over");
+    join(h, "s8", 8);
+    assert.strictEqual(h.members.s8.admitted, false, "new distinct held while over");
+    assert.match(room.roomCapSummaryText(state), /Nobody is kicked out/);
+
+    // Paid window cap 25: 25 union + 26th held.
+    global.window.SX = { SX_ROSTER_FREEMIUM: {
+      config: { freeCapIndividuals: 5, windowCapIndividuals: 25,
+        buyUrl: "https://example.invalid/window" },
+      hasWindow: (k) => k === "room:CAP25",
+      availableWindow: () => null,
+    } };
+    room.savePreregistered(Array.from({ length: 25 }, (_, i) =>
+      staged(i + 1, { roomCode: "CAP25" })));
+    h = capHost("CAP25");
+    state = room.roomCapState(h);
+    assert.strictEqual(state.cap, 25, "window cap respected");
+    assert.strictEqual(state.count, 25);
+    join(h, "seat-26", 26);
+    assert.strictEqual(h.members["seat-26"].admitted, false, "26th held at 25");
+    assert.strictEqual(h.members["seat-26"].waitingReason, "room-full");
+    // Explicit larger entitlement raises cap; no invented number.
+    capStore["sxLargeGroupEntitlement"] = JSON.stringify(
+      { cap: 40, verified: true, tier: "large" });
+    state = room.roomCapState(h);
+    assert.strictEqual(state.cap, 40, "explicit verified entitlement raises cap");
+    assert.strictEqual(h.admit("seat-26"), true, "cap increase lets host admit");
+    delete capStore["sxLargeGroupEntitlement"];
+    // Unverified / expired entitlement never raises cap.
+    assert.strictEqual(room.normalizeRoomCapEntitlement({ cap: 40 }), null);
+    assert.strictEqual(room.normalizeRoomCapEntitlement(
+      { cap: 40, verified: true, expiresAt: 1 }), null);
+    delete global.window.SX;
+
+    // Cap increase via window binding admits (free 5 -> window 25).
+    let bound = null;
+    global.window.SX = { SX_ROSTER_FREEMIUM: {
+      config: { freeCapIndividuals: 5, windowCapIndividuals: 25 },
+      hasWindow: (k) => k === bound,
+      availableWindow: () => bound ? null : { id: "w1" },
+      useWindow: (k) => { bound = k; return true; },
+    } };
+    room.savePreregistered([1, 2, 3, 4, 5].map((n) =>
+      staged(n, { roomCode: "CAP3" })));
+    h = capHost("CAP3");
+    join(h, "seat-six3", 6);
+    assert.strictEqual(h.members["seat-six3"].admitted, false);
+    assert.strictEqual(room.roomCapState(h).canUseWindow, true);
+    room._ui.session = h;
+    assert.strictEqual(room.useRoomWindow(), true, "host uses larger window");
+    assert.strictEqual(room.roomCapState(h).cap, 25);
+    assert.strictEqual(h.admit("seat-six3"), true, "admit after cap rise");
+    delete global.window.SX;
+    room._ui.session = null;
+
+    // Waiting joiner receives no room payload: full info ignored
+    // while not admitted; door state carries no agenda/roster.
+    const guest = new room.Session("client");
+    guest.code = "CAP1"; guest.hostId = "host-seat";
+    guest.info = { approval: false, hostName: "Host" };
+    guest.member(guest.me)._joinedOnce = true;
+    guest.apply({ from: "host-seat", kind: "info" },
+      { approval: false, hostName: "Host",
+        agenda: { topicIds: ["secret-topic"] },
+        expectedGroup: [{ name: "Secret Person" }],
+        roomCap: { cap: 5, count: 5, full: true } });
+    assert.strictEqual(guest.agenda, null, "agenda withheld while waiting");
+    assert.ok(!guest.info.expectedGroup, "expected group withheld while waiting");
+    guest.apply({ from: "host-seat", kind: "door" },
+      { door: true, hostName: "Host", approval: false,
+        waiting: true, waitingReason: "room-full",
+        roomCap: { cap: 5, count: 5, full: true } });
+    assert.strictEqual(guest.waitingReason, "room-full");
+    assert.ok(!JSON.stringify(guest.doorState).includes("secret-topic"));
+
+    // Relay door contract (source-pinned; PHP has no CLI on VM).
+    const relaySrc = require("node:fs").readFileSync(
+      "site-tree/public_html/hosted/api/relay.php", "utf8");
+    assert.ok(!relaySrc.includes("402"), "no 402 refusal — held, not refused");
+    assert.match(relaySrc, /room_seats/);
+    assert.match(relaySrc, /kind IN \('door', 'admit', 'reject'\)/);
+    assert.match(relaySrc, /claim_host/);
+    assert.match(relaySrc, /Waiting at the door/);
+    assert.match(roomSrc, /data-room-door-waiting/);
+    assert.match(roomSrc, /data-room-remove-person/);
+    assert.match(roomSrc, /data-room-use-window/);
+    assert.match(roomSrc, /Room full at/);
+  }
+
+  // Server agenda clock (Jason, 2026-12-19): step math, transition
+  // dedupe, client convergence without host, breakout non-move,
+  // relay/MCP source contract (PHP has no CLI on the VM).
+  {
+    const steps = [
+      { start: 0, end: 300, topic_id: "xqu0001", label: "Opening" },
+      { start: 300, end: 900, topic_id: "xqu0076", label: "Mortality" },
+    ];
+    assert.strictEqual(room.serverClockStepAt(steps, 0), 0);
+    assert.strictEqual(room.serverClockStepAt(steps, 299), 0);
+    assert.strictEqual(room.serverClockStepAt(steps, 300), 1,
+      "boundary lands in the next step");
+    assert.strictEqual(room.serverClockStepAt(steps, 5000), 1,
+      "past the end stays on the last step");
+
+    const late = new room.Session("client");
+    late.me = "guest-late"; late.hostId = "host-1"; late.agenda = agenda;
+    late.questions = room.agendaQuestions(agenda); late.admitted = true;
+    const clock = { source: "server", running: true, elapsed: 320,
+      step_index: 1, step: 2, of: 2, window: [300, 900],
+      topic_id: "xqu0076", label: "Mortality", transition_seq: 3,
+      finished: false };
+    assert.strictEqual(room.applyServerClock(late, clock), true);
+    assert.strictEqual(late.focus.topicId, "xqu0076",
+      "late/admitted phone converges on server step without host tick");
+    assert.strictEqual(late.clockSource, "server");
+    // Same transition replayed: no double move.
+    late.focus = { topicId: "xqu0001", stepIndex: 0, seq: late.focusSeq, source: "host" };
+    room.applyServerClock(late, clock);
+    assert.strictEqual(late.focus.topicId, "xqu0001",
+      "transition sequence dedupes — fallback recovery never double-moves");
+    // Paused clock carries elapsed, no focus move.
+    room.applyServerClock(late, Object.assign({}, clock,
+      { running: false, elapsed: 320, transition_seq: 3 }));
+    assert.strictEqual(late.agendaPausedElapsed, 320);
+
+    const fs = require("node:fs");
+    const relaySrc2 = fs.readFileSync(
+      "site-tree/public_html/hosted/api/relay.php", "utf8");
+    const clockSrc = fs.readFileSync(
+      "site-tree/public_html/hosted/api/clock-lib.php", "utf8");
+    const libSrc = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
+    const mcpSrc = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+    assert.match(relaySrc2, /action === 'clock'/);
+    assert.match(relaySrc2, /'clock' => \$admitted \? clock_state/,
+      "waiting seats receive no clock state");
+    assert.match(relaySrc2, /Only the host can run the agenda clock/);
+    assert.match(clockSrc, /UNIQUE\(room, transition_seq\)/,
+      "pace events dedupe per transition");
+    assert.match(clockSrc, /picked_up = 0/);
+    assert.match(clockSrc, /'heard_proof' => false/);
+    assert.match(clockSrc, /Manual move re-anchors/);
+    assert.ok(!/profile|rating/i.test(
+      clockSrc.replace(/Names, ratings, profiles[\s\S]*?sealed/, "")),
+      "clock store carries no profile/rating material");
+    assert.match(libSrc, /cap_pickup_pace/);
+    assert.match(libSrc, /relay_room/);
+    assert.match(mcpSrc, /picked_up_pace_events/);
+    assert.match(mcpSrc, /agenda_clock/);
+    assert.match(roomSrc, /server clock unavailable — host-device timer/i);
+    assert.match(roomSrc, /applyServerClock\(self, res\.clock\)/);
+  }
+
 
   room._setMcpTransport(null);
   room._ui.session = null;
