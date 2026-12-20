@@ -1,12 +1,12 @@
 # FlexCapades — canonical description
 
-Adopted 2026-12-20 (Jason + Shel). Two openings, one shared middle and closing. Use the version that fits the audience; adapt by shortening, never by changing the claims.
+Adopted 2026-12-20 (Jason + Shel); shared middle adopted in its inbox-variant wording by Jason 2026-12-20 12:31 CST, superseding the 11:55 middle. Two openings, one shared middle and closing. Use the version that fits the audience; adapt by shortening, never by changing the claims.
 
 ## General / public version
 
 Interactive perspective mapping for adaptive, AI-facilitated conversation.
 
-A room where a conversation can see and remember itself. FlexCapades turns evolving, participant-shaped maps of where people stand, why, and what they're open to exploring into adaptive AI prompts that help people discover what they share, where they differ, how they complement one another, and what they might discover together.
+A room where a conversation can see and remember itself. FlexCapades transforms evolving, participant-shaped maps of perspectives, reasons, and openness into prompts that help AI understand and respond to each person. Conversations foster self-discovery, mutual understanding, and exploration of what we share, where we differ, and how we complement one another.
 
 Cultivating curiosity and enriching our lives through shared discovery.
 
@@ -14,7 +14,7 @@ Cultivating curiosity and enriching our lives through shared discovery.
 
 An adaptive prompt generator for AI-facilitated conversation.
 
-A room where a conversation can see and remember itself. FlexCapades turns evolving, participant-shaped maps of where people stand, why, and what they're open to exploring into adaptive AI prompts that help people discover what they share, where they differ, how they complement one another, and what they might discover together.
+A room where a conversation can see and remember itself. FlexCapades transforms evolving, participant-shaped maps of perspectives, reasons, and openness into prompts that help AI understand and respond to each person. Conversations foster self-discovery, mutual understanding, and exploration of what we share, where we differ, and how we complement one another.
 
 Cultivating curiosity and enriching our lives through shared discovery.
 
@@ -31,6 +31,8 @@ Cultivating curiosity and enriching our lives through shared discovery.
 - **Not consensus-forcing.** Common ground is one movement among three; differences are named in their strongest form, and honest non-agreement is a valid outcome.
 - **Not debate.** Nobody wins; the aim is shared discovery — what we share, where we differ, how we complement one another, what we might discover together.
 - **Discovery is central.** Curiosity is the engine; the closing line is a commitment, not decoration.
+- **Solo and group both in scope.** Individual human–AI conversation and AI-facilitated human–human/group conversation are both first-class uses; the maps help AI adapt to each person and help people discover one another.
+- **No clinical claims.** Do not imply clinical efficacy or verified capabilities beyond the implementation.
 - **Agency and privacy constrain everything.** Participants shape the maps, choose what to share and with whom, and can withhold (Veil) or withdraw; remembering serves the conversation, never surveillance of it.
 
 ## Neighbouring names — do not conflate

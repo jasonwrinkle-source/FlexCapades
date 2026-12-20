@@ -22,4 +22,6 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 
 | 2026-12-20 11:55 | Canonical description, two openings (Jason + Shel) | General: Interactive perspective mapping for adaptive, AI-facilitated conversation. Technical: An adaptive prompt generator for AI-facilitated conversation. Shared room/maps/discovery middle and curiosity closing; general on public/meta/manifest surfaces, technical full in README/developer docs; canonical doc with usage guidance | Clawdia | docs/CANONICAL-DESCRIPTION.md; README.md; app/companion.html; AGENTS.md; this registry |
 
+| 2026-12-20 12:31 | Canonical description middle (inbox variant adopted) | Jason adopted Chatterine inbox wording as canonical, superseding 11:55 middle: transforms maps of perspectives, reasons, and openness into prompts that help AI understand and respond to each person; self-discovery, mutual understanding, share/differ/complement. Openings and closing unchanged; solo human–AI and group both in scope; no clinical-efficacy implication | Clawdia | docs/CANONICAL-DESCRIPTION.md; README.md; app/companion.html; site-tree/public_html/picker.html; this registry |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.

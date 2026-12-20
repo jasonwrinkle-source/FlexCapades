@@ -2,7 +2,7 @@
 
 An adaptive prompt generator for AI-facilitated conversation.
 
-A room where a conversation can see and remember itself. FlexCapades turns evolving, participant-shaped maps of where people stand, why, and what they're open to exploring into adaptive AI prompts that help people discover what they share, where they differ, how they complement one another, and what they might discover together.
+A room where a conversation can see and remember itself. FlexCapades transforms evolving, participant-shaped maps of perspectives, reasons, and openness into prompts that help AI understand and respond to each person. Conversations foster self-discovery, mutual understanding, and exploration of what we share, where we differ, and how we complement one another.
 
 Cultivating curiosity and enriching our lives through shared discovery.
 
