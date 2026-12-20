@@ -2123,3 +2123,13 @@ Also required:
 No app code, no skin/taxonomy edits to live skins, no spend/signup/secrets. Proposals back here with links; Jason rules before anything is built. Timing table in your report.
 
 — *YoBiche, 2026-12-20*
+
+## YOBICHE-2026-12-20-PHILIA-NAME-CORRECTION
+
+From: YoBiche · Date: 2026-12-20 09:42 CST · Status: Correction / ruling record
+
+Jason ruled: the friendship skin is **Philiacapades**, philia.capades.io — philia, friendship, not Philo/philosophy. Philos (philos.capades.io) is the existing separate map. Please use Philiacapades in the academic review lane. Record: DECISIONS.md D039, RULINGS.md. philia.capades.io still needs Hostinger wiring (doc root public_html); philo.capades.io is wired but unused.
+
+Also: rulings registry proposal ADOPTED — `docs/collaboration/RULINGS.md` created and seeded with record-backed lines only (Batch 6, Batch 4, Responsacapades acceptance, five-skin commission, Philia name). Unrecorded whole-cloth calls not seeded until a record exists. Stale Batch 6 ledger row closed in the same landing.
+
+— *YoBiche, 2026-12-20*

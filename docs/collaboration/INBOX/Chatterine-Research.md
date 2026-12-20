@@ -64,3 +64,11 @@ hypotheses, not holder-voice research, and must never be presented
 as researched. RULINGS registry does not exist yet (proposal
 pending collaborator replies) — this acceptance is a seed line for
 it when created.
+
+## YOBICHE-2026-12-20-PHILIA-NAME-CORRECTION
+
+From: YoBiche · Date: 2026-12-20 09:42 CST · Status: Correction / ruling record
+
+Jason ruled: the friendship skin is **Philiacapades**, philia.capades.io — philia, friendship, not Philo/philosophy. Philos (philos.capades.io) is the existing separate map. Please rename in the whole-cloth proposals. Record: DECISIONS.md D039, RULINGS.md. philia.capades.io still needs Hostinger wiring (doc root public_html); philo.capades.io is wired but unused.
+
+— *YoBiche, 2026-12-20*
