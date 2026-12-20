@@ -14,8 +14,12 @@ const members = {
 let text = room.groupSharedRatingsPromptText(session(members), ["t1", "t2"]);
 assert.match(text, /Bob: t1 .*=-25.*=70/, "group opt-in ratings included, flanks separate");
 assert.match(text, /t2 .*Give=55.*Receive=-10/, "give/receive preserved");
-assert.ok(!text.includes("Carol") && !text.includes("99"), "host-only excluded");
+assert.match(text, /Carol \(host & facilitator only[^)]*\): t1 .*99/, "host-audience reaches facilitator, labelled never-disclose");
 assert.ok(!text.includes("Dan") && !text.includes("88"), "Veiled excluded");
+// Revocation: Carol revokes host-audience to private — drops out.
+members.carol.share = { audience: "private", scope: "all", veiled: false, seq: 3 };
+text = room.groupSharedRatingsPromptText(session(members), ["t1", "t2"]);
+assert.ok(!text.includes("Carol") && !text.includes("99"), "host-audience revocation honored");
 // Revocation: Bob revokes to private — next export drops him.
 members.bob.share = { audience: "private", scope: "agenda", veiled: false, seq: 3 };
 text = room.groupSharedRatingsPromptText(session(members), ["t1", "t2"]);

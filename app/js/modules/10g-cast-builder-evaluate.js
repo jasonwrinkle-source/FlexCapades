@@ -306,12 +306,11 @@
                with Start, where they are chosen. */
             '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
             '<button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
-            '<div data-group-scribe-switch></div>' +
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
             '<p class="safety-hint" data-room-agenda-summary></p>' +
             '<label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: open rooms admit to capacity, roster guests still need approval)</span></label>' +
-            '<label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
+            '<label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host &amp; facilitator only). Ratings are private by default either way — joining never shares them.</span></label>' +
             '</details>' +
             '<p data-group-room-shell></p>' +
             '<p data-group-room-cap class="safety-hint"></p>' +
@@ -507,13 +506,6 @@
                 startBtn.disabled = !!(shell || sessState);
                 startBtn.textContent = shell ? "Room open: " + shell.code
                     : sessState ? "Joined room: " + sessState.code : "Start room";
-            }
-            var scribeSlot = panel.querySelector("[data-group-scribe-switch]");
-            if (scribeSlot && !scribeSlot.firstElementChild) {
-                var scribeSwitchApi = window.SX && window.SX.sxSentinelRoom;
-                if (scribeSwitchApi && scribeSwitchApi.scribeSwitchHtml) {
-                    scribeSlot.innerHTML = scribeSwitchApi.scribeSwitchHtml();
-                }
             }
             var optionsSlot = panel.querySelector("[data-group-room-options]");
             if (optionsSlot && !optionsSlot.firstElementChild) {
@@ -822,7 +814,35 @@
             if (t.hasAttribute && t.hasAttribute("data-group-join-qr-scan")) {
                 var joinApi = window.SX && window.SX.sxSentinelRoom;
                 if (!joinApi || !joinApi.openJoinScanner) { status("Room tools are still loading — try again in a moment."); return; }
-                joinApi.openJoinScanner();
+                /* Join while already in a room (Jason, 2026-12-19):
+                   leave the current room on this device first (same
+                   leave semantics as Leave room — the room persists
+                   server-side, host console included, nothing is
+                   deleted), then open the join flow. If the leave
+                   does not clear the session, say so plainly and do
+                   not half-join. */
+                var inRoom = joinApi.roomSessionState
+                    ? joinApi.roomSessionState() : null;
+                if (!inRoom) { joinApi.openJoinScanner(); return; }
+                if (!joinApi.leaveRoom) { status("Room tools are still loading — try again in a moment."); return; }
+                t.disabled = true;
+                status("Leaving room " + inRoom.code + " on this device first — it persists for return by code or QR.");
+                Promise.resolve(joinApi.leaveRoom()).then(function () {
+                    t.disabled = false;
+                    var still = joinApi.roomSessionState
+                        ? joinApi.roomSessionState() : null;
+                    if (still) {
+                        status("Could not leave room " + still.code + " on this device, so joining did not start. Use Leave room, then Join a room again.");
+                        render();
+                        return;
+                    }
+                    render();
+                    joinApi.openJoinScanner();
+                }).catch(function () {
+                    t.disabled = false;
+                    status("Could not leave the current room on this device, so joining did not start. Use Leave room, then Join a room again.");
+                    render();
+                });
                 return;
             }
             if (t.hasAttribute && t.hasAttribute("data-group-add-profile")) {

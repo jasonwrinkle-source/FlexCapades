@@ -1185,9 +1185,11 @@ function cap_breadcrumb_sync_state(array $room): array {
 
 /* Live rating state (Steward meta-feedback Phase A, Jason ruling
    2026-12-17): the host phone forwards completion counts and
-   GROUP-shared ratings only, reusing the existing opt-in consent
-   exactly — private, host-only, and Veiled ratings never enter
-   this record, and no new consent surface exists. Advocacy and
+   shared ratings under the existing opt-in consent: group-shared,
+   plus host-audience (host and facilitator only, Jason
+   2026-12-19; each entry carries its audience so the facilitator
+   never discloses host-audience values to the group). Private
+   and Veiled ratings never enter this record. Advocacy and
    receptivity stay separate flanks; an unrated topic/flank is
    absent, never neutral. The server sanitizes every value: names,
    topic/pole keys, and numbers only, clamped to the rating range. */
@@ -1224,7 +1226,8 @@ function cap_sanitize_rating_state($raw): ?array {
             if ($name === '' || mb_strlen($name) > 80) continue;
             $rating = cap_sanitize_rating_value($person['rating'] ?? null);
             if ($rating === null) continue;
-            $shared[] = ['name' => $name, 'rating' => $rating];
+            $aud = ($person['audience'] ?? '') === 'host' ? 'host' : 'group';
+            $shared[] = ['name' => $name, 'audience' => $aud, 'rating' => $rating];
             if (count($shared) >= 20) break;
         }
         $topics[$tid] = [
@@ -1238,6 +1241,7 @@ function cap_sanitize_rating_state($raw): ?array {
         'admitted_count' => max(0, min(50, (int)($raw['admitted_count'] ?? 0))),
         'eligible_count' => max(0, min(50, (int)($raw['eligible_count'] ?? 0))),
         'group_shared_count' => max(0, min(50, (int)($raw['group_shared_count'] ?? 0))),
+        'host_shared_count' => max(0, min(50, (int)($raw['host_shared_count'] ?? 0))),
         'current_topic_id' => is_string($raw['current_topic_id'] ?? null)
             && preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $raw['current_topic_id'])
             ? $raw['current_topic_id'] : null,

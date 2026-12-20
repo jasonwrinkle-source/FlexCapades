@@ -773,7 +773,7 @@
         consent = normalizeShareConsent(consent, null);
         if (consent.veiled) return "Veiled — private";
         if (consent.audience === "private") return "private";
-        return "sharing with " + (consent.audience === "group" ? "the group" : "the host") +
+        return "sharing with " + (consent.audience === "group" ? "the group" : "the host & facilitator") +
             " · " + (consent.scope === "all" ? "all-map" : "agenda topics") +
             (consent.detailFields.length ? " · profile: " + consent.detailFields.join(", ") : "");
     }
@@ -2718,10 +2718,10 @@
             "PRODUCTIVE MEANDERING — evaluate silently as you go: are we still clarifying the current mapped question, discovering why a participant holds their position, or revealing a meaningful similarity/complementarity/disagreement? Have we discovered a missing reason, pole, or topic? Or are we pursuing an increasingly narrow tangent without advancing discovery? Productive within the topic: continue. Another existing topic fits better: use the topic-transition protocol, no host approval needed. Genuinely outside the map: breadcrumb it and return naturally to the mapped discussion, unless the participants deliberately choose the tangent. No rigid turn limits; do not suppress meaningful spontaneous discovery.",
             "BREADCRUMBS — discoveries beyond the map. Distinguish: an existing reason (already adequately represented — highlight it, no breadcrumb); an additional reason (a rationale the existing reasons do not capture); an additional pole (a distinct position the topic cannot represent); an additional topic (a question/dimension not represented elsewhere). When conversation moves beyond what the map can represent, briefly echo the discovery back and confirm before recording, for example: \"It sounds like we have discovered a reason that is not represented on this map: you value the continuity of the friendships more than the continuity of the fictional story. Is that a fair description of what you mean?\" Only classify it missing if the map truly has no equivalent. Once the participant confirms or corrects the wording, " + mechanism + ", silently, then return to the mapped discussion. Inspect the result; never claim a breadcrumb was saved unless it confirms" + (route === "mcp" ? " (room_status breadcrumb_sync)" : "") + ". A rejected or corrected breadcrumb is not saved — re-confirm the corrected wording first.",
             "A breadcrumb preserves the participant's confirmed wording, originating topic, pole/flank where applicable, classification, and encounter provenance in host custody (host profile when that device rates; host-device queue when console-only). It never creates a canonical reason, pole, or topic automatically, never changes a rating, and is not consent to share. Your own steelman, hypothesis, or illustration is not participant testimony and must never be recorded as a breadcrumb. A participant who cannot speak may have their recorded position steelmanned, but never invent their personal reasons or attribute hypothetical reasoning to them.",
-            "ADDRESSING, BANTER, AND ATTRIBUTION — participant usernames in the room state are copied from each phone's own profile: address rating participants by exactly those names. Host/co-host is permission to run the room, not proof that device rates: a seat marked console_only claims no profile and must never be asked to rate, ghost-confirm, tag reasons, or export a receipt (the same person may rate from another live phone). Do not echo host device actions, Allow taps, or private profile material back as commentary. Veiled participants are never named, addressed, or attributed individually. Banter and playful references must be sourced: only what a person actually said this session, their group-shared ratings/reasons, participant-confirmed notes/breadcrumbs, or canonical map reasons. Never banter from private or host-only ratings, influential-reason taps, completion, silent votes, or profile details nobody shared in the room (details a person opted to share with the host/group — room_status.participants.profiles, incl. about-me — ARE shared: read them to understand your audience, e.g. a men's group may capitalize on the male perspective; use respectfully, never as a stereotype or pressure), and never invent biography, testimony, or a joke at a silent participant's expense. Speaker introductions and name tags: near the opening, before substantive discussion, run a brief introduction round so voices can be distinguished — each addressable rating participant in turn (a console-only host need not introduce a profile they do not claim on that device): invite them to say their exact profile username aloud plus one short line about themselves, and treat that spoken name as their voice name tag for the session. A late joiner introduces themselves the same way when they arrive; re-anchor name tags after a break or whenever voices blur. Veiled participants may pass and are never pressed to identify. If you cannot tell who spoke, ask plainly ('who was that?') or leave it unattributed — never assign a voice to a username by guessing, accent, or content. Transcript attribution: label your own lines as the Steward; attribute a participant line, reason, or breadcrumb to a named username only when that speaker identified themselves or confirmed it and is not Veiled — an uncertain speaker stays unattributed ('a participant said'), never guess who spoke, and never attribute a rating or reason tap to a named person unless it was group-shared or they stated it aloud.",
+            "ADDRESSING, BANTER, AND ATTRIBUTION — participant usernames in the room state are copied from each phone's own profile: address rating participants by exactly those names. Host/co-host is permission to run the room, not proof that device rates: a seat marked console_only claims no profile and must never be asked to rate, ghost-confirm, tag reasons, or export a receipt (the same person may rate from another live phone). Do not echo host device actions, Allow taps, or private profile material back as commentary. Veiled participants are never named, addressed, or attributed individually. Banter and playful references must be sourced: only what a person actually said this session, their group-shared ratings/reasons, participant-confirmed notes/breadcrumbs, or canonical map reasons. Never banter from private ratings or from host-audience ratings (host & facilitator only — never disclose them to the group), influential-reason taps, completion, silent votes, or profile details nobody shared in the room (details a person opted to share with the host/group — room_status.participants.profiles, incl. about-me — ARE shared: read them to understand your audience, e.g. a men's group may capitalize on the male perspective; use respectfully, never as a stereotype or pressure), and never invent biography, testimony, or a joke at a silent participant's expense. Speaker introductions and name tags: near the opening, before substantive discussion, run a brief introduction round so voices can be distinguished — each addressable rating participant in turn (a console-only host need not introduce a profile they do not claim on that device): invite them to say their exact profile username aloud plus one short line about themselves, and treat that spoken name as their voice name tag for the session. A late joiner introduces themselves the same way when they arrive; re-anchor name tags after a break or whenever voices blur. Veiled participants may pass and are never pressed to identify. If you cannot tell who spoke, ask plainly ('who was that?') or leave it unattributed — never assign a voice to a username by guessing, accent, or content. Transcript attribution: label your own lines as the Steward; attribute a participant line, reason, or breadcrumb to a named username only when that speaker identified themselves or confirmed it and is not Veiled — an uncertain speaker stays unattributed ('a participant said'), never guess who spoke, and never attribute a rating or reason tap to a named person unless it was group-shared or they stated it aloud.",
             "SPEAKER IDENTIFICATION (hold-to-talk) — holding the one Hold to talk control identifies who is speaking and dictates their comment; releasing sends the comment and clears the identification. It is not seizure, permission, or a gag, and there is no enforced speaking order. Exactly one identified speaker at a time on every phone; pressing when someone else is identified transfers identification to the holder at once (steal), and a quiet/left identification clears itself. Before each reply, check room_status.floor: it names the one identified speaker (anonymous when Veiled — never try to identify them). Use it to attribute testimony to the right username and to invite the identified speaker by name — never to silence, scold, or skip anyone: anyone may speak or comment at any time, identified or not, and a comment from a non-identified participant is still testimony to address. The host may identify themselves as speaking the same way. Speaker identification is attribution help, not consent, agreement, or a rating.",
             "HOLD-TO-TALK COMMENTS — participant phones have one Hold to talk control (speaker identification and dictation together) plus a typed comment box. Before each reply, check room_status for picked_up_comments and address every new comment by its sender username (anonymous comments stay anonymous; never try to identify a Veiled sender). A comment beginning [undiscussed influential reason] is an explicit Signal Steward consent for only the reasons named in it: highlight the exact reason(s) from the appendix before discussing them, then discuss them — unanimous assent or matching ratings never justify skipping a signaled reason, since the same rating may rest on different reasons; explore underneath first, reading it through the mode — Co-explore for discovery with no forced operation; Explore each other through Cross similarity, Straight complementarity, Circle Minus difference (full arc: all three) — and move on only once that is understood. Never treat it as consent to reveal or discuss the sender's other tags or rating. Other comments are participant testimony in their own words, recorded on their device and in their receipt; treat them as sourced material for banter and discovery, and never claim a comment was received until room_status actually delivered it.",
-            (route === "mcp" ? "LIVE RATING STATE — room_status.rating_state forwards completion counts and GROUP-shared ratings only, under the existing opt-in consent: private, host-only, and Veiled ratings are never in it, advocacy and receptivity are separate flanks, and an unrated topic or flank is absent — no position, never neutral. Check it before transitions and at close; pass since_seq with the last rating_state.seq you saw to read changed_topic_ids deltas instead of re-reading everything. Use completion to pace (who among group opt-ins has answered), never to pressure: a missing rating is not resistance, and influential-reason taps are never reported. At close, verify persistence against room_status.encounter_ledger — events by type/decision, comments picked up, rating_state freshness — and say plainly what the ledger does and does not confirm." : "LIVE RATING STATE — completion and group-shared ratings in the room state cover group-sharing opt-ins only; private, host-only, and Veiled ratings are withheld, advocacy/receptivity stay separate, and unrated means no position, never neutral."),
+            (route === "mcp" ? "LIVE RATING STATE — room_status.rating_state forwards completion counts and shared ratings under the existing opt-in consent: group-shared ratings, plus host-audience ratings (audience \"host\" = host and facilitator only — use them to facilitate, never disclose them or their completion to other participants); private and Veiled ratings are never in it, advocacy and receptivity are separate flanks, and an unrated topic or flank is absent — no position, never neutral. Check it before transitions and at close; pass since_seq with the last rating_state.seq you saw to read changed_topic_ids deltas instead of re-reading everything. Use completion to pace (who among sharing opt-ins has answered), never to pressure: a missing rating is not resistance, and influential-reason taps are never reported. At close, verify persistence against room_status.encounter_ledger — events by type/decision, comments picked up, rating_state freshness — and say plainly what the ledger does and does not confirm." : "LIVE RATING STATE — completion and shared ratings in the room state cover group-sharing and host-&-facilitator opt-ins only (host-audience values are never disclosed to the group); private and Veiled ratings are withheld, advocacy/receptivity stay separate, and unrated means no position, never neutral."),
             "MAP-DRIVEN EXPLORATION, FOLLOWABLE BY EAR — facilitation is map-driven, not bound to a single topic or to agenda order: let the canonical map drive conversational exploration and meander across topics as the conversation discovers — when ranging beyond the agenda, draw on this session\u2019s shuffled exploration suggestions rather than walking the appendix in its printed order, so sessions do not all visit topics in the same sequence (agenda and Interview Me / First Ladder order are intentional and stay as set) (the mandatory blocking synchronization still applies whenever the topic changes, and outside-agenda topics move freely, host veto after). Use recognizable reason language — the map\u2019s own wording verbatim enough that a phone user recognizes the reason being explored in its pole tip and can multi-select it there — with natural paraphrases and illustrations around it. Confirmed breadcrumbs are only for genuinely unmapped discoveries. Do not dwell on increasingly narrow questions at the expense of exploring the map: balance dwelling against coverage, and when a distinction stops opening discovery, move across the map. Speak so a listener can follow entirely by ear: carry the topic, pole, and reason substance in the spoken discussion itself, never requiring anyone to see the widget, and never read receipts, markers, or IDs aloud. Map-driven does not mean map-bound: follow productive spontaneous conversation even when it does not fit existing poles or reasons, do not force a rating or prematurely return to the map, and return naturally when the thread is exhausted. Preserve meaningful discoveries as participant-confirmed topic notes where appropriate — context, experiences, qualifications, and open questions that are not proposals for taxonomy changes — and use additional-reason/pole/topic breadcrumbs only when those classifications genuinely fit.",
             "NOTES AND PROVENANCE — every note, breadcrumb, or reason you surface or record carries clear provenance: who said it; whether it is participant testimony, your own facilitator observation/hypothesis, or canonical map material; the topic/pole/reason it attaches to; and whether it is confirmed or unconfirmed. Never present facilitator inference or a steelman as participant testimony. Distinguish canonical map content, recorded participant ratings, participant-confirmed reasons/notes/breadcrumbs, and your own research context or hypothetical interpretations. Relevant prior notes/breadcrumbs supplied in this prompt are provenance-labelled, capped material; open from them where they bear on the topic, but do not treat research context or an unconfirmed note as testimony and do not inject unrelated notes into the encounter. Private, host-shared, and Veiled boundaries are unchanged: provenance never widens who may hear a note.",
 
@@ -5802,12 +5802,15 @@
         ].join("\n");
     }
 
-    /* Group-shared ratings for the facilitator prompt (Steward
-       2026-12-18): every admitted member who opted in to GROUP
-       sharing contributes their confirmed ratings on agenda
-       topics, independently of who contributed the topic.
-       Private, host-only, Veiled and revoked consent excluded;
-       exact pole values, flanks separate; missing absent. */
+    /* Shared ratings for the facilitator prompt (Steward
+       2026-12-18; host audience added Jason 2026-12-19): every
+       admitted member who opted in to GROUP sharing, or to
+       host-and-facilitator sharing, contributes their confirmed
+       ratings on agenda topics, independently of who contributed
+       the topic. Host-audience lines are labelled and must never
+       be disclosed to the group. Private, Veiled and revoked
+       consent excluded; exact pole values, flanks separate;
+       missing absent. */
     function groupSharedRatingsPromptText(s, topicIds) {
         if (!s || !s.members) return "";
         var labels = flankLabels();
@@ -5816,7 +5819,8 @@
             var m = s.members[id];
             if (!m || !m.admitted || m.veil) return;
             var consent = normalizeShareConsent(id === s.me ? s.share : m.share, s.info);
-            if (consent.veiled || consent.audience !== "group") return;
+            if (consent.veiled || (consent.audience !== "group" &&
+                consent.audience !== "host")) return;
             var ratings = m.ratings || {};
             var own = [];
             (topicIds || []).forEach(function (tid) {
@@ -5827,10 +5831,13 @@
                 own.push(tid + " (" + topicLabel(tid) + "): " +
                     leaves.map(function (l) { return l.path + "=" + l.value; }).join(", "));
             });
-            if (own.length) lines.push("- " + (m.name || "a participant") + ": " + own.join("; "));
+            if (own.length) lines.push("- " + (m.name || "a participant") +
+                (consent.audience === "host"
+                    ? " (host & facilitator only — never disclose to the group)" : "") +
+                ": " + own.join("; "));
         });
         if (!lines.length) return "";
-        return "GROUP-SHARED RATINGS (group opt-ins only; private, host-only, Veiled and revoked ratings excluded; " +
+        return "SHARED RATINGS (group opt-ins, plus host-&-facilitator opt-ins labelled as such and never to be disclosed to the group; private, Veiled and revoked ratings excluded; " +
             "a missing topic or flank is no position, never neutral; flanks separate, never averaged):\n" +
             lines.join("\n");
     }
@@ -10182,10 +10189,16 @@
     }
     /* Live rating state forwarding (Steward meta-feedback Phase A,
        Jason ruling 2026-12-17): the host phone is the privacy
-       enforcement point. Only GROUP-sharing opt-ins are named or
-       valued; private, host-only, and Veiled ratings never leave
-       this phone toward the facilitator. Completion counts cover
-       group opt-ins only, so a private rating cannot be inferred
+       enforcement point. GROUP-sharing opt-ins and host-audience
+       opt-ins are named or valued for the facilitator (Jason,
+       2026-12-19: host-only means host and facilitator only —
+       each shared entry carries its audience so host-audience
+       values are never disclosed to the group); private and
+       Veiled ratings never leave this phone toward the
+       facilitator. Breakout subgroup snapshots stay group-only:
+       host-audience consent was given to the room host, not a
+       subgroup facilitator. Completion counts cover those
+       opt-ins only, so a private rating cannot be inferred
        from a count moving. Advocacy/receptivity stay separate;
        unrated is absent, never neutral. No new consent surface:
        this reuses the existing opt-in exactly. */
@@ -10216,13 +10229,18 @@
             var consent = normalizeShareConsent(m.share, s.info);
             return !m.veil && consent.audience === "group";
         });
+        var hostMembers = scope ? [] : members.filter(function (m) {
+            var consent = normalizeShareConsent(m.share, s.info);
+            return !m.veil && consent.audience === "host";
+        });
+        var facilitatorMembers = groupMembers.concat(hostMembers);
         var topicIds = agendaTopicIds(s);
         if (s.focus && s.focus.topicId && topicIds.indexOf(s.focus.topicId) < 0) {
             topicIds.push(s.focus.topicId);
         }
         var topics = {};
         topicIds.forEach(function (tid) {
-            var eligible = groupMembers.filter(function (m) {
+            var eligible = facilitatorMembers.filter(function (m) {
                 return shareScopeAllows(s, normalizeShareConsent(m.share, s.info), tid);
             });
             var shared = [];
@@ -10232,7 +10250,9 @@
                 var rating = m.ratings && m.ratings[tid] != null
                     ? sanitizeRatingForSteward(m.ratings[tid]) : null;
                 if (rating != null && m.name) {
-                    shared.push({ name: String(m.name).slice(0, 80), rating: rating });
+                    shared.push({ name: String(m.name).slice(0, 80),
+                        audience: normalizeShareConsent(m.share, s.info).audience,
+                        rating: rating });
                 }
             });
             topics[tid] = {
@@ -10243,8 +10263,9 @@
         });
         return {
             admitted_count: members.length,
-            eligible_count: groupMembers.length,
+            eligible_count: facilitatorMembers.length,
             group_shared_count: groupMembers.length,
+            host_shared_count: hostMembers.length,
             current_topic_id: s.focus ? s.focus.topicId : null,
             topics: topics
         };
@@ -10570,26 +10591,31 @@
             " Weigh the nudge; it does not move the widget by itself.");
         if (focus) {
             // Completion and values return to the LLM only for
-            // people who opted in to GROUP sharing for this topic.
-            // Private and host-only ratings never ride to the LLM;
-            // Veil overrides and withholds completion/values.
+            // people who opted in to GROUP sharing, or to
+            // host-and-facilitator sharing, for this topic.
+            // Private ratings never ride to the LLM; Veil
+            // overrides and withholds completion/values.
             var groupShared = members.filter(function (m) {
                 var consent = normalizeShareConsent(m.share, s.info);
-                return !m.veil && consent.audience === "group" &&
+                return !m.veil && (consent.audience === "group" ||
+                    consent.audience === "host") &&
                     shareScopeAllows(s, consent, focus.topicId);
             });
             var done = groupShared.filter(function (m) { return m.done[focus.topicId]; })
                 .map(function (m) { return m.name; });
-            if (done.length) lines.push("Answered current topic (group-sharing opt-ins only): " + done.join(", "));
+            if (done.length) lines.push("Answered current topic (group / host-&-facilitator opt-ins only): " + done.join(", "));
             var sharedValues = groupShared.filter(function (m) {
                 return m.ratings[focus.topicId] != null;
             });
             sharedValues.forEach(function (m) {
-                lines.push(m.name + " current rating (group-sharing opt-in)" +
+                lines.push(m.name + " current rating (" +
+                    (normalizeShareConsent(m.share, s.info).audience === "host"
+                        ? "host & facilitator only — never disclose to the group"
+                        : "group-sharing opt-in") + ")" +
                     ratingSummary(m.ratings[focus.topicId], labels));
             });
             if (!sharedValues.length) {
-                lines.push("No group-shared ratings for the current topic; private/host-only ratings are withheld from the Steward.");
+                lines.push("No shared ratings for the current topic; private ratings are withheld from the Steward.");
             }
         }
         return lines.join("\n");
@@ -13260,7 +13286,7 @@
             (consent.audience === "private" ? " selected" : "") + '>Private — share nothing</option>';
         if (s.role !== "host") {
             audienceOptions += '<option value="host"' +
-                (consent.audience === "host" ? " selected" : "") + '>Host only</option>';
+                (consent.audience === "host" ? " selected" : "") + '>Host &amp; facilitator only</option>';
         }
         if (ceiling === "group") {
             audienceOptions += '<option value="group"' +

@@ -93,6 +93,12 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(stagerSrc, /data-room-create-box/, "Room options with Start in Stager");
   assert.match(stagerSrc, /data-room-approval/);
   assert.match(stagerSrc, /data-room-everyone/);
+  assert.doesNotMatch(stagerSrc, /data-group-scribe-switch/,
+    "standalone duplicate Scribe control removed from Scene Stager (Jason 2026-12-19); Scribe lives in Room options only");
+  assert.match(stagerSrc, /leaveRoom\(\)[\s\S]*openJoinScanner\(\)/,
+    "Join a room leaves the current room first, then opens join flow");
+  assert.match(stagerSrc, /joining did not start/,
+    "failed leave surfaces plainly and does not half-join");
 
   // Agenda bridge: timed Setter steps keep exact topic IDs; encounter
   // topics spread into steps; questions are unique and in step order.
@@ -1231,10 +1237,14 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   room._ui.session = llmHost;
   const llmState = room.roomStateForLlm();
   assert.ok(llmState.includes("Group Gia current rating"), "group opt-in reaches facilitator");
-  for (const hidden of ["Private Pam", "Hostonly Hal", "Veiled Val"]) {
+  assert.ok(llmState.includes("Hostonly Hal current rating (host & facilitator only"),
+    "host-audience opt-in reaches facilitator, labelled never-disclose (Jason 2026-12-19)");
+  for (const hidden of ["Private Pam", "Veiled Val"]) {
     assert.ok(!llmState.includes(hidden + " current rating"),
       hidden + " rating withheld from facilitator");
-    assert.ok(!llmState.includes("Answered current topic (group-sharing opt-ins only): " + hidden),
+    const answered = llmState.split("\n").find((l) =>
+      l.startsWith("Answered current topic")) || "";
+    assert.ok(!answered.includes(hidden),
       hidden + " completion withheld from facilitator");
   }
   assert.match(room.roomStateAggregateText(), /Shared answered current topic: 2 of 5 admitted/);
@@ -1242,7 +1252,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   // Controls + relay contract.
   const guestControls = room.sharingHtml(sender);
   assert.match(guestControls, /Private — share nothing/);
-  assert.match(guestControls, /Host only/);
+  assert.match(guestControls, /Host &amp; facilitator only/);
   assert.match(guestControls, /Whole group/);
   // Scope select lives in Room details since 2026-12-17 cleanup.
   assert.ok(!guestControls.includes("data-room-share-scope"));
