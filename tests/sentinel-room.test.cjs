@@ -992,6 +992,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   // GibberWear/setup cards out of the guest viewport.
   const fs = require("node:fs");
   const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  // Seam 2 (2026-12-20): room cap / door bodies live in the door module.
+  const roomAndDoorSrc = roomSrc +
+    fs.readFileSync("app/js/modules/10h1-sentinel-door.js", "utf8");
   const cssSrc = fs.readFileSync(
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.match(roomSrc, /data-room-details/);
@@ -1960,7 +1963,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.match(roomSrc, /data-room-door-waiting/);
     assert.match(roomSrc, /data-room-remove-person/);
     assert.match(roomSrc, /data-room-use-window/);
-    assert.match(roomSrc, /Room full at/);
+    assert.match(roomAndDoorSrc, /Room full at/);
   }
 
   // Server agenda clock (Jason, 2026-12-19): step math, transition
