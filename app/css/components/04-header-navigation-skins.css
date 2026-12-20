@@ -291,3 +291,13 @@ main.shell>header.intro>.header-center{padding-top:0}
 .skin-menu{grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100vw - 16px)}
 .skin-menu .view-nav-item{min-height:44px}
 }
+/* Tighten header->filters->profile tabs (Jason 2026-12-20 screenshot):
+   toolbar flex row-gap was stacking dead black space above tabs. */
+main.shell>.toolbar{margin-top:-4px}
+main.shell .toolbar-main{row-gap:2px}
+main.shell .viewpoint-tabs-row{margin-top:0}
+@media(max-width:620px){main.shell>.toolbar{margin-top:0}main.shell .toolbar-main{row-gap:3px}}
+/* View selector fixed width (Jason 2026-12-20): reserve longest name
+   Hypermap so header does not shift between views. */
+main.shell>header.intro>.map-view-switch{width:148px;flex:0 0 148px;box-sizing:border-box;white-space:nowrap}
+@media(max-width:620px){main.shell>header.intro>.map-view-switch{width:118px;flex-basis:118px}}
