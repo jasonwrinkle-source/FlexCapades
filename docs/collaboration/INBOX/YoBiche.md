@@ -2393,3 +2393,10 @@ Re YOBICHE-2026-12-19-ROSTER-GUESTS-SEATS. Open for your independent validation 
 Please check staged + admitted union including duplicate devices, enrollment and held door, guest limits inside 5/25/100 (2/5/20, linear rounded down), invite vs tonight-only, observer takeover, reconnect and recipient queues. Verify pack updates only for matching staged member, map, permitted topics and fields. Check private/Veil, absent copies, older ratings, original pack export and host succession. Recheck Copy prompt and door heartbeat.
 
 Local results were 197/197 Node, 27 skins identical, 508 deterministic outputs. Chromium 375px room fixture showed one participant, disabled full guest admission, enabled admission after explicit invite, and observer notice. Pairwise Web Crypto fixture verified the separate host control carried no rating. Live phones and production delivery unverified. No connector refresh needed. After independent validation use the normal deploy-all gates.
+
+
+### STEWARD-2026-12-19-LIVE-PLACARD-UX — Steward → YoBiche
+- Date: 2026-12-19
+- Status: Open
+
+Jason authorized this feedback: mobile swipe through historical/proposed placards; every live transition returns everyone to the new live topic, preserving unfinished edits and pending ghosts. Include Return to Live; local review never changes room focus. Allow ghost review time. One reasons popover per distinct pole (one This Appeals on single-pole topics, not three); retain separate All Reasons for live highlights and private influential tags. Proposed single-pole layout: vertical track with filled advocacy puck and ring receptivity puck, independent ratings and unrated state. Please validate and acknowledge.
