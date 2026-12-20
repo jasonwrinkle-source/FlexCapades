@@ -961,6 +961,20 @@ function render(container, topic, topicId, state, opts) {
      always exposed, a press on the bar drags the nearer puck,
      and repeated presses at a coincident pair alternate flanks.
      No numeric readout — the graphic is the readout. */
+  /* Classic slider colouration (Jason 2026-12-19): red-yellow-
+     green scale, same stops as the app sliders (sxInterestColor:
+     curious yellow centre, green positive, red negative).
+     frac -1..1; strength < 1 quiets the response (receptivity
+     is subtler than advocacy). */
+  function interestColor(frac, strength) {
+    var stops = { curious: [215, 189, 85], positive: [61, 168, 116],
+                  negative: [189, 79, 81] };
+    var n = Math.min(1, Math.abs(frac)) * (strength == null ? 1 : strength);
+    var a = frac > 0 ? stops.positive : stops.negative, c = stops.curious;
+    return "rgb(" + Math.round(c[0] + (a[0] - c[0]) * n) + "," +
+      Math.round(c[1] + (a[1] - c[1]) * n) + "," +
+      Math.round(c[2] + (a[2] - c[2]) * n) + ")";
+  }
   function makeUnipolarBar(cfg) {
     var wrap = document.createElement("div");
     wrap.className = "pw-unipolar";
@@ -993,6 +1007,16 @@ function render(container, topic, topicId, state, opts) {
       ["advocacy", "receptivity"].forEach(function (flank) {
         var st = cfg.get(flank), puck = pucks[flank];
         puck.style.left = pctOf(st.value) + "%";
+        // Colour feedback as the puck moves (Jason 2026-12-19:
+        // advocacy disc colour going in/out is "kind of nice,
+        // I'll take it"; receptivity ring gets the same family
+        // of response, quieter — "more subtle than advocacy").
+        var frac = st.value / Math.max(1, Math.abs(cfg.max));
+        if (flank === "advocacy") {
+          puck.style.background = interestColor(frac, 1);
+        } else {
+          puck.style.borderColor = interestColor(frac, 0.55);
+        }
         puck.classList.toggle("is-unrated", st.rated === false);
         puck.setAttribute("aria-valuemin", String(cfg.min));
         puck.setAttribute("aria-valuemax", String(cfg.max));
@@ -1505,14 +1529,24 @@ function render(container, topic, topicId, state, opts) {
         var el = puckEls[flank];
         el.style.left = pt.x * sx + "px";
         el.style.top = pt.y * sy + "px";
+        // Triangle markers wear the bar pucks' colours: ring far
+        // into green => triangle ring green too (Jason 2026-12-19).
+        // Triangle shading itself stays pole-coloured as now.
+        var ifrac = (shapeState[flank].intensity || 0) / 300;
+        if (flank === "advocacy") el.style.background = interestColor(ifrac, 1);
+        else el.style.borderColor = interestColor(ifrac, 0.55);
         el.classList.toggle("pw-puck-unrated", shapeState[flank].rated === false);
         el.classList.toggle("pw-puck-off", !!(dragPoint && dragPoint.flank === flank && dragPoint.outside));
       });
     }
     var intensityBar = null;
     function syncIntensity() {
-      if (intensityBar) intensityBar.sync();
+      if (intensityBar) { intensityBar.sync(); return; }
       if (shape === "triangle") {
+      // Exactly ONE disc/ring bar under the triangle (Jason
+      // 2026-12-19 live bug: draw() calls syncIntensity on every
+      // frame, and creating+appending here multiplied the bar
+      // into 20-30 sliders). Create once; later calls only sync.
       intensityBar = makeUnipolarBar({
         id: "intensity", label: "Intensity", min: -300, max: 300,
         get: function (flank) {
@@ -1532,7 +1566,9 @@ function render(container, topic, topicId, state, opts) {
           return g && Array.isArray(g.poles) ? g.intensity : null;
         }
       });
-      host.querySelector('[data-pw="intensity-bar"]').appendChild(intensityBar.el);
+      var barSlot = host.querySelector('[data-pw="intensity-bar"]');
+      barSlot.innerHTML = "";
+      barSlot.appendChild(intensityBar.el);
     }
     host.querySelectorAll("[data-intensity]").forEach(function (input) {
         var flank = input.getAttribute("data-intensity");
@@ -2260,17 +2296,13 @@ function render(container, topic, topicId, state, opts) {
     if (tip.contains(ev.target) || (tipState.el && tipState.el.contains(ev.target))) return;
     hideTip();
   }, true);
-  /* One reasons popover per distinct pole: duplicate labels for
-     the same pole (advocacy row + receptivity row, poles row)
-     keep their text but lose the tip, so a pole never opens
-     two or three copies of itself. Flank choice lives inside
-     the one popover. */
-  var seenTipPoles = {};
-  root.querySelectorAll("[data-tip-pole]").forEach(function (el) {
-    var k = el.getAttribute("data-tip-pole");
-    if (seenTipPoles[k]) { el.removeAttribute("data-tip-pole"); el.removeAttribute("data-tip-name"); }
-    else seenTipPoles[k] = true;
-  });
+  /* One reasons popover element serves every pole label: the
+     poles-row label AND the triangle corner for the same pole
+     both keep their tip wiring and open the same single tip
+     (Jason 2026-12-19 live bug: stripping duplicate labels
+     removed the corner buttons' tip attributes, so tapping a
+     triangle pole fell through to stage drag and slung the
+     rating puck instead of showing that pole's reasons). */
   root.querySelectorAll("[data-tip-name]").forEach(function (el) {
     function show(pin) {
       var poleKey = el.getAttribute("data-tip-pole");

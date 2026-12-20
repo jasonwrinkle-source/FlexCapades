@@ -113,3 +113,46 @@ test("All Reasons collapsed by default, trial not deletion", () => {
     assert.ok(room.includes("if (allReasons && allReasonsWasOpen && sameTopic) allReasons.open = true;"),
         "open state survives same-topic refresh only; new topic re-collapses");
 });
+
+test("exactly one intensity bar: sync creates once, never appends per draw", () => {
+    // Live bug 2026-12-19: draw() -> syncIntensity() created and
+    // appended a fresh bar every frame (20-30 sliders on phone).
+    assert.ok(js.includes(
+        "if (intensityBar) { intensityBar.sync(); return; }"),
+        "syncIntensity early-returns once bar exists");
+    assert.ok(js.includes('barSlot.innerHTML = "";'),
+        "slot cleared before the single append");
+    assert.equal((js.match(/appendChild\(intensityBar\.el\)/g) || []).length, 1,
+        "one append site for the intensity bar");
+    assert.equal((js.match(/makeUnipolarBar\(\{/g) || []).length, 1,
+        "one unipolar bar construction site");
+});
+
+test("pole tap pins reasons, never drags rating puck", () => {
+    // Live bug 2026-12-19: dedup stripped corner tip attributes,
+    // corner tap fell through to stage drag and slung the puck.
+    assert.ok(!js.includes('el.removeAttribute("data-tip-pole")'),
+        "corner pole labels keep tip wiring");
+    assert.ok(!js.includes('el.removeAttribute("data-tip-name")'),
+        "corner pole labels keep tip name (stage drag guard)");
+    assert.ok(js.includes(
+        'e.target.closest("[data-tip-name]")) return; // pole label tap opens its tip'),
+        "stage drag yields to pole taps, rating unchanged");
+    assert.ok(js.includes("else show(true);"),
+        "pole tap pins tip with that pole's reasons");
+});
+
+test("disc colour feedback kept, ring same family but subtler", () => {
+    assert.ok(js.includes("interestColor(frac, 1)"),
+        "advocacy disc full classic red-yellow-green response");
+    assert.ok(js.includes("interestColor(frac, 0.55)"),
+        "receptivity ring same scale, subtler amplitude");
+    assert.ok(js.includes("curious: [215, 189, 85]") &&
+        js.includes("positive: [61, 168, 116]") &&
+        js.includes("negative: [189, 79, 81]"),
+        "existing slider colour stops reused, no new palette");
+    assert.ok(js.includes("el.style.borderColor = interestColor(ifrac, 0.55)"),
+        "triangle ring matches bar ring colour");
+    assert.ok(js.includes("puck.style.borderColor"),
+        "ring feedback is stroke colour, disc/ring distinction kept");
+});

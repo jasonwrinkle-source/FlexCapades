@@ -62,7 +62,8 @@ assert.match(wcss, /data-dir=advocacy\] \.pw-xs-puck\{transform:translate\(calc\
 assert.match(wcss, /data-dir=receptivity\] \.pw-xs-puck\{transform:translate\(calc\(-50% \+ 21px\)/,
   "ring receptivity puck offset on track");
 assert.match(wsrc, /data-tip-name="This Appeals"/, "one This Appeals popover");
-assert.match(wsrc, /seenTipPoles/, "duplicate pole labels lose their tip: one popover per distinct pole");
+assert.ok(!wsrc.includes("seenTipPoles"),
+  "every pole label incl. triangle corners keeps tip wiring (2026-12-19 live bug: stripped corners slung the puck)");
 assert.match(wsrc, /aria-orientation", "vertical"/);
 assert.match(wsrc, /Unrated\. Drag up the vertical track/, "unrated state preserved, missing is no position");
 // Independent flanks: receptivity seed never inherits advocacy.
