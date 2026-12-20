@@ -375,7 +375,7 @@
             const stackGroups = {}, stackOrder = [], headlineKeys = [], histKeys = [];
             Object.keys(samples).forEach(key => {
                 const entry = samples[key];
-                if (!entry || !entry.payload || !entry.payload.ratings) return;
+                if (!entry || entry.legacyOnly || !entry.payload || !entry.payload.ratings) return;
                 const sk = entry.stackKey || entry.stack;
                 if (sk) {
                     if (!stackGroups[sk]) { stackGroups[sk] = []; stackOrder.push(sk); }

@@ -41336,7 +41336,7 @@
       "skin": "forescapades"
     },
     "for-baptist-1689": {
-      "about": "Second London Baptist Confession (1689), rated on the same Fores topics as the current Baptist creed sample — a dated layer in the creed's palimpsest.",
+      "about": "1689 · The Second London Confession places baptism after a profession of faith. This English Reformed witness predates the US conventions. Preserved historical ratings from the original Fores edition.",
       "emblem": "images/emblems/for-baptist.svg",
       "payload": {
         "version": 16,
@@ -42416,17 +42416,38 @@
         },
         "archetype": "Baptist creed",
         "noFlash": true,
-        "aboutMe": "Second London Baptist Confession (1689), rated on the same Fores topics as the current Baptist creed sample — a dated layer in the creed's palimpsest.",
+        "aboutMe": "1689 · The Second London Confession places baptism after a profession of faith. This English Reformed witness predates the US conventions. Preserved historical ratings from the original Fores edition.",
         "skin": "forescapades"
       },
-      "links": [],
-      "stack": "Baptist creed",
+      "links": [
+        {
+          "label": "Second London • ch. 29",
+          "url": "https://1689londonbaptistconfession.com/29/"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ],
+      "stack": "Particular Baptist",
       "name": "Second London Baptist Confession (1689)",
       "date": "1689",
       "count": 79,
-      "stackKey": "for-baptist",
+      "stackKey": "for-baptist-1689",
       "kind": "archetype",
-      "skin": "forescapades"
+      "skin": "forescapades",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "1689 · The Second London Confession places baptism after a profession of faith. This English Reformed witness predates the US conventions."
     },
     "for-mennonite-1527": {
       "about": "From Mennonite — Schleitheim Confession.",
@@ -54943,7 +54964,7 @@
       "skin": "forescapades"
     },
     "for-baptist-2000": {
-      "about": "Baptist Faith and Message (2000), rated on the same Fores topics as the current Baptist creed sample — a dated layer in the creed's palimpsest.",
+      "about": "2000 · The revised Article VI limits the pastorate to men. Compare the earlier wording without treating its silence as an endorsement. Preserved historical ratings from the original Fores edition.",
       "emblem": "images/emblems/for-baptist.svg",
       "payload": {
         "version": 16,
@@ -55967,17 +55988,38 @@
         },
         "archetype": "Baptist creed",
         "noFlash": true,
-        "aboutMe": "Baptist Faith and Message (2000), rated on the same Fores topics as the current Baptist creed sample — a dated layer in the creed's palimpsest.",
+        "aboutMe": "2000 · The revised Article VI limits the pastorate to men. Compare the earlier wording without treating its silence as an endorsement. Preserved historical ratings from the original Fores edition.",
         "skin": "forescapades"
       },
-      "links": [],
-      "stack": "Baptist creed",
+      "links": [
+        {
+          "label": "SBC • articles VI–VII",
+          "url": "https://bfm.sbc.net/comparison-chart/"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ],
+      "stack": "Southern Baptist",
       "name": "Baptist Faith and Message (2000)",
       "date": "2000",
       "count": 75,
-      "stackKey": "for-baptist",
+      "stackKey": "for-baptist-southern",
       "kind": "archetype",
-      "skin": "forescapades"
+      "skin": "forescapades",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "2000 · The revised Article VI limits the pastorate to men. Compare the earlier wording without treating its silence as an endorsement."
     },
     "for-jewish-1565": {
       "about": "Shulchan Aruch (1565), rated on the same Fores topics as the current Orthodox Jewish creed sample — a dated layer in the creed's palimpsest.",
@@ -57850,7 +57892,7 @@
       "skin": "forescapades"
     },
     "for-baptist": {
-      "about": "Baptists believe the Bible is the sole authority for faith and practice, that salvation comes by grace through faith in Jesus Christ, and that baptism is for believers only, by immersion. Churches are autonomous congregations, and every believer shares in the \"priesthood of all believers,\" with a strong emphasis on evangelism and religious liberty.",
+      "about": "Archived broad composite. Existing references keep their original ratings. No branch is implied.",
       "emblem": "images/emblems/for-baptist.svg",
       "payload": {
         "version": 16,
@@ -58971,7 +59013,8 @@
       "count": 80,
       "stackKey": "for-baptist",
       "kind": "archetype",
-      "skin": "forescapades"
+      "skin": "forescapades",
+      "legacyOnly": true
     },
     "for-latter-day-saint-1978": {
       "about": "From Latter-day Saint — Official Declaration 2.",
@@ -67830,7 +67873,7 @@
       "skin": "forescapades"
     },
     "for-baptist-1963": {
-      "about": "Baptist Faith and Message (1963), rated on the same Fores topics as the current Baptist creed sample — a dated layer in the creed's palimpsest.",
+      "about": "1963 · Article VI describes local congregations and names pastors and deacons without the later restriction on the office of pastor. Preserved historical ratings from the original Fores edition.",
       "emblem": "images/emblems/for-baptist.svg",
       "payload": {
         "version": 16,
@@ -68826,17 +68869,38 @@
         },
         "archetype": "Baptist creed",
         "noFlash": true,
-        "aboutMe": "Baptist Faith and Message (1963), rated on the same Fores topics as the current Baptist creed sample — a dated layer in the creed's palimpsest.",
+        "aboutMe": "1963 · Article VI describes local congregations and names pastors and deacons without the later restriction on the office of pastor. Preserved historical ratings from the original Fores edition.",
         "skin": "forescapades"
       },
-      "links": [],
-      "stack": "Baptist creed",
+      "links": [
+        {
+          "label": "SBC • articles VI–VII",
+          "url": "https://bfm.sbc.net/comparison-chart/"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ],
+      "stack": "Southern Baptist",
       "name": "Baptist Faith and Message (1963)",
       "date": "1963",
       "count": 73,
-      "stackKey": "for-baptist",
+      "stackKey": "for-baptist-southern",
       "kind": "archetype",
-      "skin": "forescapades"
+      "skin": "forescapades",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "1963 · Article VI describes local congregations and names pastors and deacons without the later restriction on the office of pastor."
     },
     "for-catholic-1965": {
       "about": "Vatican II (1965), rated on the same Fores topics as the current Catholic creed sample — a dated layer in the creed's palimpsest.",
@@ -78248,6 +78312,530 @@
       "count": 88,
       "kind": "archetype",
       "skin": "forescapades"
+    },
+    "for-baptist-primitive": {
+      "name": "Old School Primitive Baptist",
+      "count": 3,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "present",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Old School Primitive Baptist",
+        "profileName": "Old School Primitive Baptist",
+        "ratings": {
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0054": {
+            "advocacy": {
+              "voices-only-no-instruments": 90,
+              "intensity": 90
+            }
+          }
+        },
+        "aboutMe": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. Illustrative positions on selected topics only. Unrated questions remain open."
+      },
+      "stack": "Primitive Baptist",
+      "stackKey": "for-baptist-primitive",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories.",
+      "about": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "links": [
+        {
+          "label": "Black Rock Address",
+          "url": "https://pbokc.org/blackrock/"
+        },
+        {
+          "label": "Mississippi Encyclopedia • Primitive Baptists",
+          "url": "https://mississippiencyclopedia.org/entries/primitive-baptists/"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ]
+    },
+    "for-baptist-american": {
+      "name": "American Baptist • women in ministry",
+      "count": 3,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "present",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "American Baptist • women in ministry",
+        "profileName": "American Baptist • women in ministry",
+        "ratings": {
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0033": {
+            "advocacy": {
+              "women-lead-and-are-ordained": 90,
+              "intensity": 90
+            }
+          }
+        },
+        "aboutMe": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors. Illustrative positions on selected topics only. Unrated questions remain open."
+      },
+      "stack": "American Baptist Churches USA",
+      "stackKey": "for-baptist-american",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors.",
+      "about": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "links": [
+        {
+          "label": "ABCUSA • history",
+          "url": "https://www.abc-usa.org/our-history"
+        },
+        {
+          "label": "ABHMS • women pastors",
+          "url": "https://www.abc-usa.org/news-2023-06-statement-of-the-board-of-directors-of-american-baptist-home-mission-societies-affirming-women-pastors"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ]
+    },
+    "for-baptist-independent": {
+      "name": "Independent Baptist • BBFI",
+      "count": 3,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "present",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Independent Baptist • BBFI",
+        "profileName": "Independent Baptist • BBFI",
+        "ratings": {
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0017": {
+            "advocacy": {
+              "scripture-is-without-error": 90,
+              "intensity": 90
+            }
+          }
+        },
+        "aboutMe": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label. Illustrative positions on selected topics only. Unrated questions remain open."
+      },
+      "stack": "Independent Baptist",
+      "stackKey": "for-baptist-independent",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label.",
+      "about": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "links": [
+        {
+          "label": "BBFI • history and convictions",
+          "url": "https://www.bbfi.org/about-the-bbfi"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ]
+    },
+    "for-baptist-national-usa": {
+      "name": "National Baptist • USA",
+      "count": 2,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "present",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "National Baptist • USA",
+        "profileName": "National Baptist • USA",
+        "ratings": {
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          }
+        },
+        "aboutMe": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession. Illustrative positions on selected topics only. Unrated questions remain open."
+      },
+      "stack": "National Baptist Convention, USA",
+      "stackKey": "for-baptist-national-usa",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession.",
+      "about": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "links": [
+        {
+          "label": "ARDA • 1915 division",
+          "url": "https://thearda.com/us-religion/history/timelines/entry?eid=23&etype=1"
+        },
+        {
+          "label": "Confessional history • NBC USA",
+          "url": "https://equip.sbts.edu/publications/magazine/a-confessing-people-a-brief-history-of-baptist-confessions-of-faith/"
+        },
+        {
+          "label": "NBC USA",
+          "url": "https://nationalbaptist.com/"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ]
+    },
+    "for-baptist-national-america": {
+      "name": "National Baptist • America",
+      "count": 3,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "present",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "National Baptist • America",
+        "profileName": "National Baptist • America",
+        "ratings": {
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0011": {
+            "advocacy": {
+              "christ-truly-rose-bodily": 90,
+              "intensity": 90
+            }
+          }
+        },
+        "aboutMe": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves. Illustrative positions on selected topics only. Unrated questions remain open."
+      },
+      "stack": "National Baptist Convention of America",
+      "stackKey": "for-baptist-national-america",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves.",
+      "about": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "links": [
+        {
+          "label": "ARDA • 1915 division",
+          "url": "https://thearda.com/us-religion/history/timelines/entry?eid=23&etype=1"
+        },
+        {
+          "label": "NBCA • preamble",
+          "url": "https://nbcainc.com/wp-content/uploads/2026/10/nbca-constitution-and-bylaws.pdf#page=1"
+        },
+        {
+          "label": "NBCA • mission",
+          "url": "https://nbcainc.com/about/"
+        },
+        {
+          "label": "SBHLA • 1988 division",
+          "url": "https://sbhla.org/digital-resources/national-baptist-america-annuals/"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ]
+    },
+    "for-baptist-national-missionary": {
+      "name": "National Missionary Baptist • America",
+      "count": 2,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "present",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "National Missionary Baptist • America",
+        "profileName": "National Missionary Baptist • America",
+        "ratings": {
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          }
+        },
+        "aboutMe": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.” Illustrative positions on selected topics only. Unrated questions remain open."
+      },
+      "stack": "National Missionary Baptist Convention of America",
+      "stackKey": "for-baptist-national-missionary",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.”",
+      "about": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.” Illustrative positions on selected topics only. Unrated questions remain open.",
+      "links": [
+        {
+          "label": "SBHLA • 1988 division",
+          "url": "https://sbhla.org/digital-resources/national-baptist-america-annuals/"
+        },
+        {
+          "label": "NMBCA • mission",
+          "url": "https://www.nmbca.org/who-we-are"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ]
+    },
+    "for-baptist-progressive": {
+      "name": "Progressive National Baptist • civil rights",
+      "count": 3,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "present",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Progressive National Baptist • civil rights",
+        "profileName": "Progressive National Baptist • civil rights",
+        "ratings": {
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0033": {
+            "advocacy": {
+              "women-lead-and-are-ordained": 90,
+              "intensity": 90
+            }
+          }
+        },
+        "aboutMe": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors. Illustrative positions on selected topics only. Unrated questions remain open."
+      },
+      "stack": "Progressive National Baptist",
+      "stackKey": "for-baptist-progressive",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors.",
+      "about": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "links": [
+        {
+          "label": "PNBC • women in ministry",
+          "url": "https://pnbc.org/content/women-in-ministry-initiative/"
+        },
+        {
+          "label": "PNBC • 1960s",
+          "url": "https://pnbc.org/content/1960s-history-of-pnbc/"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ]
+    },
+    "for-baptist-free-will": {
+      "name": "Free Will Baptist • conditional security",
+      "count": 3,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "present",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Free Will Baptist • conditional security",
+        "profileName": "Free Will Baptist • conditional security",
+        "ratings": {
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0028": {
+            "advocacy": {
+              "lost-only-by-final-apostasy": 90,
+              "intensity": 90
+            }
+          }
+        },
+        "aboutMe": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness. Illustrative positions on selected topics only. Unrated questions remain open."
+      },
+      "stack": "Free Will Baptist",
+      "stackKey": "for-baptist-free-will",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "history": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness.",
+      "about": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness. Illustrative positions on selected topics only. Unrated questions remain open.",
+      "links": [
+        {
+          "label": "NAFWB • history",
+          "url": "https://nafwb.org/site/wp-content/uploads/2017/01/2016-FWB-Treatise.pdf#page=4"
+        },
+        {
+          "label": "NAFWB • apostasy",
+          "url": "https://nafwb.org/site/what-is-a-free-will-baptist/"
+        },
+        {
+          "label": "Baptist World Alliance • origins",
+          "url": "https://baptistworld.org/bwa-resolutions/400th-anniversary-of-the-formation-of-the-first-baptist-congregation/"
+        },
+        {
+          "label": "BWA • 2005, §10",
+          "url": "https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/"
+        },
+        {
+          "label": "BWA • Anglican dialogue",
+          "url": "https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21"
+        }
+      ]
     }
   },
   "skin": "forescapades"

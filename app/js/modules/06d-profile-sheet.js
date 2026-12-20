@@ -118,7 +118,7 @@
                 l = e + o <= innerHeight - 8 ? e : t >= 8 ? t : Math.max(8, innerHeight - o - 8);
             } else s = Math.max(8, Math.min(innerWidth - r - 8, a.right + 6)), l = Math.max(8, Math.min(innerHeight - o - 8, a.top));
             if (menu.style.left = s + "px", menu.style.top = l + "px", t.focus) {
-                const e = menu.querySelector("[data-sample-profile]:not(:disabled)");
+                const e = menu.querySelector("summary, [data-sample-profile]:not(:disabled)");
                 e && e.focus({
                     preventScroll: !0
                 });
