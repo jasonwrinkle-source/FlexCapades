@@ -38,4 +38,6 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 
 | 2026-12-20 13:19 | Responsacapades counseling context renamed Confidant | Confidant says counselor without legal/clinical connotations; retention honesty kept (confidant implies confidentiality); map is not therapy/clinician, archetypes are respondent stances | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-RESPONSACAPADES-REVALIDATION-UPDATE |
 
+| 2026-12-20 13:26 | Boot-bundle lazy packs | Start refactoring audit item 1: Setter/Scribe/Sentinel out of first-load script into lazy packs; hypermap loads/renders in background idle slices behind Stager (interactive first, flip instant if ready, progressive if not), polite on low-memory/data-saver | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-BOOT-LAZY-PACKS-VALIDATION |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.
