@@ -1354,10 +1354,15 @@ function render(container, topic, topicId, state, opts) {
     }
 
     var gradCache = null;
+    // Triangle shading follows active/last-active puck (Jason
+    // 2026-12-19): moving advocacy shades advocacy mode, moving
+    // receptivity switches to receptivity shading, and after the
+    // drag it keeps the last-active flank until the other moves.
+    var shadeFlank = "advocacy";
     function drawTriangle() {
       var V = triVertices();
-      var intensity = shapeState.advocacy.rated === false ? 0 : shapeState.advocacy.intensity;
-      var key = W + "x" + H + "x" + Math.round(intensity);
+      var intensity = shapeState[shadeFlank].rated === false ? 0 : shapeState[shadeFlank].intensity;
+      var key = W + "x" + H + "x" + shadeFlank + "x" + Math.round(intensity);
       if (!gradCache || gradCache.key !== key) {
         var minX = Math.floor(Math.min(V[0].x, V[1].x, V[2].x));
         var maxX = Math.ceil(Math.max(V[0].x, V[1].x, V[2].x));
@@ -1368,7 +1373,8 @@ function render(container, topic, topicId, state, opts) {
         off.width = bw; off.height = bh;
         var offCtx = off.getContext("2d");
         var img = offCtx.createImageData(bw, bh);
-        var br = 0.28 + 0.72 * Math.min(1, Math.abs(intensity) / 100);
+        var br = 0.28 + (shadeFlank === "receptivity" ? 0.4 : 0.72) *
+          Math.min(1, Math.abs(intensity) / 100);
         var rgb = [[240, 35, 45], [25, 225, 70], [35, 70, 245]].map(function (c) {
           return intensity < 0 ? c.map(function (ch) { return 255 - ch; }) : c;
         });
@@ -1559,6 +1565,7 @@ function render(container, topic, topicId, state, opts) {
                    rated: shapeState[flank].rated !== false };
         },
         set: function (flank, value) {
+          shadeFlank = flank;
           shapeState[flank].intensity = value;
           if (shapeState[flank].rated === false && value !== 0) {
             shapeState[flank].rated = true;
@@ -1719,6 +1726,7 @@ function render(container, topic, topicId, state, opts) {
     function applyDrag(e) {
       var pt = stagePoint(e);
       if (shape === "triangle") {
+        shadeFlank = drag.flank;
         var V = triVertices();
         var bary = barycentric(pt.x, pt.y, V);
         drag.outside = bary.outside;

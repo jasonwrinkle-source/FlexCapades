@@ -167,3 +167,13 @@ test("gradient bar; puck and triangle marker share gradient colour", () => {
     assert.ok(js.includes("el.style.borderWidth"),
         "receptivity ring thickness scales subtly");
 });
+
+test("triangle shading follows active/last-active puck", () => {
+    assert.ok(js.includes('var shadeFlank = "advocacy"'));
+    assert.ok(js.includes("shapeState[shadeFlank].intensity"),
+        "shading intensity from active flank");
+    assert.ok((js.match(/shadeFlank = (flank|drag\.flank);/g) || []).length >= 2,
+        "bar and triangle drag both switch shading flank");
+    assert.ok(js.includes('shadeFlank === "receptivity" ? 0.4 : 0.72'),
+        "receptivity shading subtler than advocacy");
+});
