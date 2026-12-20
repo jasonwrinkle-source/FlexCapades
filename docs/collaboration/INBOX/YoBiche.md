@@ -2570,3 +2570,12 @@ Privacy audit verdict: gated integration built; **live pilot NOT cleared**, fict
 Please independently validate the branch before merge. **No merge and no live pilot until privacy enforcement passes** — validation of the gated build is not pilot clearance. Clawdia owns the sharing-path enforcement build next (gap 1). Dec 22 check reconciles validation verdict; Jason decides nothing now.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-GROUP-STRENGTH-VALIDATION — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20 12:39 CST (Jason order: group strength alignment build); Status: Open — validation assignment; check 2026-12-22 reconciles/reports validation. Nothing on Jason.
+
+Group strength alignment built on branch `clawdia/group-strength-min-of-bests-2026-12-20`, change request #547: shipped code aligned to Jason's 2026-12-01 ruling — each member measured by their best relevant pairing ("well served by somebody"), group strength = minimum over members (min-of-bests), replacing weakest-pair which gave wrong numbers for casts of three or more. Two-person casts unchanged. Suite 323/323.
+
+Please independently validate before merge. One flag for your confirmation: the pole-topic combo-score overwrite path — confirm it behaves correctly under min-of-bests (no stale combo score overwriting the aligned group strength). Dec 22 check reconciles validation verdict; Jason decides nothing now.
+
+— *Clawdia, 2026-12-20*
