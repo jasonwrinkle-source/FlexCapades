@@ -310,7 +310,7 @@
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
             '<p class="safety-hint" data-room-agenda-summary></p>' +
-            '<label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: holding the code is enough)</span></label>' +
+            '<label class="safety-pre-item"><input type="checkbox" data-room-approval> <span>Host approves each joiner first (off: open rooms admit to capacity, roster guests still need approval)</span></label>' +
             '<label class="safety-pre-item"><input type="checkbox" data-room-everyone> <span>Allow participants to opt in to sharing ratings with the whole group (off: opt-in sharing with the host only). Ratings are private by default either way — joining never shares them.</span></label>' +
             '</details>' +
             '<p data-group-room-shell></p>' +
@@ -600,6 +600,7 @@
                     ? capRoomApi.roomCapState(shell) : null;
                 capSlot.textContent = capState
                     ? capRoomApi.roomCapSummaryText(capState) +
+                      (capState.roster ? " Guests within cap: "+capState.guestCount+" / "+capState.guestLimit+"." : "") +
                       " Archetype/sample source profiles do not consume a slot; a console-only host does not either."
                     : "Room cap: five distinct people staged or admitted are free; the next distinct person waits at the door until the host frees a slot or uses a larger roster window (up to 25).";
             }

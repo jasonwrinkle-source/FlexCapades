@@ -1534,22 +1534,17 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   hostId.apply(joinEnv, { name: "Jason", pub: { kty: "EC" }, profileUuid: idA.uuid, resumed: true });
   assert.strictEqual(Object.keys(hostId.members).length, 2, "rejoin creates no duplicate member");
   assert.strictEqual(hostId.members[seat1.id].share.audience, "group", "rejoin never resets consent");
-  // Same profile, second device: second seat, labelled, never merged.
+  // An ID without proof is a waiting connection, never a second seat.
   hostId.apply({ from: "guest-second-device", kind: "join" },
     { name: "Jason", pub: { kty: "EC" }, profileUuid: idA.uuid });
-  assert.strictEqual(Object.keys(hostId.members).length, 3, "second device is a visible second seat");
-  assert.strictEqual(room.duplicateProfileSeats(hostId).length, 1, "duplicate profile seats detected");
-  const label1 = room.memberLabel(hostId, hostId.members[seat1.id]);
-  const label2 = room.memberLabel(hostId, hostId.members["guest-second-device"]);
-  assert.notStrictEqual(label1, label2, "duplicate names get distinct seat labels");
-  assert.match(label1, /^Jason \(seat [A-Z0-9]{4}\)$/);
+  assert.strictEqual(hostId.members["guest-second-device"].admitted,false);
+  assert.strictEqual(hostId.admit("guest-second-device"),false);
+  assert.strictEqual(room.duplicateProfileSeats(hostId).length,0);
   const snap = room.buildParticipantsSnapshot(hostId);
-  assert.strictEqual(snap.admitted_count, 3);
-  assert.strictEqual(snap.distinct_profile_count, 1, "host has no uuid here; guest profile counted once");
-  assert.strictEqual(snap.duplicate_profile_seats, 1);
-  assert.ok(snap.addressable.includes(label1) && snap.addressable.includes(label2),
-    "facilitator sees seat labels, so ghosts can address the right phone");
-
+  assert.strictEqual(snap.admitted_count,2);
+  assert.strictEqual(snap.distinct_profile_count,1);
+  assert.strictEqual(snap.duplicate_profile_seats,0);
+  assert.deepStrictEqual(snap.addressable,["Jason"]);
 
   // ---- Room controls drawer + role/profile separation ----
   {
@@ -1829,7 +1824,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "held joiner gets addressed door state");
     assert.ok(!h.posts.some((x) => x.kind === "admit" && x.to === "seat-six"));
     // Duplicate same-ID second device: no extra slot, admitted.
-    join(h, "seat-one-phone", 1);
+    join(h, "seat-one-phone", 1, {_deviceFp:"deviceOne"});
+    assert.strictEqual(h.members["seat-one-phone"].admitted,false);
+    assert.strictEqual(h.admit("seat-one-phone"),true);
     assert.strictEqual(h.members["seat-one-phone"].admitted, true,
       "same profile ID second device consumes no second slot");
     assert.strictEqual(room.roomCapState(h).count, 5);
@@ -1852,11 +1849,18 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       staged(2, { roomCode: "CAP2" })]);
     h = capHost("CAP2");
     join(h, "s3", 3); join(h, "s4", 4); join(h, "s5", 5);
+    assert.strictEqual(h.admit("s3"),true);
+    assert.strictEqual(h.admit("s4"),true);
+    assert.strictEqual(h.admit("s5"),false,"guest allowance is inside cap");
+    assert.strictEqual(room.roomCapState(h).count,4);
+    room.savePreregistered([1,2,5].map(n=>staged(n,{roomCode:"CAP2"})));
+    join(h,"s5",5,{_deviceFp:"member5"});
+    assert.strictEqual(h.admit("s5"),true);
     assert.strictEqual(room.roomCapState(h).count, 5, "staged+admitted union");
     join(h, "s6", 6);
     assert.strictEqual(h.members.s6.admitted, false, "union cap holds next");
     // Staging/importing after joins over cap: nobody kicked, next held.
-    room.savePreregistered([1, 2, 7].map((n) => staged(n, { roomCode: "CAP2" })));
+    room.savePreregistered([1, 2, 5, 7].map((n) => staged(n, { roomCode: "CAP2" })));
     state = room.roomCapState(h);
     assert.strictEqual(state.over, true, "over-cap state surfaced");
     assert.strictEqual(h.members.s5.admitted, true, "nobody kicked when staging goes over");

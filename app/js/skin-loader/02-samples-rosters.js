@@ -271,6 +271,10 @@
     if (!allowEmpty && (!payload || typeof payload !== "object" || !payload.ratings || typeof payload.ratings !== "object")) return null;
     if (!allowEmpty && !Object.keys(payload.ratings).length) return null;
     var entry = JSON.parse(JSON.stringify(raw));
+    delete entry.roomExportBase;
+    delete entry.memberUpdated;
+    delete entry.detailsUpdated;
+    delete entry.lastSeen;
     if (!entry.payload || typeof entry.payload !== "object") entry.payload = { profileName: name, ratings: {} };
     if (!entry.payload.ratings || typeof entry.payload.ratings !== "object") entry.payload.ratings = {};
     entry.kind = "sample";
@@ -384,7 +388,8 @@
     var skin = currentSkinId();
     var locals = (api && typeof api.list === "function") ? (api.list(skin) || {}) : {};
     var samples = Object.keys(locals).map(function (k) {
-      var e = JSON.parse(JSON.stringify(locals[k]));
+      // Room updates are for this host/group. Export only the original copy.
+      var e = JSON.parse(JSON.stringify(locals[k].roomExportBase || locals[k]));
       delete e.local;
       /* Every pack entry carries identity/profileUuid (2026-12-16),
          including legacy local samples saved before identity. */

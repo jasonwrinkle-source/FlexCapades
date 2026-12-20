@@ -294,6 +294,11 @@
         if (m.profileUuid) return "uuid:" + String(m.profileUuid).toLowerCase();
         return "seat:" + String(id || m.id || "");
     }
+    // Interpolate down to whole guests between the approved tiers.
+    function guestLimit(cap) {
+        return Math.min(cap, cap <= 5 ? 2 : cap < 25 ? 2 + Math.floor((cap-5)*3/20)
+            : Math.min(20,5 + Math.floor((cap-25)/5)));
+    }
     function roomCapState(s, opts) {
         opts = opts || {};
         s = s || { members: {}, info: null, role: "host", code: "" };
@@ -320,7 +325,7 @@
             var m = s.members[id];
             if (!m || !m.admitted || m.consoleOnly) return;
             if (opts.replaceSeatId && id === opts.replaceSeatId) return;
-            var k = memberCapKey(id, m);
+            var k = !tokenMode && m.profileUuid ? "uuid:" + String(m.profileUuid).toLowerCase() : memberCapKey(id,m);
             /* In token mode an admitted member without a token is
                still one distinct person; count the seat rather than
                undercount after host transfer. */
@@ -338,8 +343,8 @@
             if (candidate.consoleOnly) {
                 allowed = true; alreadyCounted = true;
             } else {
-                if (candidate.capToken) candidateKey = "token:" + candidate.capToken;
-                else if (candidate.entryId) {
+                if (tokenMode && candidate.capToken) candidateKey = "token:" + candidate.capToken;
+                else if (!candidate.profileUuid && candidate.entryId) {
                     var claimed = staged.filter(function (e) {
                         return e && e.entryId === candidate.entryId;
                     })[0];
@@ -353,7 +358,22 @@
                 allowed = alreadyCounted || count < entitlement.cap;
             }
         }
+        var roster = stagedKeys.length > 0;
+        var guestKeys = new Set();
+        Object.keys(s.members || {}).forEach(function (id) {
+            var m = s.members[id];
+            if (!m.admitted || m.consoleOnly || id === opts.replaceSeatId || id === s.hostId || id === s.me) return;
+            var key = !tokenMode && m.profileUuid ? "uuid:"+String(m.profileUuid).toLowerCase() : memberCapKey(id,m);
+            if (roster && stagedKeys.indexOf(key)<0) guestKeys.add(key);
+        });
+        var guest = !!(candidate && roster && (!s.hostId || candidate.seatId!==s.hostId) && stagedKeys.indexOf(candidateKey)<0);
+        var limit = guestLimit(entitlement.cap);
+        var reason = allowed ? "" : "room-full";
+        if (allowed && guest && !guestKeys.has(candidateKey) && guestKeys.size >= limit) {
+            allowed = false; reason = "guest-limit";
+        }
         return {
+            roster:roster, guest:guest, guestLimit:limit, guestCount:guestKeys.size,
             cap: entitlement.cap, tier: entitlement.tier,
             label: entitlement.label || "", freeCap: entitlement.freeCap,
             windowCap: entitlement.windowCap, buyUrl: entitlement.buyUrl,
@@ -366,12 +386,49 @@
             slotsOpen: Math.max(0, entitlement.cap - count),
             candidateKey: candidateKey, alreadyCounted: alreadyCounted,
             allowed: allowed,
-            reason: allowed ? "" : "room-full"
+            reason: reason
         };
     }
     function roomCapGate(s, candidate, opts) {
         return roomCapState(s, Object.assign({}, opts || {},
             { candidate: candidate || {} }));
+    }
+    function admissionGate(s,id,replace) {
+        var m = s.members[id];
+        var gate = roomCapGate(s,{profileUuid:m.profileUuid,seatId:id,capToken:m.capToken},
+            replace ? {replaceSeatId:id} : {});
+        var same = Object.keys(s.members).some(function (other) {
+            var peer = s.members[other];
+            return other !== id && peer.admitted && !peer.consoleOnly && peer.profileUuid && m.profileUuid &&
+                peer.profileUuid.toLowerCase() === m.profileUuid.toLowerCase();
+        });
+        var known = m.profileUuid && loadProfileDevices()[m.profileUuid];
+        var protectedId = same || (gate.roster && !gate.guest) || !!(known && known.length);
+        if (gate.allowed && (gate.roster || same) && (!UUID_RE.test(m.profileUuid || "") || m.unnamed ||
+                m.consoleOnly || isGenericRoomName(m.name) || m.name === "(joining…)")) {
+            gate.allowed=false; gate.reason="named-profile-required";
+        }
+        if (gate.allowed && protectedId && m.authority !== "enrolled" &&
+                !(m.deviceFp && m.authority === "new-device")) {
+            gate.allowed=false; gate.reason="enrollment-required";
+        }
+        gate.manual = gate.guest || (protectedId && m.authority !== "enrolled");
+        return gate;
+    }
+    function inviteRosterMember(s,id) {
+        var m=s && s.members[id];
+        if (!m || s.role!=="host" || s.inheritedHost || !m.deviceFp || !UUID_RE.test(m.profileUuid || "") ||
+            m.consoleOnly || m.veil || !m.name) return false;
+        var gate=admissionGate(s,id,false);
+        if (!gate.guest || (!gate.allowed && gate.reason!=="guest-limit")) return false;
+        var list=loadPreregistered();
+        list.push({profileUuid:m.profileUuid,name:m.name,roomCode:s.code,sourceClass:"individual"});
+        savePreregistered(list);
+        if (admissionGate(s,id,false).guest) return false;
+        s.info.expectedGroup=publicExpectedGroup(loadPreregisteredForRoom(s.code));
+        syncRoomCapTokens(s).then(function () { return refreshRoomCap(s,{info:true}); }).catch(function () {});
+        s.onChange();
+        return true;
     }
     function roomCapSummaryText(state) {
         if (!state) return "";
@@ -473,13 +530,8 @@
             if (opts.info && s.info) jobs.push(s.post("info", s.info).catch(function () {}));
             state.waitingIds.forEach(function (id) {
                 var m = s.members[id];
-                var gate = roomCapGate(s, { profileUuid: m.profileUuid,
-                    consoleOnly: !!m.consoleOnly, seatId: id,
-                    entryId: m.prereg && m.prereg.entryId,
-                    capToken: m.capToken || null });
-                m.waitingReason = gate.allowed
-                    ? (s.info && s.info.approval ? "approval" : m.waitingReason || "approval")
-                    : "room-full";
+                var gate = admissionGate(s,id,false);
+                m.waitingReason = gate.reason || (gate.guest ? "guest-approval" : "approval");
                 jobs.push(postDoorState(s, id, {
                     waiting: true, waitingReason: m.waitingReason,
                     roomCap: { cap: gate.cap, tier: gate.tier,
@@ -491,12 +543,13 @@
     }
     function syncRoomCapTokens(s) {
         if (!s || s.role !== "host") return Promise.resolve(null);
+        if (s.inheritedHost) return Promise.resolve((s.info.roomCap||{}).stagedTokens||[]);
         var state = syncRoomCapInfo(s);
         var keys = state.stagedKeys.slice();
         return Promise.all(keys.map(function (k) {
             return sha256Hex(String(s.code || "") + "|" + k);
         })).then(function (tokens) {
-            if (s.info && s.info.roomCap) s.info.roomCap.stagedTokens = tokens;
+            if (s.info && s.info.roomCap && !s.inheritedHost) s.info.roomCap.stagedTokens = tokens;
             return tokens;
         }).catch(function () { return null; });
     }
@@ -652,6 +705,8 @@
         if (!s || s.role !== "host" || memberId === s.me) return null;
         var m = s.members && s.members[memberId];
         if (!m || !m.profile || m.veil || m.consoleOnly) return null;
+        // A temporary visitor is never imported into the host's profile library.
+        if (s.members[memberId] && admissionGate(s,memberId,false).guest) return null;
         var consent = normalizeShareConsent(m.share, s.info);
         if (consent.veiled || consent.audience === "private") return null;
         if (!shareRecipientAllows(s, memberId, consent)) return null;
@@ -1218,7 +1273,7 @@
         var admitted = Object.keys(s.members || {}).filter(function (id) {
             // Console-only seats run the room; rating participants
             // form subgroups (host person joins from their phone).
-            return s.members[id] && s.members[id].admitted && !s.members[id].consoleOnly;
+            return s.members[id] && s.members[id].admitted && !s.members[id].consoleOnly && ratingSurface(s,id)===id;
         });
         if (!admitted.length) return null;
         var staged = opts.stagedPlan ? normalizeStagedGroupPlan(opts.stagedPlan)
@@ -1398,7 +1453,7 @@
         var admitted = Object.keys(s.members || {}).filter(function (id) {
             // Console-only seats run the room; rating participants
             // form subgroups (host person joins from their phone).
-            return s.members[id] && s.members[id].admitted && !s.members[id].consoleOnly;
+            return s.members[id] && s.members[id].admitted && !s.members[id].consoleOnly && ratingSurface(s,id)===id;
         });
         function seat(id) {
             var m = s.members[id];
@@ -3793,8 +3848,8 @@
        that profile (host Approve/Enroll, or QR authenticate from an
        authenticated copy). The profile ID alone never syncs: anyone
        holding a shared copy carries the ID. Sync rides the room as
-       pairwise-sealed "profile-sync" envelopes between the host hub
-       and an enrolled same-profile seat. Per topic, each change
+       pairwise-sealed "profile-sync" envelopes between enrolled
+       same-profile devices. Per topic, each change
        carries its timestamp and the timestamp it replaced
        (prevTs): a descendant change applies (newest wins along the
        chain); two changes that both moved away from the same base
@@ -3895,8 +3950,7 @@
             var store = window.FlexcapadesStore;
             if (store && typeof store.findProfileByUuid === "function") {
                 return store.findProfileByUuid(uuid,
-                    { skin: skin || undefined, includeSamples: true }) ||
-                    store.findProfileByUuid(uuid, { includeSamples: true });
+                    { skin: skin || undefined, includeSamples: false });
             }
         } catch (e) { /* no local copy */ }
         return null;
@@ -3917,6 +3971,142 @@
             return true;
         } catch (e) { return false; }
     }
+    // Transport addresses stay distinct for pairwise delivery. Only one
+    // address represents each identity in participant views and tallies.
+    function ratingSurface(s,id) {
+        var m=s.members[id];
+        if (!m || !m.profileUuid || !m.admitted || m.consoleOnly) return id;
+        var peers=Object.keys(s.members).filter(function (key) {
+            var other=s.members[key];
+            return other.admitted && !other.consoleOnly && other.profileUuid &&
+                other.profileUuid.toLowerCase()===m.profileUuid.toLowerCase();
+        });
+        return peers.find(function (key) { return s.members[key].activeSurface; }) ||
+            peers.find(function (key) { return key===s.hostId || s.members[key].authority==="enrolled"; }) || peers[0] || id;
+    }
+    function surfaceNotice(s) {
+        var active=ratingSurface(s,s.me);
+        return active===s.me ? "" : "Rating moved to device "+active.slice(-5)+
+            ". Observing here. Rate on this device to take over.";
+    }
+    function claimSurface(s,id,uuid) {
+        var m=s.members[id];
+        if (s.role!=="host" || !m || !m.admitted || m.consoleOnly || m.veil ||
+            !uuid || uuid!==m.profileUuid || (id!==s.me && m.authority!=="enrolled")) return false;
+        var prior=ratingSurface(s,id);
+        Object.keys(s.members).forEach(function (key) {
+            var other=s.members[key];
+            if (other.admitted && other.profileUuid===uuid) other.activeSurface=key===id;
+        });
+        if (prior!==id) {
+            s.broadcastRoster().catch(function () {});
+            s.onChange();
+        }
+        return true;
+    }
+    function packMember(s,uuid) {
+        if (!uuid || s.inheritedHost || s.role!=="host") return null;
+        var staged=loadPreregisteredForRoom(s.code).find(function (row) {
+            return row.profileUuid===uuid && stagedEntryCountsAsIndividual(row);
+        });
+        var api=typeof window!=="undefined" && window.SX && window.SX.SX_LOCAL_SAMPLES;
+        var skin=syncSkinOf(s);
+        if (!staged || !skin || !api || !api.list) return null;
+        var rows=Object.values(api.list(skin)||{}).filter(function (row) {
+            return row && row.rosterKey && (!staged.rosterKey || row.rosterKey===staged.rosterKey) &&
+                (row.profileUuid || (row.identity && row.identity.id))===uuid && row.payload;
+        });
+        return rows.length===1 ? {api:api,skin:skin,row:rows[0]} : null;
+    }
+    function sharedPackRating(value) {
+        if (value==null) return true;
+        if (typeof value!=="object") return true;
+        if (value.private || value.veiled || value.veil || value.visibility==="private" ||
+            value.audience==="private") return false;
+        return Object.keys(value).every(function (key) {
+            return !["__proto__","prototype","constructor"].includes(key) && sharedPackRating(value[key]);
+        });
+    }
+    // Only the authenticated pairwise snapshot can update a staged pack.
+    // Never import the device-sync cache, a group edit or a name match.
+    function applyPackUpdate(s,id,msg) {
+        var m=s.members[id], consent=normalizeShareConsent(msg.share,s.info);
+        if (s.role!=="host" || !m || !m.admitted || m.consoleOnly || m.veil ||
+            m.authority!=="enrolled" || !m.profileUuid || msg.profileUuid!==m.profileUuid ||
+            msg.skin!==syncSkinOf(s) || !shareRecipientAllows(s,id,consent) ||
+            !Number.isSafeInteger(msg.at) || msg.at<=0 || !Array.isArray(msg.entries)) return false;
+        var known=normalizeShareConsent(m.share,s.info);
+        if (consent.seq<known.seq || (known.seq && consent.seq===known.seq &&
+            (consent.audience!==known.audience || consent.scope!==known.scope ||
+             consent.detailFields.some(function (f) {return !known.detailFields.includes(f);})))) return false;
+        var match=packMember(s,m.profileUuid);
+        if (!match) return false;
+        var row=cloneJson(match.row), data=row.payload;
+        // A host/group share is not permission to publish. Preserve the
+        // pre-session export independently of the host's local reference.
+        if (!row.roomExportBase) row.roomExportBase=cloneJson(match.row);
+        var times=row.memberUpdated || {}, changed=false;
+        data.ratings=data.ratings || {};
+        msg.entries.forEach(function (entry) {
+            var tid=entry && entry.topicId;
+            if (!tid || !/^[a-zA-Z0-9_.:-]+$/.test(tid) || tid in Object.prototype ||
+                !shareScopeAllows(s,consent,tid) || !sharedPackRating(entry.rating) ||
+                !Number.isSafeInteger(entry.ts) || entry.ts<0) return;
+            var previous=Number(times[tid] || (data.ratings[tid] && data.ratings[tid].updatedAt) || 0);
+            if (entry.ts<=previous && (entry.ts!==0 || tid in times || tid in data.ratings || entry.rating==null)) return;
+            if (entry.rating==null) delete data.ratings[tid];
+            else data.ratings[tid]=cloneJson(entry.rating);
+            times[tid]=entry.ts;
+            changed=true;
+        });
+        if (msg.details && msg.at>Number(row.detailsUpdated||0)) {
+            var raw=msg.details;
+            var details=sanitizeProfileDetails(Object.assign({},raw,raw.basics,raw.ageLocation),consent.detailFields);
+            if (details.about) data.aboutMe=row.about=details.about;
+            if (details.basics) Object.assign(data,details.basics);
+            if (details.ageLocation) Object.assign(data,details.ageLocation);
+            ["labels","terms","contact"].forEach(function (k) {if (details[k]) data[k]=details[k];});
+            if (Object.keys(details).length) {row.detailsUpdated=msg.at; changed=true;}
+        }
+        if (!changed && row.lastSeen>=msg.at) return false;
+        row.lastSeen=Math.max(Number(row.lastSeen)||0,msg.at);
+        row.memberUpdated=times;
+        row.count=Object.keys(data.ratings).length;
+        return !!match.api.save(match.skin,row);
+    }
+    function sendPackUpdate(s,consent,ratings) {
+        var self=s.members[s.me], uuid=s.profileUuid, skin=syncSkinOf(s);
+        if (!self || !self.packMember || !uuid || self.authority!=="enrolled" || s.veil ||
+            !s.admitted || consent.audience==="private" || consent.veiled) return Promise.resolve();
+        var bridge=defaultPreregBridge(), pid=ownProfileId();
+        if (!bridge || !pid || ownProfileIdentity().uuid!==uuid) return Promise.resolve();
+        return Promise.resolve().then(async function () {
+            var allowed=new Set(bridge.veilAllowedTopicIds(pid));
+            var entries=syncEntriesFor(ratings,loadSyncMeta(uuid,skin)).filter(function (e) {
+                return allowed.has(e.topicId) && shareScopeAllows(s,consent,e.topicId) &&
+                    sharedPackRating(e.rating) && (e.rating!=null || e.ts>0);
+            });
+            var key=await pairwiseKey(s.pair.privateKey,directPeer(s,s.hostId));
+            var at=Date.now();
+            for (var i=0;i<Math.max(1,entries.length);i+=25) {
+                if (s!==ui.session || s.veil || uuid!==s.profileUuid ||
+                    JSON.stringify(normalizeShareConsent(s.share,s.info))!==JSON.stringify(consent)) return;
+                await s.post("profile-sync",{packUpdate:true,profileUuid:uuid,skin:skin,at:at,
+                    share:consent,details:i===0 ? ownProfileDetails(consent) : null,
+                    entries:entries.slice(i,i+25)},s.hostId,key);
+            }
+        }).catch(function () {status("Roster update unavailable. Your local ratings are unchanged.",true);});
+    }
+    function syncPeers(s,uuid) {
+        var me=s.members[s.me];
+        if (!uuid || s.profileUuid!==uuid || s.veil || !me || me.consoleOnly ||
+            !me.admitted || me.authority!=="enrolled" || me.profileUuid!==uuid) return [];
+        return Object.keys(s.members).filter(function (id) {
+            var m=s.members[id];
+            return id!==s.me && m.admitted && !m.consoleOnly && !m.veil &&
+                m.authority==="enrolled" && m.profileUuid===uuid;
+        });
+    }
     function sendProfileSync(s, toSeatId, uuid, entries) {
         if (!s || !toSeatId || toSeatId === s.me || !entries.length) {
             return Promise.resolve({ ok: true, sent: 0 });
@@ -3929,7 +4119,9 @@
         var chain = Promise.resolve();
         chunks.forEach(function (part) {
             chain = chain.then(function () {
-                return pairwiseKey(s.pair.privateKey, pub).then(function (k) {
+                if (!syncPeers(s,uuid).includes(toSeatId)) return;
+                return pairwiseKey(s.pair.privateKey, directPeer(s,toSeatId)).then(function (k) {
+                    if (!syncPeers(s,uuid).includes(toSeatId)) return;
                     return s.post("profile-sync", { profileUuid: uuid,
                         skin: syncSkinOf(s), entries: part }, toSeatId, k);
                 });
@@ -3938,66 +4130,45 @@
         return chain.then(function () { return { ok: true, sent: entries.length }; })
             .catch(function () { return { ok: false, error: "sync-send-failed" }; });
     }
-    /* Full exchange with one enrolled same-profile seat (host hub
-       sends its loaded copy; a client sends its own profile). */
-    function exchangeProfileSync(s, seatId) {
-        if (!s || s.veil) return Promise.resolve({ ok: true, sent: 0 });
-        var uuid = null;
-        if (s.role === "host") {
-            var m = s.members[seatId];
-            if (!m || !m.admitted || m.authority !== "enrolled" || !m.profileUuid) {
-                return Promise.resolve({ ok: true, sent: 0 });
-            }
-            uuid = m.profileUuid;
-        } else {
-            /* Client syncs only once the host roster says this
-               device is enrolled for the profile. */
-            var selfSeat = s.members[s.me];
-            if (!s.admitted || seatId !== s.hostId ||
-                !selfSeat || selfSeat.authority !== "enrolled") {
-                return Promise.resolve({ ok: true, sent: 0 });
-            }
-            uuid = s.profileUuid || (ownProfileIdentity() || {}).uuid || null;
-        }
-        if (!uuid) return Promise.resolve({ ok: true, sent: 0 });
-        var skin = syncSkinOf(s);
-        var local = localRatingsForUuid(uuid, skin);
-        if (!local) return Promise.resolve({ ok: true, sent: 0 });
-        return sendProfileSync(s, seatId, uuid,
-            syncEntriesFor(local.ratings, loadSyncMeta(uuid, skin)));
+    // A host's reference copy cannot update the member's own devices.
+    function exchangeProfileSync(s,seatId) {
+        var uuid=s && s.profileUuid;
+        if (!s || !syncPeers(s,uuid).includes(seatId)) return Promise.resolve({ok:true,sent:0});
+        var skin=syncSkinOf(s), local=localRatingsForUuid(uuid,skin);
+        if (!local) return Promise.resolve({ok:true,sent:0});
+        return sendProfileSync(s,seatId,uuid,syncEntriesFor(local.ratings,loadSyncMeta(uuid,skin)));
     }
-    function broadcastSyncEntry(s, uuid, topicId, rating, stamp) {
+    function broadcastSyncEntry(s,uuid,topicId,rating,stamp) {
         if (!s || s.veil || !uuid || !stamp) return;
-        var entry = { topicId: topicId, rating: rating == null ? null : cloneJson(rating),
-            ts: stamp.ts, prevTs: stamp.prevTs, device: stamp.device };
-        if (s.role === "host") {
-            Object.keys(s.members || {}).forEach(function (id) {
-                var m = s.members[id];
-                if (id !== s.me && m.admitted && m.authority === "enrolled" &&
-                    m.profileUuid === uuid) {
-                    sendProfileSync(s, id, uuid, [entry]);
-                }
-            });
-        } else if (s.admitted && s.hostId && s.members[s.me] &&
-                   s.members[s.me].authority === "enrolled") {
-            sendProfileSync(s, s.hostId, uuid, [entry]);
+        var peers=syncPeers(s,uuid);
+        if (!peers.length) return;
+        var entry={topicId:topicId,rating:rating==null ? null : cloneJson(rating),
+            ts:stamp.ts,prevTs:stamp.prevTs,device:stamp.device};
+        peers.forEach(function (id) {sendProfileSync(s,id,uuid,[entry]);});
+        if (s.role==="host") claimSurface(s,s.me,uuid);
+        else {
+            var claimSeq=++s.surfaceSeq;
+            Promise.resolve().then(async function () {
+                var key=await pairwiseKey(s.pair.privateKey,directPeer(s,s.hostId));
+                if (!syncPeers(s,uuid).length) return;
+                // No topic, value or profile contents go to the room controller.
+                await s.post("profile-sync",{profileUuid:uuid,skin:syncSkinOf(s),
+                    ratingClaim:true,seq:claimSeq},s.hostId,key);
+            }).catch(function () {status("Could not confirm rating device.",true);});
         }
     }
-    function acceptProfileSync(s, fromSeatId, msg) {
-        if (!s || !msg || !msg.profileUuid || s.veil) return false;
-        var uuid = String(msg.profileUuid);
-        if (s.role === "host") {
-            var m = s.members[fromSeatId];
-            /* Only an enrolled device syncs: ID alone is not authority. */
-            if (!m || !m.admitted || m.authority !== "enrolled" ||
-                m.profileUuid !== uuid) return false;
-        } else {
-            if (fromSeatId !== s.hostId) return false;
-            var own = s.profileUuid || (ownProfileIdentity() || {}).uuid || null;
-            if (!own || own !== uuid) return false;
+    function acceptProfileSync(s,fromSeatId,msg) {
+        if (!s || !msg || !msg.profileUuid || msg.skin!==syncSkinOf(s)) return false;
+        var uuid=String(msg.profileUuid),m=s.members[fromSeatId];
+        if (!m || !m.admitted || m.authority !== "enrolled" ||
+                m.profileUuid !== uuid || m.veil || m.consoleOnly) return false;
+        if (msg.ratingClaim) {
+            if (s.role!=="host" || !Number.isSafeInteger(msg.seq) || msg.seq<=(m.surfaceSeq||0)) return false;
+            m.surfaceSeq=msg.seq;
+            return claimSurface(s,fromSeatId,uuid);
         }
-        var skin = syncSkinOf(s);
-        var local = localRatingsForUuid(uuid, skin);
+        if (!syncPeers(s,uuid).includes(fromSeatId)) return false;
+        var skin=syncSkinOf(s),local=localRatingsForUuid(uuid,skin);
         if (!local) return false;
         var merged = mergeSyncEntries(local.ratings, loadSyncMeta(uuid, skin), msg.entries);
         if (merged.applied.length) applySyncedRatings(uuid, skin, merged.ratings);
@@ -4079,6 +4250,7 @@
 
     /* ---------- room session ---------- */
     function Session(role) {
+        this.surfaceSeq = Date.now();
         this.role = role;               // "host" | "client"
         this.me = randId(role === "host" ? "host" : "guest");
         this.seq = 0;
@@ -4273,6 +4445,15 @@
             if (env.kind !== "join") return msg;
             return verifyProfileClaim(self.code, env.from, msg).then(function (fp) {
                 msg._deviceFp = fp;
+                // Recompute inherited roster membership locally. Never trust
+                // a token supplied by a joining phone.
+                delete msg._roomToken;
+                if (self.inheritedHost && msg.profileUuid) {
+                    return capTokenForKey(self,"uuid:"+String(msg.profileUuid).toLowerCase()).then(function (token) {
+                        msg._roomToken=token;
+                        return msg;
+                    });
+                }
                 return msg;
             });
         }).then(function (msg) {
@@ -4341,9 +4522,16 @@
                 var wasAdmittedSeat = !!m.admitted;
                 var priorUuid = m.profileUuid || null;
                 var priorConsole = !!m.consoleOnly;
+                // A reconnect may refresh a key but cannot silently swap identities.
+                if (this.role === "host" && wasAdmittedSeat && env.from !== this.me &&
+                    ((priorUuid && msg.profileUuid && priorUuid !== msg.profileUuid) ||
+                     (m.deviceFp && m.deviceFp !== msg._deviceFp))) return;
                 m._joinedOnce = true;
+                m.unnamed = !String(msg.name || "").trim();
                 m.name = msg.name || m.name || "Guest";
                 if (msg.pub) m.pub = msg.pub;
+                if (m.profileUuid!==msg.profileUuid) m.capToken=null;
+                if (this.inheritedHost && msg._roomToken) m.capToken=msg._roomToken;
                 m.consoleOnly = !!msg.consoleOnly;
                 if (m.consoleOnly) {
                     m.profileUuid = null;
@@ -4380,7 +4568,8 @@
                     entryId: match.entry ? match.entry.entryId : null,
                     entryName: match.entry ? match.entry.name : null,
                     warning: match.warning || "" };
-                if (this.role === "host" && match.status === "bound" && match.entry) {
+                if (this.role === "host" && m.authority==="enrolled" && match.status === "bound" && match.entry &&
+                    match.entry.profileUuid===m.profileUuid) {
                     var saved = loadPreregistered().map(function (e) {
                         if (e.entryId === match.entry.entryId) {
                             e.boundSeatId = env.from;
@@ -4400,24 +4589,20 @@
                 // consent and never creates a second member.
                 if (m.veil) clearSharedMember(m);
                 if (this.role === "host" && env.from !== this.me) {
-                    var capCandidate = { profileUuid: m.profileUuid,
-                        consoleOnly: !!m.consoleOnly, seatId: env.from,
-                        entryId: (match.entry && match.entry.entryId) ||
-                            msg.preregEntryId || null };
-                    var capGate = roomCapGate(this, capCandidate,
-                        wasAdmittedSeat ? { replaceSeatId: env.from } : {});
+                    var capGate = admissionGate(this,env.from,wasAdmittedSeat);
                     var capKey = capGate.candidateKey ||
                         (m.profileUuid ? "uuid:" + String(m.profileUuid).toLowerCase()
                             : "seat:" + env.from);
                     var selfSession = this;
-                    capTokenForKey(this, capKey).then(function (tok) {
-                        if (tok && selfSession.members[env.from]) {
+                    var joiningUuid=m.profileUuid;
+                    if (!this.inheritedHost || !m.capToken) capTokenForKey(this, capKey).then(function (tok) {
+                        if (tok && selfSession.members[env.from] === m && joiningUuid===m.profileUuid && !m.capBlockedIdentity) {
                             selfSession.members[env.from].capToken = tok;
                             if (selfSession.members[env.from].admitted)
                                 selfSession.broadcastRoster().catch(function () {});
                         }
                     });
-                    if (wasAdmittedSeat && !capGate.allowed) {
+                    if (wasAdmittedSeat && !capGate.allowed && (priorUuid!==m.profileUuid || priorConsole!==m.consoleOnly)) {
                         /* Identity switch on an admitted seat that
                            would add a distinct person over cap:
                            keep the prior identity, kick nobody. */
@@ -4432,18 +4617,18 @@
                             .catch(function () {});
                     } else if (!capGate.allowed) {
                         m.admitted = false;
-                        m.waitingReason = "room-full";
+                        m.waitingReason = capGate.reason;
                         postDoorState(this, env.from, { waiting: true,
-                            waitingReason: "room-full",
+                            waitingReason: capGate.reason,
                             roomCap: { cap: capGate.cap, tier: capGate.tier,
-                                count: capGate.count, full: true,
+                                count: capGate.count, full: capGate.full,
                                 over: capGate.over } }).catch(function () {});
-                    } else if (this.info && !this.info.approval) {
+                    } else if (this.info && !this.info.approval && !capGate.manual) {
                         this.admit(env.from);
                     } else {
-                        m.waitingReason = "approval";
+                        m.waitingReason = capGate.guest ? "guest-approval" : "approval";
                         postDoorState(this, env.from, { waiting: true,
-                            waitingReason: "approval" }).catch(function () {});
+                            waitingReason: m.waitingReason }).catch(function () {});
                     }
                     syncRoomCapInfo(this);
                 } else if (env.from === this.hostId) {
@@ -4507,15 +4692,26 @@
                     var self = this;
                     var newlyAdmitted = [];
                     if (msg.hostAssignment) applyHostAssignment(self, msg.hostAssignment);
+                    if (msg.completeRoster && Array.isArray(msg.members)) {
+                        var liveIds=new Set(msg.members.map(function (entry) {return entry.id;}));
+                        Object.keys(self.members).forEach(function (id) {
+                            if (id!==self.me && self.members[id].admitted && !liveIds.has(id)) {
+                                delete self.members[id];
+                                if (self.directPins) self.directPins.delete(id);
+                            }
+                        });
+                    }
                     (msg.members || []).forEach(function (r) {
                         var mm = self.member(r.id);
                         if (r.admitted && !mm.admitted && r.id !== self.me) newlyAdmitted.push(r.id);
                         mm.name = r.name; mm.admitted = r.admitted; mm.veil = !!r.veil;
+                        mm.packMember = !!r.packMember;
+                        mm.activeSurface = !!r.activeSurface;
                         mm.cohost = !!r.cohost;
                         mm.consoleOnly = !!r.consoleOnly;
                         if (r.pub) mm.pub = r.pub;
                         mm.profileUuid = mm.consoleOnly ? null : (r.profileUuid || mm.profileUuid || null);
-                        if (r.authority) mm.authority = r.authority;
+                        if (r.authority || r.veil || r.consoleOnly) mm.authority = r.authority || "none";
                         if (r.prereg) mm.prereg = r.prereg;
                         if (r.capToken) mm.capToken = r.capToken;
                         mm.waitingReason = r.waitingReason || null;
@@ -4545,10 +4741,16 @@
                         this.onNewAdmitted(newlyAdmitted);
                     }
                     var selfSeat = this.members[this.me];
-                    if (selfSeat && selfSeat.admitted &&
-                        selfSeat.authority === "enrolled" && !this._syncExchanged) {
-                        this._syncExchanged = true;
-                        exchangeProfileSync(this, this.hostId);
+                    if (selfSeat && selfSeat.admitted && selfSeat.authority==="enrolled") {
+                        var peers=syncPeers(self,self.profileUuid);
+                        peers.forEach(function (key) {
+                            if (!(self.syncedPeers||[]).includes(key)) exchangeProfileSync(self,key);
+                        });
+                        self.syncedPeers=peers;
+                    }
+                    if (selfSeat && selfSeat.admitted && selfSeat.packMember && !this._packOffered && this.share) {
+                        this._packOffered=true;
+                        sendPackUpdate(this,normalizeShareConsent(this.share,this.info),ownSharedRatings(this,this.share));
                     }
                     if (selfSeat && selfSeat.admitted && !this._shareSentOnAdmit &&
                         this.share && this.share.audience !== "private" &&
@@ -4693,6 +4895,7 @@
                       profileShare.scope !== priorShare.scope))) break;
                 if (!shareRecipientAllows(this, env.from, profileShare)) break;
                 var incoming = msg.profile && typeof msg.profile === "object" ? msg.profile : {};
+                if (incoming.uuid && m.profileUuid && incoming.uuid!==m.profileUuid) break;
                 var incomingRatings = incoming.ratings && typeof incoming.ratings === "object"
                     ? incoming.ratings : {};
                 var filtered = {};
@@ -4714,7 +4917,7 @@
                     fullName: incoming.fullName || m.name,
                     uuid: incoming.uuid || m.profileUuid || null,
                     ratings: mergedRatings };
-                if (incoming.uuid && !m.profileUuid) m.profileUuid = incoming.uuid;
+                // Only the signed join path can assign a participant identity.
                 m.details = sanitizeProfileDetails(incoming.details, profileShare.detailFields);
                 Object.keys(filtered).forEach(function (tid) {
                     m.ratings[tid] = cloneJson(filtered[tid]);
@@ -4726,6 +4929,7 @@
                 break;
             }
             case "profile-sync":
+                if (msg.packUpdate) { applyPackUpdate(this,env.from,msg); break; }
                 acceptProfileSync(this, env.from, msg);
                 break;
             case "nudge": {
@@ -4877,7 +5081,7 @@
                     }
                 } else if (msg.action === "admit") {
                     var target = this.members[msg.who];
-                    if (target && !target.admitted) this.admit(msg.who);
+                    if (target && !target.admitted && !admissionGate(this,msg.who,false).manual) this.admit(msg.who);
                 } else if (msg.action === "facilitator_mode") {
                     if (FACILITATOR_MODES[msg.mode]) setFacilitatorMode(msg.mode);
                 }
@@ -5167,20 +5371,17 @@
     Session.prototype.admit = function (id) {
         var m = this.member(id);
         if (this.role === "host" && id !== this.me && !m.admitted) {
-            var gate = roomCapGate(this, { profileUuid: m.profileUuid,
-                consoleOnly: !!m.consoleOnly, seatId: id,
-                entryId: m.prereg && m.prereg.entryId,
-                capToken: m.capToken || null });
+            var gate = admissionGate(this,id,false);
             if (!gate.allowed) {
-                m.waitingReason = "room-full";
+                m.waitingReason = gate.reason;
                 syncRoomCapInfo(this);
                 postDoorState(this, id, { waiting: true,
-                    waitingReason: "room-full",
+                    waitingReason: gate.reason,
                     roomCap: { cap: gate.cap, tier: gate.tier,
-                        count: gate.count, full: true, over: gate.over } })
+                        count: gate.count, full: gate.full, over: gate.over } })
                     .catch(function () {});
                 this.broadcastRoster().catch(function () {});
-                status("Room full at " + gate.cap + " — " +
+                status(gate.reason!=="room-full" ? "Still waiting: " + gate.reason.replace(/-/g," ") : "Room full at " + gate.cap + " — " +
                     (m.name || "that person") +
                     " is waiting at the door. Nobody was kicked out. " +
                     "Remove someone, use a larger roster, or leave them waiting.");
@@ -5225,6 +5426,9 @@
             var m = this.members[id];
             return { id: id, name: m.name, admitted: !!m.admitted,
                 veil: !!m.veil, consoleOnly: !!m.consoleOnly,
+                packMember: !m.veil && m.admitted && m.authority==="enrolled" &&
+                    !!packMember(this,m.profileUuid),
+                activeSurface: !m.veil && ratingSurface(this,id)===id,
                 cohost: assignment.cohostSeatIds.indexOf(id) >= 0,
                 profileUuid: m.veil || m.consoleOnly ? null : (m.profileUuid || null),
                 pub: m.pub || null,
@@ -5243,7 +5447,7 @@
             full: state.full, over: state.over,
             waitingCount: waiting.length };
         var self = this;
-        return this.post("roster", { members: admitted,
+        return this.post("roster", { completeRoster:true, members: admitted,
             hostAssignment: cloneJson(assignment), roomCap: cap })
             .then(function () {
                 /* Waiting identities go only to checked co-hosts,
@@ -5251,7 +5455,7 @@
                 return Promise.all(assignment.cohostSeatIds.map(function (id) {
                     if (!self.members[id] || !self.members[id].admitted)
                         return null;
-                    return self.post("roster", { members: admitted,
+                    return self.post("roster", { completeRoster:true, members: admitted,
                         waiting: waiting,
                         hostAssignment: cloneJson(assignment),
                         roomCap: cap }, id).catch(function () {});
@@ -6238,7 +6442,7 @@
         var name = String(m.name || "Guest");
         var dup = Object.keys(s.members || {}).some(function (id) {
             var o = s.members[id];
-            return o && o !== m && o.admitted && !o.veil &&
+            return o && o !== m && o.admitted && !o.veil && (!m.profileUuid || o.profileUuid!==m.profileUuid) &&
                 String(o.name || "").trim().toLowerCase() === name.trim().toLowerCase();
         });
         if (!dup) return name;
@@ -6642,6 +6846,16 @@
         var identity = syncOwnIdentity(s);
         var self = s.member(s.me);
         self.name = s.name; self.consoleOnly = !on;
+        if (s.role==="host" && on && s.profileUuid) {
+            var selectedUuid=s.profileUuid;
+            thisDeviceEnrolled(selectedUuid).then(function (verified) {
+                if (!verified || s!==ui.session || s.profileUuid!==selectedUuid || self.consoleOnly) return;
+                self.authority="enrolled";
+                s.broadcastRoster().then(function () {
+                    syncPeers(s,selectedUuid).forEach(function (id) {exchangeProfileSync(s,id);});
+                }).catch(function () {});
+            });
+        }
         self.profileUuid = on ? s.profileUuid : null;
         if (!on) {
             clearSharedMember(self);
@@ -7844,6 +8058,11 @@
                 if (ui.session.role === "host")
                     ui.session.enrollMemberDevice(t.getAttribute("data-room-enroll-device"));
             }
+            else if (t.matches("[data-room-invite-roster]")) {
+                if (!inviteRosterMember(ui.session,t.getAttribute("data-room-invite-roster")))
+                    status("Could not add that profile to this roster.",true);
+                renderLive(true);
+            }
             else if (t.matches("[data-room-admit]")) {
                 if (ui.session.role === "host") ui.session.admit(t.getAttribute("data-room-admit"));
                 else sendCohostIntent("admit", { who: t.getAttribute("data-room-admit") });
@@ -8673,7 +8892,7 @@
                     ? "<strong>Room full at " + esc(info.roomCap.cap) + ".</strong> " +
                       "You can join the waiting line at the door; the host admits you if a slot opens or the cap rises. Nobody already in is kicked out."
                     : info.approval ? "The host approves each joiner before they take part."
-                               : "Holding the code is enough to join, while a slot is open.") +
+                               : "Open rooms admit up to capacity. Roster guests need host approval.") +
                 " Room details appear after you are admitted.</p>" +
                 ((info.expectedGroup && info.expectedGroup.length)
                     ? '<label class="safety-field"><span title="Selecting your expected seat confirms it is you. A different profile ID than that seat warns you and the host — nothing merges, no ratings move." data-ui-tooltip="Confirms your seat; an ID mismatch warns — nothing merges.">Expected group — I am joining as</span>' +
@@ -9399,6 +9618,8 @@
             });
         });
         return chain.then(function () {
+            return sendPackUpdate(s,consent,ratings);
+        }).then(function () {
             return { ok: true, shared: true, topics: ids.length, chunks: chunks.length };
         });
     }
@@ -9673,6 +9894,7 @@
             var m = s.members[id];
             if (!m) return;
             if (scope && scope.memberIds.indexOf(id) < 0) return;
+            if (m.admitted && ratingSurface(s,id)!==id) return;
             if (m.admitted) admitted.push({ id: id, member: m });
             else pending += 1;
         });
@@ -9707,7 +9929,7 @@
                 if (x.member.profileUuid) acc[x.member.profileUuid] = true;
                 return acc;
             }, {})).length,
-            duplicate_profile_seats: duplicateProfileSeats(s).length,
+            duplicate_profile_seats: 0, // one logical participant per profile
             veiled_count: admitted.filter(function (x) {
                 return !!x.member.veil; }).length,
             admitted_count: admitted.length,
@@ -9776,7 +9998,7 @@
         if (!s) return null;
         var scope = breakoutActive(s) ? ownBreakoutGroup(s) : null;
         var members = Object.keys(s.members || {}).filter(function (id) {
-            return !scope || scope.memberIds.indexOf(id) >= 0;
+            return ratingSurface(s,id)===id && (!scope || scope.memberIds.indexOf(id) >= 0);
         }).map(function (id) {
             return s.members[id];
         }).filter(function (m) { return m && m.admitted && !m.consoleOnly; });
@@ -10062,8 +10284,8 @@
         var focus = s.focus;
         var step = focus && s.agenda ? s.agenda.steps[focus.stepIndex] : null;
         var elapsed = agendaElapsedSec(s);
-        var members = Object.keys(s.members).map(function (id) { return s.members[id]; })
-            .filter(function (m) { return m.admitted && !m.consoleOnly; });
+        var members = Object.keys(s.members).filter(function (id) { return ratingSurface(s,id)===id; })
+            .map(function (id) { return s.members[id]; }).filter(function (m) { return m.admitted && !m.consoleOnly; });
         var lines = [];
         lines.push("Device room: " + (s.role === "host" ? "host phone" : "joined phone") +
             "; client profiles relay to host by default (agenda scope), sharing ceiling=" +
@@ -10445,7 +10667,7 @@
         var step = focus && s.agenda ? s.agenda.steps[focus.stepIndex] : null;
         var scope = breakoutActive(s) ? ownBreakoutGroup(s) : null;
         var members = Object.keys(s.members).filter(function (id) {
-                return !scope || scope.memberIds.indexOf(id) >= 0;
+                return ratingSurface(s,id)===id && (!scope || scope.memberIds.indexOf(id) >= 0);
             }).map(function (id) { return s.members[id]; })
             .filter(function (m) { return m.admitted && !m.consoleOnly; });
         var tally = nudgeTally(s);
@@ -12098,14 +12320,19 @@
                 (ui.voiceRoom.muted ? "Unmute" : "Mute") + '</button>' : "") +
             '</span>';
     }
+    function rosterInviteButton(s,id,gate) {
+        var m=s.members[id];
+        if (s.role!=="host" || s.inheritedHost || !m.deviceFp || m.veil || !gate.guest ||
+                (!gate.allowed && gate.reason!=="guest-limit")) return "";
+        return ' <button type="button" class="action-btn" data-room-invite-roster="'+esc(id)+'">Add to roster</button>';
+    }
     function membersHtml(s, labels) {
         var html = "";
         /* Order is the assignment (Jason, 2026-12-18): Host
            first, checked Co-hosts next, then everyone else. */
         orderedMemberIds(s).forEach(function (id) {
             var m = s.members[id];
-            if (!m.admitted && id !== s.me && s.role !== "host" &&
-                !isCohost(s)) return;
+            if (!m.admitted || ratingSurface(s,id)!==id) return;
             var topicId = s.focus ? s.focus.topicId : (s.step >= 0 && s.questions[s.step] ? s.questions[s.step].id : null);
             var consent = normalizeShareConsent(m.share, s.info);
             var entitled = id === s.me ||
@@ -12155,11 +12382,11 @@
                 html += ' <button type="button" class="action-btn" data-room-reject="' + esc(id) +
                     '" title="Remove this seat (for a stale duplicate); their profile and ratings are untouched">Remove seat</button>';
             }
-            if ((s.role === "host" || isCohost(s)) && !m.admitted && id !== s.me) {
-                html += ' <button type="button" class="action-btn" data-room-admit="' + esc(id) + '">Approve</button>';
-                if (s.role === "host") {
-                    html += ' <button type="button" class="action-btn" data-room-reject="' + esc(id) + '">Turn away</button>';
-                }
+            if (id!==s.me && s.role==="host") {
+                html+=rosterInviteButton(s,id,admissionGate(s,id,false));
+                var ref=!m.veil && packMember(s,m.profileUuid);
+                if (ref) html+=" · read-only roster reference · last seen "+
+                    esc(ref.row.lastSeen ? new Date(ref.row.lastSeen).toLocaleString() : "unknown");
             }
             html += "</li>";
         });
@@ -13252,7 +13479,7 @@
                 : (s.info && s.info.roomCap) || null,
             members: Object.keys(s.members).sort().map(function (id) {
                 var m = s.members[id];
-                return [id, m.name, m.admitted, !!m.consoleOnly, isCohost(s, id),
+                return [id, m.name, m.admitted, !!m.consoleOnly, !!m.activeSurface, isCohost(s, id),
                     m.waitingReason || null,
                     m.prereg && m.prereg.status, m.prereg && m.prereg.entryId];
             })
@@ -13288,7 +13515,7 @@
                 (s.role === "host" && s.phrase ? 'key phrase <strong>' + esc(s.phrase) + '</strong>'
                     : s.role === "host" ? '<strong>Host controls inherited</strong> — the QR/link below still joins this room'
                     : 'hosted by ' + esc(s.info.hostName || "the host")) + '<br>' +
-                (s.info.approval ? "Joiners wait for approval. " : "Holding the code is enough to join. ") +
+                (s.info.approval ? "Joiners wait for approval. " : "Roster guests require host approval. Open rooms admit up to capacity. ") +
                 "Client profiles relay to the host by default (agenda topics) and load here; participants may go private/Veil or share wider with " +
                 (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.") + "</p>" +
                 '<div data-room-qr></div><p class="safety-hint" data-room-link></p>';
@@ -13298,7 +13525,8 @@
                 (roomShareCeiling(s.info) === "group" ? "host or group" : "host only") +
                 (s.admitted ? "" : " · <strong>waiting for host approval</strong>") + "</p>";
         }
-        var identityHtml = identityLineHtml(identity, s);
+        var identityHtml = identityLineHtml(identity, s) +
+            (surfaceNotice(s) ? '<p role="status" data-room-surface>'+esc(surfaceNotice(s))+'</p>' : "");
         var selfMember = s.members[s.me] || {};
         var myPrereg = selfMember.prereg || null;
         // Guest-side match computed locally too (roster may lag):
@@ -13378,8 +13606,7 @@
         }
         var dupSeats = duplicateProfileSeats(s);
         rosterHtml = '<p class="safety-hint"><strong title="Actual joined seats. Profiles named in the Setter/Scribe plan are source material, not participants, until that person joins here." data-ui-tooltip="Actual joined seats; plan profiles are source material until they join.">Live in this room</strong>' +
-            (dupSeats.length ? ' <strong>Same profile on ' + (dupSeats[0].seats.length) +
-                ' seats</strong> — enrolled devices sync as one profile; remove a stale seat if one is a leftover.' : '') +
+            (dupSeats.length ? ' Multiple enrolled devices sync as one profile.' : '') +
             '</p><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
         var waitingHtml = "";
         var waitingCount = 0;
@@ -13391,22 +13618,19 @@
             waitingCount = waiting.length;
             waitingHtml = '<div data-room-cap><p class="safety-hint"><strong>' +
                 esc(roomCapSummaryText(capState)) + '</strong> ' +
+                (capState.roster ? 'Guests inside cap: '+capState.guestCount+' / '+capState.guestLimit+'. ' : '') +
                 'Distinct people staged or admitted count once; a second device with the same profile and a console-only host consume no extra slot. Members never pay — the host or organization does.</p>';
             if (waiting.length) {
                 waitingHtml += '<div data-room-waiting><p class="safety-hint"><strong>Waiting at the door</strong></p><ul class="gw-link-log">' +
                     waiting.map(function (id) {
                         var m = s.members[id];
-                        var gate = roomCapGate(s, {
-                            profileUuid: m.profileUuid,
-                            consoleOnly: !!m.consoleOnly, seatId: id,
-                            entryId: m.prereg && m.prereg.entryId,
-                            capToken: m.capToken || null });
-                        var reason = m.waitingReason === "room-full" || !gate.allowed
-                            ? " — held: room full at " + capState.cap
-                            : " — waiting for approval";
-                        return "<li>" + esc(m.name) + esc(reason) +
+                        var gate = admissionGate(s,id,false);
+                        var reason = " — " + (gate.reason || (gate.guest ? "guest for tonight" : "waiting for approval")).replace(/-/g," ");
+                        var invite = rosterInviteButton(s,id,gate);
+                        return "<li>" + esc(m.name) + esc(reason) + invite +
                             ' <button type="button" class="action-btn primary" data-room-admit="' + esc(id) + '"' +
-                            (gate.allowed ? "" : " disabled") + '>Admit</button>' +
+                            (gate.allowed && (!gate.manual || s.role==="host") ? "" : " disabled") +
+                            '>'+(gate.guest ? "Admit for tonight" : m.authority==="new-device" ? "Approve and enroll" : "Admit")+'</button>' +
                             (s.role === "host"
                                 ? ' <button type="button" class="action-btn" data-room-reject="' + esc(id) + '">Turn away</button>'
                                 : "") + "</li>";
@@ -13588,6 +13812,9 @@
                     '<div data-room-door-waiting><p class="safety-hint"><strong>' +
                     (doorReason === "room-full"
                         ? "Room full at " + esc(doorCap.cap || 5) + " — you are waiting at the door."
+                        : doorReason==="guest-limit" ? "Guest places are full. The host can invite you onto the roster."
+                        : doorReason==="enrollment-required" ? "This device needs verification before joining."
+                        : doorReason==="named-profile-required" ? "Rejoin with a named profile."
                         : "Waiting for the host to admit you.") +
                     '</strong></p><p class="safety-hint">' +
                     (doorReason === "room-full"
@@ -13759,6 +13986,10 @@
         normalizeRoomCapEntitlement: normalizeRoomCapEntitlement,
         roomCapEntitlement: roomCapEntitlement,
         stagedEntryCountsAsIndividual: stagedEntryCountsAsIndividual,
+        applyPackUpdate:applyPackUpdate, packMember:packMember,
+        ratingSurface:ratingSurface, claimSurface:claimSurface, surfaceNotice:surfaceNotice,
+        guestLimit:guestLimit, admissionGate:admissionGate, inviteRosterMember:inviteRosterMember,
+        syncPeers:syncPeers, broadcastSyncEntry:broadcastSyncEntry,
         roomCapState: roomCapState, roomCapGate: roomCapGate,
         roomCapSummaryText: roomCapSummaryText,
         syncRoomCapInfo: syncRoomCapInfo, refreshRoomCap: refreshRoomCap,
